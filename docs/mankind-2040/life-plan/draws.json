@@ -1,0 +1,1957 @@
+{
+  "quotas": {
+    "ai-boom world": {
+      "moods": {
+        "ok": 5,
+        "low": 3,
+        "good": 2
+      },
+      "povertyRate": 7.2,
+      "expectedPoor": 0.7,
+      "unemployment": 5.7,
+      "youthUnemployment": 15.5,
+      "happiness": [
+        5.44,
+        5.35
+      ]
+    },
+    "ai-boom romania": {
+      "moods": {
+        "ok": 5,
+        "good": 3,
+        "low": 2
+      },
+      "povertyRate": 19.4,
+      "expectedPoor": 1.9,
+      "unemployment": 6.4,
+      "youthUnemployment": 29,
+      "happiness": [
+        6.63,
+        6.54
+      ]
+    },
+    "ai-boom bucharest": {
+      "moods": {
+        "good": 4,
+        "ok": 4,
+        "low": 2
+      },
+      "povertyRate": 6.2,
+      "expectedPoor": 0.6,
+      "unemployment": 4.2,
+      "youthUnemployment": 17.8,
+      "happiness": [
+        6.8,
+        6.72
+      ]
+    },
+    "fractured world": {
+      "moods": {
+        "low": 4,
+        "ok": 4,
+        "good": 2
+      },
+      "povertyRate": 11.5,
+      "expectedPoor": 1.2,
+      "unemployment": 6,
+      "youthUnemployment": 15.1,
+      "happiness": [
+        5.44,
+        5.01
+      ]
+    },
+    "fractured romania": {
+      "moods": {
+        "low": 3,
+        "good": 3,
+        "ok": 4
+      },
+      "povertyRate": 22,
+      "expectedPoor": 2.2,
+      "unemployment": 8.1,
+      "youthUnemployment": 35.6,
+      "happiness": [
+        6.63,
+        6.01
+      ]
+    },
+    "fractured bucharest": {
+      "moods": {
+        "low": 3,
+        "ok": 4,
+        "good": 3
+      },
+      "povertyRate": 7.5,
+      "expectedPoor": 0.8,
+      "unemployment": 4.5,
+      "youthUnemployment": 18,
+      "happiness": [
+        6.8,
+        6.21
+      ]
+    },
+    "managed world": {
+      "moods": {
+        "good": 3,
+        "ok": 5,
+        "low": 2
+      },
+      "povertyRate": 5,
+      "expectedPoor": 0.5,
+      "unemployment": 4.5,
+      "youthUnemployment": 10,
+      "happiness": [
+        5.44,
+        5.85
+      ]
+    },
+    "managed romania": {
+      "moods": {
+        "good": 4,
+        "ok": 5,
+        "low": 1
+      },
+      "povertyRate": 14,
+      "expectedPoor": 1.4,
+      "unemployment": 5,
+      "youthUnemployment": 19.4,
+      "happiness": [
+        6.63,
+        7
+      ]
+    },
+    "managed bucharest": {
+      "moods": {
+        "ok": 5,
+        "low": 1,
+        "good": 4
+      },
+      "povertyRate": 4,
+      "expectedPoor": 0.4,
+      "unemployment": 2.9,
+      "youthUnemployment": 10,
+      "happiness": [
+        6.8,
+        7.2
+      ]
+    }
+  },
+  "probabilities": {
+    "ai-boom": {
+      "w01": {
+        "died": 2,
+        "ill": 2,
+        "separated": 6,
+        "lostJob": 46,
+        "emigrated": 0,
+        "newPartner": 73,
+        "unemployed2040": 10
+      },
+      "w02": {
+        "died": 7,
+        "ill": 16,
+        "separated": 11,
+        "lostJob": 40,
+        "emigrated": 0,
+        "newPartner": 1,
+        "unemployed2040": 8
+      },
+      "w03": {
+        "died": 7,
+        "ill": 32,
+        "separated": 0,
+        "lostJob": 29,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "w04": {
+        "died": 3,
+        "ill": 9,
+        "separated": 16,
+        "lostJob": 37,
+        "emigrated": 0,
+        "newPartner": 4,
+        "unemployed2040": 5
+      },
+      "w05": {
+        "died": 40,
+        "ill": 44,
+        "separated": 0,
+        "lostJob": 2,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "w06": {
+        "died": 55,
+        "ill": 61,
+        "separated": 0,
+        "lostJob": 0,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "w07": {
+        "died": 0,
+        "ill": 0,
+        "separated": 5,
+        "lostJob": 41,
+        "emigrated": 0,
+        "newPartner": 67,
+        "unemployed2040": 6
+      },
+      "w08": {
+        "died": 5,
+        "ill": 22,
+        "separated": 0,
+        "lostJob": 45,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 15
+      },
+      "w09": {
+        "died": 3,
+        "ill": 11,
+        "separated": 14,
+        "lostJob": 32,
+        "emigrated": 0,
+        "newPartner": 2,
+        "unemployed2040": 5
+      },
+      "w10": {
+        "died": 1,
+        "ill": 0,
+        "separated": 6,
+        "lostJob": 31,
+        "emigrated": 0,
+        "newPartner": 72,
+        "unemployed2040": 5
+      },
+      "r01": {
+        "died": 38,
+        "ill": 35,
+        "separated": 4,
+        "lostJob": 11,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "r02": {
+        "died": 2,
+        "ill": 7,
+        "separated": 15,
+        "lostJob": 34,
+        "emigrated": 9,
+        "newPartner": 5,
+        "unemployed2040": 5
+      },
+      "r03": {
+        "died": 6,
+        "ill": 23,
+        "separated": 9,
+        "lostJob": 27,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 7
+      },
+      "r04": {
+        "died": 2,
+        "ill": 0,
+        "separated": 7,
+        "lostJob": 32,
+        "emigrated": 12,
+        "newPartner": 73,
+        "unemployed2040": 4
+      },
+      "r05": {
+        "died": 3,
+        "ill": 16,
+        "separated": 13,
+        "lostJob": 28,
+        "emigrated": 4,
+        "newPartner": 2,
+        "unemployed2040": 4
+      },
+      "r06": {
+        "died": 4,
+        "ill": 5,
+        "separated": 16,
+        "lostJob": 28,
+        "emigrated": 9,
+        "newPartner": 7,
+        "unemployed2040": 4
+      },
+      "r07": {
+        "died": 55,
+        "ill": 56,
+        "separated": 0,
+        "lostJob": 0,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "r08": {
+        "died": 19,
+        "ill": 26,
+        "separated": 5,
+        "lostJob": 28,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 6
+      },
+      "r09": {
+        "died": 1,
+        "ill": 0,
+        "separated": 4,
+        "lostJob": 42,
+        "emigrated": 15,
+        "newPartner": 65,
+        "unemployed2040": 4
+      },
+      "r10": {
+        "died": 57,
+        "ill": 40,
+        "separated": 5,
+        "lostJob": 0,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "b01": {
+        "died": 1,
+        "ill": 3,
+        "separated": 7,
+        "lostJob": 45,
+        "emigrated": 10,
+        "newPartner": 73,
+        "unemployed2040": 9
+      },
+      "b02": {
+        "died": 68,
+        "ill": 42,
+        "separated": 4,
+        "lostJob": 0,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "b03": {
+        "died": 4,
+        "ill": 19,
+        "separated": 2,
+        "lostJob": 49,
+        "emigrated": 2,
+        "newPartner": 25,
+        "unemployed2040": 17
+      },
+      "b04": {
+        "died": 2,
+        "ill": 11,
+        "separated": 6,
+        "lostJob": 35,
+        "emigrated": 0,
+        "newPartner": 57,
+        "unemployed2040": 7
+      },
+      "b05": {
+        "died": 3,
+        "ill": 6,
+        "separated": 15,
+        "lostJob": 37,
+        "emigrated": 0,
+        "newPartner": 7,
+        "unemployed2040": 7
+      },
+      "b06": {
+        "died": 25,
+        "ill": 28,
+        "separated": 5,
+        "lostJob": 33,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "b07": {
+        "died": 2,
+        "ill": 11,
+        "separated": 15,
+        "lostJob": 38,
+        "emigrated": 7,
+        "newPartner": 4,
+        "unemployed2040": 8
+      },
+      "b08": {
+        "died": 1,
+        "ill": 0,
+        "separated": 5,
+        "lostJob": 45,
+        "emigrated": 17,
+        "newPartner": 67,
+        "unemployed2040": 8
+      },
+      "b09": {
+        "died": 19,
+        "ill": 38,
+        "separated": 0,
+        "lostJob": 20,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "b10": {
+        "died": 14,
+        "ill": 22,
+        "separated": 8,
+        "lostJob": 37,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 13
+      }
+    },
+    "fractured": {
+      "w01": {
+        "died": 2,
+        "ill": 2,
+        "separated": 8,
+        "lostJob": 36,
+        "emigrated": 0,
+        "newPartner": 73,
+        "unemployed2040": 9
+      },
+      "w02": {
+        "died": 8,
+        "ill": 18,
+        "separated": 14,
+        "lostJob": 34,
+        "emigrated": 0,
+        "newPartner": 1,
+        "unemployed2040": 7
+      },
+      "w03": {
+        "died": 8,
+        "ill": 34,
+        "separated": 0,
+        "lostJob": 27,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "w04": {
+        "died": 3,
+        "ill": 10,
+        "separated": 18,
+        "lostJob": 31,
+        "emigrated": 0,
+        "newPartner": 5,
+        "unemployed2040": 5
+      },
+      "w05": {
+        "died": 44,
+        "ill": 46,
+        "separated": 0,
+        "lostJob": 2,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "w06": {
+        "died": 61,
+        "ill": 64,
+        "separated": 0,
+        "lostJob": 0,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "w07": {
+        "died": 0,
+        "ill": 0,
+        "separated": 6,
+        "lostJob": 37,
+        "emigrated": 0,
+        "newPartner": 67,
+        "unemployed2040": 6
+      },
+      "w08": {
+        "died": 6,
+        "ill": 24,
+        "separated": 0,
+        "lostJob": 34,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 13
+      },
+      "w09": {
+        "died": 3,
+        "ill": 13,
+        "separated": 17,
+        "lostJob": 30,
+        "emigrated": 0,
+        "newPartner": 3,
+        "unemployed2040": 5
+      },
+      "w10": {
+        "died": 1,
+        "ill": 0,
+        "separated": 8,
+        "lostJob": 30,
+        "emigrated": 0,
+        "newPartner": 73,
+        "unemployed2040": 6
+      },
+      "r01": {
+        "died": 42,
+        "ill": 37,
+        "separated": 6,
+        "lostJob": 13,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "r02": {
+        "died": 2,
+        "ill": 8,
+        "separated": 18,
+        "lostJob": 34,
+        "emigrated": 16,
+        "newPartner": 6,
+        "unemployed2040": 6
+      },
+      "r03": {
+        "died": 7,
+        "ill": 24,
+        "separated": 9,
+        "lostJob": 30,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 9
+      },
+      "r04": {
+        "died": 2,
+        "ill": 0,
+        "separated": 8,
+        "lostJob": 32,
+        "emigrated": 23,
+        "newPartner": 73,
+        "unemployed2040": 5
+      },
+      "r05": {
+        "died": 3,
+        "ill": 17,
+        "separated": 15,
+        "lostJob": 30,
+        "emigrated": 8,
+        "newPartner": 2,
+        "unemployed2040": 5
+      },
+      "r06": {
+        "died": 4,
+        "ill": 6,
+        "separated": 18,
+        "lostJob": 31,
+        "emigrated": 17,
+        "newPartner": 8,
+        "unemployed2040": 5
+      },
+      "r07": {
+        "died": 61,
+        "ill": 58,
+        "separated": 0,
+        "lostJob": 0,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "r08": {
+        "died": 23,
+        "ill": 28,
+        "separated": 7,
+        "lostJob": 29,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 7
+      },
+      "r09": {
+        "died": 1,
+        "ill": 0,
+        "separated": 5,
+        "lostJob": 50,
+        "emigrated": 31,
+        "newPartner": 65,
+        "unemployed2040": 6
+      },
+      "r10": {
+        "died": 64,
+        "ill": 43,
+        "separated": 5,
+        "lostJob": 0,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "b01": {
+        "died": 1,
+        "ill": 3,
+        "separated": 9,
+        "lostJob": 38,
+        "emigrated": 20,
+        "newPartner": 73,
+        "unemployed2040": 8
+      },
+      "b02": {
+        "died": 74,
+        "ill": 44,
+        "separated": 4,
+        "lostJob": 0,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "b03": {
+        "died": 5,
+        "ill": 21,
+        "separated": 3,
+        "lostJob": 39,
+        "emigrated": 5,
+        "newPartner": 25,
+        "unemployed2040": 13
+      },
+      "b04": {
+        "died": 3,
+        "ill": 12,
+        "separated": 6,
+        "lostJob": 35,
+        "emigrated": 0,
+        "newPartner": 56,
+        "unemployed2040": 8
+      },
+      "b05": {
+        "died": 4,
+        "ill": 6,
+        "separated": 18,
+        "lostJob": 35,
+        "emigrated": 0,
+        "newPartner": 8,
+        "unemployed2040": 8
+      },
+      "b06": {
+        "died": 28,
+        "ill": 31,
+        "separated": 6,
+        "lostJob": 27,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "b07": {
+        "died": 2,
+        "ill": 10,
+        "separated": 19,
+        "lostJob": 36,
+        "emigrated": 13,
+        "newPartner": 5,
+        "unemployed2040": 8
+      },
+      "b08": {
+        "died": 1,
+        "ill": 0,
+        "separated": 6,
+        "lostJob": 40,
+        "emigrated": 31,
+        "newPartner": 67,
+        "unemployed2040": 8
+      },
+      "b09": {
+        "died": 21,
+        "ill": 42,
+        "separated": 0,
+        "lostJob": 18,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "b10": {
+        "died": 16,
+        "ill": 23,
+        "separated": 9,
+        "lostJob": 34,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 11
+      }
+    },
+    "managed": {
+      "w01": {
+        "died": 2,
+        "ill": 1,
+        "separated": 6,
+        "lostJob": 38,
+        "emigrated": 0,
+        "newPartner": 73,
+        "unemployed2040": 6
+      },
+      "w02": {
+        "died": 7,
+        "ill": 15,
+        "separated": 10,
+        "lostJob": 34,
+        "emigrated": 0,
+        "newPartner": 1,
+        "unemployed2040": 5
+      },
+      "w03": {
+        "died": 7,
+        "ill": 29,
+        "separated": 0,
+        "lostJob": 25,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "w04": {
+        "died": 3,
+        "ill": 8,
+        "separated": 14,
+        "lostJob": 31,
+        "emigrated": 0,
+        "newPartner": 4,
+        "unemployed2040": 3
+      },
+      "w05": {
+        "died": 38,
+        "ill": 41,
+        "separated": 0,
+        "lostJob": 2,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "w06": {
+        "died": 53,
+        "ill": 58,
+        "separated": 0,
+        "lostJob": 0,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "w07": {
+        "died": 0,
+        "ill": 0,
+        "separated": 4,
+        "lostJob": 35,
+        "emigrated": 0,
+        "newPartner": 68,
+        "unemployed2040": 4
+      },
+      "w08": {
+        "died": 5,
+        "ill": 20,
+        "separated": 0,
+        "lostJob": 37,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 10
+      },
+      "w09": {
+        "died": 3,
+        "ill": 11,
+        "separated": 13,
+        "lostJob": 27,
+        "emigrated": 0,
+        "newPartner": 2,
+        "unemployed2040": 3
+      },
+      "w10": {
+        "died": 1,
+        "ill": 0,
+        "separated": 5,
+        "lostJob": 27,
+        "emigrated": 0,
+        "newPartner": 73,
+        "unemployed2040": 3
+      },
+      "r01": {
+        "died": 36,
+        "ill": 32,
+        "separated": 4,
+        "lostJob": 11,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "r02": {
+        "died": 2,
+        "ill": 7,
+        "separated": 14,
+        "lostJob": 30,
+        "emigrated": 5,
+        "newPartner": 5,
+        "unemployed2040": 3
+      },
+      "r03": {
+        "died": 6,
+        "ill": 21,
+        "separated": 8,
+        "lostJob": 24,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 5
+      },
+      "r04": {
+        "died": 2,
+        "ill": 0,
+        "separated": 6,
+        "lostJob": 29,
+        "emigrated": 7,
+        "newPartner": 73,
+        "unemployed2040": 3
+      },
+      "r05": {
+        "died": 3,
+        "ill": 15,
+        "separated": 12,
+        "lostJob": 25,
+        "emigrated": 2,
+        "newPartner": 2,
+        "unemployed2040": 2
+      },
+      "r06": {
+        "died": 3,
+        "ill": 5,
+        "separated": 14,
+        "lostJob": 24,
+        "emigrated": 4,
+        "newPartner": 6,
+        "unemployed2040": 2
+      },
+      "r07": {
+        "died": 52,
+        "ill": 52,
+        "separated": 0,
+        "lostJob": 0,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "r08": {
+        "died": 18,
+        "ill": 24,
+        "separated": 5,
+        "lostJob": 26,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 4
+      },
+      "r09": {
+        "died": 1,
+        "ill": 0,
+        "separated": 4,
+        "lostJob": 36,
+        "emigrated": 9,
+        "newPartner": 66,
+        "unemployed2040": 3
+      },
+      "r10": {
+        "died": 53,
+        "ill": 38,
+        "separated": 4,
+        "lostJob": 0,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "b01": {
+        "died": 1,
+        "ill": 2,
+        "separated": 6,
+        "lostJob": 34,
+        "emigrated": 6,
+        "newPartner": 72,
+        "unemployed2040": 4
+      },
+      "b02": {
+        "died": 66,
+        "ill": 40,
+        "separated": 3,
+        "lostJob": 0,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "b03": {
+        "died": 4,
+        "ill": 17,
+        "separated": 2,
+        "lostJob": 40,
+        "emigrated": 1,
+        "newPartner": 25,
+        "unemployed2040": 9
+      },
+      "b04": {
+        "died": 2,
+        "ill": 10,
+        "separated": 5,
+        "lostJob": 28,
+        "emigrated": 0,
+        "newPartner": 56,
+        "unemployed2040": 4
+      },
+      "b05": {
+        "died": 3,
+        "ill": 5,
+        "separated": 14,
+        "lostJob": 29,
+        "emigrated": 0,
+        "newPartner": 6,
+        "unemployed2040": 4
+      },
+      "b06": {
+        "died": 24,
+        "ill": 26,
+        "separated": 5,
+        "lostJob": 26,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "b07": {
+        "died": 2,
+        "ill": 9,
+        "separated": 14,
+        "lostJob": 30,
+        "emigrated": 4,
+        "newPartner": 3,
+        "unemployed2040": 4
+      },
+      "b08": {
+        "died": 1,
+        "ill": 0,
+        "separated": 5,
+        "lostJob": 35,
+        "emigrated": 9,
+        "newPartner": 69,
+        "unemployed2040": 4
+      },
+      "b09": {
+        "died": 18,
+        "ill": 36,
+        "separated": 0,
+        "lostJob": 17,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "b10": {
+        "died": 14,
+        "ill": 19,
+        "separated": 7,
+        "lostJob": 31,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 7
+      }
+    }
+  },
+  "plan": {
+    "ai-boom": {
+      "w01": {
+        "name": "Adaeze Okafor",
+        "age2040": 41,
+        "events": [
+          [
+            2028,
+            "newPartner",
+            73
+          ]
+        ]
+      },
+      "w02": {
+        "name": "Rahul Mehta",
+        "age2040": 55,
+        "events": []
+      },
+      "w03": {
+        "name": "Lin Mei",
+        "age2040": 66,
+        "events": [
+          [
+            2032,
+            "lostJob",
+            29
+          ]
+        ]
+      },
+      "w04": {
+        "name": "Carlos Souza",
+        "age2040": 48,
+        "events": [
+          [
+            2032,
+            "ill",
+            9
+          ],
+          [
+            2034,
+            "separated",
+            16
+          ]
+        ]
+      },
+      "w05": {
+        "name": "Grace Wanjiru",
+        "age2040": 77,
+        "events": [
+          [
+            2032,
+            "died",
+            40
+          ]
+        ]
+      },
+      "w06": {
+        "name": "Hiroshi Tanaka",
+        "age2040": 88,
+        "events": [
+          [
+            2030,
+            "ill",
+            61
+          ]
+        ]
+      },
+      "w07": {
+        "name": "Fatima Haidari",
+        "age2040": 33,
+        "events": [
+          [
+            2030,
+            "lostJob",
+            41
+          ]
+        ]
+      },
+      "w08": {
+        "name": "Jessica Turner",
+        "age2040": 59,
+        "events": []
+      },
+      "w09": {
+        "name": "Jonas Weber",
+        "age2040": 51,
+        "events": [
+          [
+            2030,
+            "ill",
+            11
+          ]
+        ]
+      },
+      "w10": {
+        "name": "Lucía Hernández",
+        "age2040": 37,
+        "events": [
+          [
+            2031,
+            "newPartner",
+            72
+          ],
+          [
+            2036,
+            "lostJob",
+            31
+          ],
+          [
+            2040,
+            "unemployed in 2040",
+            5
+          ]
+        ]
+      },
+      "r01": {
+        "name": "Gheorghe Dumitrache",
+        "age2040": 72,
+        "events": []
+      },
+      "r02": {
+        "name": "Ioana Mureșan",
+        "age2040": 47,
+        "events": [
+          [
+            2035,
+            "separated",
+            15
+          ]
+        ]
+      },
+      "r03": {
+        "name": "Elena Rusu",
+        "age2040": 60,
+        "events": []
+      },
+      "r04": {
+        "name": "Andrei Stan",
+        "age2040": 38,
+        "events": [
+          [
+            2030,
+            "lostJob",
+            32
+          ]
+        ]
+      },
+      "r05": {
+        "name": "Kinga Szabó",
+        "age2040": 53,
+        "events": []
+      },
+      "r06": {
+        "name": "Florin Stoica",
+        "age2040": 45,
+        "events": []
+      },
+      "r07": {
+        "name": "Maria Ionescu",
+        "age2040": 85,
+        "events": [
+          [
+            2034,
+            "ill",
+            56
+          ]
+        ]
+      },
+      "r08": {
+        "name": "Vasile Ungureanu",
+        "age2040": 64,
+        "events": [
+          [
+            2030,
+            "died",
+            19
+          ]
+        ]
+      },
+      "r09": {
+        "name": "Bianca Toma",
+        "age2040": 32,
+        "events": [
+          [
+            2030,
+            "newPartner",
+            65
+          ],
+          [
+            2038,
+            "lostJob",
+            42
+          ]
+        ]
+      },
+      "r10": {
+        "name": "Petru Gavrilă",
+        "age2040": 78,
+        "events": [
+          [
+            2037,
+            "ill",
+            40
+          ]
+        ]
+      },
+      "b01": {
+        "name": "Ilinca Vasilescu",
+        "age2040": 42,
+        "events": [
+          [
+            2028,
+            "lostJob",
+            45
+          ]
+        ]
+      },
+      "b02": {
+        "name": "Dumitru Neagu",
+        "age2040": 81,
+        "events": [
+          [
+            2029,
+            "died",
+            68
+          ]
+        ]
+      },
+      "b03": {
+        "name": "Raluca Enache",
+        "age2040": 56,
+        "events": [
+          [
+            2029,
+            "newPartner",
+            25
+          ]
+        ]
+      },
+      "b04": {
+        "name": "Oksana Melnyk",
+        "age2040": 50,
+        "events": [
+          [
+            2035,
+            "newPartner",
+            57
+          ]
+        ]
+      },
+      "b05": {
+        "name": "Prakash Gurung",
+        "age2040": 45,
+        "events": [
+          [
+            2035,
+            "lostJob",
+            37
+          ],
+          [
+            2040,
+            "unemployed in 2040",
+            7
+          ]
+        ]
+      },
+      "b06": {
+        "name": "Cristian Marin",
+        "age2040": 67,
+        "events": [
+          [
+            2037,
+            "died",
+            25
+          ]
+        ]
+      },
+      "b07": {
+        "name": "Alexandra Popa",
+        "age2040": 49,
+        "events": [
+          [
+            2035,
+            "emigrated",
+            7
+          ]
+        ]
+      },
+      "b08": {
+        "name": "Mihai Dobre",
+        "age2040": 33,
+        "events": [
+          [
+            2036,
+            "newPartner",
+            67
+          ]
+        ]
+      },
+      "b09": {
+        "name": "Doina Constantin",
+        "age2040": 72,
+        "events": []
+      },
+      "b10": {
+        "name": "Ștefan Radu",
+        "age2040": 60,
+        "events": [
+          [
+            2029,
+            "lostJob",
+            37
+          ]
+        ]
+      },
+      "_expected": {
+        "died:all": 4.47,
+        "ill:all": 5.85,
+        "separated:all": 2.05,
+        "newPartner:all": 6.03,
+        "lostJob:world": 3.03,
+        "lostJob:romania": 2.31,
+        "lostJob:bucharest": 3.39,
+        "emigrated:none": 0,
+        "emigrated:ro": 0.84,
+        "unemployed2040:world": 0.54,
+        "unemployed2040:romania": 0.35,
+        "unemployed2040:bucharest": 0.67,
+        "relativeDeaths": 4.49
+      },
+      "_relatives": [
+        "w10 grandmother Rosa (80) dies 2039 (p 69%)",
+        "b09 mother Elisabeta (84) dies 2028 (p 85%)",
+        "b02 wife Mariana (66) dies 2039 (p 42%)",
+        "w02 father Suresh (72) dies 2030 (p 72%)"
+      ]
+    },
+    "fractured": {
+      "w01": {
+        "name": "Adaeze Okafor",
+        "age2040": 41,
+        "events": [
+          [
+            2028,
+            "newPartner",
+            73
+          ]
+        ]
+      },
+      "w02": {
+        "name": "Rahul Mehta",
+        "age2040": 55,
+        "events": []
+      },
+      "w03": {
+        "name": "Lin Mei",
+        "age2040": 66,
+        "events": [
+          [
+            2033,
+            "lostJob",
+            27
+          ]
+        ]
+      },
+      "w04": {
+        "name": "Carlos Souza",
+        "age2040": 48,
+        "events": [
+          [
+            2032,
+            "ill",
+            10
+          ],
+          [
+            2034,
+            "separated",
+            18
+          ]
+        ]
+      },
+      "w05": {
+        "name": "Grace Wanjiru",
+        "age2040": 77,
+        "events": [
+          [
+            2032,
+            "died",
+            44
+          ]
+        ]
+      },
+      "w06": {
+        "name": "Hiroshi Tanaka",
+        "age2040": 88,
+        "events": [
+          [
+            2030,
+            "ill",
+            64
+          ],
+          [
+            2032,
+            "died",
+            61
+          ]
+        ]
+      },
+      "w07": {
+        "name": "Fatima Haidari",
+        "age2040": 33,
+        "events": [
+          [
+            2030,
+            "lostJob",
+            37
+          ]
+        ]
+      },
+      "w08": {
+        "name": "Jessica Turner",
+        "age2040": 59,
+        "events": []
+      },
+      "w09": {
+        "name": "Jonas Weber",
+        "age2040": 51,
+        "events": [
+          [
+            2029,
+            "ill",
+            13
+          ]
+        ]
+      },
+      "w10": {
+        "name": "Lucía Hernández",
+        "age2040": 37,
+        "events": [
+          [
+            2031,
+            "newPartner",
+            73
+          ],
+          [
+            2036,
+            "lostJob",
+            30
+          ],
+          [
+            2040,
+            "unemployed in 2040",
+            6
+          ]
+        ]
+      },
+      "r01": {
+        "name": "Gheorghe Dumitrache",
+        "age2040": 72,
+        "events": []
+      },
+      "r02": {
+        "name": "Ioana Mureșan",
+        "age2040": 47,
+        "events": [
+          [
+            2035,
+            "separated",
+            18
+          ]
+        ]
+      },
+      "r03": {
+        "name": "Elena Rusu",
+        "age2040": 60,
+        "events": []
+      },
+      "r04": {
+        "name": "Andrei Stan",
+        "age2040": 38,
+        "events": [
+          [
+            2030,
+            "lostJob",
+            32
+          ]
+        ]
+      },
+      "r05": {
+        "name": "Kinga Szabó",
+        "age2040": 53,
+        "events": []
+      },
+      "r06": {
+        "name": "Florin Stoica",
+        "age2040": 45,
+        "events": [
+          [
+            2039,
+            "emigrated",
+            17
+          ]
+        ]
+      },
+      "r07": {
+        "name": "Maria Ionescu",
+        "age2040": 85,
+        "events": [
+          [
+            2034,
+            "ill",
+            58
+          ]
+        ]
+      },
+      "r08": {
+        "name": "Vasile Ungureanu",
+        "age2040": 64,
+        "events": [
+          [
+            2031,
+            "died",
+            23
+          ]
+        ]
+      },
+      "r09": {
+        "name": "Bianca Toma",
+        "age2040": 32,
+        "events": [
+          [
+            2030,
+            "newPartner",
+            65
+          ],
+          [
+            2038,
+            "lostJob",
+            50
+          ]
+        ]
+      },
+      "r10": {
+        "name": "Petru Gavrilă",
+        "age2040": 78,
+        "events": [
+          [
+            2037,
+            "ill",
+            43
+          ]
+        ]
+      },
+      "b01": {
+        "name": "Ilinca Vasilescu",
+        "age2040": 42,
+        "events": [
+          [
+            2028,
+            "lostJob",
+            38
+          ]
+        ]
+      },
+      "b02": {
+        "name": "Dumitru Neagu",
+        "age2040": 81,
+        "events": [
+          [
+            2029,
+            "died",
+            74
+          ]
+        ]
+      },
+      "b03": {
+        "name": "Raluca Enache",
+        "age2040": 56,
+        "events": [
+          [
+            2029,
+            "newPartner",
+            25
+          ]
+        ]
+      },
+      "b04": {
+        "name": "Oksana Melnyk",
+        "age2040": 50,
+        "events": [
+          [
+            2035,
+            "newPartner",
+            56
+          ]
+        ]
+      },
+      "b05": {
+        "name": "Prakash Gurung",
+        "age2040": 45,
+        "events": [
+          [
+            2035,
+            "lostJob",
+            35
+          ],
+          [
+            2040,
+            "unemployed in 2040",
+            8
+          ]
+        ]
+      },
+      "b06": {
+        "name": "Cristian Marin",
+        "age2040": 67,
+        "events": [
+          [
+            2037,
+            "died",
+            28
+          ]
+        ]
+      },
+      "b07": {
+        "name": "Alexandra Popa",
+        "age2040": 49,
+        "events": [
+          [
+            2035,
+            "emigrated",
+            13
+          ]
+        ]
+      },
+      "b08": {
+        "name": "Mihai Dobre",
+        "age2040": 33,
+        "events": [
+          [
+            2036,
+            "newPartner",
+            67
+          ]
+        ]
+      },
+      "b09": {
+        "name": "Doina Constantin",
+        "age2040": 72,
+        "events": []
+      },
+      "b10": {
+        "name": "Ștefan Radu",
+        "age2040": 60,
+        "events": [
+          [
+            2029,
+            "lostJob",
+            34
+          ]
+        ]
+      },
+      "_expected": {
+        "died:all": 5.02,
+        "ill:all": 6.25,
+        "separated:all": 2.41,
+        "newPartner:all": 6.1,
+        "lostJob:world": 2.61,
+        "lostJob:romania": 2.49,
+        "lostJob:bucharest": 3.01,
+        "emigrated:none": 0,
+        "emigrated:ro": 1.63,
+        "unemployed2040:world": 0.51,
+        "unemployed2040:romania": 0.44,
+        "unemployed2040:bucharest": 0.63,
+        "relativeDeaths": 4.78
+      },
+      "_relatives": [
+        "w10 grandmother Rosa (80) dies 2039 (p 73%)",
+        "b09 mother Elisabeta (84) dies 2028 (p 89%)",
+        "b02 wife Mariana (66) dies 2040 (p 46%)",
+        "w02 father Suresh (72) dies 2031 (p 77%)",
+        "w02 mother Kamala (70) dies 2028 (p 57%)"
+      ]
+    },
+    "managed": {
+      "w01": {
+        "name": "Adaeze Okafor",
+        "age2040": 41,
+        "events": [
+          [
+            2028,
+            "newPartner",
+            73
+          ]
+        ]
+      },
+      "w02": {
+        "name": "Rahul Mehta",
+        "age2040": 55,
+        "events": []
+      },
+      "w03": {
+        "name": "Lin Mei",
+        "age2040": 66,
+        "events": [
+          [
+            2032,
+            "lostJob",
+            25
+          ]
+        ]
+      },
+      "w04": {
+        "name": "Carlos Souza",
+        "age2040": 48,
+        "events": [
+          [
+            2032,
+            "ill",
+            8
+          ],
+          [
+            2034,
+            "separated",
+            14
+          ]
+        ]
+      },
+      "w05": {
+        "name": "Grace Wanjiru",
+        "age2040": 77,
+        "events": [
+          [
+            2032,
+            "died",
+            38
+          ]
+        ]
+      },
+      "w06": {
+        "name": "Hiroshi Tanaka",
+        "age2040": 88,
+        "events": [
+          [
+            2030,
+            "ill",
+            58
+          ]
+        ]
+      },
+      "w07": {
+        "name": "Fatima Haidari",
+        "age2040": 33,
+        "events": [
+          [
+            2030,
+            "lostJob",
+            35
+          ]
+        ]
+      },
+      "w08": {
+        "name": "Jessica Turner",
+        "age2040": 59,
+        "events": []
+      },
+      "w09": {
+        "name": "Jonas Weber",
+        "age2040": 51,
+        "events": [
+          [
+            2030,
+            "ill",
+            11
+          ]
+        ]
+      },
+      "w10": {
+        "name": "Lucía Hernández",
+        "age2040": 37,
+        "events": [
+          [
+            2031,
+            "newPartner",
+            73
+          ],
+          [
+            2035,
+            "lostJob",
+            27
+          ]
+        ]
+      },
+      "r01": {
+        "name": "Gheorghe Dumitrache",
+        "age2040": 72,
+        "events": []
+      },
+      "r02": {
+        "name": "Ioana Mureșan",
+        "age2040": 47,
+        "events": [
+          [
+            2035,
+            "separated",
+            14
+          ]
+        ]
+      },
+      "r03": {
+        "name": "Elena Rusu",
+        "age2040": 60,
+        "events": []
+      },
+      "r04": {
+        "name": "Andrei Stan",
+        "age2040": 38,
+        "events": [
+          [
+            2030,
+            "lostJob",
+            29
+          ]
+        ]
+      },
+      "r05": {
+        "name": "Kinga Szabó",
+        "age2040": 53,
+        "events": []
+      },
+      "r06": {
+        "name": "Florin Stoica",
+        "age2040": 45,
+        "events": []
+      },
+      "r07": {
+        "name": "Maria Ionescu",
+        "age2040": 85,
+        "events": [
+          [
+            2035,
+            "ill",
+            52
+          ]
+        ]
+      },
+      "r08": {
+        "name": "Vasile Ungureanu",
+        "age2040": 64,
+        "events": [
+          [
+            2030,
+            "died",
+            18
+          ]
+        ]
+      },
+      "r09": {
+        "name": "Bianca Toma",
+        "age2040": 32,
+        "events": [
+          [
+            2030,
+            "newPartner",
+            66
+          ],
+          [
+            2038,
+            "lostJob",
+            36
+          ]
+        ]
+      },
+      "r10": {
+        "name": "Petru Gavrilă",
+        "age2040": 78,
+        "events": []
+      },
+      "b01": {
+        "name": "Ilinca Vasilescu",
+        "age2040": 42,
+        "events": [
+          [
+            2028,
+            "lostJob",
+            34
+          ]
+        ]
+      },
+      "b02": {
+        "name": "Dumitru Neagu",
+        "age2040": 81,
+        "events": [
+          [
+            2029,
+            "died",
+            66
+          ]
+        ]
+      },
+      "b03": {
+        "name": "Raluca Enache",
+        "age2040": 56,
+        "events": [
+          [
+            2029,
+            "newPartner",
+            25
+          ]
+        ]
+      },
+      "b04": {
+        "name": "Oksana Melnyk",
+        "age2040": 50,
+        "events": [
+          [
+            2035,
+            "newPartner",
+            56
+          ]
+        ]
+      },
+      "b05": {
+        "name": "Prakash Gurung",
+        "age2040": 45,
+        "events": [
+          [
+            2035,
+            "lostJob",
+            29
+          ]
+        ]
+      },
+      "b06": {
+        "name": "Cristian Marin",
+        "age2040": 67,
+        "events": [
+          [
+            2037,
+            "died",
+            24
+          ]
+        ]
+      },
+      "b07": {
+        "name": "Alexandra Popa",
+        "age2040": 49,
+        "events": []
+      },
+      "b08": {
+        "name": "Mihai Dobre",
+        "age2040": 33,
+        "events": [
+          [
+            2036,
+            "newPartner",
+            69
+          ]
+        ]
+      },
+      "b09": {
+        "name": "Doina Constantin",
+        "age2040": 72,
+        "events": []
+      },
+      "b10": {
+        "name": "Ștefan Radu",
+        "age2040": 60,
+        "events": [
+          [
+            2029,
+            "lostJob",
+            31
+          ]
+        ]
+      },
+      "_expected": {
+        "died:all": 4.3,
+        "ill:all": 5.42,
+        "separated:all": 1.83,
+        "newPartner:all": 6.03,
+        "lostJob:world": 2.56,
+        "lostJob:romania": 2.03,
+        "lostJob:bucharest": 2.69,
+        "emigrated:none": 0,
+        "emigrated:ro": 0.49,
+        "unemployed2040:world": 0.35,
+        "unemployed2040:romania": 0.21,
+        "unemployed2040:bucharest": 0.35,
+        "relativeDeaths": 4.42
+      },
+      "_relatives": [
+        "w10 grandmother Rosa (80) dies 2039 (p 68%)",
+        "b09 mother Elisabeta (84) dies 2028 (p 84%)",
+        "b02 wife Mariana (66) dies 2040 (p 41%)",
+        "w02 father Suresh (72) dies 2030 (p 71%)"
+      ]
+    }
+  }
+}

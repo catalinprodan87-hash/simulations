@@ -1,0 +1,559 @@
+{
+  "jobFamilies": [
+    "care",
+    "education",
+    "office",
+    "tech",
+    "trades",
+    "farming",
+    "services",
+    "transport",
+    "creative",
+    "public",
+    "student",
+    "retired"
+  ],
+  "archetypeIdFormat": "<place>-<ageBand in 2026>-<jobFamily>",
+  "characters": [
+    {
+      "id": "w01",
+      "name": "Adaeze Okafor",
+      "age2026": 27,
+      "sex": "female",
+      "level": "world",
+      "home": [
+        3.3792,
+        6.5244
+      ],
+      "place": "Lagos, Nigeria",
+      "job": "Team lead in a fintech customer-support centre",
+      "jobFamily": "office",
+      "family": "Single; shares a flat with her younger sister",
+      "income": "middle (local)",
+      "note": "First in her family with a university degree",
+      "archetype": "world-18-29-office"
+    },
+    {
+      "id": "w02",
+      "name": "Rahul Mehta",
+      "age2026": 41,
+      "sex": "male",
+      "level": "world",
+      "home": [
+        73.8567,
+        18.5204
+      ],
+      "place": "Pune, India",
+      "job": "Project manager at an IT outsourcing firm",
+      "jobFamily": "tech",
+      "family": "Married, two school-age children; his parents live with them",
+      "income": "upper-middle (local)",
+      "note": "Manages 60 people whose work AI is starting to do",
+      "archetype": "world-30-44-tech"
+    },
+    {
+      "id": "w03",
+      "name": "Lin Mei",
+      "age2026": 52,
+      "sex": "female",
+      "level": "world",
+      "home": [
+        114.0579,
+        22.5431
+      ],
+      "place": "Shenzhen, China",
+      "job": "Line supervisor in an electronics factory",
+      "jobFamily": "trades",
+      "family": "Divorced; one adult son who works in Shanghai",
+      "income": "middle (local)",
+      "note": "Moved from rural Hunan at 19",
+      "archetype": "world-45-59-trades"
+    },
+    {
+      "id": "w04",
+      "name": "Carlos Souza",
+      "age2026": 34,
+      "sex": "male",
+      "level": "world",
+      "home": [
+        -46.6333,
+        -23.5505
+      ],
+      "place": "São Paulo, Brazil",
+      "job": "App delivery rider",
+      "jobFamily": "transport",
+      "family": "Lives with his partner and their baby daughter",
+      "income": "low",
+      "note": "Rides 10–12 hours a day; no sick pay",
+      "archetype": "world-30-44-transport"
+    },
+    {
+      "id": "w05",
+      "name": "Grace Wanjiru",
+      "age2026": 63,
+      "sex": "female",
+      "level": "world",
+      "home": [
+        36.9476,
+        -0.4201
+      ],
+      "place": "Near Nyeri, Kenya",
+      "job": "Smallholder tea and avocado farmer",
+      "jobFamily": "farming",
+      "family": "Widowed; raises her 9-year-old grandson",
+      "income": "low",
+      "note": "Rain patterns are getting harder to read",
+      "archetype": "world-60+-farming"
+    },
+    {
+      "id": "w06",
+      "name": "Hiroshi Tanaka",
+      "age2026": 74,
+      "sex": "male",
+      "level": "world",
+      "home": [
+        135.5023,
+        34.6937
+      ],
+      "place": "Osaka, Japan",
+      "job": "Retired railway engineer; volunteers at a community centre",
+      "jobFamily": "retired",
+      "family": "Lives alone; his wife has dementia and is in a care home",
+      "income": "comfortable",
+      "note": "Visits her every afternoon",
+      "archetype": "world-60+-retired"
+    },
+    {
+      "id": "w07",
+      "name": "Fatima Haidari",
+      "age2026": 19,
+      "sex": "female",
+      "level": "world",
+      "home": [
+        28.9784,
+        41.0082
+      ],
+      "place": "Istanbul, Türkiye",
+      "job": "First-year engineering student; Afghan-born",
+      "jobFamily": "student",
+      "family": "Lives with her parents and two younger brothers",
+      "income": "low",
+      "note": "Her family left Afghanistan in 2021",
+      "archetype": "world-18-29-student"
+    },
+    {
+      "id": "w08",
+      "name": "Jessica Turner",
+      "age2026": 45,
+      "sex": "female",
+      "level": "world",
+      "home": [
+        -82.9988,
+        39.9612
+      ],
+      "place": "Columbus, Ohio, USA",
+      "job": "Medical billing coder for a hospital network",
+      "jobFamily": "office",
+      "family": "Single mother of two teenagers",
+      "income": "middle",
+      "note": "Her job is exactly the kind AI is learning to do",
+      "archetype": "world-45-59-office"
+    },
+    {
+      "id": "w09",
+      "name": "Jonas Weber",
+      "age2026": 37,
+      "sex": "male",
+      "level": "world",
+      "home": [
+        13.405,
+        52.52
+      ],
+      "place": "Berlin, Germany",
+      "job": "Electrician who installs solar panels and heat pumps",
+      "jobFamily": "trades",
+      "family": "Lives with his husband, Tim, a primary teacher",
+      "income": "middle",
+      "note": "Booked out months ahead",
+      "archetype": "world-30-44-trades"
+    },
+    {
+      "id": "w10",
+      "name": "Lucía Hernández",
+      "age2026": 23,
+      "sex": "female",
+      "level": "world",
+      "home": [
+        -99.1332,
+        19.4326
+      ],
+      "place": "Mexico City, Mexico",
+      "job": "Nursing student; night shifts in a pharmacy",
+      "jobFamily": "care",
+      "family": "Lives with her mother and grandmother",
+      "income": "low-middle",
+      "note": "Wants to work in a public hospital",
+      "archetype": "world-18-29-care"
+    },
+    {
+      "id": "r01",
+      "name": "Gheorghe Dumitrache",
+      "age2026": 58,
+      "sex": "male",
+      "level": "romania",
+      "home": [
+        23.9214,
+        44.1302
+      ],
+      "place": "Village near Craiova, Dolj",
+      "job": "Farmer: 30 ha of maize and sunflower",
+      "jobFamily": "farming",
+      "family": "Married to Viorica; their two children work in Spain",
+      "income": "low-middle",
+      "note": "Three dry summers in a row",
+      "archetype": "romania-45-59-farming"
+    },
+    {
+      "id": "r02",
+      "name": "Ioana Mureșan",
+      "age2026": 33,
+      "sex": "female",
+      "level": "romania",
+      "home": [
+        23.5899,
+        46.7712
+      ],
+      "place": "Cluj-Napoca",
+      "job": "Software developer at an outsourcing firm",
+      "jobFamily": "tech",
+      "family": "Lives with her partner, Radu; expecting their first child",
+      "income": "upper-middle",
+      "note": "Her team just started using AI coding agents",
+      "archetype": "romania-30-44-tech"
+    },
+    {
+      "id": "r03",
+      "name": "Elena Rusu",
+      "age2026": 46,
+      "sex": "female",
+      "level": "romania",
+      "home": [
+        27.6014,
+        47.1585
+      ],
+      "place": "Iași",
+      "job": "Nurse at the county emergency hospital",
+      "jobFamily": "care",
+      "family": "Married; one teenage son",
+      "income": "middle",
+      "note": "Worked eight years in Italy, came back in 2019",
+      "archetype": "romania-45-59-care"
+    },
+    {
+      "id": "r04",
+      "name": "Andrei Stan",
+      "age2026": 24,
+      "sex": "male",
+      "level": "romania",
+      "home": [
+        28.6348,
+        44.1598
+      ],
+      "place": "Constanța",
+      "job": "Crane operator in the port",
+      "jobFamily": "transport",
+      "family": "Single; lives with his parents",
+      "income": "middle",
+      "note": "Port traffic rises and falls with the war next door",
+      "archetype": "romania-18-29-transport"
+    },
+    {
+      "id": "r05",
+      "name": "Kinga Szabó",
+      "age2026": 39,
+      "sex": "female",
+      "level": "romania",
+      "home": [
+        25.8019,
+        46.3585
+      ],
+      "place": "Miercurea Ciuc, Harghita",
+      "job": "Primary-school teacher in a Hungarian-language school",
+      "jobFamily": "education",
+      "family": "Married; three children",
+      "income": "low-middle",
+      "note": "Teaches 26 children in one class",
+      "archetype": "romania-30-44-education"
+    },
+    {
+      "id": "r06",
+      "name": "Florin Stoica",
+      "age2026": 31,
+      "sex": "male",
+      "level": "romania",
+      "home": [
+        21.2087,
+        45.7489
+      ],
+      "place": "Timișoara",
+      "job": "Technician at a car-parts factory, training as a quality inspector",
+      "jobFamily": "trades",
+      "family": "Married; two young children",
+      "income": "low-middle",
+      "note": "Roma; first in his family to finish high school",
+      "archetype": "romania-30-44-trades"
+    },
+    {
+      "id": "r07",
+      "name": "Maria Ionescu",
+      "age2026": 71,
+      "sex": "female",
+      "level": "romania",
+      "home": [
+        28.0503,
+        45.4353
+      ],
+      "place": "Galați",
+      "job": "Retired accountant from the steelworks",
+      "jobFamily": "retired",
+      "family": "Widowed; lives alone; her daughter lives in the UK",
+      "income": "low (pension)",
+      "note": "Talks to her grandchildren on video calls",
+      "archetype": "romania-60+-retired"
+    },
+    {
+      "id": "r08",
+      "name": "Vasile Ungureanu",
+      "age2026": 50,
+      "sex": "male",
+      "level": "romania",
+      "home": [
+        26.2547,
+        47.6514
+      ],
+      "place": "Suceava",
+      "job": "Long-haul truck driver across the EU",
+      "jobFamily": "transport",
+      "family": "Married; two adult children",
+      "income": "middle",
+      "note": "Away three weeks out of four",
+      "archetype": "romania-45-59-transport"
+    },
+    {
+      "id": "r09",
+      "name": "Bianca Toma",
+      "age2026": 18,
+      "sex": "female",
+      "level": "romania",
+      "home": [
+        25.6012,
+        45.6579
+      ],
+      "place": "Brașov",
+      "job": "Final-year high-school student who wants to study medicine",
+      "jobFamily": "student",
+      "family": "Lives with her mother, a shop assistant",
+      "income": "low-middle",
+      "note": "Torn between studying in Romania or abroad",
+      "archetype": "romania-18-29-student"
+    },
+    {
+      "id": "r10",
+      "name": "Petru Gavrilă",
+      "age2026": 64,
+      "sex": "male",
+      "level": "romania",
+      "home": [
+        29.5936,
+        44.8967
+      ],
+      "place": "Sfântu Gheorghe, Danube Delta, Tulcea",
+      "job": "Fisherman who also runs a small guesthouse",
+      "jobFamily": "services",
+      "family": "Married to Ana; their son is a ship mechanic",
+      "income": "low-middle",
+      "note": "Fish stocks and tourists both swing with the weather",
+      "archetype": "romania-60+-services"
+    },
+    {
+      "id": "b01",
+      "name": "Ilinca Vasilescu",
+      "age2026": 28,
+      "sex": "female",
+      "level": "bucharest",
+      "home": [
+        26.1025,
+        44.4655
+      ],
+      "place": "Floreasca, Sector 1",
+      "job": "UX designer at a fintech start-up",
+      "jobFamily": "tech",
+      "family": "Single; rents a studio flat",
+      "income": "upper-middle",
+      "note": "Half her rent goes on a 30 m² flat",
+      "archetype": "bucharest-18-29-tech"
+    },
+    {
+      "id": "b02",
+      "name": "Dumitru Neagu",
+      "age2026": 67,
+      "sex": "male",
+      "level": "bucharest",
+      "home": [
+        26.165,
+        44.448
+      ],
+      "place": "Pantelimon, Sector 2",
+      "job": "Retired metro train driver; part-time security guard",
+      "jobFamily": "retired",
+      "family": "Married; cares for his wife, who uses a wheelchair",
+      "income": "low",
+      "note": "The pension alone doesn't cover her medicines",
+      "archetype": "bucharest-60+-retired"
+    },
+    {
+      "id": "b03",
+      "name": "Raluca Enache",
+      "age2026": 42,
+      "sex": "female",
+      "level": "bucharest",
+      "home": [
+        26.17,
+        44.425
+      ],
+      "place": "Titan, Sector 3",
+      "job": "Bank branch manager; her branch is being merged",
+      "jobFamily": "office",
+      "family": "Divorced; two children, 9 and 13",
+      "income": "middle-high",
+      "note": "Learning to manage teams that work with AI tools",
+      "archetype": "bucharest-30-44-office"
+    },
+    {
+      "id": "b04",
+      "name": "Oksana Melnyk",
+      "age2026": 36,
+      "sex": "female",
+      "level": "bucharest",
+      "home": [
+        26.12,
+        44.38
+      ],
+      "place": "Berceni, Sector 4",
+      "job": "Dental assistant; Ukrainian from Odesa",
+      "jobFamily": "care",
+      "family": "Lives with her 10-year-old son; her husband is in Ukraine",
+      "income": "low-middle",
+      "note": "Came to Bucharest in 2022 under temporary protection",
+      "archetype": "bucharest-30-44-care"
+    },
+    {
+      "id": "b05",
+      "name": "Prakash Gurung",
+      "age2026": 31,
+      "sex": "male",
+      "level": "bucharest",
+      "home": [
+        26.06,
+        44.41
+      ],
+      "place": "Rahova, Sector 5",
+      "job": "Construction worker on a housing site",
+      "jobFamily": "trades",
+      "family": "Married; his wife and daughter live in Nepal",
+      "income": "low",
+      "note": "Sends home most of what he earns",
+      "archetype": "bucharest-30-44-trades"
+    },
+    {
+      "id": "b06",
+      "name": "Cristian Marin",
+      "age2026": 53,
+      "sex": "male",
+      "level": "bucharest",
+      "home": [
+        26.03,
+        44.42
+      ],
+      "place": "Drumul Taberei, Sector 6",
+      "job": "Ride-hailing driver",
+      "jobFamily": "transport",
+      "family": "Married; one son at university",
+      "income": "low-middle",
+      "note": "Drove a taxi for 20 years before the apps",
+      "archetype": "bucharest-45-59-transport"
+    },
+    {
+      "id": "b07",
+      "name": "Alexandra Popa",
+      "age2026": 35,
+      "sex": "female",
+      "level": "bucharest",
+      "home": [
+        26.12,
+        44.462
+      ],
+      "place": "Tei, Sector 2",
+      "job": "High-school maths teacher",
+      "jobFamily": "education",
+      "family": "Married; one toddler",
+      "income": "middle",
+      "note": "Her students already do homework with AI",
+      "archetype": "bucharest-30-44-education"
+    },
+    {
+      "id": "b08",
+      "name": "Mihai Dobre",
+      "age2026": 19,
+      "sex": "male",
+      "level": "bucharest",
+      "home": [
+        26.02,
+        44.433
+      ],
+      "place": "Militari, Sector 6",
+      "job": "First-year computer science student; works in a café",
+      "jobFamily": "student",
+      "family": "Lives with his parents",
+      "income": "low-middle",
+      "note": "Wonders whether coding will still be a job when he graduates",
+      "archetype": "bucharest-18-29-student"
+    },
+    {
+      "id": "b09",
+      "name": "Doina Constantin",
+      "age2026": 58,
+      "sex": "female",
+      "level": "bucharest",
+      "home": [
+        26.15,
+        44.415
+      ],
+      "place": "Balta Albă, Sector 3",
+      "job": "Social worker at the sector's social services office",
+      "jobFamily": "public",
+      "family": "Widowed; cares for her 84-year-old mother",
+      "income": "low-middle",
+      "note": "Knows every block in her area by name",
+      "archetype": "bucharest-45-59-public"
+    },
+    {
+      "id": "b10",
+      "name": "Ștefan Radu",
+      "age2026": 46,
+      "sex": "male",
+      "level": "bucharest",
+      "home": [
+        26.09,
+        44.46
+      ],
+      "place": "Dorobanți, Sector 1",
+      "job": "Owner of two bistros in the Old Town",
+      "jobFamily": "services",
+      "family": "Married; three children",
+      "income": "high",
+      "note": "Can't find enough kitchen staff",
+      "archetype": "bucharest-45-59-services"
+    }
+  ]
+}

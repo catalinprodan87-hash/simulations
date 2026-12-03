@@ -1,0 +1,506 @@
+{
+  "w01": {
+    "family": "Single; shares a flat with her younger sister, Chiamaka (22), a nursing student",
+    "relatives": [
+      {
+        "role": "sister",
+        "name": "Chiamaka",
+        "age2026": 22
+      }
+    ]
+  },
+  "w02": {
+    "family": "Married to Priya, a pharmacist; two children, Arjun (12) and Meera (8); his parents, Suresh and Kamala, live with them",
+    "relatives": [
+      {
+        "role": "wife",
+        "name": "Priya",
+        "age2026": 40
+      },
+      {
+        "role": "son",
+        "name": "Arjun",
+        "age2026": 12
+      },
+      {
+        "role": "daughter",
+        "name": "Meera",
+        "age2026": 8
+      },
+      {
+        "role": "father",
+        "name": "Suresh",
+        "age2026": 72
+      },
+      {
+        "role": "mother",
+        "name": "Kamala",
+        "age2026": 70
+      }
+    ]
+  },
+  "w03": {
+    "family": "Divorced; one adult son, Jun (28), who works in Shanghai",
+    "relatives": [
+      {
+        "role": "son",
+        "name": "Jun",
+        "age2026": 28
+      }
+    ]
+  },
+  "w04": {
+    "family": "Lives with his partner, Juliana, and their baby daughter, Ana Clara (1)",
+    "relatives": [
+      {
+        "role": "partner",
+        "name": "Juliana",
+        "age2026": 31
+      },
+      {
+        "role": "daughter",
+        "name": "Ana Clara",
+        "age2026": 1
+      }
+    ]
+  },
+  "w05": {
+    "family": "Widowed; raises her grandson, Brian (9)",
+    "relatives": [
+      {
+        "role": "grandson",
+        "name": "Brian",
+        "age2026": 9
+      },
+      {
+        "role": "daughter (Brian's mother, works abroad)",
+        "name": "Njeri",
+        "age2026": 32,
+        "note": "secondary: use this name if mentioned"
+      }
+    ]
+  },
+  "w06": {
+    "family": "Lives alone; his wife, Keiko (72), has dementia and is in a care home",
+    "relatives": [
+      {
+        "role": "wife",
+        "name": "Keiko",
+        "age2026": 72
+      },
+      {
+        "role": "daughter (lives in Tokyo)",
+        "name": "Yumi",
+        "age2026": 44,
+        "note": "secondary"
+      }
+    ]
+  },
+  "w07": {
+    "family": "Lives with her parents, Nasir and Zahra, and two younger brothers, Omid (11) and Hamid (8)",
+    "relatives": [
+      {
+        "role": "father",
+        "name": "Nasir",
+        "age2026": 50
+      },
+      {
+        "role": "mother",
+        "name": "Zahra",
+        "age2026": 45
+      },
+      {
+        "role": "brother",
+        "name": "Omid",
+        "age2026": 11
+      },
+      {
+        "role": "brother",
+        "name": "Hamid",
+        "age2026": 8
+      }
+    ]
+  },
+  "w08": {
+    "family": "Single mother of two teenagers, Kayla (16) and Tyler (14)",
+    "relatives": [
+      {
+        "role": "daughter",
+        "name": "Kayla",
+        "age2026": 16
+      },
+      {
+        "role": "son",
+        "name": "Tyler",
+        "age2026": 14
+      }
+    ]
+  },
+  "w09": {
+    "family": "Lives with his husband, Tim, a primary teacher",
+    "relatives": [
+      {
+        "role": "husband",
+        "name": "Tim",
+        "age2026": 38
+      }
+    ]
+  },
+  "w10": {
+    "family": "Lives with her mother, Patricia, and her grandmother, Rosa (80)",
+    "relatives": [
+      {
+        "role": "mother",
+        "name": "Patricia",
+        "age2026": 48
+      },
+      {
+        "role": "grandmother",
+        "name": "Rosa",
+        "age2026": 80
+      }
+    ]
+  },
+  "r01": {
+    "family": "Married to Viorica; their two children, Marius (34) and Daniela (29), work in Spain",
+    "relatives": [
+      {
+        "role": "wife",
+        "name": "Viorica",
+        "age2026": 56
+      },
+      {
+        "role": "son",
+        "name": "Marius",
+        "age2026": 34
+      },
+      {
+        "role": "daughter",
+        "name": "Daniela",
+        "age2026": 29
+      },
+      {
+        "role": "grandson (Marius's son, in Spain)",
+        "name": "Mateo",
+        "age2026": 1,
+        "note": "secondary"
+      },
+      {
+        "role": "daughter-in-law (Marius's wife)",
+        "name": "(unnamed; name her Andreea if needed)",
+        "age2026": 32,
+        "note": "secondary"
+      }
+    ]
+  },
+  "r02": {
+    "family": "Lives with her partner, Radu, an architect; expecting their first child",
+    "relatives": [
+      {
+        "role": "partner",
+        "name": "Radu",
+        "age2026": 35
+      }
+    ]
+  },
+  "r03": {
+    "family": "Married to Sorin, a bus driver; one teenage son, Vlad (15)",
+    "relatives": [
+      {
+        "role": "husband",
+        "name": "Sorin",
+        "age2026": 48
+      },
+      {
+        "role": "son",
+        "name": "Vlad",
+        "age2026": 15
+      }
+    ]
+  },
+  "r04": {
+    "family": "Single; lives with his parents, Nicolae and Rodica",
+    "relatives": [
+      {
+        "role": "father",
+        "name": "Nicolae",
+        "age2026": 52
+      },
+      {
+        "role": "mother",
+        "name": "Rodica",
+        "age2026": 50
+      }
+    ]
+  },
+  "r05": {
+    "family": "Married to Levente, a sawmill worker; three children, Réka (12), Bence (7) and Zsófi (2)",
+    "relatives": [
+      {
+        "role": "husband",
+        "name": "Levente",
+        "age2026": 41
+      },
+      {
+        "role": "daughter",
+        "name": "Réka",
+        "age2026": 12
+      },
+      {
+        "role": "son",
+        "name": "Bence",
+        "age2026": 7
+      },
+      {
+        "role": "daughter",
+        "name": "Zsófi",
+        "age2026": 2
+      }
+    ]
+  },
+  "r06": {
+    "family": "Married to Lavinia; two young children, Denisa (5) and Robert (2)",
+    "relatives": [
+      {
+        "role": "wife",
+        "name": "Lavinia",
+        "age2026": 29
+      },
+      {
+        "role": "daughter",
+        "name": "Denisa",
+        "age2026": 5
+      },
+      {
+        "role": "son",
+        "name": "Robert",
+        "age2026": 2
+      }
+    ]
+  },
+  "r07": {
+    "family": "Widowed; lives alone; her daughter, Simona, lives in Manchester with her two children, Alesia (9) and Luca (6)",
+    "relatives": [
+      {
+        "role": "daughter",
+        "name": "Simona",
+        "age2026": 44
+      },
+      {
+        "role": "granddaughter",
+        "name": "Alesia",
+        "age2026": 9
+      },
+      {
+        "role": "grandson",
+        "name": "Luca",
+        "age2026": 6
+      }
+    ]
+  },
+  "r08": {
+    "family": "Married to Mirela, who works at the town hall; two adult children, Ionuț (26), in Germany, and Alina (24)",
+    "relatives": [
+      {
+        "role": "wife",
+        "name": "Mirela",
+        "age2026": 49
+      },
+      {
+        "role": "son",
+        "name": "Ionuț",
+        "age2026": 26
+      },
+      {
+        "role": "daughter",
+        "name": "Alina",
+        "age2026": 24
+      }
+    ]
+  },
+  "r09": {
+    "family": "Lives with her mother, Camelia (44), a shop assistant",
+    "relatives": [
+      {
+        "role": "mother",
+        "name": "Camelia",
+        "age2026": 44
+      }
+    ]
+  },
+  "r10": {
+    "family": "Married to Ana; their son, Costel (36), is a ship mechanic",
+    "relatives": [
+      {
+        "role": "wife",
+        "name": "Ana",
+        "age2026": 62
+      },
+      {
+        "role": "son",
+        "name": "Costel",
+        "age2026": 36
+      },
+      {
+        "role": "daughter-in-law (Costel's wife)",
+        "name": "Mihaela",
+        "age2026": 34,
+        "note": "secondary"
+      }
+    ]
+  },
+  "b01": {
+    "family": "Single; rents a studio flat",
+    "relatives": []
+  },
+  "b02": {
+    "family": "Married to Mariana; cares for her, as she uses a wheelchair",
+    "relatives": [
+      {
+        "role": "wife",
+        "name": "Mariana",
+        "age2026": 66
+      }
+    ]
+  },
+  "b03": {
+    "family": "Divorced from Adrian; two children, Irina (13) and David (9)",
+    "relatives": [
+      {
+        "role": "ex-husband",
+        "name": "Adrian",
+        "age2026": 44
+      },
+      {
+        "role": "daughter",
+        "name": "Irina",
+        "age2026": 13
+      },
+      {
+        "role": "son",
+        "name": "David",
+        "age2026": 9
+      }
+    ]
+  },
+  "b04": {
+    "family": "Lives with her son, Danylo (10); her husband, Taras, is serving in Ukraine",
+    "relatives": [
+      {
+        "role": "son",
+        "name": "Danylo",
+        "age2026": 10
+      },
+      {
+        "role": "husband",
+        "name": "Taras",
+        "age2026": 38
+      }
+    ]
+  },
+  "b05": {
+    "family": "Married to Sita; she and their daughter, Asha (5), live in Pokhara, Nepal",
+    "relatives": [
+      {
+        "role": "wife",
+        "name": "Sita",
+        "age2026": 29
+      },
+      {
+        "role": "daughter",
+        "name": "Asha",
+        "age2026": 5
+      }
+    ]
+  },
+  "b06": {
+    "family": "Married to Gabriela, a hairdresser; their son, Alex (20), is at university",
+    "relatives": [
+      {
+        "role": "wife",
+        "name": "Gabriela",
+        "age2026": 51
+      },
+      {
+        "role": "son",
+        "name": "Alex",
+        "age2026": 20
+      }
+    ]
+  },
+  "b07": {
+    "family": "Married to Bogdan, an accountant; one toddler, Eva (2)",
+    "relatives": [
+      {
+        "role": "husband",
+        "name": "Bogdan",
+        "age2026": 37
+      },
+      {
+        "role": "daughter",
+        "name": "Eva",
+        "age2026": 2
+      }
+    ]
+  },
+  "b08": {
+    "family": "Lives with his parents, Gelu, a bus mechanic, and Luminița",
+    "relatives": [
+      {
+        "role": "father",
+        "name": "Gelu",
+        "age2026": 50
+      },
+      {
+        "role": "mother",
+        "name": "Luminița",
+        "age2026": 48
+      }
+    ]
+  },
+  "b09": {
+    "family": "Widowed; cares for her 84-year-old mother, Elisabeta",
+    "relatives": [
+      {
+        "role": "mother",
+        "name": "Elisabeta",
+        "age2026": 84
+      }
+    ]
+  },
+  "b10": {
+    "family": "Married to Corina; three children, Teodora (12), Filip (7) and Iris (6); hiring two cooks from Sri Lanka, Nimal and Kasun",
+    "relatives": [
+      {
+        "role": "wife",
+        "name": "Corina",
+        "age2026": 44
+      },
+      {
+        "role": "daughter",
+        "name": "Teodora",
+        "age2026": 12
+      },
+      {
+        "role": "son",
+        "name": "Filip",
+        "age2026": 7
+      },
+      {
+        "role": "daughter",
+        "name": "Iris",
+        "age2026": 6
+      },
+      {
+        "role": "co-worker (cook)",
+        "name": "Nimal",
+        "age2026": 34
+      },
+      {
+        "role": "co-worker (cook)",
+        "name": "Kasun",
+        "age2026": 29
+      }
+    ]
+  }
+}
