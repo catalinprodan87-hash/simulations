@@ -14,3 +14,8 @@ This is a **personal project**, completely separate from Coral Travel (work).
 - Plan: docs/superpowers/plans/2026-12-01-mankind-2040-plan.md
 - Prompts and models: START-HERE.md
 - Content rules: the simulation-content skill (.claude/skills/simulation-content/).
+
+## Commands
+- `npm run dev`: dev server at http://localhost:5180/simulations/ (also `.claude/launch.json`). Vite allows one dev server per project.
+- `npm test`: unit tests (Vitest). `npm run validate:data`: data checks (also run before every build). `npm run build`: production build.
+- `npm run test:e2e`: browser checks with Playwright at phone 390×844 and desktop 1280×800; screenshots land in `test-results/`. Use this for every UI check (the Playwright MCP plugin needs a system Chrome, which this machine doesn't have). Chromium lives inside `node_modules` (`PLAYWRIGHT_BROWSERS_PATH=0`); after a clean install run `npm run e2e:install` once.
