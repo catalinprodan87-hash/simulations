@@ -48,7 +48,7 @@ They are built around the two biggest unknowns: **how fast AI moves** and **how 
 
 All three start from the **same 2026 baseline** (real data) and split apart over time.
 
-**Likelihood** (added 3 Dec 2026, user request): each future has a rough chance (%) of being the closest match to what actually happens; the three sum to 100. It is a labelled judgement (`speculative`, assumption `a-future-likelihood`), stored in `manifest.json` as `futures[].likelihood = {percent, assumption}`. Wherever a person picks or switches a future (entry screen, Explore switcher, Compare), show the percentage with its label, and on tap the assumption's plain-English reasoning. Never present it as a forecast.
+**Likelihood** (added 3 Dec 2026, user request): each future has a rough chance (%) of being the closest match to what actually happens; the three sum to 100. It is a labelled judgement (`speculative`, assumption `a-future-likelihood`), stored in `manifest.json` as `futures[].likelihood = {percent, confidence: "speculative", assumption}`. Wherever a person picks or switches a future (entry screen, Explore switcher, Compare), show the percentage with its label, and on tap the assumption's plain-English reasoning. Never present it as a forecast.
 
 ## 4. Themes (what the world model tracks)
 

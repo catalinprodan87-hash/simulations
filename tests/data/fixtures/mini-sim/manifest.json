@@ -16,6 +16,7 @@
       "summary": "Fast AI, medium stability.",
       "likelihood": {
         "percent": 40,
+        "confidence": "speculative",
         "assumption": "a-likelihood"
       }
     },
@@ -25,6 +26,7 @@
       "summary": "Medium/slow AI, low stability.",
       "likelihood": {
         "percent": 35,
+        "confidence": "speculative",
         "assumption": "a-likelihood"
       }
     },
@@ -34,6 +36,7 @@
       "summary": "Steady AI, high stability.",
       "likelihood": {
         "percent": 25,
+        "confidence": "speculative",
         "assumption": "a-likelihood"
       }
     }

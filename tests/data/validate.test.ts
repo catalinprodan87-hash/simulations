@@ -233,6 +233,14 @@ describe('validateSimulation', () => {
     expect(errorsFor(dir).join('\n')).toMatch(/manifest\.json: ai-boom likelihood unknown assumption 'a-nope'/);
   });
 
+  it('a future likelihood not labelled speculative → schema error naming "likelihood.confidence"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'manifest.json', (d) => {
+      d.futures[0].likelihood.confidence = 'projection';
+    });
+    expect(errorsFor(dir).join('\n')).toMatch(/manifest\.json: futures\.0\.likelihood\.confidence/);
+  });
+
   it('a future without a likelihood → schema error naming "likelihood"', () => {
     const dir = copyFixture();
     mutate(dir, 'manifest.json', (d) => {

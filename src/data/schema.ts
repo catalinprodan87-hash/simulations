@@ -62,7 +62,11 @@ export const ManifestSchema = z.object({
          * Rough chance (%) that this future is the closest match to what actually happens.
          * The three sum to 100. A judgement, so it always points to an assumption that explains it.
          */
-        likelihood: z.object({ percent: z.number().min(0).max(100), assumption: nonEmpty }),
+        likelihood: z.object({
+          percent: z.number().min(0).max(100),
+          confidence: z.literal('speculative'),
+          assumption: nonEmpty,
+        }),
       }),
     )
     .length(3),
