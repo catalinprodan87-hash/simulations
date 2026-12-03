@@ -8,7 +8,7 @@
       "managed"
     ],
     "text": "Rough chance that each future is the closest match to how 2026–2040 actually goes: AI Boom, Uneven Gains 40%, Fractured World 35%, Managed Transition 25%. The three are simplified pictures and reality will mix them, so this says which one it will most resemble, not that one of them will happen exactly.",
-    "reasoning": "A judgement from where the two drivers stand at the end of 2026, not the output of a forecasting model. AI: investment and capability are still rising fast, which favours a fast or steady pace over a slow one. Stability: two wars are active (Ukraine, and Iran with the Strait of Hormuz disruption) and Romania is in recession, so the world starts at low-to-medium stability. AI Boom is most likely because it mostly continues current trends: strong AI growth, with conflicts frozen rather than solved. Fractured World needs today’s conflicts to escalate and stay escalated for years, which is plausible but not the default. Managed Transition needs both careful AI governance and high international cooperation at once, the rarest combination in recent decades, so it is least likely, though far from impossible."
+    "reasoning": "A judgement from where the two drivers stand at the end of 2026, not the output of a forecasting model. AI: investment and capability are still rising fast, which favours a fast or steady pace over a slow one. Stability: two wars are active (Ukraine, and Iran with the Strait of Hormuz disruption) and Romania is in recession, so the world starts at low-to-medium stability. AI Boom is put first because it is the closest of the three to current AI investment trends, with conflicts frozen rather than solved, though its job losses are an extreme case: world unemployment peaking near 9% against an ILO projection of a flat 4.9%, and growth per person of about 3% a year against the IMF's 2.1%. So the 40% is for the general direction, not for those numbers. Fractured World needs today's conflicts to escalate and stay escalated for years, which is plausible but not the default. Managed Transition needs both careful AI governance and high international cooperation at once, the rarest combination in recent decades, so it is least likely, though far from impossible."
   },
   {
     "id": "boom-driver-ai",
@@ -70,7 +70,7 @@
     "futures": [
       "ai-boom"
     ],
-    "text": "Births fall faster than the UN expects: world births per woman from 2.22 to about 1.95 by 2040, Romania from 1.36 to about 1.2, Bucharest from 1.2 to about 1.05. World population ends 2040 about 1% below the UN medium path (around 9.1 billion against the UN’s 9.18 billion). Romania falls to about 17.7 million and Bucharest grows to about 1.78 million as people move to the capital for work.",
+    "text": "Births fall faster than the UN expects: world births per woman from 2.23 to about 1.95 by 2040, Romania from 1.36 to about 1.2, Bucharest from 1.2 to about 1.05. World population ends 2040 about 1% below the UN medium path (around 9.09 billion against the UN's 9.18 billion) and is older: median age about 34.4 and 14.7% aged 65+ (UN: 34.0 and 14.3%). Romania falls to about 17.9 million: deaths exceed births by about 110,000 a year at first and about 140,000 by 2040, while net migration slows to about +30,000. Bucharest grows to about 1.78 million as people move to the capital for work.",
     "reasoning": "High housing costs, insecure early careers and more time spent alone or online push first births later and fewer. The capital still gains people from the rest of Romania because the best-paid jobs concentrate there."
   },
   {
@@ -79,7 +79,7 @@
     "futures": [
       "ai-boom"
     ],
-    "text": "AI-designed drugs, AI diagnosis and cheap weight-loss drugs (GLP-1 patents expire around 2031-32) cut chronic disease about 15% per person by 2040. Life expectancy reaches about 77.0 worldwide, 80 in Romania and 82.5 in Bucharest, but gains are uneven by income. Mental-health conditions rise from 13.5% to about 16% of people.",
+    "text": "AI-designed drugs, AI diagnosis and cheap weight-loss drugs (GLP-1 patents expire around 2031-32) cut chronic disease about 15% per person by 2040. Life expectancy reaches about 77.0 worldwide, 80 in Romania and 82 in Bucharest, but gains are uneven by income. Mental-health conditions rise from 13.5% to about 16% of people.",
     "reasoning": "Medical AI is one of the fastest-moving fields, and drugs spread once patents expire. Job insecurity, social-media and AI-companion use, and loneliness push anxiety and depression up."
   },
   {
@@ -133,7 +133,7 @@
     "futures": [
       "ai-boom"
     ],
-    "text": "Office work goes largely remote and AI-run: people mainly working from home rise from 6% to about 14% worldwide, from 1.5% to 8% in Romania and from 4% to 16% in Bucharest. Daily life is organised by AI assistants (shopping, bills, health advice).",
+    "text": "Office work goes largely remote and AI-run: people mainly working from home rise from 6% to about 14% worldwide, from 1.5% to 9% in Romania and from 4% to 16% in Bucharest. Daily life is organised by AI assistants (shopping, bills, health advice).",
     "reasoning": "Remote work follows the share of desk jobs; in Romania it starts from the EU's lowest level (1.3% in 2025) but jumps as Bucharest firms follow Western clients."
   },
   {
@@ -142,8 +142,8 @@
     "futures": [
       "ai-boom"
     ],
-    "text": "Emissions fall slowly because clean power is partly eaten by new demand. Warming reaches about 1.85 °C by 2040; extreme weather is about 35% more frequent or severe than in 2026 worldwide and in Romania. Bucharest fine-dust pollution falls from 15 to about 11 µg/m³ as cars electrify.",
-    "reasoning": "Warming is rising about 0.27 °C per decade (IGCC 2025), and how fast it rises before 2040 depends little on choices made now, so the futures differ by only about 0.1 °C."
+    "text": "Emissions fall slowly because clean power is partly eaten by new demand from data centres and industry. Warming reaches about 1.81 °C by 2040, almost the same as in the other futures; extreme weather is about 35% more frequent or severe than in 2026 worldwide and in Romania. Bucharest fine-dust pollution falls from 15 to about 11 µg/m³ as cars electrify.",
+    "reasoning": "Human-caused warming is rising about 0.27 °C per decade (IGCC 2025), which gives about 1.78 °C by 2040. The IPCC (AR6, Table SPM.1) finds that warming over 2021-2040 differs by about 0.1 °C or less between low and high emission scenarios, so the three futures stay within about 0.02 °C of each other; the highest energy demand puts this one at the top."
   },
   {
     "id": "boom-education",
@@ -250,8 +250,8 @@
     "futures": [
       "fractured"
     ],
-    "text": "Rich and middle-income countries see births fall further, but slower development keeps births higher in poor countries: world births per woman fall only to about 2.10. Romania falls to about 1.15 and Bucharest to about 1.0. World population is close to the UN medium path; Romania falls to about 16.9 million and Bucharest to about 1.63 million.",
-    "reasoning": "Fertility falls with income and education; slower growth delays that fall in Africa and South Asia. In Romania, insecurity and emigration of young adults cut births further."
+    "text": "Rich and middle-income countries see births fall further, but slower development keeps births higher in poor countries: world births per woman fall only to about 2.17 (UN medium path: 2.13). World population still ends about 0.4% below the UN medium path, near 9.14 billion, and is younger: median age about 33.7 and 14.0% aged 65+. Romania falls to about 17.1 million as natural decrease deepens from about 110,000 to about 150,000 a year and more young adults leave than arrive; Bucharest falls to about 1.61 million.",
+    "reasoning": "Fertility falls with income and education; slower growth delays that fall in Africa and South Asia. The extra births do not add to the world total because more of them are lost to child deaths in poor countries, and war, hunger and weaker health care keep life expectancy about 0.8 years below the UN path by 2040. In Romania, insecurity and emigration of young adults cut births to about 100,000 a year by 2040, while deaths stay near 250,000."
   },
   {
     "id": "frac-health",
@@ -295,8 +295,8 @@
     "futures": [
       "fractured"
     ],
-    "text": "Climate cooperation breaks down, but slow growth also slows emissions: warming reaches about 1.85 °C by 2040. Extreme weather is about 40% worse than in 2026, and countries have less money to adapt. Bucharest fine-dust pollution barely improves, to about 14 µg/m³, as old cars and wood heating stay.",
-    "reasoning": "Warming to 2040 is mostly locked in; the difference between futures is small. Poorer, distracted governments adapt less, so the damage felt is larger."
+    "text": "Climate cooperation breaks down, but slow growth also slows emissions, and coal plants that stay open keep emitting sulphur haze that masks a little warming. Warming reaches about 1.79 °C by 2040. Extreme weather is about 40% worse than in 2026, and countries have less money to adapt. Bucharest fine-dust pollution barely improves, to about 14 µg/m³, as old cars and wood heating stay.",
+    "reasoning": "Warming to 2040 is mostly locked in: the IPCC (AR6, Table SPM.1) finds that warming over 2021-2040 differs by about 0.1 °C or less between emission scenarios, and the IGCC 2025 trend of 0.27 °C per decade gives about 1.78 °C by 2040. Poorer, distracted governments adapt less, so the damage felt is larger."
   },
   {
     "id": "frac-education",
@@ -394,8 +394,8 @@
     "futures": [
       "managed"
     ],
-    "text": "Births fall only gently worldwide (about 2.05 per woman by 2040) and recover a little in Romania (about 1.45) and Bucharest (about 1.35) as young families return from abroad and childcare and housing support improve. World population follows the UN medium path; Romania holds near 18.2 million and Bucharest reaches about 1.75 million.",
-    "reasoning": "Return migration of people in their 30s and family support lift births modestly; no country has pushed fertility far up by policy, so the rise is small."
+    "text": "World births follow the UN medium path (2.23 per woman in 2026 to about 2.13 in 2040), and so do world population, median age and the 65+ share. Births recover a little in Romania (about 1.45) and Bucharest (about 1.35) as young families return from abroad and childcare and housing support improve. Romania's natural decrease stays near 110,000 a year (about 133,000 births and 246,000 deaths by 2040), so net migration of +65,000 to +80,000 a year keeps the population near 18.5 million; Bucharest reaches about 1.76 million.",
+    "reasoning": "Return migration of people in their 30s and family support lift births modestly; no country has pushed fertility far up by policy, so the rise is small. Life expectancy here (77.3 by 2040) is above the UN's 75.8, which on its own would add a few tens of millions of people worldwide; the world total is kept on the UN path for simplicity, so it is if anything slightly low."
   },
   {
     "id": "man-health",
@@ -448,8 +448,8 @@
     "futures": [
       "managed"
     ],
-    "text": "Emissions fall fastest here, and warming reaches about 1.75 °C by 2040. Extreme weather is still about 25% worse than in 2026, but countries adapt better. Bucharest fine-dust pollution falls to about 9 µg/m³, under the EU 2030 limit.",
-    "reasoning": "Even fast cuts cannot stop warming already in the pipeline before 2040; the gain is mostly felt after 2040."
+    "text": "Emissions fall fastest here, but warming still reaches about 1.80 °C by 2040, about the same as in the other futures. Extreme weather is still about 25% worse than in 2026, but countries adapt better. Bucharest fine-dust pollution falls to about 9 µg/m³, under the EU 2030 limit.",
+    "reasoning": "The IPCC (AR6, Table SPM.1) finds that warming over 2021-2040 differs by about 0.1 °C or less between emission scenarios: warming already in the pipeline dominates, and closing coal plants removes sulphur haze that had been masking some warming, which offsets much of the gain from cutting methane. The benefit of fast cuts shows mostly after 2040."
   },
   {
     "id": "man-education",
@@ -479,6 +479,17 @@
     ],
     "text": "Four indicators are indexes set to 100 in 2026 at each level: energy prices, extreme weather, conflict intensity and chronic-disease burden. Later years show change against 2026, not absolute levels.",
     "reasoning": "There is no single published number for these that works at world, Romania and Bucharest level. 2026 anchors: oil about $96 a barrel (IMF), a record 65 state-based conflicts in 2025 (UCDP), and WHO/IHME chronic-disease burden."
+  },
+  {
+    "id": "a-base-hale",
+    "theme": "health",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "In 2026 healthy life expectancy is about 63.6 years worldwide and 66.5 in Romania: back to the 2019 level (63.5 and 66.2) plus a small gain.",
+    "reasoning": "The latest WHO estimates are for 2021, when COVID cut healthy life expectancy (61.9 worldwide, 63.8 in Romania). Life expectancy itself has since returned above its 2019 level, so healthy years are assumed to have recovered too; no published figure confirms this yet."
   },
   {
     "id": "a-base-ai-assisted-jobs",
@@ -522,7 +533,7 @@
       "managed"
     ],
     "text": "In 2026 Bucharest unemployment is about 3% (youth about 12%), relative poverty about 5%, and about 4% of workers mainly work from home.",
-    "reasoning": "Bucharest-Ilfov has the lowest unemployment and poverty in Romania and GDP per person at 188% of the EU average (Eurostat 2024). Remote work is set about three times the national 1.3% because most of Romania's office jobs are in the capital."
+    "reasoning": "Bucharest-Ilfov has the lowest unemployment and poverty in Romania and GDP per person at 188% of the EU average (Eurostat 2024). Youth unemployment is set at about 4 times the city's overall rate, a little below the national ratio of about 4.4 (28.6% against 6.5%), because graduate jobs are concentrated in the capital. Remote work is set about three times the national 1.3% because most of Romania's office jobs are in the capital."
   },
   {
     "id": "a-base-housing-cost",
@@ -544,7 +555,7 @@
       "managed"
     ],
     "text": "In 2026 about 6% of workers worldwide mainly work from home and about 16% of households are one person.",
-    "reasoning": "The EU figure is 8.9% (Eurostat 2025), but most of the world's workers are in farming, factories and informal jobs that cannot be done from home. One-person households are around a third in Europe but rare in South Asia and Africa."
+    "reasoning": "The EU figure is about 9% (Eurostat, 2025), but most of the world's workers are in farming, factories and informal jobs that cannot be done from home. One-person households are around a third in Europe but rare in South Asia and Africa."
   },
   {
     "id": "a-base-trust",
@@ -587,8 +598,8 @@
       "fractured",
       "managed"
     ],
-    "text": "In 2026 Romania's youth unemployment is about 25% and its robot density about 40 robots per 10,000 manufacturing workers.",
-    "reasoning": "Romania's youth unemployment has been among the EU's highest, roughly four times its overall rate (6.5% in 2026). The IFR does not publish a Romania figure; the car industry (Dacia, Ford) uses robots, but density is well below the EU average of 231 and the world average of 132."
+    "text": "In 2026 Romania's robot density is about 40 robots per 10,000 manufacturing workers. (Youth unemployment, 28.6% in 2026, now comes from INS data, source ins-somaj-oct-2026.)",
+    "reasoning": "The IFR does not publish a Romania figure; the car industry (Dacia, Ford) uses robots, but density is well below the EU average of 231 and the world average of 132. Romania's youth unemployment is among the EU's highest, about 4.4 times its overall rate (6.5% in 2026)."
   },
   {
     "id": "a-base-romania-migration",

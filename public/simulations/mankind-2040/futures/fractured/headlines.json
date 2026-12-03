@@ -39,7 +39,7 @@
   "level": "romania",
   "theme": "conflict",
   "title": "War next door: drone debris keeps landing in Romania",
-  "blurb": "Russia's war on Ukraine runs on along the border. Romania spends about 2.4% of GDP on core defence and more on wider security."
+  "blurb": "Russia's war on Ukraine runs on along the border. Romania spends about 2.4% of GDP on defence, above the EU average."
  },
  {
   "year": 2026,
@@ -109,7 +109,7 @@
   "level": "world",
   "theme": "climate",
   "title": "Heatwaves and drought cut harvests on three continents",
-  "blurb": "Extreme weather runs 9% above 2026 levels, and long-term warming reaches about 1.50 °C."
+  "blurb": "Extreme weather runs 9% above 2026 levels, and long-term warming reaches about 1.48 °C."
  },
  {
   "year": 2029,
@@ -143,7 +143,7 @@
   "year": 2030,
   "level": "world",
   "theme": "natality",
-  "title": "World births per woman fall to 2.18",
+  "title": "World births per woman fall to 2.21",
   "blurb": "Births keep falling in rich and middle-income countries, but more slowly in poorer ones, where development has stalled."
  },
  {
@@ -262,8 +262,8 @@
   "year": 2036,
   "level": "world",
   "theme": "natality",
-  "title": "Births per woman fall to 2.13, near replacement level",
-  "blurb": "Births stay higher in poorer regions, where slow development delays the decline already seen in richer countries."
+  "title": "World births per woman still 2.19 as decline slows",
+  "blurb": "Births keep falling in richer countries but stay high in poorer regions, where stalled development delays the decline."
  },
  {
   "year": 2036,
@@ -297,7 +297,7 @@
   "year": 2038,
   "level": "world",
   "theme": "climate",
-  "title": "Warming reaches 1.79 °C as climate talks stall",
+  "title": "Warming reaches 1.73 °C as climate talks stall",
   "blurb": "Rival blocs fail to agree new targets. Slower growth trims emissions a little, but not enough to change the trend."
  },
  {
@@ -382,7 +382,7 @@
   "level": "romania",
   "theme": "jobs",
   "title": "Factories cut shifts as unemployment hits 7.5%",
-  "blurb": "Export plants struggle with energy costs and broken supply chains. Youth unemployment reaches 27.5%."
+  "blurb": "Export plants struggle with energy costs and broken supply chains. Youth unemployment reaches 31.5%."
  },
  {
   "year": 2028,
@@ -640,7 +640,7 @@
   "year": 2040,
   "level": "romania",
   "theme": "natality",
-  "title": "Romania enters 2040 with 16.9 million people",
+  "title": "Romania enters 2040 with 17.1 million people",
   "blurb": "Births per woman are 1.15. Deaths outnumber births and more young adults leave than return."
  },
  {
@@ -836,7 +836,7 @@
   "year": 2035,
   "level": "bucharest",
   "theme": "natality",
-  "title": "Bucharest population falls to 1.67 million",
+  "title": "Bucharest population falls to 1.66 million",
   "blurb": "Fewer births and more departures shrink the city, and some schools merge."
  },
  {

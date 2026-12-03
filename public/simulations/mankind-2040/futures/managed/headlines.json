@@ -39,7 +39,7 @@
     "level": "romania",
     "theme": "conflict",
     "title": "War next door: drone debris keeps landing in Romania",
-    "blurb": "Russia's war on Ukraine runs on along the border. Romania spends about 2.4% of GDP on core defence and more on wider security."
+    "blurb": "Russia's war on Ukraine runs on along the border. Romania spends about 2.4% of GDP on defence, above the EU average."
   },
   {
     "year": 2026,
@@ -570,8 +570,8 @@
     "year": 2035,
     "level": "world",
     "theme": "natality",
-    "title": "World births fall to 2.10 per woman",
-    "blurb": "Families are getting smaller more slowly than in rich countries a generation ago, helped by childcare support and job security."
+    "title": "World births fall to 2.15 per woman",
+    "blurb": "Families keep getting smaller at the pace the UN expects, while childcare support and job security soften the fall in richer countries."
   },
   {
     "year": 2035,
@@ -661,7 +661,7 @@
     "year": 2036,
     "level": "romania",
     "theme": "jobs",
-    "title": "Youth unemployment falls to 18.9%",
+    "title": "Youth unemployment falls to 21.6%",
     "blurb": "Apprenticeships in energy, building and care absorb school leavers, though the rate is still high by EU standards."
   },
   {
@@ -892,8 +892,8 @@
     "year": 2040,
     "level": "world",
     "theme": "climate",
-    "title": "Warming reaches 1.75 °C even as emissions fall fast",
-    "blurb": "Renewables make 70% of electricity. Extreme weather is about 25% worse than in 2026; the benefits of cuts will show mostly after 2040."
+    "title": "Warming reaches 1.80 °C despite fast emission cuts",
+    "blurb": "Emissions fall fast and renewables make 70% of electricity, but warming before 2040 was largely locked in; extreme weather is about 25% worse than in 2026, and the benefits of the cuts show mostly after 2040."
   },
   {
     "year": 2040,
@@ -913,7 +913,7 @@
     "year": 2040,
     "level": "romania",
     "theme": "natality",
-    "title": "Population holds near 18.2 million",
+    "title": "Population holds near 18.5 million",
     "blurb": "Net migration of about +66,000 a year offsets part of the natural decline. The diaspora is down to 3.5 million."
   },
   {
@@ -934,7 +934,7 @@
     "year": 2040,
     "level": "bucharest",
     "theme": "natality",
-    "title": "Bucharest's population grows to about 1.75 million",
+    "title": "Bucharest's population grows to about 1.76 million",
     "blurb": "Net migration of about +12,000 a year more than offsets a natural decline as the city ages."
   },
   {

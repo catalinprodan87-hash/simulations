@@ -11,75 +11,75 @@
     "note": "UN WPP 2024 medium variant, 1 July 2026 (8,300,678,395). PRB 2026 Data Sheet gives a lower 8.24 billion."
    },
    "2027": {
-    "value": 8369094000,
-    "confidence": "projection",
-    "source": "un-wpp-2024",
-    "note": "UN WPP 2024 medium variant (frac-natality: world population stays close to the UN medium path)."
+    "value": 8368604000,
+    "confidence": "speculative",
+    "assumption": "frac-natality",
+    "note": "UN WPP 2024 medium path, pulled gradually to about 0.4% below it by 2040: lives about 0.8 years shorter than the UN assumes (war, hunger, weaker health care) outweigh the slightly higher births."
    },
    "2028": {
-    "value": 8436619000,
-    "confidence": "projection",
-    "source": "un-wpp-2024"
+    "value": 8435119000,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2029": {
-    "value": 8503285000,
-    "confidence": "projection",
-    "source": "un-wpp-2024"
+    "value": 8500393000,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2030": {
-    "value": 8569125000,
-    "confidence": "projection",
-    "source": "un-wpp-2024"
+    "value": 8564507000,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2031": {
-    "value": 8634119000,
-    "confidence": "projection",
-    "source": "un-wpp-2024"
+    "value": 8627469000,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2032": {
-    "value": 8698230000,
-    "confidence": "projection",
-    "source": "un-wpp-2024"
+    "value": 8689261000,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2033": {
-    "value": 8761449000,
-    "confidence": "projection",
-    "source": "un-wpp-2024"
+    "value": 8749888000,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2034": {
-    "value": 8823785000,
-    "confidence": "projection",
-    "source": "un-wpp-2024"
+    "value": 8809369000,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2035": {
-    "value": 8885210000,
-    "confidence": "projection",
-    "source": "un-wpp-2024"
+    "value": 8867683000,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2036": {
-    "value": 8945687000,
-    "confidence": "projection",
-    "source": "un-wpp-2024"
+    "value": 8924800000,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2037": {
-    "value": 9005153000,
-    "confidence": "projection",
-    "source": "un-wpp-2024"
+    "value": 8980663000,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2038": {
-    "value": 9063573000,
-    "confidence": "projection",
-    "source": "un-wpp-2024"
+    "value": 9035243000,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2039": {
-    "value": 9120928000,
-    "confidence": "projection",
-    "source": "un-wpp-2024"
+    "value": 9088524000,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2040": {
-    "value": 9177190000,
-    "confidence": "projection",
-    "source": "un-wpp-2024"
+    "value": 9140481000,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    }
   }
  },
@@ -89,78 +89,79 @@
   "unit": "births per woman",
   "values": {
    "2026": {
-    "value": 2.22,
-    "confidence": "estimate",
+    "value": 2.23,
+    "confidence": "projection",
     "source": "un-wpp-2024",
-    "note": "WPP 2024: 2.25 in 2023-2024, falling about 0.01 a year in the medium variant; 2026 = 2.22."
+    "note": "UN WPP 2024 medium variant: 2.25 in 2024 and 2.23 in 2026, then falling about 0.007 a year to 2.13 in 2040."
    },
    "2027": {
-    "value": 2.21,
+    "value": 2.23,
     "confidence": "speculative",
-    "assumption": "frac-natality"
+    "assumption": "frac-natality",
+    "note": "Falls more slowly than the UN medium path (2.13 in 2040) because development stalls in poorer countries."
    },
    "2028": {
-    "value": 2.2,
+    "value": 2.22,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2029": {
-    "value": 2.19,
+    "value": 2.22,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2030": {
-    "value": 2.18,
+    "value": 2.21,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2031": {
-    "value": 2.17,
+    "value": 2.21,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2032": {
-    "value": 2.16,
+    "value": 2.2,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2033": {
-    "value": 2.15,
+    "value": 2.2,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2034": {
-    "value": 2.14,
+    "value": 2.2,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2035": {
-    "value": 2.14,
+    "value": 2.19,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2036": {
-    "value": 2.13,
+    "value": 2.19,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2037": {
-    "value": 2.12,
+    "value": 2.18,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2038": {
-    "value": 2.12,
+    "value": 2.18,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2039": {
-    "value": 2.11,
+    "value": 2.17,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2040": {
-    "value": 2.1,
+    "value": 2.17,
     "confidence": "speculative",
     "assumption": "frac-natality"
    }
@@ -179,74 +180,74 @@
    },
    "2027": {
     "value": 31.3,
-    "confidence": "projection",
-    "source": "owid-median-age",
-    "note": "UN WPP 2024 medium variant via Our World in Data."
+    "confidence": "speculative",
+    "assumption": "frac-natality",
+    "note": "UN WPP 2024 medium path minus up to 0.3 years for more births and shorter lives."
    },
    "2028": {
-    "value": 31.6,
-    "confidence": "projection",
-    "source": "owid-median-age"
+    "value": 31.5,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2029": {
-    "value": 31.8,
-    "confidence": "projection",
-    "source": "owid-median-age"
+    "value": 31.7,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2030": {
-    "value": 32.0,
-    "confidence": "projection",
-    "source": "owid-median-age"
+    "value": 31.9,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2031": {
-    "value": 32.2,
-    "confidence": "projection",
-    "source": "owid-median-age"
+    "value": 32.1,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2032": {
-    "value": 32.4,
-    "confidence": "projection",
-    "source": "owid-median-age"
+    "value": 32.3,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2033": {
-    "value": 32.6,
-    "confidence": "projection",
-    "source": "owid-median-age"
+    "value": 32.5,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2034": {
-    "value": 32.8,
-    "confidence": "projection",
-    "source": "owid-median-age"
+    "value": 32.7,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2035": {
-    "value": 33.0,
-    "confidence": "projection",
-    "source": "owid-median-age"
+    "value": 32.8,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2036": {
-    "value": 33.2,
-    "confidence": "projection",
-    "source": "owid-median-age"
+    "value": 33.0,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2037": {
-    "value": 33.4,
-    "confidence": "projection",
-    "source": "owid-median-age"
+    "value": 33.2,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2038": {
-    "value": 33.6,
-    "confidence": "projection",
-    "source": "owid-median-age"
+    "value": 33.3,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2039": {
-    "value": 33.8,
-    "confidence": "projection",
-    "source": "owid-median-age"
+    "value": 33.5,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2040": {
-    "value": 34.0,
-    "confidence": "projection",
-    "source": "owid-median-age"
+    "value": 33.7,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    }
   }
  },
@@ -263,74 +264,74 @@
    },
    "2027": {
     "value": 10.8,
-    "confidence": "projection",
-    "source": "popPyramid-world-2026",
-    "note": "Interpolated between the UN WPP 2024 medium-variant values for 2026 (10.6%) and 2040 (about 14.3%)."
+    "confidence": "speculative",
+    "assumption": "frac-natality",
+    "note": "UN WPP 2024 medium path minus up to 0.3 points: shorter lives mean fewer people reach and stay past 65."
    },
    "2028": {
     "value": 11.1,
-    "confidence": "projection",
-    "source": "popPyramid-world-2026"
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2029": {
-    "value": 11.3,
-    "confidence": "projection",
-    "source": "popPyramid-world-2026"
+    "value": 11.4,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2030": {
-    "value": 11.6,
-    "confidence": "projection",
-    "source": "popPyramid-world-2026"
+    "value": 11.7,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2031": {
     "value": 11.9,
-    "confidence": "projection",
-    "source": "popPyramid-world-2026"
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2032": {
-    "value": 12.1,
-    "confidence": "projection",
-    "source": "popPyramid-world-2026"
+    "value": 12.2,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2033": {
     "value": 12.4,
-    "confidence": "projection",
-    "source": "popPyramid-world-2026"
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2034": {
     "value": 12.7,
-    "confidence": "projection",
-    "source": "popPyramid-world-2026"
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2035": {
-    "value": 12.9,
-    "confidence": "projection",
-    "source": "popPyramid-world-2026"
+    "value": 13.0,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2036": {
     "value": 13.2,
-    "confidence": "projection",
-    "source": "popPyramid-world-2026"
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2037": {
-    "value": 13.5,
-    "confidence": "projection",
-    "source": "popPyramid-world-2026"
+    "value": 13.4,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2038": {
     "value": 13.7,
-    "confidence": "projection",
-    "source": "popPyramid-world-2026"
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2039": {
-    "value": 14.0,
-    "confidence": "projection",
-    "source": "popPyramid-world-2026"
+    "value": 13.8,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    },
    "2040": {
-    "value": 14.3,
-    "confidence": "projection",
-    "source": "popPyramid-world-2026"
+    "value": 14.0,
+    "confidence": "speculative",
+    "assumption": "frac-natality"
    }
   }
  },
@@ -424,9 +425,9 @@
   "values": {
    "2026": {
     "value": 63.6,
-    "confidence": "estimate",
-    "source": "owid-hale",
-    "note": "WHO HALE: 63.5 in 2019, 61.9 in 2021 (COVID dip); assumed back to the pre-COVID level plus a small gain by 2026."
+    "confidence": "speculative",
+    "assumption": "a-base-hale",
+    "note": "WHO HALE: 63.5 in 2019, 61.9 in 2021 (COVID dip) (source owid-hale). No later WHO figure; 2026 assumes recovery to the pre-COVID level plus a small gain (a-base-hale)."
    },
    "2027": {
     "value": 63.7,
@@ -758,7 +759,7 @@
     "value": 18.8,
     "confidence": "estimate",
     "source": "ms-ai-diffusion-2026",
-    "note": "Microsoft AI diffusion measure: 18.8% of the world working-age population in June 2026 (16.3% in Q4 2025)."
+    "note": "Microsoft AI diffusion measure: 18.8% of the world working-age population in June 2026; 16.3% in the second half of 2025 (Microsoft's January 2026 report, source ms-ai-diffusion-2025h2)."
    },
    "2027": {
     "value": 22.0,
@@ -2253,7 +2254,8 @@
    "2027": {
     "value": 1.43,
     "confidence": "speculative",
-    "assumption": "frac-climate"
+    "assumption": "frac-climate",
+    "note": "Long-term human-caused warming, rising about 0.03 °C a year (IGCC 2025 trend); IPCC AR6 (source ipcc-ar6-wg1-spm) finds near-term warming differs by about 0.1 °C or less between scenarios."
    },
    "2028": {
     "value": 1.46,
@@ -2261,62 +2263,62 @@
     "assumption": "frac-climate"
    },
    "2029": {
-    "value": 1.5,
+    "value": 1.48,
     "confidence": "speculative",
     "assumption": "frac-climate"
    },
    "2030": {
-    "value": 1.53,
+    "value": 1.51,
     "confidence": "speculative",
     "assumption": "frac-climate"
    },
    "2031": {
-    "value": 1.56,
+    "value": 1.54,
     "confidence": "speculative",
     "assumption": "frac-climate"
    },
    "2032": {
-    "value": 1.59,
+    "value": 1.57,
     "confidence": "speculative",
     "assumption": "frac-climate"
    },
    "2033": {
-    "value": 1.62,
+    "value": 1.6,
     "confidence": "speculative",
     "assumption": "frac-climate"
    },
    "2034": {
-    "value": 1.66,
+    "value": 1.62,
     "confidence": "speculative",
     "assumption": "frac-climate"
    },
    "2035": {
-    "value": 1.69,
+    "value": 1.65,
     "confidence": "speculative",
     "assumption": "frac-climate"
    },
    "2036": {
-    "value": 1.72,
+    "value": 1.68,
     "confidence": "speculative",
     "assumption": "frac-climate"
    },
    "2037": {
-    "value": 1.75,
+    "value": 1.71,
     "confidence": "speculative",
     "assumption": "frac-climate"
    },
    "2038": {
-    "value": 1.79,
+    "value": 1.73,
     "confidence": "speculative",
     "assumption": "frac-climate"
    },
    "2039": {
-    "value": 1.82,
+    "value": 1.76,
     "confidence": "speculative",
     "assumption": "frac-climate"
    },
    "2040": {
-    "value": 1.85,
+    "value": 1.79,
     "confidence": "speculative",
     "assumption": "frac-climate"
    }
@@ -2913,73 +2915,73 @@
     "note": "INS: 19.041 million usual residents on 1 January 2026 (provisional), only 1,829 fewer than a year earlier because net immigration offset the natural decrease. Used for 2026. UN WPP 2024 shows 18.80 million on a different basis."
    },
    "2027": {
-    "value": 19031000,
+    "value": 18959000,
     "confidence": "speculative",
     "assumption": "frac-natality",
-    "note": "Rolled forward from the INS 2026 level: natural decrease (about -110,000 a year rising to -190,000) plus the net migration series."
+    "note": "Previous year plus natural change plus net migration. Natural change moves smoothly from -112,000 (about 139,000 births, 251,000 deaths) to -154,000 in 2040 (about 100,000 births, 254,000 deaths); INS 2025: -104,000."
    },
    "2028": {
-    "value": 18945000,
+    "value": 18843800,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2029": {
-    "value": 18823000,
+    "value": 18795300,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2030": {
-    "value": 18764000,
+    "value": 18668600,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2031": {
-    "value": 18624000,
+    "value": 18558700,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2032": {
-    "value": 18499000,
+    "value": 18405500,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2033": {
-    "value": 18327000,
+    "value": 18239200,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2034": {
-    "value": 18139000,
+    "value": 18074500,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2035": {
-    "value": 17949000,
+    "value": 17911700,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2036": {
-    "value": 17759000,
+    "value": 17740600,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2037": {
-    "value": 17558000,
+    "value": 17576300,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2038": {
-    "value": 17360000,
+    "value": 17403800,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2039": {
-    "value": 17151000,
+    "value": 17233000,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2040": {
-    "value": 16941000,
+    "value": 17059000,
     "confidence": "speculative",
     "assumption": "frac-natality"
    }
@@ -3324,9 +3326,9 @@
   "values": {
    "2026": {
     "value": 66.5,
-    "confidence": "estimate",
-    "source": "owid-hale",
-    "note": "WHO HALE: 66.2 in 2019, 63.8 in 2021 (COVID); assumed back to the pre-COVID level plus a small gain by 2026."
+    "confidence": "speculative",
+    "assumption": "a-base-hale",
+    "note": "WHO HALE: 66.2 in 2019, 63.8 in 2021 (COVID) (source owid-hale). No later WHO figure; 2026 assumes recovery to the pre-COVID level plus a small gain (a-base-hale)."
    },
    "2027": {
     "value": 66.6,
@@ -3819,77 +3821,78 @@
   "unit": "%",
   "values": {
    "2026": {
-    "value": 25,
-    "confidence": "speculative",
-    "assumption": "a-base-romania-jobs"
+    "value": 28.6,
+    "confidence": "estimate",
+    "source": "ins-somaj-oct-2026",
+    "note": "INS (ILO definition, ages 15-24): 28.8% in January-March 2026, 30.8% in April-June and 26.1% in July-September; the average of the three quarters published so far, 28.6%, is used for 2026 (2025 was about 26%)."
    },
    "2027": {
-    "value": 26.5,
+    "value": 30.3,
     "confidence": "speculative",
     "assumption": "frac-jobs"
    },
    "2028": {
-    "value": 27.5,
+    "value": 31.5,
     "confidence": "speculative",
     "assumption": "frac-jobs"
    },
    "2029": {
-    "value": 27.6,
+    "value": 31.6,
     "confidence": "speculative",
     "assumption": "frac-jobs"
    },
    "2030": {
-    "value": 27.8,
-    "confidence": "speculative",
-    "assumption": "frac-jobs"
-   },
-   "2031": {
-    "value": 30.0,
-    "confidence": "speculative",
-    "assumption": "frac-jobs"
-   },
-   "2032": {
-    "value": 31.5,
-    "confidence": "speculative",
-    "assumption": "frac-jobs"
-   },
-   "2033": {
-    "value": 31.0,
-    "confidence": "speculative",
-    "assumption": "frac-jobs"
-   },
-   "2034": {
-    "value": 30.6,
-    "confidence": "speculative",
-    "assumption": "frac-jobs"
-   },
-   "2035": {
-    "value": 30.6,
-    "confidence": "speculative",
-    "assumption": "frac-jobs"
-   },
-   "2036": {
-    "value": 30.9,
-    "confidence": "speculative",
-    "assumption": "frac-jobs"
-   },
-   "2037": {
-    "value": 31.2,
-    "confidence": "speculative",
-    "assumption": "frac-jobs"
-   },
-   "2038": {
-    "value": 31.5,
-    "confidence": "speculative",
-    "assumption": "frac-jobs"
-   },
-   "2039": {
     "value": 31.8,
     "confidence": "speculative",
     "assumption": "frac-jobs"
    },
+   "2031": {
+    "value": 34.3,
+    "confidence": "speculative",
+    "assumption": "frac-jobs"
+   },
+   "2032": {
+    "value": 36.0,
+    "confidence": "speculative",
+    "assumption": "frac-jobs"
+   },
+   "2033": {
+    "value": 35.5,
+    "confidence": "speculative",
+    "assumption": "frac-jobs"
+   },
+   "2034": {
+    "value": 35.0,
+    "confidence": "speculative",
+    "assumption": "frac-jobs"
+   },
+   "2035": {
+    "value": 35.0,
+    "confidence": "speculative",
+    "assumption": "frac-jobs"
+   },
+   "2036": {
+    "value": 35.3,
+    "confidence": "speculative",
+    "assumption": "frac-jobs"
+   },
+   "2037": {
+    "value": 35.7,
+    "confidence": "speculative",
+    "assumption": "frac-jobs"
+   },
+   "2038": {
+    "value": 36.0,
+    "confidence": "speculative",
+    "assumption": "frac-jobs"
+   },
+   "2039": {
+    "value": 36.4,
+    "confidence": "speculative",
+    "assumption": "frac-jobs"
+   },
    "2040": {
-    "value": 32.0,
+    "value": 36.6,
     "confidence": "speculative",
     "assumption": "frac-jobs"
    }
@@ -4235,7 +4238,7 @@
     "value": 1.5,
     "confidence": "estimate",
     "source": "eurostat-wfh-2025",
-    "note": "Eurostat: 1.3% of employed people usually worked from home in 2025, lowest in the EU (EU 8.9%); small rise to 2026."
+    "note": "Eurostat: 1.3% of employed people usually worked from home in 2025, lowest in the EU (EU average about 9% in 2025); small rise to 2026."
    },
    "2027": {
     "value": 1.6,
@@ -4563,10 +4566,10 @@
   "unit": "0–10",
   "values": {
    "2026": {
-    "value": 6.1,
+    "value": 6.11,
     "confidence": "estimate",
-    "source": "eiu-democracy-2025",
-    "note": "EIU 2025: Romania moved back from hybrid regime to flawed democracy (6.0 or above), ranked 69th; 2024 score was 5.99. Exact 2025 score not retrieved; 6.1 assumed."
+    "source": "wiki-eiu-democracy-index",
+    "note": "EIU Democracy Index 2025 (published April 2026): Romania 6.11, ranked 69th, back from hybrid regime to flawed democracy (5.99 in 2024); score from the Wikipedia country table, category change from eiu-democracy-2025. Carried to 2026."
    },
    "2027": {
     "value": 6.05,
@@ -4815,7 +4818,7 @@
     "value": 2.43,
     "confidence": "projection",
     "source": "nato-romania-2026",
-    "note": "NATO estimate for 2026: 2.43% of GDP on core defence (the government quotes 3.7% when security spending is added)."
+    "note": "NATO estimate for 2026: 2.43% of GDP on core defence, up from 2.19% in 2025."
    },
    "2027": {
     "value": 2.6,
@@ -5810,73 +5813,73 @@
     "note": "INS estimate 1,709,458 usual residents on 1 January 2025 (census 2021: 1,716,961); slow decline of about 0.25% a year gives 1.705 million in 2026. The registered (domicile) population is higher, about 2.1 million."
    },
    "2027": {
-    "value": 1708000,
+    "value": 1704000,
     "confidence": "speculative",
     "assumption": "frac-natality",
-    "note": "Rolled forward from the 2026 estimate: natural decrease (about -5,500 a year rising to -9,000) plus the net migration series."
+    "note": "Previous year plus natural change (smoothly from -7,000 to -9,000 a year: deaths outnumber births in an ageing city) plus the net migration series."
    },
    "2028": {
-    "value": 1708000,
+    "value": 1700800,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2029": {
-    "value": 1706000,
+    "value": 1702500,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2030": {
-    "value": 1708000,
+    "value": 1697100,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2031": {
-    "value": 1704000,
+    "value": 1693500,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2032": {
-    "value": 1701000,
+    "value": 1684700,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2033": {
-    "value": 1693000,
+    "value": 1674800,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2034": {
-    "value": 1683000,
+    "value": 1665200,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2035": {
-    "value": 1674000,
+    "value": 1656000,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2036": {
-    "value": 1665000,
+    "value": 1647100,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2037": {
-    "value": 1657000,
+    "value": 1638500,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2038": {
-    "value": 1648000,
+    "value": 1629800,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2039": {
-    "value": 1640000,
+    "value": 1621000,
     "confidence": "speculative",
     "assumption": "frac-natality"
    },
    "2040": {
-    "value": 1630000,
+    "value": 1612000,
     "confidence": "speculative",
     "assumption": "frac-natality"
    }

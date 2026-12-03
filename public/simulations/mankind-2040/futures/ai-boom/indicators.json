@@ -89,15 +89,16 @@
     "unit": "births per woman",
     "values": {
       "2026": {
-        "value": 2.22,
-        "confidence": "estimate",
+        "value": 2.23,
+        "confidence": "projection",
         "source": "un-wpp-2024",
-        "note": "WPP 2024: 2.25 in 2023-2024, falling about 0.01 a year in the medium variant; 2026 = 2.22."
+        "note": "UN WPP 2024 medium variant: 2.25 in 2024 and 2.23 in 2026, then falling about 0.007 a year to 2.13 in 2040."
       },
       "2027": {
-        "value": 2.2,
+        "value": 2.21,
         "confidence": "speculative",
-        "assumption": "boom-natality"
+        "assumption": "boom-natality",
+        "note": "Falls faster than the UN medium path (2.13 in 2040) to about 1.95 by 2040."
       },
       "2028": {
         "value": 2.18,
@@ -181,7 +182,7 @@
         "value": 31.3,
         "confidence": "speculative",
         "assumption": "boom-natality",
-        "note": "UN WPP 2024 medium path plus up to 0.3 years for fewer births."
+        "note": "UN WPP 2024 medium path plus up to about 0.45 years for fewer births and longer lives."
       },
       "2028": {
         "value": 31.6,
@@ -204,12 +205,12 @@
         "assumption": "boom-natality"
       },
       "2032": {
-        "value": 32.5,
+        "value": 32.6,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2033": {
-        "value": 32.7,
+        "value": 32.8,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
@@ -219,32 +220,32 @@
         "assumption": "boom-natality"
       },
       "2035": {
-        "value": 33.2,
+        "value": 33.3,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2036": {
-        "value": 33.4,
+        "value": 33.5,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2037": {
-        "value": 33.6,
+        "value": 33.7,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2038": {
-        "value": 33.8,
+        "value": 34.0,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2039": {
-        "value": 34.1,
+        "value": 34.2,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2040": {
-        "value": 34.3,
+        "value": 34.4,
         "confidence": "speculative",
         "assumption": "boom-natality"
       }
@@ -264,20 +265,21 @@
       "2027": {
         "value": 10.9,
         "confidence": "speculative",
-        "assumption": "boom-natality"
+        "assumption": "boom-natality",
+        "note": "UN WPP 2024 medium path plus up to 0.4 points: fewer children and longer lives (77.0 years by 2040, UN 75.8)."
       },
       "2028": {
-        "value": 11.3,
+        "value": 11.2,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2029": {
-        "value": 11.6,
+        "value": 11.5,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2030": {
-        "value": 11.9,
+        "value": 11.8,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
@@ -292,42 +294,42 @@
         "assumption": "boom-natality"
       },
       "2033": {
-        "value": 12.6,
+        "value": 12.7,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2034": {
-        "value": 12.8,
-        "confidence": "speculative",
-        "assumption": "boom-natality"
-      },
-      "2035": {
         "value": 13.0,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
+      "2035": {
+        "value": 13.3,
+        "confidence": "speculative",
+        "assumption": "boom-natality"
+      },
       "2036": {
-        "value": 13.2,
+        "value": 13.7,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2037": {
-        "value": 13.5,
+        "value": 13.9,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2038": {
-        "value": 13.8,
+        "value": 14.2,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2039": {
-        "value": 14.0,
+        "value": 14.5,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2040": {
-        "value": 14.3,
+        "value": 14.7,
         "confidence": "speculative",
         "assumption": "boom-natality"
       }
@@ -423,9 +425,9 @@
     "values": {
       "2026": {
         "value": 63.6,
-        "confidence": "estimate",
-        "source": "owid-hale",
-        "note": "WHO HALE: 63.5 in 2019, 61.9 in 2021 (COVID dip); assumed back to the pre-COVID level plus a small gain by 2026."
+        "confidence": "speculative",
+        "assumption": "a-base-hale",
+        "note": "WHO HALE: 63.5 in 2019, 61.9 in 2021 (COVID dip) (source owid-hale). No later WHO figure; 2026 assumes recovery to the pre-COVID level plus a small gain (a-base-hale)."
       },
       "2027": {
         "value": 63.7,
@@ -757,7 +759,7 @@
         "value": 18.8,
         "confidence": "estimate",
         "source": "ms-ai-diffusion-2026",
-        "note": "Microsoft AI diffusion measure: 18.8% of the world working-age population in June 2026 (16.3% in Q4 2025)."
+        "note": "Microsoft AI diffusion measure: 18.8% of the world working-age population in June 2026; 16.3% in the second half of 2025 (Microsoft's January 2026 report, source ms-ai-diffusion-2025h2)."
       },
       "2027": {
         "value": 26.0,
@@ -2253,7 +2255,8 @@
       "2027": {
         "value": 1.43,
         "confidence": "speculative",
-        "assumption": "boom-climate"
+        "assumption": "boom-climate",
+        "note": "Long-term human-caused warming, rising about 0.03 °C a year (IGCC 2025 trend); IPCC AR6 (source ipcc-ar6-wg1-spm) finds near-term warming differs by about 0.1 °C or less between scenarios."
       },
       "2028": {
         "value": 1.46,
@@ -2281,42 +2284,42 @@
         "assumption": "boom-climate"
       },
       "2033": {
-        "value": 1.62,
+        "value": 1.61,
         "confidence": "speculative",
         "assumption": "boom-climate"
       },
       "2034": {
-        "value": 1.65,
+        "value": 1.63,
         "confidence": "speculative",
         "assumption": "boom-climate"
       },
       "2035": {
-        "value": 1.68,
+        "value": 1.66,
         "confidence": "speculative",
         "assumption": "boom-climate"
       },
       "2036": {
-        "value": 1.72,
+        "value": 1.69,
         "confidence": "speculative",
         "assumption": "boom-climate"
       },
       "2037": {
-        "value": 1.75,
+        "value": 1.72,
         "confidence": "speculative",
         "assumption": "boom-climate"
       },
       "2038": {
-        "value": 1.78,
+        "value": 1.75,
         "confidence": "speculative",
         "assumption": "boom-climate"
       },
       "2039": {
-        "value": 1.82,
+        "value": 1.78,
         "confidence": "speculative",
         "assumption": "boom-climate"
       },
       "2040": {
-        "value": 1.85,
+        "value": 1.81,
         "confidence": "speculative",
         "assumption": "boom-climate"
       }
@@ -2913,73 +2916,73 @@
         "note": "INS: 19.041 million usual residents on 1 January 2026 (provisional), only 1,829 fewer than a year earlier because net immigration offset the natural decrease. Used for 2026. UN WPP 2024 shows 18.80 million on a different basis."
       },
       "2027": {
-        "value": 19022378,
+        "value": 19022000,
         "confidence": "speculative",
         "assumption": "boom-natality",
-        "note": "INS 2026 level moved by natural change (about -110,000 a year deepening to -170,000) plus this future's net migration."
+        "note": "Previous year plus natural change plus net migration. Natural change moves smoothly from -109,000 (about 141,000 births, 250,000 deaths) to -144,000 in 2040 (about 108,000 births, 252,000 deaths); INS 2025: -104,000."
       },
       "2028": {
-        "value": 18984347,
+        "value": 18985300,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2029": {
-        "value": 18926905,
+        "value": 18930900,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2030": {
-        "value": 18851054,
+        "value": 18859800,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2031": {
-        "value": 18761793,
+        "value": 18777100,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2032": {
-        "value": 18663122,
+        "value": 18686600,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2033": {
-        "value": 18559041,
+        "value": 18592500,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2034": {
-        "value": 18449551,
+        "value": 18494600,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2035": {
-        "value": 18334650,
+        "value": 18393100,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2036": {
-        "value": 18216340,
+        "value": 18289800,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2037": {
-        "value": 18093620,
+        "value": 18183900,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2038": {
-        "value": 17967490,
+        "value": 18076300,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2039": {
-        "value": 17835950,
+        "value": 17965000,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2040": {
-        "value": 17700000,
+        "value": 17851000,
         "confidence": "speculative",
         "assumption": "boom-natality"
       }
@@ -3325,9 +3328,9 @@
     "values": {
       "2026": {
         "value": 66.5,
-        "confidence": "estimate",
-        "source": "owid-hale",
-        "note": "WHO HALE: 66.2 in 2019, 63.8 in 2021 (COVID); assumed back to the pre-COVID level plus a small gain by 2026."
+        "confidence": "speculative",
+        "assumption": "a-base-hale",
+        "note": "WHO HALE: 66.2 in 2019, 63.8 in 2021 (COVID) (source owid-hale). No later WHO figure; 2026 assumes recovery to the pre-COVID level plus a small gain (a-base-hale)."
       },
       "2027": {
         "value": 66.6,
@@ -3821,77 +3824,78 @@
     "unit": "%",
     "values": {
       "2026": {
-        "value": 25,
-        "confidence": "speculative",
-        "assumption": "a-base-romania-jobs"
+        "value": 28.6,
+        "confidence": "estimate",
+        "source": "ins-somaj-oct-2026",
+        "note": "INS (ILO definition, ages 15-24): 28.8% in January-March 2026, 30.8% in April-June and 26.1% in July-September; the average of the three quarters published so far, 28.6%, is used for 2026 (2025 was about 26%)."
       },
       "2027": {
-        "value": 24.0,
+        "value": 27.5,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2028": {
-        "value": 23.5,
+        "value": 26.9,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2029": {
-        "value": 25.0,
+        "value": 28.6,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2030": {
-        "value": 27.0,
+        "value": 30.9,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2031": {
-        "value": 29.0,
+        "value": 33.2,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2032": {
-        "value": 30.5,
+        "value": 34.9,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2033": {
-        "value": 31.2,
+        "value": 35.7,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2034": {
-        "value": 31.0,
+        "value": 35.5,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2035": {
-        "value": 30.5,
+        "value": 34.9,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2036": {
-        "value": 30.0,
+        "value": 34.3,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2037": {
-        "value": 29.6,
+        "value": 33.9,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2038": {
-        "value": 29.3,
+        "value": 33.5,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2039": {
-        "value": 29.1,
+        "value": 33.3,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2040": {
-        "value": 29.0,
+        "value": 33.2,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       }
@@ -4238,7 +4242,7 @@
         "value": 1.5,
         "confidence": "estimate",
         "source": "eurostat-wfh-2025",
-        "note": "Eurostat: 1.3% of employed people usually worked from home in 2025, lowest in the EU (EU 8.9%); small rise to 2026."
+        "note": "Eurostat: 1.3% of employed people usually worked from home in 2025, lowest in the EU (EU average about 9% in 2025); small rise to 2026."
       },
       "2027": {
         "value": 1.8,
@@ -4246,67 +4250,67 @@
         "assumption": "boom-living"
       },
       "2028": {
-        "value": 2.3,
+        "value": 2.4,
         "confidence": "speculative",
         "assumption": "boom-living"
       },
       "2029": {
-        "value": 2.9,
+        "value": 3.1,
         "confidence": "speculative",
         "assumption": "boom-living"
       },
       "2030": {
-        "value": 3.5,
+        "value": 3.8,
         "confidence": "speculative",
         "assumption": "boom-living"
       },
       "2031": {
-        "value": 4.1,
+        "value": 4.5,
         "confidence": "speculative",
         "assumption": "boom-living"
       },
       "2032": {
-        "value": 4.7,
+        "value": 5.2,
         "confidence": "speculative",
         "assumption": "boom-living"
       },
       "2033": {
-        "value": 5.3,
+        "value": 5.9,
         "confidence": "speculative",
         "assumption": "boom-living"
       },
       "2034": {
-        "value": 5.8,
+        "value": 6.5,
         "confidence": "speculative",
         "assumption": "boom-living"
       },
       "2035": {
-        "value": 6.3,
+        "value": 7.0,
         "confidence": "speculative",
         "assumption": "boom-living"
       },
       "2036": {
-        "value": 6.7,
+        "value": 7.5,
         "confidence": "speculative",
         "assumption": "boom-living"
       },
       "2037": {
-        "value": 7.1,
+        "value": 8.0,
         "confidence": "speculative",
         "assumption": "boom-living"
       },
       "2038": {
-        "value": 7.4,
+        "value": 8.3,
         "confidence": "speculative",
         "assumption": "boom-living"
       },
       "2039": {
-        "value": 7.7,
+        "value": 8.7,
         "confidence": "speculative",
         "assumption": "boom-living"
       },
       "2040": {
-        "value": 8.0,
+        "value": 9.0,
         "confidence": "speculative",
         "assumption": "boom-living"
       }
@@ -4566,10 +4570,10 @@
     "unit": "0–10",
     "values": {
       "2026": {
-        "value": 6.1,
+        "value": 6.11,
         "confidence": "estimate",
-        "source": "eiu-democracy-2025",
-        "note": "EIU 2025: Romania moved back from hybrid regime to flawed democracy (6.0 or above), ranked 69th; 2024 score was 5.99. Exact 2025 score not retrieved; 6.1 assumed."
+        "source": "wiki-eiu-democracy-index",
+        "note": "EIU Democracy Index 2025 (published April 2026): Romania 6.11, ranked 69th, back from hybrid regime to flawed democracy (5.99 in 2024); score from the Wikipedia country table, category change from eiu-democracy-2025. Carried to 2026."
       },
       "2027": {
         "value": 6.1,
@@ -4818,7 +4822,7 @@
         "value": 2.43,
         "confidence": "projection",
         "source": "nato-romania-2026",
-        "note": "NATO estimate for 2026: 2.43% of GDP on core defence (the government quotes 3.7% when security spending is added)."
+        "note": "NATO estimate for 2026: 2.43% of GDP on core defence, up from 2.19% in 2025."
       },
       "2027": {
         "value": 2.6,
@@ -5815,73 +5819,73 @@
         "note": "INS estimate 1,709,458 usual residents on 1 January 2025 (census 2021: 1,716,961); slow decline of about 0.25% a year gives 1.705 million in 2026. The registered (domicile) population is higher, about 2.1 million."
       },
       "2027": {
-        "value": 1707836,
+        "value": 1707500,
         "confidence": "speculative",
         "assumption": "boom-natality",
-        "note": "2026 level moved by natural change (about -7,000 to -11,000 a year) plus net migration into the capital."
+        "note": "Previous year plus natural change (smoothly from -7,000 to -10,000 a year: deaths outnumber births in an ageing city) plus the net migration series."
       },
       "2028": {
-        "value": 1711857,
+        "value": 1711300,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2029": {
-        "value": 1717062,
+        "value": 1716300,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2030": {
-        "value": 1723452,
+        "value": 1722600,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2031": {
-        "value": 1730526,
+        "value": 1729700,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2032": {
-        "value": 1737285,
+        "value": 1736500,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2033": {
-        "value": 1743729,
+        "value": 1743200,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2034": {
-        "value": 1749856,
+        "value": 1749500,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2035": {
-        "value": 1755669,
+        "value": 1755700,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2036": {
-        "value": 1761166,
+        "value": 1761600,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2037": {
-        "value": 1766348,
+        "value": 1767300,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2038": {
-        "value": 1771214,
+        "value": 1772800,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2039": {
-        "value": 1775765,
+        "value": 1778000,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2040": {
-        "value": 1780000,
+        "value": 1783000,
         "confidence": "speculative",
         "assumption": "boom-natality"
       }
@@ -6150,67 +6154,67 @@
         "assumption": "boom-health"
       },
       "2028": {
-        "value": 79.4,
+        "value": 79.3,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2029": {
-        "value": 79.6,
+        "value": 79.5,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2030": {
-        "value": 79.9,
+        "value": 79.8,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2031": {
-        "value": 80.2,
+        "value": 80.0,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2032": {
-        "value": 80.5,
+        "value": 80.3,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2033": {
-        "value": 80.8,
+        "value": 80.5,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2034": {
-        "value": 81.1,
+        "value": 80.8,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2035": {
-        "value": 81.4,
+        "value": 81.1,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2036": {
-        "value": 81.7,
+        "value": 81.3,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2037": {
-        "value": 81.9,
+        "value": 81.5,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2038": {
-        "value": 82.1,
+        "value": 81.7,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2039": {
-        "value": 82.3,
+        "value": 81.8,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2040": {
-        "value": 82.5,
+        "value": 82.0,
         "confidence": "speculative",
         "assumption": "boom-health"
       }

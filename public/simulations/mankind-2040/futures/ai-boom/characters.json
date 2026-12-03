@@ -88,7 +88,7 @@
       "2027": "Home-battery orders keep Lin Mei's line running six days a week. Her son, Jun, calls from Shanghai to say his start-up has hired him full time.",
       "2028": "The factory adds a second robot cell, and Lin Mei teaches the arms new tasks on a tablet instead of training people. Her line hires nobody new for the first year she can remember.",
       "2029": "Lin Mei's mother falls ill in Hunan, and she spends her holiday in the village hospital there. Most of her school friends left for the cities long ago.",
-      "2030": "Lin Mei's mother dies at 81. Lin Mei sells the family house in Hunan and puts the money aside for Jun's future, though he says he doesn't need it.",
+      "2030": "Lin Mei's mother dies at 79. Lin Mei sells the family house in Hunan and puts the money aside for Jun's future, though he says he doesn't need it.",
       "2031": "Lin Mei's factory keeps her on past her planned retirement date, because she knows the robots better than the young engineers do.",
       "2032": "General-purpose robots arrive, and Lin Mei's line goes from 40 workers to 9. She is kept as supervisor, and spends breaks helping laid-off women fill in job forms.",
       "2033": "Jun's start-up builds software for warehouse robots and does very well. He sends his mother a massage chair she didn't ask for and uses every evening.",
@@ -161,7 +161,7 @@
       "2032": "Brian scores near the top in his junior-school exams and wins a scholarship to a boarding school in Nyeri town. The house feels empty without him.",
       "2033": "A clinic in Karatina uses an AI tool to diagnose Grace's diabetes early. The tablets are cheap, and the nurse sends reminders to her phone in Kikuyu.",
       "2034": "At 71, Grace rents half her plot to a younger neighbour who grows macadamias. She keeps the avocados and her chickens, and spends Sundays at church.",
-      "2035": "Grace's avocado trees are now mature and the export price holds up. She fixes the roof and builds a small room for Brian, home in the holidays.",
+      "2035": "Grace's avocado trees are now mature and the export price holds up. With that and money from her daughter, Njeri, who works in Qatar, she fixes the roof and builds a small room for Brian, home in the holidays.",
       "2036": "Floods wash out the road to the market for three weeks, and some of Grace's fruit rots on the trees. Her savings group lends to every member affected.",
       "2037": "Brian, 20, starts agricultural engineering at a university in Nairobi on a government loan. He calls every Sunday and lectures her about soil sensors.",
       "2038": "Grace's eyesight weakens, and a neighbour's daughter reads her the phone messages. Grace pays her in avocados and stories about Brian's grandfather.",
@@ -233,8 +233,8 @@
       "2036": "Fatima leads a team of eight engineers designing battery storage for data-centre campuses. Most of her drawings start as AI drafts that she then corrects.",
       "2037": "Fatima becomes a Turkish citizen. She sends a photo of her new passport to her grandmother in Herat, who calls back in tears.",
       "2038": "A cyber attack knocks out part of the grid for a day, and Fatima's team works 30 hours to bring the data centres back. She is promoted afterwards.",
-      "2039": "Fatima's daughter, Laila, is born in May. Fatima takes four months off, the first long break of her working life.",
-      "2040": "Fatima is 33, a senior engineer, with a flat of her own and a daughter. She still tutors two refugee girls online on Saturday mornings."
+      "2039": "Fatima's daughter, Laila, is born in May. Fatima takes four months off, her first long break, and goes back to start her own firm designing power for AI campuses.",
+      "2040": "At 33, Fatima earns more in a month than her father did in a year, and Laila plays under her desk. Her brother Hamid, 22, has a computing degree but no job, because AI now writes the code he trained to write."
     }
   },
   {
@@ -293,16 +293,16 @@
       "2028": "Jonas starts his own firm with Leyla and one other electrician. An AI tool now sizes each heat pump and drafts the quote while he is still in the customer's cellar.",
       "2029": "Jonas and Tim start the long process to become foster parents. Tim's primary school is short of teachers, and he teaches two classes merged into one.",
       "2030": "Jonas's firm wins a contract wiring a new data centre in Brandenburg. The money lets him hire three more people and buy two electric vans.",
-      "2031": "Jonas and Tim are approved as foster parents. Emil, six, arrives in November with a backpack and a toy tram, and refuses to sleep without the hall light on.",
-      "2032": "Emil starts school, and Tim helps him catch up with an AI reading tutor. Jonas cuts his working week to four days and is surprised the firm still grows.",
+      "2031": "Jonas and Tim are approved as foster parents. Jakob, six, arrives in November with a backpack and a toy tram, and refuses to sleep without the hall light on.",
+      "2032": "Jakob starts school, and Tim helps him catch up with an AI reading tutor. Jonas cuts his working week to four days and is surprised the firm still grows.",
       "2033": "Jonas's firm now employs nine people, mostly installing home batteries. Customers want backup power because they have read about grid strain from data centres.",
       "2034": "Jonas's father, 71, retires from his bakery in Cottbus after a robot oven puts the last baker out of work. Jonas drives down to help him clear it out.",
       "2035": "Leyla qualifies as a master electrician, and Jonas makes her a partner. He spends more time training new apprentices, many of them laid-off office workers in their 40s.",
       "2036": "Jonas's knees hurt after years on ladders and cellar floors. He lets the younger staff do the climbing and runs the jobs from the van with a tablet.",
-      "2037": "Jonas and Tim adopt Emil officially, after six years of fostering. The party in their Neukölln courtyard goes on until the neighbours join in.",
+      "2037": "Jonas and Tim adopt Jakob officially, after six years of fostering. The party in their Neukölln courtyard goes on until the neighbours join in.",
       "2038": "After a cyber attack blacks out part of Berlin for a night, orders for home batteries double. Jonas hires four more electricians and still turns work away.",
-      "2039": "Tim's school now uses AI tutors for all the drills, and Tim says he finally has time to teach. Emil, 14, wires his first circuit in Jonas's workshop.",
-      "2040": "Jonas is 51, co-owns a firm of 14 and works four days a week. He, Tim and Emil spend summers at a cabin by a Brandenburg lake."
+      "2039": "Tim's school now uses AI tutors for all the drills, and Tim says he finally has time to teach. Jakob, 14, wires his first circuit in Jonas's workshop.",
+      "2040": "Jonas is 51, co-owns a firm of 14 and works four days a week. He, Tim and Jakob spend summers at a cabin by a Brandenburg lake."
     }
   },
   {
@@ -462,16 +462,16 @@
       "2027": "The Ukraine front freezes, and grain keeps flowing through Constanța. Andrei works overtime most weeks and finally signs a lease on a one-room flat.",
       "2028": "Andrei paints his flat himself and invites his parents to dinner, burning the sarmale. Port volumes keep rising as Ukrainian farms recover.",
       "2029": "The port replaces Andrei's crane cab with a remote control room. He now runs three cranes from a screen, and misses the view from up high.",
-      "2030": "Andrei meets Irina, a marine biologist who studies the warming Black Sea. They spend summer evenings on the beach at Mamaia talking about jellyfish.",
-      "2031": "Drone and shipping incidents in the Black Sea close parts of the port for days at a time. Andrei loses overtime and Irina's research boat is grounded.",
+      "2030": "Andrei meets Carla, a marine biologist who studies the warming Black Sea. They spend summer evenings on the beach at Mamaia talking about jellyfish.",
+      "2031": "Drone and shipping incidents in the Black Sea close parts of the port for days at a time. Andrei loses overtime and Carla's research boat is grounded.",
       "2032": "The port adds more automation, and Andrei's team of twelve operators becomes five. He keeps his job because he can fix the camera systems himself.",
-      "2033": "Andrei and Irina move in together in a two-room flat in Tomis Nord. Their rent is more than double what his first flat cost in 2027.",
-      "2034": "Andrei, 32, marries Irina in a small church near the sea. Half his old school friends are abroad, and they watch the wedding on a video link.",
+      "2033": "Andrei and Carla move in together in a two-room flat in Tomis Nord. Their rent is more than double what his first flat cost in 2027.",
+      "2034": "Andrei, 32, marries Carla in a small church near the sea. Half his old school friends are abroad, and they watch the wedding on a video link.",
       "2035": "Offshore wind farms are going up in the Black Sea, and Andrei takes a job operating cranes on an installation ship. He works two weeks at sea, two weeks at home.",
-      "2036": "The first Black Sea wind farm starts sending power ashore. Andrei watches the blades turn from the deck and tells Irina he helped build every one.",
-      "2037": "Andrei and Irina's son, Matei, is born in April while Andrei is at sea; he gets back 36 hours later. He asks for shore work and gets it six months later.",
+      "2036": "The first Black Sea wind farm starts sending power ashore. Andrei watches the blades turn from the deck and tells Carla he helped build every one.",
+      "2037": "Andrei and Carla's son, Rareș, is born in April while Andrei is at sea; he gets back 36 hours later. He asks for shore work and gets it six months later.",
       "2038": "Andrei runs maintenance lifts for the wind farms from a base in Constanța port. He earns nearly twice what he did as a port crane driver.",
-      "2039": "Andrei and Irina buy a small house in Agigea with a garden for Matei. Irina's sea-temperature data now feeds an AI model that warns fishermen about heat.",
+      "2039": "Andrei and Carla buy a small house in Agigea with a garden for Rareș. Carla's sea-temperature data now feeds an AI model that warns fishermen about heat.",
       "2040": "Andrei is 38, a lift and crane supervisor for offshore wind, with a mortgage, a son and a garden. Few of the friends he grew up with still live in Constanța."
     }
   },
@@ -540,7 +540,7 @@
       "2037": "Florin is invited back to his old high school to talk about careers. He tells the students that robots break all the time, and someone has to know why.",
       "2038": "Florin becomes leader of the plant's maintenance team. Marian works under him now, and they still argue about football every lunch.",
       "2039": "Denisa starts law at the West University of Timișoara and practises arguments on her father. Robert, 15, spends Saturdays in the plant's robotics club.",
-      "2040": "Florin is 45, runs a team of ten robot technicians and is paying off a house with a garden. His parents, who never finished school, come to Sunday lunch every week."
+      "2040": "Florin is 45, runs a team of ten robot technicians and is paying off a house with a garden. His parents come to Sunday lunch every week, and after the meal his mother sings the old Romani songs and makes Robert, 16, sing along."
     }
   },
   {
@@ -846,7 +846,7 @@
       "2037": "Prakash and Sita's son, Aarav, is born in a Bucharest hospital. Asha, 16, is the proudest big sister in Rahova.",
       "2038": "Prakash applies for long-term residence, and gets it. He now runs four retrofit crews of Nepali, Romanian and Sri Lankan workers.",
       "2039": "Asha, 18, starts nursing school in Bucharest. Prakash and Sita still send money home to Pokhara, but less than before.",
-      "2040": "Prakash is 45 and a site supervisor, renting in Rahova at about €900 a month. His children are growing up Romanian, and he likes that more than he expected."
+      "2040": "At 45, Prakash runs a site where robots print the walls, and most of his old crew now maintain the machines. Rent in Rahova is about €900 a month, a third of the family's pay, and his children are growing up Romanian, which he likes more than he expected."
     }
   },
   {

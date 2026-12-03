@@ -39,7 +39,7 @@
     "level": "romania",
     "theme": "conflict",
     "title": "War next door: drone debris keeps landing in Romania",
-    "blurb": "Russia's war on Ukraine runs on along the border. Romania spends about 2.4% of GDP on core defence and more on wider security."
+    "blurb": "Russia's war on Ukraine runs on along the border. Romania spends about 2.4% of GDP on defence, above the EU average."
   },
   {
     "year": 2026,
@@ -402,8 +402,8 @@
     "year": 2032,
     "level": "romania",
     "theme": "jobs",
-    "title": "Youth unemployment passes 30%, at 30.5%",
-    "blurb": "Entry-level office roles in IT services and outsourcing have largely gone to AI agents."
+    "title": "Youth unemployment reaches 34.9%",
+    "blurb": "More than one in three young people in the labour force has no job, as entry-level roles in IT services and outsourcing go to AI agents."
   },
   {
     "year": 2032,
@@ -417,7 +417,7 @@
     "level": "romania",
     "theme": "way-of-living",
     "title": "Working from home is no longer rare",
-    "blurb": "4.7% of workers mainly work from home, up from 1.5% in 2026, as firms follow Western clients."
+    "blurb": "5.2% of workers mainly work from home, up from 1.5% in 2026, as firms follow Western clients."
   },
   {
     "year": 2032,
@@ -598,8 +598,8 @@
     "year": 2035,
     "level": "romania",
     "theme": "natality",
-    "title": "Population falls to 18.3 million",
-    "blurb": "Deaths exceed births by about 140,000 a year, and fewer immigrants than in the 2020s fill the gap."
+    "title": "Population falls to 18.4 million",
+    "blurb": "Deaths exceed births by about 130,000 a year, and fewer immigrants than in the 2020s fill the gap."
   },
   {
     "year": 2035,
@@ -745,7 +745,7 @@
     "year": 2037,
     "level": "bucharest",
     "theme": "health",
-    "title": "Life expectancy in Bucharest reaches 81.9 years",
+    "title": "Life expectancy in Bucharest reaches 81.5 years",
     "blurb": "Private AI clinics and new drugs help, though gains are larger for residents who can pay."
   },
   {
