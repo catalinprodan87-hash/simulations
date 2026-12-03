@@ -1,0 +1,947 @@
+[
+  {
+    "year": 2026,
+    "level": "world",
+    "theme": "conflict",
+    "title": "Iran war shuts the Strait of Hormuz",
+    "blurb": "Fighting with Iran closes the strait in March. Oil peaks at $126 a barrel and the IMF expects it to average about $96 for the year."
+  },
+  {
+    "year": 2026,
+    "level": "world",
+    "theme": "ai",
+    "title": "One in five working-age people now uses AI",
+    "blurb": "Microsoft counts 18.8% of the world's working-age population using AI tools by June, up from 16.3% at the end of 2025."
+  },
+  {
+    "year": 2026,
+    "level": "world",
+    "theme": "energy",
+    "title": "Renewables overtake coal in world electricity",
+    "blurb": "Wind, solar, hydro and other renewables made 33.8% of the world's electricity in 2025, more than coal for the first time."
+  },
+  {
+    "year": 2026,
+    "level": "romania",
+    "theme": "wealth-inequality",
+    "title": "Romania slides into recession as prices rise 8%",
+    "blurb": "The IMF expects the economy to shrink by about 0.5% this year while inflation runs near 8%, squeezing wages and pensions."
+  },
+  {
+    "year": 2026,
+    "level": "romania",
+    "theme": "natality",
+    "title": "Fewest Romanian babies since 1930",
+    "blurb": "Only 145,700 children were born in 2025. Births per woman fell to 1.39 in 2024, the steepest drop in the EU."
+  },
+  {
+    "year": 2026,
+    "level": "romania",
+    "theme": "conflict",
+    "title": "War next door: drone debris keeps landing in Romania",
+    "blurb": "Russia's war on Ukraine runs on along the border. Romania spends about 2.4% of GDP on core defence and more on wider security."
+  },
+  {
+    "year": 2026,
+    "level": "bucharest",
+    "theme": "cities-housing",
+    "title": "Average Bucharest rent reaches €593 a month",
+    "blurb": "Asking rents in the capital keep rising faster than most incomes, according to listings data from June."
+  },
+  {
+    "year": 2026,
+    "level": "bucharest",
+    "theme": "cities-housing",
+    "title": "Metro to the airport due next year",
+    "blurb": "The network stays at about 79 km and 64 stations in 2026. The M6 line to Otopeni airport is due to open in 2027."
+  },
+  {
+    "year": 2026,
+    "level": "bucharest",
+    "theme": "climate",
+    "title": "Another summer of 38 °C heat in the city",
+    "blurb": "Concrete and traffic make Bucharest hotter than the countryside around it, and summer heatwaves above 38 °C keep returning."
+  },
+  {
+    "year": 2027,
+    "level": "world",
+    "theme": "conflict",
+    "title": "Iran ceasefire holds and the Strait of Hormuz reopens",
+    "blurb": "A shaky ceasefire ends the fighting with Iran without a peace deal. The conflict index falls to 93 (2026 = 100)."
+  },
+  {
+    "year": 2027,
+    "level": "world",
+    "theme": "energy",
+    "title": "Oil slides back towards $75 a barrel",
+    "blurb": "With tankers moving again, the world energy price index drops to 86 (2026 = 100), easing bills for households and firms."
+  },
+  {
+    "year": 2027,
+    "level": "world",
+    "theme": "ai",
+    "title": "AI tool use jumps to 26% of working-age people",
+    "blurb": "Cheaper assistants spread from offices to phones, and adoption grows faster than in any earlier year."
+  },
+  {
+    "year": 2027,
+    "level": "romania",
+    "theme": "conflict",
+    "title": "Ukraine front freezes and drone alerts grow rare",
+    "blurb": "Fighting stops along the line without a peace treaty. Security pressure on Romania falls to 84 (2026 = 100)."
+  },
+  {
+    "year": 2027,
+    "level": "romania",
+    "theme": "wealth-inequality",
+    "title": "Romania climbs out of recession",
+    "blurb": "The economy grows again after the 2026 contraction; GDP per person reaches about $41,410 (2021 PPP)."
+  },
+  {
+    "year": 2027,
+    "level": "romania",
+    "theme": "energy",
+    "title": "Household energy bills ease as oil falls",
+    "blurb": "The household energy price index drops to 95 (2026 = 100), helping pensioners and small firms."
+  },
+  {
+    "year": 2027,
+    "level": "bucharest",
+    "theme": "cities-housing",
+    "title": "M6 metro line to the airport opens",
+    "blurb": "The network grows to 93.6 km, linking the city centre with Otopeni airport."
+  },
+  {
+    "year": 2027,
+    "level": "bucharest",
+    "theme": "ai",
+    "title": "Outsourcing firms test AI agents on their help desks",
+    "blurb": "40% of Bucharest adults now use AI tools; firms serving Western clients move fastest."
+  },
+  {
+    "year": 2027,
+    "level": "bucharest",
+    "theme": "energy",
+    "title": "Heating and power bills ease after the oil shock",
+    "blurb": "Energy prices for city households fall to 95 on the index (2026 = 100)."
+  },
+  {
+    "year": 2028,
+    "level": "world",
+    "theme": "ai",
+    "title": "AI agents now handle most routine office work",
+    "blurb": "Machines do 31.5% of work tasks in large firms, up from 24% in 2026, as agents take over billing, support tickets and basic code."
+  },
+  {
+    "year": 2028,
+    "level": "world",
+    "theme": "jobs",
+    "title": "Hiring for call centres and back offices collapses",
+    "blurb": "Entry-level roles go first. Youth unemployment rises to 13.6% while the overall rate is still 5.3%."
+  },
+  {
+    "year": 2028,
+    "level": "world",
+    "theme": "energy",
+    "title": "Data centres push world power demand up 4% a year",
+    "blurb": "Utilities race to add solar, batteries and gas plants as AI server farms become the fastest-growing users of electricity."
+  },
+  {
+    "year": 2028,
+    "level": "romania",
+    "theme": "ai",
+    "title": "Call centres start replacing staff with AI agents",
+    "blurb": "Machines now do 22.5% of tasks in Romania's formal economy; customer support and accounting go first."
+  },
+  {
+    "year": 2028,
+    "level": "romania",
+    "theme": "politics",
+    "title": "Parliamentary vote held under new deepfake rules",
+    "blurb": "The election passes without annulment, but observers report heavy AI-made content online."
+  },
+  {
+    "year": 2028,
+    "level": "romania",
+    "theme": "cities-housing",
+    "title": "Home prices climb again as the recovery holds",
+    "blurb": "Unemployment dips to 5.8% and buyers return; housing takes 17.9% of household income."
+  },
+  {
+    "year": 2028,
+    "level": "bucharest",
+    "theme": "jobs",
+    "title": "Outsourcing centres cut their first teams",
+    "blurb": "City unemployment is still low at 3.1%, but youth unemployment rises to 13.5%."
+  },
+  {
+    "year": 2028,
+    "level": "bucharest",
+    "theme": "cities-housing",
+    "title": "Average rent hits €655 a month",
+    "blurb": "Well-paid AI and tech staff bid up two-room flats in the centre and north of the city (2026 prices)."
+  },
+  {
+    "year": 2028,
+    "level": "bucharest",
+    "theme": "way-of-living",
+    "title": "Co-working spaces replace corporate floors",
+    "blurb": "5.8% of workers mainly work from home as firms shrink their offices."
+  },
+  {
+    "year": 2029,
+    "level": "world",
+    "theme": "jobs",
+    "title": "World unemployment climbs to 5.9%",
+    "blurb": "The economy keeps growing, but firms cut more office jobs than they create, and job searches take longer."
+  },
+  {
+    "year": 2029,
+    "level": "world",
+    "theme": "politics",
+    "title": "Deepfakes flood a string of national elections",
+    "blurb": "Election bodies report record volumes of AI-made video and audio. Several results are challenged in court."
+  },
+  {
+    "year": 2029,
+    "level": "world",
+    "theme": "wealth-inequality",
+    "title": "World output per person reaches $24,290",
+    "blurb": "Growth runs near 3% a year on AI investment, but most of the gains go to the firms that own models, chips and data."
+  },
+  {
+    "year": 2029,
+    "level": "romania",
+    "theme": "migration",
+    "title": "Net migration falls to +60,000",
+    "blurb": "Fewer Romanians come home and more graduates leave for Western tech hubs, while workers from Asia arrive for care and building jobs."
+  },
+  {
+    "year": 2029,
+    "level": "romania",
+    "theme": "technology",
+    "title": "Car plants add robots to keep up with Western owners",
+    "blurb": "Robot density reaches 56 per 10,000 factory workers, still far below the EU average."
+  },
+  {
+    "year": 2029,
+    "level": "romania",
+    "theme": "natality",
+    "title": "Births per woman fall to 1.31",
+    "blurb": "Young couples cite rents, insecure first jobs and emigration of friends as reasons to wait."
+  },
+  {
+    "year": 2029,
+    "level": "bucharest",
+    "theme": "migration",
+    "title": "Bucharest gains 12,500 people from migration",
+    "blurb": "Young people from other regions come for tech jobs, and foreign workers for care and building work."
+  },
+  {
+    "year": 2029,
+    "level": "bucharest",
+    "theme": "climate",
+    "title": "City opens cooling centres in a long heatwave",
+    "blurb": "The extreme-weather index is at 112 (2026 = 100) after a milder 2028; the heat island effect worries doctors."
+  },
+  {
+    "year": 2029,
+    "level": "bucharest",
+    "theme": "technology",
+    "title": "Delivery robots and drones start on city pavements",
+    "blurb": "Pilot schemes in the north of the city test robot deliveries for groceries and medicines."
+  },
+  {
+    "year": 2030,
+    "level": "world",
+    "theme": "ai",
+    "title": "Machines now do 38% of work tasks, beating forecasts",
+    "blurb": "In 2025 employers expected about 34% by 2030. Fast take-up of AI agents pushed the share higher."
+  },
+  {
+    "year": 2030,
+    "level": "world",
+    "theme": "climate",
+    "title": "Long-term warming reaches 1.52 °C",
+    "blurb": "An El Niño year brings heatwaves and floods; the extreme-weather index hits 114 (2026 = 100)."
+  },
+  {
+    "year": 2030,
+    "level": "world",
+    "theme": "technology",
+    "title": "Electric cars reach 45% of new car sales",
+    "blurb": "Cheap batteries and the memory of the 2026 oil shock push buyers away from petrol, fastest in China and Europe."
+  },
+  {
+    "year": 2030,
+    "level": "romania",
+    "theme": "jobs",
+    "title": "Unemployment rises to 6.5% as accounting goes automatic",
+    "blurb": "Shared-service centres shrink back-office teams; towns that relied on call centres are hit hardest."
+  },
+  {
+    "year": 2030,
+    "level": "romania",
+    "theme": "politics",
+    "title": "Presidential race fought over jobs and AI",
+    "blurb": "Candidates argue over retraining funds and taxes on automation; online disinformation is again a major concern."
+  },
+  {
+    "year": 2030,
+    "level": "romania",
+    "theme": "climate",
+    "title": "Drought and heat hit Romanian farms",
+    "blurb": "The extreme-weather index reaches 115 (2026 = 100); maize yields in the south fall sharply."
+  },
+  {
+    "year": 2030,
+    "level": "bucharest",
+    "theme": "jobs",
+    "title": "Unemployment in the capital rises to 4.3%",
+    "blurb": "Shared-service centres cut accounting and support staff as AI agents take over routine work."
+  },
+  {
+    "year": 2030,
+    "level": "bucharest",
+    "theme": "climate",
+    "title": "Fine-dust pollution falls to 13.7 µg/m³",
+    "blurb": "More electric cars and buses cut PM2.5, but the level is still above the EU 2030 limit of 10."
+  },
+  {
+    "year": 2030,
+    "level": "bucharest",
+    "theme": "wealth-inequality",
+    "title": "Output per person reaches $111,230 (2021 PPP)",
+    "blurb": "Bucharest is one of the richest regions in the EU by output, while laid-off clerks struggle to find work."
+  },
+  {
+    "year": 2031,
+    "level": "world",
+    "theme": "conflict",
+    "title": "A regional war flares and conflict deaths rise again",
+    "blurb": "Deaths in organised violence climb to about 205,000 this year, though no great powers fight each other."
+  },
+  {
+    "year": 2031,
+    "level": "world",
+    "theme": "cities-housing",
+    "title": "Rents soar in AI hub cities",
+    "blurb": "Housing now takes 26.0% of household income worldwide, with the steepest rises where AI firms cluster."
+  },
+  {
+    "year": 2031,
+    "level": "world",
+    "theme": "education",
+    "title": "AI tutors reach hundreds of millions of pupils",
+    "blurb": "Cheap tutoring apps help children in poorer countries catch up, while universities question what a degree is for."
+  },
+  {
+    "year": 2031,
+    "level": "romania",
+    "theme": "conflict",
+    "title": "Black Sea incidents raise border tension",
+    "blurb": "Security pressure rises to 74 after drone and shipping incidents, still well below 2026."
+  },
+  {
+    "year": 2031,
+    "level": "romania",
+    "theme": "health",
+    "title": "Cheaper weight-loss drugs reach Romanian pharmacies",
+    "blurb": "Generic versions arrive as patents expire. Doctors expect fewer cases of diabetes and heart disease."
+  },
+  {
+    "year": 2031,
+    "level": "romania",
+    "theme": "education",
+    "title": "Schools pilot AI tutors in every county",
+    "blurb": "24.8% of young adults hold a degree, still among the EU's lowest; tutors aim to stop early school leaving."
+  },
+  {
+    "year": 2031,
+    "level": "bucharest",
+    "theme": "conflict",
+    "title": "Metro stations upgraded as shelters after Black Sea incidents",
+    "blurb": "City hall speeds up shelter works as security pressure on Romania rises to 74 (2026 = 100). A new M5 section opens."
+  },
+  {
+    "year": 2031,
+    "level": "bucharest",
+    "theme": "social-life",
+    "title": "16.8% of residents often feel lonely",
+    "blurb": "Remote work and living alone cut daily contact; neighbourhood clubs try to bring people together."
+  },
+  {
+    "year": 2031,
+    "level": "bucharest",
+    "theme": "natality",
+    "title": "Births per woman in the capital fall to 1.13",
+    "blurb": "High rents and job worries lead couples to put off children; maternity wards merge."
+  },
+  {
+    "year": 2032,
+    "level": "world",
+    "theme": "health",
+    "title": "Generic weight-loss drugs go global as patents expire",
+    "blurb": "Prices fall sharply. With AI-led diagnosis, the chronic-disease index drops to 95.8 (2026 = 100)."
+  },
+  {
+    "year": 2032,
+    "level": "world",
+    "theme": "technology",
+    "title": "General-purpose robots spread through warehouses",
+    "blurb": "Robot density reaches 235 per 10,000 factory workers as AI makes robots quick to train for new tasks."
+  },
+  {
+    "year": 2032,
+    "level": "world",
+    "theme": "natality",
+    "title": "Births per woman fall to 2.09 worldwide",
+    "blurb": "Fertility falls faster than the UN assumed, as housing costs and insecure early careers delay first children."
+  },
+  {
+    "year": 2032,
+    "level": "romania",
+    "theme": "jobs",
+    "title": "Youth unemployment passes 30%, at 30.5%",
+    "blurb": "Entry-level office roles in IT services and outsourcing have largely gone to AI agents."
+  },
+  {
+    "year": 2032,
+    "level": "romania",
+    "theme": "conflict",
+    "title": "Defence spending reaches 3.2% of GDP",
+    "blurb": "The front in Ukraine stays frozen, but Romania keeps building air defence under NATO plans."
+  },
+  {
+    "year": 2032,
+    "level": "romania",
+    "theme": "way-of-living",
+    "title": "Working from home is no longer rare",
+    "blurb": "4.7% of workers mainly work from home, up from 1.5% in 2026, as firms follow Western clients."
+  },
+  {
+    "year": 2032,
+    "level": "bucharest",
+    "theme": "jobs",
+    "title": "Youth unemployment in Bucharest reaches 22.3%",
+    "blurb": "Graduates who once started in call centres and IT support find few entry-level jobs."
+  },
+  {
+    "year": 2032,
+    "level": "bucharest",
+    "theme": "health",
+    "title": "Mental-health conditions affect 13.8% of residents",
+    "blurb": "Clinics report more anxiety among young workers; AI therapy apps fill some of the gap."
+  },
+  {
+    "year": 2032,
+    "level": "bucharest",
+    "theme": "happiness",
+    "title": "Happiness in the capital slips to 6.74",
+    "blurb": "Incomes rise for many, but layoffs and loneliness weigh on life ratings."
+  },
+  {
+    "year": 2033,
+    "level": "world",
+    "theme": "jobs",
+    "title": "World unemployment reaches 8.6%",
+    "blurb": "That is far above the 4.9% of 2026. Clerical, call-centre and junior IT work shrink fastest."
+  },
+  {
+    "year": 2033,
+    "level": "world",
+    "theme": "social-life",
+    "title": "19% of adults now often feel lonely",
+    "blurb": "More people live alone and talk daily to AI companions. Young adults report loneliness most often."
+  },
+  {
+    "year": 2033,
+    "level": "world",
+    "theme": "happiness",
+    "title": "World happiness slips to 5.29",
+    "blurb": "Average life ratings fall even as incomes rise. People who lost office jobs and under-30s report the biggest drops."
+  },
+  {
+    "year": 2033,
+    "level": "romania",
+    "theme": "wealth-inequality",
+    "title": "Relative poverty rises to 19.6%",
+    "blurb": "Growth continues, but the richest 10% now hold 61.5% of wealth while laid-off clerks fall behind."
+  },
+  {
+    "year": 2033,
+    "level": "romania",
+    "theme": "social-life",
+    "title": "15.5% of Romanians often feel lonely",
+    "blurb": "Village elders whose children work abroad and young people living alone in cities report it most."
+  },
+  {
+    "year": 2033,
+    "level": "romania",
+    "theme": "migration",
+    "title": "About 4.15 million Romanians now live abroad",
+    "blurb": "The diaspora grows again as AI salaries in Western hubs pull graduates away."
+  },
+  {
+    "year": 2033,
+    "level": "bucharest",
+    "theme": "jobs",
+    "title": "Unemployment hits 6.2%, double the 2026 rate",
+    "blurb": "The capital, home to most outsourcing jobs, is the part of Romania hit hardest by AI."
+  },
+  {
+    "year": 2033,
+    "level": "bucharest",
+    "theme": "way-of-living",
+    "title": "Flat-sharing returns as rents bite",
+    "blurb": "Housing takes 33.2% of income and rent is €770 a month; more young workers share flats or stay with parents."
+  },
+  {
+    "year": 2033,
+    "level": "bucharest",
+    "theme": "politics",
+    "title": "Thousands march for retraining and support for laid-off workers",
+    "blurb": "Protesters gather in Victoriei Square; the government promises funds for retraining courses."
+  },
+  {
+    "year": 2034,
+    "level": "world",
+    "theme": "jobs",
+    "title": "Unemployment peaks at 9.0%",
+    "blurb": "New work in care, building and robot upkeep starts to catch up with automation, but only slowly."
+  },
+  {
+    "year": 2034,
+    "level": "world",
+    "theme": "politics",
+    "title": "Trust in national governments falls to 35%",
+    "blurb": "Anger over job losses and AI-made disinformation feeds anti-system votes in many countries."
+  },
+  {
+    "year": 2034,
+    "level": "world",
+    "theme": "migration",
+    "title": "Skilled workers flock to AI hubs",
+    "blurb": "Migrants reach 4.0% of world population as engineers move to tech hubs and care workers to ageing countries."
+  },
+  {
+    "year": 2034,
+    "level": "romania",
+    "theme": "jobs",
+    "title": "Unemployment peaks at 8.2%",
+    "blurb": "Outsourcing, call centres and accounting have shed the most jobs; care and construction cannot absorb everyone."
+  },
+  {
+    "year": 2034,
+    "level": "romania",
+    "theme": "happiness",
+    "title": "Romania's happiness score falls to 6.47",
+    "blurb": "Still above the world average, but job worries and loneliness pull ratings down, most among under-30s."
+  },
+  {
+    "year": 2034,
+    "level": "romania",
+    "theme": "health",
+    "title": "Mental-health conditions affect 13.5% of Romanians",
+    "blurb": "Waiting lists for psychologists grow; many people turn to AI chat apps for support."
+  },
+  {
+    "year": 2034,
+    "level": "bucharest",
+    "theme": "happiness",
+    "title": "Capital's happiness rating falls to 6.64",
+    "blurb": "Its lowest so far, as unemployment peaks; older homeowners report the least change."
+  },
+  {
+    "year": 2034,
+    "level": "bucharest",
+    "theme": "wealth-inequality",
+    "title": "Poverty in the capital rises to 6.5%",
+    "blurb": "Still the lowest in Romania, but more former office workers fall below the poverty line."
+  },
+  {
+    "year": 2034,
+    "level": "bucharest",
+    "theme": "education",
+    "title": "Universities redesign degrees around working with AI",
+    "blurb": "49.2% of young adults hold a degree; fewer students pick accounting and translation."
+  },
+  {
+    "year": 2035,
+    "level": "world",
+    "theme": "wealth-inequality",
+    "title": "Richest 10% now own 78.8% of world wealth",
+    "blurb": "Owners of AI firms, chips and data gain most, while pay for automated tasks stalls."
+  },
+  {
+    "year": 2035,
+    "level": "world",
+    "theme": "way-of-living",
+    "title": "AI assistants now run daily chores for most households",
+    "blurb": "Shopping, bills, appointments and health advice are handled by assistants; many people rarely visit a bank or shop."
+  },
+  {
+    "year": 2035,
+    "level": "world",
+    "theme": "cities-housing",
+    "title": "Urban share of the world reaches 60.6%",
+    "blurb": "High earners bid up city housing; on average it now takes 26.8% of household income."
+  },
+  {
+    "year": 2035,
+    "level": "romania",
+    "theme": "conflict",
+    "title": "Romania meets NATO's 3.5% core defence target",
+    "blurb": "Border pressure is down to 70 (2026 = 100), but the government keeps spending high."
+  },
+  {
+    "year": 2035,
+    "level": "romania",
+    "theme": "natality",
+    "title": "Population falls to 18.3 million",
+    "blurb": "Deaths exceed births by about 140,000 a year, and fewer immigrants than in the 2020s fill the gap."
+  },
+  {
+    "year": 2035,
+    "level": "romania",
+    "theme": "cities-housing",
+    "title": "Housing now takes 20.0% of household income",
+    "blurb": "Utility and repair bills rise for an ageing stock of flats; buyers in big cities face record prices."
+  },
+  {
+    "year": 2035,
+    "level": "bucharest",
+    "theme": "technology",
+    "title": "Self-driving buses tested on airport routes",
+    "blurb": "The city trials driverless electric minibuses between metro stations and the airport."
+  },
+  {
+    "year": 2035,
+    "level": "bucharest",
+    "theme": "energy",
+    "title": "Data centres around the capital strain the grid",
+    "blurb": "New server farms in Ilfov need as much power as a large town; household prices stay near 2026 levels (index 97)."
+  },
+  {
+    "year": 2035,
+    "level": "bucharest",
+    "theme": "migration",
+    "title": "Foreign residents reach 9.6% of Bucharest",
+    "blurb": "Workers from Asia staff building sites, care homes and delivery services."
+  },
+  {
+    "year": 2036,
+    "level": "world",
+    "theme": "energy",
+    "title": "Renewables supply 55% of world electricity",
+    "blurb": "Solar and batteries are built at record pace, but AI demand keeps real prices close to 2026 levels (index 96)."
+  },
+  {
+    "year": 2036,
+    "level": "world",
+    "theme": "climate",
+    "title": "Heat and floods hit harder than a decade ago",
+    "blurb": "The extreme-weather index stands at 124 (2026 = 100); insurers pull out of more flood-prone areas."
+  },
+  {
+    "year": 2036,
+    "level": "world",
+    "theme": "social-life",
+    "title": "More governments appoint ministers for loneliness",
+    "blurb": "20% of adults often feel lonely. Several countries fund clubs and shared spaces to get people together."
+  },
+  {
+    "year": 2036,
+    "level": "romania",
+    "theme": "energy",
+    "title": "Renewables reach 61.5% of Romania's electricity",
+    "blurb": "Offshore wind in the Black Sea and big solar parks come online; data centres soak up much of the new power."
+  },
+  {
+    "year": 2036,
+    "level": "romania",
+    "theme": "technology",
+    "title": "Electric cars pass 49% of new sales",
+    "blurb": "Cheaper models made in Romania and Europe win over buyers; charging points spread along motorways."
+  },
+  {
+    "year": 2036,
+    "level": "romania",
+    "theme": "wealth-inequality",
+    "title": "GDP per person reaches $55,320 (2021 PPP)",
+    "blurb": "Romania catches up further with the EU average, but gains are concentrated in Bucharest and Cluj."
+  },
+  {
+    "year": 2036,
+    "level": "bucharest",
+    "theme": "cities-housing",
+    "title": "M4 metro extension opens its first new section",
+    "blurb": "The network reaches 102.0 km, up from 79 km in 2026."
+  },
+  {
+    "year": 2036,
+    "level": "bucharest",
+    "theme": "social-life",
+    "title": "41.6% of Bucharest homes have one resident",
+    "blurb": "Small flats and AI companions are in demand; landlords build more studio apartments."
+  },
+  {
+    "year": 2036,
+    "level": "bucharest",
+    "theme": "climate",
+    "title": "Record heat tests the city again",
+    "blurb": "The extreme-weather index hits 130 (2026 = 100); the city plants trees and adds shade along main streets."
+  },
+  {
+    "year": 2037,
+    "level": "world",
+    "theme": "natality",
+    "title": "World births per woman drop below 2, to 1.99",
+    "blurb": "Below the level that keeps a population stable without migration. Births fall fastest in cities."
+  },
+  {
+    "year": 2037,
+    "level": "world",
+    "theme": "health",
+    "title": "Life expectancy reaches 76.4 years",
+    "blurb": "AI diagnosis and new gene therapies add years, mostly for people who can pay; poorer regions gain less."
+  },
+  {
+    "year": 2037,
+    "level": "world",
+    "theme": "way-of-living",
+    "title": "12.8% of workers now mainly work from home",
+    "blurb": "Desk work is mostly remote and AI-run. Office towers in big cities are turned into flats and labs."
+  },
+  {
+    "year": 2037,
+    "level": "romania",
+    "theme": "ai",
+    "title": "68% of Romanians now use AI tools",
+    "blurb": "Use is near-universal among the young; many older people in villages still rarely use them."
+  },
+  {
+    "year": 2037,
+    "level": "romania",
+    "theme": "politics",
+    "title": "Trust in government sinks to 26.3%",
+    "blurb": "Surveys show anger over job losses and online scandals; anti-system parties gain in polls."
+  },
+  {
+    "year": 2037,
+    "level": "romania",
+    "theme": "climate",
+    "title": "Danube floods force evacuations in the south",
+    "blurb": "The extreme-weather index stands at 128 (2026 = 100); flood defences are raised along the river."
+  },
+  {
+    "year": 2037,
+    "level": "bucharest",
+    "theme": "way-of-living",
+    "title": "Commute falls to 33.4 minutes one way",
+    "blurb": "New metro lines and 14.6% of people working mainly from home ease rush hour."
+  },
+  {
+    "year": 2037,
+    "level": "bucharest",
+    "theme": "health",
+    "title": "Life expectancy in Bucharest reaches 81.9 years",
+    "blurb": "Private AI clinics and new drugs help, though gains are larger for residents who can pay."
+  },
+  {
+    "year": 2037,
+    "level": "bucharest",
+    "theme": "conflict",
+    "title": "City runs a cyber-attack drill on metro and hospitals",
+    "blurb": "Officials rehearse a hacker attack on power and transport as cyber threats grow across Europe."
+  },
+  {
+    "year": 2038,
+    "level": "world",
+    "theme": "technology",
+    "title": "Robot density reaches 405 per 10,000 factory workers",
+    "blurb": "Robots now load, sort and assemble in most large plants; gene and longevity treatments sell mainly to the well-off."
+  },
+  {
+    "year": 2038,
+    "level": "world",
+    "theme": "conflict",
+    "title": "Cyber attacks become a main security threat",
+    "blurb": "Conflict intensity stays near 86 (2026 = 100). Attacks on grids and hospitals grow as regional wars smoulder."
+  },
+  {
+    "year": 2038,
+    "level": "world",
+    "theme": "education",
+    "title": "37% of young adults hold a degree",
+    "blurb": "Enrolment still rises with income, but more slowly where graduate jobs are being automated."
+  },
+  {
+    "year": 2038,
+    "level": "romania",
+    "theme": "migration",
+    "title": "Foreign residents reach 7.1% of the population",
+    "blurb": "Workers from Asia staff care homes, delivery and construction as young Romanians leave or retrain."
+  },
+  {
+    "year": 2038,
+    "level": "romania",
+    "theme": "education",
+    "title": "Universities cut places in business and IT degrees",
+    "blurb": "Graduate jobs shrink. Still, 27.3% of 25-34-year-olds hold a degree, up from 23% in 2026."
+  },
+  {
+    "year": 2038,
+    "level": "romania",
+    "theme": "way-of-living",
+    "title": "AI assistants manage bills and paperwork for most households",
+    "blurb": "Online public services and AI helpers replace many trips to offices; rural areas follow more slowly."
+  },
+  {
+    "year": 2038,
+    "level": "bucharest",
+    "theme": "ai",
+    "title": "Machines now do 53% of work tasks in the capital",
+    "blurb": "AI agents run most back-office work; people mainly check, sell and care."
+  },
+  {
+    "year": 2038,
+    "level": "bucharest",
+    "theme": "natality",
+    "title": "Births per woman fall to 1.06",
+    "blurb": "Among the lowest of any EU capital; the city grows only because people move in."
+  },
+  {
+    "year": 2038,
+    "level": "bucharest",
+    "theme": "wealth-inequality",
+    "title": "Output per person reaches $147,540 (2021 PPP)",
+    "blurb": "Owners and top earners gain most; the gap with the rest of Romania widens."
+  },
+  {
+    "year": 2039,
+    "level": "world",
+    "theme": "politics",
+    "title": "World democracy score slides to 4.91",
+    "blurb": "Watchdogs point to AI disinformation and power concentrated in a few tech firms."
+  },
+  {
+    "year": 2039,
+    "level": "world",
+    "theme": "migration",
+    "title": "Care-worker visas become a top issue in ageing countries",
+    "blurb": "Rich countries compete for nurses and carers as AI hubs keep drawing engineers from everywhere."
+  },
+  {
+    "year": 2039,
+    "level": "world",
+    "theme": "health",
+    "title": "Mental-health conditions now affect 15.9% of people",
+    "blurb": "Job insecurity and isolation push anxiety and depression up, even as physical health improves."
+  },
+  {
+    "year": 2039,
+    "level": "romania",
+    "theme": "natality",
+    "title": "Births per woman stay near 1.20",
+    "blurb": "Among the lowest in Europe. Schools in small towns merge as classes shrink."
+  },
+  {
+    "year": 2039,
+    "level": "romania",
+    "theme": "health",
+    "title": "Life expectancy reaches 79.9 years",
+    "blurb": "Cheaper drugs and AI diagnosis close part of the gap with Western Europe; poorer counties still lag."
+  },
+  {
+    "year": 2039,
+    "level": "romania",
+    "theme": "social-life",
+    "title": "36.6% of Romanian homes now have one resident",
+    "blurb": "Fewer couples, fewer children and longer lives mean more people live alone, especially older women."
+  },
+  {
+    "year": 2039,
+    "level": "bucharest",
+    "theme": "politics",
+    "title": "Councillors debate a tax on empty flats",
+    "blurb": "With rent at €885 a month (2026 prices), city hall looks for ways to bring vacant homes onto the market."
+  },
+  {
+    "year": 2039,
+    "level": "bucharest",
+    "theme": "technology",
+    "title": "Robot-maintenance courses fill up as jobs return",
+    "blurb": "Unemployment eases to 6.1%. Care, building and robot upkeep hire, but many ex-clerks earn less than before."
+  },
+  {
+    "year": 2039,
+    "level": "bucharest",
+    "theme": "education",
+    "title": "AI tutors are now in every Bucharest school",
+    "blurb": "Teachers focus on projects and pastoral care while AI handles drills and homework help."
+  },
+  {
+    "year": 2040,
+    "level": "world",
+    "theme": "ai",
+    "title": "Machines do 55% of work tasks; 75% of adults use AI",
+    "blurb": "More than double the 24% of 2026. Unemployment ends the period at 8.5%, down from its 2034 peak."
+  },
+  {
+    "year": 2040,
+    "level": "world",
+    "theme": "wealth-inequality",
+    "title": "World GDP per person reaches $34,000",
+    "blurb": "About half as high again as in 2026, while extreme poverty falls to 6.0% of people."
+  },
+  {
+    "year": 2040,
+    "level": "world",
+    "theme": "happiness",
+    "title": "Richer but less happy: world rating ends at 5.30",
+    "blurb": "Below the 5.44 of 2026. Older homeowners do fine; the young and people who lost office jobs fare worst."
+  },
+  {
+    "year": 2040,
+    "level": "romania",
+    "theme": "jobs",
+    "title": "Unemployment ends the period at 7.5%",
+    "blurb": "Below the 2034 peak but above 2026. Machines now do 47% of tasks in Romania's formal economy."
+  },
+  {
+    "year": 2040,
+    "level": "romania",
+    "theme": "happiness",
+    "title": "Romania's happiness rating ends at 6.50",
+    "blurb": "Slightly below the 6.63 of 2026: richer on average, but less secure and lonelier."
+  },
+  {
+    "year": 2040,
+    "level": "romania",
+    "theme": "wealth-inequality",
+    "title": "GDP per person reaches $63,000 as the richest 10% hold 64%",
+    "blurb": "Romania is far richer than in 2026, yet 20.0% of people live below the poverty line."
+  },
+  {
+    "year": 2040,
+    "level": "bucharest",
+    "theme": "cities-housing",
+    "title": "Rent reaches €900 a month, in 2026 prices",
+    "blurb": "Housing takes 36% of household income, up from 28% in 2026."
+  },
+  {
+    "year": 2040,
+    "level": "bucharest",
+    "theme": "natality",
+    "title": "Bucharest's population grows to 1.78 million",
+    "blurb": "People keep moving in for work, even though deaths outnumber births every year."
+  },
+  {
+    "year": 2040,
+    "level": "bucharest",
+    "theme": "happiness",
+    "title": "Capital's happiness ends at 6.70",
+    "blurb": "Slightly below 2026. Life is richer and more automated, but lonelier for many."
+  }
+]
