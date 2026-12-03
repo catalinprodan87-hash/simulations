@@ -9,5 +9,16 @@
     ],
     "text": "AI capability grows at a different pace in each future.",
     "reasoning": "The main unknown the futures are built around."
+  },
+  {
+    "id": "a-likelihood",
+    "theme": "driver",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Rough chance that each future is the closest match to what happens.",
+    "reasoning": "A judgement from the drivers; the futures are archetypes and reality blends them."
   }
 ]

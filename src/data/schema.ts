@@ -52,7 +52,20 @@ export const ManifestSchema = z.object({
   firstYear: z.literal(FIRST_YEAR),
   lastYear: z.literal(LAST_YEAR),
   levels: z.array(level).min(1),
-  futures: z.array(z.object({ id: futureId, title: nonEmpty, summary: z.string() })).length(3),
+  futures: z
+    .array(
+      z.object({
+        id: futureId,
+        title: nonEmpty,
+        summary: z.string(),
+        /**
+         * Rough chance (%) that this future is the closest match to what actually happens.
+         * The three sum to 100. A judgement, so it always points to an assumption that explains it.
+         */
+        likelihood: z.object({ percent: z.number().min(0).max(100), assumption: nonEmpty }),
+      }),
+    )
+    .length(3),
   themes: z.array(nonEmpty),
   indicators: z.array(IndicatorDefSchema),
 });

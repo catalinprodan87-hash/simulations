@@ -13,17 +13,29 @@
     {
       "id": "ai-boom",
       "title": "AI Boom, Uneven Gains",
-      "summary": "Fast AI, medium stability."
+      "summary": "Fast AI, medium stability.",
+      "likelihood": {
+        "percent": 40,
+        "assumption": "a-likelihood"
+      }
     },
     {
       "id": "fractured",
       "title": "Fractured World",
-      "summary": "Medium/slow AI, low stability."
+      "summary": "Medium/slow AI, low stability.",
+      "likelihood": {
+        "percent": 35,
+        "assumption": "a-likelihood"
+      }
     },
     {
       "id": "managed",
       "title": "Managed Transition",
-      "summary": "Steady AI, high stability."
+      "summary": "Steady AI, high stability.",
+      "likelihood": {
+        "percent": 25,
+        "assumption": "a-likelihood"
+      }
     }
   ],
   "themes": [

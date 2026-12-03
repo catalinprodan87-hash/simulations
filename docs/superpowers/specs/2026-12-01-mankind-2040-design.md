@@ -40,13 +40,15 @@ You open it, pick one of three futures, press play, and watch the years go by on
 
 They are built around the two biggest unknowns: **how fast AI moves** and **how stable the world stays**.
 
-| # | Future | AI speed | World stability | In a line |
-|---|---|---|---|---|
-| 1 | **AI Boom, Uneven Gains** | Fast | Medium | Strong growth, but jobs and wealth concentrate; birth rates fall further; loneliness rises. |
-| 2 | **Fractured World** | Medium/slow | Low | Wars, energy shocks, rival blocs; slow growth, high migration pressure; Romania on a tense border. |
-| 3 | **Managed Transition** | Steady | High | AI gains shared better, faster green energy, social safety nets adapt; happiness holds up. |
+| # | Future | AI speed | World stability | Likelihood | In a line |
+|---|---|---|---|---|---|
+| 1 | **AI Boom, Uneven Gains** | Fast | Medium | 40% | Strong growth, but jobs and wealth concentrate; birth rates fall further; loneliness rises. |
+| 2 | **Fractured World** | Medium/slow | Low | 35% | Wars, energy shocks, rival blocs; slow growth, high migration pressure; Romania on a tense border. |
+| 3 | **Managed Transition** | Steady | High | 25% | AI gains shared better, faster green energy, social safety nets adapt; happiness holds up. |
 
 All three start from the **same 2026 baseline** (real data) and split apart over time.
+
+**Likelihood** (added 3 Dec 2026, user request): each future has a rough chance (%) of being the closest match to what actually happens; the three sum to 100. It is a labelled judgement (`speculative`, assumption `a-future-likelihood`), stored in `manifest.json` as `futures[].likelihood = {percent, assumption}`. Wherever a person picks or switches a future (entry screen, Explore switcher, Compare), show the percentage with its label, and on tap the assumption's plain-English reasoning. Never present it as a forecast.
 
 ## 4. Themes (what the world model tracks)
 

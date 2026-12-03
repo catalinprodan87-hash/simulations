@@ -25,6 +25,7 @@ describe('loadSimulation', () => {
     serveFixture();
     const data = await loadSimulation('mini-sim');
     expect(data.manifest.title).toBe('Mini simulation');
+    expect(data.manifest.futures.map((f) => f.likelihood.percent)).toEqual([40, 35, 25]);
     expect(data.sources.map((s) => s.id)).toEqual(['wpp2024']);
     expect(Object.keys(data.futures).sort()).toEqual(['ai-boom', 'fractured', 'managed']);
     expect(data.futures.fractured.indicators.length).toBeGreaterThan(0);

@@ -112,6 +112,18 @@ function checkIndicators(file: string, series: IndicatorSeries[], manifest: Mani
   checkPopulationOrder(file, series, errors);
 }
 
+/** Each future's likelihood is a labelled judgement; together they cover 100% (± the share tolerance). */
+function checkLikelihoods(manifest: Manifest, refs: Refs | undefined, errors: string[]) {
+  const file = SIM_FILES.manifest.path;
+  // The assumption ids can only be checked once assumptions.json exists (it may still be pending).
+  for (const f of manifest.futures)
+    if (refs && !refs.assumptions.has(f.likelihood.assumption))
+      errors.push(`${file}: ${f.id} likelihood unknown assumption '${f.likelihood.assumption}'`);
+  const sum = manifest.futures.reduce((a, f) => a + f.likelihood.percent, 0);
+  if (Math.abs(sum - 100) > SHARE_TOLERANCE)
+    errors.push(`${file}: future likelihoods sum to ${+sum.toFixed(2)}, expected 100 ± ${SHARE_TOLERANCE}`);
+}
+
 /** Population totals must nest: Bucharest < Romania < World, every year (spec §13 "population totals"). */
 function checkPopulationOrder(file: string, series: IndicatorSeries[], errors: string[]) {
   const pop = (level: string) => series.find((s) => s.level === level && s.indicator === 'population')?.values;
@@ -254,6 +266,8 @@ export function inspectSimulation(dir: string, options: ValidateOptions = {}): I
     sources: new Set((sources ?? []).map((s) => s.id)),
     assumptions: new Set((assumptions ?? []).map((a) => a.id)),
   };
+
+  if (manifest) checkLikelihoods(manifest, assumptions ? refs : undefined, errors);
 
   const baseline = track(SIM_FILES.baseline.path, readFile(dir, SIM_FILES.baseline.path, SIM_FILES.baseline.schema, errors));
   baseline?.values.forEach((v) => checkPoint(SIM_FILES.baseline.path, `${seriesKey(v)}`, v, refs, errors));

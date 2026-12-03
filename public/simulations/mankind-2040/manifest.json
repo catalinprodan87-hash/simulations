@@ -4,22 +4,38 @@
   "description": "Three plausible futures for the world, Romania and Bucharest from 2026 to 2040, built from published data and labelled assumptions; a picture, not a prediction.",
   "firstYear": 2026,
   "lastYear": 2040,
-  "levels": ["world", "romania", "bucharest"],
+  "levels": [
+    "world",
+    "romania",
+    "bucharest"
+  ],
   "futures": [
     {
       "id": "ai-boom",
       "title": "AI Boom, Uneven Gains",
-      "summary": "AI spreads fast and the economy grows strongly, but jobs and wealth concentrate, births fall further and loneliness rises."
+      "summary": "AI spreads fast and the economy grows strongly, but jobs and wealth concentrate, births fall further and loneliness rises.",
+      "likelihood": {
+        "percent": 40,
+        "assumption": "a-future-likelihood"
+      }
     },
     {
       "id": "fractured",
       "title": "Fractured World",
-      "summary": "Wars, energy shocks and rival blocs slow growth and AI; migration pressure is high and Romania sits on a tense border."
+      "summary": "Wars, energy shocks and rival blocs slow growth and AI; migration pressure is high and Romania sits on a tense border.",
+      "likelihood": {
+        "percent": 35,
+        "assumption": "a-future-likelihood"
+      }
     },
     {
       "id": "managed",
       "title": "Managed Transition",
-      "summary": "AI arrives steadily and its gains are shared better; clean energy grows fast, safety nets adapt and happiness holds up."
+      "summary": "AI arrives steadily and its gains are shared better; clean energy grows fast, safety nets adapt and happiness holds up.",
+      "likelihood": {
+        "percent": 25,
+        "assumption": "a-future-likelihood"
+      }
     }
   ],
   "themes": [

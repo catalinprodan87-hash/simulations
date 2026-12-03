@@ -217,6 +217,30 @@ describe('validateSimulation', () => {
     expect(errorsFor(dir).join('\n')).toContain('duplicate series world/happiness');
   });
 
+  it('future likelihoods not summing to 100 ± 0.5 → "likelihoods sum"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'manifest.json', (d) => {
+      d.futures[2].likelihood.percent = 30; // 40 + 35 + 30 = 105
+    });
+    expect(errorsFor(dir).join('\n')).toContain('likelihoods sum to 105');
+  });
+
+  it('a future likelihood without a known assumption → "unknown assumption"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'manifest.json', (d) => {
+      d.futures[0].likelihood.assumption = 'a-nope';
+    });
+    expect(errorsFor(dir).join('\n')).toMatch(/manifest\.json: ai-boom likelihood unknown assumption 'a-nope'/);
+  });
+
+  it('a future without a likelihood → schema error naming "likelihood"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'manifest.json', (d) => {
+      delete d.futures[1].likelihood;
+    });
+    expect(errorsFor(dir).join('\n')).toMatch(/manifest\.json: futures\.1\.likelihood/);
+  });
+
   it('2026 values differ between futures → "2026 differs between futures"', () => {
     const dir = copyFixture();
     mutate(dir, 'futures/fractured/indicators.json', (d) => {
