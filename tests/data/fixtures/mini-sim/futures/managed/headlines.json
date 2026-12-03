@@ -1,0 +1,16 @@
+[
+  {
+    "year": 2026,
+    "level": "world",
+    "theme": "economy",
+    "title": "A shared starting headline",
+    "blurb": "The same real event opens every future."
+  },
+  {
+    "year": 2040,
+    "level": "world",
+    "theme": "economy",
+    "title": "Where managed ends up",
+    "blurb": "A closing headline that differs per future."
+  }
+]

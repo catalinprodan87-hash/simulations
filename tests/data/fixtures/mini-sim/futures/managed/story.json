@@ -1,0 +1,234 @@
+{
+  "future": "managed",
+  "title": "Mini story managed",
+  "scenes": [
+    {
+      "year": 2026,
+      "level": "world",
+      "camera": {
+        "center": [
+          3.38,
+          6.52
+        ],
+        "zoom": 2
+      },
+      "narration": "Scene 1.",
+      "focusIndicators": [
+        "happiness"
+      ],
+      "focusCharacters": [
+        "c01"
+      ],
+      "durationMs": 15000
+    },
+    {
+      "year": 2027,
+      "level": "romania",
+      "camera": {
+        "center": [
+          23.6,
+          46.77
+        ],
+        "zoom": 6
+      },
+      "narration": "Scene 2.",
+      "focusIndicators": [
+        "happiness"
+      ],
+      "focusCharacters": [
+        "c01"
+      ],
+      "durationMs": 15000
+    },
+    {
+      "year": 2028,
+      "level": "bucharest",
+      "camera": {
+        "center": [
+          26.1,
+          44.43
+        ],
+        "zoom": 10
+      },
+      "narration": "Scene 3.",
+      "focusIndicators": [
+        "happiness"
+      ],
+      "focusCharacters": [
+        "c01"
+      ],
+      "durationMs": 15000
+    },
+    {
+      "year": 2029,
+      "level": "world",
+      "camera": {
+        "center": [
+          3.38,
+          6.52
+        ],
+        "zoom": 2
+      },
+      "narration": "Scene 4.",
+      "focusIndicators": [
+        "happiness"
+      ],
+      "focusCharacters": [
+        "c01"
+      ],
+      "durationMs": 15000
+    },
+    {
+      "year": 2030,
+      "level": "romania",
+      "camera": {
+        "center": [
+          23.6,
+          46.77
+        ],
+        "zoom": 6
+      },
+      "narration": "Scene 5.",
+      "focusIndicators": [
+        "happiness"
+      ],
+      "focusCharacters": [
+        "c01"
+      ],
+      "durationMs": 15000
+    },
+    {
+      "year": 2031,
+      "level": "bucharest",
+      "camera": {
+        "center": [
+          26.1,
+          44.43
+        ],
+        "zoom": 10
+      },
+      "narration": "Scene 6.",
+      "focusIndicators": [
+        "happiness"
+      ],
+      "focusCharacters": [
+        "c01"
+      ],
+      "durationMs": 15000
+    },
+    {
+      "year": 2032,
+      "level": "world",
+      "camera": {
+        "center": [
+          3.38,
+          6.52
+        ],
+        "zoom": 2
+      },
+      "narration": "Scene 7.",
+      "focusIndicators": [
+        "happiness"
+      ],
+      "focusCharacters": [
+        "c01"
+      ],
+      "durationMs": 15000
+    },
+    {
+      "year": 2033,
+      "level": "romania",
+      "camera": {
+        "center": [
+          23.6,
+          46.77
+        ],
+        "zoom": 6
+      },
+      "narration": "Scene 8.",
+      "focusIndicators": [
+        "happiness"
+      ],
+      "focusCharacters": [
+        "c01"
+      ],
+      "durationMs": 15000
+    },
+    {
+      "year": 2034,
+      "level": "bucharest",
+      "camera": {
+        "center": [
+          26.1,
+          44.43
+        ],
+        "zoom": 10
+      },
+      "narration": "Scene 9.",
+      "focusIndicators": [
+        "happiness"
+      ],
+      "focusCharacters": [
+        "c01"
+      ],
+      "durationMs": 15000
+    },
+    {
+      "year": 2035,
+      "level": "world",
+      "camera": {
+        "center": [
+          3.38,
+          6.52
+        ],
+        "zoom": 2
+      },
+      "narration": "Scene 10.",
+      "focusIndicators": [
+        "happiness"
+      ],
+      "focusCharacters": [
+        "c01"
+      ],
+      "durationMs": 15000
+    },
+    {
+      "year": 2038,
+      "level": "romania",
+      "camera": {
+        "center": [
+          23.6,
+          46.77
+        ],
+        "zoom": 6
+      },
+      "narration": "Scene 11.",
+      "focusIndicators": [
+        "happiness"
+      ],
+      "focusCharacters": [
+        "c01"
+      ],
+      "durationMs": 15000
+    },
+    {
+      "year": 2039,
+      "level": "bucharest",
+      "camera": {
+        "center": [
+          26.1,
+          44.43
+        ],
+        "zoom": 10
+      },
+      "narration": "Scene 12.",
+      "focusIndicators": [
+        "happiness"
+      ],
+      "focusCharacters": [
+        "c01"
+      ],
+      "durationMs": 15000
+    }
+  ]
+}

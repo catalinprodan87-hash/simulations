@@ -1,0 +1,295 @@
+// @vitest-environment node
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+import { inspectSimulation, validateSimulation } from '../../scripts/validate-data';
+
+const FIXTURE = path.join(__dirname, 'fixtures', 'mini-sim');
+const tmpDirs: string[] = [];
+
+/** A fresh, writable copy of the mini-sim fixture. */
+function copyFixture(): string {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mini-sim-'));
+  fs.cpSync(FIXTURE, dir, { recursive: true });
+  tmpDirs.push(dir);
+  return dir;
+}
+
+/** Read a JSON file of the copy, let `fn` change it in place, write it back. */
+function mutate(dir: string, rel: string, fn: (data: any) => void) {
+  const file = path.join(dir, rel);
+  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  fn(data);
+  fs.writeFileSync(file, JSON.stringify(data, null, 2));
+}
+
+const FUTURES = ['ai-boom', 'fractured', 'managed'] as const;
+const series = (data: any[], level: string, indicator: string) =>
+  data.find((s) => s.level === level && s.indicator === indicator);
+
+function errorsFor(dir: string, full = false) {
+  return validateSimulation(dir, { full });
+}
+
+afterEach(() => {
+  while (tmpDirs.length) fs.rmSync(tmpDirs.pop()!, { recursive: true, force: true });
+});
+
+describe('validateSimulation', () => {
+  it('fixture valid → []', () => {
+    expect(errorsFor(copyFixture())).toEqual([]);
+  });
+
+  it('year gap → "missing year 2031"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/ai-boom/indicators.json', (d) => {
+      delete series(d, 'world', 'happiness').values['2031'];
+    });
+    expect(errorsFor(dir).join('\n')).toContain('missing year 2031');
+  });
+
+  it('a year outside 2026–2040 → "unexpected year 2041"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/managed/characters.json', (d) => {
+      d[0].years['2041'] = 'Too late.';
+    });
+    expect(errorsFor(dir).join('\n')).toContain('unexpected year 2041');
+  });
+
+  it('value without a source or assumption → "no source or assumption"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/fractured/indicators.json', (d) => {
+      const v = series(d, 'world', 'gdpPerPerson').values['2035'];
+      delete v.assumption;
+      delete v.source;
+    });
+    expect(errorsFor(dir).join('\n')).toContain('no source or assumption');
+  });
+
+  it('baseline value without a source or assumption → "no source or assumption"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'baseline-2026.json', (d) => {
+      delete d.values[0].source;
+    });
+    expect(errorsFor(dir).join('\n')).toContain('no source or assumption');
+  });
+
+  it('source id not in sources.json → "unknown source"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/managed/indicators.json', (d) => {
+      series(d, 'world', 'happiness').values['2026'].source = 'made-up';
+    });
+    expect(errorsFor(dir).join('\n')).toContain('unknown source');
+  });
+
+  it('assumption id not in assumptions.json → "unknown assumption"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/managed/indicators.json', (d) => {
+      series(d, 'world', 'happiness').values['2030'].assumption = 'a-nope';
+    });
+    expect(errorsFor(dir).join('\n')).toContain('unknown assumption');
+  });
+
+  it('a confidence label outside the three allowed → schema error naming "confidence"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/ai-boom/indicators.json', (d) => {
+      series(d, 'world', 'happiness').values['2030'].confidence = 'guess';
+    });
+    expect(errorsFor(dir).join('\n')).toMatch(/indicators\.json.*confidence/);
+  });
+
+  it('character update > 280 chars → "update too long"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/ai-boom/characters.json', (d) => {
+      d[1].years['2033'] = 'x'.repeat(281);
+    });
+    expect(errorsFor(dir).join('\n')).toContain('update too long');
+  });
+
+  it('character missing from one future → "character c01 missing in fractured"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/fractured/characters.json', (d) => {
+      d.splice(
+        d.findIndex((c: any) => c.id === 'c01'),
+        1,
+      );
+    });
+    expect(errorsFor(dir).join('\n')).toContain('character c01 missing in fractured');
+  });
+
+  it('character count ≠ 10 per level (full-data mode only) → "expected 10 characters at romania"', () => {
+    const dir = copyFixture();
+    expect(errorsFor(dir, true).join('\n')).toContain('expected 10 characters at romania');
+    expect(errorsFor(dir, false).join('\n')).not.toContain('expected 10 characters');
+  });
+
+  it('population shares not summing to 100 ± 0.5 → "shares sum"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/ai-boom/population-mix.json', (d) => {
+      d[0].years['2036'].moods.good = 31; // 101
+    });
+    expect(errorsFor(dir).join('\n')).toContain('shares sum');
+  });
+
+  it('shares within ± 0.5 of 100 are accepted', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/ai-boom/population-mix.json', (d) => {
+      d[0].years['2036'].moods.good = 30.4;
+    });
+    expect(errorsFor(dir)).toEqual([]);
+  });
+
+  it('story with fewer than 12 scenes → "story length"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/managed/story.json', (d) => {
+      d.scenes = d.scenes.slice(0, 11);
+      d.scenes.forEach((s: any) => (s.durationMs = 16000)); // 176 s, inside the time window
+    });
+    expect(errorsFor(dir).join('\n')).toContain('story length');
+  });
+
+  it('story total duration outside 150,000–210,000 ms → "story length"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/managed/story.json', (d) => {
+      d.scenes.forEach((s: any) => (s.durationMs = 18000)); // 12 × 18 s = 216 s
+    });
+    expect(errorsFor(dir).join('\n')).toContain('story length');
+  });
+
+  it('story caption > 240 chars → "narration too long"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/ai-boom/story.json', (d) => {
+      d.scenes[3].narration = 'y'.repeat(241);
+    });
+    expect(errorsFor(dir).join('\n')).toContain('narration too long');
+  });
+
+  it('futures too similar: fewer than 4 of the 6 key indicators spread ≥ 10% at world level in 2040 → "futures too similar"', () => {
+    const dir = copyFixture();
+    for (const f of FUTURES) {
+      mutate(dir, `futures/${f}/indicators.json`, (d) => {
+        series(d, 'world', 'gdpPerPerson').values['2040'].value = 30000;
+        series(d, 'world', 'unemployment').values['2040'].value = 6;
+        series(d, 'world', 'happiness').values['2040'].value = 5.5;
+      });
+    }
+    expect(errorsFor(dir).join('\n')).toContain('futures too similar');
+  });
+
+  it('a key indicator missing from a future is named as missing, not as too similar', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/fractured/indicators.json', (d) => {
+      const i = d.findIndex((s: any) => s.level === 'world' && s.indicator === 'conflictIntensity');
+      d.splice(i, 1);
+    });
+    const errors = errorsFor(dir).join('\n');
+    expect(errors).not.toContain('futures too similar'); // still 4 of 6 differ
+    const dir2 = copyFixture();
+    for (const f of FUTURES) {
+      mutate(dir2, `futures/${f}/indicators.json`, (d) => {
+        for (const id of ['conflictIntensity', 'tasksAutomatedShare', 'unemployment']) {
+          d.splice(
+            d.findIndex((s: any) => s.level === 'world' && s.indicator === id),
+            1,
+          );
+        }
+      });
+    }
+    const errors2 = errorsFor(dir2).join('\n');
+    expect(errors2).toContain('futures too similar');
+    expect(errors2).toContain('missing: conflictIntensity, tasksAutomatedShare, unemployment');
+  });
+
+  it('an indicator id not in the manifest catalog → "unknown indicator" (catches gdp_per_person vs gdpPerPerson)', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/ai-boom/indicators.json', (d) => {
+      series(d, 'world', 'gdpPerPerson').indicator = 'gdp_per_person';
+    });
+    expect(errorsFor(dir).join('\n')).toContain("unknown indicator 'gdp_per_person'");
+  });
+
+  it('the same level and indicator twice in one file → "duplicate series"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/managed/indicators.json', (d) => {
+      d.push(structuredClone(series(d, 'world', 'happiness')));
+    });
+    expect(errorsFor(dir).join('\n')).toContain('duplicate series world/happiness');
+  });
+
+  it('2026 values differ between futures → "2026 differs between futures"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/fractured/indicators.json', (d) => {
+      series(d, 'world', 'happiness').values['2026'].value = 5.7;
+    });
+    expect(errorsFor(dir).join('\n')).toContain('2026 differs between futures');
+  });
+
+  it('2026 headlines differ between futures → "2026 differs between futures"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/managed/headlines.json', (d) => {
+      d[0].title = 'A different 2026';
+    });
+    expect(errorsFor(dir).join('\n')).toContain('2026 differs between futures');
+  });
+
+  it('a character 2026 update that differs between futures → "2026 differs between futures"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/ai-boom/characters.json', (d) => {
+      d[2].years['2026'] = 'A different start.';
+    });
+    expect(errorsFor(dir).join('\n')).toContain('2026 differs between futures');
+  });
+
+  it('population totals out of order (Bucharest ≥ Romania) → "population order"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/ai-boom/indicators.json', (d) => {
+      series(d, 'bucharest', 'population').values['2034'].value = 3e7;
+    });
+    expect(errorsFor(dir).join('\n')).toContain('population order');
+  });
+});
+
+describe('inspectSimulation: data arrives in stages', () => {
+  it('a directory with only a manifest has no errors and lists every other file as pending', () => {
+    const dir = copyFixture();
+    for (const entry of fs.readdirSync(dir)) if (entry !== 'manifest.json') fs.rmSync(path.join(dir, entry), { recursive: true });
+    const { errors, pending } = inspectSimulation(dir, { full: true });
+    expect(errors).toEqual([]);
+    expect(pending).toContain('sources.json');
+    expect(pending).toContain('futures/fractured/characters.json');
+    expect(pending).toContain('futures/managed/story.json');
+  });
+
+  it('characters written for one future only: no cross-future errors yet', () => {
+    const dir = copyFixture();
+    fs.rmSync(path.join(dir, 'futures/fractured/characters.json'));
+    fs.rmSync(path.join(dir, 'futures/managed/characters.json'));
+    const { errors, pending } = inspectSimulation(dir, { full: false });
+    expect(errors).toEqual([]);
+    expect(pending).toEqual(['futures/fractured/characters.json', 'futures/managed/characters.json']);
+  });
+
+  it('indicators written for one future only: the "futures too similar" rule waits', () => {
+    const dir = copyFixture();
+    fs.rmSync(path.join(dir, 'futures/managed/indicators.json'));
+    for (const f of ['ai-boom', 'fractured']) {
+      mutate(dir, `futures/${f}/indicators.json`, (d) => {
+        for (const s of d) if (s.level === 'world') s.values['2040'].value = 1;
+      });
+    }
+    expect(inspectSimulation(dir, { full: false }).errors.join('\n')).not.toContain('futures too similar');
+  });
+
+  it('a missing manifest is an error', () => {
+    const dir = copyFixture();
+    fs.rmSync(path.join(dir, 'manifest.json'));
+    expect(inspectSimulation(dir, { full: false }).errors.join('\n')).toContain('manifest.json missing');
+  });
+
+  it('invalid JSON is an error that names the file', () => {
+    const dir = copyFixture();
+    fs.writeFileSync(path.join(dir, 'sources.json'), '{ not json');
+    expect(inspectSimulation(dir, { full: false }).errors.join('\n')).toContain('sources.json: invalid JSON');
+  });
+});

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "a-ai-speed",
+    "theme": "driver",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "AI capability grows at a different pace in each future.",
+    "reasoning": "The main unknown the futures are built around."
+  }
+]

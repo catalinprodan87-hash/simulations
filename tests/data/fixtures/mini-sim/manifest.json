@@ -1,0 +1,79 @@
+{
+  "id": "mini-sim",
+  "title": "Mini simulation",
+  "description": "A tiny dataset used by the validator tests.",
+  "firstYear": 2026,
+  "lastYear": 2040,
+  "levels": [
+    "world",
+    "romania",
+    "bucharest"
+  ],
+  "futures": [
+    {
+      "id": "ai-boom",
+      "title": "AI Boom, Uneven Gains",
+      "summary": "Fast AI, medium stability."
+    },
+    {
+      "id": "fractured",
+      "title": "Fractured World",
+      "summary": "Medium/slow AI, low stability."
+    },
+    {
+      "id": "managed",
+      "title": "Managed Transition",
+      "summary": "Steady AI, high stability."
+    }
+  ],
+  "themes": [
+    "population",
+    "economy",
+    "social",
+    "politics"
+  ],
+  "indicators": [
+    {
+      "id": "population",
+      "label": "Population",
+      "unit": "people",
+      "theme": "population"
+    },
+    {
+      "id": "birthsPerWoman",
+      "label": "Births per woman",
+      "unit": "births",
+      "theme": "population"
+    },
+    {
+      "id": "gdpPerPerson",
+      "label": "GDP per person",
+      "unit": "USD (2021 PPP)",
+      "theme": "economy"
+    },
+    {
+      "id": "unemployment",
+      "label": "Unemployment",
+      "unit": "%",
+      "theme": "economy"
+    },
+    {
+      "id": "tasksAutomatedShare",
+      "label": "Work tasks automated",
+      "unit": "%",
+      "theme": "economy"
+    },
+    {
+      "id": "happiness",
+      "label": "Happiness",
+      "unit": "0–10",
+      "theme": "social"
+    },
+    {
+      "id": "conflictIntensity",
+      "label": "Conflict intensity",
+      "unit": "index 0–100",
+      "theme": "politics"
+    }
+  ]
+}

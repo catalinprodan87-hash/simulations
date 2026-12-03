@@ -1,0 +1,15 @@
+[
+  {
+    "year": 2026,
+    "level": "world",
+    "indicator": "happiness",
+    "simulated": {
+      "ai-boom": 5.6,
+      "fractured": 5.6,
+      "managed": 5.6
+    },
+    "actual": 5.6,
+    "source": "wpp2024",
+    "note": "2026 baseline is real data."
+  }
+]

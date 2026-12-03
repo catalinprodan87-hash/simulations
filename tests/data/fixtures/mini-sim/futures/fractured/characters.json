@@ -1,0 +1,104 @@
+[
+  {
+    "id": "c01",
+    "name": "Amara",
+    "age2026": 34,
+    "level": "world",
+    "home": [
+      3.38,
+      6.52
+    ],
+    "profile": {
+      "sex": "female",
+      "job": "nurse",
+      "family": "Lives with family",
+      "bio": "Amara is a nurse."
+    },
+    "archetype": "a01",
+    "years": {
+      "2026": "Amara starts 2026 as a nurse.",
+      "2027": "Amara, 2027 in fractured.",
+      "2028": "Amara, 2028 in fractured.",
+      "2029": "Amara, 2029 in fractured.",
+      "2030": "Amara, 2030 in fractured.",
+      "2031": "Amara, 2031 in fractured.",
+      "2032": "Amara, 2032 in fractured.",
+      "2033": "Amara, 2033 in fractured.",
+      "2034": "Amara, 2034 in fractured.",
+      "2035": "Amara, 2035 in fractured.",
+      "2036": "Amara, 2036 in fractured.",
+      "2037": "Amara, 2037 in fractured.",
+      "2038": "Amara, 2038 in fractured.",
+      "2039": "Amara, 2039 in fractured.",
+      "2040": "Amara, 2040 in fractured."
+    }
+  },
+  {
+    "id": "c02",
+    "name": "Ion",
+    "age2026": 52,
+    "level": "romania",
+    "home": [
+      23.6,
+      46.77
+    ],
+    "profile": {
+      "sex": "male",
+      "job": "farmer",
+      "family": "Lives with family",
+      "bio": "Ion is a farmer."
+    },
+    "archetype": "a01",
+    "years": {
+      "2026": "Ion starts 2026 as a farmer.",
+      "2027": "Ion, 2027 in fractured.",
+      "2028": "Ion, 2028 in fractured.",
+      "2029": "Ion, 2029 in fractured.",
+      "2030": "Ion, 2030 in fractured.",
+      "2031": "Ion, 2031 in fractured.",
+      "2032": "Ion, 2032 in fractured.",
+      "2033": "Ion, 2033 in fractured.",
+      "2034": "Ion, 2034 in fractured.",
+      "2035": "Ion, 2035 in fractured.",
+      "2036": "Ion, 2036 in fractured.",
+      "2037": "Ion, 2037 in fractured.",
+      "2038": "Ion, 2038 in fractured.",
+      "2039": "Ion, 2039 in fractured.",
+      "2040": "Ion, 2040 in fractured."
+    }
+  },
+  {
+    "id": "c03",
+    "name": "Ilinca",
+    "age2026": 27,
+    "level": "bucharest",
+    "home": [
+      26.1,
+      44.43
+    ],
+    "profile": {
+      "sex": "female",
+      "job": "developer",
+      "family": "Lives with family",
+      "bio": "Ilinca is a developer."
+    },
+    "archetype": "a01",
+    "years": {
+      "2026": "Ilinca starts 2026 as a developer.",
+      "2027": "Ilinca, 2027 in fractured.",
+      "2028": "Ilinca, 2028 in fractured.",
+      "2029": "Ilinca, 2029 in fractured.",
+      "2030": "Ilinca, 2030 in fractured.",
+      "2031": "Ilinca, 2031 in fractured.",
+      "2032": "Ilinca, 2032 in fractured.",
+      "2033": "Ilinca, 2033 in fractured.",
+      "2034": "Ilinca, 2034 in fractured.",
+      "2035": "Ilinca, 2035 in fractured.",
+      "2036": "Ilinca, 2036 in fractured.",
+      "2037": "Ilinca, 2037 in fractured.",
+      "2038": "Ilinca, 2038 in fractured.",
+      "2039": "Ilinca, 2039 in fractured.",
+      "2040": "Ilinca, 2040 in fractured."
+    }
+  }
+]

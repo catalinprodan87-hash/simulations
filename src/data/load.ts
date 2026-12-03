@@ -1,0 +1,79 @@
+import type { z } from 'zod';
+import {
+  FUTURE_FILES,
+  FUTURE_IDS,
+  SIM_FILES,
+  describeIssues,
+  futureFilePath,
+  type FutureData,
+  type FutureId,
+  type SimulationData,
+} from './schema';
+
+/** Base URL of a simulation's data folder (served from public/simulations/<id>/). */
+export const simulationBaseUrl = (id: string) => `${import.meta.env.BASE_URL}simulations/${id}/`;
+
+/**
+ * Fetch one JSON file. Returns `undefined` when the file is not there: a non-OK status, or a
+ * non-JSON answer such as a dev server's index.html fallback. Content arrives in stages, so an
+ * absent file is normal; a present file that fails its schema is an error.
+ */
+async function fetchJson<S extends z.ZodTypeAny>(base: string, rel: string, schema: S): Promise<z.infer<S> | undefined> {
+  const res = await fetch(base + rel);
+  if (!res.ok) return undefined;
+  const type = res.headers.get('Content-Type') ?? '';
+  if (type && !type.includes('json')) return undefined;
+  let raw: unknown;
+  try {
+    raw = await res.json();
+  } catch {
+    return undefined;
+  }
+  const parsed = schema.safeParse(raw);
+  if (!parsed.success) throw new Error(describeIssues(rel, parsed.error).join('\n'));
+  return parsed.data;
+}
+
+async function loadFuture(base: string, future: FutureId): Promise<FutureData> {
+  const [indicators, headlines, characters, populationMix, story] = await Promise.all([
+    fetchJson(base, futureFilePath(future, FUTURE_FILES.indicators.file), FUTURE_FILES.indicators.schema),
+    fetchJson(base, futureFilePath(future, FUTURE_FILES.headlines.file), FUTURE_FILES.headlines.schema),
+    fetchJson(base, futureFilePath(future, FUTURE_FILES.characters.file), FUTURE_FILES.characters.schema),
+    fetchJson(base, futureFilePath(future, FUTURE_FILES.populationMix.file), FUTURE_FILES.populationMix.schema),
+    fetchJson(base, futureFilePath(future, FUTURE_FILES.story.file), FUTURE_FILES.story.schema),
+  ]);
+  return {
+    indicators: indicators ?? [],
+    headlines: headlines ?? [],
+    characters: characters ?? [],
+    populationMix: populationMix ?? [],
+    story,
+  };
+}
+
+/** Load and parse every data file of a simulation. Rejects if the manifest is missing or any present file is invalid. */
+export async function loadSimulation(id: string): Promise<SimulationData> {
+  const base = simulationBaseUrl(id);
+  const manifest = await fetchJson(base, SIM_FILES.manifest.path, SIM_FILES.manifest.schema);
+  if (!manifest) throw new Error(`${SIM_FILES.manifest.path} missing for simulation "${id}"`);
+
+  const [baseline, sources, assumptions, archetypes, realityCheck, futureList] = await Promise.all([
+    fetchJson(base, SIM_FILES.baseline.path, SIM_FILES.baseline.schema),
+    fetchJson(base, SIM_FILES.sources.path, SIM_FILES.sources.schema),
+    fetchJson(base, SIM_FILES.assumptions.path, SIM_FILES.assumptions.schema),
+    fetchJson(base, SIM_FILES.archetypes.path, SIM_FILES.archetypes.schema),
+    fetchJson(base, SIM_FILES.realityCheck.path, SIM_FILES.realityCheck.schema),
+    Promise.all(FUTURE_IDS.map((f) => loadFuture(base, f))),
+  ]);
+
+  const futures = Object.fromEntries(FUTURE_IDS.map((f, i) => [f, futureList[i]])) as Record<FutureId, FutureData>;
+  return {
+    manifest,
+    baseline,
+    sources: sources ?? [],
+    assumptions: assumptions ?? [],
+    futures,
+    archetypes: archetypes ?? [],
+    realityCheck: realityCheck ?? [],
+  };
+}

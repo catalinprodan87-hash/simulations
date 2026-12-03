@@ -1,0 +1,740 @@
+[
+  {
+    "level": "world",
+    "indicator": "population",
+    "unit": "people",
+    "values": {
+      "2026": {
+        "value": 8200000000,
+        "confidence": "projection",
+        "source": "wpp2024"
+      },
+      "2027": {
+        "value": 8216400000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2028": {
+        "value": 8232800000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2029": {
+        "value": 8249200000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2030": {
+        "value": 8265600000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2031": {
+        "value": 8282000000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2032": {
+        "value": 8298400000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2033": {
+        "value": 8314800000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2034": {
+        "value": 8331200000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2035": {
+        "value": 8347600000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2036": {
+        "value": 8364000000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2037": {
+        "value": 8380400000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2038": {
+        "value": 8396800000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2039": {
+        "value": 8413200000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2040": {
+        "value": 8429600000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      }
+    }
+  },
+  {
+    "level": "romania",
+    "indicator": "population",
+    "unit": "people",
+    "values": {
+      "2026": {
+        "value": 19000000,
+        "confidence": "projection",
+        "source": "wpp2024"
+      },
+      "2027": {
+        "value": 19038000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2028": {
+        "value": 19076000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2029": {
+        "value": 19114000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2030": {
+        "value": 19152000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2031": {
+        "value": 19190000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2032": {
+        "value": 19228000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2033": {
+        "value": 19266000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2034": {
+        "value": 19304000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2035": {
+        "value": 19342000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2036": {
+        "value": 19380000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2037": {
+        "value": 19418000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2038": {
+        "value": 19456000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2039": {
+        "value": 19494000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2040": {
+        "value": 19532000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      }
+    }
+  },
+  {
+    "level": "bucharest",
+    "indicator": "population",
+    "unit": "people",
+    "values": {
+      "2026": {
+        "value": 1700000,
+        "confidence": "projection",
+        "source": "wpp2024"
+      },
+      "2027": {
+        "value": 1703400,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2028": {
+        "value": 1706800,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2029": {
+        "value": 1710200,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2030": {
+        "value": 1713600,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2031": {
+        "value": 1717000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2032": {
+        "value": 1720400,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2033": {
+        "value": 1723800,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2034": {
+        "value": 1727200,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2035": {
+        "value": 1730600,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2036": {
+        "value": 1734000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2037": {
+        "value": 1737400,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2038": {
+        "value": 1740800,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2039": {
+        "value": 1744200,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2040": {
+        "value": 1747600,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      }
+    }
+  },
+  {
+    "level": "world",
+    "indicator": "birthsPerWoman",
+    "unit": "births",
+    "values": {
+      "2026": {
+        "value": 2.2,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2027": {
+        "value": 2.18,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2028": {
+        "value": 2.16,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2029": {
+        "value": 2.14,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2030": {
+        "value": 2.11,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2031": {
+        "value": 2.09,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2032": {
+        "value": 2.07,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2033": {
+        "value": 2.05,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2034": {
+        "value": 2.03,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2035": {
+        "value": 2.01,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2036": {
+        "value": 1.99,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2037": {
+        "value": 1.96,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2038": {
+        "value": 1.94,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2039": {
+        "value": 1.92,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2040": {
+        "value": 1.9,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      }
+    }
+  },
+  {
+    "level": "world",
+    "indicator": "gdpPerPerson",
+    "unit": "USD (2021 PPP)",
+    "values": {
+      "2026": {
+        "value": 24000,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2027": {
+        "value": 24714.29,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2028": {
+        "value": 25428.57,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2029": {
+        "value": 26142.86,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2030": {
+        "value": 26857.14,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2031": {
+        "value": 27571.43,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2032": {
+        "value": 28285.71,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2033": {
+        "value": 29000,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2034": {
+        "value": 29714.29,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2035": {
+        "value": 30428.57,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2036": {
+        "value": 31142.86,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2037": {
+        "value": 31857.14,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2038": {
+        "value": 32571.43,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2039": {
+        "value": 33285.71,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2040": {
+        "value": 34000,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      }
+    }
+  },
+  {
+    "level": "world",
+    "indicator": "unemployment",
+    "unit": "%",
+    "values": {
+      "2026": {
+        "value": 5,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2027": {
+        "value": 5.21,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2028": {
+        "value": 5.43,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2029": {
+        "value": 5.64,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2030": {
+        "value": 5.86,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2031": {
+        "value": 6.07,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2032": {
+        "value": 6.29,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2033": {
+        "value": 6.5,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2034": {
+        "value": 6.71,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2035": {
+        "value": 6.93,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2036": {
+        "value": 7.14,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2037": {
+        "value": 7.36,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2038": {
+        "value": 7.57,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2039": {
+        "value": 7.79,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2040": {
+        "value": 8,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      }
+    }
+  },
+  {
+    "level": "world",
+    "indicator": "tasksAutomatedShare",
+    "unit": "%",
+    "values": {
+      "2026": {
+        "value": 10,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2027": {
+        "value": 12.5,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2028": {
+        "value": 15,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2029": {
+        "value": 17.5,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2030": {
+        "value": 20,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2031": {
+        "value": 22.5,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2032": {
+        "value": 25,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2033": {
+        "value": 27.5,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2034": {
+        "value": 30,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2035": {
+        "value": 32.5,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2036": {
+        "value": 35,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2037": {
+        "value": 37.5,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2038": {
+        "value": 40,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2039": {
+        "value": 42.5,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2040": {
+        "value": 45,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      }
+    }
+  },
+  {
+    "level": "world",
+    "indicator": "happiness",
+    "unit": "0–10",
+    "values": {
+      "2026": {
+        "value": 5.6,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2027": {
+        "value": 5.59,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2028": {
+        "value": 5.57,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2029": {
+        "value": 5.56,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2030": {
+        "value": 5.54,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2031": {
+        "value": 5.53,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2032": {
+        "value": 5.51,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2033": {
+        "value": 5.5,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2034": {
+        "value": 5.49,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2035": {
+        "value": 5.47,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2036": {
+        "value": 5.46,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2037": {
+        "value": 5.44,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2038": {
+        "value": 5.43,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2039": {
+        "value": 5.41,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2040": {
+        "value": 5.4,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      }
+    }
+  },
+  {
+    "level": "world",
+    "indicator": "conflictIntensity",
+    "unit": "index 0–100",
+    "values": {
+      "2026": {
+        "value": 40,
+        "confidence": "estimate",
+        "source": "wpp2024"
+      },
+      "2027": {
+        "value": 40.36,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2028": {
+        "value": 40.71,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2029": {
+        "value": 41.07,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2030": {
+        "value": 41.43,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2031": {
+        "value": 41.79,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2032": {
+        "value": 42.14,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2033": {
+        "value": 42.5,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2034": {
+        "value": 42.86,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2035": {
+        "value": 43.21,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2036": {
+        "value": 43.57,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2037": {
+        "value": 43.93,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2038": {
+        "value": 44.29,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2039": {
+        "value": 44.64,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      },
+      "2040": {
+        "value": 45,
+        "confidence": "speculative",
+        "assumption": "a-ai-speed"
+      }
+    }
+  }
+]

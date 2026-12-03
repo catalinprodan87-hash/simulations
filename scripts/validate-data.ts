@@ -1,0 +1,356 @@
+/*
+ * Validates simulation data (spec §8 and §13; plan Task 2).
+ *
+ *   npm run validate:data                      every simulation under public/simulations/
+ *   npm run validate:data -- <dir> [--partial]  one folder; --partial skips full-data-only rules
+ *
+ * Content is written in stages (baseline, then futures, then characters, stories...). A file that
+ * does not exist yet is *pending* and is listed, not failed. A file that exists but breaks a rule
+ * is an *error*, and the script exits 1. Rules that compare futures wait until the file exists in
+ * all three futures, so one agent finishing first never fails on another agent's missing file.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import type { z } from 'zod';
+import {
+  FIRST_YEAR,
+  FUTURE_FILES,
+  FUTURE_IDS,
+  KEY_INDICATORS,
+  LAST_YEAR,
+  LEVELS,
+  SIM_FILES,
+  YEARS,
+  describeIssues,
+  futureFilePath,
+  type Character,
+  type FutureId,
+  type Headline,
+  type IndicatorPoint,
+  type IndicatorSeries,
+  type Manifest,
+  type PopulationMix,
+  type Story,
+} from '../src/data/schema';
+
+export const MAX_UPDATE_CHARS = 280;
+export const MAX_NARRATION_CHARS = 240;
+export const CHARACTERS_PER_LEVEL = 10;
+export const STORY_SCENES = { min: 12, max: 18 } as const;
+export const STORY_MS = { min: 150_000, max: 210_000 } as const;
+export const SHARE_TOLERANCE = 0.5;
+export const MIN_SPREAD = 0.1;
+export const MIN_DISTINCT_KEY_INDICATORS = 4;
+
+export type ValidateOptions = {
+  /** Full-data mode: also apply rules that only make sense on the finished dataset (10 characters per level). */
+  full?: boolean;
+};
+
+export type Inspection = { errors: string[]; pending: string[] };
+
+type Loaded<T> = { status: 'absent' } | { status: 'invalid' } | { status: 'ok'; data: T };
+
+/** Read and parse one file; record schema or JSON errors; `absent` when the file isn't there yet. */
+function readFile<S extends z.ZodTypeAny>(dir: string, rel: string, schema: S, errors: string[]): Loaded<z.infer<S>> {
+  const file = path.join(dir, rel);
+  if (!fs.existsSync(file)) return { status: 'absent' };
+  let raw: unknown;
+  try {
+    raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (e) {
+    errors.push(`${rel}: invalid JSON (${(e as Error).message})`);
+    return { status: 'invalid' };
+  }
+  const parsed = schema.safeParse(raw);
+  if (!parsed.success) {
+    errors.push(...describeIssues(rel, parsed.error));
+    return { status: 'invalid' };
+  }
+  return { status: 'ok', data: parsed.data };
+}
+
+const ok = <T>(l: Loaded<T>): T | undefined => (l.status === 'ok' ? l.data : undefined);
+
+/** Every year 2026–2040 present, and no others. */
+function checkYears(file: string, label: string, record: Record<string, unknown>, errors: string[]) {
+  for (const y of YEARS) if (!(String(y) in record)) errors.push(`${file}: ${label} missing year ${y}`);
+  for (const key of Object.keys(record)) {
+    const y = Number(key);
+    if (!Number.isInteger(y) || y < FIRST_YEAR || y > LAST_YEAR) errors.push(`${file}: ${label} unexpected year ${key}`);
+  }
+}
+
+function checkYearInRange(file: string, label: string, year: number, errors: string[]) {
+  if (year < FIRST_YEAR || year > LAST_YEAR) errors.push(`${file}: ${label} unexpected year ${year}`);
+}
+
+type Refs = { sources: Set<string>; assumptions: Set<string> };
+
+/** Every number needs a source id or an assumption id, and the id must exist. */
+function checkPoint(file: string, label: string, point: IndicatorPoint, refs: Refs, errors: string[]) {
+  if (!point.source && !point.assumption) errors.push(`${file}: ${label} has no source or assumption`);
+  if (point.source && !refs.sources.has(point.source)) errors.push(`${file}: ${label} unknown source '${point.source}'`);
+  if (point.assumption && !refs.assumptions.has(point.assumption))
+    errors.push(`${file}: ${label} unknown assumption '${point.assumption}'`);
+}
+
+const seriesKey = (s: { level: string; indicator: string }) => `${s.level}/${s.indicator}`;
+
+function checkIndicators(file: string, series: IndicatorSeries[], manifest: Manifest, refs: Refs, errors: string[]) {
+  const known = new Set(manifest.indicators.map((i) => i.id));
+  const seen = new Set<string>();
+  for (const s of series) {
+    const key = seriesKey(s);
+    if (seen.has(key)) errors.push(`${file}: duplicate series ${key}`);
+    seen.add(key);
+    if (!known.has(s.indicator)) errors.push(`${file}: unknown indicator '${s.indicator}' (not in manifest.json indicators)`);
+    checkYears(file, key, s.values, errors);
+    for (const [year, point] of Object.entries(s.values)) checkPoint(file, `${key} ${year}`, point, refs, errors);
+  }
+  checkPopulationOrder(file, series, errors);
+}
+
+/** Population totals must nest: Bucharest < Romania < World, every year (spec §13 "population totals"). */
+function checkPopulationOrder(file: string, series: IndicatorSeries[], errors: string[]) {
+  const pop = (level: string) => series.find((s) => s.level === level && s.indicator === 'population')?.values;
+  const [world, romania, bucharest] = [pop('world'), pop('romania'), pop('bucharest')];
+  for (const y of YEARS) {
+    const w = world?.[y]?.value;
+    const r = romania?.[y]?.value;
+    const b = bucharest?.[y]?.value;
+    if ((b !== undefined && r !== undefined && b >= r) || (r !== undefined && w !== undefined && r >= w))
+      errors.push(`${file}: population order broken in ${y} (needs Bucharest < Romania < World)`);
+  }
+}
+
+function checkCharacters(file: string, characters: Character[], full: boolean, errors: string[]) {
+  for (const c of characters) {
+    checkYears(file, `character ${c.id}`, c.years, errors);
+    for (const [year, text] of Object.entries(c.years))
+      if (text.length > MAX_UPDATE_CHARS)
+        errors.push(`${file}: character ${c.id} ${year} update too long (${text.length} > ${MAX_UPDATE_CHARS} characters)`);
+  }
+  if (full)
+    for (const level of LEVELS) {
+      const n = characters.filter((c) => c.level === level).length;
+      if (n !== CHARACTERS_PER_LEVEL) errors.push(`${file}: expected ${CHARACTERS_PER_LEVEL} characters at ${level}, found ${n}`);
+    }
+}
+
+function checkPopulationMix(file: string, mixes: PopulationMix[], errors: string[]) {
+  for (const mix of mixes) {
+    checkYears(file, `population mix ${mix.level}`, mix.years, errors);
+    for (const [year, dists] of Object.entries(mix.years))
+      for (const [name, shares] of Object.entries(dists)) {
+        const sum = Object.values(shares).reduce((a, b) => a + b, 0);
+        if (Math.abs(sum - 100) > SHARE_TOLERANCE)
+          errors.push(`${file}: ${mix.level} ${year} ${name} shares sum to ${+sum.toFixed(2)}, expected 100 ± ${SHARE_TOLERANCE}`);
+      }
+  }
+}
+
+function checkStory(file: string, story: Story, errors: string[]) {
+  const n = story.scenes.length;
+  const ms = story.scenes.reduce((a, s) => a + s.durationMs, 0);
+  if (n < STORY_SCENES.min || n > STORY_SCENES.max || ms < STORY_MS.min || ms > STORY_MS.max)
+    errors.push(
+      `${file}: story length is ${n} scenes and ${ms / 1000} s; expected ${STORY_SCENES.min}–${STORY_SCENES.max} scenes and ${
+        STORY_MS.min / 1000
+      }–${STORY_MS.max / 1000} s`,
+    );
+  story.scenes.forEach((s, i) => {
+    checkYearInRange(file, `scene ${i + 1}`, s.year, errors);
+    if (s.narration.length > MAX_NARRATION_CHARS)
+      errors.push(`${file}: scene ${i + 1} narration too long (${s.narration.length} > ${MAX_NARRATION_CHARS} characters)`);
+  });
+}
+
+/** Run a cross-future rule only once the file exists (and parses) in all three futures. */
+function allFutures<T>(per: Record<FutureId, T | undefined>): Record<FutureId, T> | undefined {
+  return FUTURE_IDS.every((f) => per[f] !== undefined) ? (per as Record<FutureId, T>) : undefined;
+}
+
+function checkCharactersAcrossFutures(per: Record<FutureId, Character[]>, errors: string[]) {
+  const ids = new Set(FUTURE_IDS.flatMap((f) => per[f].map((c) => c.id)));
+  for (const id of ids) {
+    for (const f of FUTURE_IDS)
+      if (!per[f].some((c) => c.id === id)) errors.push(`futures/${f}/characters.json: character ${id} missing in ${f}`);
+    const starts = new Set(FUTURE_IDS.map((f) => per[f].find((c) => c.id === id)?.years[FIRST_YEAR]).filter((t) => t !== undefined));
+    if (starts.size > 1) errors.push(`characters: 2026 differs between futures for character ${id}`);
+  }
+}
+
+function checkIndicatorsAcrossFutures(per: Record<FutureId, IndicatorSeries[]>, errors: string[]) {
+  const keys = new Set(FUTURE_IDS.flatMap((f) => per[f].map(seriesKey)));
+  for (const key of keys) {
+    const starts = FUTURE_IDS.map((f) => per[f].find((s) => seriesKey(s) === key)?.values[FIRST_YEAR]?.value);
+    if (starts.every((v) => v !== undefined) && new Set(starts).size > 1)
+      errors.push(`indicators: 2026 differs between futures for ${key} (${starts.join(' / ')})`);
+  }
+
+  // Futures must feel clearly different (spec anti-goal): key indicators at world level in 2040.
+  const missing: string[] = [];
+  const flat: string[] = [];
+  let distinct = 0;
+  for (const id of KEY_INDICATORS) {
+    const vals = FUTURE_IDS.map((f) => per[f].find((s) => s.level === 'world' && s.indicator === id)?.values[LAST_YEAR]?.value);
+    if (vals.some((v) => v === undefined)) {
+      missing.push(id);
+      continue;
+    }
+    const nums = vals as number[];
+    const mean = nums.reduce((a, b) => a + b, 0) / nums.length;
+    const spread = Math.abs(mean) < 1e-9 ? 0 : (Math.max(...nums) - Math.min(...nums)) / Math.abs(mean);
+    if (spread >= MIN_SPREAD - 1e-9) distinct++;
+    else flat.push(`${id} ${(spread * 100).toFixed(1)}%`);
+  }
+  if (distinct < MIN_DISTINCT_KEY_INDICATORS) {
+    const detail = [
+      flat.length ? `below 10%: ${flat.sort().join(', ')}` : '',
+      missing.length ? `missing: ${missing.sort().join(', ')}` : '',
+    ]
+      .filter(Boolean)
+      .join('; ');
+    errors.push(
+      `indicators: futures too similar: only ${distinct} of ${KEY_INDICATORS.length} key indicators differ by ≥10% at world level in ${LAST_YEAR}, need ${MIN_DISTINCT_KEY_INDICATORS} (${detail})`,
+    );
+  }
+}
+
+function checkHeadlinesAcrossFutures(per: Record<FutureId, Headline[]>, errors: string[]) {
+  const opening = (hs: Headline[]) =>
+    JSON.stringify(
+      hs
+        .filter((h) => h.year === FIRST_YEAR)
+        .map((h) => [h.level, h.theme, h.title, h.blurb])
+        .sort(),
+    );
+  if (new Set(FUTURE_IDS.map((f) => opening(per[f]))).size > 1)
+    errors.push('headlines: 2026 differs between futures (2026 headlines are real events and must be identical)');
+}
+
+/** Validate one simulation folder. Returns the errors and the files not written yet. */
+export function inspectSimulation(dir: string, options: ValidateOptions = {}): Inspection {
+  const full = options.full ?? true;
+  const errors: string[] = [];
+  const pending: string[] = [];
+  const track = <T>(rel: string, l: Loaded<T>) => {
+    if (l.status === 'absent') pending.push(rel);
+    return ok(l);
+  };
+
+  const manifestFile = readFile(dir, SIM_FILES.manifest.path, SIM_FILES.manifest.schema, errors);
+  if (manifestFile.status === 'absent') return { errors: [`${SIM_FILES.manifest.path} missing`], pending };
+  const manifest = ok(manifestFile);
+
+  const sources = track(SIM_FILES.sources.path, readFile(dir, SIM_FILES.sources.path, SIM_FILES.sources.schema, errors));
+  const assumptions = track(
+    SIM_FILES.assumptions.path,
+    readFile(dir, SIM_FILES.assumptions.path, SIM_FILES.assumptions.schema, errors),
+  );
+  const refs: Refs = {
+    sources: new Set((sources ?? []).map((s) => s.id)),
+    assumptions: new Set((assumptions ?? []).map((a) => a.id)),
+  };
+
+  const baseline = track(SIM_FILES.baseline.path, readFile(dir, SIM_FILES.baseline.path, SIM_FILES.baseline.schema, errors));
+  baseline?.values.forEach((v) => checkPoint(SIM_FILES.baseline.path, `${seriesKey(v)}`, v, refs, errors));
+
+  track(SIM_FILES.archetypes.path, readFile(dir, SIM_FILES.archetypes.path, SIM_FILES.archetypes.schema, errors));
+  const reality = track(
+    SIM_FILES.realityCheck.path,
+    readFile(dir, SIM_FILES.realityCheck.path, SIM_FILES.realityCheck.schema, errors),
+  );
+  reality?.forEach((row) => {
+    if (!refs.sources.has(row.source))
+      errors.push(`${SIM_FILES.realityCheck.path}: ${seriesKey(row)} ${row.year} unknown source '${row.source}'`);
+  });
+
+  const indicators = {} as Record<FutureId, IndicatorSeries[] | undefined>;
+  const headlines = {} as Record<FutureId, Headline[] | undefined>;
+  const characters = {} as Record<FutureId, Character[] | undefined>;
+
+  for (const f of FUTURE_IDS) {
+    const rel = (file: string) => futureFilePath(f, file);
+    const read = <K extends keyof typeof FUTURE_FILES>(key: K) =>
+      track(rel(FUTURE_FILES[key].file), readFile(dir, rel(FUTURE_FILES[key].file), FUTURE_FILES[key].schema, errors));
+
+    indicators[f] = read('indicators') as IndicatorSeries[] | undefined;
+    if (indicators[f] && manifest) checkIndicators(rel(FUTURE_FILES.indicators.file), indicators[f]!, manifest, refs, errors);
+
+    headlines[f] = read('headlines') as Headline[] | undefined;
+    headlines[f]?.forEach((h, i) => checkYearInRange(rel(FUTURE_FILES.headlines.file), `headline ${i + 1}`, h.year, errors));
+
+    characters[f] = read('characters') as Character[] | undefined;
+    if (characters[f]) checkCharacters(rel(FUTURE_FILES.characters.file), characters[f]!, full, errors);
+
+    const mix = read('populationMix') as PopulationMix[] | undefined;
+    if (mix) checkPopulationMix(rel(FUTURE_FILES.populationMix.file), mix, errors);
+
+    const story = read('story') as Story | undefined;
+    if (story) checkStory(rel(FUTURE_FILES.story.file), story, errors);
+  }
+
+  const allIndicators = allFutures(indicators);
+  if (allIndicators) checkIndicatorsAcrossFutures(allIndicators, errors);
+  const allHeadlines = allFutures(headlines);
+  if (allHeadlines) checkHeadlinesAcrossFutures(allHeadlines, errors);
+  const allCharacters = allFutures(characters);
+  if (allCharacters) checkCharactersAcrossFutures(allCharacters, errors);
+
+  return { errors, pending };
+}
+
+/** Errors only; an empty list means valid (files not yet written are not errors). */
+export function validateSimulation(dir: string, options: ValidateOptions = {}): string[] {
+  return inspectSimulation(dir, options).errors;
+}
+
+// ---------------------------------------------------------------- CLI
+
+const SIMULATIONS_ROOT = path.join(process.cwd(), 'public', 'simulations');
+
+function report(label: string, { errors, pending }: Inspection): void {
+  console.log(`\n${label}`);
+  if (errors.length === 0) console.log('  ✓ no errors');
+  for (const e of errors) console.log(`  ✗ ${e}`);
+  if (pending.length) console.log(`  … ${pending.length} file(s) not written yet: ${pending.join(', ')}`);
+}
+
+function main(argv: string[]): number {
+  const full = !argv.includes('--partial');
+  const dirs = argv.filter((a) => !a.startsWith('--'));
+  let errorCount = 0;
+
+  if (dirs.length > 0) {
+    for (const d of dirs) {
+      const result = inspectSimulation(path.resolve(d), { full });
+      report(`${d} (${full ? 'full' : 'partial'} mode)`, result);
+      errorCount += result.errors.length;
+    }
+  } else {
+    const registryPath = path.join(SIMULATIONS_ROOT, 'registry.json');
+    const registry: { id: string; status: string }[] = fs.existsSync(registryPath)
+      ? JSON.parse(fs.readFileSync(registryPath, 'utf8'))
+      : [];
+    const folders = fs.existsSync(SIMULATIONS_ROOT)
+      ? fs.readdirSync(SIMULATIONS_ROOT).filter((e) => fs.statSync(path.join(SIMULATIONS_ROOT, e)).isDirectory())
+      : [];
+    for (const entry of registry.filter((r) => r.status === 'live' && !folders.includes(r.id)))
+      console.log(`\n${entry.id}\n  … no data folder yet (public/simulations/${entry.id}/)`);
+    for (const folder of folders) {
+      const result = inspectSimulation(path.join(SIMULATIONS_ROOT, folder), { full });
+      report(`${folder} (${full ? 'full' : 'partial'} mode)`, result);
+      errorCount += result.errors.length;
+    }
+  }
+
+  console.log(errorCount === 0 ? '\nvalidate:data passed' : `\nvalidate:data failed with ${errorCount} error(s)`);
+  return errorCount === 0 ? 0 : 1;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  process.exit(main(process.argv.slice(2)));
+}
