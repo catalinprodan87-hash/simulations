@@ -1,0 +1,14 @@
+[
+  {
+    "id": "mankind-2040",
+    "title": "Mankind 2040",
+    "tagline": "How the world could look in 2040",
+    "status": "live"
+  },
+  {
+    "id": "next",
+    "title": "Next simulation",
+    "tagline": "A new question about the future, in the works",
+    "status": "soon"
+  }
+]
