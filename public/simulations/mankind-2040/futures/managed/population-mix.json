@@ -59,9 +59,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 30.0,
+          "low": 30.1,
           "ok": 45.0,
-          "good": 25.0
+          "good": 24.9
         }
       },
       "2028": {
@@ -78,10 +78,10 @@
           "unemployed": 2.6,
           "retired": 9.5,
           "home": 8.6,
-          "farming": 10.7,
+          "farming": 10.6,
           "trades": 10.5,
           "services": 8.5,
-          "office": 3.7,
+          "office": 3.8,
           "care": 2.8,
           "education": 1.6,
           "tech": 1.1,
@@ -90,9 +90,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 29.8,
+          "low": 29.9,
           "ok": 44.9,
-          "good": 25.3
+          "good": 25.2
         }
       },
       "2029": {
@@ -110,9 +110,9 @@
           "retired": 9.7,
           "home": 8.5,
           "farming": 10.5,
-          "trades": 10.8,
+          "trades": 10.7,
           "services": 8.5,
-          "office": 3.6,
+          "office": 3.7,
           "care": 2.9,
           "education": 1.6,
           "tech": 1.1,
@@ -122,8 +122,8 @@
         },
         "moods": {
           "low": 29.6,
-          "ok": 44.9,
-          "good": 25.5
+          "ok": 45.0,
+          "good": 25.4
         }
       },
       "2030": {
@@ -141,9 +141,9 @@
           "retired": 10.0,
           "home": 8.3,
           "farming": 10.3,
-          "trades": 11.1,
+          "trades": 11.0,
           "services": 8.5,
-          "office": 3.5,
+          "office": 3.6,
           "care": 3.0,
           "education": 1.7,
           "tech": 1.1,
@@ -153,8 +153,8 @@
         },
         "moods": {
           "low": 29.4,
-          "ok": 44.9,
-          "good": 25.7
+          "ok": 45.0,
+          "good": 25.6
         }
       },
       "2031": {
@@ -172,9 +172,9 @@
           "retired": 10.3,
           "home": 8.2,
           "farming": 10.0,
-          "trades": 11.3,
+          "trades": 11.2,
           "services": 8.5,
-          "office": 3.4,
+          "office": 3.5,
           "care": 3.1,
           "education": 1.7,
           "tech": 1.2,
@@ -183,9 +183,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 29.1,
-          "ok": 44.9,
-          "good": 26.0
+          "low": 28.9,
+          "ok": 45.2,
+          "good": 25.9
         }
       },
       "2032": {
@@ -203,9 +203,9 @@
           "retired": 10.5,
           "home": 8.1,
           "farming": 9.8,
-          "trades": 11.6,
+          "trades": 11.5,
           "services": 8.5,
-          "office": 3.4,
+          "office": 3.5,
           "care": 3.1,
           "education": 1.7,
           "tech": 1.2,
@@ -214,8 +214,8 @@
           "creative": 0.6
         },
         "moods": {
-          "low": 28.8,
-          "ok": 44.9,
+          "low": 28.4,
+          "ok": 45.3,
           "good": 26.3
         }
       },
@@ -234,9 +234,9 @@
           "retired": 10.8,
           "home": 8.0,
           "farming": 9.8,
-          "trades": 11.7,
+          "trades": 11.6,
           "services": 8.5,
-          "office": 3.3,
+          "office": 3.4,
           "care": 3.2,
           "education": 1.8,
           "tech": 1.2,
@@ -245,9 +245,9 @@
           "creative": 0.6
         },
         "moods": {
-          "low": 28.6,
-          "ok": 44.9,
-          "good": 26.5
+          "low": 28.0,
+          "ok": 45.4,
+          "good": 26.6
         }
       },
       "2034": {
@@ -265,9 +265,9 @@
           "retired": 11.0,
           "home": 7.9,
           "farming": 9.7,
-          "trades": 11.9,
+          "trades": 11.8,
           "services": 8.5,
-          "office": 3.2,
+          "office": 3.3,
           "care": 3.3,
           "education": 1.8,
           "tech": 1.2,
@@ -276,9 +276,9 @@
           "creative": 0.6
         },
         "moods": {
-          "low": 28.3,
-          "ok": 44.9,
-          "good": 26.8
+          "low": 27.5,
+          "ok": 45.6,
+          "good": 26.9
         }
       },
       "2035": {
@@ -296,9 +296,9 @@
           "retired": 11.2,
           "home": 7.8,
           "farming": 9.7,
-          "trades": 12.0,
+          "trades": 11.9,
           "services": 8.5,
-          "office": 3.2,
+          "office": 3.3,
           "care": 3.3,
           "education": 1.8,
           "tech": 1.3,
@@ -307,9 +307,9 @@
           "creative": 0.6
         },
         "moods": {
-          "low": 28.0,
-          "ok": 44.9,
-          "good": 27.1
+          "low": 27.1,
+          "ok": 45.7,
+          "good": 27.2
         }
       },
       "2036": {
@@ -327,9 +327,9 @@
           "retired": 11.4,
           "home": 7.8,
           "farming": 9.5,
-          "trades": 12.1,
+          "trades": 12.0,
           "services": 8.5,
-          "office": 3.1,
+          "office": 3.2,
           "care": 3.4,
           "education": 1.8,
           "tech": 1.3,
@@ -338,9 +338,9 @@
           "creative": 0.6
         },
         "moods": {
-          "low": 27.8,
-          "ok": 44.9,
-          "good": 27.3
+          "low": 26.7,
+          "ok": 45.8,
+          "good": 27.5
         }
       },
       "2037": {
@@ -358,9 +358,9 @@
           "retired": 11.6,
           "home": 7.7,
           "farming": 9.5,
-          "trades": 12.2,
+          "trades": 12.1,
           "services": 8.5,
-          "office": 3.0,
+          "office": 3.1,
           "care": 3.4,
           "education": 1.8,
           "tech": 1.3,
@@ -369,9 +369,9 @@
           "creative": 0.6
         },
         "moods": {
-          "low": 27.4,
-          "ok": 45.0,
-          "good": 27.6
+          "low": 26.2,
+          "ok": 45.9,
+          "good": 27.9
         }
       },
       "2038": {
@@ -389,9 +389,9 @@
           "retired": 11.8,
           "home": 7.6,
           "farming": 9.4,
-          "trades": 12.3,
+          "trades": 12.2,
           "services": 8.5,
-          "office": 3.0,
+          "office": 3.1,
           "care": 3.5,
           "education": 1.9,
           "tech": 1.3,
@@ -400,9 +400,9 @@
           "creative": 0.6
         },
         "moods": {
-          "low": 27.2,
-          "ok": 44.8,
-          "good": 28.0
+          "low": 25.7,
+          "ok": 46.1,
+          "good": 28.2
         }
       },
       "2039": {
@@ -420,9 +420,9 @@
           "retired": 12.0,
           "home": 7.6,
           "farming": 9.2,
-          "trades": 12.3,
+          "trades": 12.2,
           "services": 8.5,
-          "office": 3.0,
+          "office": 3.1,
           "care": 3.5,
           "education": 1.9,
           "tech": 1.3,
@@ -431,9 +431,9 @@
           "creative": 0.6
         },
         "moods": {
-          "low": 26.9,
-          "ok": 44.8,
-          "good": 28.3
+          "low": 25.2,
+          "ok": 46.2,
+          "good": 28.6
         }
       },
       "2040": {
@@ -451,9 +451,9 @@
           "retired": 12.1,
           "home": 7.5,
           "farming": 9.2,
-          "trades": 12.4,
+          "trades": 12.3,
           "services": 8.5,
-          "office": 2.9,
+          "office": 3.0,
           "care": 3.6,
           "education": 1.9,
           "tech": 1.3,
@@ -462,9 +462,9 @@
           "creative": 0.6
         },
         "moods": {
-          "low": 26.6,
-          "ok": 44.7,
-          "good": 28.7
+          "low": 24.7,
+          "ok": 46.3,
+          "good": 29.0
         }
       }
     }
@@ -529,9 +529,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 20.4,
-          "ok": 45.0,
-          "good": 34.6
+          "low": 20.6,
+          "ok": 44.9,
+          "good": 34.5
         }
       },
       "2028": {
@@ -560,9 +560,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 20.1,
+          "low": 20.0,
           "ok": 45.0,
-          "good": 34.9
+          "good": 35.0
         }
       },
       "2029": {
@@ -591,9 +591,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 19.8,
-          "ok": 44.9,
-          "good": 35.3
+          "low": 19.3,
+          "ok": 45.3,
+          "good": 35.4
         }
       },
       "2030": {
@@ -611,9 +611,9 @@
           "retired": 25.6,
           "home": 6.5,
           "farming": 4.7,
-          "trades": 11.5,
+          "trades": 11.4,
           "services": 8.9,
-          "office": 4.5,
+          "office": 4.6,
           "care": 3.3,
           "education": 2.1,
           "tech": 1.6,
@@ -622,9 +622,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 19.5,
-          "ok": 44.9,
-          "good": 35.6
+          "low": 18.8,
+          "ok": 45.4,
+          "good": 35.8
         }
       },
       "2031": {
@@ -642,9 +642,9 @@
           "retired": 25.9,
           "home": 6.4,
           "farming": 4.6,
-          "trades": 11.6,
+          "trades": 11.5,
           "services": 8.8,
-          "office": 4.4,
+          "office": 4.5,
           "care": 3.4,
           "education": 2.1,
           "tech": 1.6,
@@ -653,9 +653,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 19.2,
-          "ok": 44.9,
-          "good": 35.9
+          "low": 18.4,
+          "ok": 45.5,
+          "good": 36.1
         }
       },
       "2032": {
@@ -673,9 +673,9 @@
           "retired": 26.4,
           "home": 6.3,
           "farming": 4.5,
-          "trades": 11.6,
+          "trades": 11.5,
           "services": 8.7,
-          "office": 4.2,
+          "office": 4.3,
           "care": 3.4,
           "education": 2.2,
           "tech": 1.7,
@@ -684,9 +684,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 19.0,
-          "ok": 44.8,
-          "good": 36.2
+          "low": 17.9,
+          "ok": 45.6,
+          "good": 36.5
         }
       },
       "2033": {
@@ -704,9 +704,9 @@
           "retired": 26.8,
           "home": 6.1,
           "farming": 4.4,
-          "trades": 11.7,
+          "trades": 11.5,
           "services": 8.6,
-          "office": 4.1,
+          "office": 4.3,
           "care": 3.5,
           "education": 2.2,
           "tech": 1.7,
@@ -715,9 +715,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 18.8,
-          "ok": 44.8,
-          "good": 36.4
+          "low": 17.5,
+          "ok": 45.7,
+          "good": 36.8
         }
       },
       "2034": {
@@ -735,9 +735,9 @@
           "retired": 27.2,
           "home": 6.0,
           "farming": 4.3,
-          "trades": 11.7,
-          "services": 8.6,
-          "office": 4.0,
+          "trades": 11.6,
+          "services": 8.5,
+          "office": 4.2,
           "care": 3.5,
           "education": 2.2,
           "tech": 1.7,
@@ -746,9 +746,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 18.5,
-          "ok": 44.8,
-          "good": 36.7
+          "low": 17.0,
+          "ok": 45.9,
+          "good": 37.1
         }
       },
       "2035": {
@@ -766,9 +766,9 @@
           "retired": 27.6,
           "home": 5.9,
           "farming": 4.2,
-          "trades": 11.7,
-          "services": 8.4,
-          "office": 3.9,
+          "trades": 11.6,
+          "services": 8.3,
+          "office": 4.1,
           "care": 3.6,
           "education": 2.2,
           "tech": 1.7,
@@ -777,9 +777,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 18.3,
-          "ok": 44.7,
-          "good": 37.0
+          "low": 16.6,
+          "ok": 46.0,
+          "good": 37.4
         }
       },
       "2036": {
@@ -797,9 +797,9 @@
           "retired": 28.0,
           "home": 5.8,
           "farming": 4.1,
-          "trades": 11.8,
+          "trades": 11.5,
           "services": 8.3,
-          "office": 3.8,
+          "office": 4.1,
           "care": 3.6,
           "education": 2.2,
           "tech": 1.7,
@@ -808,9 +808,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 18.0,
-          "ok": 44.8,
-          "good": 37.2
+          "low": 16.2,
+          "ok": 46.1,
+          "good": 37.7
         }
       },
       "2037": {
@@ -828,9 +828,9 @@
           "retired": 28.3,
           "home": 5.7,
           "farming": 4.1,
-          "trades": 11.8,
-          "services": 8.3,
-          "office": 3.7,
+          "trades": 11.6,
+          "services": 8.2,
+          "office": 4.0,
           "care": 3.6,
           "education": 2.2,
           "tech": 1.7,
@@ -839,9 +839,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 17.8,
-          "ok": 44.7,
-          "good": 37.5
+          "low": 15.7,
+          "ok": 46.2,
+          "good": 38.1
         }
       },
       "2038": {
@@ -859,9 +859,9 @@
           "retired": 28.6,
           "home": 5.6,
           "farming": 4.0,
-          "trades": 11.8,
-          "services": 8.4,
-          "office": 3.6,
+          "trades": 11.6,
+          "services": 8.3,
+          "office": 3.9,
           "care": 3.7,
           "education": 2.2,
           "tech": 1.7,
@@ -870,9 +870,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 17.6,
-          "ok": 44.6,
-          "good": 37.8
+          "low": 15.3,
+          "ok": 46.3,
+          "good": 38.4
         }
       },
       "2039": {
@@ -890,9 +890,9 @@
           "retired": 28.9,
           "home": 5.5,
           "farming": 3.9,
-          "trades": 11.8,
-          "services": 8.4,
-          "office": 3.5,
+          "trades": 11.6,
+          "services": 8.3,
+          "office": 3.8,
           "care": 3.7,
           "education": 2.2,
           "tech": 1.7,
@@ -901,9 +901,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 17.4,
-          "ok": 44.5,
-          "good": 38.1
+          "low": 14.9,
+          "ok": 46.4,
+          "good": 38.7
         }
       },
       "2040": {
@@ -921,9 +921,9 @@
           "retired": 29.2,
           "home": 5.4,
           "farming": 3.9,
-          "trades": 11.8,
-          "services": 8.3,
-          "office": 3.5,
+          "trades": 11.6,
+          "services": 8.2,
+          "office": 3.8,
           "care": 3.7,
           "education": 2.2,
           "tech": 1.7,
@@ -932,9 +932,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 17.2,
-          "ok": 44.5,
-          "good": 38.3
+          "low": 14.5,
+          "ok": 46.5,
+          "good": 39.0
         }
       }
     }
@@ -989,8 +989,8 @@
           "home": 3.9,
           "farming": 0.0,
           "trades": 8.1,
-          "services": 10.4,
-          "office": 11.5,
+          "services": 10.3,
+          "office": 11.6,
           "care": 4.2,
           "education": 2.6,
           "tech": 5.1,
@@ -999,8 +999,8 @@
           "creative": 1.5
         },
         "moods": {
-          "low": 18.3,
-          "ok": 45.1,
+          "low": 18.6,
+          "ok": 44.8,
           "good": 36.6
         }
       },
@@ -1020,8 +1020,8 @@
           "home": 3.8,
           "farming": 0.0,
           "trades": 8.3,
-          "services": 10.2,
-          "office": 11.0,
+          "services": 10.0,
+          "office": 11.2,
           "care": 4.3,
           "education": 2.6,
           "tech": 5.3,
@@ -1030,9 +1030,9 @@
           "creative": 1.5
         },
         "moods": {
-          "low": 18.0,
-          "ok": 45.0,
-          "good": 37.0
+          "low": 18.3,
+          "ok": 44.9,
+          "good": 36.8
         }
       },
       "2029": {
@@ -1050,9 +1050,9 @@
           "retired": 22.5,
           "home": 3.7,
           "farming": 0.0,
-          "trades": 8.4,
-          "services": 10.3,
-          "office": 10.5,
+          "trades": 8.3,
+          "services": 10.1,
+          "office": 10.8,
           "care": 4.5,
           "education": 2.6,
           "tech": 5.4,
@@ -1061,9 +1061,9 @@
           "creative": 1.5
         },
         "moods": {
-          "low": 17.8,
-          "ok": 44.8,
-          "good": 37.4
+          "low": 17.9,
+          "ok": 44.9,
+          "good": 37.2
         }
       },
       "2030": {
@@ -1081,20 +1081,20 @@
           "retired": 22.7,
           "home": 3.6,
           "farming": 0.0,
-          "trades": 8.5,
-          "services": 10.0,
-          "office": 10.2,
-          "care": 4.6,
+          "trades": 8.4,
+          "services": 9.9,
+          "office": 10.6,
+          "care": 4.5,
           "education": 2.7,
-          "tech": 5.5,
+          "tech": 5.4,
           "transport": 2.8,
           "public": 2.9,
           "creative": 1.6
         },
         "moods": {
-          "low": 17.5,
-          "ok": 44.9,
-          "good": 37.6
+          "low": 17.4,
+          "ok": 45.1,
+          "good": 37.5
         }
       },
       "2031": {
@@ -1112,20 +1112,20 @@
           "retired": 22.9,
           "home": 3.5,
           "farming": 0.0,
-          "trades": 8.5,
-          "services": 10.2,
-          "office": 9.8,
-          "care": 4.7,
+          "trades": 8.4,
+          "services": 10.1,
+          "office": 10.2,
+          "care": 4.6,
           "education": 2.7,
-          "tech": 5.6,
+          "tech": 5.5,
           "transport": 2.7,
           "public": 2.9,
           "creative": 1.6
         },
         "moods": {
-          "low": 17.2,
-          "ok": 44.9,
-          "good": 37.9
+          "low": 17.0,
+          "ok": 45.2,
+          "good": 37.8
         }
       },
       "2032": {
@@ -1143,20 +1143,20 @@
           "retired": 23.3,
           "home": 3.4,
           "farming": 0.0,
-          "trades": 8.5,
-          "services": 10.0,
-          "office": 9.5,
+          "trades": 8.4,
+          "services": 9.8,
+          "office": 9.9,
           "care": 4.8,
           "education": 2.7,
-          "tech": 5.6,
+          "tech": 5.5,
           "transport": 2.7,
           "public": 2.8,
           "creative": 1.6
         },
         "moods": {
-          "low": 17.0,
-          "ok": 44.8,
-          "good": 38.2
+          "low": 16.6,
+          "ok": 45.3,
+          "good": 38.1
         }
       },
       "2033": {
@@ -1174,19 +1174,19 @@
           "retired": 23.5,
           "home": 3.3,
           "farming": 0.0,
-          "trades": 8.6,
-          "services": 10.0,
-          "office": 9.2,
+          "trades": 8.5,
+          "services": 9.8,
+          "office": 9.6,
           "care": 4.8,
           "education": 2.7,
-          "tech": 5.7,
+          "tech": 5.6,
           "transport": 2.7,
           "public": 2.8,
           "creative": 1.6
         },
         "moods": {
-          "low": 16.8,
-          "ok": 44.8,
+          "low": 16.2,
+          "ok": 45.4,
           "good": 38.4
         }
       },
@@ -1205,19 +1205,19 @@
           "retired": 23.7,
           "home": 3.3,
           "farming": 0.0,
-          "trades": 8.6,
-          "services": 9.8,
-          "office": 9.0,
+          "trades": 8.5,
+          "services": 9.6,
+          "office": 9.4,
           "care": 4.9,
           "education": 2.8,
-          "tech": 5.7,
+          "tech": 5.6,
           "transport": 2.6,
           "public": 2.8,
           "creative": 1.6
         },
         "moods": {
-          "low": 16.5,
-          "ok": 44.8,
+          "low": 15.8,
+          "ok": 45.5,
           "good": 38.7
         }
       },
@@ -1236,19 +1236,19 @@
           "retired": 24.1,
           "home": 3.2,
           "farming": 0.0,
-          "trades": 8.6,
-          "services": 9.6,
-          "office": 8.7,
-          "care": 4.9,
+          "trades": 8.5,
+          "services": 9.5,
+          "office": 9.1,
+          "care": 4.8,
           "education": 2.8,
-          "tech": 5.8,
+          "tech": 5.7,
           "transport": 2.6,
           "public": 2.8,
           "creative": 1.6
         },
         "moods": {
-          "low": 16.3,
-          "ok": 44.7,
+          "low": 15.4,
+          "ok": 45.6,
           "good": 39.0
         }
       },
@@ -1267,20 +1267,20 @@
           "retired": 24.2,
           "home": 3.1,
           "farming": 0.0,
-          "trades": 8.6,
-          "services": 9.5,
-          "office": 8.5,
+          "trades": 8.5,
+          "services": 9.3,
+          "office": 8.9,
           "care": 5.0,
           "education": 2.8,
-          "tech": 5.8,
+          "tech": 5.7,
           "transport": 2.6,
           "public": 2.8,
           "creative": 1.6
         },
         "moods": {
-          "low": 16.1,
-          "ok": 44.7,
-          "good": 39.2
+          "low": 15.1,
+          "ok": 45.6,
+          "good": 39.3
         }
       },
       "2037": {
@@ -1298,9 +1298,9 @@
           "retired": 24.5,
           "home": 3.1,
           "farming": 0.0,
-          "trades": 8.6,
-          "services": 9.6,
-          "office": 8.3,
+          "trades": 8.5,
+          "services": 9.3,
+          "office": 8.7,
           "care": 5.0,
           "education": 2.8,
           "tech": 5.8,
@@ -1309,9 +1309,9 @@
           "creative": 1.6
         },
         "moods": {
-          "low": 15.8,
-          "ok": 44.7,
-          "good": 39.5
+          "low": 14.7,
+          "ok": 45.7,
+          "good": 39.6
         }
       },
       "2038": {
@@ -1329,19 +1329,19 @@
           "retired": 24.7,
           "home": 3.1,
           "farming": 0.0,
-          "trades": 8.7,
-          "services": 9.5,
-          "office": 8.1,
+          "trades": 8.6,
+          "services": 9.4,
+          "office": 8.4,
           "care": 5.0,
           "education": 2.8,
-          "tech": 5.8,
+          "tech": 5.7,
           "transport": 2.5,
           "public": 2.7,
           "creative": 1.6
         },
         "moods": {
-          "low": 15.6,
-          "ok": 44.5,
+          "low": 14.2,
+          "ok": 45.9,
           "good": 39.9
         }
       },
@@ -1360,20 +1360,20 @@
           "retired": 25.0,
           "home": 3.0,
           "farming": 0.0,
-          "trades": 8.6,
-          "services": 9.5,
-          "office": 7.9,
+          "trades": 8.5,
+          "services": 9.4,
+          "office": 8.2,
           "care": 5.0,
           "education": 2.8,
-          "tech": 5.8,
+          "tech": 5.7,
           "transport": 2.5,
           "public": 2.7,
           "creative": 1.6
         },
         "moods": {
-          "low": 15.3,
-          "ok": 44.5,
-          "good": 40.2
+          "low": 13.8,
+          "ok": 45.9,
+          "good": 40.3
         }
       },
       "2040": {
@@ -1391,19 +1391,19 @@
           "retired": 25.2,
           "home": 3.0,
           "farming": 0.0,
-          "trades": 8.6,
-          "services": 9.2,
-          "office": 7.8,
+          "trades": 8.5,
+          "services": 9.1,
+          "office": 8.1,
           "care": 5.1,
           "education": 2.8,
-          "tech": 5.9,
+          "tech": 5.8,
           "transport": 2.4,
           "public": 2.7,
           "creative": 1.6
         },
         "moods": {
-          "low": 15.0,
-          "ok": 44.4,
+          "low": 13.3,
+          "ok": 46.1,
           "good": 40.6
         }
       }

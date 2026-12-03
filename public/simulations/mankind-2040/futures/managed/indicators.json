@@ -680,72 +680,72 @@
         "note": "WEF Future of Jobs 2025: employers say 22% of tasks are done mainly by technology in 2025 and expect about 34% by 2030; straight-line to 2026 = 24%. Survey of large employers, so it describes the formal economy."
       },
       "2027": {
-        "value": 26.5,
+        "value": 25.8,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2028": {
-        "value": 29.0,
+        "value": 27.6,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2029": {
-        "value": 31.4,
+        "value": 29.4,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2030": {
-        "value": 33.5,
+        "value": 31,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2031": {
-        "value": 35.2,
+        "value": 32.6,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2032": {
-        "value": 36.6,
+        "value": 34.1,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2033": {
-        "value": 38.0,
+        "value": 35.5,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2034": {
-        "value": 39.3,
+        "value": 36.8,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2035": {
-        "value": 40.5,
+        "value": 38,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2036": {
-        "value": 41.6,
+        "value": 39.1,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2037": {
-        "value": 42.6,
+        "value": 40.1,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2038": {
-        "value": 43.5,
+        "value": 41,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2039": {
-        "value": 44.3,
+        "value": 41.8,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2040": {
-        "value": 45,
+        "value": 42.5,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       }
@@ -763,67 +763,67 @@
         "note": "Microsoft AI diffusion measure: 18.8% of the world working-age population in June 2026; 16.3% in the second half of 2025 (Microsoft's January 2026 report, source ms-ai-diffusion-2025h2)."
       },
       "2027": {
-        "value": 26.0,
+        "value": 23.8,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2028": {
-        "value": 33.5,
+        "value": 28.8,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2029": {
-        "value": 40.3,
+        "value": 33.6,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2030": {
-        "value": 46.0,
+        "value": 38.2,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2031": {
-        "value": 50.4,
+        "value": 42.6,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2032": {
-        "value": 54.0,
+        "value": 46.8,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2033": {
-        "value": 57.0,
+        "value": 50.6,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2034": {
-        "value": 59.7,
+        "value": 54.2,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2035": {
-        "value": 62.0,
+        "value": 57.4,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2036": {
-        "value": 64.0,
+        "value": 60.4,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2037": {
-        "value": 65.7,
+        "value": 63.2,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2038": {
-        "value": 67.3,
+        "value": 65.8,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
       "2039": {
-        "value": 68.7,
+        "value": 68,
         "confidence": "speculative",
         "assumption": "man-driver-ai"
       },
@@ -1011,72 +1011,72 @@
         "assumption": "a-base-ai-assisted-jobs"
       },
       "2027": {
-        "value": 15.0,
+        "value": 13.7,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2028": {
-        "value": 19.0,
+        "value": 16.3,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2029": {
-        "value": 23.1,
+        "value": 19.3,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2030": {
-        "value": 27.0,
+        "value": 22.4,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2031": {
-        "value": 30.4,
+        "value": 25.7,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2032": {
-        "value": 33.6,
+        "value": 29.1,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2033": {
-        "value": 36.5,
+        "value": 32.4,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2034": {
-        "value": 39.1,
+        "value": 35.5,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2035": {
-        "value": 41.4,
+        "value": 38.3,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2036": {
-        "value": 43.5,
+        "value": 41.1,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2037": {
-        "value": 45.3,
+        "value": 43.6,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2038": {
-        "value": 46.9,
+        "value": 45.9,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2039": {
-        "value": 48.4,
+        "value": 47.9,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2040": {
-        "value": 50,
+        "value": 50.0,
         "confidence": "speculative",
         "assumption": "man-jobs"
       }
@@ -1094,73 +1094,73 @@
         "note": "World Bank: 21,914 (constant 2021 PPP $) in 2025; grown by the IMF October 2026 forecast of 2.1% real GDP growth per person in 2026 (source imf-weo-oct-2026)."
       },
       "2027": {
-        "value": 22800,
-        "confidence": "speculative",
-        "assumption": "man-wealth",
-        "note": "Slower growth while the oil shock fades, faster after 2031 as AI and peace gains add up; about 2.2% a year on average."
+        "value": 22950,
+        "confidence": "estimate",
+        "note": "IMF WEO October 2026: about 2.6% growth per person in 2027 as the oil shock fades; then about 2.4% a year (IMF baseline 2.1% plus about 0.3 points from AI and peace).",
+        "source": "imf-weo-oct-2026"
       },
       "2028": {
-        "value": 23260,
+        "value": 23510,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2029": {
-        "value": 23750,
+        "value": 24080,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2030": {
-        "value": 24250,
+        "value": 24660,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2031": {
-        "value": 24780,
+        "value": 25260,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2032": {
-        "value": 25360,
+        "value": 25870,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2033": {
-        "value": 25940,
+        "value": 26490,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2034": {
-        "value": 26550,
+        "value": 27130,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2035": {
-        "value": 27180,
+        "value": 27790,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2036": {
-        "value": 27820,
+        "value": 28460,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2037": {
-        "value": 28480,
+        "value": 29150,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2038": {
-        "value": 29140,
+        "value": 29860,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2039": {
-        "value": 29810,
+        "value": 30580,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2040": {
-        "value": 30500,
+        "value": 31320,
         "confidence": "speculative",
         "assumption": "man-wealth"
       }
@@ -1261,72 +1261,72 @@
         "note": "World Bank 2026: about 811 million people below $3.00 a day in 2026; 811 million / 8.30 billion = 9.8%."
       },
       "2027": {
-        "value": 9.4,
+        "value": 9.6,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2028": {
-        "value": 8.9,
+        "value": 9.3,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2029": {
-        "value": 8.4,
+        "value": 9.0,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2030": {
-        "value": 7.9,
+        "value": 8.7,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2031": {
-        "value": 7.4,
+        "value": 8.3,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2032": {
-        "value": 7.0,
+        "value": 7.9,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2033": {
-        "value": 6.6,
+        "value": 7.5,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2034": {
-        "value": 6.2,
+        "value": 7.1,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2035": {
-        "value": 5.8,
+        "value": 6.7,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2036": {
-        "value": 5.5,
+        "value": 6.4,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2037": {
-        "value": 5.2,
+        "value": 6.0,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2038": {
-        "value": 5.0,
+        "value": 5.7,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2039": {
-        "value": 4.7,
+        "value": 5.3,
         "confidence": "speculative",
         "assumption": "man-wealth"
       },
       "2040": {
-        "value": 4.5,
+        "value": 5.0,
         "confidence": "speculative",
         "assumption": "man-wealth"
       }
@@ -3584,74 +3584,74 @@
         "assumption": "a-base-ai-tasks-local"
       },
       "2027": {
-        "value": 19.5,
+        "value": 19.6,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2028": {
-        "value": 21.2,
+        "value": 21.1,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2029": {
-        "value": 22.9,
+        "value": 22.3,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2030": {
-        "value": 24.5,
+        "value": 23.5,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2031": {
-        "value": 26.0,
+        "value": 24.6,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2032": {
-        "value": 27.4,
+        "value": 25.7,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2033": {
-        "value": 28.8,
+        "value": 26.7,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2034": {
-        "value": 30.1,
+        "value": 27.7,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2035": {
-        "value": 31.4,
+        "value": 28.6,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2036": {
-        "value": 32.5,
+        "value": 29.4,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2037": {
-        "value": 33.5,
+        "value": 30.2,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2038": {
-        "value": 34.3,
+        "value": 30.9,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2039": {
-        "value": 35.2,
+        "value": 31.6,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2040": {
-        "value": 36,
+        "value": 32.2,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       }
     }
   },
@@ -3667,74 +3667,74 @@
         "note": "Eurostat: 17.8% of people aged 16-74 used generative AI tools in 2025 (EU 32.7%); recent growth of about 4 points a year gives 22% in 2026."
       },
       "2027": {
-        "value": 28.0,
+        "value": 26,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2028": {
-        "value": 34.5,
+        "value": 30.5,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2029": {
-        "value": 40.2,
+        "value": 35,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2030": {
-        "value": 45.0,
+        "value": 39.5,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2031": {
-        "value": 48.8,
+        "value": 43.5,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2032": {
-        "value": 52.1,
+        "value": 47.5,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2033": {
-        "value": 55.0,
+        "value": 51,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2034": {
-        "value": 57.8,
+        "value": 54.5,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2035": {
-        "value": 60.4,
+        "value": 57.5,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2036": {
-        "value": 62.5,
+        "value": 60.5,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2037": {
-        "value": 64.1,
+        "value": 63,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2038": {
-        "value": 65.5,
+        "value": 65,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2039": {
         "value": 66.7,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2040": {
         "value": 68,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       }
     }
   },
@@ -3915,62 +3915,62 @@
         "assumption": "a-base-ai-assisted-jobs"
       },
       "2027": {
-        "value": 10.5,
+        "value": 9.8,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2028": {
-        "value": 13.5,
+        "value": 11.9,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2029": {
-        "value": 16.7,
+        "value": 14.5,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2030": {
-        "value": 20.0,
+        "value": 17.6,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2031": {
-        "value": 23.1,
+        "value": 20.6,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2032": {
-        "value": 26.2,
+        "value": 23.9,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2033": {
-        "value": 29.0,
+        "value": 26.9,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2034": {
-        "value": 31.6,
+        "value": 29.8,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2035": {
-        "value": 33.9,
+        "value": 32.3,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2036": {
-        "value": 36.0,
+        "value": 34.8,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2037": {
-        "value": 37.7,
+        "value": 37.1,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2038": {
-        "value": 39.2,
+        "value": 38.9,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
@@ -3980,7 +3980,7 @@
         "assumption": "man-jobs"
       },
       "2040": {
-        "value": 42,
+        "value": 42.0,
         "confidence": "speculative",
         "assumption": "man-jobs"
       }
@@ -6315,74 +6315,74 @@
         "assumption": "a-base-ai-tasks-local"
       },
       "2027": {
-        "value": 25.5,
+        "value": 24.9,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2028": {
-        "value": 28.0,
+        "value": 26.8,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2029": {
-        "value": 30.4,
+        "value": 28.7,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2030": {
-        "value": 32.5,
+        "value": 30.4,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2031": {
-        "value": 34.2,
+        "value": 32.0,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2032": {
-        "value": 35.6,
+        "value": 33.6,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2033": {
-        "value": 37.0,
+        "value": 35.1,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2034": {
-        "value": 38.4,
+        "value": 36.4,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2035": {
-        "value": 39.7,
+        "value": 37.7,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2036": {
-        "value": 40.8,
+        "value": 38.9,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2037": {
-        "value": 41.7,
+        "value": 39.9,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2038": {
-        "value": 42.5,
+        "value": 40.9,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2039": {
-        "value": 43.2,
+        "value": 41.7,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2040": {
-        "value": 44,
+        "value": 42.4,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       }
     }
   },
@@ -6397,74 +6397,74 @@
         "assumption": "a-base-ai-tasks-local"
       },
       "2027": {
-        "value": 39.0,
+        "value": 37,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2028": {
-        "value": 46.0,
+        "value": 42,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2029": {
-        "value": 52.0,
+        "value": 47,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2030": {
-        "value": 57.0,
+        "value": 51.5,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2031": {
-        "value": 60.9,
+        "value": 55.5,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2032": {
-        "value": 64.1,
+        "value": 59.5,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2033": {
-        "value": 67.0,
+        "value": 63,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2034": {
-        "value": 69.7,
+        "value": 66.5,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2035": {
-        "value": 72.1,
+        "value": 69.5,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2036": {
-        "value": 74.0,
+        "value": 72,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2037": {
-        "value": 75.5,
+        "value": 74.3,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2038": {
-        "value": 76.7,
+        "value": 76.3,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2039": {
         "value": 77.8,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       },
       "2040": {
         "value": 79,
         "confidence": "speculative",
-        "assumption": "man-driver-ai"
+        "assumption": "man-ai-mechanism"
       }
     }
   },
@@ -6643,62 +6643,62 @@
         "assumption": "a-base-ai-assisted-jobs"
       },
       "2027": {
-        "value": 19.0,
+        "value": 18.0,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2028": {
-        "value": 24.0,
+        "value": 21.9,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2029": {
-        "value": 29.1,
+        "value": 26.3,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2030": {
-        "value": 34.0,
+        "value": 30.7,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2031": {
-        "value": 38.3,
+        "value": 34.9,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2032": {
-        "value": 42.4,
+        "value": 39.4,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2033": {
-        "value": 46.0,
+        "value": 43.3,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2034": {
-        "value": 49.4,
+        "value": 47.1,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2035": {
-        "value": 52.4,
+        "value": 50.5,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2036": {
-        "value": 55.0,
+        "value": 53.5,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2037": {
-        "value": 57.0,
+        "value": 56.1,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
       "2038": {
-        "value": 58.7,
+        "value": 58.4,
         "confidence": "speculative",
         "assumption": "man-jobs"
       },
@@ -6708,7 +6708,7 @@
         "assumption": "man-jobs"
       },
       "2040": {
-        "value": 62,
+        "value": 62.0,
         "confidence": "speculative",
         "assumption": "man-jobs"
       }
