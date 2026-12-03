@@ -19,13 +19,13 @@ Run the prompts below in Claude Code, in order. Wait for each one to finish and 
 |---|---|---|---|
 | A | Setup, repo, Pages | Opus 5.5 | none |
 | B | Shell + data validator (Tasks 1–2) | Opus 5.5 | none |
-| C | World bible (Task 3) | Opus 5.5 | futurist (Fable) |
-| D | Three futures (Task 4) | Opus 5.5 | 3 × futurist (Fable) |
-| E | Characters (Task 5) | Fable 5.2 (for the roster) | 3 × storyteller (Fable) |
-| F | Content review | Opus 5.5 | content-reviewer (Fable) |
+| C | World bible (Task 3) | Opus 5.5 | futurist (Opus) |
+| D | Three futures (Task 4) | Opus 5.5 | 3 × futurist (Opus) |
+| E | Characters (Task 5) | Opus 5.5 | 3 × storyteller (Opus) |
+| F | Content review | Opus 5.5 | content-reviewer (Opus) |
 | G | Timeline, panel, charts (Tasks 6–7) | Opus 5.5 | implementer (Sonnet), code-reviewer (Opus) |
 | H | Living map (Task 8) | Opus 5.5, high effort | none |
-| I | Story mode (Task 9) | Opus 5.5 | 3 × storyteller (Fable) |
+| I | Story mode (Task 9) | Opus 5.5 | 3 × storyteller (Opus) |
 | J | Entry, Your 2040, Compare, Reality check (Tasks 10–13) | Opus 5.5 | storyteller, implementer, code-reviewer |
 | K | Mobile, deploy, final review (Task 14) | Opus 5.5 | code-reviewer, content-reviewer |
 

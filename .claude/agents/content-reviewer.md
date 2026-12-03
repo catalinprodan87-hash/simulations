@@ -1,7 +1,7 @@
 ---
 name: content-reviewer
 description: Independent reviewer of simulation content (baseline, futures, headlines, characters, stories, archetypes). Read-only.
-model: fable
+model: opus
 effort: high
 tools: Read, Glob, Grep, Bash, WebSearch, WebFetch
 ---

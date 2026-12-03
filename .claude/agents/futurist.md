@@ -1,7 +1,7 @@
 ---
 name: futurist
 description: Researches real data and projects indicators and headlines for a future 2026–2040 in a simulation. Use for baseline data, assumptions, indicator series and headlines.
-model: fable
+model: opus
 effort: high
 tools: Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch
 ---

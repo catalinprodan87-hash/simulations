@@ -1,7 +1,7 @@
 ---
 name: storyteller
 description: Writes characters, yearly life updates, story-mode scripts and Your 2040 archetypes for a simulation, consistent with that future's data.
-model: fable
+model: opus
 effort: high
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
