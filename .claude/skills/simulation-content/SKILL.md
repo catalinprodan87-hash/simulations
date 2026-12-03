@@ -16,6 +16,11 @@ Use these rules whenever you write or review content for any simulation in the S
 - Every number has either a `source` id (in sources.json) or an `assumption` id (in assumptions.json). No exceptions.
 - Starting-year values are real data with sources. If no data exists, use `estimate` and say how.
 
+## 1a. Data first, never fiction
+- Build from evidence: real data for the starting year; published forecasts, expert studies and observed patterns (adoption curves, past shocks, life tables, migration flows) for the years after. Never borrow from films, novels, games or popular "future" imagery, and never use story tropes (comeback arcs, poetic justice, last-minute rescues) as a reason for anything.
+- Every future has a written causal model in assumptions.json (one `<prefix>-ai-mechanism` entry plus the theme entries): how AI capability and adoption spread, which tasks and occupations change when and by how much, and how that flows into jobs, wages, GDP, inequality, housing, births, health, happiness, trust and politics. Each link carries a number range from a published source, found by search, not memory.
+- Levels differ by their structure: AI and shocks hit a place through its own job mix, income, age profile and institutions (e.g. Romania's farm, factory and IT-outsourcing shares; Bucharest's office share). A lower level never just copies the world curve.
+
 ## 2. Sources, in order of preference
 UN World Population Prospects · IMF WEO · World Bank · OECD · Eurostat · national statistics (e.g. INS Romania) · IEA WEO · IPCC / Copernicus · WHO / IHME GBD · World Happiness Report · ILO / IMF AI and jobs studies · V-Dem / EIU · UCDP / ACLED. City-level: national stats, Eurostat city statistics, official city plans.
 sources.json entry: `{id, title, publisher, year, url}`.
@@ -38,6 +43,14 @@ sources.json entry: `{id, title, publisher, year, url}`.
 - Yearly update: 1–2 sentences, ≤ 280 characters, consistent with that future's indicators and headlines at their level.
 - Show how the big trends land on one life: work, money, home, relationships, health, mood.
 - No real, identifiable private individuals. Public figures appear only in headlines, factually.
+- **Plan the group before writing any life.** Before prose, build a life plan per future and level from the data:
+  - Final-year outcome shares across a level's characters roughly match that level's statistics (unemployment, poverty, emigration, retirement, mood low/ok/good from population-mix), scaled to the number of characters (±1 per bucket). Judge the group, not one person at a time.
+  - Each character's exposure to change follows their job family and place (e.g. AI exposure by occupation from ILO/IMF studies; car-plant or farm exposure to that future's shocks).
+  - Life events not driven by the scenario (deaths, new chronic illness, divorce or separation, births) follow base rates for the person's age, sex and country (life tables, national statistics), so older characters may die and not every couple lasts.
+  - Every turning point is tied to a headline, an indicator change or a base-rate event in that year and level; the plan records which.
+- **No default arcs.** No recovery endings, redemptions or tidy resolutions unless the plan says so. A life that gets worse and stays worse is as valid as one that improves; protecting characters from vulnerable groups from bad outcomes is itself a distortion. Avoid stereotypes through specific detail, not through better luck.
+- **Different futures, different endings.** For the same character, final-year situations should differ across futures wherever the data differs; check the other futures' endings before writing.
+- **After a character dies,** later years are written from the family's point of view (one sentence on what their absence changed), still ≤ 280 characters.
 
 ## 6. Story mode
 - One script per future: 12–18 scenes, 150–210 seconds total.
@@ -54,4 +67,5 @@ sources.json entry: `{id, title, publisher, year, url}`.
 
 ## 9. Before you report
 - Run the project's data validator (e.g. `npm run validate:data`) and fix every error.
+- For characters: count final-year outcomes per future and level against the life plan, and check ages, relatives' names and first-name uniqueness across all futures.
 - List the most important assumptions you made and anything you were unsure of.
