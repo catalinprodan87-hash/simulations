@@ -1,0 +1,332 @@
+{
+  "id": "mankind-2040",
+  "title": "Mankind 2040",
+  "description": "Three plausible futures for the world, Romania and Bucharest from 2026 to 2040, built from published data and labelled assumptions; a picture, not a prediction.",
+  "firstYear": 2026,
+  "lastYear": 2040,
+  "levels": ["world", "romania", "bucharest"],
+  "futures": [
+    {
+      "id": "ai-boom",
+      "title": "AI Boom, Uneven Gains",
+      "summary": "AI spreads fast and the economy grows strongly, but jobs and wealth concentrate, births fall further and loneliness rises."
+    },
+    {
+      "id": "fractured",
+      "title": "Fractured World",
+      "summary": "Wars, energy shocks and rival blocs slow growth and AI; migration pressure is high and Romania sits on a tense border."
+    },
+    {
+      "id": "managed",
+      "title": "Managed Transition",
+      "summary": "AI arrives steadily and its gains are shared better; clean energy grows fast, safety nets adapt and happiness holds up."
+    }
+  ],
+  "themes": [
+    "ai",
+    "jobs",
+    "wealth-inequality",
+    "natality",
+    "health",
+    "way-of-living",
+    "social-life",
+    "happiness",
+    "politics",
+    "conflict",
+    "energy",
+    "climate",
+    "migration",
+    "cities-housing",
+    "education",
+    "technology"
+  ],
+  "indicators": [
+    {
+      "id": "population",
+      "label": "Population",
+      "unit": "people",
+      "theme": "natality",
+      "description": "Usually resident population, mid-year. World from UN World Population Prospects; Romania and Bucharest (the municipality, not Bucharest-Ilfov) from INS resident-population counts."
+    },
+    {
+      "id": "birthsPerWoman",
+      "label": "Births per woman",
+      "unit": "births per woman",
+      "theme": "natality",
+      "description": "Total fertility rate: the average number of children a woman would have at that year's birth rates. About 2.1 keeps a population stable without migration."
+    },
+    {
+      "id": "medianAge",
+      "label": "Median age",
+      "unit": "years",
+      "theme": "natality",
+      "description": "Half the population is older and half is younger than this age."
+    },
+    {
+      "id": "share65Plus",
+      "label": "People aged 65+",
+      "unit": "%",
+      "theme": "natality",
+      "description": "Share of the population aged 65 or older."
+    },
+    {
+      "id": "lifeExpectancy",
+      "label": "Life expectancy",
+      "unit": "years",
+      "theme": "health",
+      "description": "Life expectancy at birth, both sexes, at that year's death rates."
+    },
+    {
+      "id": "healthyLifeExpectancy",
+      "label": "Healthy life expectancy",
+      "unit": "years",
+      "theme": "health",
+      "description": "Years a newborn can expect to live in full health (WHO HALE)."
+    },
+    {
+      "id": "chronicDiseaseIndex",
+      "label": "Chronic-disease burden",
+      "unit": "index, 2026 = 100",
+      "theme": "health",
+      "description": "Age-adjusted burden of chronic diseases (heart disease, cancer, diabetes, chronic lung disease) per person, set to 100 in 2026 at each level. Below 100 means less disease per person than in 2026, above 100 means more. Anchored on WHO/IHME non-communicable disease burden; levels are not comparable with each other."
+    },
+    {
+      "id": "mentalDisorderShare",
+      "label": "People with a mental-health condition",
+      "unit": "%",
+      "theme": "health",
+      "description": "Share of the population living with a diagnosable mental-health condition (mostly anxiety and depression), as estimated by WHO / IHME Global Burden of Disease."
+    },
+    {
+      "id": "tasksAutomatedShare",
+      "label": "Work tasks done by machines",
+      "unit": "%",
+      "theme": "ai",
+      "description": "Share of work tasks in the formal economy done mainly by machines or software (AI, robots, algorithms) rather than by people, following the World Economic Forum Future of Jobs survey definition (22% in 2025, employers expect about 34% by 2030)."
+    },
+    {
+      "id": "aiUsersShare",
+      "label": "Adults using AI tools",
+      "unit": "%",
+      "theme": "ai",
+      "description": "Share of working-age adults who used generative AI tools (chatbots, assistants) in the recent past. World from Microsoft's AI diffusion measure; Romania from Eurostat's survey of people aged 16 to 74."
+    },
+    {
+      "id": "unemployment",
+      "label": "Unemployment",
+      "unit": "%",
+      "theme": "jobs",
+      "description": "Unemployed people as a share of the labour force (ILO definition: without work, available and looking)."
+    },
+    {
+      "id": "youthUnemployment",
+      "label": "Youth unemployment",
+      "unit": "%",
+      "theme": "jobs",
+      "description": "Unemployment rate of people aged 15 to 24 (ILO definition). Entry-level jobs are among the most exposed to AI, so this moves before the overall rate."
+    },
+    {
+      "id": "jobsAiAssistedShare",
+      "label": "Jobs using AI every week",
+      "unit": "%",
+      "theme": "jobs",
+      "description": "Share of employed people who use AI tools in their job at least weekly for part of their work. Different from tasksAutomatedShare: here a person still does the job, with AI help. No official series exists; 2026 is set by assumption from ILO exposure and AI-use data."
+    },
+    {
+      "id": "gdpPerPerson",
+      "label": "GDP per person",
+      "unit": "USD (2021 PPP)",
+      "theme": "wealth-inequality",
+      "description": "Gross domestic product per person in constant 2021 international dollars (purchasing power parity), so values are comparable across years without inflation. World Bank series, moved forward with IMF growth forecasts. Bucharest counts output by place of work, so commuters lift it."
+    },
+    {
+      "id": "top10WealthShare",
+      "label": "Wealth held by richest 10%",
+      "unit": "%",
+      "theme": "wealth-inequality",
+      "description": "Share of total household net wealth (property, savings, shares minus debts) owned by the richest 10% of adults."
+    },
+    {
+      "id": "povertyRate",
+      "label": "Poverty rate",
+      "unit": "%",
+      "theme": "wealth-inequality",
+      "description": "World: share of people living on less than $3.00 a day (World Bank extreme-poverty line, 2021 PPP). Romania and Bucharest: EU at-risk-of-poverty rate, the share of people with income below 60% of the national median. The two definitions differ, so compare trends, not levels, across levels."
+    },
+    {
+      "id": "remoteWorkShare",
+      "label": "Working mainly from home",
+      "unit": "%",
+      "theme": "way-of-living",
+      "description": "Share of employed people who usually work from home (at least half of their working days), Eurostat definition."
+    },
+    {
+      "id": "singlePersonHouseholds",
+      "label": "People living alone (households)",
+      "unit": "%",
+      "theme": "way-of-living",
+      "description": "Share of all households that consist of one person."
+    },
+    {
+      "id": "lonelinessShare",
+      "label": "People who often feel lonely",
+      "unit": "%",
+      "theme": "social-life",
+      "description": "Share of adults who report feeling lonely often (WHO Commission on Social Connection measure: about 1 in 6 people worldwide)."
+    },
+    {
+      "id": "happiness",
+      "label": "Happiness",
+      "unit": "0–10",
+      "theme": "happiness",
+      "description": "Average life evaluation on the World Happiness Report scale (0 = worst possible life, 10 = best). World value is the population-weighted average of countries."
+    },
+    {
+      "id": "democracyIndex",
+      "label": "Democracy score",
+      "unit": "0–10",
+      "theme": "politics",
+      "description": "Economist Intelligence Unit Democracy Index (0 = authoritarian, 10 = full democracy; 6.0 and above is a flawed or full democracy). World value is the average across countries."
+    },
+    {
+      "id": "institutionalTrust",
+      "label": "Trust in national government",
+      "unit": "%",
+      "theme": "politics",
+      "description": "Share of adults who say they have high or moderately high trust in their national government (OECD Trust Survey wording)."
+    },
+    {
+      "id": "conflictIntensity",
+      "label": "Conflict intensity",
+      "unit": "index, 2026 = 100",
+      "theme": "conflict",
+      "description": "World: how much organised violence there is (deaths, number of wars, interstate fighting), set to 100 in 2026, which already includes the wars in Ukraine and the Middle East. Romania: security pressure from conflict near its borders and in the Black Sea (drone incursions, threats, refugee flows), set to 100 in 2026. Above 100 means more conflict than in 2026."
+    },
+    {
+      "id": "conflictDeaths",
+      "label": "Deaths in organised violence",
+      "unit": "thousand per year",
+      "theme": "conflict",
+      "description": "People killed each year in wars, other armed conflicts and attacks on civilians, as counted by the Uppsala Conflict Data Program (UCDP). World level only."
+    },
+    {
+      "id": "defenceSpending",
+      "label": "Defence spending",
+      "unit": "% of GDP",
+      "theme": "conflict",
+      "description": "Military spending as a share of GDP (SIPRI for the world, NATO core-defence estimate for Romania)."
+    },
+    {
+      "id": "renewablesShare",
+      "label": "Renewable electricity",
+      "unit": "% of electricity",
+      "theme": "energy",
+      "description": "Share of electricity generated from renewable sources (hydro, wind, solar, bioenergy, geothermal). Nuclear is not counted."
+    },
+    {
+      "id": "energyPriceIndex",
+      "label": "Energy prices",
+      "unit": "index, 2026 = 100",
+      "theme": "energy",
+      "description": "Real (inflation-adjusted) price of energy for households and firms, set to 100 in 2026 at each level. World anchored on the 2026 oil price (about $96 a barrel, IMF) and gas prices; Romania and Bucharest on household electricity and gas bills."
+    },
+    {
+      "id": "warmingC",
+      "label": "Global warming",
+      "unit": "°C",
+      "theme": "climate",
+      "description": "Long-term global warming above the 1850–1900 average (the human-caused trend level, not one year's ups and downs from El Niño). World level only."
+    },
+    {
+      "id": "extremeWeatherIndex",
+      "label": "Extreme weather",
+      "unit": "index, 2026 = 100",
+      "theme": "climate",
+      "description": "How often and how hard extreme weather hits (heatwaves, floods, droughts, storms), set to 100 in 2026 at each level as a typical recent year. Above 100 means more frequent or severe events."
+    },
+    {
+      "id": "airQualityPm25",
+      "label": "Fine-dust air pollution",
+      "unit": "µg/m³",
+      "theme": "climate",
+      "description": "Annual average concentration of fine particles (PM2.5). The WHO guideline is 5 µg/m³; the EU limit from 2030 is 10 µg/m³. Bucharest only."
+    },
+    {
+      "id": "netMigration",
+      "label": "Net migration",
+      "unit": "people per year",
+      "theme": "migration",
+      "description": "People moving in minus people moving out in a year. Romania: international migration (returning Romanians, foreign workers and refugees in, emigrants out). Bucharest: also includes moves from and to the rest of Romania."
+    },
+    {
+      "id": "migrantShare",
+      "label": "Residents born or from abroad",
+      "unit": "%",
+      "theme": "migration",
+      "description": "Share of residents who are international migrants (born in another country or holding a foreign citizenship). World: international migrants as a share of world population (UN DESA)."
+    },
+    {
+      "id": "romaniansAbroad",
+      "label": "Romanians living abroad",
+      "unit": "people",
+      "theme": "migration",
+      "description": "Romanian-born people living in other countries (the diaspora). Falls when emigrants return. Romania level only."
+    },
+    {
+      "id": "urbanShare",
+      "label": "Living in towns and cities",
+      "unit": "%",
+      "theme": "cities-housing",
+      "description": "Share of the population living in urban areas (UN World Urbanization Prospects, national definitions)."
+    },
+    {
+      "id": "housingCostToIncome",
+      "label": "Housing cost share of income",
+      "unit": "%",
+      "theme": "cities-housing",
+      "description": "Share of disposable household income spent on housing (rent or mortgage, utilities, upkeep), averaged over all households. No harmonised 2026 value exists for the world or Bucharest; the 2026 values are set by a stated assumption."
+    },
+    {
+      "id": "avgRentEur",
+      "label": "Rent, two-room flat",
+      "unit": "EUR per month (2026 prices)",
+      "theme": "cities-housing",
+      "description": "Average asking rent for a two-room flat (living room plus one bedroom) in Bucharest, in 2026 euros so inflation is removed. Bucharest only."
+    },
+    {
+      "id": "commuteMinutes",
+      "label": "Commute time",
+      "unit": "minutes one way",
+      "theme": "cities-housing",
+      "description": "Average one-way travel time between home and work for employees in Bucharest. Bucharest only."
+    },
+    {
+      "id": "metroNetworkKm",
+      "label": "Metro network",
+      "unit": "km",
+      "theme": "cities-housing",
+      "description": "Length of the Bucharest metro network in service (Metrorex). Bucharest only."
+    },
+    {
+      "id": "tertiaryEducationShare",
+      "label": "Young adults with a degree",
+      "unit": "%",
+      "theme": "education",
+      "description": "Share of people aged 25 to 34 who hold a tertiary (university or equivalent) qualification."
+    },
+    {
+      "id": "robotsPer10kWorkers",
+      "label": "Industrial robots",
+      "unit": "robots per 10,000 workers",
+      "theme": "technology",
+      "description": "Industrial robots in operation per 10,000 manufacturing employees (International Federation of Robotics robot density)."
+    },
+    {
+      "id": "evShareNewCars",
+      "label": "Electric share of new cars",
+      "unit": "% of new cars",
+      "theme": "technology",
+      "description": "Share of new passenger cars sold that are battery-electric or plug-in hybrid."
+    }
+  ]
+}

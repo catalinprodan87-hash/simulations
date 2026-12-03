@@ -1,0 +1,446 @@
+[
+  {
+    "id": "boom-driver-ai",
+    "theme": "driver",
+    "futures": ["ai-boom"],
+    "text": "AI moves fast. From about 2028, AI agents do most routine office, coding, customer-service and accounting work, and general-purpose robots spread in factories and warehouses after 2032. By 2040 machines do about 55% of work tasks in the formal economy worldwide (24% in 2026), and about 3 in 4 adults use AI tools.",
+    "reasoning": "Employers already expect machines to do about 34% of tasks by 2030 (WEF Future of Jobs 2025); a fast future keeps that pace going through the 2030s. AI investment was strong enough in 2025-26 for the IMF to name it a growth driver and a bubble risk."
+  },
+  {
+    "id": "boom-driver-stability",
+    "theme": "driver",
+    "futures": ["ai-boom"],
+    "text": "The world is moderately stable. The Iran war, which resumed after the June 2026 interim deal broke down, ends in a shaky ceasefire in 2027 and oil falls back to $70-80; the Russia-Ukraine war freezes along the front line in 2027 without a peace treaty; there is no war between great powers. One or two regional wars run at any time, and cyber attacks and AI-made disinformation grow. Conflict intensity ends 2040 about 15% below 2026.",
+    "reasoning": "Medium stability means today's wars cool down without being solved. The US-China rivalry shifts into technology and chips rather than open conflict."
+  },
+  {
+    "id": "boom-jobs",
+    "theme": "jobs",
+    "futures": ["ai-boom"],
+    "text": "AI removes jobs faster than new ones appear. World unemployment rises from 4.9% to a peak near 9% around 2034 and ends 2040 around 8.5%; youth unemployment reaches about 20% as entry-level office jobs vanish. About 60% of people in work use AI weekly. Romania ends near 7.5% (outsourcing, call centres, accounting and IT services hit hardest); Bucharest, home to most of those jobs, rises from 3% to about 6%.",
+    "reasoning": "Clerical and entry-level knowledge work has the highest AI exposure (ILO 2025). Fast adoption with weak retraining leaves a jobless pool even while the economy grows. Bucharest's service-export economy is the most exposed part of Romania."
+  },
+  {
+    "id": "boom-wealth",
+    "theme": "wealth-inequality",
+    "futures": ["ai-boom"],
+    "text": "Output grows fast but its gains go mostly to capital owners and top earners. World GDP per person grows about 3% a year (to about 34,000 PPP dollars by 2040); Romania about 3.2% a year (about 63,000) and Bucharest about 3.5% (about 158,000). The richest 10% rise from 75% to about 80% of world wealth (Romania 58% to 64%). Extreme poverty falls to about 6% of people, but Romania's relative poverty rises to about 20%.",
+    "reasoning": "Productivity gains from AI accrue to the firms and people who own the models, data and chips; workers whose tasks are automated lose bargaining power. Growth still lifts the poorest countries above the $3 line."
+  },
+  {
+    "id": "boom-energy",
+    "theme": "energy",
+    "futures": ["ai-boom"],
+    "text": "Data centres make electricity demand grow about 4% a year worldwide. Cheap solar and batteries are built fast, so renewables reach about 60% of world electricity by 2040 (Romania about 65%, helped by Black Sea wind and solar), but the extra demand keeps prices from falling much: the real energy price index ends 2040 near 95 (2026 = 100) worldwide and in Romania.",
+    "reasoning": "IEA and Ember data show solar growing about 30% a year in 2025; AI power demand is the main new pressure on grids. Oil falls back from the 2026 shock as the Iran war cools."
+  },
+  {
+    "id": "boom-happiness",
+    "theme": "happiness",
+    "futures": ["ai-boom"],
+    "text": "People are richer on average but less secure and lonelier, so happiness slips: world from 5.44 to about 5.3 by 2040, Romania from 6.63 to about 6.5, Bucharest from 6.8 to about 6.7. Under-30s and people who lost office jobs fall most; older homeowners do fine.",
+    "reasoning": "Life evaluations follow income, but also job security, health and social support (World Happiness Report). In this future rising income is offset by job loss, inequality and isolation."
+  },
+  {
+    "id": "boom-natality",
+    "theme": "natality",
+    "futures": ["ai-boom"],
+    "text": "Births fall faster than the UN expects: world births per woman from 2.22 to about 1.95 by 2040, Romania from 1.36 to about 1.2, Bucharest from 1.2 to about 1.05. World population ends 2040 about 1% below the UN medium path (around 8.95 billion). Romania falls to about 17.7 million and Bucharest grows to about 1.78 million as people move to the capital for work.",
+    "reasoning": "High housing costs, insecure early careers and more time spent alone or online push first births later and fewer. The capital still gains people from the rest of Romania because the best-paid jobs concentrate there."
+  },
+  {
+    "id": "boom-health",
+    "theme": "health",
+    "futures": ["ai-boom"],
+    "text": "AI-designed drugs, AI diagnosis and cheap weight-loss drugs (GLP-1 patents expire around 2031-32) cut chronic disease about 15% per person by 2040. Life expectancy reaches about 77.0 worldwide, 80 in Romania and 82.5 in Bucharest, but gains are uneven by income. Mental-health conditions rise from 13.5% to about 16% of people.",
+    "reasoning": "Medical AI is one of the fastest-moving fields, and drugs spread once patents expire. Job insecurity, social-media and AI-companion use, and loneliness push anxiety and depression up."
+  },
+  {
+    "id": "boom-conflict",
+    "theme": "conflict",
+    "futures": ["ai-boom"],
+    "text": "Conflict cools without being solved: world conflict intensity ends 2040 near 85 (2026 = 100) and deaths in organised violence near 200,000 a year. Romania's border pressure falls to about 70 as the Ukraine front freezes under a strong NATO presence. Defence spending rises to about 3.0% of GDP worldwide and 3.5% in Romania.",
+    "reasoning": "A frozen conflict keeps armies and budgets high but kills far fewer people. NATO's 2025 pledge (3.5% core defence by 2035) keeps Romania's spending rising."
+  },
+  {
+    "id": "boom-politics",
+    "theme": "politics",
+    "futures": ["ai-boom"],
+    "text": "AI-made disinformation, power concentrated in a few tech firms and anger over job losses wear democracy down: world democracy score from 5.19 to about 4.9 by 2040, trust in national government from about 40% to 33%. Romania's democracy score slips from about 6.1 to 5.9 and trust falls from 30% to about 26%.",
+    "reasoning": "Romania's 2024 election annulment over online interference shows how exposed elections already are. Fast change with uneven gains feeds anti-system votes."
+  },
+  {
+    "id": "boom-migration",
+    "theme": "migration",
+    "futures": ["ai-boom"],
+    "text": "Skilled people move to AI hubs and lower-paid workers move to fill care and building jobs. Migrants rise from 3.7% to about 4.2% of world population. Romania's net migration falls from +100,000 to about +30,000 a year by the 2030s: young graduates leave for Western tech hubs, while workers from Asia fill care, delivery and construction jobs. The diaspora grows to about 4.3 million. Bucharest gains about 15,000 people a year, mostly from other Romanian regions.",
+    "reasoning": "Romania's 2025 surplus (+102,200, INS) came from returns and foreign workers; in this future the pull of high AI salaries abroad partly reverses returns."
+  },
+  {
+    "id": "boom-cities",
+    "theme": "cities-housing",
+    "futures": ["ai-boom"],
+    "text": "High earners bid up city housing. Bucharest rent for a two-room flat rises from EUR 593 to about EUR 900 a month in 2026 prices; housing takes about 36% of income for Bucharest households (28% in 2026). The metro grows to about 102 km (M6 airport line 2027, then M4 and M5 extensions), commute times fall to about 33 minutes as more people work from home. World urban share reaches about 62%.",
+    "reasoning": "Rents follow top incomes where housing supply is slow; Bucharest asking rents already rose about 10% in a year to mid-2026. Public money from fast growth funds metro projects already planned."
+  },
+  {
+    "id": "boom-social",
+    "theme": "social-life",
+    "futures": ["ai-boom"],
+    "text": "More people live alone and talk to AI companions. Loneliness rises from 15.8% to about 22% of adults worldwide, from 13% to 18% in Romania and from 15% to 21% in Bucharest. Single-person households rise to about 21% worldwide, 37% in Romania and 44% in Bucharest.",
+    "reasoning": "WHO already counts loneliness as a major health risk, worst among young adults. Fewer couples, fewer children, remote work and AI companionship reduce everyday contact."
+  },
+  {
+    "id": "boom-living",
+    "theme": "way-of-living",
+    "futures": ["ai-boom"],
+    "text": "Office work goes largely remote and AI-run: people mainly working from home rise from 6% to about 14% worldwide, from 1.5% to 8% in Romania and from 4% to 16% in Bucharest. Daily life is organised by AI assistants (shopping, bills, health advice).",
+    "reasoning": "Remote work follows the share of desk jobs; in Romania it starts from the EU's lowest level (1.3% in 2025) but jumps as Bucharest firms follow Western clients."
+  },
+  {
+    "id": "boom-climate",
+    "theme": "climate",
+    "futures": ["ai-boom"],
+    "text": "Emissions fall slowly because clean power is partly eaten by new demand. Warming reaches about 1.85 °C by 2040; extreme weather is about 35% more frequent or severe than in 2026 worldwide and in Romania. Bucharest fine-dust pollution falls from 15 to about 11 µg/m³ as cars electrify.",
+    "reasoning": "Warming is rising about 0.27 °C per decade (IGCC 2025), and how fast it rises before 2040 depends little on choices made now, so the futures differ by only about 0.1 °C."
+  },
+  {
+    "id": "boom-education",
+    "theme": "education",
+    "futures": ["ai-boom"],
+    "text": "AI tutors spread, but the value of a degree is questioned as graduate jobs shrink. Young adults with a degree rise from 30% to about 38% worldwide, from 23% to 28% in Romania and from 45% to 52% in Bucharest.",
+    "reasoning": "Enrolment keeps rising with income, but slower where graduate jobs are being automated."
+  },
+  {
+    "id": "boom-technology",
+    "theme": "technology",
+    "futures": ["ai-boom"],
+    "text": "Robots and electric cars spread fast. Robot density reaches about 450 per 10,000 manufacturing workers worldwide (140 in 2026) and about 180 in Romania. Electric cars reach about 75% of new car sales worldwide and 60% in Romania. Gene therapies and longevity treatments arrive but mostly for those who can pay.",
+    "reasoning": "Cheap AI makes robots easier to train; Romania's car plants follow their Western owners. EV sales were about 29% of world sales in 2026 (IEA)."
+  },
+
+  {
+    "id": "frac-driver-stability",
+    "theme": "driver",
+    "futures": ["fractured"],
+    "text": "The world is unstable. The Iran war flares again with Strait of Hormuz disruptions in 2027 and 2031; the Russia-Ukraine war goes on at lower intensity into the 2030s with Russian pressure on Moldova and the Black Sea; a Taiwan blockade crisis in 2030-31 splits trade into a US-led and a China-led bloc. Oil spikes above $120 twice. World conflict intensity rises to about 170 by 2040 (2026 = 100).",
+    "reasoning": "UCDP already counts a record 65 state-based conflicts in 2025 and interstate conflicts doubled two years in a row; this future extends that trend instead of reversing it."
+  },
+  {
+    "id": "frac-driver-ai",
+    "theme": "driver",
+    "futures": ["fractured"],
+    "text": "AI moves at a medium-to-slow pace. Chip export bans, the Taiwan crisis and money diverted to defence slow it down; much AI effort goes to military and surveillance uses. Machines do about 33% of work tasks by 2040 (24% in 2026) and about 45% of adults use AI tools.",
+    "reasoning": "Most advanced chips come from Taiwan and Korea (62% of AI hardware trade, IMF 2026), so a blockade and bloc split cut supply and investment."
+  },
+  {
+    "id": "frac-conflict",
+    "theme": "conflict",
+    "futures": ["fractured"],
+    "text": "Deaths in organised violence rise to about 400,000 a year by 2040. Romania lives on a tense border: drone incursions, sabotage and Black Sea incidents push its security-pressure index to about 160. Defence spending rises to about 4% of GDP worldwide and 4.5% in Romania.",
+    "reasoning": "Romania borders Ukraine and Moldova and hosts NATO forces; a long war and pressure on Moldova make it a front-line state."
+  },
+  {
+    "id": "frac-energy",
+    "theme": "energy",
+    "futures": ["fractured"],
+    "text": "Repeated oil and gas shocks keep energy expensive: the real energy price index spikes to about 160 in 2031 and ends 2040 near 140 worldwide and 145 in Romania. Countries build renewables for security but money is tight and coal is kept longer: renewables reach about 48% of world electricity and 55% in Romania.",
+    "reasoning": "2026 showed how a Hormuz closure lifts oil to $126 and refined products 70-95% above pre-war levels (IMF). High interest rates and defence budgets slow green investment."
+  },
+  {
+    "id": "frac-wealth",
+    "theme": "wealth-inequality",
+    "futures": ["fractured"],
+    "text": "Growth is slow: world GDP per person rises only about 1% a year (to about 25,700 PPP dollars by 2040); Romania about 1.2% a year (about 48,000) and Bucharest about 1.0% (about 112,000). Extreme poverty rises from 9.8% to about 11.5%; Romania's relative poverty rises to about 22%. The richest 10% hold about 77% of world wealth.",
+    "reasoning": "Trade splits, energy shocks and war spending cut growth; poor energy-importing countries are hit hardest. Inflation erodes wages faster than assets."
+  },
+  {
+    "id": "frac-jobs",
+    "theme": "jobs",
+    "futures": ["fractured"],
+    "text": "Recessions, not AI, drive job losses. World unemployment rises to about 7.5% by 2040 and youth unemployment to about 17%. About 30% of workers use AI weekly. Romania's unemployment rises to about 9.5% (export factories hurt by energy costs and broken supply chains); Bucharest to about 6%. Defence industry and army jobs grow.",
+    "reasoning": "Romania entered 2026 in recession (IMF: -0.5%, unemployment 6.5%); repeated shocks keep it there for longer."
+  },
+  {
+    "id": "frac-politics",
+    "theme": "politics",
+    "futures": ["fractured"],
+    "text": "Fear and hardship favour strongmen and emergency powers. The world democracy score falls from 5.19 to about 4.6 and trust in government from 40% to about 28%. Romania's democracy score falls from about 6.1 to 5.4 (nationalist governments, press under pressure) and trust from 30% to about 22%.",
+    "reasoning": "Wars and price shocks historically raise support for nationalist parties; Romania's 2024-25 elections showed strong anti-system support."
+  },
+  {
+    "id": "frac-happiness",
+    "theme": "happiness",
+    "futures": ["fractured"],
+    "text": "Happiness falls clearly: world from 5.44 to about 4.9 by 2040, Romania from 6.63 to about 5.9, Bucharest from 6.8 to about 6.1. People lean more on family and church, which softens but does not stop the fall.",
+    "reasoning": "Insecurity, high prices and stalled incomes lower life evaluations; countries near wars score lower in the World Happiness Report."
+  },
+  {
+    "id": "frac-migration",
+    "theme": "migration",
+    "futures": ["fractured"],
+    "text": "Displacement is high: migrants rise to about 4.5% of world population. Romania's migration swings: refugee inflows from Ukraine and Moldova in crisis years, but more young Romanians leave for the West; net migration averages about -20,000 a year in the 2030s and the diaspora grows to about 4.6 million. Bucharest's net migration falls to about zero.",
+    "reasoning": "Refugee flows follow wars; Romania's position on the eastern border makes it both a transit and a host country, while insecurity pushes its own young people out."
+  },
+  {
+    "id": "frac-natality",
+    "theme": "natality",
+    "futures": ["fractured"],
+    "text": "Rich and middle-income countries see births fall further, but slower development keeps births higher in poor countries: world births per woman fall only to about 2.10. Romania falls to about 1.15 and Bucharest to about 1.0. World population is close to the UN medium path; Romania falls to about 16.9 million and Bucharest to about 1.63 million.",
+    "reasoning": "Fertility falls with income and education; slower growth delays that fall in Africa and South Asia. In Romania, insecurity and emigration of young adults cut births further."
+  },
+  {
+    "id": "frac-health",
+    "theme": "health",
+    "futures": ["fractured"],
+    "text": "Health stalls: life expectancy reaches only about 75.0 worldwide, 77.8 in Romania and 80 in Bucharest. Chronic-disease burden stays at its 2026 level (index about 100) and mental-health conditions rise to about 17% of people.",
+    "reasoning": "Health budgets are squeezed by defence and energy costs; war, displacement and poverty worsen mental health."
+  },
+  {
+    "id": "frac-cities",
+    "theme": "cities-housing",
+    "futures": ["fractured"],
+    "text": "Bucharest stagnates. Real rent for a two-room flat stays near EUR 620 a month, but energy bills push housing costs to about 33% of income. The metro reaches only about 90 km (the M6 airport line opens late, other lines are delayed); commutes lengthen to about 40 minutes. World urban share reaches about 61%.",
+    "reasoning": "A shrinking population holds rents down while energy costs rise; public investment is cut in favour of defence."
+  },
+  {
+    "id": "frac-social",
+    "theme": "social-life",
+    "futures": ["fractured"],
+    "text": "Loneliness rises to about 20% worldwide, 17% in Romania and 19% in Bucharest, as emigration splits families and poverty limits social life. Single-person households grow slowly (about 18% worldwide, 34% in Romania, 40% in Bucharest) because people move back in with relatives to save money.",
+    "reasoning": "Hardship pushes multi-generation living; emigration leaves many older people alone."
+  },
+  {
+    "id": "frac-living",
+    "theme": "way-of-living",
+    "futures": ["fractured"],
+    "text": "Daily life is shaped by prices and security: rationing of fuel in shock years, civil-defence drills and shelters in Romania. Working mainly from home rises only to about 8% worldwide, 3% in Romania and 7% in Bucharest.",
+    "reasoning": "Fewer new office jobs and slower digital investment limit remote work."
+  },
+  {
+    "id": "frac-climate",
+    "theme": "climate",
+    "futures": ["fractured"],
+    "text": "Climate cooperation breaks down, but slow growth also slows emissions: warming reaches about 1.85 °C by 2040. Extreme weather is about 40% worse than in 2026, and countries have less money to adapt. Bucharest fine-dust pollution barely improves, to about 14 µg/m³, as old cars and wood heating stay.",
+    "reasoning": "Warming to 2040 is mostly locked in; the difference between futures is small. Poorer, distracted governments adapt less, so the damage felt is larger."
+  },
+  {
+    "id": "frac-education",
+    "theme": "education",
+    "futures": ["fractured"],
+    "text": "Education budgets are cut and graduates emigrate: young adults with a degree reach only about 33% worldwide, 24% in Romania and 46% in Bucharest.",
+    "reasoning": "Romania already has the EU's lowest graduate share (23% in 2025); brain drain and budget cuts keep it there."
+  },
+  {
+    "id": "frac-technology",
+    "theme": "technology",
+    "futures": ["fractured"],
+    "text": "Technology splits into rival blocs. Robot density reaches about 220 per 10,000 manufacturing workers worldwide and 80 in Romania; electric cars reach about 45% of new sales worldwide and 30% in Romania. Military drones and counter-drone systems are the fastest-growing technology.",
+    "reasoning": "Trade barriers raise the price of robots, chips and batteries; oil shocks push some countries towards EVs, but money is short."
+  },
+
+  {
+    "id": "man-driver-ai",
+    "theme": "driver",
+    "futures": ["managed"],
+    "text": "AI improves steadily under agreed safety rules (the EU AI Act enforced, international testing of the most powerful models), and adoption is paced by retraining. Machines do about 45% of work tasks by 2040 (24% in 2026) and about 70% of adults use AI tools.",
+    "reasoning": "Close to employers' own expectation of about 34% by 2030 (WEF), then slower than employers expect after 2030, because adoption waits for retraining and safety testing."
+  },
+  {
+    "id": "man-driver-stability",
+    "theme": "driver",
+    "futures": ["managed"],
+    "text": "The world becomes more stable. The renewed US-Iran fighting (the June 2026 interim deal broke down) ends with a lasting deal in 2027 and oil settles at $65-75; a Russia-Ukraine ceasefire in 2027 is followed by a settlement with security guarantees in 2028 and a large rebuilding effort; the US and China manage their rivalry through trade and AI-safety deals. World conflict intensity falls to about 55 by 2040 (2026 = 100).",
+    "reasoning": "High stability means today's two big wars end and no new great-power war starts; conflict returns to roughly early-2010s levels."
+  },
+  {
+    "id": "man-jobs",
+    "theme": "jobs",
+    "futures": ["managed"],
+    "text": "Jobs change more than they disappear. Retraining, shorter working weeks and growth in care, green-energy and rebuilding jobs keep world unemployment near 4.5% by 2040 and youth unemployment near 10%. About half of workers use AI weekly. Romania's unemployment falls to about 5% (Ukraine rebuilding, energy projects); Bucharest stays near 3%.",
+    "reasoning": "The ILO finds most AI-exposed jobs are transformed rather than replaced when human input is still needed; good policy steers towards that."
+  },
+  {
+    "id": "man-wealth",
+    "theme": "wealth-inequality",
+    "futures": ["managed"],
+    "text": "Gains are shared better. World GDP per person grows about 2.2% a year (about 30,500 PPP dollars by 2040); Romania about 2.8% (about 60,000), Bucharest about 2.6% (about 140,000). Coordinated minimum taxes and levies on AI profits fund safety nets: the richest 10% fall from 75% to about 72% of world wealth (Romania 58% to 55%). Extreme poverty falls to about 4.5%; Romania's relative poverty falls to about 14%.",
+    "reasoning": "Slower AI than in the boom future means less growth, but stability and cheap energy add growth back. Redistribution is the defining choice of this future."
+  },
+  {
+    "id": "man-energy",
+    "theme": "energy",
+    "futures": ["managed"],
+    "text": "Clean energy grows fastest here. Renewables reach about 70% of world electricity by 2040 and 75% in Romania (Black Sea offshore wind, solar, plus new Cernavodă nuclear units). Real energy prices fall to about 80 (2026 = 100) worldwide and 82 in Romania.",
+    "reasoning": "Peace lowers oil and gas risk premiums, and cheap capital speeds up solar, wind and grids, which have the lowest running costs."
+  },
+  {
+    "id": "man-happiness",
+    "theme": "happiness",
+    "futures": ["managed"],
+    "text": "Happiness holds up and rises: world from 5.44 to about 5.85 by 2040, Romania from 6.63 to about 7.0, Bucharest from 6.8 to about 7.2.",
+    "reasoning": "Rising income with job security, better health and more trust all lift life evaluations (World Happiness Report)."
+  },
+  {
+    "id": "man-politics",
+    "theme": "politics",
+    "futures": ["managed"],
+    "text": "Visible results rebuild trust: world democracy score rises from 5.19 to about 5.5 and trust in government from 40% to about 48%. Romania's democracy score rises from about 6.1 to 6.8 and trust from 30% to about 40%.",
+    "reasoning": "Trust follows how well governments deliver on jobs, prices and services (OECD Trust Survey)."
+  },
+  {
+    "id": "man-conflict",
+    "theme": "conflict",
+    "futures": ["managed"],
+    "text": "Deaths in organised violence fall to about 110,000 a year by 2040. Romania's border pressure falls to about 50 after the Ukraine settlement. Defence spending stays high for deterrence (about 2.8% of GDP worldwide, 3.5% in Romania) but grows more slowly.",
+    "reasoning": "Peace does not end rearmament quickly; NATO pledges still apply, but the urgency fades."
+  },
+  {
+    "id": "man-natality",
+    "theme": "natality",
+    "futures": ["managed"],
+    "text": "Births fall only gently worldwide (about 2.05 per woman by 2040) and recover a little in Romania (about 1.45) and Bucharest (about 1.35) as young families return from abroad and childcare and housing support improve. World population follows the UN medium path; Romania holds near 18.2 million and Bucharest reaches about 1.75 million.",
+    "reasoning": "Return migration of people in their 30s and family support lift births modestly; no country has pushed fertility far up by policy, so the rise is small."
+  },
+  {
+    "id": "man-health",
+    "theme": "health",
+    "futures": ["managed"],
+    "text": "AI diagnosis, cheap new drugs and prevention spread to everyone: chronic-disease burden falls about 20% by 2040, life expectancy reaches about 77.3 worldwide, 80.5 in Romania and 82.5 in Bucharest, and mental-health conditions fall from 13.5% to about 12.5% as care expands.",
+    "reasoning": "The same medical advances as the boom future, but shared through public health systems, which narrows Romania's gap with the EU (81.7 years in 2024)."
+  },
+  {
+    "id": "man-migration",
+    "theme": "migration",
+    "futures": ["managed"],
+    "text": "Migration is orderly: migrants reach about 4.0% of world population through legal work routes. Romania stays a net receiver at about +60,000 to +80,000 a year: diaspora members come home and foreign workers arrive through managed schemes. The diaspora shrinks to about 3.5 million. Bucharest gains about 12,000 people a year.",
+    "reasoning": "Romania's 2025 surplus of +102,200 (INS) already shows returns plus foreign workers; better jobs and services at home keep that going."
+  },
+  {
+    "id": "man-cities",
+    "theme": "cities-housing",
+    "futures": ["managed"],
+    "text": "Cities invest in transport and affordable housing. Bucharest rent rises to about EUR 750 a month in 2026 prices but incomes rise faster, so housing stays near 27% of income. The metro grows to about 108 km (M6 in 2027, M4 north, M2 and M5 extensions); commutes fall to about 30 minutes. World urban share reaches about 62.5%.",
+    "reasoning": "EU and rebuilding funds pay for planned metro lines; an affordable-housing programme limits rent growth."
+  },
+  {
+    "id": "man-social",
+    "theme": "social-life",
+    "futures": ["managed"],
+    "text": "Loneliness falls from 15.8% to about 13% worldwide, from 13% to 11% in Romania and from 15% to 13% in Bucharest as shorter work weeks and community programmes give people time together. Single-person households still rise with ageing (about 19% worldwide, 35% in Romania, 41% in Bucharest).",
+    "reasoning": "WHO's 2025 social-connection agenda is put into practice; ageing alone still raises the number of people living by themselves."
+  },
+  {
+    "id": "man-living",
+    "theme": "way-of-living",
+    "futures": ["managed"],
+    "text": "Hybrid work and four-day weeks spread: working mainly from home rises to about 12% worldwide, 8% in Romania and 15% in Bucharest. More free time goes to family, sport and volunteering.",
+    "reasoning": "AI productivity gains are partly taken as shorter hours rather than job cuts."
+  },
+  {
+    "id": "man-climate",
+    "theme": "climate",
+    "futures": ["managed"],
+    "text": "Emissions fall fastest here, and warming reaches about 1.75 °C by 2040. Extreme weather is still about 25% worse than in 2026, but countries adapt better. Bucharest fine-dust pollution falls to about 9 µg/m³, under the EU 2030 limit.",
+    "reasoning": "Even fast cuts cannot stop warming already in the pipeline before 2040; the gain is mostly felt after 2040."
+  },
+  {
+    "id": "man-education",
+    "theme": "education",
+    "futures": ["managed"],
+    "text": "Lifelong learning accounts and AI tutors widen access: young adults with a degree reach about 40% worldwide, 33% in Romania and 55% in Bucharest.",
+    "reasoning": "Retraining is the core policy of this future; Romania closes part of its gap with the EU average (44.8% in 2025)."
+  },
+  {
+    "id": "man-technology",
+    "theme": "technology",
+    "futures": ["managed"],
+    "text": "Robots spread steadily (about 330 per 10,000 manufacturing workers worldwide and 150 in Romania by 2040). Electric cars reach about 85% of new sales worldwide and 75% in Romania. Health and longevity technologies are covered by public insurance.",
+    "reasoning": "Cheap clean power and stable trade make EVs and robots cheaper; public systems spread medical technology."
+  },
+
+  {
+    "id": "a-base-index-anchors",
+    "theme": "energy",
+    "futures": ["ai-boom", "fractured", "managed"],
+    "text": "Four indicators are indexes set to 100 in 2026 at each level: energy prices, extreme weather, conflict intensity and chronic-disease burden. Later years show change against 2026, not absolute levels.",
+    "reasoning": "There is no single published number for these that works at world, Romania and Bucharest level. 2026 anchors: oil about $96 a barrel (IMF), a record 65 state-based conflicts in 2025 (UCDP), and WHO/IHME chronic-disease burden."
+  },
+  {
+    "id": "a-base-ai-assisted-jobs",
+    "theme": "jobs",
+    "futures": ["ai-boom", "fractured", "managed"],
+    "text": "In 2026 about 12% of workers worldwide use AI tools weekly in their job, about 8% in Romania and about 15% in Bucharest.",
+    "reasoning": "ILO (2025) puts 1 in 4 jobs in occupations exposed to AI, and about 19% of working-age adults use AI tools at all (Microsoft 2026); roughly half of exposed workers using it weekly gives about 12%. Romania's AI use is about half the EU average (Eurostat); Bucharest holds most of its office jobs."
+  },
+  {
+    "id": "a-base-ai-tasks-local",
+    "theme": "ai",
+    "futures": ["ai-boom", "fractured", "managed"],
+    "text": "In 2026 machines do about 18% of work tasks in Romania's formal economy and about 23% in Bucharest; about 32% of Bucharest adults use AI tools.",
+    "reasoning": "The world figure (24%) comes from WEF's survey of large employers. Romania has fewer robots and half the EU's AI use, so it is set lower; Bucharest's office economy and younger, better-educated workforce put it close to the world level and above the national AI-use rate."
+  },
+  {
+    "id": "a-base-bucharest-people",
+    "theme": "natality",
+    "futures": ["ai-boom", "fractured", "managed"],
+    "text": "Bucharest means the municipality, not Bucharest-Ilfov. Where no city figure exists, 2026 is set from national data: births per woman about 1.2, median age about 43.5, life expectancy about 79 (about 2 years above Romania), mental-health conditions 12.5%, happiness about 6.8 (slightly above Romania's 6.63), single-person households about 36%, and net migration about +8,000 a year.",
+    "reasoning": "Capitals in Central and Eastern Europe have lower fertility, longer lives, more people living alone and slightly higher life satisfaction than their countries; Eurostat ranks Bucharest-Ilfov as Romania's longest-lived region. Bucharest's 65+ share (19.6%) is close to the national one, so its median age is set slightly below Romania's."
+  },
+  {
+    "id": "a-base-bucharest-economy",
+    "theme": "wealth-inequality",
+    "futures": ["ai-boom", "fractured", "managed"],
+    "text": "In 2026 Bucharest unemployment is about 3% (youth about 12%), relative poverty about 5%, and about 4% of workers mainly work from home.",
+    "reasoning": "Bucharest-Ilfov has the lowest unemployment and poverty in Romania and GDP per person at 188% of the EU average (Eurostat 2024). Remote work is set about three times the national 1.3% because most of Romania's office jobs are in the capital."
+  },
+  {
+    "id": "a-base-housing-cost",
+    "theme": "cities-housing",
+    "futures": ["ai-boom", "fractured", "managed"],
+    "text": "In 2026 housing takes about 25% of household income worldwide, about 18% in Romania and about 28% in Bucharest.",
+    "reasoning": "No harmonised world figure exists. Most Romanians own their home without a mortgage (over 90% ownership), so costs are mostly utilities; in Bucharest a two-room flat rents for about EUR 593 a month, a large share of a local net wage, which lifts the average."
+  },
+  {
+    "id": "a-base-world-living",
+    "theme": "way-of-living",
+    "futures": ["ai-boom", "fractured", "managed"],
+    "text": "In 2026 about 6% of workers worldwide mainly work from home and about 16% of households are one person.",
+    "reasoning": "The EU figure is 8.9% (Eurostat 2025), but most of the world's workers are in farming, factories and informal jobs that cannot be done from home. One-person households are around a third in Europe but rare in South Asia and Africa."
+  },
+  {
+    "id": "a-base-trust",
+    "theme": "politics",
+    "futures": ["ai-boom", "fractured", "managed"],
+    "text": "In 2026 about 40% of adults worldwide trust their national government.",
+    "reasoning": "The OECD Trust Survey average is about 40%; global polls show higher trust in some non-democracies and lower in many middle-income democracies, so the OECD level is used as a rough world figure."
+  },
+  {
+    "id": "a-base-tertiary",
+    "theme": "education",
+    "futures": ["ai-boom", "fractured", "managed"],
+    "text": "In 2026 about 30% of 25-34-year-olds worldwide and about 45% in Bucharest hold a tertiary degree.",
+    "reasoning": "The OECD average is near 48% and the EU 44.8%, but rates are far lower in low-income countries, so the world figure is set around 30%. Bucharest-Ilfov has about twice Romania's national rate (23%), similar to the EU average."
+  },
+  {
+    "id": "a-base-romania-social",
+    "theme": "social-life",
+    "futures": ["ai-boom", "fractured", "managed"],
+    "text": "In 2026 about 12% of Romanians live with a mental-health condition and about 13% often feel lonely (15% in Bucharest).",
+    "reasoning": "IHME estimates for Eastern Europe are slightly below the world average of 13-14%. The EU loneliness survey found 13% lonely most or all of the time across the EU (2022); Romania is placed at the EU average and Bucharest a little higher because more people live alone."
+  },
+  {
+    "id": "a-base-romania-jobs",
+    "theme": "jobs",
+    "futures": ["ai-boom", "fractured", "managed"],
+    "text": "In 2026 Romania's youth unemployment is about 25% and its robot density about 40 robots per 10,000 manufacturing workers.",
+    "reasoning": "Romania's youth unemployment has been among the EU's highest, roughly four times its overall rate (6.5% in 2026). The IFR does not publish a Romania figure; the car industry (Dacia, Ford) uses robots, but density is well below the EU average of 231 and the world average of 132."
+  },
+  {
+    "id": "a-base-romania-migration",
+    "theme": "migration",
+    "futures": ["ai-boom", "fractured", "managed"],
+    "text": "In 2026 about 4 million Romanian-born people live abroad, and about 3.5% of Romania's residents are international migrants (born abroad or foreign citizens).",
+    "reasoning": "Estimates of the diaspora vary widely with the definition (born in Romania, Romanian citizens, or people of Romanian origin); about 4 million Romanian-born people abroad is a rough middle value, not a verified count. Residents born abroad include many people born in Moldova, plus foreign workers and Ukrainians under protection."
+  }
+]
