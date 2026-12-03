@@ -1,0 +1,1022 @@
+[
+  {
+    "id": "w01",
+    "name": "Adaeze Okafor",
+    "age2026": 27,
+    "level": "world",
+    "home": [
+      3.3792,
+      6.5244
+    ],
+    "profile": {
+      "sex": "female",
+      "job": "Team lead in a fintech customer-support centre",
+      "family": "Single; shares a flat with her younger sister, Chiamaka (22), a nursing student",
+      "bio": "Lagos, Nigeria. First in her family with a university degree. Income: middle (local)."
+    },
+    "archetype": "world-18-29-office",
+    "years": {
+      "2026": "Adaeze runs a team of 14 answering customer chats for a Lagos fintech. Bus fares jumped when fuel prices spiked in March, so she now works from home two days a week.",
+      "2027": "Adaeze's bus fare drops after the Iran deal reopens the Gulf, though the naira wobbles as oil money shrinks. Her fintech switches on an AI agent for routine chats, and her team now takes only the angry and complicated ones.",
+      "2028": "AI agents take over more support work, and Adaeze's team shrinks from 14 to 6. She keeps her job as escalations lead and helps her sister, Chiamaka, study for nursing exams at night.",
+      "2029": "Adaeze turns 30 and spends most days checking the AI's answers on loan disputes. Chiamaka passes her exams and starts work at a Lagos state hospital.",
+      "2030": "Adaeze's fintech merges with a rival, and her role is cut. She gets three months' pay and a free compliance course from a retraining fund paid for by the new levy on AI profits.",
+      "2031": "Adaeze joins a company that sells solar power to Lagos markets and clinics, running its customer team. The pay is a little lower, but sales grow every month.",
+      "2032": "Her firm wires 40 more markets this year. At a friend's wedding she meets Tunde, a grid engineer who talks too much about batteries.",
+      "2033": "Adaeze and Tunde marry in Enugu, her parents' home town. Chiamaka moves out to share a flat near her hospital, and the old flat feels very quiet.",
+      "2034": "After a freak storm, flood water fills the ground floor of their building for three days. They lose a fridge and a sofa and start looking for a flat on higher ground.",
+      "2035": "They move to a flat in Ikeja with a solar roof and a backup battery. Adaeze is promoted to head of customer operations across three states.",
+      "2036": "Their daughter, Kamsi, is born in March. Adaeze takes four months' leave, longer than her company has ever given anyone, and her team copes fine without her.",
+      "2037": "Back at work, Adaeze wins a four-day week for her team in exchange for a smaller pay rise. Her father has a stroke in Enugu, and she sends money for his physiotherapy.",
+      "2038": "Kamsi starts at a crèche near the office. Adaeze uses AI tools all day, but the hardest part of her job is still calming a market trader whose freezer has gone off.",
+      "2039": "Her father recovers enough to walk to church again. Adaeze turns 40 and starts an evening course in finance, paid from her learning budget at work.",
+      "2040": "At 41 Adaeze manages 30 people at a solar company, works four days a week and owns a small share of the firm. Lagos still floods and the power still cuts out now and then, so she keeps a generator."
+    }
+  },
+  {
+    "id": "w02",
+    "name": "Rahul Mehta",
+    "age2026": 41,
+    "level": "world",
+    "home": [
+      73.8567,
+      18.5204
+    ],
+    "profile": {
+      "sex": "male",
+      "job": "Project manager at an IT outsourcing firm",
+      "family": "Married to Priya, a pharmacist; two children, Arjun (12) and Meera (8); his parents, Suresh and Kamala, live with them",
+      "bio": "Pune, India. Manages 60 people whose work AI is starting to do. Income: upper-middle (local)."
+    },
+    "archetype": "world-30-44-tech",
+    "years": {
+      "2026": "Rahul's firm tested AI agents on a big software-testing contract this year. They did in two weeks what his team usually does in two months, and he has been asked to 'redeploy' 15 people by March.",
+      "2027": "Rahul finds new roles for 11 of the 15 people he was told to 'redeploy', mostly checking the AI agents' test results. The client still cuts the contract price by 30%, and nobody gets a bonus this year.",
+      "2028": "AI agents spread across the firm, and it stops hiring graduates. Rahul is told to cut his team from 60 to 35; he wins paid retraining for some, but 12 people he hired himself leave, and he barely sleeps for a month.",
+      "2029": "Banks start asking for human checks on their AI agents, and Rahul studies AI safety testing at night to run his firm's new assurance unit. In June his father, Suresh, has a mild stroke.",
+      "2030": "As world unemployment peaks, Rahul's old division is merged away. He takes the assurance job at 15% less pay, and his wife, Priya, a pharmacist, works extra shifts to cover the children's school fees.",
+      "2031": "New rules on AI in banking keep his unit busy, and Rahul rehires eight of his old testers. His father is home again, walking slowly with a stick, and the house runs around his therapy.",
+      "2032": "Their son, Arjun, 18, picks electrical engineering over software, saying the grid will need people. Rahul quietly agrees and spends his first bonus in five years on rooftop solar.",
+      "2033": "Rahul's father dies at home in January after a second stroke, with the whole family around him. His mother stays on with them, and Rahul starts leaving work at six.",
+      "2034": "His firm moves to a four-day week, and Rahul spends Fridays teaching AI basics at a government school. Pune's summer heat breaks records and the city rations water for two weeks.",
+      "2035": "At 50, Rahul runs an assurance unit of 40 people, half of them over 40. A recruiter offers him twice the pay in Singapore; he says no, mostly because of his mother.",
+      "2036": "Their daughter, Meera, 18, wins a place at medical college in Mumbai. Rahul and Priya drive her there and are quiet most of the way home.",
+      "2037": "An AI check at his family doctor finds early type 2 diabetes. Rahul takes cheap generic pills, walks every morning and loses 9 kg by Diwali.",
+      "2038": "Arjun graduates and joins a grid-storage company in Gujarat. Rahul's unit now tests the AI agents that replaced much of his old team, which he finds strange and somehow fitting.",
+      "2039": "Rahul's mother, Kamala, now 83, needs help to walk, and a carer comes three mornings a week, partly paid by a state scheme. Priya cuts back to four days to be home more.",
+      "2040": "At 55 Rahul leads AI assurance at his firm, works four days a week and earns about what he did in 2026, after prices. The house is quieter, and his job is safer than he once feared."
+    }
+  },
+  {
+    "id": "w03",
+    "name": "Lin Mei",
+    "age2026": 52,
+    "level": "world",
+    "home": [
+      114.0579,
+      22.5431
+    ],
+    "profile": {
+      "sex": "female",
+      "job": "Line supervisor in an electronics factory",
+      "family": "Divorced; one adult son, Jun (28), who works in Shanghai",
+      "bio": "Shenzhen, China. Moved from rural Hunan at 19. Income: middle (local)."
+    },
+    "archetype": "world-45-59-trades",
+    "years": {
+      "2026": "Lin Mei's line now makes parts for home batteries instead of phones. Orders are strong, but the factory installed six robot arms in spring, and she trained the robots rather than new hires.",
+      "2027": "Lin Mei's factory adds eight more robot arms, and she becomes 'robot cell supervisor' with a small raise. Her line now needs 40 people instead of 60; the rest move to a new battery-pack line.",
+      "2028": "After the US–China trade deal, export orders for home batteries jump. Lin Mei works overtime most of the year and sends her son, Jun, money towards a flat deposit in Shanghai.",
+      "2029": "Jun marries a schoolteacher in Shanghai, and Lin Mei pays for half the banquet. Back at work, the robots now fix most of their own faults, and she handles the ones they can't.",
+      "2030": "The factory cuts another shift as robots take over packing. Lin Mei keeps her job and trains six laid-off workers for maintenance work at a sister plant; two of them get hired.",
+      "2031": "Her granddaughter is born in Shanghai in May. Lin Mei takes three weeks of unpaid leave to help and sleeps on a folding bed in Jun's 50 m² flat.",
+      "2032": "Lin Mei takes her pension and moves to Shanghai to help with the baby. She loves the child, hates the crowded flat and misses her friends from the line.",
+      "2033": "After a year of arguing about how to raise the baby, Lin Mei moves back to Shenzhen. A vocational school hires her part-time to teach robot maintenance to 18-year-olds.",
+      "2034": "A typhoon floods the school's workshop and wrecks two training robots. Lin Mei's students rebuild one of them for their final exam.",
+      "2035": "Her mother, 84, falls ill in their village in Hunan. Lin Mei goes back to care for her and finds the village half empty, with solar panels where some rice terraces used to be.",
+      "2036": "Lin Mei's mother dies in spring. She stays on in the village, puts a solar roof on the family house and teaches older neighbours to use an AI health app.",
+      "2037": "Lin Mei joins the square-dancing group in the village every evening. A widower in the group, Mr Huang, a retired bus driver, starts walking her home.",
+      "2038": "Lin Mei splits her year between Hunan and Shenzhen, where she still teaches one course. Her granddaughter, 7, spends the summer with her and Mr Huang.",
+      "2039": "Lin Mei has cataract surgery at the county hospital, mostly done by a robot, and goes home the same day. She can read her granddaughter's messages without glasses again.",
+      "2040": "At 66 Lin Mei lives with Mr Huang in her mother's old house and teaches online twice a week. Her pension is modest, but Jun calls every Sunday and the robots she trained are still running."
+    }
+  },
+  {
+    "id": "w04",
+    "name": "Carlos Souza",
+    "age2026": 34,
+    "level": "world",
+    "home": [
+      -46.6333,
+      -23.5505
+    ],
+    "profile": {
+      "sex": "male",
+      "job": "App delivery rider",
+      "family": "Lives with his partner, Juliana, and their baby daughter, Ana Clara (1)",
+      "bio": "São Paulo, Brazil. Rides 10–12 hours a day; no sick pay. Income: low."
+    },
+    "archetype": "world-30-44-transport",
+    "years": {
+      "2026": "Carlos rides 11 hours a day across São Paulo. When fuel prices jumped in March, the app cut his bonus per delivery. His daughter, Ana Clara, turned one in October.",
+      "2027": "Fuel gets cheaper after the Iran deal, but the app never restores Carlos's old bonus. He leases an electric scooter that costs less to run and gets one evening a week at home with Ana Clara.",
+      "2028": "A new law gives app riders a minimum hourly rate and pension contributions. Carlos earns a little less per delivery but finally has sick pay, and his partner, Juliana, goes back to work as a cashier.",
+      "2029": "The app starts using drones for small orders in some districts, and Carlos's evening shifts get shorter. He signs up for a free course in electric-vehicle repair on Saturday mornings.",
+      "2030": "With jobs scarce worldwide, Carlos rides six hours a day and studies the rest. In August a car knocks him off his scooter, and his broken leg is covered by the sick pay he didn't have in 2026.",
+      "2031": "Carlos passes his course and gets a trainee job at a São Paulo bus depot that is switching to electric buses. For the first time in his life he has a fixed monthly salary.",
+      "2032": "With a steady wage, Carlos and Juliana move to a two-room flat in a public housing block in the east zone. Ana Clara gets her own bedroom and covers the walls with drawings of buses.",
+      "2033": "Electric cars now outsell petrol ones in Brazil, and the depot is short of battery technicians. Carlos is sent on a second course and gets a raise.",
+      "2034": "Their son, Davi, is born in a February heatwave. Carlos takes paternity leave, his first real break in ten years.",
+      "2035": "Years on a scooter catch up with Carlos's back, and he spends two months in physiotherapy. The depot moves him to diagnostics, where he works with a laptop instead of a jack.",
+      "2036": "Juliana's mother moves in after a flood damages her house in the south zone. The flat is crowded, but she looks after Davi while they work.",
+      "2037": "Carlos is promoted to shift leader at the depot, in charge of 12 technicians. At red lights he still watches the delivery riders and remembers what it was like.",
+      "2038": "Ana Clara, 12, wins a place at a technical secondary school. Juliana's mother has cataract surgery at the public hospital for almost nothing.",
+      "2039": "The family has its first holiday on the coast, travelling by electric bus. Carlos teaches Davi to swim while Ana Clara rolls her eyes at everything.",
+      "2040": "At 48 Carlos runs a shift at an electric-bus depot, with a salary, a pension and a bad back. Ana Clara, 14, wants to be an engineer, and he believes she can be."
+    }
+  },
+  {
+    "id": "w05",
+    "name": "Grace Wanjiru",
+    "age2026": 63,
+    "level": "world",
+    "home": [
+      36.9476,
+      -0.4201
+    ],
+    "profile": {
+      "sex": "female",
+      "job": "Smallholder tea and avocado farmer",
+      "family": "Widowed; raises her grandson, Brian (9)",
+      "bio": "Near Nyeri, Kenya. Rain patterns are getting harder to read. Income: low."
+    },
+    "archetype": "world-60+-farming",
+    "years": {
+      "2026": "The long rains came three weeks late again. Grace replanted half her avocado seedlings and borrowed from her savings group to pay her grandson Brian's school fees.",
+      "2027": "Grace's avocados have their best year in a decade, helped by cheaper fertiliser. Her co-op signs with a European buyer, and she pays Brian's school fees without borrowing.",
+      "2028": "A hailstorm in April shreds half her tea bushes. The savings group lends her money for new cuttings, and Brian, 11, helps her plant them after school.",
+      "2029": "Through the co-op Grace gets a solar water pump on a loan she repays from avocado sales. For the first time her seedlings survive a late start to the rains.",
+      "2030": "At a mobile clinic, an AI check finds Grace's blood pressure dangerously high. She now takes a cheap daily pill and tells everyone she has never been ill a day in her life.",
+      "2031": "Brian, 14, wins a county bursary for secondary school in Nyeri town. Grace misses him during the week and phones him every evening.",
+      "2032": "The co-op now sends storm warnings by text message, and Grace picks her tea before the storms instead of after. Her losses this year are the smallest she can remember.",
+      "2033": "Grace's daughter, Njeri, comes home after eight years working in Qatar and opens a small shop in Nyeri with her savings. Mother and daughter argue about everything, and Grace is glad.",
+      "2034": "The long rains fail and then flood the valley in a single week. The tea survives; half the avocado flowers do not.",
+      "2035": "Brian finishes school with top grades and wins a place to study agricultural engineering in Nairobi. The whole savings group comes to his farewell lunch.",
+      "2036": "Grace slips on a wet path and breaks her wrist. Her savings group picks her tea for six weeks, and Njeri moves back into the house to help.",
+      "2037": "Grace hands the avocado trees to Njeri and keeps the tea for herself. Her blood pressure is under control, and she walks to church every Sunday.",
+      "2038": "Brian comes home for the holidays with a drone and maps every bush on the farm. Grace pretends not to be impressed, then asks him to fly it over the neighbours' fields too.",
+      "2039": "Grace is elected chair of the women's savings group, which now has 60 members and a solar dryer for fruit. The rains are still hard to read, but the group keeps a fund for bad years.",
+      "2040": "At 77 Grace still picks tea in the mornings. Brian, 23, has graduated and works for the county on irrigation, and he comes home most weekends."
+    }
+  },
+  {
+    "id": "w06",
+    "name": "Hiroshi Tanaka",
+    "age2026": 74,
+    "level": "world",
+    "home": [
+      135.5023,
+      34.6937
+    ],
+    "profile": {
+      "sex": "male",
+      "job": "Retired railway engineer; volunteers at a community centre",
+      "family": "Lives alone; his wife, Keiko (72), has dementia and is in a care home",
+      "bio": "Osaka, Japan. Visits her every afternoon. Income: comfortable."
+    },
+    "archetype": "world-60+-retired",
+    "years": {
+      "2026": "Hiroshi visits Keiko at the care home every afternoon. The home is short of staff and is trying out a robot that helps lift residents; he watches it, half impressed, half uneasy.",
+      "2027": "The lifting robot is now used every day, and the staff have more time to sit with residents. Hiroshi notices that Keiko smiles more on the days a young carer, Aya, does her hair.",
+      "2028": "Some days Keiko no longer knows who Hiroshi is. He learns the songs she sang as a girl and sings them to her, and on good days she sings along.",
+      "2029": "Keiko catches pneumonia in winter and spends three weeks in hospital. After a dizzy spell on the station stairs, Hiroshi now wears a small patch that checks his heart.",
+      "2030": "Keiko dies peacefully in February, with Hiroshi holding her hand. He keeps going to the care home on Tuesdays to read the newspaper to the men who have no visitors.",
+      "2031": "Hiroshi's daughter, Yumi, asks him to move near her in Tokyo, and he refuses. He teaches children at the community centre how signals keep trains from crashing.",
+      "2032": "Hiroshi turns 80 and gives up his driving licence. A free self-driving minibus takes him to the shops, and he complains that it brakes too carefully.",
+      "2033": "Hiroshi starts a memoir of his years building rail lines, dictating to an AI that types it up and checks his dates. Yumi reads each chapter and sends back questions.",
+      "2034": "Hiroshi collapses with heat stroke in his flat during the hottest summer on record. A neighbour's check-in call finds him, and now he keeps the air conditioner on without arguing.",
+      "2035": "Hiroshi moves into a shared house for older people in his neighbourhood, with five others and a cook. For the first time since Keiko died, he eats dinner with company.",
+      "2036": "His memoir is printed by a small Osaka publisher, 400 copies. He gives one to everyone at the community centre and sells the rest for the care home's garden fund.",
+      "2037": "Hiroshi's first great-grandchild is born in Tokyo. He takes the train there alone, against everyone's advice, and holds the baby for an hour.",
+      "2038": "He falls and breaks his hip in January. A robot-assisted operation and three months of rehabilitation get him walking again, slowly, with a frame.",
+      "2039": "Hiroshi still goes to the care home on Tuesdays, now by minibus. The robot that once worried him lifts residents gently, and the staff have given it a nickname.",
+      "2040": "At 88 Hiroshi lives in the shared house, walks with a frame and still reads to the care-home residents every Tuesday. He keeps Keiko's photo by the window and says he has had a long, lucky life."
+    }
+  },
+  {
+    "id": "w07",
+    "name": "Fatima Haidari",
+    "age2026": 19,
+    "level": "world",
+    "home": [
+      28.9784,
+      41.0082
+    ],
+    "profile": {
+      "sex": "female",
+      "job": "First-year engineering student; Afghan-born",
+      "family": "Lives with her parents, Nasir and Zahra, and two younger brothers, Omid (11) and Hamid (8)",
+      "bio": "Istanbul, Türkiye. Her family left Afghanistan in 2021. Income: low."
+    },
+    "archetype": "world-18-29-student",
+    "years": {
+      "2026": "Fatima started engineering at a public university in Istanbul on a scholarship for refugees. On weekends she tutors two younger Afghan girls in maths.",
+      "2027": "Fatima chooses electrical engineering and keeps her scholarship with top marks. Her father, Nasir, once a teacher in Kabul, now works in a textile workshop and sits in on her maths tutoring.",
+      "2028": "Fatima spends the summer as an intern at a solar inverter factory near Istanbul. She is the only woman on the testing floor, and by August the men ask her to check their work.",
+      "2029": "The family's protection status is renewed for three more years, after months of worry. Her younger brother Omid starts high school and wants to be a pilot.",
+      "2030": "Fatima graduates with honours into a weak market for young engineers, and 40 applications bring two interviews. She takes a paid traineeship at a grid-storage start-up while she keeps looking.",
+      "2031": "The start-up hires her full time to design battery systems for hospitals. Her first full pay cheque buys her mother a washing machine.",
+      "2032": "Fatima's team installs batteries in three hospitals in eastern Türkiye. On weekends she still teaches maths online, now to 20 Afghan girls through a charity.",
+      "2033": "Fatima starts a part-time master's in power systems. Her father's back gives out at the workshop, and the family lives on her salary for six months.",
+      "2034": "During a week of summer blackouts, Fatima's hospital batteries keep two clinics running. A newspaper calls her 'the refugee engineer'; she wishes it would just say engineer.",
+      "2035": "Fatima gets Turkish citizenship after years of paperwork. She celebrates with her family and with Emre, a colleague who has started to matter more than a colleague.",
+      "2036": "Fatima finishes her master's and is promoted to lead engineer. Her mother, Zahra, has a heart operation in Istanbul, covered by public insurance.",
+      "2037": "Fatima and Emre marry in a small ceremony. Half the guests are Afghan, half Turkish, and the dancing goes on past midnight.",
+      "2038": "Her online maths class now has 120 pupils, mostly girls inside Afghanistan, taught by volunteers she trained. She runs it from her kitchen table on Sunday evenings.",
+      "2039": "Fatima is offered a job leading a microgrid project in Central Asia and turns it down to stay near her parents. Omid qualifies as a commercial pilot.",
+      "2040": "At 33 Fatima leads 15 engineers building power systems for hospitals, and she is expecting her first child. She still tutors on Sundays."
+    }
+  },
+  {
+    "id": "w08",
+    "name": "Jessica Turner",
+    "age2026": 45,
+    "level": "world",
+    "home": [
+      -82.9988,
+      39.9612
+    ],
+    "profile": {
+      "sex": "female",
+      "job": "Medical billing coder for a hospital network",
+      "family": "Single mother of two teenagers, Kayla (16) and Tyler (14)",
+      "bio": "Columbus, Ohio, USA. Her job is exactly the kind AI is learning to do. Income: middle."
+    },
+    "archetype": "world-45-59-office",
+    "years": {
+      "2026": "Jessica's hospital network brought in software that codes routine bills by itself. Her team was cut from 40 to 28; she kept her job by taking the complex cases nobody trusts the AI with yet.",
+      "2027": "The billing AI keeps improving, and Jessica's team shrinks from 28 to 19. She now handles insurer denials and appeals, where a human still has to argue the case.",
+      "2028": "Her daughter, Kayla, starts at Ohio State, and the loan papers keep Jessica up at night. Her son, Tyler, 16, works weekends at a hardware store.",
+      "2029": "The hospital network and her union set up a learning fund, and Jessica starts an online course in clinical documentation. She studies after 10 p.m., when the house is finally quiet.",
+      "2030": "In March, as world unemployment peaks, the network hands the rest of its coding to AI and Jessica is laid off with ten weeks' pay. She spends four months applying for jobs.",
+      "2031": "Jessica is hired as a patient billing advocate at a smaller hospital, helping families fight wrong bills. She earns 12% less than before and likes the work more.",
+      "2032": "Cheap generic weight-loss drugs are covered by her new insurance, and Jessica loses 20 kg in a year. Her blood pressure is normal for the first time in a decade.",
+      "2033": "Tyler starts an electrician's apprenticeship fitting heat pumps. When protests over new taxes reach Columbus, Jessica says she would pay more if it meant fewer families went through what hers did.",
+      "2034": "Jessica's mother has a stroke in Dayton, and Jessica drives up every weekend. Her sister moves in with their mother, and they share the care.",
+      "2035": "Her hospital grows the advocate team to eight, and Jessica now leads it. Her pay is finally back to what she earned in 2026, after prices.",
+      "2036": "At Tyler's apprenticeship graduation, Jessica meets Marcus, a bus mechanic with a bad joke for every occasion. They start going to Friday-night trivia together.",
+      "2037": "Jessica's mother dies in the spring, aged 81. Jessica and her sister sell the house in Dayton and split what is left after the care bills.",
+      "2038": "Kayla, now a physiotherapist in Cincinnati, gets married in a park in June. Jessica gives a speech she wrote herself and only cries twice.",
+      "2039": "Jessica moves in with Marcus and rents her own house to a young family. Her team now uses AI to find billing errors, and it finds a lot of them.",
+      "2040": "At 59 Jessica leads a team that fights wrong medical bills, a job that grew out of the change that took her old one. She plans to retire at 65 and spend winters somewhere warm with Marcus."
+    }
+  },
+  {
+    "id": "w09",
+    "name": "Jonas Weber",
+    "age2026": 37,
+    "level": "world",
+    "home": [
+      13.405,
+      52.52
+    ],
+    "profile": {
+      "sex": "male",
+      "job": "Electrician who installs solar panels and heat pumps",
+      "family": "Lives with his husband, Tim, a primary teacher",
+      "bio": "Berlin, Germany. Booked out months ahead. Income: middle."
+    },
+    "archetype": "world-30-44-trades",
+    "years": {
+      "2026": "After this year's energy shock, Jonas has more heat-pump and solar orders than he can handle. He works Saturdays and has a waiting list until next summer.",
+      "2027": "As the energy panic of 2026 fades, the rush for heat pumps eases and Jonas's waiting list falls to three months. He stops working Saturdays and goes to Tim's school concert.",
+      "2028": "Jonas takes on two apprentices, one of them Yusuf, a 17-year-old born in Aleppo. Yusuf is slow with paperwork and brilliant with wiring.",
+      "2029": "Jonas and Tim start the long process to adopt. The social worker asks what Jonas does at weekends now, and he realises he finally has an answer.",
+      "2030": "Jonas opens his own firm with four staff, fitting heat pumps and solar panels in Berlin's old apartment blocks. AI software writes his quotes in minutes, so he spends more time on site.",
+      "2031": "The adoption agency matches Jonas and Tim with Leon, a four-year-old who barely speaks for the first month. By Christmas he won't stop talking.",
+      "2032": "With a four-day week now a legal option in Germany, Jonas tries it with his team. Output barely drops, and two of his staff say they would quit without it.",
+      "2033": "Jonas falls from a ladder on a roof in Neukölln and tears a knee ligament. He runs the firm from the kitchen table for two months while Tim does everything else.",
+      "2034": "A long, hot summer has customers asking for heat pumps that also cool, and the firm grows to nine people. Yusuf, now qualified, leads his own crew.",
+      "2035": "Tim burns out after a hard school year and takes six months off. Jonas cuts his own hours to take Leon to school and football.",
+      "2036": "Jonas's father dies in their Brandenburg village. Jonas inherits a leaky farmhouse and spends weekends putting solar panels on its barn.",
+      "2037": "Energy bills in Germany are lower than in years, though the higher taxes on his firm sting. Jonas pays them, grumbles and makes Yusuf a partner.",
+      "2038": "Leon, 11, is diagnosed with ADHD and gets extra help at school. Tim is back teaching, four days a week.",
+      "2039": "Jonas helps the village set up a solar cooperative on the farmhouse barn. Neighbours who once avoided 'the two men from Berlin' now bring them cake.",
+      "2040": "At 51 Jonas runs a 12-person firm, works four days a week and spends summers at the farmhouse with Tim and Leon. His knee aches when it rains."
+    }
+  },
+  {
+    "id": "w10",
+    "name": "Lucía Hernández",
+    "age2026": 23,
+    "level": "world",
+    "home": [
+      -99.1332,
+      19.4326
+    ],
+    "profile": {
+      "sex": "female",
+      "job": "Nursing student; night shifts in a pharmacy",
+      "family": "Lives with her mother, Patricia, and her grandmother, Rosa (80)",
+      "bio": "Mexico City, Mexico. Wants to work in a public hospital. Income: low-middle."
+    },
+    "archetype": "world-18-29-care",
+    "years": {
+      "2026": "Lucía is in her third year of nursing and works night shifts at a pharmacy in Iztapalapa to help with the rent. In exam weeks she sleeps five hours a night.",
+      "2027": "Lucía finishes her nursing coursework and starts her year of social service at a rural clinic in Oaxaca. She sees more in one month there than in three years of classes.",
+      "2028": "Lucía is hired as a nurse at a public hospital in Iztapalapa and quits the pharmacy. Night shifts are still night shifts, but now they pay the rent.",
+      "2029": "Her grandmother, Rosa, has kidney trouble from years of diabetes. Cheap generic drugs reach their local clinic, and Rosa's blood sugar is the best it has been in years.",
+      "2030": "The hospital brings in an AI triage system, and Lucía is picked to teach it to the older nurses. It sorts patients faster, and she learns when to overrule it.",
+      "2031": "Mexico City rations water for six weeks in a hot, dry spring. Lucía fills buckets at 5 a.m. before her shift and worries about Rosa in the heat.",
+      "2032": "Lucía starts training as an intensive-care nurse. A recruiter offers her a job in Canada through a new legal work scheme, and she keeps the email.",
+      "2033": "Lucía turns down Canada for now because Rosa is getting weaker. She works ICU nights and spends her days off at home with her mother and grandmother.",
+      "2034": "In the hottest year on record, the ICU fills with heat-stroke patients in May. Lucía works 14 days straight and then sleeps for two.",
+      "2035": "Rosa dies at home in February, aged 89, with Lucía and her mother beside her. Lucía opens the email from Canada again.",
+      "2036": "Lucía starts a two-year contract in a Toronto ICU through the work scheme and sends money home to her mother, Patricia. The snow amazes her and the loneliness surprises her.",
+      "2037": "Lucía earns three times her Mexico City pay and saves most of it. She video-calls her mother every night and learns to skate, badly.",
+      "2038": "Lucía comes home to Mexico City with her savings and a job teaching ICU nursing at the hospital where she started. She buys a small flat near her mother's.",
+      "2039": "At a friend's birthday Lucía meets Andrés, a civil engineer working on the city's water pipes. He fixes her mother's leaking tap on their second date.",
+      "2040": "At 37 Lucía trains new ICU nurses at a public hospital, as she always wanted. She and Andrés live together, and her mother lives ten minutes away."
+    }
+  },
+  {
+    "id": "r01",
+    "name": "Gheorghe Dumitrache",
+    "age2026": 58,
+    "level": "romania",
+    "home": [
+      23.9214,
+      44.1302
+    ],
+    "profile": {
+      "sex": "male",
+      "job": "Farmer: 30 ha of maize and sunflower",
+      "family": "Married to Viorica; their two children, Marius (34) and Daniela (29), work in Spain",
+      "bio": "Village near Craiova, Dolj. Three dry summers in a row. Income: low-middle."
+    },
+    "archetype": "romania-45-59-farming",
+    "years": {
+      "2026": "Another dry summer cut Gheorghe's maize harvest by a third. With diesel and fertiliser dearer since the Hormuz closure, he rented 10 of his 30 hectares to a bigger farm.",
+      "2027": "Diesel and fertiliser get cheaper once Hormuz reopens, and a wetter spring gives Gheorghe a fair maize crop. He keeps the 10 hectares rented out; the rent pays for Viorica's new dentures.",
+      "2028": "Gheorghe's son, Marius, calls from Spain to ask about land prices back home. Gheorghe joins the commune's new irrigation group, which applies for EU money to repair the old canal.",
+      "2029": "Diggers reopen the old irrigation canal past his fields. Gheorghe sows 5 hectares with a drought-tolerant sunflower and, grumbling, takes out crop insurance for the first time.",
+      "2030": "The drought burns half the commune's wheat, but water from the rebuilt canal saves most of Gheorghe's maize. At the family doctor, a new AI check finds that Viorica has diabetes.",
+      "2031": "Marius comes home from Valencia with his wife and two children and finds work as an electrician at a solar park near Craiova. Sunday lunches at the farm are loud again.",
+      "2032": "The old village cultural centre reopens with a doctor's room and a café. Gheorghe, who never went to anything, now plays rummy there every Thursday.",
+      "2033": "At 65 Gheorghe draws his pension and rents another 10 hectares to the big farm. He keeps the last 10 for himself, Viorica's vegetable garden and the grandchildren.",
+      "2034": "A June hailstorm flattens his sunflowers two weeks before harvest. The insurance he took out in 2029 pays two-thirds of the loss, and he admits Marius was right.",
+      "2035": "Their daughter, Daniela, marries in Spain, and Gheorghe and Viorica fly for the first time, from Craiova, to the wedding. He complains about the food and dances until 2 a.m.",
+      "2036": "A check at the family doctor finds an irregular heartbeat. Gheorghe has a small procedure in Craiova, paid by public insurance, and is told to stop lifting sacks.",
+      "2037": "Marius puts solar panels on the farmhouse roof, and the summer electricity bill drops to almost nothing. His grandson Mateo, 12, spends the summer driving the small tractor beside him.",
+      "2038": "Viorica's older sister dies in Craiova at 79. Viorica takes it hard, and Gheorghe learns to cook for the two of them.",
+      "2039": "The canal keeps running through the record heat of 2039, though the water rota is strict. Gheorghe's fields give a fair crop while farms without water lose most of theirs.",
+      "2040": "At 72 Gheorghe still walks his 10 hectares every morning. With grandchildren nearby, a pension that covers the bills and a canal that holds, he says these are better years than he expected."
+    }
+  },
+  {
+    "id": "r02",
+    "name": "Ioana Mureșan",
+    "age2026": 33,
+    "level": "romania",
+    "home": [
+      23.5899,
+      46.7712
+    ],
+    "profile": {
+      "sex": "female",
+      "job": "Software developer at an outsourcing firm",
+      "family": "Lives with her partner, Radu, an architect; expecting their first child",
+      "bio": "Cluj-Napoca. Her team just started using AI coding agents. Income: upper-middle."
+    },
+    "archetype": "romania-30-44-tech",
+    "years": {
+      "2026": "Ioana's team in Cluj started using AI coding agents this year, and the client wants the same work done with fewer people. She is five months pregnant and quietly worried about her contract.",
+      "2027": "Ioana's daughter, Sofia, is born in February. While Ioana is on parental leave, her firm loses its biggest client and lets a third of its developers go.",
+      "2028": "Ioana goes back to work to find her team halved and her job renamed 'AI workflow engineer': she directs coding agents and checks their work. The pay is the same, but the work feels stranger.",
+      "2029": "Her partner, Radu, an architect, is swamped by returning families who want houses outside Cluj. Sofia gets a place at a new state nursery, the first one near them.",
+      "2030": "Ioana uses Romania's new retraining account for a course in power-grid software. She is tired of outsourced work that can move to a cheaper country overnight.",
+      "2031": "Ioana joins a Cluj firm writing software that balances wind and solar power on the grid, with a four-day week. Her salary drops 10%; her stress drops more.",
+      "2032": "Their son, Matei, is born in March. Radu takes three months of paternity leave, and his mother thinks the world has gone mad.",
+      "2033": "As returning families push up prices across Cluj, Ioana and Radu buy a terraced house in Florești. The commute takes 50 minutes and they argue about it daily.",
+      "2034": "Radu's office loses a big contract, and he is home, anxious and short-tempered, for most of the year. They start couples counselling at a public clinic.",
+      "2035": "Radu finds steady work turning old factories into flats. Ioana's software helps bring power from the new Black Sea wind farm into the grid.",
+      "2036": "Ioana is promoted to lead a team of nine. Her father in Bistrița has a stroke, and she drives there every Saturday for three months.",
+      "2037": "With a carer paid by the county, Ioana's father manages at home again. Ioana and Radu finally marry, with Sofia, 10, as the strict organiser.",
+      "2038": "Long weekends now mean the Apuseni mountains, with Matei, 6, complaining the whole way. Ioana hasn't opened her work laptop on a Friday in a year.",
+      "2039": "Sofia's school now has an AI tutor in every class, and she is ahead in maths and behind in patience. Ioana turns down a job in Munich and tells Radu only afterwards.",
+      "2040": "At 47 Ioana leads a grid-software team in Cluj, works four days a week and lives in the suburb she still complains about. Both her children were born in a Romania that people were coming back to."
+    }
+  },
+  {
+    "id": "r03",
+    "name": "Elena Rusu",
+    "age2026": 46,
+    "level": "romania",
+    "home": [
+      27.6014,
+      47.1585
+    ],
+    "profile": {
+      "sex": "female",
+      "job": "Nurse at the county emergency hospital",
+      "family": "Married to Sorin, a bus driver; one teenage son, Vlad (15)",
+      "bio": "Iași. Worked eight years in Italy, came back in 2019. Income: middle."
+    },
+    "archetype": "romania-45-59-care",
+    "years": {
+      "2026": "Elena works 12-hour shifts in Iași's emergency ward, three nurses short. Recruiters from Italy still message her; this year, with prices up 8%, she replied to one.",
+      "2027": "Elena turns down the Italian job when the hospital promises two new nurses. Only one arrives, a nurse coming home from Spain, but the ward feels less desperate.",
+      "2028": "Many Ukrainian patients and colleagues head home after the peace settlement. Her son, Vlad, 17, wants to study computing, and Elena worries AI will leave him without work.",
+      "2029": "Work starts on Iași's new regional hospital. Elena's ward tests an AI triage tool; it is fast, but she double-checks every elderly patient it sends to the back of the queue.",
+      "2030": "Vlad starts computer science in Iași and lives at home to save money. Elena's back gives out while lifting a patient, and she is off work for three months.",
+      "2031": "Elena returns on lighter duties, training new nurses and running the triage desk. Her husband, Sorin, a bus driver, moves to the city's new electric buses.",
+      "2032": "Elena's mother, 78, can no longer manage alone in her village near Vaslui. Elena and her brother take turns driving there every weekend.",
+      "2033": "Cranes fill Iași as returning families buy homes. Elena and Sorin insulate their 1980s flat and fit a heat pump, and the winter bills halve.",
+      "2034": "Elena's mother moves in with them after a fall. Vlad, now a developer, moves out to make room and pays for a carer twice a week.",
+      "2035": "The regional hospital opens, and Elena becomes head nurse of its emergency department. For the first time in her career, the rota has all the nurses it needs on most days.",
+      "2036": "Six nurses from the Philippines join Elena's department through a work scheme. She runs Romanian lessons in the staff room and learns some Tagalog in return.",
+      "2037": "Elena's mother dies at home in March, aged 83. Elena takes two weeks off, the longest break she has had in years.",
+      "2038": "Vlad marries a doctor he met on a hospital IT project, and they stay in Iași. Elena and Sorin take their first seaside holiday in twenty years.",
+      "2039": "The medical school asks Elena to teach student nurses one afternoon a week, and she finds she loves it. She plans to retire in four years and teach part-time.",
+      "2040": "At 60 Elena runs a fully staffed emergency department, and the Italian recruiters have stopped writing. Her back still hurts, and her first grandchild is due in the autumn."
+    }
+  },
+  {
+    "id": "r04",
+    "name": "Andrei Stan",
+    "age2026": 24,
+    "level": "romania",
+    "home": [
+      28.6348,
+      44.1598
+    ],
+    "profile": {
+      "sex": "male",
+      "job": "Crane operator in the port",
+      "family": "Single; lives with his parents, Nicolae and Rodica",
+      "bio": "Constanța. Port traffic rises and falls with the war next door. Income: middle."
+    },
+    "archetype": "romania-18-29-transport",
+    "years": {
+      "2026": "Andrei moves grain containers at Constanța, kept busy by Ukrainian exports through the port. He is saving to rent his own flat, but rents keep running ahead of him.",
+      "2027": "With the ceasefire, fewer Ukrainian grain trucks queue at Constanța, and Andrei's overtime dries up for a few months. The drone alerts stop, and his mother sleeps better.",
+      "2028": "Rebuilding across the border floods the port with steel, cement and machinery. Andrei works double shifts, gets a raise and moves into a rented flat with a colleague.",
+      "2029": "At a friend's wedding Andrei meets Larisa, a pharmacist from Medgidia. Their first date is a walk on the beach in March, which she calls freezing and perfect.",
+      "2030": "The port brings in remote-controlled cranes, and Andrei spends the spring learning to run them from a control room. He misses the view from the cabin.",
+      "2031": "Andrei and Larisa move in together in Tomis Nord. The rent is high, but the port pays well, and the summer heat in the crane cabin is no longer his problem.",
+      "2032": "Andrei proposes to Larisa on the same beach. His father, Nicolae, loses his job at a shipyard supplier, and Andrei helps pay his parents' bills.",
+      "2033": "Andrei and Larisa marry and buy a two-room flat with a state loan for young families. His father finds work at a new offshore-wind service base in the port.",
+      "2034": "A summer storm shuts the port for four days and damages two cranes. Andrei's team has them working within a week, and he is made shift supervisor.",
+      "2035": "Ships from everywhere fill the port now that the region is at peace. Andrei is elected union representative and argues for shorter shifts instead of more overtime.",
+      "2036": "Their daughter, Maia, is born in July. Andrei takes his full paternity leave, the first man on his shift to do so.",
+      "2037": "The union wins a four-day rota for the control room. Andrei spends the fifth day with Maia while Larisa works at the pharmacy.",
+      "2038": "The new fast train reaches Bucharest in under two hours. Larisa's sister moves back from Italy to Constanța, saying it is finally close to everything.",
+      "2039": "Andrei's mother, Rodica, is treated for breast cancer, found early by AI screening. She recovers, and the family celebrates with grilled fish on the beach.",
+      "2040": "At 38 Andrei supervises a shift of remote crane operators, owns his flat and takes Maia swimming. The port is busier than ever, and quieter, with far fewer people on the quay than in 2026."
+    }
+  },
+  {
+    "id": "r05",
+    "name": "Kinga Szabó",
+    "age2026": 39,
+    "level": "romania",
+    "home": [
+      25.8019,
+      46.3585
+    ],
+    "profile": {
+      "sex": "female",
+      "job": "Primary-school teacher in a Hungarian-language school",
+      "family": "Married to Levente, a sawmill worker; three children, Réka (12), Bence (7) and Zsófi (2)",
+      "bio": "Miercurea Ciuc, Harghita. Teaches 26 children in one class. Income: low-middle."
+    },
+    "archetype": "romania-30-44-education",
+    "years": {
+      "2026": "Kinga teaches 26 first-graders in Miercurea Ciuc. Her school got tablets this year but no training for teachers, so she spends evenings making her own lessons.",
+      "2027": "Budgets are tight and teachers' pay is frozen again. Kinga turns her evening lessons into a shared folder that 20 teachers in Harghita now use.",
+      "2028": "The county finally runs a course on teaching with AI, and Kinga is asked to lead it at her school. She gets no extra pay but a better chair.",
+      "2029": "Her husband, Levente, loses his sawmill job when automated cutting lines arrive. He trains to maintain wind turbines and works in Dobrogea during the week.",
+      "2030": "Kinga builds AI reading lessons in Hungarian and Romanian, and other bilingual schools ask for them. Fewer children are born in the area, and her class shrinks to 21.",
+      "2031": "A four-day week trial reaches the county offices, but not the schools. Her eldest, Réka, 17, wants to study psychology in Budapest; Kinga hopes for Cluj.",
+      "2032": "Levente gets a job at a new wind farm closer to home and is back every night. Réka chooses Cluj, which Kinga counts as a win.",
+      "2033": "Kinga is worn out and spends two weeks at a spa on a doctor's orders. Her school hires a teaching assistant for the first time.",
+      "2034": "Levente's mother moves in after her husband dies, and the house is full again. Their son, Bence, 15, spends every spare hour on a mountain bike.",
+      "2035": "Kinga becomes deputy head of her school. She keeps one first-grade class, because otherwise, she says, she would forget why she does the job.",
+      "2036": "A screening scan finds early breast cancer. Kinga has surgery in Târgu Mureș and radiotherapy, and her colleagues cover her class for four months.",
+      "2037": "Kinga is back at school and clear of cancer. Réka comes home from Cluj as a school psychologist in Harghita, the first her old school has had.",
+      "2038": "Long weekends bring hikers and skiers to Harghita, and Kinga and Levente rent their spare room to tourists. Their youngest, Zsófi, 14, wants to be a vet.",
+      "2039": "Every Romanian classroom now has AI tutors, and Kinga trains teachers across Harghita and Covasna to use them. She tells them the tutor helps, but the child still needs a person.",
+      "2040": "At 53 Kinga is deputy head, healthy and busier than ever. Her pupils switch between Hungarian and Romanian without thinking, and all three of her children live within 100 km."
+    }
+  },
+  {
+    "id": "r06",
+    "name": "Florin Stoica",
+    "age2026": 31,
+    "level": "romania",
+    "home": [
+      21.2087,
+      45.7489
+    ],
+    "profile": {
+      "sex": "male",
+      "job": "Technician at a car-parts factory, training as a quality inspector",
+      "family": "Married to Lavinia; two young children, Denisa (5) and Robert (2)",
+      "bio": "Timișoara. Roma; first in his family to finish high school. Income: low-middle."
+    },
+    "archetype": "romania-30-44-trades",
+    "years": {
+      "2026": "Florin works on the line at a car-parts plant in Timișoara and started a quality-inspector course at night. Orders slowed in the recession and his shift lost its overtime.",
+      "2027": "Florin passes his quality-inspector course, studying after his children are asleep. The plant still has no overtime, so the certificate waits in a drawer.",
+      "2028": "Orders return as car makers recover, and Florin is promoted to quality inspector. His wife, Lavinia, starts work as a teaching assistant at the children's school.",
+      "2029": "AI cameras now spot most faulty parts, and Florin's job becomes checking what they flag. He finds they miss the odd faults that come from tired workers.",
+      "2030": "Florin uses his new retraining account for a course in robot maintenance. A few colleagues tease him for it; he says nothing and finishes top of the group.",
+      "2031": "His daughter, Denisa, 10, wins a county maths contest. Florin frames the certificate and hangs it next to his own.",
+      "2032": "Florin buys his first car, a used electric Dacia, and drives his parents to the seaside for the first time in their lives.",
+      "2033": "With a state-backed mortgage, Florin and Lavinia buy a flat in a new block in Timișoara. One neighbour asks pointed questions about 'their kind'; another helps them carry the sofa up four floors.",
+      "2034": "The plant loses a contract, and Florin's shift goes to four days with pay cut to match. He wires houses at weekends to keep up with the mortgage.",
+      "2035": "New orders bring back full pay. Florin's father is diagnosed with high blood pressure, and Florin goes with him to every appointment.",
+      "2036": "Florin starts mentoring Roma teenagers in the plant's new apprenticeship scheme. Three of the five finish, and one takes over his old quality job.",
+      "2037": "The plant automates its welding and painting lines, and Florin becomes leader of the robot-maintenance team. He is the first person from his street to manage anyone.",
+      "2038": "Lavinia qualifies as a primary teacher after four years of evening study. Their son, Robert, 14, wants to build robots; Denisa wants to study law in Bucharest.",
+      "2039": "Florin's father has a mild heart attack and recovers after a stent. The family now spends long weekends at his parents' house outside the city.",
+      "2040": "At 45 Florin runs robot maintenance at the plant, owns his flat and drives an electric car. Denisa starts law school in Bucharest in the autumn."
+    }
+  },
+  {
+    "id": "r07",
+    "name": "Maria Ionescu",
+    "age2026": 71,
+    "level": "romania",
+    "home": [
+      28.0503,
+      45.4353
+    ],
+    "profile": {
+      "sex": "female",
+      "job": "Retired accountant from the steelworks",
+      "family": "Widowed; lives alone; her daughter, Simona, lives in Manchester with her two children, Alesia (9) and Luca (6)",
+      "bio": "Galați. Talks to her grandchildren on video calls. Income: low (pension)."
+    },
+    "archetype": "romania-60+-retired",
+    "years": {
+      "2026": "Maria's heating bill rose again this winter, so she heats only one room. Her daughter in Manchester calls every Sunday so she can see her grandchildren on video.",
+      "2027": "Gas from the Black Sea brings Maria's heating bill down, and this winter she heats two rooms. Her daughter, Simona, still calls every Sunday from Manchester.",
+      "2028": "Galați's shipyard hires again for rebuilding work across the border, and the young couple next door move back from Germany. Maria knits a blanket for their baby.",
+      "2029": "Maria slips on ice and breaks her wrist. A home-care nurse visits every other day, and Maria minds needing help more than the pain.",
+      "2030": "Simona talks about coming home, but the grandchildren are settled in English schools. Maria tells her to stay, then cries after the call.",
+      "2031": "A higher minimum pension means Maria stops counting every coin at the pharmacy. She rejoins the church choir she left after her husband died.",
+      "2032": "Maria gets a tablet with an AI assistant that reads her letters and reminds her about her pills. She uses it mostly to beat her neighbour at cards.",
+      "2033": "Maria flies to Manchester alone for the first time, taking the metro to Bucharest airport, and spends a month with Simona's family. Her granddaughter, Alesia, 16, translates for her everywhere.",
+      "2034": "Maria's heart starts to fail, and she gets a diagnosis and medicines at the county hospital within a month. She walks more slowly, but she walks.",
+      "2035": "Maria turns 80 with a party in her block's common room. Simona flies in, and the choir sings.",
+      "2036": "Cataract surgery gives Maria her sight back. She reads novels again, in large print, and argues with the AI about the endings.",
+      "2037": "Galați opens a grandparents' club in her district, and Maria goes three times a week. She is its unofficial accountant and checks every receipt.",
+      "2038": "Maria spends ten days in hospital with pneumonia. Simona flies over for a month, and they finally talk about what happens next.",
+      "2039": "When record heat hits Galați, Maria's block runs a cooling room on the ground floor, powered by solar panels on the roof. She spends the afternoons there, playing cards.",
+      "2040": "At 85 Maria lives alone with daily home care and a weekly visit from the club. Simona has bought a flat in Galați for when she retires, and Maria plans to be there to see it."
+    }
+  },
+  {
+    "id": "r08",
+    "name": "Vasile Ungureanu",
+    "age2026": 50,
+    "level": "romania",
+    "home": [
+      26.2547,
+      47.6514
+    ],
+    "profile": {
+      "sex": "male",
+      "job": "Long-haul truck driver across the EU",
+      "family": "Married to Mirela, who works at the town hall; two adult children, Ionuț (26), in Germany, and Alina (24)",
+      "bio": "Suceava. Away three weeks out of four. Income: middle."
+    },
+    "archetype": "romania-45-59-transport",
+    "years": {
+      "2026": "Vasile drives refrigerated loads between Romania, Germany and Italy, three weeks out of four. Diesel costs hit his company hard this spring and two colleagues were let go.",
+      "2027": "Diesel gets cheaper after the Iran deal, and Vasile's company rehires one of the two drivers it let go. He is still on the road three weeks out of four.",
+      "2028": "His company tries its first electric trucks on the route to Hungary. Vasile tests one and admits it is quieter than his old diesel.",
+      "2029": "His daughter, Alina, has a baby boy in Suceava while Vasile is parked outside Munich. He looks at the first photos in his cab and calls his wife, Mirela, three times.",
+      "2030": "Self-driving trucks start running in convoys on German motorways, and the company moves Vasile to shorter routes inside Romania. He takes a state-funded course to qualify for electric trucks.",
+      "2031": "For the first time in 20 years Vasile sleeps at home most nights, driving between Suceava and Iași. He and Mirela have to relearn how to share a kitchen.",
+      "2032": "His son, Ionuț, comes back from Germany with savings and opens a repair shop for electric cars in Suceava. Vasile helps on Saturdays and asks a lot of questions.",
+      "2033": "A check-up finds Vasile has sleep apnoea, which explains years of tired afternoons. He sleeps with a mask now and says he feels ten years younger.",
+      "2034": "Higher taxes and a slow year for freight squeeze the company, and Vasile's pay is frozen. Mirela's job at the town hall keeps them comfortable.",
+      "2035": "The company makes Vasile a trainer for new drivers, many of them young men from Moldova and Nepal. He teaches them the roads and how to eat properly on the job.",
+      "2036": "Vasile turns 60 with a party in Ionuț's workshop. His knees are bad, so he moves to supervising remote-driven trucks from a depot in Suceava.",
+      "2037": "Vasile's mother dies at 86 in her village in Bucovina. He and his sister keep the house and spend summer weekends fixing its roof.",
+      "2038": "Vasile and Mirela mark 35 years of marriage with a trip to the Bucovina monasteries and the grandchildren. He drives slowly everywhere now, and Mirela says she hardly recognises him.",
+      "2039": "Vasile's depot watches 30 trucks on screens, most of them driving themselves on the motorway. He still knows every pothole on the old road to Bacău.",
+      "2040": "At 64 Vasile is a year from his pension and works days at the depot. He has three grandchildren in Suceava and says the hardest job he ever had was coming home."
+    }
+  },
+  {
+    "id": "r09",
+    "name": "Bianca Toma",
+    "age2026": 18,
+    "level": "romania",
+    "home": [
+      25.6012,
+      45.6579
+    ],
+    "profile": {
+      "sex": "female",
+      "job": "Final-year high-school student who wants to study medicine",
+      "family": "Lives with her mother, Camelia (44), a shop assistant",
+      "bio": "Brașov. Torn between studying in Romania or abroad. Income: low-middle."
+    },
+    "archetype": "romania-18-29-student",
+    "years": {
+      "2026": "Bianca is in her last year of high school in Brașov, studying for the medicine entrance exam. Her mother works double shifts at a supermarket to pay for extra tutoring.",
+      "2027": "Bianca wins a state-funded place at medical school in Cluj. Her mother, Camelia, cries in the supermarket stockroom, then goes back to her shift.",
+      "2028": "Bianca shares a room in a student hostel and works weekends in a pharmacy. Camelia's supermarket installs self-checkouts and cuts her hours.",
+      "2029": "Camelia takes a free county course and becomes a care assistant at a Brașov care home. She says the work is harder, but she feels useful.",
+      "2030": "Bianca studies with an AI tutor that quizzes her on anatomy at midnight. A summer volunteering at a rural clinic in Covasna makes her sure what kind of doctor she wants to be.",
+      "2031": "Bianca spends a semester in Lyon and is tempted to stay in France. She comes back for her mother, and because resident doctors in Romania are now paid a living wage.",
+      "2032": "Bianca starts dating Paul, a fellow student from Sibiu. Camelia hurts her back at the care home, and Bianca spends weekends in Brașov looking after her.",
+      "2033": "Bianca graduates and chooses family medicine for her residency in Brașov. Camelia sits in the front row at the ceremony in a borrowed dress.",
+      "2034": "Residency means long hours and short sleep. AI tools check Bianca's diagnoses and write her paperwork, which leaves more time for patients.",
+      "2035": "Bianca and Paul move in together in Brașov. Camelia, now 53, takes a second course and becomes a senior carer.",
+      "2036": "Rural clinics still can't find doctors, and Bianca signs up for a village practice near Brașov with a housing bonus. Her first patient is a farmer who hasn't seen a doctor in nine years.",
+      "2037": "Bianca finishes residency and takes over the village practice. AI screening helps her catch three cases of early heart disease in her first month.",
+      "2038": "Bianca and Paul marry in the village church, and half the guests are her patients. Paul, now a surgeon, commutes to Brașov by train.",
+      "2039": "Bianca checks on her oldest patients every day of the record heat and turns the village school into a cooling centre. She is pregnant with her first child.",
+      "2040": "At 32 Bianca is the village family doctor, with a baby daughter and a mother who visits every Sunday. She never left Romania and doesn't regret it."
+    }
+  },
+  {
+    "id": "r10",
+    "name": "Petru Gavrilă",
+    "age2026": 64,
+    "level": "romania",
+    "home": [
+      29.5936,
+      44.8967
+    ],
+    "profile": {
+      "sex": "male",
+      "job": "Fisherman who also runs a small guesthouse",
+      "family": "Married to Ana; their son, Costel (36), is a ship mechanic",
+      "bio": "Sfântu Gheorghe, Danube Delta, Tulcea. Fish stocks and tourists both swing with the weather. Income: low-middle."
+    },
+    "archetype": "romania-60+-services",
+    "years": {
+      "2026": "Petru's guesthouse had fewer guests this summer as Romanians watched their money in the recession. The fishing was decent, but the water was the warmest he can remember.",
+      "2027": "With the ceasefire, the drone alarms stop in the Delta and tourists come back in August. Petru's guesthouse is full for the first time in years.",
+      "2028": "His son, Costel, gets work as a mechanic on ships carrying rebuilding cargo to Ukraine. He is home every two weeks with stories and new shoes for his children.",
+      "2029": "Petru hands in his commercial fishing licence and keeps a small boat for guests. Warm summers and low water make the catch harder to predict every year.",
+      "2030": "A heatwave kills fish in the side channels, and Petru helps the park rangers count them. Solar panels go on the guesthouse roof, and the bills fall to almost nothing.",
+      "2031": "His wife, Ana, has a hip operation in Tulcea and spends the summer on crutches. Petru learns to run the guesthouse kitchen, badly, and the guests forgive him.",
+      "2032": "Petru turns 70 with fish soup for the whole village. Costel's wife, Mihaela, starts taking the bookings, with an AI assistant that answers guests in five languages.",
+      "2033": "A Bucharest company offers to buy the guesthouse and build a resort. Petru and Ana say no, and the village council backs them.",
+      "2034": "Warm water brings an algae bloom that closes the beach for two weeks in July. Guests cancel, and Petru takes the ones who stay on dawn bird-watching trips instead.",
+      "2035": "Fishing in the Black Sea is fully back, and Costel buys a share in a boat. Petru goes out with him once a month and tells everyone how to do their job.",
+      "2036": "An AI screening at the family doctor finds prostate cancer. Petru is treated in Tulcea and Bucharest, all covered by public insurance.",
+      "2037": "Petru is in remission and back on his boat with the guests. He tells them the Delta has changed more in ten years than in the rest of his life.",
+      "2038": "Longer weekends bring Bucharest families every Friday, and the guesthouse is booked from May to October. Mihaela runs it now; Petru fixes things.",
+      "2039": "A dry summer empties side channels Petru has fished since he was a boy. He takes his grandson out to see them before the autumn rains fill them again.",
+      "2040": "At 78 Petru lives with Ana above the guesthouse his family now runs. He fishes for dinner, not for money, and says the water is warmer but the village is fuller."
+    }
+  },
+  {
+    "id": "b01",
+    "name": "Ilinca Vasilescu",
+    "age2026": 28,
+    "level": "bucharest",
+    "home": [
+      26.1025,
+      44.4655
+    ],
+    "profile": {
+      "sex": "female",
+      "job": "UX designer at a fintech start-up",
+      "family": "Single; rents a studio flat",
+      "bio": "Floreasca, Sector 1. Half her rent goes on a 30 m² flat. Income: upper-middle."
+    },
+    "archetype": "bucharest-18-29-tech",
+    "years": {
+      "2026": "Ilinca designs app screens for a Bucharest fintech. The rent on her studio in Floreasca went up again: €590 of her pay goes on 30 m² before she buys any food.",
+      "2027": "Ilinca's rent rises to €615, and last year's tax rises bite. At work, AI now drafts the first version of every screen, and she spends her days fixing what it gets wrong.",
+      "2028": "Ilinca turns 30 and applies for one of the city's new affordable rental flats, though the first blocks won't be ready for years. Two of her friends lose back-office jobs to AI tools.",
+      "2029": "A big bank buys her fintech and lets half the design team go. Ilinca keeps her job, but now designs for an app used by three million people, with twelve layers of approval.",
+      "2030": "Bored and anxious, Ilinca signs up for an evening university course on designing for older people. It changes how she sees her grandmother struggling with the bank's own app.",
+      "2031": "Ilinca gets a flat in the city's rental scheme in Berceni: two rooms for €520 a month, near the metro. For the first time she owns a sofa nobody else has sat on.",
+      "2032": "Ilinca now works four days a week and spends Fridays at a climbing gym. There she meets Tudor, a paramedic who laughs at her bank's app.",
+      "2033": "Ilinca leaves the bank for a state team redesigning public services around AI assistants. The pay is 20% lower, and her mother thinks she has lost her mind.",
+      "2034": "Tudor moves in, and the flat suddenly feels small. Her father is diagnosed with early Parkinson's, and Ilinca starts spending Sundays with her parents in Ploiești.",
+      "2035": "The state's AI-first permit service launches with a 'talk to a person' button that Ilinca fought for. People use it more than anyone predicted, and she is quietly proud.",
+      "2036": "Ilinca and Tudor start IVF after a year of trying, and public insurance now covers part of it. The second round works.",
+      "2037": "Their daughter, Ruxandra, is born in June after a long, anxious pregnancy. Ilinca's mother moves in for a month and sleeps on the sofa.",
+      "2038": "Ilinca goes back to work four days a week, and Ruxandra gets a place at the local nursery. She is tired all the time, and happier than she expected.",
+      "2039": "With two incomes and a city housing loan, they buy a three-room flat in an old office block in Pipera that has been turned into homes. Her father's Parkinson's is worse, and her mother needs help too.",
+      "2040": "At 42 Ilinca leads design for the state's digital services and works four days a week. The mortgage takes about a quarter of their pay, and her parents' care takes much of her worry."
+    }
+  },
+  {
+    "id": "b02",
+    "name": "Dumitru Neagu",
+    "age2026": 67,
+    "level": "bucharest",
+    "home": [
+      26.165,
+      44.448
+    ],
+    "profile": {
+      "sex": "male",
+      "job": "Retired metro train driver; part-time security guard",
+      "family": "Married to Mariana; cares for her, as she uses a wheelchair",
+      "bio": "Pantelimon, Sector 2. The pension alone doesn't cover her medicines. Income: low."
+    },
+    "archetype": "bucharest-60+-retired",
+    "years": {
+      "2026": "Dumitru drove metro trains for 31 years; now he works nights as a security guard. Two pensions no longer cover his wife Mariana's medicines and the rising heating bill.",
+      "2027": "When the M6 line to the airport opens, Dumitru rides it end to end with two old colleagues and criticises the braking. Cheaper gas brings the winter heating bill down a little.",
+      "2028": "His security firm swaps night guards for cameras watched from a control room, and Dumitru is let go. A new allowance for family carers covers part of what he lost.",
+      "2029": "Mariana gets a home monitor that alerts a nurse if she falls. Dumitru sleeps through the night for the first time in years.",
+      "2030": "The district heating overhaul digs up their street in Pantelimon for six months. In December the radiators are properly hot for the first time in a decade.",
+      "2031": "Thanks to a higher minimum pension, Dumitru no longer has to choose between Mariana's medicines and the electricity bill. He buys her a new wheelchair cushion, then a cake.",
+      "2032": "A neighbourhood club opens in the next block, and Dumitru gives a talk on the history of the metro every Friday. Mariana comes along and corrects his dates.",
+      "2033": "Mariana spends a month in hospital with a kidney infection. Dumitru takes the metro there every day, through stations that now all have lifts.",
+      "2034": "Dumitru's knees give out. He waits six weeks for a knee replacement, which he says would have taken two years in 2026.",
+      "2035": "After rehab Dumitru walks without a stick. He and Mariana take the train to the seaside for the first time in 15 years.",
+      "2036": "Solar panels go on their block's roof, and the residents' association shares the savings among the flats. Dumitru is elected treasurer and keeps the accounts in a paper notebook as well as the app.",
+      "2037": "Dumitru wheels Mariana to the new cooling shelter on their street every afternoon of the 2037 heatwave. They play cards there with neighbours they had never met.",
+      "2038": "Dumitru has a small stroke in February and gets most of his speech back. For the first time, Mariana has to look after him.",
+      "2039": "A carer paid by the city now comes twice a day, and a lift is finally fitted in their 1970s block. Dumitru takes Mariana to the park for the first time in two years.",
+      "2040": "At 81 Dumitru still lives with Mariana in their flat in Pantelimon, with carers, paid-for medicines and warm radiators. He rides the metro once a week and says hello to the drivers."
+    }
+  },
+  {
+    "id": "b03",
+    "name": "Raluca Enache",
+    "age2026": 42,
+    "level": "bucharest",
+    "home": [
+      26.17,
+      44.425
+    ],
+    "profile": {
+      "sex": "female",
+      "job": "Bank branch manager; her branch is being merged",
+      "family": "Divorced from Adrian; two children, Irina (13) and David (9)",
+      "bio": "Titan, Sector 3. Learning to manage teams that work with AI tools. Income: middle-high."
+    },
+    "archetype": "bucharest-30-44-office",
+    "years": {
+      "2026": "Raluca's bank will merge her Titan branch with two others next year. She has been asked to lead the new 'digital' branch, with half the staff and a lot more software.",
+      "2027": "Raluca now runs the merged 'digital' branch in Titan with half the old staff. Customers queue to ask her team how to use the app that replaced most of them.",
+      "2028": "The bank closes two more branches nearby and gives Raluca 25 staff who work mostly alongside AI advisers. Her daughter, Irina, 15, barely speaks to her for most of the year.",
+      "2029": "Irina is treated for anxiety at a new youth clinic, and things at home slowly get better. Raluca's ex-husband, Adrian, takes the children every other weekend, more reliably than before.",
+      "2030": "Raluca's 25 staff now spend most of their time on the cases the bank's AI advisers can't solve. Irina, 17, is doing better and starts talking to her mother again.",
+      "2031": "Her bank moves to a four-day week, and Irina, 18, leaves to study architecture in Cluj. Raluca spends Fridays driving her son, David, 14, to football.",
+      "2032": "The bank closes its last branches in Sector 3, and Raluca is made redundant with eight months' pay. At 48 she takes a public-finance course and sends out 60 applications.",
+      "2033": "Raluca joins the city's affordable-housing company as finance manager, at 25% less pay. She now raises money to build the kind of flats her children will need.",
+      "2034": "With Irina in Cluj and David out training most evenings, the flat in Titan is quiet. Raluca starts running with a club in the park.",
+      "2035": "Raluca meets Victor, a widowed engineer, at her running club. David, 18, picks a solar-fitting apprenticeship over university, and she is cross for a week and proud after that.",
+      "2036": "The housing company opens 800 flats, and Raluca negotiates the loans for 1,500 more. Her ex-husband remarries, and they stay on good terms.",
+      "2037": "Raluca volunteers on the committee that runs the city's online participatory budget. She is amazed how many people vote for trees.",
+      "2038": "David finishes his apprenticeship and leads a crew fitting panels on tower blocks. Raluca's mother, 79, starts to forget things, and Raluca visits every other day.",
+      "2039": "Her company starts turning empty office blocks in the north into flats. Raluca's mother, 80, rents one of the first, on the ground floor.",
+      "2040": "At 56 Raluca finances affordable flats for the city, earns less than she did at the bank and sleeps better. She and Victor live together in Titan, and Irina works as an architect in Cluj."
+    }
+  },
+  {
+    "id": "b04",
+    "name": "Oksana Melnyk",
+    "age2026": 36,
+    "level": "bucharest",
+    "home": [
+      26.12,
+      44.38
+    ],
+    "profile": {
+      "sex": "female",
+      "job": "Dental assistant; Ukrainian from Odesa",
+      "family": "Lives with her son, Danylo (10); her husband, Taras, is serving in Ukraine",
+      "bio": "Berceni, Sector 4. Came to Bucharest in 2022 under temporary protection. Income: low-middle."
+    },
+    "archetype": "bucharest-30-44-care",
+    "years": {
+      "2026": "Oksana has worked as a dental assistant in Berceni for three years. Her son Danylo now speaks Romanian better than Ukrainian; her husband, Taras, is still serving near Kharkiv.",
+      "2027": "The ceasefire holds, and Taras gets his first leave in three years. He spends ten days in Bucharest, and Danylo, 11, hardly lets go of his hand.",
+      "2028": "The settlement is signed and Taras is demobilised. He joins them in Bucharest, but he can't sleep, and fireworks send him under the table.",
+      "2029": "Taras goes back to Odesa to help rebuild the port, where his skills are needed. Oksana stays for Danylo's school and her job, and the family lives on overnight buses and video calls.",
+      "2030": "Oksana starts training as a dental hygienist, studying in Romanian after work. Taras begins therapy for war trauma through a programme for veterans.",
+      "2031": "Oksana qualifies, and her pay rises by a third. Danylo, 15, plays for a Berceni football team and says he is Romanian when it suits him.",
+      "2032": "Taras visits every month and is calmer each time. They talk about which country to live in and don't decide.",
+      "2033": "Taras moves back to Bucharest to work for a building firm with contracts in Ukraine. The family lives together for the first time since 2022.",
+      "2034": "Danylo, 18, starts engineering at Politehnica. Oksana's mother in Odesa falls ill, and Oksana travels there every few weeks.",
+      "2035": "Oksana's mother dies in Odesa in winter. Oksana stays for the funeral and the 40-day memorial and comes back less sure where home is.",
+      "2036": "Oksana helps open the Ukrainian cultural centre in Bucharest and teaches Ukrainian to children on Saturdays. Danylo comes once to please her and stays to help.",
+      "2037": "The dental clinic opens a second branch, and Oksana runs its hygiene team. Taras is promoted to project manager.",
+      "2038": "Oksana applies for Romanian citizenship and keeps her Ukrainian passport. Danylo graduates and joins a Bucharest firm rebuilding bridges in Ukraine.",
+      "2039": "Oksana and Taras buy a small flat in Berceni, near the clinic. They spend their summer holiday in Odesa, in her mother's old flat, now lived in by Taras's sister.",
+      "2040": "At 50 Oksana is a dental hygienist with two passports and a flat in Berceni. Taras sleeps better now, and Danylo, 24, comes for Sunday lunch, which is held in two languages."
+    }
+  },
+  {
+    "id": "b05",
+    "name": "Prakash Gurung",
+    "age2026": 31,
+    "level": "bucharest",
+    "home": [
+      26.06,
+      44.41
+    ],
+    "profile": {
+      "sex": "male",
+      "job": "Construction worker on a housing site",
+      "family": "Married to Sita; she and their daughter, Asha (5), live in Pokhara, Nepal",
+      "bio": "Rahova, Sector 5. Sends home most of what he earns. Income: low."
+    },
+    "archetype": "bucharest-30-44-trades",
+    "years": {
+      "2026": "Prakash pours concrete on a new apartment block in Rahova, 10 hours a day, six days a week. He sends €600 a month home to Pokhara, where his daughter has just started school.",
+      "2027": "Tax rises slow home sales, and Prakash's firm cuts Saturday shifts. He earns less and sleeps more, and sends €500 a month to Pokhara instead of €600.",
+      "2028": "The city's affordable-housing programme starts, and his firm wins two of the first contracts. Prakash is back to six days a week and learns to run the concrete pump.",
+      "2029": "Prakash's work permit is renewed for three years. He visits Pokhara for a month, and his daughter, Asha, 8, is shy with him for the first week.",
+      "2030": "Prakash takes a free site-safety course and gets a certificate to operate construction robots. He now runs a machine that lays bricks while he checks the lines.",
+      "2031": "New rules let foreign workers on long permits bring their families. Prakash applies to bring his wife, Sita, and Asha to Bucharest and starts looking for a flat.",
+      "2032": "Sita and Asha land at Otopeni and take the metro into the city. Asha, 11, starts at a school in Rahova with free Romanian classes and a lot of questions.",
+      "2033": "Sita gets a job at a care home in Sector 5, where half the staff come from abroad. Asha starts correcting her parents' Romanian.",
+      "2034": "A new heat rule stops work on Prakash's site from noon to four on the hottest days. He starts earlier and finishes later, and is grateful.",
+      "2035": "Prakash is made foreman, in charge of 18 workers from five countries. He gives instructions in Romanian, English and Nepali, sometimes in one sentence.",
+      "2036": "Their son, Aarav, is born in Bucharest. Prakash's mother in Nepal watches the video of the baby three times in a row.",
+      "2037": "Prakash's father dies in Pokhara, and Prakash flies home for the funeral rites. He comes back wondering how long he wants to stay abroad.",
+      "2038": "Prakash and Sita decide to stay and apply for permanent residence. Asha, 17, wins a regional chemistry prize.",
+      "2039": "Prakash's crew finishes a block of social housing in Rahova, and the family moves into one of its flats. Sita says it is the first home they have chosen together.",
+      "2040": "At 45 Prakash is a foreman with permanent residence and a flat he helped to build. Asha starts university in Bucharest, and he still sends money to his mother."
+    }
+  },
+  {
+    "id": "b06",
+    "name": "Cristian Marin",
+    "age2026": 53,
+    "level": "bucharest",
+    "home": [
+      26.03,
+      44.42
+    ],
+    "profile": {
+      "sex": "male",
+      "job": "Ride-hailing driver",
+      "family": "Married to Gabriela, a hairdresser; their son, Alex (20), is at university",
+      "bio": "Drumul Taberei, Sector 6. Drove a taxi for 20 years before the apps. Income: low-middle."
+    },
+    "archetype": "bucharest-45-59-transport",
+    "years": {
+      "2026": "Cristian drives for two ride-hailing apps from Drumul Taberei. Fuel went up and fares didn't, so he now works until midnight to earn what he made last year.",
+      "2027": "The new M6 metro line takes many of Cristian's airport fares, which were his best trips. Cheaper fuel helps, but he still drives until midnight.",
+      "2028": "Cristian buys a used electric car with a city grant, and his running costs halve. His son, Alex, in his last year at university, borrows it at weekends.",
+      "2029": "Alex graduates in economics just as youth unemployment in Bucharest peaks and moves back home. Cristian drives extra hours so Alex can take an unpaid internship.",
+      "2030": "Alex finds a job at the energy company replacing the city's old heating pipes. Cristian's back gets worse, and he cuts down to eight hours a day.",
+      "2031": "New rules for platform work give drivers a minimum hourly rate. Cristian earns about the same in fewer hours and starts taking Sundays off.",
+      "2032": "His wife, Gabriela, a hairdresser, opens her own small salon in Drumul Taberei. Cristian drives her to work, then drives the city.",
+      "2033": "A delivery van hits Cristian's car on the Basarab overpass. He walks away with bruises, but the car is written off, and he drives a rented one for three months.",
+      "2034": "Alex marries Carmen, a nurse, and they rent a flat two metro stops away. Cristian drives the wedding guests home for free.",
+      "2035": "Talk of self-driving shuttles worries Cristian, and he signs up for a course in supervising automated vehicles. He is the oldest in the class by 20 years.",
+      "2036": "Cristian's first grandchild, Sara, is born. He fits a child seat in the car and drives more carefully than ever.",
+      "2037": "Self-driving shuttles join the bus network in two districts, and Cristian gets a job supervising them from a control room. He misses talking to passengers.",
+      "2038": "Cristian retires at 65 on a modest pension and keeps two days a week in the shuttle control room. Gabriela's salon is doing well, and she pays for their holiday.",
+      "2039": "Cristian and Gabriela spend a long weekend at a small family guesthouse in the Danube Delta. He talks to the old owner about boats for three hours.",
+      "2040": "At 67 Cristian supervises self-driving shuttles two days a week and looks after Sara two more. He drove Bucharest for 40 years, he says, and now it drives itself."
+    }
+  },
+  {
+    "id": "b07",
+    "name": "Alexandra Popa",
+    "age2026": 35,
+    "level": "bucharest",
+    "home": [
+      26.12,
+      44.462
+    ],
+    "profile": {
+      "sex": "female",
+      "job": "High-school maths teacher",
+      "family": "Married to Bogdan, an accountant; one toddler, Eva (2)",
+      "bio": "Tei, Sector 2. Her students already do homework with AI. Income: middle."
+    },
+    "archetype": "bucharest-30-44-education",
+    "years": {
+      "2026": "Alexandra teaches maths at a high school in Tei. Half her class now hands in homework solved by AI, so she has moved most tests to paper, in class.",
+      "2027": "Tax rises and a frozen salary make the month tight for Alexandra and her husband, Bogdan. Her students use AI for everything now, so she asks them to explain their reasoning out loud.",
+      "2028": "Alexandra's son, Sebastian, is born in March. Bogdan, an accountant, takes two months off, and his firm's AI does most of his work while he is away.",
+      "2029": "Back at school, Alexandra tries an AI tutor with students who are falling behind. The weakest third of her class improves more in a term than in the whole previous year.",
+      "2030": "Bogdan's accounting firm cuts half its staff, and he loses his job. He retrains through a city scheme as an energy auditor for apartment blocks.",
+      "2031": "Bogdan starts inspecting old blocks for the city's renovation programme. Their daughter, Eva, 7, starts school a few streets away, and he does the school run.",
+      "2032": "Alexandra's students build a weather station on the school roof and win second prize in a city science contest. She becomes head of the maths department.",
+      "2033": "After a hard winter Alexandra is diagnosed with depression. She takes two months off and gets therapy through the public system within weeks, not months.",
+      "2034": "Alexandra goes back to teaching with one class fewer. Bogdan's audits help 30 blocks in Tei cut their heating bills.",
+      "2035": "Alexandra writes a guide for teachers on marking work done with AI, and the education ministry posts it online. She is invited to speak at a conference and is terrified.",
+      "2036": "AI tutors reach every Bucharest school, and Alexandra's job changes: less marking, more projects and one-to-one help. She says it is the best year of her career.",
+      "2037": "Her students win money from the participatory budget for a shaded park next to the school. Alexandra's mother moves in with them after a fall.",
+      "2038": "Eva, 13, wants to be a climate scientist. Alexandra's mother dies in November, and the house feels smaller without her.",
+      "2039": "Alexandra becomes deputy head of her high school. Bogdan now runs a small team of energy auditors and earns more than he did as an accountant.",
+      "2040": "At 49 Alexandra is deputy head and still teaches one maths class. Her students use AI every day, and she still asks them to explain their answers out loud."
+    }
+  },
+  {
+    "id": "b08",
+    "name": "Mihai Dobre",
+    "age2026": 19,
+    "level": "bucharest",
+    "home": [
+      26.02,
+      44.433
+    ],
+    "profile": {
+      "sex": "male",
+      "job": "First-year computer science student; works in a café",
+      "family": "Lives with his parents, Gelu, a bus mechanic, and Luminița",
+      "bio": "Militari, Sector 6. Wonders whether coding will still be a job when he graduates. Income: low-middle."
+    },
+    "archetype": "bucharest-18-29-student",
+    "years": {
+      "2026": "Mihai is in his first year of computer science at Politehnica and works weekends in a café. Older students joke that AI will graduate before they do; he isn't sure it's a joke.",
+      "2027": "Mihai finishes his first year with good marks and more shifts at the café. Back offices are cutting junior jobs, and his older friends struggle to find work.",
+      "2028": "Mihai applies for 30 summer internships and gets one, unpaid, testing an app for a start-up. He learns more about how AI breaks than about how to code.",
+      "2029": "Youth unemployment in Bucharest peaks, and Mihai takes the city's free course in AI oversight alongside his degree. His father, Gelu, a bus mechanic, says it sounds like a made-up job.",
+      "2030": "Mihai graduates and spends six months sending applications from his parents' flat in Militari. In November an AI-testing firm hires him to check banking systems for errors.",
+      "2031": "Mihai's job is finding the ways AI systems go wrong before customers do. He moves into a shared flat in Grozăvești with two friends from Politehnica.",
+      "2032": "At a board-game club Mihai meets Daria, a nurse. His four-day week leaves Fridays free to match her night shifts.",
+      "2033": "Mihai's firm wins a contract to check the AI that plans the city's traffic lights and bus routes. He spends weeks finding the junctions where it gets confused.",
+      "2034": "Mihai's father retrains to maintain electric buses as the diesel fleet retires. Mihai helps him with the software exams.",
+      "2035": "Mihai burns out after a year of long hours on a big contract and takes three months off. He spends them repairing bikes at a neighbourhood workshop in Militari.",
+      "2036": "Mihai goes back to work on a team testing the AI tutors used in schools. He moves in with Daria in a flat near Lujerului metro.",
+      "2037": "Mihai's team checks the software for the city's first self-driving shuttles. He rides the trial route every morning, taking notes.",
+      "2038": "Mihai and Daria marry in a park in Militari, with the party at the café where he once worked. His parents pay for the band.",
+      "2039": "Mihai becomes team lead for AI safety testing at his firm. Daria is pregnant, and they start looking for a bigger flat.",
+      "2040": "At 33 Mihai leads a team that tests AI before the public uses it, a job that didn't exist when he started university. In January he and Daria welcome their son, Toma."
+    }
+  },
+  {
+    "id": "b09",
+    "name": "Doina Constantin",
+    "age2026": 58,
+    "level": "bucharest",
+    "home": [
+      26.15,
+      44.415
+    ],
+    "profile": {
+      "sex": "female",
+      "job": "Social worker at the sector's social services office",
+      "family": "Widowed; cares for her 84-year-old mother, Elisabeta",
+      "bio": "Balta Albă, Sector 3. Knows every block in her area by name. Income: low-middle."
+    },
+    "archetype": "bucharest-45-59-public",
+    "years": {
+      "2026": "Doina has 140 cases as a social worker in Sector 3, mostly older people living alone. This winter more of them are asking for help with heating bills than ever before.",
+      "2027": "Doina's elderly clients ask for less help with heating this winter, as Black Sea gas lowers bills. Her own pay is frozen as the city tightens its budget.",
+      "2028": "An AI tool now writes up Doina's case notes from her voice recordings, saving her two hours a day. She spends them on home visits.",
+      "2029": "Doina's mother, Elisabeta, 87, falls and breaks her hip. A carer paid by the sector now comes every morning while Doina is at work.",
+      "2030": "The heating overhaul digs up Balta Albă, and Doina spends the winter checking her clients' radiators. Most of them work properly for the first time in years.",
+      "2031": "The city hires more social workers, and Doina's caseload falls from 140 to 95. She now sees each client every month instead of every three months.",
+      "2032": "Doina starts a Friday club for older people living alone in Balta Albă, with tea, cards and a doctor once a month. Forty people come to the first one.",
+      "2033": "Doina's mother dies in March, aged 91, in her own bed. Doina retires in the summer and keeps running the Friday club.",
+      "2034": "Doina volunteers two days a week at the sector office, training new social workers. She finds that she, too, has to learn how to live alone.",
+      "2035": "Doina goes to one of the new district mental-health clinics for grief counselling. She says it helps more than she expected.",
+      "2036": "Doina travels to Italy for the first time with three women from the Friday club. She sends 300 photos of churches to her nephew.",
+      "2037": "Doina and the Friday club phone every older person on their list twice a day through the summer heatwave. No one on it dies of the heat.",
+      "2038": "Doina sells her flat and moves into a shared house for older people in Sector 3, with eight others and a garden. She becomes its unofficial social worker.",
+      "2039": "Doina has a knee replaced by a robot-assisted surgeon after a two-month wait. She is back at the Friday club in five weeks, with a stick she rarely uses.",
+      "2040": "At 72 Doina lives in shared housing, runs the Friday club and knows half of Balta Albă by name. Loneliness in her district is lower than when she started, and she takes a little of the credit."
+    }
+  },
+  {
+    "id": "b10",
+    "name": "Ștefan Radu",
+    "age2026": 46,
+    "level": "bucharest",
+    "home": [
+      26.09,
+      44.46
+    ],
+    "profile": {
+      "sex": "male",
+      "job": "Owner of two bistros in the Old Town",
+      "family": "Married to Corina; three children, Teodora (12), Filip (7) and Iris (6)",
+      "bio": "Dorobanți, Sector 1. Can't find enough kitchen staff. Income: high."
+    },
+    "archetype": "bucharest-45-59-services",
+    "years": {
+      "2026": "Ștefan runs two bistros in the Old Town. Food costs rose 15% this year and he can't find cooks, so he is hiring two workers from Sri Lanka through an agency.",
+      "2027": "Ștefan's two cooks from Sri Lanka, Nimal and Kasun, arrive in spring and save his summer season. Higher taxes and food costs eat most of the profit anyway.",
+      "2028": "Peace and cheaper flights bring tourists back to the Old Town. Both bistros have their best year in a long time, and Ștefan pays off an old bank loan.",
+      "2029": "Ștefan tries AI software for ordering stock and planning shifts, and food waste falls by a quarter. Nimal starts running the kitchen in the second bistro.",
+      "2030": "Ștefan opens a third place in the north, near the M6 metro line. It loses money for a year, and his wife, Corina, reminds him she said it would.",
+      "2031": "His staff ask for a four-day week. After a long argument with himself, Ștefan agrees for the kitchens, and fewer people quit.",
+      "2032": "The third bistro finally makes a profit. His eldest, Teodora, 18, leaves to study hotel management in Switzerland.",
+      "2033": "Ștefan joins business owners protesting new taxes on firms and wealth. His accountant points out he still earned more than in any year before 2028.",
+      "2034": "In a summer heatwave Ștefan has a heart attack in the kitchen. He gets two stents and orders from Corina to work less.",
+      "2035": "Ștefan sells the third bistro to Nimal and Kasun, who make it a Sri Lankan–Romanian place with queues outside. He keeps the first two and works four days a week.",
+      "2036": "His son, Filip, 17, works summers in the kitchen and turns out to be good at it. Ștefan starts walking to work.",
+      "2037": "Ștefan moves lunch to shaded tables under the new trees on his street and adds a late-evening menu. Tourists now come in spring and autumn, not just in summer.",
+      "2038": "Teodora comes back from Switzerland to run the front of house at the first bistro. Ștefan and Corina argue with her about the menu and secretly agree with her.",
+      "2039": "Their youngest, Iris, finishes high school. Ștefan takes Corina on their first holiday in years without a laptop.",
+      "2040": "At 60 Ștefan runs two bistros with his daughter, pays more tax than he likes and has had no heart trouble since 2034. Nimal's restaurant down the street is busier than his."
+    }
+  }
+]
