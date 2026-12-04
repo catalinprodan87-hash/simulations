@@ -1,82 +1,34 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { getCharacterUpdate, getHeadlines, getIndicator, trendArrow } from '../data/query';
 import type { SimulationData } from '../data/schema';
 import type { TimelineState } from '../sim/timeline';
 import { CharacterCard } from './CharacterCard';
 import { IndicatorChart } from './IndicatorChart';
+import { Sheet } from './Sheet';
 import { LEVEL_NAMES, formatValue } from './labels';
 import './Panel.css';
 
 const ARROW_WORDS = { '↑': 'rising', '↓': 'falling', '→': 'steady', '': '' } as const;
 
-function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
-  const dialogRef = useRef<HTMLDivElement>(null);
-  // Keep the latest onClose without re-subscribing the key handler on every render.
-  const closeRef = useRef(onClose);
-  closeRef.current = onClose;
-
-  useEffect(() => {
-    const opener = document.activeElement as HTMLElement | null;
-    const dialog = dialogRef.current;
-    dialog?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') return closeRef.current();
-      if (e.key !== 'Tab' || !dialog) return;
-      // Keep Tab inside the dialog.
-      const items = Array.from(dialog.querySelectorAll<HTMLElement>('button, [href], input, [tabindex]:not([tabindex="-1"])'));
-      if (items.length === 0) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      const active = document.activeElement;
-      if (e.shiftKey && (active === first || active === dialog)) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && active === last) {
-        e.preventDefault();
-        first.focus();
-      } else if (!dialog.contains(active)) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      if (opener && opener.isConnected) opener.focus();
-    };
-  }, []);
-
-  return (
-    <div className="sheet__backdrop" onClick={onClose}>
-      <div
-        ref={dialogRef}
-        tabIndex={-1}
-        className="sheet"
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="sheet__head">
-          <h3 className="sheet__title">{title}</h3>
-          <button type="button" className="btn" onClick={onClose}>
-            Close
-          </button>
-        </div>
-        {children}
-      </div>
-    </div>
-  );
-}
-
 function indicatorListed(data: SimulationData, level: TimelineState['level'], id: string): boolean {
   return Object.values(data.futures).some((f) => f.indicators.some((s) => s.level === level && s.indicator === id));
 }
 
-export function Panel({ data, state }: { data: SimulationData; state: TimelineState }) {
+type PanelProps = {
+  data: SimulationData;
+  state: TimelineState;
+  /** The open character card, when a parent controls it (a tap on the map opens the same card). */
+  characterId?: string;
+  onCharacterChange?: (id: string | undefined) => void;
+};
+
+export function Panel({ data, state, characterId, onCharacterChange }: PanelProps) {
   const { future, year, level } = state;
   const [chartId, setChartId] = useState<string>();
-  const [charId, setCharId] = useState<string>();
+  const [ownCharId, setOwnCharId] = useState<string>();
+  const controlled = onCharacterChange !== undefined;
+  const charId = controlled ? characterId : ownCharId;
+  const setCharId = controlled ? onCharacterChange : setOwnCharId;
 
   const chartListed = chartId !== undefined && indicatorListed(data, level, chartId);
   // Close the chart when its indicator does not exist at the newly chosen level.

@@ -7,6 +7,8 @@ import './Chart.css';
 const W = 640;
 const H = 300;
 const PAD = { l: 64, r: 16, t: 16, b: 36 };
+/** Year labels: the ends are anchored inward so 2026 and 2040 are never cut off. */
+const X_TICKS = [FIRST_YEAR, 2030, 2035, LAST_YEAR];
 
 /** Each future: its own colour, dash pattern and marker shape, so colour is never the only cue. */
 const STYLE: Record<FutureId, { colour: string; dash: string; marker: 'circle' | 'square' | 'triangle' }> = {
@@ -93,8 +95,8 @@ export function IndicatorChart({ data, indicatorId, level, future, year }: Indic
             </text>
           </g>
         ))}
-        {[2026, 2030, 2035, 2040].map((y) => (
-          <text key={y} className="chart__tick" x={x(y)} y={H - 10} textAnchor="middle">
+        {X_TICKS.map((y) => (
+          <text key={y} className="chart__tick" x={x(y)} y={H - 10} textAnchor={y === FIRST_YEAR ? 'start' : y === LAST_YEAR ? 'end' : 'middle'}>
             {y}
           </text>
         ))}

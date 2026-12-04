@@ -3,7 +3,11 @@ import { Link, useParams } from 'react-router-dom';
 import { loadSimulation } from '../data/load';
 import type { SimulationData } from '../data/schema';
 import { initialTimeline, timelineReducer } from '../sim/timeline';
+import type { FigureCardProps } from './FigureCard';
+import { FigureCard } from './FigureCard';
+import { MapView } from './MapView';
 import { Panel } from './Panel';
+import { Sheet } from './Sheet';
 import { Timeline } from './Timeline';
 import './Explore.css';
 
@@ -12,6 +16,8 @@ export function ExploreScreen() {
   const [data, setData] = useState<SimulationData>();
   const [error, setError] = useState<string>();
   const [state, dispatch] = useReducer(timelineReducer, undefined, initialTimeline);
+  const [characterId, setCharacterId] = useState<string>();
+  const [figure, setFigure] = useState<FigureCardProps>();
 
   useEffect(() => {
     let live = true;
@@ -41,8 +47,20 @@ export function ExploreScreen() {
       {data && (
         <>
           <Timeline data={data} state={state} dispatch={dispatch} />
-          {/* Task 8: the living map goes here, between the controls and the panel. */}
-          <Panel data={data} state={state} />
+          <MapView
+            data={data}
+            state={state}
+            onZoomLevel={(level) => dispatch({ type: 'setLevel', level })}
+            onSelectCharacter={setCharacterId}
+            onSelectFigure={setFigure}
+          >
+            <Panel data={data} state={state} characterId={characterId} onCharacterChange={setCharacterId} />
+          </MapView>
+          {figure && (
+            <Sheet title="Someone on the map" onClose={() => setFigure(undefined)}>
+              <FigureCard {...figure} />
+            </Sheet>
+          )}
         </>
       )}
     </main>

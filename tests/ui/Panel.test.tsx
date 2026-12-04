@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Panel } from '../../src/ui/Panel';
@@ -126,6 +127,14 @@ describe('Panel', () => {
     expect(within(dialog).getByText('Maria in 2040: story')).toBeInTheDocument();
     expect(dialog.querySelector('[aria-current="true"]')).toHaveTextContent('2030');
   });
+
+  it('opens the character a map tap chose, and reports the close', async () => {
+    const onCharacterChange = vi.fn();
+    render(<Panel data={data} state={state} characterId="maria" onCharacterChange={onCharacterChange} />);
+    const dialog = screen.getByRole('dialog', { name: /Maria Ionescu/ });
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
+    expect(onCharacterChange).toHaveBeenCalledWith(undefined);
+  });
 });
 
 describe('IndicatorChart axis', () => {
@@ -148,6 +157,13 @@ describe('IndicatorChart axis', () => {
     const t = ticks(container);
     expect(t).toEqual(['8B', '8.7B']);
     expect(container.textContent).not.toContain('8,000,000,000');
+  });
+
+  it('anchors the first and last year labels inside the chart', () => {
+    const { container } = render(<IndicatorChart data={makeData()} indicatorId="happiness" level="world" future="ai-boom" year={2030} />);
+    const years = Array.from(container.querySelectorAll('.chart__tick')).filter((t) => /^20\d\d$/.test(t.textContent ?? ''));
+    expect(years.find((t) => t.textContent === '2026')?.getAttribute('text-anchor')).toBe('start');
+    expect(years.find((t) => t.textContent === '2040')?.getAttribute('text-anchor')).toBe('end');
   });
 
   it('a flat series of zeros has no negative tick', () => {
