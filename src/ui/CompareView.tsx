@@ -1,0 +1,230 @@
+import { useEffect, useState } from 'react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { assumptionReasoning, getCharacterUpdate, getHeadlines, getIndicator, indicatorsAtLevel } from '../data/query';
+import { loadSimulation } from '../data/load';
+import { FIRST_YEAR, FUTURE_IDS, KEY_INDICATORS, LAST_YEAR } from '../data/schema';
+import type { FutureId, Level, SimulationData, Year } from '../data/schema';
+import { biggestDifferences } from '../sim/compare';
+import { startStateFromParams } from '../sim/timeline';
+import { IndicatorChart } from './IndicatorChart';
+import { Sheet } from './Sheet';
+import { LEVEL_NAMES, formatValue } from './labels';
+import { LEVELS } from '../data/schema';
+import './Timeline.css';
+import './Panel.css';
+import './Compare.css';
+
+const TOP_N = 3;
+
+export type CompareViewProps = {
+  id: string;
+  data: SimulationData;
+  year: Year;
+  level: Level;
+  onYearChange: (year: Year) => void;
+  onLevelChange: (level: Level) => void;
+};
+
+/** The three futures side by side at one year and level. */
+export function CompareView({ id, data, year, level, onYearChange, onLevelChange }: CompareViewProps) {
+  const [showWhy, setShowWhy] = useState(false);
+  const [chart, setChart] = useState<{ indicator: string; future: FutureId }>();
+  const [pickedChar, setPickedChar] = useState<string>();
+
+  const futures = FUTURE_IDS.flatMap((fid) => {
+    const m = data.manifest.futures.find((f) => f.id === fid);
+    return m ? [m] : [];
+  });
+  const reasoning = assumptionReasoning(data, futures[0]?.likelihood.assumption);
+
+  const atLevel = indicatorsAtLevel(data, level);
+  const top = biggestDifferences(data, level, year, TOP_N).filter((d) => d.spread > 0);
+  const topIds = new Set(top.map((d) => d.indicator));
+  const keyIds = new Set<string>(KEY_INDICATORS);
+  // Key indicators present at the level, then any top difference that is not one of them.
+  const rows = atLevel.filter((def) => keyIds.has(def.id) || topIds.has(def.id));
+
+  const shared = (data.futures[FUTURE_IDS[0]]?.characters ?? []).filter(
+    (c) => c.level === level && FUTURE_IDS.every((f) => data.futures[f].characters.some((x) => x.id === c.id && x.level === level)),
+  );
+  const character = shared.find((c) => c.id === pickedChar) ?? shared[0];
+  const chartDef = chart ? atLevel.find((i) => i.id === chart.indicator) : undefined;
+
+  // Close the chart when its indicator is not listed at a newly chosen level.
+  useEffect(() => {
+    if (chart && !chartDef) setChart(undefined);
+  }, [chart, chartDef]);
+
+  const query = `year=${year}&level=${level}`;
+
+  return (
+    <>
+      <header className="compare__head">
+        <Link to={`/sim/${id}`} className="explore__back">
+          Back to {data.manifest.title}
+        </Link>
+        <h1 className="explore__title">Compare futures</h1>
+        <Link to={`/sim/${id}/explore?${query}`} className="compare__explore">
+          Explore this year
+        </Link>
+      </header>
+
+      <div className="controls compare__controls">
+        <div className="levels" role="group" aria-label="Level">
+          {LEVELS.map((l) => (
+            <button key={l} type="button" className="btn" aria-pressed={level === l} onClick={() => onLevelChange(l)}>
+              {LEVEL_NAMES[l]}
+            </button>
+          ))}
+        </div>
+        <label className="scrub__label">
+          <span className="scrub__year">{year}</span>
+          <input
+            type="range"
+            aria-label="Year"
+            min={FIRST_YEAR}
+            max={LAST_YEAR}
+            step={1}
+            value={year}
+            onChange={(e) => onYearChange(Number(e.target.value))}
+          />
+        </label>
+        {shared.length > 0 && (
+          <label className="compare__pick">
+            <span>Follow one person</span>
+            <select value={character?.id ?? ''} onChange={(e) => setPickedChar(e.target.value)}>
+              {shared.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        <button type="button" className="link-btn" aria-expanded={showWhy} aria-controls="compare-why" onClick={() => setShowWhy((v) => !v)}>
+          Why these likelihoods?
+        </button>
+        {showWhy && (
+          <p className="why" id="compare-why">
+            {reasoning ?? 'No reasoning recorded for these estimates.'}
+          </p>
+        )}
+      </div>
+
+      <div className="compare__cols">
+        {futures.map((f) => {
+          const headline = getHeadlines(data, f.id, level, year)[0];
+          const update = character ? getCharacterUpdate(data, f.id, character.id, year) : undefined;
+          return (
+            <section key={f.id} className="compare__col" aria-labelledby={`col-${f.id}`}>
+              <h2 className="compare__title" id={`col-${f.id}`}>
+                {f.title}
+              </h2>
+              <p className="compare__odds">
+                {f.likelihood.percent}% likely <em>speculative</em>
+              </p>
+              {headline ? (
+                <p className="headline compare__headline">
+                  <strong>{headline.title}</strong>
+                  <span>{headline.blurb}</span>
+                </p>
+              ) : (
+                <p className="panel__empty">No headline for this year.</p>
+              )}
+              <ul className="indicators compare__rows">
+                {rows.map((def) => {
+                  const p = getIndicator(data, f.id, level, def.id, year);
+                  const big = topIds.has(def.id);
+                  return (
+                    <li key={def.id} className={big ? 'compare__row compare__row--big' : 'compare__row'}>
+                      {big && <span className="compare__flag">Big difference</span>}
+                      <button
+                        type="button"
+                        className="indicator"
+                        aria-label={`${def.label}, ${f.title}: ${p ? `${formatValue(p.value)} ${def.unit}` : 'no data'}, open chart`}
+                        onClick={() => setChart({ indicator: def.id, future: f.id })}
+                      >
+                        <span className="indicator__label">{def.label}</span>
+                        {p ? (
+                          <span className="indicator__value">
+                            {formatValue(p.value)} <small>{def.unit}</small>
+                          </span>
+                        ) : (
+                          <span className="indicator__value indicator__value--none">
+                            — <small>no data</small>
+                          </span>
+                        )}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+              {character && (
+                <div className="compare__person">
+                  <h3 className="panel__sub">{character.name}</h3>
+                  <p>{update ?? 'No update this year.'}</p>
+                </div>
+              )}
+            </section>
+          );
+        })}
+      </div>
+
+      {chart && chartDef && (
+        <Sheet title={`${chartDef.label} (${chartDef.unit})`.replace(/ \(\)$/, '')} onClose={() => setChart(undefined)}>
+          <IndicatorChart data={data} indicatorId={chartDef.id} level={level} future={chart.future} year={year} />
+        </Sheet>
+      )}
+    </>
+  );
+}
+
+/** The route: loads the simulation and keeps year and level in the URL. */
+export function CompareScreen() {
+  const { id = '' } = useParams();
+  const [params, setParams] = useSearchParams();
+  const [data, setData] = useState<SimulationData>();
+  const [error, setError] = useState<string>();
+  const { year, level } = startStateFromParams(params);
+  // Compare defaults to the end of the road, not the first year.
+  const hasYear = (() => {
+    const y = params.get('year');
+    return y !== null && /^\d+$/.test(y) && Number(y) >= FIRST_YEAR && Number(y) <= LAST_YEAR;
+  })();
+  const shownYear = hasYear ? year : LAST_YEAR;
+
+  useEffect(() => {
+    let live = true;
+    loadSimulation(id).then(
+      (d) => live && setData(d),
+      (e: unknown) => live && setError(e instanceof Error ? e.message : String(e)),
+    );
+    return () => {
+      live = false;
+    };
+  }, [id]);
+
+  const update = (next: { year?: Year; level?: Level }) =>
+    setParams({ year: String(next.year ?? shownYear), level: next.level ?? level }, { replace: true });
+
+  return (
+    <main className="explore compare">
+      {error && (
+        <p className="explore__status explore__status--error" role="alert">
+          Could not load this simulation: {error}
+        </p>
+      )}
+      {!data && !error && <p className="explore__status">Loading the simulation…</p>}
+      {data && (
+        <CompareView
+          id={id}
+          data={data}
+          year={shownYear}
+          level={level}
+          onYearChange={(y) => update({ year: y })}
+          onLevelChange={(l) => update({ level: l })}
+        />
+      )}
+    </main>
+  );
+}

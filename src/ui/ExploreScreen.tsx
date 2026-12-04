@@ -38,6 +38,11 @@ export function ExploreScreen() {
           All simulations
         </Link>
         <h1 className="explore__title">{data?.manifest.title ?? 'Loading'}</h1>
+        {data && (
+          <Link to={`/sim/${id}/compare?year=${state.year}&level=${state.level}`} className="explore__compare">
+            Compare futures
+          </Link>
+        )}
       </header>
       {error && (
         <p className="explore__status explore__status--error" role="alert">

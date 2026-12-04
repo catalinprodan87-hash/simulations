@@ -53,9 +53,9 @@ test('Your 2040, Compare and Reality check do not crash', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('./#/sim/mankind-2040/you');
   await expect(page.getByText('Your 2040 is coming soon.')).toBeVisible();
-  for (const path of ['compare', 'reality']) {
-    await page.goto(`./#/sim/mankind-2040/${path}`);
-    await expect(page.getByRole('heading', { level: 1, name: 'Mankind 2040' })).toBeVisible();
-  }
+  await page.goto('./#/sim/mankind-2040/compare');
+  await expect(page.getByRole('heading', { level: 1, name: 'Compare futures' })).toBeVisible();
+  await page.goto('./#/sim/mankind-2040/reality');
+  await expect(page.getByRole('heading', { level: 1, name: 'Mankind 2040' })).toBeVisible();
   expect(errors).toEqual([]);
 });
