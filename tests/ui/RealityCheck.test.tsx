@@ -50,13 +50,18 @@ describe('RealityCheck', () => {
   });
   it('the list has an explicit role and the badge reads after a spoken comma', () => {
     setup([row({ simulated: { 'ai-boom': 5, fractured: 5, managed: 5 } })]);
-    expect(screen.getByRole('list')).toBeInTheDocument();
+    expect(screen.getByRole('list')).toHaveAttribute('role', 'list');
     const dd = screen.getByText('Boom title').closest('div')!.querySelector('dd')!;
     expect(dd.textContent).toBe('5 /10, Close');
   });
   it('shows no badge for a missing value', () => {
     setup([row({ simulated: { 'ai-boom': undefined as unknown as number, fractured: 5, managed: 5 } })]);
     expect(screen.getAllByText(/Close/)).toHaveLength(2);
+  });
+  it('shows no badge in any column when the published figure is not a number', () => {
+    setup([row({ actual: Number.NaN })]);
+    expect(screen.queryByText(/^(Close|Off|Way off)$/)).toBeNull();
+    expect(document.body.textContent).not.toMatch(/NaN/);
   });
   it('shows the launch notice when every row is 2026', () => {
     setup([row()]);
