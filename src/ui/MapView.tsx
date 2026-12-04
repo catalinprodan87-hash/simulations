@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { FeatureCollection } from 'geojson';
 import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl';
 import type { Level, SimulationData } from '../data/schema';
-import { drift, figureCount, generateFigures, type Figure } from '../sim/figures';
+import { LEVEL_BOUNDS, drift, figureCount, generateFigures, type Figure } from '../sim/figures';
 import { LEVEL_VIEWS, levelForZoom } from '../sim/level';
 import type { TimelineState } from '../sim/timeline';
 import type { FigureCardProps } from './FigureCard';
@@ -19,6 +19,20 @@ const DRIFT_FRAME_MS = 100;
 const MOOD_COLOURS = { good: '#2b3fd1', ok: '#7d8b99', low: '#c2553f' };
 const TAP_RADIUS_PX = 12;
 const EMPTY: FeatureCollection = { type: 'FeatureCollection', features: [] };
+/** Marks camera moves the map makes itself, so their zoom events never change the level. */
+const OWN_MOVE = { ownMove: true };
+
+/** Touch screens count their shorter side, so a phone held sideways still gets the phone-sized crowd. */
+function crowdSize(): number {
+  const touch = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+  return figureCount(touch ? Math.min(window.innerWidth, window.innerHeight) : window.innerWidth);
+}
+
+const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+
+function inside([lng, lat]: [number, number], [[w, s], [e, n]]: [[number, number], [number, number]]) {
+  return lng >= w && lng <= e && lat >= s && lat <= n;
+}
 
 type Props = {
   data: SimulationData;
@@ -144,9 +158,16 @@ export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectF
           addLayers(m);
           setReady(true);
         });
-        m.on('zoomend', () => {
+        m.on('zoomend', (e) => {
+          // Camera moves the map made itself carry OWN_MOVE as event data (a level flight, finished or cut short).
+          if ((e as unknown as { ownMove?: boolean } | undefined)?.ownMove) return;
           const next = levelForZoom(m.getZoom());
-          if (next !== levelRef.current) callbacks.current.onZoomLevel(next);
+          if (next === levelRef.current) return;
+          callbacks.current.onZoomLevel(next);
+          // Zoomed into the Romania or Bucharest band somewhere else: glide to where that level's crowd lives.
+          const { lng, lat } = m.getCenter();
+          if (next !== 'world' && !inside([lng, lat], LEVEL_BOUNDS[next]))
+            m.easeTo({ center: LEVEL_VIEWS[next].center, duration: 900 }, OWN_MOVE);
         });
         const hitsAt = (p: { x: number; y: number }) =>
           m.queryRenderedFeatures(
@@ -182,7 +203,7 @@ export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectF
   // Level picked with the buttons: fly there, unless the camera is already in that zoom band.
   useEffect(() => {
     const map = mapRef.current;
-    if (map && levelForZoom(map.getZoom()) !== level) map.flyTo({ ...LEVEL_VIEWS[level], essential: true });
+    if (map && levelForZoom(map.getZoom()) !== level) map.flyTo({ ...LEVEL_VIEWS[level], essential: true }, OWN_MOVE);
   }, [level]);
 
   // Named characters at the level in view.
@@ -199,11 +220,21 @@ export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectF
     });
   }, [ready, data, future, level]);
 
-  // The crowd for this future, level and year (capped on phones).
+  // The crowd for this future, level and year (capped on phones; rotating a phone or resizing re-checks the cap).
+  const [count, setCount] = useState(crowdSize);
+  useEffect(() => {
+    const onResize = () => setCount(crowdSize());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
   const figures = useMemo(
-    () => generateFigures(data.futures[future].populationMix, level, year, figureCount(window.innerWidth), SEEDS[level]),
-    [data, future, level, year],
+    () => generateFigures(data.futures[future].populationMix, level, year, count, SEEDS[level]),
+    [data, future, level, year, count],
   );
+  const meetSomeone = () => {
+    const f = figures[Math.floor(Math.random() * figures.length)];
+    if (f) onSelectFigure({ ageBand: f.ageBand, jobFamily: f.jobFamily, mood: f.mood });
+  };
 
   // Is the map on screen? On phones people spend most of their time in the panel below it.
   const section = useRef<HTMLElement>(null);
@@ -249,9 +280,17 @@ export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectF
         ) : (
           <>
             <div ref={box} className="map__canvas" />
-            <p className="map__hint">
-              Zoom with + and −, two fingers or Ctrl + scroll. Tap a person or a dot to meet them.
-            </p>
+            <div className="map__bar">
+              <p className="map__hint">
+                Zoom with + and −, two fingers or {isMac() ? '⌘' : 'Ctrl'} + scroll. Tap a person or a dot to meet
+                them; the people are also listed below.
+              </p>
+              {figures.length > 0 && (
+                <button type="button" className="btn map__meet" onClick={meetSomeone}>
+                  Meet someone in the crowd
+                </button>
+              )}
+            </div>
             <ul className="map__key" aria-label="Dot colours">
               <li><span className="map__dot map__dot--good" aria-hidden="true" /> feeling good</li>
               <li><span className="map__dot map__dot--ok" aria-hidden="true" /> feeling ok</li>

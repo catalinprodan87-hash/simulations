@@ -1,4 +1,5 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LEVEL_VIEWS } from '../../src/sim/level';
 import { drift, generateFigures } from '../../src/sim/figures';
@@ -37,8 +38,18 @@ const fake = vi.hoisted(() => {
     getZoom() {
       return this.zoom;
     }
-    flyTo(o: unknown) {
+    center = { lng: 15, lat: 25 };
+    eased: unknown[] = [];
+    flyTo(o: unknown, eventData?: unknown) {
       this.flown.push(o);
+      this.flightData.push(eventData);
+    }
+    flightData: unknown[] = [];
+    easeTo(o: unknown) {
+      this.eased.push(o);
+    }
+    getCenter() {
+      return this.center;
     }
     queryRenderedFeatures() {
       return state.rendered;
@@ -250,6 +261,82 @@ describe('MapView', () => {
       unmount();
       expect(frames.size).toBe(0);
     });
+  });
+
+  it('ignores zoom events from a level-button flight, so the level does not flicker mid-flight', async () => {
+    fake.state.last = undefined;
+    const { onZoomLevel, rerender } = setup();
+    await mapReady();
+    const map = fake.state.last!;
+    rerender(
+      <MapView data={makeData()} state={{ ...base, level: 'bucharest' }} onZoomLevel={onZoomLevel} onSelectCharacter={vi.fn()} onSelectFigure={vi.fn()}>
+        <p>Panel here</p>
+      </MapView>,
+    );
+    const tag = map.flightData[map.flightData.length - 1];
+    expect(tag).toBeTruthy();
+    map.zoom = 6; // interrupted half way, in the Romania band
+    act(() => map.emit('zoomend', tag));
+    expect(onZoomLevel).not.toHaveBeenCalled();
+  });
+
+  it('glides toward Romania when a zoom enters its band somewhere else', async () => {
+    fake.state.last = undefined;
+    const { onZoomLevel } = setup();
+    await mapReady();
+    const map = fake.state.last!;
+    map.zoom = 6;
+    map.center = { lng: 2.3, lat: 48.8 }; // over France
+    act(() => map.emit('zoomend'));
+    expect(onZoomLevel).toHaveBeenCalledWith('romania');
+    expect(map.eased).toContainEqual(expect.objectContaining({ center: LEVEL_VIEWS.romania.center }));
+  });
+
+  it('does not move the camera when a zoom enters the band over Romania itself', async () => {
+    fake.state.last = undefined;
+    setup();
+    await mapReady();
+    const map = fake.state.last!;
+    map.zoom = 6;
+    map.center = { lng: 24.5, lat: 45.8 };
+    act(() => map.emit('zoomend'));
+    expect(map.eased).toEqual([]);
+  });
+
+  it('says ⌘ + scroll on a Mac and Ctrl + scroll elsewhere', async () => {
+    vi.spyOn(navigator, 'platform', 'get').mockReturnValue('MacIntel');
+    const first = setup();
+    expect(await screen.findByText(/⌘ \+ scroll/)).toBeInTheDocument();
+    first.unmount();
+    vi.spyOn(navigator, 'platform', 'get').mockReturnValue('Win32');
+    setup();
+    expect(await screen.findByText(/Ctrl \+ scroll/)).toBeInTheDocument();
+  });
+
+  it('caps a phone held sideways at 2,000 dots (touch screens count their shorter side)', async () => {
+    fake.state.last = undefined;
+    vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(844);
+    vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(390);
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('coarse'), addEventListener() {}, removeEventListener() {} }));
+    const data = makeData();
+    const shares = { ageBands: { '0-17': 20, '30-44': 80 }, jobFamilies: { child: 20, office: 80 }, moods: { ok: 100 } };
+    data.futures['ai-boom'].populationMix = [{ level: 'world', years: { '2030': shares } }];
+    render(<MapView data={data} state={base} onZoomLevel={vi.fn()} onSelectCharacter={vi.fn()} onSelectFigure={vi.fn()} />);
+    await mapReady();
+    act(() => fake.state.last!.emit('load'));
+    await waitFor(() => expect(fake.state.lastData.figures?.features).toHaveLength(2000));
+    vi.unstubAllGlobals();
+  });
+
+  it('lets keyboard users meet someone in the crowd', async () => {
+    fake.state.last = undefined;
+    const onSelectFigure = vi.fn();
+    const data = makeData();
+    const shares = { ageBands: { '30-44': 100 }, jobFamilies: { care: 100 }, moods: { good: 100 } };
+    data.futures['ai-boom'].populationMix = [{ level: 'world', years: { '2030': shares } }];
+    render(<MapView data={data} state={base} onZoomLevel={vi.fn()} onSelectCharacter={vi.fn()} onSelectFigure={onSelectFigure} />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Meet someone in the crowd' }));
+    expect(onSelectFigure).toHaveBeenCalledWith({ ageBand: '30-44', jobFamily: 'care', mood: 'good' });
   });
 
   it('explains what the dot colours mean', async () => {

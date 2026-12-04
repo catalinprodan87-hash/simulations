@@ -59,3 +59,21 @@
   background: #16202b;
   box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #16202b;
 }
+
+.map__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 6px;
+}
+
+.map__bar .map__hint {
+  margin: 0;
+  flex: 1 1 18rem;
+}
+
+.map__meet {
+  flex: 0 0 auto;
+}

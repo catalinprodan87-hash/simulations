@@ -10,6 +10,8 @@ async function mapReady(page: Page) {
   });
 }
 
+const settled = (page: Page) => page.waitForFunction(() => !(window as any).__map.isMoving());
+
 /** Screen point (relative to the page) of the first rendered feature on a layer. */
 async function pointOf(page: Page, layer: string) {
   return page.evaluate((layerId) => {
@@ -38,7 +40,7 @@ test('the map draws the crowd and the people, and zooming changes the level', as
   const zoomIn = page.getByRole('button', { name: 'Zoom in' });
   for (let i = 0; i < 5; i++) {
     await zoomIn.click();
-    await page.waitForTimeout(400);
+    await settled(page);
   }
   await expect(page.getByRole('heading', { level: 2, name: /: Romania$/ })).toBeVisible();
 
@@ -57,7 +59,7 @@ test('tapping a person opens their card; tapping a dot opens a generated profile
   await mapReady(page);
   await page.getByRole('button', { name: 'Bucharest' }).click();
   await page.waitForFunction(() => (window as any).__map.getZoom() >= 9 && !(window as any).__map.isMoving());
-  await page.waitForTimeout(300);
+  await page.waitForFunction(() => (window as any).__map.loaded());
 
   const person = await pointOf(page, 'characters');
   expect(person).not.toBeNull();
@@ -89,19 +91,57 @@ test('playing moves through the years while the crowd changes, with no errors', 
   const errors = watchErrors(page);
   await page.goto('./#/sim/mankind-2040/explore');
   await mapReady(page);
+  // Moods by figure id, compared only for figures drawn both times, so drift alone cannot pass this.
   const moods = () =>
     page.evaluate(() =>
-      (window as any).__map
-        .queryRenderedFeatures({ layers: ['figures'] })
-        .map((f: { properties: { id: string; mood: string } }) => `${f.properties.id}:${f.properties.mood}`)
-        .sort()
-        .join(','),
-    );
+      Object.fromEntries(
+        (window as any).__map
+          .queryRenderedFeatures({ layers: ['figures'] })
+          .map((f: { properties: { id: string; mood: string } }) => [f.properties.id, f.properties.mood]),
+      ),
+    ) as Promise<Record<string, string>>;
+  const changed = (a: Record<string, string>, b: Record<string, string>) =>
+    Object.keys(a).filter((id) => id in b && a[id] !== b[id]).length;
   const before = await moods();
   await page.getByRole('button', { name: '2x' }).click();
   await page.getByRole('button', { name: 'Play' }).click();
   await expect(page.getByRole('heading', { level: 2, name: /^202[89]: World$/ })).toBeVisible({ timeout: 10_000 });
-  await expect.poll(moods, { timeout: 5_000 }).not.toBe(before);
+  await expect.poll(async () => changed(before, await moods()), { timeout: 5_000 }).toBeGreaterThan(10);
   await page.getByRole('button', { name: 'Pause' }).click();
   expect(errors).toEqual([]);
+});
+
+test('a level flight cut short does not flicker the level, and zooming in over France glides to Romania', async ({ page }) => {
+  await page.goto('./#/sim/mankind-2040/explore');
+  await mapReady(page);
+  const levels: string[] = [];
+  page.on('console', () => {});
+  await page.getByRole('button', { name: 'Romania' }).click();
+  await page.waitForTimeout(150); // mid-flight on purpose: this test is about interrupting the flight
+  await page.getByRole('button', { name: 'Bucharest' }).click();
+  for (let i = 0; i < 20; i++) {
+    levels.push((await page.getByRole('heading', { level: 2 }).first().textContent()) ?? '');
+    if (await page.evaluate(() => !(window as any).__map.isMoving())) break;
+    await page.waitForTimeout(100);
+  }
+  await settled(page);
+  expect(levels.filter((l) => !/Bucharest$/.test(l))).toEqual([]);
+  await expect(page.getByRole('heading', { level: 2, name: /: Bucharest$/ })).toBeVisible();
+
+  await page.evaluate(() => (window as any).__map.jumpTo({ center: [2.35, 48.86], zoom: 3 }));
+  await settled(page);
+  await expect(page.getByRole('heading', { level: 2, name: /: World$/ })).toBeVisible();
+  await page.evaluate(() => (window as any).__map.zoomTo(6, { duration: 0 }));
+  await expect(page.getByRole('heading', { level: 2, name: /: Romania$/ })).toBeVisible();
+  await expect
+    .poll(() => page.evaluate(() => { const c = (window as any).__map.getCenter(); return c.lng > 20 && c.lng < 30 && c.lat > 43 && c.lat < 49; }))
+    .toBe(true);
+});
+
+test('the keyboard can meet someone in the crowd', async ({ page }) => {
+  await page.goto('./#/sim/mankind-2040/explore');
+  await mapReady(page);
+  await page.getByRole('button', { name: 'Meet someone in the crowd' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('dialog')).toContainText('not a real person');
 });
