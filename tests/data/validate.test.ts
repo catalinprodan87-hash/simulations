@@ -324,6 +324,7 @@ describe('inspectSimulation: data arrives in stages', () => {
     fs.writeFileSync(path.join(dir, 'sources.json'), '{ not json');
     expect(inspectSimulation(dir, { full: false }).errors.join('\n')).toContain('sources.json: invalid JSON');
   });
+});
 
 describe('reality-check.json', () => {
   it('rejects an unknown source, an unknown indicator and an out-of-range year', () => {
@@ -338,5 +339,30 @@ describe('reality-check.json', () => {
     expect(errors).toMatch(/unknown indicator 'ghost'/);
     expect(errors).toMatch(/unexpected year 2050/);
   });
-});
+
+  it('a row without a valid confidence fails', () => {
+    const dir = copyFixture();
+    mutate(dir, 'reality-check.json', (rows) => delete rows[0].confidence);
+    expect(errorsFor(dir).join('\n')).toMatch(/reality-check\.json.*confidence/);
+    mutate(dir, 'reality-check.json', (rows) => (rows[0].confidence = 'certain'));
+    expect(errorsFor(dir).join('\n')).toMatch(/reality-check\.json.*confidence/);
+  });
+
+  it('rejects duplicate level/indicator/year rows', () => {
+    const dir = copyFixture();
+    mutate(dir, 'reality-check.json', (rows) => rows.push({ ...rows[0] }));
+    expect(errorsFor(dir).join('\n')).toMatch(/duplicate row world\/happiness 2026/);
+  });
+
+  it('a 2026 actual must equal the baseline value', () => {
+    const dir = copyFixture();
+    mutate(dir, 'reality-check.json', (rows) => (rows[0].actual = 9.9));
+    expect(errorsFor(dir).join('\n')).toMatch(/world\/happiness 2026 actual 9\.9 differs from baseline-2026\.json value 5\.6/);
+  });
+
+  it('a 2026 simulated value must equal that future\'s indicators.json value', () => {
+    const dir = copyFixture();
+    mutate(dir, 'reality-check.json', (rows) => (rows[0].simulated.fractured = 4));
+    expect(errorsFor(dir).join('\n')).toMatch(/world\/happiness 2026 simulated\[fractured\] 4 differs from futures\/fractured\/indicators\.json value 5\.6/);
+  });
 });

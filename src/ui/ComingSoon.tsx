@@ -5,10 +5,9 @@ import './SimEntry.css';
 const TEXT = {
   story: { title: 'Story mode', soon: 'Story mode is coming soon.' },
   you: { title: 'Your 2040', soon: 'Your 2040 is coming soon.' },
-  reality: { title: 'Reality check', soon: 'Reality check is coming soon.' },
 } as const;
 
-export function ComingSoon({ kind }: { kind: 'story' | 'you' | 'reality' }) {
+export function ComingSoon({ kind }: { kind: 'story' | 'you' }) {
   const { id = '', future } = useParams();
   const base = `/sim/${id}`;
   const back = (
@@ -32,11 +31,9 @@ export function ComingSoon({ kind }: { kind: 'story' | 'you' | 'reality' }) {
       {back}
       <h1 className="entry__title">{TEXT[kind].title}</h1>
       <p className="entry__lede">{TEXT[kind].soon}</p>
-      {kind !== 'reality' && (
-        <Link to={kind === 'story' ? `${base}/explore?future=${future}` : `${base}/explore`} className="entry__big">
-          <span className="entry__big-title">{kind === 'story' ? 'Explore this future instead' : 'Explore the futures instead'}</span>
-        </Link>
-      )}
+      <Link to={kind === 'story' ? `${base}/explore?future=${future}` : `${base}/explore`} className="entry__big">
+        <span className="entry__big-title">{kind === 'story' ? 'Explore this future instead' : 'Explore the futures instead'}</span>
+      </Link>
     </main>
   );
 }

@@ -12,7 +12,9 @@ const row = (over: Partial<RealityRow> = {}): RealityRow => ({
   indicator: 'happiness',
   simulated: { 'ai-boom': 5, fractured: 5, managed: 5 },
   actual: 5,
+  confidence: 'estimate',
   source: 's1',
+  note: 'Baseline note.',
   ...over,
 });
 
@@ -33,6 +35,10 @@ describe('RealityCheck', () => {
     expect(item).toHaveTextContent('Happiness');
     expect(item).toHaveTextContent('World');
     expect(item).toHaveTextContent('2026');
+    expect(item).toHaveTextContent('Published figure');
+    expect(item).not.toHaveTextContent(/Actual/);
+    expect(item).toHaveTextContent('Estimate');
+    expect(item).toHaveTextContent('Baseline note.');
     expect(item).toHaveTextContent('5.44');
     expect(item).toHaveTextContent('World Happiness Report');
     expect(item).toHaveTextContent('Boom title');
@@ -42,9 +48,21 @@ describe('RealityCheck', () => {
     expect(within(item).getByText('Off')).toBeInTheDocument();
     expect(within(item).getByText('Way off')).toBeInTheDocument();
   });
+  it('the list has an explicit role and the badge reads after a spoken comma', () => {
+    setup([row({ simulated: { 'ai-boom': 5, fractured: 5, managed: 5 } })]);
+    expect(screen.getByRole('list')).toBeInTheDocument();
+    const dd = screen.getByText('Boom title').closest('div')!.querySelector('dd')!;
+    expect(dd.textContent).toBe('5 /10, Close');
+  });
+  it('shows no badge for a missing value', () => {
+    setup([row({ simulated: { 'ai-boom': undefined as unknown as number, fractured: 5, managed: 5 } })]);
+    expect(screen.getAllByText(/Close/)).toHaveLength(2);
+  });
   it('shows the launch notice when every row is 2026', () => {
     setup([row()]);
-    expect(screen.getByText('Starts in 2027: the 2026 baseline is real data.')).toBeInTheDocument();
+    expect(
+      screen.getByText('Starts in 2027: 2026 is the starting point, built from published figures, so the simulation matches it by design.'),
+    ).toBeInTheDocument();
   });
   it('hides the notice when a later row exists, and lists every row', () => {
     setup([row(), row({ year: 2027, indicator: 'gdp' })]);

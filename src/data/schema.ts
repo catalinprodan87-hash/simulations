@@ -206,6 +206,8 @@ export const RealityRowSchema = z.object({
   indicator: nonEmpty,
   simulated: z.object({ 'ai-boom': z.number(), fractured: z.number(), managed: z.number() }),
   actual: z.number(),
+  /** How solid the published figure itself is: a 2026 'actual' can be a projection or an estimate. */
+  confidence: z.enum(CONFIDENCE),
   source: nonEmpty,
   note: z.string().optional(),
 });

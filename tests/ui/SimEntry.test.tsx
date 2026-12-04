@@ -120,11 +120,6 @@ describe('ComingSoon and NotFound', () => {
     expect(screen.getByText('Your 2040 is coming soon.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Explore/ })).toHaveAttribute('href', '/sim/mankind-2040/explore');
   });
-  it('reality: honest message and back link', () => {
-    at('/sim/mankind-2040/reality', '/sim/:id/reality', <ComingSoon kind="reality" />);
-    expect(screen.getByText('Reality check is coming soon.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Back/ })).toHaveAttribute('href', '/sim/mankind-2040');
-  });
   it('not found: message and link to the entry screen', () => {
     at('/sim/mankind-2040/zzz', '/sim/:id/*', <NotFound />);
     expect(screen.getByText('Page not found')).toBeInTheDocument();

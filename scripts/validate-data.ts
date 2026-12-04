@@ -24,6 +24,7 @@ import {
   YEARS,
   describeIssues,
   futureFilePath,
+  type Baseline,
   type Character,
   type FutureId,
   type Headline,
@@ -31,6 +32,7 @@ import {
   type IndicatorSeries,
   type Manifest,
   type PopulationMix,
+  type RealityRow,
   type Story,
 } from '../src/data/schema';
 
@@ -84,6 +86,33 @@ function checkYears(file: string, label: string, record: Record<string, unknown>
 
 function checkYearInRange(file: string, label: string, year: number, errors: string[]) {
   if (year < FIRST_YEAR || year > LAST_YEAR) errors.push(`${file}: ${label} unexpected year ${year}`);
+}
+
+/** For the baseline year, a reality row is the baseline itself: actual = baseline value, simulated = each future's value. */
+function checkRealityAgainstData(
+  rows: RealityRow[],
+  baseline: Baseline | undefined,
+  indicators: Record<FutureId, IndicatorSeries[] | undefined>,
+  errors: string[],
+) {
+  const file = SIM_FILES.realityCheck.path;
+  for (const row of rows) {
+    if (row.year !== FIRST_YEAR) continue;
+    const label = `${seriesKey(row)} ${row.year}`;
+    const base = baseline?.values.find((v) => v.level === row.level && v.indicator === row.indicator);
+    if (baseline && !base) errors.push(`${file}: ${label} has no matching value in ${SIM_FILES.baseline.path}`);
+    else if (base && base.value !== row.actual)
+      errors.push(`${file}: ${label} actual ${row.actual} differs from ${SIM_FILES.baseline.path} value ${base.value}`);
+    for (const f of FUTURE_IDS) {
+      const series = indicators[f];
+      if (!series) continue;
+      const rel = futureFilePath(f, FUTURE_FILES.indicators.file);
+      const point = series.find((x) => x.level === row.level && x.indicator === row.indicator)?.values[String(row.year)];
+      if (!point) errors.push(`${file}: ${label} has no matching value in ${rel}`);
+      else if (point.value !== row.simulated[f])
+        errors.push(`${file}: ${label} simulated[${f}] ${row.simulated[f]} differs from ${rel} value ${point.value}`);
+    }
+  }
 }
 
 type Refs = { sources: Set<string>; assumptions: Set<string> };
@@ -284,6 +313,12 @@ export function inspectSimulation(dir: string, options: ValidateOptions = {}): I
     if (!refs.sources.has(row.source))
       errors.push(`${SIM_FILES.realityCheck.path}: ${seriesKey(row)} ${row.year} unknown source '${row.source}'`);
   });
+  const seenRows = new Set<string>();
+  reality?.forEach((row) => {
+    const key = `${seriesKey(row)} ${row.year}`;
+    if (seenRows.has(key)) errors.push(`${SIM_FILES.realityCheck.path}: duplicate row ${key}`);
+    seenRows.add(key);
+  });
 
   const indicators = {} as Record<FutureId, IndicatorSeries[] | undefined>;
   const headlines = {} as Record<FutureId, Headline[] | undefined>;
@@ -309,6 +344,8 @@ export function inspectSimulation(dir: string, options: ValidateOptions = {}): I
     const story = read('story') as Story | undefined;
     if (story) checkStory(rel(FUTURE_FILES.story.file), story, errors);
   }
+
+  if (reality) checkRealityAgainstData(reality, baseline, indicators, errors);
 
   const allIndicators = allFutures(indicators);
   if (allIndicators) checkIndicatorsAcrossFutures(allIndicators, errors);

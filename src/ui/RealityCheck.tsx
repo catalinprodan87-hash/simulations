@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { loadSimulation } from '../data/load';
-import { FUTURE_IDS } from '../data/schema';
+import { FIRST_YEAR, FUTURE_IDS } from '../data/schema';
 import type { RealityRow, SimulationData } from '../data/schema';
 import { sourceTitle } from '../data/query';
 import { realityBadge, type RealityBadge } from '../sim/realityCheck';
-import { LEVEL_NAMES, formatValue } from './labels';
+import { CONFIDENCE_LABELS, LEVEL_NAMES, formatValue } from './labels';
+import './Chart.css';
 import './Reality.css';
 
 const BADGE_TEXT: Record<RealityBadge, string> = { close: 'Close', off: 'Off', 'way-off': 'Way off' };
-const NOTICE = 'Starts in 2027: the 2026 baseline is real data.';
+const NOTICE = 'Starts in 2027: 2026 is the starting point, built from published figures, so the simulation matches it by design.';
 
 const show = (v: number | undefined) => (typeof v === 'number' && Number.isFinite(v) ? formatValue(v) : '— no data');
 
@@ -24,8 +25,9 @@ function Row({ data, row }: { data: SimulationData; row: RealityRow }) {
         {LEVEL_NAMES[row.level]} · {row.year}
       </p>
       <p className="reality__actual">
-        <span className="reality__tag">Actual</span> <strong>{show(row.actual)}</strong>
-        {known && unit}
+        <span className="reality__tag">Published figure</span> <strong>{show(row.actual)}</strong>
+        {known && unit}{' '}
+        <span className={`badge badge--${row.confidence}`}>{CONFIDENCE_LABELS[row.confidence]}</span>
         <span className="reality__source">
           {' '}
           Source: {sourceTitle(data, row.source) ?? row.source}
@@ -37,14 +39,19 @@ function Row({ data, row }: { data: SimulationData; row: RealityRow }) {
           const sim = row.simulated[f];
           const title = data.manifest.futures.find((m) => m.id === f)?.title ?? f;
           const simKnown = typeof sim === 'number' && Number.isFinite(sim);
-          const badge = simKnown && known ? realityBadge(sim, row.actual) : undefined;
+          const badge = realityBadge(sim, row.actual);
           return (
             <div key={f} className="reality__future">
               <dt>{title}</dt>
               <dd>
                 {show(sim)}
                 {simKnown && unit}
-                {badge && <span className={`reality__badge reality__badge--${badge}`}>{BADGE_TEXT[badge]}</span>}
+                {badge && (
+                  <>
+                    <span className="visually-hidden">, </span>
+                    <span className={`reality__badge reality__badge--${badge}`}>{BADGE_TEXT[badge]}</span>
+                  </>
+                )}
               </dd>
             </div>
           );
@@ -56,7 +63,7 @@ function Row({ data, row }: { data: SimulationData; row: RealityRow }) {
 
 export function RealityCheck({ id, data }: { id: string; data: SimulationData }) {
   const rows = data.realityCheck;
-  const launchOnly = rows.every((r) => r.year <= 2026);
+  const launchOnly = rows.every((r) => r.year <= FIRST_YEAR);
   return (
     <>
       <header className="explore__head">
@@ -73,7 +80,7 @@ export function RealityCheck({ id, data }: { id: string; data: SimulationData })
       {rows.length === 0 ? (
         <p className="explore__status">No reality-check rows yet.</p>
       ) : (
-        <ul className="reality__list">
+        <ul className="reality__list" role="list">
           {rows.map((r) => (
             <Row key={`${r.level}/${r.indicator}/${r.year}`} data={data} row={r} />
           ))}
