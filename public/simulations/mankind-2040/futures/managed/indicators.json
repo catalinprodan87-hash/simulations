@@ -1591,9 +1591,10 @@
         "note": "World Happiness Report 2026 country scores (survey years 2023-2025), population-weighted world average computed by Our World in Data: 5.44, up from 5.34 a year earlier. Latest available, used for 2026."
       },
       "2027": {
-        "value": 5.44,
+        "value": 5.45,
         "confidence": "speculative",
-        "assumption": "man-happiness"
+        "assumption": "man-happiness",
+        "note": "World Happiness Report 2025 model (Table 2.1), as in boom-happiness: by 2040 income +0.11, healthy life expectancy +0.10, unemployment +0.01, loneliness +0.08 (social support), trust +0.05 (perceived corruption); about 5.78. The world average rose 0.36 in 2019-2025 (owid-happiness), so +0.34 in 14 years is within what has been seen."
       },
       "2028": {
         "value": 5.47,
@@ -1601,7 +1602,7 @@
         "assumption": "man-happiness"
       },
       "2029": {
-        "value": 5.5,
+        "value": 5.49,
         "confidence": "speculative",
         "assumption": "man-happiness"
       },
@@ -1611,7 +1612,7 @@
         "assumption": "man-happiness"
       },
       "2031": {
-        "value": 5.55,
+        "value": 5.54,
         "confidence": "speculative",
         "assumption": "man-happiness"
       },
@@ -1621,42 +1622,42 @@
         "assumption": "man-happiness"
       },
       "2033": {
-        "value": 5.61,
+        "value": 5.6,
         "confidence": "speculative",
         "assumption": "man-happiness"
       },
       "2034": {
-        "value": 5.64,
+        "value": 5.63,
         "confidence": "speculative",
         "assumption": "man-happiness"
       },
       "2035": {
-        "value": 5.67,
+        "value": 5.65,
         "confidence": "speculative",
         "assumption": "man-happiness"
       },
       "2036": {
-        "value": 5.7,
+        "value": 5.68,
         "confidence": "speculative",
         "assumption": "man-happiness"
       },
       "2037": {
-        "value": 5.73,
+        "value": 5.71,
         "confidence": "speculative",
         "assumption": "man-happiness"
       },
       "2038": {
-        "value": 5.77,
+        "value": 5.73,
         "confidence": "speculative",
         "assumption": "man-happiness"
       },
       "2039": {
-        "value": 5.81,
+        "value": 5.76,
         "confidence": "speculative",
         "assumption": "man-happiness"
       },
       "2040": {
-        "value": 5.85,
+        "value": 5.78,
         "confidence": "speculative",
         "assumption": "man-happiness"
       }
@@ -3664,7 +3665,7 @@
         "value": 22,
         "confidence": "estimate",
         "source": "eurostat-genai-2025",
-        "note": "Eurostat: 17.8% of people aged 16-74 used generative AI tools in 2025 (EU 32.7%); recent growth of about 4 points a year gives 22% in 2026."
+        "note": "Eurostat: 17.8% of people aged 16-74 used generative AI tools in 2025 (EU 32.7%); recent growth of about 4 points a year gives 22% in 2026. This survey measure differs from the world figure (Microsoft usage data, ages 15-64): on Microsoft's measure Romania was about 18% in Q2 2026, below the world's 18.8% (source forbes-ro-ms-ai-2026), so the Romanian and world levels should not be compared directly."
       },
       "2027": {
         "value": 26,
@@ -7138,7 +7139,8 @@
       "2027": {
         "value": 6.76,
         "confidence": "speculative",
-        "assumption": "man-happiness"
+        "assumption": "man-happiness",
+        "note": "World Happiness Report 2025 model as in man-happiness, with Bucharest's income, unemployment and loneliness and Romania's healthy life expectancy and trust: about +0.34 by 2040 (7.14). The 2027 dip follows the 2026 tax rises."
       },
       "2028": {
         "value": 6.8,
@@ -7186,22 +7188,22 @@
         "assumption": "man-happiness"
       },
       "2037": {
-        "value": 7.08,
+        "value": 7.07,
         "confidence": "speculative",
         "assumption": "man-happiness"
       },
       "2038": {
-        "value": 7.12,
+        "value": 7.09,
         "confidence": "speculative",
         "assumption": "man-happiness"
       },
       "2039": {
-        "value": 7.16,
+        "value": 7.12,
         "confidence": "speculative",
         "assumption": "man-happiness"
       },
       "2040": {
-        "value": 7.2,
+        "value": 7.14,
         "confidence": "speculative",
         "assumption": "man-happiness"
       }

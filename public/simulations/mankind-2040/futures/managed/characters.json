@@ -22,12 +22,12 @@
       "2029": "Adaeze turns 30 and spends her days reviewing loan disputes the AI agents got wrong. Chiamaka, 25, qualifies as a nurse and starts at a Lagos hospital.",
       "2030": "Adaeze and Emeka marry and rent a flat in Surulere. At work she now signs off the refunds the AI agents propose before any money moves.",
       "2031": "Adaeze's review desk takes on loan refusals as well as chats, and she gets a pay rise. Emeka fits solar panels on three Surulere schools.",
-      "2032": "Their daughter, Nneka, is born. Emeka's solar business takes on two helpers as renewables reach half of the world's electricity.",
-      "2033": "Adaeze's desk becomes the fintech's human-review and complaints unit for AI decisions, and she leads it. Machines now do over a third of work tasks, but her job has changed rather than gone.",
+      "2032": "Their daughter, Nneka, is born. Emeka's solar business takes on two helpers as more Lagos homes and schools switch to solar.",
+      "2033": "Adaeze's desk becomes the fintech's human-review and complaints unit for AI decisions, and she leads it. Her job has changed rather than gone.",
       "2034": "Customers can now ask for a person to check any AI loan refusal, and those requests land on Adaeze's desk. Nneka, 2, goes to a crèche near Emeka's shop.",
       "2035": "Adaeze hires four more reviewers as the number of AI decisions grows. Power cuts are rarer at home since Emeka put a battery on their roof.",
       "2036": "Adaeze keeps regular hours and is home by six most days to collect Nneka. The family's generator sits unused most of the year.",
-      "2037": "Real energy prices settle about 20% below 2026, and Emeka's order book stays full. Adaeze spends more of her week training new reviewers than reading cases herself.",
+      "2037": "Their power bills keep falling, and Emeka's order book stays full. Adaeze spends more of her week training new reviewers than reading cases herself.",
       "2038": "Nneka, 6, starts primary school. Adaeze's unit now also checks the AI that approves small business loans, and she reports to the fintech's board twice a year.",
       "2039": "Adaeze turns 40. Lagos floods twice in the heavier rains, but their street drains within a day and Emeka's panels keep the fridge running.",
       "2040": "At 41, Adaeze manages the fintech's human-review and complaints desk for its AI agents, on upper-middle pay and regular hours. She is healthy, lives in Surulere with Emeka and Nneka, 8, and is happy with the life they have built."
@@ -52,19 +52,19 @@
     "years": {
       "2026": "Rahul's firm tested AI agents on a big software-testing contract this year. They did in two weeks what his team usually does in two months, and he has been asked to 'redeploy' 15 people by March.",
       "2027": "Rahul moves his 15 testers onto other contracts, but AI agents now do more of the testing each month. Suresh, 73, and Kamala help Meera, 9, with homework while Priya works late at the pharmacy.",
-      "2028": "AI agents cut entry-level testing, and Rahul's team halves to 30. His firm retrains most of the testers it no longer needs rather than firing them all, and he chooses who goes first.",
+      "2028": "AI agents cut entry-level testing and Rahul's team halves to 30, though his firm retrains most of those it no longer needs. In the autumn his mother, Kamala, dies at 72.",
       "2029": "Rahul now spends half his week checking what the testing agents miss. Arjun, 15, wants to study computer science, and Rahul is not sure what to tell him.",
       "2030": "Rahul's father, Suresh, dies at 76. Weeks later Rahul is running a programme, helped by wider retraining support, to move 25 testers into AI audit work.",
-      "2031": "Kamala, 75, misses Suresh and spends her afternoons at the temple. Most of Rahul's first retrained group pass their AI audit exams.",
+      "2031": "Rahul's house is quieter with both his parents gone, and Priya takes Meera, 13, to the temple on Sundays as Kamala used to. Most of his first retrained group pass their AI audit exams.",
       "2032": "Rahul's firm wins a contract to check other companies' AI agents, and his retrained auditors do the work. Arjun, 18, starts engineering in Pune and stays at home.",
-      "2033": "Machines now do about 35% of work tasks, but most of Rahul's retrained staff still have jobs. He works long days and checks the rota again at night.",
+      "2033": "Most of Rahul's retrained staff still have jobs, even as agents take over more of the firm's work. He works long days and checks the rota again at night.",
       "2034": "Rahul runs a second retraining round, this time for project coordinators whose scheduling AI now handles. Meera, 16, studies late beside him at the dining table.",
       "2035": "Rahul turns 50 and becomes head of AI quality assurance and retraining, with a team of 30. The title is new; the long days are not.",
       "2036": "Arjun, 22, graduates and joins a Pune firm that builds AI tools for hospitals. Rahul still works most Saturdays, and Priya says he talks to his auditors more than to her.",
-      "2037": "Priya's pharmacy now sells cheap generic heart and diabetes drugs, including Kamala's. Rahul trains a third group of staff, older this time and slower to switch.",
-      "2038": "Nearly two in three adults now use AI tools, and every client wants Rahul's team to sign off its agents. Meera, 20, studies pharmacy like her mother.",
-      "2039": "Kamala, 83, has slowed down and no longer goes to the temple alone. Rahul earns well, but the retraining work never seems to end.",
-      "2040": "At 55, Rahul heads AI quality assurance and retraining at his Pune firm, on a high salary with a team of 30. He lives with Priya, Kamala, 84, and Meera, 22, with Arjun working in Pune; he is healthy and secure, but tired, and misses his father."
+      "2037": "Priya's pharmacy now sells cheap generic heart and diabetes drugs, and her queues grow. Rahul trains a third group of staff, older this time and slower to switch.",
+      "2038": "Every client now wants Rahul's team to sign off its AI agents before they go live. Meera, 20, studies pharmacy like her mother.",
+      "2039": "Rahul, 54, earns well, but the retraining work never seems to end. Arjun, 25, comes for dinner most Sundays.",
+      "2040": "At 55, Rahul heads AI quality assurance and retraining at his Pune firm, on a high salary with a team of 30. He lives with Priya and Meera, 22, with Arjun working in Pune; he is healthy and secure, but tired, and misses his parents."
     }
   },
   {
@@ -91,14 +91,14 @@
       "2030": "Lin Mei finishes the robot-maintenance course and helps teach it to her own workers on Saturdays. Two of her line are moved to a new battery plant.",
       "2031": "Lin Mei's line now runs with 6 workers and 14 robot arms. She takes the train to Shanghai for Jun's 33rd birthday, her first visit in two years.",
       "2032": "Robots take over line supervision, and Lin Mei's post is cut at 58. She gets severance and keeps her pension rights, but the empty weekdays frighten her.",
-      "2033": "A vocational college in Shenzhen hires Lin Mei part-time to teach workers to run and fix robot cells. Machines now do over a third of work tasks, and her classes are full.",
+      "2033": "A vocational college in Shenzhen hires Lin Mei part-time to teach workers to run and fix robot cells. Her classes are full of people whose line jobs robots now do.",
       "2034": "Lin Mei teaches three days a week; most of her students are laid-off line workers in their forties. She earns less than at the factory, but more than she feared.",
       "2035": "Lin Mei turns 61. The college gives her a second class, and she writes a short guide to clearing robot faults that the other teachers now use.",
       "2036": "Lin Mei spends the Spring Festival in Shanghai with Jun, 38. Back home, she joins a dance group in her estate's square.",
       "2037": "Lin Mei cuts back to two days a week as the college hires younger instructors. A former student sends her a photo of the robot cell he now runs.",
       "2038": "Lin Mei retires fully at 64 and draws her pension. Her last class signs a card for her.",
       "2039": "Lin Mei's pension covers her bills and food, with a little left for the train to Shanghai. She still dances in the square most evenings.",
-      "2040": "At 66, Lin Mei is retired in Shenzhen on a modest pension, in good health, after five years teaching robot-cell work at a college. She lives alone with Jun, 42, in Shanghai; her days are full enough, but she misses her son."
+      "2040": "At 66, Lin Mei is retired in Shenzhen on a modest pension, in good health, after five years teaching robot-cell work at a college. She lives alone, and Jun, 42, lives in Shanghai; her days are full enough, but she misses her son."
     }
   },
   {
@@ -132,7 +132,7 @@
       "2037": "Carlos's diabetes check-ups are now routine: an AI scan at the clinic, a blood test, the same cheap pills. His readings are fine; his evenings are long.",
       "2038": "A few delivery robots now take short drops in the city centre, but Carlos's longer routes are still his. Ana Clara, 13, spends more weekends with her friends.",
       "2039": "Carlos turns 47 and has ridden deliveries for more than 15 years. He tries a dating app for a month and gives up.",
-      "2040": "At 48, Carlos still rides deliveries in São Paulo, 9 hours a day on his own electric motorbike, for lower-middle pay. His diabetes is well controlled, but he lives alone in a rented Itaquera flat, sees Ana Clara, 15, at weekends and is lonely."
+      "2040": "At 48, Carlos still rides deliveries in São Paulo, 9 hours a day on his own electric motorbike, for lower-middle pay. His diabetes is well controlled; he lives alone in a rented Itaquera flat, sees Ana Clara, 15, at weekends, and gets by, if lonely in the evenings."
     }
   },
   {
@@ -189,19 +189,19 @@
     "years": {
       "2026": "Hiroshi visits Keiko at the care home every afternoon. The home is short of staff and is trying out a robot that helps lift residents; he watches it, half impressed, half uneasy.",
       "2027": "Hiroshi still visits Keiko every afternoon. The care home now has two lifting robots, and the staff have more time to talk to residents.",
-      "2028": "Keiko, 74, has more bad days than good. Hiroshi turns 76 and takes a taxi to the home when his legs are tired.",
-      "2029": "Hiroshi gets breathless on the stairs at the station. His daughter, Yumi, comes down from Tokyo and makes him see a doctor.",
-      "2030": "Hiroshi is diagnosed with chronic heart failure at 78. With new pills and a lighter routine, he cuts his visits to Keiko to four afternoons a week.",
-      "2031": "Hiroshi's flat is quiet on the days he does not see Keiko. Yumi calls every evening to ask whether he has taken his pills.",
-      "2032": "Hiroshi joins his community centre's programme for older men living alone and goes to its cooking class. Keiko no longer recognises Yumi.",
-      "2033": "Hiroshi learns to make miso soup at the cooking class and brings some to Keiko, who smiles but does not know who made it.",
+      "2028": "Keiko dies in her care home at 74, on an afternoon when Hiroshi, 76, is sitting with her. Yumi comes from Tokyo for the funeral and stays a week.",
+      "2029": "Without the daily visits, Hiroshi's afternoons are empty, and he gets breathless on the stairs at the station. Yumi comes down from Tokyo and makes him see a doctor.",
+      "2030": "Hiroshi is diagnosed with chronic heart failure at 78. With new pills and a lighter routine, he goes to the community centre twice a week instead of every day.",
+      "2031": "Hiroshi's flat is quiet, and some mornings he still sets out two cups. Yumi calls every evening to ask whether he has taken his pills.",
+      "2032": "Hiroshi joins his community centre's programme for older men living alone and goes to its cooking class. It is the first thing he has signed up for since Keiko died.",
+      "2033": "Hiroshi learns to make miso soup at the cooking class, as close to Keiko's as he can remember, and takes some to a neighbour.",
       "2034": "The hottest year on record keeps Hiroshi indoors for weeks, because heat strains his heart. The centre phones him every day.",
-      "2035": "Hiroshi turns 83. A nurse now comes each morning to check his weight and blood pressure, and he visits Keiko three afternoons a week.",
-      "2036": "Volunteers from Hiroshi's centre now visit him on the days he cannot get to Keiko. He looks forward to them more than he admits.",
-      "2037": "AI-monitored home care keeps Hiroshi's heart failure stable; a sensor warns his nurse before fluid builds up. Keiko recognises him only on some days.",
-      "2038": "Hiroshi stops going to the cooking class because the walk is too long now. He still sits with Keiko three afternoons a week, holding her hand.",
+      "2035": "Hiroshi turns 83. A nurse now comes each morning to check his weight and blood pressure, and he still gets to the centre three afternoons a week.",
+      "2036": "Volunteers from Hiroshi's centre now visit him on the days he cannot get out. He looks forward to them more than he admits.",
+      "2037": "AI-monitored home care keeps Hiroshi's heart failure stable; a sensor warns his nurse before fluid builds up. At the autumn equinox Yumi takes him to Keiko's grave.",
+      "2038": "Hiroshi stops going to the cooking class because the walk is too long now. A volunteer brings him a portion of whatever the class made on Fridays.",
       "2039": "Hiroshi turns 87. Yumi, 57, now comes down from Tokyo every few weeks and sorts his medicines for him.",
-      "2040": "At 88, Hiroshi lives alone in his Osaka flat with daily home-care visits, his heart failure stable and his pension comfortable. Keiko, 86, is mostly bedbound; he visits her three times a week, Yumi, 58, visits him often, and he is sad."
+      "2040": "At 88, Hiroshi lives alone in his Osaka flat with daily home-care visits, his heart failure stable and his pension comfortable. Twelve years after Keiko's death, Yumi, 58, and the centre's volunteers visit often, but he is frail and low."
     }
   },
   {
@@ -227,12 +227,12 @@
       "2029": "Fatima does a summer internship at a solar farm outside Istanbul. Omid, 14, starts high school, and Hamid, 11, says he will be an engineer too.",
       "2030": "Fatima graduates just as firms cut junior hiring, and no job comes. She joins a paid training scheme in grid-connection work while she keeps applying.",
       "2031": "After a year without work, Fatima is hired by a renewables developer as a junior engineer. Her first pay goes towards her parents' rent.",
-      "2032": "Renewables now make half of the world's power, and Fatima's firm has more wind and solar projects than engineers. She spends long days on site and on permits.",
+      "2032": "Fatima's firm has more wind and solar projects than engineers, and she spends long days on site and on permits.",
       "2033": "Fatima moves into a flat with a colleague, ten minutes from her parents. AI design tools draft her grid studies; she checks them and handles the paperwork.",
       "2034": "Fatima earns a professional engineering certificate through a free online course and gets a pay rise. Omid, 19, starts university.",
       "2035": "Fatima leads the grid connection for a solar farm, her first project of her own. She still tutors two girls in maths on Sundays.",
       "2036": "Fatima turns 29. Her parents' block gets solar panels on the roof, and her father asks her to explain the new bills to the neighbours.",
-      "2037": "Fatima's firm connects three wind farms this year, and she is on site most weeks. Real energy prices are now about 20% below 2026.",
+      "2037": "Fatima's firm connects three wind farms this year, and she is on site most weeks. Her parents' power bills are lower than they have been in years.",
       "2038": "Fatima trains two new junior engineers. She remembers her own year without work when she reads the applications.",
       "2039": "Heatwaves strain Istanbul's grid, and Fatima's team works nights connecting batteries to a solar park. Hamid, 21, asks her about jobs in energy.",
       "2040": "At 33, Fatima is an engineer connecting wind and solar farms to the grid for a renewables developer in Istanbul, on a middle income. She is healthy, single, shares a flat with a colleague near her parents and Hamid, 22, and is happy with her life."
@@ -295,12 +295,12 @@
       "2029": "Jonas's hands ache and swell in the mornings, and he struggles to grip a cable drum on a site in Pankow.",
       "2030": "Jonas is diagnosed early with rheumatoid arthritis at 41. Treatment keeps it in check, but he leaves the heaviest lifting to his apprentices.",
       "2031": "Jonas's joints settle on the new medicine, and he works full weeks again. He and Tim spend August walking in the Alps.",
-      "2032": "Renewables now make half of the world's power, and installers are short everywhere. Jonas turns down two jobs a week and raises his prices.",
+      "2032": "Every solar and heat-pump firm in Berlin is short of installers. Jonas turns down two jobs a week and raises his prices.",
       "2033": "Jonas spends more of each job checking what his apprentices install. A vocational school asks him to help with a trial course.",
       "2034": "Jonas starts training electrician apprentices at the vocational school as green-energy jobs grow. He teaches two days a week and installs the rest.",
       "2035": "Jonas's students learn to plan with AI tools and then check every connection by hand. He likes teaching more than he expected.",
       "2036": "Jonas moves to three days at the school and keeps one day for planning installs. The shorter week gives him and Tim long weekends at a lake in Brandenburg.",
-      "2037": "Real energy prices settle about 20% below 2026, but demand for retrofits stays high, and Jonas's apprentices have job offers before they finish.",
+      "2037": "Power is cheaper than it has been in years, but demand for retrofits stays high, and Jonas's apprentices have job offers before they finish.",
       "2038": "Jonas's arthritis is well controlled with an injection every two weeks. He turns 49 and plays football with former apprentices on Sundays.",
       "2039": "Jonas's school doubles its electrician classes, and his pay rises with a new teaching grade. Tim, 51, is counting the years to retirement.",
       "2040": "At 51, Jonas trains electrician apprentices three days a week and plans installs on the fourth, on upper-middle pay. His arthritis is well controlled, he lives with Tim, 52, in Berlin, and he is happy with his work."
@@ -575,7 +575,7 @@
       "2037": "Maria joins a pensioners' choir at the local cultural centre and sings there twice a week. It is the first time in years she leaves the flat for something other than errands.",
       "2038": "Energy bills are lower than in 2026, but food takes most of Maria's pension. The choir sings at a hospital at Christmas, and she wears her good coat.",
       "2039": "A record hot summer keeps Maria indoors for weeks. Choir members take her to a cooling centre on the worst days.",
-      "2040": "At 85, Maria lives alone in her Galați flat on a pension just below the poverty line, her heart failure well controlled. She sings in the choir, and Simona, 58, calls weekly, but most days are long and lonely."
+      "2040": "At 85, Maria lives alone in her Galați flat on a pension just below the poverty line, her heart failure well controlled. Money is tight, but the choir gets her out twice a week and Simona, 58, calls weekly; she is managing."
     }
   },
   {
@@ -675,10 +675,10 @@
       "2034": "A hot summer brings low water to the channels, and Petru's catch is poor. The guesthouse makes up the difference.",
       "2035": "Black Sea calm lets fishing fully return, and Petru goes back out to sea for what he knows will be his last seasons.",
       "2036": "Petru, 74, serves the best of his catch to the guests at dinner. His doctor in Tulcea says his heart and lungs are fine for his age.",
-      "2037": "At 75, Petru stops fishing. Costel, 47, leaves the shipyard to work in the guesthouse with Mihaela.",
-      "2038": "Longer weekends fill the Delta, and Costel and Mihaela take over the guesthouse. Petru greets guests at the jetty and tells them about the river.",
-      "2039": "Costel and Mihaela move into the house next door to run the guesthouse all year. Petru still mends nets on the jetty in the mornings.",
-      "2040": "At 78, Petru is retired from fishing but helps Costel, 50, and Mihaela, 48, run the busy family guesthouse next door in Sfântu Gheorghe. He lives with Ana, 76, is healthy for his age, has a modest income and is happy."
+      "2037": "At 75, Petru is diagnosed with Parkinson's disease by a neurologist in Tulcea and stops fishing. Costel, 47, leaves the shipyard to work in the guesthouse with Mihaela.",
+      "2038": "Longer weekends fill the Delta, and Costel and Mihaela take over the guesthouse. Petru's pills steady his hands most mornings, and he greets guests at the jetty.",
+      "2039": "Costel and Mihaela move into the house next door to run the guesthouse all year. Petru's hands are too unsteady to mend nets, and his neurologist checks his pills by video.",
+      "2040": "At 78, Petru has Parkinson's, treated since 2037, and no longer fishes; Costel, 50, and Mihaela, 48, run the busy family guesthouse next door in Sfântu Gheorghe. He lives with Ana, 76, on pensions and a share of the guesthouse, and gets by."
     }
   },
   {
@@ -712,7 +712,7 @@
       "2037": "Ilinca designs the online voting for the city's participatory budget, in which residents decide how a quarter of it is spent.",
       "2038": "Ilinca leads the tests of a new AI service for older people moving into shared housing. Residents start asking for her by name.",
       "2039": "Ilinca rents a flat in an old office block in Sector 1, converted into homes as hybrid work spreads. The rent is fair and the windows are huge.",
-      "2040": "At 42, Ilinca designs AI-run public services with a human option for city hall, on a middle income below her 2026 pay. She is healthy, single and lives alone in a converted office flat in Sector 1; the job is secure, and that is enough for now."
+      "2040": "At 42, Ilinca designs AI-run public services with a human option for city hall, on a middle income below her 2026 pay. She is healthy, single and lives alone in a converted office flat in Sector 1; the rent is fair, the work matters to her, and she is happy."
     }
   },
   {
@@ -747,7 +747,7 @@
       "2037": "Mariana votes online for a ramp in the park where Dumitru used to push her chair.",
       "2038": "Mariana, 78, moves into shared housing for older people, leaving the flat she and Dumitru shared.",
       "2039": "Mariana's new home is near her old street, on the metro Dumitru drove for 31 years.",
-      "2040": "Mariana dies at 80 in her shared home, eleven years after Dumitru."
+      "2040": "Mariana, 80, lives in shared housing for older people near her old street, with a carer on call and a pension that now covers the medicines Dumitru once worked nights to pay for."
     }
   },
   {
@@ -776,7 +776,7 @@
       "2032": "Victor moves into Raluca's flat in Titan. David, 15, takes a year to warm to him.",
       "2033": "Irina, 20, moves out to share a flat with friends while she studies. Raluca turns 49 and takes her first holiday abroad with Victor.",
       "2034": "Raluca's advisers answer mortgage and savings questions the AI cannot settle. Her branch has the best customer ratings in her region.",
-      "2035": "Bucharest output per person tops $120,000, and Raluca's branch grows its advice business. She keeps her eight staff and her four-day week.",
+      "2035": "The city's economy keeps growing, and Raluca's branch grows its advice business. She keeps her eight staff and her four-day week.",
       "2036": "David, 19, starts university and moves into student halls. Raluca and Victor have the flat to themselves for the first time.",
       "2037": "Raluca turns 53 and runs her first half-marathon with Victor. The bank's AI now prepares most loan files, and her advisers explain them.",
       "2038": "Raluca turns down a regional job that would mean five days a week. She likes her branch and her Fridays.",
@@ -815,7 +815,7 @@
       "2037": "AI charting writes up each cleaning, so Oksana has more time to talk patients through their care. Taras, 49, learns Romanian at evening classes.",
       "2038": "Oksana turns 48. She and Taras spend two weeks in Odesa, then come home to Bucharest.",
       "2039": "Danylo, 23, finishes his degree and starts his first job, still living at home to save.",
-      "2040": "At 50, Oksana is a dental hygienist at a Berceni clinic, on a middle income she earned by retraining. She is healthy, lives with Taras, 52, and Danylo, 24, all under one roof at last, and she is happy."
+      "2040": "At 50, Oksana is a dental hygienist at a Berceni clinic, on a middle income she earned by retraining. She is healthy, lives with Taras, 52, and Danylo, 24, all under one roof, and she is happy."
     }
   },
   {
@@ -849,7 +849,7 @@
       "2037": "Prakash works the roofs through a heatwave, starting at dawn and stopping at noon. The work is lighter than concrete, but the pay is still lower.",
       "2038": "Prakash turns 43. Asha, 17, is finishing school in Pokhara, and he has missed most of it.",
       "2039": "Prakash visits Pokhara for three weeks, then flies back to Bucharest. Sita asks again when he will come home for good, and he has no answer.",
-      "2040": "At 45, Prakash fits solar panels on Bucharest tower blocks for lower-middle pay, healthy and in a shared flat in Rahova. Sita, 43, and Asha, 19, are still in Pokhara; after 14 years apart, he is lonely and tired."
+      "2040": "At 45, Prakash fits solar panels on Bucharest tower blocks for lower-middle pay, healthy and in a shared flat in Rahova. Sita, 43, and Asha, 19, are still in Pokhara; he misses them, but the work is steady and he is saving for the house."
     }
   },
   {
@@ -913,12 +913,12 @@
       "2032": "Bogdan takes a four-day week and does the school run on Fridays. Alexandra marks less homework now that AI tools check the drills.",
       "2033": "Alexandra joins a city working group on teaching maths with AI. Her commute is shorter, and she cycles to school in the warm months.",
       "2034": "Machines now do over a third of tasks in the city, and Alexandra's school rewrites its maths course around AI. She leads the change.",
-      "2035": "Alexandra's new course has students build models and explain them out loud. Some parents say there is too little practice.",
-      "2036": "AI tutors arrive in every Bucharest school, and Alexandra spends more time on projects and less on marking.",
+      "2035": "A Brussels firm that audits AI systems under EU rules offers Bogdan, 46, a job at far higher pay, and the family moves in August. Alexandra hands the maths course she rewrote to a colleague in Tei.",
+      "2036": "In Brussels, Alexandra teaches maths part-time in English at an international school while she takes French classes. Eva, 12, starts at the same school and makes friends faster than her parents.",
       "2037": "Eva, 13, wants to skip maths homework because the tutor already explained it. Alexandra makes her explain it back.",
-      "2038": "Alexandra turns 47 and mentors two new maths teachers who trained with AI tools from the start.",
-      "2039": "Alexandra is promoted to head of maths as nearly four in five Bucharest adults use AI tools and her pupils use them every day.",
-      "2040": "At 49, Alexandra is head of maths at her high school in Tei, on a middle income, healthy and settled at home. She lives with Bogdan, 51, and Eva, 16, and she is happy with her work and her family."
+      "2038": "Alexandra, 47, gets a full-time post at the school. Brussels rent takes a large share of the family's pay, and they fly home to Bucharest twice a year.",
+      "2039": "As Romania's schools adopt AI tutors in every classroom, teachers outside Bucharest write to Alexandra for the course she wrote in Tei. In Brussels she is the newest teacher in her department.",
+      "2040": "At 49, Alexandra teaches maths at an international school in Brussels, healthy and on upper-middle pay. She lives with Bogdan, 51, now an AI auditor, and Eva, 16; the move was for Bogdan's career, she misses the work she led in Tei, and life is fine."
     }
   },
   {
@@ -941,7 +941,7 @@
       "2026": "Mihai is in his first year of computer science at Politehnica and works weekends in a café. Older students joke that AI will graduate before they do; he isn't sure it's a joke.",
       "2027": "Mihai finishes his second year at Politehnica and still works weekends in the café. Junior back-office jobs are disappearing, and older students struggle to find internships.",
       "2028": "Mihai uses AI coding tools for most of his coursework and wonders what he is learning. He gets a summer internship testing apps.",
-      "2029": "In his final year, Mihai takes the city's free course in AI oversight, as youth unemployment in Bucharest peaks at 13.6%.",
+      "2029": "In his final year, Mihai takes the city's free course in AI oversight, as many of his classmates struggle to find junior jobs.",
       "2030": "Mihai graduates and is hired by a bank to test its AI models under the EU AI Act. He moves out of his parents' flat in Militari into a shared flat.",
       "2031": "Mihai's job is to make the bank's AI give wrong or unfair answers before customers see them. He is good at it.",
       "2032": "Mihai switches to a four-day week at the bank. His father, Gelu, now services the city's new electric buses.",

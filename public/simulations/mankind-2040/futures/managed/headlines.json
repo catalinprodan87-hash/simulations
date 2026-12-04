@@ -451,7 +451,7 @@
     "year": 2033,
     "level": "world",
     "theme": "happiness",
-    "title": "World happiness rises for a sixth year in a row, to 5.61",
+    "title": "World happiness rises for a seventh year in a row, to 5.60",
     "blurb": "Job security, cheaper energy and better health care lift life ratings most in middle-income countries."
   },
   {
@@ -837,7 +837,7 @@
     "level": "world",
     "theme": "happiness",
     "title": "Life ratings rise most among the young",
-    "blurb": "World happiness reaches 5.81 out of 10. Under-30s gained most as youth unemployment fell to 10.2%."
+    "blurb": "World happiness reaches 5.76 out of 10. Under-30s gained most as youth unemployment fell to 10.2%."
   },
   {
     "year": 2039,
@@ -885,7 +885,7 @@
     "year": 2040,
     "level": "world",
     "theme": "happiness",
-    "title": "World happiness reaches 5.85, up from 5.44 in 2026",
+    "title": "World happiness reaches 5.78, up from 5.44 in 2026",
     "blurb": "GDP per person is about $31,300 in 2021 prices and unemployment is 4.5%. Higher taxes and slower growth than some hoped are the price paid."
   },
   {
@@ -927,7 +927,7 @@
     "year": 2040,
     "level": "bucharest",
     "theme": "happiness",
-    "title": "Bucharest happiness reaches 7.2, up from 6.8 in 2026",
+    "title": "Bucharest happiness reaches 7.14, up from 6.8 in 2026",
     "blurb": "Unemployment is 2.9% and commutes average 30 minutes. High rents and an ageing population remain worries."
   },
   {

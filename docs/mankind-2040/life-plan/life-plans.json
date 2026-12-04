@@ -25,8 +25,7 @@
             "type": "drawn-event",
             "kind": "newPartner",
             "drawnYear": 2028,
-            "probability": 73,
-            "shifted": 0
+            "probability": 73
           }
         },
         {
@@ -49,7 +48,7 @@
             "level": "world",
             "id": "birthsPerWoman",
             "year": 2033,
-            "value": 2.07
+            "value": 2.131
           }
         },
         {
@@ -80,9 +79,9 @@
         "poor": false,
         "place": "Pune, India",
         "health": "no chronic illness",
-        "household": "Priya, his mother Kamala (84) and Meera (22); Arjun (26) works in Bengaluru",
-        "mood": "ok",
-        "moodAndPovertyReason": "High pay, but he has let most of his team go and lost his father; stress offsets income."
+        "household": "Priya and Meera (22); Arjun (26) works in Bengaluru; both parents dead (Kamala 2028, Suresh 2030)",
+        "mood": "good",
+        "moodAndPovertyReason": "Highest pay of his futures, healthy, children launched; like Adaeze he is one of the few who run the AI and take its gains. His parents died a decade before 2040."
       },
       "turningPoints": [
         {
@@ -108,14 +107,23 @@
           }
         },
         {
+          "year": 2028,
+          "event": "His mother, Kamala, dies at home at 72.",
+          "anchor": {
+            "type": "drawn-relative-death",
+            "person": "Kamala",
+            "drawnYear": 2028,
+            "probability": 51
+          }
+        },
+        {
           "year": 2030,
           "event": "His father, Suresh, dies at home.",
           "anchor": {
             "type": "drawn-relative-death",
             "person": "Suresh",
             "drawnYear": 2030,
-            "text": "w02 father Suresh (72) dies 2030 (p 72%)",
-            "shifted": 0
+            "probability": 71
           }
         },
         {
@@ -131,7 +139,7 @@
         }
       ],
       "jobChanges": "Testing and junior coding go to agents from 2028; he manages agent pipelines and 12 senior staff, paid more for fewer people.",
-      "differsFromOtherFutures": "Highest income of his futures but the deepest job cuts around him; father dies 2030, mother lives."
+      "differsFromOtherFutures": "Highest income of his futures but the deepest job cuts around him; loses his mother in 2028 and his father in 2030, as in Managed (his father dies a year later in Fractured)."
     },
     "w03": {
       "name": "Lin Mei",
@@ -170,8 +178,7 @@
             "type": "drawn-event",
             "kind": "lostJob",
             "drawnYear": 2032,
-            "probability": 29,
-            "shifted": 0
+            "probability": 29
           }
         },
         {
@@ -237,8 +244,7 @@
             "type": "drawn-event",
             "kind": "ill",
             "drawnYear": 2032,
-            "probability": 9,
-            "shifted": 0
+            "probability": 9
           }
         },
         {
@@ -259,8 +265,7 @@
             "type": "drawn-event",
             "kind": "separated",
             "drawnYear": 2034,
-            "probability": 16,
-            "shifted": 0
+            "probability": 16
           }
         },
         {
@@ -327,8 +332,7 @@
             "type": "drawn-event",
             "kind": "died",
             "drawnYear": 2032,
-            "probability": 40,
-            "shifted": 0
+            "probability": 46
           }
         },
         {
@@ -451,13 +455,23 @@
         "field": "retired",
         "income": "upper-mid",
         "poor": false,
-        "place": "Osaka: assisted-living wing of Keiko's care home",
+        "place": "Osaka: assisted-living home",
         "health": "Chronic heart failure (diagnosed 2030); frail",
-        "household": "Lives in assisted living one floor above Keiko (86), who no longer recognises him; Yumi (58) visits monthly",
+        "household": "Widowed since 2028 (Keiko died at 74); lives in an assisted-living home; Yumi (58) visits monthly",
         "mood": "low",
-        "moodAndPovertyReason": "Ill, frail and lonely; his wife no longer knows him."
+        "moodAndPovertyReason": "Widowed, frail with heart failure at 88, and the most alone of his futures: most days he talks only to staff and an AI companion."
       },
       "turningPoints": [
+        {
+          "year": 2028,
+          "event": "Keiko dies in her care home at 74.",
+          "anchor": {
+            "type": "drawn-relative-death",
+            "person": "Keiko",
+            "drawnYear": 2028,
+            "probability": 91
+          }
+        },
         {
           "year": 2030,
           "event": "Diagnosed with chronic heart failure; he stops volunteering at the community centre.",
@@ -465,13 +479,12 @@
             "type": "drawn-event",
             "kind": "ill",
             "drawnYear": 2030,
-            "probability": 61,
-            "shifted": 0
+            "probability": 62
           }
         },
         {
           "year": 2032,
-          "event": "The care home adds lifting and night-watch robots; staff visits to Keiko get shorter.",
+          "event": "His shopping now comes from a robot-run warehouse and is left at his door; fewer reasons to go out.",
           "anchor": {
             "type": "headline",
             "future": "ai-boom",
@@ -488,12 +501,12 @@
             "future": "ai-boom",
             "level": "world",
             "year": 2033,
-            "title": "19% of adults now often feel lonely"
+            "title": "16.4% of adults now often feel lonely"
           }
         },
         {
           "year": 2037,
-          "event": "He pays to move into the home's assisted-living wing, where AI monitors his heart.",
+          "event": "He sells the flat and pays to move into an assisted-living home, where AI monitors his heart.",
           "anchor": {
             "type": "headline",
             "future": "ai-boom",
@@ -503,34 +516,17 @@
           }
         }
       ],
-      "jobChanges": "Retired; AI and robots change his care and Keiko's, not his work.",
-      "differsFromOtherFutures": "Alive and well cared for but most alone; Fractured has him die in 2032, Managed keeps him at home with visiting carers.",
+      "jobChanges": "Retired; AI and robots change his shopping and care, not his work.",
+      "differsFromOtherFutures": "Widowed in 2028 as in all futures; alive and well cared for but the most alone, in an assisted-living home with an AI companion. Managed keeps him at home with carers and a community programme; Fractured has him die in 2032.",
       "relativeTrajectory": [
         {
-          "year": 2031,
-          "line": "Keiko no longer recognises Yumi.",
+          "year": 2028,
+          "line": "Keiko dies in her care home at 74.",
           "anchor": {
-            "type": "drawn-relative-survival",
+            "type": "drawn-relative-death",
             "person": "Keiko",
-            "note": "No death drawn for her to 2040; staged decline follows base-rate progression of advanced dementia."
-          }
-        },
-        {
-          "year": 2036,
-          "line": "Keiko no longer recognises Hiroshi.",
-          "anchor": {
-            "type": "drawn-relative-survival",
-            "person": "Keiko",
-            "note": "No death drawn for her to 2040; staged decline follows base-rate progression of advanced dementia."
-          }
-        },
-        {
-          "year": 2039,
-          "line": "Keiko is mostly bedbound.",
-          "anchor": {
-            "type": "drawn-relative-survival",
-            "person": "Keiko",
-            "note": "No death drawn for her to 2040; staged decline follows base-rate progression of advanced dementia."
+            "drawnYear": 2028,
+            "probability": 91
           }
         }
       ]
@@ -541,16 +537,16 @@
       "age2040": 33,
       "end2040": {
         "alive": true,
-        "status": "employed",
-        "work": "Electrical engineer designing power connections for data centres and solar farms; AI drafts the designs, she checks and signs them",
+        "status": "unemployed",
+        "work": "Out of work: never held a formal engineering post after graduating in 2030; the platform piecework checking AI-drafted designs, her only engineering work, dried up by 2039",
         "field": "tech/engineering",
-        "income": "upper-mid",
+        "income": "low",
         "poor": false,
         "place": "Istanbul, Türkiye",
         "health": "no chronic illness",
-        "household": "Single; lives with her parents and Hamid (22); Omid (25) works in Ankara",
-        "mood": "good",
-        "moodAndPovertyReason": "Well-paid engineering job in a growing field after a year without work."
+        "household": "Single; lives with her parents and Hamid (22); Omid (25) works in Ankara and sends money",
+        "mood": "low",
+        "moodAndPovertyReason": "Ten years since graduating without a steady job, in the future where AI drafts most junior design work; Omid's and her parents' income keeps the household above the poverty line."
       },
       "turningPoints": [
         {
@@ -566,41 +562,62 @@
         },
         {
           "year": 2030,
-          "event": "Graduates in electrical engineering but finds no job for a year.",
+          "event": "Graduates in electrical engineering and finds no job.",
           "anchor": {
             "type": "drawn-event",
             "kind": "lostJob",
             "drawnYear": 2030,
-            "probability": 41,
-            "shifted": 0
+            "probability": 41
           }
         },
         {
           "year": 2031,
-          "event": "Hired as a junior engineer by a firm building power links for data centres and solar farms.",
-          "anchor": {
-            "type": "indicator",
-            "future": "ai-boom",
-            "level": "world",
-            "id": "renewablesShare",
-            "year": 2031,
-            "value": 45.5
-          }
-        },
-        {
-          "year": 2036,
-          "event": "Promoted to lead grid-connection designs as renewables pass half of world power.",
+          "event": "Firms hire experienced engineers to check AI drafts, not juniors; free AI tutors take two of her paid tutoring families.",
           "anchor": {
             "type": "headline",
             "future": "ai-boom",
             "level": "world",
-            "year": 2036,
-            "title": "Renewables supply 55% of world electricity"
+            "year": 2031,
+            "title": "AI tutors reach hundreds of millions of pupils"
+          }
+        },
+        {
+          "year": 2032,
+          "event": "Finds piecework on an online platform checking AI-drafted wiring layouts, paid per drawing.",
+          "anchor": {
+            "type": "indicator",
+            "future": "ai-boom",
+            "level": "world",
+            "id": "tasksAutomatedShare",
+            "year": 2032,
+            "value": 38.5
+          }
+        },
+        {
+          "year": 2035,
+          "event": "The platform's own AI checks most drawings; her piecework shrinks to a few jobs a month.",
+          "anchor": {
+            "type": "indicator",
+            "future": "ai-boom",
+            "level": "world",
+            "id": "tasksAutomatedShare",
+            "year": 2035,
+            "value": 44
+          }
+        },
+        {
+          "year": 2040,
+          "event": "No paid work; her applications go unanswered.",
+          "anchor": {
+            "type": "drawn-event",
+            "kind": "unemployed in 2040",
+            "drawnYear": 2040,
+            "probability": 6
           }
         }
       ],
-      "jobChanges": "AI design tools draft most layouts; she checks, adapts and signs designs, doing in a week what took a team a month.",
-      "differsFromOtherFutures": "Highest pay of her futures, in data-centre and solar power; Fractured leaves her under-employed, Managed in renewables at middle pay."
+      "jobChanges": "AI tools draft grid and wiring designs, so firms hire experienced engineers to check them rather than juniors; her only engineering work is per-drawing checks on a platform, which its own AI takes over by the late 2030s.",
+      "differsFromOtherFutures": "Out of work in 2040 here and in Fractured; here her family stays above the poverty line. Only Managed, with retraining schemes and legal work routes, gives her an engineering job."
     },
     "w08": {
       "name": "Jessica Turner",
@@ -608,16 +625,16 @@
       "age2040": 59,
       "end2040": {
         "alive": true,
-        "status": "unemployed",
-        "work": "Unemployed since 2036, when the last human coding auditors were cut; applying for clinical-documentation and patient-billing help jobs",
+        "status": "employed",
+        "work": "Medical-billing auditor in a team of 4 checking AI-coded claims on complex cases and training the coding AI on rule changes",
         "field": "office (medical billing)",
-        "income": "low",
+        "income": "middle",
         "poor": false,
         "place": "Columbus, Ohio, USA",
         "health": "no chronic illness",
-        "household": "Tyler (28) back at home after his support job was automated; Kayla (30) lives nearby",
-        "mood": "low",
-        "moodAndPovertyReason": "Out of work four years at 59 in the most AI-exposed job family; living on savings and Tyler's pay."
+        "household": "Tyler (28) lives with her; Kayla (30) lives nearby",
+        "mood": "ok",
+        "moodAndPovertyReason": "Kept her job in the most AI-exposed job family, but the team keeps shrinking and her pay has been frozen since 2035; healthy, children close."
       },
       "turningPoints": [
         {
@@ -655,7 +672,7 @@
         },
         {
           "year": 2036,
-          "event": "Machines do 45.5% of tasks; the network cuts its last four human auditors and she loses her job at 55.",
+          "event": "The audit team is cut from six to four; she keeps her place on the complex cases.",
           "anchor": {
             "type": "indicator",
             "future": "ai-boom",
@@ -664,21 +681,10 @@
             "year": 2036,
             "value": 45.5
           }
-        },
-        {
-          "year": 2040,
-          "event": "Unemployment ends at 5.7%, but at 59 her applications for office work go unanswered.",
-          "anchor": {
-            "type": "headline",
-            "future": "ai-boom",
-            "level": "world",
-            "year": 2040,
-            "title": "Machines do half of work tasks; 75% of adults use AI"
-          }
         }
       ],
-      "jobChanges": "By 2030 AI codes nearly all bills; she audits flagged claims until 2036, when the audit is automated too and her job goes.",
-      "differsFromOtherFutures": "The only future where she loses her job (unemployed in 2040; this future's 50% task automation hits medical billing hardest)."
+      "jobChanges": "By 2030 AI codes nearly all bills; she audits flagged complex claims and trains the AI on rule changes, in a team that falls from 28 to 4.",
+      "differsFromOtherFutures": "Smallest team and frozen pay of her futures, with Tyler back at home; she keeps her job in all three futures (no job loss was drawn)."
     },
     "w09": {
       "name": "Jonas Weber",
@@ -692,7 +698,7 @@
         "income": "middle",
         "poor": false,
         "place": "Berlin, Germany",
-        "health": "Rheumatoid arthritis (diagnosed 2030), on biologic drugs",
+        "health": "Rheumatoid arthritis (diagnosed 2029), on biologic drugs",
         "household": "Lives with Tim (52)",
         "mood": "ok",
         "moodAndPovertyReason": "Secure work and partner, but chronic illness took him off the roofs and demand eased with cheaper energy."
@@ -710,14 +716,13 @@
           }
         },
         {
-          "year": 2030,
+          "year": 2029,
           "event": "Diagnosed with rheumatoid arthritis; he stops rooftop work and moves to surveys and planning.",
           "anchor": {
             "type": "drawn-event",
             "kind": "ill",
-            "drawnYear": 2030,
-            "probability": 11,
-            "shifted": 0
+            "drawnYear": 2029,
+            "probability": 11
           }
         },
         {
@@ -744,7 +749,7 @@
         }
       ],
       "jobChanges": "AI designs layouts and orders parts; he surveys sites, checks designs and supervises installs instead of wiring them.",
-      "differsFromOtherFutures": "Least demand for his trade of the three (cheaper energy); illness changed his role as in all futures."
+      "differsFromOtherFutures": "Least demand for his trade of the three (cheaper energy); illness (diagnosed 2029, as in Fractured) changed his role as in all futures."
     },
     "w10": {
       "name": "Lucía Hernández",
@@ -753,7 +758,7 @@
       "end2040": {
         "alive": true,
         "status": "employed",
-        "work": "Nurse at a public (IMSS) hospital since 2037, on a permanent post",
+        "work": "Nurse at a private remote-monitoring centre since 2037, watching AI alerts for patients at home on night shifts",
         "field": "care (nursing)",
         "income": "lower-mid",
         "poor": false,
@@ -761,7 +766,7 @@
         "health": "no chronic illness",
         "household": "Lives with Diego and her mother, Patricia (62)",
         "mood": "ok",
-        "moodAndPovertyReason": "Back in nursing within a year of losing a temporary post; grandmother just died."
+        "moodAndPovertyReason": "Back in nursing within a year, but in a lower-paid night job away from the wards; her grandmother has just died."
       },
       "turningPoints": [
         {
@@ -783,8 +788,7 @@
             "type": "drawn-event",
             "kind": "newPartner",
             "drawnYear": 2031,
-            "probability": 72,
-            "shifted": 0
+            "probability": 73
           }
         },
         {
@@ -794,13 +798,12 @@
             "type": "drawn-event",
             "kind": "lostJob",
             "drawnYear": 2036,
-            "probability": 31,
-            "shifted": 0
+            "probability": 31
           }
         },
         {
           "year": 2037,
-          "event": "With an ageing population and nurses in short supply, she gets a permanent post at a public hospital within a year.",
+          "event": "Hired within a year by a remote-monitoring centre, watching AI alerts for older patients at home on night shifts, at lower pay than the ward.",
           "anchor": {
             "type": "indicator",
             "future": "ai-boom",
@@ -817,13 +820,12 @@
             "type": "drawn-relative-death",
             "person": "Rosa",
             "drawnYear": 2039,
-            "text": "w10 grandmother Rosa (80) dies 2039 (p 69%)",
-            "shifted": 0
+            "probability": 73
           }
         }
       ],
-      "jobChanges": "AI remote monitoring and charting cut night posts in private hospitals; in the public hospital AI drafts notes and she spends more time with patients.",
-      "differsFromOtherFutures": "Re-employed quickly into a permanent public post; Fractured gives her lower-paid home-care work, Managed a community post and a child."
+      "jobChanges": "AI remote monitoring cuts night posts on private wards; she moves to a monitoring centre, where the AI flags patients and she calls them, their families or an ambulance.",
+      "differsFromOtherFutures": "Re-employed within a year but in a new, lower-paid field (remote monitoring); Fractured gives her lower-paid home care, Managed a community post and a child."
     },
     "r01": {
       "name": "Gheorghe Dumitrache",
@@ -838,9 +840,9 @@
         "poor": false,
         "place": "Village near Craiova, Dolj",
         "health": "no chronic illness; age-typical",
-        "household": "Lives with Viorica (70); Marius and Daniela still in Spain; Mateo (15) visits in summer",
-        "mood": "good",
-        "moodAndPovertyReason": "Rising land rent plus pension; homeowner, couple in good health."
+        "household": "Widower since 2030; lives alone; Marius and Daniela in Spain; Mateo (15) visits in summer",
+        "mood": "ok",
+        "moodAndPovertyReason": "Rising land rent plus pension keep him above the poverty line in his own house, but he has been widowed since 62 and lives alone with both children in Spain."
       },
       "turningPoints": [
         {
@@ -863,6 +865,16 @@
             "level": "romania",
             "year": 2030,
             "title": "Drought and heat hit Romanian farms"
+          }
+        },
+        {
+          "year": 2030,
+          "event": "Viorica dies of a stroke at 60; he lives alone from now on.",
+          "anchor": {
+            "type": "drawn-relative-death",
+            "person": "Viorica",
+            "drawnYear": 2030,
+            "probability": 12
           }
         },
         {
@@ -890,7 +902,19 @@
         }
       ],
       "jobChanges": "Farming consolidates: the tenant firm farms his land with drones, sensors and AI irrigation; he collects rent.",
-      "differsFromOtherFutures": "Comfortable landlord-pensioner; Fractured makes him poor after drought and diesel shocks; Managed has Marius farming the land."
+      "differsFromOtherFutures": "Comfortable landlord-pensioner but widowed in 2030 and living alone; Fractured also widows him and makes him poor after drought and diesel shocks; Managed keeps Viorica alive and brings Marius home to farm.",
+      "relativeTrajectory": [
+        {
+          "year": 2030,
+          "line": "Viorica dies of a stroke at 60.",
+          "anchor": {
+            "type": "drawn-relative-death",
+            "person": "Viorica",
+            "drawnYear": 2030,
+            "probability": 12
+          }
+        }
+      ]
     },
     "r02": {
       "name": "Ioana Mureșan",
@@ -984,8 +1008,8 @@
         "place": "Iași",
         "health": "no chronic illness",
         "household": "Lives with Sorin (62); Vlad (29) works in Munich",
-        "mood": "ok",
-        "moodAndPovertyReason": "Stable job and marriage; son abroad."
+        "mood": "good",
+        "moodAndPovertyReason": "Stable job and marriage; AI halved her paperwork, her night shifts fell and her pay rose with growth; son abroad."
       },
       "turningPoints": [
         {
@@ -1035,7 +1059,7 @@
         }
       ],
       "jobChanges": "AI takes over triage scoring and charting; she spends more time at the bedside and training new staff.",
-      "differsFromOtherFutures": "Middle pay and mentor role; less overworked than Fractured, less promoted than Managed."
+      "differsFromOtherFutures": "Middle pay and a mentor role with the lightest workload of her three futures, and her best mood; Fractured leaves her exhausted on double shifts, Managed promotes her into long hours."
     },
     "r04": {
       "name": "Andrei Stan",
@@ -1164,7 +1188,7 @@
             "future": "ai-boom",
             "level": "romania",
             "year": 2039,
-            "title": "Births per woman stay near 1.20"
+            "title": "Births per woman stay near 1.32"
           }
         }
       ],
@@ -1237,7 +1261,7 @@
         }
       ],
       "jobChanges": "Robots weld and AI cameras inspect; he sets up the cameras, checks rejects and signs off batches.",
-      "differsFromOtherFutures": "Stays in Timișoara with a better job; Fractured sends him to Germany, Managed makes him maintenance lead."
+      "differsFromOtherFutures": "Stays in Timișoara with a better job; Fractured keeps him on short weeks in Timișoara, Managed makes him maintenance lead."
     },
     "r07": {
       "name": "Maria Ionescu",
@@ -1251,7 +1275,7 @@
         "income": "low",
         "poor": true,
         "place": "Galați, her flat",
-        "health": "Heart failure (diagnosed 2034), with a home monitor",
+        "health": "Heart failure (diagnosed 2035), with a home monitor",
         "household": "Lives alone; Simona (58) calls from Manchester",
         "mood": "low",
         "moodAndPovertyReason": "Poor, ill, alone, family abroad."
@@ -1280,13 +1304,13 @@
           }
         },
         {
-          "year": 2034,
-          "event": "Diagnosed with heart failure.",
+          "year": 2035,
+          "event": "Diagnosed with heart failure after a year of breathlessness.",
           "anchor": {
             "type": "drawn-event",
             "kind": "ill",
-            "drawnYear": 2034,
-            "probability": 56,
+            "drawnYear": 2035,
+            "probability": 58,
             "shifted": 0
           }
         },
@@ -1303,7 +1327,7 @@
         }
       ],
       "jobChanges": "Retired; AI shows up as a home assistant and heart monitor.",
-      "differsFromOtherFutures": "Same poverty as other futures, but cheaper energy and better tech than Fractured."
+      "differsFromOtherFutures": "Poor and low as in Fractured, but with cheaper energy and better tech; Managed leaves her just as poor but less ill and less alone, so ok."
     },
     "r08": {
       "name": "Vasile Ungureanu",
@@ -1441,7 +1465,7 @@
             "level": "romania",
             "id": "lonelinessShare",
             "year": 2036,
-            "value": 16.7
+            "value": 13.8
           }
         },
         {
@@ -1468,13 +1492,14 @@
         },
         {
           "year": 2039,
-          "line": "Mirela is one of the many older women living alone.",
+          "line": "Mirela lives alone; most evenings the only voice in the flat is the radio.",
           "anchor": {
-            "type": "headline",
+            "type": "indicator",
             "future": "ai-boom",
             "level": "romania",
+            "id": "singlePersonHouseholds",
             "year": 2039,
-            "title": "36.6% of Romanian homes now have one resident"
+            "value": 36.6
           }
         },
         {
@@ -1485,7 +1510,7 @@
             "future": "ai-boom",
             "level": "romania",
             "year": 2040,
-            "title": "Romania's happiness rating ends at 6.54"
+            "title": "Romania's happiness rating ends at 6.81"
           }
         }
       ]
@@ -1639,34 +1664,46 @@
         "health": "no chronic illness",
         "household": "Single; shares a flat with two other professionals",
         "mood": "ok",
-        "moodAndPovertyReason": "Re-employed quickly at good pay, but rent takes a big share and pay has stalled."
+        "moodAndPovertyReason": "Re-employed within a year at better pay, but rent takes a big share, pay has stalled since 2032 and she shares a flat at 42."
       },
       "turningPoints": [
         {
           "year": 2028,
-          "event": "The fintech replaces its design team with AI-generated screens; she is laid off.",
-          "anchor": {
-            "type": "drawn-event",
-            "kind": "lostJob",
-            "drawnYear": 2028,
-            "probability": 45,
-            "shifted": 0
-          }
-        },
-        {
-          "year": 2029,
-          "event": "Hired by an AI firm in Pipera to design how its agents talk to customers.",
+          "event": "Outsourcing centres cut their first teams; the fintech starts generating screens with AI and lets two designers go. She keeps her job for now.",
           "anchor": {
             "type": "headline",
             "future": "ai-boom",
             "level": "bucharest",
-            "year": 2029,
-            "title": "Bucharest gains 12,500 people from migration"
+            "year": 2028,
+            "title": "Outsourcing centres cut their first teams"
+          }
+        },
+        {
+          "year": 2029,
+          "event": "The fintech replaces the rest of its design team with AI-generated screens; she is laid off.",
+          "anchor": {
+            "type": "drawn-event",
+            "kind": "lostJob",
+            "drawnYear": 2029,
+            "probability": 44,
+            "shifted": 0
+          }
+        },
+        {
+          "year": 2030,
+          "event": "Hired by an AI firm in Pipera to design how its agents talk to customers, at better pay.",
+          "anchor": {
+            "type": "indicator",
+            "future": "ai-boom",
+            "level": "bucharest",
+            "id": "jobsAiAssistedShare",
+            "year": 2030,
+            "value": 34.6
           }
         },
         {
           "year": 2033,
-          "event": "Rent hits €770; she gives up her studio and shares a flat.",
+          "event": "Rents keep rising; she gives up her studio and shares a flat.",
           "anchor": {
             "type": "headline",
             "future": "ai-boom",
@@ -1677,7 +1714,7 @@
         },
         {
           "year": 2038,
-          "event": "Machines do 48% of tasks in the capital; her job is now checking AI designs.",
+          "event": "The firm's AI now draws most screens; her job is checking its designs.",
           "anchor": {
             "type": "headline",
             "future": "ai-boom",
@@ -1688,7 +1725,7 @@
         }
       ],
       "jobChanges": "AI generates screens and flows; she defines rules, tests with users and corrects the AI's designs.",
-      "differsFromOtherFutures": "Fastest and best-paid re-employment of her three futures, but squeezed by rents."
+      "differsFromOtherFutures": "Best-paid of her three futures and re-employed fastest, but squeezed by rents into a shared flat; mood ok here, good in Managed."
     },
     "b02": {
       "name": "Dumitru Neagu",
@@ -1705,7 +1742,7 @@
         "poor": false,
         "place": "Pantelimon, Sector 2",
         "health": "Died of a stroke in 2029, aged 70",
-        "household": "Mariana died in 2039 in a private care home in Ilfov; the flat was sold in 2035 to pay for it",
+        "household": "Mariana (80) lives in a public care home in Sector 2 on her pension; the flat was sold in 2035 to pay for a private home in Ilfov, and that money ran out in 2039",
         "mood": "n/a",
         "moodAndPovertyReason": "Dead."
       },
@@ -1728,7 +1765,7 @@
             "type": "drawn-event",
             "kind": "died",
             "drawnYear": 2029,
-            "probability": 68,
+            "probability": 69,
             "shifted": 0
           }
         },
@@ -1745,18 +1782,19 @@
         },
         {
           "year": 2039,
-          "event": "Mariana dies at 79.",
+          "event": "The money from the flat runs out; Mariana moves from the private home to a public care home in Sector 2.",
           "anchor": {
-            "type": "drawn-relative-death",
-            "person": "Mariana",
-            "drawnYear": 2039,
-            "text": "b02 wife Mariana (66) dies 2039 (p 42%)",
-            "shifted": 0
+            "type": "indicator",
+            "future": "ai-boom",
+            "level": "bucharest",
+            "id": "povertyRate",
+            "year": 2039,
+            "value": 6.2
           }
         }
       ],
       "jobChanges": "Died before his security job was automated.",
-      "differsFromOtherFutures": "Same death; Mariana ends in a private care home.",
+      "differsFromOtherFutures": "Same death; Mariana, in a wheelchair, spends the flat on a private care home and ends in a public one on her pension.",
       "familyAfterDeath": [
         {
           "year": 2030,
@@ -1778,7 +1816,7 @@
             "future": "ai-boom",
             "level": "bucharest",
             "year": 2031,
-            "title": "16.8% of residents often feel lonely"
+            "title": "15.6% of residents often feel lonely"
           }
         },
         {
@@ -1862,24 +1900,36 @@
         },
         {
           "year": 2039,
-          "line": "Mariana dies at 79.",
+          "line": "The flat money runs out; Mariana (79) moves to a public care home in Sector 2.",
           "anchor": {
-            "type": "drawn-relative-death",
-            "person": "Mariana",
-            "drawnYear": 2039,
-            "text": "b02 wife Mariana (66) dies 2039 (p 42%)",
-            "shifted": 0
+            "type": "indicator",
+            "future": "ai-boom",
+            "level": "bucharest",
+            "id": "povertyRate",
+            "year": 2039,
+            "value": 6.2
           }
         },
         {
           "year": 2040,
-          "line": "A young IT couple rents the Pantelimon flat Dumitru and Mariana lived in for 40 years.",
+          "line": "Mariana (80) shares a room in the public home; a young IT couple rents the Pantelimon flat.",
           "anchor": {
             "type": "headline",
             "future": "ai-boom",
             "level": "bucharest",
             "year": 2040,
             "title": "Rent reaches €900 a month, in 2026 prices"
+          }
+        }
+      ],
+      "relativeTrajectory": [
+        {
+          "year": 2040,
+          "line": "Mariana is alive at 80, in a public care home on her pension.",
+          "anchor": {
+            "type": "drawn-relative-survival",
+            "person": "Mariana",
+            "note": "No death drawn for her to 2040: each relative is now drawn on their own (draws.json plan.ai-boom._relatives lists none for b02). The old plan had her die with p 42%."
           }
         }
       ]
@@ -1898,8 +1948,8 @@
         "place": "Titan, Sector 3",
         "health": "no chronic illness",
         "household": "Lives with Victor; Irina (27) and David (23) live on their own",
-        "mood": "good",
-        "moodAndPovertyReason": "Promoted, high pay, partner."
+        "mood": "ok",
+        "moodAndPovertyReason": "High pay, partner and health, but her job (office work, the most AI-exposed family) has become cutting her own staff as AI agents take their work, year after year."
       },
       "turningPoints": [
         {
@@ -1937,18 +1987,18 @@
         },
         {
           "year": 2038,
-          "event": "Top earners gain most; her bonus doubles.",
+          "event": "AI agents take more of the work; her bonus doubles, but she must tell two advisers their jobs are going.",
           "anchor": {
             "type": "headline",
             "future": "ai-boom",
             "level": "bucharest",
             "year": 2038,
-            "title": "Output per person reaches $147,540 (2021 PPP)"
+            "title": "Machines now do 48% of work tasks in the capital"
           }
         }
       ],
       "jobChanges": "AI agents handle accounts and loans; she manages staff who see clients for complex advice.",
-      "differsFromOtherFutures": "Highest pay of her three; fewer staff under her."
+      "differsFromOtherFutures": "Highest pay of her three, but the most AI exposure: she manages the cuts to her own staff, and ends ok rather than good."
     },
     "b04": {
       "name": "Oksana Melnyk",
@@ -2022,16 +2072,16 @@
       "age2040": 45,
       "end2040": {
         "alive": true,
-        "status": "unemployed",
-        "work": "Unemployed since 2035; occasional cash day-work on sites",
+        "status": "employed",
+        "work": "Assembles factory-built flats on site for a modular-building firm (since 2039), for less than he earned pouring concrete",
         "field": "trades (construction)",
         "income": "low",
-        "poor": true,
+        "poor": false,
         "place": "Rahova, Sector 5, shared room",
         "health": "no chronic illness",
         "household": "Alone in Bucharest; Sita (43) and Asha (19) in Pokhara",
         "mood": "low",
-        "moodAndPovertyReason": "Jobless, poor, remittances cut, family far away."
+        "moodAndPovertyReason": "Back in full-time work, so above the poverty line, but on lower pay after four years of day-work, and 14 years apart from Sita and Asha."
       },
       "turningPoints": [
         {
@@ -2070,7 +2120,7 @@
         },
         {
           "year": 2039,
-          "event": "Robot-maintenance courses fill up as jobs return; the courses are in Romanian, and he is on a waiting list.",
+          "event": "As jobs return, a modular-building firm hires him full time to assemble factory-made units, at lower pay; the robot-maintenance course is still full.",
           "anchor": {
             "type": "headline",
             "future": "ai-boom",
@@ -2080,8 +2130,8 @@
           }
         }
       ],
-      "jobChanges": "Prefab modules and site robots cut crews; he cannot find steady site work.",
-      "differsFromOtherFutures": "Unemployed as in Fractured, but here automation of building work is the cause."
+      "jobChanges": "Prefab modules and site robots cut crews; after four years of day-work he is hired to assemble the modules that replaced him, on lower pay.",
+      "differsFromOtherFutures": "Automation of building work costs him four years of steady work; employed again in 2039 at lower pay and not poor, unlike Fractured."
     },
     "b06": {
       "name": "Cristian Marin",
@@ -2143,7 +2193,7 @@
             "type": "drawn-event",
             "kind": "died",
             "drawnYear": 2037,
-            "probability": 25,
+            "probability": 26,
             "shifted": 0
           }
         },
@@ -2171,7 +2221,7 @@
             "level": "bucharest",
             "id": "happiness",
             "year": 2038,
-            "value": 6.71
+            "value": 6.94
           }
         },
         {
@@ -2212,8 +2262,8 @@
         "place": "Dublin, Ireland",
         "health": "no chronic illness",
         "household": "Bogdan (51) and Eva (16)",
-        "mood": "ok",
-        "moodAndPovertyReason": "Better pay abroad, but far from family and Bogdan earns less than before."
+        "mood": "good",
+        "moodAndPovertyReason": "She chose the move for her own pay and it worked: upper-middle pay, a teaching job she likes, family together; she misses home and Bogdan earns less than before."
       },
       "turningPoints": [
         {
@@ -2262,7 +2312,7 @@
         }
       ],
       "jobChanges": "AI tutors handle practice and marking; she teaches reasoning and oral exams.",
-      "differsFromOtherFutures": "Emigrated for teacher pay; Fractured also emigrates but deskilled; Managed stays."
+      "differsFromOtherFutures": "Emigrated for her own teacher pay and kept her profession; Fractured emigrates for safety and is deskilled; Managed emigrates for Bogdan's career."
     },
     "b08": {
       "name": "Mihai Dobre",
@@ -2344,9 +2394,9 @@
         "poor": false,
         "place": "Balta Albă, Sector 3, her own flat",
         "health": "no chronic illness; age-typical",
-        "household": "Lives alone; talks daily to an AI companion",
-        "mood": "low",
-        "moodAndPovertyReason": "Widowed, mother dead, alone; loneliness rising in the city."
+        "household": "Lives alone; talks daily to an AI companion; a library reading group",
+        "mood": "ok",
+        "moodAndPovertyReason": "Alone, but healthy, in her own flat with a pension that covers the bills; loneliness in the city barely rises in this future."
       },
       "turningPoints": [
         {
@@ -2356,8 +2406,9 @@
             "type": "drawn-relative-death",
             "person": "Elisabeta",
             "drawnYear": 2028,
-            "text": "b09 mother Elisabeta (84) dies 2028 (p 85%)",
-            "shifted": 0
+            "text": "b09 mother Elisabeta (84) dies 2028 (p 82%)",
+            "shifted": 0,
+            "probability": 82
           }
         },
         {
@@ -2373,18 +2424,18 @@
         },
         {
           "year": 2031,
-          "event": "Retires at 63, as loneliness in the city rises.",
+          "event": "Retires at 63; her pension covers the bills on her own flat.",
           "anchor": {
             "type": "headline",
             "future": "ai-boom",
             "level": "bucharest",
             "year": 2031,
-            "title": "16.8% of residents often feel lonely"
+            "title": "15.6% of residents often feel lonely"
           }
         },
         {
           "year": 2036,
-          "event": "Four in ten Bucharest homes have one resident; she is one of them.",
+          "event": "Her staircase is now mostly one-person flats like hers; she talks to an AI companion every evening.",
           "anchor": {
             "type": "headline",
             "future": "ai-boom",
@@ -2395,7 +2446,7 @@
         }
       ],
       "jobChanges": "AI case-management triages her caseload before she retires in 2031.",
-      "differsFromOtherFutures": "Most isolated of her three."
+      "differsFromOtherFutures": "Most reliant on an AI companion of her three; money secure, days quiet. Ok here and in Managed, low in Fractured where bills keep her near the poverty line."
     },
     "b10": {
       "name": "Ștefan Radu",
@@ -2403,16 +2454,16 @@
       "age2040": 60,
       "end2040": {
         "alive": true,
-        "status": "employed",
-        "work": "Operations manager for a delivery-kitchen chain with AI ordering and robot cooking lines",
+        "status": "unemployed",
+        "work": "Out of work since 2038, when the delivery platform that bought his chain cut its operations managers",
         "field": "services (food)",
-        "income": "upper-mid",
+        "income": "low (own; the household lives on Corina's salary)",
         "poor": false,
         "place": "Dorobanți, Sector 1, own flat",
         "health": "no chronic illness",
         "household": "Corina and Iris (20); Teodora (26) and Filip (21) live away",
-        "mood": "ok",
-        "moodAndPovertyReason": "Good salary but lost the business he built."
+        "mood": "low",
+        "moodAndPovertyReason": "Lost his business in 2029 and his job in 2038; at 60 few kitchens hire managers. Corina's salary and their own flat keep the family above the poverty line."
       },
       "turningPoints": [
         {
@@ -2433,7 +2484,7 @@
             "type": "drawn-event",
             "kind": "lostJob",
             "drawnYear": 2029,
-            "probability": 37,
+            "probability": 38,
             "shifted": 0
           }
         },
@@ -2450,18 +2501,29 @@
         },
         {
           "year": 2038,
-          "event": "Owners and top earners gain most; his pay rises.",
+          "event": "A delivery platform buys the chain; its AI plans every kitchen, and he is let go with the other operations managers.",
           "anchor": {
             "type": "headline",
             "future": "ai-boom",
             "level": "bucharest",
             "year": 2038,
-            "title": "Output per person reaches $147,540 (2021 PPP)"
+            "title": "Machines now do 48% of work tasks in the capital"
+          }
+        },
+        {
+          "year": 2040,
+          "event": "Still out of work at 60.",
+          "anchor": {
+            "type": "drawn-event",
+            "kind": "unemployed in 2040",
+            "drawnYear": 2040,
+            "probability": 13,
+            "shifted": 0
           }
         }
       ],
-      "jobChanges": "AI takes orders and plans menus; robots cook standard dishes; he manages supply and staff.",
-      "differsFromOtherFutures": "Highest income of his three."
+      "jobChanges": "AI took the orders and planned the menus, robots cooked standard dishes, and he managed supply and staff until the platform's AI took over the planning in 2038.",
+      "differsFromOtherFutures": "Highest pay of his three until 2038, then unemployed at the end, as in Fractured; only in Managed does he keep a job."
     }
   },
   "fractured": {
@@ -2501,8 +2563,7 @@
             "type": "drawn-event",
             "kind": "newPartner",
             "drawnYear": 2028,
-            "probability": 73,
-            "shifted": 0
+            "probability": 73
           }
         },
         {
@@ -2579,8 +2640,7 @@
             "type": "drawn-relative-death",
             "person": "Kamala",
             "drawnYear": 2028,
-            "text": "w02 mother Kamala (70) dies 2028 (p 57%)",
-            "shifted": 0
+            "probability": 57
           }
         },
         {
@@ -2601,8 +2661,7 @@
             "type": "drawn-relative-death",
             "person": "Suresh",
             "drawnYear": 2031,
-            "text": "w02 father Suresh (72) dies 2031 (p 77%)",
-            "shifted": 0
+            "probability": 75
           }
         },
         {
@@ -2618,7 +2677,7 @@
         }
       ],
       "jobChanges": "AI assists rather than replaces: his team of about 45 uses AI tools for test scripts, but client budgets, not automation, set his workload.",
-      "differsFromOtherFutures": "Keeps the biggest team but the lowest pay; loses both parents (mother 2028 only in this future)."
+      "differsFromOtherFutures": "Keeps the biggest team but the lowest pay, with Arjun jobless at home; loses both parents as in the other futures, his father a year later (2031)."
     },
     "w03": {
       "name": "Lin Mei",
@@ -2667,8 +2726,7 @@
             "type": "drawn-event",
             "kind": "lostJob",
             "drawnYear": 2033,
-            "probability": 27,
-            "shifted": 0
+            "probability": 27
           }
         },
         {
@@ -2733,8 +2791,7 @@
             "type": "drawn-event",
             "kind": "ill",
             "drawnYear": 2032,
-            "probability": 10,
-            "shifted": 0
+            "probability": 9
           }
         },
         {
@@ -2744,8 +2801,7 @@
             "type": "drawn-event",
             "kind": "separated",
             "drawnYear": 2034,
-            "probability": 18,
-            "shifted": 0
+            "probability": 16
           }
         },
         {
@@ -2812,8 +2868,7 @@
             "type": "drawn-event",
             "kind": "died",
             "drawnYear": 2032,
-            "probability": 44,
-            "shifted": 0
+            "probability": 50
           }
         },
         {
@@ -2938,7 +2993,7 @@
         "poor": false,
         "place": "Osaka, Japan",
         "health": "Died of heart failure in 2032, aged 80",
-        "household": "Keiko (86) remains in the short-staffed care home; Yumi (58) manages her care from Tokyo",
+        "household": "Keiko died in 2028; Yumi (58) lives in Tokyo and sold the Osaka flat in 2039",
         "mood": "n/a",
         "moodAndPovertyReason": "Dead."
       },
@@ -2955,14 +3010,34 @@
           }
         },
         {
+          "year": 2028,
+          "event": "Keiko dies in her care home at 74.",
+          "anchor": {
+            "type": "drawn-relative-death",
+            "person": "Keiko",
+            "drawnYear": 2028,
+            "probability": 95
+          }
+        },
+        {
           "year": 2030,
-          "event": "Diagnosed with chronic heart failure.",
+          "event": "Diagnosed with chronic heart failure; he gives up volunteering.",
           "anchor": {
             "type": "drawn-event",
             "kind": "ill",
             "drawnYear": 2030,
-            "probability": 64,
-            "shifted": 0
+            "probability": 60
+          }
+        },
+        {
+          "year": 2031,
+          "event": "Second energy spike: his heating bill jumps and he spends afternoons in the warm community centre.",
+          "anchor": {
+            "type": "headline",
+            "future": "fractured",
+            "level": "world",
+            "year": 2031,
+            "title": "Oil spikes again: energy prices 60% above 2026"
           }
         },
         {
@@ -2972,28 +3047,16 @@
             "type": "drawn-event",
             "kind": "died",
             "drawnYear": 2032,
-            "probability": 61,
-            "shifted": 0
-          }
-        },
-        {
-          "year": 2034,
-          "event": "With health budgets squeezed, Keiko's home has fewer staff; Yumi visits once a month from Tokyo.",
-          "anchor": {
-            "type": "headline",
-            "future": "fractured",
-            "level": "world",
-            "year": 2034,
-            "title": "World life expectancy stalls at 74.4 years"
+            "probability": 59
           }
         }
       ],
       "jobChanges": "Retired; no work change.",
-      "differsFromOtherFutures": "The only future where he dies; Keiko is left without daily visits.",
+      "differsFromOtherFutures": "The only future where he dies (2032), four years after Keiko; Yumi is left with no family in Osaka.",
       "familyAfterDeath": [
         {
           "year": 2033,
-          "line": "Keiko asks the staff every day where Hiroshi is; Yumi visits monthly from Tokyo.",
+          "line": "With both parents gone, Yumi no longer goes to Osaka each month.",
           "anchor": {
             "type": "headline",
             "future": "fractured",
@@ -3004,48 +3067,52 @@
         },
         {
           "year": 2034,
-          "line": "The care home is short of staff as health budgets are squeezed.",
+          "line": "Yumi pays the rising bills on the empty Osaka flat.",
           "anchor": {
             "type": "headline",
             "future": "fractured",
             "level": "world",
             "year": 2034,
-            "title": "World life expectancy stalls at 74.4 years"
+            "title": "Housing takes 26.9% of household income worldwide"
           }
         },
         {
           "year": 2035,
-          "line": "Keiko no longer recognises Yumi.",
-          "anchor": {
-            "type": "drawn-relative-survival",
-            "person": "Keiko",
-            "note": "No death drawn for her to 2040; staged decline follows base-rate progression of advanced dementia."
-          }
-        },
-        {
-          "year": 2036,
-          "line": "Energy costs push the home's fees up; Hiroshi's savings pay most of them.",
+          "line": "Yumi takes his tools and Keiko's sewing box to Tokyo.",
           "anchor": {
             "type": "indicator",
             "future": "fractured",
             "level": "world",
-            "id": "energyPriceIndex",
+            "id": "singlePersonHouseholds",
+            "year": 2035,
+            "value": 17
+          }
+        },
+        {
+          "year": 2036,
+          "line": "Yumi gives his railway notebooks to the volunteer-run community centre.",
+          "anchor": {
+            "type": "headline",
+            "future": "fractured",
+            "level": "world",
             "year": 2036,
-            "value": 143
+            "title": "Churches and neighbours fill gaps left by cuts"
           }
         },
         {
           "year": 2037,
-          "line": "Keiko is now mostly bedbound.",
+          "line": "Yumi weighs moving into the Osaka flat but stays for her job in Tokyo.",
           "anchor": {
-            "type": "drawn-relative-survival",
-            "person": "Keiko",
-            "note": "No death drawn for her to 2040; staged decline follows base-rate progression of advanced dementia."
+            "type": "headline",
+            "future": "fractured",
+            "level": "world",
+            "year": 2037,
+            "title": "More generations live under one roof"
           }
         },
         {
           "year": 2038,
-          "line": "Yumi looks at moving Keiko near Tokyo but cannot find a place.",
+          "line": "Yumi visits her parents' grave in Osaka at the autumn equinox.",
           "anchor": {
             "type": "indicator",
             "future": "fractured",
@@ -3057,7 +3124,7 @@
         },
         {
           "year": 2039,
-          "line": "Yumi sells Hiroshi and Keiko's Osaka flat to cover the fees.",
+          "line": "Yumi sells the Osaka flat and saves the money for her own old age.",
           "anchor": {
             "type": "indicator",
             "future": "fractured",
@@ -3069,7 +3136,7 @@
         },
         {
           "year": 2040,
-          "line": "Keiko (86) is alive, bedbound, in the Osaka home; Yumi (58) visits monthly.",
+          "line": "Yumi (58) keeps his railway pocket watch on her desk in Tokyo.",
           "anchor": {
             "type": "headline",
             "future": "fractured",
@@ -3086,16 +3153,16 @@
       "age2040": 33,
       "end2040": {
         "alive": true,
-        "status": "employed",
-        "work": "Technician at a solar-panel assembly plant, below her engineering degree",
+        "status": "unemployed",
+        "work": "Out of work since the workshop stopped calling her for sewing piecework in 2037; never held an engineering job",
         "field": "trades/engineering",
-        "income": "lower-mid",
-        "poor": false,
+        "income": "low",
+        "poor": true,
         "place": "Istanbul (Zeytinburnu), Türkiye",
         "health": "no chronic illness",
-        "household": "Single; lives with her parents and both brothers to share rent",
-        "mood": "ok",
-        "moodAndPovertyReason": "Employed but under-employed and stuck at home; family support keeps her going."
+        "household": "Single; lives with her parents and both brothers in a small shared flat",
+        "mood": "low",
+        "moodAndPovertyReason": "Unemployed with a degree she has never used; the refugee household of six lives on Omid's workshop pay and her father's casual work, below the poverty line (Türkiye's line, not $3 a day), behind on rent."
       },
       "turningPoints": [
         {
@@ -3105,13 +3172,12 @@
             "type": "drawn-event",
             "kind": "lostJob",
             "drawnYear": 2030,
-            "probability": 37,
-            "shifted": 0
+            "probability": 37
           }
         },
         {
           "year": 2031,
-          "event": "World recession: she works in a textile workshop and tutors Afghan girls for cash.",
+          "event": "World recession: she takes sewing piecework in a textile workshop when it has orders and tutors Afghan girls for cash.",
           "anchor": {
             "type": "headline",
             "future": "fractured",
@@ -3122,7 +3188,7 @@
         },
         {
           "year": 2032,
-          "event": "Youth unemployment hits 16.3%; her applications go unanswered.",
+          "event": "Her engineering applications go unanswered.",
           "anchor": {
             "type": "headline",
             "future": "fractured",
@@ -3133,7 +3199,7 @@
         },
         {
           "year": 2035,
-          "event": "Hired as a technician at a solar-panel plant built for energy security.",
+          "event": "Applies to a new solar-panel plant built for energy security and is not taken.",
           "anchor": {
             "type": "headline",
             "future": "fractured",
@@ -3141,10 +3207,53 @@
             "year": 2035,
             "title": "Renewables reach 43% of world electricity"
           }
+        },
+        {
+          "year": 2036,
+          "event": "The family falls behind on rent and starts using a neighbourhood food bank.",
+          "anchor": {
+            "type": "headline",
+            "future": "fractured",
+            "level": "world",
+            "year": 2036,
+            "title": "Churches and neighbours fill gaps left by cuts"
+          }
+        },
+        {
+          "year": 2037,
+          "event": "Prices outrun wages; the workshop stops calling her for piecework.",
+          "anchor": {
+            "type": "headline",
+            "future": "fractured",
+            "level": "world",
+            "year": 2037,
+            "title": "Richest 10% hold 76.6% of world wealth"
+          }
+        },
+        {
+          "year": 2038,
+          "event": "Defence plants hire, but need security clearance she cannot get as a refugee.",
+          "anchor": {
+            "type": "headline",
+            "future": "fractured",
+            "level": "world",
+            "year": 2038,
+            "title": "Defence plants hire as civilian industry shrinks"
+          }
+        },
+        {
+          "year": 2040,
+          "event": "No paid work; the household is below the poverty line.",
+          "anchor": {
+            "type": "drawn-event",
+            "kind": "unemployed in 2040",
+            "drawnYear": 2040,
+            "probability": 6
+          }
         }
       ],
-      "jobChanges": "Little AI in her work; she does hands-on testing at a panel plant, a job below her degree.",
-      "differsFromOtherFutures": "Five years before a job and still below her qualification; the only future where she does not work as an engineer."
+      "jobChanges": "Little AI in her work here; recession and energy shocks, not automation, keep her out of engineering. Her only work is casual sewing piecework and tutoring, and the piecework stops in 2037.",
+      "differsFromOtherFutures": "Poorest and most stuck of her futures: unemployed as in AI Boom, but here the household is below the poverty line; only Managed gives her an engineering job."
     },
     "w08": {
       "name": "Jessica Turner",
@@ -3152,16 +3261,16 @@
       "age2040": 59,
       "end2040": {
         "alive": true,
-        "status": "unemployed",
-        "work": "Unemployed since 2035; occasional temp work at a billing agency",
+        "status": "employed",
+        "work": "Medical billing coder on complex cases in a team of 12, with a longer queue since the 2035 cuts",
         "field": "office (medical billing)",
-        "income": "low",
+        "income": "lower-mid",
         "poor": false,
         "place": "Columbus, Ohio, USA",
         "health": "no chronic illness",
         "household": "Lives with Kayla (30) to share rent; Tyler (28) lives in Columbus",
-        "mood": "low",
-        "moodAndPovertyReason": "Laid off at 54 into a weak economy; older jobseekers rehired slowly."
+        "mood": "ok",
+        "moodAndPovertyReason": "Kept her job when the team was cut in 2035, but pay has lagged prices since 2031 and she has saved little for retirement; shares rent with Kayla."
       },
       "turningPoints": [
         {
@@ -3188,7 +3297,7 @@
         },
         {
           "year": 2035,
-          "event": "The software finally codes most routine bills; the network cuts her team from 28 to 12 and she is laid off at 54.",
+          "event": "The software codes most routine bills; the network cuts her team from 28 to 12 and keeps her for the complex cases.",
           "anchor": {
             "type": "headline",
             "future": "fractured",
@@ -3199,7 +3308,7 @@
         },
         {
           "year": 2037,
-          "event": "Prices outrun wages; she moves in with Kayla to share rent.",
+          "event": "Prices outrun her frozen pay; she moves in with Kayla to share rent.",
           "anchor": {
             "type": "headline",
             "future": "fractured",
@@ -3210,7 +3319,7 @@
         },
         {
           "year": 2038,
-          "event": "Unemployment stays at 6.1%; new jobs are in defence plants, not offices.",
+          "event": "New jobs are in defence plants, not offices; two younger teammates leave for them and her queue grows.",
           "anchor": {
             "type": "headline",
             "future": "fractured",
@@ -3220,8 +3329,8 @@
           }
         }
       ],
-      "jobChanges": "AI arrives late (from 2035) but in a recession; her coding job goes and no office work replaces it.",
-      "differsFromOtherFutures": "Later job loss than AI Boom, caused by late automation in a weak economy; she shares a flat with Kayla."
+      "jobChanges": "AI arrives late (from 2035) and in a recession: her team is cut to 12 and she keeps the complex cases, with a longer queue and frozen pay.",
+      "differsFromOtherFutures": "Keeps her job as in the other futures (no job loss was drawn), but with the lowest real pay and the least saved; the only future where she shares a flat with Kayla."
     },
     "w09": {
       "name": "Jonas Weber",
@@ -3259,8 +3368,7 @@
             "type": "drawn-event",
             "kind": "ill",
             "drawnYear": 2029,
-            "probability": 13,
-            "shifted": 0
+            "probability": 12
           }
         },
         {
@@ -3287,7 +3395,7 @@
         }
       ],
       "jobChanges": "Little AI; work is driven by energy-security demand and parts shortages.",
-      "differsFromOtherFutures": "Most demand for his trade of the three because energy stays expensive; illness diagnosed a year earlier."
+      "differsFromOtherFutures": "Most demand for his trade of the three because energy stays expensive; illness diagnosed in 2029, as in AI Boom (2030 in Managed)."
     },
     "w10": {
       "name": "Lucía Hernández",
@@ -3303,8 +3411,8 @@
         "place": "Mexico City (Iztapalapa), Mexico",
         "health": "no chronic illness",
         "household": "Lives with Diego and Patricia (62); Rosa's pension ended with her death",
-        "mood": "ok",
-        "moodAndPovertyReason": "Working as a nurse again, but lower pay and household income cut."
+        "mood": "low",
+        "moodAndPovertyReason": "Re-employed, but in lower-paid home care, with Rosa's pension gone and money tight; long days by bus and little time with Diego."
       },
       "turningPoints": [
         {
@@ -3326,8 +3434,7 @@
             "type": "drawn-event",
             "kind": "newPartner",
             "drawnYear": 2031,
-            "probability": 73,
-            "shifted": 0
+            "probability": 72
           }
         },
         {
@@ -3337,8 +3444,7 @@
             "type": "drawn-event",
             "kind": "lostJob",
             "drawnYear": 2036,
-            "probability": 30,
-            "shifted": 0
+            "probability": 30
           }
         },
         {
@@ -3360,13 +3466,12 @@
             "type": "drawn-relative-death",
             "person": "Rosa",
             "drawnYear": 2039,
-            "text": "w10 grandmother Rosa (80) dies 2039 (p 73%)",
-            "shifted": 0
+            "probability": 77
           }
         }
       ],
       "jobChanges": "Little AI; public budget cuts end her hospital post and she moves to home visits.",
-      "differsFromOtherFutures": "Re-employed as in AI Boom, but in lower-paid home care rather than a hospital post."
+      "differsFromOtherFutures": "Re-employed as in the other futures, but in the lowest-paid work (home care) and with the tightest household budget; the lowest mood of her futures."
     },
     "r01": {
       "name": "Gheorghe Dumitrache",
@@ -3381,9 +3486,9 @@
         "poor": true,
         "place": "Village near Craiova, Dolj",
         "health": "no chronic illness; age-typical",
-        "household": "Lives with Viorica (70); children in Spain",
+        "household": "Widower since 2030; lives alone; Marius and Daniela in Spain",
         "mood": "low",
-        "moodAndPovertyReason": "Below the poverty line after drought, land sale and energy shocks; children abroad."
+        "moodAndPovertyReason": "Below the poverty line on one small pension and a low rent after drought, debts and a land sale; widowed and alone, children abroad."
       },
       "turningPoints": [
         {
@@ -3395,6 +3500,16 @@
             "level": "romania",
             "year": 2027,
             "title": "Romanian energy bills jump 20% in real terms"
+          }
+        },
+        {
+          "year": 2030,
+          "event": "Viorica dies of a stroke at 60; he farms alone.",
+          "anchor": {
+            "type": "drawn-relative-death",
+            "person": "Viorica",
+            "drawnYear": 2030,
+            "probability": 14
           }
         },
         {
@@ -3432,7 +3547,19 @@
         }
       ],
       "jobChanges": "No AI change; climate and energy prices push him out of field farming.",
-      "differsFromOtherFutures": "The only future where he is poor and has sold land."
+      "differsFromOtherFutures": "The only future where he is poor and has sold land; widowed in 2030 as in AI Boom, while Managed keeps Viorica alive.",
+      "relativeTrajectory": [
+        {
+          "year": 2030,
+          "line": "Viorica dies of a stroke at 60.",
+          "anchor": {
+            "type": "drawn-relative-death",
+            "person": "Viorica",
+            "drawnYear": 2030,
+            "probability": 14
+          }
+        }
+      ]
     },
     "r02": {
       "name": "Ioana Mureșan",
@@ -3504,7 +3631,7 @@
             "type": "drawn-event",
             "kind": "separated",
             "drawnYear": 2035,
-            "probability": 18,
+            "probability": 16,
             "shifted": 0
           }
         }
@@ -3576,7 +3703,7 @@
         }
       ],
       "jobChanges": "Little AI; staff shortages and budget cuts shape her work.",
-      "differsFromOtherFutures": "Lowest pay and heaviest shifts of her three futures."
+      "differsFromOtherFutures": "Lowest pay and heaviest shifts of her three futures; mood ok rather than low because her job is secure, her marriage holds and the household stays above the poverty line."
     },
     "r04": {
       "name": "Andrei Stan",
@@ -3593,7 +3720,7 @@
         "health": "no chronic illness",
         "household": "Single; lives with Nicolae (66) and Rodica (64)",
         "mood": "ok",
-        "moodAndPovertyReason": "Stable job at last after five years of short contracts; still in his parents' flat."
+        "moodAndPovertyReason": "Permanent job since 2036 after five years of short contracts; pays half the bills in his parents' flat; not poor."
       },
       "turningPoints": [
         {
@@ -3718,15 +3845,15 @@
       "end2040": {
         "alive": true,
         "status": "employed",
-        "work": "Quality inspector at a car-parts plant near Stuttgart",
+        "work": "Line technician on short weeks (four days at about 80% pay) at the Timișoara car-parts plant, filling in as inspector; weekend building work",
         "field": "trades (car parts)",
-        "income": "middle",
+        "income": "lower-mid",
         "poor": false,
-        "place": "Near Stuttgart, Germany",
+        "place": "Timișoara",
         "health": "no chronic illness",
-        "household": "Lavinia and Robert (16) joined him in 2040; Denisa (19) stays at university in Timișoara",
-        "mood": "good",
-        "moodAndPovertyReason": "Pay doubled after a decade of short-time work; family mostly together."
+        "household": "Lavinia, Denisa (19, at university, living at home) and Robert (16)",
+        "mood": "ok",
+        "moodAndPovertyReason": "Above the poverty line on two incomes and weekend work, family together, but nine years of short time as the car-parts shock never lifts."
       },
       "turningPoints": [
         {
@@ -3763,19 +3890,31 @@
           }
         },
         {
-          "year": 2039,
-          "event": "He emigrates to Germany for a quality-inspector job.",
+          "year": 2037,
+          "event": "His plant makes its short weeks permanent: four days at four-fifths pay.",
           "anchor": {
-            "type": "drawn-event",
-            "kind": "emigrated",
-            "drawnYear": 2039,
-            "probability": 17,
-            "shifted": 0
+            "type": "indicator",
+            "future": "fractured",
+            "level": "romania",
+            "id": "unemployment",
+            "year": 2037,
+            "value": 8.2
+          }
+        },
+        {
+          "year": 2038,
+          "event": "Civilian industry shrinks across the blocs; a former colleague's parts plant in Germany cuts shifts too, and Florin stops applying elsewhere.",
+          "anchor": {
+            "type": "headline",
+            "future": "fractured",
+            "level": "world",
+            "year": 2038,
+            "title": "Defence plants hire as civilian industry shrinks"
           }
         }
       ],
-      "jobChanges": "Little automation; chip and energy shortages cut his hours until he leaves.",
-      "differsFromOtherFutures": "The only future where he emigrates."
+      "jobChanges": "Little automation; chip and energy shortages keep his plant on short weeks from 2031 to 2040, and he never gets an inspector post.",
+      "differsFromOtherFutures": "The only future where the car-parts shock never lifts: short weeks to 2040, no inspector post; he stays in Timișoara (no emigration drawn)."
     },
     "r07": {
       "name": "Maria Ionescu",
@@ -3824,7 +3963,7 @@
             "type": "drawn-event",
             "kind": "ill",
             "drawnYear": 2034,
-            "probability": 58,
+            "probability": 57,
             "shifted": 0
           }
         },
@@ -4028,8 +4167,8 @@
         "place": "Brașov (commutes to a village clinic)",
         "health": "no chronic illness",
         "household": "Lives with Paul; Camelia (58) moved in to save money",
-        "mood": "ok",
-        "moodAndPovertyReason": "Employed but long commutes, lower pay; mother in the household."
+        "mood": "good",
+        "moodAndPovertyReason": "Working as a doctor, the job she trained for, where doctors are scarce; partner; the long commute, lower pay and her mother moving in are the costs."
       },
       "turningPoints": [
         {
@@ -4078,7 +4217,7 @@
         }
       ],
       "jobChanges": "Little AI; paper records and long waits.",
-      "differsFromOtherFutures": "Lowest pay and longest commute of her three; mother lives with them."
+      "differsFromOtherFutures": "Lowest pay and longest commute of her three; mother lives with them. Mood good in all three because in each she ends as a doctor in work, healthy, with Paul."
     },
     "r10": {
       "name": "Petru Gavrilă",
@@ -4090,12 +4229,12 @@
         "work": "Retired; guesthouse closed in 2034",
         "field": "services (retired)",
         "income": "low",
-        "poor": true,
+        "poor": false,
         "place": "Sfântu Gheorghe, Danube Delta",
         "health": "Parkinson's disease (diagnosed 2037)",
         "household": "Lives with Ana (76); Costel works on ships abroad",
         "mood": "low",
-        "moodAndPovertyReason": "Poor, ill, isolated village."
+        "moodAndPovertyReason": "Ill and in an emptying village, guesthouse shut since 2034; two pensions and Costel's pay from ships abroad keep them just above the poverty line, no more."
       },
       "turningPoints": [
         {
@@ -4138,13 +4277,24 @@
             "type": "drawn-event",
             "kind": "ill",
             "drawnYear": 2037,
-            "probability": 43,
+            "probability": 40,
             "shifted": 0
+          }
+        },
+        {
+          "year": 2038,
+          "event": "Costel's pay from ships abroad keeps Petru and Ana just above the poverty line.",
+          "anchor": {
+            "type": "headline",
+            "future": "fractured",
+            "level": "romania",
+            "year": 2038,
+            "title": "Romanian diaspora grows to 4.5 million"
           }
         }
       ],
       "jobChanges": "No AI change; security and recession end his business early.",
-      "differsFromOtherFutures": "Earliest closure, poorest."
+      "differsFromOtherFutures": "Earliest closure of the guesthouse; not poor only because Costel works on ships abroad and sends money (in AI Boom Costel stays in Tulcea and they are poor)."
     },
     "b01": {
       "name": "Ilinca Vasilescu",
@@ -4161,23 +4311,12 @@
         "health": "no chronic illness",
         "household": "Single, lives alone",
         "mood": "ok",
-        "moodAndPovertyReason": "Stable job after two lean years; lower pay than 2026 in real terms."
+        "moodAndPovertyReason": "Stable job after a lean year of freelancing; lower pay than 2026 in real terms, heating dear, most friends abroad."
       },
       "turningPoints": [
         {
           "year": 2028,
-          "event": "Her start-up runs out of money as IT firms freeze hiring; she is laid off.",
-          "anchor": {
-            "type": "drawn-event",
-            "kind": "lostJob",
-            "drawnYear": 2028,
-            "probability": 38,
-            "shifted": 0
-          }
-        },
-        {
-          "year": 2028,
-          "event": "Hiring freeze across IT; she freelances.",
+          "event": "Hiring freeze across IT; her start-up cuts pay to stay afloat and she freelances in the evenings.",
           "anchor": {
             "type": "headline",
             "future": "fractured",
@@ -4187,8 +4326,19 @@
           }
         },
         {
+          "year": 2029,
+          "event": "Her start-up runs out of money; she is laid off.",
+          "anchor": {
+            "type": "drawn-event",
+            "kind": "lostJob",
+            "drawnYear": 2029,
+            "probability": 37,
+            "shifted": 0
+          }
+        },
+        {
           "year": 2030,
-          "event": "Hired by a bank's in-house team at lower pay.",
+          "event": "Moves to a cheaper studio in Berceni; hired by a bank's in-house team at lower pay.",
           "anchor": {
             "type": "indicator",
             "future": "fractured",
@@ -4211,7 +4361,7 @@
         }
       ],
       "jobChanges": "Some AI design tools; her work moves from consumer apps to defence interfaces.",
-      "differsFromOtherFutures": "Slowest re-employment and lowest pay of her three; moved to a cheaper district."
+      "differsFromOtherFutures": "Lowest pay of her three; moved to a cheaper district and into defence work."
     },
     "b02": {
       "name": "Dumitru Neagu",
@@ -4228,7 +4378,7 @@
         "poor": false,
         "place": "Pantelimon, Sector 2",
         "health": "Died of a stroke in 2029, aged 70",
-        "household": "Mariana died in 2040 in their flat, helped by neighbours and city aid",
+        "household": "Mariana (80) still lives alone in their flat, helped by neighbours and city aid with bills",
         "mood": "n/a",
         "moodAndPovertyReason": "Dead."
       },
@@ -4251,7 +4401,7 @@
             "type": "drawn-event",
             "kind": "died",
             "drawnYear": 2029,
-            "probability": 74,
+            "probability": 75,
             "shifted": 0
           }
         },
@@ -4278,19 +4428,19 @@
           }
         },
         {
-          "year": 2040,
-          "event": "Mariana dies at 80.",
+          "year": 2036,
+          "event": "During the air-raid drill Mariana cannot reach the shelter in her wheelchair.",
           "anchor": {
-            "type": "drawn-relative-death",
-            "person": "Mariana",
-            "drawnYear": 2040,
-            "text": "b02 wife Mariana (66) dies 2040 (p 46%)",
-            "shifted": 0
+            "type": "headline",
+            "future": "fractured",
+            "level": "bucharest",
+            "year": 2036,
+            "title": "Air-defence drill brings the city to a halt"
           }
         }
       ],
       "jobChanges": "No work change.",
-      "differsFromOtherFutures": "Same death; Mariana stays at home in hardship.",
+      "differsFromOtherFutures": "Same death; Mariana stays at home in hardship, on one pension, city aid and neighbours.",
       "familyAfterDeath": [
         {
           "year": 2030,
@@ -4407,13 +4557,24 @@
         },
         {
           "year": 2040,
-          "line": "Mariana dies at 80 in their flat.",
+          "line": "Mariana (80) still lives alone in the flat, on one pension, city aid and a neighbour's daily visit.",
           "anchor": {
-            "type": "drawn-relative-death",
+            "type": "headline",
+            "future": "fractured",
+            "level": "bucharest",
+            "year": 2040,
+            "title": "Nearly one in five residents often feel lonely"
+          }
+        }
+      ],
+      "relativeTrajectory": [
+        {
+          "year": 2040,
+          "line": "Mariana is alive at 80, alone at home in Pantelimon.",
+          "anchor": {
+            "type": "drawn-relative-survival",
             "person": "Mariana",
-            "drawnYear": 2040,
-            "text": "b02 wife Mariana (66) dies 2040 (p 46%)",
-            "shifted": 0
+            "note": "No death drawn for her to 2040: each relative is now drawn on their own (draws.json plan.fractured._relatives lists none for b02). The old plan had her die with p 46%."
           }
         }
       ]
@@ -4443,7 +4604,7 @@
             "type": "drawn-event",
             "kind": "newPartner",
             "drawnYear": 2029,
-            "probability": 25,
+            "probability": 24,
             "shifted": 0
           }
         },
@@ -4471,7 +4632,7 @@
         }
       ],
       "jobChanges": "AI arrives late: it handles loan paperwork from the mid-2030s, but her merged branch still runs counters with 8 staff.",
-      "differsFromOtherFutures": "Her job is closest to 2026 and pay is lower than in AI Boom; David lives at home because of rents and jobs."
+      "differsFromOtherFutures": "Her job is closest to 2026 and pay is lower than in AI Boom; David lives at home because of rents and jobs. Little AI reaches her branch here, so her mood stays good."
     },
     "b04": {
       "name": "Oksana Melnyk",
@@ -4520,7 +4681,7 @@
             "type": "drawn-event",
             "kind": "newPartner",
             "drawnYear": 2035,
-            "probability": 56,
+            "probability": 57,
             "shifted": 0
           }
         },
@@ -4545,8 +4706,8 @@
       "age2040": 45,
       "end2040": {
         "alive": true,
-        "status": "unemployed",
-        "work": "Unemployed since 2035; occasional cash day-work",
+        "status": "employed",
+        "work": "Pours concrete for barracks at a military base on a one-year contract (since 2039), for less than before 2035",
         "field": "trades (construction)",
         "income": "low",
         "poor": true,
@@ -4554,7 +4715,7 @@
         "health": "no chronic illness",
         "household": "Alone in Bucharest; Sita (43) and Asha (19) in Pokhara",
         "mood": "low",
-        "moodAndPovertyReason": "Jobless, poor, family far."
+        "moodAndPovertyReason": "Working again, but on a short contract at low pay; once what he sends home is deducted he is below the poverty line, and his family is far away."
       },
       "turningPoints": [
         {
@@ -4601,10 +4762,22 @@
             "year": 2038,
             "title": "Thousands march against bills and service cuts"
           }
+        },
+        {
+          "year": 2039,
+          "event": "New jobs go to defence; a contractor hires him on a one-year contract pouring concrete at a base outside the city, at lower pay.",
+          "anchor": {
+            "type": "indicator",
+            "future": "fractured",
+            "level": "bucharest",
+            "id": "unemployment",
+            "year": 2039,
+            "value": 4.5
+          }
         }
       ],
-      "jobChanges": "No automation on his sites; postponed public projects and the recession end his work.",
-      "differsFromOtherFutures": "Unemployed and poor as in AI Boom, but the cause is budget cuts and recession, not prefab and robots."
+      "jobChanges": "No automation on his sites; postponed public projects and the recession end his work in 2035, and defence building gives him a short contract in 2039.",
+      "differsFromOtherFutures": "Poor only here: budget cuts and recession, not robots, cost him his job, and the work that returns is short-term defence building at lower pay."
     },
     "b06": {
       "name": "Cristian Marin",
@@ -4666,7 +4839,7 @@
             "type": "drawn-event",
             "kind": "died",
             "drawnYear": 2037,
-            "probability": 28,
+            "probability": 29,
             "shifted": 0
           }
         },
@@ -4767,7 +4940,7 @@
             "type": "drawn-event",
             "kind": "emigrated",
             "drawnYear": 2035,
-            "probability": 13,
+            "probability": 8,
             "shifted": 0
           }
         },
@@ -4784,7 +4957,7 @@
         }
       ],
       "jobChanges": "In Bucharest little AI reaches her classes; abroad she works below her training while her teaching licence is recognised.",
-      "differsFromOtherFutures": "Emigrated as in AI Boom, but for safety and pay rather than AI, and deskilled."
+      "differsFromOtherFutures": "Emigrated as in AI Boom and Managed, but for safety and pay rather than AI, and deskilled."
     },
     "b08": {
       "name": "Mihai Dobre",
@@ -4863,12 +5036,12 @@
         "work": "Retired in 2033 after working two extra years; volunteers at a food bank",
         "field": "public (retired)",
         "income": "low",
-        "poor": true,
+        "poor": false,
         "place": "Balta Albă, Sector 3, her own flat",
         "health": "no chronic illness; age-typical",
         "household": "Lives alone",
         "mood": "low",
-        "moodAndPovertyReason": "Below the poverty line after energy bills, alone."
+        "moodAndPovertyReason": "Her public pension keeps her just above the poverty line, and the flat is her own, but heating takes much of what is left; alone, with cold winters."
       },
       "turningPoints": [
         {
@@ -4878,8 +5051,9 @@
             "type": "drawn-relative-death",
             "person": "Elisabeta",
             "drawnYear": 2028,
-            "text": "b09 mother Elisabeta (84) dies 2028 (p 89%)",
-            "shifted": 0
+            "text": "b09 mother Elisabeta (84) dies 2028 (p 86%)",
+            "shifted": 0,
+            "probability": 86
           }
         },
         {
@@ -4929,7 +5103,7 @@
         }
       ],
       "jobChanges": "Few new tools and a doubled caseload of people who cannot pay heating bills.",
-      "differsFromOtherFutures": "The only future where she is poor; she worked two years past pension age."
+      "differsFromOtherFutures": "The closest of her three to poverty: just above the line on her pension, heating one room; she worked two years past pension age."
     },
     "b10": {
       "name": "Ștefan Radu",
@@ -4937,16 +5111,16 @@
       "age2040": 60,
       "end2040": {
         "alive": true,
-        "status": "employed",
-        "work": "Manager of a canteen at a military base",
+        "status": "unemployed",
+        "work": "Out of work since 2039, when a national catering firm took over the base canteen and brought its own managers",
         "field": "services (food)",
-        "income": "middle",
+        "income": "low (own; the household lives on Corina's salary)",
         "poor": false,
         "place": "Dorobanți, Sector 1, own flat",
         "health": "no chronic illness",
         "household": "Corina; Filip (21) and Iris (20) at home",
         "mood": "low",
-        "moodAndPovertyReason": "Lost his business, lower pay, kids at home."
+        "moodAndPovertyReason": "Lost his business in 2029 and the canteen job in 2039; at 60 few kitchens hire. Corina's salary keeps the household above the poverty line, and they own the flat, so there is no rent."
       },
       "turningPoints": [
         {
@@ -5003,10 +5177,21 @@
             "year": 2038,
             "title": "Unemployment holds at 4.6% in Bucharest"
           }
+        },
+        {
+          "year": 2039,
+          "event": "The base canteen is handed to a national catering firm with its own managers; he is let go at 59.",
+          "anchor": {
+            "type": "drawn-event",
+            "kind": "unemployed in 2040",
+            "drawnYear": 2040,
+            "probability": 12,
+            "shifted": 0
+          }
         }
       ],
-      "jobChanges": "No AI to speak of; energy costs and fewer diners end his business, and defence spending gives him his next job.",
-      "differsFromOtherFutures": "Lowest income and mood of his three futures; Filip and Iris still live at home."
+      "jobChanges": "No AI to speak of; energy costs and fewer diners end his business, defence spending gives him a canteen job, and outsourcing of the canteen ends it.",
+      "differsFromOtherFutures": "Lowest income of his three futures; unemployed at the end as in AI Boom, with Filip and Iris still at home."
     }
   },
   "managed": {
@@ -5035,8 +5220,7 @@
             "type": "drawn-event",
             "kind": "newPartner",
             "drawnYear": 2028,
-            "probability": 73,
-            "shifted": 0
+            "probability": 73
           }
         },
         {
@@ -5089,9 +5273,9 @@
         "poor": false,
         "place": "Pune, India",
         "health": "no chronic illness",
-        "household": "Priya, his mother Kamala (84) and Meera (22); Arjun (26) works in Pune",
+        "household": "Priya and Meera (22); Arjun (26) works in Pune; both parents dead (Kamala 2028, Suresh 2030)",
         "mood": "ok",
-        "moodAndPovertyReason": "Secure high income, but his father has died and the work is a long retraining grind."
+        "moodAndPovertyReason": "Secure high income and his children settled, but the retraining work never lets up and both his parents have died."
       },
       "turningPoints": [
         {
@@ -5106,14 +5290,23 @@
           }
         },
         {
+          "year": 2028,
+          "event": "His mother, Kamala, dies at 72.",
+          "anchor": {
+            "type": "drawn-relative-death",
+            "person": "Kamala",
+            "drawnYear": 2028,
+            "probability": 50
+          }
+        },
+        {
           "year": 2030,
           "event": "His father, Suresh, dies.",
           "anchor": {
             "type": "drawn-relative-death",
             "person": "Suresh",
             "drawnYear": 2030,
-            "text": "w02 father Suresh (72) dies 2030 (p 71%)",
-            "shifted": 0
+            "probability": 70
           }
         },
         {
@@ -5140,7 +5333,7 @@
         }
       ],
       "jobChanges": "Testing is automated as in AI Boom, but more slowly; his job turns into checking agent output and retraining staff.",
-      "differsFromOtherFutures": "High pay as in AI Boom but with half his team kept; mood stays ok because of his father's death and workload. Mood is the same in all futures: his events (no job loss) barely differ."
+      "differsFromOtherFutures": "High pay as in AI Boom but with half his team kept; loses both parents (2028, 2030) as in AI Boom. Mood ok rather than good: secure, but the retraining workload never eases."
     },
     "w03": {
       "name": "Lin Mei",
@@ -5179,8 +5372,7 @@
             "type": "drawn-event",
             "kind": "lostJob",
             "drawnYear": 2032,
-            "probability": 25,
-            "shifted": 0
+            "probability": 25
           }
         },
         {
@@ -5224,8 +5416,8 @@
         "place": "São Paulo (Itaquera, rented flat), Brazil",
         "health": "Type 2 diabetes (diagnosed 2032), well controlled",
         "household": "Lives alone; Ana Clara (15) stays with him at weekends",
-        "mood": "low",
-        "moodAndPovertyReason": "Income and health better than in other futures, but separated and living alone."
+        "mood": "ok",
+        "moodAndPovertyReason": "Best income and best-controlled health of his futures, own bike and shorter days; separated and alone in the evenings, but not worn down as in AI Boom and Fractured."
       },
       "turningPoints": [
         {
@@ -5246,8 +5438,7 @@
             "type": "drawn-event",
             "kind": "ill",
             "drawnYear": 2032,
-            "probability": 8,
-            "shifted": 0
+            "probability": 9
           }
         },
         {
@@ -5257,8 +5448,7 @@
             "type": "drawn-event",
             "kind": "separated",
             "drawnYear": 2034,
-            "probability": 14,
-            "shifted": 0
+            "probability": 16
           }
         },
         {
@@ -5274,7 +5464,7 @@
         }
       ],
       "jobChanges": "AI dispatch spreads, but cheaper electric bikes and steady demand keep his earnings up; robots take fewer routes than in AI Boom.",
-      "differsFromOtherFutures": "Highest income band (lower-mid) and best health control of his futures; the separation is the same in all three, so mood stays low."
+      "differsFromOtherFutures": "Highest income band (lower-mid) and best health control of his futures; the separation is the same in all three, but here money and health hold, so his mood is ok rather than low."
     },
     "w05": {
       "name": "Grace Wanjiru",
@@ -5325,8 +5515,7 @@
             "type": "drawn-event",
             "kind": "died",
             "drawnYear": 2032,
-            "probability": 38,
-            "shifted": 0
+            "probability": 45
           }
         },
         {
@@ -5432,7 +5621,7 @@
             "future": "managed",
             "level": "world",
             "year": 2040,
-            "title": "World happiness reaches 5.85, up from 5.44 in 2026"
+            "title": "World happiness reaches 5.78, up from 5.44 in 2026"
           }
         }
       ]
@@ -5450,11 +5639,21 @@
         "poor": false,
         "place": "Osaka, his own flat",
         "health": "Chronic heart failure (diagnosed 2030), stable",
-        "household": "Lives alone with daily home-care visits; visits Keiko (86) three times a week; Yumi (58) visits often",
+        "household": "Widowed since 2028 (Keiko died at 74); lives alone with daily home-care visits; Yumi (58) visits often",
         "mood": "low",
-        "moodAndPovertyReason": "Illness and Keiko's decline weigh most, though he is less isolated than in AI Boom."
+        "moodAndPovertyReason": "Frail with heart failure at 88 and twelve years a widower; less alone than in AI Boom thanks to the centre and Yumi, but illness and age weigh most."
       },
       "turningPoints": [
+        {
+          "year": 2028,
+          "event": "Keiko dies in her care home at 74.",
+          "anchor": {
+            "type": "drawn-relative-death",
+            "person": "Keiko",
+            "drawnYear": 2028,
+            "probability": 90
+          }
+        },
         {
           "year": 2030,
           "event": "Diagnosed with chronic heart failure.",
@@ -5462,8 +5661,7 @@
             "type": "drawn-event",
             "kind": "ill",
             "drawnYear": 2030,
-            "probability": 58,
-            "shifted": 0
+            "probability": 63
           }
         },
         {
@@ -5479,7 +5677,7 @@
         },
         {
           "year": 2036,
-          "event": "Loneliness keeps falling; volunteers from his centre visit him on the days he cannot get to Keiko.",
+          "event": "Loneliness keeps falling; volunteers from his centre visit him on the days he cannot get out.",
           "anchor": {
             "type": "indicator",
             "future": "managed",
@@ -5502,33 +5700,16 @@
         }
       ],
       "jobChanges": "Retired; AI and robots change his care, not work.",
-      "differsFromOtherFutures": "Still at home and visiting Keiko; less alone than in AI Boom, alive unlike Fractured. Mood is low as in AI Boom because the illness and Keiko's dementia are the same.",
+      "differsFromOtherFutures": "Widowed in 2028 as in all futures; at home with carers, the community centre and Yumi nearby, so less alone than in AI Boom; alive, unlike Fractured. Mood is low as in AI Boom because widowhood, heart failure and age are the same.",
       "relativeTrajectory": [
         {
-          "year": 2032,
-          "line": "Keiko no longer recognises Yumi.",
+          "year": 2028,
+          "line": "Keiko dies in her care home at 74.",
           "anchor": {
-            "type": "drawn-relative-survival",
+            "type": "drawn-relative-death",
             "person": "Keiko",
-            "note": "No death drawn for her to 2040; staged decline follows base-rate progression of advanced dementia."
-          }
-        },
-        {
-          "year": 2037,
-          "line": "Keiko recognises Hiroshi only on some days.",
-          "anchor": {
-            "type": "drawn-relative-survival",
-            "person": "Keiko",
-            "note": "No death drawn for her to 2040; staged decline follows base-rate progression of advanced dementia."
-          }
-        },
-        {
-          "year": 2040,
-          "line": "Keiko is mostly bedbound.",
-          "anchor": {
-            "type": "drawn-relative-survival",
-            "person": "Keiko",
-            "note": "No death drawn for her to 2040; staged decline follows base-rate progression of advanced dementia."
+            "drawnYear": 2028,
+            "probability": 90
           }
         }
       ]
@@ -5558,8 +5739,7 @@
             "type": "drawn-event",
             "kind": "lostJob",
             "drawnYear": 2030,
-            "probability": 35,
-            "shifted": 0
+            "probability": 35
           }
         },
         {
@@ -5598,7 +5778,7 @@
         }
       ],
       "jobChanges": "AI design tools help with grid studies; she spends more time on site and on permits than in AI Boom.",
-      "differsFromOtherFutures": "Same one-year gap as AI Boom, then a steadier, less well-paid engineering job; living on her own."
+      "differsFromOtherFutures": "The only future where she works as an engineer: the same one-year gap as the others, then a paid training scheme and a junior post; out of work in 2040 in AI Boom and Fractured."
     },
     "w08": {
       "name": "Jessica Turner",
@@ -5680,8 +5860,7 @@
             "type": "drawn-event",
             "kind": "ill",
             "drawnYear": 2030,
-            "probability": 11,
-            "shifted": 0
+            "probability": 12
           }
         },
         {
@@ -5747,8 +5926,7 @@
             "type": "drawn-event",
             "kind": "newPartner",
             "drawnYear": 2031,
-            "probability": 73,
-            "shifted": 0
+            "probability": 73
           }
         },
         {
@@ -5758,8 +5936,7 @@
             "type": "drawn-event",
             "kind": "lostJob",
             "drawnYear": 2035,
-            "probability": 27,
-            "shifted": 0
+            "probability": 27
           }
         },
         {
@@ -5793,13 +5970,12 @@
             "type": "drawn-relative-death",
             "person": "Rosa",
             "drawnYear": 2039,
-            "text": "w10 grandmother Rosa (80) dies 2039 (p 68%)",
-            "shifted": 0
+            "probability": 71
           }
         }
       ],
       "jobChanges": "AI screening tools let her check blood pressure, sugar and eyes on home visits; she spends more time with patients and less on paperwork.",
-      "differsFromOtherFutures": "The only future where she is employed in 2040 and has a child."
+      "differsFromOtherFutures": "The only future where she has a child; re-employed within a year in all three futures, here in a public community post."
     },
     "r01": {
       "name": "Gheorghe Dumitrache",
@@ -5866,7 +6042,7 @@
         }
       ],
       "jobChanges": "Marius farms with GPS tractors and AI irrigation advice; Gheorghe does the jobs he likes.",
-      "differsFromOtherFutures": "The only future with family back home and the farm still worked by them."
+      "differsFromOtherFutures": "The only future with Viorica alive (no death drawn for her here), family back home and the farm still worked by them."
     },
     "r02": {
       "name": "Ioana Mureșan",
@@ -5928,7 +6104,7 @@
             "type": "drawn-event",
             "kind": "separated",
             "drawnYear": 2035,
-            "probability": 14,
+            "probability": 16,
             "shifted": 0
           }
         },
@@ -6011,7 +6187,7 @@
         }
       ],
       "jobChanges": "AI screening and charting free time; she runs a larger unit and plans staffing.",
-      "differsFromOtherFutures": "Highest pay and role of her futures; mood ok in all three because her work and marriage are stable everywhere."
+      "differsFromOtherFutures": "Highest pay and role of her futures; mood ok, below AI Boom, because as head nurse at 60 she works long weeks; above Fractured only in pay and staffing, not in hours."
     },
     "r04": {
       "name": "Andrei Stan",
@@ -6049,7 +6225,7 @@
             "type": "drawn-event",
             "kind": "lostJob",
             "drawnYear": 2030,
-            "probability": 29,
+            "probability": 28,
             "shifted": 0
           }
         },
@@ -6223,7 +6399,7 @@
         }
       ],
       "jobChanges": "Robots take welding and painting; he maintains them and runs quality checks.",
-      "differsFromOtherFutures": "Highest income of his futures; good mood in all three but for different reasons (promotion, emigration, retraining)."
+      "differsFromOtherFutures": "Highest income of his futures; good mood as in AI Boom (retraining here, promotion there), while Fractured keeps him on short weeks and only ok."
     },
     "r07": {
       "name": "Maria Ionescu",
@@ -6238,9 +6414,9 @@
         "poor": true,
         "place": "Galați, her flat",
         "health": "Heart failure (diagnosed 2035), well controlled",
-        "household": "Lives alone; sings in a pensioners' choir; Simona (58) calls weekly",
-        "mood": "low",
-        "moodAndPovertyReason": "Still just below the poverty line and ill, alone; less isolated than elsewhere."
+        "household": "Lives alone; sings in a pensioners' choir twice a week; Simona (58) calls weekly",
+        "mood": "ok",
+        "moodAndPovertyReason": "Still just below the poverty line, but minimum-pension rises cover bills and medicines, her heart failure is well controlled and the choir gets her out."
       },
       "turningPoints": [
         {
@@ -6272,7 +6448,7 @@
             "type": "drawn-event",
             "kind": "ill",
             "drawnYear": 2035,
-            "probability": 52,
+            "probability": 58,
             "shifted": 0
           }
         },
@@ -6289,7 +6465,7 @@
         }
       ],
       "jobChanges": "Retired; AI screening at her doctor's finds her illness early.",
-      "differsFromOtherFutures": "Same poverty and mood as elsewhere: her pension, age and illness barely change by future; best health control and social life here."
+      "differsFromOtherFutures": "Same poverty as elsewhere (her pension stays just below the line), but the best heart care and a social life lift her mood to ok; low in AI Boom and Fractured."
     },
     "r08": {
       "name": "Vasile Ungureanu",
@@ -6329,7 +6505,7 @@
             "type": "drawn-event",
             "kind": "died",
             "drawnYear": 2030,
-            "probability": 18,
+            "probability": 19,
             "shifted": 0
           }
         },
@@ -6498,7 +6674,7 @@
             "type": "drawn-event",
             "kind": "newPartner",
             "drawnYear": 2030,
-            "probability": 66,
+            "probability": 64,
             "shifted": 0
           }
         },
@@ -6547,15 +6723,15 @@
       "end2040": {
         "alive": true,
         "status": "retired",
-        "work": "Retired from fishing; still helps Costel and Mihaela run the guesthouse",
+        "work": "Retired from fishing in 2037; Costel and Mihaela run the family guesthouse",
         "field": "services (retired)",
         "income": "lower-mid",
         "poor": false,
         "place": "Sfântu Gheorghe, Danube Delta",
-        "health": "no chronic illness; age-typical",
+        "health": "Parkinson's disease (diagnosed 2037), treated, with video check-ups from a Tulcea neurologist",
         "household": "Lives with Ana (76); Costel (50) and Mihaela (48) next door",
-        "mood": "good",
-        "moodAndPovertyReason": "Healthy for his age, family business busy, not poor."
+        "mood": "ok",
+        "moodAndPovertyReason": "Not poor on two pensions and a share of the family guesthouse, family next door and regular treatment, but Parkinson's ended his fishing and slows him each year."
       },
       "turningPoints": [
         {
@@ -6582,13 +6758,12 @@
         },
         {
           "year": 2037,
-          "event": "At 75 he stops fishing; Costel leaves the shipyard to work in the guesthouse.",
+          "event": "Diagnosed with Parkinson's disease by a neurologist in Tulcea; he stops fishing and Costel leaves the shipyard to work in the guesthouse.",
           "anchor": {
-            "type": "headline",
-            "future": "managed",
-            "level": "romania",
-            "year": 2037,
-            "title": "Grandparents' clubs and choirs boom as people retire later"
+            "type": "drawn-event",
+            "kind": "ill",
+            "drawnYear": 2037,
+            "probability": 40
           }
         },
         {
@@ -6603,8 +6778,8 @@
           }
         }
       ],
-      "jobChanges": "AI booking and tour-planning apps fill the guesthouse; the family does the work.",
-      "differsFromOtherFutures": "The only future with no illness drawn for him (no ill event in Managed), the business kept in the family and no poverty."
+      "jobChanges": "AI booking and tour-planning apps fill the guesthouse; after his diagnosis Costel and Mihaela do the work.",
+      "differsFromOtherFutures": "Parkinson's is drawn in 2037 in all three futures (same incidence); only here the guesthouse stays open in the family, treatment is regular and he is not poor, so ok rather than low."
     },
     "b01": {
       "name": "Ilinca Vasilescu",
@@ -6620,8 +6795,8 @@
         "place": "Converted office block flat, Sector 1",
         "health": "no chronic illness",
         "household": "Single, lives alone",
-        "mood": "ok",
-        "moodAndPovertyReason": "Secure job and affordable rent; earns less than she did in 2026."
+        "mood": "good",
+        "moodAndPovertyReason": "Secure public job she values, fair rent in a flat she likes and a shorter commute; earns less than in 2026, but more of her life is her own."
       },
       "turningPoints": [
         {
@@ -6671,7 +6846,7 @@
         }
       ],
       "jobChanges": "AI handles routine design; she designs services with a human fall-back and tests them with residents.",
-      "differsFromOtherFutures": "Public-sector security and lower rent; same mood band as other futures for different reasons."
+      "differsFromOtherFutures": "Public-sector security and fair rent; the only future where she ends happy, though her pay is below 2026. Slowest re-employment of her three (2028 to 2030), bridged by the city's free course."
     },
     "b02": {
       "name": "Dumitru Neagu",
@@ -6688,7 +6863,7 @@
         "poor": false,
         "place": "Pantelimon, Sector 2",
         "health": "Died of a stroke in 2029, aged 70",
-        "household": "Mariana died in 2040 in shared accessible housing for older people",
+        "household": "Mariana (80) lives in shared accessible housing for older people near her old street, with a carer on call",
         "mood": "n/a",
         "moodAndPovertyReason": "Dead."
       },
@@ -6700,8 +6875,19 @@
             "type": "drawn-event",
             "kind": "died",
             "drawnYear": 2029,
-            "probability": 66,
+            "probability": 69,
             "shifted": 0
+          }
+        },
+        {
+          "year": 2031,
+          "event": "A city top-up lifts Mariana's income above the poverty line.",
+          "anchor": {
+            "type": "headline",
+            "future": "managed",
+            "level": "bucharest",
+            "year": 2031,
+            "title": "Bucharest relative poverty falls to 4.8%"
           }
         },
         {
@@ -6725,21 +6911,10 @@
             "year": 2038,
             "title": "Shared housing for older people spreads in the capital"
           }
-        },
-        {
-          "year": 2040,
-          "event": "Mariana dies at 80.",
-          "anchor": {
-            "type": "drawn-relative-death",
-            "person": "Mariana",
-            "drawnYear": 2040,
-            "text": "b02 wife Mariana (66) dies 2040 (p 41%)",
-            "shifted": 0
-          }
         }
       ],
       "jobChanges": "No work change.",
-      "differsFromOtherFutures": "Same death; Mariana best supported.",
+      "differsFromOtherFutures": "Same death; Mariana best supported: home care, then shared housing, and a pension that covers her medicines.",
       "familyAfterDeath": [
         {
           "year": 2030,
@@ -6854,13 +7029,25 @@
         },
         {
           "year": 2040,
-          "line": "Mariana dies at 80.",
+          "line": "Mariana (80) lives in shared housing with a carer on call; her pension covers her medicines.",
           "anchor": {
-            "type": "drawn-relative-death",
+            "type": "indicator",
+            "future": "managed",
+            "level": "bucharest",
+            "id": "povertyRate",
+            "year": 2040,
+            "value": 4
+          }
+        }
+      ],
+      "relativeTrajectory": [
+        {
+          "year": 2040,
+          "line": "Mariana is alive at 80, in shared housing for older people.",
+          "anchor": {
+            "type": "drawn-relative-survival",
             "person": "Mariana",
-            "drawnYear": 2040,
-            "text": "b02 wife Mariana (66) dies 2040 (p 41%)",
-            "shifted": 0
+            "note": "No death drawn for her to 2040: each relative is now drawn on their own (draws.json plan.managed._relatives lists none for b02). The old plan had her die with p 41%."
           }
         }
       ]
@@ -6929,7 +7116,7 @@
         }
       ],
       "jobChanges": "AI handles routine transactions and paperwork; her retrained staff give advice, and she manages them on a four-day week.",
-      "differsFromOtherFutures": "Keeps her team, unlike AI Boom; better pay and hours than Fractured. Good mood in all three because her job, partner and home hold everywhere."
+      "differsFromOtherFutures": "Keeps her team, unlike AI Boom; better pay and hours than Fractured. Good here and in Fractured (job secure, partner); ok in AI Boom, where she cuts her own staff."
     },
     "b04": {
       "name": "Oksana Melnyk",
@@ -6946,7 +7133,7 @@
         "health": "no chronic illness",
         "household": "Taras (52) and Danylo (24)",
         "mood": "good",
-        "moodAndPovertyReason": "Upskilled, better pay, family together."
+        "moodAndPovertyReason": "Upskilled, better pay, family living together."
       },
       "turningPoints": [
         {
@@ -6978,7 +7165,7 @@
             "type": "drawn-event",
             "kind": "newPartner",
             "drawnYear": 2035,
-            "probability": 56,
+            "probability": 57,
             "shifted": 0
           }
         },
@@ -7011,8 +7198,8 @@
         "place": "Rahova, Sector 5, shared flat",
         "health": "no chronic illness",
         "household": "Alone in Bucharest; Sita (43) and Asha (19) in Pokhara",
-        "mood": "low",
-        "moodAndPovertyReason": "Employed but still 14 years apart from family."
+        "mood": "ok",
+        "moodAndPovertyReason": "Steady job since 2036 after only a year out, not poor, saving for the house in Pokhara; misses Sita and Asha after 14 years apart."
       },
       "turningPoints": [
         {
@@ -7061,7 +7248,7 @@
         }
       ],
       "jobChanges": "Moves from pouring concrete to fitting rooftop solar; the work is lighter but pays slightly less.",
-      "differsFromOtherFutures": "The only future where he is employed and not poor in 2040; still low mood after 14 years apart from his family."
+      "differsFromOtherFutures": "The only future where he is back in steady work within a year; not poor, and the steadiest of his three, though still apart from his family."
     },
     "b06": {
       "name": "Cristian Marin",
@@ -7112,7 +7299,7 @@
             "type": "drawn-event",
             "kind": "died",
             "drawnYear": 2037,
-            "probability": 24,
+            "probability": 25,
             "shifted": 0
           }
         },
@@ -7161,7 +7348,7 @@
             "future": "managed",
             "level": "bucharest",
             "year": 2040,
-            "title": "Bucharest happiness reaches 7.2, up from 6.8 in 2026"
+            "title": "Bucharest happiness reaches 7.14, up from 6.8 in 2026"
           }
         }
       ]
@@ -7173,15 +7360,15 @@
       "end2040": {
         "alive": true,
         "status": "employed",
-        "work": "Head of maths at her high school in Tei",
+        "work": "Maths teacher at an international school in Brussels",
         "field": "education",
-        "income": "middle",
+        "income": "upper-mid",
         "poor": false,
-        "place": "Tei, Sector 2",
+        "place": "Brussels, Belgium",
         "health": "no chronic illness",
-        "household": "Bogdan (51) and Eva (16)",
-        "mood": "good",
-        "moodAndPovertyReason": "Promoted, family settled at home."
+        "household": "Bogdan (51), an AI auditor, and Eva (16)",
+        "mood": "ok",
+        "moodAndPovertyReason": "Comfortable and the family is together, but they moved for Bogdan's job; she left the maths course she led in Tei and starts again at the bottom of a new department."
       },
       "turningPoints": [
         {
@@ -7197,6 +7384,17 @@
         },
         {
           "year": 2034,
+          "event": "Outsourcing hubs retrain staff for AI oversight; demand for Bogdan's AI-audit skills grows.",
+          "anchor": {
+            "type": "headline",
+            "future": "managed",
+            "level": "romania",
+            "year": 2034,
+            "title": "Outsourcing hubs retrain staff for AI oversight work"
+          }
+        },
+        {
+          "year": 2034,
           "event": "Machines do over a third of tasks in the city; her school rewrites its maths course around AI and she leads the change.",
           "anchor": {
             "type": "indicator",
@@ -7208,30 +7406,30 @@
           }
         },
         {
-          "year": 2036,
-          "event": "AI tutors in every school; she spends more time on projects.",
+          "year": 2035,
+          "event": "A Brussels firm that audits AI systems under EU rules hires Bogdan; the family emigrates.",
           "anchor": {
-            "type": "headline",
-            "future": "managed",
-            "level": "bucharest",
-            "year": 2036,
-            "title": "AI tutors in every Bucharest school"
+            "type": "drawn-event",
+            "kind": "emigrated",
+            "drawnYear": 2035,
+            "probability": 5,
+            "shifted": 0
           }
         },
         {
           "year": 2039,
-          "event": "Promoted to head of maths as AI use becomes near-universal among pupils and parents.",
+          "event": "Romania's schools adopt AI tutors in every classroom; teachers outside Bucharest ask her for the course she wrote in Tei.",
           "anchor": {
             "type": "headline",
             "future": "managed",
-            "level": "bucharest",
+            "level": "romania",
             "year": 2039,
-            "title": "Nearly four in five Bucharest adults use AI tools"
+            "title": "Romania's schools adopt AI tutors in every classroom"
           }
         }
       ],
-      "jobChanges": "AI tutors do drills and marking; she teaches projects and runs the department.",
-      "differsFromOtherFutures": "The only future where she stays in Bucharest, and the only one with a promotion."
+      "jobChanges": "In Bucharest AI tutors took over drills and she rebuilt the maths course around AI; in Brussels she teaches maths in English at an international school.",
+      "differsFromOtherFutures": "Emigrates as in the other futures, but pulled by Bogdan's AI-audit career rather than her own pay (AI Boom) or safety (Fractured); she leaves the course she led in Tei and no longer heads a department."
     },
     "b08": {
       "name": "Mihai Dobre",
@@ -7292,7 +7490,7 @@
             "type": "drawn-event",
             "kind": "newPartner",
             "drawnYear": 2036,
-            "probability": 69,
+            "probability": 67,
             "shifted": 0
           }
         }
@@ -7325,8 +7523,9 @@
             "type": "drawn-relative-death",
             "person": "Elisabeta",
             "drawnYear": 2028,
-            "text": "b09 mother Elisabeta (84) dies 2028 (p 84%)",
-            "shifted": 0
+            "text": "b09 mother Elisabeta (84) dies 2028 (p 81%)",
+            "shifted": 0,
+            "probability": 81
           }
         },
         {
@@ -7402,7 +7601,7 @@
             "type": "drawn-event",
             "kind": "lostJob",
             "drawnYear": 2029,
-            "probability": 31,
+            "probability": 30,
             "shifted": 0
           }
         },
@@ -7430,14 +7629,15 @@
         }
       ],
       "jobChanges": "AI plans menus and orders for patients' diets; he manages cooks, suppliers and hygiene checks.",
-      "differsFromOtherFutures": "A salaried public job with middle pay: steadier than Fractured, lower paid than AI Boom."
+      "differsFromOtherFutures": "A salaried public job with middle pay: the only future where he is still working in 2040."
     }
   },
   "_checks": {
     "notes": [
       "Dead characters count in neither mood nor poverty; targets are rescaled to the living count (population-mix 2040 % × living, largest remainder), and the original 10-person quota is shown too.",
-      "Emigrants (b07 ai-boom/fractured, r06 fractured) are counted in their home level.",
-      "Poor = below the level's poverty measure: world = extreme poverty (World Bank $3/day line, as povertyRate at world level); Romania and Bucharest = at-risk-of-poverty (relative). No world character is in extreme poverty in 2040 (Grace, the one Sub-Saharan farmer, dies 2032 in every future)."
+      "Emigrants (b07 in all three futures; managed 2035 drawn after the emigration rule was tied to net migration) are counted in their home level. r06 no longer emigrates in fractured.",
+      "Poor = below the level's poverty measure: world = extreme poverty (World Bank $3/day line, as povertyRate at world level); Romania and Bucharest = at-risk-of-poverty (relative). No world character is in extreme poverty in 2040 (Grace, the one Sub-Saharan farmer, dies 2032 in every future).",
+      "Re-planned on 2026-12-04 after the content review: engine fixes (WHO 2019 life tables, independent relative deaths, p>=0.9 always kept, no unsourced illness/separation multipliers, emigration from net migration), and moods re-derived per person chain; mood and poverty counts within ±1 of quotas scaled to the living."
     ],
     "ai-boom world": {
       "living": 9,
@@ -7450,14 +7650,14 @@
         "good": 2
       },
       "moodTargetRescaled": {
-        "ok": 4,
-        "good": 2,
-        "low": 3
+        "low": 3,
+        "good": 3,
+        "ok": 3
       },
       "moodQuota10": {
-        "ok": 5,
         "low": 3,
-        "good": 2
+        "good": 3,
+        "ok": 4
       },
       "moodWithin1": true,
       "poor": [],
@@ -7466,7 +7666,7 @@
       "poorExpected10": 0.7,
       "poorWithin1": true,
       "unemployed2040": [
-        "w08"
+        "w07"
       ],
       "emigrated": [],
       "unemploymentRate2040": 5.7
@@ -7482,14 +7682,14 @@
         "good": 3
       },
       "moodTargetRescaled": {
-        "good": 3,
-        "ok": 4,
-        "low": 2
+        "low": 1.8,
+        "good": 3.6,
+        "ok": 3.6
       },
       "moodQuota10": {
-        "ok": 5,
-        "good": 3,
-        "low": 2
+        "low": 2,
+        "good": 4,
+        "ok": 4
       },
       "moodWithin1": true,
       "poor": [
@@ -7497,7 +7697,7 @@
         "r10"
       ],
       "poorCount": 2,
-      "poorExpectedRescaled": 1.75,
+      "poorExpectedRescaled": 1.71,
       "poorExpected10": 1.9,
       "poorWithin1": true,
       "unemployed2040": [],
@@ -7516,25 +7716,23 @@
         "good": 3
       },
       "moodTargetRescaled": {
-        "good": 3,
-        "low": 2,
-        "ok": 3
+        "low": 1.6,
+        "good": 3.2,
+        "ok": 3.2
       },
       "moodQuota10": {
+        "low": 2,
         "good": 4,
-        "ok": 4,
-        "low": 2
+        "ok": 4
       },
       "moodWithin1": true,
-      "poor": [
-        "b05"
-      ],
-      "poorCount": 1,
-      "poorExpectedRescaled": 0.5,
+      "poor": [],
+      "poorCount": 0,
+      "poorExpectedRescaled": 0.48,
       "poorExpected10": 0.6,
       "poorWithin1": true,
       "unemployed2040": [
-        "b05"
+        "b10"
       ],
       "emigrated": [
         "b07"
@@ -7548,14 +7746,14 @@
         "w06 (2032)"
       ],
       "moods": {
-        "low": 3,
-        "ok": 4,
+        "low": 4,
+        "ok": 3,
         "good": 1
       },
       "moodTargetRescaled": {
         "low": 3,
-        "good": 2,
-        "ok": 3
+        "ok": 3,
+        "good": 2
       },
       "moodQuota10": {
         "low": 4,
@@ -7563,13 +7761,15 @@
         "good": 2
       },
       "moodWithin1": true,
-      "poor": [],
-      "poorCount": 0,
+      "poor": [
+        "w07"
+      ],
+      "poorCount": 1,
       "poorExpectedRescaled": 0.92,
       "poorExpected10": 1.2,
       "poorWithin1": true,
       "unemployed2040": [
-        "w08"
+        "w07"
       ],
       "emigrated": [],
       "unemploymentRate2040": 6
@@ -7585,9 +7785,9 @@
         "good": 2
       },
       "moodTargetRescaled": {
-        "ok": 4,
-        "low": 3,
-        "good": 2
+        "low": 2.7,
+        "good": 2.7,
+        "ok": 3.6
       },
       "moodQuota10": {
         "low": 3,
@@ -7597,17 +7797,14 @@
       "moodWithin1": true,
       "poor": [
         "r01",
-        "r07",
-        "r10"
+        "r07"
       ],
-      "poorCount": 3,
+      "poorCount": 2,
       "poorExpectedRescaled": 1.98,
       "poorExpected10": 2.2,
       "poorWithin1": true,
       "unemployed2040": [],
-      "emigrated": [
-        "r06"
-      ],
+      "emigrated": [],
       "unemploymentRate2040": 8.1
     },
     "fractured bucharest": {
@@ -7622,9 +7819,9 @@
         "good": 2
       },
       "moodTargetRescaled": {
-        "good": 3,
-        "ok": 3,
-        "low": 2
+        "low": 2.4,
+        "ok": 3.2,
+        "good": 2.4
       },
       "moodQuota10": {
         "low": 3,
@@ -7633,15 +7830,14 @@
       },
       "moodWithin1": true,
       "poor": [
-        "b05",
-        "b09"
+        "b05"
       ],
-      "poorCount": 2,
-      "poorExpectedRescaled": 0.6,
+      "poorCount": 1,
+      "poorExpectedRescaled": 0.64,
       "poorExpected10": 0.8,
       "poorWithin1": true,
       "unemployed2040": [
-        "b05"
+        "b10"
       ],
       "emigrated": [
         "b07"
@@ -7654,14 +7850,14 @@
         "w05 (2032)"
       ],
       "moods": {
-        "low": 2,
-        "ok": 4,
+        "low": 1,
+        "ok": 5,
         "good": 3
       },
       "moodTargetRescaled": {
         "good": 3,
-        "low": 2,
-        "ok": 4
+        "ok": 4,
+        "low": 2
       },
       "moodQuota10": {
         "good": 3,
@@ -7684,14 +7880,14 @@
         "r08 (2030)"
       ],
       "moods": {
-        "low": 1,
-        "ok": 3,
-        "good": 5
+        "low": 0,
+        "ok": 5,
+        "good": 4
       },
       "moodTargetRescaled": {
-        "good": 4,
-        "low": 1,
-        "ok": 4
+        "good": 3.6,
+        "ok": 4.5,
+        "low": 0.9
       },
       "moodQuota10": {
         "good": 4,
@@ -7717,14 +7913,14 @@
         "b06 (2037)"
       ],
       "moods": {
-        "low": 1,
-        "ok": 3,
+        "low": 0,
+        "ok": 4,
         "good": 4
       },
       "moodTargetRescaled": {
         "ok": 4,
-        "good": 3,
-        "low": 1
+        "low": 0.8,
+        "good": 3.2
       },
       "moodQuota10": {
         "ok": 5,
@@ -7738,31 +7934,23 @@
       "poorExpected10": 0.4,
       "poorWithin1": true,
       "unemployed2040": [],
-      "emigrated": [],
+      "emigrated": [
+        "b07"
+      ],
       "unemploymentRate2040": 2.9
     },
     "similarEndingsJustified": [
-      "w02 same status/poor/mood/city: High pay as in AI Boom but with half his team kept; mood stays ok because of his father's death and workload. Mood is the same in all futures: his events (no job loss) barely differ.",
-      "w04 same status/poor/mood/city: Highest income band (lower-mid) and best health control of his futures; the separation is the same in all three, so mood stays low.",
-      "w05 same status/income/poor/mood/city: Same death; here Brian gets further in education and Njeri stays abroad legally.",
-      "w10 same status/poor/mood/city: The only future where she is employed in 2040 and has a child.",
-      "r03 same status/poor/mood/city: Highest pay and role of her futures; mood ok in all three because her work and marriage are stable everywhere.",
-      "r04 same status/poor/mood/city: Same pay band as AI Boom, but owns his flat and works in rebuilding cargo rather than wind.",
-      "r07 same status/income/poor/mood/city: Same poverty and mood as elsewhere: her pension, age and illness barely change by future; best health control and social life here.",
-      "r08 same status/income/poor/mood/city: Same death; here Ionuț returns home.",
-      "b01 same status/poor/mood/city: Public-sector security and lower rent; same mood band as other futures for different reasons.",
-      "b02 same status/income/poor/mood/city: Same death; Mariana best supported.",
-      "b03 same status/poor/mood/city: Keeps her team, unlike AI Boom; better pay and hours than Fractured. Good mood in all three because her job, partner and home hold everywhere.",
-      "b06 same status/income/poor/mood/city: Same death in all futures; here Gabriela works a four-day week and Alex lives nearby.",
-      "b08 same status/poor/mood/city: Public AI oversight on a four-day week; pay like AI Boom, shorter hours. Same good mood in all three: his draws (no job loss, new partner) are the same."
+      "w08 ok in all three: after removing the hand-made job loss no job loss is drawn in any future; she keeps an auditing role on frozen pay (boom) or a cut team (fractured) and her household barely differs.",
+      "r04 ok in all three: permanent job and not poor everywhere; fractured is worse (lower pay, still in his parents flat) but nothing in his chain supports good or low.",
+      "r09 good in all three: a doctor where doctors are short in every future, with Paul; her pay and hours differ by future, not her outlook.",
+      "b08 good in all three: no job loss drawn in any future, Daria drawn in all three, and a growing niche of public AI oversight in each."
     ],
     "assumptions": [
       "b04 newPartner 2035 = Taras rejoining the household (the simulator treated her as unpartnered); no separation or death added. Managed: he lives apart 2028-35 doing rebuilding work in Odesa.",
       "b05 stays in Bucharest while unemployed on the assumption of Romanian long-term residence after 5 years of legal stay (not verified online here).",
       "r09 lostJob 2038 = her medical residency ends without a funded post (medicine 2027-33, residency 2033-38).",
       "w07 lostJob 2030 = simulator graduation with no job found; w10 graduates 2028, b08 2030.",
-      "b10 lostJob 2029 = he closes or sells his two bistros, with a cause per future.",
-      "Coordinator fix: w10 drawn unemployed-2040 (ai-boom, fractured) moved to w08 Jessica (office/medical billing, highest AI exposure and highest simulated unemployed-2040 probability among world characters: 15% ai-boom, 13% fractured; no world character with a drawn lostJob fits). Her job loss is added, anchored to tasksAutomatedShare 2036 (ai-boom) and the 2035 \"Machines now do 30.1%\" headline (fractured). Lucía keeps her 2036 lostJob and is re-employed as a nurse in 2037.",
+      "b10 lostJob 2029 = he closes or sells his two bistros, with a cause per future. Unemployed in 2040 (boom, fractured) comes through a later loss: a delivery platform buys his chain in 2038 (boom); the base canteen is outsourced in 2039 (fractured). Staying out of work from 2029 to 2040 has about 1% probability in the simulation, so a later loss is the likelier path.",
       "r04 fractured lostJob shifted 2030->2031 to the Black Sea mines headline year; no other dice moved.",
       "Births are not in the dice; tied to birthsPerWoman: Sofia (r02, 2027) and Nneka (w01; 2033/2034/2032) in all futures, Matei (r02, 2032) and Santiago (w10, 2037) in Managed only.",
       "Relatives coming home (Marius r01 managed 2032, Ionuț r08 managed 2032, Njeri w05 fractured 2032) follow diaspora/unemployment headlines, not dice.",

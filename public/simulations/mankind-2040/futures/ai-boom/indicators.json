@@ -11,73 +11,73 @@
         "note": "UN WPP 2024 medium variant, 1 July 2026 (8,300,678,395). PRB 2026 Data Sheet gives a lower 8.24 billion."
       },
       "2027": {
-        "value": 8367496676,
+        "value": 8369094344,
         "confidence": "speculative",
         "assumption": "boom-natality",
-        "note": "UN WPP 2024 medium path, lowered gradually to about 1% below it by 2040 for faster-falling births."
+        "note": "UN WPP 2024 medium path minus the births lost to the lower birth rate (about 33 million by 2040, after child deaths about 0.35% of the total; UN births by year from owid-births-income). The extra people from longer lives (77.0 years by 2040 against the UN's 75.8) are left out, as in man-natality, so the total is if anything slightly low."
       },
       "2028": {
-        "value": 8432063535,
+        "value": 8436452823,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2029": {
-        "value": 8494850481,
+        "value": 8502586061,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2030": {
-        "value": 8556038089,
+        "value": 8567400068,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2031": {
-        "value": 8615691209,
+        "value": 8630783262,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2032": {
-        "value": 8673825548,
+        "value": 8692720588,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2033": {
-        "value": 8730472682,
+        "value": 8753257968,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2034": {
-        "value": 8785669742,
+        "value": 8812486862,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2035": {
-        "value": 8839412928,
+        "value": 8870556278,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2036": {
-        "value": 8891683156,
+        "value": 8927607039,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2037": {
-        "value": 8942435214,
+        "value": 8983638669,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2038": {
-        "value": 8991648027,
+        "value": 9038647306,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2039": {
-        "value": 9039314865,
+        "value": 9092614334,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2040": {
-        "value": 9085418297,
+        "value": 9145481274,
         "confidence": "speculative",
         "assumption": "boom-natality"
       }
@@ -98,70 +98,70 @@
         "value": 2.22,
         "confidence": "speculative",
         "assumption": "boom-natality",
-        "note": "Follows the UN WPP 2024 medium path until youth unemployment and rents rise (from 2028), then falls faster, to about 1.95 by 2040."
+        "note": "UN WPP 2024 medium path (2.23 to 2.13) until 2027, then lowered from 2028, one year after youth unemployment starts to rise, by up to 2.6% (reached in 2035 and held): Sobotka's recession effect of up to about 5% in high- and upper-middle-income countries (about 30% of births), a third of it elsewhere in proportion to AI exposure (ILO: 11% of jobs in low-income against 34% in high-income countries). About 2.08 in 2040."
       },
       "2028": {
-        "value": 2.204,
+        "value": 2.21,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2029": {
-        "value": 2.182,
+        "value": 2.196,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2030": {
-        "value": 2.158,
+        "value": 2.179,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2031": {
-        "value": 2.127,
+        "value": 2.162,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2032": {
-        "value": 2.09,
+        "value": 2.146,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2033": {
-        "value": 2.07,
+        "value": 2.131,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2034": {
-        "value": 2.04,
+        "value": 2.118,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2035": {
-        "value": 2.02,
+        "value": 2.109,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2036": {
-        "value": 2.0,
+        "value": 2.102,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2037": {
-        "value": 1.99,
+        "value": 2.095,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2038": {
-        "value": 1.98,
+        "value": 2.089,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2039": {
-        "value": 1.96,
+        "value": 2.082,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2040": {
-        "value": 1.95,
+        "value": 2.075,
         "confidence": "speculative",
         "assumption": "boom-natality"
       }
@@ -182,7 +182,7 @@
         "value": 31.3,
         "confidence": "speculative",
         "assumption": "boom-natality",
-        "note": "UN WPP 2024 medium path plus up to about 0.45 years for fewer births and longer lives."
+        "note": "UN WPP 2024 medium path plus up to about 0.1 years for fewer births and about 0.1 years for longer lives (77.0 years by 2040, UN 75.8)."
       },
       "2028": {
         "value": 31.6,
@@ -195,57 +195,57 @@
         "assumption": "boom-natality"
       },
       "2030": {
-        "value": 32.1,
+        "value": 32.0,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2031": {
-        "value": 32.3,
+        "value": 32.2,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2032": {
-        "value": 32.6,
+        "value": 32.4,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2033": {
-        "value": 32.8,
+        "value": 32.7,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2034": {
-        "value": 33.0,
+        "value": 32.9,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2035": {
-        "value": 33.3,
+        "value": 33.1,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2036": {
-        "value": 33.5,
+        "value": 33.3,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2037": {
-        "value": 33.7,
+        "value": 33.6,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2038": {
-        "value": 34.0,
+        "value": 33.8,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2039": {
-        "value": 34.2,
+        "value": 34.0,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2040": {
-        "value": 34.4,
+        "value": 34.2,
         "confidence": "speculative",
         "assumption": "boom-natality"
       }
@@ -263,18 +263,18 @@
         "note": "UN WPP 2024 medium variant for 2026."
       },
       "2027": {
-        "value": 10.9,
+        "value": 10.8,
         "confidence": "speculative",
         "assumption": "boom-natality",
-        "note": "UN WPP 2024 medium path plus up to 0.4 points: fewer children and longer lives (77.0 years by 2040, UN 75.8)."
+        "note": "UN WPP 2024 medium path plus about 0.05 points for fewer children and up to 0.3 points for longer lives (77.0 years by 2040, UN 75.8)."
       },
       "2028": {
-        "value": 11.2,
+        "value": 11.1,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2029": {
-        "value": 11.5,
+        "value": 11.4,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
@@ -294,7 +294,7 @@
         "assumption": "boom-natality"
       },
       "2033": {
-        "value": 12.7,
+        "value": 12.6,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
@@ -324,7 +324,7 @@
         "assumption": "boom-natality"
       },
       "2039": {
-        "value": 14.5,
+        "value": 14.4,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
@@ -1507,72 +1507,73 @@
         "note": "WHO Commission on Social Connection 2025: about 1 in 6 people (15.8%) feel lonely, data 2014-2023; carried to 2026."
       },
       "2027": {
-        "value": 16.1,
+        "value": 15.9,
         "confidence": "speculative",
-        "assumption": "boom-social"
+        "assumption": "boom-social",
+        "note": "WHO 2025 level plus two sourced links: fully remote workers are 9 points lonelier than on-site ones (Gallup 2024: 25% against 16%), times the rise in remote work and about 55% of adults in work (+0.4 points by 2040); heavy social-network use adds 6.1 points of loneliness (JRC EU survey), with heavy users of social networks and AI companions assumed to rise by 10 points of adults by 2040 (+0.6 points). About 16.8% in 2040."
       },
       "2028": {
-        "value": 16.4,
+        "value": 16.0,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2029": {
-        "value": 16.8,
+        "value": 16.1,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2030": {
-        "value": 17.3,
+        "value": 16.2,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2031": {
-        "value": 17.8,
+        "value": 16.3,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2032": {
-        "value": 18.4,
+        "value": 16.4,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2033": {
-        "value": 18.9,
+        "value": 16.4,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2034": {
-        "value": 19.4,
+        "value": 16.5,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2035": {
-        "value": 19.9,
+        "value": 16.6,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2036": {
-        "value": 20.4,
+        "value": 16.6,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2037": {
-        "value": 20.8,
+        "value": 16.7,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2038": {
-        "value": 21.2,
+        "value": 16.7,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2039": {
-        "value": 21.6,
+        "value": 16.8,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2040": {
-        "value": 22.0,
+        "value": 16.8,
         "confidence": "speculative",
         "assumption": "boom-social"
       }
@@ -1592,70 +1593,71 @@
       "2027": {
         "value": 5.45,
         "confidence": "speculative",
-        "assumption": "boom-happiness"
+        "assumption": "boom-happiness",
+        "note": "World Happiness Report 2025 model (Table 2.1): 0.328 per log point of GDP per person, 0.032 per year of healthy life expectancy, 2.686 per unit of social support (taken as the loneliness share, one for one), -0.669 per unit of perceived corruption (taken as minus the trust share), plus -0.02 per point of unemployment (Helliwell and Huang 2014). By 2040: income +0.14, health +0.08, unemployment -0.02, loneliness -0.03, trust 0.00; about 5.61."
       },
       "2028": {
-        "value": 5.46,
+        "value": 5.45,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2029": {
-        "value": 5.44,
+        "value": 5.46,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2030": {
-        "value": 5.41,
+        "value": 5.46,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2031": {
-        "value": 5.39,
+        "value": 5.47,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2032": {
-        "value": 5.36,
+        "value": 5.48,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2033": {
-        "value": 5.34,
+        "value": 5.49,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2034": {
-        "value": 5.33,
+        "value": 5.51,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2035": {
-        "value": 5.33,
+        "value": 5.53,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2036": {
-        "value": 5.34,
+        "value": 5.55,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2037": {
-        "value": 5.34,
+        "value": 5.56,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2038": {
-        "value": 5.34,
+        "value": 5.58,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2039": {
-        "value": 5.35,
+        "value": 5.59,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2040": {
-        "value": 5.35,
+        "value": 5.61,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       }
@@ -1755,72 +1757,73 @@
         "assumption": "a-base-trust"
       },
       "2027": {
-        "value": 40.4,
+        "value": 39.9,
         "confidence": "speculative",
-        "assumption": "boom-politics"
+        "assumption": "boom-politics",
+        "note": "2026 level minus 0.7 points for each point unemployment is above 2026 (Algan and others: 5 points more regional unemployment, 3.5 points less trust in parliament). No published size exists for the effect of AI-made disinformation, so none is added. About 39.4% in 2040."
       },
       "2028": {
-        "value": 40.0,
+        "value": 39.9,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2029": {
-        "value": 39.4,
+        "value": 39.7,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2030": {
-        "value": 38.8,
+        "value": 39.6,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2031": {
-        "value": 38.0,
+        "value": 39.4,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2032": {
-        "value": 37.2,
+        "value": 39.3,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2033": {
-        "value": 36.5,
+        "value": 39.2,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2034": {
-        "value": 35.8,
+        "value": 39.2,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2035": {
-        "value": 35.4,
+        "value": 39.2,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2036": {
-        "value": 35.2,
+        "value": 39.3,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2037": {
-        "value": 35.0,
+        "value": 39.3,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2038": {
-        "value": 34.8,
+        "value": 39.3,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2039": {
-        "value": 34.6,
+        "value": 39.4,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2040": {
-        "value": 34.4,
+        "value": 39.4,
         "confidence": "speculative",
         "assumption": "boom-politics"
       }
@@ -2919,70 +2922,70 @@
         "value": 19022000,
         "confidence": "speculative",
         "assumption": "boom-natality",
-        "note": "Previous year plus natural change plus net migration. Natural change moves smoothly from -109,000 (about 141,000 births, 250,000 deaths) to -144,000 in 2040 (about 108,000 births, 252,000 deaths); INS 2025: -104,000."
+        "note": "Previous year plus natural change plus net migration. Natural change moves from -109,000 (about 141,000 births, 250,000 deaths) to about -133,000 in 2040 (about 119,000 births, 252,000 deaths); INS 2025: -104,000. Births follow the boom-natality birth rate and fewer women of childbearing age."
       },
       "2028": {
-        "value": 18985300,
+        "value": 18987400,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2029": {
-        "value": 18930900,
+        "value": 18938200,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2030": {
-        "value": 18859800,
+        "value": 18873200,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2031": {
-        "value": 18777100,
+        "value": 18796600,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2032": {
-        "value": 18686600,
+        "value": 18713200,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2033": {
-        "value": 18592500,
+        "value": 18627100,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2034": {
-        "value": 18494600,
+        "value": 18537100,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2035": {
-        "value": 18393100,
+        "value": 18444400,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2036": {
-        "value": 18289800,
+        "value": 18350800,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2037": {
-        "value": 18183900,
+        "value": 18255400,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2038": {
-        "value": 18076300,
+        "value": 18158100,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2039": {
-        "value": 17965000,
+        "value": 18057800,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2040": {
-        "value": 17851000,
+        "value": 17954600,
         "confidence": "speculative",
         "assumption": "boom-natality"
       }
@@ -3002,70 +3005,71 @@
       "2027": {
         "value": 1.35,
         "confidence": "speculative",
-        "assumption": "boom-natality"
+        "assumption": "boom-natality",
+        "note": "No published path reflects the 2024-25 fall (UN WPP still shows about 1.71), so the no-shock path holds the 2026 level after the 2026 recession dip. From 2029, as youth unemployment rises, births fall by up to 3.25%: Sobotka's up to 5% recession effect scaled by Romania's slower AI pace (0.65 of the world's). About 1.32 in 2040."
       },
       "2028": {
-        "value": 1.33,
+        "value": 1.35,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2029": {
-        "value": 1.31,
+        "value": 1.36,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2030": {
-        "value": 1.3,
+        "value": 1.36,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2031": {
-        "value": 1.29,
+        "value": 1.35,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2032": {
-        "value": 1.27,
+        "value": 1.34,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2033": {
-        "value": 1.26,
+        "value": 1.34,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2034": {
-        "value": 1.25,
+        "value": 1.33,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2035": {
-        "value": 1.23,
+        "value": 1.32,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2036": {
-        "value": 1.22,
+        "value": 1.32,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2037": {
-        "value": 1.21,
+        "value": 1.32,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2038": {
-        "value": 1.21,
+        "value": 1.32,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2039": {
-        "value": 1.2,
+        "value": 1.32,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2040": {
-        "value": 1.2,
+        "value": 1.32,
         "confidence": "speculative",
         "assumption": "boom-natality"
       }
@@ -3086,7 +3090,7 @@
         "value": 44.6,
         "confidence": "speculative",
         "assumption": "boom-natality",
-        "note": "INS 2026 level plus the UN WPP 2024 medium-path increase, plus up to 0.9 years for young emigrants and fewer births."
+        "note": "INS 2026 level plus the UN WPP 2024 medium-path increase, plus up to about 0.8 years for young emigrants and fewer births."
       },
       "2028": {
         "value": 44.8,
@@ -3129,27 +3133,27 @@
         "assumption": "boom-natality"
       },
       "2036": {
-        "value": 47.3,
+        "value": 47.2,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2037": {
-        "value": 47.6,
+        "value": 47.5,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2038": {
-        "value": 47.8,
+        "value": 47.7,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2039": {
-        "value": 48.0,
+        "value": 47.9,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2040": {
-        "value": 48.1,
+        "value": 48.0,
         "confidence": "speculative",
         "assumption": "boom-natality"
       }
@@ -3169,7 +3173,8 @@
       "2027": {
         "value": 20.9,
         "confidence": "speculative",
-        "assumption": "boom-natality"
+        "assumption": "boom-natality",
+        "note": "Rises with ageing and young emigration; slightly lower than it would be with the earlier, lower birth path because of about 100,000 extra births by 2040."
       },
       "2028": {
         "value": 21.2,
@@ -3202,37 +3207,37 @@
         "assumption": "boom-natality"
       },
       "2034": {
-        "value": 23.3,
+        "value": 23.2,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2035": {
-        "value": 23.7,
+        "value": 23.6,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2036": {
-        "value": 24.1,
+        "value": 24.0,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2037": {
-        "value": 24.4,
+        "value": 24.3,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2038": {
-        "value": 24.8,
+        "value": 24.7,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2039": {
-        "value": 25.1,
+        "value": 25.0,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2040": {
-        "value": 25.5,
+        "value": 25.4,
         "confidence": "speculative",
         "assumption": "boom-natality"
       }
@@ -3660,7 +3665,7 @@
         "value": 22,
         "confidence": "estimate",
         "source": "eurostat-genai-2025",
-        "note": "Eurostat: 17.8% of people aged 16-74 used generative AI tools in 2025 (EU 32.7%); recent growth of about 4 points a year gives 22% in 2026."
+        "note": "Eurostat: 17.8% of people aged 16-74 used generative AI tools in 2025 (EU 32.7%); recent growth of about 4 points a year gives 22% in 2026. This survey measure differs from the world figure (Microsoft usage data, ages 15-64): on Microsoft's measure Romania was about 18% in Q2 2026, below the world's 18.8% (source forbes-ro-ms-ai-2026), so the Romanian and world levels should not be compared directly."
       },
       "2027": {
         "value": 26.5,
@@ -4412,70 +4417,71 @@
       "2027": {
         "value": 13.1,
         "confidence": "speculative",
-        "assumption": "boom-social"
+        "assumption": "boom-social",
+        "note": "Same two links as the world (Gallup remote-work gap of 9 points; JRC heavy-use gap of 6.1 points, heavy users up 10 points by 2040) applied to Romania's remote-work rise from 1.5% to 9%. About 14% in 2040."
       },
       "2028": {
-        "value": 13.3,
+        "value": 13.2,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2029": {
-        "value": 13.6,
+        "value": 13.3,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2030": {
-        "value": 14.1,
+        "value": 13.4,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2031": {
-        "value": 14.6,
+        "value": 13.4,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2032": {
-        "value": 15.0,
+        "value": 13.5,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2033": {
-        "value": 15.5,
+        "value": 13.6,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2034": {
-        "value": 15.9,
+        "value": 13.7,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2035": {
-        "value": 16.3,
+        "value": 13.8,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2036": {
-        "value": 16.7,
+        "value": 13.8,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2037": {
-        "value": 17.0,
+        "value": 13.9,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2038": {
-        "value": 17.3,
+        "value": 13.9,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2039": {
-        "value": 17.7,
+        "value": 14.0,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2040": {
-        "value": 18.0,
+        "value": 14.0,
         "confidence": "speculative",
         "assumption": "boom-social"
       }
@@ -4493,72 +4499,73 @@
         "note": "World Happiness Report 2026: Romania 6.629, 34th of about 150 (also ri-whr-2026-romania). Latest available, used for 2026."
       },
       "2027": {
-        "value": 6.62,
-        "confidence": "speculative",
-        "assumption": "boom-happiness"
-      },
-      "2028": {
         "value": 6.65,
         "confidence": "speculative",
-        "assumption": "boom-happiness"
+        "assumption": "boom-happiness",
+        "note": "Same World Happiness Report 2025 model as the world, with Romania's own series. By 2040: income +0.14, health +0.06, unemployment 0.00, loneliness -0.03, trust 0.00; about 6.81. Romania's rating rose 1.6 points in 2012-2025 as incomes grew (owid-happiness), so a rise with 51% more income is in line with its own history."
       },
-      "2029": {
+      "2028": {
         "value": 6.66,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
+      "2029": {
+        "value": 6.67,
+        "confidence": "speculative",
+        "assumption": "boom-happiness"
+      },
       "2030": {
-        "value": 6.64,
+        "value": 6.68,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2031": {
-        "value": 6.61,
+        "value": 6.69,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2032": {
-        "value": 6.58,
+        "value": 6.7,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2033": {
-        "value": 6.55,
+        "value": 6.71,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2034": {
-        "value": 6.52,
+        "value": 6.72,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2035": {
-        "value": 6.51,
+        "value": 6.73,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2036": {
-        "value": 6.52,
+        "value": 6.74,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2037": {
-        "value": 6.53,
+        "value": 6.76,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2038": {
-        "value": 6.53,
+        "value": 6.78,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2039": {
-        "value": 6.54,
+        "value": 6.79,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2040": {
-        "value": 6.54,
+        "value": 6.81,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       }
@@ -4661,70 +4668,71 @@
       "2027": {
         "value": 30.4,
         "confidence": "speculative",
-        "assumption": "boom-politics"
+        "assumption": "boom-politics",
+        "note": "Romania's 2026 level minus 0.7 points for each point its own unemployment is above 2026 (Algan and others), so trust edges up in the 2027-28 rebound, dips slightly at the 2035-36 jobs peak and ends near 30%."
       },
       "2028": {
-        "value": 30.8,
+        "value": 30.5,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2029": {
-        "value": 30.0,
+        "value": 30.5,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2030": {
-        "value": 29.2,
+        "value": 30.4,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2031": {
-        "value": 28.6,
+        "value": 30.3,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2032": {
-        "value": 28.2,
+        "value": 30.1,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2033": {
-        "value": 27.8,
+        "value": 30.0,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2034": {
-        "value": 27.4,
+        "value": 29.9,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2035": {
-        "value": 27.3,
+        "value": 29.8,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2036": {
-        "value": 27.1,
+        "value": 29.8,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2037": {
-        "value": 27.0,
+        "value": 29.9,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2038": {
-        "value": 27.0,
+        "value": 29.9,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2039": {
-        "value": 26.9,
+        "value": 30.0,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2040": {
-        "value": 26.8,
+        "value": 30.1,
         "confidence": "speculative",
         "assumption": "boom-politics"
       }
@@ -5822,70 +5830,70 @@
         "value": 1707500,
         "confidence": "speculative",
         "assumption": "boom-natality",
-        "note": "Previous year plus natural change (smoothly from -7,000 to -10,000 a year: deaths outnumber births in an ageing city) plus the net migration series."
+        "note": "Previous year plus natural change (smoothly from -7,000 to about -9,500 a year: deaths outnumber births in an ageing city) plus the net migration series. Births are estimated at about 8% of Romania's (about 11,000 a year in 2026)."
       },
       "2028": {
-        "value": 1711300,
+        "value": 1711600,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2029": {
-        "value": 1716300,
+        "value": 1716900,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2030": {
-        "value": 1722600,
+        "value": 1723600,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2031": {
-        "value": 1729700,
+        "value": 1731100,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2032": {
-        "value": 1736500,
+        "value": 1738200,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2033": {
-        "value": 1743200,
+        "value": 1745200,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2034": {
-        "value": 1749500,
+        "value": 1751800,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2035": {
-        "value": 1755700,
+        "value": 1758500,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2036": {
-        "value": 1761600,
+        "value": 1764900,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2037": {
-        "value": 1767300,
+        "value": 1771200,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2038": {
-        "value": 1772800,
+        "value": 1777300,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2039": {
-        "value": 1778000,
+        "value": 1783200,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2040": {
-        "value": 1783000,
+        "value": 1788900,
         "confidence": "speculative",
         "assumption": "boom-natality"
       }
@@ -5904,70 +5912,71 @@
       "2027": {
         "value": 1.19,
         "confidence": "speculative",
-        "assumption": "boom-natality"
+        "assumption": "boom-natality",
+        "note": "Holds the 2026 level (1.2) after the 2026 recession dip, then from 2028 falls by up to 5.25% as youth unemployment rises: Sobotka's up to 5% recession effect at Bucharest's 1.05 times the world's AI pace. About 1.14 in 2040."
       },
       "2028": {
-        "value": 1.17,
+        "value": 1.2,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2029": {
-        "value": 1.15,
+        "value": 1.19,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2030": {
-        "value": 1.14,
+        "value": 1.18,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2031": {
-        "value": 1.13,
+        "value": 1.17,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2032": {
-        "value": 1.12,
+        "value": 1.16,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2033": {
-        "value": 1.11,
+        "value": 1.14,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2034": {
-        "value": 1.1,
+        "value": 1.14,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2035": {
-        "value": 1.09,
+        "value": 1.14,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2036": {
-        "value": 1.08,
+        "value": 1.14,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2037": {
-        "value": 1.07,
+        "value": 1.14,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2038": {
-        "value": 1.06,
+        "value": 1.14,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2039": {
-        "value": 1.06,
+        "value": 1.14,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2040": {
-        "value": 1.05,
+        "value": 1.14,
         "confidence": "speculative",
         "assumption": "boom-natality"
       }
@@ -6122,17 +6131,17 @@
         "assumption": "boom-natality"
       },
       "2038": {
-        "value": 22.4,
+        "value": 22.3,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2039": {
-        "value": 22.6,
+        "value": 22.5,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2040": {
-        "value": 22.8,
+        "value": 22.7,
         "confidence": "speculative",
         "assumption": "boom-natality"
       }
@@ -7052,72 +7061,73 @@
         "assumption": "a-base-romania-social"
       },
       "2027": {
+        "value": 15.1,
+        "confidence": "speculative",
+        "assumption": "boom-social",
+        "note": "Same two links as the world (Gallup remote-work gap of 9 points; JRC heavy-use gap of 6.1 points, heavy users up 10 points by 2040) applied to Bucharest's larger remote-work rise, from 4% to 16%. About 16.2% in 2040."
+      },
+      "2028": {
         "value": 15.2,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
-      "2028": {
+      "2029": {
         "value": 15.4,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
-      "2029": {
-        "value": 15.8,
-        "confidence": "speculative",
-        "assumption": "boom-social"
-      },
       "2030": {
-        "value": 16.3,
+        "value": 15.5,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2031": {
-        "value": 16.8,
+        "value": 15.6,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2032": {
-        "value": 17.4,
+        "value": 15.7,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2033": {
-        "value": 17.9,
+        "value": 15.8,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2034": {
-        "value": 18.4,
+        "value": 15.9,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2035": {
-        "value": 18.8,
+        "value": 16.0,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2036": {
-        "value": 19.3,
+        "value": 16.0,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2037": {
-        "value": 19.7,
+        "value": 16.1,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2038": {
-        "value": 20.1,
+        "value": 16.1,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2039": {
-        "value": 20.6,
+        "value": 16.2,
         "confidence": "speculative",
         "assumption": "boom-social"
       },
       "2040": {
-        "value": 21.0,
+        "value": 16.2,
         "confidence": "speculative",
         "assumption": "boom-social"
       }
@@ -7134,72 +7144,73 @@
         "assumption": "a-base-bucharest-people"
       },
       "2027": {
-        "value": 6.82,
+        "value": 6.81,
         "confidence": "speculative",
-        "assumption": "boom-happiness"
+        "assumption": "boom-happiness",
+        "note": "Same World Happiness Report 2025 model as the world, with Bucharest's income, unemployment and loneliness and Romania's healthy life expectancy and trust. By 2040: income +0.16, health +0.06, unemployment -0.02, loneliness -0.03; about 6.97."
       },
       "2028": {
-        "value": 6.84,
+        "value": 6.82,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2029": {
-        "value": 6.84,
+        "value": 6.83,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2030": {
-        "value": 6.82,
+        "value": 6.83,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2031": {
-        "value": 6.79,
+        "value": 6.83,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2032": {
-        "value": 6.75,
+        "value": 6.84,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2033": {
-        "value": 6.72,
+        "value": 6.85,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2034": {
-        "value": 6.68,
+        "value": 6.87,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2035": {
-        "value": 6.67,
+        "value": 6.88,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2036": {
-        "value": 6.68,
+        "value": 6.9,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2037": {
-        "value": 6.7,
+        "value": 6.92,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2038": {
-        "value": 6.71,
+        "value": 6.94,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2039": {
-        "value": 6.72,
+        "value": 6.95,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2040": {
-        "value": 6.72,
+        "value": 6.97,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       }

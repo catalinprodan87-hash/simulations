@@ -3658,7 +3658,7 @@
     "value": 22,
     "confidence": "estimate",
     "source": "eurostat-genai-2025",
-    "note": "Eurostat: 17.8% of people aged 16-74 used generative AI tools in 2025 (EU 32.7%); recent growth of about 4 points a year gives 22% in 2026."
+    "note": "Eurostat: 17.8% of people aged 16-74 used generative AI tools in 2025 (EU 32.7%); recent growth of about 4 points a year gives 22% in 2026. This survey measure differs from the world figure (Microsoft usage data, ages 15-64): on Microsoft's measure Romania was about 18% in Q2 2026, below the world's 18.8% (source forbes-ro-ms-ai-2026), so the Romanian and world levels should not be compared directly."
    },
    "2027": {
     "value": 25,

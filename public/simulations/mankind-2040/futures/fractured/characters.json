@@ -190,19 +190,19 @@
     "years": {
       "2026": "Hiroshi visits Keiko at the care home every afternoon. The home is short of staff and is trying out a robot that helps lift residents; he watches it, half impressed, half uneasy.",
       "2027": "Energy prices jump, and Keiko's care home raises its fees and cuts heating hours. Hiroshi brings her a wool blanket on his afternoon visits.",
-      "2028": "Hiroshi, 76, still visits Keiko every afternoon. She recognises him on fewer days.",
-      "2029": "He cuts his volunteer hours at the community centre to save energy for the visits. Food prices in Osaka keep creeping up.",
-      "2030": "Hiroshi is diagnosed with chronic heart failure at 78. On cold days he now takes a taxi to the care home instead of walking.",
-      "2031": "Energy prices spike again, and his own heating bill jumps. He sits with Keiko in the warm lounge of the home until evening.",
-      "2032": "Hiroshi dies of heart failure at 80. Their daughter, Yumi, comes from Tokyo to arrange the funeral and Keiko's care.",
-      "2033": "Without Hiroshi's afternoon visits, Keiko asks the staff every day where he is, and Yumi visits monthly from Tokyo.",
-      "2034": "With health budgets squeezed, Keiko's home has fewer staff, and nobody sits with her the way Hiroshi did.",
-      "2035": "Keiko no longer recognises Yumi on her monthly visits.",
-      "2036": "Energy costs push the home's fees up again, and Hiroshi's savings pay most of them.",
-      "2037": "Keiko is now mostly bedbound, and Yumi phones the staff each week for news.",
-      "2038": "Yumi looks for a place to move Keiko near Tokyo, closer than Hiroshi ever was, but cannot find one.",
-      "2039": "Yumi sells Hiroshi and Keiko's Osaka flat to cover the care-home fees.",
-      "2040": "Keiko (86) is alive and bedbound in the Osaka home Hiroshi visited every day, and Yumi (58) comes once a month."
+      "2028": "Keiko dies in her care home at 74. Hiroshi, 76, and Yumi, who comes from Tokyo, hold a small funeral to keep the costs down.",
+      "2029": "Hiroshi, 77, fills the afternoons he spent at the care home with volunteer shifts at the community centre. Food prices in Osaka keep creeping up.",
+      "2030": "Hiroshi is diagnosed with chronic heart failure at 78 and gives up volunteering. On cold days he stays in rather than walk to the centre.",
+      "2031": "Energy prices spike again, and Hiroshi's heating bill jumps. He spends afternoons in the warm lounge of the community centre until evening.",
+      "2032": "Hiroshi dies of heart failure at 80. Yumi comes from Tokyo to arrange the funeral and lock up the flat.",
+      "2033": "With both her parents gone, Yumi, 51, no longer takes the train to Osaka each month.",
+      "2034": "Yumi pays the rising bills on her parents' empty Osaka flat, which she cannot yet bring herself to sell.",
+      "2035": "Yumi takes Hiroshi's tools and Keiko's sewing box back to her small flat in Tokyo.",
+      "2036": "Yumi gives Hiroshi's railway notebooks to the Osaka community centre where he volunteered, now run mostly by volunteers.",
+      "2037": "Yumi, 55, thinks about moving into the Osaka flat, as more families now share homes to save money, but her job keeps her in Tokyo.",
+      "2038": "Yumi visits her parents' grave in Osaka at the autumn equinox, the one trip she still makes there each year.",
+      "2039": "Yumi sells Hiroshi and Keiko's Osaka flat and puts the money aside for her own old age.",
+      "2040": "Yumi, 58, keeps Hiroshi's railway pocket watch on her desk in Tokyo, eight years after he died."
     }
   },
   {
@@ -227,16 +227,16 @@
       "2028": "Fatima, 21, takes power-systems courses in her second year. Her scholarship stipend buys less each month.",
       "2029": "She applies for internships in her third year; one, unpaid, comes through at a cable factory.",
       "2030": "Fatima graduates in electrical engineering into a weak job market and finds no engineering job. The chip shortage has frozen hiring at the firms she applied to.",
-      "2031": "In the world recession Fatima sews in a textile workshop in Zeytinburnu and tutors Afghan girls in maths for cash.",
-      "2032": "Youth unemployment reaches 16.3% worldwide, and Fatima's engineering applications go unanswered. She keeps the workshop job and her tutoring.",
+      "2031": "In the world recession Fatima takes sewing piecework in a Zeytinburnu textile workshop when it has orders, and tutors Afghan girls in maths for cash.",
+      "2032": "Fatima's engineering applications go unanswered, as young people across Istanbul chase any work at all. She takes workshop piecework when it comes and keeps tutoring.",
       "2033": "Omid, 18, leaves school to work in the same workshop. The family of six shares a small flat to keep the rent down.",
       "2034": "Fatima takes a free evening course in solar installation. Rent and bills take a growing share of the family's income.",
-      "2035": "Fatima is hired as a technician at a new solar-panel plant built for energy security. The work is hands-on testing, below her degree, but it pays every month.",
-      "2036": "She tests panels on rotating shifts and gives her parents most of her wages. Hamid, 18, finishes school.",
-      "2037": "The plant's engineers come from bigger universities. Fatima asks twice to move to the design office and is told to wait.",
-      "2038": "Defence plants hire across the region, but Fatima stays at the solar plant. She still tutors two Afghan girls on Sundays.",
-      "2039": "Prices keep rising faster than her pay, so Fatima stays with her parents and brothers to share the rent.",
-      "2040": "At 33, Fatima tests panels as a technician at a solar plant, on a modest wage below her engineering degree. She is healthy and single, lives in Zeytinburnu with her parents and both brothers, and gets by with their support."
+      "2035": "A new solar-panel plant built for energy security hires technicians, and Fatima applies with her degree and her solar course. She is not taken.",
+      "2036": "Fatima, 29, sews on busy weeks and sends out applications on quiet ones. The family falls behind on rent and starts collecting food from a neighbourhood food bank.",
+      "2037": "Prices outrun wages, and the workshop stops calling Fatima for piecework, keeping only its regular hands. She applies for jobs from the public library, where the computers are free.",
+      "2038": "Defence plants hire across the region, but their jobs need security clearance that Fatima, as a refugee, cannot get. She still tutors two Afghan girls on Sundays, now for free.",
+      "2039": "The family of six lives on Omid's workshop pay and her father's casual work, below the poverty line. Fatima, 32, sends out applications every week.",
+      "2040": "At 33, Fatima has an engineering degree and no job; the workshop stopped calling in 2037 and her applications go unanswered. Single and healthy, she lives in Zeytinburnu with her parents and brothers, behind on rent, and she is low."
     }
   },
   {
@@ -265,12 +265,12 @@
       "2032": "Many Columbus neighbours lose jobs as unemployment rises. Jessica keeps hers but stops paying into her retirement fund to cover bills.",
       "2033": "The network tests a new coding system on routine bills. Jessica checks its work and finds fewer mistakes each month.",
       "2034": "Kayla, 24, moves into her own apartment across town, and Tyler, 22, works at a warehouse. Jessica lives alone for the first time in years.",
-      "2035": "The software now codes most routine bills, and the network cuts her team from 28 to 12. Jessica is laid off at 54.",
-      "2036": "Jessica applies for office jobs across Columbus and gets few replies; employers prefer younger staff. Her unemployment benefits run out in the summer.",
-      "2037": "Prices outrun what she earns from odd jobs, so Jessica gives up her apartment and moves in with Kayla to share the rent.",
-      "2038": "Unemployment stays at 6.1%, and the new jobs are in defence plants, not offices. A billing agency calls Jessica for a few weeks of temp work.",
-      "2039": "Jessica, 58, sends out applications every week and takes temp shifts when the agency calls. Tyler helps with groceries when he can.",
-      "2040": "At 59, Jessica has been out of steady work since 2035 and lives on occasional temp billing jobs, sharing rent with Kayla (30) in Columbus. She is healthy, Tyler (28) lives nearby, and she feels stuck and low."
+      "2035": "The software now codes most routine bills, and the network cuts Jessica's team from 28 to 12. At 54 she is kept on for the complex cases, with twice the queue.",
+      "2036": "Jessica works through a longer queue of complex claims for the same frozen pay. Former teammates write asking about openings; there are none.",
+      "2037": "Prices outrun her frozen pay, so Jessica gives up her apartment and moves in with Kayla to share the rent.",
+      "2038": "The new jobs in Columbus are in defence plants, not offices, and two of Jessica's younger teammates leave for them. Her queue grows again.",
+      "2039": "Jessica, 58, has paid nothing into her retirement fund since 2032 and expects to work past 67. Tyler helps with groceries when he can.",
+      "2040": "At 59, Jessica still codes complex hospital bills in Columbus on pay that has lagged prices since 2031, and shares rent with Kayla (30). She is healthy, Tyler (28) lives nearby, and she gets by, with little saved."
     }
   },
   {
@@ -291,7 +291,7 @@
     "archetype": "world-30-44-trades",
     "years": {
       "2026": "After this year's energy shock, Jonas has more heat-pump and solar orders than he can handle. He works Saturdays and has a waiting list until next summer.",
-      "2027": "Energy prices end the year 24% above 2026, and heat-pump orders surge again. Jonas works most Saturdays to keep up.",
+      "2027": "Energy prices jump again with the Iran flare-up, and heat-pump orders surge. Jonas works most Saturdays to keep up.",
       "2028": "Orders stay strong even as prices ease a little. Jonas and Tim take a week on the Baltic coast, their first holiday in three years.",
       "2029": "Jonas, 40, is diagnosed with rheumatoid arthritis after months of swollen hands. With medication he keeps working, but long days on ladders hurt.",
       "2030": "The chip shortage rations inverters and heat-pump controllers, and finished installs wait months for parts. Customers call Jonas every week asking when.",
@@ -338,7 +338,7 @@
       "2037": "Within a year she is hired by a private home-care agency that visits older patients, at lower pay than the hospital.",
       "2038": "Lucía visits six patients a day across Iztapalapa by bus. Diego's ambulance shifts are long, and they see each other mostly on Sundays.",
       "2039": "Rosa dies at 93, and her pension, part of the household budget, ends.",
-      "2040": "At 37, Lucía is a home-care nurse for a private agency in Iztapalapa, on lower pay than at the hospital. She is healthy and lives with Diego and Patricia (62); money is tighter without Rosa's pension, but they manage."
+      "2040": "At 37, Lucía is a home-care nurse for a private agency in Iztapalapa, on lower pay than at the hospital. She is healthy and lives with Diego and Patricia (62); money is tight without Rosa's pension, and she is worn down."
     }
   },
   {
@@ -359,20 +359,20 @@
     "archetype": "romania-45-59-farming",
     "years": {
       "2026": "Another dry summer cut Gheorghe's maize harvest by a third. With diesel and fertiliser dearer since the Hormuz closure, he rented 10 of his 30 hectares to a bigger farm.",
-      "2027": "Energy bills jump 20% and diesel with them, so Gheorghe sows fewer hectares and skips fertiliser on the rest. The maize he does harvest sells cheaply.",
+      "2027": "Energy bills and diesel jump again, so Gheorghe sows fewer hectares and skips fertiliser on the rest. The maize he does harvest sells cheaply.",
       "2028": "Prices ease a little, but the maize price stays low. Marius and Daniela send money from Spain for the winter.",
       "2029": "A wetter spring brings a fair harvest, but Gheorghe still owes for last year's seed and diesel.",
-      "2030": "Gheorghe and Viorica watch civil-defence drills on the news and stock flour and oil in the pantry. He turns 62 and still works 20 hectares himself.",
-      "2031": "Diesel and gas peak 65% above 2026, and the big farm cuts its rent offer for his 10 hectares. Gheorghe borrows from the bank to buy seed.",
-      "2032": "Prices outrun what the farm brings in, and Gheorghe falls behind on his loan. Viorica takes in sewing from neighbours.",
+      "2030": "Viorica dies of a stroke at 60, and Marius and Daniela come from Spain for the funeral. Gheorghe, 62, goes back to working his 20 hectares alone.",
+      "2031": "Diesel and gas reach their highest prices yet, and the big farm cuts its rent offer for his 10 hectares. Gheorghe borrows from the bank to buy seed.",
+      "2032": "Prices outrun what the farm brings in, and Gheorghe falls behind on his loan. Marius starts sending money from Spain every month.",
       "2033": "Drought dries the Danube plain and destroys most of Gheorghe's maize. He sells 10 hectares to pay his debts.",
-      "2034": "Gheorghe rents another 5 hectares to the big farm at a low rent and keeps 5 for vegetables. Heating takes more of their money each winter.",
-      "2035": "Gheorghe, 67, starts drawing his small pension and stops working the big fields. He and Viorica sell some vegetables at the Craiova market.",
+      "2034": "Gheorghe rents another 5 hectares to the big farm at a low rent and keeps 5 for vegetables. Heating takes more of his money each winter.",
+      "2035": "Gheorghe, 67, starts drawing his small pension and stops working the big fields. He sells vegetables at the Craiova market on Saturdays.",
       "2036": "The village school closes as young families leave. Marius and Daniela come home from Spain only at Easter.",
-      "2037": "A heatwave and floods hit in the same summer, and half their tomatoes rot. The rent from the big farm barely covers firewood.",
-      "2038": "Gheorghe and Viorica live on two small pensions and the land rent, below the poverty line. Their children send money for the winter.",
-      "2039": "Water limits in the south ban irrigation in summer, and their vegetable plot dries out by August.",
-      "2040": "At 72, Gheorghe is retired and poor, growing vegetables on 5 hectares and renting out 15 after selling 10 in 2033. He is in fair health for his age, lives with Viorica (70) near Craiova with the children in Spain, and is downcast."
+      "2037": "A heatwave and floods hit in the same summer, and half his tomatoes rot. The rent from the big farm barely covers firewood.",
+      "2038": "Gheorghe lives alone on one small pension and the land rent, below the poverty line. His children send money for the winter.",
+      "2039": "Water limits in the south ban irrigation in summer, and his vegetable plot dries out by August.",
+      "2040": "At 72, Gheorghe is retired and poor, growing vegetables on 5 hectares and renting out 15 after selling 10 in 2033. A widower since 2030, he lives alone near Craiova in fair health, with his children in Spain, and is downcast."
     }
   },
   {
@@ -393,7 +393,7 @@
     "archetype": "romania-30-44-tech",
     "years": {
       "2026": "Ioana's team in Cluj started using AI coding agents this year, and the client wants the same work done with fewer people. She is five months pregnant and quietly worried about her contract.",
-      "2027": "Sofia is born in February, and Ioana takes maternity leave as energy bills jump 20% and the economy shrinks again.",
+      "2027": "Sofia is born in February, and Ioana takes maternity leave as energy bills jump and the economy shrinks for a second year.",
       "2028": "Ioana returns to work as new chip export controls slow the client's AI plans. Her team stays at 12 people.",
       "2029": "Sofia, 2, starts nursery and Ioana goes back to full-time hours. Radu's architecture work slows as building projects are postponed.",
       "2030": "The Taiwan blockade halts chip shipments, and the client delays a hardware project. Ioana's team moves to maintenance work.",
@@ -431,7 +431,7 @@
       "2028": "Prices ease a little, but her pay does not move. Sorin drives extra bus shifts to cover their bills.",
       "2029": "Vlad, 18, finishes school and starts university in Iași. Elena's ward is still three nurses short.",
       "2030": "More doctors and nurses leave for western Europe, and Elena starts working double shifts in the emergency ward.",
-      "2031": "Energy prices peak at 65% above 2026, and Elena and Sorin heat only two rooms of their flat.",
+      "2031": "Gas and power bills reach their highest yet, and Elena and Sorin heat only two rooms of their flat.",
       "2032": "Patients wait hours in corridors as staff shortages grow. Elena, 52, sleeps badly after double shifts.",
       "2033": "Vlad, 22, leaves for a job in Italy, like many young Romanians this year.",
       "2034": "Anxiety cases fill her ward as war and money worries grow. Elena talks patients through panic attacks at 3 in the morning.",
@@ -466,7 +466,7 @@
       "2029": "Russian pressure on Moldova puts Romania on alert, and navy ships crowd the port. Andrei, 27, still lives with Nicolae and Rodica.",
       "2030": "Shelter drills become routine at the port. Andrei's overtime shrinks as some shippers avoid the Black Sea.",
       "2031": "Sea mines and drones disrupt shipping near Constanța, and the terminal cuts shifts. Andrei is laid off at 29.",
-      "2032": "With one in five Romanians now at risk of poverty, Andrei lives off his parents' wages and day work unloading trucks.",
+      "2032": "Out of work, Andrei lives off his parents' wages and day work unloading trucks.",
       "2033": "As some shipping resumes, Andrei gets temporary dock work on three-month contracts.",
       "2034": "His contracts are renewed, but never for long. Andrei gives up saving for a flat of his own.",
       "2035": "Andrei, 33, works a crane when ships arrive and waits at home when they don't.",
@@ -474,7 +474,7 @@
       "2037": "He lifts engines and hull plates for patrol ships. The pay is lower than at the grain terminal in 2026, but it comes every month.",
       "2038": "Andrei now pays half of the household bills. Nicolae, 64, counts the months to his pension.",
       "2039": "Drone alerts and sea patrols are part of daily life at the yard. Andrei, 37, still sleeps in his childhood bedroom.",
-      "2040": "At 38, Andrei is a crane operator at a naval repair yard in Constanța, steady work on defence contracts at modest pay. He is healthy and single, still lives with Nicolae (66) and Rodica (64), and feels settled at last."
+      "2040": "At 38, Andrei is a crane operator at a naval repair yard in Constanța, steady work on defence contracts at modest pay. He is healthy and single, still lives with Nicolae (66) and Rodica (64) and pays half the bills; he is getting by."
     }
   },
   {
@@ -495,11 +495,11 @@
     "archetype": "romania-30-44-education",
     "years": {
       "2026": "Kinga teaches 26 first-graders in Miercurea Ciuc. Her school got tablets this year but no training for teachers, so she spends evenings making her own lessons.",
-      "2027": "Energy bills jump 20% and teachers' pay is frozen in the recession. Kinga keeps making her own lessons for the tablets no one trained her to use.",
+      "2027": "Energy bills jump again and teachers' pay is frozen in the recession. Kinga keeps making her own lessons for the tablets no one trained her to use.",
       "2028": "Levente's sawmill cuts shifts as factories struggle with energy costs. Zsófi, 4, starts kindergarten.",
       "2029": "Réka, 15, starts high school in Miercurea Ciuc. Kinga's class still has 26 children.",
       "2030": "Civil-defence drills reach her school, and Kinga practises shelter drills with 26 seven-year-olds.",
-      "2031": "Energy prices peak at 65% above 2026, and the family heats the house with wood only. Levente cuts the firewood himself.",
+      "2031": "Gas and fuel prices reach their peak, and the family heats the house with wood only. Levente cuts the firewood himself.",
       "2032": "Réka, 18, leaves to study in Hungary. Kinga gives private Hungarian lessons in the evenings to help pay for it.",
       "2033": "Education budgets are cut as defence takes priority. Kinga's class grows and her pay falls further behind prices.",
       "2034": "Kinga, 47, buys school supplies with her own money again. Bence, 15, helps Levente stack wood for winter.",
@@ -529,8 +529,8 @@
     "archetype": "romania-30-44-trades",
     "years": {
       "2026": "Florin works on the line at a car-parts plant in Timișoara and started a quality-inspector course at night. Orders slowed in the recession and his shift lost its overtime.",
-      "2027": "Energy bills jump 20% and the plant runs fewer shifts. Florin keeps up his quality-inspector course at night.",
-      "2028": "Factories cut shifts as unemployment hits 7.5%, and Florin's overtime is gone for good. He passes his inspector exam, but the plant has no inspector post.",
+      "2027": "Energy costs jump again and the plant runs fewer shifts. Florin keeps up his quality-inspector course at night.",
+      "2028": "Factories around Timișoara cut shifts, and Florin's overtime is gone. He passes his inspector exam, but the plant has no inspector post.",
       "2029": "Florin works on the line and fills in as an inspector when someone is off sick, without the inspector's pay.",
       "2030": "Chip shortages slow car-parts orders, and Florin's line stops several days a month.",
       "2031": "Chip and energy shocks idle his line, and Florin goes on short time at 80% of his pay. Lavinia takes cleaning work to make up the gap.",
@@ -539,10 +539,10 @@
       "2034": "Heating and housing take a growing share of their budget. Florin applies for inspector jobs across Romania without luck.",
       "2035": "Robert, 11, needs new winter boots every year, and the short weeks continue at the plant.",
       "2036": "Defence plants start hiring thousands, but Florin's car-parts plant stays on short weeks.",
-      "2037": "A former colleague now in Germany tells Florin that parts plants there are short of quality inspectors.",
-      "2038": "Florin takes German lessons in the evenings and sends applications to plants near Stuttgart.",
-      "2039": "Florin emigrates to Germany for a quality-inspector job at a car-parts plant near Stuttgart. Lavinia and the children stay in Timișoara for now.",
-      "2040": "At 45, Florin is a quality inspector near Stuttgart on about twice his old pay, and Lavinia and Robert (16) joined him this year. He is healthy, Denisa (19) studies in Timișoara, and he is glad the family is mostly together."
+      "2037": "The plant makes its short weeks permanent, four days at four-fifths pay. Florin, 42, keeps his weekend building work to cover the gap.",
+      "2038": "A former colleague who went to Germany writes that his parts plant there has cut shifts too. Florin stops sending out applications.",
+      "2039": "Denisa, 18, wins a state-funded university place in Timișoara and stays at home to save money. Lavinia still cleans offices three mornings a week.",
+      "2040": "At 45, Florin still works four-day weeks at about 80% pay on the Timișoara car-parts line, filling in as inspector, plus weekend building jobs. He is healthy and lives with Lavinia, Denisa (19) and Robert (16); they get by, but he is worn down."
     }
   },
   {
@@ -563,11 +563,11 @@
     "archetype": "romania-60+-retired",
     "years": {
       "2026": "Maria's heating bill rose again this winter, so she heats only one room. Her daughter in Manchester calls every Sunday so she can see her grandchildren on video.",
-      "2027": "Energy bills jump 20%, and Maria's pension covers less of the winter. Simona sends money from Manchester for the gas bill.",
+      "2027": "Maria's energy bills jump again, and her pension covers less of the winter. Simona sends money from Manchester for the gas bill.",
       "2028": "Maria, 73, shops at the market near closing time, when vegetables are cheaper.",
       "2029": "News of troops near Moldova fills the TV, and Maria keeps a bag with her documents by the door.",
       "2030": "Alesia, 13, and Luca, 10, call less often now; Maria watches them grow up on video.",
-      "2031": "Bills peak at 65% above 2026, and Maria heats her one room for only a few hours a day. She wears her coat indoors.",
+      "2031": "Maria's bills reach their highest yet, and she heats her one room for only a few hours a day. She wears her coat indoors.",
       "2032": "Her pension no longer covers both food and heat, and Maria borrows from a neighbour at the end of each month.",
       "2033": "Her block empties as young families leave, and only three neighbours are left on her stairway.",
       "2034": "Maria is diagnosed with heart failure at 79. The next cardiology appointment is five months away.",
@@ -645,7 +645,7 @@
       "2037": "Camelia's rent rises while her pay does not, so she moves in with Bianca and Paul to save money.",
       "2038": "Bianca's residency ends, and there is no funded post for her in Brașov.",
       "2039": "Bianca takes a family-doctor post that no one else wanted, at a village clinic an hour from Brașov.",
-      "2040": "At 32, Bianca is a family doctor at a village clinic an hour from Brașov, on a middle income and paper records. She is healthy, lives with Paul and Camelia (58) to save money, and is tired by the commute but managing."
+      "2040": "At 32, Bianca is a family doctor at a village clinic an hour from Brașov, on a middle income and paper records. She is healthy and lives with Paul and Camelia (58) to save money; the commute is long, but she likes her work."
     }
   },
   {
@@ -679,7 +679,7 @@
       "2037": "Petru is diagnosed with Parkinson's disease at 75. The nearest neurologist is in Tulcea, a long boat ride away.",
       "2038": "His hands shake too much to fish, and Ana helps him dress in the mornings.",
       "2039": "The boat to Tulcea for check-ups costs more each year, so Petru goes less often.",
-      "2040": "At 78, Petru is retired and poor in Sfântu Gheorghe, the guesthouse shut since 2034 and his Parkinson's getting worse. He lives with Ana (76) while Costel works on ships abroad, and the emptying village weighs on him."
+      "2040": "At 78, Petru's Parkinson's is getting worse and the guesthouse has been shut since 2034. Two pensions and Costel's pay from ships abroad keep him and Ana (76) just above the poverty line in Sfântu Gheorghe; the emptying village weighs on him."
     }
   },
   {
@@ -701,10 +701,10 @@
     "years": {
       "2026": "Ilinca designs app screens for a Bucharest fintech. The rent on her studio in Floreasca went up again: €590 of her pay goes on 30 m² before she buys any food.",
       "2027": "Heating bills jump and the fintech's clients cut their budgets. The rent on Ilinca's Floreasca studio rises to about €600 for 30 m².",
-      "2028": "Ilinca's start-up runs out of money and lays her off as IT firms across the city freeze hiring. She freelances on small design jobs from her studio.",
-      "2029": "Freelance work is patchy and she spends her savings on rent. Ilinca moves to a cheaper studio in Berceni.",
-      "2030": "Ilinca is hired by a bank's in-house design team, at lower pay than at the start-up.",
-      "2031": "Heating and power bills peak 67% above 2026, and Ilinca keeps her studio at 18 °C all winter.",
+      "2028": "IT and outsourcing firms across the city freeze hiring, and Ilinca's start-up cuts everyone's pay to stay afloat. She takes small freelance design jobs in the evenings.",
+      "2029": "Ilinca's start-up runs out of money and lays her off. Freelance work is patchy, and she spends her savings on rent.",
+      "2030": "Ilinca moves to a cheaper studio in Berceni and is hired by a bank's in-house design team, at lower pay than at the start-up.",
+      "2031": "Ilinca's heating bill is the highest she has ever paid, so she keeps her studio at 18 °C all winter.",
       "2032": "Pay is frozen at the bank as unemployment in the capital rises. Ilinca stops going out on weekends.",
       "2033": "As software firms turn to defence work, Ilinca moves to a defence-software firm designing screens for system operators.",
       "2034": "Ilinca designs radar operator screens that must work under stress, using AI tools for first drafts.",
@@ -748,7 +748,7 @@
       "2037": "Bills stay high, and Mariana's single pension covers less than the two she and Dumitru had.",
       "2038": "Floods close the underpass Mariana used to reach the clinic, and nobody can take her the long way round.",
       "2039": "Mariana's pension buys less every year.",
-      "2040": "Mariana dies at 80 in the Pantelimon flat she shared with Dumitru, looked after to the end by neighbours and city aid."
+      "2040": "Mariana, 80, still lives alone in the Pantelimon flat she shared with Dumitru, on one pension, city help with the bills and a neighbour's daily visit."
     }
   },
   {
@@ -807,7 +807,7 @@
       "2028": "Oksana works extra Saturdays at the clinic to keep up with bills. Danylo, 12, translates for her at the school office.",
       "2029": "Families fleeing the Moldova crisis arrive in Bucharest, and Oksana's clinic treats refugee children. She translates for those who speak Ukrainian or Russian.",
       "2030": "After the city's blackout drills Oksana stocks water and food. Taras gets ten days' leave, his first visit in two years.",
-      "2031": "Bills peak 67% above 2026, and Oksana and Danylo close off one room for the winter.",
+      "2031": "The winter's heating bills are the highest yet, and Oksana and Danylo close off one room.",
       "2032": "Food banks open in every sector. Oksana's pay covers rent and food but little else.",
       "2033": "Danylo, 17, prepares for the baccalaureate in Romanian. Taras's unit is rotated but not released.",
       "2034": "In the hottest summer on record the clinic runs on short days. Taras's calls from the front grow shorter.",
@@ -849,8 +849,8 @@
       "2036": "Prakash finds cash day-work unloading trucks and on small renovation jobs.",
       "2037": "He cannot afford the flight to Pokhara. Sita, 40, and Asha, 16, see him only on video.",
       "2038": "Still unemployed, Prakash sends home €100 in a good month. He joins thousands marching in University Square against bills and service cuts.",
-      "2039": "Day-work comes two or three days a week at most.",
-      "2040": "At 45, Prakash has been unemployed since 2035 and lives on occasional cash day-work, below the poverty line, in a shared room in Rahova. He is healthy but alone; Sita (43) and Asha (19) are in Pokhara, and he feels stuck."
+      "2039": "As new jobs in the city go to defence, a contractor hires Prakash on a one-year contract to pour concrete for barracks at a base outside Bucharest, for less than he earned before 2035.",
+      "2040": "At 45, Prakash pours concrete at a military base on a short contract, on less pay than in 2034, which leaves him below the poverty line after what he sends home. He is healthy but alone; Sita (43) and Asha (19) are in Pokhara, and he feels stuck."
     }
   },
   {
@@ -882,7 +882,7 @@
       "2034": "In the hottest summer on record, Cristian drives at night to avoid the heat.",
       "2035": "Cristian looks at electric cars but cannot afford one, so he keeps his old petrol car running.",
       "2036": "Cristian, 63, drives six days a week; his back aches, but they need the money.",
-      "2037": "Cristian dies of a heart attack at 64. With energy prices still 49% above 2026, Gabriela cannot afford to retire.",
+      "2037": "Cristian dies of a heart attack at 64. With bills still far above 2026, Gabriela cannot afford to retire.",
       "2038": "Without Cristian's fares, Gabriela (63) cannot retire and works full days at the salon.",
       "2039": "Alex stays in the Netherlands and sends money to cover the bills his father's driving once paid.",
       "2040": "Gabriela (65) lives alone in the Drumul Taberei flat she shared with Cristian, still working full days at the salon."
@@ -910,7 +910,7 @@
       "2028": "Eva, 4, starts kindergarten in Tei, and Alexandra goes back to a full timetable.",
       "2029": "City hall checks shelters as tension rises on the border, and Alexandra runs her school's first alert drill.",
       "2030": "After the blackout drills, Alexandra keeps a bag of water and torches in her classroom.",
-      "2031": "Bills peak 67% above 2026, and the school turns the heating down; pupils sit in coats.",
+      "2031": "Heating bills hit their peak, and the school turns the heating down; pupils sit in coats.",
       "2032": "City budget cuts delay repairs at her school, and the roof leaks over Alexandra's classroom.",
       "2033": "Education budgets are cut and Alexandra's pay falls behind prices. Bogdan starts applying for accounting jobs abroad.",
       "2034": "Alexandra starts German lessons in the evenings; Eva, 10, learns faster than she does.",
@@ -978,16 +978,16 @@
       "2028": "Doina's mother, Elisabeta, dies at 86. For the first time in years, Doina lives alone.",
       "2029": "Waiting lists for mental-health care grow, and Doina refers clients to services that cannot see them for months.",
       "2030": "Blackout drills worry her older clients, and Doina helps them stock water and food.",
-      "2031": "Heating and power bills peak 67% above 2026, and her caseload doubles. Doina, 63, delays her retirement.",
+      "2031": "Heating bills hit their peak, and Doina's caseload doubles with people who cannot pay them. Doina, 63, delays her retirement.",
       "2032": "Food banks open in every sector of the city, and Doina helps set one up in Balta Albă.",
       "2033": "Doina retires at 65 on a small public pension.",
       "2034": "In the hottest summer on record, Doina checks on her former clients in their flats.",
       "2035": "Her pension buys less each year, and Doina volunteers three days a week at the food bank.",
       "2036": "During the air-defence drill, Doina helps an older neighbour down to the shelter.",
-      "2037": "Energy prices stay 49% above 2026, and Doina heats one room.",
-      "2038": "Doina, 70, now takes food from the bank she helps run, as her pension falls below the poverty line.",
+      "2037": "Bills ease a little from their peak but stay high, and Doina heats one room.",
+      "2038": "Doina, 70, stays just above the poverty line on her pension, but after the bills there is little left; many of the people she serves at the food bank are her age.",
       "2039": "Most of her old colleagues have retired or left the city, and Doina spends her evenings alone.",
-      "2040": "At 72, Doina is retired and poor in her own flat in Balta Albă, volunteering at the food bank. She is in fair health for her age but lives alone, and the cold winters and quiet evenings weigh on her."
+      "2040": "At 72, Doina is retired in her own flat in Balta Albă on a pension just above the poverty line, and volunteers at the food bank. In fair health for her age but alone, she finds the cold winters and quiet evenings weigh on her."
     }
   },
   {
@@ -1012,7 +1012,7 @@
       "2028": "Friends now meet at home as going out gets pricey, and Ștefan's bistros are often half empty. He lets the two cooks from Sri Lanka go.",
       "2029": "Ștefan closes both bistros and sells the kitchen equipment to pay his suppliers.",
       "2030": "Ștefan, 50, looks for work as a chef or manager while Corina's salary carries the family.",
-      "2031": "Bills peak 67% above 2026, and the family closes off two rooms of their Dorobanți flat.",
+      "2031": "The family's heating and power bills are the highest yet, and they close off two rooms of their Dorobanți flat.",
       "2032": "As the city moves money to defence, Ștefan takes a job managing a canteen at a military base, at a fraction of his old income.",
       "2033": "Ștefan plans hundreds of meals a day on a fixed budget, far from the menus he once wrote.",
       "2034": "In the hottest summer on record, the base kitchen runs at 40 °C.",
@@ -1020,8 +1020,8 @@
       "2036": "Filip, 17, and Iris, 16, are in high school, and the family skips the summer holiday again.",
       "2037": "Prices stay high, and Ștefan's pay is far below what the bistros once brought in.",
       "2038": "New jobs in the city are mostly in defence, and the base canteen grows; Ștefan runs a bigger kitchen for the same pay.",
-      "2039": "Filip, 20, and Iris, 19, study in Bucharest and live at home because rents are high.",
-      "2040": "At 60, Ștefan manages a military-base canteen on a middle income, far below his bistro years. He is healthy and lives in their Dorobanți flat with Corina, Filip (21) and Iris (20), and he feels he has lost what he built."
+      "2039": "The army hands the base canteen to a national catering firm that brings its own managers, and Ștefan, 59, is let go. Filip, 20, and Iris, 19, study in Bucharest and live at home because rents are high.",
+      "2040": "At 60, Ștefan has been out of work since the canteen changed hands and lives on Corina's salary in their Dorobanți flat with Filip (21) and Iris (20). He is healthy, but he has lost the bistros and then the canteen, and few kitchens hire a man his age."
     }
   }
 ]

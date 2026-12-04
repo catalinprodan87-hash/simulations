@@ -227,8 +227,8 @@
     "year": 2029,
     "level": "romania",
     "theme": "natality",
-    "title": "Births per woman fall to 1.31",
-    "blurb": "Young couples cite rents, insecure first jobs and emigration of friends as reasons to wait."
+    "title": "Births per woman hold at 1.36 as the recovery lasts",
+    "blurb": "Births stay among the lowest in the EU; young couples still cite rents, insecure first jobs and friends leaving abroad as reasons to wait."
   },
   {
     "year": 2029,
@@ -367,15 +367,15 @@
     "year": 2031,
     "level": "bucharest",
     "theme": "social-life",
-    "title": "16.8% of residents often feel lonely",
+    "title": "15.6% of residents often feel lonely",
     "blurb": "Remote work and living alone cut daily contact; neighbourhood clubs try to bring people together."
   },
   {
     "year": 2031,
     "level": "bucharest",
     "theme": "natality",
-    "title": "Births per woman in the capital fall to 1.13",
-    "blurb": "High rents and job worries lead couples to put off children; maternity wards merge."
+    "title": "Births per woman in the capital slip to 1.17",
+    "blurb": "Job worries at outsourcing firms and high rents lead some couples to put off children; maternity wards merge."
   },
   {
     "year": 2032,
@@ -395,8 +395,8 @@
     "year": 2032,
     "level": "world",
     "theme": "natality",
-    "title": "Births per woman fall to 2.09 worldwide",
-    "blurb": "Fertility falls faster than the UN assumed, as housing costs and insecure early careers delay first children."
+    "title": "Births per woman fall to 2.15 worldwide",
+    "blurb": "A little below the UN path (2.18), as housing costs and insecure early careers delay first children in richer countries."
   },
   {
     "year": 2032,
@@ -437,8 +437,8 @@
     "year": 2032,
     "level": "bucharest",
     "theme": "happiness",
-    "title": "Happiness in the capital slips to 6.75",
-    "blurb": "Incomes rise for many, but layoffs and loneliness weigh on life ratings."
+    "title": "Happiness in the capital edges up to 6.84",
+    "blurb": "Incomes rise for many, but layoffs at outsourcing firms and loneliness hold life ratings back."
   },
   {
     "year": 2033,
@@ -451,15 +451,15 @@
     "year": 2033,
     "level": "world",
     "theme": "social-life",
-    "title": "19% of adults now often feel lonely",
-    "blurb": "More people live alone and talk daily to AI companions. Young adults report loneliness most often."
+    "title": "16.4% of adults now often feel lonely",
+    "blurb": "Up from 15.8% in 2026. Remote workers and heavy users of social media and AI companions report it most."
   },
   {
     "year": 2033,
     "level": "world",
     "theme": "happiness",
-    "title": "World happiness slips to 5.34",
-    "blurb": "Average life ratings fall even as incomes rise. People who lost office jobs and under-30s report the biggest drops."
+    "title": "World happiness edges up to 5.49",
+    "blurb": "Life ratings rise more slowly than incomes. People who lost office jobs and under-30s report the biggest drops."
   },
   {
     "year": 2033,
@@ -472,7 +472,7 @@
     "year": 2033,
     "level": "romania",
     "theme": "social-life",
-    "title": "15.5% of Romanians often feel lonely",
+    "title": "13.6% of Romanians often feel lonely",
     "blurb": "Village elders whose children work abroad and young people living alone in cities report it most."
   },
   {
@@ -514,8 +514,8 @@
     "year": 2034,
     "level": "world",
     "theme": "politics",
-    "title": "Trust in national governments falls to 36%",
-    "blurb": "Anger over job losses and AI-made disinformation feeds anti-system votes in many countries."
+    "title": "Trust in national governments dips to 39%",
+    "blurb": "Job losses cost some trust, as in Europe after 2008. AI-made disinformation worries many, but the average has barely moved."
   },
   {
     "year": 2034,
@@ -535,8 +535,8 @@
     "year": 2034,
     "level": "romania",
     "theme": "happiness",
-    "title": "Romania's happiness score falls to 6.52",
-    "blurb": "Still above the world average, but job worries and loneliness pull ratings down, most among under-30s."
+    "title": "Romania's happiness score reaches 6.72",
+    "blurb": "Still well above the world average. Job worries among under-30s hold ratings back, but rising pay lifts most households."
   },
   {
     "year": 2034,
@@ -549,8 +549,8 @@
     "year": 2034,
     "level": "bucharest",
     "theme": "happiness",
-    "title": "Capital's happiness rating falls to 6.68",
-    "blurb": "Its lowest so far, as unemployment peaks; older homeowners report the least change."
+    "title": "Capital's happiness edges up to 6.87 as layoffs peak",
+    "blurb": "Unemployment peaks at 4.7%; rising pay keeps the average up, but former office staff report far lower ratings."
   },
   {
     "year": 2034,
@@ -599,7 +599,7 @@
     "level": "romania",
     "theme": "natality",
     "title": "Population falls to 18.4 million",
-    "blurb": "Deaths exceed births by about 130,000 a year, and fewer immigrants than in the 2020s fill the gap."
+    "blurb": "Deaths exceed births by about 120,000 a year, and fewer immigrants than in the 2020s fill the gap."
   },
   {
     "year": 2035,
@@ -648,7 +648,7 @@
     "level": "world",
     "theme": "social-life",
     "title": "More governments appoint ministers for loneliness",
-    "blurb": "20% of adults often feel lonely. Several countries fund clubs and shared spaces to get people together."
+    "blurb": "16.6% of adults often feel lonely. Several countries fund clubs and shared spaces to get people together."
   },
   {
     "year": 2036,
@@ -696,8 +696,8 @@
     "year": 2037,
     "level": "world",
     "theme": "natality",
-    "title": "World births per woman drop below 2, to 1.99",
-    "blurb": "Below the level that keeps a population stable without migration. Births fall fastest in cities."
+    "title": "World births per woman fall to 2.10, below the UN path",
+    "blurb": "About 0.05 below the UN's 2.14. Births fall most in richer countries, where AI reaches the most jobs."
   },
   {
     "year": 2037,
@@ -724,8 +724,8 @@
     "year": 2037,
     "level": "romania",
     "theme": "politics",
-    "title": "Trust in government sinks to 27%",
-    "blurb": "Surveys show anger over job losses and online scandals; anti-system parties gain in polls."
+    "title": "Trust in government holds near 30%",
+    "blurb": "Online scandals keep anti-system parties strong in polls, but with most jobs holding up, trust barely moves."
   },
   {
     "year": 2037,
@@ -808,7 +808,7 @@
     "year": 2038,
     "level": "bucharest",
     "theme": "natality",
-    "title": "Births per woman fall to 1.06",
+    "title": "Births per woman stay at 1.14",
     "blurb": "Among the lowest of any EU capital; the city grows only because people move in."
   },
   {
@@ -843,7 +843,7 @@
     "year": 2039,
     "level": "romania",
     "theme": "natality",
-    "title": "Births per woman stay near 1.20",
+    "title": "Births per woman stay near 1.32",
     "blurb": "Among the lowest in Europe. Schools in small towns merge as classes shrink."
   },
   {
@@ -899,8 +899,8 @@
     "year": 2040,
     "level": "world",
     "theme": "happiness",
-    "title": "Richer but less happy: world rating ends at 5.35",
-    "blurb": "Below the 5.44 of 2026. Older homeowners do fine; the young and people who lost office jobs fare worst."
+    "title": "Richer and a little happier: world rating ends at 5.61",
+    "blurb": "Up from 5.44 in 2026: higher incomes and longer healthy lives outweigh job losses. The young and people who lost office jobs fare worst."
   },
   {
     "year": 2040,
@@ -913,8 +913,8 @@
     "year": 2040,
     "level": "romania",
     "theme": "happiness",
-    "title": "Romania's happiness rating ends at 6.54",
-    "blurb": "Slightly below the 6.63 of 2026: richer on average, but less secure and lonelier."
+    "title": "Romania's happiness rating ends at 6.81",
+    "blurb": "Up from 6.63 in 2026: richer and healthier on average, though under-30s and former office staff gained least."
   },
   {
     "year": 2040,
@@ -934,14 +934,14 @@
     "year": 2040,
     "level": "bucharest",
     "theme": "natality",
-    "title": "Bucharest's population grows to 1.78 million",
+    "title": "Bucharest's population grows to 1.79 million",
     "blurb": "People keep moving in for work, even though deaths outnumber births every year."
   },
   {
     "year": 2040,
     "level": "bucharest",
     "theme": "happiness",
-    "title": "Capital's happiness ends at 6.72",
-    "blurb": "Slightly below 2026. Life is richer and more automated, but lonelier for many."
+    "title": "Capital's happiness ends at 6.97",
+    "blurb": "Up from 6.8 in 2026. Life is richer and more automated, but lonelier for many who work from home."
   }
 ]

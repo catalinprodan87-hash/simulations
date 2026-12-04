@@ -2,9 +2,9 @@
   "quotas": {
     "ai-boom world": {
       "moods": {
-        "ok": 5,
         "low": 3,
-        "good": 2
+        "good": 3,
+        "ok": 4
       },
       "povertyRate": 7.2,
       "expectedPoor": 0.7,
@@ -12,14 +12,14 @@
       "youthUnemployment": 15.5,
       "happiness": [
         5.44,
-        5.35
+        5.61
       ]
     },
     "ai-boom romania": {
       "moods": {
-        "ok": 5,
-        "good": 3,
-        "low": 2
+        "low": 2,
+        "good": 4,
+        "ok": 4
       },
       "povertyRate": 19.4,
       "expectedPoor": 1.9,
@@ -27,14 +27,14 @@
       "youthUnemployment": 29,
       "happiness": [
         6.63,
-        6.54
+        6.81
       ]
     },
     "ai-boom bucharest": {
       "moods": {
+        "low": 2,
         "good": 4,
-        "ok": 4,
-        "low": 2
+        "ok": 4
       },
       "povertyRate": 6.2,
       "expectedPoor": 0.6,
@@ -42,7 +42,7 @@
       "youthUnemployment": 17.8,
       "happiness": [
         6.8,
-        6.72
+        6.97
       ]
     },
     "fractured world": {
@@ -102,7 +102,7 @@
       "youthUnemployment": 10,
       "happiness": [
         5.44,
-        5.85
+        5.78
       ]
     },
     "managed romania": {
@@ -132,7 +132,7 @@
       "youthUnemployment": 10,
       "happiness": [
         6.8,
-        7.2
+        7.14
       ]
     }
   },
@@ -157,7 +157,7 @@
         "unemployed2040": 8
       },
       "w03": {
-        "died": 7,
+        "died": 8,
         "ill": 32,
         "separated": 0,
         "lostJob": 29,
@@ -175,8 +175,8 @@
         "unemployed2040": 5
       },
       "w05": {
-        "died": 40,
-        "ill": 44,
+        "died": 46,
+        "ill": 42,
         "separated": 0,
         "lostJob": 2,
         "emigrated": 0,
@@ -184,8 +184,8 @@
         "unemployed2040": 0
       },
       "w06": {
-        "died": 55,
-        "ill": 61,
+        "died": 54,
+        "ill": 62,
         "separated": 0,
         "lostJob": 0,
         "emigrated": 0,
@@ -202,7 +202,7 @@
         "unemployed2040": 6
       },
       "w08": {
-        "died": 5,
+        "died": 4,
         "ill": 22,
         "separated": 0,
         "lostJob": 45,
@@ -216,7 +216,7 @@
         "separated": 14,
         "lostJob": 32,
         "emigrated": 0,
-        "newPartner": 2,
+        "newPartner": 3,
         "unemployed2040": 5
       },
       "w10": {
@@ -225,8 +225,8 @@
         "separated": 6,
         "lostJob": 31,
         "emigrated": 0,
-        "newPartner": 72,
-        "unemployed2040": 5
+        "newPartner": 73,
+        "unemployed2040": 6
       },
       "r01": {
         "died": 38,
@@ -238,7 +238,7 @@
         "unemployed2040": 0
       },
       "r02": {
-        "died": 2,
+        "died": 1,
         "ill": 7,
         "separated": 15,
         "lostJob": 34,
@@ -260,13 +260,13 @@
         "ill": 0,
         "separated": 7,
         "lostJob": 32,
-        "emigrated": 12,
-        "newPartner": 73,
+        "emigrated": 11,
+        "newPartner": 74,
         "unemployed2040": 4
       },
       "r05": {
-        "died": 3,
-        "ill": 16,
+        "died": 2,
+        "ill": 15,
         "separated": 13,
         "lostJob": 28,
         "emigrated": 4,
@@ -277,14 +277,14 @@
         "died": 4,
         "ill": 5,
         "separated": 16,
-        "lostJob": 28,
+        "lostJob": 27,
         "emigrated": 9,
         "newPartner": 7,
         "unemployed2040": 4
       },
       "r07": {
-        "died": 55,
-        "ill": 56,
+        "died": 51,
+        "ill": 58,
         "separated": 0,
         "lostJob": 0,
         "emigrated": 0,
@@ -295,24 +295,24 @@
         "died": 19,
         "ill": 26,
         "separated": 5,
-        "lostJob": 28,
+        "lostJob": 29,
         "emigrated": 0,
         "newPartner": 0,
         "unemployed2040": 6
       },
       "r09": {
-        "died": 1,
+        "died": 0,
         "ill": 0,
-        "separated": 4,
+        "separated": 5,
         "lostJob": 42,
-        "emigrated": 15,
+        "emigrated": 16,
         "newPartner": 65,
         "unemployed2040": 4
       },
       "r10": {
-        "died": 57,
+        "died": 59,
         "ill": 40,
-        "separated": 5,
+        "separated": 4,
         "lostJob": 0,
         "emigrated": 0,
         "newPartner": 0,
@@ -322,14 +322,14 @@
         "died": 1,
         "ill": 3,
         "separated": 7,
-        "lostJob": 45,
+        "lostJob": 44,
         "emigrated": 10,
         "newPartner": 73,
         "unemployed2040": 9
       },
       "b02": {
-        "died": 68,
-        "ill": 42,
+        "died": 69,
+        "ill": 41,
         "separated": 4,
         "lostJob": 0,
         "emigrated": 0,
@@ -349,7 +349,7 @@
         "died": 2,
         "ill": 11,
         "separated": 6,
-        "lostJob": 35,
+        "lostJob": 34,
         "emigrated": 0,
         "newPartner": 57,
         "unemployed2040": 7
@@ -364,10 +364,10 @@
         "unemployed2040": 7
       },
       "b06": {
-        "died": 25,
+        "died": 26,
         "ill": 28,
         "separated": 5,
-        "lostJob": 33,
+        "lostJob": 32,
         "emigrated": 0,
         "newPartner": 0,
         "unemployed2040": 0
@@ -376,7 +376,7 @@
         "died": 2,
         "ill": 11,
         "separated": 15,
-        "lostJob": 38,
+        "lostJob": 39,
         "emigrated": 7,
         "newPartner": 4,
         "unemployed2040": 8
@@ -386,13 +386,13 @@
         "ill": 0,
         "separated": 5,
         "lostJob": 45,
-        "emigrated": 17,
+        "emigrated": 16,
         "newPartner": 67,
-        "unemployed2040": 8
+        "unemployed2040": 9
       },
       "b09": {
-        "died": 19,
-        "ill": 38,
+        "died": 17,
+        "ill": 39,
         "separated": 0,
         "lostJob": 20,
         "emigrated": 0,
@@ -403,7 +403,7 @@
         "died": 14,
         "ill": 22,
         "separated": 8,
-        "lostJob": 37,
+        "lostJob": 38,
         "emigrated": 0,
         "newPartner": 0,
         "unemployed2040": 13
@@ -413,7 +413,7 @@
       "w01": {
         "died": 2,
         "ill": 2,
-        "separated": 8,
+        "separated": 6,
         "lostJob": 36,
         "emigrated": 0,
         "newPartner": 73,
@@ -421,8 +421,8 @@
       },
       "w02": {
         "died": 8,
-        "ill": 18,
-        "separated": 14,
+        "ill": 16,
+        "separated": 11,
         "lostJob": 34,
         "emigrated": 0,
         "newPartner": 1,
@@ -430,7 +430,7 @@
       },
       "w03": {
         "died": 8,
-        "ill": 34,
+        "ill": 32,
         "separated": 0,
         "lostJob": 27,
         "emigrated": 0,
@@ -439,287 +439,15 @@
       },
       "w04": {
         "died": 3,
-        "ill": 10,
-        "separated": 18,
-        "lostJob": 31,
-        "emigrated": 0,
-        "newPartner": 5,
-        "unemployed2040": 5
-      },
-      "w05": {
-        "died": 44,
-        "ill": 46,
-        "separated": 0,
-        "lostJob": 2,
-        "emigrated": 0,
-        "newPartner": 0,
-        "unemployed2040": 0
-      },
-      "w06": {
-        "died": 61,
-        "ill": 64,
-        "separated": 0,
-        "lostJob": 0,
-        "emigrated": 0,
-        "newPartner": 0,
-        "unemployed2040": 0
-      },
-      "w07": {
-        "died": 0,
-        "ill": 0,
-        "separated": 6,
-        "lostJob": 37,
-        "emigrated": 0,
-        "newPartner": 67,
-        "unemployed2040": 6
-      },
-      "w08": {
-        "died": 6,
-        "ill": 24,
-        "separated": 0,
-        "lostJob": 34,
-        "emigrated": 0,
-        "newPartner": 0,
-        "unemployed2040": 13
-      },
-      "w09": {
-        "died": 3,
-        "ill": 13,
-        "separated": 17,
-        "lostJob": 30,
-        "emigrated": 0,
-        "newPartner": 3,
-        "unemployed2040": 5
-      },
-      "w10": {
-        "died": 1,
-        "ill": 0,
-        "separated": 8,
-        "lostJob": 30,
-        "emigrated": 0,
-        "newPartner": 73,
-        "unemployed2040": 6
-      },
-      "r01": {
-        "died": 42,
-        "ill": 37,
-        "separated": 6,
-        "lostJob": 13,
-        "emigrated": 0,
-        "newPartner": 0,
-        "unemployed2040": 0
-      },
-      "r02": {
-        "died": 2,
-        "ill": 8,
-        "separated": 18,
-        "lostJob": 34,
-        "emigrated": 16,
-        "newPartner": 6,
-        "unemployed2040": 6
-      },
-      "r03": {
-        "died": 7,
-        "ill": 24,
-        "separated": 9,
-        "lostJob": 30,
-        "emigrated": 0,
-        "newPartner": 0,
-        "unemployed2040": 9
-      },
-      "r04": {
-        "died": 2,
-        "ill": 0,
-        "separated": 8,
+        "ill": 9,
+        "separated": 16,
         "lostJob": 32,
-        "emigrated": 23,
-        "newPartner": 73,
-        "unemployed2040": 5
-      },
-      "r05": {
-        "died": 3,
-        "ill": 17,
-        "separated": 15,
-        "lostJob": 30,
-        "emigrated": 8,
-        "newPartner": 2,
-        "unemployed2040": 5
-      },
-      "r06": {
-        "died": 4,
-        "ill": 6,
-        "separated": 18,
-        "lostJob": 31,
-        "emigrated": 17,
-        "newPartner": 8,
-        "unemployed2040": 5
-      },
-      "r07": {
-        "died": 61,
-        "ill": 58,
-        "separated": 0,
-        "lostJob": 0,
-        "emigrated": 0,
-        "newPartner": 0,
-        "unemployed2040": 0
-      },
-      "r08": {
-        "died": 23,
-        "ill": 28,
-        "separated": 7,
-        "lostJob": 29,
-        "emigrated": 0,
-        "newPartner": 0,
-        "unemployed2040": 7
-      },
-      "r09": {
-        "died": 1,
-        "ill": 0,
-        "separated": 5,
-        "lostJob": 50,
-        "emigrated": 31,
-        "newPartner": 65,
-        "unemployed2040": 6
-      },
-      "r10": {
-        "died": 64,
-        "ill": 43,
-        "separated": 5,
-        "lostJob": 0,
-        "emigrated": 0,
-        "newPartner": 0,
-        "unemployed2040": 0
-      },
-      "b01": {
-        "died": 1,
-        "ill": 3,
-        "separated": 9,
-        "lostJob": 38,
-        "emigrated": 20,
-        "newPartner": 73,
-        "unemployed2040": 8
-      },
-      "b02": {
-        "died": 74,
-        "ill": 44,
-        "separated": 4,
-        "lostJob": 0,
-        "emigrated": 0,
-        "newPartner": 0,
-        "unemployed2040": 0
-      },
-      "b03": {
-        "died": 5,
-        "ill": 21,
-        "separated": 3,
-        "lostJob": 39,
-        "emigrated": 5,
-        "newPartner": 25,
-        "unemployed2040": 13
-      },
-      "b04": {
-        "died": 3,
-        "ill": 12,
-        "separated": 6,
-        "lostJob": 35,
-        "emigrated": 0,
-        "newPartner": 56,
-        "unemployed2040": 8
-      },
-      "b05": {
-        "died": 4,
-        "ill": 6,
-        "separated": 18,
-        "lostJob": 35,
-        "emigrated": 0,
-        "newPartner": 8,
-        "unemployed2040": 8
-      },
-      "b06": {
-        "died": 28,
-        "ill": 31,
-        "separated": 6,
-        "lostJob": 27,
-        "emigrated": 0,
-        "newPartner": 0,
-        "unemployed2040": 0
-      },
-      "b07": {
-        "died": 2,
-        "ill": 10,
-        "separated": 19,
-        "lostJob": 36,
-        "emigrated": 13,
-        "newPartner": 5,
-        "unemployed2040": 8
-      },
-      "b08": {
-        "died": 1,
-        "ill": 0,
-        "separated": 6,
-        "lostJob": 40,
-        "emigrated": 31,
-        "newPartner": 67,
-        "unemployed2040": 8
-      },
-      "b09": {
-        "died": 21,
-        "ill": 42,
-        "separated": 0,
-        "lostJob": 18,
-        "emigrated": 0,
-        "newPartner": 0,
-        "unemployed2040": 0
-      },
-      "b10": {
-        "died": 16,
-        "ill": 23,
-        "separated": 9,
-        "lostJob": 34,
-        "emigrated": 0,
-        "newPartner": 0,
-        "unemployed2040": 11
-      }
-    },
-    "managed": {
-      "w01": {
-        "died": 2,
-        "ill": 1,
-        "separated": 6,
-        "lostJob": 38,
-        "emigrated": 0,
-        "newPartner": 73,
-        "unemployed2040": 6
-      },
-      "w02": {
-        "died": 7,
-        "ill": 15,
-        "separated": 10,
-        "lostJob": 34,
-        "emigrated": 0,
-        "newPartner": 1,
-        "unemployed2040": 5
-      },
-      "w03": {
-        "died": 7,
-        "ill": 29,
-        "separated": 0,
-        "lostJob": 25,
-        "emigrated": 0,
-        "newPartner": 0,
-        "unemployed2040": 0
-      },
-      "w04": {
-        "died": 3,
-        "ill": 8,
-        "separated": 14,
-        "lostJob": 31,
         "emigrated": 0,
         "newPartner": 4,
-        "unemployed2040": 3
+        "unemployed2040": 5
       },
       "w05": {
-        "died": 38,
+        "died": 50,
         "ill": 41,
         "separated": 0,
         "lostJob": 2,
@@ -728,8 +456,8 @@
         "unemployed2040": 0
       },
       "w06": {
-        "died": 53,
-        "ill": 58,
+        "died": 59,
+        "ill": 60,
         "separated": 0,
         "lostJob": 0,
         "emigrated": 0,
@@ -739,96 +467,96 @@
       "w07": {
         "died": 0,
         "ill": 0,
-        "separated": 4,
-        "lostJob": 35,
+        "separated": 5,
+        "lostJob": 37,
         "emigrated": 0,
-        "newPartner": 68,
-        "unemployed2040": 4
+        "newPartner": 67,
+        "unemployed2040": 6
       },
       "w08": {
         "died": 5,
-        "ill": 20,
+        "ill": 23,
         "separated": 0,
-        "lostJob": 37,
+        "lostJob": 34,
         "emigrated": 0,
         "newPartner": 0,
-        "unemployed2040": 10
+        "unemployed2040": 13
       },
       "w09": {
         "died": 3,
-        "ill": 11,
-        "separated": 13,
-        "lostJob": 27,
+        "ill": 12,
+        "separated": 14,
+        "lostJob": 30,
         "emigrated": 0,
         "newPartner": 2,
-        "unemployed2040": 3
+        "unemployed2040": 5
       },
       "w10": {
         "died": 1,
         "ill": 0,
-        "separated": 5,
-        "lostJob": 27,
+        "separated": 6,
+        "lostJob": 30,
         "emigrated": 0,
-        "newPartner": 73,
-        "unemployed2040": 3
+        "newPartner": 72,
+        "unemployed2040": 6
       },
       "r01": {
-        "died": 36,
-        "ill": 32,
+        "died": 43,
+        "ill": 35,
         "separated": 4,
-        "lostJob": 11,
+        "lostJob": 13,
         "emigrated": 0,
         "newPartner": 0,
         "unemployed2040": 0
       },
       "r02": {
-        "died": 2,
-        "ill": 7,
-        "separated": 14,
-        "lostJob": 30,
-        "emigrated": 5,
+        "died": 1,
+        "ill": 8,
+        "separated": 16,
+        "lostJob": 33,
+        "emigrated": 11,
         "newPartner": 5,
-        "unemployed2040": 3
+        "unemployed2040": 6
       },
       "r03": {
         "died": 6,
-        "ill": 21,
+        "ill": 23,
         "separated": 8,
-        "lostJob": 24,
+        "lostJob": 31,
         "emigrated": 0,
         "newPartner": 0,
-        "unemployed2040": 5
+        "unemployed2040": 10
       },
       "r04": {
         "died": 2,
         "ill": 0,
-        "separated": 6,
-        "lostJob": 29,
-        "emigrated": 7,
+        "separated": 7,
+        "lostJob": 32,
+        "emigrated": 14,
         "newPartner": 73,
-        "unemployed2040": 3
+        "unemployed2040": 5
       },
       "r05": {
         "died": 3,
         "ill": 15,
-        "separated": 12,
-        "lostJob": 25,
-        "emigrated": 2,
-        "newPartner": 2,
-        "unemployed2040": 2
+        "separated": 13,
+        "lostJob": 31,
+        "emigrated": 5,
+        "newPartner": 1,
+        "unemployed2040": 5
       },
       "r06": {
-        "died": 3,
+        "died": 4,
         "ill": 5,
-        "separated": 14,
-        "lostJob": 24,
-        "emigrated": 4,
-        "newPartner": 6,
-        "unemployed2040": 2
+        "separated": 15,
+        "lostJob": 30,
+        "emigrated": 11,
+        "newPartner": 7,
+        "unemployed2040": 5
       },
       "r07": {
-        "died": 52,
-        "ill": 52,
+        "died": 56,
+        "ill": 57,
         "separated": 0,
         "lostJob": 0,
         "emigrated": 0,
@@ -836,26 +564,26 @@
         "unemployed2040": 0
       },
       "r08": {
-        "died": 18,
-        "ill": 24,
+        "died": 23,
+        "ill": 26,
         "separated": 5,
-        "lostJob": 26,
+        "lostJob": 29,
         "emigrated": 0,
         "newPartner": 0,
-        "unemployed2040": 4
+        "unemployed2040": 8
       },
       "r09": {
-        "died": 1,
+        "died": 0,
         "ill": 0,
-        "separated": 4,
-        "lostJob": 36,
-        "emigrated": 9,
-        "newPartner": 66,
-        "unemployed2040": 3
+        "separated": 5,
+        "lostJob": 50,
+        "emigrated": 20,
+        "newPartner": 65,
+        "unemployed2040": 6
       },
       "r10": {
-        "died": 53,
-        "ill": 38,
+        "died": 64,
+        "ill": 40,
         "separated": 4,
         "lostJob": 0,
         "emigrated": 0,
@@ -865,16 +593,16 @@
       "b01": {
         "died": 1,
         "ill": 2,
-        "separated": 6,
-        "lostJob": 34,
-        "emigrated": 6,
-        "newPartner": 72,
-        "unemployed2040": 4
+        "separated": 7,
+        "lostJob": 37,
+        "emigrated": 13,
+        "newPartner": 73,
+        "unemployed2040": 9
       },
       "b02": {
-        "died": 66,
+        "died": 75,
         "ill": 40,
-        "separated": 3,
+        "separated": 4,
         "lostJob": 0,
         "emigrated": 0,
         "newPartner": 0,
@@ -882,47 +610,319 @@
       },
       "b03": {
         "died": 4,
-        "ill": 17,
+        "ill": 19,
         "separated": 2,
-        "lostJob": 40,
-        "emigrated": 1,
-        "newPartner": 25,
-        "unemployed2040": 9
+        "lostJob": 39,
+        "emigrated": 3,
+        "newPartner": 24,
+        "unemployed2040": 14
       },
       "b04": {
-        "died": 2,
-        "ill": 10,
-        "separated": 5,
-        "lostJob": 28,
+        "died": 3,
+        "ill": 11,
+        "separated": 6,
+        "lostJob": 34,
         "emigrated": 0,
-        "newPartner": 56,
-        "unemployed2040": 4
+        "newPartner": 57,
+        "unemployed2040": 7
       },
       "b05": {
-        "died": 3,
-        "ill": 5,
-        "separated": 14,
-        "lostJob": 29,
+        "died": 4,
+        "ill": 6,
+        "separated": 15,
+        "lostJob": 35,
         "emigrated": 0,
         "newPartner": 6,
-        "unemployed2040": 4
+        "unemployed2040": 7
       },
       "b06": {
-        "died": 24,
-        "ill": 26,
+        "died": 29,
+        "ill": 28,
         "separated": 5,
-        "lostJob": 26,
+        "lostJob": 27,
         "emigrated": 0,
         "newPartner": 0,
         "unemployed2040": 0
       },
       "b07": {
         "died": 2,
+        "ill": 10,
+        "separated": 16,
+        "lostJob": 35,
+        "emigrated": 8,
+        "newPartner": 4,
+        "unemployed2040": 7
+      },
+      "b08": {
+        "died": 1,
+        "ill": 0,
+        "separated": 5,
+        "lostJob": 40,
+        "emigrated": 20,
+        "newPartner": 67,
+        "unemployed2040": 8
+      },
+      "b09": {
+        "died": 20,
+        "ill": 39,
+        "separated": 0,
+        "lostJob": 17,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "b10": {
+        "died": 17,
+        "ill": 21,
+        "separated": 8,
+        "lostJob": 34,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 12
+      }
+    },
+    "managed": {
+      "w01": {
+        "died": 2,
+        "ill": 2,
+        "separated": 6,
+        "lostJob": 38,
+        "emigrated": 0,
+        "newPartner": 73,
+        "unemployed2040": 6
+      },
+      "w02": {
+        "died": 7,
+        "ill": 16,
+        "separated": 11,
+        "lostJob": 34,
+        "emigrated": 0,
+        "newPartner": 1,
+        "unemployed2040": 5
+      },
+      "w03": {
+        "died": 7,
+        "ill": 32,
+        "separated": 0,
+        "lostJob": 25,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "w04": {
+        "died": 3,
         "ill": 9,
+        "separated": 16,
+        "lostJob": 31,
+        "emigrated": 0,
+        "newPartner": 4,
+        "unemployed2040": 3
+      },
+      "w05": {
+        "died": 45,
+        "ill": 42,
+        "separated": 0,
+        "lostJob": 2,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "w06": {
+        "died": 53,
+        "ill": 63,
+        "separated": 0,
+        "lostJob": 0,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "w07": {
+        "died": 0,
+        "ill": 0,
+        "separated": 5,
+        "lostJob": 35,
+        "emigrated": 0,
+        "newPartner": 67,
+        "unemployed2040": 4
+      },
+      "w08": {
+        "died": 4,
+        "ill": 22,
+        "separated": 0,
+        "lostJob": 37,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 10
+      },
+      "w09": {
+        "died": 3,
+        "ill": 12,
         "separated": 14,
-        "lostJob": 30,
-        "emigrated": 4,
+        "lostJob": 27,
+        "emigrated": 0,
         "newPartner": 3,
+        "unemployed2040": 3
+      },
+      "w10": {
+        "died": 1,
+        "ill": 0,
+        "separated": 6,
+        "lostJob": 27,
+        "emigrated": 0,
+        "newPartner": 73,
+        "unemployed2040": 3
+      },
+      "r01": {
+        "died": 37,
+        "ill": 36,
+        "separated": 4,
+        "lostJob": 11,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "r02": {
+        "died": 1,
+        "ill": 7,
+        "separated": 16,
+        "lostJob": 30,
+        "emigrated": 7,
+        "newPartner": 5,
+        "unemployed2040": 3
+      },
+      "r03": {
+        "died": 5,
+        "ill": 23,
+        "separated": 9,
+        "lostJob": 24,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 5
+      },
+      "r04": {
+        "died": 2,
+        "ill": 0,
+        "separated": 7,
+        "lostJob": 28,
+        "emigrated": 10,
+        "newPartner": 73,
+        "unemployed2040": 3
+      },
+      "r05": {
+        "died": 2,
+        "ill": 15,
+        "separated": 14,
+        "lostJob": 24,
+        "emigrated": 3,
+        "newPartner": 2,
+        "unemployed2040": 2
+      },
+      "r06": {
+        "died": 4,
+        "ill": 5,
+        "separated": 16,
+        "lostJob": 25,
+        "emigrated": 7,
+        "newPartner": 7,
+        "unemployed2040": 2
+      },
+      "r07": {
+        "died": 50,
+        "ill": 58,
+        "separated": 0,
+        "lostJob": 0,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "r08": {
+        "died": 19,
+        "ill": 27,
+        "separated": 6,
+        "lostJob": 25,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 4
+      },
+      "r09": {
+        "died": 0,
+        "ill": 0,
+        "separated": 4,
+        "lostJob": 36,
+        "emigrated": 13,
+        "newPartner": 64,
+        "unemployed2040": 3
+      },
+      "r10": {
+        "died": 57,
+        "ill": 40,
+        "separated": 4,
+        "lostJob": 0,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "b01": {
+        "died": 1,
+        "ill": 3,
+        "separated": 7,
+        "lostJob": 34,
+        "emigrated": 8,
+        "newPartner": 73,
+        "unemployed2040": 4
+      },
+      "b02": {
+        "died": 69,
+        "ill": 42,
+        "separated": 4,
+        "lostJob": 0,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "b03": {
+        "died": 4,
+        "ill": 19,
+        "separated": 2,
+        "lostJob": 39,
+        "emigrated": 2,
+        "newPartner": 25,
+        "unemployed2040": 9
+      },
+      "b04": {
+        "died": 2,
+        "ill": 11,
+        "separated": 6,
+        "lostJob": 27,
+        "emigrated": 0,
+        "newPartner": 57,
+        "unemployed2040": 3
+      },
+      "b05": {
+        "died": 3,
+        "ill": 6,
+        "separated": 15,
+        "lostJob": 29,
+        "emigrated": 0,
+        "newPartner": 7,
+        "unemployed2040": 4
+      },
+      "b06": {
+        "died": 25,
+        "ill": 28,
+        "separated": 5,
+        "lostJob": 25,
+        "emigrated": 0,
+        "newPartner": 0,
+        "unemployed2040": 0
+      },
+      "b07": {
+        "died": 2,
+        "ill": 10,
+        "separated": 15,
+        "lostJob": 31,
+        "emigrated": 5,
+        "newPartner": 4,
         "unemployed2040": 4
       },
       "b08": {
@@ -930,13 +930,13 @@
         "ill": 0,
         "separated": 5,
         "lostJob": 35,
-        "emigrated": 9,
-        "newPartner": 69,
+        "emigrated": 13,
+        "newPartner": 67,
         "unemployed2040": 4
       },
       "b09": {
-        "died": 18,
-        "ill": 36,
+        "died": 16,
+        "ill": 38,
         "separated": 0,
         "lostJob": 17,
         "emigrated": 0,
@@ -945,9 +945,9 @@
       },
       "b10": {
         "died": 14,
-        "ill": 19,
-        "separated": 7,
-        "lostJob": 31,
+        "ill": 22,
+        "separated": 8,
+        "lostJob": 30,
         "emigrated": 0,
         "newPartner": 0,
         "unemployed2040": 7
@@ -1006,7 +1006,7 @@
           [
             2032,
             "died",
-            40
+            46
           ]
         ]
       },
@@ -1017,7 +1017,7 @@
           [
             2030,
             "ill",
-            61
+            62
           ]
         ]
       },
@@ -1029,6 +1029,11 @@
             2030,
             "lostJob",
             41
+          ],
+          [
+            2040,
+            "unemployed in 2040",
+            6
           ]
         ]
       },
@@ -1042,7 +1047,7 @@
         "age2040": 51,
         "events": [
           [
-            2030,
+            2029,
             "ill",
             11
           ]
@@ -1055,17 +1060,12 @@
           [
             2031,
             "newPartner",
-            72
+            73
           ],
           [
             2036,
             "lostJob",
             31
-          ],
-          [
-            2040,
-            "unemployed in 2040",
-            5
           ]
         ]
       },
@@ -1116,9 +1116,9 @@
         "age2040": 85,
         "events": [
           [
-            2034,
+            2035,
             "ill",
-            56
+            58
           ]
         ]
       },
@@ -1165,9 +1165,9 @@
         "age2040": 42,
         "events": [
           [
-            2028,
+            2029,
             "lostJob",
-            45
+            44
           ]
         ]
       },
@@ -1178,7 +1178,7 @@
           [
             2029,
             "died",
-            68
+            69
           ]
         ]
       },
@@ -1212,11 +1212,6 @@
             2035,
             "lostJob",
             37
-          ],
-          [
-            2040,
-            "unemployed in 2040",
-            7
           ]
         ]
       },
@@ -1227,7 +1222,7 @@
           [
             2037,
             "died",
-            25
+            26
           ]
         ]
       },
@@ -1265,30 +1260,37 @@
           [
             2029,
             "lostJob",
-            37
+            38
+          ],
+          [
+            2040,
+            "unemployed in 2040",
+            13
           ]
         ]
       },
       "_expected": {
-        "died:all": 4.47,
-        "ill:all": 5.85,
-        "separated:all": 2.05,
-        "newPartner:all": 6.03,
-        "lostJob:world": 3.03,
-        "lostJob:romania": 2.31,
-        "lostJob:bucharest": 3.39,
+        "died:all": 4.48,
+        "ill:all": 5.86,
+        "separated:all": 2.04,
+        "newPartner:all": 6.04,
+        "lostJob:world": 3.04,
+        "lostJob:romania": 2.3,
+        "lostJob:bucharest": 3.38,
         "emigrated:none": 0,
         "emigrated:ro": 0.84,
         "unemployed2040:world": 0.54,
-        "unemployed2040:romania": 0.35,
-        "unemployed2040:bucharest": 0.67,
-        "relativeDeaths": 4.49
+        "unemployed2040:romania": 0.34,
+        "unemployed2040:bucharest": 0.69,
+        "relativeDeaths": 4.4
       },
       "_relatives": [
-        "w10 grandmother Rosa (80) dies 2039 (p 69%)",
-        "b09 mother Elisabeta (84) dies 2028 (p 85%)",
-        "b02 wife Mariana (66) dies 2039 (p 42%)",
-        "w02 father Suresh (72) dies 2030 (p 72%)"
+        "w02 father Suresh (72) dies 2030 (p 71%)",
+        "w02 mother Kamala (70) dies 2028 (p 51%)",
+        "w06 wife Keiko (72) dies 2028 (p 91%)",
+        "w10 grandmother Rosa (80) dies 2039 (p 73%)",
+        "r01 wife Viorica (56) dies 2030 (p 12%)",
+        "b09 mother Elisabeta (84) dies 2028 (p 82%)"
       ]
     },
     "fractured": {
@@ -1326,12 +1328,12 @@
           [
             2032,
             "ill",
-            10
+            9
           ],
           [
             2034,
             "separated",
-            18
+            16
           ]
         ]
       },
@@ -1342,7 +1344,7 @@
           [
             2032,
             "died",
-            44
+            50
           ]
         ]
       },
@@ -1353,12 +1355,12 @@
           [
             2030,
             "ill",
-            64
+            60
           ],
           [
             2032,
             "died",
-            61
+            59
           ]
         ]
       },
@@ -1370,6 +1372,11 @@
             2030,
             "lostJob",
             37
+          ],
+          [
+            2040,
+            "unemployed in 2040",
+            6
           ]
         ]
       },
@@ -1385,7 +1392,7 @@
           [
             2029,
             "ill",
-            13
+            12
           ]
         ]
       },
@@ -1396,17 +1403,12 @@
           [
             2031,
             "newPartner",
-            73
+            72
           ],
           [
             2036,
             "lostJob",
             30
-          ],
-          [
-            2040,
-            "unemployed in 2040",
-            6
           ]
         ]
       },
@@ -1422,7 +1424,7 @@
           [
             2035,
             "separated",
-            18
+            16
           ]
         ]
       },
@@ -1450,13 +1452,7 @@
       "r06": {
         "name": "Florin Stoica",
         "age2040": 45,
-        "events": [
-          [
-            2039,
-            "emigrated",
-            17
-          ]
-        ]
+        "events": []
       },
       "r07": {
         "name": "Maria Ionescu",
@@ -1465,7 +1461,7 @@
           [
             2034,
             "ill",
-            58
+            57
           ]
         ]
       },
@@ -1503,7 +1499,7 @@
           [
             2037,
             "ill",
-            43
+            40
           ]
         ]
       },
@@ -1512,9 +1508,9 @@
         "age2040": 42,
         "events": [
           [
-            2028,
+            2029,
             "lostJob",
-            38
+            37
           ]
         ]
       },
@@ -1525,7 +1521,7 @@
           [
             2029,
             "died",
-            74
+            75
           ]
         ]
       },
@@ -1536,7 +1532,7 @@
           [
             2029,
             "newPartner",
-            25
+            24
           ]
         ]
       },
@@ -1547,7 +1543,7 @@
           [
             2035,
             "newPartner",
-            56
+            57
           ]
         ]
       },
@@ -1559,11 +1555,6 @@
             2035,
             "lostJob",
             35
-          ],
-          [
-            2040,
-            "unemployed in 2040",
-            8
           ]
         ]
       },
@@ -1574,7 +1565,7 @@
           [
             2037,
             "died",
-            28
+            29
           ]
         ]
       },
@@ -1585,7 +1576,7 @@
           [
             2035,
             "emigrated",
-            13
+            8
           ]
         ]
       },
@@ -1613,30 +1604,36 @@
             2029,
             "lostJob",
             34
+          ],
+          [
+            2040,
+            "unemployed in 2040",
+            12
           ]
         ]
       },
       "_expected": {
-        "died:all": 5.02,
-        "ill:all": 6.25,
-        "separated:all": 2.41,
-        "newPartner:all": 6.1,
+        "died:all": 4.99,
+        "ill:all": 5.81,
+        "separated:all": 2.05,
+        "newPartner:all": 6.04,
         "lostJob:world": 2.61,
         "lostJob:romania": 2.49,
-        "lostJob:bucharest": 3.01,
+        "lostJob:bucharest": 2.97,
         "emigrated:none": 0,
-        "emigrated:ro": 1.63,
+        "emigrated:ro": 1.04,
         "unemployed2040:world": 0.51,
-        "unemployed2040:romania": 0.44,
-        "unemployed2040:bucharest": 0.63,
-        "relativeDeaths": 4.78
+        "unemployed2040:romania": 0.45,
+        "unemployed2040:bucharest": 0.64,
+        "relativeDeaths": 4.71
       },
       "_relatives": [
-        "w10 grandmother Rosa (80) dies 2039 (p 73%)",
-        "b09 mother Elisabeta (84) dies 2028 (p 89%)",
-        "b02 wife Mariana (66) dies 2040 (p 46%)",
-        "w02 father Suresh (72) dies 2031 (p 77%)",
-        "w02 mother Kamala (70) dies 2028 (p 57%)"
+        "w02 father Suresh (72) dies 2031 (p 75%)",
+        "w02 mother Kamala (70) dies 2028 (p 57%)",
+        "w06 wife Keiko (72) dies 2028 (p 95%)",
+        "w10 grandmother Rosa (80) dies 2039 (p 77%)",
+        "r01 wife Viorica (56) dies 2030 (p 14%)",
+        "b09 mother Elisabeta (84) dies 2028 (p 86%)"
       ]
     },
     "managed": {
@@ -1674,12 +1671,12 @@
           [
             2032,
             "ill",
-            8
+            9
           ],
           [
             2034,
             "separated",
-            14
+            16
           ]
         ]
       },
@@ -1690,7 +1687,7 @@
           [
             2032,
             "died",
-            38
+            45
           ]
         ]
       },
@@ -1701,7 +1698,7 @@
           [
             2030,
             "ill",
-            58
+            63
           ]
         ]
       },
@@ -1728,7 +1725,7 @@
           [
             2030,
             "ill",
-            11
+            12
           ]
         ]
       },
@@ -1760,7 +1757,7 @@
           [
             2035,
             "separated",
-            14
+            16
           ]
         ]
       },
@@ -1776,7 +1773,7 @@
           [
             2030,
             "lostJob",
-            29
+            28
           ]
         ]
       },
@@ -1797,7 +1794,7 @@
           [
             2035,
             "ill",
-            52
+            58
           ]
         ]
       },
@@ -1808,7 +1805,7 @@
           [
             2030,
             "died",
-            18
+            19
           ]
         ]
       },
@@ -1819,7 +1816,7 @@
           [
             2030,
             "newPartner",
-            66
+            64
           ],
           [
             2038,
@@ -1831,7 +1828,13 @@
       "r10": {
         "name": "Petru Gavrilă",
         "age2040": 78,
-        "events": []
+        "events": [
+          [
+            2037,
+            "ill",
+            40
+          ]
+        ]
       },
       "b01": {
         "name": "Ilinca Vasilescu",
@@ -1851,7 +1854,7 @@
           [
             2029,
             "died",
-            66
+            69
           ]
         ]
       },
@@ -1873,7 +1876,7 @@
           [
             2035,
             "newPartner",
-            56
+            57
           ]
         ]
       },
@@ -1895,14 +1898,20 @@
           [
             2037,
             "died",
-            24
+            25
           ]
         ]
       },
       "b07": {
         "name": "Alexandra Popa",
         "age2040": 49,
-        "events": []
+        "events": [
+          [
+            2035,
+            "emigrated",
+            5
+          ]
+        ]
       },
       "b08": {
         "name": "Mihai Dobre",
@@ -1911,7 +1920,7 @@
           [
             2036,
             "newPartner",
-            69
+            67
           ]
         ]
       },
@@ -1927,30 +1936,31 @@
           [
             2029,
             "lostJob",
-            31
+            30
           ]
         ]
       },
       "_expected": {
-        "died:all": 4.3,
-        "ill:all": 5.42,
-        "separated:all": 1.83,
-        "newPartner:all": 6.03,
-        "lostJob:world": 2.56,
+        "died:all": 4.39,
+        "ill:all": 5.86,
+        "separated:all": 2.04,
+        "newPartner:all": 6.05,
+        "lostJob:world": 2.57,
         "lostJob:romania": 2.03,
-        "lostJob:bucharest": 2.69,
+        "lostJob:bucharest": 2.66,
         "emigrated:none": 0,
-        "emigrated:ro": 0.49,
+        "emigrated:ro": 0.69,
         "unemployed2040:world": 0.35,
         "unemployed2040:romania": 0.21,
         "unemployed2040:bucharest": 0.35,
-        "relativeDeaths": 4.42
+        "relativeDeaths": 4.33
       },
       "_relatives": [
-        "w10 grandmother Rosa (80) dies 2039 (p 68%)",
-        "b09 mother Elisabeta (84) dies 2028 (p 84%)",
-        "b02 wife Mariana (66) dies 2040 (p 41%)",
-        "w02 father Suresh (72) dies 2030 (p 71%)"
+        "w02 father Suresh (72) dies 2030 (p 70%)",
+        "w02 mother Kamala (70) dies 2028 (p 50%)",
+        "w06 wife Keiko (72) dies 2028 (p 90%)",
+        "w10 grandmother Rosa (80) dies 2039 (p 71%)",
+        "b09 mother Elisabeta (84) dies 2028 (p 81%)"
       ]
     }
   }
