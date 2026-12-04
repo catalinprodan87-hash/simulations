@@ -81,7 +81,7 @@
     "level": "world",
     "theme": "ai",
     "title": "Rich nations agree to test the most powerful AI models jointly",
-    "blurb": "The EU, US, UK and others will share safety tests before major releases. About 26% of working-age adults now use AI tools."
+    "blurb": "The EU, US, UK and others will share safety tests before major releases. About 24% of working-age adults now use AI tools."
   },
   {
     "year": 2027,
@@ -171,8 +171,8 @@
     "year": 2028,
     "level": "bucharest",
     "theme": "ai",
-    "title": "46% of Bucharest adults now use AI tools",
-    "blurb": "The capital is far ahead of the rest of Romania. About 24% of its workers use AI in their job every week."
+    "title": "42% of Bucharest adults now use AI tools",
+    "blurb": "The capital is far ahead of the rest of Romania. About 22% of its workers use AI in their job every week."
   },
   {
     "year": 2028,
@@ -193,7 +193,7 @@
     "level": "world",
     "theme": "ai",
     "title": "US and China join a common safety test for frontier AI",
-    "blurb": "The most capable models now face shared checks before release. Machines do about 31.4% of work tasks, up from 24% in 2026."
+    "blurb": "The most capable models now face shared checks before release. Machines do about 29.4% of work tasks, up from 24% in 2026."
   },
   {
     "year": 2029,
@@ -227,8 +227,8 @@
     "year": 2029,
     "level": "romania",
     "theme": "ai",
-    "title": "40.2% of Romanians now use AI tools",
-    "blurb": "Use has nearly doubled since 2026, though Romania is still below the EU average. Machines do about 22.9% of work tasks."
+    "title": "35% of Romanians now use AI tools",
+    "blurb": "Use is up by more than half since 2026, though Romania is still below the EU average. Machines do about 22.3% of work tasks."
   },
   {
     "year": 2029,
@@ -270,7 +270,7 @@
     "level": "world",
     "theme": "wealth-inequality",
     "title": "Global minimum tax extended with a levy on AI profits",
-    "blurb": "Revenue funds retraining and safety nets. Extreme poverty falls to 7.9%, short of the UN goal of ending it by 2030."
+    "blurb": "Revenue funds retraining and safety nets. Extreme poverty falls to 8.7%, far from the UN goal of ending it by 2030."
   },
   {
     "year": 2030,
@@ -444,8 +444,8 @@
     "year": 2033,
     "level": "world",
     "theme": "jobs",
-    "title": "Machines now do 38% of work tasks, but most jobs remain",
-    "blurb": "About 36.5% of workers use AI every week. Unemployment is back down to 4.95%, though displaced clerks earn less in their new roles."
+    "title": "Machines now do 35.5% of work tasks, but most jobs remain",
+    "blurb": "About 32.4% of workers use AI every week. Unemployment is back down to 4.95%, though displaced clerks earn less in their new roles."
   },
   {
     "year": 2033,
@@ -494,7 +494,7 @@
     "level": "bucharest",
     "theme": "ai",
     "title": "City hall uses AI to plan traffic lights and bus routes",
-    "blurb": "Machines now do about 37% of work tasks in Bucharest. Officials say staff were moved, not laid off."
+    "blurb": "Machines now do about 35% of work tasks in Bucharest. Officials say staff were moved, not laid off."
   },
   {
     "year": 2033,
@@ -543,7 +543,7 @@
     "level": "romania",
     "theme": "jobs",
     "title": "Outsourcing hubs retrain staff for AI oversight work",
-    "blurb": "About 31.6% of workers use AI weekly. Unemployment is 5.55%, though some older clerks have left work early."
+    "blurb": "About 29.8% of workers use AI weekly. Unemployment is 5.55%, though some older clerks have left work early."
   },
   {
     "year": 2034,
@@ -599,7 +599,7 @@
     "level": "romania",
     "theme": "ai",
     "title": "Public services go AI-first, with a human on request",
-    "blurb": "Most permits and tax forms are now handled by AI assistants. Machines do about 31.4% of work tasks in Romania."
+    "blurb": "Most permits and tax forms are now handled by AI assistants. Machines do about 28.6% of work tasks in Romania."
   },
   {
     "year": 2035,
@@ -633,8 +633,8 @@
     "year": 2036,
     "level": "world",
     "theme": "wealth-inequality",
-    "title": "Extreme poverty falls to 5.5% of the world's people",
-    "blurb": "Growth, cash transfers and cheaper power lift millions. The richest 10% still hold 72.9% of all wealth."
+    "title": "Extreme poverty falls to 6.4% of the world's people",
+    "blurb": "Peace in fragile states, cash transfers and cheaper power lift millions. The richest 10% still hold 72.9% of all wealth."
   },
   {
     "year": 2036,
@@ -759,8 +759,8 @@
     "year": 2038,
     "level": "world",
     "theme": "ai",
-    "title": "Two in three adults now use AI tools",
-    "blurb": "Use reaches 67.3% of working-age adults. Safety rules mean new models are released more slowly than firms would like."
+    "title": "Nearly two in three adults now use AI tools",
+    "blurb": "Use reaches 65.8% of working-age adults. Safety rules mean new models are released more slowly than firms would like."
   },
   {
     "year": 2038,
@@ -886,7 +886,7 @@
     "level": "world",
     "theme": "happiness",
     "title": "World happiness reaches 5.85, up from 5.44 in 2026",
-    "blurb": "GDP per person is about $30,500 in 2021 prices and unemployment is 4.5%. Higher taxes and slower growth than some hoped are the price paid."
+    "blurb": "GDP per person is about $31,300 in 2021 prices and unemployment is 4.5%. Higher taxes and slower growth than some hoped are the price paid."
   },
   {
     "year": 2040,

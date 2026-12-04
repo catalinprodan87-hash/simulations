@@ -151,7 +151,7 @@
   "level": "world",
   "theme": "energy",
   "title": "Oil spikes again: energy prices 60% above 2026",
-  "blurb": "A new Iran flare-up during the Taiwan standoff sends oil above $120. The real energy price index hits 160, its peak."
+  "blurb": "With US naval forces drawn to the Pacific by the Taiwan standoff, attacks on Gulf shipping resume and oil passes $120. The real energy price index hits 160."
  },
  {
   "year": 2031,
@@ -171,14 +171,14 @@
   "year": 2032,
   "level": "world",
   "theme": "jobs",
-  "title": "World unemployment reaches 7.2% as recovery stalls",
-  "blurb": "Youth unemployment climbs to 16.3%. Many young people take informal work or stay in education longer."
+  "title": "World unemployment reaches 6.5% as recovery stalls",
+  "blurb": "As high as at the 2020 pandemic peak. Youth unemployment climbs to 16.3%, and many young people take informal work or study longer."
  },
  {
   "year": 2032,
   "level": "world",
   "theme": "happiness",
-  "title": "Life satisfaction drops to 5.11 out of 10",
+  "title": "Life satisfaction drops to 5.18 out of 10",
   "blurb": "Surveys reflect the toll of the recession: prices, job worries and fear of war. Many people lean more on family and faith."
  },
  {
@@ -291,7 +291,7 @@
   "level": "world",
   "theme": "happiness",
   "title": "Life satisfaction keeps sliding, but more slowly",
-  "blurb": "The world average stands at 4.97 out of 10. Close family ties soften the fall in many countries."
+  "blurb": "The world average stands at 5.06 out of 10. Close family ties soften the fall in many countries."
  },
  {
   "year": 2038,
@@ -305,7 +305,7 @@
   "level": "world",
   "theme": "jobs",
   "title": "Defence plants hire as civilian industry shrinks",
-  "blurb": "Arms, shipbuilding and drone factories add jobs, but world unemployment still stands at 7.3%."
+  "blurb": "Arms, shipbuilding and drone factories add jobs, but world unemployment still stands at 6.1%."
  },
  {
   "year": 2038,
@@ -346,7 +346,7 @@
   "year": 2040,
   "level": "world",
   "theme": "happiness",
-  "title": "2040: world life satisfaction at 4.9 out of 10",
+  "title": "2040: world life satisfaction at 5.0 out of 10",
   "blurb": "Down from 5.44 in 2026. Insecurity, high prices and stalled incomes weigh on lives in most regions."
  },
  {
@@ -354,7 +354,7 @@
   "level": "world",
   "theme": "ai",
   "title": "2040: machines do a third of work tasks",
-  "blurb": "About 45% of adults use AI tools. Unemployment is 7.5%, driven more by recessions than by automation."
+  "blurb": "About 45% of adults use AI tools. Unemployment is 6.0%, driven more by recessions than by automation."
  },
  {
   "year": 2027,
@@ -368,7 +368,7 @@
   "level": "romania",
   "theme": "wealth-inequality",
   "title": "Romania's economy shrinks for a second year",
-  "blurb": "Output per person falls about 0.8% as energy costs and budget cuts weigh on spending."
+  "blurb": "Output per person falls about 0.8% as energy costs and budget cuts weigh on spending. Fewer emigrants come home, and net migration falls to about +30,000."
  },
  {
   "year": 2027,
@@ -382,7 +382,7 @@
   "level": "romania",
   "theme": "jobs",
   "title": "Factories cut shifts as unemployment hits 7.5%",
-  "blurb": "Export plants struggle with energy costs and broken supply chains. Youth unemployment reaches 31.5%."
+  "blurb": "Export plants struggle with energy costs and broken supply chains. Youth unemployment reaches 33%."
  },
  {
   "year": 2028,
@@ -451,7 +451,7 @@
   "year": 2031,
   "level": "romania",
   "theme": "jobs",
-  "title": "Unemployment jumps to 8.6% in Romania",
+  "title": "Unemployment jumps to 8.4% in Romania",
   "blurb": "Car and parts makers idle lines as chip and energy shocks hit at once. Young workers are the first to lose jobs."
  },
  {
@@ -472,7 +472,7 @@
   "year": 2032,
   "level": "romania",
   "theme": "happiness",
-  "title": "Romanian life satisfaction falls to 6.12",
+  "title": "Romanian life satisfaction falls to 6.2",
   "blurb": "Still above the world average, but down from 6.63 in 2026 as worries about money and war grow."
  },
  {
@@ -542,7 +542,7 @@
   "year": 2035,
   "level": "romania",
   "theme": "ai",
-  "title": "Machines do 22.2% of tasks in Romanian workplaces",
+  "title": "Machines do 24.2% of tasks in Romanian workplaces",
   "blurb": "Automation spreads slowly. Firms say high energy costs and chip shortages hold back investment."
  },
  {
@@ -550,7 +550,7 @@
   "level": "romania",
   "theme": "jobs",
   "title": "Defence industry becomes a major employer",
-  "blurb": "Ammunition, vehicle and drone plants hire thousands, but national unemployment still stands at 9.0%."
+  "blurb": "Ammunition, vehicle and drone plants hire thousands, but national unemployment still stands at 8.2%."
  },
  {
   "year": 2036,
@@ -647,7 +647,7 @@
   "year": 2040,
   "level": "romania",
   "theme": "happiness",
-  "title": "Life satisfaction in Romania ends at 5.9",
+  "title": "Life satisfaction in Romania ends at 6.0",
   "blurb": "Down from 6.63 in 2026. Family and church soften the fall, but insecurity and high prices weigh on most households."
  },
  {
@@ -668,7 +668,7 @@
   "year": 2027,
   "level": "bucharest",
   "theme": "ai",
-  "title": "AI tools reach 36% of Bucharest adults",
+  "title": "AI tools reach 35% of Bucharest adults",
   "blurb": "Outsourcing firms adopt AI assistants, but clients cut budgets, so hiring slows rather than jobs vanishing."
  },
  {
@@ -683,7 +683,7 @@
   "level": "bucharest",
   "theme": "jobs",
   "title": "IT and outsourcing firms freeze hiring",
-  "blurb": "Unemployment in the capital rises to 3.7%, and youth unemployment to 13.8%."
+  "blurb": "Unemployment in the capital rises to 3.7%, and youth unemployment to 14.8%."
  },
  {
   "year": 2028,
@@ -745,14 +745,14 @@
   "year": 2031,
   "level": "bucharest",
   "theme": "jobs",
-  "title": "Unemployment in the capital climbs to 4.8%",
+  "title": "Unemployment in the capital climbs to 4.5%",
   "blurb": "Car-parts suppliers, retailers and outsourcing firms cut staff as the recession hits. Young workers are hit first."
  },
  {
   "year": 2031,
   "level": "bucharest",
   "theme": "happiness",
-  "title": "Bucharest life satisfaction drops to 6.44",
+  "title": "Bucharest life satisfaction drops to 6.49",
   "blurb": "Still above the national average, but fear of war and high bills pull it down."
  },
  {
@@ -822,8 +822,8 @@
   "year": 2035,
   "level": "bucharest",
   "theme": "ai",
-  "title": "Machines do 28.5% of work tasks in Bucharest",
-  "blurb": "AI is used weekly by 28.7% of workers, mostly in banks, IT firms and public offices."
+  "title": "Machines do 29.4% of work tasks in Bucharest",
+  "blurb": "AI is used weekly by 28.1% of workers, mostly in banks, IT firms and public offices."
  },
  {
   "year": 2035,
@@ -885,8 +885,8 @@
   "year": 2038,
   "level": "bucharest",
   "theme": "jobs",
-  "title": "Unemployment reaches 5.8% in Bucharest",
-  "blurb": "Youth unemployment is 18.5%. New jobs are mostly in defence, care and public services."
+  "title": "Unemployment holds at 4.6% in Bucharest",
+  "blurb": "Youth unemployment is 18.4%. New jobs are mostly in defence, care and public services."
  },
  {
   "year": 2038,
@@ -927,7 +927,7 @@
   "year": 2040,
   "level": "bucharest",
   "theme": "happiness",
-  "title": "Bucharest ends 2040 at 6.1 out of 10",
+  "title": "Bucharest ends 2040 at 6.2 out of 10",
   "blurb": "Down from 6.8 in 2026. Residents rate their lives above the national average, but insecurity weighs on most."
  },
  {
@@ -935,7 +935,7 @@
   "level": "bucharest",
   "theme": "ai",
   "title": "2040: AI used weekly by 38% of Bucharest workers",
-  "blurb": "Machines do 31% of tasks. Most jobs changed rather than disappeared, and unemployment is 6.0%."
+  "blurb": "Machines do 32.5% of tasks. Most jobs changed rather than disappeared, and unemployment is 4.5%."
  },
  {
   "year": 2040,

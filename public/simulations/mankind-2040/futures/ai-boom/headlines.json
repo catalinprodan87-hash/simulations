@@ -80,8 +80,8 @@
     "year": 2027,
     "level": "world",
     "theme": "ai",
-    "title": "AI tool use jumps to 26% of working-age people",
-    "blurb": "Cheaper assistants spread from offices to phones, and adoption grows faster than in any earlier year."
+    "title": "AI tool use jumps to 24.5% of working-age people",
+    "blurb": "Cheaper assistants spread from offices to phones, and use grows by almost 6 points in a year, faster than in any earlier year."
   },
   {
     "year": 2027,
@@ -116,7 +116,7 @@
     "level": "bucharest",
     "theme": "ai",
     "title": "Outsourcing firms test AI agents on their help desks",
-    "blurb": "40% of Bucharest adults now use AI tools; firms serving Western clients move fastest."
+    "blurb": "38% of Bucharest adults now use AI tools; firms serving Western clients move fastest."
   },
   {
     "year": 2027,
@@ -129,29 +129,29 @@
     "year": 2028,
     "level": "world",
     "theme": "ai",
-    "title": "AI agents now handle most routine office work",
-    "blurb": "Machines do 31.5% of work tasks in large firms, up from 24% in 2026, as agents take over billing, support tickets and basic code."
+    "title": "AI agents take over routine billing, support and coding tasks",
+    "blurb": "Machines do 29% of work tasks in large firms, up from 24% in 2026, as agents handle billing, support tickets and basic code."
   },
   {
     "year": 2028,
     "level": "world",
     "theme": "jobs",
-    "title": "Hiring for call centres and back offices collapses",
-    "blurb": "Entry-level roles go first. Youth unemployment rises to 13.6% while the overall rate is still 5.3%."
+    "title": "Hiring for call centres and back offices slows sharply",
+    "blurb": "Entry-level roles go first. Youth unemployment rises to 13.3% while the overall rate is still 5.1%."
   },
   {
     "year": 2028,
     "level": "world",
     "theme": "energy",
-    "title": "Data centres push world power demand up 4% a year",
-    "blurb": "Utilities race to add solar, batteries and gas plants as AI server farms become the fastest-growing users of electricity."
+    "title": "Data centres become the fastest-growing users of power",
+    "blurb": "They are on the IEA's fast \"Lift-Off\" path and strain grids near AI hubs, though most new demand still comes from industry, cooling and electric cars."
   },
   {
     "year": 2028,
     "level": "romania",
     "theme": "ai",
     "title": "Call centres start replacing staff with AI agents",
-    "blurb": "Machines now do 22.5% of tasks in Romania's formal economy; customer support and accounting go first."
+    "blurb": "Machines now do 21.1% of tasks in Romania's formal economy, against 29% worldwide; customer support and accounting go first."
   },
   {
     "year": 2028,
@@ -172,7 +172,7 @@
     "level": "bucharest",
     "theme": "jobs",
     "title": "Outsourcing centres cut their first teams",
-    "blurb": "City unemployment is still low at 3.1%, but youth unemployment rises to 13.5%."
+    "blurb": "City unemployment is still low at 3.1%, but youth unemployment rises to 12.9% as junior hiring stops."
   },
   {
     "year": 2028,
@@ -192,7 +192,7 @@
     "year": 2029,
     "level": "world",
     "theme": "jobs",
-    "title": "World unemployment climbs to 5.9%",
+    "title": "World unemployment climbs to 5.3%",
     "blurb": "The economy keeps growing, but firms cut more office jobs than they create, and job searches take longer."
   },
   {
@@ -206,8 +206,8 @@
     "year": 2029,
     "level": "world",
     "theme": "wealth-inequality",
-    "title": "World output per person reaches $24,290",
-    "blurb": "Growth runs near 3% a year on AI investment, but most of the gains go to the firms that own models, chips and data."
+    "title": "World output per person reaches $24,140",
+    "blurb": "Growth runs at about 2.6% a year while firms are still reorganising around AI; most of the gains go to the firms that own models, chips and data."
   },
   {
     "year": 2029,
@@ -255,8 +255,8 @@
     "year": 2030,
     "level": "world",
     "theme": "ai",
-    "title": "Machines now do 38% of work tasks, beating forecasts",
-    "blurb": "In 2025 employers expected about 34% by 2030. Fast take-up of AI agents pushed the share higher."
+    "title": "Machines now do 34% of work tasks, as employers expected",
+    "blurb": "In 2025 employers expected about 34% by 2030. Fast take-up of AI agents kept the share on that path."
   },
   {
     "year": 2030,
@@ -276,8 +276,8 @@
     "year": 2030,
     "level": "romania",
     "theme": "jobs",
-    "title": "Unemployment rises to 6.5% as accounting goes automatic",
-    "blurb": "Shared-service centres shrink back-office teams; towns that relied on call centres are hit hardest."
+    "title": "Shared-service centres start shrinking back-office teams",
+    "blurb": "Unemployment edges up to 5.9%. Romanian firms adopt AI more slowly than the world's, but centres serving Western clients move first."
   },
   {
     "year": 2030,
@@ -297,7 +297,7 @@
     "year": 2030,
     "level": "bucharest",
     "theme": "jobs",
-    "title": "Unemployment in the capital rises to 4.3%",
+    "title": "Unemployment in the capital rises to 3.8%",
     "blurb": "Shared-service centres cut accounting and support staff as AI agents take over routine work."
   },
   {
@@ -402,8 +402,8 @@
     "year": 2032,
     "level": "romania",
     "theme": "jobs",
-    "title": "Youth unemployment reaches 34.9%",
-    "blurb": "More than one in three young people in the labour force has no job, as entry-level roles in IT services and outsourcing go to AI agents."
+    "title": "Youth unemployment reaches 29.1%",
+    "blurb": "Nearly three in ten young people in the labour force have no job, as entry-level roles in IT services and outsourcing go to AI agents."
   },
   {
     "year": 2032,
@@ -423,29 +423,29 @@
     "year": 2032,
     "level": "bucharest",
     "theme": "jobs",
-    "title": "Youth unemployment in Bucharest reaches 22.3%",
+    "title": "Youth unemployment in Bucharest reaches 19.6%",
     "blurb": "Graduates who once started in call centres and IT support find few entry-level jobs."
   },
   {
     "year": 2032,
     "level": "bucharest",
     "theme": "health",
-    "title": "Mental-health conditions affect 13.8% of residents",
+    "title": "Mental-health conditions affect 13.5% of residents",
     "blurb": "Clinics report more anxiety among young workers; AI therapy apps fill some of the gap."
   },
   {
     "year": 2032,
     "level": "bucharest",
     "theme": "happiness",
-    "title": "Happiness in the capital slips to 6.74",
+    "title": "Happiness in the capital slips to 6.75",
     "blurb": "Incomes rise for many, but layoffs and loneliness weigh on life ratings."
   },
   {
     "year": 2033,
     "level": "world",
     "theme": "jobs",
-    "title": "World unemployment reaches 8.6%",
-    "blurb": "That is far above the 4.9% of 2026. Clerical, call-centre and junior IT work shrink fastest."
+    "title": "World unemployment reaches 6.1%",
+    "blurb": "Up from 4.9% in 2026, a rise the size of the 2020 pandemic jump. Clerical, call-centre and junior IT work shrink fastest."
   },
   {
     "year": 2033,
@@ -458,15 +458,15 @@
     "year": 2033,
     "level": "world",
     "theme": "happiness",
-    "title": "World happiness slips to 5.29",
+    "title": "World happiness slips to 5.34",
     "blurb": "Average life ratings fall even as incomes rise. People who lost office jobs and under-30s report the biggest drops."
   },
   {
     "year": 2033,
     "level": "romania",
     "theme": "wealth-inequality",
-    "title": "Relative poverty rises to 19.6%",
-    "blurb": "Growth continues, but the richest 10% now hold 61.5% of wealth while laid-off clerks fall behind."
+    "title": "Relative poverty rises to 19.1%",
+    "blurb": "Growth continues, but the richest 10% now hold 61.5% of wealth while pay for routine office and factory work stalls."
   },
   {
     "year": 2033,
@@ -486,8 +486,8 @@
     "year": 2033,
     "level": "bucharest",
     "theme": "jobs",
-    "title": "Unemployment hits 6.2%, double the 2026 rate",
-    "blurb": "The capital, home to most outsourcing jobs, is the part of Romania hit hardest by AI."
+    "title": "Unemployment in the capital hits 4.7%, up from 3%",
+    "blurb": "The capital, home to most outsourcing jobs, is the part of Romania hit hardest by AI. Youth unemployment reaches 20.6%."
   },
   {
     "year": 2033,
@@ -507,14 +507,14 @@
     "year": 2034,
     "level": "world",
     "theme": "jobs",
-    "title": "Unemployment peaks at 9.0%",
+    "title": "Unemployment holds at its 6.1% peak",
     "blurb": "New work in care, building and robot upkeep starts to catch up with automation, but only slowly."
   },
   {
     "year": 2034,
     "level": "world",
     "theme": "politics",
-    "title": "Trust in national governments falls to 35%",
+    "title": "Trust in national governments falls to 36%",
     "blurb": "Anger over job losses and AI-made disinformation feeds anti-system votes in many countries."
   },
   {
@@ -528,36 +528,36 @@
     "year": 2034,
     "level": "romania",
     "theme": "jobs",
-    "title": "Unemployment peaks at 8.2%",
-    "blurb": "Outsourcing, call centres and accounting have shed the most jobs; care and construction cannot absorb everyone."
+    "title": "Unemployment climbs to 6.7%",
+    "blurb": "Later than in Western Europe, outsourcing, call centres and accounting shed jobs; care and construction cannot absorb everyone."
   },
   {
     "year": 2034,
     "level": "romania",
     "theme": "happiness",
-    "title": "Romania's happiness score falls to 6.47",
+    "title": "Romania's happiness score falls to 6.52",
     "blurb": "Still above the world average, but job worries and loneliness pull ratings down, most among under-30s."
   },
   {
     "year": 2034,
     "level": "romania",
     "theme": "health",
-    "title": "Mental-health conditions affect 13.5% of Romanians",
+    "title": "Mental-health conditions affect 13.2% of Romanians",
     "blurb": "Waiting lists for psychologists grow; many people turn to AI chat apps for support."
   },
   {
     "year": 2034,
     "level": "bucharest",
     "theme": "happiness",
-    "title": "Capital's happiness rating falls to 6.64",
+    "title": "Capital's happiness rating falls to 6.68",
     "blurb": "Its lowest so far, as unemployment peaks; older homeowners report the least change."
   },
   {
     "year": 2034,
     "level": "bucharest",
     "theme": "wealth-inequality",
-    "title": "Poverty in the capital rises to 6.5%",
-    "blurb": "Still the lowest in Romania, but more former office workers fall below the poverty line."
+    "title": "Poverty in the capital rises to 5.9%",
+    "blurb": "Still the lowest in Romania, but high rents and some job losses push more pensioners and former office workers below the poverty line."
   },
   {
     "year": 2034,
@@ -668,7 +668,7 @@
     "year": 2036,
     "level": "romania",
     "theme": "wealth-inequality",
-    "title": "GDP per person reaches $55,320 (2021 PPP)",
+    "title": "GDP per person reaches $54,410 (2021 PPP)",
     "blurb": "Romania catches up further with the EU average, but gains are concentrated in Bucharest and Cluj."
   },
   {
@@ -717,14 +717,14 @@
     "year": 2037,
     "level": "romania",
     "theme": "ai",
-    "title": "68% of Romanians now use AI tools",
-    "blurb": "Use is near-universal among the young; many older people in villages still rarely use them."
+    "title": "Two in three Romanians now use AI tools",
+    "blurb": "Use reaches 67% and is near-universal among the young; many older people in villages still rarely use them."
   },
   {
     "year": 2037,
     "level": "romania",
     "theme": "politics",
-    "title": "Trust in government sinks to 26.3%",
+    "title": "Trust in government sinks to 27%",
     "blurb": "Surveys show anger over job losses and online scandals; anti-system parties gain in polls."
   },
   {
@@ -801,8 +801,8 @@
     "year": 2038,
     "level": "bucharest",
     "theme": "ai",
-    "title": "Machines now do 53% of work tasks in the capital",
-    "blurb": "AI agents run most back-office work; people mainly check, sell and care."
+    "title": "Machines now do 48% of work tasks in the capital",
+    "blurb": "AI agents run much of the back-office work; people mainly check, sell and care."
   },
   {
     "year": 2038,
@@ -836,7 +836,7 @@
     "year": 2039,
     "level": "world",
     "theme": "health",
-    "title": "Mental-health conditions now affect 15.9% of people",
+    "title": "Mental-health conditions now affect 15.4% of people",
     "blurb": "Job insecurity and isolation push anxiety and depression up, even as physical health improves."
   },
   {
@@ -872,7 +872,7 @@
     "level": "bucharest",
     "theme": "technology",
     "title": "Robot-maintenance courses fill up as jobs return",
-    "blurb": "Unemployment eases to 6.1%. Care, building and robot upkeep hire, but many ex-clerks earn less than before."
+    "blurb": "Unemployment eases to 4.3%. Care, building and robot upkeep hire, but many ex-clerks earn less than before."
   },
   {
     "year": 2039,
@@ -885,43 +885,43 @@
     "year": 2040,
     "level": "world",
     "theme": "ai",
-    "title": "Machines do 55% of work tasks; 75% of adults use AI",
-    "blurb": "More than double the 24% of 2026. Unemployment ends the period at 8.5%, down from its 2034 peak."
+    "title": "Machines do half of work tasks; 75% of adults use AI",
+    "blurb": "More than double the 24% of 2026. Unemployment ends the period at 5.7%, down from its 6.1% peak in 2033-34."
   },
   {
     "year": 2040,
     "level": "world",
     "theme": "wealth-inequality",
     "title": "World GDP per person reaches $34,000",
-    "blurb": "About half as high again as in 2026, while extreme poverty falls to 6.0% of people."
+    "blurb": "About half as high again as in 2026, but extreme poverty falls only to 7.2%: most of the poorest live where AI reaches few jobs."
   },
   {
     "year": 2040,
     "level": "world",
     "theme": "happiness",
-    "title": "Richer but less happy: world rating ends at 5.30",
+    "title": "Richer but less happy: world rating ends at 5.35",
     "blurb": "Below the 5.44 of 2026. Older homeowners do fine; the young and people who lost office jobs fare worst."
   },
   {
     "year": 2040,
     "level": "romania",
     "theme": "jobs",
-    "title": "Unemployment ends the period at 7.5%",
-    "blurb": "Below the 2034 peak but above 2026. Machines now do 47% of tasks in Romania's formal economy."
+    "title": "Unemployment ends the period at 6.4%",
+    "blurb": "Down from the 6.8% peak of 2035-36 but above the 5.8% of 2028. Machines do 37% of tasks in Romania's formal economy, against 50% worldwide."
   },
   {
     "year": 2040,
     "level": "romania",
     "theme": "happiness",
-    "title": "Romania's happiness rating ends at 6.50",
+    "title": "Romania's happiness rating ends at 6.54",
     "blurb": "Slightly below the 6.63 of 2026: richer on average, but less secure and lonelier."
   },
   {
     "year": 2040,
     "level": "romania",
     "theme": "wealth-inequality",
-    "title": "GDP per person reaches $63,000 as the richest 10% hold 64%",
-    "blurb": "Romania is far richer than in 2026, yet 20.0% of people live below the poverty line."
+    "title": "GDP per person reaches $61,500 as the richest 10% hold 64%",
+    "blurb": "Romania is far richer than in 2026, yet 19.4% of people are at risk of poverty."
   },
   {
     "year": 2040,
@@ -941,7 +941,7 @@
     "year": 2040,
     "level": "bucharest",
     "theme": "happiness",
-    "title": "Capital's happiness ends at 6.70",
+    "title": "Capital's happiness ends at 6.72",
     "blurb": "Slightly below 2026. Life is richer and more automated, but lonelier for many."
   }
 ]

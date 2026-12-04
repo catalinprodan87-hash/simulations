@@ -60,8 +60,8 @@
         },
         "moods": {
           "low": 30.7,
-          "ok": 44.7,
-          "good": 24.6
+          "ok": 44.8,
+          "good": 24.5
         }
       },
       "2028": {
@@ -90,9 +90,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 31.3,
+          "low": 31.4,
           "ok": 44.5,
-          "good": 24.2
+          "good": 24.1
         }
       },
       "2029": {
@@ -121,9 +121,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 31.8,
-          "ok": 44.3,
-          "good": 23.9
+          "low": 31.7,
+          "ok": 44.5,
+          "good": 23.8
         }
       },
       "2030": {
@@ -152,9 +152,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 32.3,
-          "ok": 44.1,
-          "good": 23.6
+          "low": 32.1,
+          "ok": 44.4,
+          "good": 23.5
         }
       },
       "2031": {
@@ -168,12 +168,12 @@
         "jobFamilies": {
           "child": 28.0,
           "student": 6.1,
-          "unemployed": 3.5,
+          "unemployed": 3.2,
           "retired": 9.9,
           "home": 10.1,
-          "farming": 10.3,
-          "trades": 9.6,
-          "services": 8.0,
+          "farming": 10.4,
+          "trades": 9.7,
+          "services": 8.1,
           "office": 3.7,
           "care": 2.7,
           "education": 1.4,
@@ -183,9 +183,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 33.9,
-          "ok": 43.5,
-          "good": 22.6
+          "low": 33.6,
+          "ok": 43.9,
+          "good": 22.5
         }
       },
       "2032": {
@@ -199,12 +199,12 @@
         "jobFamilies": {
           "child": 27.8,
           "student": 6.1,
-          "unemployed": 3.8,
+          "unemployed": 3.3,
           "retired": 10.1,
           "home": 10.4,
-          "farming": 10.3,
-          "trades": 9.4,
-          "services": 7.8,
+          "farming": 10.6,
+          "trades": 9.5,
+          "services": 7.9,
           "office": 3.6,
           "care": 2.7,
           "education": 1.4,
@@ -214,9 +214,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 35.1,
-          "ok": 43.2,
-          "good": 21.7
+          "low": 34.6,
+          "ok": 43.6,
+          "good": 21.8
         }
       },
       "2033": {
@@ -230,12 +230,12 @@
         "jobFamilies": {
           "child": 27.5,
           "student": 6.2,
-          "unemployed": 3.7,
+          "unemployed": 3.3,
           "retired": 10.1,
           "home": 10.3,
-          "farming": 10.4,
-          "trades": 9.5,
-          "services": 7.8,
+          "farming": 10.6,
+          "trades": 9.6,
+          "services": 7.9,
           "office": 3.6,
           "care": 2.8,
           "education": 1.4,
@@ -245,9 +245,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 35.7,
-          "ok": 43.0,
-          "good": 21.3
+          "low": 35.0,
+          "ok": 43.5,
+          "good": 21.5
         }
       },
       "2034": {
@@ -261,12 +261,12 @@
         "jobFamilies": {
           "child": 27.3,
           "student": 6.2,
-          "unemployed": 3.6,
+          "unemployed": 3.2,
           "retired": 10.3,
           "home": 10.2,
-          "farming": 10.5,
-          "trades": 9.5,
-          "services": 7.8,
+          "farming": 10.7,
+          "trades": 9.6,
+          "services": 7.9,
           "office": 3.6,
           "care": 2.8,
           "education": 1.4,
@@ -276,9 +276,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 36.2,
-          "ok": 42.8,
-          "good": 21.0
+          "low": 35.1,
+          "ok": 43.5,
+          "good": 21.4
         }
       },
       "2035": {
@@ -292,12 +292,12 @@
         "jobFamilies": {
           "child": 27.0,
           "student": 6.2,
-          "unemployed": 3.6,
+          "unemployed": 3.1,
           "retired": 10.4,
           "home": 10.4,
-          "farming": 10.5,
-          "trades": 9.5,
-          "services": 7.9,
+          "farming": 10.8,
+          "trades": 9.6,
+          "services": 8.0,
           "office": 3.5,
           "care": 2.8,
           "education": 1.5,
@@ -307,9 +307,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 36.7,
-          "ok": 42.6,
-          "good": 20.7
+          "low": 35.3,
+          "ok": 43.5,
+          "good": 21.2
         }
       },
       "2036": {
@@ -323,12 +323,12 @@
         "jobFamilies": {
           "child": 26.8,
           "student": 6.2,
-          "unemployed": 3.7,
+          "unemployed": 3.1,
           "retired": 10.4,
           "home": 10.6,
-          "farming": 10.4,
-          "trades": 9.5,
-          "services": 7.8,
+          "farming": 10.8,
+          "trades": 9.6,
+          "services": 7.9,
           "office": 3.5,
           "care": 2.9,
           "education": 1.5,
@@ -338,9 +338,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 37.0,
-          "ok": 42.5,
-          "good": 20.5
+          "low": 35.5,
+          "ok": 43.5,
+          "good": 21.0
         }
       },
       "2037": {
@@ -354,14 +354,14 @@
         "jobFamilies": {
           "child": 26.7,
           "student": 6.3,
-          "unemployed": 3.8,
+          "unemployed": 3.1,
           "retired": 10.7,
           "home": 10.5,
-          "farming": 10.4,
-          "trades": 9.5,
-          "services": 7.7,
+          "farming": 10.7,
+          "trades": 9.7,
+          "services": 7.8,
           "office": 3.4,
-          "care": 2.9,
+          "care": 3.0,
           "education": 1.4,
           "tech": 1.0,
           "transport": 2.7,
@@ -369,9 +369,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 37.4,
-          "ok": 42.3,
-          "good": 20.3
+          "low": 35.8,
+          "ok": 43.4,
+          "good": 20.8
         }
       },
       "2038": {
@@ -385,24 +385,24 @@
         "jobFamilies": {
           "child": 26.5,
           "student": 6.3,
-          "unemployed": 3.9,
+          "unemployed": 3.1,
           "retired": 11.0,
           "home": 10.6,
-          "farming": 10.4,
-          "trades": 9.4,
-          "services": 7.6,
+          "farming": 10.5,
+          "trades": 9.6,
+          "services": 7.8,
           "office": 3.5,
-          "care": 2.9,
+          "care": 3.0,
           "education": 1.4,
           "tech": 1.0,
-          "transport": 2.6,
-          "public": 2.5,
+          "transport": 2.7,
+          "public": 2.6,
           "creative": 0.4
         },
         "moods": {
-          "low": 37.7,
-          "ok": 42.2,
-          "good": 20.1
+          "low": 36.0,
+          "ok": 43.3,
+          "good": 20.7
         }
       },
       "2039": {
@@ -416,24 +416,24 @@
         "jobFamilies": {
           "child": 26.4,
           "student": 6.3,
-          "unemployed": 4.0,
+          "unemployed": 3.1,
           "retired": 10.9,
           "home": 10.5,
-          "farming": 10.3,
-          "trades": 9.4,
-          "services": 7.7,
+          "farming": 10.5,
+          "trades": 9.6,
+          "services": 7.9,
           "office": 3.4,
-          "care": 3.0,
+          "care": 3.1,
           "education": 1.4,
           "tech": 1.1,
-          "transport": 2.6,
-          "public": 2.6,
+          "transport": 2.7,
+          "public": 2.7,
           "creative": 0.4
         },
         "moods": {
-          "low": 38.2,
-          "ok": 42.0,
-          "good": 19.8
+          "low": 36.4,
+          "ok": 43.2,
+          "good": 20.4
         }
       },
       "2040": {
@@ -447,24 +447,24 @@
         "jobFamilies": {
           "child": 26.3,
           "student": 6.3,
-          "unemployed": 4.0,
+          "unemployed": 3.1,
           "retired": 11.1,
           "home": 10.7,
-          "farming": 10.2,
-          "trades": 9.4,
-          "services": 7.6,
+          "farming": 10.4,
+          "trades": 9.6,
+          "services": 7.8,
           "office": 3.4,
-          "care": 3.1,
+          "care": 3.2,
           "education": 1.4,
           "tech": 0.9,
-          "transport": 2.6,
-          "public": 2.6,
+          "transport": 2.7,
+          "public": 2.7,
           "creative": 0.4
         },
         "moods": {
-          "low": 38.6,
-          "ok": 41.8,
-          "good": 19.6
+          "low": 36.4,
+          "ok": 43.3,
+          "good": 20.3
         }
       }
     }
@@ -518,9 +518,9 @@
           "retired": 25.3,
           "home": 7.2,
           "farming": 4.9,
-          "trades": 10.8,
+          "trades": 11.0,
           "services": 8.8,
-          "office": 4.9,
+          "office": 4.7,
           "care": 3.0,
           "education": 2.0,
           "tech": 1.5,
@@ -529,9 +529,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 21.0,
-          "ok": 44.7,
-          "good": 34.3
+          "low": 21.2,
+          "ok": 44.6,
+          "good": 34.2
         }
       },
       "2028": {
@@ -549,9 +549,9 @@
           "retired": 25.6,
           "home": 7.3,
           "farming": 4.9,
-          "trades": 10.7,
-          "services": 8.7,
-          "office": 4.8,
+          "trades": 10.9,
+          "services": 8.8,
+          "office": 4.5,
           "care": 3.0,
           "education": 1.9,
           "tech": 1.5,
@@ -560,9 +560,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 21.9,
-          "ok": 44.4,
-          "good": 33.7
+          "low": 22.1,
+          "ok": 44.3,
+          "good": 33.6
         }
       },
       "2029": {
@@ -580,9 +580,9 @@
           "retired": 26.0,
           "home": 7.3,
           "farming": 4.8,
-          "trades": 10.6,
-          "services": 8.6,
-          "office": 4.7,
+          "trades": 10.8,
+          "services": 8.7,
+          "office": 4.4,
           "care": 3.0,
           "education": 1.9,
           "tech": 1.5,
@@ -611,9 +611,9 @@
           "retired": 26.4,
           "home": 7.3,
           "farming": 4.8,
-          "trades": 10.6,
-          "services": 8.5,
-          "office": 4.7,
+          "trades": 10.8,
+          "services": 8.6,
+          "office": 4.4,
           "care": 3.0,
           "education": 1.9,
           "tech": 1.5,
@@ -622,9 +622,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 23.6,
+          "low": 23.5,
           "ok": 43.9,
-          "good": 32.5
+          "good": 32.6
         }
       },
       "2031": {
@@ -638,13 +638,13 @@
         "jobFamilies": {
           "child": 17.7,
           "student": 4.9,
-          "unemployed": 3.3,
+          "unemployed": 3.2,
           "retired": 26.8,
           "home": 7.6,
-          "farming": 4.7,
-          "trades": 10.3,
-          "services": 8.3,
-          "office": 4.5,
+          "farming": 4.8,
+          "trades": 10.7,
+          "services": 8.4,
+          "office": 4.0,
           "care": 3.0,
           "education": 1.8,
           "tech": 1.4,
@@ -653,9 +653,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 25.6,
-          "ok": 43.3,
-          "good": 31.1
+          "low": 25.4,
+          "ok": 43.4,
+          "good": 31.2
         }
       },
       "2032": {
@@ -669,24 +669,24 @@
         "jobFamilies": {
           "child": 17.5,
           "student": 4.8,
-          "unemployed": 3.6,
+          "unemployed": 3.3,
           "retired": 27.1,
           "home": 7.8,
-          "farming": 4.6,
-          "trades": 10.1,
-          "services": 8.2,
-          "office": 4.4,
-          "care": 3.0,
+          "farming": 4.7,
+          "trades": 10.4,
+          "services": 8.4,
+          "office": 3.8,
+          "care": 3.1,
           "education": 1.8,
           "tech": 1.4,
-          "transport": 2.7,
-          "public": 2.5,
+          "transport": 2.8,
+          "public": 2.6,
           "creative": 0.5
         },
         "moods": {
-          "low": 27.2,
-          "ok": 42.9,
-          "good": 29.9
+          "low": 26.7,
+          "ok": 43.1,
+          "good": 30.2
         }
       },
       "2033": {
@@ -700,24 +700,24 @@
         "jobFamilies": {
           "child": 17.4,
           "student": 4.8,
-          "unemployed": 3.5,
+          "unemployed": 3.3,
           "retired": 27.5,
           "home": 7.7,
-          "farming": 4.6,
-          "trades": 10.1,
-          "services": 8.1,
-          "office": 4.4,
-          "care": 3.0,
+          "farming": 4.7,
+          "trades": 10.2,
+          "services": 8.3,
+          "office": 4.0,
+          "care": 3.1,
           "education": 1.8,
           "tech": 1.4,
-          "transport": 2.7,
+          "transport": 2.8,
           "public": 2.5,
           "creative": 0.5
         },
         "moods": {
-          "low": 27.8,
-          "ok": 42.7,
-          "good": 29.5
+          "low": 27.0,
+          "ok": 43.0,
+          "good": 30.0
         }
       },
       "2034": {
@@ -731,14 +731,14 @@
         "jobFamilies": {
           "child": 17.2,
           "student": 4.7,
-          "unemployed": 3.4,
+          "unemployed": 3.2,
           "retired": 28.0,
           "home": 7.5,
-          "farming": 4.6,
-          "trades": 10.1,
-          "services": 8.0,
-          "office": 4.4,
-          "care": 3.1,
+          "farming": 4.7,
+          "trades": 10.4,
+          "services": 8.1,
+          "office": 4.0,
+          "care": 3.2,
           "education": 1.8,
           "tech": 1.4,
           "transport": 2.7,
@@ -746,9 +746,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 28.3,
-          "ok": 42.5,
-          "good": 29.2
+          "low": 27.1,
+          "ok": 43.1,
+          "good": 29.8
         }
       },
       "2035": {
@@ -762,14 +762,14 @@
         "jobFamilies": {
           "child": 17.0,
           "student": 4.6,
-          "unemployed": 3.4,
+          "unemployed": 3.2,
           "retired": 28.6,
           "home": 7.5,
-          "farming": 4.5,
-          "trades": 10.1,
-          "services": 8.0,
-          "office": 4.3,
-          "care": 3.1,
+          "farming": 4.6,
+          "trades": 10.3,
+          "services": 8.1,
+          "office": 4.0,
+          "care": 3.2,
           "education": 1.8,
           "tech": 1.4,
           "transport": 2.6,
@@ -777,9 +777,9 @@
           "creative": 0.5
         },
         "moods": {
-          "low": 28.7,
-          "ok": 42.4,
-          "good": 28.9
+          "low": 27.4,
+          "ok": 43.0,
+          "good": 29.6
         }
       },
       "2036": {
@@ -793,24 +793,24 @@
         "jobFamilies": {
           "child": 16.9,
           "student": 4.6,
-          "unemployed": 3.5,
+          "unemployed": 3.2,
           "retired": 29.2,
           "home": 7.5,
-          "farming": 4.5,
+          "farming": 4.6,
           "trades": 10.0,
-          "services": 7.8,
-          "office": 4.2,
-          "care": 3.1,
+          "services": 8.0,
+          "office": 3.9,
+          "care": 3.2,
           "education": 1.7,
           "tech": 1.4,
-          "transport": 2.6,
-          "public": 2.6,
+          "transport": 2.7,
+          "public": 2.7,
           "creative": 0.4
         },
         "moods": {
-          "low": 29.1,
-          "ok": 42.2,
-          "good": 28.7
+          "low": 27.7,
+          "ok": 42.9,
+          "good": 29.4
         }
       },
       "2037": {
@@ -824,24 +824,24 @@
         "jobFamilies": {
           "child": 16.7,
           "student": 4.5,
-          "unemployed": 3.5,
+          "unemployed": 3.2,
           "retired": 29.9,
           "home": 7.4,
-          "farming": 4.4,
-          "trades": 9.9,
-          "services": 7.8,
-          "office": 4.1,
-          "care": 3.1,
+          "farming": 4.5,
+          "trades": 10.1,
+          "services": 7.9,
+          "office": 3.8,
+          "care": 3.2,
           "education": 1.7,
           "tech": 1.4,
           "transport": 2.5,
-          "public": 2.7,
+          "public": 2.8,
           "creative": 0.4
         },
         "moods": {
-          "low": 29.4,
-          "ok": 42.1,
-          "good": 28.5
+          "low": 27.9,
+          "ok": 42.8,
+          "good": 29.3
         }
       },
       "2038": {
@@ -855,24 +855,24 @@
         "jobFamilies": {
           "child": 16.5,
           "student": 4.4,
-          "unemployed": 3.6,
+          "unemployed": 3.2,
           "retired": 30.3,
           "home": 7.4,
-          "farming": 4.4,
-          "trades": 9.9,
-          "services": 7.6,
-          "office": 4.1,
-          "care": 3.1,
+          "farming": 4.5,
+          "trades": 10.0,
+          "services": 7.8,
+          "office": 3.8,
+          "care": 3.2,
           "education": 1.7,
           "tech": 1.4,
-          "transport": 2.5,
-          "public": 2.7,
+          "transport": 2.6,
+          "public": 2.8,
           "creative": 0.4
         },
         "moods": {
-          "low": 29.9,
-          "ok": 41.9,
-          "good": 28.2
+          "low": 28.2,
+          "ok": 42.8,
+          "good": 29.0
         }
       },
       "2039": {
@@ -886,24 +886,24 @@
         "jobFamilies": {
           "child": 16.4,
           "student": 4.4,
-          "unemployed": 3.6,
+          "unemployed": 3.1,
           "retired": 30.8,
           "home": 7.5,
-          "farming": 4.3,
-          "trades": 9.6,
-          "services": 7.6,
-          "office": 4.0,
-          "care": 3.1,
+          "farming": 4.4,
+          "trades": 9.7,
+          "services": 7.8,
+          "office": 3.8,
+          "care": 3.2,
           "education": 1.7,
           "tech": 1.4,
-          "transport": 2.5,
-          "public": 2.7,
+          "transport": 2.6,
+          "public": 2.8,
           "creative": 0.4
         },
         "moods": {
-          "low": 30.4,
-          "ok": 41.7,
-          "good": 27.9
+          "low": 28.4,
+          "ok": 42.8,
+          "good": 28.8
         }
       },
       "2040": {
@@ -917,24 +917,24 @@
         "jobFamilies": {
           "child": 16.2,
           "student": 4.3,
-          "unemployed": 3.7,
+          "unemployed": 3.1,
           "retired": 31.3,
           "home": 7.5,
-          "farming": 4.3,
-          "trades": 9.6,
-          "services": 7.5,
-          "office": 3.9,
-          "care": 3.1,
+          "farming": 4.4,
+          "trades": 9.8,
+          "services": 7.7,
+          "office": 3.7,
+          "care": 3.2,
           "education": 1.7,
           "tech": 1.4,
-          "transport": 2.4,
-          "public": 2.7,
+          "transport": 2.5,
+          "public": 2.8,
           "creative": 0.4
         },
         "moods": {
-          "low": 30.8,
-          "ok": 41.5,
-          "good": 27.7
+          "low": 28.7,
+          "ok": 42.7,
+          "good": 28.6
         }
       }
     }
@@ -1020,8 +1020,8 @@
           "home": 4.4,
           "farming": 0.0,
           "trades": 7.8,
-          "services": 10.2,
-          "office": 11.5,
+          "services": 10.3,
+          "office": 11.4,
           "care": 4.0,
           "education": 2.4,
           "tech": 5.0,
@@ -1051,8 +1051,8 @@
           "home": 4.4,
           "farming": 0.0,
           "trades": 7.8,
-          "services": 10.1,
-          "office": 11.4,
+          "services": 10.2,
+          "office": 11.3,
           "care": 4.0,
           "education": 2.4,
           "tech": 5.0,
@@ -1061,9 +1061,9 @@
           "creative": 1.5
         },
         "moods": {
-          "low": 20.8,
-          "ok": 44.1,
-          "good": 35.1
+          "low": 20.5,
+          "ok": 44.3,
+          "good": 35.2
         }
       },
       "2030": {
@@ -1082,8 +1082,8 @@
           "home": 4.5,
           "farming": 0.0,
           "trades": 7.7,
-          "services": 10.0,
-          "office": 11.2,
+          "services": 10.2,
+          "office": 11.0,
           "care": 4.0,
           "education": 2.4,
           "tech": 5.0,
@@ -1092,8 +1092,8 @@
           "creative": 1.5
         },
         "moods": {
-          "low": 21.4,
-          "ok": 43.9,
+          "low": 21.2,
+          "ok": 44.1,
           "good": 34.7
         }
       },
@@ -1108,13 +1108,13 @@
         "jobFamilies": {
           "child": 15.2,
           "student": 6.8,
-          "unemployed": 2.4,
+          "unemployed": 2.2,
           "retired": 23.7,
           "home": 4.9,
           "farming": 0.0,
-          "trades": 7.5,
-          "services": 9.7,
-          "office": 10.8,
+          "trades": 7.6,
+          "services": 10.0,
+          "office": 10.6,
           "care": 4.0,
           "education": 2.3,
           "tech": 4.8,
@@ -1123,9 +1123,9 @@
           "creative": 1.4
         },
         "moods": {
-          "low": 23.3,
-          "ok": 43.3,
-          "good": 33.4
+          "low": 22.9,
+          "ok": 43.6,
+          "good": 33.5
         }
       },
       "2032": {
@@ -1139,24 +1139,24 @@
         "jobFamilies": {
           "child": 15.1,
           "student": 6.8,
-          "unemployed": 2.7,
+          "unemployed": 2.4,
           "retired": 23.8,
           "home": 5.2,
           "farming": 0.0,
-          "trades": 7.4,
-          "services": 9.5,
-          "office": 10.6,
-          "care": 4.0,
+          "trades": 7.5,
+          "services": 9.7,
+          "office": 10.3,
+          "care": 4.1,
           "education": 2.2,
-          "tech": 4.8,
+          "tech": 4.9,
           "transport": 2.7,
-          "public": 3.8,
+          "public": 3.9,
           "creative": 1.4
         },
         "moods": {
-          "low": 24.9,
-          "ok": 42.9,
-          "good": 32.2
+          "low": 24.2,
+          "ok": 43.2,
+          "good": 32.6
         }
       },
       "2033": {
@@ -1170,24 +1170,24 @@
         "jobFamilies": {
           "child": 15.1,
           "student": 6.7,
-          "unemployed": 2.6,
+          "unemployed": 2.4,
           "retired": 24.2,
           "home": 5.1,
           "farming": 0.0,
-          "trades": 7.4,
+          "trades": 7.5,
           "services": 9.5,
-          "office": 10.5,
-          "care": 4.0,
+          "office": 10.3,
+          "care": 4.1,
           "education": 2.2,
-          "tech": 4.8,
+          "tech": 4.9,
           "transport": 2.7,
-          "public": 3.8,
+          "public": 3.9,
           "creative": 1.4
         },
         "moods": {
-          "low": 25.4,
-          "ok": 42.8,
-          "good": 31.8
+          "low": 24.5,
+          "ok": 43.2,
+          "good": 32.3
         }
       },
       "2034": {
@@ -1201,24 +1201,24 @@
         "jobFamilies": {
           "child": 15.1,
           "student": 6.6,
-          "unemployed": 2.6,
+          "unemployed": 2.3,
           "retired": 24.5,
           "home": 5.0,
           "farming": 0.0,
-          "trades": 7.4,
-          "services": 9.4,
-          "office": 10.4,
-          "care": 4.1,
+          "trades": 7.5,
+          "services": 9.6,
+          "office": 10.1,
+          "care": 4.2,
           "education": 2.2,
-          "tech": 4.8,
+          "tech": 4.9,
           "transport": 2.7,
-          "public": 3.8,
+          "public": 3.9,
           "creative": 1.4
         },
         "moods": {
-          "low": 25.9,
-          "ok": 42.6,
-          "good": 31.5
+          "low": 24.8,
+          "ok": 43.1,
+          "good": 32.1
         }
       },
       "2035": {
@@ -1232,24 +1232,24 @@
         "jobFamilies": {
           "child": 15.1,
           "student": 6.6,
-          "unemployed": 2.6,
+          "unemployed": 2.3,
           "retired": 24.7,
           "home": 5.1,
           "farming": 0.0,
-          "trades": 7.3,
-          "services": 9.3,
-          "office": 10.3,
-          "care": 4.1,
+          "trades": 7.4,
+          "services": 9.5,
+          "office": 10.0,
+          "care": 4.2,
           "education": 2.2,
-          "tech": 4.8,
+          "tech": 4.9,
           "transport": 2.6,
-          "public": 3.9,
+          "public": 4.0,
           "creative": 1.4
         },
         "moods": {
-          "low": 26.4,
-          "ok": 42.4,
-          "good": 31.2
+          "low": 25.0,
+          "ok": 43.1,
+          "good": 31.9
         }
       },
       "2036": {
@@ -1263,24 +1263,24 @@
         "jobFamilies": {
           "child": 15.0,
           "student": 6.5,
-          "unemployed": 2.7,
+          "unemployed": 2.3,
           "retired": 25.1,
           "home": 5.1,
           "farming": 0.0,
-          "trades": 7.3,
-          "services": 9.2,
-          "office": 10.1,
-          "care": 4.1,
+          "trades": 7.4,
+          "services": 9.4,
+          "office": 9.8,
+          "care": 4.2,
           "education": 2.2,
-          "tech": 4.8,
-          "transport": 2.6,
-          "public": 3.9,
+          "tech": 4.9,
+          "transport": 2.7,
+          "public": 4.0,
           "creative": 1.4
         },
         "moods": {
-          "low": 26.7,
-          "ok": 42.3,
-          "good": 31.0
+          "low": 25.3,
+          "ok": 43.0,
+          "good": 31.7
         }
       },
       "2037": {
@@ -1294,24 +1294,24 @@
         "jobFamilies": {
           "child": 15.0,
           "student": 6.5,
-          "unemployed": 2.8,
+          "unemployed": 2.3,
           "retired": 25.4,
           "home": 5.2,
           "farming": 0.0,
-          "trades": 7.2,
-          "services": 9.1,
-          "office": 9.9,
-          "care": 4.1,
-          "education": 2.2,
-          "tech": 4.7,
-          "transport": 2.6,
-          "public": 4.0,
+          "trades": 7.4,
+          "services": 9.3,
+          "office": 9.5,
+          "care": 4.2,
+          "education": 2.3,
+          "tech": 4.8,
+          "transport": 2.7,
+          "public": 4.1,
           "creative": 1.3
         },
         "moods": {
-          "low": 27.2,
-          "ok": 42.1,
-          "good": 30.7
+          "low": 25.7,
+          "ok": 42.9,
+          "good": 31.4
         }
       },
       "2038": {
@@ -1325,24 +1325,24 @@
         "jobFamilies": {
           "child": 14.9,
           "student": 6.4,
-          "unemployed": 2.9,
+          "unemployed": 2.3,
           "retired": 25.9,
           "home": 5.2,
           "farming": 0.0,
-          "trades": 7.1,
-          "services": 9.0,
-          "office": 9.8,
-          "care": 4.2,
-          "education": 2.1,
-          "tech": 4.7,
-          "transport": 2.5,
-          "public": 4.0,
+          "trades": 7.3,
+          "services": 9.3,
+          "office": 9.4,
+          "care": 4.3,
+          "education": 2.2,
+          "tech": 4.8,
+          "transport": 2.6,
+          "public": 4.1,
           "creative": 1.3
         },
         "moods": {
-          "low": 27.5,
-          "ok": 42.0,
-          "good": 30.5
+          "low": 25.8,
+          "ok": 42.9,
+          "good": 31.3
         }
       },
       "2039": {
@@ -1356,24 +1356,24 @@
         "jobFamilies": {
           "child": 14.9,
           "student": 6.3,
-          "unemployed": 3.0,
+          "unemployed": 2.2,
           "retired": 26.2,
           "home": 5.2,
           "farming": 0.0,
-          "trades": 7.0,
-          "services": 8.9,
-          "office": 9.6,
-          "care": 4.2,
-          "education": 2.1,
-          "tech": 4.7,
-          "transport": 2.5,
-          "public": 4.1,
+          "trades": 7.2,
+          "services": 9.3,
+          "office": 9.2,
+          "care": 4.3,
+          "education": 2.2,
+          "tech": 4.9,
+          "transport": 2.6,
+          "public": 4.2,
           "creative": 1.3
         },
         "moods": {
-          "low": 28.1,
-          "ok": 41.7,
-          "good": 30.2
+          "low": 26.1,
+          "ok": 42.9,
+          "good": 31.0
         }
       },
       "2040": {
@@ -1387,24 +1387,24 @@
         "jobFamilies": {
           "child": 14.9,
           "student": 6.2,
-          "unemployed": 3.0,
+          "unemployed": 2.2,
           "retired": 26.5,
           "home": 5.2,
           "farming": 0.0,
-          "trades": 7.0,
-          "services": 8.8,
-          "office": 9.5,
-          "care": 4.2,
-          "education": 2.1,
-          "tech": 4.7,
-          "transport": 2.5,
-          "public": 4.1,
+          "trades": 7.2,
+          "services": 9.3,
+          "office": 9.0,
+          "care": 4.3,
+          "education": 2.2,
+          "tech": 4.9,
+          "transport": 2.6,
+          "public": 4.2,
           "creative": 1.3
         },
         "moods": {
-          "low": 28.4,
-          "ok": 41.6,
-          "good": 30.0
+          "low": 26.3,
+          "ok": 42.8,
+          "good": 30.9
         }
       }
     }

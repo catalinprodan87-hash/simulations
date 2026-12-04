@@ -8,7 +8,7 @@
       "managed"
     ],
     "text": "Rough chance that each future is the closest match to how 2026–2040 actually goes: AI Boom, Uneven Gains 40%, Fractured World 35%, Managed Transition 25%. The three are simplified pictures and reality will mix them, so this says which one it will most resemble, not that one of them will happen exactly.",
-    "reasoning": "A judgement from where the two drivers stand at the end of 2026, not the output of a forecasting model. AI: investment and capability are still rising fast, which favours a fast or steady pace over a slow one. Stability: two wars are active (Ukraine, and Iran with the Strait of Hormuz disruption) and Romania is in recession, so the world starts at low-to-medium stability. AI Boom is put first because it is the closest of the three to current AI investment trends, with conflicts frozen rather than solved, though its job losses are an extreme case: world unemployment peaking near 9% against an ILO projection of a flat 4.9%, and growth per person of about 3% a year against the IMF's 2.1%. So the 40% is for the general direction, not for those numbers. Fractured World needs today's conflicts to escalate and stay escalated for years, which is plausible but not the default. Managed Transition needs both careful AI governance and high international cooperation at once, the rarest combination in recent decades, so it is least likely, though far from impossible."
+    "reasoning": "A judgement from where the two drivers stand at the end of 2026, not the output of a forecasting model. AI: investment and capability are still rising fast (frontier training compute grows 4-5 times a year, and use spread faster than the PC or the internet), which favours a fast or steady pace over a slow one. Stability: two wars are active (Ukraine, and Iran with the Strait of Hormuz disruption) and Romania is in recession, so the world starts at low-to-medium stability. AI Boom is put first because it is the closest of the three to current AI investment trends, with conflicts frozen rather than solved. Its numbers sit at the fast end of the published ranges but inside them: world unemployment peaking near 6.1% (the size of the COVID jump, at the top of Goldman Sachs' transition range) against an ILO projection of a flat 4.9%, and growth per person of about 3% a year against the IMF's 2.1%. Fractured World needs today's conflicts to escalate and stay escalated for years, which is plausible but not the default. Managed Transition needs both careful AI governance and high international cooperation at once, the rarest combination in recent decades, so it is least likely, though far from impossible. The three causal chains are in boom-ai-mechanism, frac-ai-mechanism and man-ai-mechanism."
   },
   {
     "id": "boom-driver-ai",
@@ -16,8 +16,8 @@
     "futures": [
       "ai-boom"
     ],
-    "text": "AI moves fast. From about 2028, AI agents do most routine office, coding, customer-service and accounting work, and general-purpose robots spread in factories and warehouses after 2032. By 2040 machines do about 55% of work tasks in the formal economy worldwide (24% in 2026), and about 3 in 4 adults use AI tools.",
-    "reasoning": "Employers already expect machines to do about 34% of tasks by 2030 (WEF Future of Jobs 2025); a fast future keeps that pace going through the 2030s. AI investment was strong enough in 2025-26 for the IMF to name it a growth driver and a bubble risk."
+    "text": "AI moves fast. From about 2028 AI agents take over a growing share of routine office, coding, customer-service and accounting work, and general-purpose robots spread in factories and warehouses after 2032. By 2040 machines do about 50% of work tasks in the formal economy worldwide (24% in 2026), and about 3 in 4 working-age adults use AI tools.",
+    "reasoning": "Employers already expect machines to do about 34% of tasks by 2030 (WEF Future of Jobs 2025); a fast future meets that and keeps going, reaching half of all tasks around 2040, the early side of McKinsey's 2030-2060 range. AI investment was strong enough in 2025-26 for the IMF to name it a growth driver and a bubble risk. The full chain is in boom-ai-mechanism."
   },
   {
     "id": "boom-driver-stability",
@@ -29,13 +29,22 @@
     "reasoning": "Medium stability means today's wars cool down without being solved. The US-China rivalry shifts into technology and chips rather than open conflict."
   },
   {
+    "id": "boom-ai-mechanism",
+    "theme": "ai",
+    "futures": [
+      "ai-boom"
+    ],
+    "text": "How AI changes this future, link by link (source ids in brackets). 1) Capability and adoption: frontier training compute keeps growing about 4-5 times a year [epoch-compute-trends], and use spreads at the fastest pace yet seen (in the US, generative AI reached about 40% of adults within two years, against 20% for the PC and the internet [bick-genai-adoption-2024]). Working-age adults using AI rise from 18.8% to about 42% in 2030 and 75% in 2040, a little faster than the observed 5 points a year [ms-ai-diffusion-2026] and capped by internet access. Over half of firms with 10 or more staff use AI by about 2031 on Eurostat's measure (EU firms went from 13.5% to 20.0% in one year [eurostat-ai-enterprises-2025]); in surveys of larger organisations 78% already used AI in some function in 2024 [stanford-ai-index-2025]. 2) Tasks and occupations: machines do 34% of work tasks by 2030, exactly what employers expected in 2025 [wef-foj-2025], and 50% by 2040, the early side of McKinsey's range for automating half of today's work activities (2030-2060, midpoint 2045) [mckinsey-genai-2023]. Clerical, customer-service, junior coding and accounting work go first. Exposure: ILO 25% of jobs worldwide, 34% in high-income and 11% in low-income countries, highest for clerical work [ilo-genai-2025]; IMF about 40% worldwide and 60% in advanced economies, about half of them likely to lose demand [imf-sdn-genai-2024]; OECD 27% of jobs in occupations at highest automation risk [oecd-eo-2023]. 3) Jobs: hiring of young people is cut first (early-career US workers in AI-exposed jobs were 13-19% below trend in 2025-26 [canaries-2025]). World unemployment rises from 4.9% to a peak of 6.1% in 2033-34 and ends at 5.7%; youth unemployment peaks near 16.7%. That is the top of the published range: Goldman Sachs expects +0.5 points during the transition, more if adoption is front-loaded, with 3-14% of workers displaced [gs-ai-workforce-2025]; +1.2 points equals the 2020 COVID jump (5.4% to 6.5% [un-sdg-2021-goal8]), spread over six years. 4) Output: GDP per person grows 2.6% in 2027 [imf-weo-oct-2026] and 2.5-3.0% while firms reorganise (the productivity J-curve hides early gains [brs-jcurve-2021]), then about 3.2% a year from 2031: the IMF's 2.1% plus about 1.1 points. That is near Goldman's 1.4-point productivity boost once half of firms adopt and its 7% rise in world GDP over a decade [gs-genai-gdp-2023], inside McKinsey's 0.5-3.4 points for all automation [mckinsey-genai-2023] and far above Acemoglu's 0.66% extra TFP over ten years [acemoglu-2024]. World GDP per person reaches about $34,000 (2021 PPP). 5) Wages and wealth: gains go to capital and to high earners whose work AI complements; capital income and wealth inequality rise in every IMF scenario [imf-sdn-genai-2024], and in developing countries AI's value stays in a small professional enclave [imf-ai-gains-2026]. The richest 10% go from 75% to 80% of world wealth. 6) Poverty: extreme poverty falls only a little faster than the World Bank's current-trend path (811 million people in 2026, possibly more by 2030 [wb-poverty-2026]), to about 7.2% by 2040, because 87% of the extreme poor live in Sub-Saharan Africa or fragile states, where few jobs are exposed to AI (11% [ilo-genai-2025]). 7) Then onward: top incomes bid up city rents (Bucharest housing 28% to 36% of income). Youth job insecurity and rents lower births with a lag of 1-2 years, as in past downturns [sobotka-recession-fertility-2011]: world births per woman leave the UN path from 2028 and reach about 1.95 in 2040. Loneliness rises from 15.8% to 22%. Unemployment lowers the life ratings of the jobless and of workers who fear for their jobs, and people do not adapt to it [whr-2017-work], so world happiness dips to 5.33 in 2034 and ends at 5.35, below 2026 despite 52% more income per person. Mental-health conditions rise from 13.5% to about 15.5%, and trust in government falls from 40% to about 34% with job losses and AI-made disinformation. 8) Energy: data centres follow the IEA's fast 'Lift-Off' case (415 TWh in 2024; over 1,700 TWh, about 4.4% of world electricity, by 2035, against about 1,200 TWh in the base case [iea-energy-ai-2025]). They strain grids near AI hubs, but most new demand comes from industry, cooling and electric cars. Romania: its firms use AI least in the EU (5.2% against 20.0% in 2025, and a 2.1-point rise against the EU's 6.5 points in 2024-25 [eurostat-ai-enterprises-2025] [eurostat-ai-enterprises-2024]). 10.9% of its jobs are in farming, against 3.2% in the EU [oecd-romania-labour-2025], and the IMF expects its AI productivity gain to be the smallest in Europe [imf-ai-europe-2025]. New technology now arrives with short lags but is used less intensively in poorer countries [comin-mestieri-2018]. So Romania's task share follows the world curve about 2 years late at 0.65 of its pace (18% to 37% by 2040). The exposed core is about 280,000 business-services staff, about 2.5% of the labour force [deloitte-absl-2025], plus IT services; the 260,000 car-industry workers [gtai-romania-auto] face robots rather than AI agents. Unemployment rises later and less: from 5.8% in 2028 to a 6.8% peak in 2035-36, ending at 6.4%; youth unemployment peaks near 31%. Emigration of young graduates absorbs part of the shock. GDP per person grows about 3% a year, to about $61,500: a smaller AI dividend than the world's, but still converging. Bucharest: office-, IT- and services-heavy and richer (GDP per person 188% of the EU average [eurostat-bi-gdp-2024]), and home to most business-services centres (about two thirds of staff in an older ABSL sample, so an estimate). Multinational subsidiaries adopt at their parents' pace, so there is no lag, and the office-heavy job mix gives 1.05 times the world's pace (tasks 23% to 50%). Unemployment rises earliest and most in relative terms: from 3.0% to 4.7% in 2033-34, ending at 4.2%; youth unemployment peaks near 21%. GDP per person grows about 3.5% a year as AI-related services concentrate here.",
+    "reasoning": "AI Boom sits at the fast end of each published range: adoption at the fastest pace observed, task automation at employers' own 2030 expectation and McKinsey's early scenario, and output near Goldman Sachs rather than Acemoglu. Its unemployment peak is set at the top of the published transition range and at the size of the COVID shock, not beyond it, because fast growth also creates jobs in care, building and AI-related services. So 'uneven gains' shows mostly in wealth shares, youth unemployment, rents and loneliness rather than in mass unemployment. Background figures (population mix) follow the same numbers: the unemployed share of all people is the unemployment rate times the level's 2026 labour-force share, the office share shrinks in proportion to the rise in tasks done by machines, and moods follow happiness, unemployment and loneliness by one rule for every future and level. Goldman's +0.5 points, McKinsey's 0.1-0.6 points and 2045 midpoint, and the IMF's Romania estimate were checked in published summaries, not in the full reports."
+  },
+  {
     "id": "boom-jobs",
     "theme": "jobs",
     "futures": [
       "ai-boom"
     ],
-    "text": "AI removes jobs faster than new ones appear. World unemployment rises from 4.9% to a peak near 9% around 2034 and ends 2040 around 8.5%; youth unemployment reaches about 20% as entry-level office jobs vanish. About 60% of people in work use AI weekly. Romania ends near 7.5% (outsourcing, call centres, accounting and IT services hit hardest); Bucharest, home to most of those jobs, rises from 3% to about 6%.",
-    "reasoning": "Clerical and entry-level knowledge work has the highest AI exposure (ILO 2025). Fast adoption with weak retraining leaves a jobless pool even while the economy grows. Bucharest's service-export economy is the most exposed part of Romania."
+    "text": "AI removes jobs faster than new ones appear for several years. World unemployment rises from 4.9% to a peak of about 6.1% in 2033-34 and ends 2040 near 5.7%; youth unemployment peaks near 16.7% as entry-level office hiring dries up. About 60% of people in work use AI weekly. Romania's unemployment rises later and less, from 5.8% in 2028 to a 6.8% peak in 2035-36, ending near 6.4% (outsourcing, call centres, accounting and IT services hit hardest); Bucharest, home to most of those jobs, rises from 3% to 4.7% and ends near 4.2%.",
+    "reasoning": "Clerical and entry-level knowledge work has the highest AI exposure (ILO 2025), and young workers in exposed US jobs were already 13-19% below trend in 2025-26 (Brynjolfsson and others). The world peak sits at the top of the published range (Goldman Sachs: +0.5 points, more if adoption is front-loaded) and equals the 2020 COVID jump; fast growth keeps it from going further. Romania lags because its firms adopt AI least in the EU; Bucharest's service-export economy is the most exposed part of Romania. See boom-ai-mechanism."
   },
   {
     "id": "boom-wealth",
@@ -43,8 +52,8 @@
     "futures": [
       "ai-boom"
     ],
-    "text": "Output grows fast but its gains go mostly to capital owners and top earners. World GDP per person grows about 3% a year (to about 34,000 PPP dollars by 2040); Romania about 3.2% a year (about 63,000) and Bucharest about 3.5% (about 158,000). The richest 10% rise from 75% to about 80% of world wealth (Romania 58% to 64%). Extreme poverty falls to about 6% of people, but Romania's relative poverty rises to about 20%.",
-    "reasoning": "Productivity gains from AI accrue to the firms and people who own the models, data and chips; workers whose tasks are automated lose bargaining power. Growth still lifts the poorest countries above the $3 line."
+    "text": "Output grows fast but its gains go mostly to capital owners and top earners. World GDP per person grows about 3% a year (2.5-3.0% to 2030, about 3.2% after, reaching about 34,000 PPP dollars by 2040); Romania about 3% a year (about 61,500) and Bucharest about 3.5% (about 158,000). The richest 10% rise from 75% to about 80% of world wealth (Romania 58% to 64%). Extreme poverty falls only to about 7.2% of people, because most of the poorest live where AI reaches few jobs, and Romania's relative poverty rises to about 19.4%.",
+    "reasoning": "Productivity gains from AI accrue to the firms and people who own the models, data and chips; in every IMF scenario capital income and wealth inequality rise. The growth rate is close to Goldman Sachs' estimate once half of firms use AI. Romania's AI dividend is the smallest in Europe (IMF 2025), so it grows a little less than in Managed Transition. Relative poverty follows the gap between low and median incomes, which widens as office and IT pay rises and routine work stalls, even though unemployment rises only a little. See boom-ai-mechanism."
   },
   {
     "id": "boom-energy",
@@ -52,8 +61,8 @@
     "futures": [
       "ai-boom"
     ],
-    "text": "Data centres make electricity demand grow about 4% a year worldwide. Cheap solar and batteries are built fast, so renewables reach about 60% of world electricity by 2040 (Romania about 65%, helped by Black Sea wind and solar), but the extra demand keeps prices from falling much: the real energy price index ends 2040 near 95 (2026 = 100) worldwide and in Romania.",
-    "reasoning": "IEA and Ember data show solar growing about 30% a year in 2025; AI power demand is the main new pressure on grids. Oil falls back from the 2026 shock as the Iran war cools."
+    "text": "World electricity demand grows fast with industry, cooling, electric cars and data centres. Data centres follow the IEA's fast 'Lift-Off' case (over 1,700 TWh, about 4.4% of world electricity, by 2035) and strain grids near AI hubs, though they are a small part of total demand growth. Cheap solar and batteries are built fast, so renewables reach about 60% of world electricity by 2040 (Romania about 65%, helped by Black Sea wind and solar), but strong demand from a fast-growing economy keeps prices from falling much: the real energy price index ends 2040 near 95 (2026 = 100) worldwide and in Romania.",
+    "reasoning": "IEA (Energy and AI, 2025): data centres used 415 TWh in 2024 and reach about 945 TWh in 2030 in the base case, under a tenth of world demand growth, with 700-1,700 TWh by 2035 across cases. Ember data show solar growing about 30% a year in 2025. Oil falls back from the 2026 shock as the Iran war cools."
   },
   {
     "id": "boom-happiness",
@@ -61,8 +70,8 @@
     "futures": [
       "ai-boom"
     ],
-    "text": "People are richer on average but less secure and lonelier, so happiness slips: world from 5.44 to about 5.3 by 2040, Romania from 6.63 to about 6.5, Bucharest from 6.8 to about 6.7. Under-30s and people who lost office jobs fall most; older homeowners do fine.",
-    "reasoning": "Life evaluations follow income, but also job security, health and social support (World Happiness Report). In this future rising income is offset by job loss, inequality and isolation."
+    "text": "People are richer on average but less secure and lonelier, so happiness slips: world from 5.44 to a low of 5.33 in 2034 and 5.35 by 2040, Romania from 6.63 to about 6.54, Bucharest from 6.8 to about 6.72. Under-30s and people who lost office jobs fall most; older homeowners do fine.",
+    "reasoning": "Life evaluations follow income, but also job security, health and social support (World Happiness Report); unemployment lowers the ratings of the jobless and of workers who fear for their jobs. In this future rising income is offset by job loss, inequality and isolation."
   },
   {
     "id": "boom-natality",
@@ -70,7 +79,7 @@
     "futures": [
       "ai-boom"
     ],
-    "text": "Births fall faster than the UN expects: world births per woman from 2.23 to about 1.95 by 2040, Romania from 1.36 to about 1.2, Bucharest from 1.2 to about 1.05. World population ends 2040 about 1% below the UN medium path (around 9.09 billion against the UN's 9.18 billion) and is older: median age about 34.4 and 14.7% aged 65+ (UN: 34.0 and 14.3%). Romania falls to about 17.9 million: deaths exceed births by about 110,000 a year at first and about 140,000 by 2040, while net migration slows to about +30,000. Bucharest grows to about 1.78 million as people move to the capital for work.",
+    "text": "Births follow the UN path to 2027, then fall faster once youth unemployment and rents rise (from 2028): world births per woman from 2.23 to about 1.95 by 2040, Romania from 1.36 to about 1.2, Bucharest from 1.2 to about 1.05. World population ends 2040 about 1% below the UN medium path (around 9.09 billion against the UN's 9.18 billion) and is older: median age about 34.4 and 14.7% aged 65+ (UN: 34.0 and 14.3%). Romania falls to about 17.9 million: deaths exceed births by about 110,000 a year at first and about 140,000 by 2040, while net migration slows to about +30,000. Bucharest grows to about 1.78 million as people move to the capital for work.",
     "reasoning": "High housing costs, insecure early careers and more time spent alone or online push first births later and fewer. The capital still gains people from the rest of Romania because the best-paid jobs concentrate there."
   },
   {
@@ -79,7 +88,7 @@
     "futures": [
       "ai-boom"
     ],
-    "text": "AI-designed drugs, AI diagnosis and cheap weight-loss drugs (GLP-1 patents expire around 2031-32) cut chronic disease about 15% per person by 2040. Life expectancy reaches about 77.0 worldwide, 80 in Romania and 82 in Bucharest, but gains are uneven by income. Mental-health conditions rise from 13.5% to about 16% of people.",
+    "text": "AI-designed drugs, AI diagnosis and cheap weight-loss drugs (GLP-1 patents expire around 2031-32) cut chronic disease about 15% per person by 2040. Life expectancy reaches about 77.0 worldwide, 80 in Romania and 82 in Bucharest, but gains are uneven by income. Mental-health conditions rise from 13.5% to about 15.5% of people.",
     "reasoning": "Medical AI is one of the fastest-moving fields, and drugs spread once patents expire. Job insecurity, social-media and AI-companion use, and loneliness push anxiety and depression up."
   },
   {
@@ -97,7 +106,7 @@
     "futures": [
       "ai-boom"
     ],
-    "text": "AI-made disinformation, power concentrated in a few tech firms and anger over job losses wear democracy down: world democracy score from 5.19 to about 4.9 by 2040, trust in national government from about 40% to 33%. Romania's democracy score slips from about 6.1 to 5.9 and trust falls from 30% to about 26%.",
+    "text": "AI-made disinformation, power concentrated in a few tech firms and anger over job losses wear democracy down: world democracy score from 5.19 to about 4.9 by 2040, trust in national government from about 40% to 34%. Romania's democracy score slips from about 6.1 to 5.9 and trust falls from 30% to about 27%.",
     "reasoning": "Romania's 2024 election annulment over online interference shows how exposed elections already are. Fast change with uneven gains feeds anti-system votes."
   },
   {
@@ -169,7 +178,7 @@
     "futures": [
       "fractured"
     ],
-    "text": "The world is unstable. The Iran war flares again with Strait of Hormuz disruptions in 2027 and 2031; the Russia-Ukraine war goes on at lower intensity into the 2030s with Russian pressure on Moldova and the Black Sea; a Taiwan blockade crisis in 2030-31 splits trade into a US-led and a China-led bloc. Oil spikes above $120 twice. World conflict intensity rises to about 170 by 2040 (2026 = 100).",
+    "text": "The world is unstable. The Iran war flares again with Strait of Hormuz disruptions in 2027, and Gulf shipping is attacked again in 2031 while US naval forces are drawn to the Pacific by the Taiwan crisis; the Russia-Ukraine war goes on at lower intensity into the 2030s with Russian pressure on Moldova and the Black Sea; a Taiwan blockade crisis in 2030-31 splits trade into a US-led and a China-led bloc. Oil spikes above $120 twice. World conflict intensity rises to about 170 by 2040 (2026 = 100).",
     "reasoning": "UCDP already counts a record 65 state-based conflicts in 2025 and interstate conflicts doubled two years in a row; this future extends that trend instead of reversing it."
   },
   {
@@ -180,6 +189,15 @@
     ],
     "text": "AI moves at a medium-to-slow pace. Chip export bans, the Taiwan crisis and money diverted to defence slow it down; much AI effort goes to military and surveillance uses. Machines do about 33% of work tasks by 2040 (24% in 2026) and about 45% of adults use AI tools.",
     "reasoning": "Most advanced chips come from Taiwan and Korea (62% of AI hardware trade, IMF 2026), so a blockade and bloc split cut supply and investment."
+  },
+  {
+    "id": "frac-ai-mechanism",
+    "theme": "ai",
+    "futures": [
+      "fractured"
+    ],
+    "text": "How AI changes this future, link by link (source ids in brackets). 1) Capability and adoption: frontier models keep improving in a few labs [epoch-compute-trends], but chip export bans, the 2030-31 Taiwan blockade (most advanced chips are made in Taiwan and Korea) and money moved to defence slow their spread. Working-age adults using AI rise about 3 points a year at first, then about 1.5 (18.8% to 30% in 2030 and 45% in 2040, against about 5 points a year observed in 2025-26 [ms-ai-diffusion-2026]). Fewer than half of firms use AI by 2040. 2) Tasks and occupations: machines do 27.5% of tasks by 2030 and 33% by 2040, below employers' 34%-by-2030 expectation [wef-foj-2025] and on the late side of McKinsey's 2030-2060 range [mckinsey-genai-2023]. Much AI effort goes to military and surveillance uses. 3) Jobs: recessions, not AI, drive unemployment. The 2027 energy shock lifts world unemployment to 5.6%; the 2031 blockade recession lifts it to 6.5% in 2032, the 2020 COVID peak (6.5% [un-sdg-2021-goal8]), and slow growth keeps it near 6% to 2040; youth unemployment peaks near 16.3%, as young workers lose jobs first. A one-year Taiwan blockade is estimated to cost about 5% of world GDP [bloomberg-taiwan-2024]; this one lasts months and cuts output per person about 2% in 2031. 4) Output: GDP per person grows about 1% a year, to about $25,700. AI adds about Acemoglu's amount (0.66% extra TFP over ten years [acemoglu-2024]), while energy shocks, the trade split and defence spending take more than a point off the IMF's 2.1% [imf-weo-oct-2026]. 5) Wages, wealth and poverty: prices outrun wages, so asset owners gain relative to workers (richest 10%: 75% to 77%). Extreme poverty rises from 9.8% to about 11.5%: the World Bank already expects more people in extreme poverty in 2030 than today without faster growth, 87% of them in Sub-Saharan Africa or fragile and conflict-affected places [wb-poverty-2026], and conflict grows here. 6) Energy to prices to politics: oil spikes in 2027 and 2031 (real energy price index 124 and 160, 2026 = 100); energy and food costs erode real incomes and governments keep emergency powers. Trust in government falls from 40% to 28% and the democracy score from 5.19 to 4.6. 7) Births, health and happiness: insecurity lowers births in rich and middle-income countries, but slower development keeps them higher in poor ones (2.17 per woman in 2040). Unemployment, prices and fear of war lower life ratings [whr-2017-work]: world happiness falls from 5.44 to 5.01. 8) Energy and AI: data-centre demand follows the IEA's 'Headwinds' case (about 700 TWh by 2035 [iea-energy-ai-2025]). Romania: firm AI use is the EU's lowest (5.2% against 20.0% [eurostat-ai-enterprises-2025]) and diffusion is about 2 years behind at 0.65 of the world's pace [comin-mestieri-2018] [imf-ai-europe-2025], so tasks rise only from 18% to 26%. The shock reaches it through factories instead: energy-intensive exporters and the 260,000-strong car industry [gtai-romania-auto] lose chips and pay high energy prices, so unemployment rises from 6.5% to 8.7% in 2032 and ends at 8.1%, with youth unemployment near 38% at the peak. As a front-line state it spends more on defence, and young adults emigrate. Bucharest: services use less energy than factories, and multinational clients cut budgets and hiring rather than staff, so unemployment rises from 3.0% to 4.8% in 2032 and ends at 4.5%. Tasks rise at the world's pace from a higher office share (23% to 32.5%).",
+    "reasoning": "Fractured World sits at the slow end of the adoption and output ranges (Acemoglu, not Goldman Sachs), and its job losses come from energy and trade shocks of a size already seen (COVID, a modelled Taiwan blockade), not from automation. Background figures (population mix) follow the same numbers: the unemployed share of all people is the unemployment rate times the level's 2026 labour-force share, the office share shrinks in proportion to the rise in tasks done by machines, and moods follow happiness, unemployment and loneliness by one rule for every future and level. The Taiwan blockade cost comes from press reports of Bloomberg Economics' model, not the original report."
   },
   {
     "id": "frac-conflict",
@@ -214,8 +232,8 @@
     "futures": [
       "fractured"
     ],
-    "text": "Recessions, not AI, drive job losses. World unemployment rises to about 7.5% by 2040 and youth unemployment to about 17%. About 30% of workers use AI weekly. Romania's unemployment rises to about 9.5% (export factories hurt by energy costs and broken supply chains); Bucharest to about 6%. Defence industry and army jobs grow.",
-    "reasoning": "Romania entered 2026 in recession (IMF: -0.5%, unemployment 6.5%); repeated shocks keep it there for longer."
+    "text": "Recessions, not AI, drive job losses. World unemployment rises to 5.6% in the 2027-28 energy shock and to a peak of 6.5% in 2032 after the Taiwan blockade, then stays near 6% to 2040; youth unemployment peaks near 16.3%. About 30% of workers use AI weekly. Romania's unemployment rises to a peak of 8.7% in 2032 and ends near 8.1% (export factories hurt by energy costs and broken chip supply chains); Bucharest peaks at 4.8% and ends near 4.5%. Defence industry and army jobs grow.",
+    "reasoning": "The world peak equals the 2020 COVID peak of 6.5% (ILO via UN); a modelled one-year Taiwan blockade costs about 5% of world GDP (Bloomberg Economics). Romania entered 2026 in recession (IMF: -0.5%, unemployment 6.5%); repeated shocks keep it there for longer, and emigration of young adults keeps the rate from rising further. See frac-ai-mechanism."
   },
   {
     "id": "frac-politics",
@@ -232,7 +250,7 @@
     "futures": [
       "fractured"
     ],
-    "text": "Happiness falls clearly: world from 5.44 to about 4.9 by 2040, Romania from 6.63 to about 5.9, Bucharest from 6.8 to about 6.1. People lean more on family and church, which softens but does not stop the fall.",
+    "text": "Happiness falls clearly: world from 5.44 to about 5.0 by 2040, Romania from 6.63 to about 6.0, Bucharest from 6.8 to about 6.2. People lean more on family and church, which softens but does not stop the fall.",
     "reasoning": "Insecurity, high prices and stalled incomes lower life evaluations; countries near wars score lower in the World Happiness Report."
   },
   {
@@ -322,8 +340,8 @@
     "futures": [
       "managed"
     ],
-    "text": "AI improves steadily under agreed safety rules (the EU AI Act enforced, international testing of the most powerful models), and adoption is paced by retraining. Machines do about 45% of work tasks by 2040 (24% in 2026) and about 70% of adults use AI tools.",
-    "reasoning": "Close to employers' own expectation of about 34% by 2030 (WEF), then slower than employers expect after 2030, because adoption waits for retraining and safety testing."
+    "text": "AI improves steadily under agreed safety rules (the EU AI Act enforced, international testing of the most powerful models), and adoption is paced by retraining. Machines do about 42.5% of work tasks by 2040 (24% in 2026) and about 70% of working-age adults use AI tools.",
+    "reasoning": "A little below employers' own expectation of about 34% by 2030 (WEF), then near McKinsey's midpoint path (half of today's work activities automated around 2045), because adoption waits for retraining and safety testing. The full chain is in man-ai-mechanism."
   },
   {
     "id": "man-driver-stability",
@@ -333,6 +351,15 @@
     ],
     "text": "The world becomes more stable. The renewed US-Iran fighting (the June 2026 interim deal broke down) ends with a lasting deal in 2027 and oil settles at $65-75; a Russia-Ukraine ceasefire in 2027 is followed by a settlement with security guarantees in 2028 and a large rebuilding effort; the US and China manage their rivalry through trade and AI-safety deals. World conflict intensity falls to about 55 by 2040 (2026 = 100).",
     "reasoning": "High stability means today's two big wars end and no new great-power war starts; conflict returns to roughly early-2010s levels."
+  },
+  {
+    "id": "man-ai-mechanism",
+    "theme": "ai",
+    "futures": [
+      "managed"
+    ],
+    "text": "How AI changes this future, link by link (source ids in brackets). 1) Capability and adoption: models keep improving [epoch-compute-trends], but joint safety testing and the EU AI Act slow some releases. Use grows at the pace observed in 2025-26, about 5 points a year [ms-ai-diffusion-2026], then slows as it saturates: working-age adults using AI rise from 18.8% to 38% in 2030 and 70% in 2040. 2) Tasks and occupations: machines do 31% of tasks by 2030, a little below employers' 34% expectation [wef-foj-2025], and 42.5% by 2040, close to McKinsey's midpoint path (half of today's work activities automated around 2045 [mckinsey-genai-2023]). The same occupations are exposed as in the other futures [ilo-genai-2025] [imf-sdn-genai-2024]. 3) Jobs: most exposed jobs are transformed rather than replaced when human input is still needed [ilo-genai-2025]; retraining accounts and shorter weeks keep the transition bump to about +0.4 points (world unemployment 5.3% in 2030), the size Goldman Sachs expects [gs-ai-workforce-2025], and it falls to 4.5% by 2040. Youth unemployment rises to 13.5% in 2030 as junior hiring is cut first [canaries-2025], then falls to 10%. 4) Output: GDP per person grows 2.6% in 2027 [imf-weo-oct-2026], then about 2.4% a year: the IMF's 2.1% plus about 0.3 points from AI, inside McKinsey's 0.1-0.6 points for generative AI [mckinsey-genai-2023], and a small peace and cheap-energy dividend. Part of the AI gain is taken as shorter hours rather than more output. World GDP per person reaches about $31,300. 5) Wages and wealth: minimum taxes and levies on AI profits fund retraining and cash transfers, offsetting the rise in capital income that AI brings in every IMF scenario [imf-sdn-genai-2024]: the richest 10% fall from 75% to 72% of world wealth. 6) Poverty: extreme poverty falls from 9.8% to about 5% by 2040, mostly because wars end in fragile states, where with Sub-Saharan Africa 87% of the extreme poor live [wb-poverty-2026], and because transfers reach them. 7) Then onward: incomes rise with job security, so housing costs stay near 24% of income worldwide; births follow the UN path; loneliness falls from 15.8% to 13% with shorter weeks; happiness rises from 5.44 to 5.85 and trust in government from 40% to 48%. 8) Energy: data centres follow the IEA base case (about 945 TWh in 2030 and 1,200 TWh in 2035 [iea-energy-ai-2025]), met mostly by new renewables, so real energy prices still fall to about 80 (2026 = 100). Romania: firm AI use is the EU's lowest (5.2% against 20.0% [eurostat-ai-enterprises-2025]), farming is 10.9% of jobs [oecd-romania-labour-2025] and the IMF expects the smallest AI gain in Europe [imf-ai-europe-2025], so tasks follow the world about 2 years late at 0.65 of its pace (18% to 32%) [comin-mestieri-2018]. EU-funded retraining for call-centre, accounting and factory workers and Ukraine rebuilding absorb the AI bump: unemployment falls from 6.5% to 5.0%. Bucharest: no lag and 1.05 times the world's pace because of its office-heavy job mix (tasks 23% to 42%). Junior office hiring is cut first, so unemployment edges up to 3.4% in 2029 before new jobs in energy, health and AI oversight bring it back to 2.9%.",
+    "reasoning": "Managed Transition sits in the middle of each published range: adoption at the observed pace, task automation near McKinsey's midpoint, output gains inside McKinsey's generative-AI range, and the transition unemployment Goldman Sachs expects. What differs is policy: taxes on AI profits, retraining and shorter hours spread the gains. Background figures (population mix) follow the same numbers: the unemployed share of all people is the unemployment rate times the level's 2026 labour-force share, the office share shrinks in proportion to the rise in tasks done by machines, and moods follow happiness, unemployment and loneliness by one rule for every future and level."
   },
   {
     "id": "man-jobs",
@@ -349,8 +376,8 @@
     "futures": [
       "managed"
     ],
-    "text": "Gains are shared better. World GDP per person grows about 2.2% a year (about 30,500 PPP dollars by 2040); Romania about 2.8% (about 60,000), Bucharest about 2.6% (about 140,000). Coordinated minimum taxes and levies on AI profits fund safety nets: the richest 10% fall from 75% to about 72% of world wealth (Romania 58% to 55%). Extreme poverty falls to about 4.5%; Romania's relative poverty falls to about 14%.",
-    "reasoning": "Slower AI than in the boom future means less growth, but stability and cheap energy add growth back. Redistribution is the defining choice of this future."
+    "text": "Gains are shared better. World GDP per person grows about 2.4% a year (about 31,300 PPP dollars by 2040); Romania about 2.8% (about 60,000), Bucharest about 2.6% (about 140,000). Coordinated minimum taxes and levies on AI profits fund safety nets: the richest 10% fall from 75% to about 72% of world wealth (Romania 58% to 55%). Extreme poverty falls to about 5% as wars end in fragile states; Romania's relative poverty falls to about 14%.",
+    "reasoning": "AI adds about 0.3 points a year (inside McKinsey's range for generative AI), less than in the boom future, and part of the gain is taken as shorter hours; stability and cheap energy add a little back. Redistribution is the defining choice of this future. See man-ai-mechanism."
   },
   {
     "id": "man-energy",

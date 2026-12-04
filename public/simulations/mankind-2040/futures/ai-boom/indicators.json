@@ -95,28 +95,28 @@
         "note": "UN WPP 2024 medium variant: 2.25 in 2024 and 2.23 in 2026, then falling about 0.007 a year to 2.13 in 2040."
       },
       "2027": {
-        "value": 2.21,
+        "value": 2.22,
         "confidence": "speculative",
         "assumption": "boom-natality",
-        "note": "Falls faster than the UN medium path (2.13 in 2040) to about 1.95 by 2040."
+        "note": "Follows the UN WPP 2024 medium path until youth unemployment and rents rise (from 2028), then falls faster, to about 1.95 by 2040."
       },
       "2028": {
-        "value": 2.18,
+        "value": 2.204,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2029": {
-        "value": 2.16,
+        "value": 2.182,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2030": {
-        "value": 2.14,
+        "value": 2.158,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
       "2031": {
-        "value": 2.12,
+        "value": 2.127,
         "confidence": "speculative",
         "assumption": "boom-natality"
       },
@@ -601,67 +601,67 @@
         "assumption": "boom-health"
       },
       "2028": {
-        "value": 13.8,
+        "value": 13.7,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2029": {
-        "value": 14.0,
+        "value": 13.9,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2030": {
-        "value": 14.3,
+        "value": 14.1,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2031": {
-        "value": 14.5,
+        "value": 14.3,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2032": {
-        "value": 14.8,
+        "value": 14.5,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2033": {
-        "value": 15.0,
+        "value": 14.7,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2034": {
-        "value": 15.2,
+        "value": 14.9,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2035": {
-        "value": 15.4,
+        "value": 15.0,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2036": {
-        "value": 15.6,
+        "value": 15.2,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2037": {
-        "value": 15.7,
+        "value": 15.3,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2038": {
-        "value": 15.8,
+        "value": 15.3,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2039": {
-        "value": 15.9,
+        "value": 15.4,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2040": {
-        "value": 16.0,
+        "value": 15.5,
         "confidence": "speculative",
         "assumption": "boom-health"
       }
@@ -679,72 +679,72 @@
         "note": "WEF Future of Jobs 2025: employers say 22% of tasks are done mainly by technology in 2025 and expect about 34% by 2030; straight-line to 2026 = 24%. Survey of large employers, so it describes the formal economy."
       },
       "2027": {
-        "value": 27.5,
+        "value": 26.5,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2028": {
-        "value": 31.5,
+        "value": 29,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2029": {
-        "value": 35.0,
+        "value": 31.5,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2030": {
-        "value": 38.0,
+        "value": 34,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2031": {
-        "value": 40.8,
+        "value": 36.3,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2032": {
-        "value": 43.2,
+        "value": 38.5,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2033": {
-        "value": 45.5,
+        "value": 40.5,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2034": {
-        "value": 47.6,
+        "value": 42.3,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2035": {
-        "value": 49.5,
+        "value": 44,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2036": {
-        "value": 51.1,
+        "value": 45.5,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2037": {
-        "value": 52.4,
+        "value": 46.8,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2038": {
-        "value": 53.5,
+        "value": 48,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2039": {
-        "value": 54.3,
+        "value": 49,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2040": {
-        "value": 55.0,
+        "value": 50,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       }
@@ -762,72 +762,72 @@
         "note": "Microsoft AI diffusion measure: 18.8% of the world working-age population in June 2026; 16.3% in the second half of 2025 (Microsoft's January 2026 report, source ms-ai-diffusion-2025h2)."
       },
       "2027": {
-        "value": 26.0,
+        "value": 24.5,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2028": {
-        "value": 34.0,
+        "value": 30.5,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2029": {
-        "value": 41.0,
+        "value": 36.5,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2030": {
-        "value": 48.0,
+        "value": 42.5,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2031": {
-        "value": 53.5,
+        "value": 48,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2032": {
-        "value": 58.0,
+        "value": 53,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2033": {
-        "value": 62.0,
+        "value": 57.5,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2034": {
-        "value": 65.5,
+        "value": 61.5,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2035": {
-        "value": 68.0,
+        "value": 65,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2036": {
-        "value": 70.0,
+        "value": 68,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2037": {
-        "value": 71.8,
+        "value": 70.5,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2038": {
-        "value": 73.2,
+        "value": 72.5,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2039": {
-        "value": 74.2,
+        "value": 74,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       },
       "2040": {
-        "value": 75.0,
+        "value": 75,
         "confidence": "speculative",
         "assumption": "boom-driver-ai"
       }
@@ -850,67 +850,67 @@
         "assumption": "boom-jobs"
       },
       "2028": {
-        "value": 5.3,
+        "value": 5.1,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2029": {
-        "value": 5.9,
+        "value": 5.3,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2030": {
-        "value": 6.6,
+        "value": 5.5,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2031": {
-        "value": 7.3,
+        "value": 5.7,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2032": {
-        "value": 8.0,
+        "value": 5.9,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2033": {
-        "value": 8.6,
+        "value": 6.1,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2034": {
-        "value": 9.0,
+        "value": 6.1,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2035": {
-        "value": 8.9,
+        "value": 6.0,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2036": {
-        "value": 8.8,
+        "value": 5.95,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2037": {
-        "value": 8.7,
+        "value": 5.9,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2038": {
-        "value": 8.6,
+        "value": 5.85,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2039": {
-        "value": 8.6,
+        "value": 5.8,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2040": {
-        "value": 8.5,
+        "value": 5.7,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       }
@@ -928,72 +928,72 @@
         "note": "ILO Global Employment Trends for Youth 2026: 12.4% in 2025, projected 12.3% in 2026."
       },
       "2027": {
-        "value": 12.6,
+        "value": 12.7,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2028": {
-        "value": 13.6,
+        "value": 13.3,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2029": {
-        "value": 15.0,
+        "value": 14.0,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2030": {
-        "value": 16.6,
+        "value": 14.8,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2031": {
-        "value": 18.2,
+        "value": 15.5,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2032": {
-        "value": 19.6,
+        "value": 16.1,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2033": {
-        "value": 20.6,
+        "value": 16.6,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2034": {
-        "value": 20.9,
+        "value": 16.7,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2035": {
-        "value": 20.7,
+        "value": 16.5,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2036": {
-        "value": 20.5,
+        "value": 16.3,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2037": {
-        "value": 20.3,
+        "value": 16.1,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2038": {
-        "value": 20.2,
+        "value": 15.9,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2039": {
-        "value": 20.1,
+        "value": 15.7,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2040": {
-        "value": 20.0,
+        "value": 15.5,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       }
@@ -1010,67 +1010,67 @@
         "assumption": "a-base-ai-assisted-jobs"
       },
       "2027": {
-        "value": 16.0,
+        "value": 15.1,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2028": {
-        "value": 21.0,
+        "value": 18.8,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2029": {
-        "value": 26.1,
+        "value": 23.2,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2030": {
-        "value": 31.0,
+        "value": 27.4,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2031": {
-        "value": 35.7,
+        "value": 32.0,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2032": {
-        "value": 40.1,
+        "value": 36.6,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2033": {
-        "value": 44.0,
+        "value": 40.8,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2034": {
-        "value": 47.4,
+        "value": 44.5,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2035": {
-        "value": 50.5,
+        "value": 48.3,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2036": {
-        "value": 53.0,
+        "value": 51.5,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2037": {
-        "value": 55.0,
+        "value": 54.0,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2038": {
-        "value": 56.7,
+        "value": 56.2,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2039": {
-        "value": 58.3,
+        "value": 58.1,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
@@ -1099,67 +1099,67 @@
         "note": "IMF WEO October 2026: world real GDP growth of 3.4% in 2027, minus about 0.8% population growth = about 2.6% per person."
       },
       "2028": {
-        "value": 23590,
+        "value": 23530,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2029": {
-        "value": 24290,
+        "value": 24140,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2030": {
-        "value": 25030,
+        "value": 24810,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2031": {
-        "value": 25830,
+        "value": 25560,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2032": {
-        "value": 26670,
+        "value": 26380,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2033": {
-        "value": 27520,
+        "value": 27230,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2034": {
-        "value": 28330,
+        "value": 28110,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2035": {
-        "value": 29200,
+        "value": 29020,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2036": {
-        "value": 30130,
+        "value": 29960,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2037": {
-        "value": 31080,
+        "value": 30930,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2038": {
-        "value": 32040,
+        "value": 31930,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2039": {
-        "value": 33020,
+        "value": 32960,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2040": {
-        "value": 34000,
+        "value": 34020,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       }
@@ -1260,72 +1260,72 @@
         "note": "World Bank 2026: about 811 million people below $3.00 a day in 2026; 811 million / 8.30 billion = 9.8%."
       },
       "2027": {
-        "value": 9.4,
+        "value": 9.7,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2028": {
-        "value": 9.0,
+        "value": 9.5,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2029": {
-        "value": 8.6,
+        "value": 9.3,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2030": {
-        "value": 8.3,
+        "value": 9.1,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2031": {
-        "value": 8.0,
+        "value": 8.9,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2032": {
-        "value": 7.7,
+        "value": 8.7,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2033": {
-        "value": 7.4,
+        "value": 8.5,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2034": {
-        "value": 7.1,
+        "value": 8.3,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2035": {
-        "value": 6.9,
+        "value": 8.1,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2036": {
-        "value": 6.7,
+        "value": 7.9,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2037": {
-        "value": 6.5,
+        "value": 7.7,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2038": {
-        "value": 6.3,
+        "value": 7.5,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2039": {
-        "value": 6.2,
+        "value": 7.35,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2040": {
-        "value": 6.0,
+        "value": 7.2,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       }
@@ -1590,12 +1590,12 @@
         "note": "World Happiness Report 2026 country scores (survey years 2023-2025), population-weighted world average computed by Our World in Data: 5.44, up from 5.34 a year earlier. Latest available, used for 2026."
       },
       "2027": {
-        "value": 5.46,
+        "value": 5.45,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2028": {
-        "value": 5.47,
+        "value": 5.46,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
@@ -1605,57 +1605,57 @@
         "assumption": "boom-happiness"
       },
       "2030": {
-        "value": 5.4,
+        "value": 5.41,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2031": {
-        "value": 5.36,
+        "value": 5.39,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2032": {
-        "value": 5.32,
+        "value": 5.36,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2033": {
-        "value": 5.29,
+        "value": 5.34,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2034": {
-        "value": 5.27,
+        "value": 5.33,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2035": {
-        "value": 5.27,
+        "value": 5.33,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2036": {
-        "value": 5.28,
+        "value": 5.34,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2037": {
-        "value": 5.29,
+        "value": 5.34,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2038": {
-        "value": 5.29,
+        "value": 5.34,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2039": {
-        "value": 5.3,
+        "value": 5.35,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2040": {
-        "value": 5.3,
+        "value": 5.35,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       }
@@ -1755,7 +1755,7 @@
         "assumption": "a-base-trust"
       },
       "2027": {
-        "value": 40.5,
+        "value": 40.4,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
@@ -1765,62 +1765,62 @@
         "assumption": "boom-politics"
       },
       "2029": {
-        "value": 39.3,
+        "value": 39.4,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2030": {
-        "value": 38.5,
+        "value": 38.8,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2031": {
-        "value": 37.5,
+        "value": 38.0,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2032": {
-        "value": 36.5,
+        "value": 37.2,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2033": {
-        "value": 35.6,
+        "value": 36.5,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2034": {
-        "value": 34.8,
+        "value": 35.8,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2035": {
-        "value": 34.3,
+        "value": 35.4,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2036": {
-        "value": 34.0,
+        "value": 35.2,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2037": {
-        "value": 33.7,
+        "value": 35.0,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2038": {
-        "value": 33.5,
+        "value": 34.8,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2039": {
-        "value": 33.2,
+        "value": 34.6,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2040": {
-        "value": 33.0,
+        "value": 34.4,
         "confidence": "speculative",
         "assumption": "boom-politics"
       }
@@ -3508,62 +3508,62 @@
         "assumption": "boom-health"
       },
       "2029": {
-        "value": 12.4,
+        "value": 12.3,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2030": {
-        "value": 12.6,
+        "value": 12.5,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2031": {
-        "value": 12.8,
+        "value": 12.6,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2032": {
-        "value": 13.1,
+        "value": 12.9,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2033": {
-        "value": 13.3,
+        "value": 13.0,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2034": {
-        "value": 13.5,
+        "value": 13.2,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2035": {
-        "value": 13.7,
+        "value": 13.4,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2036": {
-        "value": 13.8,
+        "value": 13.4,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2037": {
-        "value": 13.9,
+        "value": 13.5,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2038": {
-        "value": 14.0,
+        "value": 13.6,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2039": {
-        "value": 14.1,
+        "value": 13.7,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2040": {
-        "value": 14.2,
+        "value": 13.8,
         "confidence": "speculative",
         "assumption": "boom-health"
       }
@@ -3580,74 +3580,74 @@
         "assumption": "a-base-ai-tasks-local"
       },
       "2027": {
-        "value": 20.0,
+        "value": 19.6,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2028": {
-        "value": 22.5,
+        "value": 21.1,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2029": {
-        "value": 25.2,
+        "value": 22.7,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2030": {
-        "value": 28.0,
+        "value": 24.4,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2031": {
-        "value": 30.8,
+        "value": 26.0,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2032": {
-        "value": 33.5,
+        "value": 27.6,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2033": {
-        "value": 36.0,
+        "value": 29.1,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2034": {
-        "value": 38.2,
+        "value": 30.5,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2035": {
-        "value": 40.3,
+        "value": 31.8,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2036": {
-        "value": 42.0,
+        "value": 33.0,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2037": {
-        "value": 43.4,
+        "value": 34.1,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2038": {
-        "value": 44.7,
+        "value": 35.1,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2039": {
-        "value": 45.8,
+        "value": 35.9,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2040": {
-        "value": 47.0,
+        "value": 36.7,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       }
     }
   },
@@ -3663,74 +3663,74 @@
         "note": "Eurostat: 17.8% of people aged 16-74 used generative AI tools in 2025 (EU 32.7%); recent growth of about 4 points a year gives 22% in 2026."
       },
       "2027": {
-        "value": 28.0,
+        "value": 26.5,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2028": {
-        "value": 35.0,
+        "value": 31.5,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2029": {
-        "value": 41.4,
+        "value": 36.5,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2030": {
-        "value": 47.0,
+        "value": 41.5,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2031": {
-        "value": 51.6,
+        "value": 46,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2032": {
-        "value": 55.6,
+        "value": 50.5,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2033": {
-        "value": 59.0,
+        "value": 54.5,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2034": {
-        "value": 61.9,
+        "value": 58,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2035": {
-        "value": 64.4,
+        "value": 61.5,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2036": {
-        "value": 66.5,
+        "value": 64.5,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2037": {
-        "value": 68.1,
+        "value": 67,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2038": {
-        "value": 69.5,
+        "value": 69,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2039": {
         "value": 70.7,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2040": {
-        "value": 72.0,
+        "value": 72,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       }
     }
   },
@@ -3757,62 +3757,62 @@
         "assumption": "boom-jobs"
       },
       "2029": {
-        "value": 6.0,
+        "value": 5.8,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2030": {
-        "value": 6.5,
+        "value": 5.9,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2031": {
-        "value": 7.0,
+        "value": 6.1,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2032": {
-        "value": 7.6,
+        "value": 6.3,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2033": {
-        "value": 8.0,
+        "value": 6.5,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2034": {
-        "value": 8.2,
+        "value": 6.7,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2035": {
-        "value": 8.1,
+        "value": 6.8,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2036": {
-        "value": 7.9,
+        "value": 6.8,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2037": {
-        "value": 7.8,
+        "value": 6.7,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2038": {
-        "value": 7.7,
+        "value": 6.6,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2039": {
-        "value": 7.6,
+        "value": 6.5,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2040": {
-        "value": 7.5,
+        "value": 6.4,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       }
@@ -3835,67 +3835,67 @@
         "assumption": "boom-jobs"
       },
       "2028": {
-        "value": 26.9,
+        "value": 26.6,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2029": {
-        "value": 28.6,
+        "value": 26.7,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2030": {
-        "value": 30.9,
+        "value": 27.3,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2031": {
-        "value": 33.2,
+        "value": 28.2,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2032": {
-        "value": 34.9,
+        "value": 29.1,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2033": {
-        "value": 35.7,
+        "value": 30.0,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2034": {
-        "value": 35.5,
+        "value": 30.9,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2035": {
-        "value": 34.9,
+        "value": 31.3,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2036": {
-        "value": 34.3,
+        "value": 31.3,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2037": {
-        "value": 33.9,
+        "value": 30.8,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2038": {
-        "value": 33.5,
+        "value": 30.2,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2039": {
-        "value": 33.3,
+        "value": 29.6,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2040": {
-        "value": 33.2,
+        "value": 29.0,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       }
@@ -3912,62 +3912,62 @@
         "assumption": "a-base-ai-assisted-jobs"
       },
       "2027": {
-        "value": 10.5,
+        "value": 9.9,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2028": {
-        "value": 14.0,
+        "value": 12.6,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2029": {
-        "value": 18.0,
+        "value": 15.9,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2030": {
-        "value": 22.0,
+        "value": 19.4,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2031": {
-        "value": 25.8,
+        "value": 23.0,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2032": {
-        "value": 29.5,
+        "value": 26.8,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2033": {
-        "value": 33.0,
+        "value": 30.5,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2034": {
-        "value": 36.3,
+        "value": 34.0,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2035": {
-        "value": 39.3,
+        "value": 37.5,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2036": {
-        "value": 42.0,
+        "value": 40.7,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2037": {
-        "value": 44.2,
+        "value": 43.5,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2038": {
-        "value": 46.2,
+        "value": 45.9,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
@@ -4001,67 +4001,67 @@
         "note": "2027 rebound of about 1.9%, in the range of published forecasts (0.5-2.5%); faster AI-led growth after."
       },
       "2028": {
-        "value": 42540,
+        "value": 42470,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2029": {
-        "value": 43900,
+        "value": 43750,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2030": {
-        "value": 45390,
+        "value": 45150,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2031": {
-        "value": 46980,
+        "value": 46640,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2032": {
-        "value": 48620,
+        "value": 48170,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2033": {
-        "value": 50230,
+        "value": 49680,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2034": {
-        "value": 51790,
+        "value": 51130,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2035": {
-        "value": 53500,
+        "value": 52720,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2036": {
-        "value": 55320,
+        "value": 54410,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2037": {
-        "value": 57200,
+        "value": 56150,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2038": {
-        "value": 59090,
+        "value": 57900,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2039": {
-        "value": 61040,
+        "value": 59690,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2040": {
-        "value": 63000,
+        "value": 61500,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       }
@@ -4167,12 +4167,12 @@
         "assumption": "boom-wealth"
       },
       "2028": {
-        "value": 18.0,
+        "value": 18.2,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2029": {
-        "value": 18.1,
+        "value": 18.2,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
@@ -4182,52 +4182,52 @@
         "assumption": "boom-wealth"
       },
       "2031": {
-        "value": 18.9,
+        "value": 18.7,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2032": {
-        "value": 19.3,
+        "value": 18.9,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2033": {
-        "value": 19.6,
+        "value": 19.1,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2034": {
-        "value": 19.9,
+        "value": 19.3,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2035": {
-        "value": 20.0,
+        "value": 19.4,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2036": {
-        "value": 20.1,
+        "value": 19.4,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2037": {
-        "value": 20.1,
+        "value": 19.4,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2038": {
-        "value": 20.1,
+        "value": 19.4,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2039": {
-        "value": 20.0,
+        "value": 19.4,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2040": {
-        "value": 20.0,
+        "value": 19.4,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       }
@@ -4498,12 +4498,12 @@
         "assumption": "boom-happiness"
       },
       "2028": {
-        "value": 6.66,
+        "value": 6.65,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2029": {
-        "value": 6.67,
+        "value": 6.66,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
@@ -4513,52 +4513,52 @@
         "assumption": "boom-happiness"
       },
       "2031": {
-        "value": 6.6,
+        "value": 6.61,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2032": {
-        "value": 6.56,
+        "value": 6.58,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2033": {
-        "value": 6.51,
+        "value": 6.55,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2034": {
-        "value": 6.47,
+        "value": 6.52,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2035": {
-        "value": 6.46,
+        "value": 6.51,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2036": {
-        "value": 6.47,
+        "value": 6.52,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2037": {
-        "value": 6.48,
+        "value": 6.53,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2038": {
-        "value": 6.49,
+        "value": 6.53,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2039": {
-        "value": 6.5,
+        "value": 6.54,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2040": {
-        "value": 6.5,
+        "value": 6.54,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       }
@@ -4659,12 +4659,12 @@
         "note": "OECD Trust Survey (2026 results): 30% of Romanians have high or moderately high trust in the national government (OECD average 40%). Eurobarometer spring 2025 gives 34%."
       },
       "2027": {
-        "value": 30.5,
+        "value": 30.4,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2028": {
-        "value": 31.0,
+        "value": 30.8,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
@@ -4674,57 +4674,57 @@
         "assumption": "boom-politics"
       },
       "2030": {
-        "value": 29.0,
+        "value": 29.2,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2031": {
-        "value": 28.3,
+        "value": 28.6,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2032": {
-        "value": 27.8,
+        "value": 28.2,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2033": {
-        "value": 27.2,
+        "value": 27.8,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2034": {
-        "value": 26.8,
+        "value": 27.4,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2035": {
-        "value": 26.6,
+        "value": 27.3,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2036": {
-        "value": 26.4,
+        "value": 27.1,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2037": {
-        "value": 26.3,
+        "value": 27.0,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2038": {
-        "value": 26.2,
+        "value": 27.0,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2039": {
-        "value": 26.1,
+        "value": 26.9,
         "confidence": "speculative",
         "assumption": "boom-politics"
       },
       "2040": {
-        "value": 26.0,
+        "value": 26.8,
         "confidence": "speculative",
         "assumption": "boom-politics"
       }
@@ -6236,67 +6236,67 @@
         "assumption": "boom-health"
       },
       "2028": {
-        "value": 12.8,
+        "value": 12.7,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2029": {
-        "value": 13.0,
+        "value": 12.9,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2030": {
-        "value": 13.3,
+        "value": 13.1,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2031": {
-        "value": 13.6,
+        "value": 13.4,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2032": {
-        "value": 13.8,
+        "value": 13.5,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2033": {
-        "value": 14.1,
+        "value": 13.8,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2034": {
-        "value": 14.3,
+        "value": 13.9,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2035": {
-        "value": 14.5,
+        "value": 14.1,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2036": {
-        "value": 14.6,
+        "value": 14.2,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2037": {
-        "value": 14.7,
+        "value": 14.3,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2038": {
-        "value": 14.8,
+        "value": 14.3,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2039": {
-        "value": 14.9,
+        "value": 14.4,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2040": {
-        "value": 15.0,
+        "value": 14.5,
         "confidence": "speculative",
         "assumption": "boom-health"
       }
@@ -6313,74 +6313,74 @@
         "assumption": "a-base-ai-tasks-local"
       },
       "2027": {
-        "value": 26.0,
+        "value": 25.6,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2028": {
-        "value": 30.0,
+        "value": 28.2,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2029": {
-        "value": 33.4,
+        "value": 30.9,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2030": {
-        "value": 36.5,
+        "value": 33.5,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2031": {
-        "value": 39.4,
+        "value": 35.9,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2032": {
-        "value": 42.1,
+        "value": 38.2,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2033": {
-        "value": 44.5,
+        "value": 40.3,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2034": {
-        "value": 46.7,
+        "value": 42.2,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2035": {
-        "value": 48.8,
+        "value": 44.0,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2036": {
-        "value": 50.5,
+        "value": 45.6,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2037": {
-        "value": 51.8,
+        "value": 46.9,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2038": {
-        "value": 52.9,
+        "value": 48.2,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2039": {
-        "value": 53.9,
+        "value": 49.2,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2040": {
-        "value": 55.0,
+        "value": 50.3,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       }
     }
   },
@@ -6395,74 +6395,74 @@
         "assumption": "a-base-ai-tasks-local"
       },
       "2027": {
-        "value": 40.0,
+        "value": 38,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2028": {
-        "value": 48.0,
+        "value": 44,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2029": {
-        "value": 55.1,
+        "value": 50,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2030": {
-        "value": 61.0,
+        "value": 55.5,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2031": {
-        "value": 65.7,
+        "value": 60.5,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2032": {
-        "value": 69.7,
+        "value": 65,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2033": {
-        "value": 73.0,
+        "value": 69,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2034": {
-        "value": 75.8,
+        "value": 72.5,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2035": {
-        "value": 78.1,
+        "value": 75.5,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2036": {
-        "value": 80.0,
+        "value": 78,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2037": {
-        "value": 81.5,
+        "value": 80,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2038": {
-        "value": 82.7,
+        "value": 82,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2039": {
-        "value": 83.8,
+        "value": 83.6,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       },
       "2040": {
-        "value": 85.0,
+        "value": 85,
         "confidence": "speculative",
-        "assumption": "boom-driver-ai"
+        "assumption": "boom-ai-mechanism"
       }
     }
   },
@@ -6487,62 +6487,62 @@
         "assumption": "boom-jobs"
       },
       "2029": {
-        "value": 3.6,
+        "value": 3.4,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2030": {
-        "value": 4.3,
+        "value": 3.8,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2031": {
-        "value": 5.0,
+        "value": 4.2,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2032": {
-        "value": 5.7,
+        "value": 4.5,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2033": {
-        "value": 6.2,
+        "value": 4.7,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2034": {
-        "value": 6.5,
+        "value": 4.7,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2035": {
-        "value": 6.4,
+        "value": 4.6,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2036": {
-        "value": 6.3,
+        "value": 4.5,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2037": {
-        "value": 6.2,
+        "value": 4.4,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2038": {
-        "value": 6.2,
+        "value": 4.3,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2039": {
-        "value": 6.1,
+        "value": 4.3,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2040": {
-        "value": 6.0,
+        "value": 4.2,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       }
@@ -6559,72 +6559,72 @@
         "assumption": "a-base-bucharest-economy"
       },
       "2027": {
-        "value": 12.2,
+        "value": 11.9,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2028": {
-        "value": 13.5,
+        "value": 12.9,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2029": {
-        "value": 15.5,
+        "value": 14.3,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2030": {
-        "value": 18.0,
+        "value": 16.2,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2031": {
-        "value": 20.5,
+        "value": 18.1,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2032": {
-        "value": 22.3,
+        "value": 19.6,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2033": {
-        "value": 23.2,
+        "value": 20.6,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2034": {
-        "value": 23.0,
+        "value": 20.7,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2035": {
-        "value": 22.6,
+        "value": 20.2,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2036": {
-        "value": 22.2,
+        "value": 19.6,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2037": {
-        "value": 21.8,
+        "value": 19.0,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2038": {
-        "value": 21.5,
+        "value": 18.5,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2039": {
-        "value": 21.2,
+        "value": 18.3,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2040": {
-        "value": 21.0,
+        "value": 17.8,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       }
@@ -6641,67 +6641,67 @@
         "assumption": "a-base-ai-assisted-jobs"
       },
       "2027": {
-        "value": 20.0,
+        "value": 19.0,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2028": {
-        "value": 26.0,
+        "value": 23.8,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2029": {
-        "value": 32.2,
+        "value": 29.2,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2030": {
-        "value": 38.0,
+        "value": 34.6,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2031": {
-        "value": 43.2,
+        "value": 39.8,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2032": {
-        "value": 47.9,
+        "value": 44.7,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2033": {
-        "value": 52.0,
+        "value": 49.2,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2034": {
-        "value": 55.5,
+        "value": 53.1,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2035": {
-        "value": 58.5,
+        "value": 56.6,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2036": {
-        "value": 61.0,
+        "value": 59.5,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2037": {
-        "value": 63.0,
+        "value": 61.8,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2038": {
-        "value": 64.7,
+        "value": 64.2,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
       "2039": {
-        "value": 66.3,
+        "value": 66.1,
         "confidence": "speculative",
         "assumption": "boom-jobs"
       },
@@ -6821,57 +6821,57 @@
         "assumption": "boom-wealth"
       },
       "2030": {
-        "value": 5.3,
+        "value": 5.2,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2031": {
-        "value": 5.6,
+        "value": 5.4,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2032": {
-        "value": 6.0,
+        "value": 5.6,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2033": {
-        "value": 6.3,
+        "value": 5.8,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2034": {
-        "value": 6.5,
+        "value": 5.9,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2035": {
-        "value": 6.7,
+        "value": 6.0,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2036": {
-        "value": 6.8,
+        "value": 6.1,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2037": {
-        "value": 6.9,
+        "value": 6.1,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2038": {
-        "value": 6.9,
+        "value": 6.1,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2039": {
-        "value": 7.0,
+        "value": 6.2,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       },
       "2040": {
-        "value": 7.0,
+        "value": 6.2,
         "confidence": "speculative",
         "assumption": "boom-wealth"
       }
@@ -7139,17 +7139,17 @@
         "assumption": "boom-happiness"
       },
       "2028": {
-        "value": 6.85,
+        "value": 6.84,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2029": {
-        "value": 6.85,
+        "value": 6.84,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2030": {
-        "value": 6.83,
+        "value": 6.82,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
@@ -7159,47 +7159,47 @@
         "assumption": "boom-happiness"
       },
       "2032": {
-        "value": 6.74,
+        "value": 6.75,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2033": {
-        "value": 6.69,
+        "value": 6.72,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2034": {
-        "value": 6.64,
-        "confidence": "speculative",
-        "assumption": "boom-happiness"
-      },
-      "2035": {
-        "value": 6.63,
-        "confidence": "speculative",
-        "assumption": "boom-happiness"
-      },
-      "2036": {
-        "value": 6.64,
-        "confidence": "speculative",
-        "assumption": "boom-happiness"
-      },
-      "2037": {
-        "value": 6.66,
-        "confidence": "speculative",
-        "assumption": "boom-happiness"
-      },
-      "2038": {
         "value": 6.68,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
+      "2035": {
+        "value": 6.67,
+        "confidence": "speculative",
+        "assumption": "boom-happiness"
+      },
+      "2036": {
+        "value": 6.68,
+        "confidence": "speculative",
+        "assumption": "boom-happiness"
+      },
+      "2037": {
+        "value": 6.7,
+        "confidence": "speculative",
+        "assumption": "boom-happiness"
+      },
+      "2038": {
+        "value": 6.71,
+        "confidence": "speculative",
+        "assumption": "boom-happiness"
+      },
       "2039": {
-        "value": 6.69,
+        "value": 6.72,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       },
       "2040": {
-        "value": 6.7,
+        "value": 6.72,
         "confidence": "speculative",
         "assumption": "boom-happiness"
       }
