@@ -128,8 +128,17 @@ export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectF
         if (import.meta.env.DEV) (window as unknown as { __map?: MapLibreMap }).__map = m;
         let loaded = false;
         m.addControl(new NavigationControl({ showCompass: false }), 'top-right');
-        // Before the style loads, any error means no map. After that, a single failed tile is not worth a notice.
-        m.on('error', () => !loaded && setUnavailable(true));
+        // The style, sprites or worker failing before the first load means no map: say so and stop the map.
+        // A failed tile (the event names its source) never does: MapLibre keeps the rest of the map.
+        m.on('error', (e) => {
+          // Tile errors carry the source and tile at runtime, though MapLibre's type does not list them.
+          const { sourceId, tile } = e as unknown as { sourceId?: string; tile?: unknown };
+          if (loaded || sourceId !== undefined || tile !== undefined) return;
+          m.remove();
+          mapRef.current = undefined;
+          setReady(false);
+          setUnavailable(true);
+        });
         m.on('load', () => {
           loaded = true;
           addLayers(m);
@@ -165,7 +174,7 @@ export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectF
     );
     return () => {
       cancelled = true;
-      map?.remove();
+      if (map && mapRef.current === map) map.remove(); // a failed map was already removed
       mapRef.current = undefined;
     };
   }, []);
@@ -196,17 +205,31 @@ export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectF
     [data, future, level, year],
   );
 
-  // One animation loop moves every dot; it redraws about ten times a second and rests in hidden tabs.
+  // Is the map on screen? On phones people spend most of their time in the panel below it.
+  const section = useRef<HTMLElement>(null);
+  const onScreen = useRef(true);
+  useEffect(() => {
+    if (typeof IntersectionObserver !== 'function' || !section.current) return;
+    const io = new IntersectionObserver((entries) => {
+      onScreen.current = entries[entries.length - 1]?.isIntersecting ?? true;
+    });
+    io.observe(section.current);
+    return () => io.disconnect();
+  }, []);
+
+  // One animation loop moves every dot; it redraws about ten times a second and rests in hidden tabs or off-screen.
   useEffect(() => {
     if (!ready) return;
     const source = () => mapRef.current?.getSource('figures') as GeoJSONSource | undefined;
-    const amp = DRIFT[level];
-    source()?.setData(figureFeatures(figures, 0, 0));
-    if (prefersReducedMotion() || typeof requestAnimationFrame !== 'function') return;
+    const still = prefersReducedMotion() || typeof requestAnimationFrame !== 'function';
+    const amp = still ? 0 : DRIFT[level];
+    // A new crowd (new year, future or level) starts where the drift is now, so dots do not jump.
+    source()?.setData(figureFeatures(figures, performance.now(), amp));
+    if (still) return;
     let frame = 0;
     let last = 0;
     const loop = (t: number) => {
-      if (t - last >= DRIFT_FRAME_MS && !document.hidden) {
+      if (t - last >= DRIFT_FRAME_MS && !document.hidden && onScreen.current) {
         last = t;
         source()?.setData(figureFeatures(figures, t, amp));
       }
@@ -218,7 +241,7 @@ export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectF
 
   return (
     <>
-      <section className="map" aria-label="Living map">
+      <section ref={section} className="map" aria-label="Living map">
         {unavailable ? (
           <p className="map__notice" role="status">
             Map unavailable. The headlines, numbers and people below still work.

@@ -54,6 +54,24 @@ describe('generateFigures', () => {
     }
   });
 
+  it('matches the job shares within 2 points, giving "retired" to the oldest and "student" to the youngest first', () => {
+    const real = {
+      ageBands: { '0-17': 18, '18-29': 11.5, '30-44': 19, '45-59': 22, '60+': 29.5 },
+      jobFamilies: { child: 18, student: 5, unemployed: 3, retired: 27.5, home: 7, trades: 13, office: 12.5, care: 14 },
+      moods: { ok: 100 },
+    };
+    const figs = generateFigures([{ level: 'romania', years: { '2030': real } }], 'romania', 2030, 3500, 4);
+    for (const [job, share] of Object.entries(real.jobFamilies)) {
+      const pct = (figs.filter((f) => f.jobFamily === job).length / figs.length) * 100;
+      expect(Math.abs(pct - share), job).toBeLessThanOrEqual(2);
+    }
+    const retired = figs.filter((f) => f.jobFamily === 'retired');
+    expect(retired.every((f) => f.ageBand === '60+' || f.ageBand === '45-59')).toBe(true);
+    expect(retired.filter((f) => f.ageBand === '60+').length / retired.length).toBeGreaterThan(0.9);
+    const students = figs.filter((f) => f.jobFamily === 'student');
+    expect(students.every((f) => f.ageBand === '18-29')).toBe(true);
+  });
+
   it('keeps the crowd in place across years while its mood changes', () => {
     const a = generateFigures(mix, 'romania', 2030, 800, 9);
     const b = generateFigures(mix, 'romania', 2031, 800, 9);

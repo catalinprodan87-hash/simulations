@@ -1,6 +1,7 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LEVEL_VIEWS } from '../../src/sim/level';
+import { drift, generateFigures } from '../../src/sim/figures';
 import type { TimelineState } from '../../src/sim/timeline';
 import { MapView } from '../../src/ui/MapView';
 import { makeData } from './makeData';
@@ -86,6 +87,25 @@ describe('MapView', () => {
     fake.state.throwOnCreate = false;
   });
 
+  it('keeps the map when a single tile fails during the first load', async () => {
+    fake.state.last = undefined;
+    setup();
+    await mapReady();
+    act(() => fake.state.last!.emit('error', { error: new Error('503'), sourceId: 'openmaptiles', tile: {} }));
+    expect(screen.queryByText(/Map unavailable/)).not.toBeInTheDocument();
+    expect(fake.state.last!.removed).toBe(false);
+  });
+
+  it('removes the broken map when it shows the notice, so nothing keeps running behind it', async () => {
+    fake.state.last = undefined;
+    setup();
+    await mapReady();
+    const map = fake.state.last!;
+    act(() => map.emit('error', { error: new Error('style failed') }));
+    expect(await screen.findByText(/Map unavailable/)).toBeInTheDocument();
+    expect(map.removed).toBe(true);
+  });
+
   it('ignores a tile error after the map has loaded', async () => {
     fake.state.last = undefined;
     setup();
@@ -159,6 +179,77 @@ describe('MapView', () => {
     await mapReady();
     act(() => fake.state.last!.emit('load'));
     await waitFor(() => expect(fake.state.lastData.figures?.features).toHaveLength(2000));
+  });
+
+  describe('the drift loop', () => {
+    const shares = { ageBands: { '0-17': 20, '30-44': 80 }, jobFamilies: { child: 20, office: 80 }, moods: { ok: 100 } };
+    const withCrowd = () => {
+      const data = makeData();
+      data.futures['ai-boom'].populationMix = [{ level: 'world', years: { '2030': shares, '2031': shares } }];
+      return data;
+    };
+    let frames: Map<number, FrameRequestCallback>;
+    let observe: (visible: boolean) => void;
+    const runFrame = (t: number) => act(() => [...frames.entries()].forEach(([id, cb]) => (frames.delete(id), cb(t))));
+
+    beforeEach(() => {
+      frames = new Map();
+      let next = 1;
+      vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => (frames.set(next, cb), next++));
+      vi.stubGlobal('cancelAnimationFrame', (id: number) => frames.delete(id));
+      vi.stubGlobal(
+        'IntersectionObserver',
+        class {
+          constructor(cb: (e: { isIntersecting: boolean }[]) => void) {
+            observe = (visible) => act(() => cb([{ isIntersecting: visible }]));
+          }
+          observe() {}
+          disconnect() {}
+        },
+      );
+    });
+    afterEach(() => vi.unstubAllGlobals());
+
+    async function start(state = base) {
+      fake.state.last = undefined;
+      fake.state.lastData = {};
+      const utils = render(
+        <MapView data={withCrowd()} state={state} onZoomLevel={vi.fn()} onSelectCharacter={vi.fn()} onSelectFigure={vi.fn()} />,
+      );
+      await mapReady();
+      act(() => fake.state.last!.emit('load'));
+      await waitFor(() => expect(fake.state.lastData.figures).toBeDefined());
+      return utils;
+    }
+
+    it('starts each new crowd already drifted, so dots do not jump when the year changes', async () => {
+      vi.spyOn(performance, 'now').mockReturnValue(5000);
+      await start();
+      const home = generateFigures(withCrowd().futures['ai-boom'].populationMix, 'world', 2030, 3500, 11)[0].lngLat;
+      const first = fake.state.lastData.figures.features[0] as { geometry: { coordinates: number[] } };
+      expect(first.geometry.coordinates).toEqual(drift(home, 0, 5000, 0.45));
+    });
+
+    it('runs one animation loop, pauses while the map is off-screen, and stops on unmount', async () => {
+      const { unmount } = await start();
+      expect(frames.size).toBe(1);
+      fake.state.lastData = {};
+      runFrame(1000);
+      expect(fake.state.lastData.figures).toBeDefined();
+      expect(frames.size).toBe(1);
+
+      observe(false);
+      fake.state.lastData = {};
+      runFrame(2000);
+      expect(fake.state.lastData.figures).toBeUndefined();
+      expect(frames.size).toBe(1);
+
+      observe(true);
+      runFrame(3000);
+      expect(fake.state.lastData.figures).toBeDefined();
+      unmount();
+      expect(frames.size).toBe(0);
+    });
   });
 
   it('explains what the dot colours mean', async () => {

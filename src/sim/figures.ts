@@ -89,7 +89,43 @@ export function figureCount(viewportWidth: number): number {
   return viewportWidth < 768 ? 2000 : 3500;
 }
 
-const YOUNG_ADULT = new Set(['18-29', '30-44']);
+/** Jobs that belong to an age: handed to these bands first, in this order, before anyone else gets them. */
+const AGE_FIRST: Record<string, string[]> = {
+  retired: ['60+', '45-59'],
+  student: ['18-29', '30-44'],
+};
+
+/**
+ * Jobs for the adults, so that both the age mix and the job mix match the data:
+ * exact counts per job (quota), "retired" and "student" placed in the ages they belong to, the rest spread at random.
+ */
+function assignJobs(ages: string[], jobShares: Record<string, number>, r: () => number): string[] {
+  const jobs: string[] = ages.map((a) => (a === '0-17' ? 'child' : ''));
+  const adults = shuffle(ages.flatMap((a, i) => (a === '0-17' ? [] : [i])), r);
+  const adultShares = Object.fromEntries(Object.entries(jobShares).filter(([k]) => k !== 'child'));
+  const labels = quota(adultShares, adults.length);
+  const remaining = new Map<string, number>();
+  for (const l of labels) remaining.set(l, (remaining.get(l) ?? 0) + 1);
+
+  for (const [job, bands] of Object.entries(AGE_FIRST)) {
+    for (const band of bands) {
+      for (const i of adults) {
+        if ((remaining.get(job) ?? 0) === 0) break;
+        if (jobs[i] === '' && ages[i] === band) {
+          jobs[i] = job;
+          remaining.set(job, remaining.get(job)! - 1);
+        }
+      }
+    }
+  }
+  // Whatever is left of those two (only if their bands are too small) joins the general pool.
+  const rest = shuffle(
+    [...remaining].flatMap(([job, n]) => Array<string>(n).fill(job)),
+    r,
+  );
+  for (const i of adults) if (jobs[i] === '') jobs[i] = rest.pop() ?? 'home';
+  return jobs;
+}
 
 /**
  * The crowd for one level and year, built from that year's population mix.
@@ -110,15 +146,10 @@ export function generateFigures(mix: PopulationMix[], level: Level, year: Year, 
 
   const who = rng(seed * 31 + year);
   const ages = shuffle(quota(shares.ageBands, count), who);
-  const jobs = Object.entries(shares.jobFamilies).filter(([k]) => k !== 'child');
-  const jobsYoung = jobs.filter(([k]) => k !== 'retired');
+  const jobs = assignJobs(ages, shares.jobFamilies, who);
   const moods = Object.entries(shares.moods);
 
-  return positions.map((lngLat, i) => {
-    const ageBand = ages[i];
-    const jobFamily = ageBand === '0-17' ? 'child' : pick(who, YOUNG_ADULT.has(ageBand) ? jobsYoung : jobs);
-    return { id: `f${i}`, lngLat, ageBand, jobFamily, mood: pick(who, moods) };
-  });
+  return positions.map((lngLat, i) => ({ id: `f${i}`, lngLat, ageBand: ages[i], jobFamily: jobs[i], mood: pick(who, moods) }));
 }
 
 /** A gentle wander around a home point; each figure has its own rhythm. Never further than `amp`. */
