@@ -35,7 +35,7 @@ export function CompareView({ id, data, year, level, onYearChange, onLevelChange
     const m = data.manifest.futures.find((f) => f.id === fid);
     return m ? [m] : [];
   });
-  const reasoningOf = (f: (typeof futures)[number]) => assumptionReasoning(data, f.likelihood.assumption) ?? 'No reasoning recorded for this estimate.';
+  const reasoningOf = (f: (typeof futures)[number]) => assumptionReasoning(data, f.likelihood.assumption) ?? 'No reasoning recorded.';
   // One shared disclosure when every future cites the same assumption; otherwise one per column.
   const sharedReasoning = new Set(futures.map((f) => f.likelihood.assumption)).size <= 1;
   const [openWhy, setOpenWhy] = useState<FutureId>();

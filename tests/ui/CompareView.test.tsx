@@ -130,7 +130,7 @@ describe('CompareView', () => {
   it('lists highlighted rows first by spread, then the other key indicators in manifest order', () => {
     setup({
       mutate: (d) => {
-        addIndicator(d, 'x1', [10, 20, 30]); // spread 1.0 * ... largest
+        addIndicator(d, 'x1', [10, 20, 30]); // spread 0.67, the largest
         addIndicator(d, 'x2', [10, 10.2, 10.4]); // small
       },
     });
