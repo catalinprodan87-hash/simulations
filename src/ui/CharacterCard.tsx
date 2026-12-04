@@ -1,10 +1,11 @@
+import { ageIn } from '../data/query';
 import { YEARS } from '../data/schema';
 import type { Character, Year } from '../data/schema';
 import { LEVEL_NAMES } from './labels';
 
 export function CharacterCard({ character, year }: { character: Character; year: Year }) {
   const { profile } = character;
-  const age = character.age2026 + year - YEARS[0];
+  const age = ageIn(character, year);
   return (
     <div className="card">
       <p className="card__meta">

@@ -1,4 +1,4 @@
-import { getIndicator, getSeries } from '../data/query';
+import { assumptionText, getIndicator, getSeries, sourceTitle } from '../data/query';
 import { FIRST_YEAR, FUTURE_IDS, LAST_YEAR, YEARS } from '../data/schema';
 import type { FutureId, IndicatorPoint, Level, SimulationData, Year } from '../data/schema';
 import { CONFIDENCE_LABELS, LEVEL_NAMES, formatCompact, formatValue } from './labels';
@@ -73,8 +73,8 @@ export function IndicatorChart({ data, indicatorId, level, future, year }: Indic
   };
 
   const current: IndicatorPoint | undefined = getIndicator(data, future, level, indicatorId, year);
-  const sourceTitle = current?.source ? data.sources.find((s) => s.id === current.source)?.title : undefined;
-  const assumptionText = current?.assumption ? data.assumptions.find((a) => a.id === current.assumption)?.text : undefined;
+  const source = sourceTitle(data, current?.source);
+  const assumption = assumptionText(data, current?.assumption);
   const futureTitle = (f: FutureId) => data.manifest.futures.find((m) => m.id === f)?.title ?? f;
   const unit = def?.unit ?? '';
 
@@ -109,7 +109,7 @@ export function IndicatorChart({ data, indicatorId, level, future, year }: Indic
                 <path key={i} d={d} fill="none" strokeWidth={id === future ? 3 : 2} strokeDasharray={st.dash || undefined} />
               ))}
               {points.map((p, i) =>
-                p && (i % 2 === 0 || YEARS[i] === year) ? <Marker key={i} shape={st.marker} x={x(YEARS[i])} y={yPos(p.value)} /> : null,
+                p && (i % 2 === 0 || YEARS[i] === year || (!points[i - 1] && !points[i + 1])) ? <Marker key={i} shape={st.marker} x={x(YEARS[i])} y={yPos(p.value)} /> : null,
               )}
             </g>
           );
@@ -138,8 +138,8 @@ export function IndicatorChart({ data, indicatorId, level, future, year }: Indic
             <p>
               <span className={`badge badge--${current.confidence}`}>{CONFIDENCE_LABELS[current.confidence]}</span>
             </p>
-            {sourceTitle && <p className="chart__source">Source: <span>{sourceTitle}</span></p>}
-            {!sourceTitle && assumptionText && <p className="chart__source">Assumption: <span>{assumptionText}</span></p>}
+            {source && <p className="chart__source">Source: <span>{source}</span></p>}
+            {!source && assumption && <p className="chart__source">Assumption: <span>{assumption}</span></p>}
             {current.note && <p className="chart__note">{current.note}</p>}
           </>
         )}

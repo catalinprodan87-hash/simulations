@@ -62,6 +62,14 @@ describe('Panel', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
+  it('moves focus to the panel heading when the chart closes because its indicator vanished', async () => {
+    const { rerender } = render(<Panel data={data} state={{ ...state, level: 'bucharest' }} />);
+    await userEvent.click(screen.getByRole('button', { name: /Metro network/ }));
+    rerender(<Panel data={data} state={{ ...state, level: 'world' }} />);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.getByRole('heading', { level: 2 })).toHaveFocus();
+  });
+
   it('shows "no data for <Level>" instead of an empty axis when no future has values', () => {
     const empty = makeData();
     for (const f of Object.values(empty.futures)) f.indicators = f.indicators.map((s) => (s.indicator === 'happiness' ? { ...s, values: {} } : s));
@@ -171,6 +179,21 @@ describe('IndicatorChart axis', () => {
     const t = ticks(container);
     expect(t).toEqual(['0', '1']);
     expect(t.some((x) => x?.startsWith('-'))).toBe(false);
+  });
+});
+
+describe('IndicatorChart lone points', () => {
+  it('draws a marker for a point whose neighbours are both missing', () => {
+    const d = makeData();
+    // Keep only 2027 and 2031 (odd index, none current) for ai-boom gdp: each is isolated.
+    for (const f of Object.values(d.futures))
+      f.indicators = f.indicators.map((s) =>
+        s.indicator === 'gdp'
+          ? { ...s, values: Object.fromEntries(Object.entries(s.values).filter(([y]) => y === '2027' || y === '2031')) }
+          : s,
+      );
+    const { container } = render(<IndicatorChart data={d} indicatorId="gdp" level="world" future="ai-boom" year={2040} />);
+    expect(container.querySelectorAll('[data-series="ai-boom"] circle')).toHaveLength(2);
   });
 });
 

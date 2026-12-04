@@ -1,6 +1,9 @@
 import { useEffect, useRef } from 'react';
 import './Panel.css';
 
+const FOCUSABLE =
+  'a[href], area[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, iframe, [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
+
 /** A modal sheet: focus moves in, Tab stays inside, Escape or Close shuts it, focus returns to the opener. */
 export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -12,11 +15,13 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
     const opener = document.activeElement as HTMLElement | null;
     const dialog = dialogRef.current;
     dialog?.focus();
+    const priorOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') return closeRef.current();
       if (e.key !== 'Tab' || !dialog) return;
       // Keep Tab inside the dialog.
-      const items = Array.from(dialog.querySelectorAll<HTMLElement>('button, [href], input, [tabindex]:not([tabindex="-1"])'));
+      const items = Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE));
       if (items.length === 0) return;
       const first = items[0];
       const last = items[items.length - 1];
@@ -35,6 +40,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
     window.addEventListener('keydown', onKey);
     return () => {
       window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = priorOverflow;
       if (opener && opener.isConnected) opener.focus();
     };
   }, []);

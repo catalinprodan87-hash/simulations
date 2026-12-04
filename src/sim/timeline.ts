@@ -4,12 +4,15 @@ import type { FutureId, Level, Year } from '../data/schema';
 export { FIRST_YEAR, LAST_YEAR };
 export const YEAR_MS = 6000;
 
+export type Speed = 0.5 | 1 | 2;
+export const SPEEDS: readonly Speed[] = [0.5, 1, 2];
+
 export type TimelineState = {
   future: FutureId;
   year: Year;
   level: Level;
   playing: boolean;
-  speed: 0.5 | 1 | 2;
+  speed: Speed;
 };
 
 export type TimelineAction =
@@ -19,13 +22,13 @@ export type TimelineAction =
   | { type: 'setYear'; year: Year }
   | { type: 'setFuture'; future: FutureId }
   | { type: 'setLevel'; level: Level }
-  | { type: 'setSpeed'; speed: 0.5 | 1 | 2 };
+  | { type: 'setSpeed'; speed: Speed };
 
 export function initialTimeline(): TimelineState {
   return { future: 'ai-boom', year: FIRST_YEAR, level: 'world', playing: false, speed: 1 };
 }
 
-const clamp = (y: Year): Year => Math.min(LAST_YEAR, Math.max(FIRST_YEAR, y));
+const clamp = (y: Year): Year => (Number.isFinite(y) ? Math.min(LAST_YEAR, Math.max(FIRST_YEAR, Math.round(y))) : FIRST_YEAR);
 
 export function timelineReducer(s: TimelineState, a: TimelineAction): TimelineState {
   switch (a.type) {

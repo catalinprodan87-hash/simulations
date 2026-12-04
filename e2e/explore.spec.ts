@@ -29,3 +29,13 @@ test('explore screen: headlines, indicators, future switch keeps the year, chart
   await snapshot(page, testInfo, 'explore');
   expect(errors).toEqual([]);
 });
+
+test('switching future while playing keeps the year advancing, not reset', async ({ page }) => {
+  await page.goto('./#/sim/mankind-2040/explore');
+  await page.getByLabel('Year').fill('2030');
+  await page.getByRole('button', { name: 'Play' }).click();
+  await page.getByRole('button', { name: /Fractured|Managed/ }).first().click();
+  await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
+  await expect.poll(async () => Number(await page.getByLabel('Year').inputValue()), { timeout: 15000 }).toBeGreaterThan(2030);
+  expect(Number(await page.getByLabel('Year').inputValue())).toBeGreaterThanOrEqual(2031);
+});

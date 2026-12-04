@@ -1,5 +1,5 @@
-import { YEARS } from './schema';
-import type { FutureId, Headline, IndicatorPoint, Level, SimulationData, Year } from './schema';
+import { FIRST_YEAR, YEARS } from './schema';
+import type { Character, FutureId, Headline, IndicatorDef, IndicatorPoint, Level, SimulationData, Year } from './schema';
 
 /** One point of an indicator, or undefined when the indicator, level, future or year is absent. */
 export function getIndicator(
@@ -37,3 +37,27 @@ export function trendArrow(previous: number | undefined, current: number | undef
   if (Math.abs(change / previous) < 0.01) return '→';
   return change > 0 ? '↑' : '↓';
 }
+
+/** Indicators present at this level in any future, in manifest order. */
+export function indicatorsAtLevel(d: SimulationData, level: Level): IndicatorDef[] {
+  const present = new Set(
+    Object.values(d.futures).flatMap((f) => f.indicators.filter((s) => s.level === level).map((s) => s.indicator)),
+  );
+  return d.manifest.indicators.filter((i) => present.has(i.id));
+}
+
+export function indicatorListed(d: SimulationData, level: Level, id: string): boolean {
+  return Object.values(d.futures).some((f) => f.indicators.some((s) => s.level === level && s.indicator === id));
+}
+
+export const sourceTitle = (d: SimulationData, id: string | undefined): string | undefined =>
+  id === undefined ? undefined : d.sources.find((s) => s.id === id)?.title;
+
+export const assumptionText = (d: SimulationData, id: string | undefined): string | undefined =>
+  id === undefined ? undefined : d.assumptions.find((a) => a.id === id)?.text;
+
+export const assumptionReasoning = (d: SimulationData, id: string | undefined): string | undefined =>
+  id === undefined ? undefined : d.assumptions.find((a) => a.id === id)?.reasoning;
+
+/** A character's age in the given year. */
+export const ageIn = (c: Character, year: Year): number => c.age2026 + year - FIRST_YEAR;

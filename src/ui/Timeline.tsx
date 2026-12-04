@@ -2,12 +2,11 @@ import { useEffect, useState } from 'react';
 import type { Dispatch } from 'react';
 import { FIRST_YEAR, LAST_YEAR, LEVELS, FUTURE_IDS } from '../data/schema';
 import type { SimulationData } from '../data/schema';
-import { YEAR_MS } from '../sim/timeline';
+import { SPEEDS, YEAR_MS } from '../sim/timeline';
 import type { TimelineAction, TimelineState } from '../sim/timeline';
+import { assumptionReasoning } from '../data/query';
 import { LEVEL_NAMES } from './labels';
 import './Timeline.css';
-
-const SPEEDS = [0.5, 1, 2] as const;
 
 export type TimelineProps = { data: SimulationData; state: TimelineState; dispatch: Dispatch<TimelineAction> };
 
@@ -23,7 +22,7 @@ export function Timeline({ data, state, dispatch }: TimelineProps) {
   }, [playing, speed, dispatch]);
 
   const current = data.manifest.futures.find((f) => f.id === future);
-  const reasoning = data.assumptions.find((a) => a.id === current?.likelihood.assumption)?.reasoning;
+  const reasoning = assumptionReasoning(data, current?.likelihood.assumption);
 
   return (
     <div className="controls">
@@ -66,7 +65,7 @@ export function Timeline({ data, state, dispatch }: TimelineProps) {
       </div>
 
       <div className="scrub">
-        <button type="button" className="btn btn--play" onClick={() => dispatch({ type: playing ? 'pause' : 'play' })}>
+        <button type="button" className="btn" onClick={() => dispatch({ type: playing ? 'pause' : 'play' })}>
           {playing ? 'Pause' : 'Play'}
         </button>
         <label className="scrub__label">

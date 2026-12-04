@@ -1,4 +1,4 @@
-import { getCharacterUpdate, getHeadlines, getIndicator, getSeries, trendArrow } from '../../src/data/query';
+import { ageIn, assumptionReasoning, assumptionText, getCharacterUpdate, indicatorListed, indicatorsAtLevel, sourceTitle, getHeadlines, getIndicator, getSeries, trendArrow } from '../../src/data/query';
 import { makeData } from '../ui/makeData';
 
 const d = makeData();
@@ -40,5 +40,32 @@ describe('queries', () => {
     expect(trendArrow(0, 0)).toBe('→');
     expect(trendArrow(undefined, 5)).toBe('');
     expect(trendArrow(5, undefined)).toBe('');
+  });
+});
+
+describe('level and lookup queries', () => {
+  it('indicatorsAtLevel lists indicators present in any future, in manifest order', () => {
+    expect(indicatorsAtLevel(d, 'world').map((i) => i.id)).toEqual(['happiness', 'gdp', 'jobs']);
+    expect(indicatorsAtLevel(d, 'bucharest').map((i) => i.id)).toEqual(['metro']);
+    expect(indicatorsAtLevel(d, 'romania')).toEqual([]);
+  });
+  it('indicatorListed is true only for an indicator present at that level', () => {
+    expect(indicatorListed(d, 'bucharest', 'metro')).toBe(true);
+    expect(indicatorListed(d, 'world', 'metro')).toBe(false);
+    expect(indicatorListed(d, 'world', 'nope')).toBe(false);
+  });
+  it('sourceTitle, assumptionText and assumptionReasoning look ids up, or give undefined', () => {
+    expect(sourceTitle(d, 's1')).toBe('World Happiness Report');
+    expect(sourceTitle(d, 'zz')).toBeUndefined();
+    expect(sourceTitle(d, undefined)).toBeUndefined();
+    expect(assumptionText(d, 'a1')).toBe('Growth stays strong');
+    expect(assumptionText(d, undefined)).toBeUndefined();
+    expect(assumptionReasoning(d, 'a-like')).toBe('Plain-English reasoning for odds');
+    expect(assumptionReasoning(d, 'zz')).toBeUndefined();
+  });
+  it('ageIn adds the years since the first year to the 2026 age', () => {
+    const maria = d.futures['ai-boom'].characters[0];
+    expect(ageIn(maria, 2026)).toBe(40);
+    expect(ageIn(maria, 2030)).toBe(44);
   });
 });

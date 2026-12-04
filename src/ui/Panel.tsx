@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { getCharacterUpdate, getHeadlines, getIndicator, trendArrow } from '../data/query';
+import { useEffect, useRef, useState } from 'react';
+import { ageIn, getCharacterUpdate, getHeadlines, getIndicator, indicatorListed, indicatorsAtLevel, trendArrow } from '../data/query';
 import type { SimulationData } from '../data/schema';
 import type { TimelineState } from '../sim/timeline';
 import { CharacterCard } from './CharacterCard';
@@ -9,10 +9,6 @@ import { LEVEL_NAMES, formatValue } from './labels';
 import './Panel.css';
 
 const ARROW_WORDS = { '↑': 'rising', '↓': 'falling', '→': 'steady', '': '' } as const;
-
-function indicatorListed(data: SimulationData, level: TimelineState['level'], id: string): boolean {
-  return Object.values(data.futures).some((f) => f.indicators.some((s) => s.level === level && s.indicator === id));
-}
 
 type PanelProps = {
   data: SimulationData;
@@ -30,30 +26,32 @@ export function Panel({ data, state, characterId, onCharacterChange }: PanelProp
   const charId = controlled ? characterId : ownCharId;
   const setCharId = controlled ? onCharacterChange : setOwnCharId;
 
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const chartListed = chartId !== undefined && indicatorListed(data, level, chartId);
   // Close the chart when its indicator does not exist at the newly chosen level.
   useEffect(() => {
-    if (chartId !== undefined && !chartListed) setChartId(undefined);
+    if (chartId !== undefined && !chartListed) {
+      setChartId(undefined);
+      // The opener is gone too, so focus would fall to the body: park it on the heading.
+      headingRef.current?.focus();
+    }
   }, [chartId, chartListed]);
 
   const headlines = getHeadlines(data, future, level, year);
-  const present = new Set(
-    Object.values(data.futures).flatMap((f) => f.indicators.filter((s) => s.level === level).map((s) => s.indicator)),
-  );
-  const indicators = data.manifest.indicators.filter((i) => present.has(i.id));
+  const indicators = indicatorsAtLevel(data, level);
   const characters = data.futures[future].characters.filter((c) => c.level === level);
   const chartDef = indicators.find((i) => i.id === chartId);
   const character = characters.find((c) => c.id === charId);
 
   return (
     <section className="panel">
-      <h2 className="panel__title">
+      <h2 className="panel__title" ref={headingRef} tabIndex={-1}>
         {year}: {LEVEL_NAMES[level]}
       </h2>
 
       <ul className="headlines" aria-label="Headlines">
-        {headlines.map((h) => (
-          <li key={h.title} className="headline">
+        {headlines.map((h, i) => (
+          <li key={`${i}-${h.title}`} className="headline">
             <strong>{h.title}</strong>
             <span>{h.blurb}</span>
           </li>
@@ -100,7 +98,7 @@ export function Panel({ data, state, characterId, onCharacterChange }: PanelProp
           <li key={c.id}>
             <button type="button" className="person" onClick={() => setCharId(c.id)}>
               <span className="person__name">
-                {c.name}, {c.age2026 + year - data.manifest.firstYear}
+                {c.name}, {ageIn(c, year)}
               </span>
               <span className="person__update">{getCharacterUpdate(data, future, c.id, year) ?? 'No update this year.'}</span>
             </button>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { initialTimeline, timelineReducer, YEAR_MS, FIRST_YEAR, LAST_YEAR } from '../../src/sim/timeline';
+import { SPEEDS, initialTimeline, timelineReducer, YEAR_MS, FIRST_YEAR, LAST_YEAR } from '../../src/sim/timeline';
 
 describe('timelineReducer', () => {
   it('has the expected constants and initial state', () => {
@@ -38,5 +38,14 @@ describe('timelineReducer', () => {
   it('setLevel and setSpeed update their fields', () => {
     expect(timelineReducer(initialTimeline(), { type: 'setLevel', level: 'romania' }).level).toBe('romania');
     expect(timelineReducer(initialTimeline(), { type: 'setSpeed', speed: 2 }).speed).toBe(2);
+  });
+  it('setYear rounds fractions and treats a non-finite year as the first year', () => {
+    expect(timelineReducer(initialTimeline(), { type: 'setYear', year: 2030.5 }).year).toBe(2031);
+    expect(timelineReducer(initialTimeline(), { type: 'setYear', year: 2030.4 }).year).toBe(2030);
+    expect(timelineReducer({ ...initialTimeline(), year: 2035 }, { type: 'setYear', year: NaN }).year).toBe(2026);
+    expect(timelineReducer({ ...initialTimeline(), year: 2035 }, { type: 'setYear', year: Infinity }).year).toBe(2026);
+  });
+  it('exports the speeds once', () => {
+    expect(SPEEDS).toEqual([0.5, 1, 2]);
   });
 });

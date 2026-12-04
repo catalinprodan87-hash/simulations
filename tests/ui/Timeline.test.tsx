@@ -64,4 +64,24 @@ describe('Timeline controls', () => {
     fireEvent.change(screen.getByLabelText('Year'), { target: { value: '2040' } });
     expect(dispatch.mock.calls.map((c) => c[0])).toEqual([{ type: 'setYear', year: 2040 }, { type: 'pause' }]);
   });
+
+  it('switches the tick period when the speed changes while playing, with one interval', () => {
+    vi.useFakeTimers();
+    try {
+      const dispatch = vi.fn();
+      const playing = { ...initialTimeline(), playing: true, speed: 1 as const };
+      const { rerender } = render(<Timeline data={data} state={playing} dispatch={dispatch} />);
+      expect(vi.getTimerCount()).toBe(1);
+      act(() => void vi.advanceTimersByTime(YEAR_MS - 1));
+      expect(dispatch).not.toHaveBeenCalled();
+      rerender(<Timeline data={data} state={{ ...playing, speed: 2 }} dispatch={dispatch} />);
+      expect(vi.getTimerCount()).toBe(1);
+      act(() => void vi.advanceTimersByTime(YEAR_MS / 2));
+      expect(dispatch).toHaveBeenCalledTimes(1);
+      act(() => void vi.advanceTimersByTime(YEAR_MS / 2));
+      expect(dispatch).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

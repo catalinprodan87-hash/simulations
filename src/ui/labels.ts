@@ -15,7 +15,14 @@ export function formatValue(v: number): string {
   return v.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
-const COMPACT = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
+const compact = (digits: number) => new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: digits });
+const COMPACT_2 = compact(2);
+const COMPACT_1 = compact(1);
+const COMPACT_0 = compact(0);
 
-/** Short axis label such as "8.7B" or "-150K". */
-export const formatCompact = (v: number): string => COMPACT.format(v);
+/** Short axis label such as "8.7B", "-123K" or "0.03": 2 decimals under 10, 1 above, none from 100 up in the suffix unit. */
+export function formatCompact(v: number): string {
+  let out = Math.abs(v) < 10 ? COMPACT_2.format(v) : COMPACT_1.format(v);
+  if (Math.abs(parseFloat(out)) >= 100) out = COMPACT_0.format(v);
+  return out === '-0' ? '0' : out;
+}
