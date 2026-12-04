@@ -5,6 +5,7 @@ import { LEVEL_VIEWS } from '../../src/sim/level';
 import { drift, generateFigures } from '../../src/sim/figures';
 import type { TimelineState } from '../../src/sim/timeline';
 import { MapView } from '../../src/ui/MapView';
+import { Sheet } from '../../src/ui/Sheet';
 import { makeData } from './makeData';
 
 type Handler = (e?: unknown) => void;
@@ -247,6 +248,35 @@ describe('MapView', () => {
       expect(first.geometry.coordinates).toEqual(drift(home, 0, 5000, 0.45));
     });
 
+    it('rests while a modal sheet is open and carries on when it closes', async () => {
+      fake.state.last = undefined;
+      fake.state.lastData = {};
+      const tree = (open: boolean) => (
+        <>
+          <MapView data={withCrowd()} state={base} onZoomLevel={vi.fn()} onSelectCharacter={vi.fn()} onSelectFigure={vi.fn()} />
+          {open && (
+            <Sheet title="T" onClose={() => {}}>
+              <p>x</p>
+            </Sheet>
+          )}
+        </>
+      );
+      const { rerender } = render(tree(false));
+      await mapReady();
+      act(() => fake.state.last!.emit('load'));
+      await waitFor(() => expect(fake.state.lastData.figures).toBeDefined());
+      expect(frames.size).toBe(1);
+      rerender(tree(true));
+      expect(frames.size).toBe(0);
+      fake.state.lastData = {};
+      runFrame(5000);
+      expect(fake.state.lastData.figures).toBeUndefined();
+      rerender(tree(false));
+      expect(frames.size).toBe(1);
+      runFrame(6000);
+      expect(fake.state.lastData.figures).toBeDefined();
+    });
+
     it('runs one animation loop, pauses while the map is off-screen, and stops on unmount', async () => {
       const { unmount } = await start();
       expect(frames.size).toBe(1);
@@ -437,6 +467,10 @@ describe('MapView', () => {
       expect(feats.length).toBeGreaterThan(0);
       expect(feats.every((f) => !f.properties.focus)).toBe(true);
     });
+  });
+
+  it('is a memo component, so a parent that re-renders with the same props does not redraw the map', () => {
+    expect((MapView as unknown as { $$typeof: symbol }).$$typeof).toBe(Symbol.for('react.memo'));
   });
 
   it('explains what the dot colours mean', async () => {

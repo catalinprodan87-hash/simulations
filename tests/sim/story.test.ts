@@ -113,6 +113,49 @@ describe('storyReducer', () => {
   });
 });
 
+describe('hold and release (a sheet opens and closes)', () => {
+  it('hold pauses and remembers that it was playing', () => {
+    const s = reduce(at(1, 300), { type: 'hold' });
+    expect(s).toMatchObject({ index: 1, elapsedInScene: 300, playing: false, resumeOnRelease: true });
+  });
+
+  it('hold on a paused story remembers that it was paused', () => {
+    expect(reduce(at(1, 300, false), { type: 'hold' })).toMatchObject({ playing: false, resumeOnRelease: false });
+  });
+
+  it('release resumes a story that was playing, and clears the flag', () => {
+    const s = reduce(reduce(at(1, 300), { type: 'hold' }), { type: 'release' });
+    expect(s).toEqual(at(1, 300, true));
+    expect('resumeOnRelease' in s).toBe(false);
+  });
+
+  it('release leaves a story that was paused paused', () => {
+    expect(reduce(reduce(at(1, 300, false), { type: 'hold' }), { type: 'release' })).toEqual(at(1, 300, false));
+  });
+
+  it('ticks while held change nothing', () => {
+    const held = reduce(at(1, 300), { type: 'hold' });
+    expect(reduce(held, { type: 'tick', ms: 99999 })).toBe(held);
+  });
+
+  it('a final tick that ends the story, then a hold, never restarts it on release', () => {
+    const ended = reduce(at(2, 990), { type: 'tick', ms: 100 });
+    const s = reduce(reduce(ended, { type: 'hold' }), { type: 'release' });
+    expect(s).toEqual(at(2, 1000, false));
+    expect(storyEnded(s, scenes)).toBe(true);
+  });
+
+  it('a hold while already held keeps the first answer', () => {
+    const once = reduce(at(1, 300), { type: 'hold' });
+    expect(reduce(once, { type: 'hold' })).toBe(once);
+  });
+
+  it('release without a hold changes nothing', () => {
+    const s = at(1, 300);
+    expect(reduce(s, { type: 'release' })).toBe(s);
+  });
+});
+
 describe('sceneToTimeline', () => {
   it('carries the scene year and level, the future, and is paused at the default speed', () => {
     expect(sceneToTimeline(scenes[1], 'fractured')).toEqual({ future: 'fractured', year: 2030, level: 'romania', playing: false, speed: 1 });

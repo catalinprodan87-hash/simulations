@@ -59,25 +59,21 @@ export function StoryPlayer({ id, data, future }: Props) {
     };
   }, [state.playing]);
 
-  // The end panel takes focus so a screen reader hears it.
+  // Someone reading a chart or a card should not have the story move on under them: the reducer holds the story
+  // (pausing it) and releases it when the sheet closes, resuming only if it was playing and has not ended meanwhile.
+  const sheetOpenRef = useRef(false);
+  sheetOpenRef.current = chartId !== undefined || characterId !== undefined || figure !== undefined;
+
+  // The end panel takes focus so a screen reader hears it, but never while a sheet is open.
   const endRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    if (ended) endRef.current?.focus();
+    if (ended && !sheetOpenRef.current) endRef.current?.focus();
   }, [ended]);
 
-  // Someone reading a chart or a card should not have the story move on under them: pause, and when the sheet
-  // closes carry on only if it was playing when the sheet opened. These callbacks never change, so the map is not re-rendered by ticks.
-  const playingRef = useRef(state.playing);
-  playingRef.current = state.playing;
-  const resumeRef = useRef(false);
-  const pauseForSheet = useCallback(() => {
-    resumeRef.current = playingRef.current;
-    dispatch({ type: 'pause' });
-  }, []);
+  const pauseForSheet = useCallback(() => dispatch({ type: 'hold' }), []);
   const closeSheet = useCallback((clear: () => void) => {
     clear();
-    if (resumeRef.current) dispatch({ type: 'play' });
-    resumeRef.current = false;
+    dispatch({ type: 'release' });
   }, []);
   const openChart = useCallback((v: string) => { pauseForSheet(); setChartId(v); }, [pauseForSheet]);
   const openCharacter = useCallback((v: string) => { pauseForSheet(); setCharacterId(v); }, [pauseForSheet]);

@@ -1,7 +1,14 @@
 import type { FutureId, StoryScene } from '../data/schema';
 import { initialTimeline, type TimelineState } from './timeline';
 
-export type StoryState = { future: FutureId; index: number; playing: boolean; elapsedInScene: number };
+export type StoryState = {
+  future: FutureId;
+  index: number;
+  playing: boolean;
+  elapsedInScene: number;
+  /** Set by `hold` (a sheet opened): whether the story was playing then. Cleared by `release`. */
+  resumeOnRelease?: boolean;
+};
 
 export type StoryAction =
   | { type: 'play' }
@@ -10,7 +17,9 @@ export type StoryAction =
   | { type: 'prev' }
   | { type: 'tick'; ms: number }
   | { type: 'goto'; index: number }
-  | { type: 'restart' };
+  | { type: 'restart' }
+  | { type: 'hold' }
+  | { type: 'release' };
 
 /** A story starts on its first scene and plays at once (the viewer chose "Watch a future"). */
 export const initialStory = (future: FutureId): StoryState => ({ future, index: 0, playing: true, elapsedInScene: 0 });
@@ -52,6 +61,14 @@ export const storyReducer =
         return storyEnded(s, scenes) ? { ...s, index: 0, playing: true, elapsedInScene: 0 } : { ...s, playing: true };
       case 'pause':
         return { ...s, playing: false };
+      case 'hold':
+        // Decided here, on the latest state, so a tick that just ended the story is never mistaken for "playing".
+        return s.resumeOnRelease === undefined ? { ...s, playing: false, resumeOnRelease: s.playing } : s;
+      case 'release': {
+        if (s.resumeOnRelease === undefined) return s;
+        const { resumeOnRelease, ...rest } = s;
+        return { ...rest, playing: resumeOnRelease && !storyEnded(s, scenes) };
+      }
       case 'restart':
         return { ...s, index: 0, playing: true, elapsedInScene: 0 };
       case 'next':

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import './Panel.css';
 
@@ -8,6 +8,20 @@ const FOCUSABLE =
 // Shared by every open sheet: the first saves the body's overflow, the last restores it.
 let locks = 0;
 let savedOverflow = '';
+const listeners = new Set<() => void>();
+const notify = () => listeners.forEach((l) => l());
+
+/** True while any modal sheet is open: things behind it (the map's moving crowd) can rest. */
+export function useSheetOpen(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      listeners.add(cb);
+      return () => void listeners.delete(cb);
+    },
+    () => locks > 0,
+    () => false,
+  );
+}
 
 /** A modal sheet: focus moves in, Tab stays inside, Escape or Close shuts it, focus returns to the opener. */
 export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
@@ -24,6 +38,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
       savedOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
     }
+    notify();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') return closeRef.current();
       if (e.key !== 'Tab' || !dialog) return;
@@ -48,6 +63,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
     return () => {
       window.removeEventListener('keydown', onKey);
       if (--locks === 0) document.body.style.overflow = savedOverflow;
+      notify();
       if (opener && opener.isConnected) opener.focus();
     };
   }, []);

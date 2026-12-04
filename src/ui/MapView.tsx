@@ -7,6 +7,7 @@ import { LEVEL_VIEWS, levelForZoom } from '../sim/level';
 import type { TimelineState } from '../sim/timeline';
 import type { FigureCardProps } from './FigureCard';
 import { PHONE_QUERY } from './media';
+import { useSheetOpen } from './Sheet';
 import './MapView.css';
 
 /** OpenFreeMap's muted "positron" style: free OpenStreetMap tiles, no API key. */
@@ -297,8 +298,9 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
   }, []);
 
   // One animation loop moves every dot; it redraws about ten times a second and rests in hidden tabs or off-screen.
+  const sheetOpen = useSheetOpen();
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || sheetOpen) return; // a modal sheet covers the map: nothing to redraw until it closes
     const source = () => mapRef.current?.getSource('figures') as GeoJSONSource | undefined;
     const still = prefersReducedMotion() || typeof requestAnimationFrame !== 'function';
     const amp = still ? 0 : DRIFT[level];
@@ -316,7 +318,7 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
     };
     frame = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(frame);
-  }, [ready, figures, level]);
+  }, [ready, figures, level, sheetOpen]);
 
   return (
     <>
