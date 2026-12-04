@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { expectNoHorizontalScroll, snapshot, watchErrors } from './checks';
+import { expectNoHorizontalScroll, openPanel, snapshot, watchErrors } from './checks';
 
 test('entry screen: three buttons, future choice with likelihoods, explore opens', async ({ page }, testInfo) => {
   const errors = watchErrors(page);
@@ -31,6 +31,7 @@ test('entry screen: three buttons, future choice with likelihoods, explore opens
 
   await page.getByRole('link', { name: /Explore freely/ }).click();
   await expect(page).toHaveURL(/#\/sim\/mankind-2040\/explore$/);
+  await openPanel(page); // phone: the panel starts at peek
   await expect(page.getByRole('heading', { level: 2, name: '2026: World' })).toBeVisible();
   expect(errors).toEqual([]);
 });
@@ -47,6 +48,7 @@ test('a story choice shows coming soon, and Explore this future instead selects 
 
   await page.getByRole('link', { name: 'Explore this future instead' }).click();
   await expect(page).toHaveURL(/#\/sim\/mankind-2040\/explore\?future=managed$/);
+  await openPanel(page); // phone: the panel starts at peek
   await expect(page.getByRole('button', { name: /Managed/ })).toHaveAttribute('aria-pressed', 'true');
   expect(errors).toEqual([]);
 });
@@ -75,6 +77,7 @@ test('coming-soon and not-found screens fit the screen and lead somewhere real',
   await snapshot(page, testInfo, 'story-ai-boom');
   await page.getByRole('link', { name: 'Explore this future instead' }).click();
   await expect(page).toHaveURL(/#\/sim\/mankind-2040\/explore\?future=ai-boom$/);
+  await openPanel(page); // phone: the panel starts at peek
   await expect(page.getByRole('button', { name: /AI Boom/ })).toHaveAttribute('aria-pressed', 'true');
 
   await page.goto('./#/sim/mankind-2040/you');
@@ -83,6 +86,7 @@ test('coming-soon and not-found screens fit the screen and lead somewhere real',
   await snapshot(page, testInfo, 'you');
   await page.getByRole('link', { name: 'Explore the futures instead' }).click();
   await expect(page).toHaveURL(/#\/sim\/mankind-2040\/explore$/);
+  await openPanel(page); // phone: the panel starts at peek
   await expect(page.getByRole('heading', { level: 2, name: '2026: World' })).toBeVisible();
 
   await page.goto('./#/sim/mankind-2040/nothing-here');

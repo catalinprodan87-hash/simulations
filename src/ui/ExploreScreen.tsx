@@ -1,5 +1,6 @@
 import { useEffect, useReducer, useState } from 'react';
 import { BottomSheet } from './BottomSheet';
+import { PHONE_QUERY } from './media';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { loadSimulation } from '../data/load';
 import type { SimulationData } from '../data/schema';
@@ -12,9 +13,6 @@ import { Sheet } from './Sheet';
 import { Timeline } from './Timeline';
 import './Explore.css';
 import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from './LoadError';
-
-/** Phones get the map-on-top layout with the swipe-up panel; 768 px and wider keep the desktop layout. */
-const PHONE_QUERY = '(max-width: 767.98px)';
 
 function useIsPhone(): boolean {
   const [phone, setPhone] = useState(() => typeof window.matchMedia === 'function' && window.matchMedia(PHONE_QUERY).matches);

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { expectNoHorizontalScroll, snapshot, watchErrors } from './checks';
+import { expectNoHorizontalScroll, openPanel, snapshot, watchErrors } from './checks';
 
 test('compare view: columns, controls, highlights, chart', async ({ page }, testInfo) => {
   const errors = watchErrors(page);
@@ -56,6 +56,7 @@ test('invalid params are ignored; Explore links to Compare carrying year and lev
   await expect(page.getByRole('button', { name: 'World', exact: true })).toHaveAttribute('aria-pressed', 'true');
 
   await page.goto('./#/sim/mankind-2040/explore?year=2034&level=romania');
+  await openPanel(page); // phone: the panel starts at peek
   await expect(page.getByRole('heading', { level: 2, name: '2034: Romania' })).toBeVisible();
   await page.getByRole('link', { name: 'Compare futures' }).click();
   await expect(page).toHaveURL(/compare\?year=2034&level=romania/);

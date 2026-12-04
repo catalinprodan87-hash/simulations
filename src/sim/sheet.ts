@@ -21,6 +21,13 @@ export function nextSnap(current: Snap): Snap {
   return SNAPS[(SNAPS.indexOf(current) + 1) % SNAPS.length];
 }
 
+/** A finger that rested before lifting is not flicking: velocity older than this many ms counts as zero. */
+export const FLICK_IDLE_MS = 80;
+
+export function releaseVelocity(velocity: number, idleMs: number): number {
+  return idleMs > FLICK_IDLE_MS ? 0 : velocity;
+}
+
 /** Where a released drag lands: on a flick, the next point past where the finger let go in that direction; otherwise the nearest point. */
 export function settle(height: number, velocity: number, vh: number): Snap {
   const heights = snapHeights(vh);

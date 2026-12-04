@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import './Panel.css';
 
 const FOCUSABLE =
@@ -51,7 +52,8 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
     };
   }, []);
 
-  return (
+  // In document.body, so no parent (the phone's inert bottom sheet, a stacking context) can hide or clip the dialog.
+  return createPortal(
     <div className="sheet__backdrop" onClick={onClose}>
       <div
         ref={dialogRef}
@@ -70,6 +72,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
         </div>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

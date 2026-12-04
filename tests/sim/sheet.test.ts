@@ -1,4 +1,4 @@
-import { clampHeight, nextSnap, settle, snapHeights } from '../../src/sim/sheet';
+import { clampHeight, nextSnap, releaseVelocity, settle, snapHeights } from '../../src/sim/sheet';
 
 const vh = 800;
 const H = snapHeights(vh);
@@ -45,5 +45,17 @@ describe('bottom sheet snap logic', () => {
   it('does not flick past the ends', () => {
     expect(settle(H.full, 2, vh)).toBe('full');
     expect(settle(H.peek, -2, vh)).toBe('peek');
+  });
+});
+
+describe('releaseVelocity', () => {
+  it('keeps the velocity when the finger lifts right away', () => {
+    expect(releaseVelocity(1.2, 10)).toBe(1.2);
+    expect(releaseVelocity(-1.2, 80)).toBe(-1.2);
+  });
+
+  it('is zero after a pause, so a held finger is not a flick', () => {
+    expect(releaseVelocity(1.2, 81)).toBe(0);
+    expect(releaseVelocity(-3, 500)).toBe(0);
   });
 });

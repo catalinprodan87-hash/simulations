@@ -30,8 +30,13 @@ export async function expectTouchTargets(page: Page) {
     for (const el of document.querySelectorAll<HTMLElement>('button, a[href], input, select, summary, [role="button"]')) {
       if (!el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
       if (el.closest('[inert]')) continue;
-      // Inline links in running text (a paragraph, or the map's attribution sentence) are exempt.
-      if (el.tagName === 'A' && el.closest('p, .maplibregl-ctrl-attrib-inner')) continue;
+      // Inline links in running text are exempt (WCAG 2.5.8): a link inside a paragraph that has other words around it,
+      // or inside the map's attribution sentence. A paragraph that is only a link is a button in disguise and is measured.
+      if (el.tagName === 'A') {
+        if (el.closest('.maplibregl-ctrl-attrib-inner')) continue;
+        const p = el.closest('p');
+        if (p && (p.textContent ?? '').trim().length > (el.textContent ?? '').trim().length) continue;
+      }
       if (el.tagName === 'INPUT' && (el as HTMLInputElement).type === 'hidden') continue;
       const r = el.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) continue;
@@ -43,3 +48,61 @@ export async function expectTouchTargets(page: Page) {
   });
   expect(small, 'touch targets smaller than 44×44 px').toEqual([]);
 }
+
+/**
+ * On a phone the Explore panel is a bottom sheet that starts at peek: open it to half or full to reach its content.
+ * Does nothing at desktop size (no sheet there). Waits for the snap animation to finish.
+ */
+export async function openPanel(page: Page, to: 'half' | 'full' = 'half') {
+  if ((page.viewportSize()?.width ?? 0) >= 768) return;
+  const sheet = page.getByTestId('bottom-sheet');
+  const handle = page.getByRole('button', { name: /^Show (more|less)$/ });
+  await expect(handle).toBeVisible();
+  const order = ['peek', 'half', 'full'];
+  for (let i = 0; i < 3 && (await sheet.getAttribute('data-snap')) !== to; i++) {
+    const at = order.indexOf((await sheet.getAttribute('data-snap')) ?? 'peek');
+    if (at > order.indexOf(to)) break; // cycling only goes up; callers start from peek
+    await handle.click();
+    await expect(sheet).toHaveAttribute('data-snap', order[at + 1]);
+  }
+  let last = -1;
+  await expect.poll(async () => {
+    const h = (await sheet.boundingBox())!.height;
+    const done = h === last;
+    last = h;
+    return done;
+  }, { intervals: [120] }).toBe(true);
+}
+
+/** The dev build exposes the map as window.__map so a test can find where a person or a dot is drawn. */
+export async function mapReady(page: Page) {
+  await expect(page.locator('.map__canvas canvas')).toBeVisible();
+  await page.waitForFunction(() => {
+    const m = (window as unknown as { __map?: { loaded(): boolean; getSource(id: string): unknown } }).__map;
+    return !!m && m.loaded() && !!m.getSource('figures');
+  });
+}
+
+export const settled = (page: Page) => page.waitForFunction(() => !(window as any).__map.isMoving());
+
+/** Screen point (relative to the page) of the first rendered feature on a layer. */
+export async function pointOf(page: Page, layer: string) {
+  return page.evaluate((layerId) => {
+    type F = { geometry: { coordinates: [number, number] }; properties: Record<string, unknown> };
+    const m = (window as unknown as {
+      __map: { queryRenderedFeatures(o: { layers: string[] }): F[]; project(c: [number, number]): { x: number; y: number }; getCanvas(): HTMLCanvasElement };
+    }).__map;
+    const rect = m.getCanvas().getBoundingClientRect();
+    const inside = m
+      .queryRenderedFeatures({ layers: [layerId] })
+      .map((f) => ({ f, p: m.project(f.geometry.coordinates) }))
+      .find(({ p }) => {
+        if (!(p.x > 30 && p.y > 30 && p.x < rect.width - 60 && p.y < rect.height - 30)) return false;
+        // On a phone the bottom sheet covers the lower part of the map: only use points the finger can actually reach.
+        const top = document.elementFromPoint(rect.left + p.x, rect.top + p.y);
+        return !!top && m.getCanvas().parentElement!.contains(top);
+      });
+    return inside ? { x: rect.left + inside.p.x, y: rect.top + inside.p.y, props: inside.f.properties } : null;
+  }, layer);
+}
+

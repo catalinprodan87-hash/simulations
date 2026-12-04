@@ -82,6 +82,7 @@
 .explore--phone .map {
   position: relative;
   margin: 0;
+  height: max(320px, calc(100vh - var(--head)));
   height: max(320px, calc(100dvh - var(--head)));
 }
 
@@ -139,10 +140,23 @@
 .explore--phone .maplibregl-ctrl-attrib-button {
   width: 44px;
   height: 44px;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
 /* Phone: the bottom sheet covers the map's lower edge, so the licence attribution sits under the zoom buttons instead. */
 .explore--phone .maplibregl-ctrl-bottom-right {
-  top: 104px;
+  top: 152px;
   bottom: auto;
+  max-width: calc(100% - 16px);
+}
+
+/* The credit wraps inside the screen instead of running off its edge, in small type. */
+.explore--phone .maplibregl-ctrl-attrib.maplibregl-compact {
+  max-width: 100%;
+}
+.explore--phone .maplibregl-ctrl-attrib-inner {
+  white-space: normal;
+  font-size: 11px;
+  line-height: 16px;
 }

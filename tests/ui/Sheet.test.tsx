@@ -4,6 +4,13 @@ import { vi } from 'vitest';
 import { Sheet } from '../../src/ui/Sheet';
 
 describe('Sheet', () => {
+  it('renders into document.body, outside the component tree, so no parent can hide or clip it', () => {
+    const { container } = render(<div><Sheet title="T" onClose={vi.fn()}><p>x</p></Sheet></div>);
+    const dialog = screen.getByRole('dialog');
+    expect(container.contains(dialog)).toBe(false);
+    expect(dialog.closest('.sheet__backdrop')?.parentElement).toBe(document.body);
+  });
+
   it('locks body scroll while open and restores it on close', () => {
     document.body.style.overflow = 'auto';
     const { unmount } = render(<Sheet title="T" onClose={vi.fn()}><p>x</p></Sheet>);

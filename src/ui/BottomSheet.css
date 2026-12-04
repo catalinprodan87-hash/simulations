@@ -64,6 +64,6 @@
   padding: 0 16px 24px;
 }
 
-.bsheet[data-snap='peek'] .bsheet__body {
+.bsheet[data-snap='peek']:not(.bsheet--dragging) .bsheet__body {
   visibility: hidden;
 }

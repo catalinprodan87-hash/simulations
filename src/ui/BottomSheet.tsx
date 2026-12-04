@@ -1,8 +1,10 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { clampHeight, nextSnap, settle, snapHeights, type Snap } from '../sim/sheet';
+import { clampHeight, nextSnap, releaseVelocity, settle, snapHeights, type Snap } from '../sim/sheet';
 import './BottomSheet.css';
 
-const DRAG_THRESHOLD_PX = 6;
+/** Under this many px a press is a tap; a click within this many ms of a drag's end is the drag's own click. */
+const DRAG_THRESHOLD_PX = 10;
+const CLICK_AFTER_DRAG_MS = 350;
 
 type Drag = { startY: number; startHeight: number; from: Snap; moved: boolean; lastY: number; lastT: number; velocity: number };
 
@@ -10,12 +12,12 @@ type Drag = { startY: number; startHeight: number; from: Snap; moved: boolean; l
  * The phone's swipe-up panel: a handle, an always-visible bar, and content that scrolls inside.
  * Three snap points (peek, half, full). Only the handle takes touches; the map above keeps its own pan and pinch.
  */
-export function BottomSheet({ bar, children, initial = 'half' }: { bar: ReactNode; children: ReactNode; initial?: Snap }) {
+export function BottomSheet({ bar, children, initial = 'peek' }: { bar: ReactNode; children: ReactNode; initial?: Snap }) {
   const [snap, setSnap] = useState<Snap>(initial);
   const [vh, setVh] = useState(() => window.innerHeight);
   const [dragHeight, setDragHeight] = useState<number>();
   const drag = useRef<Drag>();
-  const suppressClick = useRef(false);
+  const dragEndedAt = useRef(-Infinity);
   const bodyId = useId();
 
   useEffect(() => {
@@ -29,6 +31,7 @@ export function BottomSheet({ bar, children, initial = 'half' }: { bar: ReactNod
 
   const onPointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (e.button !== undefined && e.button !== 0) return;
+    dragEndedAt.current = -Infinity; // a new press is never the tail of an old drag
     e.currentTarget.setPointerCapture?.(e.pointerId);
     drag.current = {
       startY: e.clientY, startHeight: snapHeights(vh)[snap], from: snap, moved: false,
@@ -38,6 +41,7 @@ export function BottomSheet({ bar, children, initial = 'half' }: { bar: ReactNod
   const onPointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
     const d = drag.current;
     if (!d) return;
+    if (e.pointerType === 'mouse' && e.buttons === 0) return finish(e, true); // the button was let go elsewhere
     if (!d.moved && Math.abs(d.startY - e.clientY) < DRAG_THRESHOLD_PX) return;
     d.moved = true;
     const dt = e.timeStamp - d.lastT;
@@ -52,10 +56,9 @@ export function BottomSheet({ bar, children, initial = 'half' }: { bar: ReactNod
     e.currentTarget.releasePointerCapture?.(e.pointerId);
     if (!d) return;
     if (d.moved) {
-      suppressClick.current = true; // the click that follows a drag is not a tap
-      setTimeout(() => (suppressClick.current = false), 0);
+      dragEndedAt.current = performance.now(); // the click that follows a drag is not a tap
       const h = clampHeight(d.startHeight + (d.startY - e.clientY), vh);
-      setSnap(cancelled ? d.from : settle(h, d.velocity, vh));
+      setSnap(cancelled ? d.from : settle(h, releaseVelocity(d.velocity, e.timeStamp - d.lastT), vh));
     }
     setDragHeight(undefined);
   };
@@ -73,13 +76,14 @@ export function BottomSheet({ bar, children, initial = 'half' }: { bar: ReactNod
         className="bsheet__handle"
         aria-expanded={snap !== 'peek'}
         aria-controls={bodyId}
-        aria-label={snap === 'peek' ? 'Show more' : 'Show less'}
+        aria-label={snap === 'full' ? 'Show less' : 'Show more'}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={(e) => finish(e, false)}
         onPointerCancel={(e) => finish(e, true)}
+        onLostPointerCapture={(e) => finish(e, true)}
         onClick={() => {
-          if (suppressClick.current) return;
+          if (performance.now() - dragEndedAt.current < CLICK_AFTER_DRAG_MS) return;
           setSnap((s) => nextSnap(s));
         }}
       >

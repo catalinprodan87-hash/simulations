@@ -1,41 +1,10 @@
-import { expect, test, type Page } from '@playwright/test';
-import { expectNoHorizontalScroll, snapshot, watchErrors } from './checks';
-
-/** The dev build exposes the map as window.__map so a test can find where a person or a dot is drawn. */
-async function mapReady(page: Page) {
-  await expect(page.locator('.map__canvas canvas')).toBeVisible();
-  await page.waitForFunction(() => {
-    const m = (window as unknown as { __map?: { loaded(): boolean; getSource(id: string): unknown } }).__map;
-    return !!m && m.loaded() && !!m.getSource('figures');
-  });
-}
-
-const settled = (page: Page) => page.waitForFunction(() => !(window as any).__map.isMoving());
-
-/** Screen point (relative to the page) of the first rendered feature on a layer. */
-async function pointOf(page: Page, layer: string) {
-  return page.evaluate((layerId) => {
-    type F = { geometry: { coordinates: [number, number] }; properties: Record<string, unknown> };
-    const m = (window as unknown as {
-      __map: { queryRenderedFeatures(o: { layers: string[] }): F[]; project(c: [number, number]): { x: number; y: number }; getCanvas(): HTMLCanvasElement };
-    }).__map;
-    const rect = m.getCanvas().getBoundingClientRect();
-    const inside = m
-      .queryRenderedFeatures({ layers: [layerId] })
-      .map((f) => ({ f, p: m.project(f.geometry.coordinates) }))
-      .find(({ p }) => {
-        if (!(p.x > 30 && p.y > 30 && p.x < rect.width - 60 && p.y < rect.height - 30)) return false;
-        // On a phone the bottom sheet covers the lower part of the map: only use points the finger can actually reach.
-        const top = document.elementFromPoint(rect.left + p.x, rect.top + p.y);
-        return !!top && m.getCanvas().parentElement!.contains(top);
-      });
-    return inside ? { x: rect.left + inside.p.x, y: rect.top + inside.p.y, props: inside.f.properties } : null;
-  }, layer);
-}
+import { expect, test } from '@playwright/test';
+import { mapReady, openPanel, pointOf, settled, expectNoHorizontalScroll, snapshot, watchErrors } from './checks';
 
 test('the map draws the crowd and the people, and zooming changes the level', async ({ page }, testInfo) => {
   const errors = watchErrors(page);
   await page.goto('./#/sim/mankind-2040/explore');
+  await openPanel(page); // phone: the panel starts at peek
   await mapReady(page);
   await expect.poll(() => page.evaluate(() => (window as any).__map.queryRenderedFeatures({ layers: ['figures'] }).length)).toBeGreaterThan(100);
   await expect.poll(() => page.evaluate(() => (window as any).__map.queryRenderedFeatures({ layers: ['characters'] }).length)).toBeGreaterThan(3);
@@ -61,6 +30,7 @@ test('the map draws the crowd and the people, and zooming changes the level', as
 
 test('tapping a person opens their card; tapping a dot opens a generated profile', async ({ page }) => {
   await page.goto('./#/sim/mankind-2040/explore');
+  await openPanel(page); // phone: the panel starts at peek
   await mapReady(page);
   await page.getByRole('button', { name: 'Bucharest' }).click();
   await page.waitForFunction(() => (window as any).__map.getZoom() >= 9 && !(window as any).__map.isMoving());
@@ -85,6 +55,7 @@ test('tapping a person opens their card; tapping a dot opens a generated profile
 test('when the map tiles cannot load, a notice shows and the panel still works', async ({ page }, testInfo) => {
   await page.route('https://tiles.openfreemap.org/**', (route) => route.abort());
   await page.goto('./#/sim/mankind-2040/explore');
+  await openPanel(page); // phone: the panel starts at peek
   await expect(page.getByText('Map unavailable', { exact: false })).toBeVisible();
   await expect(page.getByRole('list', { name: 'Headlines' }).getByRole('listitem')).toHaveCount(3);
   await page.getByRole('button', { name: 'Romania' }).click();
@@ -95,6 +66,7 @@ test('when the map tiles cannot load, a notice shows and the panel still works',
 test('playing moves through the years while the crowd changes, with no errors', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('./#/sim/mankind-2040/explore');
+  await openPanel(page); // phone: the panel starts at peek
   await mapReady(page);
   // Moods by figure id, compared only for figures drawn both times, so drift alone cannot pass this.
   const moods = () =>
@@ -118,6 +90,7 @@ test('playing moves through the years while the crowd changes, with no errors', 
 
 test('a level flight cut short does not flicker the level, and zooming in over France glides to Romania', async ({ page }) => {
   await page.goto('./#/sim/mankind-2040/explore');
+  await openPanel(page); // phone: the panel starts at peek
   await mapReady(page);
   const levels: string[] = [];
   page.on('console', () => {});
@@ -145,6 +118,7 @@ test('a level flight cut short does not flicker the level, and zooming in over F
 
 test('the keyboard can meet someone in the crowd', async ({ page }) => {
   await page.goto('./#/sim/mankind-2040/explore');
+  await openPanel(page); // phone: the panel starts at peek
   await mapReady(page);
   await page.getByRole('button', { name: 'Meet someone in the crowd' }).focus();
   await page.keyboard.press('Enter');

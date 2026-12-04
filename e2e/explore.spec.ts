@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { expectNoHorizontalScroll, snapshot, watchErrors } from './checks';
+import { openPanel, expectNoHorizontalScroll, snapshot, watchErrors } from './checks';
 
 test('explore screen: headlines, indicators, future switch keeps the year, chart opens', async ({ page }, testInfo) => {
   const errors = watchErrors(page);
   await page.goto('./#/sim/mankind-2040/explore');
+  await openPanel(page); // phone: the panel starts at peek
 
   await expect(page.getByRole('heading', { level: 2, name: '2026: World' })).toBeVisible();
   await expect(page.getByRole('list', { name: 'Headlines' }).getByRole('listitem')).toHaveCount(3);
@@ -32,6 +33,7 @@ test('explore screen: headlines, indicators, future switch keeps the year, chart
 
 test('switching future while playing keeps the year advancing, not reset', async ({ page }) => {
   await page.goto('./#/sim/mankind-2040/explore');
+  await openPanel(page); // phone: the panel starts at peek
   await page.getByLabel('Year').fill('2030');
   await page.getByRole('button', { name: 'Play' }).click();
   await page.getByRole('button', { name: /Fractured|Managed/ }).first().click();
@@ -43,6 +45,7 @@ test('switching future while playing keeps the year advancing, not reset', async
 test('explore honours ?year= and ?level= and links back to the entry screen', async ({ page }, testInfo) => {
   const errors = watchErrors(page);
   await page.goto('./#/sim/mankind-2040/explore?year=2033&level=bucharest');
+  await openPanel(page); // phone: the panel starts at peek
   await expect(page.getByRole('heading', { level: 2, name: '2033: Bucharest' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Bucharest', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByLabel('Year')).toHaveValue('2033');
