@@ -1,6 +1,6 @@
 import { useEffect, useReducer, useState } from 'react';
 import { BottomSheet } from './BottomSheet';
-import { PHONE_QUERY } from './media';
+import { useIsPhone } from './media';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { loadSimulation } from '../data/load';
 import type { SimulationData } from '../data/schema';
@@ -13,19 +13,6 @@ import { Sheet } from './Sheet';
 import { Timeline } from './Timeline';
 import './Explore.css';
 import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from './LoadError';
-
-function useIsPhone(): boolean {
-  const [phone, setPhone] = useState(() => typeof window.matchMedia === 'function' && window.matchMedia(PHONE_QUERY).matches);
-  useEffect(() => {
-    if (typeof window.matchMedia !== 'function') return;
-    const mq = window.matchMedia(PHONE_QUERY);
-    const on = () => setPhone(mq.matches);
-    on();
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, []);
-  return phone;
-}
 
 export function ExploreScreen() {
   const phone = useIsPhone();

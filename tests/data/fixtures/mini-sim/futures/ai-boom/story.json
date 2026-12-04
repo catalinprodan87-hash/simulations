@@ -33,10 +33,10 @@
       },
       "narration": "Scene 2.",
       "focusIndicators": [
-        "happiness"
+        "population"
       ],
       "focusCharacters": [
-        "c01"
+        "c02"
       ],
       "durationMs": 15000
     },
@@ -52,10 +52,10 @@
       },
       "narration": "Scene 3.",
       "focusIndicators": [
-        "happiness"
+        "population"
       ],
       "focusCharacters": [
-        "c01"
+        "c03"
       ],
       "durationMs": 15000
     },
@@ -90,10 +90,10 @@
       },
       "narration": "Scene 5.",
       "focusIndicators": [
-        "happiness"
+        "population"
       ],
       "focusCharacters": [
-        "c01"
+        "c02"
       ],
       "durationMs": 15000
     },
@@ -109,10 +109,10 @@
       },
       "narration": "Scene 6.",
       "focusIndicators": [
-        "happiness"
+        "population"
       ],
       "focusCharacters": [
-        "c01"
+        "c03"
       ],
       "durationMs": 15000
     },
@@ -147,10 +147,10 @@
       },
       "narration": "Scene 8.",
       "focusIndicators": [
-        "happiness"
+        "population"
       ],
       "focusCharacters": [
-        "c01"
+        "c02"
       ],
       "durationMs": 15000
     },
@@ -166,10 +166,10 @@
       },
       "narration": "Scene 9.",
       "focusIndicators": [
-        "happiness"
+        "population"
       ],
       "focusCharacters": [
-        "c01"
+        "c03"
       ],
       "durationMs": 15000
     },
@@ -204,15 +204,15 @@
       },
       "narration": "Scene 11.",
       "focusIndicators": [
-        "happiness"
+        "population"
       ],
       "focusCharacters": [
-        "c01"
+        "c02"
       ],
       "durationMs": 15000
     },
     {
-      "year": 2039,
+      "year": 2040,
       "level": "bucharest",
       "camera": {
         "center": [
@@ -223,10 +223,10 @@
       },
       "narration": "Scene 12.",
       "focusIndicators": [
-        "happiness"
+        "population"
       ],
       "focusCharacters": [
-        "c01"
+        "c03"
       ],
       "durationMs": 15000
     }

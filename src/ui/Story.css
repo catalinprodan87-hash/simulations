@@ -1,0 +1,269 @@
+.story {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 16px var(--gutter) 64px;
+  overflow-x: clip;
+}
+
+.story__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 12px;
+  margin-bottom: 12px;
+}
+
+.story__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--step--1);
+  font-weight: 650;
+  color: var(--cobalt);
+}
+
+.story__count {
+  margin: 0;
+  font-size: var(--step--1);
+  font-weight: 650;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+}
+
+.story__title {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--step-2);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+/* Desktop: the map and the caption side by side. */
+.story__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.story__map .map {
+  margin: 0;
+}
+
+.story__side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.story__card {
+  padding: 16px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+}
+
+.story__when {
+  margin: 0 0 6px;
+  font-size: var(--step-1);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.story__narration {
+  margin: 0 0 14px;
+  font-size: var(--step-0);
+  line-height: 1.45;
+}
+
+.story__progress {
+  height: 8px;
+  margin: 0 0 12px;
+  overflow: hidden;
+  background: var(--line);
+  border-radius: 4px;
+}
+
+.story__progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--cobalt);
+}
+
+.story__controls {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr;
+  gap: 8px;
+}
+
+.story__ctl {
+  min-height: 48px;
+  padding: 0 8px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  background: transparent;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.story__ctl--main {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.story__jump {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 6px;
+  font-size: var(--step--1);
+  font-weight: 650;
+  color: var(--cobalt);
+}
+
+.story__end-title {
+  margin: 0 0 8px;
+  font-size: var(--step-1);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.story__end-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.story__link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  font: inherit;
+  font-weight: 650;
+  color: var(--ink);
+  text-align: left;
+  text-decoration: none;
+  background: transparent;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.story__link:hover,
+.story__ctl:hover {
+  border-color: var(--cobalt);
+}
+
+.story__again {
+  border-color: var(--ink);
+}
+
+.story__focus .panel__sub:first-child {
+  margin-top: 16px;
+}
+
+.story__indicator {
+  flex-wrap: wrap;
+}
+
+.story__indicator .indicator__value {
+  white-space: normal;
+  text-align: right;
+}
+
+/*
+ * Phone: map on top (about half the screen), caption and controls under it, all on one screen.
+ * The focus details follow and scroll with the page.
+ */
+.story--phone {
+  max-width: none;
+  padding: 0 0 48px;
+}
+
+.story--phone .story__head {
+  padding: 0 var(--gutter);
+  margin-bottom: 4px;
+}
+
+.story--phone .story__title {
+  font-size: var(--step-0);
+  line-height: 1.2;
+  padding-bottom: 4px;
+}
+
+.story--phone .story__stage {
+  display: block;
+}
+
+.story--phone .map {
+  position: relative;
+  margin: 0;
+  height: max(280px, 46vh);
+  height: max(280px, 46dvh);
+}
+
+.story--phone .map__canvas {
+  height: 100%;
+  min-height: 0;
+  border-radius: 0;
+  border-width: 1px 0;
+}
+
+.story--phone .story__card {
+  padding: 12px var(--gutter) 6px;
+  border-width: 0 0 2px;
+  border-radius: 0;
+}
+
+.story--phone .story__when {
+  font-size: var(--step-0);
+  margin-bottom: 2px;
+}
+
+.story--phone .story__narration {
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  line-height: 1.38;
+}
+
+.story--phone .story__progress {
+  margin-bottom: 8px;
+}
+
+.story--phone .story__jump {
+  margin-top: 0;
+}
+
+.story--phone .story__focus {
+  padding: 0 var(--gutter);
+}
+
+@media (min-width: 768px) {
+  .story__map .map__canvas {
+    height: min(68vh, 560px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story__progress-fill {
+    transition: width 120ms linear;
+  }
+}
+
+/* Phone: no bottom sheet covers this map, so its licence credit stays at the map's bottom edge. */
+.story--phone .maplibregl-ctrl-bottom-right {
+  top: auto;
+  bottom: 0;
+}

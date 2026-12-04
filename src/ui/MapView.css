@@ -86,14 +86,16 @@
   height: max(320px, calc(100dvh - var(--head)));
 }
 
-.explore--phone .map__canvas {
+.explore--phone .map__canvas,
+.story--phone .map__canvas {
   height: 100%;
   min-height: 0;
   border-radius: 0;
   border-width: 1px 0 0;
 }
 
-.explore--phone .map__bar {
+.explore--phone .map__bar,
+.story--phone .map__bar {
   position: absolute;
   top: 8px;
   left: 8px;
@@ -102,11 +104,13 @@
   pointer-events: none;
 }
 
-.explore--phone .map__bar > * {
+.explore--phone .map__bar > *,
+.story--phone .map__bar > * {
   pointer-events: auto;
 }
 
-.explore--phone .map__hint {
+.explore--phone .map__hint,
+.story--phone .map__hint {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -115,7 +119,8 @@
   white-space: nowrap;
 }
 
-.explore--phone .map__key {
+.explore--phone .map__key,
+.story--phone .map__key {
   position: absolute;
   top: 60px;
   left: 8px;
@@ -128,16 +133,19 @@
   font-size: 0.75rem;
 }
 
-.explore--phone .map__notice {
+.explore--phone .map__notice,
+.story--phone .map__notice {
   margin: 8px var(--gutter);
 }
 
 /* Phone: map zoom buttons are real touch targets (44 px). */
-.explore--phone .maplibregl-ctrl-group button {
+.explore--phone .maplibregl-ctrl-group button,
+.story--phone .maplibregl-ctrl-group button {
   width: 44px;
   height: 44px;
 }
-.explore--phone .maplibregl-ctrl-attrib-button {
+.explore--phone .maplibregl-ctrl-attrib-button,
+.story--phone .maplibregl-ctrl-attrib-button {
   width: 44px;
   height: 44px;
   background-repeat: no-repeat;
@@ -145,17 +153,20 @@
 }
 
 /* Phone: the bottom sheet covers the map's lower edge, so the licence attribution sits under the zoom buttons instead. */
-.explore--phone .maplibregl-ctrl-bottom-right {
+.explore--phone .maplibregl-ctrl-bottom-right,
+.story--phone .maplibregl-ctrl-bottom-right {
   top: calc(var(--map-key-bottom, 148px) + 6px);
   bottom: auto;
   max-width: calc(100% - 16px);
 }
 
 /* The credit wraps inside the screen instead of running off its edge, in small type. */
-.explore--phone .maplibregl-ctrl-attrib.maplibregl-compact {
+.explore--phone .maplibregl-ctrl-attrib.maplibregl-compact,
+.story--phone .maplibregl-ctrl-attrib.maplibregl-compact {
   max-width: 100%;
 }
-.explore--phone .maplibregl-ctrl-attrib-inner {
+.explore--phone .maplibregl-ctrl-attrib-inner,
+.story--phone .maplibregl-ctrl-attrib-inner {
   white-space: normal;
   font-size: 11px;
   line-height: 16px;

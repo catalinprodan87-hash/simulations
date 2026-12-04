@@ -35,6 +35,7 @@ import {
   type RealityRow,
   type Story,
 } from '../src/data/schema';
+import { levelForZoom } from '../src/sim/level';
 
 export const MAX_UPDATE_CHARS = 280;
 export const MAX_NARRATION_CHARS = 240;
@@ -44,6 +45,9 @@ export const STORY_MS = { min: 150_000, max: 210_000 } as const;
 export const SHARE_TOLERANCE = 0.5;
 export const MIN_SPREAD = 0.1;
 export const MIN_DISTINCT_KEY_INDICATORS = 4;
+export const SCENE_INDICATORS = { min: 1, max: 3 } as const;
+export const SCENE_CHARACTERS = { min: 1, max: 2 } as const;
+export const MIN_RECURRING_CHARACTERS = 3;
 
 export type ValidateOptions = {
   /** Full-data mode: also apply rules that only make sense on the finished dataset (10 characters per level). */
@@ -192,7 +196,10 @@ function checkPopulationMix(file: string, mixes: PopulationMix[], errors: string
   }
 }
 
-function checkStory(file: string, story: Story, errors: string[]) {
+/** What a story's scenes are checked against; absent while that future's other files are still pending. */
+type StoryContext = { manifest?: Manifest; indicators?: IndicatorSeries[]; characters?: Character[] };
+
+function checkStory(file: string, story: Story, ctx: StoryContext, errors: string[]) {
   const n = story.scenes.length;
   const ms = story.scenes.reduce((a, s) => a + s.durationMs, 0);
   if (n < STORY_SCENES.min || n > STORY_SCENES.max || ms < STORY_MS.min || ms > STORY_MS.max)
@@ -202,10 +209,59 @@ function checkStory(file: string, story: Story, errors: string[]) {
       }–${STORY_MS.max / 1000} s`,
     );
   story.scenes.forEach((s, i) => {
-    checkYearInRange(file, `scene ${i + 1}`, s.year, errors);
+    const at = `scene ${i + 1}`;
+    checkYearInRange(file, at, s.year, errors);
     if (s.narration.length > MAX_NARRATION_CHARS)
-      errors.push(`${file}: scene ${i + 1} narration too long (${s.narration.length} > ${MAX_NARRATION_CHARS} characters)`);
+      errors.push(`${file}: ${at} narration too long (${s.narration.length} > ${MAX_NARRATION_CHARS} characters)`);
+
+    // Years only move forward.
+    const prev = story.scenes[i - 1];
+    if (prev && s.year < prev.year) errors.push(`${file}: ${at} year ${s.year} goes back (the scene before is ${prev.year})`);
+
+    // The camera must sit in the zoom band of the scene's level, or the map would change the level on its own.
+    const band = levelForZoom(s.camera.zoom);
+    if (band !== s.level) errors.push(`${file}: ${at} camera zoom ${s.camera.zoom} is in the ${band} band, not ${s.level}`);
+
+    if (s.focusIndicators.length < SCENE_INDICATORS.min || s.focusIndicators.length > SCENE_INDICATORS.max)
+      errors.push(
+        `${file}: ${at} focusIndicators has ${s.focusIndicators.length}, expected ${SCENE_INDICATORS.min}–${SCENE_INDICATORS.max}`,
+      );
+    for (const id of s.focusIndicators) {
+      if (ctx.manifest && !ctx.manifest.indicators.some((x) => x.id === id))
+        errors.push(`${file}: ${at} focus indicator '${id}' is not in ${SIM_FILES.manifest.path}`);
+      else if (ctx.indicators && !ctx.indicators.some((x) => x.level === s.level && x.indicator === id && String(s.year) in x.values))
+        errors.push(`${file}: ${at} focus indicator '${id}' has no data at ${s.level} in ${s.year}`);
+    }
+
+    if (s.focusCharacters.length < SCENE_CHARACTERS.min || s.focusCharacters.length > SCENE_CHARACTERS.max)
+      errors.push(
+        `${file}: ${at} focusCharacters has ${s.focusCharacters.length}, expected ${SCENE_CHARACTERS.min}–${SCENE_CHARACTERS.max}`,
+      );
+    // A character lives at one level and the map only shows people of the level in view, so a scene follows people of its own level.
+    for (const id of s.focusCharacters) {
+      if (!ctx.characters) continue;
+      const c = ctx.characters.find((x) => x.id === id);
+      if (!c) errors.push(`${file}: ${at} focus character '${id}' is not in ${file.replace('story.json', 'characters.json')}`);
+      else if (c.level !== s.level) errors.push(`${file}: ${at} focus character '${id}' lives at ${c.level}, not ${s.level}`);
+    }
   });
+
+  const first = story.scenes[0];
+  const last = story.scenes[n - 1];
+  if (first && first.year !== FIRST_YEAR) errors.push(`${file}: first scene is ${first.year}, expected ${FIRST_YEAR}`);
+  if (last && last.year !== LAST_YEAR) errors.push(`${file}: last scene is ${last.year}, expected ${LAST_YEAR}`);
+}
+
+/** At least 3 named characters must appear in every future's story, so viewers see the same people live different lives. */
+function checkStoriesAcrossFutures(per: Record<FutureId, Story>, errors: string[]) {
+  const sets = FUTURE_IDS.map((f) => new Set(per[f].scenes.flatMap((s) => s.focusCharacters)));
+  const shared = [...sets[0]].filter((id) => sets.every((set) => set.has(id)));
+  if (shared.length < MIN_RECURRING_CHARACTERS)
+    errors.push(
+      `stories: only ${shared.length} recurring characters appear in all three stories, need ${MIN_RECURRING_CHARACTERS}${
+        shared.length ? ` (${shared.sort().join(', ')})` : ''
+      }`,
+    );
 }
 
 /** Run a cross-future rule only once the file exists (and parses) in all three futures. */
@@ -323,6 +379,7 @@ export function inspectSimulation(dir: string, options: ValidateOptions = {}): I
   const indicators = {} as Record<FutureId, IndicatorSeries[] | undefined>;
   const headlines = {} as Record<FutureId, Headline[] | undefined>;
   const characters = {} as Record<FutureId, Character[] | undefined>;
+  const stories = {} as Record<FutureId, Story | undefined>;
 
   for (const f of FUTURE_IDS) {
     const rel = (file: string) => futureFilePath(f, file);
@@ -341,9 +398,13 @@ export function inspectSimulation(dir: string, options: ValidateOptions = {}): I
     const mix = read('populationMix') as PopulationMix[] | undefined;
     if (mix) checkPopulationMix(rel(FUTURE_FILES.populationMix.file), mix, errors);
 
-    const story = read('story') as Story | undefined;
-    if (story) checkStory(rel(FUTURE_FILES.story.file), story, errors);
+    stories[f] = read('story') as Story | undefined;
   }
+
+  // Stories are checked once their future's indicators and characters have been read.
+  for (const f of FUTURE_IDS)
+    if (stories[f])
+      checkStory(futureFilePath(f, FUTURE_FILES.story.file), stories[f]!, { manifest, indicators: indicators[f], characters: characters[f] }, errors);
 
   if (reality) checkRealityAgainstData(reality, baseline, indicators, errors);
 
@@ -353,6 +414,9 @@ export function inspectSimulation(dir: string, options: ValidateOptions = {}): I
   if (allHeadlines) checkHeadlinesAcrossFutures(allHeadlines, errors);
   const allCharacters = allFutures(characters);
   if (allCharacters) checkCharactersAcrossFutures(allCharacters, errors);
+
+  const allStories = allFutures(stories);
+  if (allStories) checkStoriesAcrossFutures(allStories, errors);
 
   return { errors, pending };
 }

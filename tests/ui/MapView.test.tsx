@@ -17,8 +17,11 @@ const fake = vi.hoisted(() => {
     zoom: number;
     flown: unknown[] = [];
     removed = false;
-    constructor(opts: { zoom: number }) {
+    opts: { zoom: number; center?: [number, number] };
+    jumped: unknown[] = [];
+    constructor(opts: { zoom: number; center?: [number, number] }) {
       if (state.throwOnCreate) throw new Error('WebGL not supported');
+      this.opts = opts;
       this.zoom = opts.zoom;
       state.last = this;
     }
@@ -45,6 +48,9 @@ const fake = vi.hoisted(() => {
       this.flightData.push(eventData);
     }
     flightData: unknown[] = [];
+    jumpTo(o: unknown) {
+      this.jumped.push(o);
+    }
     easeTo(o: unknown) {
       this.eased.push(o);
     }
@@ -337,6 +343,76 @@ describe('MapView', () => {
     render(<MapView data={data} state={base} onZoomLevel={vi.fn()} onSelectCharacter={vi.fn()} onSelectFigure={onSelectFigure} />);
     await userEvent.click(await screen.findByRole('button', { name: 'Meet someone in the crowd' }));
     expect(onSelectFigure).toHaveBeenCalledWith({ ageBand: '30-44', jobFamily: 'care', mood: 'good' });
+  });
+
+  describe('story camera and highlight', () => {
+    const camA = { center: [26.1, 44.43] as [number, number], zoom: 10.2 };
+    const camB = { center: [23.6, 46.77] as [number, number], zoom: 6.4 };
+    const view = (props: Partial<React.ComponentProps<typeof MapView>>, level: TimelineState['level'] = 'world') => (
+      <MapView data={makeData()} state={{ ...base, level }} onZoomLevel={vi.fn()} onSelectCharacter={vi.fn()} onSelectFigure={vi.fn()} {...props}>
+        <p>Panel here</p>
+      </MapView>
+    );
+
+    it('starts where the camera says, not at the level view', async () => {
+      fake.state.last = undefined;
+      render(view({ camera: camA }));
+      await mapReady();
+      expect(fake.state.last!.opts).toMatchObject({ center: camA.center, zoom: camA.zoom });
+    });
+
+    it('flies to the camera when it changes, tagged as its own move so the level never changes', async () => {
+      fake.state.last = undefined;
+      const { rerender } = render(view({ camera: camA }));
+      await mapReady();
+      const map = fake.state.last!;
+      expect(map.flown).toHaveLength(0);
+      rerender(view({ camera: camB }, 'romania'));
+      expect(map.flown).toEqual([expect.objectContaining({ center: camB.center, zoom: camB.zoom })]);
+      expect(map.flightData[0]).toEqual({ ownMove: true });
+    });
+
+    it('does not fly again for an equal camera object, nor to the level view when a camera drives the map', async () => {
+      fake.state.last = undefined;
+      const { rerender } = render(view({ camera: camA }));
+      await mapReady();
+      const map = fake.state.last!;
+      rerender(view({ camera: { center: [...camA.center], zoom: camA.zoom } }));
+      rerender(view({ camera: { center: [...camA.center], zoom: camA.zoom } }, 'bucharest'));
+      expect(map.flown).toHaveLength(0);
+    });
+
+    it('jumps instead of flying when the visitor prefers reduced motion', async () => {
+      vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('reduce'), addEventListener() {}, removeEventListener() {} }));
+      fake.state.last = undefined;
+      const { rerender } = render(view({ camera: camA }));
+      await mapReady();
+      const map = fake.state.last!;
+      rerender(view({ camera: camB }, 'romania'));
+      expect(map.flown).toHaveLength(0);
+      expect(map.jumped).toEqual([expect.objectContaining({ center: camB.center, zoom: camB.zoom })]);
+      vi.unstubAllGlobals();
+    });
+
+    it('marks the highlighted characters, and only those, in the characters source', async () => {
+      fake.state.last = undefined;
+      render(view({ highlight: ['maria'] }));
+      await mapReady();
+      act(() => fake.state.last!.emit('load'));
+      const feats = fake.state.lastData.characters.features as { properties: { id: string; focus: boolean } }[];
+      expect(feats.find((f) => f.properties.id === 'maria')!.properties.focus).toBe(true);
+      expect(feats.filter((f) => f.properties.focus)).toHaveLength(1);
+    });
+
+    it('without a highlight, nobody is marked', async () => {
+      fake.state.last = undefined;
+      render(view({}));
+      await mapReady();
+      act(() => fake.state.last!.emit('load'));
+      const feats = fake.state.lastData.characters.features as { properties: { focus: boolean } }[];
+      expect(feats.length).toBeGreaterThan(0);
+      expect(feats.every((f) => !f.properties.focus)).toBe(true);
+    });
   });
 
   it('explains what the dot colours mean', async () => {

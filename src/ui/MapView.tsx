@@ -43,6 +43,10 @@ type Props = {
   onZoomLevel: (level: Level) => void;
   onSelectCharacter: (id: string) => void;
   onSelectFigure: (figure: FigureCardProps) => void;
+  /** Story mode: where the camera should be. A new value flies there (or jumps, for reduced motion); the level buttons are not used. */
+  camera?: { center: [number, number]; zoom: number };
+  /** Story mode: ids of the characters in focus, drawn with an extra ring. */
+  highlight?: string[];
   children?: ReactNode;
 };
 
@@ -70,6 +74,14 @@ function addLayers(map: MapLibreMap) {
     },
   });
   map.addSource('characters', { type: 'geojson', data: EMPTY });
+  // Story focus: a wide ring around the person, so they stand out by shape and not by colour alone.
+  map.addLayer({
+    id: 'characters-focus',
+    type: 'circle',
+    source: 'characters',
+    filter: ['==', ['get', 'focus'], true],
+    paint: { 'circle-radius': 19, 'circle-color': '#ffffff', 'circle-opacity': 0.25, 'circle-stroke-color': '#2b3fd1', 'circle-stroke-width': 4 },
+  });
   map.addLayer({
     id: 'characters-halo',
     type: 'circle',
@@ -100,7 +112,7 @@ const prefersReducedMotion = () =>
  * The living map: OpenFreeMap tiles, a drifting crowd built from the population mix, and the named characters.
  * The panel is passed as children, so it keeps working when the map cannot load.
  */
-export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectFigure, children }: Props) {
+export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectFigure, camera, highlight, children }: Props) {
   const { future, year, level } = state;
   const box = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap>();
@@ -112,6 +124,8 @@ export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectF
   callbacks.current = { onZoomLevel, onSelectCharacter, onSelectFigure };
   const levelRef = useRef(level);
   levelRef.current = level;
+  const cameraRef = useRef(camera);
+  cameraRef.current = camera;
 
   useEffect(() => {
     let cancelled = false;
@@ -125,7 +139,7 @@ export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectF
       ([{ Map, NavigationControl, setWorkerUrl }, { default: workerUrl }]) => {
         if (cancelled || !box.current) return;
         setWorkerUrl(workerUrl);
-        const view = LEVEL_VIEWS[levelRef.current];
+        const view = cameraRef.current ?? LEVEL_VIEWS[levelRef.current];
         try {
           map = new Map({
             container: box.current,
@@ -205,12 +219,26 @@ export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectF
   }, []);
 
   // Level picked with the buttons: fly there, unless the camera is already in that zoom band.
+  // A story's camera drives the map instead, so the level never pulls it elsewhere.
   useEffect(() => {
     const map = mapRef.current;
-    if (map && levelForZoom(map.getZoom()) !== level) map.flyTo({ ...LEVEL_VIEWS[level], essential: true }, OWN_MOVE);
+    if (map && !cameraRef.current && levelForZoom(map.getZoom()) !== level)
+      map.flyTo({ ...LEVEL_VIEWS[level], essential: true }, OWN_MOVE);
   }, [level]);
 
-  // Named characters at the level in view.
+  // Story mode: a new camera position (compared by value, not identity) moves the map there.
+  const [camLng, camLat] = camera?.center ?? [];
+  const camZoom = camera?.zoom;
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || camLng === undefined || camLat === undefined || camZoom === undefined) return;
+    const target = { center: [camLng, camLat] as [number, number], zoom: camZoom };
+    if (prefersReducedMotion()) map.jumpTo(target, OWN_MOVE);
+    else map.flyTo({ ...target, essential: true }, OWN_MOVE);
+  }, [camLng, camLat, camZoom]);
+
+  // Named characters at the level in view. The highlight is joined to a string so a new array of the same ids changes nothing.
+  const highlightKey = highlight?.join('|') ?? '';
   useEffect(() => {
     if (!ready) return;
     const people = data.futures[future].characters.filter((c) => c.level === level);
@@ -219,10 +247,10 @@ export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectF
       features: people.map((c) => ({
         type: 'Feature',
         geometry: { type: 'Point', coordinates: c.home },
-        properties: { id: c.id, name: c.name.split(' ')[0] },
+        properties: { id: c.id, name: c.name.split(' ')[0], focus: highlightKey.split('|').includes(c.id) },
       })),
     });
-  }, [ready, data, future, level]);
+  }, [ready, data, future, level, highlightKey]);
 
   // The crowd for this future, level and year (capped on phones; rotating a phone or resizing re-checks the cap).
   const [count, setCount] = useState(crowdSize);

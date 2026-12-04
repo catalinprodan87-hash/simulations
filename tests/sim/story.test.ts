@@ -1,0 +1,133 @@
+import { describe, expect, it } from 'vitest';
+import type { StoryScene } from '../../src/data/schema';
+import { sceneToTimeline, storyEnded, storyProgress, storyReducer, initialStory, type StoryState } from '../../src/sim/story';
+
+const scene = (year: number, durationMs: number, level: StoryScene['level'] = 'world'): StoryScene => ({
+  year,
+  level,
+  camera: { center: [0, 0], zoom: 2 },
+  narration: `Scene ${year}`,
+  focusIndicators: ['happiness'],
+  focusCharacters: ['c01'],
+  durationMs,
+});
+const scenes = [scene(2026, 1000), scene(2030, 2000, 'romania'), scene(2040, 1000, 'bucharest')];
+const reduce = storyReducer(scenes);
+const at = (index: number, elapsedInScene = 0, playing = true): StoryState => ({ future: 'managed', index, playing, elapsedInScene });
+
+describe('storyReducer', () => {
+  it('starts at scene 0, playing', () => {
+    expect(initialStory('fractured')).toEqual({ future: 'fractured', index: 0, playing: true, elapsedInScene: 0 });
+  });
+
+  it('tick adds time inside a scene', () => {
+    expect(reduce(at(0), { type: 'tick', ms: 400 })).toEqual(at(0, 400));
+  });
+
+  it('tick past durationMs advances to the next scene and carries the leftover', () => {
+    expect(reduce(at(0, 900), { type: 'tick', ms: 300 })).toEqual(at(1, 200));
+  });
+
+  it('tick carries leftover across several scenes', () => {
+    expect(reduce(at(0), { type: 'tick', ms: 3500 })).toEqual(at(2, 500));
+  });
+
+  it('tick exactly at the end of a scene moves on with elapsed 0', () => {
+    expect(reduce(at(0), { type: 'tick', ms: 1000 })).toEqual(at(1, 0));
+  });
+
+  it('tick past the end of the last scene stops, clamped to its duration', () => {
+    const s = reduce(at(2, 900), { type: 'tick', ms: 5000 });
+    expect(s).toEqual(at(2, 1000, false));
+    expect(storyEnded(s, scenes)).toBe(true);
+  });
+
+  it('tick that runs through every remaining scene ends the story', () => {
+    const s = reduce(at(0), { type: 'tick', ms: 99999 });
+    expect(s).toEqual(at(2, 1000, false));
+  });
+
+  it('ignores ticks while paused', () => {
+    const s = at(1, 300, false);
+    expect(reduce(s, { type: 'tick', ms: 5000 })).toBe(s);
+  });
+
+  it('ignores negative or non-finite ticks', () => {
+    const s = at(1, 300);
+    expect(reduce(s, { type: 'tick', ms: -50 })).toBe(s);
+    expect(reduce(s, { type: 'tick', ms: NaN })).toBe(s);
+  });
+
+  it('next goes to the next scene and resets elapsed', () => {
+    expect(reduce(at(0, 700), { type: 'next' })).toEqual(at(1, 0));
+  });
+
+  it('next on the last scene ends the story', () => {
+    const s = reduce(at(2, 100), { type: 'next' });
+    expect(s).toEqual(at(2, 1000, false));
+    expect(storyEnded(s, scenes)).toBe(true);
+  });
+
+  it('prev goes back and resets elapsed', () => {
+    expect(reduce(at(2, 500), { type: 'prev' })).toEqual(at(1, 0));
+  });
+
+  it('prev at 0 stays at 0 with elapsed reset', () => {
+    expect(reduce(at(0, 600), { type: 'prev' })).toEqual(at(0, 0));
+  });
+
+  it('prev from the ended state goes back one scene without playing', () => {
+    const s = reduce(at(2, 1000, false), { type: 'prev' });
+    expect(s).toEqual(at(1, 0, false));
+    expect(storyEnded(s, scenes)).toBe(false);
+  });
+
+  it('play and pause toggle playing', () => {
+    expect(reduce(at(1, 300, false), { type: 'play' })).toEqual(at(1, 300, true));
+    expect(reduce(at(1, 300, true), { type: 'pause' })).toEqual(at(1, 300, false));
+  });
+
+  it('play when ended restarts from scene 0', () => {
+    expect(reduce(at(2, 1000, false), { type: 'play' })).toEqual(at(0, 0, true));
+  });
+
+  it('goto jumps to a scene (clamped), resets elapsed, keeps playing state', () => {
+    expect(reduce(at(0, 500, false), { type: 'goto', index: 2 })).toEqual(at(2, 0, false));
+    expect(reduce(at(0, 500), { type: 'goto', index: 99 })).toEqual(at(2, 0));
+    expect(reduce(at(2, 500), { type: 'goto', index: -4 })).toEqual(at(0, 0));
+  });
+
+  it('restart plays again from the first scene', () => {
+    expect(reduce(at(2, 1000, false), { type: 'restart' })).toEqual(at(0, 0, true));
+  });
+
+  it('is not ended while still on the last scene mid-way, or when paused mid-scene', () => {
+    expect(storyEnded(at(2, 500, false), scenes)).toBe(false);
+    expect(storyEnded(at(2, 1000, true), scenes)).toBe(false);
+  });
+
+  it('an empty scene list changes nothing', () => {
+    const s = at(0);
+    expect(storyReducer([])(s, { type: 'tick', ms: 10 })).toBe(s);
+    expect(storyReducer([])(s, { type: 'next' })).toBe(s);
+  });
+});
+
+describe('sceneToTimeline', () => {
+  it('carries the scene year and level, the future, and is paused at the default speed', () => {
+    expect(sceneToTimeline(scenes[1], 'fractured')).toEqual({ future: 'fractured', year: 2030, level: 'romania', playing: false, speed: 1 });
+  });
+});
+
+describe('storyProgress', () => {
+  it('is the fraction of the whole story', () => {
+    expect(storyProgress(at(0), scenes)).toBe(0);
+    expect(storyProgress(at(1, 1000), scenes)).toBeCloseTo(0.5);
+    expect(storyProgress(at(2, 500), scenes)).toBeCloseTo(0.875);
+    expect(storyProgress(at(2, 1000, false), scenes)).toBe(1);
+  });
+  it('is 0 for no scenes and never leaves 0..1', () => {
+    expect(storyProgress(at(0), [])).toBe(0);
+    expect(storyProgress(at(2, 99999), scenes)).toBe(1);
+  });
+});
