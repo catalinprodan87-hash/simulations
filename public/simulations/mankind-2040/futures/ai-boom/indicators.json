@@ -596,72 +596,72 @@
         "note": "WHO 2025: over 1 billion people live with a mental-health condition (GBD 2021); about 1.1 billion of 8.2 billion = 13-14%, carried to 2026."
       },
       "2027": {
-        "value": 13.6,
+        "value": 13.4,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2028": {
-        "value": 13.7,
+        "value": 13.4,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2029": {
-        "value": 13.9,
+        "value": 13.4,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2030": {
-        "value": 14.1,
+        "value": 13.4,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2031": {
-        "value": 14.3,
+        "value": 13.5,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2032": {
-        "value": 14.5,
+        "value": 13.5,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2033": {
-        "value": 14.7,
+        "value": 13.5,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2034": {
-        "value": 14.9,
+        "value": 13.5,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2035": {
-        "value": 15.0,
+        "value": 13.5,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2036": {
-        "value": 15.2,
+        "value": 13.5,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2037": {
-        "value": 15.3,
+        "value": 13.5,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2038": {
-        "value": 15.3,
+        "value": 13.5,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2039": {
-        "value": 15.4,
+        "value": 13.5,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2040": {
-        "value": 15.5,
+        "value": 13.5,
         "confidence": "speculative",
         "assumption": "boom-health"
       }
@@ -3503,72 +3503,72 @@
         "assumption": "a-base-romania-social"
       },
       "2027": {
-        "value": 12.1,
+        "value": 12,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2028": {
-        "value": 12.2,
+        "value": 12,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2029": {
-        "value": 12.3,
+        "value": 12,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2030": {
-        "value": 12.5,
+        "value": 12,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2031": {
-        "value": 12.6,
+        "value": 12,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2032": {
-        "value": 12.9,
+        "value": 12,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2033": {
-        "value": 13.0,
+        "value": 12.1,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2034": {
-        "value": 13.2,
+        "value": 12.1,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2035": {
-        "value": 13.4,
+        "value": 12.1,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2036": {
-        "value": 13.4,
+        "value": 12.1,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2037": {
-        "value": 13.5,
+        "value": 12.1,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2038": {
-        "value": 13.6,
+        "value": 12.1,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2039": {
-        "value": 13.7,
+        "value": 12.1,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2040": {
-        "value": 13.8,
+        "value": 12.1,
         "confidence": "speculative",
         "assumption": "boom-health"
       }
@@ -6240,72 +6240,72 @@
         "assumption": "a-base-bucharest-people"
       },
       "2027": {
-        "value": 12.6,
+        "value": 12.5,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2028": {
-        "value": 12.7,
+        "value": 12.5,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2029": {
-        "value": 12.9,
+        "value": 12.6,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2030": {
-        "value": 13.1,
+        "value": 12.6,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2031": {
-        "value": 13.4,
+        "value": 12.7,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2032": {
-        "value": 13.5,
+        "value": 12.7,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2033": {
-        "value": 13.8,
+        "value": 12.7,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2034": {
-        "value": 13.9,
+        "value": 12.7,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2035": {
-        "value": 14.1,
+        "value": 12.7,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2036": {
-        "value": 14.2,
+        "value": 12.7,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2037": {
-        "value": 14.3,
+        "value": 12.7,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2038": {
-        "value": 14.3,
+        "value": 12.7,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2039": {
-        "value": 14.4,
+        "value": 12.7,
         "confidence": "speculative",
         "assumption": "boom-health"
       },
       "2040": {
-        "value": 14.5,
+        "value": 12.7,
         "confidence": "speculative",
         "assumption": "boom-health"
       }

@@ -88,8 +88,8 @@
     "futures": [
       "ai-boom"
     ],
-    "text": "AI-designed drugs, AI diagnosis and cheap weight-loss drugs (GLP-1 patents expire around 2031-32) cut chronic disease about 15% per person by 2040. Life expectancy reaches about 77.0 worldwide, 80 in Romania and 82 in Bucharest, but gains are uneven by income. Mental-health conditions rise from 13.5% to about 15.5% of people.",
-    "reasoning": "Medical AI is one of the fastest-moving fields, and drugs spread once patents expire. Job insecurity, social-media and AI-companion use, and loneliness push anxiety and depression up."
+    "text": "AI-designed drugs, AI diagnosis and cheap weight-loss drugs (GLP-1 patents expire around 2031-32) cut chronic disease about 15% per person by 2040. Life expectancy reaches about 77.0 worldwide, 80 in Romania and 82 in Bucharest, but gains are uneven by income. Mental-health conditions stay near 13.5% of people worldwide (about 12.1% in Romania and 12.7% in Bucharest): job losses and loneliness add a little, less conflict takes a little away.",
+    "reasoning": "Medical AI is one of the fastest-moving fields, and drugs spread once patents expire. Job insecurity, social-media and AI-companion use, and loneliness push anxiety and depression up. Mental health is derived the same way in every future: no underlying trend (the age-standardised burden was flat from 1990 to 2019 [gbd-mental-2022]); +0.08 per point of unemployment (about 45% of people are in the labour force, and the unemployed have about twice the share with clinically significant symptoms, 34% against 16% [paul-moser-2009]); +0.10 per point of lonely adults (adults are about 75% of people; often-lonely adults have 2.33 times the odds of later depression [mann-loneliness-2022]); and, worldwide only, +1.075 x (conflict index / 100 - 1) (one person in eight was exposed to conflict in 2024 [wb-conflict-exposure-2024], and prevalence is 22.1% in conflict settings against 13.5% overall [charlson-conflict-2019]). The unemployment and loneliness links are upper bounds (symptom scales; loneliness and depression feed each other). Treatment, social media and AI companions are not counted: no published size for their effect on prevalence was found."
   },
   {
     "id": "boom-conflict",
@@ -277,8 +277,8 @@
     "futures": [
       "fractured"
     ],
-    "text": "Health stalls: life expectancy reaches only about 75.0 worldwide, 77.8 in Romania and 80 in Bucharest. Chronic-disease burden stays at its 2026 level (index about 100) and mental-health conditions rise to about 17% of people.",
-    "reasoning": "Health budgets are squeezed by defence and energy costs; war, displacement and poverty worsen mental health."
+    "text": "Health stalls: life expectancy reaches only about 75.0 worldwide, 77.8 in Romania and 80 in Bucharest. Chronic-disease burden stays at its 2026 level (index about 100) and mental-health conditions rise to about 14.8% of people (about 12.5% in Romania and 13.0% in Bucharest).",
+    "reasoning": "Health budgets are squeezed by defence and energy costs; war, displacement and poverty worsen mental health. Mental health is derived the same way in every future: no underlying trend (the age-standardised burden was flat from 1990 to 2019 [gbd-mental-2022]); +0.08 per point of unemployment (about 45% of people are in the labour force, and the unemployed have about twice the share with clinically significant symptoms, 34% against 16% [paul-moser-2009]); +0.10 per point of lonely adults (adults are about 75% of people; often-lonely adults have 2.33 times the odds of later depression [mann-loneliness-2022]); and, worldwide only, +1.075 x (conflict index / 100 - 1) (one person in eight was exposed to conflict in 2024 [wb-conflict-exposure-2024], and prevalence is 22.1% in conflict settings against 13.5% overall [charlson-conflict-2019]). The unemployment and loneliness links are upper bounds (symptom scales; loneliness and depression feed each other). Treatment, social media and AI companions are not counted: no published size for their effect on prevalence was found."
   },
   {
     "id": "frac-cities",
@@ -430,8 +430,8 @@
     "futures": [
       "managed"
     ],
-    "text": "AI diagnosis, cheap new drugs and prevention spread to everyone: chronic-disease burden falls about 20% by 2040, life expectancy reaches about 77.3 worldwide, 80.5 in Romania and 82.5 in Bucharest, and mental-health conditions fall from 13.5% to about 12.5% as care expands.",
-    "reasoning": "The same medical advances as the boom future, but shared through public health systems, which narrows Romania's gap with the EU (81.7 years in 2024)."
+    "text": "AI diagnosis, cheap new drugs and prevention spread to everyone: chronic-disease burden falls about 20% by 2040, life expectancy reaches about 77.3 worldwide, 80.5 in Romania and 82.5 in Bucharest, and mental-health conditions fall from 13.5% to about 12.7% as unemployment, loneliness and conflict fall (about 11.7% in Romania and 12.3% in Bucharest).",
+    "reasoning": "The same medical advances as the boom future, but shared through public health systems, which narrows Romania's gap with the EU (81.7 years in 2024). Mental health is derived the same way in every future: no underlying trend (the age-standardised burden was flat from 1990 to 2019 [gbd-mental-2022]); +0.08 per point of unemployment (about 45% of people are in the labour force, and the unemployed have about twice the share with clinically significant symptoms, 34% against 16% [paul-moser-2009]); +0.10 per point of lonely adults (adults are about 75% of people; often-lonely adults have 2.33 times the odds of later depression [mann-loneliness-2022]); and, worldwide only, +1.075 x (conflict index / 100 - 1) (one person in eight was exposed to conflict in 2024 [wb-conflict-exposure-2024], and prevalence is 22.1% in conflict settings against 13.5% overall [charlson-conflict-2019]). The unemployment and loneliness links are upper bounds (symptom scales; loneliness and depression feed each other). Treatment, social media and AI companions are not counted: no published size for their effect on prevalence was found. Better care shortens episodes, but with no published size for its effect on prevalence it is left out, so the fall may be understated."
   },
   {
     "id": "man-migration",

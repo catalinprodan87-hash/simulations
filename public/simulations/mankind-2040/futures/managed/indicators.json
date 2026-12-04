@@ -597,42 +597,42 @@
         "note": "WHO 2025: over 1 billion people live with a mental-health condition (GBD 2021); about 1.1 billion of 8.2 billion = 13-14%, carried to 2026."
       },
       "2027": {
-        "value": 13.6,
+        "value": 13.4,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2028": {
-        "value": 13.6,
-        "confidence": "speculative",
-        "assumption": "man-health"
-      },
-      "2029": {
-        "value": 13.5,
-        "confidence": "speculative",
-        "assumption": "man-health"
-      },
-      "2030": {
-        "value": 13.3,
-        "confidence": "speculative",
-        "assumption": "man-health"
-      },
-      "2031": {
-        "value": 13.3,
-        "confidence": "speculative",
-        "assumption": "man-health"
-      },
-      "2032": {
         "value": 13.2,
         "confidence": "speculative",
         "assumption": "man-health"
       },
-      "2033": {
+      "2029": {
+        "value": 13.2,
+        "confidence": "speculative",
+        "assumption": "man-health"
+      },
+      "2030": {
         "value": 13.1,
         "confidence": "speculative",
         "assumption": "man-health"
       },
+      "2031": {
+        "value": 13.1,
+        "confidence": "speculative",
+        "assumption": "man-health"
+      },
+      "2032": {
+        "value": 13,
+        "confidence": "speculative",
+        "assumption": "man-health"
+      },
+      "2033": {
+        "value": 13,
+        "confidence": "speculative",
+        "assumption": "man-health"
+      },
       "2034": {
-        "value": 13.0,
+        "value": 12.9,
         "confidence": "speculative",
         "assumption": "man-health"
       },
@@ -647,22 +647,22 @@
         "assumption": "man-health"
       },
       "2037": {
-        "value": 12.7,
+        "value": 12.8,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2038": {
-        "value": 12.7,
+        "value": 12.8,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2039": {
-        "value": 12.6,
+        "value": 12.7,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2040": {
-        "value": 12.5,
+        "value": 12.7,
         "confidence": "speculative",
         "assumption": "man-health"
       }
@@ -3503,12 +3503,12 @@
         "assumption": "a-base-romania-social"
       },
       "2027": {
-        "value": 12.2,
+        "value": 12,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2028": {
-        "value": 12.1,
+        "value": 12,
         "confidence": "speculative",
         "assumption": "man-health"
       },
@@ -3523,52 +3523,52 @@
         "assumption": "man-health"
       },
       "2031": {
-        "value": 11.8,
+        "value": 11.9,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2032": {
-        "value": 11.7,
+        "value": 11.9,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2033": {
-        "value": 11.7,
+        "value": 11.8,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2034": {
-        "value": 11.6,
+        "value": 11.8,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2035": {
-        "value": 11.5,
+        "value": 11.8,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2036": {
-        "value": 11.5,
+        "value": 11.8,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2037": {
-        "value": 11.4,
+        "value": 11.7,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2038": {
-        "value": 11.3,
+        "value": 11.7,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2039": {
-        "value": 11.3,
+        "value": 11.7,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2040": {
-        "value": 11.2,
+        "value": 11.7,
         "confidence": "speculative",
         "assumption": "man-health"
       }
@@ -6234,12 +6234,12 @@
         "assumption": "a-base-bucharest-people"
       },
       "2027": {
-        "value": 12.7,
+        "value": 12.5,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2028": {
-        "value": 12.6,
+        "value": 12.5,
         "confidence": "speculative",
         "assumption": "man-health"
       },
@@ -6249,57 +6249,57 @@
         "assumption": "man-health"
       },
       "2030": {
-        "value": 12.4,
+        "value": 12.5,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2031": {
-        "value": 12.3,
+        "value": 12.5,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2032": {
-        "value": 12.2,
+        "value": 12.4,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2033": {
-        "value": 12.1,
+        "value": 12.4,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2034": {
-        "value": 12.0,
+        "value": 12.4,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2035": {
-        "value": 11.9,
+        "value": 12.4,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2036": {
-        "value": 11.8,
+        "value": 12.4,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2037": {
-        "value": 11.7,
+        "value": 12.3,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2038": {
-        "value": 11.7,
+        "value": 12.3,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2039": {
-        "value": 11.6,
+        "value": 12.3,
         "confidence": "speculative",
         "assumption": "man-health"
       },
       "2040": {
-        "value": 11.5,
+        "value": 12.3,
         "confidence": "speculative",
         "assumption": "man-health"
       }
