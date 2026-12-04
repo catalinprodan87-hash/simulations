@@ -18,6 +18,7 @@ export function App() {
         <Route path="/sim/:id/you" element={<ComingSoon kind="you" />} />
         <Route path="/sim/:id/reality" element={<RealityCheckScreen />} />
         <Route path="/sim/:id/*" element={<NotFound />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </HashRouter>
   );

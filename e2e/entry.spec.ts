@@ -65,3 +65,37 @@ test('Your 2040, Compare, Reality check and unknown pages do not crash', async (
   await expect(page.getByRole('button', { name: /Watch a future/ })).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('coming-soon and not-found screens fit the screen and lead somewhere real', async ({ page }, testInfo) => {
+  const errors = watchErrors(page);
+
+  await page.goto('./#/sim/mankind-2040/story/ai-boom');
+  await expect(page.getByText('Story mode is coming soon.')).toBeVisible();
+  await expectNoHorizontalScroll(page);
+  await snapshot(page, testInfo, 'story-ai-boom');
+  await page.getByRole('link', { name: 'Explore this future instead' }).click();
+  await expect(page).toHaveURL(/#\/sim\/mankind-2040\/explore\?future=ai-boom$/);
+  await expect(page.getByRole('button', { name: /AI Boom/ })).toHaveAttribute('aria-pressed', 'true');
+
+  await page.goto('./#/sim/mankind-2040/you');
+  await expect(page.getByText('Your 2040 is coming soon.')).toBeVisible();
+  await expectNoHorizontalScroll(page);
+  await snapshot(page, testInfo, 'you');
+  await page.getByRole('link', { name: 'Explore the futures instead' }).click();
+  await expect(page).toHaveURL(/#\/sim\/mankind-2040\/explore$/);
+  await expect(page.getByRole('heading', { level: 2, name: '2026: World' })).toBeVisible();
+
+  await page.goto('./#/sim/mankind-2040/nothing-here');
+  await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+  await expectNoHorizontalScroll(page);
+  await snapshot(page, testInfo, 'not-found-sim');
+
+  // An unknown address outside any simulation must not be a blank page.
+  await page.goto('./#/nothing-here');
+  await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+  await expectNoHorizontalScroll(page);
+  await snapshot(page, testInfo, 'not-found');
+  await page.getByRole('link', { name: 'Back to all simulations' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Simulations' })).toBeVisible();
+  expect(errors).toEqual([]);
+});

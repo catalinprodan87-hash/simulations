@@ -38,12 +38,13 @@ export function ComingSoon({ kind }: { kind: 'story' | 'you' }) {
   );
 }
 
+/** Unknown address. Under a simulation it links back to that simulation's start; anywhere else, to the homepage. */
 export function NotFound() {
-  const { id = '' } = useParams();
+  const { id } = useParams();
   return (
     <main className="entry">
-      <Link to={`/sim/${id}`} className="entry__back">
-        Back to the start
+      <Link to={id ? `/sim/${id}` : '/'} className="entry__back">
+        {id ? 'Back to the start' : 'Back to all simulations'}
       </Link>
       <h1 className="entry__title">Page not found</h1>
       <p className="entry__lede">There is nothing at this address.</p>
