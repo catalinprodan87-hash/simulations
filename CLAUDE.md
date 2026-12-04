@@ -20,6 +20,10 @@ This is a **personal project**, completely separate from Coral Travel (work).
 - Before starting work, pull the latest (`git pull`) so you begin from what other devices pushed.
 - If a push fails, say so plainly. Never end a session or a turn with unpushed commits without telling the user.
 
+## Finishing work (always apply)
+- Fix every review finding (Critical, Important and Minor) before proposing or starting the next task. If a finding cannot or should not be fixed, say why and ask the user.
+- Before anything is pushed or merged to `main`, run the `tester` agent (.claude/agents/tester.md). It tests everything and fixes failures; push to `main` only after its verdict is READY FOR MAIN.
+
 ## Commands
 - `npm run dev`: dev server at http://localhost:5180/simulations/ (also `.claude/launch.json`). Vite allows one dev server per project.
 - `npm test`: unit tests (Vitest). `npm run validate:data`: data checks (also run before every build). `npm run build`: production build.

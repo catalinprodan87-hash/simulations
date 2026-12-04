@@ -31,6 +31,8 @@ Run the prompts below in Claude Code, in order. Wait for each one to finish and 
 
 Switch the main session's model with `/model`. Agents use their own model automatically.
 
+The `tester` agent (Opus, added 4 Dec 2026) tests everything and fixes failures. Run it before anything goes to `main` (see CLAUDE.md, Finishing work).
+
 ---
 
 ## Prompt A: Setup and isolation
