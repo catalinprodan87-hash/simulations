@@ -1,0 +1,31 @@
+import { expect, test } from '@playwright/test';
+import { expectNoHorizontalScroll, snapshot, watchErrors } from './checks';
+
+test('explore screen: headlines, indicators, future switch keeps the year, chart opens', async ({ page }, testInfo) => {
+  const errors = watchErrors(page);
+  await page.goto('./#/sim/mankind-2040/explore');
+
+  await expect(page.getByRole('heading', { level: 2, name: '2026: World' })).toBeVisible();
+  await expect(page.getByRole('list', { name: 'Headlines' }).getByRole('listitem')).toHaveCount(3);
+  expect(await page.getByRole('button', { name: /Open chart/ }).count()).toBeGreaterThan(5);
+
+  await page.getByLabel('Year').fill('2033');
+  await expect(page.getByRole('heading', { level: 2, name: '2033: World' })).toBeVisible();
+  await page.getByRole('button', { name: /Fractured|Managed/ }).first().click();
+  await expect(page.getByRole('heading', { level: 2, name: '2033: World' })).toBeVisible();
+  await expect(page.getByLabel('Year')).toHaveValue('2033');
+
+  await page.getByRole('button', { name: /Open chart/ }).first().click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  expect(await dialog.locator('[data-series]').count()).toBe(3);
+  await expectNoHorizontalScroll(page);
+  await snapshot(page, testInfo, 'explore-chart');
+  await dialog.getByRole('button', { name: 'Close' }).click();
+
+  await page.getByRole('button', { name: 'Bucharest' }).click();
+  await expect(page.getByRole('heading', { level: 2, name: '2033: Bucharest' })).toBeVisible();
+  await expectNoHorizontalScroll(page);
+  await snapshot(page, testInfo, 'explore');
+  expect(errors).toEqual([]);
+});

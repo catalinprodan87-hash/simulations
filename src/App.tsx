@@ -1,5 +1,6 @@
 import { HashRouter, Link, Route, Routes, useParams } from 'react-router-dom';
 import { HomePage } from './shell/HomePage';
+import { ExploreScreen } from './ui/ExploreScreen';
 
 function SimulationPlaceholder() {
   const { id } = useParams();
@@ -17,6 +18,7 @@ export function App() {
     <HashRouter>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/sim/:id/explore" element={<ExploreScreen />} />
         <Route path="/sim/:id/*" element={<SimulationPlaceholder />} />
       </Routes>
     </HashRouter>
