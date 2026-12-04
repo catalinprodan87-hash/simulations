@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { vi } from 'vitest';
-import { clearSimulationCache, loadSimulation } from '../../src/data/load';
+import { clearSimulationCache, loadSimulation, SimulationNotFoundError } from '../../src/data/load';
 
 const FIXTURE = path.join(__dirname, 'fixtures', 'mini-sim');
 const PREFIX = `${import.meta.env.BASE_URL}simulations/mini-sim/`;
@@ -47,7 +47,7 @@ describe('loadSimulation', () => {
 
   it('rejects when the manifest is missing', async () => {
     serveFixture({ 'manifest.json': 404 });
-    await expect(loadSimulation('mini-sim')).rejects.toThrow(/manifest/);
+    await expect(loadSimulation('mini-sim')).rejects.toBeInstanceOf(SimulationNotFoundError);
   });
 
   it('rejects with the file name when a present file fails its schema', async () => {

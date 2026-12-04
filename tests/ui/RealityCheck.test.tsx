@@ -96,7 +96,8 @@ describe('RealityCheckScreen error state', () => {
         </Routes>
       </MemoryRouter>,
     );
-    expect(await screen.findByRole('alert')).toHaveTextContent(/manifest/);
+    expect(await screen.findByRole('alert')).toHaveTextContent(/Check the link/);
+    expect(screen.getByRole('alert')).not.toHaveTextContent(/manifest/);
     expect(screen.getByRole('heading', { level: 1, name: 'Simulation not found' })).toBeInTheDocument();
   });
 });

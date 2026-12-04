@@ -99,3 +99,17 @@ test('coming-soon and not-found screens fit the screen and lead somewhere real',
   await expect(page.getByRole('heading', { level: 1, name: 'Simulations' })).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('a mistyped simulation address explains itself in plain words and leads home', async ({ page }, testInfo) => {
+  const errors = watchErrors(page);
+  await page.goto('./#/sim/no-such-sim');
+  await expect(page.getByRole('heading', { level: 1, name: 'Simulation not found' })).toBeVisible();
+  const alert = page.getByRole('alert');
+  await expect(alert).toContainText("We couldn't find this simulation. Check the link");
+  await expect(alert).not.toContainText(/manifest|json/i);
+  await expectNoHorizontalScroll(page);
+  await snapshot(page, testInfo, 'unknown-simulation');
+  await alert.getByRole('link', { name: 'go back to all simulations' }).click();
+  await expect(page).toHaveURL(/#\/$/);
+  expect(errors).toEqual([]);
+});

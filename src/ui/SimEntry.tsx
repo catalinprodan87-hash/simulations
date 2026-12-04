@@ -4,11 +4,12 @@ import { loadSimulation } from '../data/load';
 import { assumptionReasoning } from '../data/query';
 import type { SimulationData } from '../data/schema';
 import './SimEntry.css';
+import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from './LoadError';
 
 export function SimEntry() {
   const { id = '' } = useParams();
   const [data, setData] = useState<SimulationData>();
-  const [error, setError] = useState<string>();
+  const [error, setError] = useState<LoadFailure>();
   const [choosing, setChoosing] = useState(false);
   const [whyOpen, setWhyOpen] = useState<string>();
   const base = `/sim/${id}`;
@@ -20,7 +21,7 @@ export function SimEntry() {
     let live = true;
     loadSimulation(id).then(
       (d) => live && setData(d),
-      (e: unknown) => live && setError(e instanceof Error ? e.message : String(e)),
+      (e: unknown) => live && setError(loadFailure(e)),
     );
     return () => {
       live = false;
@@ -32,12 +33,8 @@ export function SimEntry() {
       <Link to="/" className="entry__back">
         Back to all simulations
       </Link>
-      <h1 className="entry__title">{data?.manifest.title ?? (error ? 'Simulation not found' : 'Loading')}</h1>
-      {error && (
-        <p className="entry__status" role="alert">
-          Could not load this simulation: {error}
-        </p>
-      )}
+      <h1 className="entry__title">{data?.manifest.title ?? (error ? loadFailureTitle(error) : 'Loading')}</h1>
+      {error && <LoadError kind={error} />}
       {!data && !error && <p className="entry__status">Loading the simulation…</p>}
       {data && (
         <>

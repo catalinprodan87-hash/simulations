@@ -10,12 +10,13 @@ import { Panel } from './Panel';
 import { Sheet } from './Sheet';
 import { Timeline } from './Timeline';
 import './Explore.css';
+import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from './LoadError';
 
 export function ExploreScreen() {
   const { id = '' } = useParams();
   const [params] = useSearchParams();
   const [data, setData] = useState<SimulationData>();
-  const [error, setError] = useState<string>();
+  const [error, setError] = useState<LoadFailure>();
   const [state, dispatch] = useReducer(timelineReducer, params, startStateFromParams);
   const [characterId, setCharacterId] = useState<string>();
   const [figure, setFigure] = useState<FigureCardProps>();
@@ -24,7 +25,7 @@ export function ExploreScreen() {
     let live = true;
     loadSimulation(id).then(
       (d) => live && setData(d),
-      (e: unknown) => live && setError(e instanceof Error ? e.message : String(e)),
+      (e: unknown) => live && setError(loadFailure(e)),
     );
     return () => {
       live = false;
@@ -37,18 +38,14 @@ export function ExploreScreen() {
         <Link to={`/sim/${id}`} className="explore__back">
           {data ? `${data.manifest.title} home` : 'Back'}
         </Link>
-        <h1 className="explore__title">{data?.manifest.title ?? (error ? 'Simulation not found' : 'Loading')}</h1>
+        <h1 className="explore__title">{data?.manifest.title ?? (error ? loadFailureTitle(error) : 'Loading')}</h1>
         {data && (
           <Link to={`/sim/${id}/compare?year=${state.year}&level=${state.level}`} className="explore__compare">
             Compare futures
           </Link>
         )}
       </header>
-      {error && (
-        <p className="explore__status explore__status--error" role="alert">
-          Could not load this simulation: {error}
-        </p>
-      )}
+      {error && <LoadError kind={error} />}
       {!data && !error && <p className="explore__status">Loading the simulation…</p>}
       {data && (
         <>

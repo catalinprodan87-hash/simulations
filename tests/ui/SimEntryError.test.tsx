@@ -16,9 +16,25 @@ describe('SimEntry error state', () => {
         </Routes>
       </MemoryRouter>,
     );
-    expect(await screen.findByRole('alert')).toHaveTextContent(/manifest/);
+    expect(await screen.findByRole('alert')).toHaveTextContent(/Check the link/);
+    expect(screen.getByRole('alert')).not.toHaveTextContent(/manifest/);
     expect(screen.getByRole('heading', { level: 1, name: 'Simulation not found' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Watch a future/ })).toBeNull();
     expect(screen.queryByRole('link', { name: /Explore freely/ })).toBeNull();
+  });
+  it('a failed download says to check the connection, not the link', async () => {
+    clearSimulationCache();
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async () => {
+      throw new TypeError('Failed to fetch');
+    });
+    render(
+      <MemoryRouter initialEntries={['/sim/offline']}>
+        <Routes>
+          <Route path="/sim/:id" element={<SimEntry />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    expect(await screen.findByRole('alert')).toHaveTextContent(/Check your connection/);
+    expect(screen.getByRole('heading', { level: 1, name: 'Could not load the simulation' })).toBeInTheDocument();
   });
 });

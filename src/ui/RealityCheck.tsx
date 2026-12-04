@@ -8,6 +8,7 @@ import { realityBadge, type RealityBadge } from '../sim/realityCheck';
 import { CONFIDENCE_LABELS, LEVEL_NAMES, formatValue } from './labels';
 import './Chart.css';
 import './Reality.css';
+import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from './LoadError';
 
 const BADGE_TEXT: Record<RealityBadge, string> = { close: 'Close', off: 'Off', 'way-off': 'Way off' };
 const NOTICE = 'Starts in 2027: 2026 is the starting point, built from published figures, so the simulation matches it by design.';
@@ -93,13 +94,13 @@ export function RealityCheck({ id, data }: { id: string; data: SimulationData })
 export function RealityCheckScreen() {
   const { id = '' } = useParams();
   const [data, setData] = useState<SimulationData>();
-  const [error, setError] = useState<string>();
+  const [error, setError] = useState<LoadFailure>();
 
   useEffect(() => {
     let live = true;
     loadSimulation(id).then(
       (d) => live && setData(d),
-      (e: unknown) => live && setError(e instanceof Error ? e.message : String(e)),
+      (e: unknown) => live && setError(loadFailure(e)),
     );
     return () => {
       live = false;
@@ -115,12 +116,10 @@ export function RealityCheckScreen() {
             <Link to={`/sim/${id}`} className="explore__back">
               Back
             </Link>
-            <h1 className="explore__title">{error ? 'Simulation not found' : 'Reality check'}</h1>
+            <h1 className="explore__title">{error ? loadFailureTitle(error) : 'Reality check'}</h1>
           </header>
           {error ? (
-            <p className="explore__status explore__status--error" role="alert">
-              Could not load this simulation: {error}
-            </p>
+            <LoadError kind={error} />
           ) : (
             <p className="explore__status">Loading the simulation…</p>
           )}

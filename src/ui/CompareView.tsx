@@ -13,6 +13,7 @@ import { LEVELS } from '../data/schema';
 import './Timeline.css';
 import './Panel.css';
 import './Compare.css';
+import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from './LoadError';
 
 const TOP_N = 3;
 
@@ -214,7 +215,7 @@ export function CompareScreen() {
   const { id = '' } = useParams();
   const [params, setParams] = useSearchParams();
   const [data, setData] = useState<SimulationData>();
-  const [error, setError] = useState<string>();
+  const [error, setError] = useState<LoadFailure>();
   const { year, level } = startStateFromParams(params);
   // Compare defaults to the end of the road, not the first year.
   const shownYear = parseYearParam(params.get('year')) !== null ? year : LAST_YEAR;
@@ -223,7 +224,7 @@ export function CompareScreen() {
     let live = true;
     loadSimulation(id).then(
       (d) => live && setData(d),
-      (e: unknown) => live && setError(e instanceof Error ? e.message : String(e)),
+      (e: unknown) => live && setError(loadFailure(e)),
     );
     return () => {
       live = false;
@@ -236,9 +237,10 @@ export function CompareScreen() {
   return (
     <main className="explore compare">
       {error && (
-        <p className="explore__status explore__status--error" role="alert">
-          Could not load this simulation: {error}
-        </p>
+        <>
+          <h1 className="explore__title">{loadFailureTitle(error)}</h1>
+          <LoadError kind={error} />
+        </>
       )}
       {!data && !error && <p className="explore__status">Loading the simulation…</p>}
       {data && (
