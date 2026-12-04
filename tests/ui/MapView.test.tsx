@@ -394,6 +394,30 @@ describe('MapView', () => {
       vi.unstubAllGlobals();
     });
 
+    it('with a camera, a manual zoom into another band neither changes the level nor glides', async () => {
+      fake.state.last = undefined;
+      const onZoomLevel = vi.fn();
+      render(view({ camera: camA, onZoomLevel }));
+      await mapReady();
+      const map = fake.state.last!;
+      map.zoom = 6;
+      map.center = { lng: 100, lat: 0 };
+      act(() => map.emit('zoomend'));
+      expect(onZoomLevel).not.toHaveBeenCalled();
+      expect(map.eased).toHaveLength(0);
+    });
+
+    it('flies again for a new cameraKey even when the camera values are the same', async () => {
+      fake.state.last = undefined;
+      const { rerender } = render(view({ camera: camA, cameraKey: 0 }));
+      await mapReady();
+      const map = fake.state.last!;
+      rerender(view({ camera: { center: [...camA.center], zoom: camA.zoom }, cameraKey: 0 }));
+      expect(map.flown).toHaveLength(0);
+      rerender(view({ camera: { center: [...camA.center], zoom: camA.zoom }, cameraKey: 1 }));
+      expect(map.flown).toEqual([expect.objectContaining({ center: camA.center, zoom: camA.zoom })]);
+    });
+
     it('marks the highlighted characters, and only those, in the characters source', async () => {
       fake.state.last = undefined;
       render(view({ highlight: ['maria'] }));

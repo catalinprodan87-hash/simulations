@@ -1,5 +1,6 @@
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { memo } from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Story, StoryScene } from '../../src/data/schema';
@@ -10,7 +11,8 @@ import { makeData } from './makeData';
 // MapView needs WebGL: a stand-in records the props it is given and lets tests tap a person or a dot.
 const map = vi.hoisted(() => ({ calls: [] as Record<string, any>[] }));
 vi.mock('../../src/ui/MapView', () => ({
-  MapView: (props: Record<string, any>) => {
+  // memo, like the real MapView: it renders again only when a prop changes.
+  MapView: memo(function MapView(props: Record<string, any>) {
     map.calls.push(props);
     return (
       <section aria-label="Living map">
@@ -23,7 +25,7 @@ vi.mock('../../src/ui/MapView', () => ({
         {props.children}
       </section>
     );
-  },
+  }),
 }));
 const lastMap = () => map.calls[map.calls.length - 1];
 
@@ -83,6 +85,11 @@ describe('StoryPlayer', () => {
     expect(live()).toHaveTextContent('First narration.');
   });
 
+  it('speaks the year and place before the narration, inside the live region', () => {
+    setup();
+    expect(live().textContent).toBe('2026, World. First narration.');
+  });
+
   it('hands the map the scene as a paused timeline state, the camera and the focus characters', () => {
     setup();
     expect(lastMap().state).toEqual(sceneToTimeline(SCENES[0], 'ai-boom'));
@@ -136,7 +143,7 @@ describe('StoryPlayer', () => {
     observer.observe(region, { subtree: true, childList: true, characterData: true, attributes: true });
     advance(5_000);
     expect(region.innerHTML).toBe(before);
-    expect(region.textContent).toBe('First narration.');
+    expect(region.textContent).toBe('2026, World. First narration.');
     expect(changes).toEqual([]);
     observer.disconnect();
   });
@@ -210,7 +217,6 @@ describe('StoryPlayer', () => {
     advance(30_000);
     await user.click(screen.getByRole('button', { name: 'Close' }));
     expect(caption()).toHaveTextContent('2026 · World');
-    expect(screen.getByRole('button', { name: 'Play' })).toBeInTheDocument();
   });
 
   it('shows the focus characters with their age and that year\'s update, and opens their card', async () => {
@@ -282,11 +288,47 @@ describe('StoryPlayer', () => {
     unmount();
     expect(vi.getTimerCount()).toBe(0);
   });
+  it('renders the map O(scenes), not O(ticks): ticks inside a scene never re-render it', async () => {
+    const { user } = setup();
+    const before = map.calls.length;
+    advance(9_000); // 90 ticks, still scene 1
+    expect(map.calls.length).toBe(before);
+    await user.click(screen.getByRole('button', { name: 'Next scene' }));
+    expect(map.calls.length).toBeLessThanOrEqual(before + 1);
+  });
 
-  it('makes every control at least 44 px tall by class (styled in Story.css)', () => {
-    setup();
-    for (const name of ['Previous scene', 'Pause', 'Next scene'])
-      expect(screen.getByRole('button', { name })).toHaveClass('story__ctl');
-    expect(screen.getByRole('link', { name: 'Jump into Explore here' })).toHaveClass('story__jump');
+  it('gives the map the scene index as cameraKey', async () => {
+    const { user } = setup();
+    expect(lastMap().cameraKey).toBe(0);
+    await user.click(screen.getByRole('button', { name: 'Next scene' }));
+    expect(lastMap().cameraKey).toBe(1);
+  });
+
+  it('puts focus on the end panel heading when the story ends, then on Pause after Watch again', async () => {
+    const { user } = setup();
+    for (let i = 0; i < 3; i++) await user.click(screen.getByRole('button', { name: 'Next scene' }));
+    expect(screen.getByRole('heading', { name: 'End of this future' })).toHaveFocus();
+    await user.click(screen.getByRole('button', { name: 'Watch again' }));
+    expect(screen.getByRole('button', { name: 'Pause' })).toHaveFocus();
+  });
+
+  it('resumes after a sheet closes only if the story was playing when it opened', async () => {
+    const { user } = setup();
+    await user.click(screen.getByRole('button', { name: /Happiness/ }));
+    expect(screen.getByRole('button', { name: 'Play' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.getByRole('button', { name: 'Pause' })).toBeInTheDocument();
+    advance(10_500);
+    expect(caption()).toHaveTextContent('2030 · World');
+  });
+
+  it('stays paused after a sheet closes when the story was paused when it opened', async () => {
+    const { user } = setup();
+    await user.click(screen.getByRole('button', { name: 'Pause' }));
+    await user.click(screen.getByRole('button', { name: /Maria Ionescu/ }));
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.getByRole('button', { name: 'Play' })).toBeInTheDocument();
+    advance(30_000);
+    expect(caption()).toHaveTextContent('2026 · World');
   });
 });

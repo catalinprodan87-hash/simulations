@@ -1,4 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
+import { StorySchema, type Character, type IndicatorSeries, type Manifest } from '../src/data/schema';
+import { checkStory } from '../scripts/validate-data';
 import { expectNoHorizontalScroll, expectTouchTargets, mapReady, settled, snapshot, watchErrors } from './checks';
 
 /* Story mode, with the real app and real data. The real data has no stories yet, so the test serves one for ai-boom,
@@ -18,7 +20,11 @@ type Person = { id: string; level: string; name: string };
 
 async function buildStory(page: Page, baseURL: string) {
   const get = async (rel: string) => (await page.request.get(`${baseURL}simulations/mankind-2040/${rel}`)).json();
-  const [indicators, characters] = (await Promise.all([get('futures/ai-boom/indicators.json'), get('futures/ai-boom/characters.json')])) as [Series[], Person[]];
+  const [indicators, characters, manifest] = (await Promise.all([
+    get('futures/ai-boom/indicators.json'),
+    get('futures/ai-boom/characters.json'),
+    get('manifest.json'),
+  ])) as [Series[] & IndicatorSeries[], Person[] & Character[], Manifest];
   const scenes = Array.from({ length: SCENES }, (_, i) => {
     const level = LEVELS[i % 3];
     const year = 2026 + Math.round((i * 14) / (SCENES - 1));
@@ -28,13 +34,20 @@ async function buildStory(page: Page, baseURL: string) {
       year,
       level,
       camera: CAMERAS[level],
-      narration: `Scene ${i + 1}: ${year} at ${level} level. ${person.name} is in focus.`,
+      // The longest caption the rules allow, so the phone layout is tested at its tightest.
+      narration: `Scene ${i + 1}: ${year} at ${level} level. ${person.name} is in focus. `.padEnd(240, 'The story goes on. ').slice(0, 240),
       focusIndicators: here.map((s) => s.indicator),
       focusCharacters: [person.id],
       durationMs: SCENE_MS,
     };
   });
-  return { future: 'ai-boom', title: 'E2E story: the boom', scenes };
+  const story = StorySchema.parse({ future: 'ai-boom', title: 'E2E story: the boom', scenes });
+  // The mock must obey the same rules as real stories, so it cannot drift from them.
+  const errors: string[] = [];
+  checkStory('story.json', story, { manifest, indicators, characters }, errors);
+  expect(errors).toEqual([]);
+  expect(story.scenes.every((s) => s.narration.length === 240)).toBe(true);
+  return story;
 }
 
 test.beforeEach(async ({ page, baseURL }) => {
@@ -66,6 +79,10 @@ test('story mode: plays, steps, pauses, jumps into Explore and ends with choices
     const map = (await page.getByLabel('Living map').boundingBox())!;
     expect(map.height).toBeGreaterThanOrEqual(280);
     expect(map.y + map.height).toBeLessThan(view.height * 0.7);
+    // The map credit sits at the map's bottom edge, not floating over its middle.
+    const credit = (await page.locator('.maplibregl-ctrl-attrib').boundingBox())!;
+    expect(credit.y).toBeGreaterThan(map.y + map.height * 0.6);
+    expect(credit.y + credit.height).toBeLessThanOrEqual(map.y + map.height + 1);
   } else {
     const map = (await page.getByLabel('Living map').boundingBox())!;
     const card = (await when.boundingBox())!;

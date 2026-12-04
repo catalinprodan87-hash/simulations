@@ -197,9 +197,9 @@ function checkPopulationMix(file: string, mixes: PopulationMix[], errors: string
 }
 
 /** What a story's scenes are checked against; absent while that future's other files are still pending. */
-type StoryContext = { manifest?: Manifest; indicators?: IndicatorSeries[]; characters?: Character[] };
+export type StoryContext = { manifest?: Manifest; indicators?: IndicatorSeries[]; characters?: Character[] };
 
-function checkStory(file: string, story: Story, ctx: StoryContext, errors: string[]) {
+export function checkStory(file: string, story: Story, ctx: StoryContext, errors: string[]) {
   const n = story.scenes.length;
   const ms = story.scenes.reduce((a, s) => a + s.durationMs, 0);
   if (n < STORY_SCENES.min || n > STORY_SCENES.max || ms < STORY_MS.min || ms > STORY_MS.max)

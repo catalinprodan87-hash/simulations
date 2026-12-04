@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { FeatureCollection } from 'geojson';
 import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl';
 import type { Level, SimulationData } from '../data/schema';
@@ -47,6 +47,8 @@ type Props = {
   camera?: { center: [number, number]; zoom: number };
   /** Story mode: ids of the characters in focus, drawn with an extra ring. */
   highlight?: string[];
+  /** Story mode: changes with each scene, so a scene whose camera equals the last one still flies there (the visitor may have moved the map). */
+  cameraKey?: number;
   children?: ReactNode;
 };
 
@@ -112,7 +114,7 @@ const prefersReducedMotion = () =>
  * The living map: OpenFreeMap tiles, a drifting crowd built from the population mix, and the named characters.
  * The panel is passed as children, so it keeps working when the map cannot load.
  */
-export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectFigure, camera, highlight, children }: Props) {
+export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectFigure, camera, highlight, cameraKey, children }: Props) {
   const { future, year, level } = state;
   const box = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap>();
@@ -179,6 +181,8 @@ export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectF
         m.on('zoomend', (e) => {
           // Camera moves the map made itself carry OWN_MOVE as event data (a level flight, finished or cut short).
           if ((e as unknown as { ownMove?: boolean } | undefined)?.ownMove) return;
+          // A story's scene decides the level and the camera: a manual zoom changes neither.
+          if (cameraRef.current) return;
           const next = levelForZoom(m.getZoom());
           if (next === levelRef.current) return;
           callbacks.current.onZoomLevel(next);
@@ -235,7 +239,7 @@ export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectF
     const target = { center: [camLng, camLat] as [number, number], zoom: camZoom };
     if (prefersReducedMotion()) map.jumpTo(target, OWN_MOVE);
     else map.flyTo({ ...target, essential: true }, OWN_MOVE);
-  }, [camLng, camLat, camZoom]);
+  }, [camLng, camLat, camZoom, cameraKey]);
 
   // Named characters at the level in view. The highlight is joined to a string so a new array of the same ids changes nothing.
   const highlightKey = highlight?.join('|') ?? '';
@@ -347,4 +351,4 @@ export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectF
       {children}
     </>
   );
-}
+});

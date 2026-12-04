@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ageIn, getCharacterUpdate, getIndicator, trendArrow } from '../data/query';
 import { FUTURE_IDS, type FutureId, type SimulationData } from '../data/schema';
@@ -65,14 +65,34 @@ export function StoryPlayer({ id, data, future }: Props) {
     if (ended) endRef.current?.focus();
   }, [ended]);
 
-  // Someone reading a chart or a card should not have the story move on under them.
-  const open = <T,>(set: (v: T) => void) => (v: T) => {
+  // Someone reading a chart or a card should not have the story move on under them: pause, and when the sheet
+  // closes carry on only if it was playing when the sheet opened. These callbacks never change, so the map is not re-rendered by ticks.
+  const playingRef = useRef(state.playing);
+  playingRef.current = state.playing;
+  const resumeRef = useRef(false);
+  const pauseForSheet = useCallback(() => {
+    resumeRef.current = playingRef.current;
     dispatch({ type: 'pause' });
-    set(v);
-  };
-  const openChart = open(setChartId);
-  const openCharacter = open(setCharacterId);
-  const openFigure = open(setFigure);
+  }, []);
+  const closeSheet = useCallback((clear: () => void) => {
+    clear();
+    if (resumeRef.current) dispatch({ type: 'play' });
+    resumeRef.current = false;
+  }, []);
+  const openChart = useCallback((v: string) => { pauseForSheet(); setChartId(v); }, [pauseForSheet]);
+  const openCharacter = useCallback((v: string) => { pauseForSheet(); setCharacterId(v); }, [pauseForSheet]);
+  const openFigure = useCallback((v: FigureCardProps) => { pauseForSheet(); setFigure(v); }, [pauseForSheet]);
+  const ignoreZoom = useCallback(() => {}, []);
+
+  // After "Watch again" focus goes to Pause, not to the button that vanished.
+  const playRef = useRef<HTMLButtonElement>(null);
+  const restarted = useRef(false);
+  useEffect(() => {
+    if (restarted.current && !ended) {
+      restarted.current = false;
+      playRef.current?.focus();
+    }
+  }, [ended]);
 
   const focusIndicators = scene.focusIndicators.flatMap((iid) => data.manifest.indicators.filter((d) => d.id === iid));
   const people = data.futures[future].characters;
@@ -103,7 +123,8 @@ export function StoryPlayer({ id, data, future }: Props) {
             state={timeline}
             camera={scene.camera}
             highlight={scene.focusCharacters}
-            onZoomLevel={() => {}}
+            cameraKey={state.index}
+            onZoomLevel={ignoreZoom}
             onSelectCharacter={openCharacter}
             onSelectFigure={openFigure}
           />
@@ -135,7 +156,10 @@ export function StoryPlayer({ id, data, future }: Props) {
                     </Link>
                   </li>
                   <li>
-                    <button type="button" className="story__link story__again" onClick={() => dispatch({ type: 'restart' })}>
+                    <button type="button" className="story__link story__again" onClick={() => {
+                        restarted.current = true;
+                        dispatch({ type: 'restart' });
+                      }}>
                       Watch again
                     </button>
                   </li>
@@ -148,6 +172,9 @@ export function StoryPlayer({ id, data, future }: Props) {
                 </h2>
                 {/* Changes once per scene, never on a tick, so a screen reader announces each scene once. */}
                 <p className="story__narration" aria-live="polite" aria-atomic="true">
+                  <span className="visually-hidden">
+                    {year}, {LEVEL_NAMES[level]}.{' '}
+                  </span>
                   {scene.narration}
                 </p>
               </>
@@ -169,6 +196,7 @@ export function StoryPlayer({ id, data, future }: Props) {
               </button>
               <button
                 type="button"
+                ref={playRef}
                 className="story__ctl story__ctl--main"
                 onClick={() => dispatch({ type: state.playing ? 'pause' : 'play' })}
               >
@@ -235,17 +263,17 @@ export function StoryPlayer({ id, data, future }: Props) {
       </div>
 
       {chartDef && (
-        <Sheet title={`${chartDef.label} (${chartDef.unit})`.replace(/ \(\)$/, '')} onClose={() => setChartId(undefined)}>
+        <Sheet title={`${chartDef.label} (${chartDef.unit})`.replace(/ \(\)$/, '')} onClose={() => closeSheet(() => setChartId(undefined))}>
           <IndicatorChart data={data} indicatorId={chartDef.id} level={level} future={future} year={year} />
         </Sheet>
       )}
       {character && (
-        <Sheet title={character.name} onClose={() => setCharacterId(undefined)}>
+        <Sheet title={character.name} onClose={() => closeSheet(() => setCharacterId(undefined))}>
           <CharacterCard character={character} year={year} />
         </Sheet>
       )}
       {figure && (
-        <Sheet title="Someone on the map" onClose={() => setFigure(undefined)}>
+        <Sheet title="Someone on the map" onClose={() => closeSheet(() => setFigure(undefined))}>
           <FigureCard {...figure} />
         </Sheet>
       )}

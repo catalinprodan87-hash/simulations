@@ -261,9 +261,3 @@
     transition: width 120ms linear;
   }
 }
-
-/* Phone: no bottom sheet covers this map, so its licence credit stays at the map's bottom edge. */
-.story--phone .maplibregl-ctrl-bottom-right {
-  top: auto;
-  bottom: 0;
-}
