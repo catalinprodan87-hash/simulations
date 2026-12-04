@@ -1,4 +1,4 @@
-import { ageIn, assumptionReasoning, assumptionText, getCharacterUpdate, indicatorListed, indicatorsAtLevel, sourceTitle, getHeadlines, getIndicator, getSeries, trendArrow } from '../../src/data/query';
+import { ageIn, diedBy, nameAndAge, assumptionReasoning, assumptionText, getCharacterUpdate, indicatorListed, indicatorsAtLevel, sourceTitle, getHeadlines, getIndicator, getSeries, trendArrow } from '../../src/data/query';
 import { makeData } from '../ui/makeData';
 
 const d = makeData();
@@ -62,6 +62,21 @@ describe('level and lookup queries', () => {
     expect(assumptionText(d, undefined)).toBeUndefined();
     expect(assumptionReasoning(d, 'a-like')).toBe('Plain-English reasoning for odds');
     expect(assumptionReasoning(d, 'zz')).toBeUndefined();
+  });
+  it('diedBy is true from the death year on, and never for someone with no death year', () => {
+    const maria = d.futures['ai-boom'].characters[0];
+    const late = { ...maria, diedYear: 2032 };
+    expect(diedBy(maria, 2040)).toBe(false);
+    expect(diedBy(late, 2031)).toBe(false);
+    expect(diedBy(late, 2032)).toBe(true);
+    expect(diedBy(late, 2040)).toBe(true);
+  });
+  it('nameAndAge gives the living age, or the death year and age at death', () => {
+    const maria = d.futures['ai-boom'].characters[0];
+    const late = { ...maria, diedYear: 2032 };
+    expect(nameAndAge(maria, 2030)).toBe('Maria Ionescu, 44');
+    expect(nameAndAge(late, 2031)).toBe('Maria Ionescu, 45');
+    expect(nameAndAge(late, 2035)).toBe('Maria Ionescu, died 2032 aged 46');
   });
   it('ageIn adds the years since the first year to the 2026 age', () => {
     const maria = d.futures['ai-boom'].characters[0];

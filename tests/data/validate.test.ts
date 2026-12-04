@@ -218,6 +218,19 @@ describe('validateSimulation', () => {
       expect(errorsFor(dir).join('\n')).toContain("scene 2 focus character 'c01' lives at world, not romania");
     });
 
+    it('a focus character who has already died by the scene year → "died in"', () => {
+      const dir = copyFixture();
+      // Scene 4 (2029, world) follows c01; c01 dies in 2028 in this copy.
+      mutate(dir, 'futures/ai-boom/characters.json', (d) => (d.find((c: any) => c.id === 'c01').diedYear = 2028));
+      expect(errorsFor(dir).join('\n')).toContain("scene 4 focus character 'c01' died in 2028");
+    });
+
+    it('a death year outside 2027–2040 → schema error naming "diedYear"', () => {
+      const dir = copyFixture();
+      mutate(dir, 'futures/ai-boom/characters.json', (d) => (d[0].diedYear = 2026));
+      expect(errorsFor(dir).join('\n')).toContain('diedYear');
+    });
+
     it('a camera zoom outside the scene level band → "camera zoom"', () => {
       const dir = copyFixture();
       mutate(dir, story(dir), (d) => (d.scenes[0].camera.zoom = 7)); // a world scene zoomed to the Romania band

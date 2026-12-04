@@ -1,9 +1,10 @@
 import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { FeatureCollection } from 'geojson';
-import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl';
+import type { DataDrivenPropertyValueSpecification, GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl';
 import type { Level, SimulationData } from '../data/schema';
 import { LEVEL_BOUNDS, drift, figureCount, generateFigures, type Figure } from '../sim/figures';
 import { LEVEL_VIEWS, levelForZoom } from '../sim/level';
+import { diedBy } from '../data/query';
 import type { TimelineState } from '../sim/timeline';
 import type { FigureCardProps } from './FigureCard';
 import { PHONE_QUERY } from './media';
@@ -64,6 +65,9 @@ function figureFeatures(figures: Figure[], t: number, amp: number): FeatureColle
   };
 }
 
+/** Someone who has died keeps a faded marker, so the family's update can still be opened from the map. */
+const FADE_DEAD: DataDrivenPropertyValueSpecification<number> = ['case', ['==', ['get', 'dead'], true], 0.4, 1];
+
 function addLayers(map: MapLibreMap) {
   map.addSource('figures', { type: 'geojson', data: EMPTY });
   map.addLayer({
@@ -89,9 +93,16 @@ function addLayers(map: MapLibreMap) {
     id: 'characters-halo',
     type: 'circle',
     source: 'characters',
-    paint: { 'circle-radius': 10, 'circle-color': '#ffffff', 'circle-stroke-color': '#16202b', 'circle-stroke-width': 2 },
+    paint: {
+      'circle-radius': 10,
+      'circle-color': '#ffffff',
+      'circle-stroke-color': '#16202b',
+      'circle-stroke-width': 2,
+      'circle-opacity': FADE_DEAD,
+      'circle-stroke-opacity': FADE_DEAD,
+    },
   });
-  map.addLayer({ id: 'characters', type: 'circle', source: 'characters', paint: { 'circle-radius': 5, 'circle-color': '#16202b' } });
+  map.addLayer({ id: 'characters', type: 'circle', source: 'characters', paint: { 'circle-radius': 5, 'circle-color': '#16202b', 'circle-opacity': FADE_DEAD } });
   map.addLayer({
     id: 'character-names',
     type: 'symbol',
@@ -104,7 +115,7 @@ function addLayers(map: MapLibreMap) {
       'text-anchor': 'top',
       'text-optional': true,
     },
-    paint: { 'text-color': '#16202b', 'text-halo-color': '#ffffff', 'text-halo-width': 1.5 },
+    paint: { 'text-color': '#16202b', 'text-halo-color': '#ffffff', 'text-halo-width': 1.5, 'text-opacity': FADE_DEAD },
   });
 }
 
@@ -242,6 +253,8 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
     else map.flyTo({ ...target, essential: true }, OWN_MOVE);
   }, [camLng, camLat, camZoom, cameraKey]);
 
+  const anyDead = data.futures[future].characters.some((c) => c.level === level && diedBy(c, year));
+
   // Named characters at the level in view. The highlight is joined to a string so a new array of the same ids changes nothing.
   const highlightKey = highlight?.join('|') ?? '';
   useEffect(() => {
@@ -252,10 +265,10 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
       features: people.map((c) => ({
         type: 'Feature',
         geometry: { type: 'Point', coordinates: c.home },
-        properties: { id: c.id, name: c.name.split(' ')[0], focus: highlightKey.split('|').includes(c.id) },
+        properties: { id: c.id, name: c.name.split(' ')[0], focus: highlightKey.split('|').includes(c.id), dead: diedBy(c, year) },
       })),
     });
-  }, [ready, data, future, level, highlightKey]);
+  }, [ready, data, future, level, year, highlightKey]);
 
   // The crowd for this future, level and year (capped on phones; rotating a phone or resizing re-checks the cap).
   const [count, setCount] = useState(crowdSize);
@@ -346,6 +359,9 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
               <li><span className="map__dot map__dot--ok" aria-hidden="true" /> feeling ok</li>
               <li><span className="map__dot map__dot--low" aria-hidden="true" /> feeling low</li>
               <li><span className="map__dot map__dot--person" aria-hidden="true" /> a named person</li>
+              {anyDead && (
+                <li><span className="map__dot map__dot--person map__dot--died" aria-hidden="true" /> a named person who has died</li>
+              )}
             </ul>
           </>
         )}

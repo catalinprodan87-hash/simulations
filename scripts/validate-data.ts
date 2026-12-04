@@ -243,6 +243,8 @@ export function checkStory(file: string, story: Story, ctx: StoryContext, errors
       const c = ctx.characters.find((x) => x.id === id);
       if (!c) errors.push(`${file}: ${at} focus character '${id}' is not in ${file.replace('story.json', 'characters.json')}`);
       else if (c.level !== s.level) errors.push(`${file}: ${at} focus character '${id}' lives at ${c.level}, not ${s.level}`);
+      else if (c.diedYear !== undefined && s.year >= c.diedYear)
+        errors.push(`${file}: ${at} focus character '${id}' died in ${c.diedYear}; a scene cannot follow them after that`);
     }
   });
 

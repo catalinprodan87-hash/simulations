@@ -458,6 +458,18 @@ describe('MapView', () => {
       expect(feats.filter((f) => f.properties.focus)).toHaveLength(1);
     });
 
+    it('marks a person as dead from their death year, so the map can fade their marker', async () => {
+      fake.state.last = undefined;
+      const d = makeData();
+      d.futures['ai-boom'].characters = [{ ...d.futures['ai-boom'].characters[0], diedYear: 2028 }];
+      render(view({ data: d }));
+      await mapReady();
+      act(() => fake.state.last!.emit('load'));
+      const feats = fake.state.lastData.characters.features as { properties: { dead: boolean } }[];
+      expect(feats[0].properties.dead).toBe(true);
+      expect(screen.getByText('a named person who has died')).toBeInTheDocument();
+    });
+
     it('without a highlight, nobody is marked', async () => {
       fake.state.last = undefined;
       render(view({}));

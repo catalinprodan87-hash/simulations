@@ -80,6 +80,17 @@ describe('CompareView', () => {
     screen.getAllByRole('region').forEach((c) => expect(c).toHaveTextContent('Maria in 2030: story'));
   });
 
+  it('marks a death only in the futures where the person has died by that year', () => {
+    setup({
+      mutate: (d) => {
+        d.futures.fractured.characters = [{ ...d.futures.fractured.characters[0], diedYear: 2029 }];
+      },
+    });
+    const [boom, fractured] = screen.getAllByRole('region');
+    expect(within(fractured).getByRole('heading', { name: 'Maria Ionescu, died 2029' })).toBeInTheDocument();
+    expect(within(boom).getByRole('heading', { name: 'Maria Ionescu' })).toBeInTheDocument();
+  });
+
   it('omits characters that are not in all three futures', () => {
     setup({
       mutate: (d) => {

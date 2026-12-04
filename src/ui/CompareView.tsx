@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { assumptionReasoning, getCharacterUpdate, getHeadlines, getIndicator, indicatorsAtLevel } from '../data/query';
+import { assumptionReasoning, diedBy, getCharacterUpdate, getHeadlines, getIndicator, indicatorsAtLevel } from '../data/query';
 import { loadSimulation } from '../data/load';
 import { FIRST_YEAR, FUTURE_IDS, KEY_INDICATORS, LAST_YEAR } from '../data/schema';
 import type { FutureId, Level, SimulationData, Year } from '../data/schema';
@@ -128,6 +128,8 @@ export function CompareView({ id, data, year, level, onYearChange, onLevelChange
         {futures.map((f) => {
           const headline = getHeadlines(data, f.id, level, year)[0];
           const update = character ? getCharacterUpdate(data, f.id, character.id, year) : undefined;
+          // Death years can differ between futures, so read this future's own record of the person.
+          const own = character ? data.futures[f.id].characters.find((x) => x.id === character.id) : undefined;
           return (
             <section key={f.id} className="compare__col" aria-labelledby={`col-${f.id}`}>
               <h2 className="compare__title" id={`col-${f.id}`}>
@@ -192,7 +194,9 @@ export function CompareView({ id, data, year, level, onYearChange, onLevelChange
               </ul>
               {character && (
                 <div className="compare__person">
-                  <h3 className="panel__sub">{character.name}</h3>
+                  <h3 className="panel__sub">
+                    {own?.diedYear !== undefined && diedBy(own, year) ? `${character.name}, died ${own.diedYear}` : character.name}
+                  </h3>
                   <p>{update ?? 'No update this year.'}</p>
                 </div>
               )}

@@ -138,6 +138,8 @@ export const CharacterSchema = z.object({
     bio: z.string(),
   }),
   archetype: nonEmpty,
+  /** The year this person dies in this future, when the life plan's base-rate draws say so; updates after it are written from the family's view. */
+  diedYear: z.number().int().min(2027).max(2040).optional(),
   years: byYear(z.string()),
 });
 

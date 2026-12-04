@@ -1,15 +1,17 @@
-import { ageIn } from '../data/query';
+import { ageIn, diedBy } from '../data/query';
 import { YEARS } from '../data/schema';
 import type { Character, Year } from '../data/schema';
 import { LEVEL_NAMES } from './labels';
 
 export function CharacterCard({ character, year }: { character: Character; year: Year }) {
   const { profile } = character;
-  const age = ageIn(character, year);
   return (
     <div className="card">
       <p className="card__meta">
-        Age {age} in {year} · {LEVEL_NAMES[character.level]}
+        {character.diedYear !== undefined && diedBy(character, year)
+          ? `Died in ${character.diedYear}, aged ${ageIn(character, character.diedYear)}`
+          : `Age ${ageIn(character, year)} in ${year}`}{' '}
+        · {LEVEL_NAMES[character.level]}
       </p>
       <dl className="card__profile">
         <dt>Job</dt>

@@ -151,6 +151,7 @@
       "bio": "Near Nyeri, Kenya. Rain patterns are getting harder to read. Income: low."
     },
     "archetype": "world-60+-farming",
+    "diedYear": 2032,
     "years": {
       "2026": "The long rains came three weeks late again. Grace replanted half her avocado seedlings and borrowed from her savings group to pay her grandson Brian's school fees.",
       "2027": "The rains come closer to time, and Grace's replanted avocado seedlings take. Her daughter, Njeri, sends money from her job abroad for Brian's school shoes.",
@@ -593,6 +594,7 @@
       "bio": "Suceava. Away three weeks out of four. Income: middle."
     },
     "archetype": "romania-45-59-transport",
+    "diedYear": 2030,
     "years": {
       "2026": "Vasile drives refrigerated loads between Romania, Germany and Italy, three weeks out of four. Diesel costs hit his company hard this spring and two colleagues were let go.",
       "2027": "Romania edges out of recession, and Vasile's refrigerated routes stay busy. He drives three weeks out of four and sleeps badly in the cab.",
@@ -729,6 +731,7 @@
       "bio": "Pantelimon, Sector 2. The pension alone doesn't cover her medicines. Income: low."
     },
     "archetype": "bucharest-60+-retired",
+    "diedYear": 2029,
     "years": {
       "2026": "Dumitru drove metro trains for 31 years; now he works nights as a security guard. Two pensions no longer cover his wife Mariana's medicines and the rising heating bill.",
       "2027": "Heating bills fall by winter, which gives Dumitru a little room, but his night shifts as a guard still pay for Mariana's medicines.",
@@ -865,6 +868,7 @@
       "bio": "Drumul Taberei, Sector 6. Drove a taxi for 20 years before the apps. Income: low-middle."
     },
     "archetype": "bucharest-45-59-transport",
+    "diedYear": 2037,
     "years": {
       "2026": "Cristian drives for two ride-hailing apps from Drumul Taberei. Fuel went up and fares didn't, so he now works until midnight to earn what he made last year.",
       "2027": "Fuel gets cheaper after the Iran deal, and Cristian can stop driving at ten instead of midnight. Alex, 21, is in his last year at university.",

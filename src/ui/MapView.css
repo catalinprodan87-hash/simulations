@@ -170,3 +170,8 @@
   font-size: 11px;
   line-height: 16px;
 }
+
+/* Matches the faded marker on the map (FADE_DEAD in MapView.tsx). */
+.map__dot--died {
+  opacity: 0.4;
+}

@@ -61,3 +61,10 @@ export const assumptionReasoning = (d: SimulationData, id: string | undefined): 
 
 /** A character's age in the given year. */
 export const ageIn = (c: Character, year: Year): number => c.age2026 + year - FIRST_YEAR;
+
+/** True from the year the person dies (in this future) onwards. */
+export const diedBy = (c: Character, year: Year): boolean => c.diedYear !== undefined && year >= c.diedYear;
+
+/** "Name, 44", or "Name, died 2032 aged 46" once the person has died. */
+export const nameAndAge = (c: Character, year: Year): string =>
+  c.diedYear !== undefined && diedBy(c, year) ? `${c.name}, died ${c.diedYear} aged ${ageIn(c, c.diedYear)}` : `${c.name}, ${ageIn(c, year)}`;

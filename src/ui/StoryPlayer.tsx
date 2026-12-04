@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ageIn, getCharacterUpdate, getIndicator, trendArrow } from '../data/query';
+import { getCharacterUpdate, nameAndAge, getIndicator, trendArrow } from '../data/query';
 import { FUTURE_IDS, type FutureId, type SimulationData } from '../data/schema';
 import { initialStory, sceneToTimeline, storyEnded, storyProgress, storyReducer } from '../sim/story';
 import { CharacterCard } from './CharacterCard';
@@ -247,7 +247,7 @@ export function StoryPlayer({ id, data, future }: Props) {
                 <li key={c.id}>
                   <button type="button" className="person" onClick={() => openCharacter(c.id)}>
                     <span className="person__name">
-                      {c.name}, {ageIn(c, year)}
+                      {nameAndAge(c, year)}
                     </span>
                     <span className="person__update">{getCharacterUpdate(data, future, c.id, year) ?? 'No update this year.'}</span>
                   </button>

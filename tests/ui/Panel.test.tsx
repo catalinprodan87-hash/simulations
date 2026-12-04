@@ -136,6 +136,18 @@ describe('Panel', () => {
     expect(dialog.querySelector('[aria-current="true"]')).toHaveTextContent('2030');
   });
 
+  it('shows someone who has died with their death year and age at death, in the list and on the card', async () => {
+    const d = makeData();
+    d.futures['ai-boom'].characters = [{ ...d.futures['ai-boom'].characters[0], diedYear: 2028 }];
+    render(<Panel data={d} state={state} />);
+    const person = screen.getByRole('button', { name: /Maria Ionescu/ });
+    expect(person).toHaveTextContent('Maria Ionescu, died 2028 aged 42');
+    await userEvent.click(person);
+    const dialog = screen.getByRole('dialog', { name: /Maria Ionescu/ });
+    expect(within(dialog).getByText(/Died in 2028, aged 42/)).toBeInTheDocument();
+    expect(within(dialog).queryByText(/Age 44/)).toBeNull();
+  });
+
   it('opens the character a map tap chose, and reports the close', async () => {
     const onCharacterChange = vi.fn();
     render(<Panel data={data} state={state} characterId="maria" onCharacterChange={onCharacterChange} />);

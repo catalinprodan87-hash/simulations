@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ageIn, getCharacterUpdate, getHeadlines, getIndicator, indicatorListed, indicatorsAtLevel, trendArrow } from '../data/query';
+import { getCharacterUpdate, nameAndAge, getHeadlines, getIndicator, indicatorListed, indicatorsAtLevel, trendArrow } from '../data/query';
 import type { SimulationData } from '../data/schema';
 import type { TimelineState } from '../sim/timeline';
 import { CharacterCard } from './CharacterCard';
@@ -107,7 +107,7 @@ export function Panel({ data, state, characterId, onCharacterChange, chartId: sh
           <li key={c.id}>
             <button type="button" className="person" onClick={() => setCharId(c.id)}>
               <span className="person__name">
-                {c.name}, {ageIn(c, year)}
+                {nameAndAge(c, year)}
               </span>
               <span className="person__update">{getCharacterUpdate(data, future, c.id, year) ?? 'No update this year.'}</span>
             </button>

@@ -117,7 +117,7 @@ Births ↓  Rent ↑  Jobs automated 31%  Happiness 6.1 →
   futures/<id>/
     indicators.json      {level, indicator, year → value, confidence, source|assumption}
     headlines.json       {year, level, theme, title, blurb}
-    characters.json      {id, level, home coords, profile, archetype, years: {year → update}}
+    characters.json      {id, level, home coords, profile, archetype, diedYear?, years: {year → update}}
     population-mix.json  {level, year → distributions used to generate background figures}
     story.json           story-mode script: scenes → {year, level, camera, narration, focus}
   archetypes.json        "Your 2040" archetypes: {age band, job family, place} → per-future life path
@@ -151,7 +151,7 @@ UN World Population Prospects · IMF World Economic Outlook · World Bank · OEC
 
 ### 12.1 Story mode (main focus)
 - One narrated auto-play per future, **about 3 minutes**, 2026 → 2040.
-- Built as **scenes** (about 12–18 per future): each sets the year, flies the map camera (World → Romania → Bucharest and back), shows a short narration caption, highlights 1–3 indicators and follows one or two named characters.
+- Built as **scenes** (about 12–18 per future): each sets the year, flies the map camera (World → Romania → Bucharest and back), shows a short narration caption, highlights 1–3 indicators and follows one or two named characters (never one who has died by that year).
 - An arc per future: opening (2026, shared start) → turning point(s) → consequences → **2040 epilogue** comparing where the 3 levels ended up.
 - Controls: play/pause, next/previous scene, "jump into Explore here" (opens Explore at the same year, level and future).
 - Narration is text captions in v1 (no audio). Audio voice-over is a later option.

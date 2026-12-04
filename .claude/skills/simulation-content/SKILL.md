@@ -51,6 +51,7 @@ sources.json entry: `{id, title, publisher, year, url}`.
 - **No default arcs.** No recovery endings, redemptions or tidy resolutions unless the plan says so. A life that gets worse and stays worse is as valid as one that improves; protecting characters from vulnerable groups from bad outcomes is itself a distortion. Avoid stereotypes through specific detail, not through better luck.
 - **Different futures, different endings.** For the same character, final-year situations should differ across futures wherever the data differs; check the other futures' endings before writing.
 - **After a character dies,** later years are written from the family's point of view (one sentence on what their absence changed), still ≤ 280 characters.
+- **Record the death in the data:** set `diedYear` on that character in that future's characters.json (it may differ between futures). The app then shows "died <year> aged <n>" and a faded map marker, and the validator stops a story scene from following them after that year.
 
 ## 6. Story mode
 - One script per future: 12–18 scenes, 150–210 seconds total.
