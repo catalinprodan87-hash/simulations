@@ -49,22 +49,9 @@ export async function expectTouchTargets(page: Page) {
   expect(small, 'touch targets smaller than 44×44 px').toEqual([]);
 }
 
-/**
- * On a phone the Explore panel is a bottom sheet that starts at peek: open it to half or full to reach its content.
- * Does nothing at desktop size (no sheet there). Waits for the snap animation to finish.
- */
-export async function openPanel(page: Page, to: 'half' | 'full' = 'half') {
-  if ((page.viewportSize()?.width ?? 0) >= 768) return;
+/** Wait for the bottom sheet's snap animation to finish (its height stops changing). */
+export async function settledSheet(page: Page) {
   const sheet = page.getByTestId('bottom-sheet');
-  const handle = page.getByRole('button', { name: /^Show (more|less)$/ });
-  await expect(handle).toBeVisible();
-  const order = ['peek', 'half', 'full'];
-  for (let i = 0; i < 3 && (await sheet.getAttribute('data-snap')) !== to; i++) {
-    const at = order.indexOf((await sheet.getAttribute('data-snap')) ?? 'peek');
-    if (at > order.indexOf(to)) break; // cycling only goes up; callers start from peek
-    await handle.click();
-    await expect(sheet).toHaveAttribute('data-snap', order[at + 1]);
-  }
   let last = -1;
   await expect.poll(async () => {
     const h = (await sheet.boundingBox())!.height;
@@ -72,6 +59,26 @@ export async function openPanel(page: Page, to: 'half' | 'full' = 'half') {
     last = h;
     return done;
   }, { intervals: [120] }).toBe(true);
+}
+
+/**
+ * On a phone the Explore panel is a bottom sheet that starts at peek: open it to half or full to reach its content.
+ * Does nothing at desktop size (no sheet there). If the sheet is already past the target it cycles on through peek
+ * (full -> peek -> half), so the target is always reached; it throws if it still is not.
+ */
+export async function openPanel(page: Page, to: 'half' | 'full' = 'half') {
+  if ((page.viewportSize()?.width ?? 0) >= 768) return;
+  const sheet = page.getByTestId('bottom-sheet');
+  const handle = page.getByRole('button', { name: /^Show (more|less)$/ });
+  await expect(handle).toBeVisible();
+  for (let i = 0; i < 4 && (await sheet.getAttribute('data-snap')) !== to; i++) {
+    const before = await sheet.getAttribute('data-snap');
+    await handle.click();
+    await expect(sheet).not.toHaveAttribute('data-snap', before ?? '');
+  }
+  const at = await sheet.getAttribute('data-snap');
+  if (at !== to) throw new Error(`openPanel: wanted the sheet at "${to}" but it is at "${at}"`);
+  await settledSheet(page);
 }
 
 /** The dev build exposes the map as window.__map so a test can find where a person or a dot is drawn. */

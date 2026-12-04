@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { expectNoHorizontalScroll, expectTouchTargets, mapReady, openPanel, pointOf, watchErrors } from './checks';
+import { expectNoHorizontalScroll, expectTouchTargets, mapReady, openPanel, pointOf, settledSheet, watchErrors } from './checks';
 
 const isPhone = (page: Page) => (page.viewportSize()?.width ?? 0) < 768;
 const URL = './#/sim/mankind-2040/explore';
@@ -17,17 +17,6 @@ async function dragHandle(page: Page, dy: number, steps = 12) {
   await page.mouse.down();
   await page.mouse.move(x, y + dy, { steps });
   await page.mouse.up();
-}
-
-/** Wait for the snap animation to finish (the height stops changing). */
-async function settledSheet(page: Page) {
-  let last = -1;
-  await expect.poll(async () => {
-    const h = (await sheet(page).boundingBox())!.height;
-    const done = h === last;
-    last = h;
-    return done;
-  }, { intervals: [120] }).toBe(true);
 }
 
 const sheetHeight = async (page: Page) => (await sheet(page).boundingBox())!.height;
@@ -120,6 +109,30 @@ test.describe('phone layout', () => {
     await expect(credit).toBeHidden();
     await page.locator('.maplibregl-ctrl-attrib-button').click();
     await expect(credit).toBeVisible();
+  });
+
+  test('the credit never covers the key, even at a larger text size', async ({ page }) => {
+    await page.goto(URL);
+    const credit = page.locator('.maplibregl-ctrl-attrib');
+    await expect(page.getByRole('link', { name: 'OpenStreetMap' })).toBeVisible();
+    for (const px of ['16px', '20px', '24px']) {
+      await page.evaluate((size) => (document.documentElement.style.fontSize = size), px);
+      await page.waitForTimeout(200);
+      const key = (await page.locator('.map__key').boundingBox())!;
+      const c = (await credit.boundingBox())!;
+      const apart = c.y >= key.y + key.height || c.y + c.height <= key.y || c.x >= key.x + key.width || c.x + c.width <= key.x;
+      expect(apart, `credit overlaps the key at root font size ${px}`).toBe(true);
+    }
+  });
+
+  test('openPanel reaches half or full from any snap, cycling through peek when it is already past', async ({ page }) => {
+    await page.goto(URL);
+    await openPanel(page, 'full');
+    await expect(sheet(page)).toHaveAttribute('data-snap', 'full');
+    await openPanel(page, 'half'); // full -> peek -> half
+    await expect(sheet(page)).toHaveAttribute('data-snap', 'half');
+    await openPanel(page, 'half'); // already there: no-op
+    await expect(sheet(page)).toHaveAttribute('data-snap', 'half');
   });
 
   test('the panel content is reachable inside the sheet: headlines, indicators, people, the chart', async ({ page }) => {

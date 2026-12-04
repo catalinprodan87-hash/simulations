@@ -231,6 +231,17 @@ export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectF
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
+  // The phone's map credit sits just under the dot key, whatever size the key is (text zoom): publish where the key ends.
+  useEffect(() => {
+    const el = key.current;
+    const box = section.current;
+    if (!el || !box || typeof ResizeObserver !== 'function') return;
+    const publish = () => box.style.setProperty('--map-key-bottom', `${el.offsetTop + el.offsetHeight}px`);
+    publish();
+    const ro = new ResizeObserver(publish);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [unavailable]);
   const figures = useMemo(
     () => generateFigures(data.futures[future].populationMix, level, year, count, SEEDS[level]),
     [data, future, level, year, count],
@@ -242,6 +253,7 @@ export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectF
 
   // Is the map on screen? On phones people spend most of their time in the panel below it.
   const section = useRef<HTMLElement>(null);
+  const key = useRef<HTMLUListElement>(null);
   const onScreen = useRef(true);
   useEffect(() => {
     if (typeof IntersectionObserver !== 'function' || !section.current) return;
@@ -295,7 +307,7 @@ export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectF
                 </button>
               )}
             </div>
-            <ul className="map__key" aria-label="Dot colours">
+            <ul ref={key} className="map__key" aria-label="Dot colours">
               <li><span className="map__dot map__dot--good" aria-hidden="true" /> feeling good</li>
               <li><span className="map__dot map__dot--ok" aria-hidden="true" /> feeling ok</li>
               <li><span className="map__dot map__dot--low" aria-hidden="true" /> feeling low</li>

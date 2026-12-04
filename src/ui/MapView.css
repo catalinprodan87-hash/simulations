@@ -146,7 +146,7 @@
 
 /* Phone: the bottom sheet covers the map's lower edge, so the licence attribution sits under the zoom buttons instead. */
 .explore--phone .maplibregl-ctrl-bottom-right {
-  top: 152px;
+  top: calc(var(--map-key-bottom, 148px) + 6px);
   bottom: auto;
   max-width: calc(100% - 16px);
 }
