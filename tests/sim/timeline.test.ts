@@ -1,0 +1,42 @@
+import { describe, expect, it } from 'vitest';
+import { initialTimeline, timelineReducer, YEAR_MS, FIRST_YEAR, LAST_YEAR } from '../../src/sim/timeline';
+
+describe('timelineReducer', () => {
+  it('has the expected constants and initial state', () => {
+    expect(YEAR_MS).toBe(6000);
+    expect(FIRST_YEAR).toBe(2026);
+    expect(LAST_YEAR).toBe(2040);
+    expect(initialTimeline()).toEqual({ future: 'ai-boom', year: 2026, level: 'world', playing: false, speed: 1 });
+  });
+  it('tick advances the year by 1', () => {
+    const s = { ...initialTimeline(), playing: true };
+    expect(timelineReducer(s, { type: 'tick' }).year).toBe(2027);
+  });
+  it('tick at 2040 stays and stops playing', () => {
+    const s = { ...initialTimeline(), year: 2040, playing: true };
+    const n = timelineReducer(s, { type: 'tick' });
+    expect(n.year).toBe(2040);
+    expect(n.playing).toBe(false);
+  });
+  it('play at 2040 restarts at 2026', () => {
+    const n = timelineReducer({ ...initialTimeline(), year: 2040 }, { type: 'play' });
+    expect(n.year).toBe(2026);
+    expect(n.playing).toBe(true);
+  });
+  it('pause stops playing', () => {
+    expect(timelineReducer({ ...initialTimeline(), playing: true }, { type: 'pause' }).playing).toBe(false);
+  });
+  it('setYear clamps', () => {
+    expect(timelineReducer(initialTimeline(), { type: 'setYear', year: 2050 }).year).toBe(2040);
+    expect(timelineReducer(initialTimeline(), { type: 'setYear', year: 2000 }).year).toBe(2026);
+  });
+  it('setFuture keeps year, level and playing', () => {
+    const s = { ...initialTimeline(), year: 2033, level: 'bucharest' as const, playing: true };
+    const n = timelineReducer(s, { type: 'setFuture', future: 'fractured' });
+    expect(n).toMatchObject({ future: 'fractured', year: 2033, level: 'bucharest', playing: true });
+  });
+  it('setLevel and setSpeed update their fields', () => {
+    expect(timelineReducer(initialTimeline(), { type: 'setLevel', level: 'romania' }).level).toBe('romania');
+    expect(timelineReducer(initialTimeline(), { type: 'setSpeed', speed: 2 }).speed).toBe(2);
+  });
+});
