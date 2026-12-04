@@ -68,7 +68,7 @@ export function CompareView({ id, data, year, level, onYearChange, onLevelChange
     <>
       <header className="compare__head">
         <Link to={`/sim/${id}`} className="explore__back">
-          Back to {data.manifest.title}
+          {data.manifest.title} home
         </Link>
         <h1 className="explore__title">Compare futures</h1>
         <Link to={`/sim/${id}/explore?${query}`} className="compare__explore">

@@ -105,7 +105,7 @@ describe('CompareView', () => {
     fireEvent.change(screen.getByRole('slider', { name: 'Year' }), { target: { value: '2031' } });
     expect(onYearChange).toHaveBeenCalledWith(2031);
     expect(screen.getByRole('link', { name: 'Explore this year' })).toHaveAttribute('href', '/sim/mini/explore?year=2030&level=world');
-    expect(screen.getByRole('link', { name: /^Back to/ })).toHaveAttribute('href', '/sim/mini');
+    expect(screen.getByRole('link', { name: 'Mini home' })).toHaveAttribute('href', '/sim/mini');
   });
 
   it('puts the highlight in the spoken name of the value button', () => {
