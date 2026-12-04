@@ -14,7 +14,10 @@ describe('Timeline controls', () => {
     expect(screen.getAllByText('speculative')).toHaveLength(3);
     expect(screen.queryByText('Plain-English reasoning for odds')).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: /Why this likelihood/ }));
-    expect(screen.getByText('Plain-English reasoning for odds')).toBeInTheDocument();
+    expect(screen.getByText('Boom title: Plain-English reasoning for odds')).toBeInTheDocument();
+    const toggle = screen.getByRole('button', { name: /Why this likelihood/ });
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(document.getElementById(toggle.getAttribute('aria-controls') ?? '')).toHaveTextContent('Boom title');
   });
 
   it('dispatches future, level, speed and year changes', async () => {

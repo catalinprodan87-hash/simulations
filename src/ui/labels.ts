@@ -14,3 +14,8 @@ export function formatValue(v: number): string {
   const digits = abs >= 100 ? 0 : abs >= 10 ? 1 : 2;
   return v.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
+
+const COMPACT = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
+
+/** Short axis label such as "8.7B" or "-150K". */
+export const formatCompact = (v: number): string => COMPACT.format(v);

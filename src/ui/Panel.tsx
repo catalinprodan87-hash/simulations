@@ -69,7 +69,7 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
   );
 }
 
-function indicators_has(data: SimulationData, level: TimelineState['level'], id: string): boolean {
+function indicatorListed(data: SimulationData, level: TimelineState['level'], id: string): boolean {
   return Object.values(data.futures).some((f) => f.indicators.some((s) => s.level === level && s.indicator === id));
 }
 
@@ -78,7 +78,7 @@ export function Panel({ data, state }: { data: SimulationData; state: TimelineSt
   const [chartId, setChartId] = useState<string>();
   const [charId, setCharId] = useState<string>();
 
-  const chartListed = chartId !== undefined && indicators_has(data, level, chartId);
+  const chartListed = chartId !== undefined && indicatorListed(data, level, chartId);
   // Close the chart when its indicator does not exist at the newly chosen level.
   useEffect(() => {
     if (chartId !== undefined && !chartListed) setChartId(undefined);

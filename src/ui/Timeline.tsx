@@ -47,10 +47,15 @@ export function Timeline({ data, state, dispatch }: TimelineProps) {
           );
         })}
       </div>
-      <button type="button" className="link-btn" aria-expanded={showWhy} onClick={() => setShowWhy((v) => !v)}>
+      <button type="button" className="link-btn" aria-expanded={showWhy}
+        aria-controls="likelihood-why" onClick={() => setShowWhy((v) => !v)}>
         Why this likelihood?
       </button>
-      {showWhy && <p className="why">{reasoning ?? 'No reasoning recorded for this estimate.'}</p>}
+      {showWhy && (
+        <p className="why" id="likelihood-why">
+          {current?.title}: {reasoning ?? 'No reasoning recorded for this estimate.'}
+        </p>
+      )}
 
       <div className="levels" role="group" aria-label="Level">
         {LEVELS.map((l) => (

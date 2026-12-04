@@ -1,12 +1,12 @@
 import { getIndicator, getSeries } from '../data/query';
 import { FIRST_YEAR, FUTURE_IDS, LAST_YEAR, YEARS } from '../data/schema';
 import type { FutureId, IndicatorPoint, Level, SimulationData, Year } from '../data/schema';
-import { CONFIDENCE_LABELS, LEVEL_NAMES, formatValue } from './labels';
+import { CONFIDENCE_LABELS, LEVEL_NAMES, formatCompact, formatValue } from './labels';
 import './Chart.css';
 
 const W = 640;
 const H = 300;
-const PAD = { l: 52, r: 16, t: 16, b: 32 };
+const PAD = { l: 64, r: 16, t: 16, b: 36 };
 
 /** Each future: its own colour, dash pattern and marker shape, so colour is never the only cue. */
 const STYLE: Record<FutureId, { colour: string; dash: string; marker: 'circle' | 'square' | 'triangle' }> = {
@@ -42,11 +42,15 @@ export function IndicatorChart({ data, indicatorId, level, future, year }: Indic
     );
   }
 
-  let min = values.length ? Math.min(...values) : 0;
-  let max = values.length ? Math.max(...values) : 1;
+  let min = Math.min(...values);
+  let max = Math.max(...values);
   if (min === max) {
-    min -= 1;
-    max += 1;
+    // A flat series: pad 5% of its size (or 1 for zero), and never dip below 0 when all data is non-negative.
+    const pad = Math.abs(min) > 0 ? Math.abs(min) * 0.05 : 1;
+    const nonNegative = min >= 0;
+    min -= pad;
+    max += pad;
+    if (nonNegative) min = Math.max(min, 0);
   }
   const x = (y: number) => PAD.l + ((y - FIRST_YEAR) / (LAST_YEAR - FIRST_YEAR)) * (W - PAD.l - PAD.r);
   const yPos = (v: number) => PAD.t + (1 - (v - min) / (max - min)) * (H - PAD.t - PAD.b);
@@ -85,7 +89,7 @@ export function IndicatorChart({ data, indicatorId, level, future, year }: Indic
           <g key={v}>
             <line className="chart__grid" x1={PAD.l} y1={yPos(v)} x2={W - PAD.r} y2={yPos(v)} />
             <text className="chart__tick" x={PAD.l - 6} y={yPos(v) + 4} textAnchor="end">
-              {formatValue(v)}
+              {formatCompact(v)}
             </text>
           </g>
         ))}

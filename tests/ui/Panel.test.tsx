@@ -128,6 +128,36 @@ describe('Panel', () => {
   });
 });
 
+describe('IndicatorChart axis', () => {
+  const withValues = (value: number | ((y: number) => number)) => {
+    const d = makeData();
+    for (const f of Object.values(d.futures))
+      f.indicators = f.indicators.map((s) =>
+        s.indicator === 'happiness'
+          ? { ...s, values: Object.fromEntries(Object.keys(s.values).map((y) => [y, { ...s.values[y], value: typeof value === 'number' ? value : value(Number(y)) }])) }
+          : s,
+      );
+    return d;
+  };
+  const ticks = (container: HTMLElement) =>
+    Array.from(container.querySelectorAll('.chart__tick')).map((t) => t.textContent).filter((t) => !/^20\d\d$/.test(t ?? ''));
+
+  it('uses compact tick labels for a large series', () => {
+    const d = withValues((y) => 8_000_000_000 + (y - 2026) * 50_000_000);
+    const { container } = render(<IndicatorChart data={d} indicatorId="happiness" level="world" future="ai-boom" year={2030} />);
+    const t = ticks(container);
+    expect(t).toEqual(['8B', '8.7B']);
+    expect(container.textContent).not.toContain('8,000,000,000');
+  });
+
+  it('a flat series of zeros has no negative tick', () => {
+    const { container } = render(<IndicatorChart data={withValues(0)} indicatorId="happiness" level="world" future="ai-boom" year={2030} />);
+    const t = ticks(container);
+    expect(t).toEqual(['0', '1']);
+    expect(t.some((x) => x?.startsWith('-'))).toBe(false);
+  });
+});
+
 describe('FigureCard', () => {
   it('labels the profile as a generated example, not a real person', () => {
     render(<FigureCard ageBand="30-44" jobFamily="Care work" mood="hopeful" />);
