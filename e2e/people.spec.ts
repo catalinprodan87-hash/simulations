@@ -15,35 +15,33 @@ const people = Object.fromEntries(
   FUTURES.map((f) => [f, JSON.parse(fs.readFileSync(`public/simulations/mankind-2040/futures/${f}/characters.json`, 'utf8')) as Person[]]),
 ) as Record<(typeof FUTURES)[number], Person[]>;
 
-test('in Explore, every person\'s card in 2040 shows that future\'s 2040 update', async ({ page }, testInfo) => {
-  // The phone opens the same card from the sheet (phone.spec); one full sweep, at desktop, is enough here.
-  test.skip(testInfo.project.name === 'phone', 'desktop sweep; the phone card is covered in phone.spec');
-  const errors = watchErrors(page);
-  for (const future of FUTURES) {
-    for (const level of LEVELS) {
+for (const future of FUTURES) {
+  for (const level of LEVELS) {
+    test(`in Explore, every ${future} ${level} person's card in 2040 shows that future's 2040 update`, async ({ page }, testInfo) => {
+      // The phone opens the same card from the sheet (phone.spec); one full sweep, at desktop, is enough here.
+      test.skip(testInfo.project.name === 'phone', 'desktop sweep; the phone card is covered in phone.spec');
+      const errors = watchErrors(page);
       const here = people[future].filter((c) => c.level === level);
       expect(here.length).toBeGreaterThan(0);
-      // Explore reads its URL only when it mounts, and a hash-only goto keeps it mounted: start from a blank page each time.
-      await page.goto('about:blank');
       await page.goto(`./#/sim/mankind-2040/explore?future=${future}&level=${level}&year=${YEAR}`);
       await expect(page.getByRole('heading', { level: 2, name: new RegExp(`^${YEAR}:`) })).toBeVisible();
       await expect(page.locator('.person')).toHaveCount(here.length);
       for (const c of here) {
         const update = c.years[YEAR];
         const row = page.locator('.person').filter({ hasText: c.name });
-        await expect(row, `${future} ${level} ${c.id} list update`).toContainText(update);
+        await expect(row, `${c.id} list update`).toContainText(update);
         await row.click();
         const dialog = page.getByRole('dialog', { name: c.name });
-        await expect(dialog.locator('[aria-current="true"]'), `${future} ${level} ${c.id} card`).toContainText(update);
+        await expect(dialog.locator('[aria-current="true"]'), `${c.id} card`).toContainText(update);
         await expect(dialog).not.toContainText(/NaN|undefined/);
         await expectNoHorizontalScroll(page);
         await dialog.getByRole('button', { name: 'Close' }).click();
         await expect(dialog).toHaveCount(0);
       }
-    }
+      expect(errors).toEqual([]);
+    });
   }
-  expect(errors).toEqual([]);
-});
+}
 
 test('in Compare, following each person in 2040 shows each future\'s own update side by side', async ({ page }) => {
   const errors = watchErrors(page);
