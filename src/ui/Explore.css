@@ -79,7 +79,9 @@
   align-self: center;
 }
 
-.explore--phone .explore__status,
-.explore--phone .load-error {
-  padding: 0 var(--gutter);
+.explore--phone .explore__status {
+  margin: 0;
+  padding: 16px var(--gutter);
+  font-size: var(--step-1);
+  font-weight: 650;
 }

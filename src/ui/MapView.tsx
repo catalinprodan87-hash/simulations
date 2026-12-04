@@ -15,6 +15,8 @@ const DRIFT: Record<Level, number> = { world: 0.45, romania: 0.03, bucharest: 0.
 /** One fixed crowd per level: positions stay put from year to year. */
 const SEEDS: Record<Level, number> = { world: 11, romania: 23, bucharest: 37 };
 const DRIFT_FRAME_MS = 100;
+/** Phones draw the map at up to 1.5x pixel density: sharp enough, and a full-screen map stays light on the CPU. */
+const phoneScreen = () => typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 767.98px)').matches;
 /** Dot colours by mood; MapView.css uses the same values for the key. */
 const MOOD_COLOURS = { good: '#2b3fd1', ok: '#7d8b99', low: '#c2553f' };
 const TAP_RADIUS_PX = 12;
@@ -131,6 +133,7 @@ export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectF
             zoom: view.zoom,
             cooperativeGestures: true,
             attributionControl: { compact: true },
+            pixelRatio: phoneScreen() ? Math.min(window.devicePixelRatio, 1.5) : undefined,
           });
         } catch {
           setUnavailable(true); // no WebGL, or the browser refused a context
@@ -138,6 +141,28 @@ export function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectF
         }
         const m = map;
         mapRef.current = m;
+        // On a phone the attribution starts folded behind its (i) button, as on most phone maps; one tap still shows
+        // the full credit. MapLibre adds the control and opens it when the style arrives: fold it again before paint.
+        if (window.matchMedia?.('(max-width: 767.98px)').matches) {
+          const container = m.getContainer();
+          let folded = false;
+          const fold = () => {
+            const attrib = container.querySelector('.maplibregl-ctrl-attrib.maplibregl-compact');
+            if (!attrib) return;
+            if (!folded) {
+              // MapLibre's folded state is: no `open`, no `compact-show` (its tap handler and the native toggle then agree).
+              attrib.removeAttribute('open');
+              attrib.classList.remove('maplibregl-compact-show');
+            }
+            folded = true;
+          };
+          const watcher = new MutationObserver(() => {
+            fold();
+            if (folded) watcher.disconnect();
+          });
+          watcher.observe(container, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'open'] });
+          m.once('load', () => watcher.disconnect());
+        }
         // Browser tests find people and dots through this handle; it is left out of production builds.
         if (import.meta.env.DEV) (window as unknown as { __map?: MapLibreMap }).__map = m;
         let loaded = false;

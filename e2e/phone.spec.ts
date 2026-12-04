@@ -93,6 +93,19 @@ test.describe('phone layout', () => {
     expect(await page.locator('.map__canvas').evaluate((el) => getComputedStyle(el).touchAction)).not.toBe('none');
   });
 
+  test('the map credit starts folded behind the (i) button and one tap shows it, above the sheet', async ({ page }) => {
+    await page.goto(URL);
+    await expect(page.locator('.maplibregl-ctrl-attrib')).toBeAttached();
+    await page.waitForFunction(() => document.querySelector('.maplibregl-ctrl-attrib.maplibregl-compact'));
+    await expect(page.getByRole('link', { name: 'OpenStreetMap' })).toBeHidden();
+    await page.locator('.maplibregl-ctrl-attrib-button').click();
+    await expect(page.getByRole('link', { name: 'OpenStreetMap' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'OpenStreetMap' })).toBeInViewport();
+    const link = (await page.getByRole('link', { name: 'OpenStreetMap' }).boundingBox())!;
+    const sheetTop = (await sheet(page).boundingBox())!.y;
+    expect(link.y + link.height).toBeLessThan(sheetTop);
+  });
+
   test('the panel content is reachable inside the sheet: headlines, indicators, people, the chart', async ({ page }) => {
     await page.goto(URL);
     await expect(page.getByRole('heading', { level: 2, name: '2026: World' })).toBeVisible();
