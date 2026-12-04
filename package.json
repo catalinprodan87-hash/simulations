@@ -12,7 +12,8 @@
     "validate:data": "tsx scripts/validate-data.ts",
     "typecheck": "tsc -b --noEmit",
     "test:e2e": "PLAYWRIGHT_BROWSERS_PATH=0 playwright test",
-    "e2e:install": "PLAYWRIGHT_BROWSERS_PATH=0 playwright install chromium"
+    "e2e:install": "PLAYWRIGHT_BROWSERS_PATH=0 playwright install chromium",
+    "check": "npm test && npm run build && npm run test:e2e -- --trace off"
   },
   "dependencies": {
     "maplibre-gl": "^6.20.0",

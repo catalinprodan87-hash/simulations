@@ -22,10 +22,12 @@ This is a **personal project**, completely separate from Coral Travel (work).
 
 ## Finishing work (always apply)
 - Fix every review finding (Critical, Important and Minor) before proposing or starting the next task. If a finding cannot or should not be fixed, say why and ask the user.
-- Before anything is pushed or merged to `main`, run the `tester` agent (.claude/agents/tester.md). It tests everything and fixes failures; push to `main` only after its verdict is READY FOR MAIN.
+- Before anything is pushed or merged to `main`, run the quick gate yourself: `npm run check` (unit tests, then the build, which also runs the data checks and the type-check, then the browser checks at both sizes; about 2 minutes). Push to `main` only when it passes. If it fails, fix the cause and run it again; never weaken a test to pass.
+- The full `tester` agent (.claude/agents/tester.md) is slow (it hunts for missing tests and smoke-tests every route). Run it only when the user asks for a full test, or before a release (the app is called finished, or a big milestone such as the end of the plan).
 
 ## Commands
 - `npm run dev`: dev server at http://localhost:5180/simulations/ (also `.claude/launch.json`). Vite allows one dev server per project.
+- `npm run check`: the quick gate before `main` (unit tests, build, browser checks).
 - `npm test`: unit tests (Vitest). `npm run validate:data`: data checks (also run before every build). `npm run build`: production build.
 - `npm run test:e2e`: browser checks with Playwright at phone 390×844 and desktop 1280×800; screenshots land in `test-results/`. Use this for every UI check (the Playwright MCP plugin needs a system Chrome, which this machine doesn't have). Chromium lives inside `node_modules` (`PLAYWRIGHT_BROWSERS_PATH=0`); after a clean install run `npm run e2e:install` once.
 - Cloud sessions: run browser checks with the preinstalled Chromium: `PW_CHROMIUM=/opt/pw-browsers/chromium npm run test:e2e` (no `e2e:install` there).

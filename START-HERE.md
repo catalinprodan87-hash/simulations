@@ -31,7 +31,7 @@ Run the prompts below in Claude Code, in order. Wait for each one to finish and 
 
 Switch the main session's model with `/model`. Agents use their own model automatically.
 
-The `tester` agent (Opus, added 4 Dec 2026) tests everything and fixes failures. Run it before anything goes to `main` (see CLAUDE.md, Finishing work).
+Before anything goes to `main`, run the quick gate: `npm run check` (about 2 minutes). The `tester` agent (Opus, added 4 Dec 2026) is the slow, full test: run it only when asked or before a release (see CLAUDE.md, Finishing work).
 
 ---
 
