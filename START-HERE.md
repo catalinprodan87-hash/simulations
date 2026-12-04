@@ -141,6 +141,13 @@ Fix important findings, deploy, and give me the live URL plus a short list of kn
 
 ---
 
+## Publishing
+- Merging to `main` publishes the site to https://catalinprodan87-hash.github.io/simulations/ (workflow: `.github/workflows/deploy.yml`; it validates the data, runs the tests and builds first).
+- One-time setting: on GitHub go to Settings → Pages → Source and choose "GitHub Actions".
+- You can also run the workflow by hand from the Actions tab (it has a "Run workflow" button).
+
+---
+
 ## Working from the phone
 - Every prompt ends with a push, so GitHub always has the latest work.
 - On the phone: Claude app → Code tab → cloud session on the `simulations` repo. Start with "Pull the latest from main first."
