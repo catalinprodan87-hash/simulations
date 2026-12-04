@@ -1,4 +1,4 @@
-import { FIRST_YEAR, LAST_YEAR } from '../data/schema';
+import { FIRST_YEAR, FUTURE_IDS, LAST_YEAR, LEVELS } from '../data/schema';
 import type { FutureId, Level, Year } from '../data/schema';
 
 export { FIRST_YEAR, LAST_YEAR };
@@ -26,6 +26,19 @@ export type TimelineAction =
 
 export function initialTimeline(): TimelineState {
   return { future: 'ai-boom', year: FIRST_YEAR, level: 'world', playing: false, speed: 1 };
+}
+
+/** Start state from ?future=&year=&level=; anything invalid is ignored. */
+export function startStateFromParams(params: URLSearchParams): TimelineState {
+  const s = initialTimeline();
+  const future = params.get('future');
+  const level = params.get('level');
+  const yearText = params.get('year');
+  const year = yearText && /^\d+$/.test(yearText) ? Number(yearText) : NaN;
+  if (FUTURE_IDS.some((f) => f === future)) s.future = future as FutureId;
+  if (LEVELS.some((l) => l === level)) s.level = level as Level;
+  if (year >= FIRST_YEAR && year <= LAST_YEAR) s.year = year;
+  return s;
 }
 
 const clamp = (y: Year): Year => (Number.isFinite(y) ? Math.min(LAST_YEAR, Math.max(FIRST_YEAR, Math.round(y))) : FIRST_YEAR);

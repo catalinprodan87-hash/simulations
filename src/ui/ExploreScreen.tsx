@@ -1,8 +1,8 @@
 import { useEffect, useReducer, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { loadSimulation } from '../data/load';
 import type { SimulationData } from '../data/schema';
-import { initialTimeline, timelineReducer } from '../sim/timeline';
+import { startStateFromParams, timelineReducer } from '../sim/timeline';
 import type { FigureCardProps } from './FigureCard';
 import { FigureCard } from './FigureCard';
 import { MapView } from './MapView';
@@ -13,9 +13,10 @@ import './Explore.css';
 
 export function ExploreScreen() {
   const { id = '' } = useParams();
+  const [params] = useSearchParams();
   const [data, setData] = useState<SimulationData>();
   const [error, setError] = useState<string>();
-  const [state, dispatch] = useReducer(timelineReducer, undefined, initialTimeline);
+  const [state, dispatch] = useReducer(timelineReducer, params, startStateFromParams);
   const [characterId, setCharacterId] = useState<string>();
   const [figure, setFigure] = useState<FigureCardProps>();
 

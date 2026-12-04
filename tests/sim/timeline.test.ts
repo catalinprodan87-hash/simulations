@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SPEEDS, initialTimeline, timelineReducer, YEAR_MS, FIRST_YEAR, LAST_YEAR } from '../../src/sim/timeline';
+import { SPEEDS, initialTimeline, startStateFromParams, timelineReducer, YEAR_MS, FIRST_YEAR, LAST_YEAR } from '../../src/sim/timeline';
 
 describe('timelineReducer', () => {
   it('has the expected constants and initial state', () => {
@@ -47,5 +47,21 @@ describe('timelineReducer', () => {
   });
   it('exports the speeds once', () => {
     expect(SPEEDS).toEqual([0.5, 1, 2]);
+  });
+});
+
+describe('startStateFromParams', () => {
+  const p = (s: string) => startStateFromParams(new URLSearchParams(s));
+  it('defaults to the initial state without params', () => {
+    expect(p('')).toEqual(initialTimeline());
+  });
+  it('reads valid future, year and level', () => {
+    expect(p('future=managed&year=2033&level=bucharest')).toEqual({ ...initialTimeline(), future: 'managed', year: 2033, level: 'bucharest' });
+  });
+  it('ignores invalid values one by one', () => {
+    expect(p('future=nope&year=2050&level=mars')).toEqual(initialTimeline());
+    expect(p('year=abc')).toEqual(initialTimeline());
+    expect(p('year=2030.5')).toEqual(initialTimeline());
+    expect(p('year=&future=fractured')).toEqual({ ...initialTimeline(), future: 'fractured' });
   });
 });
