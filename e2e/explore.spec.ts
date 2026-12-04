@@ -40,12 +40,14 @@ test('switching future while playing keeps the year advancing, not reset', async
   expect(Number(await page.getByLabel('Year').inputValue())).toBeGreaterThanOrEqual(2031);
 });
 
-test('explore honours ?year= and ?level= and links back to the entry screen', async ({ page }) => {
+test('explore honours ?year= and ?level= and links back to the entry screen', async ({ page }, testInfo) => {
   const errors = watchErrors(page);
   await page.goto('./#/sim/mankind-2040/explore?year=2033&level=bucharest');
   await expect(page.getByRole('heading', { level: 2, name: '2033: Bucharest' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Bucharest', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByLabel('Year')).toHaveValue('2033');
+  await expectNoHorizontalScroll(page);
+  await snapshot(page, testInfo, 'explore-deep-link');
   await page.getByRole('link', { name: 'Mankind 2040 home' }).click();
   await expect(page).toHaveURL(/#\/sim\/mankind-2040$/);
   await expect(page.getByRole('button', { name: /Watch a future/ })).toBeVisible();
