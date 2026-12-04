@@ -15,6 +15,16 @@ test('reality check: loads, launch notice, rows with sources, no sideways scroll
   await expect(rows.first()).toContainText('Source:');
   await expect(rows.first().getByText('Close').first()).toBeVisible();
   await expect(page.locator('body')).not.toContainText('NaN');
+  // Each badge word stays whole: long values ("22,370 USD (2021 PPP)") must wrap, not squeeze "Close" into "Clos/e".
+  const badgeLines = await page.locator('.reality__badge, .reality__row .badge').evaluateAll((els) =>
+    els.map((el) => {
+      const r = document.createRange();
+      r.selectNodeContents(el);
+      return { text: el.textContent, lines: new Set([...r.getClientRects()].map((b) => Math.round(b.top))).size };
+    }),
+  );
+  expect(badgeLines.length).toBeGreaterThan(0);
+  expect(badgeLines.filter((b) => b.lines !== 1), 'badges broken across lines').toEqual([]);
   await expectNoHorizontalScroll(page);
   await snapshot(page, testInfo, 'reality');
   expect(errors).toEqual([]);
