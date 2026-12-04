@@ -56,3 +56,30 @@ test('explore honours ?year= and ?level= and links back to the entry screen', as
   await expect(page.getByRole('button', { name: /Watch a future/ })).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('an open chart stays open when the layout switches between phone and desktop (a phone turned sideways)', async ({ page }) => {
+  const errors = watchErrors(page);
+  const start = page.viewportSize()!;
+  const phone = start.width < 768;
+  // A phone turned sideways is wider than 768 px and gets the desktop layout; a desktop window narrowed below it gets the phone one.
+  const other = phone ? { width: start.height, height: start.width } : { width: 390, height: 844 };
+  await page.goto('./#/sim/mankind-2040/explore');
+  await openPanel(page); // phone: the panel starts at peek
+
+  await page.getByRole('button', { name: /^Population .*open chart/ }).click();
+  const chart = page.getByRole('dialog');
+  await expect(chart).toHaveAccessibleName(/^Population/);
+
+  await page.setViewportSize(other);
+  await expect(page.getByTestId('bottom-sheet')).toHaveCount(phone ? 0 : 1); // the other layout is showing
+  await expect(chart).toBeVisible();
+  await expect(chart).toHaveAccessibleName(/^Population/);
+
+  await page.setViewportSize(start);
+  await expect(page.getByTestId('bottom-sheet')).toHaveCount(phone ? 1 : 0);
+  await expect(chart).toBeVisible();
+  await expect(chart).toHaveAccessibleName(/^Population/);
+  await chart.getByRole('button', { name: 'Close' }).click();
+  await expect(chart).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

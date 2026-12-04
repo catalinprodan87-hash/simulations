@@ -22,6 +22,8 @@ export function ExploreScreen() {
   const [error, setError] = useState<LoadFailure>();
   const [state, dispatch] = useReducer(timelineReducer, params, startStateFromParams);
   const [characterId, setCharacterId] = useState<string>();
+  // Held here, not in Panel: switching between the phone and desktop layouts mounts a new Panel, and an open chart must stay open.
+  const [chartId, setChartId] = useState<string>();
   const [figure, setFigure] = useState<FigureCardProps>();
 
   useEffect(() => {
@@ -60,12 +62,12 @@ export function ExploreScreen() {
             onSelectCharacter={setCharacterId}
             onSelectFigure={setFigure}
           >
-            {!phone && <Panel data={data} state={state} characterId={characterId} onCharacterChange={setCharacterId} />}
+            {!phone && <Panel data={data} state={state} characterId={characterId} onCharacterChange={setCharacterId} chartId={chartId} onChartChange={setChartId} />}
           </MapView>
           {phone && (
             <BottomSheet bar={<Timeline data={data} state={state} dispatch={dispatch} part="bar" />}>
               <Timeline data={data} state={state} dispatch={dispatch} part="rest" />
-              <Panel data={data} state={state} characterId={characterId} onCharacterChange={setCharacterId} />
+              <Panel data={data} state={state} characterId={characterId} onCharacterChange={setCharacterId} chartId={chartId} onChartChange={setChartId} />
             </BottomSheet>
           )}
           {figure && (

@@ -143,6 +143,25 @@ describe('Panel', () => {
     await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
     expect(onCharacterChange).toHaveBeenCalledWith(undefined);
   });
+
+  it('keeps a parent-held chart open across a new Panel (the phone and desktop layouts swap Panels), and reports open and close', async () => {
+    const onChartChange = vi.fn();
+    const first = render(<Panel data={data} state={state} chartId={undefined} onChartChange={onChartChange} />);
+    await userEvent.click(screen.getByRole('button', { name: /Happiness/ }));
+    expect(onChartChange).toHaveBeenLastCalledWith('happiness');
+    first.unmount();
+    // The layout switched: a fresh Panel gets the chart from the parent and shows it straight away.
+    render(<Panel data={data} state={state} chartId="happiness" onChartChange={onChartChange} />);
+    const dialog = screen.getByRole('dialog', { name: /Happiness/ });
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
+    expect(onChartChange).toHaveBeenLastCalledWith(undefined);
+  });
+
+  it('reports a parent-held chart closed when its indicator is not listed at the new level', () => {
+    const onChartChange = vi.fn();
+    render(<Panel data={data} state={state} chartId="metro" onChartChange={onChartChange} />);
+    expect(onChartChange).toHaveBeenCalledWith(undefined);
+  });
 });
 
 describe('IndicatorChart axis', () => {

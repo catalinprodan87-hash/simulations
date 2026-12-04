@@ -16,11 +16,20 @@ type PanelProps = {
   /** The open character card, when a parent controls it (a tap on the map opens the same card). */
   characterId?: string;
   onCharacterChange?: (id: string | undefined) => void;
+  /**
+   * The open chart, when a parent controls it. Explore does, so an open chart survives the switch between the phone
+   * and desktop layouts (a phone turned sideways), which mounts a new Panel.
+   */
+  chartId?: string;
+  onChartChange?: (id: string | undefined) => void;
 };
 
-export function Panel({ data, state, characterId, onCharacterChange }: PanelProps) {
+export function Panel({ data, state, characterId, onCharacterChange, chartId: shownChartId, onChartChange }: PanelProps) {
   const { future, year, level } = state;
-  const [chartId, setChartId] = useState<string>();
+  const [ownChartId, setOwnChartId] = useState<string>();
+  const chartControlled = onChartChange !== undefined;
+  const chartId = chartControlled ? shownChartId : ownChartId;
+  const setChartId = chartControlled ? onChartChange : setOwnChartId;
   const [ownCharId, setOwnCharId] = useState<string>();
   const controlled = onCharacterChange !== undefined;
   const charId = controlled ? characterId : ownCharId;
@@ -35,7 +44,7 @@ export function Panel({ data, state, characterId, onCharacterChange }: PanelProp
       // The opener is gone too, so focus would fall to the body: park it on the heading.
       headingRef.current?.focus();
     }
-  }, [chartId, chartListed]);
+  }, [chartId, chartListed, setChartId]);
 
   const headlines = getHeadlines(data, future, level, year);
   const indicators = indicatorsAtLevel(data, level);
