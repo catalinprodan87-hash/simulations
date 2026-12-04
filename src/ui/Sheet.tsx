@@ -4,6 +4,10 @@ import './Panel.css';
 const FOCUSABLE =
   'a[href], area[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, iframe, [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
 
+// Shared by every open sheet: the first saves the body's overflow, the last restores it.
+let locks = 0;
+let savedOverflow = '';
+
 /** A modal sheet: focus moves in, Tab stays inside, Escape or Close shuts it, focus returns to the opener. */
 export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -15,8 +19,10 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
     const opener = document.activeElement as HTMLElement | null;
     const dialog = dialogRef.current;
     dialog?.focus();
-    const priorOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    if (locks++ === 0) {
+      savedOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+    }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') return closeRef.current();
       if (e.key !== 'Tab' || !dialog) return;
@@ -40,7 +46,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
     window.addEventListener('keydown', onKey);
     return () => {
       window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = priorOverflow;
+      if (--locks === 0) document.body.style.overflow = savedOverflow;
       if (opener && opener.isConnected) opener.focus();
     };
   }, []);

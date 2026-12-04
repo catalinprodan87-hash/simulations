@@ -22,8 +22,10 @@ test('entry screen: three buttons, future choice with likelihoods, explore opens
     await expect(choices.nth(i)).toContainText(/\d+% likely/);
     await expect(choices.nth(i)).toContainText('speculative');
   }
-  await choices.first().getByRole('button', { name: /Why this likelihood/ }).click();
-  await expect(choices.first().locator('.entry__why')).not.toBeEmpty();
+  await expect(page.getByRole('button', { name: /Why these odds/ })).toHaveCount(1);
+  await page.getByRole('button', { name: /Why these odds/ }).click();
+  await expect(page.locator('#why-shared')).toBeVisible();
+  await expect(page.locator('#why-shared')).not.toBeEmpty();
   await expectNoHorizontalScroll(page);
   await snapshot(page, testInfo, 'entry-futures');
 
@@ -49,13 +51,17 @@ test('a story choice shows coming soon, and Explore this future instead selects 
   expect(errors).toEqual([]);
 });
 
-test('Your 2040, Compare and Reality check do not crash', async ({ page }) => {
+test('Your 2040, Compare, Reality check and unknown pages do not crash', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('./#/sim/mankind-2040/you');
   await expect(page.getByText('Your 2040 is coming soon.')).toBeVisible();
   await page.goto('./#/sim/mankind-2040/compare');
   await expect(page.getByRole('heading', { level: 1, name: 'Compare futures' })).toBeVisible();
   await page.goto('./#/sim/mankind-2040/reality');
-  await expect(page.getByRole('heading', { level: 1, name: 'Mankind 2040' })).toBeVisible();
+  await expect(page.getByText('Reality check is coming soon.')).toBeVisible();
+  await page.goto('./#/sim/mankind-2040/nothing-here');
+  await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+  await page.getByRole('link', { name: /Back/ }).click();
+  await expect(page.getByRole('button', { name: /Watch a future/ })).toBeVisible();
   expect(errors).toEqual([]);
 });

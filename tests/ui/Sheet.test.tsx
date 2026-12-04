@@ -13,6 +13,18 @@ describe('Sheet', () => {
     document.body.style.overflow = '';
   });
 
+  it('keeps the lock with two sheets until the last one closes', () => {
+    document.body.style.overflow = 'auto';
+    const a = render(<Sheet title="A" onClose={vi.fn()}><p>a</p></Sheet>);
+    const b = render(<Sheet title="B" onClose={vi.fn()}><p>b</p></Sheet>);
+    expect(document.body.style.overflow).toBe('hidden');
+    a.unmount();
+    expect(document.body.style.overflow).toBe('hidden');
+    b.unmount();
+    expect(document.body.style.overflow).toBe('auto');
+    document.body.style.overflow = '';
+  });
+
   it('keeps Tab inside across inputs, selects, summaries and links', async () => {
     const user = userEvent.setup();
     render(

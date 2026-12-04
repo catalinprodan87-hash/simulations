@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { loadSimulation } from '../data/load';
 import { assumptionReasoning } from '../data/query';
-import { FUTURE_IDS } from '../data/schema';
 import type { SimulationData } from '../data/schema';
 import './SimEntry.css';
 
@@ -13,6 +12,9 @@ export function SimEntry() {
   const [choosing, setChoosing] = useState(false);
   const [whyOpen, setWhyOpen] = useState<string>();
   const base = `/sim/${id}`;
+  const futures = data?.manifest.futures ?? [];
+  const shared = futures.length > 0 && futures.every((f) => f.likelihood.assumption === futures[0].likelihood.assumption);
+  const [sharedOpen, setSharedOpen] = useState(false);
 
   useEffect(() => {
     let live = true;
@@ -30,7 +32,7 @@ export function SimEntry() {
       <Link to="/" className="entry__back">
         Back to all simulations
       </Link>
-      <h1 className="entry__title">{data?.manifest.title ?? 'Loading'}</h1>
+      <h1 className="entry__title">{data?.manifest.title ?? (error ? 'Simulation not found' : 'Loading')}</h1>
       {error && (
         <p className="entry__status" role="alert">
           Could not load this simulation: {error}
@@ -42,42 +44,54 @@ export function SimEntry() {
           <p className="entry__lede">How would you like to see 2026 to 2040?</p>
           <div className="entry__bigs">
             <button type="button" className="entry__big" aria-expanded={choosing} aria-controls="entry-futures" onClick={() => setChoosing((v) => !v)}>
-              <span className="entry__big-title">Watch a future</span>
-              <span className="entry__big-hint">A guided story, one of three futures</span>
+              <span className="entry__big-title">▶ Watch a future</span>
+              <span className="entry__big-hint">Story mode: a guided story through one of three futures</span>
             </button>
-            {choosing && (
-              <ul className="entry__futures" id="entry-futures">
-                {FUTURE_IDS.map((fid) => {
-                  const f = data.manifest.futures.find((m) => m.id === fid);
-                  if (!f) return null;
-                  const reasoning = assumptionReasoning(data, f.likelihood.assumption);
+            <div id="entry-futures" hidden={!choosing}>
+              <ul className="entry__futures">
+                {futures.map((f) => {
+                  const reasoning = assumptionReasoning(data, f.likelihood.assumption) ?? 'No reasoning recorded for this estimate.';
                   return (
-                    <li key={fid} className="entry__future">
-                      <Link to={`${base}/story/${fid}`} className="entry__future-link">
+                    <li key={f.id} className="entry__future">
+                      <Link to={`${base}/story/${f.id}`} className="entry__future-link">
                         <span className="entry__future-title">{f.title}</span>
                         <span className="entry__future-odds">
                           {f.likelihood.percent}% likely <em>speculative</em>
                         </span>
                       </Link>
-                      <button type="button" className="entry__why-btn" aria-expanded={whyOpen === fid}
-                        aria-controls={`why-${fid}`} onClick={() => setWhyOpen(whyOpen === fid ? undefined : fid)}>
-                        Why this likelihood?
-                      </button>
-                      {whyOpen === fid && (
-                        <p className="entry__why" id={`why-${fid}`}>
-                          {reasoning ?? 'No reasoning recorded for this estimate.'}
-                        </p>
+                      {!shared && (
+                        <>
+                          <button type="button" className="entry__why-btn" aria-label={`Why ${f.title} is ${f.likelihood.percent}% likely`}
+                            aria-expanded={whyOpen === f.id} aria-controls={`why-${f.id}`}
+                            onClick={() => setWhyOpen(whyOpen === f.id ? undefined : f.id)}>
+                            Why this likelihood?
+                          </button>
+                          <p className="entry__why" id={`why-${f.id}`} hidden={whyOpen !== f.id}>
+                            {reasoning}
+                          </p>
+                        </>
                       )}
                     </li>
                   );
                 })}
               </ul>
-            )}
-            <Link to={`${base}/explore`} className="entry__big entry__big--link">
+              {shared && (
+                <>
+                  <button type="button" className="entry__why-btn" aria-expanded={sharedOpen} aria-controls="why-shared"
+                    onClick={() => setSharedOpen((v) => !v)}>
+                    Why these odds?
+                  </button>
+                  <p className="entry__why" id="why-shared" hidden={!sharedOpen}>
+                    {assumptionReasoning(data, futures[0].likelihood.assumption) ?? 'No reasoning recorded for these estimates.'}
+                  </p>
+                </>
+              )}
+            </div>
+            <Link to={`${base}/explore`} className="entry__big">
               <span className="entry__big-title">Explore freely</span>
               <span className="entry__big-hint">Scrub the years, switch futures, open the map</span>
             </Link>
-            <Link to={`${base}/you`} className="entry__big entry__big--link">
+            <Link to={`${base}/you`} className="entry__big">
               <span className="entry__big-title">Your 2040</span>
               <span className="entry__big-hint">See how it could touch your own life</span>
             </Link>

@@ -34,10 +34,10 @@ export function ExploreScreen() {
   return (
     <main className="explore">
       <header className="explore__head">
-        <Link to="/" className="explore__back">
-          All simulations
+        <Link to={`/sim/${id}`} className="explore__back">
+          {data ? `${data.manifest.title} home` : 'Back'}
         </Link>
-        <h1 className="explore__title">{data?.manifest.title ?? 'Loading'}</h1>
+        <h1 className="explore__title">{data?.manifest.title ?? (error ? 'Simulation not found' : 'Loading')}</h1>
         {data && (
           <Link to={`/sim/${id}/compare?year=${state.year}&level=${state.level}`} className="explore__compare">
             Compare futures

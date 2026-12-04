@@ -2,21 +2,54 @@ import { Link, useParams } from 'react-router-dom';
 import { FUTURE_IDS } from '../data/schema';
 import './SimEntry.css';
 
-export function ComingSoon({ kind }: { kind: 'story' | 'you' }) {
+const TEXT = {
+  story: { title: 'Story mode', soon: 'Story mode is coming soon.' },
+  you: { title: 'Your 2040', soon: 'Your 2040 is coming soon.' },
+  reality: { title: 'Reality check', soon: 'Reality check is coming soon.' },
+} as const;
+
+export function ComingSoon({ kind }: { kind: 'story' | 'you' | 'reality' }) {
   const { id = '', future } = useParams();
   const base = `/sim/${id}`;
-  const validFuture = FUTURE_IDS.find((f) => f === future);
-  const explore = kind === 'story' && validFuture ? `${base}/explore?future=${validFuture}` : `${base}/explore`;
+  const back = (
+    <Link to={base} className="entry__back">
+      Back to the start
+    </Link>
+  );
+
+  if (kind === 'story' && !FUTURE_IDS.some((f) => f === future)) {
+    return (
+      <main className="entry">
+        {back}
+        <h1 className="entry__title">Story mode</h1>
+        <p className="entry__lede">Unknown future.</p>
+      </main>
+    );
+  }
+
   return (
     <main className="entry">
-      <Link to={base} className="entry__back">
+      {back}
+      <h1 className="entry__title">{TEXT[kind].title}</h1>
+      <p className="entry__lede">{TEXT[kind].soon}</p>
+      {kind !== 'reality' && (
+        <Link to={kind === 'story' ? `${base}/explore?future=${future}` : `${base}/explore`} className="entry__big">
+          <span className="entry__big-title">{kind === 'story' ? 'Explore this future instead' : 'Explore the futures instead'}</span>
+        </Link>
+      )}
+    </main>
+  );
+}
+
+export function NotFound() {
+  const { id = '' } = useParams();
+  return (
+    <main className="entry">
+      <Link to={`/sim/${id}`} className="entry__back">
         Back to the start
       </Link>
-      <h1 className="entry__title">{kind === 'story' ? 'Story mode' : 'Your 2040'}</h1>
-      <p className="entry__lede">{kind === 'story' ? 'Story mode is coming soon.' : 'Your 2040 is coming soon.'}</p>
-      <Link to={explore} className="entry__big entry__big--link">
-        <span className="entry__big-title">{kind === 'story' ? 'Explore this future instead' : 'Explore the futures instead'}</span>
-      </Link>
+      <h1 className="entry__title">Page not found</h1>
+      <p className="entry__lede">There is nothing at this address.</p>
     </main>
   );
 }
