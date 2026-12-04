@@ -112,14 +112,22 @@ test('story mode: plays, steps, pauses, jumps into Explore and ends with choices
   await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
 
   // A focus person opens a card; a focus number opens a chart with its confidence.
+  // (The main button sits behind the modal sheet, so it is found by its class, not by its role.)
+  const mainButton = page.locator('.story__ctl--main');
   await page.locator('.person').first().scrollIntoViewIfNeeded();
   await page.locator('.person').first().click();
   await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(mainButton).toHaveText(/Play/); // held while the card is open
   await page.getByRole('button', { name: 'Close' }).click();
+  await expect(mainButton).toHaveText(/Pause/); // the card closed and the story plays on
   await page.locator('.story__indicator').first().click();
   await expect(page.getByRole('dialog')).toContainText(/Projection|Estimate|Speculative/);
+  // A chart opened mid-story holds it (the main button says Play), and closing the chart lets it play on.
+  await expect(mainButton).toHaveText(/Play/);
+  const held = Number(await bar.getAttribute('aria-valuenow'));
   await page.getByRole('button', { name: 'Close' }).click();
-  await page.getByRole('button', { name: 'Pause' }).or(page.getByRole('button', { name: 'Play' })).first().waitFor();
+  await expect(mainButton).toHaveText(/Pause/);
+  await expect.poll(async () => Number(await bar.getAttribute('aria-valuenow')), { timeout: 10_000 }).toBeGreaterThan(held);
 
   await page.evaluate(() => window.scrollTo(0, 0));
   await settled(page);
@@ -155,6 +163,25 @@ test('story mode: plays, steps, pauses, jumps into Explore and ends with choices
   await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
 
   expect(errors).toEqual([]);
+});
+
+test('when the map tiles cannot load, the story captions and controls still work', async ({ page }, testInfo) => {
+  // Review Focus 4: no map is no reason to stop the story.
+  await page.route('https://tiles.openfreemap.org/**', (route) => route.abort());
+  await page.goto('./#/sim/mankind-2040/story/ai-boom');
+  await expect(page.getByText('Map unavailable', { exact: false })).toBeVisible();
+  await expect(page.getByText('Scene 1 of 12')).toBeVisible();
+  await expect(page.locator('.story__narration')).toContainText('Scene 1:');
+  await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible(); // it plays
+  await page.getByRole('button', { name: 'Next scene' }).click();
+  await expect(page.getByText('Scene 2 of 12')).toBeVisible();
+  await expect(page.locator('.story__when')).toContainText('· Romania');
+  await expect(page.locator('.story__narration')).toContainText('Scene 2:');
+  await page.getByRole('button', { name: 'Previous scene' }).click();
+  await expect(page.getByText('Scene 1 of 12')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Jump into Explore here' })).toHaveAttribute('href', /explore\?future=ai-boom&year=2026&level=world/);
+  await expectNoHorizontalScroll(page);
+  await snapshot(page, testInfo, 'story-map-unavailable');
 });
 
 test('without a story file the page stays "coming soon"', async ({ page }) => {
