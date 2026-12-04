@@ -278,6 +278,9 @@ export function inspectSimulation(dir: string, options: ValidateOptions = {}): I
     readFile(dir, SIM_FILES.realityCheck.path, SIM_FILES.realityCheck.schema, errors),
   );
   reality?.forEach((row) => {
+    checkYearInRange(SIM_FILES.realityCheck.path, `${seriesKey(row)} ${row.year}`, row.year, errors);
+    if (manifest && !manifest.indicators.some((i) => i.id === row.indicator))
+      errors.push(`${SIM_FILES.realityCheck.path}: unknown indicator '${row.indicator}' (not in manifest.json indicators)`);
     if (!refs.sources.has(row.source))
       errors.push(`${SIM_FILES.realityCheck.path}: ${seriesKey(row)} ${row.year} unknown source '${row.source}'`);
   });

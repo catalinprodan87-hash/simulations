@@ -1,0 +1,132 @@
+[
+  {
+    "year": 2026,
+    "level": "world",
+    "indicator": "happiness",
+    "simulated": {
+      "ai-boom": 5.44,
+      "fractured": 5.44,
+      "managed": 5.44
+    },
+    "actual": 5.44,
+    "source": "owid-happiness",
+    "note": "2026 baseline: the simulation starts from the published value."
+  },
+  {
+    "year": 2026,
+    "level": "world",
+    "indicator": "gdpPerPerson",
+    "simulated": {
+      "ai-boom": 22370,
+      "fractured": 22370,
+      "managed": 22370
+    },
+    "actual": 22370,
+    "source": "owid-gdp-ppp",
+    "note": "2026 baseline: the simulation starts from the published value."
+  },
+  {
+    "year": 2026,
+    "level": "world",
+    "indicator": "unemployment",
+    "simulated": {
+      "ai-boom": 4.9,
+      "fractured": 4.9,
+      "managed": 4.9
+    },
+    "actual": 4.9,
+    "source": "ilo-trends-2026",
+    "note": "2026 baseline: the simulation starts from the published value."
+  },
+  {
+    "year": 2026,
+    "level": "world",
+    "indicator": "tasksAutomatedShare",
+    "simulated": {
+      "ai-boom": 24,
+      "fractured": 24,
+      "managed": 24
+    },
+    "actual": 24,
+    "source": "wef-foj-2025",
+    "note": "2026 baseline: the simulation starts from the published value."
+  },
+  {
+    "year": 2026,
+    "level": "world",
+    "indicator": "birthsPerWoman",
+    "simulated": {
+      "ai-boom": 2.23,
+      "fractured": 2.23,
+      "managed": 2.23
+    },
+    "actual": 2.23,
+    "source": "un-wpp-2024",
+    "note": "2026 baseline: the simulation starts from the published value."
+  },
+  {
+    "year": 2026,
+    "level": "romania",
+    "indicator": "happiness",
+    "simulated": {
+      "ai-boom": 6.63,
+      "fractured": 6.63,
+      "managed": 6.63
+    },
+    "actual": 6.63,
+    "source": "owid-happiness",
+    "note": "2026 baseline: the simulation starts from the published value."
+  },
+  {
+    "year": 2026,
+    "level": "romania",
+    "indicator": "gdpPerPerson",
+    "simulated": {
+      "ai-boom": 40640,
+      "fractured": 40640,
+      "managed": 40640
+    },
+    "actual": 40640,
+    "source": "owid-gdp-ppp",
+    "note": "2026 baseline: the simulation starts from the published value."
+  },
+  {
+    "year": 2026,
+    "level": "romania",
+    "indicator": "unemployment",
+    "simulated": {
+      "ai-boom": 6.5,
+      "fractured": 6.5,
+      "managed": 6.5
+    },
+    "actual": 6.5,
+    "source": "agerpres-imf-romania-2026",
+    "note": "2026 baseline: the simulation starts from the published value."
+  },
+  {
+    "year": 2026,
+    "level": "romania",
+    "indicator": "birthsPerWoman",
+    "simulated": {
+      "ai-boom": 1.36,
+      "fractured": 1.36,
+      "managed": 1.36
+    },
+    "actual": 1.36,
+    "source": "eurostat-fertility-2024",
+    "note": "2026 baseline: the simulation starts from the published value."
+  },
+  {
+    "year": 2026,
+    "level": "bucharest",
+    "indicator": "gdpPerPerson",
+    "simulated": {
+      "ai-boom": 97500,
+      "fractured": 97500,
+      "managed": 97500
+    },
+    "actual": 97500,
+    "source": "eurostat-bi-gdp-2024",
+    "note": "2026 baseline: the simulation starts from the published value."
+  }
+]

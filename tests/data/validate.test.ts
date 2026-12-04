@@ -324,4 +324,19 @@ describe('inspectSimulation: data arrives in stages', () => {
     fs.writeFileSync(path.join(dir, 'sources.json'), '{ not json');
     expect(inspectSimulation(dir, { full: false }).errors.join('\n')).toContain('sources.json: invalid JSON');
   });
+
+describe('reality-check.json', () => {
+  it('rejects an unknown source, an unknown indicator and an out-of-range year', () => {
+    const dir = copyFixture();
+    mutate(dir, 'reality-check.json', (rows) => {
+      rows[0].source = 'nope';
+      rows[0].indicator = 'ghost';
+      rows[0].year = 2050;
+    });
+    const errors = errorsFor(dir).join('\n');
+    expect(errors).toMatch(/unknown source 'nope'/);
+    expect(errors).toMatch(/unknown indicator 'ghost'/);
+    expect(errors).toMatch(/unexpected year 2050/);
+  });
+});
 });

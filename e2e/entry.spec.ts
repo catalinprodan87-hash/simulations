@@ -58,7 +58,7 @@ test('Your 2040, Compare, Reality check and unknown pages do not crash', async (
   await page.goto('./#/sim/mankind-2040/compare');
   await expect(page.getByRole('heading', { level: 1, name: 'Compare futures' })).toBeVisible();
   await page.goto('./#/sim/mankind-2040/reality');
-  await expect(page.getByText('Reality check is coming soon.')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Reality check' })).toBeVisible();
   await page.goto('./#/sim/mankind-2040/nothing-here');
   await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
   await page.getByRole('link', { name: /Back/ }).click();
