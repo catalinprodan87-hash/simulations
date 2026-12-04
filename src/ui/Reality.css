@@ -1,0 +1,128 @@
+.reality__intro {
+  color: var(--slate);
+  margin: 0 0 12px;
+}
+
+.reality__notice {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--cobalt);
+  border-radius: 10px;
+  font-weight: 650;
+}
+
+.reality__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.reality__row {
+  padding: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.reality__what {
+  margin: 0;
+  font-size: var(--step-1);
+  font-weight: 750;
+}
+
+.reality__where,
+.reality__note {
+  margin: 2px 0 8px;
+  font-size: var(--step--1);
+  color: var(--slate);
+}
+
+.reality__actual {
+  margin: 0 0 8px;
+}
+
+.reality__tag {
+  font-size: var(--step--1);
+  font-weight: 650;
+  color: var(--slate);
+}
+
+.reality__source {
+  font-size: var(--step--1);
+  color: var(--slate);
+}
+
+.reality__futures {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.reality__future {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.reality__future dt {
+  font-weight: 650;
+}
+
+.reality__future dd {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reality__badge {
+  /* The row allows overflow-wrap: anywhere for long sources; a badge word must never split, the value beside it wraps instead. */
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+
+.reality__badge--close {
+  color: #1d6b3a;
+}
+
+.reality__badge--off {
+  color: #8a5a00;
+}
+
+.reality__badge--way-off {
+  color: var(--danger);
+}
+
+@media (prefers-color-scheme: dark) {
+  .reality__badge--close {
+    color: #7fd69b;
+  }
+  .reality__badge--off {
+    color: #f0c060;
+  }
+}
+
+@media (min-width: 720px) {
+  .reality__futures {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .reality__future {
+    flex-direction: column;
+    align-items: flex-start;
+    border-top: 0;
+  }
+}

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { vi } from 'vitest';
-import { loadSimulation } from '../../src/data/load';
+import { clearSimulationCache, loadSimulation, SimulationNotFoundError } from '../../src/data/load';
 
 const FIXTURE = path.join(__dirname, 'fixtures', 'mini-sim');
 const PREFIX = `${import.meta.env.BASE_URL}simulations/mini-sim/`;
@@ -21,6 +21,8 @@ function serveFixture(skip: Record<string, 'html' | 404> = {}) {
 }
 
 describe('loadSimulation', () => {
+  beforeEach(() => clearSimulationCache());
+
   it('loads and parses every file of a complete simulation', async () => {
     serveFixture();
     const data = await loadSimulation('mini-sim');
@@ -45,7 +47,7 @@ describe('loadSimulation', () => {
 
   it('rejects when the manifest is missing', async () => {
     serveFixture({ 'manifest.json': 404 });
-    await expect(loadSimulation('mini-sim')).rejects.toThrow(/manifest/);
+    await expect(loadSimulation('mini-sim')).rejects.toBeInstanceOf(SimulationNotFoundError);
   });
 
   it('rejects with the file name when a present file fails its schema', async () => {
@@ -59,5 +61,21 @@ describe('loadSimulation', () => {
         : new Response('', { status: 404 });
     });
     await expect(loadSimulation('mini-sim')).rejects.toThrow(/sources\.json/);
+  });
+
+  it('caches per id: two calls fetch each file once', async () => {
+    const spy = serveFixture();
+    const [a, b] = [await loadSimulation('mini-sim'), await loadSimulation('mini-sim')];
+    expect(b).toBe(a);
+    const urls = spy.mock.calls.map((c) => String(c[0]));
+    expect(new Set(urls).size).toBe(urls.length);
+  });
+
+  it('evicts a rejected load so the next call retries', async () => {
+    serveFixture({ 'manifest.json': 404 });
+    await expect(loadSimulation('mini-sim')).rejects.toThrow(/manifest/);
+    vi.restoreAllMocks();
+    serveFixture();
+    expect((await loadSimulation('mini-sim')).manifest.title).toBe('Mini simulation');
   });
 });

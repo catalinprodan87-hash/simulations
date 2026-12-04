@@ -121,7 +121,7 @@ Births ↓  Rent ↑  Jobs automated 31%  Happiness 6.1 →
     population-mix.json  {level, year → distributions used to generate background figures}
     story.json           story-mode script: scenes → {year, level, camera, narration, focus}
   archetypes.json        "Your 2040" archetypes: {age band, job family, place} → per-future life path
-  reality-check.json     {year, indicator, level, simulated, actual, source, note}
+  reality-check.json     {year, indicator, level, simulated, actual, confidence, source, note}
   sources.json           id → title, publisher, year, url
   assumptions.json       id → plain-language assumption, which futures, reasoning
 ```
@@ -164,10 +164,12 @@ UN World Population Prospects · IMF World Economic Outlook · World Bank · OEC
 
 ### 12.3 Compare view
 - The same year in all 3 futures side by side (stacked on phone): headline, key indicators and one shared character.
-- The biggest differences are highlighted automatically (the largest spread across futures for that level and year).
+- The biggest differences are highlighted automatically (the largest spread across futures for that level and year): spread = (max − min) / largest absolute value across the futures; the 3 largest are highlighted.
 
 ### 12.4 Reality check
 - For years that have happened (2026 at launch, then each new year), shows **simulated vs actual** for a set of tracked indicators, with the source.
+- Each published figure carries its confidence label (a 2026 'actual' may itself be a projection or estimate).
+- Badge: relative error ≤ 5% close, ≤ 15% off, else way off; when the actual is 0, absolute error 0.05 / 0.15.
 - A "how close was it" badge per indicator. Updated by Claude once a year from new published data.
 - At launch it covers the 2026 baseline only; it becomes meaningful from 2027.
 

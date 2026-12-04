@@ -15,6 +15,8 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}/simulations/`,
     trace: 'retain-on-failure',
+    // Cloud sessions have a preinstalled Chromium instead of the one in node_modules: point PW_CHROMIUM at it.
+    launchOptions: process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {},
   },
   projects: [
     {

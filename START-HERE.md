@@ -31,6 +31,8 @@ Run the prompts below in Claude Code, in order. Wait for each one to finish and 
 
 Switch the main session's model with `/model`. Agents use their own model automatically.
 
+The `tester` agent (Opus, added 4 Dec 2026) tests everything and fixes failures. Run it before anything goes to `main` (see CLAUDE.md, Finishing work).
+
 ---
 
 ## Prompt A: Setup and isolation
@@ -136,6 +138,13 @@ Execute Task 14: mobile polish, the GitHub Pages deploy workflow, and verificati
 Then have the code-reviewer agent review the whole repo against the spec and plan, and the content-reviewer re-check the content once more.
 Fix important findings, deploy, and give me the live URL plus a short list of known limitations.
 ```
+
+---
+
+## Publishing
+- Merging to `main` publishes the site to https://catalinprodan87-hash.github.io/simulations/ (workflow: `.github/workflows/deploy.yml`; it validates the data, runs the tests and builds first).
+- One-time setting: on GitHub go to Settings → Pages → Source and choose "GitHub Actions".
+- You can also run the workflow by hand from the Actions tab (it has a "Run workflow" button).
 
 ---
 

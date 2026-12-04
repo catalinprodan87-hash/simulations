@@ -165,6 +165,98 @@ describe('validateSimulation', () => {
     expect(errorsFor(dir).join('\n')).toContain('narration too long');
   });
 
+  describe('story focus, camera and years', () => {
+    const story = (_dir: string, f = 'ai-boom') => `futures/${f}/story.json`;
+
+    it('a scene with no focus indicator → "focusIndicators"', () => {
+      const dir = copyFixture();
+      mutate(dir, story(dir), (d) => (d.scenes[0].focusIndicators = []));
+      expect(errorsFor(dir).join('\n')).toContain('scene 1 focusIndicators');
+    });
+
+    it('a scene with more than 3 focus indicators → "focusIndicators"', () => {
+      const dir = copyFixture();
+      mutate(dir, story(dir), (d) => (d.scenes[0].focusIndicators = ['happiness', 'gdpPerPerson', 'unemployment', 'conflictIntensity']));
+      expect(errorsFor(dir).join('\n')).toContain('scene 1 focusIndicators');
+    });
+
+    it('a focus indicator that is not in the manifest → "unknown indicator"', () => {
+      const dir = copyFixture();
+      mutate(dir, story(dir), (d) => (d.scenes[0].focusIndicators = ['nope']));
+      expect(errorsFor(dir).join('\n')).toContain("scene 1 focus indicator 'nope' is not in manifest.json");
+    });
+
+    it('a focus indicator with no data at the scene level → "no data at"', () => {
+      const dir = copyFixture();
+      // happiness exists only at world level in the fixture; scene 2 is at Romania.
+      mutate(dir, story(dir), (d) => (d.scenes[1].focusIndicators = ['happiness']));
+      expect(errorsFor(dir).join('\n')).toContain("scene 2 focus indicator 'happiness' has no data at romania");
+    });
+
+    it('a scene with no focus character → "focusCharacters"', () => {
+      const dir = copyFixture();
+      mutate(dir, story(dir), (d) => (d.scenes[0].focusCharacters = []));
+      expect(errorsFor(dir).join('\n')).toContain('scene 1 focusCharacters');
+    });
+
+    it('a scene with more than 2 focus characters → "focusCharacters"', () => {
+      const dir = copyFixture();
+      mutate(dir, story(dir), (d) => (d.scenes[0].focusCharacters = ['c01', 'c02', 'c03']));
+      expect(errorsFor(dir).join('\n')).toContain('scene 1 focusCharacters');
+    });
+
+    it('a focus character that does not exist in that future → "unknown character"', () => {
+      const dir = copyFixture();
+      mutate(dir, story(dir), (d) => (d.scenes[0].focusCharacters = ['zz']));
+      expect(errorsFor(dir).join('\n')).toContain("scene 1 focus character 'zz' is not in futures/ai-boom/characters.json");
+    });
+
+    it('a focus character who lives at another level than the scene → "lives at"', () => {
+      const dir = copyFixture();
+      // c01 lives at world level; scene 2 is at Romania, where the map would not show them.
+      mutate(dir, story(dir), (d) => (d.scenes[1].focusCharacters = ['c01']));
+      expect(errorsFor(dir).join('\n')).toContain("scene 2 focus character 'c01' lives at world, not romania");
+    });
+
+    it('a camera zoom outside the scene level band → "camera zoom"', () => {
+      const dir = copyFixture();
+      mutate(dir, story(dir), (d) => (d.scenes[0].camera.zoom = 7)); // a world scene zoomed to the Romania band
+      expect(errorsFor(dir).join('\n')).toContain('scene 1 camera zoom 7 is in the romania band, not world');
+    });
+
+    it('years going backwards → "goes back"', () => {
+      const dir = copyFixture();
+      mutate(dir, story(dir), (d) => (d.scenes[4].year = 2027));
+      expect(errorsFor(dir).join('\n')).toContain('scene 5 year 2027 goes back');
+    });
+
+    it('a story that does not start in 2026 → "first scene"', () => {
+      const dir = copyFixture();
+      mutate(dir, story(dir), (d) => (d.scenes[0].year = 2027));
+      expect(errorsFor(dir).join('\n')).toContain('first scene is 2027, expected 2026');
+    });
+
+    it('a story that does not end in 2040 → "last scene"', () => {
+      const dir = copyFixture();
+      mutate(dir, story(dir), (d) => (d.scenes[d.scenes.length - 1].year = 2039));
+      expect(errorsFor(dir).join('\n')).toContain('last scene is 2039, expected 2040');
+    });
+
+    it('fewer than 3 characters in every story → "recurring"', () => {
+      const dir = copyFixture();
+      // Only c01 is followed in managed, so c02 and c03 no longer appear in all three stories.
+      mutate(dir, story(dir, 'managed'), (d) => d.scenes.forEach((s: any) => (s.focusCharacters = s.focusCharacters.filter((c: string) => c === 'c01'))));
+      expect(errorsFor(dir).join('\n')).toMatch(/stories: only \d recurring characters/);
+    });
+
+    it('the recurrence rule waits until all three stories exist', () => {
+      const dir = copyFixture();
+      fs.rmSync(path.join(dir, 'futures/managed/story.json'));
+      mutate(dir, story(dir), (d) => d.scenes.forEach((s: any) => (s.focusCharacters = s.focusCharacters.slice(0, 1))));
+      expect(errorsFor(dir).join('\n')).not.toContain('recurring');
+    });
+  });
+
   it('futures too similar: fewer than 4 of the 6 key indicators spread ≥ 10% at world level in 2040 → "futures too similar"', () => {
     const dir = copyFixture();
     for (const f of FUTURES) {
@@ -323,5 +415,46 @@ describe('inspectSimulation: data arrives in stages', () => {
     const dir = copyFixture();
     fs.writeFileSync(path.join(dir, 'sources.json'), '{ not json');
     expect(inspectSimulation(dir, { full: false }).errors.join('\n')).toContain('sources.json: invalid JSON');
+  });
+});
+
+describe('reality-check.json', () => {
+  it('rejects an unknown source, an unknown indicator and an out-of-range year', () => {
+    const dir = copyFixture();
+    mutate(dir, 'reality-check.json', (rows) => {
+      rows[0].source = 'nope';
+      rows[0].indicator = 'ghost';
+      rows[0].year = 2050;
+    });
+    const errors = errorsFor(dir).join('\n');
+    expect(errors).toMatch(/unknown source 'nope'/);
+    expect(errors).toMatch(/unknown indicator 'ghost'/);
+    expect(errors).toMatch(/unexpected year 2050/);
+  });
+
+  it('a row without a valid confidence fails', () => {
+    const dir = copyFixture();
+    mutate(dir, 'reality-check.json', (rows) => delete rows[0].confidence);
+    expect(errorsFor(dir).join('\n')).toMatch(/reality-check\.json.*confidence/);
+    mutate(dir, 'reality-check.json', (rows) => (rows[0].confidence = 'certain'));
+    expect(errorsFor(dir).join('\n')).toMatch(/reality-check\.json.*confidence/);
+  });
+
+  it('rejects duplicate level/indicator/year rows', () => {
+    const dir = copyFixture();
+    mutate(dir, 'reality-check.json', (rows) => rows.push({ ...rows[0] }));
+    expect(errorsFor(dir).join('\n')).toMatch(/duplicate row world\/happiness 2026/);
+  });
+
+  it('a 2026 actual must equal the baseline value', () => {
+    const dir = copyFixture();
+    mutate(dir, 'reality-check.json', (rows) => (rows[0].actual = 9.9));
+    expect(errorsFor(dir).join('\n')).toMatch(/world\/happiness 2026 actual 9\.9 differs from baseline-2026\.json value 5\.6/);
+  });
+
+  it('a 2026 simulated value must equal that future\'s indicators.json value', () => {
+    const dir = copyFixture();
+    mutate(dir, 'reality-check.json', (rows) => (rows[0].simulated.fractured = 4));
+    expect(errorsFor(dir).join('\n')).toMatch(/world\/happiness 2026 simulated\[fractured\] 4 differs from futures\/fractured\/indicators\.json value 5\.6/);
   });
 });

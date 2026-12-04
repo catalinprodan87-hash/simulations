@@ -1,0 +1,132 @@
+.explore.compare {
+  max-width: 72rem;
+}
+
+.compare__head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.compare__explore {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--step--1);
+  font-weight: 650;
+  color: var(--cobalt);
+}
+
+.compare__controls {
+  margin-bottom: 16px;
+}
+
+.compare__pick {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--step--1);
+  font-weight: 650;
+}
+
+.compare__pick select {
+  min-height: 44px;
+  padding: 0 8px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 4px;
+}
+
+.compare__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.compare__col {
+  min-width: 0;
+  padding: 16px;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+}
+
+.compare__title {
+  margin: 0;
+  font-size: var(--step-1);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.compare__odds {
+  margin: 2px 0 12px;
+  font-size: var(--step--1);
+  color: var(--slate);
+}
+
+.compare__odds em {
+  margin-left: 6px;
+}
+
+.compare__headline {
+  margin: 0 0 16px;
+}
+
+.compare__rows {
+  margin-bottom: 16px;
+}
+
+.compare__row--big {
+  background: color-mix(in srgb, var(--cobalt) 8%, transparent);
+  border-left: 4px solid var(--cobalt);
+  padding-left: 8px;
+}
+
+.compare__flag {
+  display: block;
+  padding-top: 6px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+}
+
+.compare__person p {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--slate);
+}
+
+@media (min-width: 768px) {
+  .compare__cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.compare__rows .indicator {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.compare__rows .indicator__value {
+  white-space: normal;
+}
+
+@media (max-width: 767px) {
+  .compare__rows .indicator {
+    flex-direction: row;
+    align-items: baseline;
+  }
+}
+
+.compare__none {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--slate);
+}

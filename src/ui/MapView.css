@@ -1,0 +1,172 @@
+.map {
+  margin: 0 0 24px;
+}
+
+.map__canvas {
+  height: min(56vh, 460px);
+  min-height: 300px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--fog);
+}
+
+.map__hint {
+  margin: 6px 0 0;
+  font-size: var(--step--1);
+  color: var(--slate);
+}
+
+.map__notice {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  font-size: var(--step--1);
+  color: var(--slate);
+  background: var(--paper);
+}
+
+.map__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step--1);
+  color: var(--slate);
+}
+
+.map__key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.map__dot--good { background: #2b3fd1; }
+.map__dot--ok { background: #7d8b99; }
+.map__dot--low { background: #c2553f; }
+.map__dot--person {
+  width: 12px;
+  height: 12px;
+  background: #16202b;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #16202b;
+}
+
+.map__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 6px;
+}
+
+.map__bar .map__hint {
+  margin: 0;
+  flex: 1 1 18rem;
+}
+
+.map__meet {
+  flex: 0 0 auto;
+}
+
+/* Phone: the map takes the whole screen under the header; the dot key and the meet button float over its top edge. */
+.explore--phone .map {
+  position: relative;
+  margin: 0;
+  height: max(320px, calc(100vh - var(--head)));
+  height: max(320px, calc(100dvh - var(--head)));
+}
+
+.explore--phone .map__canvas,
+.story--phone .map__canvas {
+  height: 100%;
+  min-height: 0;
+  border-radius: 0;
+  border-width: 1px 0 0;
+}
+
+.explore--phone .map__bar,
+.story--phone .map__bar {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 56px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.explore--phone .map__bar > *,
+.story--phone .map__bar > * {
+  pointer-events: auto;
+}
+
+.explore--phone .map__hint,
+.story--phone .map__hint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.explore--phone .map__key,
+.story--phone .map__key {
+  position: absolute;
+  top: 60px;
+  left: 8px;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 6px 8px;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+
+.explore--phone .map__notice,
+.story--phone .map__notice {
+  margin: 8px var(--gutter);
+}
+
+/* Phone: map zoom buttons are real touch targets (44 px). */
+.explore--phone .maplibregl-ctrl-group button,
+.story--phone .maplibregl-ctrl-group button {
+  width: 44px;
+  height: 44px;
+}
+.explore--phone .maplibregl-ctrl-attrib-button,
+.story--phone .maplibregl-ctrl-attrib-button {
+  width: 44px;
+  height: 44px;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Phone: the bottom sheet covers the map's lower edge, so the licence attribution sits under the zoom buttons instead. */
+.explore--phone .maplibregl-ctrl-bottom-right {
+  top: calc(var(--map-key-bottom, 148px) + 6px);
+  bottom: auto;
+  max-width: calc(100% - 16px);
+}
+
+/* The credit wraps inside the screen instead of running off its edge, in small type. */
+.explore--phone .maplibregl-ctrl-attrib.maplibregl-compact,
+.story--phone .maplibregl-ctrl-attrib.maplibregl-compact {
+  max-width: 100%;
+}
+.explore--phone .maplibregl-ctrl-attrib-inner,
+.story--phone .maplibregl-ctrl-attrib-inner {
+  white-space: normal;
+  font-size: 11px;
+  line-height: 16px;
+}

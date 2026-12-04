@@ -51,11 +51,37 @@ async function loadFuture(base: string, future: FutureId): Promise<FutureData> {
   };
 }
 
+const cache = new Map<string, Promise<SimulationData>>();
+
+/** Forget cached loads (tests). */
+export const clearSimulationCache = () => cache.clear();
+
+/** Load a simulation once per id; a failed load is evicted so the next call retries. */
+export function loadSimulation(id: string): Promise<SimulationData> {
+  let p = cache.get(id);
+  if (!p) {
+    p = fetchSimulation(id);
+    cache.set(id, p);
+    p.catch(() => {
+      if (cache.get(id) === p) cache.delete(id);
+    });
+  }
+  return p;
+}
+
+/** The simulation has no manifest: the id in the address is wrong or the simulation does not exist. */
+export class SimulationNotFoundError extends Error {
+  constructor(id: string) {
+    super(`${SIM_FILES.manifest.path} missing for simulation "${id}"`);
+    this.name = 'SimulationNotFoundError';
+  }
+}
+
 /** Load and parse every data file of a simulation. Rejects if the manifest is missing or any present file is invalid. */
-export async function loadSimulation(id: string): Promise<SimulationData> {
+async function fetchSimulation(id: string): Promise<SimulationData> {
   const base = simulationBaseUrl(id);
   const manifest = await fetchJson(base, SIM_FILES.manifest.path, SIM_FILES.manifest.schema);
-  if (!manifest) throw new Error(`${SIM_FILES.manifest.path} missing for simulation "${id}"`);
+  if (!manifest) throw new SimulationNotFoundError(id);
 
   const [baseline, sources, assumptions, archetypes, realityCheck, futureList] = await Promise.all([
     fetchJson(base, SIM_FILES.baseline.path, SIM_FILES.baseline.schema),

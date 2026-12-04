@@ -15,7 +15,17 @@ This is a **personal project**, completely separate from Coral Travel (work).
 - Prompts and models: START-HERE.md
 - Content rules: the simulation-content skill (.claude/skills/simulation-content/).
 
+## Git: push after every commit (always apply)
+- Push right after every commit (`git push`). GitHub is the only place every device and cloud session can see, so work must never stay on one computer.
+- Before starting work, pull the latest (`git pull`) so you begin from what other devices pushed.
+- If a push fails, say so plainly. Never end a session or a turn with unpushed commits without telling the user.
+
+## Finishing work (always apply)
+- Fix every review finding (Critical, Important and Minor) before proposing or starting the next task. If a finding cannot or should not be fixed, say why and ask the user.
+- Before anything is pushed or merged to `main`, run the `tester` agent (.claude/agents/tester.md). It tests everything and fixes failures; push to `main` only after its verdict is READY FOR MAIN.
+
 ## Commands
 - `npm run dev`: dev server at http://localhost:5180/simulations/ (also `.claude/launch.json`). Vite allows one dev server per project.
 - `npm test`: unit tests (Vitest). `npm run validate:data`: data checks (also run before every build). `npm run build`: production build.
 - `npm run test:e2e`: browser checks with Playwright at phone 390×844 and desktop 1280×800; screenshots land in `test-results/`. Use this for every UI check (the Playwright MCP plugin needs a system Chrome, which this machine doesn't have). Chromium lives inside `node_modules` (`PLAYWRIGHT_BROWSERS_PATH=0`); after a clean install run `npm run e2e:install` once.
+- Cloud sessions: run browser checks with the preinstalled Chromium: `PW_CHROMIUM=/opt/pw-browsers/chromium npm run test:e2e` (no `e2e:install` there).

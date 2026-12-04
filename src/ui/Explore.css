@@ -1,0 +1,87 @@
+.explore {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 16px var(--gutter) 64px;
+  overflow-x: clip;
+}
+
+.explore__head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.explore__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--step--1);
+  font-weight: 650;
+  color: var(--cobalt);
+}
+
+.explore__title {
+  margin: 0;
+  font-size: var(--step-2);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.explore__status {
+  color: var(--slate);
+}
+
+.explore__status--error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.explore__compare {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  font-size: var(--step--1);
+  font-weight: 650;
+  color: var(--cobalt);
+}
+
+/* Phone: the map fills the screen under a compact header; the controls and panel live in the bottom sheet. */
+.explore--phone {
+  --head: 92px;
+  max-width: none;
+  padding: 0;
+  overflow: clip;
+}
+
+.explore--phone .explore__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 44px 40px;
+  align-items: center;
+  gap: 0 12px;
+  height: var(--head);
+  margin: 0;
+  padding: 0 var(--gutter);
+  box-sizing: border-box;
+}
+
+.explore--phone .explore__title {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  font-size: var(--step-1);
+  line-height: 1.1;
+}
+
+.explore--phone .explore__compare {
+  align-self: center;
+}
+
+.explore--phone .explore__status {
+  margin: 0;
+  padding: 16px var(--gutter);
+  font-size: var(--step-1);
+  font-weight: 650;
+}

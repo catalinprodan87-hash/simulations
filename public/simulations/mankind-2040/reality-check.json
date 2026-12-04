@@ -1,0 +1,142 @@
+[
+  {
+    "year": 2026,
+    "level": "world",
+    "indicator": "happiness",
+    "simulated": {
+      "ai-boom": 5.44,
+      "fractured": 5.44,
+      "managed": 5.44
+    },
+    "actual": 5.44,
+    "confidence": "estimate",
+    "source": "owid-happiness",
+    "note": "World Happiness Report 2026 country scores (survey years 2023-2025), population-weighted world average computed by Our World in Data: 5.44, up from 5.34 a year earlier. Latest available, used for 2026."
+  },
+  {
+    "year": 2026,
+    "level": "world",
+    "indicator": "gdpPerPerson",
+    "simulated": {
+      "ai-boom": 22370,
+      "fractured": 22370,
+      "managed": 22370
+    },
+    "actual": 22370,
+    "confidence": "estimate",
+    "source": "owid-gdp-ppp",
+    "note": "World Bank: 21,914 (constant 2021 PPP $) in 2025; grown by the IMF October 2026 forecast of 2.1% real GDP growth per person in 2026 (source imf-weo-oct-2026)."
+  },
+  {
+    "year": 2026,
+    "level": "world",
+    "indicator": "unemployment",
+    "simulated": {
+      "ai-boom": 4.9,
+      "fractured": 4.9,
+      "managed": 4.9
+    },
+    "actual": 4.9,
+    "confidence": "projection",
+    "source": "ilo-trends-2026",
+    "note": "ILO Employment and Social Trends 2026: global rate projected at 4.9% in 2026 (about 186 million people)."
+  },
+  {
+    "year": 2026,
+    "level": "world",
+    "indicator": "tasksAutomatedShare",
+    "simulated": {
+      "ai-boom": 24,
+      "fractured": 24,
+      "managed": 24
+    },
+    "actual": 24,
+    "confidence": "estimate",
+    "source": "wef-foj-2025",
+    "note": "WEF Future of Jobs 2025: employers say 22% of tasks are done mainly by technology in 2025 and expect about 34% by 2030; straight-line to 2026 = 24%. Survey of large employers, so it describes the formal economy."
+  },
+  {
+    "year": 2026,
+    "level": "world",
+    "indicator": "birthsPerWoman",
+    "simulated": {
+      "ai-boom": 2.23,
+      "fractured": 2.23,
+      "managed": 2.23
+    },
+    "actual": 2.23,
+    "confidence": "projection",
+    "source": "un-wpp-2024",
+    "note": "UN WPP 2024 medium variant: 2.25 in 2024 and 2.23 in 2026, then falling about 0.007 a year to 2.13 in 2040."
+  },
+  {
+    "year": 2026,
+    "level": "romania",
+    "indicator": "happiness",
+    "simulated": {
+      "ai-boom": 6.63,
+      "fractured": 6.63,
+      "managed": 6.63
+    },
+    "actual": 6.63,
+    "confidence": "estimate",
+    "source": "owid-happiness",
+    "note": "World Happiness Report 2026: Romania 6.629, 34th of about 150 (also ri-whr-2026-romania). Latest available, used for 2026."
+  },
+  {
+    "year": 2026,
+    "level": "romania",
+    "indicator": "gdpPerPerson",
+    "simulated": {
+      "ai-boom": 40640,
+      "fractured": 40640,
+      "managed": 40640
+    },
+    "actual": 40640,
+    "confidence": "estimate",
+    "source": "owid-gdp-ppp",
+    "note": "World Bank: 40,846 (constant 2021 PPP $) in 2025; IMF October 2026 forecasts real GDP -0.5% in 2026 with population almost flat (source agerpres-imf-romania-2026)."
+  },
+  {
+    "year": 2026,
+    "level": "romania",
+    "indicator": "unemployment",
+    "simulated": {
+      "ai-boom": 6.5,
+      "fractured": 6.5,
+      "managed": 6.5
+    },
+    "actual": 6.5,
+    "confidence": "projection",
+    "source": "agerpres-imf-romania-2026",
+    "note": "IMF WEO October 2026: 6.5% in 2026, up from 6.1% in 2025, as the economy shrinks 0.5% under fiscal tightening."
+  },
+  {
+    "year": 2026,
+    "level": "romania",
+    "indicator": "birthsPerWoman",
+    "simulated": {
+      "ai-boom": 1.36,
+      "fractured": 1.36,
+      "managed": 1.36
+    },
+    "actual": 1.36,
+    "confidence": "estimate",
+    "source": "eurostat-fertility-2024",
+    "note": "Eurostat: 1.39 in 2024 (1.54 in 2023, largest fall in the EU). Births fell again in 2025 to 145,700, the fewest since 1930 (source ins-births-2025), so 2026 is set slightly lower. UN WPP still shows about 1.71 on older population data."
+  },
+  {
+    "year": 2026,
+    "level": "bucharest",
+    "indicator": "gdpPerPerson",
+    "simulated": {
+      "ai-boom": 97500,
+      "fractured": 97500,
+      "managed": 97500
+    },
+    "actual": 97500,
+    "confidence": "estimate",
+    "source": "eurostat-bi-gdp-2024",
+    "note": "Eurostat: Bucharest-Ilfov GDP per person 187.7% of EU average in 2024, against about 78% for Romania, a ratio of about 2.4; applied to Romania's 2026 value (40,640). Output is counted where people work, so commuters from Ilfov lift it."
+  }
+]

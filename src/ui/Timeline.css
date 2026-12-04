@@ -1,0 +1,136 @@
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+}
+
+.futures {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.btn,
+.future,
+.link-btn {
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  background: transparent;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  font-weight: 650;
+}
+
+.btn[aria-pressed='true'],
+.future[aria-pressed='true'] {
+  border-color: var(--cobalt);
+  background: color-mix(in srgb, var(--cobalt) 12%, transparent);
+}
+
+.future {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 44px;
+  padding: 8px 12px;
+  text-align: left;
+  background: transparent;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+}
+
+.future__title {
+  font-weight: 700;
+}
+
+.future__odds {
+  font-size: var(--step--1);
+  color: var(--slate);
+}
+
+.future__odds em {
+  font-style: italic;
+  margin-left: 6px;
+}
+
+.link-btn {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--cobalt);
+  font-size: var(--step--1);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.why {
+  margin: 0;
+  padding: 12px;
+  border-left: 3px solid var(--cobalt);
+  color: var(--slate);
+  font-size: var(--step--1);
+}
+
+.levels,
+.speeds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.scrub {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.scrub__label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.scrub__label input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  accent-color: var(--cobalt);
+}
+
+.scrub__year {
+  font-size: var(--step-1);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 768px) {
+  .futures {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* In the phone's bottom sheet the controls lose their own frame; the sheet is the frame. */
+.controls--bar,
+.controls--rest {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}

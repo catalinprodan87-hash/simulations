@@ -1,0 +1,490 @@
+import { act, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { LEVEL_VIEWS } from '../../src/sim/level';
+import { drift, generateFigures } from '../../src/sim/figures';
+import type { TimelineState } from '../../src/sim/timeline';
+import { MapView } from '../../src/ui/MapView';
+import { Sheet } from '../../src/ui/Sheet';
+import { makeData } from './makeData';
+
+type Handler = (e?: unknown) => void;
+
+// MapLibre needs WebGL, which jsdom lacks: a stand-in records what MapView asks of the map and lets tests fire map events.
+const fake = vi.hoisted(() => {
+  const state = { last: undefined as undefined | FakeMap, throwOnCreate: false, rendered: [] as unknown[], lastData: {} as Record<string, { features: unknown[] }> };
+  class FakeMap {
+    handlers: Record<string, Handler[]> = {};
+    zoom: number;
+    flown: unknown[] = [];
+    removed = false;
+    opts: { zoom: number; center?: [number, number] };
+    jumped: unknown[] = [];
+    constructor(opts: { zoom: number; center?: [number, number] }) {
+      if (state.throwOnCreate) throw new Error('WebGL not supported');
+      this.opts = opts;
+      this.zoom = opts.zoom;
+      state.last = this;
+    }
+    on(type: string, fn: Handler) {
+      (this.handlers[type] ??= []).push(fn);
+      return this;
+    }
+    emit(type: string, e?: unknown) {
+      for (const fn of this.handlers[type] ?? []) fn(e);
+    }
+    addControl() {}
+    addSource() {}
+    addLayer() {}
+    getSource(id: string) {
+      return { setData: (d: { features: unknown[] }) => ((state.lastData[id] = d), Promise.resolve()) };
+    }
+    getZoom() {
+      return this.zoom;
+    }
+    center = { lng: 15, lat: 25 };
+    eased: unknown[] = [];
+    flyTo(o: unknown, eventData?: unknown) {
+      this.flown.push(o);
+      this.flightData.push(eventData);
+    }
+    flightData: unknown[] = [];
+    jumpTo(o: unknown) {
+      this.jumped.push(o);
+    }
+    easeTo(o: unknown) {
+      this.eased.push(o);
+    }
+    getCenter() {
+      return this.center;
+    }
+    queryRenderedFeatures() {
+      return state.rendered;
+    }
+    getCanvas() {
+      return { style: {} };
+    }
+    remove() {
+      this.removed = true;
+    }
+  }
+  return { state, FakeMap };
+});
+
+vi.mock('maplibre-gl', () => ({ Map: fake.FakeMap, NavigationControl: class {}, setWorkerUrl: () => {} }));
+
+const base: TimelineState = { future: 'ai-boom', year: 2030, level: 'world', playing: false, speed: 1 };
+
+function setup(state: TimelineState = base) {
+  const handlers = { onZoomLevel: vi.fn(), onSelectCharacter: vi.fn(), onSelectFigure: vi.fn() };
+  const utils = render(
+    <MapView data={makeData()} state={state} {...handlers}>
+      <p>Panel here</p>
+    </MapView>,
+  );
+  return { ...handlers, ...utils };
+}
+
+const mapReady = () => waitFor(() => expect(fake.state.last).toBeDefined());
+
+describe('MapView', () => {
+  it('shows "Map unavailable" when the tiles fail, and the panel still renders', async () => {
+    fake.state.last = undefined;
+    setup();
+    await mapReady();
+    act(() => fake.state.last!.emit('error', { error: new Error('tiles failed') }));
+    expect(await screen.findByText(/Map unavailable/)).toBeInTheDocument();
+    expect(screen.getByText('Panel here')).toBeInTheDocument();
+  });
+
+  it('shows "Map unavailable" when the map cannot be created (no WebGL)', async () => {
+    fake.state.throwOnCreate = true;
+    setup();
+    expect(await screen.findByText(/Map unavailable/)).toBeInTheDocument();
+    expect(screen.getByText('Panel here')).toBeInTheDocument();
+    fake.state.throwOnCreate = false;
+  });
+
+  it('keeps the map when a single tile fails during the first load', async () => {
+    fake.state.last = undefined;
+    setup();
+    await mapReady();
+    act(() => fake.state.last!.emit('error', { error: new Error('503'), sourceId: 'openmaptiles', tile: {} }));
+    expect(screen.queryByText(/Map unavailable/)).not.toBeInTheDocument();
+    expect(fake.state.last!.removed).toBe(false);
+  });
+
+  it('removes the broken map when it shows the notice, so nothing keeps running behind it', async () => {
+    fake.state.last = undefined;
+    setup();
+    await mapReady();
+    const map = fake.state.last!;
+    act(() => map.emit('error', { error: new Error('style failed') }));
+    expect(await screen.findByText(/Map unavailable/)).toBeInTheDocument();
+    expect(map.removed).toBe(true);
+  });
+
+  it('ignores a tile error after the map has loaded', async () => {
+    fake.state.last = undefined;
+    setup();
+    await mapReady();
+    act(() => {
+      fake.state.last!.emit('load');
+      fake.state.last!.emit('error', { error: new Error('one tile') });
+    });
+    expect(screen.queryByText(/Map unavailable/)).not.toBeInTheDocument();
+  });
+
+  it('reports the level for the zoom after a zoom, only when it changes', async () => {
+    fake.state.last = undefined;
+    const { onZoomLevel } = setup();
+    await mapReady();
+    const map = fake.state.last!;
+    map.zoom = 9.5;
+    act(() => map.emit('zoomend'));
+    expect(onZoomLevel).toHaveBeenCalledWith('bucharest');
+    onZoomLevel.mockClear();
+    map.zoom = 3;
+    act(() => map.emit('zoomend'));
+    expect(onZoomLevel).not.toHaveBeenCalled();
+  });
+
+  it('flies to a level picked with the buttons', async () => {
+    fake.state.last = undefined;
+    const { rerender } = setup();
+    await mapReady();
+    rerender(
+      <MapView data={makeData()} state={{ ...base, level: 'romania' }} onZoomLevel={vi.fn()} onSelectCharacter={vi.fn()} onSelectFigure={vi.fn()}>
+        <p>Panel here</p>
+      </MapView>,
+    );
+    expect(fake.state.last!.flown).toContainEqual(expect.objectContaining(LEVEL_VIEWS.romania));
+  });
+
+  it('opens a character, preferring it over a dot under the same tap', async () => {
+    fake.state.last = undefined;
+    const { onSelectCharacter, onSelectFigure } = setup();
+    await mapReady();
+    fake.state.rendered = [
+      { layer: { id: 'figures' }, properties: { id: 'f3' } },
+      { layer: { id: 'characters' }, properties: { id: 'maria' } },
+    ];
+    act(() => fake.state.last!.emit('click', { point: { x: 10, y: 10 } }));
+    expect(onSelectCharacter).toHaveBeenCalledWith('maria');
+    expect(onSelectFigure).not.toHaveBeenCalled();
+  });
+
+  it('opens a background figure with its age, job and mood', async () => {
+    fake.state.last = undefined;
+    const { onSelectFigure } = setup();
+    await mapReady();
+    fake.state.rendered = [{ layer: { id: 'figures' }, properties: { id: 'f3', ageBand: '30-44', jobFamily: 'care', mood: 'ok' } }];
+    act(() => fake.state.last!.emit('click', { point: { x: 10, y: 10 } }));
+    expect(onSelectFigure).toHaveBeenCalledWith({ ageBand: '30-44', jobFamily: 'care', mood: 'ok' });
+  });
+
+  it('draws at most 2,000 dots on a phone-width screen', async () => {
+    fake.state.last = undefined;
+    vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(390);
+    const data = makeData();
+    const shares = { ageBands: { '0-17': 20, '30-44': 80 }, jobFamilies: { child: 20, office: 80 }, moods: { ok: 100 } };
+    data.futures['ai-boom'].populationMix = [{ level: 'world', years: { '2030': shares } }];
+    render(
+      <MapView data={data} state={base} onZoomLevel={vi.fn()} onSelectCharacter={vi.fn()} onSelectFigure={vi.fn()}>
+        <p>Panel here</p>
+      </MapView>,
+    );
+    await mapReady();
+    act(() => fake.state.last!.emit('load'));
+    await waitFor(() => expect(fake.state.lastData.figures?.features).toHaveLength(2000));
+  });
+
+  describe('the drift loop', () => {
+    const shares = { ageBands: { '0-17': 20, '30-44': 80 }, jobFamilies: { child: 20, office: 80 }, moods: { ok: 100 } };
+    const withCrowd = () => {
+      const data = makeData();
+      data.futures['ai-boom'].populationMix = [{ level: 'world', years: { '2030': shares, '2031': shares } }];
+      return data;
+    };
+    let frames: Map<number, FrameRequestCallback>;
+    let observe: (visible: boolean) => void;
+    const runFrame = (t: number) => act(() => [...frames.entries()].forEach(([id, cb]) => (frames.delete(id), cb(t))));
+
+    beforeEach(() => {
+      frames = new Map();
+      let next = 1;
+      vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => (frames.set(next, cb), next++));
+      vi.stubGlobal('cancelAnimationFrame', (id: number) => frames.delete(id));
+      vi.stubGlobal(
+        'IntersectionObserver',
+        class {
+          constructor(cb: (e: { isIntersecting: boolean }[]) => void) {
+            observe = (visible) => act(() => cb([{ isIntersecting: visible }]));
+          }
+          observe() {}
+          disconnect() {}
+        },
+      );
+    });
+    afterEach(() => vi.unstubAllGlobals());
+
+    async function start(state = base) {
+      fake.state.last = undefined;
+      fake.state.lastData = {};
+      const utils = render(
+        <MapView data={withCrowd()} state={state} onZoomLevel={vi.fn()} onSelectCharacter={vi.fn()} onSelectFigure={vi.fn()} />,
+      );
+      await mapReady();
+      act(() => fake.state.last!.emit('load'));
+      await waitFor(() => expect(fake.state.lastData.figures).toBeDefined());
+      return utils;
+    }
+
+    it('starts each new crowd already drifted, so dots do not jump when the year changes', async () => {
+      vi.spyOn(performance, 'now').mockReturnValue(5000);
+      await start();
+      const home = generateFigures(withCrowd().futures['ai-boom'].populationMix, 'world', 2030, 3500, 11)[0].lngLat;
+      const first = fake.state.lastData.figures.features[0] as { geometry: { coordinates: number[] } };
+      expect(first.geometry.coordinates).toEqual(drift(home, 0, 5000, 0.45));
+    });
+
+    it('rests while a modal sheet is open and carries on when it closes', async () => {
+      fake.state.last = undefined;
+      fake.state.lastData = {};
+      const tree = (open: boolean) => (
+        <>
+          <MapView data={withCrowd()} state={base} onZoomLevel={vi.fn()} onSelectCharacter={vi.fn()} onSelectFigure={vi.fn()} />
+          {open && (
+            <Sheet title="T" onClose={() => {}}>
+              <p>x</p>
+            </Sheet>
+          )}
+        </>
+      );
+      const { rerender } = render(tree(false));
+      await mapReady();
+      act(() => fake.state.last!.emit('load'));
+      await waitFor(() => expect(fake.state.lastData.figures).toBeDefined());
+      expect(frames.size).toBe(1);
+      rerender(tree(true));
+      expect(frames.size).toBe(0);
+      fake.state.lastData = {};
+      runFrame(5000);
+      expect(fake.state.lastData.figures).toBeUndefined();
+      rerender(tree(false));
+      expect(frames.size).toBe(1);
+      runFrame(6000);
+      expect(fake.state.lastData.figures).toBeDefined();
+    });
+
+    it('runs one animation loop, pauses while the map is off-screen, and stops on unmount', async () => {
+      const { unmount } = await start();
+      expect(frames.size).toBe(1);
+      fake.state.lastData = {};
+      runFrame(1000);
+      expect(fake.state.lastData.figures).toBeDefined();
+      expect(frames.size).toBe(1);
+
+      observe(false);
+      fake.state.lastData = {};
+      runFrame(2000);
+      expect(fake.state.lastData.figures).toBeUndefined();
+      expect(frames.size).toBe(1);
+
+      observe(true);
+      runFrame(3000);
+      expect(fake.state.lastData.figures).toBeDefined();
+      unmount();
+      expect(frames.size).toBe(0);
+    });
+  });
+
+  it('ignores zoom events from a level-button flight, so the level does not flicker mid-flight', async () => {
+    fake.state.last = undefined;
+    const { onZoomLevel, rerender } = setup();
+    await mapReady();
+    const map = fake.state.last!;
+    rerender(
+      <MapView data={makeData()} state={{ ...base, level: 'bucharest' }} onZoomLevel={onZoomLevel} onSelectCharacter={vi.fn()} onSelectFigure={vi.fn()}>
+        <p>Panel here</p>
+      </MapView>,
+    );
+    const tag = map.flightData[map.flightData.length - 1];
+    expect(tag).toBeTruthy();
+    map.zoom = 6; // interrupted half way, in the Romania band
+    act(() => map.emit('zoomend', tag));
+    expect(onZoomLevel).not.toHaveBeenCalled();
+  });
+
+  it('glides toward Romania when a zoom enters its band somewhere else', async () => {
+    fake.state.last = undefined;
+    const { onZoomLevel } = setup();
+    await mapReady();
+    const map = fake.state.last!;
+    map.zoom = 6;
+    map.center = { lng: 2.3, lat: 48.8 }; // over France
+    act(() => map.emit('zoomend'));
+    expect(onZoomLevel).toHaveBeenCalledWith('romania');
+    expect(map.eased).toContainEqual(expect.objectContaining({ center: LEVEL_VIEWS.romania.center }));
+  });
+
+  it('does not move the camera when a zoom enters the band over Romania itself', async () => {
+    fake.state.last = undefined;
+    setup();
+    await mapReady();
+    const map = fake.state.last!;
+    map.zoom = 6;
+    map.center = { lng: 24.5, lat: 45.8 };
+    act(() => map.emit('zoomend'));
+    expect(map.eased).toEqual([]);
+  });
+
+  it('says ⌘ + scroll on a Mac and Ctrl + scroll elsewhere', async () => {
+    vi.spyOn(navigator, 'platform', 'get').mockReturnValue('MacIntel');
+    const first = setup();
+    expect(await screen.findByText(/⌘ \+ scroll/)).toBeInTheDocument();
+    first.unmount();
+    vi.spyOn(navigator, 'platform', 'get').mockReturnValue('Win32');
+    setup();
+    expect(await screen.findByText(/Ctrl \+ scroll/)).toBeInTheDocument();
+  });
+
+  it('caps a phone held sideways at 2,000 dots (touch screens count their shorter side)', async () => {
+    fake.state.last = undefined;
+    vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(844);
+    vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(390);
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('coarse'), addEventListener() {}, removeEventListener() {} }));
+    const data = makeData();
+    const shares = { ageBands: { '0-17': 20, '30-44': 80 }, jobFamilies: { child: 20, office: 80 }, moods: { ok: 100 } };
+    data.futures['ai-boom'].populationMix = [{ level: 'world', years: { '2030': shares } }];
+    render(<MapView data={data} state={base} onZoomLevel={vi.fn()} onSelectCharacter={vi.fn()} onSelectFigure={vi.fn()} />);
+    await mapReady();
+    act(() => fake.state.last!.emit('load'));
+    await waitFor(() => expect(fake.state.lastData.figures?.features).toHaveLength(2000));
+    vi.unstubAllGlobals();
+  });
+
+  it('lets keyboard users meet someone in the crowd', async () => {
+    fake.state.last = undefined;
+    const onSelectFigure = vi.fn();
+    const data = makeData();
+    const shares = { ageBands: { '30-44': 100 }, jobFamilies: { care: 100 }, moods: { good: 100 } };
+    data.futures['ai-boom'].populationMix = [{ level: 'world', years: { '2030': shares } }];
+    render(<MapView data={data} state={base} onZoomLevel={vi.fn()} onSelectCharacter={vi.fn()} onSelectFigure={onSelectFigure} />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Meet someone in the crowd' }));
+    expect(onSelectFigure).toHaveBeenCalledWith({ ageBand: '30-44', jobFamily: 'care', mood: 'good' });
+  });
+
+  describe('story camera and highlight', () => {
+    const camA = { center: [26.1, 44.43] as [number, number], zoom: 10.2 };
+    const camB = { center: [23.6, 46.77] as [number, number], zoom: 6.4 };
+    const view = (props: Partial<React.ComponentProps<typeof MapView>>, level: TimelineState['level'] = 'world') => (
+      <MapView data={makeData()} state={{ ...base, level }} onZoomLevel={vi.fn()} onSelectCharacter={vi.fn()} onSelectFigure={vi.fn()} {...props}>
+        <p>Panel here</p>
+      </MapView>
+    );
+
+    it('starts where the camera says, not at the level view', async () => {
+      fake.state.last = undefined;
+      render(view({ camera: camA }));
+      await mapReady();
+      expect(fake.state.last!.opts).toMatchObject({ center: camA.center, zoom: camA.zoom });
+    });
+
+    it('flies to the camera when it changes, tagged as its own move so the level never changes', async () => {
+      fake.state.last = undefined;
+      const { rerender } = render(view({ camera: camA }));
+      await mapReady();
+      const map = fake.state.last!;
+      expect(map.flown).toHaveLength(0);
+      rerender(view({ camera: camB }, 'romania'));
+      expect(map.flown).toEqual([expect.objectContaining({ center: camB.center, zoom: camB.zoom })]);
+      expect(map.flightData[0]).toEqual({ ownMove: true });
+    });
+
+    it('does not fly again for an equal camera object, nor to the level view when a camera drives the map', async () => {
+      fake.state.last = undefined;
+      const { rerender } = render(view({ camera: camA }));
+      await mapReady();
+      const map = fake.state.last!;
+      rerender(view({ camera: { center: [...camA.center], zoom: camA.zoom } }));
+      rerender(view({ camera: { center: [...camA.center], zoom: camA.zoom } }, 'bucharest'));
+      expect(map.flown).toHaveLength(0);
+    });
+
+    it('jumps instead of flying when the visitor prefers reduced motion', async () => {
+      vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('reduce'), addEventListener() {}, removeEventListener() {} }));
+      fake.state.last = undefined;
+      const { rerender } = render(view({ camera: camA }));
+      await mapReady();
+      const map = fake.state.last!;
+      rerender(view({ camera: camB }, 'romania'));
+      expect(map.flown).toHaveLength(0);
+      expect(map.jumped).toEqual([expect.objectContaining({ center: camB.center, zoom: camB.zoom })]);
+      vi.unstubAllGlobals();
+    });
+
+    it('with a camera, a manual zoom into another band neither changes the level nor glides', async () => {
+      fake.state.last = undefined;
+      const onZoomLevel = vi.fn();
+      render(view({ camera: camA, onZoomLevel }));
+      await mapReady();
+      const map = fake.state.last!;
+      map.zoom = 6;
+      map.center = { lng: 100, lat: 0 };
+      act(() => map.emit('zoomend'));
+      expect(onZoomLevel).not.toHaveBeenCalled();
+      expect(map.eased).toHaveLength(0);
+    });
+
+    it('flies again for a new cameraKey even when the camera values are the same', async () => {
+      fake.state.last = undefined;
+      const { rerender } = render(view({ camera: camA, cameraKey: 0 }));
+      await mapReady();
+      const map = fake.state.last!;
+      rerender(view({ camera: { center: [...camA.center], zoom: camA.zoom }, cameraKey: 0 }));
+      expect(map.flown).toHaveLength(0);
+      rerender(view({ camera: { center: [...camA.center], zoom: camA.zoom }, cameraKey: 1 }));
+      expect(map.flown).toEqual([expect.objectContaining({ center: camA.center, zoom: camA.zoom })]);
+    });
+
+    it('marks the highlighted characters, and only those, in the characters source', async () => {
+      fake.state.last = undefined;
+      render(view({ highlight: ['maria'] }));
+      await mapReady();
+      act(() => fake.state.last!.emit('load'));
+      const feats = fake.state.lastData.characters.features as { properties: { id: string; focus: boolean } }[];
+      expect(feats.find((f) => f.properties.id === 'maria')!.properties.focus).toBe(true);
+      expect(feats.filter((f) => f.properties.focus)).toHaveLength(1);
+    });
+
+    it('without a highlight, nobody is marked', async () => {
+      fake.state.last = undefined;
+      render(view({}));
+      await mapReady();
+      act(() => fake.state.last!.emit('load'));
+      const feats = fake.state.lastData.characters.features as { properties: { focus: boolean } }[];
+      expect(feats.length).toBeGreaterThan(0);
+      expect(feats.every((f) => !f.properties.focus)).toBe(true);
+    });
+  });
+
+  it('is a memo component, so a parent that re-renders with the same props does not redraw the map', () => {
+    expect((MapView as unknown as { $$typeof: symbol }).$$typeof).toBe(Symbol.for('react.memo'));
+  });
+
+  it('explains what the dot colours mean', async () => {
+    setup();
+    expect(await screen.findByText(/feeling good/)).toBeInTheDocument();
+    expect(screen.getByText(/feeling low/)).toBeInTheDocument();
+  });
+
+  it('removes the map on unmount', async () => {
+    fake.state.last = undefined;
+    const { unmount } = setup();
+    await mapReady();
+    const map = fake.state.last!;
+    unmount();
+    expect(map.removed).toBe(true);
+  });
+});

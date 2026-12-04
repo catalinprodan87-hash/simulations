@@ -14,6 +14,8 @@ dist-ssr/
 coverage/
 playwright-report/
 test-results/
+# Tester's production screenshots, kept apart so later e2e runs don't wipe them
+test-results-final/
 .playwright-mcp/
 
 # Logs
