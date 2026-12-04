@@ -23,7 +23,12 @@ async function pointOf(page: Page, layer: string) {
     const inside = m
       .queryRenderedFeatures({ layers: [layerId] })
       .map((f) => ({ f, p: m.project(f.geometry.coordinates) }))
-      .find(({ p }) => p.x > 30 && p.y > 30 && p.x < rect.width - 60 && p.y < rect.height - 30);
+      .find(({ p }) => {
+        if (!(p.x > 30 && p.y > 30 && p.x < rect.width - 60 && p.y < rect.height - 30)) return false;
+        // On a phone the bottom sheet covers the lower part of the map: only use points the finger can actually reach.
+        const top = document.elementFromPoint(rect.left + p.x, rect.top + p.y);
+        return !!top && m.getCanvas().parentElement!.contains(top);
+      });
     return inside ? { x: rect.left + inside.p.x, y: rect.top + inside.p.y, props: inside.f.properties } : null;
   }, layer);
 }

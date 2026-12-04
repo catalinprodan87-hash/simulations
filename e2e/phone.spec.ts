@@ -1,0 +1,138 @@
+import { expect, test, type Page } from '@playwright/test';
+import { expectNoHorizontalScroll, expectTouchTargets, watchErrors } from './checks';
+
+const isPhone = (page: Page) => (page.viewportSize()?.width ?? 0) < 768;
+const URL = './#/sim/mankind-2040/explore';
+
+const sheet = (page: Page) => page.getByTestId('bottom-sheet');
+const handle = (page: Page) => page.getByRole('button', { name: /^Show (more|less)$/ });
+
+/** Drag the handle by dy px (negative = up) with real pointer events. */
+async function dragHandle(page: Page, dy: number, steps = 12) {
+  await settledSheet(page);
+  const box = (await handle(page).boundingBox())!;
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y + dy, { steps });
+  await page.mouse.up();
+}
+
+/** Wait for the snap animation to finish (the height stops changing). */
+async function settledSheet(page: Page) {
+  let last = -1;
+  await expect.poll(async () => {
+    const h = (await sheet(page).boundingBox())!.height;
+    const done = h === last;
+    last = h;
+    return done;
+  }, { intervals: [120] }).toBe(true);
+}
+
+const sheetHeight = async (page: Page) => (await sheet(page).boundingBox())!.height;
+
+test.describe('phone layout', () => {
+  test.skip(({ viewport }) => (viewport?.width ?? 0) >= 768, 'phone only');
+
+  test('the map is above the fold, the sheet stays inside the screen, nothing scrolls sideways', async ({ page }, testInfo) => {
+    const errors = watchErrors(page);
+    await page.goto(URL);
+    const map = page.locator('.map__canvas');
+    await expect(map).toBeVisible();
+    const box = (await map.boundingBox())!;
+    expect(box.y).toBeLessThan(120);
+    expect(box.height).toBeGreaterThanOrEqual(320);
+    // No page scroll is needed to reach the map.
+    expect(await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)).toBeLessThanOrEqual(0);
+    await expectNoHorizontalScroll(page);
+    await expectTouchTargets(page);
+    await page.screenshot({ path: testInfo.outputPath('explore-half-phone.png') });
+    expect(errors).toEqual([]);
+  });
+
+  test('peek shows Play and the year only; the handle cycles peek, half, full, peek', async ({ page }, testInfo) => {
+    await page.goto(URL);
+    await expect(handle(page)).toHaveAttribute('aria-expanded', 'true'); // starts at half
+    await handle(page).click(); // half -> full
+    await expect(sheet(page)).toHaveAttribute('data-snap', 'full');
+    await page.screenshot({ path: testInfo.outputPath('explore-full-phone.png') });
+    await handle(page).click(); // full -> peek
+    await expect(sheet(page)).toHaveAttribute('data-snap', 'peek');
+    await expect(handle(page)).toHaveAttribute('aria-expanded', 'false');
+    await expect(handle(page)).toHaveAccessibleName('Show more');
+    await settledSheet(page);
+    expect(await sheetHeight(page)).toBeGreaterThanOrEqual(140);
+    expect(await sheetHeight(page)).toBeLessThanOrEqual(170);
+    await expect(page.getByRole('button', { name: 'Play' })).toBeVisible();
+    await expect(page.locator('.scrub__year')).toBeVisible();
+    await expect(page.getByLabel('Year')).toBeVisible();
+    await expect(page.getByRole('list', { name: 'Headlines' })).toBeHidden();
+    await expectTouchTargets(page);
+    await page.screenshot({ path: testInfo.outputPath('explore-peek-phone.png') });
+    await handle(page).click(); // peek -> half
+    await expect(sheet(page)).toHaveAttribute('data-snap', 'half');
+    await settledSheet(page);
+    expect(await sheetHeight(page)).toBeGreaterThan(400);
+  });
+
+  test('dragging the handle up reaches half or full, dragging down returns to peek, and the map keeps its pan', async ({ page }) => {
+    await page.goto(URL);
+    await handle(page).click();
+    await handle(page).click(); // peek
+    await expect(sheet(page)).toHaveAttribute('data-snap', 'peek');
+    await dragHandle(page, -260);
+    await expect(sheet(page)).not.toHaveAttribute('data-snap', 'peek');
+    await expect(page.getByRole('list', { name: 'Headlines' })).toBeVisible();
+    await dragHandle(page, -500);
+    await expect(sheet(page)).toHaveAttribute('data-snap', 'full');
+    await dragHandle(page, 700);
+    await expect(sheet(page)).toHaveAttribute('data-snap', 'peek');
+    // The handle owns touches; the map above must not.
+    expect(await handle(page).evaluate((el) => getComputedStyle(el).touchAction)).toBe('none');
+    expect(await page.locator('.map__canvas').evaluate((el) => getComputedStyle(el).touchAction)).not.toBe('none');
+  });
+
+  test('the panel content is reachable inside the sheet: headlines, indicators, people, the chart', async ({ page }) => {
+    await page.goto(URL);
+    await expect(page.getByRole('heading', { level: 2, name: '2026: World' })).toBeVisible();
+    await expect(page.getByRole('list', { name: 'Headlines' }).getByRole('listitem')).toHaveCount(3);
+    const chart = page.getByRole('button', { name: /open chart/i }).first();
+    await chart.scrollIntoViewIfNeeded();
+    await chart.click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page.getByRole('dialog')).toBeInViewport();
+    await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
+    await expect(page.getByRole('dialog')).toBeHidden();
+    // A named person from the panel opens their card above the sheet.
+    const person = page.locator('.people').getByRole('button').first();
+    await person.scrollIntoViewIfNeeded();
+    await person.click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page.getByRole('dialog')).toBeInViewport();
+    await expectNoHorizontalScroll(page);
+  });
+});
+
+test.describe('desktop layout', () => {
+  test.skip(({ viewport }) => (viewport?.width ?? 0) < 768, 'desktop only');
+
+  test('no bottom sheet: controls above the map, the panel below it in the page', async ({ page }) => {
+    await page.goto(URL);
+    await expect(page.getByRole('heading', { level: 2, name: '2026: World' })).toBeVisible();
+    await expect(page.getByTestId('bottom-sheet')).toHaveCount(0);
+    await expect(handle(page)).toHaveCount(0);
+    const controls = (await page.locator('.controls').boundingBox())!;
+    const map = (await page.locator('.map__canvas').boundingBox())!;
+    const panel = (await page.locator('.panel').boundingBox())!;
+    expect(controls.y + controls.height).toBeLessThanOrEqual(map.y + 1);
+    expect(map.y + map.height).toBeLessThanOrEqual(panel.y + 1);
+    expect(map.height).toBeLessThanOrEqual(460);
+    expect(await page.locator('.explore').evaluate((el) => getComputedStyle(el).maxWidth)).not.toBe('none');
+  });
+});
+
+test('phone is the only size with the sheet (sanity)', async ({ page }) => {
+  await page.goto(URL);
+  await expect(page.getByTestId('bottom-sheet')).toHaveCount(isPhone(page) ? 1 : 0);
+});

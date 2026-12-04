@@ -47,3 +47,39 @@
   font-weight: 650;
   color: var(--cobalt);
 }
+
+/* Phone: the map fills the screen under a compact header; the controls and panel live in the bottom sheet. */
+.explore--phone {
+  --head: 92px;
+  max-width: none;
+  padding: 0;
+  overflow: clip;
+}
+
+.explore--phone .explore__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 44px 40px;
+  align-items: center;
+  gap: 0 12px;
+  height: var(--head);
+  margin: 0;
+  padding: 0 var(--gutter);
+  box-sizing: border-box;
+}
+
+.explore--phone .explore__title {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  font-size: var(--step-1);
+  line-height: 1.1;
+}
+
+.explore--phone .explore__compare {
+  align-self: center;
+}
+
+.explore--phone .explore__status,
+.explore--phone .load-error {
+  padding: 0 var(--gutter);
+}

@@ -77,3 +77,66 @@
 .map__meet {
   flex: 0 0 auto;
 }
+
+/* Phone: the map takes the whole screen under the header; the dot key and the meet button float over its top edge. */
+.explore--phone .map {
+  position: relative;
+  margin: 0;
+  height: max(320px, calc(100dvh - var(--head)));
+}
+
+.explore--phone .map__canvas {
+  height: 100%;
+  min-height: 0;
+  border-radius: 0;
+  border-width: 1px 0 0;
+}
+
+.explore--phone .map__bar {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 56px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.explore--phone .map__bar > * {
+  pointer-events: auto;
+}
+
+.explore--phone .map__hint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.explore--phone .map__key {
+  position: absolute;
+  top: 60px;
+  left: 8px;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 6px 8px;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+
+.explore--phone .map__notice {
+  margin: 8px var(--gutter);
+}
+
+/* Phone: map zoom buttons are real touch targets (44 px). */
+.explore--phone .maplibregl-ctrl-group button {
+  width: 44px;
+  height: 44px;
+}
+.explore--phone .maplibregl-ctrl-attrib-button {
+  width: 44px;
+  height: 44px;
+}
