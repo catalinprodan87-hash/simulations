@@ -34,6 +34,14 @@ export function IndicatorChart({ data, indicatorId, level, future, year }: Indic
   const all = FUTURE_IDS.map((f) => ({ id: f, points: getSeries(data, f, level, indicatorId) }));
   const values = all.flatMap((s) => s.points.flatMap((p) => (p ? [p.value] : [])));
 
+  if (values.length === 0) {
+    return (
+      <div className="chart">
+        <p className="chart__value">— no data for {LEVEL_NAMES[level]}</p>
+      </div>
+    );
+  }
+
   let min = values.length ? Math.min(...values) : 0;
   let max = values.length ? Math.max(...values) : 1;
   if (min === max) {

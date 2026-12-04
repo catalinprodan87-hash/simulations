@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { getCharacterUpdate, getHeadlines, getIndicator, trendArrow } from '../data/query';
 import type { SimulationData } from '../data/schema';
 import type { TimelineState } from '../sim/timeline';
@@ -7,17 +7,56 @@ import { IndicatorChart } from './IndicatorChart';
 import { LEVEL_NAMES, formatValue } from './labels';
 import './Panel.css';
 
-const ARROW_WORDS = { '↑': 'rising', '↓': 'falling', '→': 'flat', '': '' } as const;
+const ARROW_WORDS = { '↑': 'rising', '↓': 'falling', '→': 'steady', '': '' } as const;
 
 function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  // Keep the latest onClose without re-subscribing the key handler on every render.
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    const opener = document.activeElement as HTMLElement | null;
+    const dialog = dialogRef.current;
+    dialog?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') return closeRef.current();
+      if (e.key !== 'Tab' || !dialog) return;
+      // Keep Tab inside the dialog.
+      const items = Array.from(dialog.querySelectorAll<HTMLElement>('button, [href], input, [tabindex]:not([tabindex="-1"])'));
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || active === dialog)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      } else if (!dialog.contains(active)) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      if (opener && opener.isConnected) opener.focus();
+    };
+  }, []);
+
   return (
     <div className="sheet__backdrop" onClick={onClose}>
-      <div className="sheet" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
+      <div
+        ref={dialogRef}
+        tabIndex={-1}
+        className="sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="sheet__head">
           <h3 className="sheet__title">{title}</h3>
           <button type="button" className="btn" onClick={onClose}>
@@ -30,10 +69,20 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
   );
 }
 
+function indicators_has(data: SimulationData, level: TimelineState['level'], id: string): boolean {
+  return Object.values(data.futures).some((f) => f.indicators.some((s) => s.level === level && s.indicator === id));
+}
+
 export function Panel({ data, state }: { data: SimulationData; state: TimelineState }) {
   const { future, year, level } = state;
   const [chartId, setChartId] = useState<string>();
   const [charId, setCharId] = useState<string>();
+
+  const chartListed = chartId !== undefined && indicators_has(data, level, chartId);
+  // Close the chart when its indicator does not exist at the newly chosen level.
+  useEffect(() => {
+    if (chartId !== undefined && !chartListed) setChartId(undefined);
+  }, [chartId, chartListed]);
 
   const headlines = getHeadlines(data, future, level, year);
   const present = new Set(
@@ -41,7 +90,7 @@ export function Panel({ data, state }: { data: SimulationData; state: TimelineSt
   );
   const indicators = data.manifest.indicators.filter((i) => present.has(i.id));
   const characters = data.futures[future].characters.filter((c) => c.level === level);
-  const chartDef = data.manifest.indicators.find((i) => i.id === chartId);
+  const chartDef = indicators.find((i) => i.id === chartId);
   const character = characters.find((c) => c.id === charId);
 
   return (
@@ -68,15 +117,16 @@ export function Panel({ data, state }: { data: SimulationData; state: TimelineSt
           const arrow = trendArrow(prev?.value, point?.value);
           return (
             <li key={def.id}>
-              <button type="button" className="indicator" aria-label={`Open chart: ${def.label}`} onClick={() => setChartId(def.id)}>
+              <button type="button" className="indicator" onClick={() => setChartId(def.id)}>
                 <span className="indicator__label">{def.label}</span>
                 {point ? (
                   <span className="indicator__value">
                     {formatValue(point.value)} <small>{def.unit}</small>
                     {arrow && (
-                      <span className="indicator__arrow" title={ARROW_WORDS[arrow]}>
+                      <span className="indicator__arrow">
                         {' '}
-                        {arrow}
+                        <span aria-hidden="true">{arrow}</span>
+                        <span className="sr-only">, {ARROW_WORDS[arrow]}</span>
                       </span>
                     )}
                   </span>
@@ -85,6 +135,7 @@ export function Panel({ data, state }: { data: SimulationData; state: TimelineSt
                     — <small>no data</small>
                   </span>
                 )}
+                <span className="sr-only">, open chart</span>
               </button>
             </li>
           );

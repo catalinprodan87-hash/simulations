@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Panel } from '../../src/ui/Panel';
+import { IndicatorChart } from '../../src/ui/IndicatorChart';
 import { FigureCard } from '../../src/ui/FigureCard';
 import type { TimelineState } from '../../src/sim/timeline';
 import { makeData } from './makeData';
@@ -20,13 +21,52 @@ describe('Panel', () => {
 
   it('lists indicators for the level in manifest order, with unit and a trend arrow', () => {
     render(<Panel data={data} state={state} />);
-    const names = screen.getAllByRole('button', { name: /Open chart/ }).map((b) => b.getAttribute('aria-label'));
-    expect(names).toEqual(['Open chart: Happiness', 'Open chart: GDP per person', 'Open chart: Jobs index']);
+    const buttons = screen.getAllByRole('button', { name: /open chart/ });
+    expect(buttons.map((b) => b.querySelector('.indicator__label')?.textContent)).toEqual(['Happiness', 'GDP per person', 'Jobs index']);
     expect(screen.queryByText('Metro network')).toBeNull();
     const jobs = screen.getByRole('button', { name: /Jobs index/ });
     expect(jobs).toHaveTextContent('90');
     expect(jobs).toHaveTextContent('%');
     expect(jobs).toHaveTextContent('→');
+  });
+
+  it('exposes value, unit, trend word and "no data" in the accessible names', () => {
+    render(<Panel data={data} state={state} />);
+    expect(screen.getByRole('button', { name: /^Jobs index.*90.*%.*steady.*open chart$/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^GDP per person.*—.*no data.*open chart$/ })).toBeInTheDocument();
+  });
+
+  it('moves focus into the sheet, keeps Tab inside it and returns focus to the opener on close', async () => {
+    const user = userEvent.setup();
+    render(<Panel data={data} state={state} />);
+    const opener = screen.getByRole('button', { name: /Happiness/ });
+    await user.click(opener);
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveFocus();
+    const close = within(dialog).getByRole('button', { name: 'Close' });
+    await user.tab();
+    expect(close).toHaveFocus();
+    await user.tab();
+    expect(close).toHaveFocus();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(opener).toHaveFocus();
+  });
+
+  it('closes the chart when its indicator is not listed at the new level', async () => {
+    const { rerender } = render(<Panel data={data} state={{ ...state, level: 'bucharest' }} />);
+    await userEvent.click(screen.getByRole('button', { name: /Metro network/ }));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    rerender(<Panel data={data} state={{ ...state, level: 'world' }} />);
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('shows "no data for <Level>" instead of an empty axis when no future has values', () => {
+    const empty = makeData();
+    for (const f of Object.values(empty.futures)) f.indicators = f.indicators.map((s) => (s.indicator === 'happiness' ? { ...s, values: {} } : s));
+    const { container } = render(<IndicatorChart data={empty} indicatorId="happiness" level="world" future="ai-boom" year={2030} />);
+    expect(container).toHaveTextContent('— no data for World');
+    expect(container.querySelector('svg')).toBeNull();
   });
 
   it('shows the trend arrows up, down and flat against the previous year', () => {

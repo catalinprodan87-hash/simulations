@@ -7,7 +7,7 @@ test('explore screen: headlines, indicators, future switch keeps the year, chart
 
   await expect(page.getByRole('heading', { level: 2, name: '2026: World' })).toBeVisible();
   await expect(page.getByRole('list', { name: 'Headlines' }).getByRole('listitem')).toHaveCount(3);
-  expect(await page.getByRole('button', { name: /Open chart/ }).count()).toBeGreaterThan(5);
+  expect(await page.getByRole('button', { name: /open chart/i }).count()).toBeGreaterThan(5);
 
   await page.getByLabel('Year').fill('2033');
   await expect(page.getByRole('heading', { level: 2, name: '2033: World' })).toBeVisible();
@@ -15,7 +15,7 @@ test('explore screen: headlines, indicators, future switch keeps the year, chart
   await expect(page.getByRole('heading', { level: 2, name: '2033: World' })).toBeVisible();
   await expect(page.getByLabel('Year')).toHaveValue('2033');
 
-  await page.getByRole('button', { name: /Open chart/ }).first().click();
+  await page.getByRole('button', { name: /open chart/i }).first().click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   expect(await dialog.locator('[data-series]').count()).toBe(3);
