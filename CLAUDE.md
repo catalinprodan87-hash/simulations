@@ -15,6 +15,11 @@ This is a **personal project**, completely separate from Coral Travel (work).
 - Prompts and models: START-HERE.md
 - Content rules: the simulation-content skill (.claude/skills/simulation-content/).
 
+## Git: push after every commit (always apply)
+- Push right after every commit (`git push`). GitHub is the only place every device and cloud session can see, so work must never stay on one computer.
+- Before starting work, pull the latest (`git pull`) so you begin from what other devices pushed.
+- If a push fails, say so plainly. Never end a session or a turn with unpushed commits without telling the user.
+
 ## Commands
 - `npm run dev`: dev server at http://localhost:5180/simulations/ (also `.claude/launch.json`). Vite allows one dev server per project.
 - `npm test`: unit tests (Vitest). `npm run validate:data`: data checks (also run before every build). `npm run build`: production build.
