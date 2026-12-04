@@ -164,7 +164,7 @@ UN World Population Prospects · IMF World Economic Outlook · World Bank · OEC
 
 ### 12.3 Compare view
 - The same year in all 3 futures side by side (stacked on phone): headline, key indicators and one shared character.
-- The biggest differences are highlighted automatically (the largest spread across futures for that level and year).
+- The biggest differences are highlighted automatically (the largest spread across futures for that level and year): spread = (max − min) / largest absolute value across the futures; the 3 largest are highlighted.
 
 ### 12.4 Reality check
 - For years that have happened (2026 at launch, then each new year), shows **simulated vs actual** for a set of tracked indicators, with the source.

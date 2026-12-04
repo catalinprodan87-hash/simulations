@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SPEEDS, initialTimeline, startStateFromParams, timelineReducer, YEAR_MS, FIRST_YEAR, LAST_YEAR } from '../../src/sim/timeline';
+import { parseYearParam, SPEEDS, initialTimeline, startStateFromParams, timelineReducer, YEAR_MS, FIRST_YEAR, LAST_YEAR } from '../../src/sim/timeline';
 
 describe('timelineReducer', () => {
   it('has the expected constants and initial state', () => {
@@ -63,5 +63,15 @@ describe('startStateFromParams', () => {
     expect(p('year=abc')).toEqual(initialTimeline());
     expect(p('year=2030.5')).toEqual(initialTimeline());
     expect(p('year=&future=fractured')).toEqual({ ...initialTimeline(), future: 'fractured' });
+  });
+});
+
+describe('parseYearParam', () => {
+  it('accepts digits from 2026 to 2040', () => {
+    expect(parseYearParam('2026')).toBe(2026);
+    expect(parseYearParam('2040')).toBe(2040);
+  });
+  it('rejects everything else', () => {
+    for (const bad of [null, '', '2025', '2041', '20x0', '2030.5', '-2030', ' 2030', '0x7e0']) expect(parseYearParam(bad)).toBeNull();
   });
 });

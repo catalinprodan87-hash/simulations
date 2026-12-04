@@ -1,9 +1,18 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { vi } from 'vitest';
 import { CompareView } from '../../src/ui/CompareView';
 import { makeData } from './makeData';
+
+type D = ReturnType<typeof makeData>;
+/** Add a world-level indicator with one value per future (ai-boom, fractured, managed) for 2030. */
+function addIndicator(d: D, id: string, vals: [number, number, number]) {
+  d.manifest.indicators.push({ id, label: `Extra ${id}`, unit: 'u', theme: 'economy' });
+  (['ai-boom', 'fractured', 'managed'] as const).forEach((f, i) =>
+    d.futures[f].indicators.push({ level: 'world', indicator: id, unit: 'u', values: { '2030': { value: vals[i], confidence: 'projection' } } }),
+  );
+}
 
 function setup(over: { level?: 'world' | 'romania' | 'bucharest'; year?: number; mutate?: (d: ReturnType<typeof makeData>) => void } = {}) {
   const data = makeData();
@@ -90,10 +99,99 @@ describe('CompareView', () => {
 
   it('reports year and level changes, and links to Explore with both', async () => {
     const user = userEvent.setup();
-    const { onLevelChange } = setup();
+    const { onLevelChange, onYearChange } = setup();
     await user.click(screen.getByRole('button', { name: 'Bucharest' }));
     expect(onLevelChange).toHaveBeenCalledWith('bucharest');
+    fireEvent.change(screen.getByRole('slider', { name: 'Year' }), { target: { value: '2031' } });
+    expect(onYearChange).toHaveBeenCalledWith(2031);
     expect(screen.getByRole('link', { name: 'Explore this year' })).toHaveAttribute('href', '/sim/mini/explore?year=2030&level=world');
     expect(screen.getByRole('link', { name: /^Back to/ })).toHaveAttribute('href', '/sim/mini');
+  });
+
+  it('puts the highlight in the spoken name of the value button', () => {
+    setup();
+    const col = screen.getAllByRole('region')[0];
+    expect(within(col).getByRole('button', { name: /^Jobs index \(big difference\), Boom title: 190 %, open chart$/ })).toBeInTheDocument();
+    expect(within(col).getByRole('button', { name: /^Happiness \(big difference\), Boom title/ })).toBeInTheDocument();
+  });
+
+  it('flags only the top 3 differences per column', () => {
+    setup({
+      mutate: (d) => {
+        addIndicator(d, 'x1', [10, 20, 30]);
+        addIndicator(d, 'x2', [10, 11, 12]);
+        addIndicator(d, 'x3', [10, 10.5, 11]);
+      },
+    });
+    // 5 indicators differ (happiness, jobs, x1, x2, x3); only 3 are flagged in every column.
+    screen.getAllByRole('region').forEach((col) => expect(within(col).getAllByText('Big difference')).toHaveLength(3));
+  });
+
+  it('lists highlighted rows first by spread, then the other key indicators in manifest order', () => {
+    setup({
+      mutate: (d) => {
+        addIndicator(d, 'x1', [10, 20, 30]); // spread 1.0 * ... largest
+        addIndicator(d, 'x2', [10, 10.2, 10.4]); // small
+      },
+    });
+    const col = screen.getAllByRole('region')[0];
+    const names = within(col)
+      .getAllByRole('button')
+      .map((b) => b.querySelector('.indicator__label')?.textContent);
+    // x1 (0.67), jobs (0.53), happiness (0.27) are flagged, in that order; x2 is not flagged and not a key indicator.
+    expect(names).toEqual(['Extra x1', 'Jobs index', 'Happiness']);
+  });
+
+  it('keeps unflagged key indicators after the flagged ones', () => {
+    setup({
+      mutate: (d) => {
+        // gdp is not in KEY_INDICATORS; use a key indicator id with no difference.
+        d.manifest.indicators.push({ id: 'unemployment', label: 'Unemployment', unit: '%', theme: 'economy' });
+        (['ai-boom', 'fractured', 'managed'] as const).forEach((f) =>
+          d.futures[f].indicators.push({ level: 'world', indicator: 'unemployment', unit: '%', values: { '2030': { value: 5, confidence: 'projection' } } }),
+        );
+      },
+    });
+    const col = screen.getAllByRole('region')[0];
+    const names = within(col).getAllByRole('button').map((b) => b.querySelector('.indicator__label')?.textContent);
+    expect(names).toEqual(['Jobs index', 'Happiness', 'Unemployment']);
+  });
+
+  it('keeps characters from other levels out of the picker', () => {
+    setup({
+      mutate: (d) => {
+        for (const f of ['ai-boom', 'fractured', 'managed'] as const) {
+          d.futures[f].characters = [...d.futures[f].characters, { ...d.futures[f].characters[0], id: 'ioana', name: 'Ioana Pop', level: 'romania' }];
+        }
+      },
+    });
+    const options = within(screen.getByRole('combobox')).getAllByRole('option');
+    expect(options.map((o) => o.textContent)).toEqual(['Maria Ionescu']);
+  });
+
+  it('says so when no one appears in all three futures at this level', () => {
+    setup({
+      mutate: (d) => {
+        d.futures.managed.characters = [];
+      },
+    });
+    expect(screen.getByText('No one appears in all three futures at this level.')).toBeInTheDocument();
+    expect(screen.queryByRole('combobox')).toBeNull();
+  });
+
+  it('gives each column its own reasoning when the futures cite different assumptions', async () => {
+    const user = userEvent.setup();
+    setup({
+      mutate: (d) => {
+        d.assumptions.push({ id: 'a-like2', theme: 'meta', futures: ['fractured'], text: 't', reasoning: 'Second reasoning' });
+        d.manifest.futures[1].likelihood.assumption = 'a-like2';
+      },
+    });
+    expect(screen.queryByRole('button', { name: /Why these likelihoods/ })).toBeNull();
+    const cols = screen.getAllByRole('region');
+    cols.forEach((c) => expect(within(c).getByRole('button', { name: /Why this likelihood/ })).toBeInTheDocument());
+    await user.click(within(cols[1]).getByRole('button', { name: /Why this likelihood/ }));
+    expect(within(cols[1]).getByText('Second reasoning')).toBeInTheDocument();
+    expect(within(cols[0]).queryByText('Second reasoning')).toBeNull();
   });
 });

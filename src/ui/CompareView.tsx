@@ -5,7 +5,7 @@ import { loadSimulation } from '../data/load';
 import { FIRST_YEAR, FUTURE_IDS, KEY_INDICATORS, LAST_YEAR } from '../data/schema';
 import type { FutureId, Level, SimulationData, Year } from '../data/schema';
 import { biggestDifferences } from '../sim/compare';
-import { startStateFromParams } from '../sim/timeline';
+import { parseYearParam, startStateFromParams } from '../sim/timeline';
 import { IndicatorChart } from './IndicatorChart';
 import { Sheet } from './Sheet';
 import { LEVEL_NAMES, formatValue } from './labels';
@@ -35,14 +35,21 @@ export function CompareView({ id, data, year, level, onYearChange, onLevelChange
     const m = data.manifest.futures.find((f) => f.id === fid);
     return m ? [m] : [];
   });
-  const reasoning = assumptionReasoning(data, futures[0]?.likelihood.assumption);
+  const reasoningOf = (f: (typeof futures)[number]) => assumptionReasoning(data, f.likelihood.assumption) ?? 'No reasoning recorded for this estimate.';
+  // One shared disclosure when every future cites the same assumption; otherwise one per column.
+  const sharedReasoning = new Set(futures.map((f) => f.likelihood.assumption)).size <= 1;
+  const [openWhy, setOpenWhy] = useState<FutureId>();
 
   const atLevel = indicatorsAtLevel(data, level);
   const top = biggestDifferences(data, level, year, TOP_N).filter((d) => d.spread > 0);
   const topIds = new Set(top.map((d) => d.indicator));
   const keyIds = new Set<string>(KEY_INDICATORS);
   // Key indicators present at the level, then any top difference that is not one of them.
-  const rows = atLevel.filter((def) => keyIds.has(def.id) || topIds.has(def.id));
+  // Highlighted rows first, largest spread first; then the other key indicators in manifest order.
+  const rows = [
+    ...top.flatMap((t) => atLevel.filter((def) => def.id === t.indicator)),
+    ...atLevel.filter((def) => keyIds.has(def.id) && !topIds.has(def.id)),
+  ];
 
   const shared = (data.futures[FUTURE_IDS[0]]?.characters ?? []).filter(
     (c) => c.level === level && FUTURE_IDS.every((f) => data.futures[f].characters.some((x) => x.id === c.id && x.level === level)),
@@ -89,6 +96,7 @@ export function CompareView({ id, data, year, level, onYearChange, onLevelChange
             onChange={(e) => onYearChange(Number(e.target.value))}
           />
         </label>
+        {shared.length === 0 && <p className="compare__none">No one appears in all three futures at this level.</p>}
         {shared.length > 0 && (
           <label className="compare__pick">
             <span>Follow one person</span>
@@ -101,13 +109,17 @@ export function CompareView({ id, data, year, level, onYearChange, onLevelChange
             </select>
           </label>
         )}
-        <button type="button" className="link-btn" aria-expanded={showWhy} aria-controls="compare-why" onClick={() => setShowWhy((v) => !v)}>
-          Why these likelihoods?
-        </button>
-        {showWhy && (
-          <p className="why" id="compare-why">
-            {reasoning ?? 'No reasoning recorded for these estimates.'}
-          </p>
+        {sharedReasoning && (
+          <>
+            <button type="button" className="link-btn" aria-expanded={showWhy} aria-controls="compare-why" onClick={() => setShowWhy((v) => !v)}>
+              Why these likelihoods?
+            </button>
+            {showWhy && (
+              <p className="why" id="compare-why">
+                {futures[0] ? reasoningOf(futures[0]) : ''}
+              </p>
+            )}
+          </>
         )}
       </div>
 
@@ -123,6 +135,24 @@ export function CompareView({ id, data, year, level, onYearChange, onLevelChange
               <p className="compare__odds">
                 {f.likelihood.percent}% likely <em>speculative</em>
               </p>
+              {!sharedReasoning && (
+                <>
+                  <button
+                    type="button"
+                    className="link-btn"
+                    aria-expanded={openWhy === f.id}
+                    aria-controls={`why-${f.id}`}
+                    onClick={() => setOpenWhy((cur) => (cur === f.id ? undefined : f.id))}
+                  >
+                    Why this likelihood?
+                  </button>
+                  {openWhy === f.id && (
+                    <p className="why" id={`why-${f.id}`}>
+                      {reasoningOf(f)}
+                    </p>
+                  )}
+                </>
+              )}
               {headline ? (
                 <p className="headline compare__headline">
                   <strong>{headline.title}</strong>
@@ -141,7 +171,7 @@ export function CompareView({ id, data, year, level, onYearChange, onLevelChange
                       <button
                         type="button"
                         className="indicator"
-                        aria-label={`${def.label}, ${f.title}: ${p ? `${formatValue(p.value)} ${def.unit}` : 'no data'}, open chart`}
+                        aria-label={`${def.label}${big ? ' (big difference)' : ''}, ${f.title}: ${p ? `${formatValue(p.value)} ${def.unit}` : 'no data'}, open chart`}
                         onClick={() => setChart({ indicator: def.id, future: f.id })}
                       >
                         <span className="indicator__label">{def.label}</span>
@@ -187,11 +217,7 @@ export function CompareScreen() {
   const [error, setError] = useState<string>();
   const { year, level } = startStateFromParams(params);
   // Compare defaults to the end of the road, not the first year.
-  const hasYear = (() => {
-    const y = params.get('year');
-    return y !== null && /^\d+$/.test(y) && Number(y) >= FIRST_YEAR && Number(y) <= LAST_YEAR;
-  })();
-  const shownYear = hasYear ? year : LAST_YEAR;
+  const shownYear = parseYearParam(params.get('year')) !== null ? year : LAST_YEAR;
 
   useEffect(() => {
     let live = true;

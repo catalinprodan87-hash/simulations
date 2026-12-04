@@ -20,7 +20,8 @@ test('compare view: columns, controls, highlights, chart', async ({ page }, test
     expect(boxes[1]!.y).toBeGreaterThan(boxes[0]!.y + boxes[0]!.height - 1);
     expect(boxes[2]!.y).toBeGreaterThan(boxes[1]!.y + boxes[1]!.height - 1);
   }
-  expect(await page.getByText('Big difference').count()).toBeGreaterThanOrEqual(3);
+  // World 2040: exactly the top 3 differences are flagged in each column.
+  for (const c of await cols.all()) await expect(c.getByText('Big difference')).toHaveCount(3);
   await expectNoHorizontalScroll(page);
 
   await page.getByRole('button', { name: /Why these likelihoods/ }).click();

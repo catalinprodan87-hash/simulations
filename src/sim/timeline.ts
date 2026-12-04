@@ -28,16 +28,22 @@ export function initialTimeline(): TimelineState {
   return { future: 'ai-boom', year: FIRST_YEAR, level: 'world', playing: false, speed: 1 };
 }
 
+/** A year from a URL parameter: digits only, 2026 to 2040; otherwise null. */
+export function parseYearParam(raw: string | null): number | null {
+  if (raw === null || !/^\d+$/.test(raw)) return null;
+  const y = Number(raw);
+  return y >= FIRST_YEAR && y <= LAST_YEAR ? y : null;
+}
+
 /** Start state from ?future=&year=&level=; anything invalid is ignored. */
 export function startStateFromParams(params: URLSearchParams): TimelineState {
   const s = initialTimeline();
   const future = params.get('future');
   const level = params.get('level');
-  const yearText = params.get('year');
-  const year = yearText && /^\d+$/.test(yearText) ? Number(yearText) : NaN;
+  const year = parseYearParam(params.get('year'));
   if (FUTURE_IDS.some((f) => f === future)) s.future = future as FutureId;
   if (LEVELS.some((l) => l === level)) s.level = level as Level;
-  if (year >= FIRST_YEAR && year <= LAST_YEAR) s.year = year;
+  if (year !== null) s.year = year;
   return s;
 }
 
