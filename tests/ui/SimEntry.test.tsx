@@ -36,6 +36,7 @@ describe('SimEntry', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Mini' })).toBeInTheDocument();
     const watch = screen.getByRole('button', { name: /Watch a future/ });
     expect(watch).toHaveTextContent('▶ Watch a future');
+    expect(watch).toHaveAccessibleName(/^Watch a future/);
     expect(watch).toHaveTextContent('Story mode: a guided story through one of three futures');
     expect(screen.getByRole('link', { name: /Explore freely/ })).toHaveAttribute('href', '/sim/mankind-2040/explore');
     expect(screen.getByRole('link', { name: /Your 2040/ })).toHaveAttribute('href', '/sim/mankind-2040/you');

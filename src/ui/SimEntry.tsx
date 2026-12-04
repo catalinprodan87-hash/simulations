@@ -44,7 +44,7 @@ export function SimEntry() {
           <p className="entry__lede">How would you like to see 2026 to 2040?</p>
           <div className="entry__bigs">
             <button type="button" className="entry__big" aria-expanded={choosing} aria-controls="entry-futures" onClick={() => setChoosing((v) => !v)}>
-              <span className="entry__big-title">▶ Watch a future</span>
+              <span className="entry__big-title"><span aria-hidden="true">▶ </span>Watch a future</span>
               <span className="entry__big-hint">Story mode: a guided story through one of three futures</span>
             </button>
             <div id="entry-futures" hidden={!choosing}>

@@ -123,7 +123,7 @@
   justify-content: center;
   background: rgb(10 15 20 / 0.55);
   overscroll-behavior: contain;
-  touch-action: none;
+  touch-action: pinch-zoom; /* blocks page panning behind the sheet, keeps zoom */
 }
 
 .sheet {
