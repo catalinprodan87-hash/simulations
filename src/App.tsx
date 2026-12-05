@@ -1,4 +1,6 @@
-import { HashRouter, Route, Routes } from 'react-router-dom';
+import { Component, useEffect, useRef } from 'react';
+import type { ErrorInfo, ReactNode } from 'react';
+import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { HomePage } from './shell/HomePage';
 import { CompareScreen } from './ui/CompareView';
 import { NotFound } from './ui/ComingSoon';
@@ -8,20 +10,96 @@ import { SimEntry } from './ui/SimEntry';
 import { StoryScreen } from './ui/StoryScreen';
 import { Your2040Screen } from './ui/Your2040';
 
+const SECTION_TITLES: Record<string, string> = {
+  explore: 'Explore',
+  compare: 'Compare futures',
+  story: 'Story',
+  you: 'Your 2040',
+  reality: 'Reality check',
+};
+const KNOWN = new Set(Object.keys(SECTION_TITLES));
+
+/** "mankind-2040" becomes "Mankind 2040". */
+const simName = (id: string) => id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+
+export function titleFor(pathname: string): string {
+  const parts = pathname.split('/').filter(Boolean);
+  if (parts.length === 0) return 'Simulations';
+  if (parts[0] !== 'sim' || parts.length < 2) return 'Page not found – Simulations';
+  const sim = simName(parts[1]);
+  if (parts.length === 2) return sim;
+  if (KNOWN.has(parts[2])) return `${SECTION_TITLES[parts[2]]} – ${sim}`;
+  return `Page not found – ${sim}`;
+}
+
+/** On a page change (not a query change): set the title, scroll to the top and move focus to the page's h1. */
+function RouteEffects() {
+  const { pathname } = useLocation();
+  const previous = useRef(pathname);
+
+  useEffect(() => {
+    document.title = titleFor(pathname);
+    if (previous.current === pathname) return; // first load: leave focus and scroll alone
+    previous.current = pathname;
+    window.scrollTo(0, 0);
+    const h1 = document.querySelector('h1');
+    if (h1) {
+      if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1');
+      h1.focus({ preventScroll: true });
+    }
+  }, [pathname]);
+
+  return null;
+}
+
+/** Last resort: a screen that throws while rendering shows this instead of a white page. */
+export class AppErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error(error, info.componentStack);
+  }
+
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <main className="explore">
+        <h1 className="explore__title" tabIndex={-1}>
+          Something went wrong
+        </h1>
+        <p className="explore__status explore__status--error" role="alert">
+          Something went wrong showing this page. Reload the page, or{' '}
+          <a href="#/" onClick={() => this.setState({ failed: false })}>
+            go back to all simulations
+          </a>
+          .
+        </p>
+      </main>
+    );
+  }
+}
+
 export function App() {
   return (
-    <HashRouter>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/sim/:id" element={<SimEntry />} />
-        <Route path="/sim/:id/explore" element={<ExploreScreen />} />
-        <Route path="/sim/:id/compare" element={<CompareScreen />} />
-        <Route path="/sim/:id/story/:future" element={<StoryScreen />} />
-        <Route path="/sim/:id/you" element={<Your2040Screen />} />
-        <Route path="/sim/:id/reality" element={<RealityCheckScreen />} />
-        <Route path="/sim/:id/*" element={<NotFound />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </HashRouter>
+    <AppErrorBoundary>
+      <HashRouter>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/sim/:id" element={<SimEntry />} />
+          <Route path="/sim/:id/explore" element={<ExploreScreen />} />
+          <Route path="/sim/:id/compare" element={<CompareScreen />} />
+          <Route path="/sim/:id/story/:future" element={<StoryScreen />} />
+          <Route path="/sim/:id/you" element={<Your2040Screen />} />
+          <Route path="/sim/:id/reality" element={<RealityCheckScreen />} />
+          <Route path="/sim/:id/*" element={<NotFound />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+        <RouteEffects />
+      </HashRouter>
+    </AppErrorBoundary>
   );
 }

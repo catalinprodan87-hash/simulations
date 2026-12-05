@@ -11,7 +11,7 @@
           "60+": 15
         },
         "jobFamilies": {
-          "none": 45,
+          "unemployed": 45,
           "care": 15,
           "office": 15,
           "trades": 15,
@@ -32,7 +32,7 @@
           "60+": 15
         },
         "jobFamilies": {
-          "none": 45,
+          "unemployed": 45,
           "care": 15,
           "office": 15,
           "trades": 15,
@@ -53,7 +53,7 @@
           "60+": 15
         },
         "jobFamilies": {
-          "none": 45,
+          "unemployed": 45,
           "care": 15,
           "office": 15,
           "trades": 15,
@@ -74,7 +74,7 @@
           "60+": 15
         },
         "jobFamilies": {
-          "none": 45,
+          "unemployed": 45,
           "care": 15,
           "office": 15,
           "trades": 15,
@@ -95,7 +95,7 @@
           "60+": 15
         },
         "jobFamilies": {
-          "none": 45,
+          "unemployed": 45,
           "care": 15,
           "office": 15,
           "trades": 15,
@@ -116,7 +116,7 @@
           "60+": 15
         },
         "jobFamilies": {
-          "none": 45,
+          "unemployed": 45,
           "care": 15,
           "office": 15,
           "trades": 15,
@@ -137,7 +137,7 @@
           "60+": 15
         },
         "jobFamilies": {
-          "none": 45,
+          "unemployed": 45,
           "care": 15,
           "office": 15,
           "trades": 15,
@@ -158,7 +158,7 @@
           "60+": 15
         },
         "jobFamilies": {
-          "none": 45,
+          "unemployed": 45,
           "care": 15,
           "office": 15,
           "trades": 15,
@@ -179,7 +179,7 @@
           "60+": 15
         },
         "jobFamilies": {
-          "none": 45,
+          "unemployed": 45,
           "care": 15,
           "office": 15,
           "trades": 15,
@@ -200,7 +200,7 @@
           "60+": 15
         },
         "jobFamilies": {
-          "none": 45,
+          "unemployed": 45,
           "care": 15,
           "office": 15,
           "trades": 15,
@@ -221,7 +221,7 @@
           "60+": 15
         },
         "jobFamilies": {
-          "none": 45,
+          "unemployed": 45,
           "care": 15,
           "office": 15,
           "trades": 15,
@@ -242,7 +242,7 @@
           "60+": 15
         },
         "jobFamilies": {
-          "none": 45,
+          "unemployed": 45,
           "care": 15,
           "office": 15,
           "trades": 15,
@@ -263,7 +263,7 @@
           "60+": 15
         },
         "jobFamilies": {
-          "none": 45,
+          "unemployed": 45,
           "care": 15,
           "office": 15,
           "trades": 15,
@@ -284,7 +284,7 @@
           "60+": 15
         },
         "jobFamilies": {
-          "none": 45,
+          "unemployed": 45,
           "care": 15,
           "office": 15,
           "trades": 15,
@@ -305,7 +305,7 @@
           "60+": 15
         },
         "jobFamilies": {
-          "none": 45,
+          "unemployed": 45,
           "care": 15,
           "office": 15,
           "trades": 15,

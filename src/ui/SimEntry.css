@@ -111,7 +111,7 @@
   color: var(--slate);
 }
 
-.entry__future-odds em {
+.entry__future-odds .badge {
   margin-left: 6px;
 }
 

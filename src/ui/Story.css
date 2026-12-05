@@ -261,3 +261,34 @@
     transition: width 120ms linear;
   }
 }
+
+.story__odds {
+  margin-left: auto;
+  padding-left: 12px;
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--slate);
+}
+
+.story__why-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 650;
+  color: var(--cobalt);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.story__why {
+  font-size: var(--step--1);
+  color: var(--slate);
+}
+
+.story__why p {
+  margin: 4px 0;
+}

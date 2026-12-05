@@ -8,6 +8,8 @@ import { biggestDifferences } from '../sim/compare';
 import { parseYearParam, startStateFromParams } from '../sim/timeline';
 import { IndicatorChart } from './IndicatorChart';
 import { Sheet } from './Sheet';
+import { BackToSim } from './BackToSim';
+import { LikelihoodOdds } from './LikelihoodOdds';
 import { LEVEL_NAMES, formatValue } from './labels';
 import { LEVELS } from '../data/schema';
 import './Timeline.css';
@@ -22,12 +24,14 @@ export type CompareViewProps = {
   data: SimulationData;
   year: Year;
   level: Level;
+  /** Carried through from Explore and back; absent when the reader did not come with one. */
+  future?: FutureId;
   onYearChange: (year: Year) => void;
   onLevelChange: (level: Level) => void;
 };
 
 /** The three futures side by side at one year and level. */
-export function CompareView({ id, data, year, level, onYearChange, onLevelChange }: CompareViewProps) {
+export function CompareView({ id, data, year, level, future, onYearChange, onLevelChange }: CompareViewProps) {
   const [showWhy, setShowWhy] = useState(false);
   const [chart, setChart] = useState<{ indicator: string; future: FutureId }>();
   const [pickedChar, setPickedChar] = useState<string>();
@@ -63,15 +67,13 @@ export function CompareView({ id, data, year, level, onYearChange, onLevelChange
     if (chart && !chartDef) setChart(undefined);
   }, [chart, chartDef]);
 
-  const query = `year=${year}&level=${level}`;
+  const query = `year=${year}&level=${level}${future ? `&future=${future}` : ''}`;
 
   return (
     <>
       <header className="compare__head">
-        <Link to={`/sim/${id}`} className="explore__back">
-          {data.manifest.title} home
-        </Link>
-        <h1 className="explore__title">Compare futures</h1>
+        <BackToSim id={id} title={data.manifest.title} />
+        <h1 className="explore__title" tabIndex={-1}>Compare futures</h1>
         <Link to={`/sim/${id}/explore?${query}`} className="compare__explore">
           Explore this year
         </Link>
@@ -115,11 +117,9 @@ export function CompareView({ id, data, year, level, onYearChange, onLevelChange
             <button type="button" className="link-btn" aria-expanded={showWhy} aria-controls="compare-why" onClick={() => setShowWhy((v) => !v)}>
               Why these likelihoods?
             </button>
-            {showWhy && (
-              <p className="why" id="compare-why">
-                {futures[0] ? reasoningOf(futures[0]) : ''}
-              </p>
-            )}
+            <p className="why" id="compare-why" hidden={!showWhy}>
+              {futures[0] ? reasoningOf(futures[0]) : ''}
+            </p>
           </>
         )}
       </div>
@@ -136,7 +136,7 @@ export function CompareView({ id, data, year, level, onYearChange, onLevelChange
                 {f.title}
               </h2>
               <p className="compare__odds">
-                {f.likelihood.percent}% likely <em>speculative</em>
+                <LikelihoodOdds percent={f.likelihood.percent} confidence={f.likelihood.confidence} />
               </p>
               {!sharedReasoning && (
                 <>
@@ -149,11 +149,9 @@ export function CompareView({ id, data, year, level, onYearChange, onLevelChange
                   >
                     Why this likelihood?
                   </button>
-                  {openWhy === f.id && (
-                    <p className="why" id={`why-${f.id}`}>
-                      {reasoningOf(f)}
-                    </p>
-                  )}
+                  <p className="why" id={`why-${f.id}`} hidden={openWhy !== f.id}>
+                    {reasoningOf(f)}
+                  </p>
                 </>
               )}
               {headline ? (
@@ -221,6 +219,7 @@ export function CompareScreen() {
   const [data, setData] = useState<SimulationData>();
   const [error, setError] = useState<LoadFailure>();
   const { year, level } = startStateFromParams(params);
+  const futureParam = FUTURE_IDS.find((f) => f === params.get('future'));
   // Compare defaults to the end of the road, not the first year.
   const shownYear = parseYearParam(params.get('year')) !== null ? year : LAST_YEAR;
 
@@ -236,23 +235,29 @@ export function CompareScreen() {
   }, [id]);
 
   const update = (next: { year?: Year; level?: Level }) =>
-    setParams({ year: String(next.year ?? shownYear), level: next.level ?? level }, { replace: true });
+    setParams(
+      { year: String(next.year ?? shownYear), level: next.level ?? level, ...(futureParam ? { future: futureParam } : {}) },
+      { replace: true },
+    );
 
   return (
     <main className="explore compare">
-      {error && (
+      {!data && (
         <>
-          <h1 className="explore__title">{loadFailureTitle(error)}</h1>
-          <LoadError kind={error} />
+          <header className="compare__head">
+            <BackToSim id={id} />
+            <h1 className="explore__title" tabIndex={-1}>{error ? loadFailureTitle(error) : 'Compare futures'}</h1>
+          </header>
+          {error ? <LoadError kind={error} /> : <p className="explore__status">Loading the simulation…</p>}
         </>
       )}
-      {!data && !error && <p className="explore__status">Loading the simulation…</p>}
       {data && (
         <CompareView
           id={id}
           data={data}
           year={shownYear}
           level={level}
+          future={futureParam}
           onYearChange={(y) => update({ year: y })}
           onLevelChange={(l) => update({ level: l })}
         />

@@ -64,3 +64,18 @@ export const INCOME_BAND_LABELS: Record<IncomeBand, string> = {
   'upper-middle': 'Upper-middle income',
   high: 'High income',
 };
+
+/** Population-mix age bands: those of JOB/AGE_BANDS plus children, with an en dash. Keyed by the strings in population-mix.json. */
+export const POP_AGE_LABELS: Record<string, string> = { '0-17': '0–17', ...AGE_BAND_LABELS };
+
+/** Population-mix job keys: the job families plus the ones only the mix uses. */
+export const POP_JOB_LABELS: Record<string, string> = {
+  ...JOB_FAMILY_LABELS,
+  child: 'A child',
+  unemployed: 'Unemployed',
+  home: 'Looking after the home',
+  creative: 'Creative work',
+};
+
+/** Moods in population-mix.json, worst to best. */
+export const MOOD_LABELS: Record<string, string> = { low: 'low', ok: 'ok', good: 'good' };

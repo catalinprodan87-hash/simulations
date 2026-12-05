@@ -85,3 +85,16 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Headings take focus after a page change; they are not controls, so no ring. */
+h1:focus {
+  outline: none;
+}
+
+.source-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--cobalt);
+  font-weight: 650;
+}

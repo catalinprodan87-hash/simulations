@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { inspectSimulation, validateSimulation } from '../../scripts/validate-data';
+import { checkRegistry, inspectSimulation, validateSimulation } from '../../scripts/validate-data';
+import { RegistrySchema } from '../../src/data/schema';
 
 const FIXTURE = path.join(__dirname, 'fixtures', 'mini-sim');
 const tmpDirs: string[] = [];
@@ -388,10 +389,10 @@ describe('validateSimulation', () => {
 });
 
 describe('inspectSimulation: data arrives in stages', () => {
-  it('a directory with only a manifest has no errors and lists every other file as pending', () => {
+  it('a directory with only a manifest has no errors and lists every other file as pending (partial mode)', () => {
     const dir = copyFixture();
     for (const entry of fs.readdirSync(dir)) if (entry !== 'manifest.json') fs.rmSync(path.join(dir, entry), { recursive: true });
-    const { errors, pending } = inspectSimulation(dir, { full: true });
+    const { errors, pending } = inspectSimulation(dir, { full: false });
     expect(errors).toEqual([]);
     expect(pending).toContain('sources.json');
     expect(pending).toContain('futures/fractured/characters.json');
@@ -405,6 +406,22 @@ describe('inspectSimulation: data arrives in stages', () => {
     const { errors, pending } = inspectSimulation(dir, { full: false });
     expect(errors).toEqual([]);
     expect(pending).toEqual(['futures/fractured/characters.json', 'futures/managed/characters.json']);
+  });
+
+  it('full mode: a missing file is an error ("<file> missing"); partial mode only lists it as pending', () => {
+    const dir = copyFixture();
+    fs.rmSync(path.join(dir, 'futures/fractured/characters.json'));
+    const full = inspectSimulation(dir, { full: true });
+    expect(full.errors).toContain('futures/fractured/characters.json missing');
+    const partial = inspectSimulation(dir, { full: false });
+    expect(partial.errors.join('\n')).not.toContain('missing');
+    expect(partial.pending).toContain('futures/fractured/characters.json');
+  });
+
+  it('full mode: a missing top-level file is an error too', () => {
+    const dir = copyFixture();
+    fs.rmSync(path.join(dir, 'sources.json'));
+    expect(inspectSimulation(dir, { full: true }).errors).toContain('sources.json missing');
   });
 
   it('indicators written for one future only: the "futures too similar" rule waits', () => {
@@ -580,5 +597,61 @@ describe('reality-check.json', () => {
     const dir = copyFixture();
     mutate(dir, 'reality-check.json', (rows) => (rows[0].simulated.fractured = 4));
     expect(errorsFor(dir).join('\n')).toMatch(/world\/happiness 2026 simulated\[fractured\] 4 differs from futures\/fractured\/indicators\.json value 5\.6/);
+  });
+});
+
+describe('registry.json', () => {
+  const entry = { id: 'mankind-2040', title: 'Mankind 2040', tagline: 'How the world could look', status: 'live' };
+  function root(registry: unknown, folders: string[] = ['mankind-2040']) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'registry-'));
+    tmpDirs.push(dir);
+    if (registry !== undefined) fs.writeFileSync(path.join(dir, 'registry.json'), JSON.stringify(registry));
+    for (const f of folders) fs.mkdirSync(path.join(dir, f));
+    return dir;
+  }
+
+  it('schema accepts a good entry and rejects a bad status or missing title', () => {
+    expect(RegistrySchema.safeParse([entry]).success).toBe(true);
+    expect(RegistrySchema.safeParse([{ ...entry, status: 'beta' }]).success).toBe(false);
+    expect(RegistrySchema.safeParse([{ ...entry, title: undefined }]).success).toBe(false);
+  });
+
+  it('a valid registry with its folder → no errors', () => {
+    expect(checkRegistry(root([entry]), { full: true })).toEqual([]);
+  });
+
+  it('a registry that breaks the schema is an error naming registry.json', () => {
+    expect(checkRegistry(root([{ ...entry, status: 'beta' }]), { full: true }).join('\n')).toContain('registry.json');
+  });
+
+  it('a live entry without a data folder is an error in full mode only', () => {
+    const dir = root([entry], []);
+    expect(checkRegistry(dir, { full: true }).join('\n')).toContain('live simulation "mankind-2040" has no data folder');
+    expect(checkRegistry(dir, { full: false })).toEqual([]);
+  });
+
+  it('a "soon" entry needs no folder; duplicate ids are an error', () => {
+    expect(checkRegistry(root([{ ...entry, status: 'soon' }], []), { full: true })).toEqual([]);
+    expect(checkRegistry(root([entry, entry]), { full: true }).join('\n')).toContain('duplicate id');
+  });
+
+  it('a missing registry.json is an error in full mode', () => {
+    expect(checkRegistry(root(undefined), { full: true })).toContain('registry.json missing');
+  });
+});
+
+describe('population mix keys', () => {
+  it('an age band, job or mood key with no label is an error', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/ai-boom/population-mix.json', (d) => {
+      const y = d[0].years['2026'];
+      y.jobFamilies.astronaut = y.jobFamilies[Object.keys(y.jobFamilies)[0]];
+      y.ageBands['99+'] = 0;
+      y.moods.ecstatic = 0;
+    });
+    const text = errorsFor(dir).join('\n');
+    expect(text).toContain("job 'astronaut' has no label");
+    expect(text).toContain("age band '99+' has no label");
+    expect(text).toContain("mood 'ecstatic' has no label");
   });
 });

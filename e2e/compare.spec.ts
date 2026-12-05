@@ -59,7 +59,7 @@ test('invalid params are ignored; Explore links to Compare carrying year and lev
   await openPanel(page); // phone: the panel starts at peek
   await expect(page.getByRole('heading', { level: 2, name: '2034: Romania' })).toBeVisible();
   await page.getByRole('link', { name: 'Compare futures' }).click();
-  await expect(page).toHaveURL(/compare\?year=2034&level=romania/);
+  await expect(page).toHaveURL(/compare\?future=ai-boom&year=2034&level=romania/);
   await expect(page.getByRole('slider', { name: 'Year' })).toHaveValue('2034');
   await expect(page.getByRole('button', { name: 'Romania', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('region')).toHaveCount(3);

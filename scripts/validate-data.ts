@@ -4,8 +4,8 @@
  *   npm run validate:data                      every simulation under public/simulations/
  *   npm run validate:data -- <dir> [--partial]  one folder; --partial skips full-data-only rules
  *
- * Content is written in stages (baseline, then futures, then characters, stories...). A file that
- * does not exist yet is *pending* and is listed, not failed. A file that exists but breaks a rule
+ * Content is written in stages (baseline, then futures, then characters, stories...). In --partial mode a file that
+ * does not exist yet is *pending* and is listed, not failed; in full mode (the default) it is an error. A file that exists but breaks a rule
  * is an *error*, and the script exits 1. Rules that compare futures wait until the file exists in
  * all three futures, so one agent finishing first never fails on another agent's missing file.
  */
@@ -22,6 +22,7 @@ import {
   KEY_INDICATORS,
   LAST_YEAR,
   LEVELS,
+  RegistrySchema,
   SIM_FILES,
   YEARS,
   describeIssues,
@@ -40,6 +41,7 @@ import {
   type Story,
 } from '../src/data/schema';
 import { levelForZoom } from '../src/sim/level';
+import { MOOD_LABELS, POP_AGE_LABELS, POP_JOB_LABELS } from '../src/ui/labels';
 
 export const MAX_UPDATE_CHARS = 280;
 export const MAX_NARRATION_CHARS = 240;
@@ -235,6 +237,10 @@ function checkPopulationMix(file: string, mixes: PopulationMix[], errors: string
     checkYears(file, `population mix ${mix.level}`, mix.years, errors);
     for (const [year, dists] of Object.entries(mix.years))
       for (const [name, shares] of Object.entries(dists)) {
+        const labels = name === 'ageBands' ? POP_AGE_LABELS : name === 'jobFamilies' ? POP_JOB_LABELS : MOOD_LABELS;
+        const noun = name === 'ageBands' ? 'age band' : name === 'jobFamilies' ? 'job' : 'mood';
+        for (const key of Object.keys(shares))
+          if (!(key in labels)) errors.push(`${file}: ${mix.level} ${year} ${noun} '${key}' has no label (add it to src/ui/labels.ts)`);
         const sum = Object.values(shares).reduce((a, b) => a + b, 0);
         if (Math.abs(sum - 100) > SHARE_TOLERANCE)
           errors.push(`${file}: ${mix.level} ${year} ${name} shares sum to ${+sum.toFixed(2)}, expected 100 ± ${SHARE_TOLERANCE}`);
@@ -382,7 +388,10 @@ export function inspectSimulation(dir: string, options: ValidateOptions = {}): I
   const errors: string[] = [];
   const pending: string[] = [];
   const track = <T>(rel: string, l: Loaded<T>) => {
-    if (l.status === 'absent') pending.push(rel);
+    if (l.status === 'absent') {
+      if (full) errors.push(`${rel} missing`);
+      else pending.push(rel);
+    }
     return ok(l);
   };
 
@@ -497,6 +506,30 @@ function report(label: string, { errors, pending }: Inspection): void {
   if (pending.length) console.log(`  … ${pending.length} file(s) not written yet: ${pending.join(', ')}`);
 }
 
+/** Check <root>/registry.json: it parses, ids are unique, and (full mode) every live entry has its data folder. */
+export function checkRegistry(root: string, options: ValidateOptions = {}): string[] {
+  const full = options.full ?? true;
+  const file = path.join(root, 'registry.json');
+  if (!fs.existsSync(file)) return full ? ['registry.json missing'] : [];
+  let raw: unknown;
+  try {
+    raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (e) {
+    return [`registry.json: invalid JSON (${(e as Error).message})`];
+  }
+  const parsed = RegistrySchema.safeParse(raw);
+  if (!parsed.success) return describeIssues('registry.json', parsed.error);
+  const errors: string[] = [];
+  const seen = new Set<string>();
+  for (const entry of parsed.data) {
+    if (seen.has(entry.id)) errors.push(`registry.json: duplicate id "${entry.id}"`);
+    seen.add(entry.id);
+    if (full && entry.status === 'live' && !fs.existsSync(path.join(root, entry.id)))
+      errors.push(`registry.json: live simulation "${entry.id}" has no data folder (public/simulations/${entry.id}/)`);
+  }
+  return errors;
+}
+
 function main(argv: string[]): number {
   const full = !argv.includes('--partial');
   const dirs = argv.filter((a) => !a.startsWith('--'));
@@ -509,15 +542,12 @@ function main(argv: string[]): number {
       errorCount += result.errors.length;
     }
   } else {
-    const registryPath = path.join(SIMULATIONS_ROOT, 'registry.json');
-    const registry: { id: string; status: string }[] = fs.existsSync(registryPath)
-      ? JSON.parse(fs.readFileSync(registryPath, 'utf8'))
-      : [];
+    const registryErrors = checkRegistry(SIMULATIONS_ROOT, { full });
+    report('registry.json', { errors: registryErrors, pending: [] });
+    errorCount += registryErrors.length;
     const folders = fs.existsSync(SIMULATIONS_ROOT)
       ? fs.readdirSync(SIMULATIONS_ROOT).filter((e) => fs.statSync(path.join(SIMULATIONS_ROOT, e)).isDirectory())
       : [];
-    for (const entry of registry.filter((r) => r.status === 'live' && !folders.includes(r.id)))
-      console.log(`\n${entry.id}\n  … no data folder yet (public/simulations/${entry.id}/)`);
     for (const folder of folders) {
       const result = inspectSimulation(path.join(SIMULATIONS_ROOT, folder), { full });
       report(`${folder} (${full ? 'full' : 'partial'} mode)`, result);

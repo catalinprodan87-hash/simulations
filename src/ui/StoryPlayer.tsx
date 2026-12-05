@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getCharacterUpdate, nameAndAge, getIndicator, trendArrow } from '../data/query';
+import { assumptionReasoning, getCharacterUpdate, nameAndAge, getIndicator, trendArrow } from '../data/query';
 import { FUTURE_IDS, type FutureId, type SimulationData } from '../data/schema';
 import { initialStory, sceneToTimeline, storyEnded, storyProgress, storyReducer } from '../sim/story';
+import { BackToSim } from './BackToSim';
 import { CharacterCard } from './CharacterCard';
 import type { FigureCardProps } from './FigureCard';
 import { FigureCard } from './FigureCard';
+import { LikelihoodOdds } from './LikelihoodOdds';
 import { IndicatorChart } from './IndicatorChart';
 import { MapView } from './MapView';
 import { Sheet } from './Sheet';
@@ -32,6 +34,7 @@ export function StoryPlayer({ id, data, future }: Props) {
   const [chartId, setChartId] = useState<string>();
   const [characterId, setCharacterId] = useState<string>();
   const [figure, setFigure] = useState<FigureCardProps>();
+  const [whyOpen, setWhyOpen] = useState(false);
 
   const scene = scenes[state.index];
   const ended = storyEnded(state, scenes);
@@ -77,7 +80,7 @@ export function StoryPlayer({ id, data, future }: Props) {
   }, []);
   const openChart = useCallback((v: string) => { pauseForSheet(); setChartId(v); }, [pauseForSheet]);
   const openCharacter = useCallback((v: string) => { pauseForSheet(); setCharacterId(v); }, [pauseForSheet]);
-  const openFigure = useCallback((v: FigureCardProps) => { pauseForSheet(); setFigure(v); }, [pauseForSheet]);
+  const openFigure = useCallback((v: FigureCardProps) => { pauseForSheet(); setFigure({ ...v, year }); }, [pauseForSheet, year]);
   const ignoreZoom = useCallback(() => {}, []);
 
   // After "Watch again" focus goes to Pause, not to the button that vanished.
@@ -103,13 +106,11 @@ export function StoryPlayer({ id, data, future }: Props) {
   return (
     <main className={`story${phone ? ' story--phone' : ''}`}>
       <header className="story__head">
-        <Link to={base} className="story__back">
-          {data.manifest.title} home
-        </Link>
+        <BackToSim id={id} title={data.manifest.title} className="story__back" />
         <p className="story__count">
           Scene {state.index + 1} of {scenes.length}
         </p>
-        <h1 className="story__title">{story.title}</h1>
+        <h1 className="story__title" tabIndex={-1}>{story.title}</h1>
       </header>
 
       <div className="story__stage">
@@ -134,13 +135,38 @@ export function StoryPlayer({ id, data, future }: Props) {
                   End of this future
                 </h2>
                 <ul className="story__end-links">
-                  {otherFutures.map((f) => (
-                    <li key={f}>
-                      <Link to={`${base}/story/${f}`} className="story__link">
-                        Watch {futureTitle(f)}
-                      </Link>
-                    </li>
-                  ))}
+                  {otherFutures.map((f) => {
+                    const m = data.manifest.futures.find((x) => x.id === f);
+                    return (
+                      <li key={f}>
+                        <Link to={`${base}/story/${f}`} className="story__link">
+                          Watch {futureTitle(f)}
+                          {m && (
+                            <span className="story__odds">
+                              {' '}
+                              <LikelihoodOdds percent={m.likelihood.percent} confidence={m.likelihood.confidence} />
+                            </span>
+                          )}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                  <li>
+                    <button type="button" className="story__why-btn" aria-expanded={whyOpen} aria-controls="story-why"
+                      onClick={() => setWhyOpen((v) => !v)}>
+                      Why these likelihoods?
+                    </button>
+                    <div className="story__why" id="story-why" hidden={!whyOpen}>
+                      {otherFutures.map((f) => {
+                        const m = data.manifest.futures.find((x) => x.id === f);
+                        return (
+                          <p key={f}>
+                            {futureTitle(f)}: {assumptionReasoning(data, m?.likelihood.assumption) ?? 'No reasoning recorded for this estimate.'}
+                          </p>
+                        );
+                      })}
+                    </div>
+                  </li>
                   <li>
                     <Link to={`${base}/compare?year=2040&level=world`} className="story__link">
                       Compare the futures in 2040
@@ -225,7 +251,7 @@ export function StoryPlayer({ id, data, future }: Props) {
                             <span className="indicator__arrow">
                               {' '}
                               <span aria-hidden="true">{arrow}</span>
-                              <span className="sr-only">, {ARROW_WORDS[arrow]}</span>
+                              <span className="visually-hidden">, {ARROW_WORDS[arrow]}</span>
                             </span>
                           )}{' '}
                           <span className={`badge badge--${point.confidence}`}>{CONFIDENCE_LABELS[point.confidence]}</span>
@@ -235,7 +261,7 @@ export function StoryPlayer({ id, data, future }: Props) {
                           — <small>no data</small>
                         </span>
                       )}
-                      <span className="sr-only">, open chart</span>
+                      <span className="visually-hidden">, open chart</span>
                     </button>
                   </li>
                 );

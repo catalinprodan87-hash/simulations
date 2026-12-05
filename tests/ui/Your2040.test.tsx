@@ -101,7 +101,7 @@ describe('Your2040', () => {
     expect(cols[0]).toHaveTextContent('2035');
     expect(within(cols[0]).getByRole('link', { name: /Explore this future/ })).toHaveAttribute('href', '/sim/mini/explore?future=ai-boom');
     expect(screen.queryByText(/so this is the closest/)).toBeNull();
-    expect(screen.getByRole('link', { name: 'Back to the start' })).toHaveAttribute('href', '/sim/mini');
+    expect(screen.getByRole('link', { name: 'Mini home' })).toHaveAttribute('href', '/sim/mini');
   });
 
   it('says it is the closest match, and what differs, when nothing matches exactly', async () => {

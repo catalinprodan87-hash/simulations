@@ -1,6 +1,10 @@
-import { render, screen } from '@testing-library/react';
-import { App } from '../../src/App';
+import { act, render, screen, waitFor } from '@testing-library/react';
+import { vi } from 'vitest';
+import { App, AppErrorBoundary } from '../../src/App';
 
+beforeEach(() => {
+  window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
+});
 afterEach(() => {
   window.location.hash = '';
 });
@@ -17,6 +21,57 @@ describe('App routes', () => {
     window.location.hash = '#/sim/mankind-2040/nothing-here';
     render(<App />);
     expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Back to the start' })).toHaveAttribute('href', '#/sim/mankind-2040');
+    expect(screen.getByRole('link', { name: 'Simulation home' })).toHaveAttribute('href', '#/sim/mankind-2040');
+  });
+});
+
+describe('route effects', () => {
+  it('sets the document title per route and moves focus to the h1 on navigation, not on first load', async () => {
+    window.location.hash = '#/sim/mankind-2040/nothing-here';
+    render(<App />);
+    expect(document.title).toBe('Page not found – Mankind 2040');
+    expect(document.body).toHaveFocus(); // first load: focus is left alone
+    act(() => {
+      window.location.hash = '#/nothing-else';
+    });
+    await screen.findByRole('heading', { level: 1, name: 'Page not found' });
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1 })).toHaveFocus());
+    expect(screen.getByRole('heading', { level: 1 })).toHaveAttribute('tabindex', '-1');
+  });
+
+  it('titles the home page "Simulations"', () => {
+    window.location.hash = '#/';
+    render(<App />);
+    expect(document.title).toBe('Simulations');
+  });
+
+  it('does not steal focus or scroll again when only the query changes', async () => {
+    window.location.hash = '#/nothing-here';
+    render(<App />);
+    const scroll = vi.mocked(window.scrollTo);
+    scroll.mockClear();
+    act(() => {
+      window.location.hash = '#/nothing-here?x=1';
+    });
+    await new Promise((r) => setTimeout(r, 20));
+    expect(scroll).not.toHaveBeenCalled();
+  });
+});
+
+describe('error boundary', () => {
+  it('shows a message and a link home instead of a white page when a screen throws', () => {
+    const quiet = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const Boom = () => {
+      throw new Error('kaboom');
+    };
+    render(
+      <AppErrorBoundary>
+        <Boom />
+      </AppErrorBoundary>,
+    );
+    expect(screen.getByRole('alert')).toHaveTextContent(/Something went wrong/);
+    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'go back to all simulations' })).toHaveAttribute('href', '#/');
+    quiet.mockRestore();
   });
 });

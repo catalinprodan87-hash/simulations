@@ -26,6 +26,9 @@ const TAP_RADIUS_PX = 12;
 const EMPTY: FeatureCollection = { type: 'FeatureCollection', features: [] };
 /** Marks camera moves the map makes itself, so their zoom events never change the level. */
 const OWN_MOVE = { ownMove: true };
+/** After the load: this many tile errors, and no tile arriving within the grace time, count as a blank map. */
+const TILE_ERRORS_BEFORE_NOTICE = 3;
+const TILE_GRACE_MS = 4000;
 
 /** Touch screens count their shorter side, so a phone held sideways still gets the phone-sized crowd. */
 function crowdSize(): number {
@@ -144,6 +147,7 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
   useEffect(() => {
     let cancelled = false;
     let map: MapLibreMap | undefined;
+    let stopTileTimer = () => {};
     Promise.all([
       import('maplibre-gl'),
       // The worker file is self-contained; Vite serves it in dev and copies it into the build.
@@ -173,13 +177,38 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
         // Browser tests find people and dots through this handle; it is left out of production builds.
         if (import.meta.env.DEV) (window as unknown as { __map?: MapLibreMap }).__map = m;
         let loaded = false;
+        let tileErrors = 0;
+        let tileTimer: ReturnType<typeof setTimeout> | undefined;
+        stopTileTimer = () => clearTimeout(tileTimer);
+        // A tile arriving shows the map is alive: forget earlier errors.
+        m.on('sourcedata', (e) => {
+          if ((e as unknown as { tile?: unknown } | undefined)?.tile === undefined) return;
+          tileErrors = 0;
+          clearTimeout(tileTimer);
+          tileTimer = undefined;
+        });
         m.addControl(new NavigationControl({ showCompass: false }), 'top-right');
         // The style, sprites or worker failing before the first load means no map: say so and stop the map.
         // A failed tile (the event names its source) never does: MapLibre keeps the rest of the map.
         m.on('error', (e) => {
           // Tile errors carry the source and tile at runtime, though MapLibre's type does not list them.
           const { sourceId, tile } = e as unknown as { sourceId?: string; tile?: unknown };
-          if (loaded || sourceId !== undefined || tile !== undefined) return;
+          const fromTile = sourceId !== undefined || tile !== undefined;
+          if (loaded && fromTile) {
+            // After the load a stray tile error is fine; several in a row with no tile arriving means a blank map.
+            tileErrors += 1;
+            if (!tileTimer && tileErrors >= TILE_ERRORS_BEFORE_NOTICE)
+              tileTimer = setTimeout(() => {
+                tileTimer = undefined;
+                if (tileErrors < TILE_ERRORS_BEFORE_NOTICE || cancelled) return;
+                m.remove();
+                mapRef.current = undefined;
+                setReady(false);
+                setUnavailable(true);
+              }, TILE_GRACE_MS);
+            return;
+          }
+          if (loaded || fromTile) return;
           m.remove();
           mapRef.current = undefined;
           setReady(false);
@@ -201,7 +230,9 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
           // Zoomed into the Romania or Bucharest band somewhere else: glide to where that level's crowd lives.
           const { lng, lat } = m.getCenter();
           if (next !== 'world' && !inside([lng, lat], LEVEL_BOUNDS[next]))
-            m.easeTo({ center: LEVEL_VIEWS[next].center, duration: 900 }, OWN_MOVE);
+            prefersReducedMotion()
+              ? m.jumpTo({ center: LEVEL_VIEWS[next].center }, OWN_MOVE)
+              : m.easeTo({ center: LEVEL_VIEWS[next].center, duration: 900 }, OWN_MOVE);
         });
         const hitsAt = (p: { x: number; y: number }) =>
           m.queryRenderedFeatures(
@@ -229,6 +260,7 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
     );
     return () => {
       cancelled = true;
+      stopTileTimer();
       if (map && mapRef.current === map) map.remove(); // a failed map was already removed
       mapRef.current = undefined;
     };
@@ -238,8 +270,10 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
   // A story's camera drives the map instead, so the level never pulls it elsewhere.
   useEffect(() => {
     const map = mapRef.current;
-    if (map && !cameraRef.current && levelForZoom(map.getZoom()) !== level)
-      map.flyTo({ ...LEVEL_VIEWS[level], essential: true }, OWN_MOVE);
+    if (map && !cameraRef.current && levelForZoom(map.getZoom()) !== level) {
+      if (prefersReducedMotion()) map.jumpTo(LEVEL_VIEWS[level], OWN_MOVE);
+      else map.flyTo({ ...LEVEL_VIEWS[level], essential: true }, OWN_MOVE);
+    }
   }, [level]);
 
   // Story mode: a new camera position (compared by value, not identity) moves the map there.
@@ -338,7 +372,7 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
       <section ref={section} className="map" aria-label="Living map">
         {unavailable ? (
           <p className="map__notice" role="status">
-            Map unavailable. The headlines, numbers and people below still work.
+            Map unavailable. Everything else on this page still works.
           </p>
         ) : (
           <>

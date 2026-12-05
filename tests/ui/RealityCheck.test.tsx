@@ -48,6 +48,13 @@ describe('RealityCheck', () => {
     expect(within(item).getByText('Off')).toBeInTheDocument();
     expect(within(item).getByText('Way off')).toBeInTheDocument();
   });
+  it('the source title is a link to the source in a new tab', () => {
+    setup([row()]);
+    const link = screen.getByRole('link', { name: 'World Happiness Report' });
+    expect(link).toHaveAttribute('href', 'https://example.org');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  });
   it('the list has an explicit role and the badge reads after a spoken comma', () => {
     setup([row({ simulated: { 'ai-boom': 5, fractured: 5, managed: 5 } })]);
     expect(screen.getByRole('list')).toHaveAttribute('role', 'list');

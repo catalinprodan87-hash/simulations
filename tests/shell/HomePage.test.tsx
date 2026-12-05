@@ -46,4 +46,14 @@ describe('HomePage', () => {
     );
     expect(await screen.findByRole('alert')).toHaveTextContent(/couldn.t load/i);
   });
+
+  it('shows the error message when the registry has the wrong shape', async () => {
+    mockRegistry([{ id: 'x', title: 'X' }] as unknown as RegistryEntry[]);
+    render(
+      <HashRouter>
+        <HomePage />
+      </HashRouter>,
+    );
+    expect(await screen.findByRole('alert')).toHaveTextContent(/couldn.t load/i);
+  });
 });

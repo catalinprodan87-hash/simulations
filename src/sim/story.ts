@@ -16,7 +16,6 @@ export type StoryAction =
   | { type: 'next' }
   | { type: 'prev' }
   | { type: 'tick'; ms: number }
-  | { type: 'goto'; index: number }
   | { type: 'restart' }
   | { type: 'hold' }
   | { type: 'release' };
@@ -75,8 +74,6 @@ export const storyReducer =
         return s.index >= last ? finish() : { ...s, index: s.index + 1, elapsedInScene: 0 };
       case 'prev':
         return { ...s, index: Math.max(0, s.index - 1), elapsedInScene: 0 };
-      case 'goto':
-        return { ...s, index: Math.min(last, Math.max(0, Math.round(a.index) || 0)), elapsedInScene: 0 };
       case 'tick': {
         if (!s.playing || !Number.isFinite(a.ms) || a.ms <= 0) return s;
         let index = s.index;

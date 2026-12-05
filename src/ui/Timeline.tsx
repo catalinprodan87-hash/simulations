@@ -5,6 +5,7 @@ import type { SimulationData } from '../data/schema';
 import { SPEEDS, YEAR_MS } from '../sim/timeline';
 import type { TimelineAction, TimelineState } from '../sim/timeline';
 import { assumptionReasoning } from '../data/query';
+import { LikelihoodOdds } from './LikelihoodOdds';
 import { LEVEL_NAMES } from './labels';
 import './Timeline.css';
 
@@ -49,7 +50,7 @@ export function Timeline({ data, state, dispatch, part = 'all' }: TimelineProps)
             >
               <span className="future__title">{f.title}</span>
               <span className="future__odds">
-                {f.likelihood.percent}% likely <em>speculative</em>
+                <LikelihoodOdds percent={f.likelihood.percent} confidence={f.likelihood.confidence} />
               </span>
             </button>
           );
@@ -57,13 +58,11 @@ export function Timeline({ data, state, dispatch, part = 'all' }: TimelineProps)
       </div>
       <button type="button" className="link-btn" aria-expanded={showWhy}
         aria-controls="likelihood-why" onClick={() => setShowWhy((v) => !v)}>
-        Why this likelihood?
+        Why these likelihoods?
       </button>
-      {showWhy && (
-        <p className="why" id="likelihood-why">
-          {current?.title}: {reasoning ?? 'No reasoning recorded for this estimate.'}
-        </p>
-      )}
+      <p className="why" id="likelihood-why" hidden={!showWhy}>
+        {current?.title}: {reasoning ?? 'No reasoning recorded for this estimate.'}
+      </p>
 
     </>
   );

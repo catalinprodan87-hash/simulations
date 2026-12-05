@@ -91,12 +91,6 @@ describe('storyReducer', () => {
     expect(reduce(at(2, 1000, false), { type: 'play' })).toEqual(at(0, 0, true));
   });
 
-  it('goto jumps to a scene (clamped), resets elapsed, keeps playing state', () => {
-    expect(reduce(at(0, 500, false), { type: 'goto', index: 2 })).toEqual(at(2, 0, false));
-    expect(reduce(at(0, 500), { type: 'goto', index: 99 })).toEqual(at(2, 0));
-    expect(reduce(at(2, 500), { type: 'goto', index: -4 })).toEqual(at(0, 0));
-  });
-
   it('restart plays again from the first scene', () => {
     expect(reduce(at(2, 1000, false), { type: 'restart' })).toEqual(at(0, 0, true));
   });

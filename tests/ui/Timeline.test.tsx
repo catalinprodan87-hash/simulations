@@ -8,16 +8,25 @@ import { makeData } from './makeData';
 const data = makeData();
 
 describe('Timeline controls', () => {
-  it('shows each future with its likelihood and "speculative", and reveals the reasoning on tap', async () => {
+  it('shows each future with its likelihood and "Speculative", and reveals the reasoning on tap', async () => {
     render(<Timeline data={data} state={initialTimeline()} dispatch={vi.fn()} />);
-    expect(screen.getByRole('button', { name: /Boom title.*40% likely.*speculative/ })).toBeInTheDocument();
-    expect(screen.getAllByText('speculative')).toHaveLength(3);
-    expect(screen.queryByText('Plain-English reasoning for odds')).toBeNull();
-    await userEvent.click(screen.getByRole('button', { name: /Why this likelihood/ }));
+    expect(screen.getByRole('button', { name: /Boom title.*40% likely.*Speculative/ })).toBeInTheDocument();
+    expect(screen.getAllByText('Speculative')).toHaveLength(3);
+    expect(screen.getByText('Boom title: Plain-English reasoning for odds')).not.toBeVisible();
+    await userEvent.click(screen.getByRole('button', { name: /Why these likelihoods\?/ }));
     expect(screen.getByText('Boom title: Plain-English reasoning for odds')).toBeInTheDocument();
-    const toggle = screen.getByRole('button', { name: /Why this likelihood/ });
+    const toggle = screen.getByRole('button', { name: /Why these likelihoods\?/ });
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
     expect(document.getElementById(toggle.getAttribute('aria-controls') ?? '')).toHaveTextContent('Boom title');
+  });
+
+  it('keeps the reasoning element in the page while collapsed, hidden, so aria-controls always resolves', () => {
+    render(<Timeline data={data} state={initialTimeline()} dispatch={vi.fn()} />);
+    const toggle = screen.getByRole('button', { name: /Why these likelihoods\?/ });
+    const target = document.getElementById(toggle.getAttribute('aria-controls') ?? '');
+    expect(target).not.toBeNull();
+    expect(target).not.toBeVisible();
+    expect(screen.getAllByText('Speculative')[0]).toHaveClass('badge', 'badge--speculative');
   });
 
   it('dispatches future, level, speed and year changes', async () => {

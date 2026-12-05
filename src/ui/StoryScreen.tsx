@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { loadSimulation } from '../data/load';
 import { FUTURE_IDS, type FutureId, type SimulationData } from '../data/schema';
+import { BackToSim } from './BackToSim';
 import { ComingSoon } from './ComingSoon';
 import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from './LoadError';
 import { StoryPlayer } from './StoryPlayer';
@@ -29,15 +30,13 @@ export function StoryScreen() {
   if (!known) return <ComingSoon kind="story" />;
   const story = data?.futures[known as FutureId].story;
   if (data && story && story.scenes.length > 0) return <StoryPlayer key={known} id={id} data={data} future={known} />;
-  if (data) return <ComingSoon kind="story" />;
+  if (data) return <ComingSoon kind="story" title={data.manifest.title} />;
 
   return (
     <main className="explore">
       <header className="explore__head">
-        <Link to={`/sim/${id}`} className="explore__back">
-          Back
-        </Link>
-        <h1 className="explore__title">{error ? loadFailureTitle(error) : 'Loading'}</h1>
+        <BackToSim id={id} />
+        <h1 className="explore__title" tabIndex={-1}>{error ? loadFailureTitle(error) : 'Loading'}</h1>
       </header>
       {error && <LoadError kind={error} />}
       {!error && <p className="explore__status">Loading the simulation…</p>}

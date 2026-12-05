@@ -39,10 +39,26 @@ describe('CompareView', () => {
     expect(cols[0]).toHaveTextContent('40% likely');
     expect(cols[1]).toHaveTextContent('35% likely');
     expect(cols[2]).toHaveTextContent('25% likely');
-    cols.forEach((c) => expect(c).toHaveTextContent('speculative'));
+    cols.forEach((c) => expect(c).toHaveTextContent('Speculative'));
     expect(screen.getAllByRole('button', { name: /Why these likelihoods/ })).toHaveLength(1);
-    await user.click(screen.getByRole('button', { name: /Why these likelihoods/ }));
-    expect(screen.getByText('Plain-English reasoning for odds')).toBeInTheDocument();
+    const toggle = screen.getByRole('button', { name: /Why these likelihoods/ });
+    const target = () => document.getElementById(toggle.getAttribute('aria-controls') ?? '');
+    expect(target()).not.toBeNull();
+    expect(target()).not.toBeVisible();
+    await user.click(toggle);
+    expect(target()).toBeVisible();
+    expect(screen.getByText('Plain-English reasoning for odds')).toBeVisible();
+    cols.forEach((c) => expect(within(c).getByText('Speculative')).toHaveClass('badge', 'badge--speculative'));
+  });
+
+  it('passes the future on to Explore, and leaves it out when there is none', () => {
+    const data = makeData();
+    render(
+      <MemoryRouter>
+        <CompareView id="mini" data={data} year={2030} level="world" future="managed" onYearChange={vi.fn()} onLevelChange={vi.fn()} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('link', { name: 'Explore this year' })).toHaveAttribute('href', '/sim/mini/explore?year=2030&level=world&future=managed');
   });
 
   it("shows each future's first headline for the level and year", () => {
@@ -200,8 +216,8 @@ describe('CompareView', () => {
     });
     expect(screen.queryByRole('button', { name: /Why these likelihoods/ })).toBeNull();
     const cols = screen.getAllByRole('region');
-    cols.forEach((c) => expect(within(c).getByRole('button', { name: /Why this likelihood/ })).toBeInTheDocument());
-    await user.click(within(cols[1]).getByRole('button', { name: /Why this likelihood/ }));
+    cols.forEach((c) => expect(within(c).getByRole('button', { name: /Why this likelihood\?/ })).toBeInTheDocument());
+    await user.click(within(cols[1]).getByRole('button', { name: /Why this likelihood\?/ }));
     expect(within(cols[1]).getByText('Second reasoning')).toBeInTheDocument();
     expect(within(cols[0]).queryByText('Second reasoning')).toBeNull();
   });

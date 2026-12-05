@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -88,7 +89,7 @@ function setup(state: TimelineState = base) {
 const mapReady = () => waitFor(() => expect(fake.state.last).toBeDefined());
 
 describe('MapView', () => {
-  it('shows "Map unavailable" when the tiles fail, and the panel still renders', async () => {
+  it('shows "Map unavailable" when the style fails to load, and the panel still renders', async () => {
     fake.state.last = undefined;
     setup();
     await mapReady();
@@ -135,6 +136,45 @@ describe('MapView', () => {
     expect(screen.queryByText(/Map unavailable/)).not.toBeInTheDocument();
   });
 
+  describe('tiles failing after the map has loaded', () => {
+    const tileError = { error: new Error('503'), sourceId: 'openmaptiles', tile: {} };
+    beforeEach(() => vi.useFakeTimers());
+    afterEach(() => vi.useRealTimers());
+    const loadedMap = async () => {
+      fake.state.last = undefined;
+      setup();
+      await vi.waitFor(() => expect(fake.state.last).toBeDefined());
+      act(() => fake.state.last!.emit('load'));
+      return fake.state.last!;
+    };
+
+    it('shows the notice when several tile errors arrive and no tile loads', async () => {
+      const map = await loadedMap();
+      act(() => { for (let i = 0; i < 3; i++) map.emit('error', tileError); });
+      expect(screen.queryByText(/Map unavailable/)).not.toBeInTheDocument();
+      act(() => { vi.advanceTimersByTime(5000); });
+      expect(screen.getByText(/Map unavailable/)).toBeInTheDocument();
+      expect(screen.getByText('Panel here')).toBeInTheDocument();
+      expect(map.removed).toBe(true);
+    });
+
+    it('keeps the map when a tile loads after the errors', async () => {
+      const map = await loadedMap();
+      act(() => { for (let i = 0; i < 3; i++) map.emit('error', tileError); });
+      act(() => map.emit('sourcedata', { tile: {} }));
+      act(() => { vi.advanceTimersByTime(5000); });
+      expect(screen.queryByText(/Map unavailable/)).not.toBeInTheDocument();
+      expect(map.removed).toBe(false);
+    });
+
+    it('keeps the map after only one or two tile errors', async () => {
+      const map = await loadedMap();
+      act(() => { map.emit('error', tileError); map.emit('error', tileError); });
+      act(() => { vi.advanceTimersByTime(10000); });
+      expect(screen.queryByText(/Map unavailable/)).not.toBeInTheDocument();
+    });
+  });
+
   it('reports the level for the zoom after a zoom, only when it changes', async () => {
     fake.state.last = undefined;
     const { onZoomLevel } = setup();
@@ -159,6 +199,36 @@ describe('MapView', () => {
       </MapView>,
     );
     expect(fake.state.last!.flown).toContainEqual(expect.objectContaining(LEVEL_VIEWS.romania));
+  });
+
+  describe('with reduced motion', () => {
+    beforeEach(() => vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('reduce'), addEventListener() {}, removeEventListener() {} })));
+    afterEach(() => vi.unstubAllGlobals());
+
+    it('jumps to a level picked with the buttons instead of flying', async () => {
+      fake.state.last = undefined;
+      const { rerender } = setup();
+      await mapReady();
+      rerender(
+        <MapView data={makeData()} state={{ ...base, level: 'romania' }} onZoomLevel={vi.fn()} onSelectCharacter={vi.fn()} onSelectFigure={vi.fn()}>
+          <p>Panel here</p>
+        </MapView>,
+      );
+      expect(fake.state.last!.flown).toHaveLength(0);
+      expect(fake.state.last!.jumped).toEqual([expect.objectContaining(LEVEL_VIEWS.romania)]);
+    });
+
+    it('jumps instead of gliding when a zoom lands far from the level crowd', async () => {
+      fake.state.last = undefined;
+      setup();
+      await mapReady();
+      const map = fake.state.last!;
+      map.zoom = 6;
+      map.center = { lng: 100, lat: 0 };
+      act(() => map.emit('zoomend'));
+      expect(map.eased).toHaveLength(0);
+      expect(map.jumped).toEqual([expect.objectContaining({ center: LEVEL_VIEWS.romania.center })]);
+    });
   });
 
   it('opens a character, preferring it over a dot under the same tap', async () => {
@@ -481,8 +551,36 @@ describe('MapView', () => {
     });
   });
 
-  it('is a memo component, so a parent that re-renders with the same props does not redraw the map', () => {
-    expect((MapView as unknown as { $$typeof: symbol }).$$typeof).toBe(Symbol.for('react.memo'));
+  it('does not render again when a parent re-renders with the same props and a stable callback', async () => {
+    fake.state.last = undefined;
+    const data = makeData();
+    const handlers = { onZoomLevel: vi.fn(), onSelectCharacter: vi.fn(), onSelectFigure: vi.fn() };
+    const panel = <p>Panel here</p>;
+    // MapView reads navigator.platform on every render (for the zoom hint), so that read counts its renders.
+    const renders = vi.spyOn(navigator, 'platform', 'get');
+    let bump = () => {};
+    function Parent({ stable }: { stable: boolean }) {
+      const [, setN] = useState(0);
+      bump = () => setN((n) => n + 1);
+      return (
+        <>
+          <MapView data={data} state={base} {...handlers} onZoomLevel={stable ? handlers.onZoomLevel : (l) => handlers.onZoomLevel(l)}>
+            {panel}
+          </MapView>
+        </>
+      );
+    }
+    const { rerender } = render(<Parent stable />);
+    await mapReady();
+    renders.mockClear();
+    act(() => bump());
+    expect(renders).not.toHaveBeenCalled();
+    // Control: a new callback each time does re-render it, so the check above can fail.
+    rerender(<Parent stable={false} />);
+    renders.mockClear();
+    act(() => bump());
+    expect(renders).toHaveBeenCalled();
+    renders.mockRestore();
   });
 
   it('explains what the dot colours mean', async () => {

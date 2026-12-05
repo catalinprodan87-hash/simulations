@@ -48,7 +48,9 @@ describe('Panel', () => {
     await user.tab();
     expect(close).toHaveFocus();
     await user.tab();
-    expect(close).toHaveFocus();
+    expect(within(dialog).getByRole('link', { name: 'World Happiness Report' })).toHaveFocus();
+    await user.tab();
+    expect(close).toHaveFocus(); // wraps round: Tab never leaves the sheet
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(opener).toHaveFocus();
@@ -230,10 +232,29 @@ describe('IndicatorChart lone points', () => {
 
 describe('FigureCard', () => {
   it('labels the profile as a generated example, not a real person', () => {
-    render(<FigureCard ageBand="30-44" jobFamily="Care work" mood="hopeful" />);
+    render(<FigureCard ageBand="30-44" jobFamily="office" mood="ok" />);
     expect(screen.getByText(/generated example/i)).toBeInTheDocument();
     expect(screen.getByText(/not a real person/i)).toBeInTheDocument();
-    expect(screen.getByText(/30-44/)).toBeInTheDocument();
-    expect(screen.getByText(/Care work/)).toBeInTheDocument();
+  });
+
+  it('shows readable labels, never the raw keys', () => {
+    render(<FigureCard ageBand="30-44" jobFamily="office" mood="ok" />);
+    expect(screen.getByText('Aged 30–44, office and admin, feeling ok')).toBeInTheDocument();
+    expect(screen.queryByText(/30-44/)).toBeNull();
+  });
+
+  it('labels the keys only the population mix uses', () => {
+    render(<FigureCard ageBand="0-17" jobFamily="child" mood="low" />);
+    expect(screen.getByText('Aged 0–17, a child, feeling low')).toBeInTheDocument();
+  });
+
+  it('says which year the profile describes', () => {
+    render(<FigureCard ageBand="60+" jobFamily="retired" mood="good" year={2033} />);
+    expect(screen.getByText(/built from 2033 statistics/i)).toBeInTheDocument();
+  });
+
+  it('falls back to the raw key for an unknown label', () => {
+    render(<FigureCard ageBand="60+" jobFamily="astronaut" mood="good" />);
+    expect(screen.getByText('Aged 60+, astronaut, feeling good')).toBeInTheDocument();
   });
 });

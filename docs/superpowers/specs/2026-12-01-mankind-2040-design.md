@@ -126,7 +126,7 @@ Births ↓  Rent ↑  Jobs automated 31%  Happiness 6.1 →
   assumptions.json       id → plain-language assumption, which futures, reasoning
 ```
 - Every indicator value has `confidence: "projection" | "estimate" | "speculative"`: *projection* means a published forecast was used, *estimate* means derived from data, *speculative* means reasoned assumption.
-- The shell reads every `/simulations/*/manifest.json` to build the homepage, so future simulations are just new folders.
+- The shell reads `/simulations/registry.json` (a list of `{id, title, tagline, status}`, validated by `npm run validate:data`) to build the homepage, so a future simulation is a new folder plus one registry entry.
 
 ### Main sources for the baseline and the projections
 UN World Population Prospects · IMF World Economic Outlook · World Bank · OECD · Eurostat · INS Romania · IEA World Energy Outlook · IPCC / Copernicus · WHO / IHME Global Burden of Disease · World Happiness Report · ILO and IMF studies on AI and jobs · V-Dem / EIU democracy indices · UCDP / ACLED conflict data. Bucharest: INS, Eurostat city statistics, the city's mobility and metro plans (mostly *estimate* or *speculative*).

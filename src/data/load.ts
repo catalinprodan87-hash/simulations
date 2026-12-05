@@ -14,19 +14,23 @@ import {
 export const simulationBaseUrl = (id: string) => `${import.meta.env.BASE_URL}simulations/${id}/`;
 
 /**
- * Fetch one JSON file. Returns `undefined` when the file is not there: a non-OK status, or a
- * non-JSON answer such as a dev server's index.html fallback. Content arrives in stages, so an
- * absent file is normal; a present file that fails its schema is an error.
+ * Fetch one JSON file. Returns `undefined` only when the file is absent: a 404, or a 200 that is not
+ * JSON (a dev server's index.html fallback). Content arrives in stages, so an absent file is normal.
+ * Anything else (a 500, a network error, a JSON response that does not parse, a file that fails its
+ * schema) throws, so a broken server is never mistaken for missing content.
  */
 async function fetchJson<S extends z.ZodTypeAny>(base: string, rel: string, schema: S): Promise<z.infer<S> | undefined> {
   const res = await fetch(base + rel);
-  if (!res.ok) return undefined;
+  if (res.status === 404) return undefined;
+  if (!res.ok) throw new Error(`${rel}: the server answered ${res.status}`);
   const type = res.headers.get('Content-Type') ?? '';
-  if (type && !type.includes('json')) return undefined;
+  const isJson = type.includes('json');
+  if (type && !isJson) return undefined;
   let raw: unknown;
   try {
     raw = await res.json();
   } catch {
+    if (isJson) throw new Error(`${rel}: not valid JSON`);
     return undefined;
   }
   const parsed = schema.safeParse(raw);

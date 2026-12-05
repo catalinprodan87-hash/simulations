@@ -85,7 +85,7 @@ export function Panel({ data, state, characterId, onCharacterChange, chartId: sh
                       <span className="indicator__arrow">
                         {' '}
                         <span aria-hidden="true">{arrow}</span>
-                        <span className="sr-only">, {ARROW_WORDS[arrow]}</span>
+                        <span className="visually-hidden">, {ARROW_WORDS[arrow]}</span>
                       </span>
                     )}
                   </span>
@@ -94,7 +94,7 @@ export function Panel({ data, state, characterId, onCharacterChange, chartId: sh
                     — <small>no data</small>
                   </span>
                 )}
-                <span className="sr-only">, open chart</span>
+                <span className="visually-hidden">, open chart</span>
               </button>
             </li>
           );

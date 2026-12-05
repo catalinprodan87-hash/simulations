@@ -1,13 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { RegistrySchema, type RegistryEntry } from '../data/schema';
 import './HomePage.css';
 
-export type RegistryEntry = {
-  id: string;
-  title: string;
-  tagline: string;
-  status: 'live' | 'soon';
-};
+export type { RegistryEntry };
 
 type LoadState =
   | { kind: 'loading' }
@@ -26,9 +22,12 @@ export function HomePage() {
     fetch(REGISTRY_URL)
       .then((res) => {
         if (!res.ok) throw new Error(`registry ${res.status}`);
-        return res.json() as Promise<RegistryEntry[]>;
+        return res.json();
       })
-      .then((entries) => !cancelled && setState({ kind: 'ready', entries }))
+      .then((raw) => {
+        const entries = RegistrySchema.parse(raw);
+        if (!cancelled) setState({ kind: 'ready', entries });
+      })
       .catch(() => !cancelled && setState({ kind: 'error' }));
     return () => {
       cancelled = true;

@@ -20,17 +20,17 @@ test('entry screen: three buttons, future choice with likelihoods, explore opens
   await expect(choices).toHaveCount(3);
   for (let i = 0; i < 3; i++) {
     await expect(choices.nth(i)).toContainText(/\d+% likely/);
-    await expect(choices.nth(i)).toContainText('speculative');
+    await expect(choices.nth(i)).toContainText('Speculative');
   }
-  await expect(page.getByRole('button', { name: /Why these odds/ })).toHaveCount(1);
-  await page.getByRole('button', { name: /Why these odds/ }).click();
+  await expect(page.getByRole('button', { name: /Why these likelihoods/ })).toHaveCount(1);
+  await page.getByRole('button', { name: /Why these likelihoods/ }).click();
   await expect(page.locator('#why-shared')).toBeVisible();
   await expect(page.locator('#why-shared')).not.toBeEmpty();
   await expectNoHorizontalScroll(page);
   await snapshot(page, testInfo, 'entry-futures');
 
   await page.getByRole('link', { name: /Explore freely/ }).click();
-  await expect(page).toHaveURL(/#\/sim\/mankind-2040\/explore$/);
+  await expect(page).toHaveURL(/#\/sim\/mankind-2040\/explore\?future=ai-boom&year=2026&level=world$/);
   await openPanel(page); // phone: the panel starts at peek
   await expect(page.getByRole('heading', { level: 2, name: '2026: World' })).toBeVisible();
   expect(errors).toEqual([]);
@@ -63,7 +63,7 @@ test('Your 2040, Compare, Reality check and unknown pages do not crash', async (
   await expect(page.getByRole('heading', { level: 1, name: 'Reality check' })).toBeVisible();
   await page.goto('./#/sim/mankind-2040/nothing-here');
   await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
-  await page.getByRole('link', { name: /Back/ }).click();
+  await page.getByRole('link', { name: 'Simulation home' }).click();
   await expect(page.getByRole('button', { name: /Watch a future/ })).toBeVisible();
   expect(errors).toEqual([]);
 });
@@ -82,7 +82,7 @@ test('coming-soon and not-found screens fit the screen and lead somewhere real',
   await expectNoHorizontalScroll(page);
   await snapshot(page, testInfo, 'story-ai-boom');
   await page.getByRole('link', { name: 'Explore this future instead' }).click();
-  await expect(page).toHaveURL(/#\/sim\/mankind-2040\/explore\?future=ai-boom$/);
+  await expect(page).toHaveURL(/#\/sim\/mankind-2040\/explore\?future=ai-boom&year=2026&level=world$/);
   await openPanel(page); // phone: the panel starts at peek
   await expect(page.getByRole('button', { name: /AI Boom/ })).toHaveAttribute('aria-pressed', 'true');
 
@@ -91,7 +91,7 @@ test('coming-soon and not-found screens fit the screen and lead somewhere real',
   await expectNoHorizontalScroll(page);
   await snapshot(page, testInfo, 'you');
   await page.getByRole('link', { name: 'Explore the futures instead' }).click();
-  await expect(page).toHaveURL(/#\/sim\/mankind-2040\/explore$/);
+  await expect(page).toHaveURL(/#\/sim\/mankind-2040\/explore\?future=ai-boom&year=2026&level=world$/);
   await openPanel(page); // phone: the panel starts at peek
   await expect(page.getByRole('heading', { level: 2, name: '2026: World' })).toBeVisible();
 

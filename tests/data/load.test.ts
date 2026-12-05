@@ -1,17 +1,21 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { vi } from 'vitest';
+import { loadFailure } from '../../src/ui/LoadError';
 import { clearSimulationCache, loadSimulation, SimulationNotFoundError } from '../../src/data/load';
 
 const FIXTURE = path.join(__dirname, 'fixtures', 'mini-sim');
 const PREFIX = `${import.meta.env.BASE_URL}simulations/mini-sim/`;
 
 /** Serve the fixture through a mocked fetch; `skip` paths answer like a dev server's HTML fallback or a 404. */
-function serveFixture(skip: Record<string, 'html' | 404> = {}) {
+function serveFixture(skip: Record<string, 'html' | 404 | 500 | 'badjson'> = {}) {
   return vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
     const url = String(input);
     const rel = url.startsWith(PREFIX) ? url.slice(PREFIX.length) : url;
     if (skip[rel] === 404) return new Response('Not found', { status: 404 });
+    if (skip[rel] === 500) return new Response('Server error', { status: 500 });
+    if (skip[rel] === 'badjson')
+      return new Response('{ not json', { status: 200, headers: { 'Content-Type': 'application/json' } });
     if (skip[rel] === 'html')
       return new Response('<!doctype html><html></html>', { status: 200, headers: { 'Content-Type': 'text/html' } });
     const file = path.join(FIXTURE, rel);
@@ -77,5 +81,29 @@ describe('loadSimulation', () => {
     vi.restoreAllMocks();
     serveFixture();
     expect((await loadSimulation('mini-sim')).manifest.title).toBe('Mini simulation');
+  });
+
+  it('a 500 on the manifest is a failed load, not "not found"', async () => {
+    serveFixture({ 'manifest.json': 500 });
+    const error = await loadSimulation('mini-sim').then(
+      () => undefined,
+      (e: unknown) => e,
+    );
+    expect(error).toBeInstanceOf(Error);
+    expect(error).not.toBeInstanceOf(SimulationNotFoundError);
+    expect(loadFailure(error)).toBe('failed');
+  });
+
+  it('a 500 on one future file rejects the load, and the next call retries', async () => {
+    serveFixture({ 'futures/managed/indicators.json': 500 });
+    await expect(loadSimulation('mini-sim')).rejects.toThrow(/indicators\.json/);
+    vi.restoreAllMocks();
+    serveFixture();
+    expect((await loadSimulation('mini-sim')).futures.managed.indicators.length).toBeGreaterThan(0);
+  });
+
+  it('a JSON content-type with a body that is not JSON rejects', async () => {
+    serveFixture({ 'futures/fractured/headlines.json': 'badjson' });
+    await expect(loadSimulation('mini-sim')).rejects.toThrow(/headlines\.json/);
   });
 });

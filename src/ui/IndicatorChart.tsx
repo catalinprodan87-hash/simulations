@@ -2,6 +2,7 @@ import { assumptionText, getIndicator, getSeries, sourceTitle } from '../data/qu
 import { FIRST_YEAR, FUTURE_IDS, LAST_YEAR, YEARS } from '../data/schema';
 import type { FutureId, IndicatorPoint, Level, SimulationData, Year } from '../data/schema';
 import { CONFIDENCE_LABELS, LEVEL_NAMES, formatCompact, formatValue } from './labels';
+import { SourceLink } from './SourceLink';
 import './Chart.css';
 
 const W = 640;
@@ -138,7 +139,7 @@ export function IndicatorChart({ data, indicatorId, level, future, year }: Indic
             <p>
               <span className={`badge badge--${current.confidence}`}>{CONFIDENCE_LABELS[current.confidence]}</span>
             </p>
-            {source && <p className="chart__source">Source: <span>{source}</span></p>}
+            {source && <p className="chart__source">Source: {current.source && <SourceLink data={data} id={current.source} />}</p>}
             {!source && assumption && <p className="chart__source">Assumption: <span>{assumption}</span></p>}
             {current.note && <p className="chart__note">{current.note}</p>}
           </>

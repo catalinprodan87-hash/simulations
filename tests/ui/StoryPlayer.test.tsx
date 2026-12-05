@@ -238,7 +238,7 @@ describe('StoryPlayer', () => {
     expect(screen.getByRole('dialog', { name: 'Maria Ionescu' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Close' }));
     await user.click(screen.getByRole('button', { name: 'tap a dot' }));
-    expect(screen.getByRole('dialog', { name: 'Someone on the map' })).toHaveTextContent('30-44');
+    expect(screen.getByRole('dialog', { name: 'Someone on the map' })).toHaveTextContent('Aged 30–44');
   });
 
   it('"Jump into Explore here" links to Explore at this scene\'s future, year and level', async () => {
@@ -260,15 +260,29 @@ describe('StoryPlayer', () => {
     for (let i = 0; i < 3; i++) await user.click(screen.getByRole('button', { name: 'Next scene' }));
     expect(screen.getByRole('heading', { name: 'End of this future' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Play' })).toBeInTheDocument(); // stopped
-    expect(screen.getByRole('link', { name: 'Watch Boom title' })).toHaveAttribute('href', '/sim/mini/story/ai-boom');
-    expect(screen.getByRole('link', { name: 'Watch Managed title' })).toHaveAttribute('href', '/sim/mini/story/managed');
-    expect(screen.queryByRole('link', { name: 'Watch Fractured title' })).toBeNull();
+    expect(screen.getByRole('link', { name: /^Watch Boom title/ })).toHaveAttribute('href', '/sim/mini/story/ai-boom');
+    expect(screen.getByRole('link', { name: /^Watch Managed title/ })).toHaveAttribute('href', '/sim/mini/story/managed');
+    expect(screen.queryByRole('link', { name: /^Watch Fractured title/ })).toBeNull();
     expect(screen.getByRole('link', { name: 'Compare the futures in 2040' })).toHaveAttribute('href', '/sim/mini/compare?year=2040&level=world');
     expect(screen.getByRole('link', { name: 'Explore freely' })).toHaveAttribute('href', '/sim/mini/explore?future=fractured');
     await user.click(screen.getByRole('button', { name: 'Watch again' }));
     expect(screen.queryByText('End of this future')).toBeNull();
     expect(screen.getByText('Scene 1 of 3')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Pause' })).toBeInTheDocument();
+  });
+
+  it('the end panel shows each other future with its likelihood and a reasoning toggle', async () => {
+    const { user } = setup(SCENES, 'fractured');
+    for (let i = 0; i < 3; i++) await user.click(screen.getByRole('button', { name: 'Next scene' }));
+    const boom = screen.getByRole('link', { name: /Watch Boom title.*40% likely.*Speculative/ });
+    expect(within(boom).getByText('Speculative')).toHaveClass('badge', 'badge--speculative');
+    expect(screen.getByRole('link', { name: /Watch Managed title.*25% likely.*Speculative/ })).toBeInTheDocument();
+    const why = screen.getByRole('button', { name: /Why these likelihoods\?/ });
+    const target = document.getElementById(why.getAttribute('aria-controls') ?? '')!;
+    expect(target).not.toBeVisible();
+    await user.click(why);
+    expect(target).toBeVisible();
+    expect(target).toHaveTextContent('Plain-English reasoning for odds');
   });
 
   it('ends by itself when the last scene runs out, and its clock stops', () => {

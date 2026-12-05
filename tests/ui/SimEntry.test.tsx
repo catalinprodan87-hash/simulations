@@ -48,12 +48,12 @@ describe('SimEntry', () => {
   it('"Watch a future" offers the 3 futures with likelihood, speculative, and one shared reasoning toggle', async () => {
     renderEntry();
     await userEvent.click(await screen.findByRole('button', { name: /Watch a future/ }));
-    const boom = screen.getByRole('link', { name: /Boom title.*40% likely.*speculative/ });
+    const boom = screen.getByRole('link', { name: /Boom title.*40% likely.*Speculative/ });
     expect(boom).toHaveAttribute('href', '/sim/mankind-2040/story/ai-boom');
     expect(screen.getByRole('link', { name: /Fractured title/ })).toHaveAttribute('href', '/sim/mankind-2040/story/fractured');
     expect(screen.getByRole('link', { name: /Managed title/ })).toHaveAttribute('href', '/sim/mankind-2040/story/managed');
-    expect(screen.getAllByText('speculative')).toHaveLength(3);
-    const toggles = screen.getAllByRole('button', { name: /Why these odds/ });
+    expect(screen.getAllByText('Speculative')).toHaveLength(3);
+    const toggles = screen.getAllByRole('button', { name: /Why these likelihoods\?/ });
     expect(toggles).toHaveLength(1);
     expect(screen.queryByRole('button', { name: /Why .* is \d+% likely/ })).toBeNull();
     await userEvent.click(toggles[0]);
@@ -64,7 +64,7 @@ describe('SimEntry', () => {
     load.mockImplementation(async () => distinctData());
     renderEntry();
     await userEvent.click(await screen.findByRole('button', { name: /Watch a future/ }));
-    expect(screen.queryByRole('button', { name: /Why these odds/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Why these likelihoods\?/ })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'Why Fractured title is 35% likely' }));
     expect(screen.getByText('Fractured own reasoning')).toBeVisible();
     await userEvent.click(screen.getByRole('button', { name: 'Why Boom title is 40% likely' }));
@@ -79,7 +79,7 @@ describe('SimEntry', () => {
     await userEvent.click(watch);
     expect(watch).toHaveAttribute('aria-expanded', 'true');
     expect(document.getElementById('entry-futures')).toBeVisible();
-    const why = screen.getByRole('button', { name: /Why these odds/ });
+    const why = screen.getByRole('button', { name: /Why these likelihoods\?/ });
     const target = () => document.getElementById(why.getAttribute('aria-controls') ?? '');
     expect(target()).not.toBeVisible();
     await userEvent.click(why);
@@ -107,7 +107,7 @@ describe('ComingSoon and NotFound', () => {
     at('/sim/mankind-2040/story/managed', '/sim/:id/story/:future', <ComingSoon kind="story" />);
     expect(screen.getByText('Story mode is coming soon.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Explore this future instead' })).toHaveAttribute('href', '/sim/mankind-2040/explore?future=managed');
-    expect(screen.getByRole('link', { name: /Back/ })).toHaveAttribute('href', '/sim/mankind-2040');
+    expect(screen.getByRole('link', { name: /Simulation home/ })).toHaveAttribute('href', '/sim/mankind-2040');
   });
   it('story with an unknown future says so and links back to the entry screen', () => {
     at('/sim/mankind-2040/story/nope', '/sim/:id/story/:future', <ComingSoon kind="story" />);
@@ -123,6 +123,6 @@ describe('ComingSoon and NotFound', () => {
   it('not found: message and link to the entry screen', () => {
     at('/sim/mankind-2040/zzz', '/sim/:id/*', <NotFound />);
     expect(screen.getByText('Page not found')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Back/ })).toHaveAttribute('href', '/sim/mankind-2040');
+    expect(screen.getByRole('link', { name: /Simulation home/ })).toHaveAttribute('href', '/sim/mankind-2040');
   });
 });

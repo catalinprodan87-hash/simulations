@@ -67,7 +67,7 @@
   color: var(--slate);
 }
 
-.compare__odds em {
+.compare__odds .badge {
   margin-left: 6px;
 }
 

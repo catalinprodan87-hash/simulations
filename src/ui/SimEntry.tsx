@@ -4,6 +4,7 @@ import { loadSimulation } from '../data/load';
 import { assumptionReasoning } from '../data/query';
 import type { SimulationData } from '../data/schema';
 import './SimEntry.css';
+import { LikelihoodOdds } from './LikelihoodOdds';
 import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from './LoadError';
 
 export function SimEntry() {
@@ -33,7 +34,7 @@ export function SimEntry() {
       <Link to="/" className="entry__back">
         Back to all simulations
       </Link>
-      <h1 className="entry__title">{data?.manifest.title ?? (error ? loadFailureTitle(error) : 'Loading')}</h1>
+      <h1 className="entry__title" tabIndex={-1}>{data?.manifest.title ?? (error ? loadFailureTitle(error) : 'Loading')}</h1>
       {error && <LoadError kind={error} />}
       {!data && !error && <p className="entry__status">Loading the simulation…</p>}
       {data && (
@@ -53,7 +54,7 @@ export function SimEntry() {
                       <Link to={`${base}/story/${f.id}`} className="entry__future-link">
                         <span className="entry__future-title">{f.title}</span>
                         <span className="entry__future-odds">
-                          {f.likelihood.percent}% likely <em>speculative</em>
+                          <LikelihoodOdds percent={f.likelihood.percent} confidence={f.likelihood.confidence} />
                         </span>
                       </Link>
                       {!shared && (
@@ -76,7 +77,7 @@ export function SimEntry() {
                 <>
                   <button type="button" className="entry__why-btn" aria-expanded={sharedOpen} aria-controls="why-shared"
                     onClick={() => setSharedOpen((v) => !v)}>
-                    Why these odds?
+                    Why these likelihoods?
                   </button>
                   <p className="entry__why" id="why-shared" hidden={!sharedOpen}>
                     {assumptionReasoning(data, futures[0].likelihood.assumption) ?? 'No reasoning recorded for these estimates.'}

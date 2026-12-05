@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { loadSimulation } from '../data/load';
 import { FIRST_YEAR, FUTURE_IDS } from '../data/schema';
 import type { RealityRow, SimulationData } from '../data/schema';
-import { sourceTitle } from '../data/query';
+import { BackToSim } from './BackToSim';
+import { SourceLink } from './SourceLink';
 import { realityBadge, type RealityBadge } from '../sim/realityCheck';
 import { CONFIDENCE_LABELS, LEVEL_NAMES, formatValue } from './labels';
 import './Chart.css';
@@ -31,7 +32,7 @@ function Row({ data, row }: { data: SimulationData; row: RealityRow }) {
         <span className={`badge badge--${row.confidence}`}>{CONFIDENCE_LABELS[row.confidence]}</span>
         <span className="reality__source">
           {' '}
-          Source: {sourceTitle(data, row.source) ?? row.source}
+          Source: <SourceLink data={data} id={row.source} />
         </span>
       </p>
       {row.note && <p className="reality__note">{row.note}</p>}
@@ -68,10 +69,8 @@ export function RealityCheck({ id, data }: { id: string; data: SimulationData })
   return (
     <>
       <header className="explore__head">
-        <Link to={`/sim/${id}`} className="explore__back">
-          {data.manifest.title} home
-        </Link>
-        <h1 className="explore__title">Reality check</h1>
+        <BackToSim id={id} title={data.manifest.title} />
+        <h1 className="explore__title" tabIndex={-1}>Reality check</h1>
       </header>
       <p className="reality__intro">
         Simulated versus actual for years that have happened. Each number shows its source; the badge says how close
@@ -113,10 +112,8 @@ export function RealityCheckScreen() {
       {!data && (
         <>
           <header className="explore__head">
-            <Link to={`/sim/${id}`} className="explore__back">
-              Back
-            </Link>
-            <h1 className="explore__title">{error ? loadFailureTitle(error) : 'Reality check'}</h1>
+            <BackToSim id={id} />
+            <h1 className="explore__title" tabIndex={-1}>{error ? loadFailureTitle(error) : 'Reality check'}</h1>
           </header>
           {error ? (
             <LoadError kind={error} />

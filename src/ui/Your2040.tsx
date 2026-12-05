@@ -6,6 +6,7 @@ import { AGE_BANDS, FUTURE_IDS, JOB_FAMILIES, LEVELS } from '../data/schema';
 import type { AgeBand, JobFamily, Level, SimulationData } from '../data/schema';
 import { isExactMatch, matchArchetype, type Your2040Input } from '../sim/archetype';
 import { ComingSoon } from './ComingSoon';
+import { BackToSim } from './BackToSim';
 import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from './LoadError';
 import {
   AGE_BAND_LABELS,
@@ -88,10 +89,8 @@ export function Your2040({ id, data }: { id: string; data: SimulationData }) {
   return (
     <main className="explore compare you">
       <header className="compare__head">
-        <Link to={`/sim/${id}`} className="explore__back">
-          Back to the start
-        </Link>
-        <h1 className="explore__title">Your 2040</h1>
+        <BackToSim id={id} title={data.manifest.title} />
+        <h1 className="explore__title" tabIndex={-1}>Your 2040</h1>
       </header>
       <p className="reality__intro">
         Pick three things and see someone like you in 2040, 14 years older, in each future. Nothing you choose is stored
@@ -199,16 +198,14 @@ export function Your2040Screen() {
     };
   }, [id]);
 
-  if (data && data.archetypes.length === 0) return <ComingSoon kind="you" />;
+  if (data && data.archetypes.length === 0) return <ComingSoon kind="you" title={data.manifest.title} />;
   if (data) return <Your2040 id={id} data={data} />;
 
   return (
     <main className="explore">
       <header className="explore__head">
-        <Link to={`/sim/${id}`} className="explore__back">
-          Back
-        </Link>
-        <h1 className="explore__title">{error ? loadFailureTitle(error) : 'Your 2040'}</h1>
+        <BackToSim id={id} />
+        <h1 className="explore__title" tabIndex={-1}>{error ? loadFailureTitle(error) : 'Your 2040'}</h1>
       </header>
       {error ? <LoadError kind={error} /> : <p className="explore__status">Loading the simulation…</p>}
     </main>

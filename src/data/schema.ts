@@ -289,6 +289,16 @@ export const FUTURE_FILES = {
 export const futureFilePath = (future: FutureId, file: string) => `futures/${future}/${file}`;
 
 /** Turn zod issues into one readable line per problem, prefixed with the file name. */
+/** The list of simulations on the home page (public/simulations/registry.json). */
+export const RegistryEntrySchema = z.object({
+  id: nonEmpty,
+  title: nonEmpty,
+  tagline: nonEmpty,
+  status: z.enum(['live', 'soon']),
+});
+export const RegistrySchema = z.array(RegistryEntrySchema);
+export type RegistryEntry = z.infer<typeof RegistryEntrySchema>;
+
 export function describeIssues(file: string, error: z.ZodError): string[] {
   return error.issues.map((issue) => `${file}: ${issue.path.join('.') || '(root)'}: ${issue.message}`);
 }

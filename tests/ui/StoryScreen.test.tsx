@@ -50,7 +50,7 @@ describe('StoryScreen', () => {
     at('nope');
     expect(screen.getByRole('heading', { level: 1, name: 'Story mode' })).toBeInTheDocument();
     expect(screen.getByText('Unknown future.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Back to the start' })).toHaveAttribute('href', '/sim/mini');
+    expect(screen.getByRole('link', { name: 'Simulation home' })).toHaveAttribute('href', '/sim/mini');
     expect(load).not.toHaveBeenCalled();
   });
 
@@ -60,7 +60,7 @@ describe('StoryScreen', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Story mode' })).toBeInTheDocument();
     expect(screen.getByText('Story mode is coming soon.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Explore this future instead' })).toHaveAttribute('href', '/sim/mini/explore?future=managed');
-    expect(screen.getByRole('link', { name: 'Back to the start' })).toHaveAttribute('href', '/sim/mini');
+    expect(screen.getByRole('link', { name: 'Mini home' })).toHaveAttribute('href', '/sim/mini');
   });
 
   it('a future with a story plays it', async () => {
