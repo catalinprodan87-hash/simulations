@@ -1,9 +1,195 @@
 [
   {
-    "id": "a01",
+    "id": "world-30-44-care",
     "ageBand": "30-44",
     "jobFamily": "care",
     "place": "world",
+    "label": "Care worker, 30–44",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Nurse",
+          "incomeBand": "middle",
+          "home": "Rented flat",
+          "family": "Partner, one child",
+          "health": "Good",
+          "happiness": 6
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Training"
+          },
+          {
+            "year": 2032,
+            "text": "Promotion"
+          },
+          {
+            "year": 2036,
+            "text": "Moves"
+          },
+          {
+            "year": 2040,
+            "text": "Settled"
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Nurse",
+          "incomeBand": "middle",
+          "home": "Rented flat",
+          "family": "Partner, one child",
+          "health": "Good",
+          "happiness": 6
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Training"
+          },
+          {
+            "year": 2032,
+            "text": "Promotion"
+          },
+          {
+            "year": 2036,
+            "text": "Moves"
+          },
+          {
+            "year": 2040,
+            "text": "Settled"
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Nurse",
+          "incomeBand": "middle",
+          "home": "Rented flat",
+          "family": "Partner, one child",
+          "health": "Good",
+          "happiness": 6
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Training"
+          },
+          {
+            "year": 2032,
+            "text": "Promotion"
+          },
+          {
+            "year": 2036,
+            "text": "Moves"
+          },
+          {
+            "year": 2040,
+            "text": "Settled"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "romania-45-59-care",
+    "ageBand": "45-59",
+    "jobFamily": "care",
+    "place": "romania",
+    "label": "Care worker, 30–44",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Nurse",
+          "incomeBand": "middle",
+          "home": "Rented flat",
+          "family": "Partner, one child",
+          "health": "Good",
+          "happiness": 6
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Training"
+          },
+          {
+            "year": 2032,
+            "text": "Promotion"
+          },
+          {
+            "year": 2036,
+            "text": "Moves"
+          },
+          {
+            "year": 2040,
+            "text": "Settled"
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Nurse",
+          "incomeBand": "middle",
+          "home": "Rented flat",
+          "family": "Partner, one child",
+          "health": "Good",
+          "happiness": 6
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Training"
+          },
+          {
+            "year": 2032,
+            "text": "Promotion"
+          },
+          {
+            "year": 2036,
+            "text": "Moves"
+          },
+          {
+            "year": 2040,
+            "text": "Settled"
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Nurse",
+          "incomeBand": "middle",
+          "home": "Rented flat",
+          "family": "Partner, one child",
+          "health": "Good",
+          "happiness": 6
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Training"
+          },
+          {
+            "year": 2032,
+            "text": "Promotion"
+          },
+          {
+            "year": 2036,
+            "text": "Moves"
+          },
+          {
+            "year": 2040,
+            "text": "Settled"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bucharest-18-29-care",
+    "ageBand": "18-29",
+    "jobFamily": "care",
+    "place": "bucharest",
     "label": "Care worker, 30–44",
     "futures": {
       "ai-boom": {

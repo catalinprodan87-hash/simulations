@@ -158,7 +158,7 @@ UN World Population Prospects · IMF World Economic Outlook · World Bank · OEC
 - The same named characters recur across the futures' stories so viewers feel the difference.
 
 ### 12.2 Your 2040
-- Enter **age band, job family, place** (World region / Romania / Bucharest).
+- Enter **age band (your age today, in 2026), job family, place** (World region / Romania / Bucharest). The 2040 snapshot describes you 14 years older.
 - Matches to the closest **archetype** (about 40 archetypes covering age × job family × place) and shows "someone like you" in each of the 3 futures: job, income band, home, family, health, happiness in 2040, with a short year-by-year path.
 - Nothing is stored; everything runs in the browser.
 

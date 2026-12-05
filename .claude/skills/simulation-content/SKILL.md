@@ -61,6 +61,15 @@ sources.json entry: `{id, title, publisher, year, url}`.
 
 ## 7. Archetypes ("Your 2040"-style features)
 - Cover age band × job family × place. Each has a per-future final-year snapshot (job, income band, home, family, health, happiness) and a 4–5 point path.
+- The age band is the person's age in the first year (2026), so the final-year snapshot describes someone 14 years older.
+- Vocabulary (the validator enforces it): job families office, tech, trades, transport, care, education, services, public, farming, student, retired; income bands low, lower-middle, middle, upper-middle, high (relative to that place).
+- Id = `<place>-<ageBand>-<jobFamily>`, unique. Every character's `archetype` must exist. Full data needs at least 2 archetypes per place and age band, and 1 per place and job family.
+- Path: 4–5 points, years rising within 2027–2040, the last in 2040, each ≤ 200 characters; snapshot texts ≤ 100 characters.
+- Written to the reader ("you"), with no names. Never kill the reader: illness is allowed, death is not.
+- An archetype must fit most readers who pick that age band, job family and place, anywhere in the band (someone 45 in 2026 is 59 in 2040 and not yet retired; give retirement as "around" or "at pension age", not a fixed early year).
+- An archetype that matches a named character follows that character's direction in the same future (job outcome, income, mood) and generalises it. Where the character's life rests on a rare drawn event (emigration, long unemployment, a rare illness, a death, a family detail), the archetype takes the common path instead: typical beats faithful.
+- Written to the reader in every field, snapshots included ("You live alone", not "Lives alone"). Shared wording: healthy = "Good, no chronic illness"; homes "Your own flat" / "A rented flat"; working hours belong in the job, not health. Straight apostrophes.
+- Happiness is plausible against that place's final-year happiness indicator in that future; the average across a place's archetypes stays within about ±0.5 of it.
 
 ## 8. Style
 - English, plain and concrete. Numbers with units. No moralising, no partisan framing; describe what happens and to whom.

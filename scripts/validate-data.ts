@@ -14,9 +14,11 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { z } from 'zod';
 import {
+  AGE_BANDS,
   FIRST_YEAR,
   FUTURE_FILES,
   FUTURE_IDS,
+  JOB_FAMILIES,
   KEY_INDICATORS,
   LAST_YEAR,
   LEVELS,
@@ -24,6 +26,8 @@ import {
   YEARS,
   describeIssues,
   futureFilePath,
+  type AgeBand,
+  type Archetype,
   type Baseline,
   type Character,
   type FutureId,
@@ -40,6 +44,9 @@ import { levelForZoom } from '../src/sim/level';
 export const MAX_UPDATE_CHARS = 280;
 export const MAX_NARRATION_CHARS = 240;
 export const CHARACTERS_PER_LEVEL = 10;
+export const MAX_PATH_CHARS = 200;
+export const MAX_SNAPSHOT_CHARS = 100;
+export const ARCHETYPES_PER_CELL = 2;
 export const STORY_SCENES = { min: 12, max: 18 } as const;
 export const STORY_MS = { min: 150_000, max: 210_000 } as const;
 export const SHARE_TOLERANCE = 0.5;
@@ -182,6 +189,45 @@ function checkCharacters(file: string, characters: Character[], full: boolean, e
       const n = characters.filter((c) => c.level === level).length;
       if (n !== CHARACTERS_PER_LEVEL) errors.push(`${file}: expected ${CHARACTERS_PER_LEVEL} characters at ${level}, found ${n}`);
     }
+}
+
+/** The archetype age band of someone this old in the first year. */
+const ageBandOf = (age: number): AgeBand => (age < 30 ? '18-29' : age < 45 ? '30-44' : age < 60 ? '45-59' : '60+');
+
+function checkArchetypes(file: string, archetypes: Archetype[], full: boolean, errors: string[]) {
+  const seen = new Set<string>();
+  for (const a of archetypes) {
+    const want = `${a.place}-${a.ageBand}-${a.jobFamily}`;
+    if (a.id !== want) errors.push(`${file}: archetype '${a.id}' should be '${want}' (place-ageBand-jobFamily)`);
+    if (seen.has(a.id)) errors.push(`${file}: duplicate archetype '${a.id}'`);
+    seen.add(a.id);
+    for (const f of FUTURE_IDS) {
+      const { snapshot, path } = a.futures[f];
+      const at = `${a.id} ${f}`;
+      for (const [field, value] of Object.entries(snapshot))
+        if (typeof value === 'string' && value.length > MAX_SNAPSHOT_CHARS)
+          errors.push(`${file}: ${at} snapshot ${field} too long (${value.length} > ${MAX_SNAPSHOT_CHARS} characters)`);
+      if (path.length < 4 || path.length > 5) errors.push(`${file}: ${at} path needs 4–5 points, found ${path.length}`);
+      path.forEach((p, i) => {
+        if (p.year < FIRST_YEAR + 1 || p.year > LAST_YEAR)
+          errors.push(`${file}: ${at} path year ${p.year} is outside ${FIRST_YEAR + 1}–${LAST_YEAR}`);
+        if (i > 0 && p.year <= path[i - 1].year) errors.push(`${file}: ${at} path years must rise (${path[i - 1].year} then ${p.year})`);
+        if (p.text.length > MAX_PATH_CHARS)
+          errors.push(`${file}: ${at} path ${p.year} text too long (${p.text.length} > ${MAX_PATH_CHARS} characters)`);
+      });
+      if (path.at(-1)?.year !== LAST_YEAR) errors.push(`${file}: ${at} path must end in ${LAST_YEAR}`);
+    }
+  }
+  if (!full) return;
+  for (const place of LEVELS) {
+    for (const band of AGE_BANDS) {
+      const n = archetypes.filter((a) => a.place === place && a.ageBand === band).length;
+      if (n < ARCHETYPES_PER_CELL)
+        errors.push(`${file}: ${place} ${band} has ${n} archetype${n === 1 ? '' : 's'}, needs at least ${ARCHETYPES_PER_CELL}`);
+    }
+    for (const family of JOB_FAMILIES)
+      if (!archetypes.some((a) => a.place === place && a.jobFamily === family)) errors.push(`${file}: no archetype for ${place} ${family}`);
+  }
 }
 
 function checkPopulationMix(file: string, mixes: PopulationMix[], errors: string[]) {
@@ -359,7 +405,8 @@ export function inspectSimulation(dir: string, options: ValidateOptions = {}): I
   const baseline = track(SIM_FILES.baseline.path, readFile(dir, SIM_FILES.baseline.path, SIM_FILES.baseline.schema, errors));
   baseline?.values.forEach((v) => checkPoint(SIM_FILES.baseline.path, `${seriesKey(v)}`, v, refs, errors));
 
-  track(SIM_FILES.archetypes.path, readFile(dir, SIM_FILES.archetypes.path, SIM_FILES.archetypes.schema, errors));
+  const archetypes = track(SIM_FILES.archetypes.path, readFile(dir, SIM_FILES.archetypes.path, SIM_FILES.archetypes.schema, errors));
+  if (archetypes) checkArchetypes(SIM_FILES.archetypes.path, archetypes, full, errors);
   const reality = track(
     SIM_FILES.realityCheck.path,
     readFile(dir, SIM_FILES.realityCheck.path, SIM_FILES.realityCheck.schema, errors),
@@ -396,6 +443,17 @@ export function inspectSimulation(dir: string, options: ValidateOptions = {}): I
 
     characters[f] = read('characters') as Character[] | undefined;
     if (characters[f]) checkCharacters(rel(FUTURE_FILES.characters.file), characters[f]!, full, errors);
+    if (archetypes)
+      for (const c of characters[f] ?? []) {
+        const a = archetypes.find((x) => x.id === c.archetype);
+        const band = ageBandOf(c.age2026);
+        if (!a)
+          errors.push(`${rel(FUTURE_FILES.characters.file)}: character ${c.id} archetype '${c.archetype}' is not in ${SIM_FILES.archetypes.path}`);
+        else if (a.place !== c.level || a.ageBand !== band)
+          errors.push(
+            `${rel(FUTURE_FILES.characters.file)}: character ${c.id} (${c.level}, ${band} in ${FIRST_YEAR}) has archetype '${a.id}', not one for ${c.level} ${band}`,
+          );
+      }
 
     const mix = read('populationMix') as PopulationMix[] | undefined;
     if (mix) checkPopulationMix(rel(FUTURE_FILES.populationMix.file), mix, errors);

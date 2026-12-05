@@ -173,12 +173,27 @@ export const StorySchema = z.object({
   scenes: z.array(StorySceneSchema),
 });
 
+/** "Your 2040": age bands are a person's age in 2026, so a 2040 snapshot describes someone 14 years older. */
 export const AGE_BANDS = ['18-29', '30-44', '45-59', '60+'] as const;
+export const JOB_FAMILIES = [
+  'office',
+  'tech',
+  'trades',
+  'transport',
+  'care',
+  'education',
+  'services',
+  'public',
+  'farming',
+  'student',
+  'retired',
+] as const;
+export const INCOME_BANDS = ['low', 'lower-middle', 'middle', 'upper-middle', 'high'] as const;
 
 const ArchetypeFutureSchema = z.object({
   snapshot: z.object({
     job: nonEmpty,
-    incomeBand: nonEmpty,
+    incomeBand: z.enum(INCOME_BANDS),
     home: nonEmpty,
     family: nonEmpty,
     health: nonEmpty,
@@ -190,7 +205,7 @@ const ArchetypeFutureSchema = z.object({
 export const ArchetypeSchema = z.object({
   id: nonEmpty,
   ageBand: z.enum(AGE_BANDS),
-  jobFamily: nonEmpty,
+  jobFamily: z.enum(JOB_FAMILIES),
   place: level,
   label: nonEmpty,
   futures: z.object({
@@ -227,6 +242,8 @@ export type PopulationMix = z.infer<typeof PopulationMixSchema>;
 export type StoryScene = z.infer<typeof StorySceneSchema>;
 export type Story = z.infer<typeof StorySchema>;
 export type AgeBand = (typeof AGE_BANDS)[number];
+export type JobFamily = (typeof JOB_FAMILIES)[number];
+export type IncomeBand = (typeof INCOME_BANDS)[number];
 export type Archetype = z.infer<typeof ArchetypeSchema>;
 export type RealityRow = z.infer<typeof RealityRowSchema>;
 

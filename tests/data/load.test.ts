@@ -33,7 +33,7 @@ describe('loadSimulation', () => {
     expect(data.futures.fractured.indicators.length).toBeGreaterThan(0);
     expect(data.futures.managed.characters[0].years['2030']).toContain('2030');
     expect(data.futures['ai-boom'].story?.scenes).toHaveLength(12);
-    expect(data.archetypes).toHaveLength(1);
+    expect(data.archetypes).toHaveLength(3);
     expect(data.realityCheck).toHaveLength(1);
   });
 

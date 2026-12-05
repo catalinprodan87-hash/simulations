@@ -431,6 +431,117 @@ describe('inspectSimulation: data arrives in stages', () => {
   });
 });
 
+describe('archetypes.json', () => {
+  const ARCH = 'archetypes.json';
+  const text = (dir: string, full = false) => errorsFor(dir, full).join('\n');
+
+  it('an id that does not spell its place, age band and job family → "should be"', () => {
+    const dir = copyFixture();
+    mutate(dir, ARCH, (d) => {
+      d[0].id = 'nurse';
+    });
+    for (const f of FUTURES) mutate(dir, `futures/${f}/characters.json`, (d) => d.forEach((c: any) => (c.archetype = 'nurse')));
+    expect(text(dir)).toContain("archetype 'nurse' should be 'world-30-44-care'");
+  });
+
+  it('the same archetype twice → "duplicate archetype"', () => {
+    const dir = copyFixture();
+    mutate(dir, ARCH, (d) => d.push(structuredClone(d[0])));
+    expect(text(dir)).toContain("duplicate archetype 'world-30-44-care'");
+  });
+
+  it('a job family outside the list → schema error naming "jobFamily"', () => {
+    const dir = copyFixture();
+    mutate(dir, ARCH, (d) => {
+      d[0].jobFamily = 'astronaut';
+    });
+    const t = text(dir);
+    expect(t).toContain('archetypes.json: 0.jobFamily:');
+    expect(t).not.toContain('should be');
+  });
+
+  it('an income band outside the list → schema error naming "incomeBand"', () => {
+    const dir = copyFixture();
+    mutate(dir, ARCH, (d) => {
+      d[0].futures.managed.snapshot.incomeBand = 'rich';
+    });
+    expect(text(dir)).toContain('archetypes.json: 0.futures.managed.snapshot.incomeBand:');
+  });
+
+  it('a path of 3 points → "path needs 4–5 points"', () => {
+    const dir = copyFixture();
+    mutate(dir, ARCH, (d) => d[0].futures['ai-boom'].path.splice(0, 1));
+    expect(text(dir)).toContain('world-30-44-care ai-boom path needs 4–5 points, found 3');
+  });
+
+  it('a path whose years do not rise → "path years must rise"', () => {
+    const dir = copyFixture();
+    mutate(dir, ARCH, (d) => {
+      d[0].futures.fractured.path[1].year = 2028;
+    });
+    expect(text(dir)).toContain('world-30-44-care fractured path years must rise');
+  });
+
+  it('a path that does not end in 2040, or starts before 2027 → named', () => {
+    const dir = copyFixture();
+    mutate(dir, ARCH, (d) => {
+      d[0].futures.managed.path[0].year = 2026;
+      d[0].futures.managed.path[3].year = 2039;
+    });
+    const t = text(dir);
+    expect(t).toContain('world-30-44-care managed path must end in 2040');
+    expect(t).toContain('world-30-44-care managed path year 2026 is outside 2027–2040');
+  });
+
+  it('a path year after 2040 → "outside 2027–2040"', () => {
+    const dir = copyFixture();
+    mutate(dir, ARCH, (d) => d[0].futures.managed.path.push({ year: 2041, text: 'Later' }));
+    expect(text(dir)).toContain('world-30-44-care managed path year 2041 is outside 2027–2040');
+  });
+
+  it("a character whose archetype is for another place or age band → named", () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/ai-boom/characters.json', (d) => {
+      d[1].archetype = 'world-30-44-care';
+    });
+    expect(text(dir)).toContain(
+      "futures/ai-boom/characters.json: character c02 (romania, 45-59 in 2026) has archetype 'world-30-44-care', not one for romania 45-59",
+    );
+  });
+
+  it('a path point over 200 characters → "path 2032 text too long"', () => {
+    const dir = copyFixture();
+    mutate(dir, ARCH, (d) => {
+      d[0].futures['ai-boom'].path[1].text = 'x'.repeat(201);
+    });
+    expect(text(dir)).toContain('world-30-44-care ai-boom path 2032 text too long (201 > 200 characters)');
+  });
+
+  it('a snapshot field over 100 characters → "snapshot job too long"', () => {
+    const dir = copyFixture();
+    mutate(dir, ARCH, (d) => {
+      d[0].futures['ai-boom'].snapshot.job = 'x'.repeat(101);
+    });
+    expect(text(dir)).toContain('world-30-44-care ai-boom snapshot job too long (101 > 100 characters)');
+  });
+
+  it("a character whose archetype is not in archetypes.json → named", () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/ai-boom/characters.json', (d) => {
+      d[0].archetype = 'world-18-29-tech';
+    });
+    expect(text(dir)).toContain("futures/ai-boom/characters.json: character c01 archetype 'world-18-29-tech' is not in archetypes.json");
+  });
+
+  it('full-data mode: every place and age band needs 2 archetypes, every place and job family 1', () => {
+    const t = text(copyFixture(), true);
+    expect(t).toContain('archetypes.json: romania 18-29 has 0 archetypes, needs at least 2');
+    expect(t).toContain('archetypes.json: world 30-44 has 1 archetype, needs at least 2');
+    expect(t).toContain('archetypes.json: no archetype for bucharest office');
+    expect(t).not.toContain('no archetype for world care');
+  });
+});
+
 describe('reality-check.json', () => {
   it('rejects an unknown source, an unknown indicator and an out-of-range year', () => {
     const dir = copyFixture();

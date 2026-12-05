@@ -1,0 +1,4194 @@
+[
+  {
+    "id": "world-18-29-office",
+    "ageBand": "18-29",
+    "jobFamily": "office",
+    "place": "world",
+    "label": "Customer-support team lead",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Head of AI customer operations, running the chat agents and a small human team",
+          "incomeBand": "upper-middle",
+          "home": "A rented flat in a big city in a middle-income country",
+          "family": "Married, one young child; your sibling lives nearby",
+          "health": "Good, no chronic illness",
+          "happiness": 7.6
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Oil slides back towards $75 a barrel and your commute gets cheaper. Your firm starts testing an AI agent on night-time chats, and your team rates its answers."
+          },
+          {
+            "year": 2028,
+            "text": "AI agents take over routine support tickets as machines reach 29% of work tasks. More than half your team goes; you move to escalations, fraud and checking the bot."
+          },
+          {
+            "year": 2033,
+            "text": "The agent now answers most chats and you tune its scripts every week. You marry, and your first child is born."
+          },
+          {
+            "year": 2035,
+            "text": "You are promoted to run AI customer operations across several countries. The richest 10% own 78.8% of world wealth, and the few staff who manage the AI gain too."
+          },
+          {
+            "year": 2040,
+            "text": "Machines do half of all work tasks. You run the agents and a small team for hard cases, on good pay, with a partner and a young child. Long hours, but you like your life."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Team lead in a support centre where a chatbot takes about half the chats",
+          "incomeBand": "middle",
+          "home": "A rented flat in a big city in a middle-income country",
+          "family": "Married, one young child",
+          "health": "Good, no chronic illness",
+          "happiness": 6
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "The Iran war flares again and oil passes $120 a barrel. Bus fares and food jump, and your pay buys less every month."
+          },
+          {
+            "year": 2028,
+            "text": "Rival powers tighten AI chip exports, so your firm puts off its chatbot and your team keeps answering chats by hand. You meet the partner you will marry."
+          },
+          {
+            "year": 2031,
+            "text": "World recession: output per person falls 2%. Pay and hiring are frozen at your firm while energy prices hit 160 (2026 = 100)."
+          },
+          {
+            "year": 2035,
+            "text": "A cheaper, slower chatbot finally takes about half the chats, and your team shrinks by a third. You keep your post as team lead, with a baby at home."
+          },
+          {
+            "year": 2040,
+            "text": "You still lead the team while machines do a third of work tasks. Two oil shocks have eaten your pay; the family is secure but stretched."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "AI oversight manager running the human-review and complaints desk",
+          "incomeBand": "upper-middle",
+          "home": "A rented flat in a big city in a middle-income country",
+          "family": "Married, one child at primary school",
+          "health": "Good, no chronic illness",
+          "happiness": 7.2
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "AI agents cut entry-level office jobs and more than half your team goes. You are moved to checking the agents' answers, and you meet the partner you will marry."
+          },
+          {
+            "year": 2032,
+            "text": "Your first child is born. Real energy prices are 18% below 2026, and household bills ease."
+          },
+          {
+            "year": 2033,
+            "text": "Your desk becomes the firm's human-review and complaints unit for AI decisions. Unemployment is back down to 4.95%, and your pay rises with the new role."
+          },
+          {
+            "year": 2036,
+            "text": "Extreme poverty falls to 6.4% of the world's people. Your firm grows, and your team of reviewers grows with it."
+          },
+          {
+            "year": 2040,
+            "text": "You run the review desk on upper-middle pay and regular hours. Unemployment is 4.5%; you, your partner and your child have a settled, happy life."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "world-30-44-tech",
+    "ageBand": "30-44",
+    "jobFamily": "tech",
+    "place": "world",
+    "label": "IT project manager",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Delivery head running AI testing agents with a small team",
+          "incomeBand": "high",
+          "home": "Your own flat in a big city in a middle-income country",
+          "family": "Partner and children, the eldest now an adult; one of your parents has died",
+          "health": "Good, no chronic illness",
+          "happiness": 7.4
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Your client moves testing to AI agents and you move part of your team to other work. AI tool use jumps to 24.5% of working-age people."
+          },
+          {
+            "year": 2028,
+            "text": "Agents now do most testing and basic coding. Your team shrinks to a third and you run the agent pipeline."
+          },
+          {
+            "year": 2030,
+            "text": "You lose a parent. Machines now do 34% of work tasks, and your firm wins more work with fewer people."
+          },
+          {
+            "year": 2033,
+            "text": "World unemployment reaches 6.1%. Many of your former team are still out of work, and their messages asking for leads are hard to answer."
+          },
+          {
+            "year": 2040,
+            "text": "You run the delivery unit with a fraction of your old team, on high pay. Your eldest is grown; you miss the parent you lost but are happy with your life."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Project manager on domestic government IT contracts, still leading a large team",
+          "incomeBand": "upper-middle",
+          "home": "Your own flat in a big city in a middle-income country",
+          "family": "Partner and children, the eldest an adult back home, job-hunting; one of your parents has died",
+          "health": "Good, no chronic illness",
+          "happiness": 6
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Oil passes $120 a barrel and your foreign clients cut budgets. Your pay is frozen."
+          },
+          {
+            "year": 2028,
+            "text": "Chip export controls slow AI tools, so your team still writes and tests most code by hand."
+          },
+          {
+            "year": 2031,
+            "text": "Trade splits into two blocs and your firm loses a big foreign client. Your team moves to government projects at lower margins. You lose a parent the same year."
+          },
+          {
+            "year": 2035,
+            "text": "Machines do only 30.1% of work tasks. Your team uses AI assistants but keeps most of its people, and your pay has still not caught up with prices."
+          },
+          {
+            "year": 2040,
+            "text": "You still lead a large team on good pay, frozen for years. Unemployment is 6.0%, and your eldest is back home looking for work."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Head of AI quality assurance and retraining",
+          "incomeBand": "high",
+          "home": "Your own flat in a big city in a middle-income country",
+          "family": "Partner and children, the eldest now an adult; one of your parents has died",
+          "health": "Good, but tired",
+          "happiness": 6.4
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "AI agents cut entry-level work and your team halves; the firm retrains testers instead of firing them all."
+          },
+          {
+            "year": 2030,
+            "text": "Governments widen retraining pay. You run a programme moving testers into AI audit work, and you lose a parent the same year."
+          },
+          {
+            "year": 2033,
+            "text": "Machines now do 35.5% of work tasks, but most of your retrained staff keep their jobs. You are made head of quality and retraining."
+          },
+          {
+            "year": 2036,
+            "text": "Your eldest finishes their studies and finds work close to home. You try to take the shorter weeks your staff now take, and mostly fail."
+          },
+          {
+            "year": 2040,
+            "text": "You lead a team of AI auditors on high pay, with your family nearby. You are secure but tired, and you still miss the parent you lost."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "world-45-59-trades",
+    "ageBand": "45-59",
+    "jobFamily": "trades",
+    "place": "world",
+    "label": "Factory line supervisor",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Laid off; odd jobs and savings until your factory pension starts",
+          "incomeBand": "lower-middle",
+          "home": "Small rented flat in a big city, near your adult child",
+          "family": "Divorced; you live alone; one adult child nearby",
+          "health": "Good, no chronic illness",
+          "happiness": 5.4
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "The robot arms you helped train now run half your lines. Robot density reaches 165 per 10,000 workers."
+          },
+          {
+            "year": 2032,
+            "text": "You are laid off. Too old to be rehired, you live on savings and odd jobs until a factory pension starts."
+          },
+          {
+            "year": 2034,
+            "text": "You move to a small flat near your adult child in a bigger city, though rents in AI-hub cities keep rising."
+          },
+          {
+            "year": 2035,
+            "text": "An AI assistant now handles your bills and appointments, as it does for most households. You learn to trust it, slowly."
+          },
+          {
+            "year": 2040,
+            "text": "Odd jobs, and then your factory pension, cover the basics, though rent takes a big share. You live alone near your child, healthy and settled, if not well off."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Retired early; small pension plus seasonal market-stall work",
+          "incomeBand": "low",
+          "home": "Old family house in your small home town",
+          "family": "Divorced; you live alone; your adult child visits once a year",
+          "health": "Good, no chronic illness",
+          "happiness": 4
+        },
+        "path": [
+          {
+            "year": 2030,
+            "text": "A naval blockade around Taiwan halts chip shipments, and your line stops for weeks at a time."
+          },
+          {
+            "year": 2031,
+            "text": "World recession: export orders collapse as trade splits into two blocs. Overtime ends and your pay falls."
+          },
+          {
+            "year": 2033,
+            "text": "Your factory closes. You take early retirement on a reduced pension: too young for a full one, too old to be hired."
+          },
+          {
+            "year": 2037,
+            "text": "Unable to afford the city, you move back to your home town, where more generations share homes to save money. You sell vegetables at the market in season."
+          },
+          {
+            "year": 2040,
+            "text": "Your pension is small and the market work comes and goes. You are healthy, but your child visits only once a year and you are lonely and low."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Retired after years teaching robot work at a vocational college",
+          "incomeBand": "lower-middle",
+          "home": "Small flat in the city where you worked",
+          "family": "Divorced; you live alone; your adult child lives in another city",
+          "health": "Good, no chronic illness",
+          "happiness": 5.6
+        },
+        "path": [
+          {
+            "year": 2029,
+            "text": "Your factory starts paying for courses for line staff whose tasks robots now do. You sign up for robot-cell maintenance."
+          },
+          {
+            "year": 2032,
+            "text": "Robots take over line supervision and your post is cut. Your new skills count for more than your years on the line."
+          },
+          {
+            "year": 2033,
+            "text": "A vocational college hires you part-time to teach workers to run and fix robot cells. Machines now do 35.5% of work tasks."
+          },
+          {
+            "year": 2038,
+            "text": "Pension age comes, for some of you a few years later, and you retire fully. Your pension is modest, but you leave on good terms and former students still message you."
+          },
+          {
+            "year": 2040,
+            "text": "Retired, healthy and busy enough on a modest pension. You live alone; your child lives in another city and you miss them."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "world-30-44-transport",
+    "ageBand": "30-44",
+    "jobFamily": "transport",
+    "place": "world",
+    "label": "App delivery rider",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "App delivery rider on long suburban runs; robots take the city-centre drops",
+          "incomeBand": "low",
+          "home": "Rented room on the edge of a big city",
+          "family": "Separated; your teenage child stays every other weekend",
+          "health": "Good, no chronic illness",
+          "happiness": 4.2
+        },
+        "path": [
+          {
+            "year": 2030,
+            "text": "The app's AI dispatcher sets your pay per drop minute by minute, and your hourly earnings fall."
+          },
+          {
+            "year": 2032,
+            "text": "Robots now run the dark stores and take the short drops, so you get the long runs out to the suburbs."
+          },
+          {
+            "year": 2034,
+            "text": "You and your partner separate and you move to a rented room further out. Unemployment holds at its 6.1% peak, so there is no better job to switch to."
+          },
+          {
+            "year": 2035,
+            "text": "The richest 10% now own 78.8% of world wealth while pay for automated tasks stalls. Your rate per drop has not risen in years."
+          },
+          {
+            "year": 2040,
+            "text": "You still ride long suburban runs on low pay. You see your teenager every other weekend and feel worn out and low."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "App delivery rider, long days on a rented electric motorbike",
+          "incomeBand": "low",
+          "home": "Rented room on the edge of a big city",
+          "family": "Separated; your teenage child visits at weekends",
+          "health": "Type 2 diabetes, poorly controlled",
+          "happiness": 3.6
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Oil passes $120 a barrel and the app cuts your bonus per delivery. You ride longer to earn the same."
+          },
+          {
+            "year": 2031,
+            "text": "Second oil spike: energy prices hit 160 (2026 = 100). Petrol is out of reach, so you rent an electric motorbike by the week."
+          },
+          {
+            "year": 2032,
+            "text": "You are diagnosed with type 2 diabetes, but you cannot afford to ride fewer hours. World unemployment reaches 6.5%."
+          },
+          {
+            "year": 2034,
+            "text": "You and your partner separate. Health budgets are squeezed and your clinic visits get further apart."
+          },
+          {
+            "year": 2040,
+            "text": "You still ride long days for little money. Your diabetes is poorly controlled, you live alone, and you are worn down."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "App delivery rider on an electric motorbike you own",
+          "incomeBand": "lower-middle",
+          "home": "A rented flat on the edge of a big city",
+          "family": "You live with your partner and your teenage child",
+          "health": "Type 2 diabetes, caught early and well controlled",
+          "happiness": 5.4
+        },
+        "path": [
+          {
+            "year": 2030,
+            "text": "World unemployment peaks at 5.3%. The app's AI dispatcher squeezes your rates, but governments widen safety nets rather than slow AI."
+          },
+          {
+            "year": 2032,
+            "text": "Electric motorbikes now cost less than petrol ones, so you buy one and your fuel bill disappears. A free screening finds type 2 diabetes early."
+          },
+          {
+            "year": 2034,
+            "text": "Housing takes about 24.4% of household income on average. With two incomes, you and your partner manage."
+          },
+          {
+            "year": 2037,
+            "text": "The chronic-disease burden is 16% lower than in 2026. Cheap drugs keep your diabetes in check, and your check-ups become routine."
+          },
+          {
+            "year": 2040,
+            "text": "You still ride deliveries, shorter days on your own bike, on lower-middle pay. Your health is under control, and evenings are family time."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "world-60+-farming",
+    "ageBand": "60+",
+    "jobFamily": "farming",
+    "place": "world",
+    "label": "Smallholder farmer",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Retired; a neighbour leases your plot",
+          "incomeBand": "low",
+          "home": "Your farmhouse in a rural area of a lower-income country",
+          "family": "Widowed; your grandchild is grown, your child works abroad",
+          "health": "Worn knees and hips; you walk with a stick",
+          "happiness": 4.6
+        },
+        "path": [
+          {
+            "year": 2030,
+            "text": "A year of heatwaves and floods: the extreme-weather index reaches 114 (2026 = 100), and heavy rain washes out your young fruit trees."
+          },
+          {
+            "year": 2031,
+            "text": "AI tutors reach hundreds of millions of pupils. Your grandchild studies on your phone every night."
+          },
+          {
+            "year": 2032,
+            "text": "Your knees and hips give out after years in the fields, and you can no longer work the plot yourself."
+          },
+          {
+            "year": 2034,
+            "text": "Your child stays abroad, where care workers are in demand, and pays your grandchild's school fees. A neighbour leases your plot."
+          },
+          {
+            "year": 2040,
+            "text": "You live on lease money and what your child sends. Your grandchild is grown and nearby; you are frail, cared for, and often tired."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Retired; your family farms your plot",
+          "incomeBand": "low",
+          "home": "Your farmhouse in a rural area of a lower-income country",
+          "family": "Widowed; your adult child came home and farms with your grandchild",
+          "health": "Frail after a stroke, with little follow-up care",
+          "happiness": 4
+        },
+        "path": [
+          {
+            "year": 2029,
+            "text": "Heatwaves and drought cut harvests on three continents, including yours. Fertiliser costs keep rising."
+          },
+          {
+            "year": 2031,
+            "text": "The second oil spike drives fertiliser and transport costs up again. You skip fertiliser on your main crop and the yield falls."
+          },
+          {
+            "year": 2032,
+            "text": "You have a stroke and survive, but walk only with help. Your child loses a job abroad in the recession and comes home."
+          },
+          {
+            "year": 2034,
+            "text": "Extreme weather is now 24% worse than in 2026. Your child and grandchild work the plot, but floods and dry spells cut the harvest."
+          },
+          {
+            "year": 2040,
+            "text": "Your family farms your plot, poorer than when you ran it. You are frail and rarely see a doctor, but your family is around you."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Retired; your plot is leased out",
+          "incomeBand": "lower-middle",
+          "home": "Your farmhouse in a rural area of a lower-income country",
+          "family": "Widowed; your grandchild lives nearby, your child works abroad legally",
+          "health": "High blood pressure, treated; stiff joints",
+          "happiness": 5.2
+        },
+        "path": [
+          {
+            "year": 2029,
+            "text": "Cheap generic drugs reach your local clinic, and you get blood-pressure pills for the first time."
+          },
+          {
+            "year": 2030,
+            "text": "A drought year. You replant your fruit trees with a seed loan."
+          },
+          {
+            "year": 2032,
+            "text": "Your blood pressure climbs again despite the pills. The clinic adjusts them quickly, but you stop heavy work on the plot."
+          },
+          {
+            "year": 2034,
+            "text": "Your grandchild finishes school with free AI-tutored courses and aims for an agriculture diploma. You lease the plot to a neighbour."
+          },
+          {
+            "year": 2040,
+            "text": "Extreme poverty has fallen to 5%. You live on lease money, a cash transfer and what your child sends, frail but looked after."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "world-60+-retired",
+    "ageBand": "60+",
+    "jobFamily": "retired",
+    "place": "world",
+    "label": "Retired professional",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Retired",
+          "incomeBand": "upper-middle",
+          "home": "Assisted-living home in a rich, ageing country",
+          "family": "Widowed; your adult child visits monthly",
+          "health": "Chronic heart failure; frail",
+          "happiness": 4
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Your partner passes away after a long illness. You now live alone."
+          },
+          {
+            "year": 2030,
+            "text": "You are diagnosed with chronic heart failure and stop volunteering at your community centre."
+          },
+          {
+            "year": 2033,
+            "text": "Groceries now come from robot-run warehouses to your door, so you rarely go out. You talk more to an AI companion than to people."
+          },
+          {
+            "year": 2037,
+            "text": "You sell your flat and move to an assisted-living home, where AI monitors your heart. Money is not a worry."
+          },
+          {
+            "year": 2040,
+            "text": "You are frail but comfortable and well looked after. Your child visits monthly, but most days you talk only to staff and your AI companion, and you are low."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Retired",
+          "incomeBand": "middle",
+          "home": "Small flat in a rich, ageing country, heated only some hours",
+          "family": "Widowed; your adult child lives in another city",
+          "health": "Chronic heart failure; frail and often breathless",
+          "happiness": 3.8
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Energy prices end the year 24% above 2026. Your partner is ill at home, and your heating bill jumps."
+          },
+          {
+            "year": 2028,
+            "text": "Your partner passes away after a long illness. You stay on alone in your flat."
+          },
+          {
+            "year": 2030,
+            "text": "You are diagnosed with chronic heart failure and give up volunteering."
+          },
+          {
+            "year": 2031,
+            "text": "Second energy spike: prices hit 160 (2026 = 100), so you spend afternoons in the warm community centre."
+          },
+          {
+            "year": 2040,
+            "text": "Life expectancy has stalled near 75 years. Your heart is weak, prices have eaten into your pension, your child is far away, and you are lonely and low."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Retired",
+          "incomeBand": "upper-middle",
+          "home": "Your own flat, with daily home-care visits",
+          "family": "Widowed; your adult child and volunteers visit often",
+          "health": "Chronic heart failure, stable but frail",
+          "happiness": 4.6
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Your partner passes away after a long illness."
+          },
+          {
+            "year": 2030,
+            "text": "You are diagnosed with chronic heart failure."
+          },
+          {
+            "year": 2032,
+            "text": "Fewer people say they often feel lonely. Your community centre starts a group for older people living alone, and you join."
+          },
+          {
+            "year": 2037,
+            "text": "AI-monitored home care keeps your heart failure stable, and you stay in your own flat."
+          },
+          {
+            "year": 2040,
+            "text": "Loneliness has fallen to 13% of adults. Volunteers and your child visit often, but you are frail and miss your partner, and your mood is low."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "world-18-29-student",
+    "ageBand": "18-29",
+    "jobFamily": "student",
+    "place": "world",
+    "label": "Engineering student",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Short platform contracts checking AI designs; no steady engineering post",
+          "incomeBand": "low",
+          "home": "Your parents' flat in a big city",
+          "family": "Single; you live with your parents and a sibling",
+          "health": "Good, no chronic illness",
+          "happiness": 4.2
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Entry-level hiring dries up as youth unemployment rises to 13.3%. You keep studying and tutor pupils for cash."
+          },
+          {
+            "year": 2030,
+            "text": "You graduate in engineering and find no job. Machines do 34% of work tasks, and firms want experienced staff to check AI drafts, not juniors."
+          },
+          {
+            "year": 2032,
+            "text": "AI tutors have taken most of your tutoring. You find piecework on an online platform, checking AI-drafted designs for a fee per drawing."
+          },
+          {
+            "year": 2035,
+            "text": "The platform's own AI now checks most drawings. You get only short contracts on the harder designs."
+          },
+          {
+            "year": 2040,
+            "text": "Machines do half of all work tasks. Short platform contracts keep you busy some months, but no steady engineering post comes; you live with your parents and feel low."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Short contracts on a solar-panel line; no steady engineering post",
+          "incomeBand": "low",
+          "home": "Small shared flat with your family in a big city",
+          "family": "Single; you live with your parents and siblings",
+          "health": "Good, no chronic illness",
+          "happiness": 3.8
+        },
+        "path": [
+          {
+            "year": 2030,
+            "text": "You graduate in engineering as a naval blockade around Taiwan shakes the world economy. No one is hiring juniors."
+          },
+          {
+            "year": 2031,
+            "text": "World recession: you take sewing piecework when a workshop has orders, and tutor children for cash."
+          },
+          {
+            "year": 2035,
+            "text": "Countries build solar and wind for energy security. A new solar-panel plant takes you on, but only on short contracts on the line."
+          },
+          {
+            "year": 2036,
+            "text": "Your family falls behind on rent and starts using a neighbourhood food bank, run by volunteers as public services shrink."
+          },
+          {
+            "year": 2040,
+            "text": "Your contracts come and go, none of them as an engineer. Your household is below the poverty line, and you are low."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Engineer connecting wind and solar farms to the grid",
+          "incomeBand": "middle",
+          "home": "Shared flat in a big city, near your parents",
+          "family": "Single; you share a flat with a colleague; family nearby",
+          "health": "Good, no chronic illness",
+          "happiness": 7.2
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "AI agents cut entry-level jobs and youth unemployment rises to 13%. You finish your degree worried about work."
+          },
+          {
+            "year": 2030,
+            "text": "You graduate with no job as youth unemployment peaks at 13.5%, and join a paid training scheme."
+          },
+          {
+            "year": 2031,
+            "text": "A renewables developer hires you as a junior engineer on grid connections."
+          },
+          {
+            "year": 2034,
+            "text": "You earn a professional engineering certificate through a free online course. Renewables now make 55.2% of world electricity."
+          },
+          {
+            "year": 2040,
+            "text": "Renewables make 70% of electricity and your skills are in demand. You earn a middle income, live near your family, and are happy with your life."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "world-45-59-office",
+    "ageBand": "45-59",
+    "jobFamily": "office",
+    "place": "world",
+    "label": "Billing clerk",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Auditor checking AI-coded bills on complex cases",
+          "incomeBand": "middle",
+          "home": "Rented house in a mid-sized city in a rich country",
+          "family": "Single parent; one adult child lives with you, the other nearby",
+          "health": "Good, no chronic illness",
+          "happiness": 5.5
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "AI agents code routine bills and your team of coders is cut by almost two-thirds. You move to auditing the AI's codes."
+          },
+          {
+            "year": 2033,
+            "text": "World unemployment reaches 6.1%. Most of your old colleagues are out of work, and one of your grown children loses a help-desk job to AI and moves home."
+          },
+          {
+            "year": 2035,
+            "text": "Your pay is frozen as pay for automated tasks stalls, while the richest 10% own 78.8% of world wealth."
+          },
+          {
+            "year": 2036,
+            "text": "The audit team is cut again. You keep your place on the complex cases, the ones the AI still gets wrong."
+          },
+          {
+            "year": 2040,
+            "text": "You still audit AI-coded bills on frozen middle pay. You are healthy and get by, but you do not know how long the job will last."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Billing coder on complex cases, with a growing queue",
+          "incomeBand": "lower-middle",
+          "home": "A rented flat in a mid-sized city in a rich country",
+          "family": "Single parent; you share rent with one adult child",
+          "health": "Good, no chronic illness",
+          "happiness": 5.2
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Rival powers tighten AI chip exports, and your hospital network's AI rollout slows. You keep coding bills by hand."
+          },
+          {
+            "year": 2031,
+            "text": "World recession: a hiring freeze across the hospital network, and your pay stops rising."
+          },
+          {
+            "year": 2035,
+            "text": "The software now codes most routine bills. More than half your team goes, and you are kept for the complex cases."
+          },
+          {
+            "year": 2037,
+            "text": "Prices outrun your frozen pay. You move in with one of your grown children to share the rent."
+          },
+          {
+            "year": 2040,
+            "text": "You still code complex bills as younger colleagues leave for jobs in defence plants. You are healthy and get by, with little saved."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Documentation auditor reviewing AI-coded bills and training the AI",
+          "incomeBand": "middle",
+          "home": "A rented flat of your own in a mid-sized city in a rich country",
+          "family": "Single parent; both adult children live nearby",
+          "health": "Good, no chronic illness",
+          "happiness": 5.7
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "AI agents take routine billing and about half your team goes. You stay on, checking the AI's codes."
+          },
+          {
+            "year": 2030,
+            "text": "World unemployment peaks at 5.3%. Your employer pays for an AI-audit course rather than laying you off."
+          },
+          {
+            "year": 2033,
+            "text": "Machines do 35.5% of work tasks. Most of your old colleagues have moved to new roles, though at lower pay."
+          },
+          {
+            "year": 2036,
+            "text": "You now train the coding AI on hard cases. Your work is narrower than it was, but the job feels safe."
+          },
+          {
+            "year": 2040,
+            "text": "Your job is secure on a middle income. You live alone, healthy, with your children nearby; life is fine, no more."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "world-30-44-trades",
+    "ageBand": "30-44",
+    "jobFamily": "trades",
+    "place": "world",
+    "label": "Solar and heat-pump electrician",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Master electrician planning solar and heat-pump systems with AI tools",
+          "incomeBand": "middle",
+          "home": "A rented flat in a big city in a rich country",
+          "family": "You live with your long-term partner",
+          "health": "Worn knees and back, managed with physio",
+          "happiness": 6.4
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Oil slides back towards $75 a barrel and the rush for heat pumps eases, but you still have a waiting list."
+          },
+          {
+            "year": 2029,
+            "text": "Years on ladders wear out your knees and back; you stop climbing roofs and move to surveys and planning."
+          },
+          {
+            "year": 2032,
+            "text": "AI design software plans systems from drone photos. You check and sign the plans instead of drawing them."
+          },
+          {
+            "year": 2036,
+            "text": "Renewables supply 55% of world electricity. You now supervise a small crew of installers."
+          },
+          {
+            "year": 2040,
+            "text": "You plan and sign off installs on middle pay. You live with your partner, settled, but you miss the roofs."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Electrician doing plans and inspections; a hired fitter does the heavy work",
+          "incomeBand": "middle",
+          "home": "A rented flat in a big city in a rich country",
+          "family": "You live with your long-term partner",
+          "health": "Back pain that flares in winter",
+          "happiness": 7
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Real energy prices end the year 24% above 2026, and orders for heat pumps surge again."
+          },
+          {
+            "year": 2029,
+            "text": "Years on ladders wear out your knees and back; you stop climbing roofs and hire a fitter for the heavy work."
+          },
+          {
+            "year": 2030,
+            "text": "A chip shortage hits: inverters and heat-pump controllers are rationed, and jobs wait months for parts."
+          },
+          {
+            "year": 2031,
+            "text": "Oil spikes again and energy prices hit 160 (2026 = 100). Your waiting list now runs a year."
+          },
+          {
+            "year": 2040,
+            "text": "Energy still costs 40% more than in 2026, so demand never stops. Your back flares up in winter, but you live with your partner and are content."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Trainer of apprentice electricians; you also plan installs",
+          "incomeBand": "upper-middle",
+          "home": "A rented flat in a big city in a rich country",
+          "family": "You live with your long-term partner",
+          "health": "Knee trouble caught early; well managed",
+          "happiness": 7.4
+        },
+        "path": [
+          {
+            "year": 2030,
+            "text": "A check-up catches knee trouble early. You cut back on roof work, and physio keeps it in check."
+          },
+          {
+            "year": 2032,
+            "text": "Renewables now make half the world's electricity, and installers are short everywhere."
+          },
+          {
+            "year": 2034,
+            "text": "A vocational school hires you to train apprentices most of the week as green-energy jobs grow."
+          },
+          {
+            "year": 2037,
+            "text": "Real energy prices settle about 20% below 2026, but demand for home retrofits stays high."
+          },
+          {
+            "year": 2040,
+            "text": "You teach apprentices and plan installs on upper-middle pay, your knees in good shape. You live with your partner and are happy with your work."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "world-18-29-care",
+    "ageBand": "18-29",
+    "jobFamily": "care",
+    "place": "world",
+    "label": "Trainee nurse",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Nurse watching AI alerts for patients at home, on night shifts",
+          "incomeBand": "lower-middle",
+          "home": "A rented flat in a big city in a middle-income country",
+          "family": "You live with your partner and your mother",
+          "health": "Good, no chronic illness",
+          "happiness": 5.6
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "You qualify as a nurse and join a private hospital on a temporary contract. You still live with your mother."
+          },
+          {
+            "year": 2036,
+            "text": "Your hospital chain moves night monitoring to AI and drops temporary nurses. You lose your post."
+          },
+          {
+            "year": 2037,
+            "text": "Within a year a remote-monitoring centre hires you to watch AI alerts for older patients at home, at lower pay than the ward."
+          },
+          {
+            "year": 2039,
+            "text": "Rich countries compete for nurses and carers, and recruiters call you. You stay near your mother."
+          },
+          {
+            "year": 2040,
+            "text": "You work nights at the monitoring centre on lower-middle pay, living with your partner and your mother. Life is steady, though you miss the wards."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Home-care nurse for a private agency",
+          "incomeBand": "low",
+          "home": "A rented flat in a big city in a middle-income country",
+          "family": "You live with your partner and your mother",
+          "health": "Good, no chronic illness",
+          "happiness": 4.4
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "You qualify and get a temporary contract at a public hospital. Food and fuel costs keep rising, and you share the bills with your mother."
+          },
+          {
+            "year": 2031,
+            "text": "World recession: you move in with your partner to share costs."
+          },
+          {
+            "year": 2036,
+            "text": "Your temporary contract ends in a health-budget cut, and you lose your post."
+          },
+          {
+            "year": 2037,
+            "text": "Within a year a home-care agency hires you to visit older patients, at lower pay than the hospital."
+          },
+          {
+            "year": 2040,
+            "text": "Prices outrun your pay; money is tight and you are worn down."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Community nurse doing home visits with AI screening tools",
+          "incomeBand": "lower-middle",
+          "home": "A rented flat in a big city in a middle-income country",
+          "family": "You live with your partner and a young child; your mother nearby",
+          "health": "Good, no chronic illness",
+          "happiness": 5.8
+        },
+        "path": [
+          {
+            "year": 2031,
+            "text": "You have been a public-hospital nurse for a few years, and you move in with your partner."
+          },
+          {
+            "year": 2035,
+            "text": "Your ward is merged into a new AI-assisted hospital and your post is cut."
+          },
+          {
+            "year": 2036,
+            "text": "Within a year a public home-visit programme hires you as a community nurse, with AI tools to screen patients."
+          },
+          {
+            "year": 2037,
+            "text": "Your first child is born. The chronic-disease burden is 16% lower than in 2026, and your visits catch problems early."
+          },
+          {
+            "year": 2040,
+            "text": "You nurse in the community on lower-middle pay, below your old hospital pay. You have a young child and your mother nearby, and life is ok."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "world-45-59-public",
+    "ageBand": "45-59",
+    "jobFamily": "public",
+    "place": "world",
+    "label": "Government office clerk",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Retired early from a public office, on a public pension",
+          "incomeBand": "middle",
+          "home": "Your own flat in a big city in a middle-income country",
+          "family": "Married; grown children, one of them lives with you",
+          "health": "Good for your age",
+          "happiness": 6
+        },
+        "path": [
+          {
+            "year": 2029,
+            "text": "Deepfakes flood a string of national elections, and your office spends weeks checking forged documents."
+          },
+          {
+            "year": 2031,
+            "text": "Your office starts using AI to sort routine claims. Your queue moves faster, and the counter gets quieter."
+          },
+          {
+            "year": 2033,
+            "text": "World unemployment reaches 6.1%. Claims from laid-off office workers pile up, and one of your grown children moves home after losing an office job."
+          },
+          {
+            "year": 2035,
+            "text": "AI assistants now handle most people's paperwork, and few visit your counter. Your office is shrinking, so you take early retirement."
+          },
+          {
+            "year": 2040,
+            "text": "You live on a secure public pension with your partner, healthy and with time for family. Life is ok, though your adult child still looks for steady work."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Clerk in a benefits office, working past your planned retirement",
+          "incomeBand": "lower-middle",
+          "home": "Your own flat in a big city in a middle-income country, heating kept low",
+          "family": "Married; an adult child and a grandchild live with you",
+          "health": "High blood pressure, treated",
+          "happiness": 5.4
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Emergency decrees outlast the energy crisis, and your office handles new price-control forms. Overtime grows; pay does not."
+          },
+          {
+            "year": 2031,
+            "text": "World recession: queues for benefits grow long. Your office runs on paper and old computers while chips are rationed."
+          },
+          {
+            "year": 2033,
+            "text": "Defence takes priority and your department's budget is cut. Pay falls behind prices and retiring colleagues are not replaced."
+          },
+          {
+            "year": 2037,
+            "text": "More generations live under one roof: your adult child and grandchild move in to save money. You put off retirement to keep the family afloat."
+          },
+          {
+            "year": 2040,
+            "text": "Fewer than three in ten adults trust their government, and you meet their anger at the counter. Tired, with treated blood pressure, you still get by."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Part-time caseworker on appeals against AI decisions",
+          "incomeBand": "middle",
+          "home": "Your own flat in a big city in a middle-income country",
+          "family": "Married; grown children and grandchildren nearby",
+          "health": "Good; blood pressure caught early by screening",
+          "happiness": 6.6
+        },
+        "path": [
+          {
+            "year": 2029,
+            "text": "Your office starts using AI to process routine claims. Staff are moved to new tasks rather than laid off."
+          },
+          {
+            "year": 2030,
+            "text": "A levy on AI profits funds retraining. You use your new learning account for a course in reviewing AI decisions."
+          },
+          {
+            "year": 2033,
+            "text": "You join a new desk handling appeals against AI decisions on benefits. Trust in government edges up to 43.6%."
+          },
+          {
+            "year": 2036,
+            "text": "You move to a shorter week as you near retirement and spend the free day with your grandchildren."
+          },
+          {
+            "year": 2040,
+            "text": "Part-time on the appeals desk, with a full pension coming. You are healthy, your family lives nearby, and life feels secure."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "world-18-29-services",
+    "ageBand": "18-29",
+    "jobFamily": "services",
+    "place": "world",
+    "label": "Shop assistant",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Care assistant in a home for older people",
+          "incomeBand": "lower-middle",
+          "home": "A rented flat in a big city",
+          "family": "You live with your partner; no children yet",
+          "health": "Good, but back pain from lifting",
+          "happiness": 5.4
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Your supermarket adds AI self-checkouts and your hours are cut. Youth unemployment rises to 13.3%."
+          },
+          {
+            "year": 2032,
+            "text": "General-purpose robots spread through warehouses and online orders come from robot-run stores. Your shop cuts more staff."
+          },
+          {
+            "year": 2035,
+            "text": "AI assistants now shop for most households, and your shop closes. You are out of work for months."
+          },
+          {
+            "year": 2037,
+            "text": "New work grows in care as populations age. You train as a care assistant and a home for older people hires you."
+          },
+          {
+            "year": 2040,
+            "text": "The pay is lower-middle and the lifting hurts your back, but the job is steady and people need you. You and your partner put off children; life is ok."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Café worker on shifts, plus informal weekend jobs",
+          "incomeBand": "low",
+          "home": "Your parents' home, shared with your grandparents",
+          "family": "Single; you live with your parents and grandparents",
+          "health": "Good, no chronic illness",
+          "happiness": 5.2
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Oil passes $120 a barrel and fewer tourists come. The hotel where you work cuts shifts."
+          },
+          {
+            "year": 2031,
+            "text": "World recession: the hotel lays you off. You take café shifts and cash-in-hand work at weekends."
+          },
+          {
+            "year": 2032,
+            "text": "Youth unemployment climbs to 16.3%. You move back in with your parents to save rent."
+          },
+          {
+            "year": 2036,
+            "text": "Faith groups and neighbours run food banks as public services shrink. You help at one on Sundays, and it fills your week."
+          },
+          {
+            "year": 2040,
+            "text": "You work café shifts and weekend jobs, on low but steady pay. Home is crowded but warm; life is ok, not more."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Shift manager in a café-bakery, on a four-day week",
+          "incomeBand": "lower-middle",
+          "home": "A rented flat in a big city",
+          "family": "You live with your partner",
+          "health": "Good, no chronic illness",
+          "happiness": 5.8
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "AI self-checkouts cut hours at your shop, and youth unemployment rises to 13%."
+          },
+          {
+            "year": 2029,
+            "text": "Lifelong learning accounts launch. You use yours for courses in food safety and running a team."
+          },
+          {
+            "year": 2031,
+            "text": "A four-day week becomes a legal option. You move to a café-bakery as a supervisor and trade part of a pay rise for the shorter week."
+          },
+          {
+            "year": 2036,
+            "text": "Surveys show freed hours mostly go offline, and yours do too: a sports club, friends and your partner."
+          },
+          {
+            "year": 2040,
+            "text": "Unemployment is 4.5%. You run shifts at the café on lower-middle pay, with time for the people you love, and you are content."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "world-30-44-education",
+    "ageBand": "30-44",
+    "jobFamily": "education",
+    "place": "world",
+    "label": "Secondary-school teacher",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Teacher mentoring pupils while AI tutors run most drills",
+          "incomeBand": "middle",
+          "home": "Your own flat in a mid-sized city in a middle-income country",
+          "family": "Married, with teenage children",
+          "health": "Good, with some stress",
+          "happiness": 6.2
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Your pupils use AI for their homework, so you move most tests back into the classroom."
+          },
+          {
+            "year": 2031,
+            "text": "AI tutors reach hundreds of millions of pupils. Your school uses them for drills, and you spend more time on projects and pastoral care."
+          },
+          {
+            "year": 2033,
+            "text": "World unemployment reaches 6.1%. Parents ask you which subjects still lead to jobs, and you have no sure answer."
+          },
+          {
+            "year": 2037,
+            "text": "Your school cuts teaching posts as AI tutors take more lessons. You keep yours and take on more classes."
+          },
+          {
+            "year": 2040,
+            "text": "You teach and mentor on a steady middle income. Your children are nearly through school and you worry about their job prospects, but life is ok."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Teacher with larger classes, plus private tutoring in the evenings",
+          "incomeBand": "lower-middle",
+          "home": "Your own flat in a mid-sized city in a middle-income country, heating kept low",
+          "family": "Married, with teenage children",
+          "health": "Good, but often exhausted",
+          "happiness": 5.4
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Energy prices end the year 24% above 2026. Your school shortens heating hours and you teach in coats some mornings."
+          },
+          {
+            "year": 2031,
+            "text": "World recession: many pupils' parents lose work, and more children arrive at school hungry."
+          },
+          {
+            "year": 2033,
+            "text": "Education budgets are cut as defence takes priority. Your classes grow and your pay falls behind prices."
+          },
+          {
+            "year": 2035,
+            "text": "You tutor privately in the evenings to make up the gap. AI tools are scarce at your school, so you still mark every paper by hand."
+          },
+          {
+            "year": 2040,
+            "text": "You teach big classes and tutor at night on a lower-middle income. You are tired, but your family is close, and life is just about ok."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Teacher also running adult courses paid by learning accounts",
+          "incomeBand": "middle",
+          "home": "Your own flat in a mid-sized city in a middle-income country",
+          "family": "Married, with teenage children",
+          "health": "Good, no chronic illness",
+          "happiness": 6.2
+        },
+        "path": [
+          {
+            "year": 2029,
+            "text": "Forty countries launch lifelong learning accounts. Your school opens evening courses for adults whose tasks AI now does, and you teach some."
+          },
+          {
+            "year": 2031,
+            "text": "Your school uses AI tutors for drills, and class time goes to discussion and projects."
+          },
+          {
+            "year": 2034,
+            "text": "AI tutors bring free courses to hundreds of millions. 35.5% of young adults now hold a degree, and more of your pupils aim for one."
+          },
+          {
+            "year": 2036,
+            "text": "Hours freed by shorter weeks mostly go offline. You coach a youth sports team at weekends."
+          },
+          {
+            "year": 2040,
+            "text": "40% of young adults now hold a degree. You teach teenagers by day and adults some evenings on a middle income, and you are content with your work."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "world-60+-services",
+    "ageBand": "60+",
+    "jobFamily": "services",
+    "place": "world",
+    "label": "Small shopkeeper",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Retired; your shop closed",
+          "incomeBand": "lower-middle",
+          "home": "Flat above your old shop, which you now rent out",
+          "family": "Married; your children live in the same city",
+          "health": "Diabetes and stiff knees, treated with cheap generic drugs",
+          "happiness": 5
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "AI tool use jumps to 24.5% of working-age people. Your grandchildren set up online ordering for your corner shop."
+          },
+          {
+            "year": 2032,
+            "text": "Robot-run warehouses spread, deliveries reach doorsteps within hours, and your regulars start ordering online."
+          },
+          {
+            "year": 2035,
+            "text": "AI assistants now shop for most households. Your takings fall too far, and you close the shop."
+          },
+          {
+            "year": 2037,
+            "text": "Life expectancy reaches 76.4 years. Cheap generic drugs keep your diabetes in check, though you pay for them yourself."
+          },
+          {
+            "year": 2040,
+            "text": "You live on rent from the old shop and a small pension, and your children help when needed. You miss the daily chat with customers; life is ok."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Still running your shop half the day, with family help",
+          "incomeBand": "low",
+          "home": "Flat above your shop",
+          "family": "Married; your adult child's family lives with you",
+          "health": "Diabetes; medicine is costly",
+          "happiness": 4.6
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Oil passes $120 a barrel and your suppliers raise prices every month. You hold prices for regulars and earn less."
+          },
+          {
+            "year": 2031,
+            "text": "Energy prices hit 160 (2026 = 100) and your fridge bill jumps. You switch off the chillers at night and stock less fresh food."
+          },
+          {
+            "year": 2033,
+            "text": "Prices outpace your small pension and your savings shrink, so you keep the shop open past the age you planned to stop."
+          },
+          {
+            "year": 2037,
+            "text": "More generations live under one roof: your adult child's family moves in, and your grandchild minds the counter after school."
+          },
+          {
+            "year": 2040,
+            "text": "You still open the shop half the day. Money is tight and your medicine costly, but you are rarely alone; life is so-so."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Retired; your child runs the shop",
+          "incomeBand": "lower-middle",
+          "home": "Flat above the family shop",
+          "family": "Married; your child's family runs the shop downstairs",
+          "health": "Diabetes, caught early by screening and well controlled",
+          "happiness": 5.6
+        },
+        "path": [
+          {
+            "year": 2029,
+            "text": "Generic weight-loss drugs reach clinics in poorer countries for a few dollars a month. A screening finds your diabetes early."
+          },
+          {
+            "year": 2031,
+            "text": "Your child takes a course paid by a learning account and adds online orders to the shop, so sales hold up."
+          },
+          {
+            "year": 2034,
+            "text": "You hand the shop to your child and retire, helping at the counter on busy mornings."
+          },
+          {
+            "year": 2036,
+            "text": "Cash transfers and cheaper power lift millions out of extreme poverty, and a new old-age payment tops up your small pension."
+          },
+          {
+            "year": 2040,
+            "text": "Retired and close to family, you help in the shop when you like. Your income is modest but secure, and you are content."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "romania-45-59-farming",
+    "ageBand": "45-59",
+    "jobFamily": "farming",
+    "place": "romania",
+    "label": "Family farmer",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Near or past pension age; your land is rented to a large agro-firm",
+          "incomeBand": "lower-middle",
+          "home": "Your own house in a village on the southern plain",
+          "family": "Widowed; you live alone; your children work abroad and visit in summer",
+          "health": "No chronic illness; the usual aches of your age",
+          "happiness": 6.5
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Oil falls and household energy bills drop to 95 (2026 = 100). Diesel for the tractor costs less, and you sow all your fields again."
+          },
+          {
+            "year": 2030,
+            "text": "Drought and heat cut maize yields in the south, and the same year you are widowed. You rent most of your land to the big farm next door."
+          },
+          {
+            "year": 2033,
+            "text": "You stop farming the far fields yourself; your pension will start at 65."
+          },
+          {
+            "year": 2037,
+            "text": "Two in three Romanians use AI tools, but you still phone the agro-firm's manager. Its drones spray your old fields; you keep a vegetable garden."
+          },
+          {
+            "year": 2040,
+            "text": "Land rent and your garden keep you above the poverty line, which 19.4% of Romanians are below. Your grandchildren visit from abroad in summer; the evenings are long."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Near or past pension age; you grow vegetables and rent out the land you kept",
+          "incomeBand": "low",
+          "home": "Your own house in a village on the dry southern plain",
+          "family": "Widowed; you live alone; your children work abroad",
+          "health": "Fair health for your age",
+          "happiness": 4.6
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Energy bills jump 20% in real terms. You sow less land and skip fertiliser to save money."
+          },
+          {
+            "year": 2030,
+            "text": "You are widowed and farm alone. Life expectancy is stuck near 77.3 years, and the clinic in town is short of staff."
+          },
+          {
+            "year": 2031,
+            "text": "Energy prices peak at 65% above 2026. Diesel eats your margin, and the big farm next door cuts the rent it offers for your land."
+          },
+          {
+            "year": 2033,
+            "text": "Drought dries the Danube plain and destroys most of your maize. You sell part of your land to pay your debts."
+          },
+          {
+            "year": 2040,
+            "text": "After the 2039 water limits you only water the garden. A low rent, and later a small pension, leave you below the poverty line, like 22% of Romanians."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Near or past pension age; you help your returned child run the family farm",
+          "incomeBand": "lower-middle",
+          "home": "Your own house; your child's family lives next door",
+          "family": "You live with your partner; one child is home from abroad, one still away",
+          "health": "Good for your age",
+          "happiness": 7.8
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Neptun Deep gas starts flowing from the Black Sea. Real energy bills fall about 8%, and fertiliser gets cheaper."
+          },
+          {
+            "year": 2030,
+            "text": "Drought cuts the wheat harvest in the south, but irrigation canals rebuilt with EU money save part of your crop."
+          },
+          {
+            "year": 2032,
+            "text": "Your child comes home from abroad with their family, as net migration runs at about +76,000 a year, and starts taking over the farm."
+          },
+          {
+            "year": 2033,
+            "text": "You stop farming the far fields yourself; your pension will start at 65. You still work alongside your child."
+          },
+          {
+            "year": 2040,
+            "text": "Relative poverty has fallen to 14%. The farm, and your pension once it starts, keep you comfortable; the land stays in the family, and you are content."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "romania-30-44-tech",
+    "ageBand": "30-44",
+    "jobFamily": "tech",
+    "place": "romania",
+    "label": "Software developer",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Staff engineer directing AI coding agents for a Western client",
+          "incomeBand": "high",
+          "home": "Your own flat in a big university city",
+          "family": "You live with your partner and your teenage child",
+          "health": "Good, no chronic illness",
+          "happiness": 7.1
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Romania climbs out of recession and your outsourcing firm keeps its Western clients; at home your child is still small."
+          },
+          {
+            "year": 2028,
+            "text": "Coding agents start taking routine tickets. Your team shrinks, and you spend your days reviewing code the agents write."
+          },
+          {
+            "year": 2032,
+            "text": "Youth unemployment reaches 29.1% as entry-level IT roles go to AI agents. Junior posts vanish; you are one of the few seniors kept."
+          },
+          {
+            "year": 2035,
+            "text": "Your pay keeps rising for the few seniors who direct the agents, and so do your hours."
+          },
+          {
+            "year": 2040,
+            "text": "Machines do 37% of tasks in Romania's formal economy. You are well paid but uneasy: every year your team gets smaller."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Senior developer on drone and radar software for a defence firm",
+          "incomeBand": "upper-middle",
+          "home": "Your own flat in a big university city",
+          "family": "Separated; you raise your child, with your ex-partner nearby",
+          "health": "Good, no chronic illness",
+          "happiness": 7.7
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Chip export controls slow your client's AI plans, so your team keeps its size while factories cut shifts and unemployment hits 7.5%."
+          },
+          {
+            "year": 2031,
+            "text": "World trade splits into two blocs and your firm loses a US client. Your pay is cut."
+          },
+          {
+            "year": 2033,
+            "text": "Your firm turns to defence work and you move to a drone-software team. Only 36.8% of Romanian adults use AI."
+          },
+          {
+            "year": 2035,
+            "text": "You and your partner separate; your child lives mostly with you."
+          },
+          {
+            "year": 2040,
+            "text": "Defence takes 4.5% of GDP and your skills are in demand. Your job is secure and well paid, and you are happy with your life."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Lead engineer building AI systems for public services, on a four-day week",
+          "incomeBand": "upper-middle",
+          "home": "Your own flat in a big university city",
+          "family": "You live with your partner and children",
+          "health": "Good, no chronic illness",
+          "happiness": 7.5
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Romania edges out of recession, but tax rises keep household budgets tight; at home your child is still small."
+          },
+          {
+            "year": 2031,
+            "text": "Your firm adopts a four-day week as more employers offer flexible hours, and you take it."
+          },
+          {
+            "year": 2032,
+            "text": "Another child is born, as births per woman rise to 1.39."
+          },
+          {
+            "year": 2035,
+            "text": "Public services go AI-first, with a human on request, and you lead a team building them."
+          },
+          {
+            "year": 2040,
+            "text": "Unemployment is 5% and your job is secure on a four-day week, with time for your children."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "romania-45-59-care",
+    "ageBand": "45-59",
+    "jobFamily": "care",
+    "place": "romania",
+    "label": "Hospital nurse",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Senior emergency nurse; AI does triage scoring and charting",
+          "incomeBand": "middle",
+          "home": "Your own flat in a county city",
+          "family": "You live with your partner; your grown child works in Germany",
+          "health": "Good, no chronic illness",
+          "happiness": 8
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Romania climbs out of recession. A recruiter offers you a nursing job in Italy again, and you turn it down."
+          },
+          {
+            "year": 2033,
+            "text": "Your grown child leaves for a job in Germany, one of about 4.15 million Romanians abroad."
+          },
+          {
+            "year": 2034,
+            "text": "AI triage scoring and charting halve your paperwork, and your night shifts fall."
+          },
+          {
+            "year": 2038,
+            "text": "Foreign residents reach 7.1% of the population. Your ward hires nurses from Asia, and you train them."
+          },
+          {
+            "year": 2040,
+            "text": "Life expectancy reaches 80 years. Your pay has risen with growth, home life is steady, and you like your life, though you miss your child."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Emergency nurse on long shifts and frequent doubles",
+          "incomeBand": "lower-middle",
+          "home": "Your own flat in a county city",
+          "family": "You live with your partner; your grown child works in Italy",
+          "health": "No chronic illness, but always tired",
+          "happiness": 6.1
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "The economy shrinks for a second year, and hospital wages are frozen."
+          },
+          {
+            "year": 2030,
+            "text": "Life expectancy is stuck near 77.3 years as doctors and nurses keep emigrating. Your ward is short-staffed and you work double shifts."
+          },
+          {
+            "year": 2033,
+            "text": "Your grown child leaves for Italy as young Romanians leave in larger numbers."
+          },
+          {
+            "year": 2034,
+            "text": "Mental-health conditions reach 12.4% of Romanians. Anxiety linked to war and money worries fills your ward."
+          },
+          {
+            "year": 2040,
+            "text": "Your pay buys less than in 2026 and the ward is still short of nurses. Your job and home life hold, but you are worn out."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Head nurse of an emergency unit at a new regional hospital",
+          "incomeBand": "upper-middle",
+          "home": "Your own flat in a county city",
+          "family": "You live with your partner; your grown child lives nearby",
+          "health": "Good, no chronic illness",
+          "happiness": 7.2
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Budgets stay tight after the recession, but you stay put rather than work abroad again."
+          },
+          {
+            "year": 2030,
+            "text": "Life expectancy reaches 78.1 years as new regional hospitals open. You move to the new one in your city."
+          },
+          {
+            "year": 2033,
+            "text": "You are promoted to head nurse of the emergency unit."
+          },
+          {
+            "year": 2036,
+            "text": "AI screening in family practices catches heart disease and diabetes earlier, and fewer patients reach you too late."
+          },
+          {
+            "year": 2040,
+            "text": "Life expectancy is 80.5 years. You are well paid and proud of your unit, but a head nurse's long hours wear you down."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "romania-18-29-transport",
+    "ageBand": "18-29",
+    "jobFamily": "transport",
+    "place": "romania",
+    "label": "Port crane operator",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Heavy-lift crane operator at an offshore-wind supply base",
+          "incomeBand": "middle",
+          "home": "Rented one-room flat in a port city",
+          "family": "Single; you live alone",
+          "health": "Good, no chronic illness",
+          "happiness": 7
+        },
+        "path": [
+          {
+            "year": 2030,
+            "text": "Your terminal switches to remote-controlled cranes and cuts your crew. You lose your job as unemployment edges up to 5.9%."
+          },
+          {
+            "year": 2031,
+            "text": "After a short course you are hired back at the same terminal as a remote crane operator, watching several cranes from a control room."
+          },
+          {
+            "year": 2033,
+            "text": "You move out of your parents' home into a rented one-room flat."
+          },
+          {
+            "year": 2036,
+            "text": "Offshore wind farms come online in the Black Sea. You move to their supply base, lifting turbine parts onto ships."
+          },
+          {
+            "year": 2040,
+            "text": "Unemployment is 6.4%, but your job is secure and the pay steady. You are single, live alone and feel all right about life."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Crane operator at a naval repair yard on defence contracts",
+          "incomeBand": "lower-middle",
+          "home": "Your parents' flat in a port city",
+          "family": "Single; you live with your parents and pay half the bills",
+          "health": "Good, no chronic illness",
+          "happiness": 6.2
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Factories cut shifts and youth unemployment reaches 33%. Port traffic falls and your overtime goes."
+          },
+          {
+            "year": 2031,
+            "text": "Sea mines and drones disrupt Black Sea shipping. Your terminal cuts shifts and you are laid off."
+          },
+          {
+            "year": 2032,
+            "text": "One in five Romanians is at risk of poverty. You live off your parents and day work at the docks."
+          },
+          {
+            "year": 2036,
+            "text": "The defence industry becomes a major employer, and a naval repair yard hires you permanently."
+          },
+          {
+            "year": 2040,
+            "text": "Security pressure stands at 160 (2026 = 100), which keeps the yard busy. Pay is modest, you still live with your parents, and you get by."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Heavy-lift crane operator at a project-cargo terminal",
+          "incomeBand": "middle",
+          "home": "Your own small flat in a port city, with a mortgage",
+          "family": "Single; you live alone",
+          "health": "Good, no chronic illness",
+          "happiness": 7
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Ports boom as Ukraine's rebuilding starts, but grain moves through Ukraine's own ports again and your grain terminal slows."
+          },
+          {
+            "year": 2030,
+            "text": "Your grain crew is cut. You use your new yearly retraining account for a heavy-lift crane licence."
+          },
+          {
+            "year": 2031,
+            "text": "You are hired at a terminal shipping steel and prefab parts for Ukraine's rebuilding."
+          },
+          {
+            "year": 2034,
+            "text": "Housing takes about 17.1% of household income, and you buy a small flat with a mortgage."
+          },
+          {
+            "year": 2040,
+            "text": "Unemployment is 5% and your job is secure. You own your flat; the one thing you miss is a partner."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "romania-30-44-education",
+    "ageBand": "30-44",
+    "jobFamily": "education",
+    "place": "romania",
+    "label": "Primary-school teacher",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Primary teacher at a merged school; AI tutors run the drills",
+          "incomeBand": "lower-middle",
+          "home": "Your own house in a small town",
+          "family": "You live with your partner and children",
+          "health": "Good, no chronic illness",
+          "happiness": 7.3
+        },
+        "path": [
+          {
+            "year": 2031,
+            "text": "Schools pilot AI tutors in every county. You use them for reading and maths drills and give weak readers more of your time."
+          },
+          {
+            "year": 2037,
+            "text": "Two in three Romanians use AI tools. You run evening workshops for older parents who still rarely use them."
+          },
+          {
+            "year": 2039,
+            "text": "Births per woman stay near 1.32, and your school merges with another as classes shrink."
+          },
+          {
+            "year": 2040,
+            "text": "You teach small groups while AI tutors handle the drills. Your job is secure and life is steady."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Primary teacher with a large class after two schools merged",
+          "incomeBand": "low",
+          "home": "Your own house in a small town, heated with wood",
+          "family": "You live with your partner and children",
+          "health": "Good, no chronic illness",
+          "happiness": 6.3
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Births per woman fall to 1.30 as the recession drags on. Fewer children start school in your town."
+          },
+          {
+            "year": 2031,
+            "text": "Energy prices peak at 65% above 2026. You heat the house with wood only."
+          },
+          {
+            "year": 2033,
+            "text": "Young Romanians leave in larger numbers. Your class grows and your pay falls behind prices."
+          },
+          {
+            "year": 2035,
+            "text": "Rural schools close or merge as the population falls to 17.9 million. Your school takes in a village school and your class grows again."
+          },
+          {
+            "year": 2040,
+            "text": "Your pay is worth less than in 2026 and the class is big. Money is tight, but your family and your parish's meal rota keep you going."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Primary teacher and county mentor for teachers using AI tutors",
+          "incomeBand": "middle",
+          "home": "Your own house in a small town",
+          "family": "You live with your partner and youngest; the older ones study or work in Romania",
+          "health": "Good, no chronic illness",
+          "happiness": 7.9
+        },
+        "path": [
+          {
+            "year": 2030,
+            "text": "Every adult gets a yearly retraining account. You use yours for a course in teaching with AI tutors."
+          },
+          {
+            "year": 2034,
+            "text": "You become a county mentor, training other teachers to use AI tools, as university enrolment rises."
+          },
+          {
+            "year": 2037,
+            "text": "Choirs and clubs boom in towns and villages. You start leading a children's choir after school."
+          },
+          {
+            "year": 2039,
+            "text": "AI tutors arrive in every classroom, and you help roll them out across your county."
+          },
+          {
+            "year": 2040,
+            "text": "Your pay has risen, your children study or work in Romania rather than abroad, and you are happy with your life."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "romania-30-44-trades",
+    "ageBand": "30-44",
+    "jobFamily": "trades",
+    "place": "romania",
+    "label": "Car-parts factory technician",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Quality inspector running AI camera checks on an EV-parts line",
+          "incomeBand": "middle",
+          "home": "Flat in an industrial city in the west",
+          "family": "You live with your partner and children",
+          "health": "Good, no chronic illness",
+          "happiness": 7.9
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Unemployment dips to 5.8%. You finish your training and become a quality inspector at the plant."
+          },
+          {
+            "year": 2029,
+            "text": "Car plants add robots to keep up with Western owners; robot density reaches 56 per 10,000 factory workers."
+          },
+          {
+            "year": 2033,
+            "text": "AI cameras take over visual inspection. You run the system and judge the parts it rejects."
+          },
+          {
+            "year": 2036,
+            "text": "Electric cars pass 49% of new sales, and your plant wins orders for EV parts. Overtime is steady."
+          },
+          {
+            "year": 2040,
+            "text": "Robot density is 180 per 10,000 workers, but your job is secure, your pay is the best it has been, and your family is together."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Line technician on permanent short weeks, plus weekend building jobs",
+          "incomeBand": "lower-middle",
+          "home": "Flat in an industrial city in the west",
+          "family": "You live with your partner and children",
+          "health": "No chronic illness, but worn down",
+          "happiness": 5.8
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Factories cut shifts as unemployment hits 7.5%. Your overtime disappears."
+          },
+          {
+            "year": 2031,
+            "text": "Car and parts makers idle lines as chip and energy shocks hit at once. You go on short time at reduced pay."
+          },
+          {
+            "year": 2036,
+            "text": "Defence plants hire thousands, but your plant stays on short weeks. You take weekend building jobs."
+          },
+          {
+            "year": 2037,
+            "text": "Your plant makes its short weeks permanent. You fill in as inspector when someone is off."
+          },
+          {
+            "year": 2040,
+            "text": "Two incomes and weekend work keep your family above the poverty line, which 22% of Romanians are below, but years of short time wear you down."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Maintenance and quality lead for a robot welding cell",
+          "incomeBand": "upper-middle",
+          "home": "Your own flat in an industrial city in the west",
+          "family": "You live with your partner and children",
+          "health": "Good, no chronic illness",
+          "happiness": 8.2
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Unemployment falls to 6.3%. You finish your training and become a quality inspector at the car-parts plant."
+          },
+          {
+            "year": 2030,
+            "text": "Every adult gets a yearly retraining account. You use yours for a course in robot maintenance."
+          },
+          {
+            "year": 2033,
+            "text": "Returning families spark a building boom in mid-sized cities. You and your partner buy a flat."
+          },
+          {
+            "year": 2037,
+            "text": "Factory robots reach 115 per 10,000 workers as plants automate welding. You become maintenance and quality lead for a welding cell."
+          },
+          {
+            "year": 2040,
+            "text": "Your pay is the highest of your life, you own your home, and your family is together. You are happy."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "romania-60+-retired",
+    "ageBand": "60+",
+    "jobFamily": "retired",
+    "place": "romania",
+    "label": "Pensioner",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Retired",
+          "incomeBand": "low",
+          "home": "Your own flat in an ageing block",
+          "family": "You live alone; your child lives abroad and calls often",
+          "health": "Heart failure, watched by a home monitor",
+          "happiness": 4.4
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Household energy bills ease to 95 (2026 = 100). You heat two rooms again."
+          },
+          {
+            "year": 2033,
+            "text": "Relative poverty rises to 19.1%. Pension rises lag behind wages, and you slip below the poverty line."
+          },
+          {
+            "year": 2035,
+            "text": "Utility and repair bills climb for old blocks of flats. After a year of breathlessness you are diagnosed with heart failure."
+          },
+          {
+            "year": 2038,
+            "text": "AI assistants manage bills and paperwork for most households. Your child sets one up from abroad to track your bills and pills."
+          },
+          {
+            "year": 2040,
+            "text": "Life expectancy reaches 80, but you are poor and ill. Loneliness affects 14% of Romanians, and most days you are one of them."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Retired",
+          "incomeBand": "low",
+          "home": "Your own flat; you heat only one room",
+          "family": "You live alone; parish volunteers bring meals; your child is abroad",
+          "health": "Heart failure, with long waits to see a cardiologist",
+          "happiness": 3.9
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Energy bills jump 20% in real terms, and your pension buys less."
+          },
+          {
+            "year": 2031,
+            "text": "Energy prices peak at 65% above 2026. You heat one room and wear a coat indoors."
+          },
+          {
+            "year": 2032,
+            "text": "One in five Romanians is at risk of poverty as prices outpace pensions. You are one of them."
+          },
+          {
+            "year": 2034,
+            "text": "You are diagnosed with heart failure. Waiting lists are long because doctors keep emigrating."
+          },
+          {
+            "year": 2040,
+            "text": "Parish volunteers bring meals and check on you. You are poor, cold and lonely, like 17% of Romanians who often feel alone."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Retired; you sing in a pensioners' choir",
+          "incomeBand": "low",
+          "home": "Your own flat in an ageing block",
+          "family": "You live alone; your child abroad calls every week",
+          "health": "Heart failure, caught early and well controlled",
+          "happiness": 5.9
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Neptun Deep gas starts flowing, and real energy bills fall about 8%."
+          },
+          {
+            "year": 2031,
+            "text": "Higher minimum pensions help, but you stay just below the poverty line."
+          },
+          {
+            "year": 2035,
+            "text": "Your family doctor's AI-assisted screening catches heart failure early, and treatment keeps it in check."
+          },
+          {
+            "year": 2037,
+            "text": "Grandparents' clubs and choirs boom. You join a pensioners' choir that meets twice a week."
+          },
+          {
+            "year": 2040,
+            "text": "Relative poverty is down to 14%, though you are still just below the line. Bills and medicines are covered, and you manage."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "romania-45-59-transport",
+    "ageBand": "45-59",
+    "jobFamily": "transport",
+    "place": "romania",
+    "label": "Long-haul lorry driver",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Local delivery-van driver since heart trouble ended long-haul work",
+          "incomeBand": "lower-middle",
+          "home": "Your own flat in a town in the north-east",
+          "family": "You live with your partner; one grown child abroad, one nearby",
+          "health": "Heart disease, treated with a stent and daily pills",
+          "happiness": 6.6
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Oil falls and Romania climbs out of recession. Your haulage firm rehires drivers, and you are back on long runs across the EU."
+          },
+          {
+            "year": 2030,
+            "text": "Chest pains at a truck stop abroad send you to hospital. Doctors find narrowed arteries and fit a stent; your long-haul days are over."
+          },
+          {
+            "year": 2031,
+            "text": "You take a job driving a delivery van on local routes. The pay is lower, but you sleep at home every night."
+          },
+          {
+            "year": 2033,
+            "text": "Your eldest settles in Germany for good, one of about 4.15 million Romanians abroad."
+          },
+          {
+            "year": 2040,
+            "text": "Life expectancy reaches 80. Your heart is stable on pills, the van work is steady, and you count down to your pension."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Out of work on a disability pension after a heart attack",
+          "incomeBand": "low",
+          "home": "Your own flat in a town in the north-east",
+          "family": "You live with your partner; both grown children work in Germany",
+          "health": "Heart failure after a heart attack; long waits for check-ups",
+          "happiness": 5
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Diesel prices rise again and your firm lays off drivers. You keep your job by taking longer runs."
+          },
+          {
+            "year": 2029,
+            "text": "Russian pressure on Moldova puts Romania on alert, and security pressure reaches 132 (2026 = 100)."
+          },
+          {
+            "year": 2031,
+            "text": "You have a heart attack on the road and survive, but your heart is weakened and you can no longer pass the lorry-driver medical."
+          },
+          {
+            "year": 2033,
+            "text": "Your youngest follows the eldest to Germany as young Romanians leave in larger numbers."
+          },
+          {
+            "year": 2040,
+            "text": "A small disability pension and money from your children keep you going. Waits for a cardiologist are long and your town feels empty."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Driving instructor for new lorry drivers",
+          "incomeBand": "middle",
+          "home": "Your own flat in a town in the north-east",
+          "family": "You live with your partner; both grown children live nearby",
+          "health": "Narrowed heart arteries, treated early with a stent",
+          "happiness": 7.1
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Romania edges out of recession and your routes stay busy, though you are away from home most of the month."
+          },
+          {
+            "year": 2030,
+            "text": "AI-assisted screening at your family doctor finds narrowed heart arteries. You get a stent before any heart attack."
+          },
+          {
+            "year": 2031,
+            "text": "You use your yearly retraining account to qualify as a driving instructor and stop long-haul work."
+          },
+          {
+            "year": 2032,
+            "text": "Your eldest comes home from Germany, as the Romanian diaspora shrinks below 3.8 million."
+          },
+          {
+            "year": 2040,
+            "text": "Life expectancy is 80.5 years. You train lorry drivers, many of them from abroad, sleep at home every night and see your children often."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "romania-18-29-student",
+    "ageBand": "18-29",
+    "jobFamily": "student",
+    "place": "romania",
+    "label": "Student aiming for medical school",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Family doctor at a private clinic chain that uses AI diagnosis",
+          "incomeBand": "upper-middle",
+          "home": "A rented flat in a mid-sized city",
+          "family": "You live with your partner; your parent lives nearby",
+          "health": "Good, no chronic illness",
+          "happiness": 8.1
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Romania climbs out of recession, and you start medical school in Romania rather than abroad."
+          },
+          {
+            "year": 2032,
+            "text": "Youth unemployment reaches 29.1% as entry-level IT and outsourcing jobs go to AI. Medicine looks like one of the safer paths."
+          },
+          {
+            "year": 2033,
+            "text": "You graduate and start a residency in family medicine."
+          },
+          {
+            "year": 2038,
+            "text": "Your residency ends and the county hospital has no funded post. You are out of work for months."
+          },
+          {
+            "year": 2040,
+            "text": "A private clinic chain hired you in 2039; AI pre-screens your patients. You are well paid and happy with your life."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Family doctor at a village clinic an hour from the city",
+          "incomeBand": "middle",
+          "home": "A rented flat in a mid-sized city; you commute",
+          "family": "You live with your partner and your parent, to save money",
+          "health": "Good, no chronic illness",
+          "happiness": 7.4
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "The economy shrinks again and your parent's shifts are cut, but you win a state-funded place at medical school."
+          },
+          {
+            "year": 2030,
+            "text": "Life expectancy is stuck near 77.3 years as doctors and nurses emigrate. Many classmates plan to leave after graduating."
+          },
+          {
+            "year": 2033,
+            "text": "You graduate and start a family-medicine residency, while young Romanians leave in larger numbers."
+          },
+          {
+            "year": 2038,
+            "text": "Your residency ends and no funded post is open in the city."
+          },
+          {
+            "year": 2040,
+            "text": "You took the village clinic post no one else wanted. The pay is middling and the commute long, but you like the work."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Family doctor in a city practice that uses AI screening",
+          "incomeBand": "upper-middle",
+          "home": "A rented flat in a mid-sized city",
+          "family": "You live with your partner; your parent lives nearby",
+          "health": "Good, no chronic illness",
+          "happiness": 8.2
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Romania edges out of recession, and you start medical school at home."
+          },
+          {
+            "year": 2030,
+            "text": "AI-assisted screening reaches family doctors' offices, and life expectancy reaches 78.1 years. Family medicine becomes your plan."
+          },
+          {
+            "year": 2033,
+            "text": "You graduate and start a residency in family medicine, as returning families fill mid-sized cities."
+          },
+          {
+            "year": 2038,
+            "text": "Your residency ends without a post, but a city practice hires you within months."
+          },
+          {
+            "year": 2040,
+            "text": "Chronic disease is well below its 2026 level as screening catches it earlier. You are well paid and happy with your life."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "romania-60+-services",
+    "ageBand": "60+",
+    "jobFamily": "services",
+    "place": "romania",
+    "label": "Small guesthouse owner",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Retired; your guesthouse closed after flood damage",
+          "incomeBand": "low",
+          "home": "Your own house in a riverside tourist village",
+          "family": "You live with your partner; your grown child lives in the county town",
+          "health": "Heart disease and arthritis, getting slowly worse",
+          "happiness": 4.6
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Romania climbs out of recession and guests come back to your guesthouse."
+          },
+          {
+            "year": 2030,
+            "text": "The extreme-weather index reaches 115 (2026 = 100). Heat and low water cut your catch, though guests still come."
+          },
+          {
+            "year": 2037,
+            "text": "Heart disease and arthritis slow you down. The same year Danube floods force evacuations and damage your guesthouse."
+          },
+          {
+            "year": 2038,
+            "text": "You and your partner close the guesthouse. Two small pensions are now all you have."
+          },
+          {
+            "year": 2040,
+            "text": "You live below the poverty line, like 19.4% of Romanians. Your illness slows you every year, and most days you feel useless."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Retired; your guesthouse has stood empty for years",
+          "incomeBand": "low",
+          "home": "Your own house in an emptying riverside village",
+          "family": "You live with your partner; your grown child works on ships abroad",
+          "health": "Heart disease and arthritis, getting worse",
+          "happiness": 4.3
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "The economy shrinks for a second year and few guests come."
+          },
+          {
+            "year": 2031,
+            "text": "Sea mines and drones disrupt Black Sea shipping, and fishing near the coast is restricted."
+          },
+          {
+            "year": 2034,
+            "text": "Heating and power bills take a growing share of your budget. After a season with almost no bookings, you close the guesthouse."
+          },
+          {
+            "year": 2037,
+            "text": "Heart disease and arthritis slow you down, as villages start meal deliveries for older people whose children are abroad."
+          },
+          {
+            "year": 2040,
+            "text": "Two pensions and money from your child abroad keep you just above the poverty line, which 22% are below. The empty village weighs on you."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Retired; your family runs the guesthouse and you greet guests",
+          "incomeBand": "lower-middle",
+          "home": "Your own house in a riverside tourist village",
+          "family": "You live with your partner; your grown child's family is next door",
+          "health": "Heart disease and arthritis, treated, with video check-ups",
+          "happiness": 6.3
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "A ceasefire next door stops drone debris falling near the Danube, and guests return."
+          },
+          {
+            "year": 2035,
+            "text": "Black Sea calm lets fishing and shipping fully return. You fish what turn out to be your last seasons."
+          },
+          {
+            "year": 2037,
+            "text": "Heart disease and arthritis make you stop fishing. Your grown child comes home to help with the guesthouse."
+          },
+          {
+            "year": 2038,
+            "text": "Longer weekends fill seaside and mountain towns. Your child's family takes over the guesthouse; you greet the guests."
+          },
+          {
+            "year": 2040,
+            "text": "Two pensions and a share of the guesthouse keep you out of poverty. Your health slows you each year, but family is next door and you get by."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "romania-18-29-office",
+    "ageBand": "18-29",
+    "jobFamily": "office",
+    "place": "romania",
+    "label": "Call-centre agent",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Warehouse shift supervisor after AI took your call-centre job",
+          "incomeBand": "lower-middle",
+          "home": "Rented one-bedroom flat in a university city",
+          "family": "Single; most friends from the call centre have moved abroad",
+          "health": "No chronic illness; trouble sleeping",
+          "happiness": 5.5
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Call centres start replacing staff with AI agents. Bots take the routine calls; you handle the complaints they cannot solve."
+          },
+          {
+            "year": 2030,
+            "text": "Shared-service centres start shrinking back-office teams, and yours lets you go. Unemployment edges up to 5.9%."
+          },
+          {
+            "year": 2032,
+            "text": "Youth unemployment reaches 29.1%. After months of short contracts, you take night shifts at a warehouse."
+          },
+          {
+            "year": 2034,
+            "text": "Unemployment climbs to 6.7% as outsourcing and accounting shed jobs. Former colleagues leave for Western Europe; you stay."
+          },
+          {
+            "year": 2040,
+            "text": "You run a warehouse shift for less than your old office pay. Under-30s and former office staff gained least from the boom, and you feel it."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Stores clerk at a defence plant, on yearly contracts",
+          "incomeBand": "lower-middle",
+          "home": "Your parents' flat in a county city",
+          "family": "Single; you live with your parents; many friends have left for Germany",
+          "health": "Good, no chronic illness",
+          "happiness": 5
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Factories cut shifts as unemployment hits 7.5%, and your call centre loses a Western client. You keep your job but lose your bonus."
+          },
+          {
+            "year": 2031,
+            "text": "Unemployment jumps to 8.4%, and the centre closes a floor. You are laid off and live on short contracts."
+          },
+          {
+            "year": 2033,
+            "text": "Young Romanians leave in larger numbers; net migration falls to about -35,000 a year. Most of your friends go to Germany; you stay."
+          },
+          {
+            "year": 2036,
+            "text": "The defence industry becomes a major employer, and a drone plant hires you to run its stores on a one-year contract."
+          },
+          {
+            "year": 2040,
+            "text": "Your contract is renewed each year. 22% of Romanians are below the poverty line; you are just above it, still living with your parents."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "AI oversight analyst checking AI agents' work at a service centre",
+          "incomeBand": "middle",
+          "home": "Your own flat in a mid-sized city, with a mortgage",
+          "family": "You live with your partner and young child",
+          "health": "Good, no chronic illness",
+          "happiness": 7.5
+        },
+        "path": [
+          {
+            "year": 2029,
+            "text": "35% of Romanians now use AI tools, and your call centre trains a bot on your team's answers."
+          },
+          {
+            "year": 2030,
+            "text": "Every adult gets a yearly retraining account. You use yours for an evening course in data and AI quality checks."
+          },
+          {
+            "year": 2034,
+            "text": "Outsourcing hubs retrain staff for AI oversight work. You move from answering calls to checking what AI agents get wrong."
+          },
+          {
+            "year": 2038,
+            "text": "Births per woman reach 1.44, and your first child is born. Nursery places and child benefit make it easier."
+          },
+          {
+            "year": 2040,
+            "text": "Unemployment is 5% and youth unemployment 19.4%. You have a secure job and a mortgaged flat, and you are happy with your life."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "romania-45-59-public",
+    "ageBand": "45-59",
+    "jobFamily": "public",
+    "place": "romania",
+    "label": "Town-hall clerk",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Front-desk clerk helping people use the town hall's AI services",
+          "incomeBand": "middle",
+          "home": "Your own flat in a county town",
+          "family": "You live with your partner; one grown child works abroad",
+          "health": "High blood pressure, treated",
+          "happiness": 7.2
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "A parliamentary vote is held under new deepfake rules. You help run the count at a polling station."
+          },
+          {
+            "year": 2032,
+            "text": "Defence spending reaches 3.2% of GDP, and other budgets stay tight. Your pay rises slowly with the economy."
+          },
+          {
+            "year": 2037,
+            "text": "Trust in government holds near 30%. Online scandals bring angry callers to your desk."
+          },
+          {
+            "year": 2038,
+            "text": "AI assistants handle bills and paperwork for most households. Your back-office tasks shrink and you move to the front desk."
+          },
+          {
+            "year": 2040,
+            "text": "Machines do 37% of tasks, but people still want a human at the town hall. You plan your retirement and are content."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Town-hall clerk running civil-defence and heating-aid lists",
+          "incomeBand": "lower-middle",
+          "home": "Your own flat in a county town",
+          "family": "You live with your partner; your grown children work abroad",
+          "health": "High blood pressure",
+          "happiness": 6.4
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "The economy shrinks for a second year, and public pay is frozen."
+          },
+          {
+            "year": 2030,
+            "text": "Civil-defence drills become routine. You map public shelters in your town and keep the emergency stock lists."
+          },
+          {
+            "year": 2032,
+            "text": "One in five Romanians is at risk of poverty. The queue for heating aid at your desk grows longer."
+          },
+          {
+            "year": 2034,
+            "text": "Media laws tighten and trust in the national government falls to 23%. People blame you for decisions made far away."
+          },
+          {
+            "year": 2040,
+            "text": "Your job is safe as the state grows, but pay lags prices. Trust in government is 22%, and you count the years to your pension."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "The town hall's \"human on request\" for its AI-run services",
+          "incomeBand": "middle",
+          "home": "Your own flat in a county town",
+          "family": "You live with your partner; your grown children live nearby",
+          "health": "Good, no chronic illness",
+          "happiness": 7.6
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Romania joins the OECD after reforms to tax collection, courts and state firms. Your office gets new rules and new software."
+          },
+          {
+            "year": 2031,
+            "text": "A four-day week trial spreads to public offices, and yours joins it."
+          },
+          {
+            "year": 2032,
+            "text": "Your grown child comes home from abroad, as the diaspora shrinks below 3.8 million."
+          },
+          {
+            "year": 2035,
+            "text": "Public services go AI-first, with a human on request. You become that human for people the AI cannot help."
+          },
+          {
+            "year": 2040,
+            "text": "Trust in government has reached 40%. You work four days a week, your children live near you, and you like your job."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "romania-60+-farming",
+    "ageBand": "60+",
+    "jobFamily": "farming",
+    "place": "romania",
+    "label": "Village smallholder",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Retired; you still grow food and keep a few animals",
+          "incomeBand": "low",
+          "home": "Your own old house in a village",
+          "family": "You live with your partner; your children work in towns or abroad",
+          "health": "Arthritis and high blood pressure",
+          "happiness": 5.6
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Household energy bills ease to 95 (2026 = 100). You sell eggs and vegetables at the weekly market."
+          },
+          {
+            "year": 2030,
+            "text": "Drought and heat hit Romanian farms, and the extreme-weather index reaches 115. Your maize and garden fail in August."
+          },
+          {
+            "year": 2033,
+            "text": "13.6% of Romanians often feel lonely; village elders whose children work abroad report it most."
+          },
+          {
+            "year": 2037,
+            "text": "Two in three Romanians use AI tools, but most older people in your village rarely do. A grandchild sets up video calls for you."
+          },
+          {
+            "year": 2040,
+            "text": "Your pension and the garden cover the basics, just. The village has fewer people every year, but your partner and the animals keep you busy."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Retired; you grow most of your own food",
+          "incomeBand": "low",
+          "home": "Your own old house in a village with no young families left",
+          "family": "You live alone; your children work abroad",
+          "health": "Heart disease and arthritis; the clinic is far away",
+          "happiness": 5.1
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Energy bills jump 20% in real terms. You cut your own firewood and heat one room."
+          },
+          {
+            "year": 2031,
+            "text": "Fuel peaks at 65% above 2026. You stop paying for ploughing and dig a smaller plot by hand."
+          },
+          {
+            "year": 2033,
+            "text": "Drought dries the Danube plain. Your well runs low and the vegetables fail."
+          },
+          {
+            "year": 2037,
+            "text": "Your parish starts meal deliveries and check-in calls for older people whose children live abroad."
+          },
+          {
+            "year": 2040,
+            "text": "You are below the poverty line, like 22% of Romanians. Life expectancy has barely risen and the doctor is far, but neighbours look in."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Retired; you still keep a garden, a cow and chickens",
+          "incomeBand": "low",
+          "home": "Your own old house in a village in the north-east",
+          "family": "You live with your partner; your children work in other cities",
+          "health": "Arthritis; high blood pressure found by screening",
+          "happiness": 6
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Neptun Deep gas starts flowing and real energy bills fall about 8%. Heating the house costs a little less."
+          },
+          {
+            "year": 2031,
+            "text": "Higher minimum pensions arrive, but the rural poor in the north-east gain least. You still sell milk to make ends meet."
+          },
+          {
+            "year": 2032,
+            "text": "Your village community centre reopens. You go for the lunches and the company."
+          },
+          {
+            "year": 2036,
+            "text": "AI screening at the family doctor finds your high blood pressure early, though the rural clinic still struggles to hire."
+          },
+          {
+            "year": 2040,
+            "text": "Relative poverty is down to 14%, but you are still below the line. Your children call often; the farm work gets harder each year."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bucharest-18-29-tech",
+    "ageBand": "18-29",
+    "jobFamily": "tech",
+    "place": "bucharest",
+    "label": "App designer",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Senior AI interaction designer at an AI firm",
+          "incomeBand": "upper-middle",
+          "home": "Shared three-room rented flat",
+          "family": "Single",
+          "health": "Good, no chronic illness",
+          "happiness": 6.9
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Rent reaches €655 a month as well-paid AI and tech staff bid up flats in the centre and north. AI tools speed up your work, and junior designers stop being hired."
+          },
+          {
+            "year": 2030,
+            "text": "An AI firm in Pipera hires you to write the rules for what its agents say to customers. The pay is better, while city unemployment rises to 3.8%."
+          },
+          {
+            "year": 2033,
+            "text": "Rent reaches €770 a month and housing takes 33.2% of income, so you give up your studio and share a flat with two other professionals."
+          },
+          {
+            "year": 2037,
+            "text": "Rent reaches €850 a month. Most of your work is now checking and fixing what the AI generates, and several former colleagues still have no design job."
+          },
+          {
+            "year": 2040,
+            "text": "You are a senior designer whose pay has stalled while rent reaches €900 a month. You still share a flat, and life feels all right but stuck."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "UI designer at a defence-software firm",
+          "incomeBand": "middle",
+          "home": "Rented studio further from the centre",
+          "family": "Single; you live alone",
+          "health": "Good, no chronic illness",
+          "happiness": 6.4
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "AI tools reach 35% of Bucharest adults, but clients cut budgets, so your start-up slows hiring rather than cutting jobs."
+          },
+          {
+            "year": 2030,
+            "text": "You move to a cheaper studio further out and join a bank's in-house design team, on lower pay than at the start-up."
+          },
+          {
+            "year": 2033,
+            "text": "Software firms turn to defence work, and you switch to designing radar and drone operator screens that must work under stress."
+          },
+          {
+            "year": 2037,
+            "text": "Energy is still 49% above 2026 and your real pay is below what you earned then. Most friends from your start-up days have left for western Europe."
+          },
+          {
+            "year": 2040,
+            "text": "Your job is secure and you rent a studio alone, as 19.0% of residents often feel lonely. Life is stable but smaller than you planned."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Service designer in city hall's digital team",
+          "incomeBand": "middle",
+          "home": "A rented flat in a converted office block",
+          "family": "Single; you live alone",
+          "health": "Good, no chronic illness",
+          "happiness": 8
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Now 42% of Bucharest adults use AI tools, and your fintech starts generating screens with AI. Your senior role holds for now."
+          },
+          {
+            "year": 2030,
+            "text": "City hall's digital services team hires you as a service designer. The pay is lower than at the fintech, but the job is permanent."
+          },
+          {
+            "year": 2034,
+            "text": "A two-room flat now costs about €716 a month, so you stay in your studio and spend your free Friday at a neighbourhood club."
+          },
+          {
+            "year": 2037,
+            "text": "You design the online vote in which residents decide how a quarter of the city budget is spent."
+          },
+          {
+            "year": 2040,
+            "text": "You move into a flat in a converted office block at a fair rent and design AI public services that keep a human option. You are happy."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bucharest-60+-retired",
+    "ageBand": "60+",
+    "jobFamily": "retired",
+    "place": "bucharest",
+    "label": "Retired city worker",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Retired",
+          "incomeBand": "low",
+          "home": "Your own flat; a neighbour does your shopping",
+          "family": "Married; you and your spouse look after each other; your children visit",
+          "health": "High blood pressure and stiff knees",
+          "happiness": 5.4
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Heating and power bills ease to 95 on the index. Two pensions have to cover medicines and heat."
+          },
+          {
+            "year": 2029,
+            "text": "Stiff knees and high blood pressure slow you down, and you stop the long walks across the city."
+          },
+          {
+            "year": 2034,
+            "text": "Poverty in the capital rises to 5.9%, and like many pensioners you fall behind on bills. A neighbour does your shopping."
+          },
+          {
+            "year": 2040,
+            "text": "You and your spouse still live in your own flat. Life expectancy in the city is 82 years, but your days are short walks and long waits."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Retired",
+          "incomeBand": "low",
+          "home": "Your own flat; you heat one room in winter",
+          "family": "Married; you and your spouse look after each other; your children work abroad",
+          "health": "Weak left side since a small stroke",
+          "happiness": 4.6
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Heating bills jump as the energy index hits 121. Two pensions have to cover medicines and heat."
+          },
+          {
+            "year": 2029,
+            "text": "City hall runs its first alert drill, and neighbours help you stock water and food."
+          },
+          {
+            "year": 2031,
+            "text": "Bills peak 67% above 2026, and the city's help for pensioners covers part of the bill. Months later a small stroke leaves your left side weak."
+          },
+          {
+            "year": 2034,
+            "text": "In the hottest summer on record, with your weak leg, you and your spouse stay inside the flat for weeks."
+          },
+          {
+            "year": 2040,
+            "text": "Energy is still 48% above 2026. Your children work abroad, a neighbour looks in daily, and city help keeps the bills paid."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Retired",
+          "incomeBand": "low",
+          "home": "Shared housing for older people, carer on call",
+          "family": "Married; you and your spouse look after each other; your children visit",
+          "health": "Heart trouble caught early and treated; frail",
+          "happiness": 5
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Energy bills fall to 87 on the index. Two pensions now go on medicines, not heat."
+          },
+          {
+            "year": 2031,
+            "text": "Higher minimum pensions arrive, and the new district heating keeps your flat warm through winter."
+          },
+          {
+            "year": 2035,
+            "text": "Your family doctor's AI screening finds heart trouble early, and treatment starts before anything worse happens."
+          },
+          {
+            "year": 2038,
+            "text": "You and your spouse move into shared housing for older people near your old street, with a carer on call."
+          },
+          {
+            "year": 2040,
+            "text": "Your pension covers the medicines, but you are frail and most days are spent indoors. Loneliness in the city is down to 13%."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bucharest-30-44-office",
+    "ageBand": "30-44",
+    "jobFamily": "office",
+    "place": "bucharest",
+    "label": "Bank branch manager",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Regional manager of six AI-run bank advice centres",
+          "incomeBand": "high",
+          "home": "Your own three-room flat",
+          "family": "Partner; your children are grown or nearly so",
+          "health": "Good, no chronic illness",
+          "happiness": 7
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Your branch merges with two others, and you lead the new digital branch with half the staff and far more software."
+          },
+          {
+            "year": 2030,
+            "text": "The counters close, and you run a hybrid advice centre with 4 staff while banks and back offices cut jobs. City unemployment is 3.8%."
+          },
+          {
+            "year": 2034,
+            "text": "You take on a second advice centre for a raise. Unemployment in the capital peaks at 4.7%, and some of the staff you let go are still looking."
+          },
+          {
+            "year": 2038,
+            "text": "Machines now do 48% of work tasks in the capital. AI agents prepare almost every loan file, and your teams check and sell."
+          },
+          {
+            "year": 2040,
+            "text": "You manage six advice centres on high pay. The money is good, but cutting your own staff year after year wears on you."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Manager of a merged bank branch with 8 staff",
+          "incomeBand": "upper-middle",
+          "home": "Your own three-room flat",
+          "family": "Partner; younger child still at home",
+          "health": "Good, no chronic illness",
+          "happiness": 7.7
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Your branch merges with two others and you take charge. AI spreads slowly as clients cut budgets, so most of your staff stay."
+          },
+          {
+            "year": 2030,
+            "text": "After the city's blackout drills, the branch keeps extra cash on hand for emergencies."
+          },
+          {
+            "year": 2031,
+            "text": "City unemployment rises to 4.5% as the recession hits, and more customers ask to delay their loan payments."
+          },
+          {
+            "year": 2035,
+            "text": "To save on heating, the bank lets back-office staff work from home some days; remote work in the city rises to 6.0%."
+          },
+          {
+            "year": 2040,
+            "text": "You run the branch with 8 staff, well paid and secure. Your younger child still lives at home because rents and jobs are hard."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Manager of a digital bank branch with 8 advisers, on a four-day week",
+          "incomeBand": "upper-middle",
+          "home": "Your own three-room flat",
+          "family": "Partner; your children are grown or nearly so",
+          "health": "Good, no chronic illness",
+          "happiness": 8.2
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Your branch merges with two others, and you lead the new digital branch with fewer staff and far more software."
+          },
+          {
+            "year": 2030,
+            "text": "You send your tellers to evening retraining courses at a university and keep them on as financial advisers."
+          },
+          {
+            "year": 2031,
+            "text": "The bank moves to a four-day week. Your branch is quiet on Fridays, and you spend them in the park or at a club."
+          },
+          {
+            "year": 2034,
+            "text": "Your advisers answer the mortgage and savings questions the AI cannot settle, and the branch earns the best customer ratings in the region."
+          },
+          {
+            "year": 2040,
+            "text": "You manage 8 advisers retrained from tellers, on upper-middle pay. City unemployment is 2.9%, and you are happy."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bucharest-30-44-care",
+    "ageBand": "30-44",
+    "jobFamily": "care",
+    "place": "bucharest",
+    "label": "Clinic assistant",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Dental assistant running AI imaging scans",
+          "incomeBand": "lower-middle",
+          "home": "A rented flat in a southern district",
+          "family": "Partner and grown son at home",
+          "health": "Good, no chronic illness",
+          "happiness": 8
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Your clinic buys AI imaging. You learn to run the scans, and the dentist fits more patients into each day."
+          },
+          {
+            "year": 2031,
+            "text": "Remote work and living alone cut daily contact for many; at the clinic you are often the first person older patients have talked to all week."
+          },
+          {
+            "year": 2035,
+            "text": "Rent reaches €810 a month, so you stay in your older flat rather than move closer to work."
+          },
+          {
+            "year": 2037,
+            "text": "Life expectancy in the city reaches 81.5 years and more older patients come for implants. Your pay rises, but more slowly than rent."
+          },
+          {
+            "year": 2040,
+            "text": "You run scans and prepare patients on a lower-middle income. With your family together under one roof, you are happy."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Dental assistant at the same clinic",
+          "incomeBand": "lower-middle",
+          "home": "A rented flat in a southern district",
+          "family": "Partner and grown son at home",
+          "health": "Good, no chronic illness",
+          "happiness": 6.4
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Heating bills jump, and patients put off check-ups they can no longer afford."
+          },
+          {
+            "year": 2028,
+            "text": "Poverty risk in the capital rises to 5.5%, and more patients ask to pay in instalments."
+          },
+          {
+            "year": 2034,
+            "text": "Heat and fine dust at 14.6 µg/m³ strain the hospitals, and the clinic shortens its summer hours."
+          },
+          {
+            "year": 2037,
+            "text": "Energy is still 49% above 2026. You do the same job at the same clinic, on much the same pay as in 2026."
+          },
+          {
+            "year": 2040,
+            "text": "Your family lives together in a small rented flat. Bills stay high and the city feels tense, but you get by."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Dental hygienist at a neighbourhood clinic",
+          "incomeBand": "middle",
+          "home": "A rented flat in a southern district",
+          "family": "Partner and grown son at home",
+          "health": "Good, no chronic illness",
+          "happiness": 8.1
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Last year's tax rises squeeze your pay, though heating bills fall by winter."
+          },
+          {
+            "year": 2030,
+            "text": "You use your new yearly retraining account for a dental-hygienist course, studying in the evenings after your shifts."
+          },
+          {
+            "year": 2032,
+            "text": "You qualify as a dental hygienist and move up to a middle income."
+          },
+          {
+            "year": 2037,
+            "text": "AI software now writes up your patient notes, so more of each appointment goes on the patient."
+          },
+          {
+            "year": 2040,
+            "text": "Housing takes about 27% of income and your family lives under one roof. You are happy."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bucharest-30-44-trades",
+    "ageBand": "30-44",
+    "jobFamily": "trades",
+    "place": "bucharest",
+    "label": "Construction worker",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Fitter assembling factory-built flats for a modular builder",
+          "incomeBand": "low",
+          "home": "Shared room in a southern district",
+          "family": "Partner and child live in your home town",
+          "health": "Good, no chronic illness",
+          "happiness": 5
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "You pour concrete on a new block six days a week and send money home. A bed in a shared room keeps your costs down."
+          },
+          {
+            "year": 2029,
+            "text": "In the long heatwave your site starts at dawn. Bucharest gains 12,500 people from migration this year, many of them building workers like you."
+          },
+          {
+            "year": 2034,
+            "text": "Your firm tries a brick-laying robot on site. It is slower than the crew for now, but everyone sees where it is heading."
+          },
+          {
+            "year": 2037,
+            "text": "Work thins out, so you move to a cheaper shared room and send home less than before."
+          },
+          {
+            "year": 2040,
+            "text": "As building hires again, you assemble factory-built flats for less than you earned pouring concrete. Your family is far away, and you feel low."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Concrete worker at a military base, on a one-year contract",
+          "incomeBand": "low",
+          "home": "Shared room",
+          "family": "Partner and child in your home town, seen only on video",
+          "health": "Good, no chronic illness",
+          "happiness": 4.5
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Firms slow new projects as costs rise. You still pour concrete six days a week and send money home."
+          },
+          {
+            "year": 2030,
+            "text": "In the heatwave above 38 °C your site starts at 5 in the morning and stops at noon, and your pay drops with the hours."
+          },
+          {
+            "year": 2034,
+            "text": "In the hottest summer on record, work on your site slows while the firm waits to be paid."
+          },
+          {
+            "year": 2037,
+            "text": "You cannot afford the trip home, and you see your family only on video."
+          },
+          {
+            "year": 2040,
+            "text": "You pour concrete for barracks at a military base on a short contract. After what you send home, you are below the poverty line, and you feel stuck."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Rooftop solar installer on tower blocks",
+          "incomeBand": "lower-middle",
+          "home": "Shared flat in a southern district",
+          "family": "Partner and child live in your home town",
+          "health": "Good, no chronic illness",
+          "happiness": 6.8
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "The new city council backs an affordable-housing programme on city land, and your firm wins part of the work."
+          },
+          {
+            "year": 2030,
+            "text": "You sign on for another year and stay on, though visits home grow rarer."
+          },
+          {
+            "year": 2034,
+            "text": "Your housing project nears its end with no new contract signed, so you take a free course in solar fitting."
+          },
+          {
+            "year": 2036,
+            "text": "Solar panels now cover a third of tower-block roofs. You join a crew fitting them, on less than you earned pouring concrete."
+          },
+          {
+            "year": 2040,
+            "text": "You fit rooftop solar on lower-middle pay. The work is steady and you save for a house back home, though you miss your family."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bucharest-45-59-transport",
+    "ageBand": "45-59",
+    "jobFamily": "transport",
+    "place": "bucharest",
+    "label": "Ride-hailing driver",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Stopped driving after a heart attack; on a small disability pension",
+          "incomeBand": "low",
+          "home": "Your own flat in a western district",
+          "family": "Partner; grown child moved back home",
+          "health": "Heart condition, on daily medication",
+          "happiness": 6.7
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Fuel bills ease after the oil shock, but fares stay flat, so you still drive until midnight."
+          },
+          {
+            "year": 2030,
+            "text": "You switch to an electric car leased through the app. Running costs fall, yet you earn about the same as in 2026 for the same hours."
+          },
+          {
+            "year": 2035,
+            "text": "Self-driving buses are tested on airport routes, the fares that pay best. You wonder how long app driving will last."
+          },
+          {
+            "year": 2036,
+            "text": "A heart attack puts you in hospital. You recover, but doctors tell you to stop driving, and you get a small disability pension."
+          },
+          {
+            "year": 2040,
+            "text": "You live on a small disability pension. Rent has reached €900 a month, so your grown child moves back in with you."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Part-time ride-hailing driver on top of a small disability pension",
+          "incomeBand": "low",
+          "home": "Your own flat in a western district",
+          "family": "Partner, still working",
+          "health": "Heart condition; tires easily",
+          "happiness": 4.9
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Fuel and heating jump as the energy index hits 121. Fares don't, so you drive until midnight to earn what you made the year before."
+          },
+          {
+            "year": 2028,
+            "text": "Poverty risk in the capital rises to 5.5%, and fewer passengers can afford a ride. You work longer for the same money."
+          },
+          {
+            "year": 2030,
+            "text": "In the heatwave above 38 °C you drive at night, when the car is cooler and the fares are fewer."
+          },
+          {
+            "year": 2034,
+            "text": "In the hottest summer on record, chest pains at the wheel send you to hospital. Doctors find heart disease and grant a small disability pension, but you keep driving."
+          },
+          {
+            "year": 2040,
+            "text": "Energy is still 48% above 2026. You drive part-time at night to avoid the heat, in the old petrol car you cannot replace. Your partner still works too."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "You supervise self-driving shuttles part-time",
+          "incomeBand": "lower-middle",
+          "home": "Your own flat in a western district",
+          "family": "Partner; grown child lives nearby",
+          "health": "Heart condition, well controlled",
+          "happiness": 6.9
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "The new metro line to the airport takes some of your best fares, and you drive 10 hours a day to the hospitals and stations instead."
+          },
+          {
+            "year": 2032,
+            "text": "Taxis and delivery vans go electric fast, and you switch to an electric car through the app."
+          },
+          {
+            "year": 2035,
+            "text": "Your family doctor's AI screening finds heart trouble early, and you start treatment before anything worse happens."
+          },
+          {
+            "year": 2037,
+            "text": "Self-driving shuttles join the bus network in two districts. You take the course to supervise them and leave app driving."
+          },
+          {
+            "year": 2040,
+            "text": "You supervise shuttles two days a week. The average commute is down to 30 minutes; you feel all right and count the years to your pension."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bucharest-30-44-education",
+    "ageBand": "30-44",
+    "jobFamily": "education",
+    "place": "bucharest",
+    "label": "Secondary-school teacher",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Maths teacher; AI tutors run the drills, you run projects and exams",
+          "incomeBand": "middle",
+          "home": "Your own flat in Bucharest",
+          "family": "You live with your partner and a teenage child",
+          "health": "Good, no chronic illness",
+          "happiness": 6.6
+        },
+        "path": [
+          {
+            "year": 2030,
+            "text": "Shared-service centres cut accounting and support staff, and your partner takes a lower-paid job. Your salary now pays most of the mortgage."
+          },
+          {
+            "year": 2031,
+            "text": "AI tutors take over drills at your school, and you move to projects and oral exams."
+          },
+          {
+            "year": 2032,
+            "text": "Housing now takes 32.6% of income in the city, and the mortgage squeezes the family budget."
+          },
+          {
+            "year": 2035,
+            "text": "Your partner finds steady work again; you take on a head-of-department role."
+          },
+          {
+            "year": 2040,
+            "text": "Housing takes a big share of income, but you teach maths and lead your department; life is ok."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Teaching assistant abroad, awaiting teacher recognition",
+          "incomeBand": "middle",
+          "home": "A rented flat in a western European capital",
+          "family": "You live with your partner and a teenage child",
+          "health": "Good, no chronic illness",
+          "happiness": 6.5
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Heating bills jump, and teachers' pay is frozen."
+          },
+          {
+            "year": 2029,
+            "text": "More of your pupils struggle with anxiety, while waiting lists for mental-health care grow."
+          },
+          {
+            "year": 2033,
+            "text": "Your pay falls behind prices and many of your former pupils leave for western Europe after university. You start evening language lessons."
+          },
+          {
+            "year": 2035,
+            "text": "Your family moves abroad for your partner's job. Your teaching licence is not yet recognised, so you work as a teaching assistant."
+          },
+          {
+            "year": 2040,
+            "text": "Schools back home have merged as pupil numbers fell. You are safer and better paid abroad, but still working below your training."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Maths teacher leading your school's AI-era maths course",
+          "incomeBand": "middle",
+          "home": "Your own flat in Bucharest",
+          "family": "You live with your partner and a teenage child",
+          "health": "Good, no chronic illness",
+          "happiness": 7.4
+        },
+        "path": [
+          {
+            "year": 2030,
+            "text": "Your partner retrains in AI audit through evening university courses, and you run the evenings at home alone."
+          },
+          {
+            "year": 2032,
+            "text": "Four-day weeks spread, and your partner does the school run on Fridays. AI tools now check the drills, so you mark less."
+          },
+          {
+            "year": 2034,
+            "text": "Machines now do over a third of tasks in the city, and your school rewrites its maths course around AI. You lead the change."
+          },
+          {
+            "year": 2035,
+            "text": "You roll the new course out to other schools in your sector."
+          },
+          {
+            "year": 2040,
+            "text": "You teach maths and lead your school's AI-era maths course on a middle income. City unemployment is 2.9%, and you are happy with your life."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bucharest-18-29-student",
+    "ageBand": "18-29",
+    "jobFamily": "student",
+    "place": "bucharest",
+    "label": "Computer science student",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Site operations lead at a data centre",
+          "incomeBand": "upper-middle",
+          "home": "A rented flat in a western district",
+          "family": "You live with your partner",
+          "health": "Good, no chronic illness",
+          "happiness": 8.4
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Outsourcing firms stop hiring juniors and youth unemployment rises to 12.9%. You keep your weekend café job through your studies."
+          },
+          {
+            "year": 2030,
+            "text": "You graduate and are hired as a junior engineer at a data centre outside the city, not as a coder. Many classmates are still looking."
+          },
+          {
+            "year": 2032,
+            "text": "Youth unemployment in the city reaches 19.6%, but your site keeps hiring as new AI clients sign up."
+          },
+          {
+            "year": 2035,
+            "text": "New server farms around the capital strain the grid, and you manage contractors on the night shift."
+          },
+          {
+            "year": 2040,
+            "text": "You lead site operations on upper-middle pay. You rent a flat with your partner and are happy with your work and your life."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Software engineer on drone and radar systems",
+          "incomeBand": "middle",
+          "home": "A rented flat in a western district",
+          "family": "You live with your partner",
+          "health": "Good, no chronic illness",
+          "happiness": 7.6
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "IT and outsourcing firms freeze hiring, and youth unemployment rises to 14.8%. You keep your café job through your studies."
+          },
+          {
+            "year": 2030,
+            "text": "You graduate and join a small cybersecurity firm, one of the few hiring juniors."
+          },
+          {
+            "year": 2033,
+            "text": "Software firms turn to defence work, and yours wins drone and radar contracts."
+          },
+          {
+            "year": 2036,
+            "text": "During a national air-defence drill, sirens sound and you spend an hour in a metro shelter with your team."
+          },
+          {
+            "year": 2040,
+            "text": "You write drone and radar software in a secure job on a middle income. You rent a flat with your partner and are happy."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "AI auditor for the city's transport systems, on a four-day week",
+          "incomeBand": "upper-middle",
+          "home": "A rented flat near a metro station",
+          "family": "You live with your partner",
+          "health": "Good, no chronic illness",
+          "happiness": 8.5
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Back offices cut junior jobs as AI handles support work, and older students warn you that starter jobs are scarce."
+          },
+          {
+            "year": 2030,
+            "text": "You graduate and a bank hires you to test its AI models under EU rules. You move out of your parents' flat into a shared one."
+          },
+          {
+            "year": 2033,
+            "text": "City hall starts using AI to plan traffic lights and bus routes, and you join a team that checks it for errors."
+          },
+          {
+            "year": 2037,
+            "text": "Self-driving shuttles join the bus network in two districts, and your team checks how safely they run."
+          },
+          {
+            "year": 2040,
+            "text": "You audit the city's transport AI on upper-middle pay and a four-day week. You live with your partner near the metro and are happy."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bucharest-45-59-public",
+    "ageBand": "45-59",
+    "jobFamily": "public",
+    "place": "bucharest",
+    "label": "Social worker",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Retired social worker",
+          "incomeBand": "lower-middle",
+          "home": "Your own flat; you live alone",
+          "family": "Widowed; no one else at home",
+          "health": "Good for your age",
+          "happiness": 6.8
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "You lose the parent you cared for at home, and your flat goes quiet."
+          },
+          {
+            "year": 2030,
+            "text": "Your office brings in AI case management that ranks cases by risk. You often think it ranks them wrong."
+          },
+          {
+            "year": 2036,
+            "text": "Now 41.6% of the city's homes have one resident, yours among them. You talk to an AI companion most evenings."
+          },
+          {
+            "year": 2038,
+            "text": "Pension age comes, for some of you a few years later, and you retire; your pension is smaller than your salary but covers the bills."
+          },
+          {
+            "year": 2040,
+            "text": "You walk to the market each day and read with a library group. Your days are quiet, but you manage."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Retired; food-bank volunteer",
+          "incomeBand": "low",
+          "home": "Your own flat; you heat one room in winter",
+          "family": "Widowed; you live alone",
+          "health": "Fair for your age",
+          "happiness": 4.7
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Heating bills jump, and more of your older clients need help paying them."
+          },
+          {
+            "year": 2031,
+            "text": "Bills peak 67% above 2026 and your caseload swells with people who cannot pay."
+          },
+          {
+            "year": 2032,
+            "text": "Food banks open in every sector of the city as poverty climbs to 6.9%, and you help set one up."
+          },
+          {
+            "year": 2037,
+            "text": "Pension age comes, for some of you a few years later, and you retire on a small public pension, and volunteer three days a week at the food bank."
+          },
+          {
+            "year": 2040,
+            "text": "Your pension keeps you just above the poverty line. You heat one room, and the cold winters and quiet evenings weigh on you."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Retired; you run a club for older people",
+          "incomeBand": "lower-middle",
+          "home": "Your own flat; you live alone",
+          "family": "Widowed; club friends nearby",
+          "health": "Good for your age",
+          "happiness": 6.9
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "You lose the parent you cared for at home. You take a week off, then go back to your caseload."
+          },
+          {
+            "year": 2031,
+            "text": "The city tops up benefits and hires more staff, and your caseload falls."
+          },
+          {
+            "year": 2032,
+            "text": "Neighbourhood clubs fill the free Friday, and you start one for older people in a room your district lends you."
+          },
+          {
+            "year": 2038,
+            "text": "Pension age comes, for some of you a few years later, and you retire, and give more time to the club. Shared housing for older people spreads, and you help several members move in."
+          },
+          {
+            "year": 2040,
+            "text": "Your modest pension covers the bills. Club members visit in the week, though some evenings alone are long."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bucharest-45-59-services",
+    "ageBand": "45-59",
+    "jobFamily": "services",
+    "place": "bucharest",
+    "label": "Restaurant owner",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Part-time cook in a delivery kitchen, after the platform let you go",
+          "incomeBand": "low",
+          "home": "Your own flat in a central district",
+          "family": "Partner, whose salary carries the home; one child at home",
+          "health": "Good, no chronic illness",
+          "happiness": 5
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Well-paid tech staff bid up rents in the centre, and your restaurant lease rises sharply. You raise prices, and the tables thin out."
+          },
+          {
+            "year": 2029,
+            "text": "You close your restaurants. As delivery robots start on the pavements, a delivery-kitchen chain hires you to run its kitchens."
+          },
+          {
+            "year": 2033,
+            "text": "Machines now do 40.3% of work tasks in the city. Robots cook the standard dishes, and you manage staff and suppliers on high pay."
+          },
+          {
+            "year": 2038,
+            "text": "A delivery platform buys the chain, its AI plans every order and rota, and you are let go with the other managers."
+          },
+          {
+            "year": 2040,
+            "text": "You cook part-time in a delivery kitchen for a fraction of your old pay. Your partner's salary carries the home, and you feel pushed out of your trade."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Part-time canteen cook, after a catering firm took over",
+          "incomeBand": "low",
+          "home": "Your own flat in a central district",
+          "family": "Partner, whose salary carries the home; grown children at home",
+          "health": "Good, no chronic illness",
+          "happiness": 4.6
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "After the energy shock, friends meet at home as going out gets pricey. Your restaurants are often half empty."
+          },
+          {
+            "year": 2029,
+            "text": "You close the restaurants and sell the kitchen equipment to pay your suppliers."
+          },
+          {
+            "year": 2032,
+            "text": "As state money moves to defence, you take a job running a canteen at a military base, for a fraction of your old income."
+          },
+          {
+            "year": 2038,
+            "text": "New jobs in the city are mostly in defence, care and public services. Your canteen grows, but your pay does not."
+          },
+          {
+            "year": 2040,
+            "text": "A national catering firm took over the canteen in 2039 and brought its own managers. You stay on as a part-time cook, on far less."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Catering manager at a public hospital, on regular hours",
+          "incomeBand": "middle",
+          "home": "Your own flat in a central district",
+          "family": "Partner; youngest child still at home",
+          "health": "Good, no chronic illness",
+          "happiness": 6.9
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Last year's tax rises squeeze your margins and your customers' spending, and you still can't find cooks."
+          },
+          {
+            "year": 2029,
+            "text": "You sell your restaurants and take an evening course in institutional catering, living on the money from the sale."
+          },
+          {
+            "year": 2031,
+            "text": "Life expectancy in the city reaches 80.4 years and a new emergency hospital opens in the south. It hires you to run its catering, for far less than the restaurants once made."
+          },
+          {
+            "year": 2034,
+            "text": "AI plans the patients' diets and orders, and you manage the cooks and hygiene checks. You are home for dinner most nights."
+          },
+          {
+            "year": 2040,
+            "text": "You run hospital catering on a steady middle salary and plan to work until 65. You are settled, if not thrilled."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bucharest-45-59-farming",
+    "ageBand": "45-59",
+    "jobFamily": "farming",
+    "place": "bucharest",
+    "label": "Greenhouse vegetable grower",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Greenhouse grower on a smaller plot, selling to restaurants",
+          "incomeBand": "middle",
+          "home": "Your own house by your greenhouses on the city's edge",
+          "family": "Partner; grown children in the city",
+          "health": "Good; stiff knees",
+          "happiness": 7.9
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Energy prices for households ease to 95 on the index, and heating your greenhouses on the city's edge costs less this winter."
+          },
+          {
+            "year": 2030,
+            "text": "Drought and heat hit farms across Romania. You fit sensors that water each row only when it needs it."
+          },
+          {
+            "year": 2035,
+            "text": "New data centres around the capital strain the grid, and a developer buys half your land for one, at a price no harvest could match."
+          },
+          {
+            "year": 2038,
+            "text": "Output per person in the capital reaches $147,540. Restaurants in the north pay well for fresh local vegetables."
+          },
+          {
+            "year": 2040,
+            "text": "You grow on the half you kept with one helper and have money put by. None of your children wants to take the plot over."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Market gardener, summer crops only",
+          "incomeBand": "lower-middle",
+          "home": "Your own house by your greenhouses on the city's edge",
+          "family": "Partner; one grown child works abroad",
+          "health": "Back pain from heavy work",
+          "happiness": 6.3
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "The energy index jumps to 121, and heating your greenhouses through winter costs far more."
+          },
+          {
+            "year": 2031,
+            "text": "Energy peaks at 167 on the index. You leave the greenhouses cold from November to March and grow only in the warm months."
+          },
+          {
+            "year": 2033,
+            "text": "Drought dries the Danube plain and crops fail across Romania. Your watered vegetables fetch higher prices at city markets."
+          },
+          {
+            "year": 2038,
+            "text": "Flash floods after record rain swamp your lowest greenhouse and wash out the seedlings."
+          },
+          {
+            "year": 2040,
+            "text": "Energy is still 48% above 2026. You grow summer crops with your partner, sell at a city market, and get by."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Greenhouse grower, part-time, renting half to a younger grower",
+          "incomeBand": "middle",
+          "home": "Your own house by your greenhouses on the city's edge",
+          "family": "Partner; grandchildren visit at weekends",
+          "health": "Good for your age",
+          "happiness": 7.9
+        },
+        "path": [
+          {
+            "year": 2030,
+            "text": "Real energy bills are about 14% lower than in 2026, and you heat the greenhouses all winter."
+          },
+          {
+            "year": 2032,
+            "text": "Bucharest and Ilfov agree a joint plan that sets building rules for the city's edge, and your plot stays farmland."
+          },
+          {
+            "year": 2036,
+            "text": "You put solar panels on your packing shed. Real energy prices in the capital are about 17% below 2026."
+          },
+          {
+            "year": 2037,
+            "text": "In a heatwave you add shade nets and water at night, and the crop comes through."
+          },
+          {
+            "year": 2040,
+            "text": "You rent half the greenhouses to a younger grower and work three days a week. Your income is steady, and you are content."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bucharest-60+-care",
+    "ageBand": "60+",
+    "jobFamily": "care",
+    "place": "bucharest",
+    "label": "Home-care nurse",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Retired nurse",
+          "incomeBand": "lower-middle",
+          "home": "Your own flat; you live alone",
+          "family": "Widowed; two grown children in the city",
+          "health": "New knee; high blood pressure, managed",
+          "happiness": 7
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Past 60, you still visit older patients at home as a nurse. Heating bills ease to 95 on the index, which helps."
+          },
+          {
+            "year": 2030,
+            "text": "You retire. Care work in the city is now often done by workers from abroad, and some of them call you for advice."
+          },
+          {
+            "year": 2034,
+            "text": "Poverty in the capital rises to 5.9% as more pensioners fall behind. Owning your flat keeps you clear of it."
+          },
+          {
+            "year": 2037,
+            "text": "Your knee needs replacing. Private AI clinics offer it fast for a fee; you pay part from savings and get it done."
+          },
+          {
+            "year": 2040,
+            "text": "You live alone with a new knee. An AI device checks your blood pressure daily, and your children call more often than they visit."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Retired nurse; neighbours pay a little for injections",
+          "incomeBand": "low",
+          "home": "Your own flat, one room heated in winter",
+          "family": "Widowed; children work abroad",
+          "health": "Knee replaced after a long wait",
+          "happiness": 5.2
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Past 60, you still do home visits as a nurse, and the jump in heating bills makes you glad of the pay."
+          },
+          {
+            "year": 2030,
+            "text": "Hospitals are short of staff as doctors and nurses keep emigrating. Your service asks you to stay on, and you do."
+          },
+          {
+            "year": 2032,
+            "text": "You finally retire. Food banks open in every sector of the city, and you send older neighbours to them."
+          },
+          {
+            "year": 2034,
+            "text": "In the hottest summer on record, hospitals fill with heatstroke cases and your knee operation is postponed."
+          },
+          {
+            "year": 2040,
+            "text": "Your knee was finally replaced on the public list. Neighbours pay you a little for injections and blood-pressure checks, which keeps you busy."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "Retired nurse; volunteers at a neighbourhood club",
+          "incomeBand": "lower-middle",
+          "home": "Your own flat",
+          "family": "Widowed; children and grandchildren nearby",
+          "health": "New hip; good for your age",
+          "happiness": 7.1
+        },
+        "path": [
+          {
+            "year": 2027,
+            "text": "Past 60, you still do home-care rounds as a nurse. Heating bills fall by winter, which helps."
+          },
+          {
+            "year": 2030,
+            "text": "You retire, then come back two days a week to train new care workers, many of them from abroad."
+          },
+          {
+            "year": 2035,
+            "text": "Robot-assisted surgery is now covered by public insurance, and your hip replacement comes after a short wait."
+          },
+          {
+            "year": 2038,
+            "text": "Shared housing for older people spreads. You visit friends who have moved in and think about it for later."
+          },
+          {
+            "year": 2040,
+            "text": "You stay in your own flat and walk to a neighbourhood club. Your pension covers the bills, and your grandchildren visit at weekends."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bucharest-18-29-services",
+    "ageBand": "18-29",
+    "jobFamily": "services",
+    "place": "bucharest",
+    "label": "Café and delivery worker",
+    "futures": {
+      "ai-boom": {
+        "snapshot": {
+          "job": "Technician servicing delivery robots",
+          "incomeBand": "lower-middle",
+          "home": "Shared rented flat",
+          "family": "Partner, no children",
+          "health": "Good, no chronic illness",
+          "happiness": 6.9
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Co-working spaces replace corporate floors and your café loses its office crowd, so you deliver food by e-bike full time."
+          },
+          {
+            "year": 2029,
+            "text": "Delivery robots start on pavements in the north of the city, taking many of the short grocery runs."
+          },
+          {
+            "year": 2032,
+            "text": "Youth unemployment in the city reaches 19.6%, and more young people compete for every delivery slot."
+          },
+          {
+            "year": 2039,
+            "text": "Robot-maintenance courses fill up as jobs return. You take one and start repairing the delivery robots."
+          },
+          {
+            "year": 2040,
+            "text": "You service delivery robots on night shifts and share a flat with your partner. Rent is €900 a month, but the work is steady."
+          }
+        ]
+      },
+      "fractured": {
+        "snapshot": {
+          "job": "Shift supervisor at a discount supermarket",
+          "incomeBand": "lower-middle",
+          "home": "Your parents' flat",
+          "family": "Single",
+          "health": "Good, no chronic illness",
+          "happiness": 6.5
+        },
+        "path": [
+          {
+            "year": 2028,
+            "text": "Friends meet at home as going out gets pricey, and the café cuts your shifts, so you do more food deliveries."
+          },
+          {
+            "year": 2031,
+            "text": "Unemployment climbs to 4.5% as retailers cut staff. The café closes, and deliveries are now your only work."
+          },
+          {
+            "year": 2033,
+            "text": "More people now leave the capital than arrive, and many of your friends move to western Europe."
+          },
+          {
+            "year": 2038,
+            "text": "You become a shift supervisor at a discount supermarket, steadier than delivery but still poorly paid."
+          },
+          {
+            "year": 2040,
+            "text": "You still live with your parents to save on bills, and 19.0% of residents often feel lonely. You get by."
+          }
+        ]
+      },
+      "managed": {
+        "snapshot": {
+          "job": "You run a small café with your partner",
+          "incomeBand": "middle",
+          "home": "Rented two-room flat near the metro",
+          "family": "Partner and a young child",
+          "health": "Good, no chronic illness",
+          "happiness": 7.9
+        },
+        "path": [
+          {
+            "year": 2030,
+            "text": "Universities open evening retraining courses in data, energy and care. You stay in hospitality instead, and give up the deliveries."
+          },
+          {
+            "year": 2031,
+            "text": "Four-day weeks fill cafés on Fridays, and you become a shift manager."
+          },
+          {
+            "year": 2033,
+            "text": "You use your retraining account for a small-business course. The M5 extension opens and the metro reaches 102 km."
+          },
+          {
+            "year": 2036,
+            "text": "You and your partner open a small café near one of the new metro stations."
+          },
+          {
+            "year": 2040,
+            "text": "The café is busy and housing takes about 27% of income. Births in the city are up, and one of them is your child."
+          }
+        ]
+      }
+    }
+  }
+]

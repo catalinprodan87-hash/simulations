@@ -38,7 +38,9 @@ export async function expectTouchTargets(page: Page) {
         if (p && (p.textContent ?? '').trim().length > (el.textContent ?? '').trim().length) continue;
       }
       if (el.tagName === 'INPUT' && (el as HTMLInputElement).type === 'hidden') continue;
-      const r = el.getBoundingClientRect();
+      // A checkbox or radio inside its label is tapped through the whole label, so the label is the target.
+      const label = el.tagName === 'INPUT' && /^(radio|checkbox)$/.test((el as HTMLInputElement).type) ? el.closest('label') : null;
+      const r = (label ?? el).getBoundingClientRect();
       if (r.width === 0 || r.height === 0) continue;
       if (r.width < 43.5 || r.height < 43.5) {
         out.push(`${el.tagName.toLowerCase()} "${(el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 40)}" ${Math.round(r.width)}×${Math.round(r.height)}`);

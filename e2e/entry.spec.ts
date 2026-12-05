@@ -56,7 +56,7 @@ test('a story choice plays that story, and Jump into Explore here selects its fu
 test('Your 2040, Compare, Reality check and unknown pages do not crash', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('./#/sim/mankind-2040/you');
-  await expect(page.getByText('Your 2040 is coming soon.')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Your 2040' })).toBeVisible();
   await page.goto('./#/sim/mankind-2040/compare');
   await expect(page.getByRole('heading', { level: 1, name: 'Compare futures' })).toBeVisible();
   await page.goto('./#/sim/mankind-2040/reality');
@@ -71,11 +71,12 @@ test('Your 2040, Compare, Reality check and unknown pages do not crash', async (
 test('coming-soon and not-found screens fit the screen and lead somewhere real', async ({ page }, testInfo) => {
   const errors = watchErrors(page);
 
-  // A future without a story file falls back to coming soon. The dev server answers a missing file with its HTML
-  // fallback (story.spec.ts covers a real 404).
-  await page.route('**/futures/ai-boom/story.json', (route) =>
-    route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>fallback</title>' }),
-  );
+  // A future without a story file, and a simulation without archetypes.json, fall back to coming soon. The dev server
+  // answers a missing file with its HTML fallback (story.spec.ts covers a real 404). Both are routed before the first
+  // load, because the app keeps the loaded data for the rest of the visit.
+  const fallback = { status: 200, contentType: 'text/html', body: '<!doctype html><title>fallback</title>' };
+  await page.route('**/futures/ai-boom/story.json', (route) => route.fulfill(fallback));
+  await page.route('**/mankind-2040/archetypes.json', (route) => route.fulfill(fallback));
   await page.goto('./#/sim/mankind-2040/story/ai-boom');
   await expect(page.getByText('Story mode is coming soon.')).toBeVisible();
   await expectNoHorizontalScroll(page);

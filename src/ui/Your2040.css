@@ -1,0 +1,129 @@
+.you__form {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.you__group {
+  margin: 0;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  min-width: 0;
+}
+
+.you__legend {
+  padding: 0 4px;
+  font-size: var(--step--1);
+  font-weight: 750;
+}
+
+.you__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.you__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.you__option input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--cobalt);
+}
+
+.you__option:has(input:checked) {
+  border-color: var(--cobalt);
+  font-weight: 650;
+}
+
+.you__option:has(input:focus-visible) {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.you__submit {
+  min-height: 48px;
+  padding: 0 20px;
+  justify-self: start;
+  font: inherit;
+  font-weight: 750;
+  color: var(--paper);
+  background: var(--cobalt);
+  border: 2px solid var(--cobalt);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.you__heading {
+  margin: 0 0 8px;
+  font-size: var(--step-2);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.you__heading:focus {
+  outline: none;
+}
+
+.you__nowrap {
+  white-space: nowrap;
+}
+
+.you__caveat {
+  margin: 0 0 16px;
+  color: var(--slate);
+}
+
+/* The columns are a list here (Compare uses a div), so drop the list's own indent. */
+.you__results .compare__cols {
+  margin: 0;
+  padding: 0;
+}
+
+.you__col {
+  list-style: none;
+}
+
+.you__facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 8px 0 12px;
+}
+
+.you__facts dt {
+  font-size: var(--step--1);
+  font-weight: 650;
+  color: var(--slate);
+}
+
+.you__facts dd {
+  margin: 0;
+}
+
+.you__path-title {
+  margin: 0 0 4px;
+  font-size: var(--step--1);
+  font-weight: 750;
+}
+
+.you__path {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}

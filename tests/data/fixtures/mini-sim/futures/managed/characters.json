@@ -14,7 +14,7 @@
       "family": "Lives with family",
       "bio": "Amara is a nurse."
     },
-    "archetype": "a01",
+    "archetype": "world-30-44-care",
     "years": {
       "2026": "Amara starts 2026 as a nurse.",
       "2027": "Amara, 2027 in managed.",
@@ -48,7 +48,7 @@
       "family": "Lives with family",
       "bio": "Ion is a farmer."
     },
-    "archetype": "a01",
+    "archetype": "romania-45-59-care",
     "years": {
       "2026": "Ion starts 2026 as a farmer.",
       "2027": "Ion, 2027 in managed.",
@@ -82,7 +82,7 @@
       "family": "Lives with family",
       "bio": "Ilinca is a developer."
     },
-    "archetype": "a01",
+    "archetype": "bucharest-18-29-care",
     "years": {
       "2026": "Ilinca starts 2026 as a developer.",
       "2027": "Ilinca, 2027 in managed.",

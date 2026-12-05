@@ -1,6 +1,19 @@
-import type { Confidence, Level } from '../data/schema';
+import type { AgeBand, Confidence, IncomeBand, JobFamily, Level } from '../data/schema';
 
 export const LEVEL_NAMES: Record<Level, string> = { world: 'World', romania: 'Romania', bucharest: 'Bucharest' };
+
+/** Your 2040: where the reader lives. World archetypes describe someone outside Romania, Romania ones outside Bucharest. */
+export const PLACE_CHOICES: Record<Level, string> = {
+  world: 'Elsewhere in the world',
+  romania: 'Romania, outside Bucharest',
+  bucharest: 'Bucharest',
+};
+/** The same places inside a sentence: "…aged 30–44 today, elsewhere in the world". */
+export const PLACE_PHRASES: Record<Level, string> = {
+  world: 'elsewhere in the world',
+  romania: 'in Romania, outside Bucharest',
+  bucharest: 'in Bucharest',
+};
 
 export const CONFIDENCE_LABELS: Record<Confidence, string> = {
   projection: 'Projection',
@@ -26,3 +39,28 @@ export function formatCompact(v: number): string {
   if (Math.abs(parseFloat(out)) >= 100) out = COMPACT_0.format(v);
   return out === '-0' ? '0' : out;
 }
+
+/** Age bands are the person's age in 2026; shown with an en dash. */
+export const AGE_BAND_LABELS: Record<AgeBand, string> = { '18-29': '18–29', '30-44': '30–44', '45-59': '45–59', '60+': '60+' };
+
+export const JOB_FAMILY_LABELS: Record<JobFamily, string> = {
+  office: 'Office and admin',
+  tech: 'Tech and IT',
+  trades: 'Skilled trades and factory',
+  transport: 'Transport and logistics',
+  care: 'Health and care',
+  education: 'Teaching and education',
+  services: 'Shops, hotels and services',
+  public: 'Public sector',
+  farming: 'Farming',
+  student: 'Student',
+  retired: 'Retired',
+};
+
+export const INCOME_BAND_LABELS: Record<IncomeBand, string> = {
+  low: 'Low income',
+  'lower-middle': 'Lower-middle income',
+  middle: 'Middle income',
+  'upper-middle': 'Upper-middle income',
+  high: 'High income',
+};

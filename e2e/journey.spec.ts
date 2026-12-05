@@ -52,10 +52,15 @@ test('the whole journey: home, entry, story pick, explore, Bucharest, a person, 
   await openPanel(page); // a fresh Explore starts at peek on a phone
   await expect(page.getByRole('heading', { level: 2, name: /: Bucharest$/ })).toBeVisible();
 
-  // Your 2040 (coming soon), then the Reality check, through the entry screen.
+  // Your 2040, then the Reality check, through the entry screen.
   await page.getByRole('link', { name: 'Mankind 2040 home' }).click();
   await page.getByRole('link', { name: /Your 2040/ }).click();
-  await expect(page.getByText('Your 2040 is coming soon.')).toBeVisible();
+  await page.getByRole('group', { name: 'Your age today' }).getByText('30–44').click();
+  await page.getByRole('group', { name: 'Your work' }).getByText('Office and admin').click();
+  await page.getByRole('group', { name: 'Where you live' }).getByText('Bucharest', { exact: true }).click();
+  await page.getByRole('button', { name: 'Show my 2040' }).click();
+  await expect(page.getByRole('heading', { level: 2, name: /^Someone like you/ })).toBeFocused();
+  await expect(page.locator('.you__col')).toHaveCount(3);
   await expectTouchTargets(page);
   await page.getByRole('link', { name: /Mankind 2040|Back/ }).first().click();
   await page.getByRole('link', { name: 'Reality check' }).click();

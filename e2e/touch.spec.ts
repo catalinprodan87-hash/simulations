@@ -8,7 +8,7 @@ const SCREENS: [string, string, string | RegExp][] = [
   ['compare', './#/sim/mankind-2040/compare', 'Mankind 2040'],
   ['reality', './#/sim/mankind-2040/reality', 'Mankind 2040'],
   ['story', './#/sim/mankind-2040/story/ai-boom', /Scene 1 of/],
-  ['coming-soon your 2040', './#/sim/mankind-2040/you', /coming soon/i],
+  ['your 2040', './#/sim/mankind-2040/you', 'Your age today'],
   ['not-found', './#/sim/mankind-2040/nothing-here', /./],
 ];
 
