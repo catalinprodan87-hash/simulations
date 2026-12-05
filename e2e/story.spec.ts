@@ -3,8 +3,8 @@ import { StorySchema, type Character, type IndicatorSeries, type Manifest } from
 import { checkStory } from '../scripts/validate-data';
 import { expectNoHorizontalScroll, expectTouchTargets, mapReady, settled, snapshot, watchErrors } from './checks';
 
-/* Story mode, with the real app and real data. The real data has no stories yet, so the test serves one for ai-boom,
- * built from the REAL manifest, indicators and characters, so every id in it is valid. */
+/* Story mode, with the real app and real data. The test serves its own ai-boom story (12 scenes, the longest captions
+ * the rules allow), built from the REAL manifest, indicators and characters, so every id in it is valid. */
 
 const LEVELS = ['world', 'romania', 'bucharest'] as const;
 const CAMERAS = {
@@ -186,6 +186,7 @@ test('when the map tiles cannot load, the story captions and controls still work
 
 test('without a story file the page stays "coming soon"', async ({ page }) => {
   await page.unroute('**/futures/ai-boom/story.json');
+  await page.route('**/futures/ai-boom/story.json', (route) => route.fulfill({ status: 404, body: '' }));
   await page.goto('./#/sim/mankind-2040/story/ai-boom');
   await expect(page.getByText('Story mode is coming soon.')).toBeVisible();
 });

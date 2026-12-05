@@ -1,0 +1,308 @@
+{
+  "future": "managed",
+  "title": "Managed Transition",
+  "scenes": [
+    {
+      "year": 2026,
+      "level": "world",
+      "camera": {
+        "center": [
+          10,
+          20
+        ],
+        "zoom": 1.6
+      },
+      "narration": "About 1 in 5 working-age adults use AI, and big employers say machines do about 24% of work tasks. In Lagos, Adaeze, 27, runs a team of 14 answering customer chats for a fintech.",
+      "focusIndicators": [
+        "aiUsersShare",
+        "tasksAutomatedShare"
+      ],
+      "focusCharacters": [
+        "w01"
+      ],
+      "durationMs": 13000
+    },
+    {
+      "year": 2026,
+      "level": "bucharest",
+      "camera": {
+        "center": [
+          26.17,
+          44.42
+        ],
+        "zoom": 11
+      },
+      "narration": "Bucharest's office-heavy economy takes up AI faster than the rest of Romania. Raluca, 42, is asked to lead her bank's new 'digital' branch: half the staff, a lot more software.",
+      "focusIndicators": [
+        "aiUsersShare",
+        "tasksAutomatedShare"
+      ],
+      "focusCharacters": [
+        "b03"
+      ],
+      "durationMs": 13000
+    },
+    {
+      "year": 2027,
+      "level": "world",
+      "camera": {
+        "center": [
+          3.3792,
+          6.5244
+        ],
+        "zoom": 2.6
+      },
+      "narration": "A US-Iran deal reopens Hormuz, shut in the 2026 war, and energy ends the year 12% below 2026. In Lagos, Adaeze's team of 14 trains an AI agent on their old replies.",
+      "focusIndicators": [
+        "energyPriceIndex"
+      ],
+      "focusCharacters": [
+        "w01"
+      ],
+      "durationMs": 12500
+    },
+    {
+      "year": 2027,
+      "level": "romania",
+      "camera": {
+        "center": [
+          28.0503,
+          45.4353
+        ],
+        "zoom": 6.5
+      },
+      "narration": "Romania leaves recession, but unemployment reaches 6.6%. Cheaper oil after the Iran deal and new Black Sea gas cut bills about 8%, so in Galați, Maria, 72, heats two rooms this winter, not one.",
+      "focusIndicators": [
+        "unemployment",
+        "energyPriceIndex"
+      ],
+      "focusCharacters": [
+        "r07"
+      ],
+      "durationMs": 14000
+    },
+    {
+      "year": 2027,
+      "level": "bucharest",
+      "camera": {
+        "center": [
+          26.17,
+          44.425
+        ],
+        "zoom": 11
+      },
+      "narration": "Bucharest's office jobs change at the world's pace, and youth unemployment rises to 12.8%. Raluca's branch merges with two others: half the staff, AI for routine work.",
+      "focusIndicators": [
+        "youthUnemployment",
+        "tasksAutomatedShare"
+      ],
+      "focusCharacters": [
+        "b03"
+      ],
+      "durationMs": 12500
+    },
+    {
+      "year": 2028,
+      "level": "world",
+      "camera": {
+        "center": [
+          3.3792,
+          6.5244
+        ],
+        "zoom": 2.6
+      },
+      "narration": "The first AI shock hits here too: agents cut entry-level office jobs and world unemployment rises to 5.1%. In Lagos, Adaeze's team falls from 14 to 6; she now checks the agents' answers.",
+      "focusIndicators": [
+        "unemployment",
+        "tasksAutomatedShare"
+      ],
+      "focusCharacters": [
+        "w01"
+      ],
+      "durationMs": 13500
+    },
+    {
+      "year": 2029,
+      "level": "bucharest",
+      "camera": {
+        "center": [
+          26.1025,
+          44.4655
+        ],
+        "zoom": 10.5
+      },
+      "narration": "Bucharest youth unemployment peaks at 13.6%. Ilinca, laid off when her fintech automated its design work, takes the city's free AI-oversight course, and so does Mihai, a final-year student.",
+      "focusIndicators": [
+        "youthUnemployment"
+      ],
+      "focusCharacters": [
+        "b01",
+        "b08"
+      ],
+      "durationMs": 13500
+    },
+    {
+      "year": 2030,
+      "level": "world",
+      "camera": {
+        "center": [
+          28.9784,
+          41.0082
+        ],
+        "zoom": 2.6
+      },
+      "narration": "World unemployment peaks at 5.3%, 13.5% for the young. A levy on AI profits funds retraining. In Istanbul, Fatima graduates into a hiring freeze and joins a paid grid-training scheme.",
+      "focusIndicators": [
+        "unemployment",
+        "youthUnemployment"
+      ],
+      "focusCharacters": [
+        "w07"
+      ],
+      "durationMs": 13500
+    },
+    {
+      "year": 2030,
+      "level": "romania",
+      "camera": {
+        "center": [
+          21.2087,
+          45.7489
+        ],
+        "zoom": 6.5
+      },
+      "narration": "Romania gives every adult a yearly retraining account. Its firms use AI least in the EU, so machines do 23.5% of tasks here, against 31% worldwide. Florin trains in robot maintenance.",
+      "focusIndicators": [
+        "tasksAutomatedShare"
+      ],
+      "focusCharacters": [
+        "r06"
+      ],
+      "durationMs": 13500
+    },
+    {
+      "year": 2033,
+      "level": "world",
+      "camera": {
+        "center": [
+          -82.9988,
+          39.9612
+        ],
+        "zoom": 2.6
+      },
+      "narration": "Machines do 35.5% of work tasks, yet world unemployment is back to about 5%. In Columbus, Jessica audits the AI that assigns hospital billing codes; most ex-colleagues found new roles at lower pay.",
+      "focusIndicators": [
+        "tasksAutomatedShare",
+        "unemployment",
+        "jobsAiAssistedShare"
+      ],
+      "focusCharacters": [
+        "w08"
+      ],
+      "durationMs": 14000
+    },
+    {
+      "year": 2035,
+      "level": "bucharest",
+      "camera": {
+        "center": [
+          26.06,
+          44.41
+        ],
+        "zoom": 11
+      },
+      "narration": "Bucharest unemployment holds at 3%, but the rental-housing project Prakash has worked on since 2028 ends and his contractor folds. Jobless, he lives on savings and sends less home to Pokhara.",
+      "focusIndicators": [
+        "unemployment"
+      ],
+      "focusCharacters": [
+        "b05"
+      ],
+      "durationMs": 14000
+    },
+    {
+      "year": 2037,
+      "level": "romania",
+      "camera": {
+        "center": [
+          21.2087,
+          45.7489
+        ],
+        "zoom": 6.5
+      },
+      "narration": "Romania's factories reach 115 robots per 10,000 workers. Florin's Timișoara plant automates its welding, and he becomes maintenance and quality lead for the robot cell: his best-paid job yet.",
+      "focusIndicators": [
+        "robotsPer10kWorkers",
+        "tasksAutomatedShare"
+      ],
+      "focusCharacters": [
+        "r06"
+      ],
+      "durationMs": 14000
+    },
+    {
+      "year": 2040,
+      "level": "world",
+      "camera": {
+        "center": [
+          3.3792,
+          6.5244
+        ],
+        "zoom": 2.6
+      },
+      "narration": "Machines do 42.5% of tasks and unemployment is 4.5%. With the big wars over, extreme poverty is 5%, but taxes are higher. Adaeze, 41, runs her fintech's human-review desk on regular hours.",
+      "focusIndicators": [
+        "tasksAutomatedShare",
+        "unemployment",
+        "povertyRate"
+      ],
+      "focusCharacters": [
+        "w01"
+      ],
+      "durationMs": 13500
+    },
+    {
+      "year": 2040,
+      "level": "romania",
+      "camera": {
+        "center": [
+          25,
+          45.9
+        ],
+        "zoom": 5.6
+      },
+      "narration": "Romania ends with 5% unemployment and happiness at 7.0 out of 10, but 14% are at risk of poverty. Florin, 45, owns his flat and earns the most he ever has; Maria, 85, is just below the poverty line.",
+      "focusIndicators": [
+        "unemployment",
+        "happiness",
+        "povertyRate"
+      ],
+      "focusCharacters": [
+        "r06",
+        "r07"
+      ],
+      "durationMs": 14000
+    },
+    {
+      "year": 2040,
+      "level": "bucharest",
+      "camera": {
+        "center": [
+          26.17,
+          44.425
+        ],
+        "zoom": 11
+      },
+      "narration": "Bucharest ends with 2.9% unemployment and happiness at 7.14, but a two-room flat rents for €750. Raluca, 56, works a four-day week with eight staff she retrained from tellers to advisers.",
+      "focusIndicators": [
+        "happiness",
+        "unemployment",
+        "avgRentEur"
+      ],
+      "focusCharacters": [
+        "b03"
+      ],
+      "durationMs": 13500
+    }
+  ]
+}

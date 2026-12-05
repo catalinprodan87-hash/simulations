@@ -1,0 +1,331 @@
+{
+  "future": "fractured",
+  "title": "Fractured World",
+  "scenes": [
+    {
+      "year": 2026,
+      "level": "world",
+      "camera": {
+        "center": [
+          10,
+          20
+        ],
+        "zoom": 1.6
+      },
+      "narration": "About 1 in 5 working-age adults use AI, and big employers say machines do about 24% of work tasks. In Lagos, Adaeze, 27, runs a team of 14 answering customer chats for a fintech.",
+      "focusIndicators": [
+        "aiUsersShare",
+        "tasksAutomatedShare"
+      ],
+      "focusCharacters": [
+        "w01"
+      ],
+      "durationMs": 13000
+    },
+    {
+      "year": 2026,
+      "level": "bucharest",
+      "camera": {
+        "center": [
+          26.17,
+          44.42
+        ],
+        "zoom": 11
+      },
+      "narration": "Bucharest's office-heavy economy takes up AI faster than the rest of Romania. Raluca, 42, is asked to lead her bank's new 'digital' branch: half the staff, a lot more software.",
+      "focusIndicators": [
+        "aiUsersShare",
+        "tasksAutomatedShare"
+      ],
+      "focusCharacters": [
+        "b03"
+      ],
+      "durationMs": 13000
+    },
+    {
+      "year": 2027,
+      "level": "world",
+      "camera": {
+        "center": [
+          73.86,
+          18.52
+        ],
+        "zoom": 2.6
+      },
+      "narration": "The Iran war of 2026 flares up again and shuts Hormuz: energy ends 24% dearer and world unemployment hits 5.3%. In Pune, clients cut budgets and Rahul, 42, has his pay frozen.",
+      "focusIndicators": [
+        "energyPriceIndex",
+        "unemployment"
+      ],
+      "focusCharacters": [
+        "w02"
+      ],
+      "durationMs": 13000
+    },
+    {
+      "year": 2028,
+      "level": "romania",
+      "camera": {
+        "center": [
+          21.21,
+          45.75
+        ],
+        "zoom": 6.6
+      },
+      "narration": "Romania feels the shock through its factories, not AI: unemployment hits 7.5%, 33% for the young. In Timișoara, Florin passes his inspector exam, but his plant has no inspector post.",
+      "focusIndicators": [
+        "unemployment",
+        "youthUnemployment"
+      ],
+      "focusCharacters": [
+        "r06"
+      ],
+      "durationMs": 13500
+    },
+    {
+      "year": 2028,
+      "level": "bucharest",
+      "camera": {
+        "center": [
+          26.02,
+          44.43
+        ],
+        "zoom": 11
+      },
+      "narration": "AI tools reach 38% of Bucharest adults, but clients cut budgets and IT firms freeze hiring; unemployment rises to 3.7%. Mihai, 21, loses the internship he was promised.",
+      "focusIndicators": [
+        "aiUsersShare",
+        "unemployment"
+      ],
+      "focusCharacters": [
+        "b08"
+      ],
+      "durationMs": 12500
+    },
+    {
+      "year": 2029,
+      "level": "romania",
+      "camera": {
+        "center": [
+          28.05,
+          45.44
+        ],
+        "zoom": 6.6
+      },
+      "narration": "Russian pressure on Moldova pushes Romania's conflict-intensity index to 132; net migration swings from 0 to +70,000. In Galați, Maria, 74, keeps her papers in a bag by the door.",
+      "focusIndicators": [
+        "conflictIntensity",
+        "netMigration"
+      ],
+      "focusCharacters": [
+        "r07"
+      ],
+      "durationMs": 13000
+    },
+    {
+      "year": 2030,
+      "level": "world",
+      "camera": {
+        "center": [
+          114.06,
+          22.54
+        ],
+        "zoom": 2.6
+      },
+      "narration": "A blockade around Taiwan halts chip shipments and slows AI's spread: machines do 27.5% of tasks. In Shenzhen, Lin Mei's battery line stops for weeks.",
+      "focusIndicators": [
+        "conflictIntensity",
+        "tasksAutomatedShare"
+      ],
+      "focusCharacters": [
+        "w03"
+      ],
+      "durationMs": 11500
+    },
+    {
+      "year": 2031,
+      "level": "romania",
+      "camera": {
+        "center": [
+          28.63,
+          44.16
+        ],
+        "zoom": 6.6
+      },
+      "narration": "Energy prices in Romania peak 65% above 2026 and car plants idle lines: unemployment hits 8.4%. Sea mines disrupt Black Sea shipping; in Constanța, Andrei, 29, loses his crane job.",
+      "focusIndicators": [
+        "energyPriceIndex",
+        "unemployment",
+        "conflictIntensity"
+      ],
+      "focusCharacters": [
+        "r04"
+      ],
+      "durationMs": 13000
+    },
+    {
+      "year": 2031,
+      "level": "bucharest",
+      "camera": {
+        "center": [
+          26.15,
+          44.41
+        ],
+        "zoom": 11
+      },
+      "narration": "Bucharest's bills peak 67% above 2026, unemployment climbs to 4.5% and the poverty risk rises to 6.5%. Social worker Doina, 63, sees her caseload double and puts off retiring.",
+      "focusIndicators": [
+        "energyPriceIndex",
+        "povertyRate",
+        "unemployment"
+      ],
+      "focusCharacters": [
+        "b09"
+      ],
+      "durationMs": 13000
+    },
+    {
+      "year": 2032,
+      "level": "world",
+      "camera": {
+        "center": [
+          28.98,
+          41.01
+        ],
+        "zoom": 2.6
+      },
+      "narration": "After the Taiwan blockade and a second oil shock, world unemployment hits 6.5%, 16.3% for the young. In Istanbul, engineering graduate Fatima, 25, finds only piecework.",
+      "focusIndicators": [
+        "unemployment",
+        "youthUnemployment",
+        "energyPriceIndex"
+      ],
+      "focusCharacters": [
+        "w07"
+      ],
+      "durationMs": 12500
+    },
+    {
+      "year": 2035,
+      "level": "world",
+      "camera": {
+        "center": [
+          3.38,
+          6.52
+        ],
+        "zoom": 2.5
+      },
+      "narration": "AI spreads slowly: machines do 30.1% of tasks. In Lagos, a cheaper chatbot goes live at Adaeze's fintech and takes half the chats; her team falls from 14 to 9.",
+      "focusIndicators": [
+        "tasksAutomatedShare"
+      ],
+      "focusCharacters": [
+        "w01"
+      ],
+      "durationMs": 12000
+    },
+    {
+      "year": 2036,
+      "level": "romania",
+      "camera": {
+        "center": [
+          21.21,
+          45.75
+        ],
+        "zoom": 6.6
+      },
+      "narration": "Defence plants hire thousands, yet unemployment is 8.2% and AI spreads slowly here. In Cluj, Ioana is promoted on a radar team; Florin's Timișoara plant stays on short weeks.",
+      "focusIndicators": [
+        "unemployment",
+        "defenceSpending",
+        "tasksAutomatedShare"
+      ],
+      "focusCharacters": [
+        "r06",
+        "r02"
+      ],
+      "durationMs": 13000
+    },
+    {
+      "year": 2038,
+      "level": "bucharest",
+      "camera": {
+        "center": [
+          26.06,
+          44.41
+        ],
+        "zoom": 11
+      },
+      "narration": "New jobs in Bucharest are mostly in defence, care and public services; unemployment is 4.6%. Prakash, 43, without steady work since 2035, marches against bills and cuts.",
+      "focusIndicators": [
+        "unemployment"
+      ],
+      "focusCharacters": [
+        "b05"
+      ],
+      "durationMs": 12500
+    },
+    {
+      "year": 2040,
+      "level": "world",
+      "camera": {
+        "center": [
+          3.38,
+          6.52
+        ],
+        "zoom": 2.6
+      },
+      "narration": "Machines do 33% of tasks, unemployment is 6.0% and happiness at 5.0 out of 10. In Lagos, Adaeze, 41, leads 9 staff beside a chatbot; two oil shocks have eaten her pay.",
+      "focusIndicators": [
+        "tasksAutomatedShare",
+        "unemployment",
+        "happiness"
+      ],
+      "focusCharacters": [
+        "w01"
+      ],
+      "durationMs": 12500
+    },
+    {
+      "year": 2040,
+      "level": "romania",
+      "camera": {
+        "center": [
+          21.21,
+          45.75
+        ],
+        "zoom": 6.6
+      },
+      "narration": "Romania ends 2040 with 8.1% unemployment and 22% at risk of poverty. Florin, 45, still works four-day weeks at about 80% pay, plus weekend building jobs, and is worn down.",
+      "focusIndicators": [
+        "unemployment",
+        "povertyRate",
+        "happiness"
+      ],
+      "focusCharacters": [
+        "r06"
+      ],
+      "durationMs": 13000
+    },
+    {
+      "year": 2040,
+      "level": "bucharest",
+      "camera": {
+        "center": [
+          26.17,
+          44.42
+        ],
+        "zoom": 11
+      },
+      "narration": "Bucharest ends with 4.5% unemployment and happiness at 6.2, down from 6.8. Raluca, 56, runs the merged Titan branch with 8 staff; David, 23, still lives at home because of rents.",
+      "focusIndicators": [
+        "unemployment",
+        "happiness"
+      ],
+      "focusCharacters": [
+        "b03"
+      ],
+      "durationMs": 13000
+    }
+  ]
+}

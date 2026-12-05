@@ -1,0 +1,331 @@
+{
+  "future": "ai-boom",
+  "title": "AI Boom, Uneven Gains",
+  "scenes": [
+    {
+      "year": 2026,
+      "level": "world",
+      "camera": {
+        "center": [
+          10,
+          20
+        ],
+        "zoom": 1.6
+      },
+      "narration": "About 1 in 5 working-age adults use AI, and big employers say machines do about 24% of work tasks. In Lagos, Adaeze, 27, runs a team of 14 answering customer chats for a fintech.",
+      "focusIndicators": [
+        "aiUsersShare",
+        "tasksAutomatedShare"
+      ],
+      "focusCharacters": [
+        "w01"
+      ],
+      "durationMs": 13000
+    },
+    {
+      "year": 2026,
+      "level": "bucharest",
+      "camera": {
+        "center": [
+          26.17,
+          44.42
+        ],
+        "zoom": 11
+      },
+      "narration": "Bucharest's office-heavy economy takes up AI faster than the rest of Romania. Raluca, 42, is asked to lead her bank's new 'digital' branch: half the staff, a lot more software.",
+      "focusIndicators": [
+        "aiUsersShare",
+        "tasksAutomatedShare"
+      ],
+      "focusCharacters": [
+        "b03"
+      ],
+      "durationMs": 13000
+    },
+    {
+      "year": 2027,
+      "level": "world",
+      "camera": {
+        "center": [
+          73.86,
+          18.52
+        ],
+        "zoom": 2.5
+      },
+      "narration": "AI use jumps to 24.5% of working-age adults, faster than ever before. In Pune, Rahul, 42, redeploys 15 software testers whose work his client has handed to AI agents.",
+      "focusIndicators": [
+        "aiUsersShare",
+        "tasksAutomatedShare"
+      ],
+      "focusCharacters": [
+        "w02"
+      ],
+      "durationMs": 12500
+    },
+    {
+      "year": 2028,
+      "level": "world",
+      "camera": {
+        "center": [
+          3.38,
+          6.52
+        ],
+        "zoom": 2.5
+      },
+      "narration": "AI agents take over routine support and billing; at big employers, machines now do 29% of tasks. In Lagos, Adaeze's team of 14 is cut to 5, and she now checks the bot and hunts fraud.",
+      "focusIndicators": [
+        "tasksAutomatedShare",
+        "unemployment"
+      ],
+      "focusCharacters": [
+        "w01"
+      ],
+      "durationMs": 13500
+    },
+    {
+      "year": 2028,
+      "level": "romania",
+      "camera": {
+        "center": [
+          21.21,
+          45.75
+        ],
+        "zoom": 6.5
+      },
+      "narration": "Romania lags behind: machines do 21.1% of tasks here, against 29% worldwide, so few jobs have gone yet. In Timișoara, Florin, 33, becomes a quality inspector at a car-parts plant.",
+      "focusIndicators": [
+        "tasksAutomatedShare",
+        "unemployment"
+      ],
+      "focusCharacters": [
+        "r06"
+      ],
+      "durationMs": 13000
+    },
+    {
+      "year": 2028,
+      "level": "bucharest",
+      "camera": {
+        "center": [
+          26.02,
+          44.433
+        ],
+        "zoom": 11
+      },
+      "narration": "Bucharest has no such lag. Outsourcing centres for Western clients cut their first teams, and youth unemployment rises to 12.9%. Mihai, 21, switches to power-systems courses.",
+      "focusIndicators": [
+        "youthUnemployment",
+        "unemployment"
+      ],
+      "focusCharacters": [
+        "b08"
+      ],
+      "durationMs": 13000
+    },
+    {
+      "year": 2030,
+      "level": "bucharest",
+      "camera": {
+        "center": [
+          26.17,
+          44.425
+        ],
+        "zoom": 11
+      },
+      "narration": "Back offices cut accounting and support staff, and the capital's unemployment rises to 3.8%. Raluca's branch closes its counters, and she runs an advice centre with 4 staff.",
+      "focusIndicators": [
+        "unemployment",
+        "tasksAutomatedShare"
+      ],
+      "focusCharacters": [
+        "b03"
+      ],
+      "durationMs": 13000
+    },
+    {
+      "year": 2033,
+      "level": "world",
+      "camera": {
+        "center": [
+          28.98,
+          41.01
+        ],
+        "zoom": 2.5
+      },
+      "narration": "World unemployment hits 6.1%, up from 4.9% in 2026. Average happiness barely moves, and the young and the laid-off fare worst. In Istanbul, Fatima, 26, hears back from almost no one.",
+      "focusIndicators": [
+        "unemployment",
+        "happiness"
+      ],
+      "focusCharacters": [
+        "w07"
+      ],
+      "durationMs": 13500
+    },
+    {
+      "year": 2033,
+      "level": "bucharest",
+      "camera": {
+        "center": [
+          26.1025,
+          44.4655
+        ],
+        "zoom": 11
+      },
+      "narration": "In Bucharest, unemployment has risen from 3% to 4.7%, and rent reaches €770 a month. Ilinca, 35, hired by an AI firm after a 2029 layoff, gives up her studio to share a flat.",
+      "focusIndicators": [
+        "unemployment",
+        "avgRentEur"
+      ],
+      "focusCharacters": [
+        "b01"
+      ],
+      "durationMs": 13000
+    },
+    {
+      "year": 2034,
+      "level": "romania",
+      "camera": {
+        "center": [
+          23.59,
+          46.77
+        ],
+        "zoom": 6.5
+      },
+      "narration": "Later than the West, Romania's outsourcing, call centres and accounting shed jobs, and unemployment climbs to 6.7%. In Cluj, Ioana, 41, keeps her post, but several ex-colleagues do not.",
+      "focusIndicators": [
+        "unemployment"
+      ],
+      "focusCharacters": [
+        "r02"
+      ],
+      "durationMs": 13500
+    },
+    {
+      "year": 2035,
+      "level": "world",
+      "camera": {
+        "center": [
+          -21.6,
+          -8.5
+        ],
+        "zoom": 1.8
+      },
+      "narration": "The richest 10% own 78.8% of world wealth. In Lagos, Adaeze, 36, now runs AI customer operations in three countries. In São Paulo, Carlos, 43, earns less an hour than in 2029.",
+      "focusIndicators": [
+        "top10WealthShare",
+        "gdpPerPerson"
+      ],
+      "focusCharacters": [
+        "w01",
+        "w04"
+      ],
+      "durationMs": 13000
+    },
+    {
+      "year": 2036,
+      "level": "bucharest",
+      "camera": {
+        "center": [
+          26.15,
+          44.415
+        ],
+        "zoom": 11
+      },
+      "narration": "In Bucharest, 41.6% of homes now have one resident. Doina, 68, a retired social worker, lives alone on a staircase of mostly one-person flats and talks to an AI companion every evening.",
+      "focusIndicators": [
+        "singlePersonHouseholds",
+        "lonelinessShare"
+      ],
+      "focusCharacters": [
+        "b09"
+      ],
+      "durationMs": 13500
+    },
+    {
+      "year": 2037,
+      "level": "romania",
+      "camera": {
+        "center": [
+          28.05,
+          45.44
+        ],
+        "zoom": 6.5
+      },
+      "narration": "Romania is richer, but 19.4% of people are at risk of poverty. In Galați, Maria, 82, has heart failure and heats only what she must. Most weeks she meets only the pharmacist.",
+      "focusIndicators": [
+        "povertyRate",
+        "lonelinessShare"
+      ],
+      "focusCharacters": [
+        "r07"
+      ],
+      "durationMs": 13000
+    },
+    {
+      "year": 2040,
+      "level": "world",
+      "camera": {
+        "center": [
+          16,
+          24
+        ],
+        "zoom": 2
+      },
+      "narration": "Machines do half the tasks at big employers and output per person hits $34,000, yet 7.2% are still extremely poor. Adaeze, 41, heads AI operations; Fatima, 33, has no paid work left.",
+      "focusIndicators": [
+        "tasksAutomatedShare",
+        "gdpPerPerson",
+        "povertyRate"
+      ],
+      "focusCharacters": [
+        "w01",
+        "w07"
+      ],
+      "durationMs": 13500
+    },
+    {
+      "year": 2040,
+      "level": "romania",
+      "camera": {
+        "center": [
+          21.21,
+          45.75
+        ],
+        "zoom": 6.5
+      },
+      "narration": "Romania ends richer and a little happier, with 6.4% unemployment, but the richest tenth hold 64% of wealth. In Timișoara, Florin, 45, is happy overseeing AI checks on EV parts.",
+      "focusIndicators": [
+        "unemployment",
+        "happiness",
+        "top10WealthShare"
+      ],
+      "focusCharacters": [
+        "r06"
+      ],
+      "durationMs": 13000
+    },
+    {
+      "year": 2040,
+      "level": "bucharest",
+      "camera": {
+        "center": [
+          26.115,
+          44.4175
+        ],
+        "zoom": 11
+      },
+      "narration": "Bucharest is a little happier, but rent is €900 and housing eats 36% of income. Raluca, 56, heads six advice centres run largely by AI agents. Prakash, 45, earns less than in 2034.",
+      "focusIndicators": [
+        "happiness",
+        "avgRentEur",
+        "housingCostToIncome"
+      ],
+      "focusCharacters": [
+        "b03",
+        "b05"
+      ],
+      "durationMs": 13000
+    }
+  ]
+}

@@ -36,18 +36,18 @@ test('entry screen: three buttons, future choice with likelihoods, explore opens
   expect(errors).toEqual([]);
 });
 
-test('a story choice shows coming soon, and Explore this future instead selects it', async ({ page }, testInfo) => {
+test('a story choice plays that story, and Jump into Explore here selects its future', async ({ page }, testInfo) => {
   const errors = watchErrors(page);
   await page.goto('./#/sim/mankind-2040');
   await page.getByRole('button', { name: /Watch a future/ }).click();
   await page.locator('.entry__future').nth(2).getByRole('link').click();
   await expect(page).toHaveURL(/#\/sim\/mankind-2040\/story\/managed$/);
-  await expect(page.getByText('Story mode is coming soon.')).toBeVisible();
+  await expect(page.getByText(/Scene 1 of \d+/)).toBeVisible();
   await expectNoHorizontalScroll(page);
-  await snapshot(page, testInfo, 'entry-coming-soon');
+  await snapshot(page, testInfo, 'entry-story');
 
-  await page.getByRole('link', { name: 'Explore this future instead' }).click();
-  await expect(page).toHaveURL(/#\/sim\/mankind-2040\/explore\?future=managed$/);
+  await page.getByRole('link', { name: 'Jump into Explore here' }).click();
+  await expect(page).toHaveURL(/#\/sim\/mankind-2040\/explore\?future=managed&year=2026&level=world$/);
   await openPanel(page); // phone: the panel starts at peek
   await expect(page.getByRole('button', { name: /Managed/ })).toHaveAttribute('aria-pressed', 'true');
   expect(errors).toEqual([]);
@@ -71,6 +71,11 @@ test('Your 2040, Compare, Reality check and unknown pages do not crash', async (
 test('coming-soon and not-found screens fit the screen and lead somewhere real', async ({ page }, testInfo) => {
   const errors = watchErrors(page);
 
+  // A future without a story file falls back to coming soon. The dev server answers a missing file with its HTML
+  // fallback (story.spec.ts covers a real 404).
+  await page.route('**/futures/ai-boom/story.json', (route) =>
+    route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>fallback</title>' }),
+  );
   await page.goto('./#/sim/mankind-2040/story/ai-boom');
   await expect(page.getByText('Story mode is coming soon.')).toBeVisible();
   await expectNoHorizontalScroll(page);

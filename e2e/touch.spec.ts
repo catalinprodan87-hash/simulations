@@ -7,7 +7,7 @@ const SCREENS: [string, string, string | RegExp][] = [
   ['explore', './#/sim/mankind-2040/explore', /Play/],
   ['compare', './#/sim/mankind-2040/compare', 'Mankind 2040'],
   ['reality', './#/sim/mankind-2040/reality', 'Mankind 2040'],
-  ['coming-soon story', './#/sim/mankind-2040/story/ai-boom', /coming soon/i],
+  ['story', './#/sim/mankind-2040/story/ai-boom', /Scene 1 of/],
   ['coming-soon your 2040', './#/sim/mankind-2040/you', /coming soon/i],
   ['not-found', './#/sim/mankind-2040/nothing-here', /./],
 ];
