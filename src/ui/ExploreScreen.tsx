@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useReducer, useState } from 'react';
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { BottomSheet } from './BottomSheet';
 import { useIsPhone } from './media';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useMatch, useParams, useSearchParams } from 'react-router-dom';
 import { loadSimulation } from '../data/load';
 import type { Level, SimulationData } from '../data/schema';
 import { startStateFromParams, timelineReducer } from '../sim/timeline';
@@ -29,11 +29,17 @@ export function ExploreScreen() {
 
   // The URL mirrors future, year and level, so Back and reload return to the same view. While playing, the year
   // changes every second and is not written; the URL catches up when playback stops.
+  // It is written only when the view changes, never because setParams changed: when the reader types a new address,
+  // the router can re-render this screen once more before it notices the new hash, with a fresh setParams that would
+  // write the old Explore address back on top of the new one. The match check covers a real change in that moment.
   const { future, year, level, playing } = state;
+  const onExplore = useMatch('/sim/:id/explore') !== null;
+  const setParamsRef = useRef(setParams);
+  setParamsRef.current = setParams;
   useEffect(() => {
-    if (playing) return;
-    setParams({ future, year: String(year), level }, { replace: true });
-  }, [future, year, level, playing, setParams]);
+    if (playing || !onExplore) return;
+    setParamsRef.current({ future, year: String(year), level }, { replace: true });
+  }, [future, year, level, playing]); // onExplore and setParams are left out on purpose (see above)
 
   const onZoomLevel = useCallback((level: Level) => dispatch({ type: 'setLevel', level }), []);
 

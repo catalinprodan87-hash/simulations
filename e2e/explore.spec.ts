@@ -83,3 +83,19 @@ test('an open chart stays open when the layout switches between phone and deskto
   await expect(chart).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test('typing a new address while on Explore goes there and stays there', async ({ page }) => {
+  // Explore mirrors its view in the URL. That write must never land on top of an address the reader just typed:
+  // the router can re-render Explore once more before it notices the new hash, and that re-render must not write.
+  const errors = watchErrors(page);
+  for (let round = 0; round < 6; round++) {
+    await page.goto('./#/sim/mankind-2040');
+    await page.getByRole('link', { name: /Explore freely/ }).click();
+    await expect(page).toHaveURL(/#\/sim\/mankind-2040\/explore\?future=/);
+    await expect(page.getByRole('region', { name: 'Living map' })).toBeVisible();
+    await page.goto('./#/sim/mankind-2040/compare');
+    await expect(page.getByRole('heading', { level: 1, name: 'Compare futures' })).toBeVisible();
+    await expect(page).toHaveURL(/#\/sim\/mankind-2040\/compare/);
+  }
+  expect(errors).toEqual([]);
+});
