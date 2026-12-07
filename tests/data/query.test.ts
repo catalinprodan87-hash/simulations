@@ -1,4 +1,7 @@
-import { ageIn, diedBy, nameAndAge, assumptionReasoning, assumptionText, getCharacterUpdate, indicatorListed, indicatorsAtLevel, sourceTitle, getHeadlines, getIndicator, getSeries, trendArrow, sourceUsage, confidenceCounts, splitSourceRefs, shortPublisher, placeSourceRefs } from '../../src/data/query';
+// @vitest-environment node
+import fs from 'node:fs';
+import path from 'node:path';
+import { ageIn, diedBy, nameAndAge, assumptionReasoning, assumptionText, getCharacterUpdate, indicatorListed, indicatorsAtLevel, sourceTitle, getHeadlines, getIndicator, getSeries, trendArrow, sourceUsage, confidenceCounts, splitSourceRefs, shortPublisher, placeSourceRefs, placedToText, disambiguateLabels } from '../../src/data/query';
 import { makeData } from '../ui/makeData';
 
 const d = makeData();
@@ -213,15 +216,83 @@ describe('shortPublisher and placeSourceRefs', () => {
   ])('%s -> %s', (full, short) => {
     expect(shortPublisher(full)).toBe(short);
   });
-  it('a token standing alone keeps its own parentheses', () => {
-    expect(placeSourceRefs([{ text: 'See ' }, { source: 'a' }, { text: '.' }])).toEqual([{ text: 'See ' }, { source: 'a', bare: false }, { text: '.' }]);
+});
+
+describe('placeSourceRefs', () => {
+  const known = new Set(['a', 'b', 'c']);
+  const labels: Record<string, string> = { a: 'A, 2020', b: 'B, 2010', c: 'C, 2015' };
+  /** What the reader sees for a text, with each source shown by its short label. */
+  const show = (text: string) => placedToText(placeSourceRefs(splitSourceRefs(text, known), (id) => labels[id]));
+
+  it.each([
+    ['See [a].', 'See (A, 2020).'],
+    ['x [a][b] y', 'x (A, 2020; B, 2010) y'],
+    ['x [a] [b].', 'x (A, 2020; B, 2010).'],
+    ['x [a]  [b] [c] y', 'x (A, 2020; B, 2010; C, 2015) y'],
+    ['[a](source b)', '(A, 2020; B, 2010)'],
+    ['x ([a] [b]) y', 'x (A, 2020; B, 2010) y'],
+    ['([a] more)', '(A, 2020; more)'],
+    ['(2014-15 [a])', '(2014-15; A, 2020)'],
+    ['(see [a])', '(see A, 2020)'],
+    ['(about 5%, [a])', '(about 5%, A, 2020)'],
+    ['(up 5% a year [a])', '(up 5% a year; A, 2020)'],
+    ['(in the US, 40% of adults [a]).', '(in the US, 40% of adults; A, 2020).'],
+    ['x [a], [b].', 'x (A, 2020), (B, 2010).'],
+    ['plain', 'plain'],
+    ['[a] [a]', '(A, 2020)'],
+  ])('%s -> %s', (input, expected) => {
+    expect(show(input)).toBe(expected);
   });
-  it('a token already inside parentheses goes bare; a lead-in is joined with a semicolon', () => {
-    expect(placeSourceRefs([{ text: 'x (' }, { source: 'a' }, { text: ') y' }])).toEqual([{ text: 'x (' }, { source: 'a', bare: true }, { text: ') y' }]);
-    expect(placeSourceRefs([{ text: 'in 2014-15 (the span ' }, { source: 'a' }, { text: ') later' }])).toEqual([
-      { text: 'in 2014-15 (the span; ' },
-      { source: 'a', bare: true },
-      { text: ') later' },
-    ]);
+
+  it('touching tokens of any kind do not throw', () => {
+    expect(() => show('x [a][b] y')).not.toThrow();
+    expect(() => show('[a](source b)')).not.toThrow();
+    expect(() => show('([a][b])')).not.toThrow();
+  });
+
+  it('identical short labels in one run get a/b suffixes', () => {
+    const same = (id: string) => ({ a: 'Eurostat, 2025', b: 'Eurostat, 2025', c: 'IMF, 2024' })[id]!;
+    expect(placedToText(placeSourceRefs(splitSourceRefs('in 2024-25 [a] [b] [c].', known), same))).toBe('in 2024-25 (Eurostat, 2025a; Eurostat, 2025b; IMF, 2024).');
+  });
+});
+
+describe('placeSourceRefs on every real note, assumption text and reasoning', () => {
+  const root = path.join(__dirname, '..', '..', 'public', 'simulations', 'mankind-2040');
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
+  const sources: { id: string; publisher: string; year: number }[] = read('sources.json');
+  const known = new Set(sources.map((x) => x.id));
+  const label = (id: string) => {
+    const src = sources.find((x) => x.id === id)!;
+    return `${shortPublisher(src.publisher)}, ${src.year}`;
+  };
+  const strings: string[] = [];
+  const collect = (node: unknown, key?: string) => {
+    if (typeof node === 'string') {
+      if (key === 'note' || key === 'text' || key === 'reasoning') strings.push(node);
+    } else if (Array.isArray(node)) node.forEach((n) => collect(n, key));
+    else if (node && typeof node === 'object') for (const [k, v] of Object.entries(node)) collect(v, k);
+  };
+  for (const f of ['baseline-2026.json', 'reality-check.json', 'assumptions.json', ...['ai-boom', 'fractured', 'managed'].map((x) => `futures/${x}/indicators.json`)]) collect(read(f));
+
+  it('renders without throwing and never produces a broken run', () => {
+    expect(strings.length).toBeGreaterThan(400);
+    const forbidden = [/\(;/, /;\)/, /; ;/, /, \)/, /\)\)\s*\(/];
+    for (const text of strings) {
+      const shown = placedToText(placeSourceRefs(splitSourceRefs(text, known), label));
+      for (const re of forbidden) expect(shown, `${re} in: ${shown.slice(0, 200)}`).not.toMatch(re);
+      // Brackets stay balanced in what we add: count the ones we output against the input minus the tokens we replaced.
+      const open = (shown.match(/\(/g) ?? []).length;
+      const close = (shown.match(/\)/g) ?? []).length;
+      const inOpen = (text.replace(/\(source [^)\s]+\)/g, '').match(/\(/g) ?? []).length;
+      const inClose = (text.replace(/\(source [^)\s]+\)/g, '').match(/\)/g) ?? []).length;
+      expect(open - close, shown.slice(0, 200)).toBe(inOpen - inClose);
+    }
+  });
+});
+
+describe('disambiguateLabels', () => {
+  it('adds a, b, c to repeated labels only', () => {
+    expect(disambiguateLabels(['X, 1', 'Y, 2', 'X, 1', 'X, 1'])).toEqual(['X, 1a', 'Y, 2', 'X, 1b', 'X, 1c']);
+    expect(disambiguateLabels(['X, 1'])).toEqual(['X, 1']);
   });
 });

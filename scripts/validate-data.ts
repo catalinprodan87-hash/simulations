@@ -136,7 +136,7 @@ const escapeRe = (id: string) => id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const idPattern = (id: string) => new RegExp(`(?<![\\w.-])${escapeRe(id)}(?![\\w-])(?!\\.[\\w-])`, 'i');
 const SOURCE_PAREN = /\(source ([\w.-]+)\)/g;
 /** Things that look like source ids inside "(source x)" and "[x]": lowercase letters, digits and hyphens only, so ordinary bracketed prose is left alone. */
-const TOKENS = /\(source ((?=[a-z0-9-]*[a-z])[a-z0-9][a-z0-9-]*)\)|\[((?=[a-z0-9-]*[a-z])[a-z0-9][a-z0-9-]*)\]/g;
+const TOKENS = /\(source ([^)\s]+)\)|\[((?=[a-z0-9]*-)(?=[a-z0-9-]*[a-z])[a-z0-9][a-z0-9-]*)\]/g;
 
 /** Every string under the given keys, anywhere in the doc. */
 function textsUnder(doc: unknown, keys: string[]): string[] {
@@ -174,7 +174,11 @@ export function noteProblems(file: string, doc: unknown, sourceIds: string[], as
 }
 
 /** Assumption text and reasoning may cite a source as "[id]" or "(source id)" only, and the id must exist. */
-export function assumptionTextProblems(file: string, assumptions: { id: string; text: string; reasoning: string }[], sourceIds: string[]): string[] {
+export function assumptionTextProblems(
+  file: string,
+  assumptions: { id: string; text: string; reasoning: string }[],
+  sourceIds: string[],
+): string[] {
   const out: string[] = [];
   const known = new Set(sourceIds);
   for (const a of assumptions) {
@@ -182,6 +186,8 @@ export function assumptionTextProblems(file: string, assumptions: { id: string; 
       const rest = a[field].replace(SOURCE_PAREN, '').replace(/\[[^\]\s]+\]/g, '');
       for (const id of sourceIds)
         if (idPattern(id).test(rest)) out.push(`${file}: assumption ${a.id} ${field} mentions source '${id}' outside "[${id}]" or "(source ${id})"`);
+      for (const other of assumptions)
+        if (idPattern(other.id).test(a[field])) out.push(`${file}: assumption ${a.id} ${field} mentions assumption '${other.id}' (say it in plain words)`);
       for (const id of unknownTokens(a[field], known)) out.push(`${file}: unknown source token '${id}' in assumption ${a.id} ${field}`);
     }
   }

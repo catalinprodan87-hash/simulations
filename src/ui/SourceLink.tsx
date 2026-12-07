@@ -9,7 +9,7 @@ export const NewTabNote = () => <span className="visually-hidden"> (opens in a n
  * `short` is for running text: "(Publisher, year)" (first publisher only) with the full title in the tooltip and the
  * accessible name. `bare` leaves out the parentheses when the text around already has them.
  */
-export function SourceLink({ data, id, short = false, bare = false }: { data: SimulationData; id: string; short?: boolean; bare?: boolean }) {
+export function SourceLink({ data, id, short = false, bare = false, label }: { data: SimulationData; id: string; short?: boolean; bare?: boolean; label?: string }) {
   const src = data.sources.find((s) => s.id === id);
   if (!src) return <span>{sourceTitle(data, id) ?? id}</span>;
   if (short) {
@@ -22,7 +22,7 @@ export function SourceLink({ data, id, short = false, bare = false }: { data: Si
         title={src.title}
         aria-label={`${src.title}, ${src.publisher}, ${src.year} (opens in a new tab)`}
       >
-        {shortPublisher(src.publisher)}, {src.year}
+        {label ?? `${shortPublisher(src.publisher)}, ${src.year}`}
       </a>
     );
     return bare ? link : <>({link})</>;
@@ -35,13 +35,30 @@ export function SourceLink({ data, id, short = false, bare = false }: { data: Si
   );
 }
 
+/** Short text for a source: the first publisher and the year. */
+export const shortLabel = (s: { publisher: string; year: number }) => `${shortPublisher(s.publisher)}, ${s.year}`;
+
 /** Text with each "[id]" or "(source id)" of a known source shown as a short source link; unknown ids stay as typed. */
 export function NoteWithSources({ data, text }: { data: SimulationData; text: string }) {
   const known = new Set(data.sources.map((s) => s.id));
+  const labelOf = (id: string) => shortLabel(data.sources.find((s) => s.id === id)!);
   return (
     <>
-      {placeSourceRefs(splitSourceRefs(text, known)).map((part, i) =>
-        'source' in part ? <SourceLink key={i} data={data} id={part.source} short bare={part.bare} /> : part.text,
+      {placeSourceRefs(splitSourceRefs(text, known), labelOf).map((part, i) =>
+        'text' in part ? (
+          part.text
+        ) : (
+          <span key={i}>
+            {!part.bare && '('}
+            {part.run.map((r, k) => (
+              <span key={r.id}>
+                {k > 0 && '; '}
+                <SourceLink data={data} id={r.id} short bare label={r.label} />
+              </span>
+            ))}
+            {!part.bare && ')'}
+          </span>
+        ),
       )}
     </>
   );

@@ -140,22 +140,74 @@ export function shortPublisher(publisher: string): string {
   return publisher.split(' / ')[0].replace(/\s*\([^)]*\)\s*$/, '').trim();
 }
 
-export type PlacedPart = { text: string } | { source: string; bare: boolean };
+/** A run of source tokens that touch (only whitespace between them) is shown together. */
+export type PlacedPart = { text: string } | { run: { id: string; label: string }[]; bare: boolean };
+
+/** Repeated labels in one run get a, b, c after the year, so "Eurostat, 2025" twice reads "Eurostat, 2025a; Eurostat, 2025b". */
+export function disambiguateLabels(labels: string[]): string[] {
+  const total = new Map<string, number>();
+  labels.forEach((l) => total.set(l, (total.get(l) ?? 0) + 1));
+  const seen = new Map<string, number>();
+  return labels.map((l) => {
+    if (total.get(l)! < 2) return l;
+    const n = seen.get(l) ?? 0;
+    seen.set(l, n + 1);
+    return l + String.fromCharCode(97 + n);
+  });
+}
 
 /**
- * Decide how each source token is shown: a token already inside parentheses ("(…[id])" or "([id]…)") is shown bare,
- * so no second pair is added, and a lead-in before it is joined with a semicolon: "(2014-15; Publisher, 2026)".
+ * Decide how source tokens are shown.
+ * - Tokens separated only by whitespace form one run, shown "A, 2011; B, 2010" (a repeated source appears once).
+ * - A run gets one pair of brackets, unless it already sits inside some: right after "(" or right before ")" it is shown bare.
+ * - Bare after a lead-in ("(2014-15 [a])", "(in 2024, up 5% [a])") it is joined with a semicolon: "(2014-15; A, 2020)".
+ *   Not when the lead-in already ends in , ; or :, nor when it is a single word since the bracket ("(see [a])"): "(see A, 2020)".
+ * - Bare right after "(" with more text following ("([a] more)"): a semicolon follows: "(A, 2020; more)".
  */
-export function placeSourceRefs(parts: SourceRefPart[]): PlacedPart[] {
-  const out: PlacedPart[] = parts.map((p) => ({ ...p })) as PlacedPart[];
-  out.forEach((part, i) => {
-    if (!('source' in part)) return;
-    const prev = out[i - 1] as { text: string } | undefined;
-    const next = out[i + 1] as { text: string } | undefined;
-    const opensBefore = prev?.text.endsWith('(') ?? false;
-    const closesAfter = next?.text.startsWith(')') ?? false;
-    part.bare = opensBefore || closesAfter;
-    if (closesAfter && !opensBefore && prev && prev.text.trim()) prev.text = prev.text.trimEnd() + '; ';
-  });
+export function placeSourceRefs(input: SourceRefPart[], labelOf: (id: string) => string): PlacedPart[] {
+  const parts = input.map((p) => ({ ...p })); // text parts are adjusted below; leave the caller's alone
+  const out: PlacedPart[] = [];
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
+    if (!('source' in part)) {
+      out.push(part);
+      continue;
+    }
+    const ids = [part.source];
+    for (;;) {
+      const gap = parts[i + 1];
+      const after = parts[i + 2];
+      if (gap && 'source' in gap) {
+        ids.push(gap.source);
+        i += 1;
+      } else if (gap && gap.text.trim() === '' && after && 'source' in after) {
+        ids.push(after.source);
+        i += 2;
+      } else break;
+    }
+    const unique = [...new Set(ids)];
+    const labels = disambiguateLabels(unique.map(labelOf));
+    const prev = out[out.length - 1];
+    const prevPart = prev && 'text' in prev ? prev : undefined;
+    const nextPart = parts[i + 1] && 'text' in parts[i + 1] ? (parts[i + 1] as { text: string }) : undefined;
+    const opensBefore = prevPart?.text.endsWith('(') ?? false;
+    const closesAfter = nextPart?.text.startsWith(')') ?? false;
+    const bare = opensBefore || closesAfter;
+    if (bare && closesAfter && !opensBefore && prevPart && !/[,;:]\s*$/.test(prevPart.text)) {
+      // A lead-in that is just one word since the "(" ("see", "from") reads as a phrase; anything longer is data and gets a separator.
+      const tail = prevPart.text.slice(prevPart.text.lastIndexOf('(') + 1);
+      if (!/^\s*[A-Za-z]+\s*$/.test(tail)) prevPart.text = prevPart.text.trimEnd() + '; ';
+    }
+    if (bare && opensBefore && !closesAfter && nextPart && nextPart.text.trim() && !/^\s*[,;:.)]/.test(nextPart.text))
+      nextPart.text = '; ' + nextPart.text.trimStart();
+    out.push({ run: unique.map((id, k) => ({ id, label: labels[k] })), bare });
+  }
   return out;
+}
+
+/** The visible text of placed parts (each run in brackets unless bare): for tests and checks. */
+export function placedToText(parts: PlacedPart[]): string {
+  return parts
+    .map((p) => ('text' in p ? p.text : (p.bare ? '' : '(') + p.run.map((r) => r.label).join('; ') + (p.bare ? '' : ')')))
+    .join('');
 }

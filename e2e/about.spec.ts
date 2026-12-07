@@ -15,8 +15,8 @@ test('how this works: opens from the entry screen, sections work, links are safe
   }
   await expect(page.getByText(/Mankind 2040 shows three possible futures for 2026 to 2040/)).toBeVisible();
   await expect(page.locator('.about__label .badge')).toHaveCount(3);
-  await expect(page.getByText(/[\d,]+ numbers in all\. The [\d,]+ (numbers )?for 2026 are the shared starting point/)).toBeVisible();
-  await expect(page.getByText(/so (<1|\d+)% of them are speculative\./)).toBeVisible();
+  await expect(page.getByText(/[\d,]+ numbers in all\. The [\d,]+ for 2026 are the shared starting point/)).toBeVisible();
+  await expect(page.getByText(/so (under 1|more than 99|\d+)% of them are speculative\./)).toBeVisible();
 
   // Main drivers is open; another theme opens on tap and shows a "Why".
   const themes = page.locator('details.about__theme');
@@ -66,7 +66,7 @@ test('the shared "Why these likelihoods?" reasoning links to How this works', as
   await expect(page).toHaveURL(/#\/sim\/mankind-2040\/about$/);
 });
 
-test("a source link's accessible name in Chromium is \"<title> (opens in a new tab)\", with the space", async ({ page }, testInfo) => {
+test("a source link's accessible name in Chromium is '<title> (opens in a new tab)'", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'one size is enough for an accessibility-tree check');
   await page.goto('./#/sim/mankind-2040/about');
   const link = page.getByRole('list', { name: 'Sources used' }).getByRole('link').first();

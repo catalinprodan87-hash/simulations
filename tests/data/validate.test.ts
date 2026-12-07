@@ -817,6 +817,7 @@ describe('round 4 rules', () => {
         d[0].reasoning += ' See abc.';
       });
       expect(text(dir)).not.toContain("source 'abc' is not cited");
+      expect(text(dir)).toContain("reasoning mentions source 'abc'");
     });
     it('"see abc.2" is neither', () => {
       const dir = copyFixture();
@@ -857,6 +858,38 @@ describe('round 4 rules', () => {
       const dir = copyFixture();
       setNote(dir, 'Same model as in a-ai-speed for all.');
       expect(text(dir)).toContain("note mentions assumption 'a-ai-speed'");
+    });
+  });
+
+  describe('assumption ids in assumption text and reasoning', () => {
+    it('are flagged, in the text and in the reasoning', () => {
+      const dir = copyFixture();
+      mutate(dir, 'assumptions.json', (d) => {
+        d[1].reasoning += ' The full chain is in a-ai-speed.';
+        d[1].text += ' See a-ai-speed too.';
+      });
+      const out = text(dir);
+      expect(out).toContain("assumption a-likelihood reasoning mentions assumption 'a-ai-speed'");
+      expect(out).toContain("assumption a-likelihood text mentions assumption 'a-ai-speed'");
+    });
+  });
+
+  describe('token shapes', () => {
+    it('"(source Foo.Bar)" is reported as an unknown token', () => {
+      const dir = copyFixture();
+      setNote(dir, 'Read (source Foo.Bar) as published.');
+      expect(text(dir)).toContain("unknown source token 'Foo.Bar'");
+    });
+    it('"[sic]" and "[ed]" in prose are left alone, a hyphenated [ghost-id] is not', () => {
+      const dir = copyFixture();
+      mutate(dir, 'assumptions.json', (d) => {
+        d[0].reasoning += ' He wrote [sic] and [ed] and [1] here.';
+      });
+      expect(text(dir)).toEqual('');
+      mutate(dir, 'assumptions.json', (d) => {
+        d[0].reasoning += ' But [ghost-id] is a token.';
+      });
+      expect(text(dir)).toContain("unknown source token 'ghost-id'");
     });
   });
 

@@ -14,7 +14,7 @@
         "value": 8369094344,
         "confidence": "speculative",
         "assumption": "boom-natality",
-        "note": "UN WPP 2024 medium path minus the births lost to the lower birth rate (about 33 million by 2040, after child deaths about 0.35% of the total), using UN births by year (source owid-births-income). The extra people from longer lives (77.0 years by 2040 against the UN's 75.8) are left out, as in the Managed Transition birth-rate assumption, so the total is if anything slightly low."
+        "note": "UN WPP 2024 medium path minus the births lost to the lower birth rate (about 33 million by 2040, after child deaths about 0.35% of the total), using UN births by year (source owid-births-income). The extra people from longer lives (77.0 years by 2040 against the UN's 75.8) are left out, as in Managed Transition, so the total is if anything slightly low."
       },
       "2028": {
         "value": 8436452823,
@@ -427,7 +427,7 @@
         "value": 63.6,
         "confidence": "speculative",
         "assumption": "a-base-hale",
-        "note": "WHO HALE: 63.5 in 2019, 61.9 in 2021 (COVID dip) (source owid-hale). No later WHO figure; 2026 assumes recovery to the pre-COVID level plus a small gain (a stated assumption)."
+        "note": "WHO HALE: 63.5 in 2019, 61.9 in 2021 (COVID dip) (source owid-hale). No later WHO figure; 2026 assumes recovery to the pre-COVID level plus a small gain."
       },
       "2027": {
         "value": 63.7,
@@ -3335,7 +3335,7 @@
         "value": 66.5,
         "confidence": "speculative",
         "assumption": "a-base-hale",
-        "note": "WHO HALE: 66.2 in 2019, 63.8 in 2021 (COVID) (source owid-hale). No later WHO figure; 2026 assumes recovery to the pre-COVID level plus a small gain (a stated assumption)."
+        "note": "WHO HALE: 66.2 in 2019, 63.8 in 2021 (COVID) (source owid-hale). No later WHO figure; 2026 assumes recovery to the pre-COVID level plus a small gain."
       },
       "2027": {
         "value": 66.6,

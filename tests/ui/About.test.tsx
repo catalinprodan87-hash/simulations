@@ -174,7 +174,7 @@ describe('About', () => {
     expect(screen.getByText(/The only number for 2027 to 2040 describes a future no one can measure yet, but it is not speculative\./)).toBeInTheDocument();
   });
 
-  it('says "1 number in all" for a single number, and shows assumption text with source links', () => {
+  it('says "1 number in all" for a single number', () => {
     const data = fixture();
     data.baseline = undefined;
     for (const f of Object.values(data.futures)) f.indicators = [];
@@ -194,6 +194,22 @@ describe('About', () => {
     const li = screen.getByText(/^Growth stays strong/, { selector: 'li > p' }).closest('li')!;
     expect(li).toHaveTextContent('Growth stays strong (WHR, 2024).');
     expect(within(li).getByRole('link', { hidden: true })).toHaveAttribute('title', 'World Happiness Report');
+  });
+
+  it('shows an [id] in an assumption text as a short source link', () => {
+    const data = fixture();
+    data.assumptions[0].text = 'Growth stays strong [s1].';
+    setup(data);
+    const li = screen.getByText(/^Growth stays strong/, { selector: 'li > p' }).closest('li')!;
+    expect(li).toHaveTextContent('Growth stays strong (WHR, 2024).');
+  });
+
+  it('the hidden hint on "Why" leaves out source tokens', () => {
+    const data = fixture();
+    data.assumptions[0].text = '[s1] Growth (source s1) stays strong now and more words here';
+    setup(data);
+    const hints = [...document.querySelectorAll('summary .visually-hidden')].map((e) => e.textContent);
+    expect(hints).toContain(': Growth stays strong now and more\u2026');
   });
 
   it('groups assumptions by theme: Main drivers (open) then the starting point, then the rest, with future titles', async () => {

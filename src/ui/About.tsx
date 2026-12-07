@@ -126,7 +126,7 @@ function Confidence({ data }: { data: SimulationData }) {
 
 /** The first few words of an assumption, so each "Why" button says which one it opens. */
 const hint = (text: string) => {
-  const words = text.trim().split(/\s+/);
+  const words = text.replace(/\[[^\]\s]+\]|\(source [^)\s]+\)/g, ' ').trim().split(/\s+/);
   return words.slice(0, 6).join(' ') + (words.length > 6 ? '\u2026' : '');
 };
 

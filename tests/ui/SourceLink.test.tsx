@@ -34,9 +34,10 @@ describe('SourceLink', () => {
     render(<p data-testid="p"><NoteWithSources data={data} text="Rose (2014-15 [s1]) and ([s1]) again." /></p>);
     expect(screen.getByTestId('p').textContent).toBe('Rose (2014-15; WHR, 2024) and (WHR, 2024) again.');
   });
-  it('NoteWithSources turns [id] and (source id) into short links, leaves unknown ids as text, and keeps adjacent tokens apart', () => {
+  it('NoteWithSources turns [id] and (source id) into short links, leaves unknown ids as text, and merges touching tokens into one run', () => {
     render(<p data-testid="p"><NoteWithSources data={data} text="Raw (source s1) then [s1] [s1] and (source ghost)." /></p>);
-    expect(screen.getAllByRole('link')).toHaveLength(3);
-    expect(screen.getByTestId('p').textContent).toBe('Raw (WHR, 2024) then (WHR, 2024) (WHR, 2024) and (source ghost).');
+    // The two touching tokens are one run, and a repeated source appears once.
+    expect(screen.getAllByRole('link')).toHaveLength(2);
+    expect(screen.getByTestId('p').textContent).toBe('Raw (WHR, 2024) then (WHR, 2024) and (source ghost).');
   });
 });
