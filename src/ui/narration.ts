@@ -70,7 +70,7 @@ const SAYS_REGION =
  * " Online (Natural)" turned into a "natural" note, and the region added unless the name already says it.
  * `extra` adds notes such as "Enhanced" to tell apart voices that would look the same.
  */
-export function voiceLabel(v: V, extra: string[] = []): string {
+export function voiceLabel(v: V, extra: string[] = [], tail: string[] = []): string {
   let name = v.name.replace(/^Microsoft /, '').replace(/ - English \([^)]*\)$/, '').replace(/\s*\(English \([^)]*\)\)$/, '');
   const notes: string[] = [];
   const natural = / Online \(Natural\)/i;
@@ -81,22 +81,32 @@ export function voiceLabel(v: V, extra: string[] = []): string {
     name = name.replace(/ Online\b/i, '');
     notes.push('online');
   }
+  const quality = /\s*\((Premium|Enhanced)\)$/i.exec(name); // "Serena (Premium)" becomes "Serena (Premium, UK)"
+  if (quality) {
+    name = name.slice(0, quality.index);
+    notes.push(quality[1]);
+  }
   notes.push(...extra);
   const region = REGIONS[lang(v).split('-')[1] ?? ''];
   if (region && !SAYS_REGION.test(name)) notes.push(region);
+  notes.push(...tail);
   return notes.length ? `${name} (${notes.join(', ')})` : name;
 }
+
+const quality = (v: V) => {
+  const uri = v.voiceURI ?? '';
+  return /premium/i.test(uri) ? 'Premium' : /enhanced/i.test(uri) ? 'Enhanced' : /compact/i.test(uri) ? 'Compact' : '';
+};
 
 /** Labels for a whole list, never two the same: duplicates get Apple's quality from the voiceURI, then a number. */
 export function voiceLabels(voices: readonly V[]): string[] {
   const labels = voices.map((v) => voiceLabel(v));
   return labels.map((label, i) => {
     if (labels.indexOf(label) === labels.lastIndexOf(label)) return label;
-    const quality = /premium/i.test(voices[i].voiceURI ?? '') ? 'Premium' : /enhanced/i.test(voices[i].voiceURI ?? '') ? 'Enhanced' : /compact/i.test(voices[i].voiceURI ?? '') ? 'Compact' : '';
-    return quality ? voiceLabel(voices[i], [quality]) : label;
+    return quality(voices[i]) ? voiceLabel(voices[i], [quality(voices[i])]) : label;
   }).map((label, i, all) => {
     if (all.indexOf(label) === all.lastIndexOf(label)) return label;
-    return `${label} ${all.slice(0, i + 1).filter((x) => x === label).length}`;
+    return voiceLabel(voices[i], quality(voices[i]) ? [quality(voices[i])] : [], [String(all.slice(0, i + 1).filter((x) => x === label).length)]);
   });
 }
 

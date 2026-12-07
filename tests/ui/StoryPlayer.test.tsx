@@ -761,7 +761,7 @@ describe('StoryPlayer voice picker', () => {
     installSpeech(VOICES);
     const { user } = setup();
     await user.click(toggle());
-    expect(optionTexts()).toEqual(['Automatic (best available)', 'Serena (Premium) (UK)', 'Daniel (UK)', 'Samantha (US)']);
+    expect(optionTexts()).toEqual(['Automatic (best available)', 'Serena (Premium, UK)', 'Daniel (UK)', 'Samantha (US)']);
     expect(screen.getByText('Voice')).toBeVisible();
     expect(screen.getByText("Want a more natural voice? Your device's speech settings can add better ones.")).toBeVisible();
     expect(picker().value).toBe('');
@@ -897,6 +897,76 @@ describe('StoryPlayer voice picker', () => {
     act(() => sp.log.spoken[0].onerror?.({ error: 'not-allowed' }));
     advance(0);
     expect(sp.log.spoken.length).toBe(n);
+  });
+
+  it('does not retry when the failing voice is a local one', async () => {
+    const sp = installSpeech([
+      { lang: 'en-GB', name: 'Libby Online (Natural)', voiceURI: 'net', localService: false },
+      { lang: 'en-GB', name: 'Daniel', voiceURI: 'dan', localService: true },
+    ]);
+    const { user } = setup();
+    await user.click(toggle());
+    act(() => void fireEvent.change(screen.getByRole('combobox', { name: 'Voice' }), { target: { value: 'dan' } }));
+    advance(0);
+    const n = sp.log.spoken.length;
+    act(() => sp.log.spoken[n - 1].onerror?.({ error: 'network' }));
+    advance(0);
+    expect(sp.log.spoken.length).toBe(n);
+  });
+
+  it('after a network voice failed, later scenes go straight to a local voice until voices change or the network is back', async () => {
+    const sp = installSpeech([
+      { lang: 'en-GB', name: 'Libby Online (Natural)', voiceURI: 'net', localService: false },
+      { lang: 'en-GB', name: 'Daniel', voiceURI: 'dan', localService: true },
+    ]);
+    const { user } = setup();
+    await user.click(toggle());
+    act(() => sp.log.spoken[0].onerror?.({ error: 'network' }));
+    advance(0);
+    await user.click(screen.getByRole('button', { name: 'Next scene' }));
+    advance(0);
+    const second = sp.log.spoken.filter((u) => u.text === 'Second narration.');
+    expect(second).toHaveLength(1); // spoken once, not tried with the network voice first
+    expect((second[0].voice as any).voiceURI).toBe('dan');
+    // The network is back: the network voice is tried again.
+    act(() => void window.dispatchEvent(new Event('online')));
+    await user.click(screen.getByRole('button', { name: 'Next scene' }));
+    advance(0);
+    const third = sp.log.spoken.filter((u) => u.text === 'Third narration.');
+    expect((third[0].voice as any).voiceURI).toBe('net');
+  });
+
+  it('a changed voice list also makes it try the network voice again, and the online listener goes on unmount', async () => {
+    const sp = installSpeech([
+      { lang: 'en-GB', name: 'Libby Online (Natural)', voiceURI: 'net', localService: false },
+      { lang: 'en-GB', name: 'Daniel', voiceURI: 'dan', localService: true },
+    ]);
+    const remove = vi.spyOn(window, 'removeEventListener');
+    const { user, unmount } = setup();
+    await user.click(toggle());
+    act(() => sp.log.spoken[0].onerror?.({ error: 'synthesis-failed' }));
+    advance(0);
+    act(() => sp.log.listeners.voiceschanged());
+    await user.click(screen.getByRole('button', { name: 'Next scene' }));
+    advance(0);
+    expect((sp.log.spoken.find((u) => u.text === 'Second narration.')!.voice as any).voiceURI).toBe('net');
+    unmount();
+    expect(remove.mock.calls.some(([n]) => n === 'online')).toBe(true);
+  });
+
+  it('compares a new choice with the voice actually speaking, not with the list: voices that arrive late', async () => {
+    const voices: typeof VOICES = [];
+    const sp = installSpeech(voices);
+    const { user } = setup();
+    await user.click(toggle()); // spoken with the default voice, as there were no voices
+    advance(0);
+    const n = sp.log.spoken.length;
+    voices.push(...VOICES);
+    act(() => sp.log.listeners.voiceschanged());
+    choose('ser'); // the top voice: same as "Automatic" would now pick, but not what is speaking
+    advance(0);
+    expect(sp.texts().slice(n)).toEqual(['2026, World.', 'First narration.']);
+    expect(sp.log.spoken.slice(n).every((u) => (u.voice as any).voiceURI === 'ser')).toBe(true);
   });
   it('changing the voice while paused is silent until Play', async () => {
     const sp = installSpeech(VOICES);

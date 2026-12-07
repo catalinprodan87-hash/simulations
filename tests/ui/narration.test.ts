@@ -111,8 +111,10 @@ describe('voiceLabel', () => {
     expect(voiceLabel(v('Karen', 'en_AU'))).toBe('Karen (Australia)');
     expect(voiceLabel(v('Voice', 'en'))).toBe('Voice');
   });
-  it('keeps a bracket the name has without nesting', () => {
-    expect(voiceLabel(v('Serena (Premium)', 'en-GB'))).toBe('Serena (Premium) (UK)');
+  it('folds a trailing Premium or Enhanced into the notes, and keeps other brackets without nesting', () => {
+    expect(voiceLabel(v('Serena (Premium)', 'en-GB'))).toBe('Serena (Premium, UK)');
+    expect(voiceLabel(v('Daniel (Enhanced)', 'en-GB'))).toBe('Daniel (Enhanced, UK)');
+    expect(voiceLabel(v('Voice (Beta)', 'en-GB'))).toBe('Voice (Beta) (UK)');
   });
 });
 
@@ -154,7 +156,8 @@ describe('Safari-shaped voices (the quality marker lives in the voiceURI)', () =
   });
   it('numbers voices that still look the same', () => {
     const labels = voiceLabels([v('Same', 'en-GB'), v('Same', 'en-GB')]);
-    expect(new Set(labels).size).toBe(2);
+    expect(labels).toEqual(['Same (UK, 1)', 'Same (UK, 2)']);
+    expect(voiceLabels([v('X', 'en'), v('X', 'en')])).toEqual(['X (1)', 'X (2)']);
   });
 });
 

@@ -86,16 +86,30 @@ export function StoryPlayer({ id, data, future }: Props) {
   // Counts voice changes that really change the voice in effect; the speech effect restarts on it (never on late voices).
   const [voiceRun, setVoiceRun] = useState(0);
   const voiceSelectId = useId();
+  // The voice the live run speaks with (undefined: the browser's default), so a new choice is compared with what is heard.
+  const speakingVoice = useRef<SpeechSynthesisVoice | undefined>(undefined);
+  // A network voice failed (offline): until voices change or the network is back, go straight to a local voice.
+  const networkFailed = useRef(false);
+  const voiceFor = (uri: string | undefined) =>
+    pickVoice(networkFailed.current ? voices.current.filter((v) => v.localService !== false) : voices.current, uri);
   useEffect(() => {
     if (!speechAvailable) return;
     const synth = window.speechSynthesis;
     const load = () => {
+      networkFailed.current = false;
       voices.current = synth.getVoices?.() ?? [];
       setRankedVoices(rankVoices(voices.current));
     };
     load();
+    const online = () => {
+      networkFailed.current = false;
+    };
     synth.addEventListener?.('voiceschanged', load);
-    return () => synth.removeEventListener?.('voiceschanged', load);
+    window.addEventListener('online', online);
+    return () => {
+      synth.removeEventListener?.('voiceschanged', load);
+      window.removeEventListener('online', online);
+    };
   }, [speechAvailable]);
 
   // Read aloud. Speech runs only while the scene is playing, the tab is showing and its speech is unfinished; every other
@@ -125,6 +139,7 @@ export function StoryPlayer({ id, data, future }: Props) {
       const alive = () => live && mine === attempt;
       const done = () => alive() && dispatch({ type: 'speechDone' });
       held.length = 0;
+      speakingVoice.current = voice;
       chunks.forEach((text, i) => {
         const u = new SpeechSynthesisUtterance(text);
         u.lang = voice ? voice.lang.replace('_', '-') : 'en-GB';
@@ -135,6 +150,7 @@ export function StoryPlayer({ id, data, future }: Props) {
           // A network voice that fails (offline): try the scene once more with the best voice on the device.
           if (canRetry && voice?.localService === false && (e.error === 'network' || e.error === 'synthesis-failed')) {
             attempt++;
+            networkFailed.current = true;
             synth.cancel();
             const local = pickVoice(voices.current.filter((v) => v.localService !== false), chosenRef.current);
             timers.push(setTimeout(() => live && run(local, false), 0));
@@ -149,7 +165,7 @@ export function StoryPlayer({ id, data, future }: Props) {
       synth.resume?.(); // Chrome can be stuck paused
       held.forEach((u) => synth.speak(u));
     };
-    const start = () => run(pickVoice(voices.current, chosenRef.current), true);
+    const start = () => run(voiceFor(chosenRef.current), true);
     if (fromGesture.current) {
       fromGesture.current = false;
       start();
@@ -361,15 +377,15 @@ export function StoryPlayer({ id, data, future }: Props) {
                   value={rankedVoices.some((v) => voiceId(v) === chosenVoice) ? chosenVoice : ''}
                   onChange={(e) => {
                     const uri = e.target.value || undefined;
-                    const before = pickVoice(voices.current, chosenRef.current);
-                    const after = pickVoice(voices.current, uri);
+                    const before = voiceFor(chosenRef.current);
+                    const after = voiceFor(uri);
                     setStoredVoice(uri);
                     chosenRef.current = uri;
                     setChosenVoice(uri);
                     // Picking the voice already in use changes nothing. Otherwise the scene is read again with the new one,
                     // through the normal path (one task after the cancel). No gesture flag is touched here: speech is already
                     // unlocked while it is live, and a flag waiting for Play must stay.
-                    if (before !== after) setVoiceRun((n) => n + 1);
+                    if (speakNow ? after !== speakingVoice.current : before !== after) setVoiceRun((n) => n + 1);
                   }}
                 >
                   <option value="">Automatic (best available)</option>
