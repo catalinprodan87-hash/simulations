@@ -79,3 +79,28 @@ export const POP_JOB_LABELS: Record<string, string> = {
 
 /** Moods in population-mix.json, worst to best. */
 export const MOOD_LABELS: Record<string, string> = { low: 'low', ok: 'ok', good: 'good' };
+
+/** Display names for assumption themes; any theme not listed falls back to its id turned into words. */
+export const THEME_LABELS: Record<string, string> = {
+  driver: 'Main drivers',
+  ai: 'Artificial intelligence',
+  jobs: 'Jobs and work',
+  'wealth-inequality': 'Wealth and inequality',
+  natality: 'Births and family size',
+  health: 'Health',
+  'way-of-living': 'Ways of living',
+  'social-life': 'Social life',
+  happiness: 'Happiness',
+  politics: 'Politics',
+  conflict: 'Conflict and security',
+  energy: 'Energy',
+  climate: 'Climate',
+  migration: 'Migration',
+  'cities-housing': 'Cities and housing',
+  education: 'Education',
+  technology: 'Technology',
+};
+
+export function themeLabel(id: string): string {
+  return THEME_LABELS[id] ?? id.replace(/[-_]+/g, ' ').replace(/^./, (c) => c.toUpperCase());
+}

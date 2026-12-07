@@ -2,6 +2,7 @@ import { Component, useEffect, useRef } from 'react';
 import type { ErrorInfo, ReactNode } from 'react';
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { HomePage } from './shell/HomePage';
+import { AboutScreen } from './ui/About';
 import { CompareScreen } from './ui/CompareView';
 import { NotFound } from './ui/ComingSoon';
 import { ExploreScreen } from './ui/ExploreScreen';
@@ -16,6 +17,7 @@ const SECTION_TITLES: Record<string, string> = {
   story: 'Story',
   you: 'Your 2040',
   reality: 'Reality check',
+  about: 'How this works',
 };
 const KNOWN = new Set(Object.keys(SECTION_TITLES));
 
@@ -95,6 +97,7 @@ export function App() {
           <Route path="/sim/:id/story/:future" element={<StoryScreen />} />
           <Route path="/sim/:id/you" element={<Your2040Screen />} />
           <Route path="/sim/:id/reality" element={<RealityCheckScreen />} />
+          <Route path="/sim/:id/about" element={<AboutScreen />} />
           <Route path="/sim/:id/*" element={<NotFound />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

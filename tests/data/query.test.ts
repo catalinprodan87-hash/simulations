@@ -1,4 +1,4 @@
-import { ageIn, diedBy, nameAndAge, assumptionReasoning, assumptionText, getCharacterUpdate, indicatorListed, indicatorsAtLevel, sourceTitle, getHeadlines, getIndicator, getSeries, trendArrow } from '../../src/data/query';
+import { ageIn, diedBy, nameAndAge, assumptionReasoning, assumptionText, getCharacterUpdate, indicatorListed, indicatorsAtLevel, sourceTitle, getHeadlines, getIndicator, getSeries, trendArrow, sourceUsage, confidenceCounts } from '../../src/data/query';
 import { makeData } from '../ui/makeData';
 
 const d = makeData();
@@ -82,5 +82,50 @@ describe('level and lookup queries', () => {
     const maria = d.futures['ai-boom'].characters[0];
     expect(ageIn(maria, 2026)).toBe(40);
     expect(ageIn(maria, 2030)).toBe(44);
+  });
+});
+
+describe('sourceUsage', () => {
+  it('counts every value that cites a source: baseline, each future, reality rows', () => {
+    const data = makeData();
+    data.sources.push({ id: 's2', title: 'Other', publisher: 'P', year: 2020, url: 'https://example.org/2' });
+    data.baseline = {
+      year: 2026,
+      values: [
+        { level: 'world', indicator: 'happiness', unit: '/10', value: 5, confidence: 'estimate', source: 's2' },
+        { level: 'world', indicator: 'gdp', unit: 'k$', value: 5, confidence: 'speculative', assumption: 'a1' },
+      ],
+    };
+    data.realityCheck = [
+      { year: 2027, level: 'world', indicator: 'happiness', simulated: { 'ai-boom': 1, fractured: 1, managed: 1 }, actual: 1, confidence: 'estimate', source: 's2' },
+    ];
+    const usage = sourceUsage(data);
+    // s1: happiness in 3 futures x 15 years; s2: 1 baseline + 1 reality row.
+    expect(usage.get('s1')).toBe(45);
+    expect(usage.get('s2')).toBe(2);
+  });
+  it('counts an unknown source id too, and ignores values with no source', () => {
+    const data = makeData();
+    data.futures['ai-boom'].indicators[0].values['2026'].source = 'ghost';
+    const usage = sourceUsage(data);
+    expect(usage.get('ghost')).toBe(1);
+    expect(usage.get('s1')).toBe(44);
+    expect(usage.has('undefined')).toBe(false);
+  });
+  it('an empty dataset gives an empty map', () => {
+    const data = makeData();
+    data.futures = Object.fromEntries(Object.keys(data.futures).map((f) => [f, { indicators: [], headlines: [], characters: [], populationMix: [] }])) as unknown as typeof data.futures;
+    expect(sourceUsage(data).size).toBe(0);
+  });
+});
+
+describe('confidenceCounts', () => {
+  it('counts baseline values and every future indicator value by label', () => {
+    const data = makeData();
+    const c = confidenceCounts(data);
+    // 3 futures x (happiness 15 + metro 15 + jobs 15) projection; gdp speculative 15 in two futures minus the 2030 gap in ai-boom.
+    expect(c.speculative).toBe(14 + 15);
+    expect(c.projection).toBe(3 * 45);
+    expect(c.estimate).toBe(0);
   });
 });

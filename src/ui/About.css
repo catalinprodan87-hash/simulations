@@ -1,0 +1,101 @@
+.about {
+  max-width: 44rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.about__section {
+  margin-top: 28px;
+}
+
+.about__section h2 {
+  margin: 0 0 8px;
+  font-size: var(--step-1);
+}
+
+.about__labels {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+
+.about__label dt {
+  margin-bottom: 4px;
+}
+
+.about__label dd {
+  margin: 0;
+}
+
+.about__count {
+  color: var(--slate);
+  white-space: nowrap;
+}
+
+.about__theme,
+.about__box {
+  margin-top: 8px;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+}
+
+.about__theme > summary,
+.about__box > summary,
+.about__why > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.about__why > summary {
+  padding: 0;
+  color: var(--cobalt);
+  font-size: var(--step--1);
+}
+
+.about__theme > p,
+.about__theme > .about__list,
+.about__box > p,
+.about__box > .about__list {
+  padding-inline: 12px;
+}
+
+.about__list,
+.about__plain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.about__assumption,
+.about__source {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.about__assumption p,
+.about__why p {
+  margin: 0 0 4px;
+}
+
+.about__applies,
+.about__meta {
+  color: var(--slate);
+  font-size: var(--step--1);
+}
+
+.about__meta {
+  display: block;
+}
+
+.about__plain p {
+  margin: 0;
+}
+
+.about__plain li {
+  padding: 6px 0;
+}

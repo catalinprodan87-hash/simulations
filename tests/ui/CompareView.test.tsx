@@ -48,6 +48,7 @@ describe('CompareView', () => {
     await user.click(toggle);
     expect(target()).toBeVisible();
     expect(screen.getByText('Plain-English reasoning for odds')).toBeVisible();
+    expect(within(target()!).getByRole('link', { name: 'More on how this works' })).toHaveAttribute('href', '/sim/mini/about');
     cols.forEach((c) => expect(within(c).getByText('Speculative')).toHaveClass('badge', 'badge--speculative'));
   });
 

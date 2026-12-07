@@ -65,7 +65,8 @@ export function SimEntry() {
                             Why this likelihood?
                           </button>
                           <p className="entry__why" id={`why-${f.id}`} hidden={whyOpen !== f.id}>
-                            {reasoning}
+                            {reasoning}{' '}
+                            <Link to={`${base}/about`}>More on how this works</Link>
                           </p>
                         </>
                       )}
@@ -80,7 +81,8 @@ export function SimEntry() {
                     Why these likelihoods?
                   </button>
                   <p className="entry__why" id="why-shared" hidden={!sharedOpen}>
-                    {assumptionReasoning(data, futures[0].likelihood.assumption) ?? 'No reasoning recorded for these estimates.'}
+                    {assumptionReasoning(data, futures[0].likelihood.assumption) ?? 'No reasoning recorded for these estimates.'}{' '}
+                    <Link to={`${base}/about`}>More on how this works</Link>
                   </p>
                 </>
               )}
@@ -94,6 +96,9 @@ export function SimEntry() {
               <span className="entry__big-hint">See how it could touch your own life</span>
             </Link>
           </div>
+          <p className="entry__about">
+            <Link to={`${base}/about`}>How this works: sources, assumptions and how sure each number is</Link>
+          </p>
           <nav className="entry__more" aria-label="More">
             <Link to={`${base}/compare`}>Compare the futures</Link>
             <Link to={`${base}/reality`}>Reality check</Link>

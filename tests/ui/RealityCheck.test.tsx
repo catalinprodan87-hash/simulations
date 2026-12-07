@@ -48,6 +48,13 @@ describe('RealityCheck', () => {
     expect(within(item).getByText('Off')).toBeInTheDocument();
     expect(within(item).getByText('Way off')).toBeInTheDocument();
   });
+  it('links to How this works near the top', () => {
+    setup([row()]);
+    const link = screen.getByRole('link', { name: 'How this works' });
+    expect(link).toHaveAttribute('href', '/sim/mini/about');
+    expect(screen.getByRole('heading', { level: 1 }).compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(link.compareDocumentPosition(screen.getByRole('list')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
   it('the source title is a link to the source in a new tab', () => {
     setup([row()]);
     const link = screen.getByRole('link', { name: 'World Happiness Report' });

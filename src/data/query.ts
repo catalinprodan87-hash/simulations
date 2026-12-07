@@ -1,5 +1,5 @@
 import { FIRST_YEAR, YEARS } from './schema';
-import type { Character, FutureId, Headline, IndicatorDef, IndicatorPoint, Level, SimulationData, Year } from './schema';
+import type { Character, Confidence, FutureId, Headline, IndicatorDef, IndicatorPoint, Level, SimulationData, Year } from './schema';
 
 /** One point of an indicator, or undefined when the indicator, level, future or year is absent. */
 export function getIndicator(
@@ -68,3 +68,21 @@ export const diedBy = (c: Character, year: Year): boolean => c.diedYear !== unde
 /** "Name, 44", or "Name, died 2032 aged 46" once the person has died. */
 export const nameAndAge = (c: Character, year: Year): string =>
   c.diedYear !== undefined && diedBy(c, year) ? `${c.name}, died ${c.diedYear} aged ${ageIn(c, c.diedYear)}` : `${c.name}, ${ageIn(c, year)}`;
+
+/** How many values cite each source id: baseline, every future's indicator values and the reality-check rows. */
+export function sourceUsage(d: SimulationData): Map<string, number> {
+  const usage = new Map<string, number>();
+  const count = (id: string | undefined) => id !== undefined && usage.set(id, (usage.get(id) ?? 0) + 1);
+  d.baseline?.values.forEach((v) => count(v.source));
+  Object.values(d.futures).forEach((f) => f.indicators.forEach((s) => Object.values(s.values).forEach((p) => count(p.source))));
+  d.realityCheck.forEach((r) => count(r.source));
+  return usage;
+}
+
+/** How many numbers carry each confidence label: the baseline plus every future's indicator values. */
+export function confidenceCounts(d: SimulationData): Record<Confidence, number> {
+  const counts: Record<Confidence, number> = { projection: 0, estimate: 0, speculative: 0 };
+  d.baseline?.values.forEach((v) => counts[v.confidence]++);
+  Object.values(d.futures).forEach((f) => f.indicators.forEach((s) => Object.values(s.values).forEach((p) => counts[p.confidence]++)));
+  return counts;
+}

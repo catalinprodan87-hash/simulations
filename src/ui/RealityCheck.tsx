@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { loadSimulation } from '../data/load';
 import { FIRST_YEAR, FUTURE_IDS } from '../data/schema';
 import type { RealityRow, SimulationData } from '../data/schema';
@@ -72,6 +72,9 @@ export function RealityCheck({ id, data }: { id: string; data: SimulationData })
         <BackToSim id={id} title={data.manifest.title} />
         <h1 className="explore__title" tabIndex={-1}>Reality check</h1>
       </header>
+      <p className="reality__about">
+        <Link to={`/sim/${id}/about`}>How this works</Link>
+      </p>
       <p className="reality__intro">
         Simulated versus actual for years that have happened. Each number shows its source; the badge says how close
         each future came.

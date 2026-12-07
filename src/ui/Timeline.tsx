@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Dispatch } from 'react';
+import { Link } from 'react-router-dom';
 import { FIRST_YEAR, LAST_YEAR, LEVELS, FUTURE_IDS } from '../data/schema';
 import type { SimulationData } from '../data/schema';
 import { SPEEDS, YEAR_MS } from '../sim/timeline';
@@ -61,7 +62,8 @@ export function Timeline({ data, state, dispatch, part = 'all' }: TimelineProps)
         Why these likelihoods?
       </button>
       <p className="why" id="likelihood-why" hidden={!showWhy}>
-        {current?.title}: {reasoning ?? 'No reasoning recorded for this estimate.'}
+        {current?.title}: {reasoning ?? 'No reasoning recorded for this estimate.'}{' '}
+        <Link to={`/sim/${data.manifest.id}/about`}>More on how this works</Link>
       </p>
 
     </>

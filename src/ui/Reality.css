@@ -126,3 +126,15 @@
     border-top: 0;
   }
 }
+
+.reality__about {
+  margin: 0 0 8px;
+}
+
+.reality__about a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--cobalt);
+  font-weight: 650;
+}

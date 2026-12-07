@@ -39,6 +39,14 @@ describe('route effects', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveAttribute('tabindex', '-1');
   });
 
+  it('titles the How this works page and routes to it', async () => {
+    window.location.hash = '#/sim/mankind-2040/about';
+    render(<App />);
+    expect(document.title).toBe('How this works – Mankind 2040');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/How this works|Loading|Could not|not found/);
+    expect(screen.queryByRole('heading', { name: 'Page not found' })).toBeNull();
+  });
+
   it('titles the home page "Simulations"', () => {
     window.location.hash = '#/';
     render(<App />);

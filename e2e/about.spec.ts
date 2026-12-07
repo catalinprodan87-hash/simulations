@@ -1,0 +1,60 @@
+import { expect, test } from '@playwright/test';
+import { expectNoHorizontalScroll, expectTouchTargets, snapshot, watchErrors } from './checks';
+
+test('how this works: opens from the entry screen, sections work, links are safe, no sideways scroll', async ({ page }, testInfo) => {
+  const errors = watchErrors(page);
+  await page.goto('./#/sim/mankind-2040');
+  await page.getByRole('link', { name: /How this works: sources, assumptions/ }).click();
+  await expect(page).toHaveURL(/#\/sim\/mankind-2040\/about$/);
+  const h1 = page.getByRole('heading', { level: 1, name: 'How this works' });
+  await expect(h1).toBeVisible();
+  await expect(h1).toBeFocused();
+  await expect(page).toHaveTitle('How this works – Mankind 2040');
+  for (const h of ['What you are looking at', 'How sure is each number?', 'The assumptions', 'Sources', 'Keeping it honest']) {
+    await expect(page.getByRole('heading', { level: 2, name: h })).toBeVisible();
+  }
+  await expect(page.getByText(/Mankind 2040 shows three possible futures for 2026 to 2040/)).toBeVisible();
+  await expect(page.locator('.about__label .badge')).toHaveCount(3);
+  await expect(page.getByText(/numbers: \d+% projection, \d+% estimate, \d+% speculative\./)).toBeVisible();
+
+  // Main drivers is open; another theme opens on tap and shows a "Why".
+  const themes = page.locator('details.about__theme');
+  await expect(themes.first().locator(':scope > summary')).toHaveText('Main drivers');
+  await expect(themes.first()).toHaveAttribute('open', '');
+  const second = themes.nth(1);
+  await expect(second).not.toHaveAttribute('open', '');
+  await second.locator(':scope > summary').click();
+  await expect(second).toHaveAttribute('open', '');
+  const why = second.locator('.about__why').first();
+  await why.locator('summary').click();
+  await expect(why.locator('p')).toBeVisible();
+  await expect(why.locator('p')).not.toBeEmpty();
+
+  // Sources: links open in a new tab safely, with a count of numbers; the rest sit under "Also consulted".
+  const first = page.getByRole('list', { name: 'Sources used' }).getByRole('listitem').first();
+  await expect(first).toContainText(/used for [\d,]+ numbers?/);
+  const link = first.getByRole('link').first();
+  await expect(link).toHaveAttribute('target', '_blank');
+  await expect(link).toHaveAttribute('rel', /noopener/);
+  await expect(page.getByText(/^Also consulted \(\d+\)$/)).toBeVisible();
+
+  await expectTouchTargets(page);
+  await expectNoHorizontalScroll(page);
+  await snapshot(page, testInfo, 'about');
+
+  await page.getByRole('link', { name: 'Reality check' }).click();
+  await expect(page).toHaveURL(/#\/sim\/mankind-2040\/reality$/);
+  await page.getByRole('link', { name: 'How this works' }).click();
+  await expect(h1).toBeVisible();
+  await page.getByRole('link', { name: 'Mankind 2040 home' }).click();
+  await expect(page.getByRole('button', { name: /Watch a future/ })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('the shared "Why these likelihoods?" reasoning links to How this works', async ({ page }) => {
+  await page.goto('./#/sim/mankind-2040');
+  await page.getByRole('button', { name: /Watch a future/ }).click();
+  await page.getByRole('button', { name: /Why these likelihoods/ }).click();
+  await page.getByRole('link', { name: 'More on how this works' }).click();
+  await expect(page).toHaveURL(/#\/sim\/mankind-2040\/about$/);
+});

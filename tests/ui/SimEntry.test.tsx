@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { vi } from 'vitest';
@@ -60,6 +60,18 @@ describe('SimEntry', () => {
     expect(screen.getByText(/Plain-English reasoning for odds/)).toBeVisible();
   });
 
+  it('links to How this works under the big buttons, and from the shared reasoning', async () => {
+    renderEntry();
+    const link = await screen.findByRole('link', { name: 'How this works: sources, assumptions and how sure each number is' });
+    expect(link).toHaveAttribute('href', '/sim/mankind-2040/about');
+    await userEvent.click(screen.getByRole('button', { name: /Watch a future/ }));
+    const more = screen.getByRole('link', { name: 'More on how this works', hidden: true });
+    expect(more).toHaveAttribute('href', '/sim/mankind-2040/about');
+    expect(more).not.toBeVisible();
+    await userEvent.click(screen.getByRole('button', { name: /Why these likelihoods\?/ }));
+    expect(more).toBeVisible();
+  });
+
   it('with distinct assumptions each future has its own toggle and reasoning', async () => {
     load.mockImplementation(async () => distinctData());
     renderEntry();
@@ -67,6 +79,7 @@ describe('SimEntry', () => {
     expect(screen.queryByRole('button', { name: /Why these likelihoods\?/ })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'Why Fractured title is 35% likely' }));
     expect(screen.getByText('Fractured own reasoning')).toBeVisible();
+    expect(within(document.getElementById('why-fractured')!).getByRole('link', { name: 'More on how this works' })).toBeVisible();
     await userEvent.click(screen.getByRole('button', { name: 'Why Boom title is 40% likely' }));
     expect(screen.getAllByText('Plain-English reasoning for odds').filter((e) => !e.hidden)).toHaveLength(1);
     expect(screen.getByRole('button', { name: 'Why Managed title is 25% likely' })).toBeInTheDocument();
