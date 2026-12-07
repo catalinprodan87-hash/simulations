@@ -401,9 +401,17 @@ describe('every source is cited somewhere', () => {
   });
   it('a "(source id)" in a note counts as a citation', () => {
     const dir = withExtra();
+    const note = 'Read from the report (source unused-src) as published.';
+    const first = (d: any) => d.values[0];
     mutate(dir, 'baseline-2026.json', (d) => {
-      d.values[0].note = 'Read from the report (source unused-src) as published.';
+      first(d).note = note;
     });
+    // The futures repeat the baseline's 2026 point exactly, so the note changes there too.
+    const base = JSON.parse(fs.readFileSync(path.join(dir, 'baseline-2026.json'), 'utf8')).values[0];
+    for (const f of FUTURES)
+      mutate(dir, `futures/${f}/indicators.json`, (d) => {
+        series(d, base.level, base.indicator).values['2026'].note = note;
+      });
     expect(errorsFor(dir)).toEqual([]);
   });
   it('a [id] in assumption reasoning counts as a citation', () => {
@@ -697,5 +705,40 @@ describe('population mix keys', () => {
     expect(text).toContain("job 'astronaut' has no label");
     expect(text).toContain("age band '99+' has no label");
     expect(text).toContain("mood 'ecstatic' has no label");
+  });
+});
+
+describe('futures start at the baseline', () => {
+  it('a future whose first-year note differs from the baseline fails', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/fractured/indicators.json', (d) => {
+      series(d, 'world', 'happiness').values['2026'].note = 'A different note';
+    });
+    expect(errorsFor(dir).join('\n')).toMatch(/futures\/fractured\/indicators.json: .*world.*happiness.* 2026 differs from baseline-2026.json \(note\)/);
+  });
+  it('a future missing a point the baseline has fails', () => {
+    const dir = copyFixture();
+    mutate(dir, 'futures/managed/indicators.json', (d) => {
+      delete series(d, 'world', 'happiness').values['2026'];
+    });
+    expect(errorsFor(dir).join('\n')).toMatch(/futures\/managed\/indicators.json: .*happiness.* has no 2026 point but baseline-2026.json has one/);
+  });
+  it('a future with a first-year point the baseline lacks fails', () => {
+    const dir = copyFixture();
+    mutate(dir, 'baseline-2026.json', (d) => {
+      d.values = d.values.filter((v: any) => !(v.level === 'world' && v.indicator === 'happiness'));
+    });
+    expect(errorsFor(dir).join('\n')).toMatch(/futures\/ai-boom\/indicators.json: .*happiness.* has a 2026 point that baseline-2026.json lacks/);
+  });
+});
+
+describe('whole-word source ids', () => {
+  it.each([['abc_2'], ['abc.2'], ['x-abc'], ['abc-2']])('an id inside "%s" does not count as citing abc', (longer) => {
+    const dir = copyFixture();
+    mutate(dir, 'sources.json', (d) => d.push({ id: 'abc', title: 'T', publisher: 'P', year: 2020, url: 'https://example.org/abc' }));
+    mutate(dir, 'baseline-2026.json', (d) => {
+      d.values[0].note = `Read from the report (source ${longer}) as published.`;
+    });
+    expect(errorsFor(dir).join('\n')).toContain("source 'abc' is not cited");
   });
 });

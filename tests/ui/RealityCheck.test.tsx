@@ -55,9 +55,15 @@ describe('RealityCheck', () => {
     expect(screen.getByRole('heading', { level: 1 }).compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(link.compareDocumentPosition(screen.getByRole('list')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
+  it('shows a (source id) in a note as a short source link, not the raw id', () => {
+    setup([row({ note: 'See (source s1) for more.' })]);
+    const note = document.querySelector('.reality__note')!;
+    expect(note.textContent).toBe('See (WHR, 2024) for more.');
+    expect(note.querySelector('a')).toHaveAttribute('title', 'World Happiness Report');
+  });
   it('the source title is a link to the source in a new tab', () => {
     setup([row()]);
-    const link = screen.getByRole('link', { name: 'World Happiness Report (opens in a new tab)' });
+    const link = screen.getByRole('link', { name: /^World Happiness Report ?\(opens in a new tab\)$/ });
     expect(link).toHaveAttribute('href', 'https://example.org');
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');

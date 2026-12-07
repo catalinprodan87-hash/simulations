@@ -129,6 +129,51 @@ describe('About', () => {
     expect(screen.getByText(/so <1% of them are speculative\./)).toBeInTheDocument();
   });
 
+  it('shows ">99%" for a share that is under 100 but rounds to 100', () => {
+    const data = fixture();
+    for (const f of Object.values(data.futures)) for (const sr of f.indicators) for (const p of Object.values(sr.values)) p.confidence = 'speculative';
+    data.futures.managed.indicators[0].values['2027'].confidence = 'projection';
+    for (let i = 0; i < 20; i++)
+      data.futures.managed.indicators.push({
+        level: 'world',
+        indicator: `x${i}`,
+        unit: 'u',
+        values: Object.fromEntries(Array.from({ length: 14 }, (_, k) => [String(2027 + k), { value: 1, confidence: 'speculative' as const, assumption: 'a1' }])),
+      });
+    render(
+      <MemoryRouter>
+        <About id="mini" data={data} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText(/so >99% of them are speculative\./)).toBeInTheDocument();
+  });
+
+  it('reads naturally when there is a single number for the later years', () => {
+    const one = (confidence: 'projection' | 'speculative') => {
+      const data = fixture();
+      data.baseline = undefined;
+      for (const f of Object.values(data.futures)) f.indicators = [];
+      data.futures['ai-boom'].indicators = [
+        { level: 'world', indicator: 'happiness', unit: '/10', values: { '2026': { value: 1, confidence: 'projection', source: 's1' }, '2027': { value, confidence, source: 's1' } } },
+      ];
+      return data;
+    };
+    const value = 1;
+    const { unmount } = render(
+      <MemoryRouter>
+        <About id="mini" data={one('speculative')} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText(/The 1 number for 2027 to 2040 describes futures that no one can measure yet, and it is speculative\./)).toBeInTheDocument();
+    unmount();
+    render(
+      <MemoryRouter>
+        <About id="mini" data={one('projection')} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText(/The 1 number for 2027 to 2040 describes futures that no one can measure yet, and it is not speculative\./)).toBeInTheDocument();
+  });
+
   it('groups assumptions by theme: Main drivers (open) then the starting point, then the rest, with future titles', async () => {
     const user = setup();
     const groups = [...document.querySelectorAll('details.about__theme')];
@@ -158,9 +203,10 @@ describe('About', () => {
   it('turns [source-id] tokens in reasoning into source links and leaves unknown tokens as text', () => {
     setup();
     const item = screen.getByText('AI keeps improving').closest('li')!;
-    const link = within(item).getByRole('link', { name: 'World Happiness Report (opens in a new tab)', hidden: true });
+    const link = within(item).getByRole('link', { name: 'World Happiness Report, WHR, 2024 (opens in a new tab)', hidden: true });
+    expect(link).toHaveAttribute('title', 'World Happiness Report');
     expect(link).toHaveAttribute('href', 'https://example.org');
-    expect(item).toHaveTextContent('see World Happiness Report (opens in a new tab) and [unknown-id].');
+    expect(item).toHaveTextContent('see (WHR, 2024) and [unknown-id].');
     expect(item).not.toHaveTextContent('[s1]');
   });
 
@@ -173,7 +219,7 @@ describe('About', () => {
     expect(items.map((i) => i.querySelector('a')!.firstChild!.textContent)).toEqual(['World Happiness Report', 'Reality source']);
     expect(items[0]).toHaveTextContent('WHR, 2024');
     expect(items[0]).toHaveTextContent('used for 43 numbers');
-    expect(within(items[0]).getByRole('link', { name: 'World Happiness Report (opens in a new tab)' })).toHaveAttribute('target', '_blank');
+    expect(within(items[0]).getByRole('link', { name: /^World Happiness Report ?\(opens in a new tab\)$/ })).toHaveAttribute('target', '_blank');
     expect(items[1]).toHaveTextContent('used for 2 numbers');
   });
 

@@ -128,6 +128,34 @@ function checkRealityAgainstData(
   }
 }
 
+/** Every future repeats the baseline's first-year values exactly; a copy that drifted would be counted and shown twice differently. */
+function checkFuturesStartAtBaseline(
+  baseline: Baseline,
+  indicators: Record<FutureId, IndicatorSeries[] | undefined>,
+  errors: string[],
+) {
+  const first = String(FIRST_YEAR);
+  const basePath = SIM_FILES.baseline.path;
+  const fields = ['value', 'confidence', 'source', 'assumption', 'note'] as const;
+  for (const f of FUTURE_IDS) {
+    const series = indicators[f];
+    if (!series) continue;
+    const rel = futureFilePath(f, FUTURE_FILES.indicators.file);
+    for (const base of baseline.values) {
+      const point = series.find((x) => x.level === base.level && x.indicator === base.indicator)?.values[first];
+      if (!point) {
+        errors.push(`${rel}: ${seriesKey(base)} has no ${FIRST_YEAR} point but ${basePath} has one`);
+        continue;
+      }
+      const differing = fields.filter((k) => point[k] !== base[k]);
+      if (differing.length) errors.push(`${rel}: ${seriesKey(base)} ${FIRST_YEAR} differs from ${basePath} (${differing.join(', ')})`);
+    }
+    for (const s of series)
+      if (s.values[first] && !baseline.values.some((b) => b.level === s.level && b.indicator === s.indicator))
+        errors.push(`${rel}: ${seriesKey(s)} has a ${FIRST_YEAR} point that ${basePath} lacks`);
+  }
+}
+
 /**
  * Which of the given source ids are cited anywhere in the data: a `source` field, "(source id)" in a note or
  * "[id]" in reasoning. Any whole-word mention of the id in a text value counts.
@@ -141,7 +169,7 @@ export function citedSourceIds(docs: unknown[], ids: string[]): Set<string> {
   };
   docs.forEach(walk);
   const all = texts.join('\n');
-  return new Set(ids.filter((id) => new RegExp(`(?<![a-z0-9-])${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-z0-9-])`, 'i').test(all)));
+  return new Set(ids.filter((id) => new RegExp(`(?<![\\w.-])${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w.-])`, 'i').test(all)));
 }
 
 type Refs = { sources: Set<string>; assumptions: Set<string> };
@@ -496,6 +524,8 @@ export function inspectSimulation(dir: string, options: ValidateOptions = {}): I
     for (const src of sources)
       if (!cited.has(src.id)) errors.push(`${SIM_FILES.sources.path}: source '${src.id}' is not cited by any number, note or reasoning`);
   }
+
+  if (baseline) checkFuturesStartAtBaseline(baseline, indicators, errors);
 
   if (reality) checkRealityAgainstData(reality, baseline, indicators, errors);
 

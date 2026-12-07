@@ -4,7 +4,7 @@ import { loadSimulation } from '../data/load';
 import { FIRST_YEAR, FUTURE_IDS } from '../data/schema';
 import type { RealityRow, SimulationData } from '../data/schema';
 import { BackToSim } from './BackToSim';
-import { SourceLink } from './SourceLink';
+import { NoteWithSources, SourceLink } from './SourceLink';
 import { realityBadge, type RealityBadge } from '../sim/realityCheck';
 import { CONFIDENCE_LABELS, LEVEL_NAMES, formatValue } from './labels';
 import './Chart.css';
@@ -35,7 +35,7 @@ function Row({ data, row }: { data: SimulationData; row: RealityRow }) {
           Source: <SourceLink data={data} id={row.source} />
         </span>
       </p>
-      {row.note && <p className="reality__note">{row.note}</p>}
+      {row.note && <p className="reality__note"><NoteWithSources data={data} text={row.note} /></p>}
       <dl className="reality__futures">
         {FUTURE_IDS.map((f) => {
           const sim = row.simulated[f];

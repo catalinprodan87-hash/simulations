@@ -1,0 +1,31 @@
+import { render, screen } from '@testing-library/react';
+import { NoteWithSources, SourceLink } from '../../src/ui/SourceLink';
+import { makeData } from './makeData';
+
+const data = makeData();
+
+describe('SourceLink', () => {
+  it('has no visible space after its text: the new-tab note carries its own space inside the hidden span', () => {
+    render(<SourceLink data={data} id="s1" />);
+    const link = screen.getByRole('link');
+    const hidden = link.querySelector('.visually-hidden')!;
+    expect(hidden.textContent).toBe(' (opens in a new tab)');
+    const visible = [...link.childNodes].filter((n) => n !== hidden).map((n) => n.textContent).join('');
+    expect(visible).toBe('World Happiness Report');
+  });
+  it('short: "(Publisher, year)" with the full title in title and the accessible name', () => {
+    render(<p><SourceLink data={data} id="s1" short /></p>);
+    const link = screen.getByRole('link');
+    expect(link).toHaveTextContent(/^WHR, 2024$/);
+    expect(link.parentElement).toHaveTextContent('(WHR, 2024)');
+    expect(link).toHaveAttribute('title', 'World Happiness Report');
+    expect(link).toHaveAccessibleName('World Happiness Report, WHR, 2024 (opens in a new tab)');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+  it('NoteWithSources turns [id] and (source id) into short links, leaves unknown ids as text, and keeps adjacent tokens apart', () => {
+    render(<p data-testid="p"><NoteWithSources data={data} text="Raw (source s1) then [s1] [s1] and (source ghost)." /></p>);
+    expect(screen.getAllByRole('link')).toHaveLength(3);
+    expect(screen.getByTestId('p').textContent).toBe('Raw (WHR, 2024) then (WHR, 2024) (WHR, 2024) and (source ghost).');
+  });
+});

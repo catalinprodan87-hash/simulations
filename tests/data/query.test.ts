@@ -177,3 +177,24 @@ describe('splitSourceRefs', () => {
     expect(splitSourceRefs('[c1] first', ids)).toEqual([{ source: 'c1' }, { text: ' first' }]);
   });
 });
+
+describe('round 2: reality rows and (source id) tokens', () => {
+  it('sourceUsage skips first-year reality rows when a baseline exists, but counts later rows', () => {
+    const data = makeData();
+    data.baseline = { year: 2026, values: [{ level: 'world', indicator: 'happiness', unit: '/10', value: 5, confidence: 'estimate', source: 's1' }] };
+    const row = (year: number) => ({ year, level: 'world' as const, indicator: 'happiness', simulated: { 'ai-boom': 1, fractured: 1, managed: 1 }, actual: 1, confidence: 'estimate' as const, source: 's1' });
+    data.realityCheck = [row(2026), row(2027)];
+    expect(sourceUsage(data).get('s1')).toBe(43 + 1);
+  });
+  it('sourceUsage counts first-year reality rows when there is no baseline', () => {
+    const data = makeData();
+    data.realityCheck = [{ year: 2026, level: 'world', indicator: 'happiness', simulated: { 'ai-boom': 1, fractured: 1, managed: 1 }, actual: 1, confidence: 'estimate', source: 's1' }];
+    expect(sourceUsage(data).get('s1')).toBe(46);
+  });
+  it('splitSourceRefs also matches "(source id)" for known ids, replacing the whole parenthesis', () => {
+    const ids = new Set(['a-b']);
+    expect(splitSourceRefs('Warming 1.4 (source a-b) and more.', ids)).toEqual([{ text: 'Warming 1.4 ' }, { source: 'a-b' }, { text: ' and more.' }]);
+    expect(splitSourceRefs('Odd (source nope) here.', ids)).toEqual([{ text: 'Odd (source nope) here.' }]);
+    expect(splitSourceRefs('Both [a-b] (source a-b)', ids)).toEqual([{ text: 'Both ' }, { source: 'a-b' }, { text: ' ' }, { source: 'a-b' }]);
+  });
+});

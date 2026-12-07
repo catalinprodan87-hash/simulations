@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { loadSimulation } from '../data/load';
-import { confidenceCounts, sourceUsage, splitSourceRefs } from '../data/query';
+import { confidenceCounts, sourceUsage } from '../data/query';
 import type { ConfidenceCounts } from '../data/query';
 import { CONFIDENCE } from '../data/schema';
 import type { Confidence, SimulationData } from '../data/schema';
 import { BackToSim } from './BackToSim';
 import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from './LoadError';
-import { NewTabNote, SourceLink } from './SourceLink';
+import { NewTabNote, NoteWithSources, SourceLink } from './SourceLink';
 import { CONFIDENCE_LABELS, LEVEL_NAMES, themeLabel } from './labels';
 import './Explore.css';
 import './About.css';
@@ -74,11 +74,19 @@ function summaryText(c: ConfidenceCounts, first: number, last: number): string {
     );
   }
   if (c.laterTotal > 0) {
-    const share = (c.later.speculative / c.laterTotal) * 100;
-    const pct = c.later.speculative > 0 && Math.round(share) === 0 ? '<1%' : `${Math.round(share)}%`;
-    sentences.push(
-      `The ${n(c.laterTotal)} for ${first + 1} to ${last} describe futures that no one can measure yet, so ${pct} of them are speculative.`,
-    );
+    if (c.laterTotal === 1) {
+      sentences.push(
+        `The 1 number for ${first + 1} to ${last} describes futures that no one can measure yet, and it is ${c.later.speculative === 1 ? '' : 'not '}speculative.`,
+      );
+    } else {
+      const share = (c.later.speculative / c.laterTotal) * 100;
+      const rounded = Math.round(share);
+      // Never claim 0% or 100% when it is not exactly so.
+      const pct = c.later.speculative > 0 && rounded === 0 ? '<1%' : share < 100 && rounded === 100 ? '>99%' : `${rounded}%`;
+      sentences.push(
+        `The ${n(c.laterTotal)} for ${first + 1} to ${last} describe futures that no one can measure yet, so ${pct} of them are speculative.`,
+      );
+    }
   }
   return sentences.join(' ');
 }
@@ -128,7 +136,6 @@ function Assumptions({ data }: { data: SimulationData }) {
   // Main drivers, then the starting point, then the rest in the order the data lists them (sort is stable).
   const rank = (t: string) => (t === 'driver' ? 0 : t === 'baseline' ? 1 : 2);
   themes.sort((a, b) => rank(a) - rank(b));
-  const known = new Set(data.sources.map((x) => x.id));
   return (
     <section className="about__section" aria-labelledby="about-assumptions">
       <h2 id="about-assumptions">The assumptions</h2>
@@ -153,9 +160,7 @@ function Assumptions({ data }: { data: SimulationData }) {
                       Why<span className="visually-hidden">: {hint(a.text)}</span>
                     </summary>
                     <p>
-                      {splitSourceRefs(a.reasoning, known).map((part, i) =>
-                        'source' in part ? <SourceLink key={i} data={data} id={part.source} /> : part.text,
-                      )}
+                      <NoteWithSources data={data} text={a.reasoning} />
                     </p>
                   </details>
                 </li>

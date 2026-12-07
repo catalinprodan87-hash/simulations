@@ -93,7 +93,8 @@ export function sourceUsage(d: SimulationData): Map<string, number> {
   const usage = new Map<string, number>();
   const count = (id: string | undefined) => id !== undefined && usage.set(id, (usage.get(id) ?? 0) + 1);
   countedPoints(d).forEach(({ point }) => count(point.source));
-  d.realityCheck.forEach((r) => count(r.source));
+  // With a baseline, first-year reality rows repeat the baseline's numbers (the validator forces equal values).
+  d.realityCheck.forEach((r) => !(d.baseline && r.year === d.manifest.firstYear) && count(r.source));
   return usage;
 }
 
@@ -119,14 +120,15 @@ export function confidenceCounts(d: SimulationData): ConfidenceCounts {
 
 export type SourceRefPart = { text: string } | { source: string };
 
-/** Split text on "[id]" tokens whose id is a known source; unknown tokens and all other text stay as text. */
+/** Split text on "[id]" and "(source id)" tokens whose id is a known source; unknown tokens and all other text stay as text. */
 export function splitSourceRefs(text: string, knownIds: ReadonlySet<string>): SourceRefPart[] {
   const parts: SourceRefPart[] = [];
   let last = 0;
-  for (const m of text.matchAll(/\[([^\]\s]+)\]/g)) {
-    if (!knownIds.has(m[1])) continue;
+  for (const m of text.matchAll(/\[([^\]\s]+)\]|\(source ([^)\s]+)\)/g)) {
+    const id = m[1] ?? m[2];
+    if (!knownIds.has(id)) continue;
     if (m.index > last) parts.push({ text: text.slice(last, m.index) });
-    parts.push({ source: m[1] });
+    parts.push({ source: id });
     last = m.index + m[0].length;
   }
   if (last < text.length) parts.push({ text: text.slice(last) });

@@ -118,6 +118,7 @@
 .about__box > summary::before,
 .about__why > summary::before {
   content: '\25B8';
+  content: '\25B8' / '';
   flex: none;
 }
 
@@ -125,4 +126,5 @@
 .about__box[open] > summary::before,
 .about__why[open] > summary::before {
   content: '\25BE';
+  content: '\25BE' / '';
 }
