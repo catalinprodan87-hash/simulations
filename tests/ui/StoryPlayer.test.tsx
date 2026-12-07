@@ -346,3 +346,239 @@ describe('StoryPlayer', () => {
     expect(caption()).toHaveTextContent('2026 · World');
   });
 });
+
+/* Read aloud: a fake speechSynthesis records what is spoken and lets a test end or fail an utterance. */
+class FakeUtterance {
+  lang = '';
+  rate = 1;
+  voice: unknown = null;
+  onend: (() => void) | null = null;
+  onerror: ((e: { error: string }) => void) | null = null;
+  constructor(public text: string) {}
+}
+function installSpeech(voices: { lang: string; name: string }[] = []) {
+  const log = { spoken: [] as FakeUtterance[], cancels: 0, queue: [] as FakeUtterance[] };
+  const synth = {
+    speak: vi.fn((u: FakeUtterance) => {
+      log.spoken.push(u);
+      log.queue.push(u);
+    }),
+    cancel: vi.fn(() => {
+      log.cancels++;
+      log.queue = [];
+    }),
+    getVoices: () => voices,
+  };
+  vi.stubGlobal('speechSynthesis', synth);
+  vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance);
+  const texts = () => log.spoken.map((u) => u.text);
+  /** End every queued utterance, in order. */
+  const finishAll = () => act(() => { const q = log.queue; log.queue = []; q.forEach((u) => u.onend?.()); });
+  return { log, synth, texts, finishAll };
+}
+const toggle = () => screen.getByRole('button', { name: 'Read aloud' });
+
+describe('StoryPlayer read aloud', () => {
+  it('has no toggle when the browser cannot speak', () => {
+    setup();
+    expect(screen.queryByRole('button', { name: 'Read aloud' })).not.toBeInTheDocument();
+  });
+
+  it('is off by default, with aria-pressed that follows the choice', async () => {
+    const sp = installSpeech();
+    const { user } = setup();
+    expect(toggle()).toHaveAttribute('aria-pressed', 'false');
+    expect(sp.log.spoken).toEqual([]);
+    await user.click(toggle());
+    expect(toggle()).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('speaks "<year>, <place>." and then the narration sentence by sentence, as soon as it is turned on', async () => {
+    const sp = installSpeech();
+    const { user } = setup([scene({ narration: 'One here. Two there! Is it three?' })]);
+    await user.click(toggle());
+    expect(sp.texts()).toEqual(['2026, World.', 'One here.', 'Two there!', 'Is it three?']);
+    expect(sp.log.spoken.every((u) => u.lang === 'en-GB' && u.rate === 1)).toBe(true);
+  });
+
+  it('prefers an English voice when there is one', async () => {
+    const en = { lang: 'en-GB', name: 'Daniel' };
+    const sp = installSpeech([{ lang: 'fr-FR', name: 'Amelie' }, { lang: 'en-US', name: 'Sam' }, en]);
+    const { user } = setup();
+    await user.click(toggle());
+    expect(sp.log.spoken[0].voice).toBe(en);
+  });
+
+  it('keeps the live region quiet while reading aloud and restores it after', async () => {
+    installSpeech();
+    const { user } = setup();
+    const region = () => screen.getByText(/First narration/).closest('[aria-live]')!;
+    expect(region()).toHaveAttribute('aria-live', 'polite');
+    await user.click(toggle());
+    expect(region()).toHaveAttribute('aria-live', 'off');
+    expect(screen.getByText(/First narration/)).toBeVisible();
+    await user.click(toggle());
+    expect(region()).toHaveAttribute('aria-live', 'polite');
+  });
+
+  it('turning it off cancels the speech at once, and the scene timer carries on', async () => {
+    const sp = installSpeech();
+    const { user } = setup();
+    await user.click(toggle());
+    advance(3_000);
+    const before = sp.log.cancels;
+    await user.click(toggle());
+    expect(sp.log.cancels).toBeGreaterThan(before);
+    advance(7_500);
+    expect(caption()).toHaveTextContent('2030 · World');
+  });
+
+  it('never cuts a scene off: it waits at the end of its time until the speech has ended', async () => {
+    const sp = installSpeech();
+    const { user } = setup();
+    await user.click(toggle());
+    advance(15_000);
+    expect(caption()).toHaveTextContent('2026 · World');
+    sp.finishAll();
+    advance(300);
+    expect(caption()).toHaveTextContent('2030 · World');
+    expect(sp.texts().slice(-2)).toEqual(['2030, World.', 'Second narration.']);
+  });
+
+  it('speech that ends early does not shorten the scene', async () => {
+    const sp = installSpeech();
+    const { user } = setup();
+    await user.click(toggle());
+    sp.finishAll();
+    advance(5_000);
+    expect(caption()).toHaveTextContent('2026 · World');
+  });
+
+  it('an utterance error counts as done, so the story never stalls', async () => {
+    const sp = installSpeech();
+    const { user } = setup();
+    await user.click(toggle());
+    act(() => sp.log.spoken[0].onerror?.({ error: 'not-allowed' }));
+    advance(10_500);
+    expect(caption()).toHaveTextContent('2030 · World');
+  });
+
+  it('the "canceled" error our own cancel causes is not mistaken for the end', async () => {
+    const sp = installSpeech();
+    const { user } = setup();
+    await user.click(toggle());
+    const first = [...sp.log.spoken];
+    await user.click(screen.getByRole('button', { name: 'Pause' }));
+    act(() => first.forEach((u) => u.onerror?.({ error: 'canceled' })));
+    await user.click(screen.getByRole('button', { name: 'Play' }));
+    advance(15_000);
+    expect(caption()).toHaveTextContent('2026 · World');
+  });
+
+  it('Next cancels and speaks the next scene; Previous speaks the earlier one', async () => {
+    const sp = installSpeech();
+    const { user } = setup();
+    await user.click(toggle());
+    const before = sp.log.cancels;
+    await user.click(screen.getByRole('button', { name: 'Next scene' }));
+    expect(sp.log.cancels).toBeGreaterThan(before);
+    expect(sp.texts().slice(-2)).toEqual(['2030, World.', 'Second narration.']);
+    await user.click(screen.getByRole('button', { name: 'Previous scene' }));
+    expect(sp.texts().slice(-2)).toEqual(['2026, World.', 'First narration.']);
+  });
+
+  it('Pause cancels, and Play speaks the scene again from its start', async () => {
+    const sp = installSpeech();
+    const { user } = setup();
+    await user.click(toggle());
+    const n = sp.log.spoken.length;
+    const c = sp.log.cancels;
+    await user.click(screen.getByRole('button', { name: 'Pause' }));
+    expect(sp.log.cancels).toBeGreaterThan(c);
+    expect(sp.log.spoken.length).toBe(n);
+    await user.click(screen.getByRole('button', { name: 'Play' }));
+    expect(sp.texts().slice(n)).toEqual(['2026, World.', 'First narration.']);
+  });
+
+  it('Play does not repeat a scene whose speech had finished', async () => {
+    const sp = installSpeech();
+    const { user } = setup();
+    await user.click(toggle());
+    sp.finishAll();
+    const n = sp.log.spoken.length;
+    await user.click(screen.getByRole('button', { name: 'Pause' }));
+    await user.click(screen.getByRole('button', { name: 'Play' }));
+    expect(sp.log.spoken.length).toBe(n);
+  });
+
+  it('an open chart cancels the speech; closing it speaks again if unfinished', async () => {
+    const sp = installSpeech();
+    const { user } = setup();
+    await user.click(toggle());
+    const n = sp.log.spoken.length;
+    const c = sp.log.cancels;
+    await user.click(screen.getByRole('button', { name: /Maria Ionescu/ }));
+    expect(sp.log.cancels).toBeGreaterThan(c);
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    expect(sp.texts().slice(n)).toEqual(['2026, World.', 'First narration.']);
+  });
+
+  it('a sheet opened while paused does not start the speech on close', async () => {
+    const sp = installSpeech();
+    const { user } = setup();
+    await user.click(toggle());
+    await user.click(screen.getByRole('button', { name: 'Pause' }));
+    const n = sp.log.spoken.length;
+    await user.click(screen.getByRole('button', { name: /Maria Ionescu/ }));
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    expect(sp.log.spoken.length).toBe(n);
+  });
+
+  it('a hidden tab cancels the speech; showing it again speaks if unfinished', async () => {
+    const sp = installSpeech();
+    const { user } = setup();
+    await user.click(toggle());
+    const n = sp.log.spoken.length;
+    const c = sp.log.cancels;
+    act(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    expect(sp.log.cancels).toBeGreaterThan(c);
+    act(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    expect(sp.texts().slice(n)).toEqual(['2026, World.', 'First narration.']);
+  });
+
+  it('cancels when the player unmounts', async () => {
+    const sp = installSpeech();
+    const { user, unmount } = setup();
+    await user.click(toggle());
+    const c = sp.log.cancels;
+    unmount();
+    expect(sp.log.cancels).toBeGreaterThan(c);
+  });
+
+  it('speaks nothing at the end panel', async () => {
+    const sp = installSpeech();
+    const { user } = setup();
+    await user.click(toggle());
+    for (let i = 0; i < 3; i++) await user.click(screen.getByRole('button', { name: 'Next scene' }));
+    expect(screen.getByRole('heading', { name: 'End of this future' })).toBeInTheDocument();
+    const n = sp.log.spoken.length;
+    advance(5_000);
+    expect(sp.log.spoken.length).toBe(n);
+    expect(sp.log.queue).toEqual([]);
+  });
+
+  it('Watch again speaks the first scene', async () => {
+    const sp = installSpeech();
+    const { user } = setup();
+    await user.click(toggle());
+    for (let i = 0; i < 3; i++) await user.click(screen.getByRole('button', { name: 'Next scene' }));
+    await user.click(screen.getByRole('button', { name: 'Watch again' }));
+    expect(sp.texts().slice(-2)).toEqual(['2026, World.', 'First narration.']);
+  });
+});

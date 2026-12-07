@@ -190,3 +190,78 @@ test('without a story file the page stays "coming soon"', async ({ page }) => {
   await page.goto('./#/sim/mankind-2040/story/ai-boom');
   await expect(page.getByText('Story mode is coming soon.')).toBeVisible();
 });
+
+test('read aloud: speaks each scene of the real ai-boom story, at both sizes', async ({ page }, testInfo) => {
+  // The real story, not the mock above.
+  await page.unroute('**/futures/ai-boom/story.json');
+  await page.addInitScript(() => {
+    const spoken: string[] = [];
+    (window as any).__spoken = spoken;
+    class FakeUtterance {
+      lang = '';
+      rate = 1;
+      voice = null;
+      onend: (() => void) | null = null;
+      onerror: ((e: unknown) => void) | null = null;
+      constructor(public text: string) {}
+    }
+    let timers: number[] = [];
+    (window as any).SpeechSynthesisUtterance = FakeUtterance;
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: {
+        getVoices: () => [],
+        speak(u: FakeUtterance) {
+          spoken.push(u.text);
+          timers.push(window.setTimeout(() => u.onend?.(), 50));
+        },
+        cancel() {
+          timers.forEach((t) => clearTimeout(t));
+          timers = [];
+        },
+      },
+    });
+  });
+  const errors = watchErrors(page);
+  await page.goto('./#/sim/mankind-2040/story/ai-boom');
+  await expect(page.getByText(/^Scene 1 of \d+$/)).toBeVisible();
+  await mapReady(page);
+  const spoken = () => page.evaluate(() => (window as any).__spoken as string[]);
+
+  const toggle = page.getByRole('button', { name: 'Read aloud' });
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  expect(await spoken()).toEqual([]);
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  const narration = (await page.locator('.story__narration').textContent())!.replace(/^\d{4}, \w+\.\s*/, '');
+  const when = (await page.locator('.story__when').textContent())!.split(' · ');
+  await expect.poll(spoken).toContain(`${when[0]}, ${when[1]}.`);
+  const first = (await spoken()).join(' ');
+  expect(first).toContain(narration.split(/(?<=[.!?])\s+/)[0]);
+  await expect(page.locator('.story__narration')).toHaveAttribute('aria-live', 'off');
+  await expect(page.locator('.story__narration')).toBeVisible();
+
+  // Next speaks scene 2.
+  const before = (await spoken()).length;
+  await page.getByRole('button', { name: 'Next scene' }).click();
+  await expect(page.getByText(/^Scene 2 of \d+$/)).toBeVisible();
+  const when2 = (await page.locator('.story__when').textContent())!.split(' · ');
+  await expect.poll(async () => (await spoken()).slice(before)).toContain(`${when2[0]}, ${when2[1]}.`);
+
+  // Layout: still one screen on a phone, targets big enough.
+  const view = page.viewportSize()!;
+  for (const target of [toggle, page.getByRole('button', { name: 'Next scene' }), page.getByRole('link', { name: 'Jump into Explore here' })]) {
+    const box = (await target.boundingBox())!;
+    expect(box.y + box.height, 'inside the first screen').toBeLessThanOrEqual(view.height);
+    expect(box.x + box.width).toBeLessThanOrEqual(view.width);
+  }
+  await expectNoHorizontalScroll(page);
+  await expectTouchTargets(page);
+  await snapshot(page, testInfo, 'story-read-aloud');
+
+  // Off again: the caption goes back to polite.
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.story__narration')).toHaveAttribute('aria-live', 'polite');
+  expect(errors).toEqual([]);
+});

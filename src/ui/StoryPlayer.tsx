@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { assumptionReasoning, getCharacterUpdate, nameAndAge, getIndicator, trendArrow } from '../data/query';
 import { FUTURE_IDS, type FutureId, type SimulationData } from '../data/schema';
 import { initialStory, sceneToTimeline, storyEnded, storyProgress, storyReducer } from '../sim/story';
+import { sceneSpeech } from './narration';
 import { BackToSim } from './BackToSim';
 import { CharacterCard } from './CharacterCard';
 import type { FigureCardProps } from './FigureCard';
@@ -23,6 +24,10 @@ const TICK_MS = 100;
 /** One tick never counts more than this, so a sleeping laptop does not skip a story. */
 const MAX_STEP_MS = 500;
 
+/** The browser can read text aloud (feature-detected when the player renders; nothing is stored). */
+const canSpeak = () =>
+  typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+
 type Props = { id: string; data: SimulationData; future: FutureId };
 
 export function StoryPlayer({ id, data, future }: Props) {
@@ -35,6 +40,8 @@ export function StoryPlayer({ id, data, future }: Props) {
   const [characterId, setCharacterId] = useState<string>();
   const [figure, setFigure] = useState<FigureCardProps>();
   const [whyOpen, setWhyOpen] = useState(false);
+  const speechAvailable = canSpeak();
+  const [tabHidden, setTabHidden] = useState(() => typeof document !== 'undefined' && document.hidden);
 
   const scene = scenes[state.index];
   const ended = storyEnded(state, scenes);
@@ -61,6 +68,42 @@ export function StoryPlayer({ id, data, future }: Props) {
       document.removeEventListener('visibilitychange', resync);
     };
   }, [state.playing]);
+
+  useEffect(() => {
+    const onVisibility = () => setTabHidden(document.hidden);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, []);
+
+  // Read aloud. Speech runs only while the scene is playing, the tab is showing and its speech is unfinished; every other
+  // case (pause, a sheet, a hidden tab, a new scene, off, leaving) ends the effect, and its cleanup cancels the speech.
+  // `speaking` ignores events from an utterance we cancelled ourselves (Chrome reports those as errors).
+  const readAloud = !!state.readAloud && speechAvailable;
+  const speechDone = !!state.speechDone;
+  const speakNow = readAloud && state.playing && !ended && !tabHidden && !speechDone;
+  const { index: sceneIndex } = state;
+  useEffect(() => {
+    if (!speakNow) return;
+    const synth = window.speechSynthesis;
+    let live = true;
+    const done = () => live && dispatch({ type: 'speechDone' });
+    const voices = synth.getVoices?.() ?? [];
+    const voice = voices.find((v) => v.lang === 'en-GB') ?? voices.find((v) => v.lang.toLowerCase().startsWith('en'));
+    const chunks = sceneSpeech(scenes[sceneIndex]);
+    chunks.forEach((text, i) => {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = 1;
+      if (voice) u.voice = voice;
+      u.onerror = done; // "not-allowed", "synthesis-failed": never stall the story
+      if (i === chunks.length - 1) u.onend = done;
+      synth.speak(u);
+    });
+    return () => {
+      live = false;
+      synth.cancel();
+    };
+  }, [speakNow, sceneIndex, scenes]);
 
   // Someone reading a chart or a card should not have the story move on under them: the reducer holds the story
   // (pausing it) and releases it when the sheet closes, resuming only if it was playing and has not ended meanwhile.
@@ -193,7 +236,7 @@ export function StoryPlayer({ id, data, future }: Props) {
                   {year} · {LEVEL_NAMES[level]}
                 </h2>
                 {/* Changes once per scene, never on a tick, so a screen reader announces each scene once. */}
-                <p className="story__narration" aria-live="polite" aria-atomic="true">
+                <p className="story__narration" aria-live={readAloud ? 'off' : 'polite'} aria-atomic="true">
                   <span className="visually-hidden">
                     {year}, {LEVEL_NAMES[level]}.{' '}
                   </span>
@@ -229,9 +272,21 @@ export function StoryPlayer({ id, data, future }: Props) {
                 Next<span aria-hidden="true"> ›</span>
               </button>
             </div>
-            <Link to={`${base}/explore?future=${future}&year=${year}&level=${level}`} className="story__jump">
-              Jump into Explore here
-            </Link>
+            <div className="story__extras">
+              {speechAvailable && (
+                <button
+                  type="button"
+                  className="story__aloud"
+                  aria-pressed={readAloud}
+                  onClick={() => dispatch({ type: 'readAloud', on: !readAloud })}
+                >
+                  <span aria-hidden="true">{readAloud ? '🔊 ' : '🔈 '}</span>Read aloud
+                </button>
+              )}
+              <Link to={`${base}/explore?future=${future}&year=${year}&level=${level}`} className="story__jump">
+                Jump into Explore here
+              </Link>
+            </div>
           </section>
 
           <section className="story__focus" aria-label="In focus">

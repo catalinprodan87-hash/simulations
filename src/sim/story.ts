@@ -8,6 +8,10 @@ export type StoryState = {
   elapsedInScene: number;
   /** Set by `hold` (a sheet opened): whether the story was playing then. Cleared by `release`. */
   resumeOnRelease?: boolean;
+  /** Read aloud is on: a scene may not end before its speech has. Absent when off. */
+  readAloud?: boolean;
+  /** The current scene's speech has ended (or failed). Absent until then, and again on every new scene. */
+  speechDone?: boolean;
 };
 
 export type StoryAction =
@@ -18,7 +22,9 @@ export type StoryAction =
   | { type: 'tick'; ms: number }
   | { type: 'restart' }
   | { type: 'hold' }
-  | { type: 'release' };
+  | { type: 'release' }
+  | { type: 'readAloud'; on: boolean }
+  | { type: 'speechDone' };
 
 /** A story starts on its first scene and plays at once (the viewer chose "Watch a future"). */
 export const initialStory = (future: FutureId): StoryState => ({ future, index: 0, playing: true, elapsedInScene: 0 });
@@ -54,10 +60,12 @@ export const storyReducer =
   (s: StoryState, a: StoryAction): StoryState => {
     const last = scenes.length - 1;
     if (last < 0) return s;
+    // A new scene always gets its own speech.
+    const fresh = ({ speechDone, ...rest }: StoryState): StoryState => rest;
     const finish = (): StoryState => ({ ...s, index: last, playing: false, elapsedInScene: scenes[last].durationMs });
     switch (a.type) {
       case 'play':
-        return storyEnded(s, scenes) ? { ...s, index: 0, playing: true, elapsedInScene: 0 } : { ...s, playing: true };
+        return storyEnded(s, scenes) ? fresh({ ...s, index: 0, playing: true, elapsedInScene: 0 }) : { ...s, playing: true };
       case 'pause':
         return { ...s, playing: false };
       case 'hold':
@@ -69,21 +77,31 @@ export const storyReducer =
         return { ...rest, playing: resumeOnRelease && !storyEnded(s, scenes) };
       }
       case 'restart':
-        return { ...s, index: 0, playing: true, elapsedInScene: 0 };
+        return fresh({ ...s, index: 0, playing: true, elapsedInScene: 0 });
       case 'next':
-        return s.index >= last ? finish() : { ...s, index: s.index + 1, elapsedInScene: 0 };
+        return s.index >= last ? finish() : fresh({ ...s, index: s.index + 1, elapsedInScene: 0 });
       case 'prev':
-        return { ...s, index: Math.max(0, s.index - 1), elapsedInScene: 0 };
+        return fresh({ ...s, index: Math.max(0, s.index - 1), elapsedInScene: 0 });
+      case 'readAloud': {
+        const { readAloud, ...rest } = fresh(s);
+        return a.on ? { ...rest, readAloud: true } : rest;
+      }
+      case 'speechDone':
+        return s.readAloud && !s.speechDone ? { ...s, speechDone: true } : s;
       case 'tick': {
         if (!s.playing || !Number.isFinite(a.ms) || a.ms <= 0) return s;
         let index = s.index;
         let elapsed = s.elapsedInScene + a.ms;
+        let next = s;
         while (elapsed >= scenes[index].durationMs) {
+          // Read aloud: the scene has had its time but not all of its speech, so it waits at its end.
+          if (next.readAloud && !next.speechDone) return { ...next, index, elapsedInScene: scenes[index].durationMs };
           if (index === last) return finish();
           elapsed -= scenes[index].durationMs;
           index++;
+          next = fresh(next);
         }
-        return { ...s, index, elapsedInScene: elapsed };
+        return { ...next, index, elapsedInScene: elapsed };
       }
     }
   };

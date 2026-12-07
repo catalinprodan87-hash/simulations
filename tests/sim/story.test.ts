@@ -168,3 +168,63 @@ describe('storyProgress', () => {
     expect(storyProgress(at(2, 99999), scenes)).toBe(1);
   });
 });
+
+describe('storyReducer with read-aloud', () => {
+  const on = (s: StoryState): StoryState => reduce(s, { type: 'readAloud', on: true });
+
+  it('turning it on waits for speech; turning it off clears that', () => {
+    const s = on(at(0, 300));
+    expect(s.readAloud).toBe(true);
+    expect(s.speechDone).toBeFalsy();
+    expect(reduce(s, { type: 'readAloud', on: false }).readAloud).toBeFalsy();
+  });
+
+  it('a scene past its time does not advance until the speech is done', () => {
+    let s = on(at(0));
+    s = reduce(s, { type: 'tick', ms: 1500 });
+    expect(s.index).toBe(0);
+    expect(s.elapsedInScene).toBe(1000);
+    expect(s.playing).toBe(true);
+    s = reduce(s, { type: 'tick', ms: 1500 });
+    expect(s.index).toBe(0);
+    s = reduce(s, { type: 'speechDone' });
+    s = reduce(s, { type: 'tick', ms: 100 });
+    expect(s.index).toBe(1);
+    expect(s.elapsedInScene).toBe(100);
+    expect(s.speechDone).toBeFalsy(); // the new scene has its own speech
+  });
+
+  it('speech that ends early does not shorten the scene', () => {
+    let s = reduce(on(at(0)), { type: 'speechDone' });
+    s = reduce(s, { type: 'tick', ms: 900 });
+    expect(s).toMatchObject({ index: 0, elapsedInScene: 900 });
+  });
+
+  it('the last scene does not end the story until its speech is done', () => {
+    let s = on(at(2, 0));
+    s = reduce(s, { type: 'tick', ms: 5000 });
+    expect(s).toMatchObject({ index: 2, playing: true, elapsedInScene: 1000 });
+    s = reduce(reduce(s, { type: 'speechDone' }), { type: 'tick', ms: 100 });
+    expect(storyEnded(s, scenes)).toBe(true);
+  });
+
+  it('with read-aloud off the timing is unchanged', () => {
+    expect(reduce(at(0, 900), { type: 'tick', ms: 300 })).toEqual(at(1, 200));
+    expect(reduce(at(2, 900), { type: 'tick', ms: 300 }).playing).toBe(false);
+  });
+
+  it('next, prev and restart give the new scene a fresh speech', () => {
+    const done = reduce(on(at(0)), { type: 'speechDone' });
+    expect(reduce(done, { type: 'next' }).speechDone).toBeFalsy();
+    expect(reduce({ ...done, index: 1 }, { type: 'prev' }).speechDone).toBeFalsy();
+    expect(reduce(done, { type: 'restart' }).speechDone).toBeFalsy();
+    expect(reduce(done, { type: 'next' }).readAloud).toBe(true);
+  });
+
+  it('pause, hold and release keep the speech state', () => {
+    const s = on(at(0, 200));
+    expect(reduce(s, { type: 'pause' }).speechDone).toBeFalsy();
+    const done = reduce(s, { type: 'speechDone' });
+    expect(reduce(reduce(done, { type: 'hold' }), { type: 'release' }).speechDone).toBe(true);
+  });
+});
