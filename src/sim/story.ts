@@ -114,10 +114,11 @@ export const storyReducer =
         let next = s;
         while (elapsed >= scenes[index].durationMs) {
           // Read aloud: the scene has had its time but not all of its speech, so it waits (its time keeps counting) until
-          // the speech ends or MAX_SPEECH_WAIT_MS after the later of its time and the speech's (re)start.
+          // the speech ends or MAX_SPEECH_WAIT_MS, counted from the speech's (re)start plus the scene's time: every start gets the
+          // same budget as a first start, so a restarted speech can run its full length.
           const dur = scenes[index].durationMs;
           const waiting = !!next.readAloud && !next.speechDone;
-          const deadline = Math.max(dur, next.speechFrom ?? 0) + MAX_SPEECH_WAIT_MS;
+          const deadline = (next.speechFrom ?? 0) + dur + MAX_SPEECH_WAIT_MS;
           if (waiting && elapsed < deadline) return { ...next, index, elapsedInScene: elapsed };
           if (index === last) return finish();
           if (waiting) {

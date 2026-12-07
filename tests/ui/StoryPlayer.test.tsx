@@ -711,9 +711,9 @@ describe('StoryPlayer read aloud: waiting and restarts', () => {
     await user.click(screen.getByRole('button', { name: 'Pause' }));
     await user.click(screen.getByRole('button', { name: 'Play' }));
     advance(0);
-    advance(MAX_SPEECH_WAIT_MS - 500); // past the old deadline (2000 + cap) from the scene start
+    advance(MAX_SPEECH_WAIT_MS + 1_500); // past the first-start deadline (2000 + cap) and past 15 s of the restarted speech
     expect(caption()).toHaveTextContent('2026 · World');
-    advance(1_000);
+    advance(1_000); // the restart (at 5000) has its own full budget: 5000 + 2000 + cap = 22000
     expect(caption()).toHaveTextContent('2030 · World');
   });
 

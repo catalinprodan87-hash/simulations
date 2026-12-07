@@ -297,11 +297,22 @@ describe('storyReducer with read-aloud', () => {
     s = reduce(s, { type: 'play' });
     s = reduce(s, { type: 'speechStart' });
     expect(s.speechFrom).toBe(2000);
-    s = reduce(s, { type: 'tick', ms: 14_999 }); // 16999: past the old deadline (16000)
+    s = reduce(s, { type: 'tick', ms: 15_999 }); // 17999: past the first-start deadline (16000)
     expect(s.index).toBe(0);
-    s = reduce(s, { type: 'tick', ms: 1 }); // 17000 = 2000 + cap
+    s = reduce(s, { type: 'tick', ms: 1 }); // 18000 = speechFrom 2000 + dur 1000 + cap
     expect(s).toMatchObject({ index: 1, elapsedInScene: 0 });
     expect(s.speechFrom).toBeUndefined();
+  });
+
+  it('a restart after durationMs gets a full budget: a speech longer than the cap is not cut off', () => {
+    let s = reduce(on(at(0)), { type: 'tick', ms: 5000 }); // waiting at 5000 (dur 1000)
+    s = reduce(reduce(reduce(s, { type: 'pause' }), { type: 'play' }), { type: 'speechStart' });
+    expect(s.speechFrom).toBe(5000);
+    s = reduce(s, { type: 'tick', ms: 15_999 }); // a ~16 s speech has run; the deadline is 5000 + 1000 + 15000 = 21000
+    expect(s).toMatchObject({ index: 0, elapsedInScene: 20_999 });
+    s = reduce(s, { type: 'speechDone' });
+    s = reduce(s, { type: 'tick', ms: 100 });
+    expect(s.index).toBe(1);
   });
 
   it('speechStart is ignored while read-aloud is off, and new scenes drop it', () => {
