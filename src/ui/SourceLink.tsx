@@ -15,7 +15,7 @@ export function SourceLink({ data, id, short = false, bare = false, label }: { d
   if (short) {
     const link = (
       <a
-        className="source-link"
+        className="source-link source-link--inline"
         href={src.url}
         target="_blank"
         rel="noopener noreferrer"

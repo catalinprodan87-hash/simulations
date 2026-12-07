@@ -224,8 +224,8 @@ describe('About', () => {
     expect(screen.getByText('Growth stays strong')).not.toBeVisible();
     await user.click(within(groups[2] as HTMLElement).getByText('Economy'));
     expect(screen.getByText('Growth stays strong')).toBeVisible();
-    expect(within(groups[2] as HTMLElement).getByText('Applies to: Boom title')).toBeVisible();
-    expect(within(groups[2] as HTMLElement).getByText('Applies to: Boom title; Managed title')).toBeInTheDocument();
+    expect(within(groups[2] as HTMLElement).getByText('Applies to: ‘Boom title’')).toBeVisible();
+    expect(within(groups[2] as HTMLElement).getByText('Applies to: ‘Boom title’ and ‘Managed title’')).toBeInTheDocument();
   });
 
   it('keeps the reasoning behind a nested "Why" disclosure, with a hidden hint of which assumption it is', async () => {

@@ -22,6 +22,12 @@ describe('SourceLink', () => {
     expect(link).toHaveAccessibleName('World Happiness Report, WHR, 2024 (opens in a new tab)');
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    // Inside running text: an ordinary inline link, not a 44px-tall target that pushes its line away from the others.
+    expect(link).toHaveClass('source-link--inline');
+  });
+  it('a full-title link stays a standalone 44px target', () => {
+    render(<SourceLink data={data} id="s1" />);
+    expect(screen.getByRole('link')).not.toHaveClass('source-link--inline');
   });
   it('short uses only the first publisher, without brackets', () => {
     const d = makeData();

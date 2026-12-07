@@ -155,7 +155,7 @@ function Assumptions({ data }: { data: SimulationData }) {
                     Applies to:{' '}
                     {a.futures.length === data.manifest.futures.length
                       ? `all ${numberWord(a.futures.length)} futures`
-                      : a.futures.map(titleOf).join('; ')}
+                      : joinList(a.futures.map((f) => `‘${titleOf(f)}’`))}
                   </p>
                   <details className="about__why">
                     <summary>

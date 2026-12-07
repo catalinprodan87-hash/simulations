@@ -66,6 +66,18 @@ test('the shared "Why these likelihoods?" reasoning links to How this works', as
   await expect(page).toHaveURL(/#\/sim\/mankind-2040\/about$/);
 });
 
+test('source links inside running text sit on the line like ordinary text', async ({ page }) => {
+  await page.goto('./#/sim/mankind-2040/about');
+  const ai = page.locator('summary', { hasText: 'Artificial intelligence' }).first();
+  await ai.click();
+  const link = page.locator('details.about__theme:has(> summary:has-text("Artificial intelligence")) .about__assumption > p .source-link').first();
+  await expect(link).toBeVisible();
+  const line = await link.evaluate((a) => parseFloat(getComputedStyle(a.parentElement!).lineHeight));
+  const box = (await link.boundingBox())!;
+  // An inline link is no taller than the paragraph's line; a 44px inline-flex box would push its line apart.
+  expect(box.height).toBeLessThanOrEqual(line + 1);
+});
+
 test("a source link's accessible name in Chromium is '<title> (opens in a new tab)'", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'one size is enough for an accessibility-tree check');
   await page.goto('./#/sim/mankind-2040/about');

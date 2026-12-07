@@ -98,3 +98,10 @@ h1:focus {
   color: var(--cobalt);
   font-weight: 650;
 }
+
+/* A short link inside running text: an ordinary inline link, so its line keeps the paragraph's spacing. Links inside
+   paragraphs are exempt from the 44px target rule (WCAG 2.5.8 inline exception). */
+.source-link--inline {
+  display: inline;
+  min-height: 0;
+}
