@@ -722,11 +722,13 @@ describe('StoryPlayer read aloud: waiting and restarts', () => {
     const { user } = setup();
     await user.click(toggle());
     const n = sp.log.spoken.length;
+    const r = sp.synth.resume.mock.calls.length;
     act(() => screen.getByRole('button', { name: 'Next scene' }).click());
     act(() => screen.getByRole('button', { name: 'Pause' }).click());
     advance(0);
     expect(sp.log.spoken.length).toBe(n);
     expect(sp.texts()).not.toContain('Second narration.');
+    expect(sp.synth.resume).toHaveBeenCalledTimes(r); // the deferred speak never ran at all
   });
 });
 

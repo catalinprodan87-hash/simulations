@@ -304,6 +304,16 @@ describe('storyReducer with read-aloud', () => {
     expect(s.speechFrom).toBeUndefined();
   });
 
+  it('turning read-aloud off while paused in the last scene\'s wait ends the story; turning it on again keeps it ended', () => {
+    let s = reduce(on(at(2, 0)), { type: 'tick', ms: 3000 });
+    s = reduce(s, { type: 'pause' });
+    expect(storyEnded(s, scenes)).toBe(false);
+    s = reduce(s, { type: 'readAloud', on: false });
+    expect(storyEnded(s, scenes)).toBe(true); // the scene's time is used up, as with read-aloud off
+    s = reduce(s, { type: 'readAloud', on: true });
+    expect(storyEnded(s, scenes)).toBe(true);
+  });
+
   it('a restart after durationMs gets a full budget: a speech longer than the cap is not cut off', () => {
     let s = reduce(on(at(0)), { type: 'tick', ms: 5000 }); // waiting at 5000 (dur 1000)
     s = reduce(reduce(reduce(s, { type: 'pause' }), { type: 'play' }), { type: 'speechStart' });
@@ -319,6 +329,12 @@ describe('storyReducer with read-aloud', () => {
     expect(reduce(at(0, 300), { type: 'speechStart' })).toEqual(at(0, 300));
     const s = reduce(reduce(on(at(0, 300)), { type: 'speechStart' }), { type: 'next' });
     expect(s.speechFrom).toBeUndefined();
+    // Turning it off drops it too.
+    expect(reduce(reduce(on(at(0, 300)), { type: 'speechStart' }), { type: 'readAloud', on: false })).toEqual(at(0, 300));
+    // So does the end of the story.
+    const ended = reduce(reduce(on(at(2, 0)), { type: 'speechStart' }), { type: 'next' });
+    expect(storyEnded(ended, scenes)).toBe(true);
+    expect(ended.speechFrom).toBeUndefined();
   });
 
   it('turning read-aloud off during the wait lets the scene go on at the next tick', () => {

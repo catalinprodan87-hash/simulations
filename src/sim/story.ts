@@ -73,7 +73,7 @@ export const storyReducer =
     const fresh = ({ speechDone, speechFrom, ...rest }: StoryState): StoryState => (rest.readAloud ? { ...rest, sceneRun: (rest.sceneRun ?? 0) + 1 } : rest);
     const quiet = ({ speechDone, speechFrom, ...rest }: StoryState): StoryState => rest;
     const finish = (): StoryState => ({
-      ...s,
+      ...quiet(s),
       index: last,
       playing: false,
       elapsedInScene: scenes[last].durationMs,
@@ -100,7 +100,8 @@ export const storyReducer =
         return fresh({ ...s, index: Math.max(0, s.index - 1), elapsedInScene: 0 });
       case 'readAloud': {
         const { readAloud, ...rest } = quiet(s);
-        // Turning it on at the end panel keeps the story ended.
+        // Turning it off ends a story paused in the last scene's wait (its time is used up, as with read-aloud off); turning
+        // it on at the end panel keeps the story ended.
         return a.on ? { ...rest, readAloud: true, ...(storyEnded(s, scenes) ? { speechDone: true } : {}) } : rest;
       }
       case 'speechStart':
