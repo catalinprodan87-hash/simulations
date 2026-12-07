@@ -97,7 +97,9 @@ export function StoryPlayer({ id, data, future }: Props) {
   const speakNow = readAloud && state.playing && !ended && !tabHidden && !speechDone;
   const { index: sceneIndex, sceneRun = 0 } = state;
   // Turning it on is a user gesture, and iOS only speaks inside one: that first speak is synchronous. Every other run waits
-  // one task, so the cancel of the previous scene settles before the new queue starts.
+  // one task, so the cancel of the previous scene settles before the new queue starts. If it is turned on while paused
+  // nothing speaks and the flag waits: the next run (Play, Watch again, closing a sheet) then speaks synchronously, which is
+  // fine because each of those is a click too.
   const fromGesture = useRef(false);
   useEffect(() => {
     if (!speakNow) return;
@@ -117,6 +119,7 @@ export function StoryPlayer({ id, data, future }: Props) {
       return u;
     });
     const speak = () => {
+      dispatch({ type: 'speechStart' }); // the stall cap counts from here
       synth.resume?.(); // Chrome can be stuck paused
       utterances.forEach((u) => synth.speak(u));
     };

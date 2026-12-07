@@ -139,8 +139,10 @@
   cursor: pointer;
 }
 
-.story__aloud:hover {
-  border-color: var(--cobalt);
+@media (hover: hover) {
+  .story__aloud:hover {
+    border-color: var(--cobalt);
+  }
 }
 
 .story__aloud[aria-pressed='true'] {

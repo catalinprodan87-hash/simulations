@@ -236,7 +236,7 @@ describe('storyReducer with read-aloud', () => {
     s = reduce(s, { type: 'tick', ms: 500 + MAX_SPEECH_WAIT_MS - 100 });
     expect(s.index).toBe(0);
     s = reduce(s, { type: 'tick', ms: 100 });
-    expect(s).toMatchObject({ index: 1, elapsedInScene: 100 });
+    expect(s).toMatchObject({ index: 1, elapsedInScene: 0 }); // fired exactly at the cap: no overshoot
     expect(s.speechDone).toBeFalsy();
   });
 
@@ -267,5 +267,58 @@ describe('storyReducer with read-aloud', () => {
     expect(run(reduce(reduce(r(0, 900), { type: 'speechDone' }), { type: 'tick', ms: 300 }))).toBe(1);
     expect(run(reduce(r(0, 100), { type: 'tick', ms: 300 }))).toBe(0);
     expect(run(reduce(at(0), { type: 'next' }))).toBe(0); // off: state unchanged from before
+  });
+
+  it('pausing during the last scene\'s wait does not end the story, and Play resumes the wait', () => {
+    let s = reduce(on(at(2, 0)), { type: 'tick', ms: 3000 });
+    s = reduce(s, { type: 'pause' });
+    expect(storyEnded(s, scenes)).toBe(false);
+    s = reduce(reduce(s, { type: 'hold' }), { type: 'release' });
+    expect(storyEnded(s, scenes)).toBe(false);
+    s = reduce(s, { type: 'play' });
+    expect(s).toMatchObject({ index: 2, playing: true, elapsedInScene: 3000 });
+    s = reduce(s, { type: 'tick', ms: 100 });
+    expect(s.index).toBe(2);
+  });
+
+  it('the last scene still ends on Next, on the cap, and when its speech is done', () => {
+    const waiting = reduce(on(at(2, 0)), { type: 'tick', ms: 3000 });
+    expect(storyEnded(reduce(waiting, { type: 'next' }), scenes)).toBe(true);
+    expect(storyEnded(reduce(reduce(waiting, { type: 'tick', ms: 20_000 }), { type: 'pause' }), scenes)).toBe(true);
+    const done = reduce(reduce(waiting, { type: 'speechDone' }), { type: 'tick', ms: 100 });
+    expect(storyEnded(done, scenes)).toBe(true);
+    expect(storyEnded(reduce(done, { type: 'readAloud', on: true }), scenes)).toBe(true); // turning it on at the end keeps it ended
+    expect(storyEnded(at(2, 1000, false), scenes)).toBe(true); // off: as before
+  });
+
+  it('the cap counts from when the speech (re)started', () => {
+    let s = reduce(on(at(0)), { type: 'tick', ms: 2000 }); // 2000, waiting
+    s = reduce(s, { type: 'pause' });
+    s = reduce(s, { type: 'play' });
+    s = reduce(s, { type: 'speechStart' });
+    expect(s.speechFrom).toBe(2000);
+    s = reduce(s, { type: 'tick', ms: 14_999 }); // 16999: past the old deadline (16000)
+    expect(s.index).toBe(0);
+    s = reduce(s, { type: 'tick', ms: 1 }); // 17000 = 2000 + cap
+    expect(s).toMatchObject({ index: 1, elapsedInScene: 0 });
+    expect(s.speechFrom).toBeUndefined();
+  });
+
+  it('speechStart is ignored while read-aloud is off, and new scenes drop it', () => {
+    expect(reduce(at(0, 300), { type: 'speechStart' })).toEqual(at(0, 300));
+    const s = reduce(reduce(on(at(0, 300)), { type: 'speechStart' }), { type: 'next' });
+    expect(s.speechFrom).toBeUndefined();
+  });
+
+  it('turning read-aloud off during the wait lets the scene go on at the next tick', () => {
+    let s = reduce(on(at(0)), { type: 'tick', ms: 6000 });
+    s = reduce(reduce(s, { type: 'readAloud', on: false }), { type: 'tick', ms: 100 });
+    expect(s).toMatchObject({ index: 1, elapsedInScene: 100 });
+  });
+
+  it('when the cap fires late, only the overshoot goes into the next scene', () => {
+    let s = reduce(on(at(0)), { type: 'tick', ms: 1000 + MAX_SPEECH_WAIT_MS - 50 });
+    s = reduce(s, { type: 'tick', ms: 200 });
+    expect(s).toMatchObject({ index: 1, elapsedInScene: 150 });
   });
 });

@@ -608,7 +608,9 @@ describe('StoryPlayer read aloud', () => {
     await user.click(toggle());
     advance(100);
     expect(sp.log.spoken).toEqual([]);
-    await user.click(screen.getByRole('button', { name: 'Play' }));
+    // Play is a click, so the speak that follows may be synchronous (the turn-on flag outlives the silent turn-on).
+    act(() => screen.getByRole('button', { name: 'Play' }).click());
+    expect(sp.log.spoken.length).toBeGreaterThan(0);
     expect(sp.texts()).toEqual(['2026, World.', 'First narration.']);
   });
 
@@ -686,11 +688,53 @@ describe('StoryPlayer read aloud', () => {
   });
 });
 
+describe('StoryPlayer read aloud: waiting and restarts', () => {
+  it('Pause during the last scene\'s wait keeps the caption; Play speaks it again', async () => {
+    const sp = installSpeech();
+    const { user } = setup([scene({ durationMs: 2_000 })]);
+    await user.click(toggle());
+    advance(3_000);
+    const n = sp.log.spoken.length;
+    await user.click(screen.getByRole('button', { name: 'Pause' }));
+    expect(screen.queryByRole('heading', { name: 'End of this future' })).not.toBeInTheDocument();
+    expect(caption()).toHaveTextContent('2026 · World');
+    await user.click(screen.getByRole('button', { name: 'Play' }));
+    advance(0);
+    expect(sp.texts().slice(n)).toEqual(['2026, World.', 'Narration.']);
+  });
+
+  it('a speech restarted by Play is not cut off before its own cap', async () => {
+    installSpeech();
+    const { user } = setup([scene({ durationMs: 2_000 }), scene({ year: 2030, narration: 'Next.' })]);
+    await user.click(toggle());
+    advance(5_000);
+    await user.click(screen.getByRole('button', { name: 'Pause' }));
+    await user.click(screen.getByRole('button', { name: 'Play' }));
+    advance(0);
+    advance(MAX_SPEECH_WAIT_MS - 500); // past the old deadline (2000 + cap) from the scene start
+    expect(caption()).toHaveTextContent('2026 · World');
+    advance(1_000);
+    expect(caption()).toHaveTextContent('2030 · World');
+  });
+
+  it('a Next followed by a Pause in the same task never speaks the new scene (the deferred speak is cleared)', async () => {
+    const sp = installSpeech();
+    const { user } = setup();
+    await user.click(toggle());
+    const n = sp.log.spoken.length;
+    act(() => screen.getByRole('button', { name: 'Next scene' }).click());
+    act(() => screen.getByRole('button', { name: 'Pause' }).click());
+    advance(0);
+    expect(sp.log.spoken.length).toBe(n);
+    expect(sp.texts()).not.toContain('Second narration.');
+  });
+});
+
 describe('StoryPlayer end panel', () => {
   it('"Why these likelihoods?" ends with a link to how this works, hidden until opened', async () => {
     const { user } = setup();
     for (let i = 0; i < 3; i++) await user.click(screen.getByRole('button', { name: 'Next scene' }));
-    const link = screen.getByText('More on how this works', { selector: 'a', ignore: '' } as any);
+    const link = screen.getByRole('link', { name: 'More on how this works', hidden: true });
     expect(link).toHaveAttribute('href', '/sim/mini/about');
     expect(link).not.toBeVisible();
     await user.click(screen.getByRole('button', { name: 'Why these likelihoods?' }));
