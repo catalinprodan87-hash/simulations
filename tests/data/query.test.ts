@@ -1,4 +1,4 @@
-import { ageIn, diedBy, nameAndAge, assumptionReasoning, assumptionText, getCharacterUpdate, indicatorListed, indicatorsAtLevel, sourceTitle, getHeadlines, getIndicator, getSeries, trendArrow, sourceUsage, confidenceCounts, splitSourceRefs } from '../../src/data/query';
+import { ageIn, diedBy, nameAndAge, assumptionReasoning, assumptionText, getCharacterUpdate, indicatorListed, indicatorsAtLevel, sourceTitle, getHeadlines, getIndicator, getSeries, trendArrow, sourceUsage, confidenceCounts, splitSourceRefs, shortPublisher, placeSourceRefs } from '../../src/data/query';
 import { makeData } from '../ui/makeData';
 
 const d = makeData();
@@ -196,5 +196,32 @@ describe('round 2: reality rows and (source id) tokens', () => {
     expect(splitSourceRefs('Warming 1.4 (source a-b) and more.', ids)).toEqual([{ text: 'Warming 1.4 ' }, { source: 'a-b' }, { text: ' and more.' }]);
     expect(splitSourceRefs('Odd (source nope) here.', ids)).toEqual([{ text: 'Odd (source nope) here.' }]);
     expect(splitSourceRefs('Both [a-b] (source a-b)', ids)).toEqual([{ text: 'Both ' }, { source: 'a-b' }, { text: ' ' }, { source: 'a-b' }]);
+  });
+});
+
+describe('shortPublisher and placeSourceRefs', () => {
+  it.each([
+    ['Our World in Data / UN DESA', 'Our World in Data'],
+    ['Wellbeing Research Centre, University of Oxford / Gallup / UN SDSN', 'Wellbeing Research Centre, University of Oxford'],
+    ['Copernicus Climate Change Service (ECMWF)', 'Copernicus Climate Change Service'],
+    ['INS (National Institute of Statistics, Romania)', 'INS'],
+    ['Wall-Street.ro (reporting Eurostat)', 'Wall-Street.ro'],
+    ['Brynjolfsson, Rock and Syverson / American Economic Journal: Macroeconomics', 'Brynjolfsson, Rock and Syverson'],
+    ['Sobotka, Skirbekk and Philipov / IIASA', 'Sobotka, Skirbekk and Philipov'],
+    ['Earth System Science Data (Forster et al.)', 'Earth System Science Data'],
+    ['World Bank', 'World Bank'],
+  ])('%s -> %s', (full, short) => {
+    expect(shortPublisher(full)).toBe(short);
+  });
+  it('a token standing alone keeps its own parentheses', () => {
+    expect(placeSourceRefs([{ text: 'See ' }, { source: 'a' }, { text: '.' }])).toEqual([{ text: 'See ' }, { source: 'a', bare: false }, { text: '.' }]);
+  });
+  it('a token already inside parentheses goes bare; a lead-in is joined with a semicolon', () => {
+    expect(placeSourceRefs([{ text: 'x (' }, { source: 'a' }, { text: ') y' }])).toEqual([{ text: 'x (' }, { source: 'a', bare: true }, { text: ') y' }]);
+    expect(placeSourceRefs([{ text: 'in 2014-15 (the span ' }, { source: 'a' }, { text: ') later' }])).toEqual([
+      { text: 'in 2014-15 (the span; ' },
+      { source: 'a', bare: true },
+      { text: ') later' },
+    ]);
   });
 });

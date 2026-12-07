@@ -116,6 +116,9 @@ function checkRealityAgainstData(
     if (baseline && !base) errors.push(`${file}: ${label} has no matching value in ${SIM_FILES.baseline.path}`);
     else if (base && base.value !== row.actual)
       errors.push(`${file}: ${label} actual ${row.actual} differs from ${SIM_FILES.baseline.path} value ${base.value}`);
+    if (base)
+      for (const k of ['confidence', 'source', 'note'] as const)
+        if (row[k] !== base[k]) errors.push(`${file}: ${label} ${k} differs from ${SIM_FILES.baseline.path} (same number, same label)`);
     for (const f of FUTURE_IDS) {
       const series = indicators[f];
       if (!series) continue;
@@ -128,19 +131,60 @@ function checkRealityAgainstData(
   }
 }
 
-/** Notes that mention a known source id anywhere except inside "(source id)": a raw id would reach the reader as plain text. */
-export function rawSourceMentions(doc: unknown, ids: string[]): { id: string; note: string }[] {
-  const out: { id: string; note: string }[] = [];
-  const patterns = ids.map((id) => ({ id, re: new RegExp(`(?<![\\w.-])${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w.-])`, 'i') }));
+const escapeRe = (id: string) => id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** A whole-word mention of an id: not inside a longer id ("x-abc", "abc_2", "abc.2", "abc-2"), but a full stop ending a sentence is fine. */
+const idPattern = (id: string) => new RegExp(`(?<![\\w.-])${escapeRe(id)}(?![\\w-])(?!\\.[\\w-])`, 'i');
+const SOURCE_PAREN = /\(source ([\w.-]+)\)/g;
+/** Things that look like source ids inside "(source x)" and "[x]": lowercase letters, digits and hyphens only, so ordinary bracketed prose is left alone. */
+const TOKENS = /\(source ((?=[a-z0-9-]*[a-z])[a-z0-9][a-z0-9-]*)\)|\[((?=[a-z0-9-]*[a-z])[a-z0-9][a-z0-9-]*)\]/g;
+
+/** Every string under the given keys, anywhere in the doc. */
+function textsUnder(doc: unknown, keys: string[]): string[] {
+  const out: string[] = [];
   const walk = (node: unknown, key?: string) => {
     if (typeof node === 'string') {
-      if (key !== 'note') return;
-      const rest = node.replace(/\(source [\w.-]+\)/g, '');
-      for (const { id, re } of patterns) if (re.test(rest)) out.push({ id, note: node });
+      if (key && keys.includes(key)) out.push(node);
     } else if (Array.isArray(node)) node.forEach((n) => walk(n, key));
     else if (node && typeof node === 'object') for (const [k, v] of Object.entries(node)) walk(v, k);
   };
   walk(doc);
+  return out;
+}
+
+const unknownTokens = (text: string, sourceIds: Set<string>) =>
+  [...text.matchAll(TOKENS)].map((m) => m[1] ?? m[2]).filter((id) => !sourceIds.has(id));
+
+/**
+ * Notes may cite a source only as "(source id)", may not print an assumption id, and may not use an unknown token.
+ * A raw id would reach the reader as plain text.
+ */
+export function noteProblems(file: string, doc: unknown, sourceIds: string[], assumptionIds: string[]): string[] {
+  const out: string[] = [];
+  const known = new Set(sourceIds);
+  for (const note of textsUnder(doc, ['note'])) {
+    const snippet = `"${note.slice(0, 80)}…"`;
+    const rest = note.replace(SOURCE_PAREN, '');
+    for (const id of sourceIds)
+      if (idPattern(id).test(rest)) out.push(`${file}: note mentions source '${id}' outside the "(source ${id})" form: ${snippet}`);
+    for (const id of assumptionIds)
+      if (idPattern(id).test(note)) out.push(`${file}: note mentions assumption '${id}' (say it in plain words): ${snippet}`);
+    for (const id of unknownTokens(note, known)) out.push(`${file}: unknown source token '${id}' in a note: ${snippet}`);
+  }
+  return out;
+}
+
+/** Assumption text and reasoning may cite a source as "[id]" or "(source id)" only, and the id must exist. */
+export function assumptionTextProblems(file: string, assumptions: { id: string; text: string; reasoning: string }[], sourceIds: string[]): string[] {
+  const out: string[] = [];
+  const known = new Set(sourceIds);
+  for (const a of assumptions) {
+    for (const field of ['text', 'reasoning'] as const) {
+      const rest = a[field].replace(SOURCE_PAREN, '').replace(/\[[^\]\s]+\]/g, '');
+      for (const id of sourceIds)
+        if (idPattern(id).test(rest)) out.push(`${file}: assumption ${a.id} ${field} mentions source '${id}' outside "[${id}]" or "(source ${id})"`);
+      for (const id of unknownTokens(a[field], known)) out.push(`${file}: unknown source token '${id}' in assumption ${a.id} ${field}`);
+    }
+  }
   return out;
 }
 
@@ -185,7 +229,7 @@ export function citedSourceIds(docs: unknown[], ids: string[]): Set<string> {
   };
   docs.forEach(walk);
   const all = texts.join('\n');
-  return new Set(ids.filter((id) => new RegExp(`(?<![\\w.-])${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w.-])`, 'i').test(all)));
+  return new Set(ids.filter((id) => idPattern(id).test(all)));
 }
 
 type Refs = { sources: Set<string>; assumptions: Set<string> };
@@ -543,14 +587,14 @@ export function inspectSimulation(dir: string, options: ValidateOptions = {}): I
 
   if (sources) {
     const ids = sources.map((x) => x.id);
+    const asmIds = (assumptions ?? []).map((x) => x.id);
     const files: [string, unknown][] = [
       [SIM_FILES.baseline.path, baseline],
       [SIM_FILES.realityCheck.path, reality],
       ...FUTURE_IDS.map((f): [string, unknown] => [futureFilePath(f, FUTURE_FILES.indicators.file), indicators[f]]),
     ];
-    for (const [file, doc] of files)
-      for (const m of rawSourceMentions(doc, ids))
-        errors.push(`${file}: note mentions source '${m.id}' outside the "(source ${m.id})" form: "${m.note.slice(0, 80)}…"`);
+    for (const [file, doc] of files) errors.push(...noteProblems(file, doc, ids, asmIds));
+    if (assumptions) errors.push(...assumptionTextProblems(SIM_FILES.assumptions.path, assumptions, ids));
   }
 
   if (baseline) checkFuturesStartAtBaseline(baseline, indicators, errors);

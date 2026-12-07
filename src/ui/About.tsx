@@ -63,30 +63,30 @@ const joinList = (items: string[]) => (items.length < 2 ? items.join('') : `${it
 /** Plain-English summary of the counts: the shared starting point first, then the later years. */
 function summaryText(c: ConfidenceCounts, first: number, last: number): string {
   const n = (v: number) => v.toLocaleString('en-US');
-  const sentences = [`${n(c.total)} numbers in all.`];
+  const sentences = [`${n(c.total)} ${c.total === 1 ? 'number' : 'numbers'} in all.`];
   if (c.startTotal > 0) {
     const parts = CONFIDENCE.filter((k) => c.start[k] > 0).map((k) => {
       const base = `${n(c.start[k])} ${c.start[k] === 1 ? KIND[k][0] : KIND[k][1]}`;
       return k === 'speculative' ? `${base}, where nothing is published` : base;
     });
     sentences.push(
-      `The ${n(c.startTotal)} for ${first} ${c.startTotal === 1 ? 'is' : 'are'} the shared starting point: ${joinList(parts)}.`,
+      c.startTotal === 1
+        ? `The 1 number for ${first} is the shared starting point: ${joinList(parts)}.`
+        : `The ${n(c.startTotal)} for ${first} are the shared starting point: ${joinList(parts)}.`,
     );
   }
-  if (c.laterTotal > 0) {
-    if (c.laterTotal === 1) {
-      sentences.push(
-        `The 1 number for ${first + 1} to ${last} describes futures that no one can measure yet, and it is ${c.later.speculative === 1 ? '' : 'not '}speculative.`,
-      );
-    } else {
-      const share = (c.later.speculative / c.laterTotal) * 100;
-      const rounded = Math.round(share);
-      // Never claim 0% or 100% when it is not exactly so.
-      const pct = c.later.speculative > 0 && rounded === 0 ? '<1%' : share < 100 && rounded === 100 ? '>99%' : `${rounded}%`;
-      sentences.push(
-        `The ${n(c.laterTotal)} for ${first + 1} to ${last} describe futures that no one can measure yet, so ${pct} of them are speculative.`,
-      );
-    }
+  if (c.laterTotal === 1) {
+    sentences.push(
+      `The only number for ${first + 1} to ${last} describes a future no one can measure yet, ${c.later.speculative === 1 ? 'and it is' : 'but it is not'} speculative.`,
+    );
+  } else if (c.laterTotal > 1) {
+    const share = (c.later.speculative / c.laterTotal) * 100;
+    const rounded = Math.round(share);
+    // Never claim 0% or 100% when it is not exactly so.
+    const pct = c.later.speculative > 0 && rounded === 0 ? 'under 1%' : share < 100 && rounded === 100 ? 'more than 99%' : `${rounded}%`;
+    sentences.push(
+      `The ${n(c.laterTotal)} for ${first + 1} to ${last} describe futures that no one can measure yet, so ${pct} of them are speculative.`,
+    );
   }
   return sentences.join(' ');
 }
@@ -148,7 +148,9 @@ function Assumptions({ data }: { data: SimulationData }) {
               .filter((a) => a.theme === theme)
               .map((a) => (
                 <li key={a.id} className="about__assumption">
-                  <p>{a.text}</p>
+                  <p>
+                    <NoteWithSources data={data} text={a.text} />
+                  </p>
                   <p className="about__applies">
                     Applies to:{' '}
                     {a.futures.length === data.manifest.futures.length

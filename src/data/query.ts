@@ -93,7 +93,7 @@ export function sourceUsage(d: SimulationData): Map<string, number> {
   const usage = new Map<string, number>();
   const count = (id: string | undefined) => id !== undefined && usage.set(id, (usage.get(id) ?? 0) + 1);
   countedPoints(d).forEach(({ point }) => count(point.source));
-  // With a baseline, first-year reality rows repeat the baseline's numbers (the validator forces equal values).
+  // With a baseline, first-year reality rows are the baseline's own numbers: the validator forces the same value, confidence, source and note.
   d.realityCheck.forEach((r) => !(d.baseline && r.year === d.manifest.firstYear) && count(r.source));
   return usage;
 }
@@ -133,4 +133,29 @@ export function splitSourceRefs(text: string, knownIds: ReadonlySet<string>): So
   }
   if (last < text.length) parts.push({ text: text.slice(last) });
   return parts;
+}
+
+/** The first publisher of "A / B / C", without a trailing "(…)": the short form used in running text. */
+export function shortPublisher(publisher: string): string {
+  return publisher.split(' / ')[0].replace(/\s*\([^)]*\)\s*$/, '').trim();
+}
+
+export type PlacedPart = { text: string } | { source: string; bare: boolean };
+
+/**
+ * Decide how each source token is shown: a token already inside parentheses ("(…[id])" or "([id]…)") is shown bare,
+ * so no second pair is added, and a lead-in before it is joined with a semicolon: "(2014-15; Publisher, 2026)".
+ */
+export function placeSourceRefs(parts: SourceRefPart[]): PlacedPart[] {
+  const out: PlacedPart[] = parts.map((p) => ({ ...p })) as PlacedPart[];
+  out.forEach((part, i) => {
+    if (!('source' in part)) return;
+    const prev = out[i - 1] as { text: string } | undefined;
+    const next = out[i + 1] as { text: string } | undefined;
+    const opensBefore = prev?.text.endsWith('(') ?? false;
+    const closesAfter = next?.text.startsWith(')') ?? false;
+    part.bare = opensBefore || closesAfter;
+    if (closesAfter && !opensBefore && prev && prev.text.trim()) prev.text = prev.text.trimEnd() + '; ';
+  });
+  return out;
 }

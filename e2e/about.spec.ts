@@ -15,7 +15,7 @@ test('how this works: opens from the entry screen, sections work, links are safe
   }
   await expect(page.getByText(/Mankind 2040 shows three possible futures for 2026 to 2040/)).toBeVisible();
   await expect(page.locator('.about__label .badge')).toHaveCount(3);
-  await expect(page.getByText(/[\d,]+ numbers in all\. The [\d,]+ for 2026 are the shared starting point/)).toBeVisible();
+  await expect(page.getByText(/[\d,]+ numbers in all\. The [\d,]+ (numbers )?for 2026 are the shared starting point/)).toBeVisible();
   await expect(page.getByText(/so (<1|\d+)% of them are speculative\./)).toBeVisible();
 
   // Main drivers is open; another theme opens on tap and shows a "Why".
@@ -38,9 +38,6 @@ test('how this works: opens from the entry screen, sections work, links are safe
   const link = first.getByRole('link').first();
   await expect(link).toHaveAttribute('target', '_blank');
   await expect(link).toHaveAttribute('rel', /noopener/);
-  // A real browser reads the hidden note after a space: "<title> (opens in a new tab)".
-  const title = await link.evaluate((el) => el.firstChild!.textContent ?? '');
-  await expect(page.getByRole('link', { name: `${title} (opens in a new tab)`, exact: true }).first()).toBeVisible();
   await expect(page.getByText(/^Also consulted \(\d+\)$/)).toBeVisible();
 
   // The open/closed marker is drawn by the page, not the browser.
@@ -67,4 +64,23 @@ test('the shared "Why these likelihoods?" reasoning links to How this works', as
   await page.getByRole('button', { name: /Why these likelihoods/ }).click();
   await page.getByRole('link', { name: 'More on how this works' }).click();
   await expect(page).toHaveURL(/#\/sim\/mankind-2040\/about$/);
+});
+
+test("a source link's accessible name in Chromium is \"<title> (opens in a new tab)\", with the space", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'one size is enough for an accessibility-tree check');
+  await page.goto('./#/sim/mankind-2040/about');
+  const link = page.getByRole('list', { name: 'Sources used' }).getByRole('link').first();
+  await expect(link).toBeVisible();
+  const title = await link.evaluate((el) => el.firstChild!.textContent ?? '');
+  // Read the name from Chromium's own accessibility tree (Playwright's matching is more lenient). Note: Chromium puts a space
+  // before the absolutely positioned hidden span by itself, so this guards the name's wording, not the space in the markup;
+  // the space stays inside the span for other engines and for jsdom.
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Accessibility.enable');
+  const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+  const names = nodes
+    .filter((n) => n.role?.value === 'link' && typeof n.name?.value === 'string' && n.name.value.startsWith(title))
+    .map((n) => n.name!.value as string);
+  expect(names.length).toBeGreaterThan(0);
+  expect(names[0]).toBe(`${title} (opens in a new tab)`);
 });

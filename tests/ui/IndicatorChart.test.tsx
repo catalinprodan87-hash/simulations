@@ -14,6 +14,13 @@ describe('IndicatorChart source', () => {
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
+  it('shows an assumption text with (source id) as a short source link', () => {
+    const data = makeData();
+    data.assumptions.find((a) => a.id === 'a1')!.text = 'Strong growth (source s1).';
+    render(<IndicatorChart data={data} indicatorId="gdp" level="world" future="ai-boom" year={2031} />);
+    expect(document.querySelector('.chart__source')!.textContent).toBe('Assumption: Strong growth (WHR, 2024).');
+  });
+
   it('shows a (source id) in a note as a short source link, not the raw id', () => {
     const data = makeData();
     const series = data.futures['ai-boom'].indicators.find((s) => s.indicator === 'happiness')!;

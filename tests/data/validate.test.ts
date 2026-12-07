@@ -434,7 +434,7 @@ describe('every source is cited somewhere', () => {
   it('a source field counts as a citation', () => {
     const dir = withExtra();
     mutate(dir, 'reality-check.json', (d) => {
-      d[0].source = 'unused-src';
+      d.push({ ...d[0], year: 2027, source: 'unused-src' });
     });
     expect(errorsFor(dir)).toEqual([]);
   });
@@ -785,5 +785,112 @@ describe('notes cite sources only as "(source id)"', () => {
     const dir = withSource();
     setNote(dir, 'Read (source abc) and the abc-2 series as published.');
     expect(errorsFor(dir)).toEqual([]);
+  });
+});
+
+describe('round 4 rules', () => {
+  const addSource = (dir: string, id = 'abc') =>
+    mutate(dir, 'sources.json', (d) => d.push({ id, title: 'T', publisher: 'P', year: 2020, url: `https://example.org/${id}` }));
+  const setNote = (dir: string, note: string) => {
+    mutate(dir, 'baseline-2026.json', (d) => {
+      d.values[0].note = note;
+    });
+    const base = JSON.parse(fs.readFileSync(path.join(dir, 'baseline-2026.json'), 'utf8')).values[0];
+    for (const f of FUTURES)
+      mutate(dir, `futures/${f}/indicators.json`, (d) => {
+        series(d, base.level, base.indicator).values['2026'].note = note;
+      });
+  };
+  const text = (dir: string) => errorsFor(dir).join('\n');
+
+  describe('an id at the end of a sentence', () => {
+    it('"see abc." in a note is a raw mention', () => {
+      const dir = copyFixture();
+      addSource(dir);
+      setNote(dir, 'Carried over, see abc. More text.');
+      expect(text(dir)).toContain("note mentions source 'abc'");
+    });
+    it('"see abc." in reasoning counts as citing abc (it is then reported as raw, not as uncited)', () => {
+      const dir = copyFixture();
+      addSource(dir);
+      mutate(dir, 'assumptions.json', (d) => {
+        d[0].reasoning += ' See abc.';
+      });
+      expect(text(dir)).not.toContain("source 'abc' is not cited");
+    });
+    it('"see abc.2" is neither', () => {
+      const dir = copyFixture();
+      addSource(dir);
+      setNote(dir, 'Carried over, see abc.2 more.');
+      expect(text(dir)).not.toContain("note mentions source 'abc'");
+      expect(text(dir)).toContain("source 'abc' is not cited");
+    });
+  });
+
+  describe('assumption text and reasoning', () => {
+    it('allow [id] and (source id), and a raw id is an error', () => {
+      const dir = copyFixture();
+      addSource(dir);
+      mutate(dir, 'assumptions.json', (d) => {
+        d[0].text += ' Read (source abc).';
+        d[0].reasoning += ' And [abc].';
+      });
+      expect(text(dir)).toEqual('');
+      mutate(dir, 'assumptions.json', (d) => {
+        d[0].reasoning += ' Also (abc) is raw.';
+      });
+      expect(text(dir)).toContain("assumptions.json: assumption a-ai-speed reasoning mentions source 'abc'");
+    });
+    it('a raw id in the text is an error too', () => {
+      const dir = copyFixture();
+      addSource(dir);
+      mutate(dir, 'assumptions.json', (d) => {
+        d[0].reasoning += ' [abc]';
+        d[0].text += ' (source ids in brackets) abc';
+      });
+      expect(text(dir)).toContain("mentions source 'abc'");
+    });
+  });
+
+  describe('assumption ids in notes', () => {
+    it('a note may not print an assumption id', () => {
+      const dir = copyFixture();
+      setNote(dir, 'Same model as in a-ai-speed for all.');
+      expect(text(dir)).toContain("note mentions assumption 'a-ai-speed'");
+    });
+  });
+
+  describe('unknown tokens', () => {
+    it.each([['(source ghost)'], ['[ghost-id]']])('%s in a note is an unknown source token', (token) => {
+      const dir = copyFixture();
+      setNote(dir, `Read ${token} as published.`);
+      expect(text(dir)).toContain("unknown source token 'ghost");
+    });
+    it('in assumption text or reasoning too, but ordinary brackets are left alone', () => {
+      const dir = copyFixture();
+      mutate(dir, 'assumptions.json', (d) => {
+        d[0].reasoning += ' Odd [Ghost Words] and [1] fine, but [ghost-id] and (source ghost2) are not.';
+      });
+      const out = text(dir);
+      expect(out).toContain("unknown source token 'ghost-id'");
+      expect(out).toContain("unknown source token 'ghost2'");
+      expect(out).not.toContain('Ghost Words');
+      expect(out).not.toContain("token '1'");
+    });
+  });
+
+  describe('first-year reality rows equal the baseline', () => {
+    it.each([
+      ['confidence', 'speculative'],
+      ['source', 'other-src'],
+      ['note', 'A different note'],
+    ])('a different %s fails', (field, value) => {
+      const dir = copyFixture();
+      addSource(dir, 'other-src');
+      mutate(dir, 'reality-check.json', (d) => {
+        d[0][field] = value;
+      });
+      expect(text(dir)).toMatch(new RegExp(`reality-check.json: world/happiness 2026 ${field} .*differs from baseline-2026.json`));
+    });
   });
 });

@@ -140,7 +140,7 @@ export function IndicatorChart({ data, indicatorId, level, future, year }: Indic
               <span className={`badge badge--${current.confidence}`}>{CONFIDENCE_LABELS[current.confidence]}</span>
             </p>
             {source && <p className="chart__source">Source: {current.source && <SourceLink data={data} id={current.source} />}</p>}
-            {!source && assumption && <p className="chart__source">Assumption: <span>{assumption}</span></p>}
+            {!source && assumption && <p className="chart__source">Assumption: <span><NoteWithSources data={data} text={assumption} /></span></p>}
             {current.note && <p className="chart__note"><NoteWithSources data={data} text={current.note} /></p>}
           </>
         )}

@@ -427,7 +427,7 @@
     "value": 63.6,
     "confidence": "speculative",
     "assumption": "a-base-hale",
-    "note": "WHO HALE: 63.5 in 2019, 61.9 in 2021 (COVID dip) (source owid-hale). No later WHO figure; 2026 assumes recovery to the pre-COVID level plus a small gain (a-base-hale)."
+    "note": "WHO HALE: 63.5 in 2019, 61.9 in 2021 (COVID dip) (source owid-hale). No later WHO figure; 2026 assumes recovery to the pre-COVID level plus a small gain (a stated assumption)."
    },
    "2027": {
     "value": 63.7,
@@ -3328,7 +3328,7 @@
     "value": 66.5,
     "confidence": "speculative",
     "assumption": "a-base-hale",
-    "note": "WHO HALE: 66.2 in 2019, 63.8 in 2021 (COVID) (source owid-hale). No later WHO figure; 2026 assumes recovery to the pre-COVID level plus a small gain (a-base-hale)."
+    "note": "WHO HALE: 66.2 in 2019, 63.8 in 2021 (COVID) (source owid-hale). No later WHO figure; 2026 assumes recovery to the pre-COVID level plus a small gain (a stated assumption)."
    },
    "2027": {
     "value": 66.6,
@@ -4569,7 +4569,7 @@
     "value": 6.11,
     "confidence": "estimate",
     "source": "wiki-eiu-democracy-index",
-    "note": "EIU Democracy Index 2025 (published April 2026): Romania 6.11, ranked 69th, back from hybrid regime to flawed democracy (5.99 in 2024); score from the Wikipedia country table, category change from eiu-democracy-2025. Carried to 2026."
+    "note": "EIU Democracy Index 2025 (published April 2026): Romania 6.11, ranked 69th, back from hybrid regime to flawed democracy (5.99 in 2024); score from the Wikipedia country table, category change (source eiu-democracy-2025). Carried to 2026."
    },
    "2027": {
     "value": 6.05,
@@ -7374,7 +7374,7 @@
     "value": 15,
     "confidence": "estimate",
     "source": "ri-eea-bucharest",
-    "note": "EEA city viewer: 16.4 µg/m³ around 2019-2020 for the series (source eea-city-viewer); slow improvement assumed to about 15 by 2026. WHO guideline 5, EU 2030 limit 10."
+    "note": "EEA city viewer series: 16.4 µg/m³ around 2019-2020 (source eea-city-viewer); slow improvement assumed to about 15 by 2026. WHO guideline 5, EU 2030 limit 10."
    },
    "2027": {
     "value": 15.1,

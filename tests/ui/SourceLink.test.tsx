@@ -23,6 +23,17 @@ describe('SourceLink', () => {
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });
+  it('short uses only the first publisher, without brackets', () => {
+    const d = makeData();
+    d.sources[0].publisher = 'Our World in Data / UN DESA (mirror)';
+    render(<p><SourceLink data={d} id="s1" short /></p>);
+    expect(screen.getByRole('link')).toHaveTextContent(/^Our World in Data, 2024$/);
+    expect(screen.getByRole('link')).toHaveAccessibleName('World Happiness Report, Our World in Data / UN DESA (mirror), 2024 (opens in a new tab)');
+  });
+  it('NoteWithSources does not double the parentheses when the token is already inside some', () => {
+    render(<p data-testid="p"><NoteWithSources data={data} text="Rose (2014-15 [s1]) and ([s1]) again." /></p>);
+    expect(screen.getByTestId('p').textContent).toBe('Rose (2014-15; WHR, 2024) and (WHR, 2024) again.');
+  });
   it('NoteWithSources turns [id] and (source id) into short links, leaves unknown ids as text, and keeps adjacent tokens apart', () => {
     render(<p data-testid="p"><NoteWithSources data={data} text="Raw (source s1) then [s1] [s1] and (source ghost)." /></p>);
     expect(screen.getAllByRole('link')).toHaveLength(3);

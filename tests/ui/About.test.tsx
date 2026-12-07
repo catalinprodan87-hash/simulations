@@ -83,7 +83,7 @@ describe('About', () => {
     expect(counts).toEqual([126, 1, 27]);
     expect(counts.reduce((a, b) => a + b, 0)).toBe(154);
     expect(section).toHaveTextContent(
-      '154 numbers in all. The 1 for 2026 is the shared starting point: 1 estimate. The 153 for 2027 to 2040 describe futures that no one can measure yet, so 18% of them are speculative.',
+      '154 numbers in all. The 1 number for 2026 is the shared starting point: 1 estimate. The 153 for 2027 to 2040 describe futures that no one can measure yet, so 18% of them are speculative.',
     );
   });
 
@@ -109,7 +109,7 @@ describe('About', () => {
     expect(screen.getByText(/153 numbers in all\./)).toBeInTheDocument();
   });
 
-  it('shows "<1%" rather than 0% for a small non-zero share', () => {
+  it('says "under 1%" rather than 0% for a small non-zero share', () => {
     const data = fixture();
     // Make every later value a projection, then one speculative value among 300 extra projection series.
     for (const f of Object.values(data.futures)) for (const s of f.indicators) for (const p of Object.values(s.values)) p.confidence = 'projection';
@@ -126,10 +126,10 @@ describe('About', () => {
         <About id="mini" data={data} />
       </MemoryRouter>,
     );
-    expect(screen.getByText(/so <1% of them are speculative\./)).toBeInTheDocument();
+    expect(screen.getByText(/so under 1% of them are speculative\./)).toBeInTheDocument();
   });
 
-  it('shows ">99%" for a share that is under 100 but rounds to 100', () => {
+  it('says "more than 99%" for a share that is under 100 but rounds to 100', () => {
     const data = fixture();
     for (const f of Object.values(data.futures)) for (const sr of f.indicators) for (const p of Object.values(sr.values)) p.confidence = 'speculative';
     data.futures.managed.indicators[0].values['2027'].confidence = 'projection';
@@ -145,7 +145,7 @@ describe('About', () => {
         <About id="mini" data={data} />
       </MemoryRouter>,
     );
-    expect(screen.getByText(/so >99% of them are speculative\./)).toBeInTheDocument();
+    expect(screen.getByText(/so more than 99% of them are speculative\./)).toBeInTheDocument();
   });
 
   it('reads naturally when there is a single number for the later years', () => {
@@ -164,14 +164,36 @@ describe('About', () => {
         <About id="mini" data={one('speculative')} />
       </MemoryRouter>,
     );
-    expect(screen.getByText(/The 1 number for 2027 to 2040 describes futures that no one can measure yet, and it is speculative\./)).toBeInTheDocument();
+    expect(screen.getByText(/The only number for 2027 to 2040 describes a future no one can measure yet, and it is speculative\./)).toBeInTheDocument();
     unmount();
     render(
       <MemoryRouter>
         <About id="mini" data={one('projection')} />
       </MemoryRouter>,
     );
-    expect(screen.getByText(/The 1 number for 2027 to 2040 describes futures that no one can measure yet, and it is not speculative\./)).toBeInTheDocument();
+    expect(screen.getByText(/The only number for 2027 to 2040 describes a future no one can measure yet, but it is not speculative\./)).toBeInTheDocument();
+  });
+
+  it('says "1 number in all" for a single number, and shows assumption text with source links', () => {
+    const data = fixture();
+    data.baseline = undefined;
+    for (const f of Object.values(data.futures)) f.indicators = [];
+    data.futures['ai-boom'].indicators = [{ level: 'world', indicator: 'happiness', unit: '/10', values: { '2026': { value: 1, confidence: 'projection', source: 's1' } } }];
+    render(
+      <MemoryRouter>
+        <About id="mini" data={data} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText(/^1 number in all\. The 1 number for 2026 is the shared starting point: 1 projection\.$/)).toBeInTheDocument();
+  });
+
+  it('turns [id] and (source id) in an assumption text into short links', () => {
+    const data = fixture();
+    data.assumptions[0].text = 'Growth stays strong (source s1).';
+    setup(data);
+    const li = screen.getByText(/^Growth stays strong/, { selector: 'li > p' }).closest('li')!;
+    expect(li).toHaveTextContent('Growth stays strong (WHR, 2024).');
+    expect(within(li).getByRole('link', { hidden: true })).toHaveAttribute('title', 'World Happiness Report');
   });
 
   it('groups assumptions by theme: Main drivers (open) then the starting point, then the rest, with future titles', async () => {
