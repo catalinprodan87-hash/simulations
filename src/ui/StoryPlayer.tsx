@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useReducer, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { assumptionReasoning, getCharacterUpdate, nameAndAge, getIndicator, trendArrow } from '../data/query';
 import { FUTURE_IDS, type FutureId, type SimulationData } from '../data/schema';
 import { initialStory, sceneToTimeline, storyEnded, storyProgress, storyReducer } from '../sim/story';
-import { getStoredVoice, pickVoice, rankVoices, sceneSpeech, setStoredVoice, voiceId, voiceLabel } from './narration';
+import { getStoredVoice, pickVoice, rankVoices, sceneSpeech, setStoredVoice, voiceId, voiceLabels } from './narration';
 import { BackToSim } from './BackToSim';
 import { CharacterCard } from './CharacterCard';
 import type { FigureCardProps } from './FigureCard';
@@ -79,8 +79,13 @@ export function StoryPlayer({ id, data, future }: Props) {
   // The ranked English voices (state, so the picker fills in when they arrive). The speech effect reads them through a ref.
   const [rankedVoices, setRankedVoices] = useState<SpeechSynthesisVoice[]>([]);
   const voices = useRef<SpeechSynthesisVoice[]>([]);
+  const voiceOptionLabels = useMemo(() => voiceLabels(rankedVoices), [rankedVoices]);
   // The voice the reader chose (the voiceURI), remembered in this browser only.
   const [chosenVoice, setChosenVoice] = useState<string | undefined>(getStoredVoice);
+  const chosenRef = useRef(chosenVoice);
+  // Counts voice changes that really change the voice in effect; the speech effect restarts on it (never on late voices).
+  const [voiceRun, setVoiceRun] = useState(0);
+  const voiceSelectId = useId();
   useEffect(() => {
     if (!speechAvailable) return;
     const synth = window.speechSynthesis;
@@ -110,38 +115,54 @@ export function StoryPlayer({ id, data, future }: Props) {
     if (!speakNow) return;
     const synth = window.speechSynthesis;
     let live = true;
-    const done = () => live && dispatch({ type: 'speechDone' });
-    const chunks = sceneSpeech(scenes[sceneIndex]);
+    let attempt = 0; // a new attempt (the local-voice retry) makes events from the old one stale
+    const timers: ReturnType<typeof setTimeout>[] = [];
     // Held here so the browser cannot garbage-collect an utterance mid-speech and lose its events.
-    const utterances = chunks.map((text, i) => {
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-GB';
-      u.rate = 1;
-      const voice = pickVoice(voices.current, chosenVoice);
-      if (voice) u.voice = voice;
-      u.onerror = done; // "not-allowed", "synthesis-failed": never stall the story
-      if (i === chunks.length - 1) u.onend = done;
-      return u;
-    });
-    const speak = () => {
+    const held: SpeechSynthesisUtterance[] = [];
+    const chunks = sceneSpeech(scenes[sceneIndex]);
+    const run = (voice: SpeechSynthesisVoice | undefined, canRetry: boolean) => {
+      const mine = ++attempt;
+      const alive = () => live && mine === attempt;
+      const done = () => alive() && dispatch({ type: 'speechDone' });
+      held.length = 0;
+      chunks.forEach((text, i) => {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = voice ? voice.lang.replace('_', '-') : 'en-GB';
+        u.rate = 1;
+        if (voice) u.voice = voice;
+        u.onerror = (e) => {
+          if (!alive()) return;
+          // A network voice that fails (offline): try the scene once more with the best voice on the device.
+          if (canRetry && voice?.localService === false && (e.error === 'network' || e.error === 'synthesis-failed')) {
+            attempt++;
+            synth.cancel();
+            const local = pickVoice(voices.current.filter((v) => v.localService !== false), chosenRef.current);
+            timers.push(setTimeout(() => live && run(local, false), 0));
+            return;
+          }
+          done(); // "not-allowed", "synthesis-failed": never stall the story
+        };
+        if (i === chunks.length - 1) u.onend = done;
+        held.push(u);
+      });
       dispatch({ type: 'speechStart' }); // the stall cap counts from here
       synth.resume?.(); // Chrome can be stuck paused
-      utterances.forEach((u) => synth.speak(u));
+      held.forEach((u) => synth.speak(u));
     };
-    let timer: ReturnType<typeof setTimeout> | undefined;
+    const start = () => run(pickVoice(voices.current, chosenRef.current), true);
     if (fromGesture.current) {
       fromGesture.current = false;
-      speak();
+      start();
     } else {
-      timer = setTimeout(speak, 0);
+      timers.push(setTimeout(start, 0));
     }
     return () => {
       live = false;
-      clearTimeout(timer);
-      utterances.length = 0;
+      timers.forEach(clearTimeout);
+      held.length = 0;
       synth.cancel();
     };
-  }, [speakNow, sceneIndex, sceneRun, scenes, chosenVoice]);
+  }, [speakNow, sceneIndex, sceneRun, scenes, voiceRun]);
 
   // Someone reading a chart or a card should not have the story move on under them: the reducer holds the story
   // (pausing it) and releases it when the sheet closes, resuming only if it was playing and has not ended meanwhile.
@@ -333,23 +354,28 @@ export function StoryPlayer({ id, data, future }: Props) {
             </div>
             {readAloud && rankedVoices.length >= 2 && (
               <div className="story__voice">
-                <label className="story__voice-label" htmlFor="story-voice">Voice</label>
+                <label className="story__voice-label" htmlFor={voiceSelectId}>Voice</label>
                 <select
-                  id="story-voice"
+                  id={voiceSelectId}
                   className="story__voice-select"
                   value={rankedVoices.some((v) => voiceId(v) === chosenVoice) ? chosenVoice : ''}
                   onChange={(e) => {
                     const uri = e.target.value || undefined;
+                    const before = pickVoice(voices.current, chosenRef.current);
+                    const after = pickVoice(voices.current, uri);
                     setStoredVoice(uri);
-                    // A user gesture, like the toggle: if a scene is being read, it starts again at once with the new voice.
-                    fromGesture.current = speakNow;
+                    chosenRef.current = uri;
                     setChosenVoice(uri);
+                    // Picking the voice already in use changes nothing. Otherwise the scene is read again with the new one,
+                    // through the normal path (one task after the cancel). No gesture flag is touched here: speech is already
+                    // unlocked while it is live, and a flag waiting for Play must stay.
+                    if (before !== after) setVoiceRun((n) => n + 1);
                   }}
                 >
                   <option value="">Automatic (best available)</option>
-                  {rankedVoices.map((v) => (
-                    <option key={voiceId(v)} value={voiceId(v)}>
-                      {voiceLabel(v)}
+                  {rankedVoices.map((v, i) => (
+                    <option key={`${i}-${voiceId(v)}`} value={voiceId(v)}>
+                      {voiceOptionLabels[i]}
                     </option>
                   ))}
                 </select>

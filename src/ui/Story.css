@@ -170,7 +170,7 @@
   min-height: 44px;
   padding: 0 8px;
   font: inherit;
-  font-size: var(--step--1);
+  font-size: max(16px, var(--step--1)); /* under 16px iOS zooms the page when the select is focused */
   color: var(--ink);
   background: var(--paper);
   border: 2px solid var(--line);

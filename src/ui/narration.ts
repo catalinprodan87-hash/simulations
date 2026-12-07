@@ -16,17 +16,32 @@ export function sceneSpeech(scene: Pick<StoryScene, 'year' | 'level' | 'narratio
 
 const lang = (v: { lang: string }) => v.lang.replace('_', '-').toLowerCase(); // Android reports "en_GB"
 
-/** Novelty and effect voices (macOS and iOS ship these) and robotic eSpeak voices: never offered, never picked. */
+/**
+ * Novelty and effect voices (macOS and iOS ship these) are never offered or picked. "espeak" rarely matches in practice,
+ * because Linux eSpeak voices are named like "English (Great Britain)"; it is kept for the browsers that do name it.
+ */
 const NOVELTY =
   /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy)\b|espeak/i;
-/** Names that mark a natural-sounding voice on iOS, macOS, Edge, Chrome and Android. */
-const NATURAL = /natural|neural|premium|enhanced|siri|wavenet|studio|online/i;
+/**
+ * Words that mark a natural-sounding voice. Apple puts "enhanced" and "premium" only in the voiceURI
+ * ("com.apple.voice.enhanced.en-GB.Daniel"), Edge puts "Online (Natural)" in the name, so both are searched.
+ */
+const NATURAL = /natural|neural|premium|enhanced|online/i;
+/** Apple's small basic voices, and its old Eloquence ones (named by person, they sound the most robotic): ranked last, not dropped. */
+const COMPACT = /compact/i;
+const ELOQUENCE = /eloquence|^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
 
 type V = Pick<SpeechSynthesisVoice, 'lang' | 'name'> & Partial<Pick<SpeechSynthesisVoice, 'voiceURI' | 'localService'>>;
 
-const tier = (v: V) => (NATURAL.test(v.name) ? 0 : /google/i.test(v.name) || v.localService === false ? 1 : 2);
+const tier = (v: V) => {
+  const uri = v.voiceURI ?? '';
+  if (ELOQUENCE.test(uri) || ELOQUENCE.test(v.name)) return 4;
+  if (NATURAL.test(`${v.name} ${uri}`)) return 0;
+  if (COMPACT.test(uri)) return 3;
+  return /google/i.test(v.name) || v.localService === false ? 1 : 2;
+};
 
-/** The English voices, best first: natural ones, then network and Google ones, then the rest; en-GB first inside each. */
+/** The English voices, best first: natural ones, then network and Google ones, then the rest, compact, Eloquence; en-GB first inside each. */
 export function rankVoices<T extends V>(voices: readonly T[]): T[] {
   return voices
     .filter((v) => lang(v).startsWith('en') && !NOVELTY.test(v.name))
@@ -46,12 +61,43 @@ export function pickVoice<T extends V>(voices: readonly T[], preferredUri?: stri
 const REGIONS: Record<string, string> = {
   gb: 'UK', us: 'US', ie: 'Ireland', au: 'Australia', nz: 'New Zealand', za: 'South Africa', in: 'India', ca: 'Canada',
 };
+/** The name already says where the voice is from. */
+const SAYS_REGION =
+  /\b(UK|US|United Kingdom|United States|Great Britain|England|Ireland|Australia|New Zealand|South Africa|India|Canada)\b|English \(/i;
 
-/** A short name for the picker: a leading "Microsoft " and a trailing " - English (…)" dropped, the region in brackets. */
-export function voiceLabel(v: V): string {
-  const name = v.name.replace(/^Microsoft /, '').replace(/ - English \([^)]*\)$/, '');
+/**
+ * A short name for the picker: "Microsoft " and a trailing " - English (…)" or Apple's "(English (UK))" dropped,
+ * " Online (Natural)" turned into a "natural" note, and the region added unless the name already says it.
+ * `extra` adds notes such as "Enhanced" to tell apart voices that would look the same.
+ */
+export function voiceLabel(v: V, extra: string[] = []): string {
+  let name = v.name.replace(/^Microsoft /, '').replace(/ - English \([^)]*\)$/, '').replace(/\s*\(English \([^)]*\)\)$/, '');
+  const notes: string[] = [];
+  const natural = / Online \(Natural\)/i;
+  if (natural.test(name)) {
+    name = name.replace(natural, '');
+    notes.push('natural');
+  } else if (/ Online\b/i.test(name)) {
+    name = name.replace(/ Online\b/i, '');
+    notes.push('online');
+  }
+  notes.push(...extra);
   const region = REGIONS[lang(v).split('-')[1] ?? ''];
-  return region && !name.includes(region) ? `${name} (${region})` : name;
+  if (region && !SAYS_REGION.test(name)) notes.push(region);
+  return notes.length ? `${name} (${notes.join(', ')})` : name;
+}
+
+/** Labels for a whole list, never two the same: duplicates get Apple's quality from the voiceURI, then a number. */
+export function voiceLabels(voices: readonly V[]): string[] {
+  const labels = voices.map((v) => voiceLabel(v));
+  return labels.map((label, i) => {
+    if (labels.indexOf(label) === labels.lastIndexOf(label)) return label;
+    const quality = /premium/i.test(voices[i].voiceURI ?? '') ? 'Premium' : /enhanced/i.test(voices[i].voiceURI ?? '') ? 'Enhanced' : /compact/i.test(voices[i].voiceURI ?? '') ? 'Compact' : '';
+    return quality ? voiceLabel(voices[i], [quality]) : label;
+  }).map((label, i, all) => {
+    if (all.indexOf(label) === all.lastIndexOf(label)) return label;
+    return `${label} ${all.slice(0, i + 1).filter((x) => x === label).length}`;
+  });
 }
 
 const VOICE_KEY = 'simulations.voice';

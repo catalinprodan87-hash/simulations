@@ -298,7 +298,7 @@ test('read aloud: the voice picker lists the device voices, looks right and reme
   const select = page.getByLabel('Voice');
   await expect(select).toBeVisible();
   await expect(page.getByText('Voice', { exact: true })).toBeVisible();
-  await expect(select.locator('option')).toHaveText(['Automatic (best available)', 'Sonia Online (Natural) (UK)', 'Daniel (UK)', 'Samantha (US)']);
+  await expect(select.locator('option')).toHaveText(['Automatic (best available)', 'Sonia (natural, UK)', 'Daniel (UK)', 'Samantha (US)']);
   const box = (await select.boundingBox())!;
   expect(box.height).toBeGreaterThanOrEqual(43.5);
   expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);

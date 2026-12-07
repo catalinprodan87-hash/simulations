@@ -793,6 +793,7 @@ describe('StoryPlayer voice picker', () => {
     expect(picker().value).toBe('dan');
     expect((sp.log.spoken[0].voice as any).voiceURI).toBe('dan');
     choose('');
+    advance(0);
     expect(localStorage.getItem('simulations.voice')).toBeNull();
     expect((sp.log.spoken[sp.log.spoken.length - 1].voice as any).voiceURI).toBe('ser');
   });
@@ -805,21 +806,98 @@ describe('StoryPlayer voice picker', () => {
     const { user } = setup();
     await user.click(toggle());
     choose('sam');
+    advance(0);
     expect((sp.log.spoken[sp.log.spoken.length - 1].voice as any).voiceURI).toBe('sam');
     expect(picker().value).toBe('sam');
   });
 
-  it('changing the voice mid-scene cancels and reads the scene again, inside the change event', async () => {
+  it('changing the voice mid-scene cancels and reads the scene again one task later, once, and restarts the stall cap', async () => {
     const sp = installSpeech(VOICES);
+    const { user } = setup([scene({ durationMs: 2_000 }), scene({ year: 2030, narration: 'Next.' })]);
+    await user.click(toggle());
+    advance(5_000); // past its time, waiting for the speech
+    const n = sp.log.spoken.length;
+    const c = sp.log.cancels;
+    choose('dan');
+    expect(sp.log.cancels).toBeGreaterThan(c);
+    expect(sp.log.spoken.length).toBe(n); // not in the same task as the cancel
+    advance(0);
+    expect(sp.texts().slice(n)).toEqual(['2026, World.', 'Narration.']);
+    expect(sp.log.spoken.slice(n).every((u) => (u.voice as any).voiceURI === 'dan')).toBe(true);
+    advance(0);
+    expect(sp.log.spoken.length).toBe(n + 2); // nothing extra
+    advance(16_000); // the old deadline (2000 + cap = 17000 from the scene start) has passed
+    expect(caption()).toHaveTextContent('2026 · World');
+    advance(1_500);
+    expect(caption()).toHaveTextContent('2030 · World');
+  });
+
+  it('a voice change while paused keeps the waiting gesture flag, so Play speaks inside the click', async () => {
+    const sp = installSpeech(VOICES);
+    const { user } = setup();
+    await user.click(screen.getByRole('button', { name: 'Pause' }));
+    await user.click(toggle()); // turning it on while paused speaks nothing yet
+    choose('dan');
+    expect(sp.log.spoken).toEqual([]);
+    act(() => screen.getByRole('button', { name: 'Play' }).click()); // no timers advanced
+    expect(sp.log.spoken.length).toBeGreaterThan(0);
+    expect((sp.log.spoken[0].voice as any).voiceURI).toBe('dan');
+  });
+
+  it('choosing the voice that is already in effect does not restart the scene', async () => {
+    const sp = installSpeech(VOICES);
+    const { user } = setup();
+    await user.click(toggle()); // Automatic = Serena
+    advance(0);
+    const n = sp.log.spoken.length;
+    const c = sp.log.cancels;
+    choose('ser');
+    advance(0);
+    expect(sp.log.cancels).toBe(c);
+    expect(sp.log.spoken.length).toBe(n);
+    expect(localStorage.getItem('simulations.voice')).toBe('ser');
+  });
+
+  it('speaks in the chosen voice\'s own language (normalised)', async () => {
+    const sp = installSpeech([{ lang: 'en_AU', name: 'Karen', voiceURI: 'k' }, { lang: 'en_US', name: 'Sam', voiceURI: 's' }]);
+    const { user } = setup();
+    await user.click(toggle());
+    expect(sp.log.spoken[0].lang).toBe('en-AU'); // the first voice wins; no en-GB one exists
+  });
+
+  it('retries a scene once with the best local voice when a network voice fails', async () => {
+    const sp = installSpeech([
+      { lang: 'en-GB', name: 'Libby Online (Natural)', voiceURI: 'net', localService: false },
+      { lang: 'en-GB', name: 'Daniel', voiceURI: 'dan', localService: true },
+    ]);
+    const { user } = setup();
+    await user.click(toggle());
+    expect((sp.log.spoken[0].voice as any).voiceURI).toBe('net');
+    const n = sp.log.spoken.length;
+    act(() => sp.log.spoken[0].onerror?.({ error: 'network' }));
+    advance(0);
+    expect(sp.texts().slice(n)).toEqual(['2026, World.', 'First narration.']);
+    expect(sp.log.spoken.slice(n).every((u) => (u.voice as any).voiceURI === 'dan')).toBe(true);
+    // A second failure counts as done, as before: the scene ends at its time.
+    act(() => sp.log.spoken[n].onerror?.({ error: 'synthesis-failed' }));
+    advance(0);
+    expect(sp.log.spoken.length).toBe(n + 2);
+    advance(10_500);
+    expect(caption()).toHaveTextContent('2030 · World');
+  });
+
+  it('does not retry for an error that is not a network failure, or for a local voice', async () => {
+    const sp = installSpeech([
+      { lang: 'en-GB', name: 'Libby Online (Natural)', voiceURI: 'net', localService: false },
+      { lang: 'en-GB', name: 'Daniel', voiceURI: 'dan', localService: true },
+    ]);
     const { user } = setup();
     await user.click(toggle());
     const n = sp.log.spoken.length;
-    const c = sp.log.cancels;
-    choose('dan'); // no timers advanced: the speak must already have happened
-    expect(sp.log.cancels).toBeGreaterThan(c);
-    expect(sp.texts().slice(n)).toEqual(['2026, World.', 'First narration.']);
+    act(() => sp.log.spoken[0].onerror?.({ error: 'not-allowed' }));
+    advance(0);
+    expect(sp.log.spoken.length).toBe(n);
   });
-
   it('changing the voice while paused is silent until Play', async () => {
     const sp = installSpeech(VOICES);
     const { user } = setup();

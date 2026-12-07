@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { getStoredVoice, pickVoice, rankVoices, sceneSpeech, setStoredVoice, splitSentences, voiceLabel } from '../../src/ui/narration';
+import { getStoredVoice, pickVoice, rankVoices, sceneSpeech, setStoredVoice, splitSentences, voiceLabel, voiceLabels } from '../../src/ui/narration';
 
 describe('splitSentences', () => {
   it('splits on sentence ends and keeps the punctuation', () => {
@@ -65,7 +65,7 @@ describe('rankVoices', () => {
     expect(names(list)).toEqual(['English United Kingdom', 'English United States']);
   });
 
-  it('drops eSpeak-style robotic voices', () => {
+  it('drops voices named eSpeak (a synthetic case: Linux eSpeak voices are usually named "English (Great Britain)")', () => {
     expect(names([v('eSpeak English', 'en-GB'), v('Daniel', 'en-GB')])).toEqual(['Daniel']);
   });
 
@@ -94,17 +94,67 @@ describe('pickVoice', () => {
 });
 
 describe('voiceLabel', () => {
-  it('cleans Microsoft names and adds the region', () => {
-    expect(voiceLabel(v('Microsoft Sonia Online (Natural) - English (United Kingdom)', 'en-GB'))).toBe('Sonia Online (Natural) (UK)');
-    expect(voiceLabel(v('Microsoft Aria Online (Natural) - English (United States)', 'en-US'))).toBe('Aria Online (Natural) (US)');
+  it('turns Microsoft online natural voices into a short note', () => {
+    expect(voiceLabel(v('Microsoft Sonia Online (Natural) - English (United Kingdom)', 'en-GB'))).toBe('Sonia (natural, UK)');
+    expect(voiceLabel(v('Microsoft Aria Online (Natural) - English (United States)', 'en-US'))).toBe('Aria (natural, US)');
   });
-  it('does not repeat a region the name already has', () => {
+  it('does not repeat a region the name already says', () => {
     expect(voiceLabel(v('Google UK English Female', 'en-GB'))).toBe('Google UK English Female');
+    expect(voiceLabel(v('English United Kingdom', 'en_GB'))).toBe('English United Kingdom');
+    expect(voiceLabel(v('English (Great Britain)', 'en-GB'))).toBe('English (Great Britain)');
+  });
+  it('turns the Apple "Eddy (English (UK))" into "Eddy (UK)"', () => {
+    expect(voiceLabel(v('Eddy (English (UK))', 'en-GB'))).toBe('Eddy (UK)');
   });
   it('adds the region in plain words, and nothing for an unknown one', () => {
     expect(voiceLabel(v('Moira', 'en-IE'))).toBe('Moira (Ireland)');
     expect(voiceLabel(v('Karen', 'en_AU'))).toBe('Karen (Australia)');
     expect(voiceLabel(v('Voice', 'en'))).toBe('Voice');
+  });
+  it('keeps a bracket the name has without nesting', () => {
+    expect(voiceLabel(v('Serena (Premium)', 'en-GB'))).toBe('Serena (Premium) (UK)');
+  });
+});
+
+describe('Safari-shaped voices (the quality marker lives in the voiceURI)', () => {
+  const safari = [
+    v('Daniel', 'en-GB', { voiceURI: 'com.apple.voice.compact.en-GB.Daniel' }),
+    v('Eddy (English (UK))', 'en-GB', { voiceURI: 'com.apple.eloquence.en-GB.Eddy' }),
+    v('Daniel', 'en-GB', { voiceURI: 'com.apple.voice.enhanced.en-GB.Daniel' }),
+    v('Samantha', 'en-US', { voiceURI: 'com.apple.voice.compact.en-US.Samantha' }),
+    v('Serena', 'en-GB', { voiceURI: 'com.apple.voice.premium.en-GB.Serena' }),
+    v('Alex', 'en-US', { voiceURI: 'com.apple.speech.synthesis.voice.Alex' }),
+  ];
+  it('ranks Premium and Enhanced first, compact after the rest, Eloquence last', () => {
+    expect(rankVoices(safari).map((x) => x.voiceURI)).toEqual([
+      'com.apple.voice.enhanced.en-GB.Daniel',
+      'com.apple.voice.premium.en-GB.Serena',
+      'com.apple.speech.synthesis.voice.Alex',
+      'com.apple.voice.compact.en-GB.Daniel',
+      'com.apple.voice.compact.en-US.Samantha',
+      'com.apple.eloquence.en-GB.Eddy',
+    ]);
+  });
+  it('Firefox on macOS wraps the same URIs and ranks the same way', () => {
+    const ff = [
+      v('Daniel', 'en-GB', { voiceURI: 'urn:moz-tts:osx:com.apple.voice.compact.en-GB.Daniel' }),
+      v('Daniel', 'en-GB', { voiceURI: 'urn:moz-tts:osx:com.apple.voice.enhanced.en-GB.Daniel' }),
+    ];
+    expect(rankVoices(ff)[0].voiceURI).toContain('enhanced');
+  });
+  it('demotes the Eloquence names even without a telling URI, and never drops them', () => {
+    expect(names([v('Grandma', 'en-US'), v('Samantha', 'en-US')])).toEqual(['Samantha', 'Grandma']);
+  });
+  it('never shows two identical labels', () => {
+    const labels = voiceLabels(rankVoices(safari));
+    expect(new Set(labels).size).toBe(labels.length);
+    expect(labels).toContain('Daniel (Enhanced, UK)');
+    expect(labels).toContain('Daniel (Compact, UK)');
+    expect(labels).toContain('Serena (UK)');
+  });
+  it('numbers voices that still look the same', () => {
+    const labels = voiceLabels([v('Same', 'en-GB'), v('Same', 'en-GB')]);
+    expect(new Set(labels).size).toBe(2);
   });
 });
 
