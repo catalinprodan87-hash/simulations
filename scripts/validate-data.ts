@@ -128,6 +128,22 @@ function checkRealityAgainstData(
   }
 }
 
+/** Notes that mention a known source id anywhere except inside "(source id)": a raw id would reach the reader as plain text. */
+export function rawSourceMentions(doc: unknown, ids: string[]): { id: string; note: string }[] {
+  const out: { id: string; note: string }[] = [];
+  const patterns = ids.map((id) => ({ id, re: new RegExp(`(?<![\\w.-])${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w.-])`, 'i') }));
+  const walk = (node: unknown, key?: string) => {
+    if (typeof node === 'string') {
+      if (key !== 'note') return;
+      const rest = node.replace(/\(source [\w.-]+\)/g, '');
+      for (const { id, re } of patterns) if (re.test(rest)) out.push({ id, note: node });
+    } else if (Array.isArray(node)) node.forEach((n) => walk(n, key));
+    else if (node && typeof node === 'object') for (const [k, v] of Object.entries(node)) walk(v, k);
+  };
+  walk(doc);
+  return out;
+}
+
 /** Every future repeats the baseline's first-year values exactly; a copy that drifted would be counted and shown twice differently. */
 function checkFuturesStartAtBaseline(
   baseline: Baseline,
@@ -523,6 +539,18 @@ export function inspectSimulation(dir: string, options: ValidateOptions = {}): I
     const cited = citedSourceIds([manifest, baseline, assumptions, reality, ...FUTURE_IDS.flatMap((f) => [indicators[f], headlines[f]])], sources.map((x) => x.id));
     for (const src of sources)
       if (!cited.has(src.id)) errors.push(`${SIM_FILES.sources.path}: source '${src.id}' is not cited by any number, note or reasoning`);
+  }
+
+  if (sources) {
+    const ids = sources.map((x) => x.id);
+    const files: [string, unknown][] = [
+      [SIM_FILES.baseline.path, baseline],
+      [SIM_FILES.realityCheck.path, reality],
+      ...FUTURE_IDS.map((f): [string, unknown] => [futureFilePath(f, FUTURE_FILES.indicators.file), indicators[f]]),
+    ];
+    for (const [file, doc] of files)
+      for (const m of rawSourceMentions(doc, ids))
+        errors.push(`${file}: note mentions source '${m.id}' outside the "(source ${m.id})" form: "${m.note.slice(0, 80)}…"`);
   }
 
   if (baseline) checkFuturesStartAtBaseline(baseline, indicators, errors);

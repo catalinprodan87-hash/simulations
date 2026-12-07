@@ -760,7 +760,7 @@
         "value": 18.8,
         "confidence": "estimate",
         "source": "ms-ai-diffusion-2026",
-        "note": "Microsoft AI diffusion measure: 18.8% of the world working-age population in June 2026; 16.3% in the second half of 2025 (Microsoft's January 2026 report, source ms-ai-diffusion-2025h2)."
+        "note": "Microsoft AI diffusion measure: 18.8% of the world working-age population in June 2026; 16.3% in the second half of 2025 from Microsoft's January 2026 report (source ms-ai-diffusion-2025h2)."
       },
       "2027": {
         "value": 23.8,
@@ -1594,7 +1594,7 @@
         "value": 5.45,
         "confidence": "speculative",
         "assumption": "man-happiness",
-        "note": "World Happiness Report 2025 model (Table 2.1), as in boom-happiness: by 2040 income +0.11, healthy life expectancy +0.10, unemployment +0.01, loneliness +0.08 (social support), trust +0.05 (perceived corruption); about 5.78. The world average rose 0.36 in 2019-2025 (owid-happiness), so +0.34 in 14 years is within what has been seen."
+        "note": "World Happiness Report 2025 model (Table 2.1), as in boom-happiness: by 2040 income +0.11, healthy life expectancy +0.10, unemployment +0.01, loneliness +0.08 (social support), trust +0.05 (perceived corruption); about 5.78. The world average rose 0.36 in 2019-2025 (source owid-happiness), so +0.34 in 14 years is within what has been seen."
       },
       "2028": {
         "value": 5.47,
@@ -4494,7 +4494,7 @@
         "value": 6.63,
         "confidence": "estimate",
         "source": "owid-happiness",
-        "note": "World Happiness Report 2026 (source whr-2026): Romania 6.629, 34th of about 150 (also ri-whr-2026-romania). Latest available, used for 2026."
+        "note": "World Happiness Report 2026 (source whr-2026): Romania 6.629, 34th of about 150 (source ri-whr-2026-romania). Latest available, used for 2026."
       },
       "2027": {
         "value": 6.58,
@@ -7384,7 +7384,7 @@
         "value": 15,
         "confidence": "estimate",
         "source": "ri-eea-bucharest",
-        "note": "EEA city viewer: 16.4 µg/m³ around 2019-2020 (source eea-city-viewer for the series); slow improvement assumed to about 15 by 2026. WHO guideline 5, EU 2030 limit 10."
+        "note": "EEA city viewer: 16.4 µg/m³ around 2019-2020 for the series (source eea-city-viewer); slow improvement assumed to about 15 by 2026. WHO guideline 5, EU 2030 limit 10."
       },
       "2027": {
         "value": 14.6,

@@ -38,6 +38,9 @@ test('how this works: opens from the entry screen, sections work, links are safe
   const link = first.getByRole('link').first();
   await expect(link).toHaveAttribute('target', '_blank');
   await expect(link).toHaveAttribute('rel', /noopener/);
+  // A real browser reads the hidden note after a space: "<title> (opens in a new tab)".
+  const title = await link.evaluate((el) => el.firstChild!.textContent ?? '');
+  await expect(page.getByRole('link', { name: `${title} (opens in a new tab)`, exact: true }).first()).toBeVisible();
   await expect(page.getByText(/^Also consulted \(\d+\)$/)).toBeVisible();
 
   // The open/closed marker is drawn by the page, not the browser.

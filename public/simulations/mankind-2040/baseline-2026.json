@@ -89,7 +89,7 @@
       "value": 18.8,
       "confidence": "estimate",
       "source": "ms-ai-diffusion-2026",
-      "note": "Microsoft AI diffusion measure: 18.8% of the world working-age population in June 2026; 16.3% in the second half of 2025 (Microsoft's January 2026 report, source ms-ai-diffusion-2025h2)."
+      "note": "Microsoft AI diffusion measure: 18.8% of the world working-age population in June 2026; 16.3% in the second half of 2025 from Microsoft's January 2026 report (source ms-ai-diffusion-2025h2)."
     },
     {
       "level": "world",
@@ -484,7 +484,7 @@
       "value": 6.63,
       "confidence": "estimate",
       "source": "owid-happiness",
-      "note": "World Happiness Report 2026 (source whr-2026): Romania 6.629, 34th of about 150 (also ri-whr-2026-romania). Latest available, used for 2026."
+      "note": "World Happiness Report 2026 (source whr-2026): Romania 6.629, 34th of about 150 (source ri-whr-2026-romania). Latest available, used for 2026."
     },
     {
       "level": "romania",
@@ -781,7 +781,7 @@
       "value": 15,
       "confidence": "estimate",
       "source": "ri-eea-bucharest",
-      "note": "EEA city viewer: 16.4 µg/m³ around 2019-2020 (source eea-city-viewer for the series); slow improvement assumed to about 15 by 2026. WHO guideline 5, EU 2030 limit 10."
+      "note": "EEA city viewer: 16.4 µg/m³ around 2019-2020 for the series (source eea-city-viewer); slow improvement assumed to about 15 by 2026. WHO guideline 5, EU 2030 limit 10."
     },
     {
       "level": "bucharest",

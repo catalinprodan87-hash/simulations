@@ -81,7 +81,7 @@
     "actual": 6.63,
     "confidence": "estimate",
     "source": "owid-happiness",
-    "note": "World Happiness Report 2026 (source whr-2026): Romania 6.629, 34th of about 150 (also ri-whr-2026-romania). Latest available, used for 2026."
+    "note": "World Happiness Report 2026 (source whr-2026): Romania 6.629, 34th of about 150 (source ri-whr-2026-romania). Latest available, used for 2026."
   },
   {
     "year": 2026,

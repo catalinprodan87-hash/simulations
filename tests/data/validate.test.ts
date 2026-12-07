@@ -742,3 +742,48 @@ describe('whole-word source ids', () => {
     expect(errorsFor(dir).join('\n')).toContain("source 'abc' is not cited");
   });
 });
+
+describe('notes cite sources only as "(source id)"', () => {
+  const withSource = () => {
+    const dir = copyFixture();
+    mutate(dir, 'sources.json', (d) => d.push({ id: 'abc', title: 'T', publisher: 'P', year: 2020, url: 'https://example.org/abc' }));
+    mutate(dir, 'assumptions.json', (d) => {
+      d[0].reasoning += ' See [abc].';
+    });
+    return dir;
+  };
+  /** Set the same note on the baseline's first value and on each future's matching 2026 point (the futures must repeat it). */
+  const setNote = (dir: string, note: string) => {
+    mutate(dir, 'baseline-2026.json', (d) => {
+      d.values[0].note = note;
+    });
+    const base = JSON.parse(fs.readFileSync(path.join(dir, 'baseline-2026.json'), 'utf8')).values[0];
+    for (const f of FUTURES)
+      mutate(dir, `futures/${f}/indicators.json`, (d) => {
+        series(d, base.level, base.indicator).values['2026'].note = note;
+      });
+  };
+
+  it('the exact "(source abc)" form is fine', () => {
+    const dir = withSource();
+    setNote(dir, 'Read from the report (source abc) as published.');
+    expect(errorsFor(dir)).toEqual([]);
+  });
+  it.each([
+    ['(also abc)'],
+    ['(source abc for the series)'],
+    ['(source abc / def)'],
+    ['(the report, source abc)'],
+    ['from abc directly'],
+    ['see [abc]'],
+  ])('a raw id in a note, as in "%s", is an error', (form) => {
+    const dir = withSource();
+    setNote(dir, `Read ${form} as published.`);
+    expect(errorsFor(dir).join('\n')).toContain("note mentions source 'abc' outside the \"(source abc)\" form");
+  });
+  it('a longer id that merely contains the id is not a mention', () => {
+    const dir = withSource();
+    setNote(dir, 'Read (source abc) and the abc-2 series as published.');
+    expect(errorsFor(dir)).toEqual([]);
+  });
+});
