@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { StoryScene } from '../../src/data/schema';
-import { sceneToTimeline, storyEnded, storyProgress, storyReducer, initialStory, type StoryState } from '../../src/sim/story';
+import { MAX_SPEECH_WAIT_MS, sceneToTimeline, storyEnded, storyProgress, storyReducer, initialStory, type StoryState } from '../../src/sim/story';
 
 const scene = (year: number, durationMs: number, level: StoryScene['level'] = 'world'): StoryScene => ({
   year,
@@ -183,7 +183,8 @@ describe('storyReducer with read-aloud', () => {
     let s = on(at(0));
     s = reduce(s, { type: 'tick', ms: 1500 });
     expect(s.index).toBe(0);
-    expect(s.elapsedInScene).toBe(1000);
+    expect(s.elapsedInScene).toBe(1500); // time keeps counting while it waits, so the stall guard can fire
+    expect(storyProgress(s, scenes)).toBeCloseTo(1000 / 4000); // but the bar never goes past the scene
     expect(s.playing).toBe(true);
     s = reduce(s, { type: 'tick', ms: 1500 });
     expect(s.index).toBe(0);
@@ -203,7 +204,7 @@ describe('storyReducer with read-aloud', () => {
   it('the last scene does not end the story until its speech is done', () => {
     let s = on(at(2, 0));
     s = reduce(s, { type: 'tick', ms: 5000 });
-    expect(s).toMatchObject({ index: 2, playing: true, elapsedInScene: 1000 });
+    expect(s).toMatchObject({ index: 2, playing: true, elapsedInScene: 5000 });
     s = reduce(reduce(s, { type: 'speechDone' }), { type: 'tick', ms: 100 });
     expect(storyEnded(s, scenes)).toBe(true);
   });
@@ -226,5 +227,45 @@ describe('storyReducer with read-aloud', () => {
     expect(reduce(s, { type: 'pause' }).speechDone).toBeFalsy();
     const done = reduce(s, { type: 'speechDone' });
     expect(reduce(reduce(done, { type: 'hold' }), { type: 'release' }).speechDone).toBe(true);
+  });
+
+  it('stall guard: a scene whose speech never reports back advances at durationMs + MAX_SPEECH_WAIT_MS', () => {
+    expect(MAX_SPEECH_WAIT_MS).toBe(15_000);
+    let s = on(at(0));
+    s = reduce(s, { type: 'tick', ms: 500 });
+    s = reduce(s, { type: 'tick', ms: 500 + MAX_SPEECH_WAIT_MS - 100 });
+    expect(s.index).toBe(0);
+    s = reduce(s, { type: 'tick', ms: 100 });
+    expect(s).toMatchObject({ index: 1, elapsedInScene: 100 });
+    expect(s.speechDone).toBeFalsy();
+  });
+
+  it('stall guard on the last scene ends the story at the cap', () => {
+    let s = on(at(2, 0));
+    s = reduce(s, { type: 'tick', ms: 1000 + MAX_SPEECH_WAIT_MS - 1 });
+    expect(s.playing).toBe(true);
+    s = reduce(s, { type: 'tick', ms: 1 });
+    expect(storyEnded(s, scenes)).toBe(true);
+  });
+
+  it('speech done after a long wait gives the next scene only the current tick, not the whole wait', () => {
+    let s = reduce(on(at(0)), { type: 'tick', ms: 6000 });
+    s = reduce(reduce(s, { type: 'speechDone' }), { type: 'tick', ms: 100 });
+    expect(s).toMatchObject({ index: 1, elapsedInScene: 100 });
+  });
+
+  it('with read-aloud off, ticks never run past a scene', () => {
+    expect(reduce(at(0, 900), { type: 'tick', ms: 20_000 }).index).toBeGreaterThan(0);
+  });
+
+  it('sceneRun counts every new run of a scene while read-aloud is on: next, prev (even on scene 0), restart, auto-advance', () => {
+    const run = (s: StoryState) => s.sceneRun ?? 0;
+    const r = (index: number, elapsed = 0) => on(at(index, elapsed));
+    expect(run(reduce(r(0), { type: 'next' }))).toBe(1);
+    expect(run(reduce(r(0), { type: 'prev' }))).toBe(1);
+    expect(run(reduce(r(1), { type: 'restart' }))).toBe(1);
+    expect(run(reduce(reduce(r(0, 900), { type: 'speechDone' }), { type: 'tick', ms: 300 }))).toBe(1);
+    expect(run(reduce(r(0, 100), { type: 'tick', ms: 300 }))).toBe(0);
+    expect(run(reduce(at(0), { type: 'next' }))).toBe(0); // off: state unchanged from before
   });
 });

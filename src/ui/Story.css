@@ -144,9 +144,13 @@
 }
 
 .story__aloud[aria-pressed='true'] {
-  color: var(--paper);
-  background: var(--ink);
-  border-color: var(--ink);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--cobalt) 14%, var(--paper));
+  border-color: var(--cobalt);
+}
+
+.story__jump:only-child {
+  margin-inline: auto;
 }
 
 .story__jump {

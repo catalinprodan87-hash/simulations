@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { assumptionReasoning, getCharacterUpdate, nameAndAge, getIndicator, trendArrow } from '../data/query';
 import { FUTURE_IDS, type FutureId, type SimulationData } from '../data/schema';
 import { initialStory, sceneToTimeline, storyEnded, storyProgress, storyReducer } from '../sim/story';
-import { sceneSpeech } from './narration';
+import { pickVoice, sceneSpeech } from './narration';
 import { BackToSim } from './BackToSim';
 import { CharacterCard } from './CharacterCard';
 import type { FigureCardProps } from './FigureCard';
@@ -75,35 +75,65 @@ export function StoryPlayer({ id, data, future }: Props) {
     return () => document.removeEventListener('visibilitychange', onVisibility);
   }, []);
 
+  // Voices can arrive after the page loads (Chrome fills the list late), so they are kept in a ref and refreshed.
+  const voices = useRef<SpeechSynthesisVoice[]>([]);
+  useEffect(() => {
+    if (!speechAvailable) return;
+    const synth = window.speechSynthesis;
+    const load = () => {
+      voices.current = synth.getVoices?.() ?? [];
+    };
+    load();
+    synth.addEventListener?.('voiceschanged', load);
+    return () => synth.removeEventListener?.('voiceschanged', load);
+  }, [speechAvailable]);
+
   // Read aloud. Speech runs only while the scene is playing, the tab is showing and its speech is unfinished; every other
   // case (pause, a sheet, a hidden tab, a new scene, off, leaving) ends the effect, and its cleanup cancels the speech.
-  // `speaking` ignores events from an utterance we cancelled ourselves (Chrome reports those as errors).
+  // Paused means silent: turning read aloud on while paused speaks nothing until Play, which then speaks the scene.
+  // `live` ignores events from an utterance we cancelled ourselves (Chrome reports those as errors).
   const readAloud = !!state.readAloud && speechAvailable;
   const speechDone = !!state.speechDone;
   const speakNow = readAloud && state.playing && !ended && !tabHidden && !speechDone;
-  const { index: sceneIndex } = state;
+  const { index: sceneIndex, sceneRun = 0 } = state;
+  // Turning it on is a user gesture, and iOS only speaks inside one: that first speak is synchronous. Every other run waits
+  // one task, so the cancel of the previous scene settles before the new queue starts.
+  const fromGesture = useRef(false);
   useEffect(() => {
     if (!speakNow) return;
     const synth = window.speechSynthesis;
     let live = true;
     const done = () => live && dispatch({ type: 'speechDone' });
-    const voices = synth.getVoices?.() ?? [];
-    const voice = voices.find((v) => v.lang === 'en-GB') ?? voices.find((v) => v.lang.toLowerCase().startsWith('en'));
     const chunks = sceneSpeech(scenes[sceneIndex]);
-    chunks.forEach((text, i) => {
+    // Held here so the browser cannot garbage-collect an utterance mid-speech and lose its events.
+    const utterances = chunks.map((text, i) => {
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'en-GB';
       u.rate = 1;
+      const voice = pickVoice(voices.current);
       if (voice) u.voice = voice;
       u.onerror = done; // "not-allowed", "synthesis-failed": never stall the story
       if (i === chunks.length - 1) u.onend = done;
-      synth.speak(u);
+      return u;
     });
+    const speak = () => {
+      synth.resume?.(); // Chrome can be stuck paused
+      utterances.forEach((u) => synth.speak(u));
+    };
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    if (fromGesture.current) {
+      fromGesture.current = false;
+      speak();
+    } else {
+      timer = setTimeout(speak, 0);
+    }
     return () => {
       live = false;
+      clearTimeout(timer);
+      utterances.length = 0;
       synth.cancel();
     };
-  }, [speakNow, sceneIndex, scenes]);
+  }, [speakNow, sceneIndex, sceneRun, scenes]);
 
   // Someone reading a chart or a card should not have the story move on under them: the reducer holds the story
   // (pausing it) and releases it when the sheet closes, resuming only if it was playing and has not ended meanwhile.
@@ -208,6 +238,9 @@ export function StoryPlayer({ id, data, future }: Props) {
                           </p>
                         );
                       })}
+                      <p>
+                        <Link to={`${base}/about`}>More on how this works</Link>
+                      </p>
                     </div>
                   </li>
                   <li>
@@ -278,7 +311,10 @@ export function StoryPlayer({ id, data, future }: Props) {
                   type="button"
                   className="story__aloud"
                   aria-pressed={readAloud}
-                  onClick={() => dispatch({ type: 'readAloud', on: !readAloud })}
+                  onClick={() => {
+                    fromGesture.current = !readAloud;
+                    dispatch({ type: 'readAloud', on: !readAloud });
+                  }}
                 >
                   <span aria-hidden="true">{readAloud ? '🔊 ' : '🔈 '}</span>Read aloud
                 </button>

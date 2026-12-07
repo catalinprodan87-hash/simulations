@@ -13,3 +13,10 @@ export function splitSentences(text: string): string[] {
 export function sceneSpeech(scene: Pick<StoryScene, 'year' | 'level' | 'narration'>): string[] {
   return [`${scene.year}, ${LEVEL_NAMES[scene.level]}.`, ...splitSentences(scene.narration)];
 }
+
+const lang = (v: { lang: string }) => v.lang.replace('_', '-').toLowerCase(); // Android reports "en_GB"
+
+/** An English voice, en-GB first; none if the device has none (then the default voice is used). */
+export function pickVoice<V extends { lang: string }>(voices: readonly V[]): V | undefined {
+  return voices.find((v) => lang(v) === 'en-gb') ?? voices.find((v) => lang(v).startsWith('en'));
+}

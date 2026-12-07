@@ -12,7 +12,12 @@ export type StoryState = {
   readAloud?: boolean;
   /** The current scene's speech has ended (or failed). Absent until then, and again on every new scene. */
   speechDone?: boolean;
+  /** Counts every new run of a scene (next, prev even on scene 0, restart, auto-advance): read aloud speaks again on each. Only counted while read aloud is on. */
+  sceneRun?: number;
 };
+
+/** Read aloud: how long past its time a scene waits for speech that never reports back (a browser can lose the event). */
+export const MAX_SPEECH_WAIT_MS = 15_000;
 
 export type StoryAction =
   | { type: 'play' }
@@ -61,7 +66,8 @@ export const storyReducer =
     const last = scenes.length - 1;
     if (last < 0) return s;
     // A new scene always gets its own speech.
-    const fresh = ({ speechDone, ...rest }: StoryState): StoryState => rest;
+    const fresh = ({ speechDone, ...rest }: StoryState): StoryState => (rest.readAloud ? { ...rest, sceneRun: (rest.sceneRun ?? 0) + 1 } : rest);
+    const quiet = ({ speechDone, ...rest }: StoryState): StoryState => rest;
     const finish = (): StoryState => ({ ...s, index: last, playing: false, elapsedInScene: scenes[last].durationMs });
     switch (a.type) {
       case 'play':
@@ -83,7 +89,7 @@ export const storyReducer =
       case 'prev':
         return fresh({ ...s, index: Math.max(0, s.index - 1), elapsedInScene: 0 });
       case 'readAloud': {
-        const { readAloud, ...rest } = fresh(s);
+        const { readAloud, ...rest } = quiet(s);
         return a.on ? { ...rest, readAloud: true } : rest;
       }
       case 'speechDone':
@@ -94,10 +100,15 @@ export const storyReducer =
         let elapsed = s.elapsedInScene + a.ms;
         let next = s;
         while (elapsed >= scenes[index].durationMs) {
-          // Read aloud: the scene has had its time but not all of its speech, so it waits at its end.
-          if (next.readAloud && !next.speechDone) return { ...next, index, elapsedInScene: scenes[index].durationMs };
+          // Read aloud: the scene has had its time but not all of its speech, so it waits (its time keeps counting) until
+          // the speech ends or MAX_SPEECH_WAIT_MS passes.
+          if (next.readAloud && !next.speechDone && elapsed < scenes[index].durationMs + MAX_SPEECH_WAIT_MS) {
+            return { ...next, index, elapsedInScene: elapsed };
+          }
           if (index === last) return finish();
+          const held = index === s.index && s.elapsedInScene >= scenes[index].durationMs;
           elapsed -= scenes[index].durationMs;
+          if (held) elapsed = Math.min(elapsed, a.ms); // the wait is not carried into the next scene
           index++;
           next = fresh(next);
         }
