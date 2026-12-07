@@ -83,12 +83,13 @@ export const MOOD_LABELS: Record<string, string> = { low: 'low', ok: 'ok', good:
 /** Display names for assumption themes; any theme not listed falls back to its id turned into words. */
 export const THEME_LABELS: Record<string, string> = {
   driver: 'Main drivers',
+  baseline: 'The starting point',
   ai: 'Artificial intelligence',
   jobs: 'Jobs and work',
   'wealth-inequality': 'Wealth and inequality',
   natality: 'Births and family size',
   health: 'Health',
-  'way-of-living': 'Ways of living',
+  'way-of-living': 'Daily life',
   'social-life': 'Social life',
   happiness: 'Happiness',
   politics: 'Politics',

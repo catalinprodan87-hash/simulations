@@ -498,7 +498,7 @@
   },
   {
     "id": "a-base-index-anchors",
-    "theme": "energy",
+    "theme": "baseline",
     "futures": [
       "ai-boom",
       "fractured",
@@ -509,7 +509,7 @@
   },
   {
     "id": "a-base-hale",
-    "theme": "health",
+    "theme": "baseline",
     "futures": [
       "ai-boom",
       "fractured",
@@ -520,7 +520,7 @@
   },
   {
     "id": "a-base-ai-assisted-jobs",
-    "theme": "jobs",
+    "theme": "baseline",
     "futures": [
       "ai-boom",
       "fractured",
@@ -531,7 +531,7 @@
   },
   {
     "id": "a-base-ai-tasks-local",
-    "theme": "ai",
+    "theme": "baseline",
     "futures": [
       "ai-boom",
       "fractured",
@@ -542,7 +542,7 @@
   },
   {
     "id": "a-base-bucharest-people",
-    "theme": "natality",
+    "theme": "baseline",
     "futures": [
       "ai-boom",
       "fractured",
@@ -553,7 +553,7 @@
   },
   {
     "id": "a-base-bucharest-economy",
-    "theme": "wealth-inequality",
+    "theme": "baseline",
     "futures": [
       "ai-boom",
       "fractured",
@@ -564,7 +564,7 @@
   },
   {
     "id": "a-base-housing-cost",
-    "theme": "cities-housing",
+    "theme": "baseline",
     "futures": [
       "ai-boom",
       "fractured",
@@ -575,7 +575,7 @@
   },
   {
     "id": "a-base-world-living",
-    "theme": "way-of-living",
+    "theme": "baseline",
     "futures": [
       "ai-boom",
       "fractured",
@@ -586,7 +586,7 @@
   },
   {
     "id": "a-base-trust",
-    "theme": "politics",
+    "theme": "baseline",
     "futures": [
       "ai-boom",
       "fractured",
@@ -597,7 +597,7 @@
   },
   {
     "id": "a-base-tertiary",
-    "theme": "education",
+    "theme": "baseline",
     "futures": [
       "ai-boom",
       "fractured",
@@ -608,18 +608,18 @@
   },
   {
     "id": "a-base-romania-social",
-    "theme": "social-life",
+    "theme": "baseline",
     "futures": [
       "ai-boom",
       "fractured",
       "managed"
     ],
     "text": "In 2026 about 12% of Romanians live with a mental-health condition and about 13% often feel lonely (15% in Bucharest).",
-    "reasoning": "IHME estimates for Eastern Europe are slightly below the world average of 13-14%. The EU loneliness survey found 13% lonely most or all of the time across the EU (2022); Romania is placed at the EU average and Bucharest a little higher because more people live alone."
+    "reasoning": "IHME estimates for Eastern Europe are slightly below the world average of 13-14%. The EU loneliness survey found 13% lonely most or all of the time across the EU (2022) [jrc-loneliness-2022]; Romania is placed at the EU average and Bucharest a little higher because more people live alone."
   },
   {
     "id": "a-base-romania-jobs",
-    "theme": "jobs",
+    "theme": "baseline",
     "futures": [
       "ai-boom",
       "fractured",
@@ -630,7 +630,7 @@
   },
   {
     "id": "a-base-romania-migration",
-    "theme": "migration",
+    "theme": "baseline",
     "futures": [
       "ai-boom",
       "fractured",

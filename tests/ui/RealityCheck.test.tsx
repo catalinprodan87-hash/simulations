@@ -57,7 +57,7 @@ describe('RealityCheck', () => {
   });
   it('the source title is a link to the source in a new tab', () => {
     setup([row()]);
-    const link = screen.getByRole('link', { name: 'World Happiness Report' });
+    const link = screen.getByRole('link', { name: 'World Happiness Report (opens in a new tab)' });
     expect(link).toHaveAttribute('href', 'https://example.org');
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');

@@ -48,7 +48,7 @@ describe('Panel', () => {
     await user.tab();
     expect(close).toHaveFocus();
     await user.tab();
-    expect(within(dialog).getByRole('link', { name: 'World Happiness Report' })).toHaveFocus();
+    expect(within(dialog).getByRole('link', { name: 'World Happiness Report (opens in a new tab)' })).toHaveFocus();
     await user.tab();
     expect(close).toHaveFocus(); // wraps round: Tab never leaves the sheet
     await user.keyboard('{Escape}');

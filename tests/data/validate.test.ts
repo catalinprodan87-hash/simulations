@@ -388,6 +388,40 @@ describe('validateSimulation', () => {
   });
 });
 
+describe('every source is cited somewhere', () => {
+  const extra = { id: 'unused-src', title: 'Unused', publisher: 'Nobody', year: 2020, url: 'https://example.org/unused' };
+  const withExtra = () => {
+    const dir = copyFixture();
+    mutate(dir, 'sources.json', (d) => d.push(extra));
+    return dir;
+  };
+
+  it('a source that nothing references → "source \'unused-src\' is not cited"', () => {
+    expect(errorsFor(withExtra()).join('\n')).toContain("sources.json: source 'unused-src' is not cited");
+  });
+  it('a "(source id)" in a note counts as a citation', () => {
+    const dir = withExtra();
+    mutate(dir, 'baseline-2026.json', (d) => {
+      d.values[0].note = 'Read from the report (source unused-src) as published.';
+    });
+    expect(errorsFor(dir)).toEqual([]);
+  });
+  it('a [id] in assumption reasoning counts as a citation', () => {
+    const dir = withExtra();
+    mutate(dir, 'assumptions.json', (d) => {
+      d[0].reasoning += ' See [unused-src].';
+    });
+    expect(errorsFor(dir)).toEqual([]);
+  });
+  it('a source field counts as a citation', () => {
+    const dir = withExtra();
+    mutate(dir, 'reality-check.json', (d) => {
+      d[0].source = 'unused-src';
+    });
+    expect(errorsFor(dir)).toEqual([]);
+  });
+});
+
 describe('inspectSimulation: data arrives in stages', () => {
   it('a directory with only a manifest has no errors and lists every other file as pending (partial mode)', () => {
     const dir = copyFixture();

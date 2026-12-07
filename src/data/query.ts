@@ -69,20 +69,66 @@ export const diedBy = (c: Character, year: Year): boolean => c.diedYear !== unde
 export const nameAndAge = (c: Character, year: Year): string =>
   c.diedYear !== undefined && diedBy(c, year) ? `${c.name}, died ${c.diedYear} aged ${ageIn(c, c.diedYear)}` : `${c.name}, ${ageIn(c, year)}`;
 
-/** How many values cite each source id: baseline, every future's indicator values and the reality-check rows. */
+/**
+ * Every future repeats the baseline's first-year value. When there is a baseline, those copies are skipped so
+ * each starting number counts once; without one, the futures' first-year points count as before.
+ */
+function countedPoints(d: SimulationData) {
+  const first = d.manifest.firstYear;
+  const out: { year: number; point: IndicatorPoint }[] = [];
+  d.baseline?.values.forEach((p) => out.push({ year: first, point: p }));
+  Object.values(d.futures).forEach((f) =>
+    f.indicators.forEach((s) =>
+      Object.entries(s.values).forEach(([y, point]) => {
+        if (d.baseline && Number(y) === first) return;
+        out.push({ year: Number(y), point });
+      }),
+    ),
+  );
+  return out;
+}
+
+/** How many values cite each source id: baseline, every future's indicators (2026 once) and the reality-check rows. */
 export function sourceUsage(d: SimulationData): Map<string, number> {
   const usage = new Map<string, number>();
   const count = (id: string | undefined) => id !== undefined && usage.set(id, (usage.get(id) ?? 0) + 1);
-  d.baseline?.values.forEach((v) => count(v.source));
-  Object.values(d.futures).forEach((f) => f.indicators.forEach((s) => Object.values(s.values).forEach((p) => count(p.source))));
+  countedPoints(d).forEach(({ point }) => count(point.source));
   d.realityCheck.forEach((r) => count(r.source));
   return usage;
 }
 
-/** How many numbers carry each confidence label: the baseline plus every future's indicator values. */
-export function confidenceCounts(d: SimulationData): Record<Confidence, number> {
-  const counts: Record<Confidence, number> = { projection: 0, estimate: 0, speculative: 0 };
-  d.baseline?.values.forEach((v) => counts[v.confidence]++);
-  Object.values(d.futures).forEach((f) => f.indicators.forEach((s) => Object.values(s.values).forEach((p) => counts[p.confidence]++)));
-  return counts;
+export type ConfidenceCounts = {
+  /** The shared starting point (the first year). */
+  start: Record<Confidence, number>;
+  /** The years after it. */
+  later: Record<Confidence, number>;
+  startTotal: number;
+  laterTotal: number;
+  total: number;
+};
+
+/** How many numbers carry each confidence label, split into the starting year and the later years; 2026 counts once. */
+export function confidenceCounts(d: SimulationData): ConfidenceCounts {
+  const zero = (): Record<Confidence, number> => ({ projection: 0, estimate: 0, speculative: 0 });
+  const start = zero();
+  const later = zero();
+  countedPoints(d).forEach(({ year, point }) => (year === d.manifest.firstYear ? start : later)[point.confidence]++);
+  const sum = (r: Record<Confidence, number>) => r.projection + r.estimate + r.speculative;
+  return { start, later, startTotal: sum(start), laterTotal: sum(later), total: sum(start) + sum(later) };
+}
+
+export type SourceRefPart = { text: string } | { source: string };
+
+/** Split text on "[id]" tokens whose id is a known source; unknown tokens and all other text stay as text. */
+export function splitSourceRefs(text: string, knownIds: ReadonlySet<string>): SourceRefPart[] {
+  const parts: SourceRefPart[] = [];
+  let last = 0;
+  for (const m of text.matchAll(/\[([^\]\s]+)\]/g)) {
+    if (!knownIds.has(m[1])) continue;
+    if (m.index > last) parts.push({ text: text.slice(last, m.index) });
+    parts.push({ source: m[1] });
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) parts.push({ text: text.slice(last) });
+  return parts;
 }

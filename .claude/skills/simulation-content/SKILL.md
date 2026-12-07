@@ -14,7 +14,7 @@ Use these rules whenever you write or review content for any simulation in the S
   - `estimate`: derived from real data with a simple, stated method
   - `speculative`: a reasoned assumption (link an assumption id)
 - Every number has either a `source` id (in sources.json) or an `assumption` id (in assumptions.json). No exceptions.
-- Starting-year values are real data with sources. If no data exists, use `estimate` and say how.
+- Starting-year values are real data with sources. If no data exists, use `estimate` when the value is derived from related data (say how), or `speculative` with an `a-base-*` assumption when it is a reasoned guess.
 
 ## 1a. Data first, never fiction
 - Build from evidence: real data for the starting year; published forecasts, expert studies and observed patterns (adoption curves, past shocks, life tables, migration flows) for the years after. Never borrow from films, novels, games or popular "future" imagery, and never use story tropes (comeback arcs, poetic justice, last-minute rescues) as a reason for anything.

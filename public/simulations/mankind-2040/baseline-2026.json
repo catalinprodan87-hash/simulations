@@ -247,7 +247,7 @@
       "value": 1.4,
       "confidence": "estimate",
       "source": "igcc-2025",
-      "note": "Indicators of Global Climate Change 2025: human-caused warming 1.37 °C in 2025, rising 0.027 °C a year, so about 1.40 °C in 2026. Copernicus also puts long-term warming at about 1.4 °C (single year 2025: 1.47 °C)."
+      "note": "Indicators of Global Climate Change 2025: human-caused warming 1.37 °C in 2025, rising 0.027 °C a year, so about 1.40 °C in 2026. Copernicus (source copernicus-gch-2025) also puts long-term warming at about 1.4 °C (single year 2025: 1.47 °C)."
     },
     {
       "level": "world",
@@ -484,7 +484,7 @@
       "value": 6.63,
       "confidence": "estimate",
       "source": "owid-happiness",
-      "note": "World Happiness Report 2026: Romania 6.629, 34th of about 150 (also ri-whr-2026-romania). Latest available, used for 2026."
+      "note": "World Happiness Report 2026 (source whr-2026): Romania 6.629, 34th of about 150 (also ri-whr-2026-romania). Latest available, used for 2026."
     },
     {
       "level": "romania",

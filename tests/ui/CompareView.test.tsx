@@ -222,4 +222,23 @@ describe('CompareView', () => {
     expect(within(cols[1]).getByText('Second reasoning')).toBeInTheDocument();
     expect(within(cols[0]).queryByText('Second reasoning')).toBeNull();
   });
+
+  it('each column reasoning ends with a link to How this works, hidden until it is opened', async () => {
+    const user = userEvent.setup();
+    setup({
+      mutate: (d) => {
+        d.assumptions.push({ id: 'a-like2', theme: 'meta', futures: ['fractured'], text: 't', reasoning: 'Second reasoning' });
+        d.manifest.futures[1].likelihood.assumption = 'a-like2';
+      },
+    });
+    const cols = screen.getAllByRole('region');
+    for (const col of cols) {
+      const link = within(col).getByRole('link', { name: 'More on how this works', hidden: true });
+      expect(link).toHaveAttribute('href', '/sim/mini/about');
+      expect(link).not.toBeVisible();
+    }
+    await user.click(within(cols[1]).getByRole('button', { name: /Why this likelihood\?/ }));
+    expect(within(cols[1]).getByRole('link', { name: 'More on how this works' })).toBeVisible();
+    expect(within(cols[0]).getByRole('link', { name: 'More on how this works', hidden: true })).not.toBeVisible();
+  });
 });

@@ -17,14 +17,17 @@ afterEach(() => vi.clearAllMocks());
 function fixture(): SimulationData {
   const data = makeData();
   data.sources.push({ id: 's2', title: 'Unused report', publisher: 'Nobody', year: 2021, url: 'https://example.org/unused' });
-  data.sources.push({ id: 's3', title: 'Reality source', publisher: 'Stats office', year: 2025, url: 'https://example.org/real' });
+  // Input order (s3 before s1) differs from usage order (s1 is cited far more often), so sorting is really tested.
+  data.sources.unshift({ id: 's3', title: 'Reality source', publisher: 'Stats office', year: 2025, url: 'https://example.org/real' });
   data.assumptions.push({
     id: 'd1',
     theme: 'driver',
     futures: ['ai-boom', 'fractured', 'managed'],
     text: 'AI keeps improving',
-    reasoning: 'Compute keeps growing',
+    reasoning: 'Compute keeps growing, see [s1] and [unknown-id].',
   });
+  data.assumptions.push({ id: 'b1', theme: 'baseline', futures: ['ai-boom'], text: 'Starting guess about something', reasoning: 'Reasoned from nearby data' });
+  data.assumptions.push({ id: 'p1', theme: 'economy', futures: ['ai-boom', 'managed'], text: 'Two of three', reasoning: 'because two' });
   data.realityCheck = [
     { year: 2027, level: 'world', indicator: 'happiness', simulated: { 'ai-boom': 1, fractured: 1, managed: 1 }, actual: 1, confidence: 'estimate', source: 's3' },
     { year: 2027, level: 'world', indicator: 'gdp', simulated: { 'ai-boom': 1, fractured: 1, managed: 1 }, actual: 1, confidence: 'estimate', source: 's3' },
@@ -54,75 +57,136 @@ describe('About', () => {
     expect(h2).toEqual(['What you are looking at', 'How sure is each number?', 'The assumptions', 'Sources', 'Keeping it honest']);
   });
 
-  it('reads the title, years, levels and number of futures from the manifest', () => {
+  it('reads the title, years, levels and number of futures from the manifest, and says what the starting point is', () => {
     setup();
     expect(screen.getByText(/Mini shows three possible futures for 2026 to 2040, at three levels: the world, Romania and Bucharest\./)).toBeInTheDocument();
+    expect(screen.getByText(/built from published data up to 2026 and a stated set of assumptions/)).toBeInTheDocument();
     expect(screen.getByText(/They are not forecasts/)).toBeInTheDocument();
+    expect(screen.getByText(/The 2026 starting point is the same in every future\. Most of it comes from published statistics\. Where no figure is published, it is a labelled estimate or assumption\. From there, each future moves every number year by year, following its own assumptions\./)).toBeInTheDocument();
+    expect(screen.getByText('Reality will most likely mix all three. The likelihood next to each future is a rough chance that reality ends up closest to that one, and it is itself a guess.')).toBeInTheDocument();
   });
 
-  it('shows the three confidence badges with definitions and counts that add up', () => {
-    const data = fixture();
-    setup(data);
+  it('shows the three confidence badges with definitions and counts, 2026 counted once', () => {
+    setup();
     const section = screen.getByRole('heading', { name: 'How sure is each number?' }).closest('section')!;
     for (const [label, cls] of [['Projection', 'projection'], ['Estimate', 'estimate'], ['Speculative', 'speculative']]) {
-      const badge = within(section).getByText(label, { selector: '.badge' });
-      expect(badge).toHaveClass('badge', `badge--${cls}`);
+      expect(within(section).getByText(label, { selector: '.badge' })).toHaveClass('badge', `badge--${cls}`);
     }
-    expect(section).toHaveTextContent('Taken from, or read between the points of, a published forecast. The source is named.');
+    expect(section).toHaveTextContent('Every indicator value in the app carries one of three labels, and so does each future\u2019s likelihood.');
+    expect(section).toHaveTextContent('Taken from a published forecast, or filled in between the years it gives. The source is named.');
     expect(section).toHaveTextContent('Worked out from real data with a simple, stated method.');
-    expect(section).toHaveTextContent('A reasoned assumption about the future, explained below.');
-    // fixture: 135 projection + 29 speculative + 1 baseline estimate = 165
-    expect(section).toHaveTextContent('165 numbers: 82% projection, 1% estimate, 18% speculative.');
+    expect(section).toHaveTextContent('A reasoned assumption, used where no published figure or forecast exists. Each one links to its reasoning, listed below.');
+    expect(section).toHaveTextContent('in this simulation.');
+    expect(section).not.toHaveTextContent('numbers here');
+    // fixture: 1 baseline value (2026, estimate); later years 126 projection + 27 speculative; the futures' repeated 2026 points are skipped.
     const counts = [...section.querySelectorAll('[data-count]')].map((e) => Number(e.getAttribute('data-count')));
-    expect(counts).toEqual([135, 1, 29]);
-    expect(counts.reduce((a, b) => a + b, 0)).toBe(165);
+    expect(counts).toEqual([126, 1, 27]);
+    expect(counts.reduce((a, b) => a + b, 0)).toBe(154);
+    expect(section).toHaveTextContent(
+      '154 numbers in all. The 1 for 2026 is the shared starting point: 1 estimate. The 153 for 2027 to 2040 describe futures that no one can measure yet, so 18% of them are speculative.',
+    );
   });
 
-  it('groups assumptions by theme, Main drivers first and open, others closed, with future titles', async () => {
+  it('words the summary for several kinds, and drops the starting-point sentence when there is none', () => {
+    const noBaseline = fixture();
+    noBaseline.baseline = undefined;
+    const { unmount } = render(
+      <MemoryRouter>
+        <About id="mini" data={noBaseline} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText(/The 11 for 2026 are the shared starting point: 9 projections and 2 speculative, where nothing is published\./)).toBeInTheDocument();
+    unmount();
+    const none = fixture();
+    none.baseline = undefined;
+    for (const f of Object.values(none.futures)) for (const s of f.indicators) delete s.values['2026'];
+    render(
+      <MemoryRouter>
+        <About id="mini" data={none} />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByText(/shared starting point/)).toBeNull();
+    expect(screen.getByText(/153 numbers in all\./)).toBeInTheDocument();
+  });
+
+  it('shows "<1%" rather than 0% for a small non-zero share', () => {
+    const data = fixture();
+    // Make every later value a projection, then one speculative value among 300 extra projection series.
+    for (const f of Object.values(data.futures)) for (const s of f.indicators) for (const p of Object.values(s.values)) p.confidence = 'projection';
+    data.futures.fractured.indicators[0].values['2027'].confidence = 'speculative';
+    for (let i = 0; i < 20; i++)
+      data.futures.managed.indicators.push({
+        level: 'world',
+        indicator: `x${i}`,
+        unit: 'u',
+        values: Object.fromEntries(Array.from({ length: 14 }, (_, k) => [String(2027 + k), { value: 1, confidence: 'projection' as const, source: 's1' }])),
+      });
+    render(
+      <MemoryRouter>
+        <About id="mini" data={data} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText(/so <1% of them are speculative\./)).toBeInTheDocument();
+  });
+
+  it('groups assumptions by theme: Main drivers (open) then the starting point, then the rest, with future titles', async () => {
     const user = setup();
     const groups = [...document.querySelectorAll('details.about__theme')];
-    expect(groups.map((g) => g.querySelector('summary')!.textContent)).toEqual(['Main drivers', 'Economy', 'Meta']);
+    expect(groups.map((g) => g.querySelector(':scope > summary')!.textContent)).toEqual(['Main drivers', 'The starting point', 'Economy', 'Meta']);
     expect(groups[0]).toHaveAttribute('open');
     expect(groups[1]).not.toHaveAttribute('open');
     const drivers = within(groups[0] as HTMLElement);
     expect(drivers.getByText('AI keeps improving')).toBeVisible();
-    expect(drivers.getByText(/Applies to: Boom title, Fractured title, Managed title/)).toBeInTheDocument();
+    expect(drivers.getByText('Applies to: all three futures')).toBeInTheDocument();
     expect(screen.getByText('Growth stays strong')).not.toBeVisible();
-    await user.click(within(groups[1] as HTMLElement).getByText('Economy'));
+    await user.click(within(groups[2] as HTMLElement).getByText('Economy'));
     expect(screen.getByText('Growth stays strong')).toBeVisible();
-    expect(within(groups[1] as HTMLElement).getByText(/Applies to: Boom title$/)).toBeVisible();
+    expect(within(groups[2] as HTMLElement).getByText('Applies to: Boom title')).toBeVisible();
+    expect(within(groups[2] as HTMLElement).getByText('Applies to: Boom title; Managed title')).toBeInTheDocument();
   });
 
-  it('keeps the reasoning behind a nested "Why" disclosure', async () => {
+  it('keeps the reasoning behind a nested "Why" disclosure, with a hidden hint of which assumption it is', async () => {
     const user = setup();
-    expect(screen.getByText('Compute keeps growing')).not.toBeVisible();
-    const why = within(screen.getByText('AI keeps improving').closest('li')!).getByText('Why');
+    const item = screen.getByText('AI keeps improving').closest('li')!;
+    expect(within(item).getByText(/Compute keeps growing/)).not.toBeVisible();
+    const why = within(item).getByText('Why');
+    expect(why.closest('summary')).toHaveTextContent('Why: AI keeps improving');
     await user.click(why);
-    expect(screen.getByText('Compute keeps growing')).toBeVisible();
+    expect(within(item).getByText(/Compute keeps growing/)).toBeVisible();
   });
 
-  it('lists cited sources most used first, with publisher, year and "used for N numbers"', () => {
+  it('turns [source-id] tokens in reasoning into source links and leaves unknown tokens as text', () => {
+    setup();
+    const item = screen.getByText('AI keeps improving').closest('li')!;
+    const link = within(item).getByRole('link', { name: 'World Happiness Report (opens in a new tab)', hidden: true });
+    expect(link).toHaveAttribute('href', 'https://example.org');
+    expect(item).toHaveTextContent('see World Happiness Report (opens in a new tab) and [unknown-id].');
+    expect(item).not.toHaveTextContent('[s1]');
+  });
+
+  it('lists cited sources most used first (not in file order), with publisher, year and "used for N numbers"', () => {
     setup();
     const list = screen.getByRole('list', { name: 'Sources used' });
     const items = within(list).getAllByRole('listitem');
     expect(items).toHaveLength(2);
-    // s1: happiness 3 x 15 + 1 baseline = 46; s3: 2 reality rows.
-    expect(items[0]).toHaveTextContent('World Happiness Report');
-    expect(items[0]).toHaveTextContent('WHR');
-    expect(items[0]).toHaveTextContent('2024');
-    expect(items[0]).toHaveTextContent('used for 46 numbers');
-    expect(within(items[0]).getByRole('link', { name: 'World Happiness Report' })).toHaveAttribute('target', '_blank');
-    expect(items[1]).toHaveTextContent('Reality source');
+    // s3 comes first in the data but is cited twice; s1 (happiness 3 x 14 later years + 1 baseline = 43) comes second in the data.
+    expect(items.map((i) => i.querySelector('a')!.firstChild!.textContent)).toEqual(['World Happiness Report', 'Reality source']);
+    expect(items[0]).toHaveTextContent('WHR, 2024');
+    expect(items[0]).toHaveTextContent('used for 43 numbers');
+    expect(within(items[0]).getByRole('link', { name: 'World Happiness Report (opens in a new tab)' })).toHaveAttribute('target', '_blank');
     expect(items[1]).toHaveTextContent('used for 2 numbers');
   });
 
-  it('puts sources that no value cites under "Also consulted (N)"', async () => {
+  it('puts sources that no value cites under "Also consulted (N)" with the new description', async () => {
     const user = setup();
     const summary = screen.getByText('Also consulted (1)');
     expect(screen.getByText('Unused report')).not.toBeVisible();
     await user.click(summary);
     expect(screen.getByText('Unused report')).toBeVisible();
     expect(screen.getByText(/Nobody/)).toBeVisible();
+    expect(
+      screen.getByText('These are cited in the notes on single numbers or in the reasoning behind the assumptions, but not as a number\u2019s main source.'),
+    ).toBeVisible();
   });
 
   it('says "used for 1 number" in the singular', () => {
@@ -132,15 +196,30 @@ describe('About', () => {
     expect(screen.getByText(/used for 1 number$/)).toBeInTheDocument();
   });
 
-  it('links to the reality check and the map credits, and states the privacy promise', () => {
+  it('keeps it honest: AI disclosure, invented people, links, newest source year, issue link', () => {
     setup();
-    expect(screen.getByRole('link', { name: 'Reality check' })).toHaveAttribute('href', '/sim/mini/reality');
-    expect(screen.getByText(/runs entirely in your browser: nothing you enter is stored or sent/)).toBeInTheDocument();
-    const os = screen.getByRole('link', { name: 'OpenFreeMap' });
-    expect(os).toHaveAttribute('href', 'https://openfreemap.org');
-    expect(os).toHaveAttribute('rel', 'noopener noreferrer');
-    expect(screen.getByRole('link', { name: 'OpenMapTiles' })).toHaveAttribute('target', '_blank');
-    expect(screen.getByRole('link', { name: 'OpenStreetMap contributors' })).toHaveAttribute('href', 'https://www.openstreetmap.org/copyright');
+    const honest = screen.getByRole('heading', { name: 'Keeping it honest' }).closest('section')!;
+    const items = within(honest).getAllByRole('listitem').map((li) => li.textContent);
+    expect(items[0]).toBe('The research, numbers, headlines and life stories were produced by an AI model (Claude), working from the sources above and written rules, and checked by automatic data tests. Mistakes are still possible.');
+    expect(items[1]).toBe('The people in the stories are invented. Each life is drawn from its place\u2019s statistics, and none is a real person.');
+    expect(items[2]).toMatch(/^The Reality check compares/);
+    expect(items[3]).toMatch(/^Your 2040 runs entirely in your browser: nothing you enter is stored or sent\.$/);
+    expect(items[4]).toMatch(/^The map uses OpenFreeMap/);
+    expect(items[5]).toBe('The newest sources are from 2025.');
+    expect(items[6]).toMatch(/^Spotted a wrong number or a broken link\? Report it on GitHub/);
+    expect(within(honest).getByRole('link', { name: 'Reality check' })).toHaveAttribute('href', '/sim/mini/reality');
+    for (const [name, href] of [
+      [/^OpenFreeMap/, 'https://openfreemap.org'],
+      [/^OpenMapTiles/, 'https://openmaptiles.org'],
+      [/^OpenStreetMap contributors/, 'https://www.openstreetmap.org/copyright'],
+      [/^Report it on GitHub/, 'https://github.com/catalinprodan87-hash/simulations/issues'],
+    ] as const) {
+      const link = within(honest).getByRole('link', { name });
+      expect(link).toHaveAttribute('href', href);
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      expect(link).toHaveTextContent('(opens in a new tab)');
+    }
   });
 });
 

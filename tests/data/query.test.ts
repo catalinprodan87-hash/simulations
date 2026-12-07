@@ -1,4 +1,4 @@
-import { ageIn, diedBy, nameAndAge, assumptionReasoning, assumptionText, getCharacterUpdate, indicatorListed, indicatorsAtLevel, sourceTitle, getHeadlines, getIndicator, getSeries, trendArrow, sourceUsage, confidenceCounts } from '../../src/data/query';
+import { ageIn, diedBy, nameAndAge, assumptionReasoning, assumptionText, getCharacterUpdate, indicatorListed, indicatorsAtLevel, sourceTitle, getHeadlines, getIndicator, getSeries, trendArrow, sourceUsage, confidenceCounts, splitSourceRefs } from '../../src/data/query';
 import { makeData } from '../ui/makeData';
 
 const d = makeData();
@@ -100,8 +100,8 @@ describe('sourceUsage', () => {
       { year: 2027, level: 'world', indicator: 'happiness', simulated: { 'ai-boom': 1, fractured: 1, managed: 1 }, actual: 1, confidence: 'estimate', source: 's2' },
     ];
     const usage = sourceUsage(data);
-    // s1: happiness in 3 futures x 15 years; s2: 1 baseline + 1 reality row.
-    expect(usage.get('s1')).toBe(45);
+    // s1: happiness in 3 futures x 14 later years (the repeated 2026 point is skipped: there is a baseline); s2: 1 baseline + 1 reality row.
+    expect(usage.get('s1')).toBe(42);
     expect(usage.get('s2')).toBe(2);
   });
   it('counts an unknown source id too, and ignores values with no source', () => {
@@ -119,13 +119,61 @@ describe('sourceUsage', () => {
   });
 });
 
-describe('confidenceCounts', () => {
-  it('counts baseline values and every future indicator value by label', () => {
+describe('2026 values are counted once', () => {
+  /** makeData plus a baseline that repeats the first-year happiness value (as the real files do for every indicator). */
+  const withBaseline = () => {
     const data = makeData();
-    const c = confidenceCounts(data);
-    // 3 futures x (happiness 15 + metro 15 + jobs 15) projection; gdp speculative 15 in two futures minus the 2030 gap in ai-boom.
-    expect(c.speculative).toBe(14 + 15);
-    expect(c.projection).toBe(3 * 45);
-    expect(c.estimate).toBe(0);
+    data.baseline = {
+      year: 2026,
+      values: [
+        { level: 'world', indicator: 'happiness', unit: '/10', value: 5, confidence: 'estimate', source: 's1' },
+        { level: 'world', indicator: 'gdp', unit: 'k$', value: 10, confidence: 'speculative', assumption: 'a1' },
+      ],
+    };
+    return data;
+  };
+
+  it('sourceUsage skips each future 2026 point when a baseline exists', () => {
+    // happiness: 3 futures x 14 later years + 1 baseline value = 43 (not 46).
+    expect(sourceUsage(withBaseline()).get('s1')).toBe(43);
+  });
+  it('sourceUsage keeps the future 2026 points when there is no baseline', () => {
+    expect(sourceUsage(makeData()).get('s1')).toBe(45);
+  });
+  it('confidenceCounts splits the starting point from later years and counts 2026 once', () => {
+    const c = confidenceCounts(withBaseline());
+    expect(c.start).toEqual({ projection: 0, estimate: 1, speculative: 1 });
+    // later years: happiness, metro, jobs 14 each x 3 futures = 126 projection; gdp 14 x 2 futures minus the 2030 gap = 27 speculative.
+    expect(c.later).toEqual({ projection: 126, estimate: 0, speculative: 27 });
+    expect(c.startTotal).toBe(2);
+    expect(c.laterTotal).toBe(153);
+    expect(c.total).toBe(155);
+  });
+  it('without a baseline the first-year points of the futures are the starting point', () => {
+    const c = confidenceCounts(makeData());
+    expect(c.start).toEqual({ projection: 9, estimate: 0, speculative: 2 });
+    expect(c.later).toEqual({ projection: 126, estimate: 0, speculative: 27 });
+    expect(c.total).toBe(164);
+  });
+});
+
+describe('splitSourceRefs', () => {
+  const ids = new Set(['a-b', 'c1']);
+  it('turns [id] tokens that match a known source into source parts, keeping the text around them', () => {
+    expect(splitSourceRefs('See [a-b] and [c1].', ids)).toEqual([
+      { text: 'See ' },
+      { source: 'a-b' },
+      { text: ' and ' },
+      { source: 'c1' },
+      { text: '.' },
+    ]);
+  });
+  it('leaves unknown tokens and other brackets as text', () => {
+    expect(splitSourceRefs('Odd [nope] and [a b].', ids)).toEqual([{ text: 'Odd [nope] and [a b].' }]);
+  });
+  it('handles plain text, an empty string and a leading token', () => {
+    expect(splitSourceRefs('plain', ids)).toEqual([{ text: 'plain' }]);
+    expect(splitSourceRefs('', ids)).toEqual([]);
+    expect(splitSourceRefs('[c1] first', ids)).toEqual([{ source: 'c1' }, { text: ' first' }]);
   });
 });

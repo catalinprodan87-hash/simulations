@@ -15,13 +15,15 @@ test('how this works: opens from the entry screen, sections work, links are safe
   }
   await expect(page.getByText(/Mankind 2040 shows three possible futures for 2026 to 2040/)).toBeVisible();
   await expect(page.locator('.about__label .badge')).toHaveCount(3);
-  await expect(page.getByText(/numbers: \d+% projection, \d+% estimate, \d+% speculative\./)).toBeVisible();
+  await expect(page.getByText(/[\d,]+ numbers in all\. The [\d,]+ for 2026 are the shared starting point/)).toBeVisible();
+  await expect(page.getByText(/so (<1|\d+)% of them are speculative\./)).toBeVisible();
 
   // Main drivers is open; another theme opens on tap and shows a "Why".
   const themes = page.locator('details.about__theme');
   await expect(themes.first().locator(':scope > summary')).toHaveText('Main drivers');
   await expect(themes.first()).toHaveAttribute('open', '');
-  const second = themes.nth(1);
+  const second = themes.nth(2); // after Main drivers and the starting point
+  await expect(themes.nth(1).locator(':scope > summary')).toHaveText('The starting point');
   await expect(second).not.toHaveAttribute('open', '');
   await second.locator(':scope > summary').click();
   await expect(second).toHaveAttribute('open', '');
@@ -38,6 +40,11 @@ test('how this works: opens from the entry screen, sections work, links are safe
   await expect(link).toHaveAttribute('rel', /noopener/);
   await expect(page.getByText(/^Also consulted \(\d+\)$/)).toBeVisible();
 
+  // The open/closed marker is drawn by the page, not the browser.
+  const marker = await themes.first().locator(':scope > summary').evaluate((el) => getComputedStyle(el, '::before').content);
+  expect(marker).toContain('\u25BE');
+  await expect(page.getByText('Keeping it honest').first()).toBeVisible();
+  await expect(page.getByRole('link', { name: /Report it on GitHub/ })).toHaveAttribute('rel', 'noopener noreferrer');
   await expectTouchTargets(page);
   await expectNoHorizontalScroll(page);
   await snapshot(page, testInfo, 'about');

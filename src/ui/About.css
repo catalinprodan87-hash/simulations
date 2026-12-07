@@ -99,3 +99,30 @@
 .about__plain li {
   padding: 6px 0;
 }
+
+/* An explicit open/closed marker: display:flex on a summary removes the browser's own. */
+.about__theme > summary,
+.about__box > summary,
+.about__why > summary {
+  list-style: none;
+  gap: 8px;
+}
+
+.about__theme > summary::-webkit-details-marker,
+.about__box > summary::-webkit-details-marker,
+.about__why > summary::-webkit-details-marker {
+  display: none;
+}
+
+.about__theme > summary::before,
+.about__box > summary::before,
+.about__why > summary::before {
+  content: '\25B8';
+  flex: none;
+}
+
+.about__theme[open] > summary::before,
+.about__box[open] > summary::before,
+.about__why[open] > summary::before {
+  content: '\25BE';
+}

@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { loadSimulation } from '../data/load';
-import { confidenceCounts, sourceUsage } from '../data/query';
+import { confidenceCounts, sourceUsage, splitSourceRefs } from '../data/query';
+import type { ConfidenceCounts } from '../data/query';
 import { CONFIDENCE } from '../data/schema';
 import type { Confidence, SimulationData } from '../data/schema';
 import { BackToSim } from './BackToSim';
 import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from './LoadError';
-import { SourceLink } from './SourceLink';
+import { NewTabNote, SourceLink } from './SourceLink';
 import { CONFIDENCE_LABELS, LEVEL_NAMES, themeLabel } from './labels';
 import './Explore.css';
 import './About.css';
@@ -16,9 +17,9 @@ const numberWord = (n: number) => NUMBER_WORDS[n] ?? String(n);
 const plural = (n: number, one: string, many: string) => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
 
 const DEFINITIONS: Record<Confidence, string> = {
-  projection: 'Taken from, or read between the points of, a published forecast. The source is named.',
+  projection: 'Taken from a published forecast, or filled in between the years it gives. The source is named.',
   estimate: 'Worked out from real data with a simple, stated method.',
-  speculative: 'A reasoned assumption about the future, explained below.',
+  speculative: 'A reasoned assumption, used where no published figure or forecast exists. Each one links to its reasoning, listed below.',
 };
 
 /** "the world, Romania and Bucharest" */
@@ -35,57 +36,99 @@ function What({ data }: { data: SimulationData }) {
       <p>
         {m.title} shows {numberWord(m.futures.length)} possible futures for {m.firstYear} to {m.lastYear}, at{' '}
         {numberWord(m.levels.length)} levels: {levelList(data)}. They are not forecasts. Each one is a consistent
-        {' ‘'}what if{'’'}, built from today{'’'}s published data and a stated set of assumptions.
+        {' \u2018'}what if{'\u2019'}, built from published data up to {m.firstYear} and a stated set of assumptions.
       </p>
       <p>
-        The {m.firstYear} starting point comes from published statistics. From there, each future moves every number
-        year by year, following its own assumptions.
+        The {m.firstYear} starting point is the same in every future. Most of it comes from published statistics.
+        Where no figure is published, it is a labelled estimate or assumption. From there, each future moves every
+        number year by year, following its own assumptions.
       </p>
       <p>
-        Reality will most likely mix all three. The likelihood shown next to each future says which one it is most
-        likely to resemble, and that likelihood is itself a guess.
+        Reality will most likely mix all {numberWord(m.futures.length)}. The likelihood next to each future is a rough
+        chance that reality ends up closest to that one, and it is itself a guess.
       </p>
     </section>
   );
+}
+
+const KIND: Record<Confidence, [string, string]> = {
+  projection: ['projection', 'projections'],
+  estimate: ['estimate', 'estimates'],
+  speculative: ['speculative', 'speculative'],
+};
+
+/** "a", "a and b" or "a, b and c" */
+const joinList = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
+
+/** Plain-English summary of the counts: the shared starting point first, then the later years. */
+function summaryText(c: ConfidenceCounts, first: number, last: number): string {
+  const n = (v: number) => v.toLocaleString('en-US');
+  const sentences = [`${n(c.total)} numbers in all.`];
+  if (c.startTotal > 0) {
+    const parts = CONFIDENCE.filter((k) => c.start[k] > 0).map((k) => {
+      const base = `${n(c.start[k])} ${c.start[k] === 1 ? KIND[k][0] : KIND[k][1]}`;
+      return k === 'speculative' ? `${base}, where nothing is published` : base;
+    });
+    sentences.push(
+      `The ${n(c.startTotal)} for ${first} ${c.startTotal === 1 ? 'is' : 'are'} the shared starting point: ${joinList(parts)}.`,
+    );
+  }
+  if (c.laterTotal > 0) {
+    const share = (c.later.speculative / c.laterTotal) * 100;
+    const pct = c.later.speculative > 0 && Math.round(share) === 0 ? '<1%' : `${Math.round(share)}%`;
+    sentences.push(
+      `The ${n(c.laterTotal)} for ${first + 1} to ${last} describe futures that no one can measure yet, so ${pct} of them are speculative.`,
+    );
+  }
+  return sentences.join(' ');
 }
 
 function Confidence({ data }: { data: SimulationData }) {
   const counts = confidenceCounts(data);
-  const total = CONFIDENCE.reduce((sum, c) => sum + counts[c], 0);
-  const pct = (c: Confidence) => `${Math.round((counts[c] / total) * 100)}% ${CONFIDENCE_LABELS[c].toLowerCase()}`;
+  const m = data.manifest;
   return (
     <section className="about__section" aria-labelledby="about-sure">
       <h2 id="about-sure">How sure is each number?</h2>
-      <p>Every number in the app carries one of three labels.</p>
+      <p>
+        Every indicator value in the app carries one of {numberWord(CONFIDENCE.length)} labels, and so does each
+        future{'\u2019'}s likelihood.
+      </p>
       <dl className="about__labels">
-        {CONFIDENCE.map((c) => (
-          <div key={c} className="about__label">
-            <dt>
-              <span className={`badge badge--${c}`}>{CONFIDENCE_LABELS[c]}</span>
-            </dt>
-            <dd>
-              {DEFINITIONS[c]}{' '}
-              <span className="about__count" data-count={counts[c]}>
-                {plural(counts[c], 'number', 'numbers')} here.
-              </span>
-            </dd>
-          </div>
-        ))}
+        {CONFIDENCE.map((c) => {
+          const count = counts.start[c] + counts.later[c];
+          return (
+            <div key={c} className="about__label">
+              <dt>
+                <span className={`badge badge--${c}`}>{CONFIDENCE_LABELS[c]}</span>
+              </dt>
+              <dd>
+                {DEFINITIONS[c]}{' '}
+                <span className="about__count" data-count={count}>
+                  {count.toLocaleString('en-US')} in this simulation.
+                </span>
+              </dd>
+            </div>
+          );
+        })}
       </dl>
-      {total > 0 && (
-        <p>
-          {plural(total, 'number', 'numbers')}: {CONFIDENCE.map(pct).join(', ')}.
-        </p>
-      )}
+      {counts.total > 0 && <p>{summaryText(counts, m.firstYear, m.lastYear)}</p>}
     </section>
   );
 }
 
+/** The first few words of an assumption, so each "Why" button says which one it opens. */
+const hint = (text: string) => {
+  const words = text.trim().split(/\s+/);
+  return words.slice(0, 6).join(' ') + (words.length > 6 ? '\u2026' : '');
+};
+
 function Assumptions({ data }: { data: SimulationData }) {
   const titleOf = (id: string) => data.manifest.futures.find((f) => f.id === id)?.title ?? id;
   const themes = [...new Set(data.assumptions.map((a) => a.theme))];
-  // Main drivers first; the rest in the order the data lists them.
-  themes.sort((a, b) => Number(b === 'driver') - Number(a === 'driver'));
+  // Main drivers, then the starting point, then the rest in the order the data lists them (sort is stable).
+  const rank = (t: string) => (t === 'driver' ? 0 : t === 'baseline' ? 1 : 2);
+  themes.sort((a, b) => rank(a) - rank(b));
+  const known = new Set(data.sources.map((x) => x.id));
   return (
     <section className="about__section" aria-labelledby="about-assumptions">
       <h2 id="about-assumptions">The assumptions</h2>
@@ -99,10 +142,21 @@ function Assumptions({ data }: { data: SimulationData }) {
               .map((a) => (
                 <li key={a.id} className="about__assumption">
                   <p>{a.text}</p>
-                  <p className="about__applies">Applies to: {a.futures.map(titleOf).join(', ')}</p>
+                  <p className="about__applies">
+                    Applies to:{' '}
+                    {a.futures.length === data.manifest.futures.length
+                      ? `all ${numberWord(a.futures.length)} futures`
+                      : a.futures.map(titleOf).join('; ')}
+                  </p>
                   <details className="about__why">
-                    <summary>Why</summary>
-                    <p>{a.reasoning}</p>
+                    <summary>
+                      Why<span className="visually-hidden">: {hint(a.text)}</span>
+                    </summary>
+                    <p>
+                      {splitSourceRefs(a.reasoning, known).map((part, i) =>
+                        'source' in part ? <SourceLink key={i} data={data} id={part.source} /> : part.text,
+                      )}
+                    </p>
                   </details>
                 </li>
               ))}
@@ -134,7 +188,10 @@ function Sources({ data }: { data: SimulationData }) {
       {rest.length > 0 && (
         <details className="about__box">
           <summary>Also consulted ({rest.length})</summary>
-          <p className="about__applies">These inform the notes and reasoning, but no single number cites them.</p>
+          <p className="about__applies">
+            These are cited in the notes on single numbers or in the reasoning behind the assumptions, but not as a
+            number{'\u2019'}s main source.
+          </p>
           <ul className="about__list" role="list" aria-label="Also consulted">
             {rest.map((s) => (
               <li key={s.id} className="about__source">
@@ -151,22 +208,45 @@ function Sources({ data }: { data: SimulationData }) {
   );
 }
 
-function Honest({ id }: { id: string }) {
+function Honest({ id, data }: { id: string; data: SimulationData }) {
   const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
+  const newest = data.sources.reduce((max, x) => Math.max(max, x.year), 0);
   return (
     <section className="about__section" aria-labelledby="about-honest">
       <h2 id="about-honest">Keeping it honest</h2>
       <ul className="about__plain" role="list">
         <li>
-          <p>The <Link to={`/sim/${id}/reality`}>Reality check</Link> compares the simulation with published figures as
-          each real year arrives.</p>
+          <p>
+            The research, numbers, headlines and life stories were produced by an AI model (Claude), working from the
+            sources above and written rules, and checked by automatic data tests. Mistakes are still possible.
+          </p>
+        </li>
+        <li>
+          <p>
+            The people in the stories are invented. Each life is drawn from its place{'\u2019'}s statistics, and none is
+            a real person.
+          </p>
+        </li>
+        <li>
+          <p>
+            The <Link to={`/sim/${id}/reality`}>Reality check</Link> compares the simulation with published figures as
+            each real year arrives.
+          </p>
         </li>
         <li><p>Your 2040 runs entirely in your browser: nothing you enter is stored or sent.</p></li>
         <li>
-          <p>The map uses{' '}
-          <a href="https://openfreemap.org" {...ext}>OpenFreeMap</a>,{' '}
-          <a href="https://openmaptiles.org" {...ext}>OpenMapTiles</a> and data from{' '}
-          <a href="https://www.openstreetmap.org/copyright" {...ext}>OpenStreetMap contributors</a>.</p>
+          <p>
+            The map uses <a href="https://openfreemap.org" {...ext}>OpenFreeMap<NewTabNote /></a>,{' '}
+            <a href="https://openmaptiles.org" {...ext}>OpenMapTiles<NewTabNote /></a> and data from{' '}
+            <a href="https://www.openstreetmap.org/copyright" {...ext}>OpenStreetMap contributors<NewTabNote /></a>.
+          </p>
+        </li>
+        {newest > 0 && <li><p>The newest sources are from {newest}.</p></li>}
+        <li>
+          <p>
+            Spotted a wrong number or a broken link?{' '}
+            <a href="https://github.com/catalinprodan87-hash/simulations/issues" {...ext}>Report it on GitHub<NewTabNote /></a>.
+          </p>
         </li>
       </ul>
     </section>
@@ -190,7 +270,7 @@ function Body({ id, data }: { id: string; data: SimulationData }) {
       <Confidence data={data} />
       <Assumptions data={data} />
       <Sources data={data} />
-      <Honest id={id} />
+      <Honest id={id} data={data} />
     </>
   );
 }

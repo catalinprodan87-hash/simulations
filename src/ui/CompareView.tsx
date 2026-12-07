@@ -151,7 +151,8 @@ export function CompareView({ id, data, year, level, future, onYearChange, onLev
                     Why this likelihood?
                   </button>
                   <p className="why" id={`why-${f.id}`} hidden={openWhy !== f.id}>
-                    {reasoningOf(f)}
+                    {reasoningOf(f)}{' '}
+                    <Link to={`/sim/${id}/about`}>More on how this works</Link>
                   </p>
                 </>
               )}

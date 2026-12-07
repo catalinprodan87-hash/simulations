@@ -1,6 +1,13 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import { vi } from 'vitest';
 import { App, AppErrorBoundary } from '../../src/App';
+import { loadSimulation } from '../../src/data/load';
+import { makeData } from '../ui/makeData';
+
+vi.mock('../../src/data/load', async (original) => ({
+  ...(await original<typeof import('../../src/data/load')>()),
+  loadSimulation: vi.fn(),
+}));
 
 beforeEach(() => {
   window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
@@ -40,10 +47,13 @@ describe('route effects', () => {
   });
 
   it('titles the How this works page and routes to it', async () => {
-    window.location.hash = '#/sim/mankind-2040/about';
+    const data = makeData();
+    vi.mocked(loadSimulation).mockResolvedValue(data);
+    window.location.hash = '#/sim/mini/about';
     render(<App />);
-    expect(document.title).toBe('How this works – Mankind 2040');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/How this works|Loading|Could not|not found/);
+    expect(document.title).toBe('How this works – Mini');
+    expect(await screen.findByRole('heading', { level: 1, name: 'How this works' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Keeping it honest' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Page not found' })).toBeNull();
   });
 
