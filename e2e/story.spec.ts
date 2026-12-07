@@ -265,3 +265,55 @@ test('read aloud: speaks each scene of the real ai-boom story, at both sizes', a
   await expect(page.locator('.story__narration')).toHaveAttribute('aria-live', 'polite');
   expect(errors).toEqual([]);
 });
+
+test('read aloud: the voice picker lists the device voices, looks right and remembers the choice', async ({ page }, testInfo) => {
+  await page.unroute('**/futures/ai-boom/story.json');
+  await page.addInitScript(() => {
+    class FakeUtterance {
+      lang = '';
+      rate = 1;
+      voice: unknown = null;
+      onend: (() => void) | null = null;
+      onerror: ((e: unknown) => void) | null = null;
+      constructor(public text: string) {}
+    }
+    const voices = [
+      { name: 'Samantha', lang: 'en-US', voiceURI: 'sam', localService: true },
+      { name: 'Daniel', lang: 'en-GB', voiceURI: 'dan', localService: true },
+      { name: 'Microsoft Sonia Online (Natural) - English (United Kingdom)', lang: 'en-GB', voiceURI: 'sonia', localService: false },
+      { name: 'Amelie', lang: 'fr-CA', voiceURI: 'ame', localService: true },
+    ];
+    (window as any).SpeechSynthesisUtterance = FakeUtterance;
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: { getVoices: () => voices, speak() {}, cancel() {}, resume() {} },
+    });
+  });
+  const errors = watchErrors(page);
+  await page.goto('./#/sim/mankind-2040/story/ai-boom');
+  await mapReady(page);
+  await expect(page.getByLabel('Voice')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Read aloud' }).click();
+
+  const select = page.getByLabel('Voice');
+  await expect(select).toBeVisible();
+  await expect(page.getByText('Voice', { exact: true })).toBeVisible();
+  await expect(select.locator('option')).toHaveText(['Automatic (best available)', 'Sonia Online (Natural) (UK)', 'Daniel (UK)', 'Samantha (US)']);
+  const box = (await select.boundingBox())!;
+  expect(box.height).toBeGreaterThanOrEqual(43.5);
+  expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  await expectNoHorizontalScroll(page);
+  await expectTouchTargets(page);
+  await snapshot(page, testInfo, 'story-voice-picker');
+
+  await select.selectOption({ label: 'Daniel (UK)' });
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('simulations.voice'))).toBe('dan');
+  await page.reload();
+  await mapReady(page);
+  await page.getByRole('button', { name: 'Read aloud' }).click();
+  await expect(page.getByLabel('Voice')).toHaveValue('dan');
+
+  await page.getByLabel('Voice').selectOption({ label: 'Automatic (best available)' });
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('simulations.voice'))).toBeNull();
+  expect(errors).toEqual([]);
+});

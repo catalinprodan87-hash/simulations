@@ -288,9 +288,10 @@ describe('About', () => {
     expect(items[1]).toBe('The people in the stories are invented. Each life is drawn from its place\u2019s statistics, and none is a real person.');
     expect(items[2]).toMatch(/^The Reality check compares/);
     expect(items[3]).toMatch(/^Your 2040 runs entirely in your browser: nothing you enter is stored or sent\.$/);
-    expect(items[4]).toMatch(/^The map uses OpenFreeMap/);
-    expect(items[5]).toBe('The newest sources are from 2025.');
-    expect(items[6]).toMatch(/^Spotted a wrong number or a broken link\? Report it on GitHub/);
+    expect(items[4]).toBe('Read aloud uses the voices already on your device; a voice you choose is remembered only in this browser.');
+    expect(items[5]).toMatch(/^The map uses OpenFreeMap/);
+    expect(items[6]).toBe('The newest sources are from 2025.');
+    expect(items[7]).toMatch(/^Spotted a wrong number or a broken link\? Report it on GitHub/);
     expect(within(honest).getByRole('link', { name: 'Reality check' })).toHaveAttribute('href', '/sim/mini/reality');
     for (const [name, href] of [
       [/^OpenFreeMap/, 'https://openfreemap.org'],

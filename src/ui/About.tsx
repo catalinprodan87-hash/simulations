@@ -241,6 +241,7 @@ function Honest({ id, data }: { id: string; data: SimulationData }) {
           </p>
         </li>
         <li><p>Your 2040 runs entirely in your browser: nothing you enter is stored or sent.</p></li>
+        <li><p>Read aloud uses the voices already on your device; a voice you choose is remembered only in this browser.</p></li>
         <li>
           <p>
             The map uses <a href="https://openfreemap.org" {...ext}>OpenFreeMap<NewTabNote /></a>,{' '}

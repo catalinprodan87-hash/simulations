@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { memo } from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -356,7 +356,7 @@ class FakeUtterance {
   onerror: ((e: { error: string }) => void) | null = null;
   constructor(public text: string) {}
 }
-function installSpeech(voices: { lang: string; name: string }[] = []) {
+function installSpeech(voices: { lang: string; name: string; voiceURI?: string; localService?: boolean }[] = []) {
   const log = { spoken: [] as FakeUtterance[], cancels: 0, queue: [] as FakeUtterance[], listeners: {} as Record<string, () => void> };
   const synth = {
     speak: vi.fn((u: FakeUtterance) => {
@@ -729,6 +729,124 @@ describe('StoryPlayer read aloud: waiting and restarts', () => {
     expect(sp.log.spoken.length).toBe(n);
     expect(sp.texts()).not.toContain('Second narration.');
     expect(sp.synth.resume).toHaveBeenCalledTimes(r); // the deferred speak never ran at all
+  });
+});
+
+describe('StoryPlayer voice picker', () => {
+  const VOICES = [
+    { lang: 'en-US', name: 'Samantha', voiceURI: 'sam' },
+    { lang: 'en-GB', name: 'Daniel', voiceURI: 'dan' },
+    { lang: 'en-GB', name: 'Serena (Premium)', voiceURI: 'ser' },
+    { lang: 'fr-FR', name: 'Amelie', voiceURI: 'ame' },
+  ];
+  const picker = () => screen.getByRole('combobox', { name: 'Voice' }) as HTMLSelectElement;
+  const optionTexts = () => within(picker()).getAllByRole('option').map((o) => o.textContent);
+  const choose = (value: string) => act(() => void fireEvent.change(picker(), { target: { value } }));
+  afterEach(() => localStorage.clear());
+
+  it('is absent while read aloud is off', () => {
+    installSpeech(VOICES);
+    setup();
+    expect(screen.queryByRole('combobox', { name: 'Voice' })).not.toBeInTheDocument();
+  });
+
+  it('is absent with fewer than two English voices', async () => {
+    installSpeech([VOICES[0], VOICES[3]]);
+    const { user } = setup();
+    await user.click(toggle());
+    expect(screen.queryByRole('combobox', { name: 'Voice' })).not.toBeInTheDocument();
+  });
+
+  it('lists Automatic first, then the English voices best first, with a visible label and a help line', async () => {
+    installSpeech(VOICES);
+    const { user } = setup();
+    await user.click(toggle());
+    expect(optionTexts()).toEqual(['Automatic (best available)', 'Serena (Premium) (UK)', 'Daniel (UK)', 'Samantha (US)']);
+    expect(screen.getByText('Voice')).toBeVisible();
+    expect(screen.getByText("Want a more natural voice? Your device's speech settings can add better ones.")).toBeVisible();
+    expect(picker().value).toBe('');
+  });
+
+  it('uses the best voice by default', async () => {
+    const sp = installSpeech(VOICES);
+    const { user } = setup();
+    await user.click(toggle());
+    expect((sp.log.spoken[0].voice as any).voiceURI).toBe('ser');
+  });
+
+  it('choosing a voice stores its voiceURI, and the next utterance uses it', async () => {
+    const sp = installSpeech(VOICES);
+    const { user } = setup();
+    await user.click(toggle());
+    choose('sam');
+    expect(localStorage.getItem('simulations.voice')).toBe('sam');
+    expect(picker().value).toBe('sam');
+    await user.click(screen.getByRole('button', { name: 'Next scene' }));
+    expect((sp.log.spoken[sp.log.spoken.length - 1].voice as any).voiceURI).toBe('sam');
+  });
+
+  it('a stored voice is used on the next mount, and Automatic clears it', async () => {
+    localStorage.setItem('simulations.voice', 'dan');
+    const sp = installSpeech(VOICES);
+    const { user } = setup();
+    await user.click(toggle());
+    expect(picker().value).toBe('dan');
+    expect((sp.log.spoken[0].voice as any).voiceURI).toBe('dan');
+    choose('');
+    expect(localStorage.getItem('simulations.voice')).toBeNull();
+    expect((sp.log.spoken[sp.log.spoken.length - 1].voice as any).voiceURI).toBe('ser');
+  });
+
+  it('keeps working when storage throws', async () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('blocked'); });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('blocked'); });
+    vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(() => { throw new Error('blocked'); });
+    const sp = installSpeech(VOICES);
+    const { user } = setup();
+    await user.click(toggle());
+    choose('sam');
+    expect((sp.log.spoken[sp.log.spoken.length - 1].voice as any).voiceURI).toBe('sam');
+    expect(picker().value).toBe('sam');
+  });
+
+  it('changing the voice mid-scene cancels and reads the scene again, inside the change event', async () => {
+    const sp = installSpeech(VOICES);
+    const { user } = setup();
+    await user.click(toggle());
+    const n = sp.log.spoken.length;
+    const c = sp.log.cancels;
+    choose('dan'); // no timers advanced: the speak must already have happened
+    expect(sp.log.cancels).toBeGreaterThan(c);
+    expect(sp.texts().slice(n)).toEqual(['2026, World.', 'First narration.']);
+  });
+
+  it('changing the voice while paused is silent until Play', async () => {
+    const sp = installSpeech(VOICES);
+    const { user } = setup();
+    await user.click(toggle());
+    await user.click(screen.getByRole('button', { name: 'Pause' }));
+    const n = sp.log.spoken.length;
+    choose('dan');
+    advance(100);
+    expect(sp.log.spoken.length).toBe(n);
+    await user.click(screen.getByRole('button', { name: 'Play' }));
+    advance(0);
+    expect((sp.log.spoken[sp.log.spoken.length - 1].voice as any).voiceURI).toBe('dan');
+  });
+
+  it('a voice list that arrives late fills the picker and honours a saved voice', async () => {
+    localStorage.setItem('simulations.voice', 'dan');
+    const voices: typeof VOICES = [];
+    const sp = installSpeech(voices);
+    const { user } = setup();
+    await user.click(toggle());
+    expect(screen.queryByRole('combobox', { name: 'Voice' })).not.toBeInTheDocument();
+    voices.push(...VOICES);
+    act(() => sp.log.listeners.voiceschanged());
+    expect(optionTexts()).toHaveLength(4);
+    expect(picker().value).toBe('dan');
+    await user.click(screen.getByRole('button', { name: 'Next scene' }));
+    expect((sp.log.spoken[sp.log.spoken.length - 1].voice as any).voiceURI).toBe('dan');
   });
 });
 

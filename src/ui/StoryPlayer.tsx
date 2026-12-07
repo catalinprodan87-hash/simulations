@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { assumptionReasoning, getCharacterUpdate, nameAndAge, getIndicator, trendArrow } from '../data/query';
 import { FUTURE_IDS, type FutureId, type SimulationData } from '../data/schema';
 import { initialStory, sceneToTimeline, storyEnded, storyProgress, storyReducer } from '../sim/story';
-import { pickVoice, sceneSpeech } from './narration';
+import { getStoredVoice, pickVoice, rankVoices, sceneSpeech, setStoredVoice, voiceId, voiceLabel } from './narration';
 import { BackToSim } from './BackToSim';
 import { CharacterCard } from './CharacterCard';
 import type { FigureCardProps } from './FigureCard';
@@ -76,12 +76,17 @@ export function StoryPlayer({ id, data, future }: Props) {
   }, []);
 
   // Voices can arrive after the page loads (Chrome fills the list late), so they are kept in a ref and refreshed.
+  // The ranked English voices (state, so the picker fills in when they arrive). The speech effect reads them through a ref.
+  const [rankedVoices, setRankedVoices] = useState<SpeechSynthesisVoice[]>([]);
   const voices = useRef<SpeechSynthesisVoice[]>([]);
+  // The voice the reader chose (the voiceURI), remembered in this browser only.
+  const [chosenVoice, setChosenVoice] = useState<string | undefined>(getStoredVoice);
   useEffect(() => {
     if (!speechAvailable) return;
     const synth = window.speechSynthesis;
     const load = () => {
       voices.current = synth.getVoices?.() ?? [];
+      setRankedVoices(rankVoices(voices.current));
     };
     load();
     synth.addEventListener?.('voiceschanged', load);
@@ -112,7 +117,7 @@ export function StoryPlayer({ id, data, future }: Props) {
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'en-GB';
       u.rate = 1;
-      const voice = pickVoice(voices.current);
+      const voice = pickVoice(voices.current, chosenVoice);
       if (voice) u.voice = voice;
       u.onerror = done; // "not-allowed", "synthesis-failed": never stall the story
       if (i === chunks.length - 1) u.onend = done;
@@ -136,7 +141,7 @@ export function StoryPlayer({ id, data, future }: Props) {
       utterances.length = 0;
       synth.cancel();
     };
-  }, [speakNow, sceneIndex, sceneRun, scenes]);
+  }, [speakNow, sceneIndex, sceneRun, scenes, chosenVoice]);
 
   // Someone reading a chart or a card should not have the story move on under them: the reducer holds the story
   // (pausing it) and releases it when the sheet closes, resuming only if it was playing and has not ended meanwhile.
@@ -326,6 +331,31 @@ export function StoryPlayer({ id, data, future }: Props) {
                 Jump into Explore here
               </Link>
             </div>
+            {readAloud && rankedVoices.length >= 2 && (
+              <div className="story__voice">
+                <label className="story__voice-label" htmlFor="story-voice">Voice</label>
+                <select
+                  id="story-voice"
+                  className="story__voice-select"
+                  value={rankedVoices.some((v) => voiceId(v) === chosenVoice) ? chosenVoice : ''}
+                  onChange={(e) => {
+                    const uri = e.target.value || undefined;
+                    setStoredVoice(uri);
+                    // A user gesture, like the toggle: if a scene is being read, it starts again at once with the new voice.
+                    fromGesture.current = speakNow;
+                    setChosenVoice(uri);
+                  }}
+                >
+                  <option value="">Automatic (best available)</option>
+                  {rankedVoices.map((v) => (
+                    <option key={voiceId(v)} value={voiceId(v)}>
+                      {voiceLabel(v)}
+                    </option>
+                  ))}
+                </select>
+                <p className="story__voice-help">Want a more natural voice? Your device's speech settings can add better ones.</p>
+              </div>
+            )}
           </section>
 
           <section className="story__focus" aria-label="In focus">
