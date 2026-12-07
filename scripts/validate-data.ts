@@ -128,6 +128,22 @@ function checkRealityAgainstData(
   }
 }
 
+/**
+ * Which of the given source ids are cited anywhere in the data: a `source` field, "(source id)" in a note or
+ * "[id]" in reasoning. Any whole-word mention of the id in a text value counts.
+ */
+export function citedSourceIds(docs: unknown[], ids: string[]): Set<string> {
+  const texts: string[] = [];
+  const walk = (node: unknown) => {
+    if (typeof node === 'string') texts.push(node);
+    else if (Array.isArray(node)) node.forEach(walk);
+    else if (node && typeof node === 'object') Object.values(node).forEach(walk);
+  };
+  docs.forEach(walk);
+  const all = texts.join('\n');
+  return new Set(ids.filter((id) => new RegExp(`(?<![a-z0-9-])${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-z0-9-])`, 'i').test(all)));
+}
+
 type Refs = { sources: Set<string>; assumptions: Set<string> };
 
 /** Every number needs a source id or an assumption id, and the id must exist. */
@@ -474,6 +490,12 @@ export function inspectSimulation(dir: string, options: ValidateOptions = {}): I
   for (const f of FUTURE_IDS)
     if (stories[f])
       checkStory(futureFilePath(f, FUTURE_FILES.story.file), stories[f]!, { manifest, indicators: indicators[f], characters: characters[f] }, errors);
+
+  if (sources) {
+    const cited = citedSourceIds([manifest, baseline, assumptions, reality, ...FUTURE_IDS.flatMap((f) => [indicators[f], headlines[f]])], sources.map((x) => x.id));
+    for (const src of sources)
+      if (!cited.has(src.id)) errors.push(`${SIM_FILES.sources.path}: source '${src.id}' is not cited by any number, note or reasoning`);
+  }
 
   if (reality) checkRealityAgainstData(reality, baseline, indicators, errors);
 

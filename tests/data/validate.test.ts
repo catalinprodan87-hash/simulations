@@ -413,6 +413,16 @@ describe('every source is cited somewhere', () => {
     });
     expect(errorsFor(dir)).toEqual([]);
   });
+  it('an id inside a longer id does not count as cited (abc vs abc-2)', () => {
+    const dir = copyFixture();
+    mutate(dir, 'sources.json', (d) => d.push({ ...extra, id: 'abc' }, { ...extra, id: 'abc-2' }));
+    mutate(dir, 'baseline-2026.json', (d) => {
+      d.values[0].note = 'Read from the report (source abc-2) as published.';
+    });
+    const text = errorsFor(dir).join('\n');
+    expect(text).toContain("source 'abc' is not cited");
+    expect(text).not.toContain("source 'abc-2' is not cited");
+  });
   it('a source field counts as a citation', () => {
     const dir = withExtra();
     mutate(dir, 'reality-check.json', (d) => {
