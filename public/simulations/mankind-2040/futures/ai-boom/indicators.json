@@ -259,7 +259,7 @@
       "2026": {
         "value": 10.6,
         "confidence": "projection",
-        "source": "popPyramid-world-2026",
+        "source": "poppyramid-world-2026",
         "note": "UN WPP 2024 medium variant for 2026."
       },
       "2027": {

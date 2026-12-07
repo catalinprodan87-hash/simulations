@@ -30,6 +30,11 @@ describe('SourceLink', () => {
     expect(screen.getByRole('link')).toHaveTextContent(/^Our World in Data, 2024$/);
     expect(screen.getByRole('link')).toHaveAccessibleName('World Happiness Report, Our World in Data / UN DESA (mirror), 2024 (opens in a new tab)');
   });
+  it('a lettered label is part of the accessible name, so 2025a and 2025b can be told apart', () => {
+    render(<p><SourceLink data={data} id="s1" short bare label="WHR, 2024b" /></p>);
+    expect(screen.getByRole('link')).toHaveAccessibleName('WHR, 2024b: World Happiness Report, WHR (opens in a new tab)');
+    expect(screen.getByRole('link')).toHaveTextContent('WHR, 2024b');
+  });
   it('NoteWithSources does not double the parentheses when the token is already inside some', () => {
     render(<p data-testid="p"><NoteWithSources data={data} text="Rose (2014-15 [s1]) and ([s1]) again." /></p>);
     expect(screen.getByTestId('p').textContent).toBe('Rose (2014-15; WHR, 2024) and (WHR, 2024) again.');

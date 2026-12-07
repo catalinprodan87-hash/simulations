@@ -234,6 +234,14 @@ describe('placeSourceRefs', () => {
     ['([a] more)', '(A, 2020; more)'],
     ['(2014-15 [a])', '(2014-15; A, 2020)'],
     ['(see [a])', '(see A, 2020)'],
+    ['(see also [a])', '(see also A, 2020)'],
+    ['(e.g. [a])', '(e.g. A, 2020)'],
+    ['(as in [a])', '(as in A, 2020)'],
+    ['(Romania [a])', '(Romania; A, 2020)'],
+    ['(UN [a])', '(UN; A, 2020)'],
+    ['(x [a] [b])', '(x; A, 2020; B, 2010)'],
+    ['x ( [a])', 'x (A, 2020)'],
+    ['x ([a] )', 'x (A, 2020)'],
     ['(about 5%, [a])', '(about 5%, A, 2020)'],
     ['(up 5% a year [a])', '(up 5% a year; A, 2020)'],
     ['(in the US, 40% of adults [a]).', '(in the US, 40% of adults; A, 2020).'],
@@ -248,6 +256,13 @@ describe('placeSourceRefs', () => {
     expect(() => show('x [a][b] y')).not.toThrow();
     expect(() => show('[a](source b)')).not.toThrow();
     expect(() => show('([a][b])')).not.toThrow();
+  });
+
+  it('letters are per text, not per run: the same source keeps its letter', () => {
+    const same = (id: string) => ({ a: 'A, 2020', b: 'B, 2010', c: 'A, 2020' })[id]!;
+    expect(placedToText(placeSourceRefs(splitSourceRefs('x [a] y [a] [c]', known), same))).toBe('x (A, 2020a) y (A, 2020a; A, 2020b)');
+    // a label that is unique in the whole text gets no letter
+    expect(placedToText(placeSourceRefs(splitSourceRefs('x [a] y [b]', known), same))).toBe('x (A, 2020) y (B, 2010)');
   });
 
   it('identical short labels in one run get a/b suffixes', () => {
@@ -286,6 +301,21 @@ describe('placeSourceRefs on every real note, assumption text and reasoning', ()
       const inOpen = (text.replace(/\(source [^)\s]+\)/g, '').match(/\(/g) ?? []).length;
       const inClose = (text.replace(/\(source [^)\s]+\)/g, '').match(/\)/g) ?? []).length;
       expect(open - close, shown.slice(0, 200)).toBe(inOpen - inClose);
+    }
+  });
+
+  it('never nests a bracketed source group inside an open parenthesis; a bare run always sits inside one', () => {
+    for (const text of strings) {
+      let depth = 0;
+      for (const part of placeSourceRefs(splitSourceRefs(text, known), label)) {
+        if ('text' in part) {
+          for (const ch of part.text) depth = Math.max(0, depth + (ch === '(' ? 1 : ch === ')' ? -1 : 0)); // "1)" list markers must not go negative
+          continue;
+        }
+        const where = `${part.run.map((r) => r.id).join(',')} in: ${text.slice(0, 160)}`;
+        if (part.bare) expect(depth, `bare run outside brackets: ${where}`).toBeGreaterThan(0);
+        else expect(depth, `bracketed run inside brackets: ${where}`).toBe(0);
+      }
     }
   });
 });

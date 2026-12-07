@@ -20,7 +20,7 @@ export function SourceLink({ data, id, short = false, bare = false, label }: { d
         target="_blank"
         rel="noopener noreferrer"
         title={src.title}
-        aria-label={`${src.title}, ${src.publisher}, ${src.year} (opens in a new tab)`}
+        aria-label={label ? `${label}: ${src.title}, ${src.publisher} (opens in a new tab)` : `${src.title}, ${src.publisher}, ${src.year} (opens in a new tab)`}
       >
         {label ?? `${shortPublisher(src.publisher)}, ${src.year}`}
       </a>

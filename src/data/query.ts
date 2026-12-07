@@ -156,16 +156,26 @@ export function disambiguateLabels(labels: string[]): string[] {
   });
 }
 
+/** Words and phrases that read as a link into a source ("see A, 2020"), so no semicolon goes after them. */
+const LINKING = /(?:^|\s)(?:see also|see|cf\.|e\.g\.|as in|in|from|via|per|after|since|following)\s*$/i;
+
 /**
  * Decide how source tokens are shown.
  * - Tokens separated only by whitespace form one run, shown "A, 2011; B, 2010" (a repeated source appears once).
+ * - Labels that two different sources share ("Eurostat, 2025") get a, b, c after the year, the same letter wherever
+ *   the source appears in the text.
  * - A run gets one pair of brackets, unless it already sits inside some: right after "(" or right before ")" it is shown bare.
- * - Bare after a lead-in ("(2014-15 [a])", "(in 2024, up 5% [a])") it is joined with a semicolon: "(2014-15; A, 2020)".
- *   Not when the lead-in already ends in , ; or :, nor when it is a single word since the bracket ("(see [a])"): "(see A, 2020)".
+ * - Bare after a lead-in ("(2014-15 [a])", "(Romania [a])") it is joined with a semicolon: "(2014-15; A, 2020)".
+ *   No semicolon when the lead-in already ends in , ; or :, or ends in a linking word ("see", "see also", "e.g.", "as in",
+ *   "from", "per"...): "(see A, 2020)".
  * - Bare right after "(" with more text following ("([a] more)"): a semicolon follows: "(A, 2020; more)".
  */
 export function placeSourceRefs(input: SourceRefPart[], labelOf: (id: string) => string): PlacedPart[] {
   const parts = input.map((p) => ({ ...p })); // text parts are adjusted below; leave the caller's alone
+  // Pass 1: one label per source for the whole text, lettered only where two sources share a label.
+  const order = [...new Set(parts.flatMap((p) => ('source' in p ? [p.source] : [])))];
+  const lettered = disambiguateLabels(order.map(labelOf));
+  const labelFor = new Map(order.map((id, k) => [id, lettered[k]]));
   const out: PlacedPart[] = [];
   for (let i = 0; i < parts.length; i++) {
     const part = parts[i];
@@ -186,21 +196,21 @@ export function placeSourceRefs(input: SourceRefPart[], labelOf: (id: string) =>
       } else break;
     }
     const unique = [...new Set(ids)];
-    const labels = disambiguateLabels(unique.map(labelOf));
     const prev = out[out.length - 1];
     const prevPart = prev && 'text' in prev ? prev : undefined;
     const nextPart = parts[i + 1] && 'text' in parts[i + 1] ? (parts[i + 1] as { text: string }) : undefined;
-    const opensBefore = prevPart?.text.endsWith('(') ?? false;
-    const closesAfter = nextPart?.text.startsWith(')') ?? false;
+    const opensBefore = /\(\s*$/.test(prevPart?.text ?? '');
+    const closesAfter = /^\s*\)/.test(nextPart?.text ?? '');
     const bare = opensBefore || closesAfter;
+    if (bare && opensBefore && prevPart) prevPart.text = prevPart.text.trimEnd();
+    if (bare && closesAfter && nextPart) nextPart.text = nextPart.text.trimStart();
     if (bare && closesAfter && !opensBefore && prevPart && !/[,;:]\s*$/.test(prevPart.text)) {
-      // A lead-in that is just one word since the "(" ("see", "from") reads as a phrase; anything longer is data and gets a separator.
       const tail = prevPart.text.slice(prevPart.text.lastIndexOf('(') + 1);
-      if (!/^\s*[A-Za-z]+\s*$/.test(tail)) prevPart.text = prevPart.text.trimEnd() + '; ';
+      if (!LINKING.test(tail)) prevPart.text = prevPart.text.trimEnd() + '; ';
     }
     if (bare && opensBefore && !closesAfter && nextPart && nextPart.text.trim() && !/^\s*[,;:.)]/.test(nextPart.text))
       nextPart.text = '; ' + nextPart.text.trimStart();
-    out.push({ run: unique.map((id, k) => ({ id, label: labels[k] })), bare });
+    out.push({ run: unique.map((id) => ({ id, label: labelFor.get(id)! })), bare });
   }
   return out;
 }

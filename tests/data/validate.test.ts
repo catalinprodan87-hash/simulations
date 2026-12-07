@@ -927,3 +927,17 @@ describe('round 4 rules', () => {
     });
   });
 });
+
+describe('source id case', () => {
+  it('a lowercase id that is not in sources.json is an unknown token, e.g. after a rename', () => {
+    const dir = copyFixture();
+    mutate(dir, 'assumptions.json', (d) => {
+      d[0].reasoning += ' See [poppyramid-world-2025].';
+    });
+    expect(errorsFor(dir).join('\n')).toContain("unknown source token 'poppyramid-world-2025'");
+  });
+  it('no real source id has a capital letter', () => {
+    const sources = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'public', 'simulations', 'mankind-2040', 'sources.json'), 'utf8'));
+    expect(sources.map((s: { id: string }) => s.id).filter((id: string) => /[A-Z]/.test(id))).toEqual([]);
+  });
+});

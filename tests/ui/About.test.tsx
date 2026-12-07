@@ -241,7 +241,7 @@ describe('About', () => {
   it('turns [source-id] tokens in reasoning into source links and leaves unknown tokens as text', () => {
     setup();
     const item = screen.getByText('AI keeps improving').closest('li')!;
-    const link = within(item).getByRole('link', { name: 'World Happiness Report, WHR, 2024 (opens in a new tab)', hidden: true });
+    const link = within(item).getByRole('link', { name: 'WHR, 2024: World Happiness Report, WHR (opens in a new tab)', hidden: true });
     expect(link).toHaveAttribute('title', 'World Happiness Report');
     expect(link).toHaveAttribute('href', 'https://example.org');
     expect(item).toHaveTextContent('see (WHR, 2024) and [unknown-id].');
