@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mock-up 1: Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=block">
+<link rel="stylesheet" href="/node_modules/maplibre-gl/dist/maplibre-gl.css">
+<link rel="stylesheet" href="shared/board.css">
+<style>
+  /* Atlas: the map is the page. The interface is drawn as map furniture: a cartouche, a legend,
+     a scale bar for time, and line symbols for how sure each number is. */
+  :root {
+    --land: #eef1ea;
+    --water: #c9dad6;
+    --ink: #1d2b3a;
+    --sage: #6f857c;
+    --hair: #a9b8b1;
+    --boom: #a87b12;
+    --fract: #9c2d55;
+    --manag: #2e6e4e;
+    --sheet: #f8faf6;
+  }
+  body { margin: 0; background: #d5dbd7; }
+  .phone { background: var(--land); color: var(--ink); font: 400 17px/1.45 'Alegreya Sans', sans-serif; font-variant-numeric: oldstyle-nums proportional-nums; }
+  .serif { font-family: 'Alegreya', serif; }
+  a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+  /* honesty: a line sample plus the word */
+  .conf { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #4c5b66; font-style: italic; white-space: nowrap; }
+  .conf::before { content: ''; width: 22px; border-top: 2px solid currentColor; }
+  .conf.e::before { border-top-style: dashed; }
+  .conf.s::before { border-top: 2.5px dotted currentColor; }
+
+  /* cartouche: the atlas title block, double-ruled */
+  .cartouche { position: absolute; left: 16px; right: 16px; top: 52px; background: var(--sheet); border: 1px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 3px; padding: 18px 20px 16px; }
+  .cartouche h1 { font: 500 40px/1 'Alegreya', serif; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .cartouche p { margin: 0; font: italic 400 17px/1.35 'Alegreya', serif; color: #3b4a55; }
+
+  .legend { position: absolute; left: 0; right: 0; bottom: 0; background: var(--sheet); border-top: 1px solid var(--ink); padding: 18px 20px 22px; }
+  .legend h2 { font: 500 19px/1.2 'Alegreya', serif; margin: 0 0 10px; }
+  .ways { list-style: none; margin: 0 0 18px; padding: 0; }
+  .ways li { display: grid; grid-template-columns: 34px 1fr; align-items: center; min-height: 56px; border-bottom: 1px solid var(--hair); }
+  .ways li:first-child { border-top: 1px solid var(--hair); }
+  .ways b { font-weight: 700; font-size: 18px; display: block; }
+  .ways span { font-size: 15px; color: #4c5b66; }
+  .sym { width: 22px; height: 22px; }
+  .key { display: grid; gap: 7px; margin-bottom: 16px; }
+  .key div { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; font-size: 16px; }
+  .key i { display: block; height: 4px; width: 24px; border-radius: 2px; }
+  .key em { font-style: normal; color: #4c5b66; font-size: 15px; }
+  .links { display: flex; gap: 22px; font-size: 16px; }
+
+  /* top bar */
+  .bar { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 10px; background: linear-gradient(var(--land) 60%, transparent); font-size: 15px; z-index: 2; }
+
+  /* story */
+  .route { position: absolute; top: 48px; left: 16px; background: var(--sheet); border: 1px solid var(--ink); padding: 6px 12px 7px; font: 500 16px/1.2 'Alegreya', serif; display: flex; align-items: center; gap: 9px; z-index: 2; }
+  .route i { width: 22px; height: 4px; background: var(--boom); border-radius: 2px; }
+  .caption { position: absolute; left: 0; right: 0; bottom: 0; background: var(--sheet); border-top: 1px solid var(--ink); padding: 14px 18px 16px; }
+  .place { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .place .serif { font: italic 500 26px/1 'Alegreya', serif; }
+  .place b { font: 500 26px/1 'Alegreya', serif; }
+  .narr { margin: 0 0 10px; font-size: 18px; line-height: 1.42; }
+  .facts { display: grid; gap: 4px; margin: 0 0 12px; padding: 8px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+  .facts div { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; font-size: 15px; }
+  .facts strong { font-weight: 700; font-size: 16px; }
+  .scale { display: grid; grid-template-columns: repeat(12, 1fr); height: 7px; border: 1px solid var(--ink); margin-bottom: 4px; }
+  .scale span:nth-child(odd) { background: var(--ink); }
+  .scale span.ahead { background: none !important; }
+  .scale span.ahead:nth-child(odd) { background: #d3dcd7 !important; }
+  .scalelab { display: flex; justify-content: space-between; font-size: 13px; color: #4c5b66; margin-bottom: 10px; }
+  .controls { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 8px; }
+  .btn { min-height: 46px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--ink); background: var(--sheet); font: 500 16px 'Alegreya Sans', sans-serif; color: var(--ink); }
+  .btn.primary { background: var(--ink); color: var(--sheet); }
+  .read { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 15px; }
+  .toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+  .toggle i { width: 38px; height: 22px; border-radius: 11px; background: var(--manag); position: relative; }
+  .toggle i::after { content: ''; position: absolute; right: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+
+  /* markers: a ringed point and an italic name, as an atlas marks a town */
+  .pin { display: flex; align-items: center; gap: 5px; transform: translateX(calc(50% - 7px)); }
+  .pin i { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--land), 0 0 0 3.5px var(--ink); }
+  .pin span { font: italic 500 15px/1 'Alegreya', serif; color: var(--ink); text-shadow: 0 0 3px var(--land), 0 0 3px var(--land), 0 0 2px var(--land); }
+  .pin.focus i { width: 14px; height: 14px; background: var(--boom); box-shadow: 0 0 0 3px var(--land), 0 0 0 5px var(--boom); }
+  .pin.focus span { font-size: 18px; font-weight: 700; font-style: italic; }
+
+  /* explore */
+  .levels { position: absolute; top: 48px; left: 16px; display: flex; border: 1px solid var(--ink); background: var(--sheet); z-index: 2; }
+  .levels span { min-height: 44px; padding: 0 13px; display: flex; align-items: center; font-size: 15px; border-left: 1px solid var(--ink); }
+  .levels span:first-child { border-left: 0; }
+  .levels span.on { background: var(--ink); color: var(--sheet); }
+  .moodkey { position: absolute; left: 12px; top: 282px; background: rgba(248,250,246,.92); border: 1px solid var(--hair); padding: 6px 9px; font-size: 13px; line-height: 1.5; z-index: 2; }
+  .moodkey i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+  .panel { position: absolute; left: 0; right: 0; bottom: 0; top: 352px; background: var(--sheet); border-top: 1px solid var(--ink); padding: 12px 18px; }
+  .time { display: grid; grid-template-columns: 46px 1fr; gap: 12px; align-items: center; }
+  .playb { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--ink); display: grid; place-items: center; }
+  .ruler { position: relative; height: 46px; }
+  .ruler .bar2 { position: absolute; left: 0; right: 0; top: 10px; display: grid; grid-template-columns: repeat(14, 1fr); height: 6px; border: 1px solid var(--ink); }
+  .ruler .bar2 span:nth-child(odd) { background: var(--ink); }
+  .ruler .ticks { position: absolute; left: 0; right: 0; top: 22px; display: flex; justify-content: space-between; font-size: 12px; color: #4c5b66; }
+  .ruler .now { position: absolute; left: calc(8 / 14 * 100%); top: -2px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+  .ruler .now b { font: 700 15px/1 'Alegreya Sans'; background: var(--boom); color: #fff; padding: 3px 6px; }
+  .ruler .now i { width: 2px; height: 16px; background: var(--boom); }
+  .futures { margin: 8px 0 10px; display: grid; gap: 0; }
+  .futures div { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; min-height: 44px; border-bottom: 1px solid var(--hair); font-size: 16px; }
+  .futures div.on { font-weight: 700; }
+  .futures i { height: 3px; width: 24px; border-radius: 2px; }
+  .futures .on i { height: 6px; }
+  .futures em { font-style: normal; font-weight: 400; color: #4c5b66; font-size: 14px; }
+  .ind { display: grid; gap: 0; }
+  .ind h3 { font: 500 17px/1.2 'Alegreya', serif; margin: 2px 0 4px; display: flex; justify-content: space-between; align-items: baseline; }
+  .ind h3 small { font: italic 400 14px 'Alegreya', serif; color: #4c5b66; }
+  .row { display: grid; grid-template-columns: 1fr 96px; gap: 10px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--hair); }
+  .row b { font-size: 16px; font-weight: 500; }
+  .row strong { font-size: 18px; margin-right: 8px; }
+  .row .conf { font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="board">
+  <!-- Entry -->
+  <figure>
+    <div class="phone">
+      <div class="map" id="m1"></div>
+      <div class="cartouche">
+        <h1>Mankind 2040</h1>
+        <p>Three plausible futures for the world, Romania and Bucharest, 2026 to 2040. A picture, not a prediction.</p>
+      </div>
+      <div class="legend">
+        <h2>How would you like to see it?</h2>
+        <ul class="ways">
+          <li><svg class="sym" viewBox="0 0 22 22"><path d="M6 4l12 7-12 7z" fill="#1d2b3a"/></svg><div><b>Watch a future</b><span>A guided story, read aloud if you like</span></div></li>
+          <li><svg class="sym" viewBox="0 0 22 22"><circle cx="11" cy="11" r="7" fill="none" stroke="#1d2b3a" stroke-width="1.8"/><path d="M11 1v5M11 16v5M1 11h5M16 11h5" stroke="#1d2b3a" stroke-width="1.8"/></svg><div><b>Explore freely</b><span>Scrub the years, switch futures, open the map</span></div></li>
+          <li><svg class="sym" viewBox="0 0 22 22"><circle cx="11" cy="8" r="4" fill="none" stroke="#1d2b3a" stroke-width="1.8"/><path d="M4 20c1-5 13-5 14 0" fill="none" stroke="#1d2b3a" stroke-width="1.8"/></svg><div><b>Your 2040</b><span>See how it could touch your own life</span></div></li>
+        </ul>
+        <div class="key">
+          <div><i style="background:var(--boom)"></i>AI Boom, Uneven Gains<em>40% likely</em></div>
+          <div><i style="background:var(--fract)"></i>Fractured World<em>35% likely</em></div>
+          <div><i style="background:var(--manag)"></i>Managed Transition<em>25% likely</em></div>
+        </div>
+        <div class="links"><a href="#">Compare the futures</a><a href="#">Reality check</a><a href="#">How this works</a></div>
+      </div>
+    </div>
+    <figcaption>Entry: a cartouche over the world, the ways in as a map legend</figcaption>
+  </figure>
+
+  <!-- Story -->
+  <figure>
+    <div class="phone">
+      <div class="map" id="m2"></div>
+      <div class="bar"><a href="#">Mankind 2040</a><span>Scene 2 of 12</span></div>
+      <div class="route"><i></i>AI Boom, Uneven Gains</div>
+      <div class="caption">
+        <div class="place"><span class="serif">Bucharest</span><b>2026</b></div>
+        <p class="narr">Bucharest's office-heavy economy takes up AI faster than the rest of Romania. Raluca, 42, is asked to lead her bank's new 'digital' branch: half the staff, a lot more software.</p>
+        <div class="facts">
+          <div><span>Adults using AI tools</span><strong>32%</strong><span class="conf s">speculative</span></div>
+          <div><span>Work tasks done by machines</span><strong>23%</strong><span class="conf s">speculative</span></div>
+        </div>
+        <div class="scale"><span></span><span></span><span class="ahead"></span><span class="ahead"></span><span class="ahead"></span><span class="ahead"></span><span class="ahead"></span><span class="ahead"></span><span class="ahead"></span><span class="ahead"></span><span class="ahead"></span><span class="ahead"></span></div>
+        <div class="scalelab"><span>2026</span><span>Scene 2 of 12</span><span>2040</span></div>
+        <div class="read"><span class="toggle"><i></i>Read aloud</span><a href="#">Voice: Daniel (natural)</a></div>
+        <div class="controls"><span class="btn">Previous</span><span class="btn primary"><svg width="14" height="16" viewBox="0 0 14 16"><rect x="1" y="1" width="4" height="14" fill="#f8faf6"/><rect x="9" y="1" width="4" height="14" fill="#f8faf6"/></svg>Pause</span><span class="btn">Next</span></div>
+      </div>
+    </div>
+    <figcaption>Story mode: people lettered like towns, time as a scale bar</figcaption>
+  </figure>
+
+  <!-- Explore -->
+  <figure>
+    <div class="phone">
+      <div class="map" id="m3"></div>
+      <div class="bar"><a href="#">Mankind 2040</a><a href="#">Compare futures</a></div>
+      <div class="levels"><span>World</span><span class="on">Romania</span><span>Bucharest</span></div>
+      <div class="moodkey"><div><i style="background:#2f5da8"></i>feeling good</div><div><i style="background:#8a948f"></i>feeling ok</div><div><i style="background:#c04a3a"></i>feeling low</div></div>
+      <div class="panel">
+        <div class="time">
+          <span class="playb"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M2 1l11 7-11 7z" fill="#1d2b3a"/></svg></span>
+          <div class="ruler">
+            <div class="bar2"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="ticks"><span>2026</span><span>2030</span><span>2035</span><span>2040</span></div>
+            <div class="now"><b>2034</b><i></i></div>
+          </div>
+        </div>
+        <div class="futures">
+          <div class="on"><i style="background:var(--boom)"></i>AI Boom, Uneven Gains<em>40% likely</em></div>
+          <div><i style="background:var(--fract)"></i>Fractured World<em>35% likely</em></div>
+          <div><i style="background:var(--manag)"></i>Managed Transition<em>25% likely</em></div>
+        </div>
+        <div class="ind" id="ind">
+          <h3>Romania in 2034 <small>line style shows how sure we are</small></h3>
+        </div>
+      </div>
+    </div>
+    <figcaption>Explore: each trend line is drawn solid, dashed or dotted by confidence</figcaption>
+  </figure>
+</div>
+
+<script type="module">
+  import { drawMap } from './shared/map.js';
+  import { series, spark } from './shared/data.js';
+
+  const colours = {
+    land: '#eef1ea', water: '#c9dad6', waterLine: '#b3cbc5', urban: '#e3e7de', park: '#dfe8d6', building: '#d9ded4',
+    road: '#ffffff', roadMajor: '#f4ecd6', casing: '#d3d9cf', rail: '#c2cbc5',
+    boundary: '#8a6d8f', boundaryDash: [3, 2], label: '#4a5a64', waterLabel: '#4f7d78', halo: '#eef1ea',
+    hideLabels: /highway-shield|road_shield|airport|label_other|label_state/,
+  };
+  const moods = { good: '#2f5da8', ok: '#8a948f', low: '#c04a3a' };
+  const pin = (p) => {
+    const el = document.createElement('div');
+    el.className = 'pin' + (p.focus ? ' focus' : '');
+    el.innerHTML = `<i></i><span>${p.name}</span>`;
+    return el;
+  };
+
+  drawMap(document.getElementById('m1'), { center: [16, 44], zoom: 2.3, colours: { ...colours, hideLabels: /highway|road|airport|label_other|label_state|label_village|label_town|label_city|water_name/ }, moods });
+  drawMap(document.getElementById('m2'), {
+    center: [26.13, 44.40], zoom: 11.2, colours, moods, crowd: { kind: 'bucharest', n: 700, seed: 37 }, dotRadius: 2.3,
+    people: [
+      { name: 'Raluca', at: [26.17, 44.425], focus: true }, { name: 'Ilinca', at: [26.1025, 44.4655] }, { name: 'Dumitru', at: [26.165, 44.448] },
+      { name: 'Oksana', at: [26.12, 44.38] }, { name: 'Prakash', at: [26.06, 44.41] }, { name: 'Ștefan', at: [26.09, 44.46] },
+    ], marker: pin,
+  });
+  drawMap(document.getElementById('m3'), {
+    center: [25.0, 41.5], zoom: 4.75, colours, moods, crowd: { kind: 'romania', n: 520, seed: 23 }, dotRadius: 2.1,
+    people: [
+      { name: 'Ioana', at: [23.5899, 46.7712] }, { name: 'Elena', at: [27.6014, 47.1585] }, { name: 'Florin', at: [21.2087, 45.7489] },
+      { name: 'Bianca', at: [25.6012, 45.6579] }, { name: 'Andrei', at: [28.6348, 44.1598] },
+    ], marker: pin,
+  });
+
+  const ind = document.getElementById('ind');
+  const fmt = { aiUsersShare: '58%', unemployment: '6.7%', birthsPerWoman: '1.33', population: '18.5 million' };
+  for (const k of ['aiUsersShare', 'unemployment', 'birthsPerWoman', 'population']) {
+    const s = series[k];
+    ind.insertAdjacentHTML('beforeend', `<div class="row"><div><b>${s.label}</b><br><strong>${fmt[k]}</strong><span class="conf s">speculative</span></div>${spark(s, { color: '#1d2b3a', styles: { p: '', e: '5 3', s: '1.6 3.2' } })}</div>`);
+  }
+</script>
+</body>
+</html>

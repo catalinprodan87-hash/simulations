@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mock-up 2: Almanac</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=block">
+<link rel="stylesheet" href="/node_modules/maplibre-gl/dist/maplibre-gl.css">
+<link rel="stylesheet" href="shared/board.css">
+<style>
+  /* Almanac: the year is the headline, and likelihood is drawn as size.
+     Each future owns a colour field; everything else is quiet indigo on white. */
+  :root {
+    --paper: #f7f7fb;
+    --ink: #1a1844;
+    --soft: #dedfec;
+    --mute: #57597f;
+    --boom: #4246d8;
+    --fract: #c7401f;
+    --manag: #0d7f69;
+  }
+  body { margin: 0; background: #dcdde6; }
+  .phone { background: var(--paper); color: var(--ink); font: 400 17px/1.45 'Public Sans', sans-serif; }
+  .bs { font-family: 'Big Shoulders Display', sans-serif; }
+  a { color: var(--ink); text-underline-offset: 3px; }
+
+  /* honesty: filled = projection, half = estimate, outline = speculative */
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1; padding: 4px 8px 4px 6px; border-radius: 99px; border: 1.5px solid currentColor; white-space: nowrap; }
+  .chip::before { content: ''; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid currentColor; box-sizing: border-box; }
+  .chip.p::before { background: currentColor; }
+  .chip.e::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+
+  /* entry */
+  .entry { padding: 44px 20px 20px; }
+  .entry h1 { font: 900 68px/0.86 'Big Shoulders Display'; margin: 0 0 10px; letter-spacing: 0.005em; }
+  .entry .lede { margin: 0 0 18px; color: var(--mute); font-size: 17px; max-width: 30ch; }
+  .entry h2 { font-size: 17px; font-weight: 700; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; }
+  .entry h2 .chip { color: var(--mute); font-weight: 400; }
+  .bands { display: grid; gap: 4px; margin-bottom: 14px; }
+  .band { color: #fff; padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; align-items: start; border-radius: 4px; }
+  .band b { font: 800 28px/0.95 'Big Shoulders Display'; display: block; }
+  .band span { font-size: 14px; opacity: .92; display: block; margin-top: 6px; max-width: 24ch; }
+  .band strong { font: 900 54px/0.8 'Big Shoulders Display'; }
+  .band strong small { font-size: 26px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .obtn { min-height: 50px; border: 2px solid var(--ink); border-radius: 4px; display: flex; flex-direction: column; justify-content: center; padding: 4px 12px; font-weight: 700; font-size: 16px; }
+  .obtn span { font-weight: 400; font-size: 13px; color: var(--mute); }
+  .links { display: flex; gap: 16px; font-size: 14px; white-space: nowrap; }
+
+  /* shared top bar on the map */
+  .bar { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; padding: 14px 16px; font-size: 15px; z-index: 2; }
+  .bar a, .bar span { background: rgba(247,247,251,.9); padding: 2px 8px; border-radius: 4px; }
+  .mapband { position: absolute; left: 0; right: 0; top: 0; }
+
+  /* markers: name tags */
+  .tag { display: block; margin-top: -30px; font: 700 13px/1 'Public Sans'; background: var(--ink); color: #fff; padding: 4px 7px; border-radius: 3px; position: relative; white-space: nowrap; }
+  .tag::after { content: ''; position: absolute; left: 50%; bottom: -4px; margin-left: -4px; border: 4px solid transparent; border-bottom: 0; border-top-color: var(--ink); }
+  .tag.focus { background: var(--boom); font-size: 15px; padding: 6px 9px; box-shadow: 0 0 0 3px #fff; }
+  .tag.focus::after { border-top-color: var(--boom); }
+
+  /* story */
+  .year { position: absolute; left: 14px; font: 900 168px/0.8 'Big Shoulders Display'; color: var(--boom); letter-spacing: -0.01em; z-index: 1; }
+  .story .year { top: 226px; font-size: 150px; }
+  .place { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+  .place b { font-size: 20px; }
+  .place span { font-size: 14px; color: var(--mute); }
+  .story .where { position: absolute; right: 18px; top: 336px; text-align: right; font-size: 15px; color: var(--mute); }
+  .story .where b { display: block; color: var(--ink); font-size: 20px; }
+  .story .body { position: absolute; left: 0; right: 0; top: 362px; padding: 0 18px; }
+  .ribbon { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin: 0 0 12px; }
+  .ribbon i { height: 5px; background: var(--soft); border-radius: 1px; }
+  .ribbon i.done { background: var(--boom); }
+  .story p { margin: 0 0 12px; font-size: 18.5px; line-height: 1.48; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 10px 0; border-top: 2px solid var(--ink); margin-bottom: 8px; }
+  .stats b { font: 800 40px/0.9 'Big Shoulders Display'; display: block; }
+  .stats span { font-size: 14px; display: block; margin: 2px 0 6px; color: var(--mute); }
+  .stats .chip { color: var(--mute); }
+  .readrow { display: flex; justify-content: space-between; align-items: center; min-height: 44px; font-size: 15px; }
+  .sw { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+  .sw i { width: 40px; height: 24px; border-radius: 12px; background: var(--ink); position: relative; }
+  .sw i::after { content: ''; position: absolute; right: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+  .transport { display: flex; justify-content: center; align-items: center; gap: 26px; margin-top: 4px; }
+  .round { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; }
+  .round.big { width: 68px; height: 68px; background: var(--ink); }
+
+  /* explore */
+  .explore .levels { position: absolute; top: 52px; left: 16px; display: flex; gap: 4px; z-index: 2; }
+  .explore .levels span { min-height: 44px; padding: 0 14px; display: flex; align-items: center; font-size: 15px; font-weight: 700; background: rgba(247,247,251,.94); border-radius: 4px; }
+  .explore .levels span.on { background: var(--ink); color: #fff; }
+  
+  .explore .body { position: absolute; left: 0; right: 0; top: 274px; padding: 0 16px; }
+  .cal { display: grid; grid-template-columns: 46px 1fr; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .cal .play { width: 46px; height: 46px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
+  .years { display: flex; gap: 4px; align-items: center; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .years span { flex: 0 0 auto; min-width: 44px; height: 46px; display: grid; place-items: center; font: 700 22px 'Big Shoulders Display'; border-radius: 4px; background: #ececf4; color: var(--mute); }
+  .years span.on { background: var(--boom); color: #fff; font: 900 64px/1 'Big Shoulders Display'; height: 70px; min-width: 120px; padding: 0 6px; }
+  .flabel { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--mute); margin-bottom: 6px; }
+  .split { display: grid; grid-template-columns: 40fr 35fr 25fr; gap: 3px; margin-bottom: 16px; }
+  .split div { color: #fff; padding: 7px 9px; min-height: 56px; border-radius: 3px; font-size: 13px; line-height: 1.2; }
+  .split b { font: 800 22px/1 'Big Shoulders Display'; display: block; }
+  .split .on { box-shadow: inset 0 -6px 0 var(--ink); }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+  .tile { border-top: 2px solid var(--ink); padding-top: 6px; }
+  .tile b { font: 800 38px/0.95 'Big Shoulders Display'; display: block; }
+  .tile span { display: block; font-size: 14px; margin: 2px 0 2px; }
+  .tile small { display: block; font-size: 13px; color: var(--mute); margin-bottom: 6px; }
+  .tile .chip { color: var(--mute); }
+</style>
+</head>
+<body>
+<div class="board">
+  <!-- Entry -->
+  <figure>
+    <div class="phone entry">
+      <h1>Mankind<br>2040</h1>
+      <p class="lede">Three plausible futures for the world, Romania and Bucharest, from 2026 to 2040. A picture, not a prediction.</p>
+      <h2>Watch a future <span class="chip">likelihoods are speculative</span></h2>
+      <div class="bands">
+        <div class="band" style="background:var(--boom);height:160px"><div><b>AI Boom, Uneven Gains</b><span>AI spreads fast and the economy grows, but jobs and wealth concentrate.</span></div><strong>40<small>%</small></strong></div>
+        <div class="band" style="background:var(--fract);height:140px"><div><b>Fractured World</b><span>Wars, energy shocks and rival blocs slow growth and AI.</span></div><strong>35<small>%</small></strong></div>
+        <div class="band" style="background:var(--manag);height:100px"><div><b>Managed Transition</b><span>AI arrives steadily and its gains are shared better.</span></div><strong>25<small>%</small></strong></div>
+      </div>
+      <div class="pair">
+        <div class="obtn">Explore freely<span>Scrub the years</span></div>
+        <div class="obtn">Your 2040<span>How it could touch you</span></div>
+      </div>
+      <div class="links"><a href="#">Compare futures</a><a href="#">Reality check</a><a href="#">How this works</a></div>
+    </div>
+    <figcaption>Entry: each future's band is as tall as it is likely</figcaption>
+  </figure>
+
+  <!-- Story -->
+  <figure>
+    <div class="phone story">
+      <div class="map mapband" id="m2" style="height:330px"></div>
+      <div class="bar"><a href="#">Mankind 2040</a><span>AI Boom, scene 2 of 12</span></div>
+      <div class="year">2026</div>
+      <div class="body">
+        <div class="ribbon"><i class="done"></i><i class="done"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="place"><b>Bucharest</b><span>Raluca, 42, bank branch manager</span></div>
+        <p>Bucharest's office-heavy economy takes up AI faster than the rest of Romania. Raluca, 42, is asked to lead her bank's new 'digital' branch: half the staff, a lot more software.</p>
+        <div class="stats">
+          <div><b>32%</b><span>of adults use AI tools</span><em class="chip">speculative</em></div>
+          <div><b>23%</b><span>of work tasks done by machines</span><em class="chip">speculative</em></div>
+        </div>
+        <div class="readrow"><span class="sw"><i></i>Read aloud</span><a href="#">Voice: Daniel (natural)</a></div>
+        <div class="transport">
+          <span class="round"><svg width="18" height="16" viewBox="0 0 18 16"><path d="M9 1L2 8l7 7M16 1L9 8l7 7" fill="none" stroke="#1a1844" stroke-width="2.2"/></svg></span>
+          <span class="round big"><svg width="18" height="22" viewBox="0 0 18 22"><rect x="2" y="2" width="5" height="18" fill="#fff"/><rect x="11" y="2" width="5" height="18" fill="#fff"/></svg></span>
+          <span class="round"><svg width="18" height="16" viewBox="0 0 18 16"><path d="M9 1l7 7-7 7M2 1l7 7-7 7" fill="none" stroke="#1a1844" stroke-width="2.2"/></svg></span>
+        </div>
+      </div>
+    </div>
+    <figcaption>Story mode: the year as the headline, the map tinted in the future's colour</figcaption>
+  </figure>
+
+  <!-- Explore -->
+  <figure>
+    <div class="phone explore">
+      <div class="map mapband" id="m3" style="height:262px"></div>
+      <div class="bar"><a href="#">Mankind 2040</a><a href="#">Compare futures</a></div>
+      <div class="levels"><span>World</span><span class="on">Romania</span><span>Bucharest</span></div>
+      <div class="body">
+        <div class="cal">
+          <span class="play"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M2 1l11 7-11 7z" fill="#fff"/></svg></span>
+          <div class="years"><span>2032</span><span>2033</span><span class="on">2034</span><span>2035</span><span>2036</span><span>2037</span></div>
+        </div>
+        <div class="flabel"><span>Future, sized by likelihood</span><em class="chip">speculative</em></div>
+        <div class="split">
+          <div class="on" style="background:var(--boom)"><b>AI Boom</b>40% likely</div>
+          <div style="background:var(--fract)"><b>Fractured</b>35% likely</div>
+          <div style="background:var(--manag)"><b>Managed</b>25%</div>
+        </div>
+        <div class="tiles">
+          <div class="tile"><b>58%</b><span>Adults using AI tools</span><small>up 36 points since 2026</small><em class="chip">speculative</em></div>
+          <div class="tile"><b>6.7%</b><span>Unemployment</span><small>6.5% in 2026</small><em class="chip">speculative</em></div>
+          <div class="tile"><b>1.33</b><span>Births per woman</span><small>1.36 in 2026</small><em class="chip">speculative</em></div>
+          <div class="tile"><b>18.5m</b><span>Population</span><small>500,000 fewer than 2026</small><em class="chip">speculative</em></div>
+        </div>
+      </div>
+    </div>
+    <figcaption>Explore: the year as a big tear-off tab, futures as a bar split by likelihood</figcaption>
+  </figure>
+</div>
+
+<script type="module">
+  import { drawMap } from './shared/map.js';
+
+  // The map takes the selected future's hue: AI Boom is indigo.
+  const colours = {
+    land: '#e9e9f8', water: '#c4c6f0', waterLine: '#b3b6ec', urban: '#dfe0f6', park: '#dcdff3', building: '#d4d5f0',
+    road: '#ffffff', roadMajor: '#ffffff', casing: '#cfd0ec', rail: '#c5c6e6',
+    boundary: '#8d8fc4', label: '#4b4e8a', waterLabel: '#4b4e8a', halo: '#e9e9f8',
+    hideLabels: /highway|road_shield|airport|label_other|label_state|label_village/,
+  };
+  const moods = { good: '#1a1844', ok: '#9193c6', low: '#e0512f' };
+  const tag = (p) => {
+    const el = document.createElement('div');
+    el.innerHTML = `<span class="tag${p.focus ? ' focus' : ''}">${p.name}</span>`;
+    return el;
+  };
+
+  drawMap(document.getElementById('m2'), {
+    center: [26.12, 44.43], zoom: 11.0, colours, moods, crowd: { kind: 'bucharest', n: 700, seed: 37 }, dotRadius: 2.3,
+    people: [{ name: 'Dumitru', at: [26.165, 44.448] }, { name: 'Raluca', at: [26.17, 44.425], focus: true }],
+    marker: tag,
+  });
+  drawMap(document.getElementById('m3'), {
+    center: [25.0, 46.9], zoom: 4.4, colours, moods, crowd: { kind: 'romania', n: 480, seed: 23 }, dotRadius: 2,
+    people: [{ name: 'Ioana', at: [23.5899, 46.7712] }, { name: 'Elena', at: [27.6014, 47.1585] }, { name: 'Bianca', at: [25.6012, 45.6579] }],
+    marker: tag,
+  });
+</script>
+</body>
+</html>
