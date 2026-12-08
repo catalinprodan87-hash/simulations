@@ -100,6 +100,14 @@ test('coming-soon and not-found screens fit the screen and lead somewhere real',
   await expectNoHorizontalScroll(page);
   await snapshot(page, testInfo, 'not-found-sim');
 
+  // A story address with a future that does not exist says so and leads back to the simulation.
+  await page.goto('./#/sim/mankind-2040/story/nope');
+  await expect(page.getByText('Unknown future.')).toBeVisible();
+  await expectNoHorizontalScroll(page);
+  await snapshot(page, testInfo, 'story-unknown-future');
+  await page.getByRole('link', { name: 'Simulation home' }).click();
+  await expect(page.getByRole('button', { name: /Watch a future/ })).toBeVisible();
+
   // An unknown address outside any simulation must not be a blank page.
   await page.goto('./#/nothing-here');
   await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
