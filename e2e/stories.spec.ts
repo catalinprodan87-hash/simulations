@@ -6,6 +6,10 @@ import { expectNoHorizontalScroll, expectTouchTargets, snapshot, watchErrors } f
 
 const FUTURES = ['ai-boom', 'fractured', 'managed'] as const;
 const LEVEL_NAMES = { world: 'World', romania: 'Romania', bucharest: 'Bucharest' } as const;
+// Camera flights are covered in story.spec.ts; here the camera jumps (the app's reduced-motion path), so a sweep of up to
+// 18 scenes stays well inside the test budget.
+test.use({ reducedMotion: 'reduce' });
+
 type Scene = { year: number; level: keyof typeof LEVEL_NAMES; narration: string; focusIndicators: string[]; focusCharacters: string[] };
 
 for (const future of FUTURES) {
