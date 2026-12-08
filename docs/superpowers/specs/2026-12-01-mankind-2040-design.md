@@ -24,7 +24,7 @@ You open it, pick one of three futures, press play, and watch the years go by on
 - A Simulations shell homepage, with Mankind 2040 as the first tile.
 
 **Non-goals (v1, planned for later)**
-- Stepping in (pausing and adding events or flipping switches). Planned for v2 with a rules engine.
+- Stepping in (pausing and adding events or flipping switches). **Dropped** (8 Dec 2026, user decision): not planned for any version.
 - Live AI generation while the app runs.
 - A 3D, game-style world.
 - Other languages (Romanian dropped).
@@ -101,7 +101,7 @@ Births ↓  Rent ↑  Jobs automated 31%  Happiness 6.1 →
 
 1. **Pre-written futures as data (chosen).** The three futures are generated before launch as structured data; the app plays them. *Why:* free to host, fast, works offline-ish on a phone, every number is traceable, no AI cost while running. *Trade-off:* new futures mean regenerating the data, which is fine without stepping in.
 2. **Live AI generation:** the app asks a model what happens each year. *Rejected for v1:* paid API key, slow, and the numbers drift between runs.
-3. **Coded rules engine:** formulas link the themes. *Deferred to v2:* it is the right base for stepping in, but it is the most work and still needs written life stories.
+3. **Coded rules engine:** formulas link the themes. *Not built:* it was only needed for stepping in, which was dropped (8 Dec 2026).
 
 ## 7. How it gets made (decided)
 - **Content approach:** pre-written futures as data (approach 1), produced by Claude from published sources plus labelled assumptions.
@@ -174,7 +174,6 @@ UN World Population Prospects · IMF World Economic Outlook · World Bank · OEC
 - At launch it covers the 2026 baseline only; it becomes meaningful from 2027.
 
 ### Later (v2)
-- **Stepping in** with a rules engine (pause, add an event, flip a switch, compare with the original).
 - Audio narration for story mode.
 - 60 characters.
 
@@ -185,5 +184,5 @@ Questions a builder would ask, and how they were settled:
 - *Futures side by side or switch?* A switcher in Explore, plus the Compare view.
 - *Where does the data come from at build time?* Claude researches sources and writes the JSON; a validation script checks consistency (population totals, shares summing to 100%, all values with confidence and source/assumption, no year gaps).
 - *App language?* User: English only.
-- *Improvements in v1?* User: all of them, focused on story mode, without Romanian. Read as improvements 1–4; stepping in stays v2 (the user earlier set v1 as "without my intervention").
+- *Improvements in v1?* User: all of them, focused on story mode, without Romanian. Read as improvements 1–4; stepping in stays v2 (the user earlier set v1 as "without my intervention"). Stepping in was later dropped altogether (8 Dec 2026).
 - *Story-mode audio?* Claude's call: captions only in v1.
