@@ -79,6 +79,10 @@ describe('route effects', () => {
 describe('error boundary', () => {
   it('shows a message and a link home instead of a white page when a screen throws', () => {
     const quiet = vi.spyOn(console, 'error').mockImplementation(() => {});
+    // jsdom reports the uncaught render error through its own console reference, which the spy above
+    // does not reach; marking the window error event handled keeps the test output clean.
+    const handled = (e: ErrorEvent) => e.preventDefault();
+    window.addEventListener('error', handled);
     const Boom = () => {
       throw new Error('kaboom');
     };
@@ -91,5 +95,6 @@ describe('error boundary', () => {
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'go back to all simulations' })).toHaveAttribute('href', '#/');
     quiet.mockRestore();
+    window.removeEventListener('error', handled);
   });
 });
