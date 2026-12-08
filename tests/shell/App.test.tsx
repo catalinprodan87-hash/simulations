@@ -1,7 +1,7 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import { vi } from 'vitest';
 import { App, AppErrorBoundary } from '../../src/App';
-import { loadSimulation } from '../../src/data/load';
+import { loadSimulation, SimulationNotFoundError } from '../../src/data/load';
 import { makeData } from '../ui/makeData';
 
 vi.mock('../../src/data/load', async (original) => ({
@@ -55,6 +55,22 @@ describe('route effects', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'How this works' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Keeping it honest' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Page not found' })).toBeNull();
+  });
+
+  it('titles a simulation that does not exist "Simulation not found", not after its address', async () => {
+    vi.mocked(loadSimulation).mockRejectedValue(new SimulationNotFoundError('no-such-sim'));
+    window.location.hash = '#/sim/no-such-sim';
+    render(<App />);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Simulation not found' })).toBeInTheDocument();
+    await waitFor(() => expect(document.title).toBe('Simulation not found – Simulations'));
+  });
+
+  it('titles a simulation that failed to load after the failure', async () => {
+    vi.mocked(loadSimulation).mockRejectedValue(new Error('offline'));
+    window.location.hash = '#/sim/mini/explore';
+    render(<App />);
+    await screen.findByRole('alert');
+    await waitFor(() => expect(document.title).toBe('Could not load the simulation – Simulations'));
   });
 
   it('titles the home page "Simulations"', () => {
