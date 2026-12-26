@@ -33,6 +33,13 @@ const maria: Character = {
   years: Object.fromEntries(YEARS.map((y) => [String(y), `Maria in ${y}: story`])),
 };
 
+/** The same simulation with its futures listed the other way round in the manifest: Managed, Fractured, Boom. */
+export function makeReversedData(): SimulationData {
+  const data = makeData();
+  data.manifest.futures.reverse();
+  return data;
+}
+
 /** A small hand-built simulation: happiness (all futures), gdp (a gap in 2030, absent in managed), metro (Bucharest only), jobs (trend cases). */
 export function makeData(): SimulationData {
   const futures = Object.fromEntries(

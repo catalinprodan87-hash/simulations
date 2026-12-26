@@ -226,6 +226,8 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
   };
   const aimRef = useRef(aim);
   aimRef.current = aim;
+  /** The visitor has moved the map since its last own move: then a resize must not take it away from them. */
+  const visitorMoved = useRef(false);
   const tone = futureTone(data.manifest.futures, future);
   const toneRef = useRef(tone);
   toneRef.current = tone;
@@ -276,6 +278,14 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
         m.addControl(new NavigationControl({ showCompass: false }), 'top-right');
         // The first scene: only now are the controls there to be measured, and nothing has been drawn yet.
         if (cameraRef.current && phoneScreen()) m.jumpTo(aimRef.current(cameraRef.current), OWN_MOVE);
+        // A visitor's own move (a drag, a pinch, a key, the zoom buttons) carries the event it came from.
+        m.on('move', (e) => {
+          if ((e as unknown as { originalEvent?: unknown } | undefined)?.originalEvent) visitorMoved.current = true;
+        });
+        // Turning the phone or resizing the window changes what lies over the map: aim the scene again, without a flight.
+        m.on('resize', () => {
+          if (cameraRef.current && !visitorMoved.current) m.jumpTo(aimRef.current(cameraRef.current), OWN_MOVE);
+        });
         // The style, sprites or worker failing before the first load means no map: say so and stop the map.
         // A failed tile (the event names its source) never does: MapLibre keeps the rest of the map.
         m.on('error', (e) => {
@@ -382,6 +392,7 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
   useEffect(() => {
     const map = mapRef.current;
     if (!map || camLng === undefined || camLat === undefined || camZoom === undefined) return;
+    visitorMoved.current = false;
     const target = aimRef.current({ center: [camLng, camLat], zoom: camZoom });
     if (prefersReducedMotion()) map.jumpTo(target, OWN_MOVE);
     else map.flyTo({ ...target, essential: true }, OWN_MOVE);

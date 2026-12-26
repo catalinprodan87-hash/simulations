@@ -207,3 +207,10 @@
   gap: 4px 24px;
   margin-top: 24px;
 }
+
+/* Forced colours drop the fill, so an edge draws the band. */
+@media (forced-colors: active) {
+  .band__link {
+    border: 2px solid LinkText;
+  }
+}

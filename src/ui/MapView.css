@@ -11,6 +11,18 @@
   background: var(--paper);
 }
 
+/* The map stays light in dark mode, so a focus ring over it stays dark ink. */
+.map__canvas :focus-visible,
+.explore--phone .map__meet:focus-visible,
+.story--phone .map__meet:focus-visible {
+  outline-color: #1a1844;
+}
+
+/* The map itself takes focus (arrow keys move it), and its box clips what is outside. */
+.map__canvas .maplibregl-canvas:focus-visible {
+  outline-offset: -3px;
+}
+
 .map__hint {
   margin: 6px 0 0;
   font-size: var(--step--1);
@@ -31,22 +43,29 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
+  width: fit-content;
   margin: 4px 0 0;
-  padding: 0;
+  padding: 6px 8px;
   list-style: none;
   font-size: var(--step--1);
-  color: var(--mute);
+  /* The dots are drawn for the map, which stays light in dark mode, so the key does too. */
+  color: #1a1844;
+  background: rgb(247 247 251 / 92%);
+  border-radius: 4px;
 }
 
 .map__key li {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
 }
 
 .map__dot {
-  width: 9px;
-  height: 9px;
+  --dot: 9px;
+  flex: none;
+  width: var(--dot);
+  height: var(--dot);
+  margin-top: calc((1lh - var(--dot)) / 2); /* in the middle of the first line, also when the words wrap */
   border-radius: 50%;
 }
 
@@ -59,8 +78,7 @@
   box-shadow: 0 0 0 1.5px #fff;
 }
 .map__dot--person {
-  width: 12px;
-  height: 12px;
+  --dot: 12px;
   background: #1a1844;
   box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #1a1844;
 }
@@ -86,9 +104,13 @@
 /* Phone: the map takes the whole screen under the header; the dot key and the meet button float over its top edge. */
 .explore--phone .map {
   position: relative;
+  flex: 1 0 320px;
   margin: 0;
-  height: max(320px, calc(100vh - var(--head)));
-  height: max(320px, calc(100dvh - var(--head)));
+}
+
+.explore--phone .map__canvas {
+  position: absolute;
+  inset: 0;
 }
 
 .explore--phone .map__canvas,
@@ -130,14 +152,24 @@
   top: 60px;
   left: 8px;
   flex-direction: column;
-  gap: 2px;
+  flex-wrap: nowrap;
+  gap: 1px;
+  /* "a named person who has died" wraps instead of widening the key, and the key never reaches the zoom buttons. */
+  max-width: min(11.3em, 100% - 72px); /* 8.5rem at the usual text size */
   margin: 0;
-  padding: 6px 8px;
-  /* The map stays light in dark mode, so the key over it does too. */
-  background: rgb(247 247 251 / 92%);
-  color: #1a1844;
-  border-radius: 4px;
+  padding: 4px 8px;
   font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+/* The story's map is short and the big year and the credit take its lower part, so with a larger text size the key grows
+   only as far as it fits between the button and the credit: less far with its two-line fifth row. */
+.story--phone .map__key {
+  font-size: min(0.75rem, var(--map-height) * 0.06);
+}
+
+.story--phone .map__key:has(.map__dot--died) {
+  font-size: min(0.75rem, var(--map-height) * 0.045);
 }
 
 .explore--phone .map__notice,
@@ -148,6 +180,8 @@
 /* The map stays light in dark mode, so the button floating over it does too. */
 .explore--phone .map__meet,
 .story--phone .map__meet {
+  /* One line beside the zoom buttons at any text size: the words are 13em wide, the rest is margins, padding and buttons. */
+  font-size: min(1rem, (100vw - 104px) / 13);
   background: rgb(247 247 251 / 92%);
   color: #1a1844;
   border-color: #1a1844;
@@ -205,4 +239,11 @@
 /* Matches the faded marker on the map (FADE_DEAD in MapView.tsx). */
 .map__dot--died {
   opacity: 0.4;
+}
+
+/* Forced colours would paint the dots in the page's own colour: they are the key to the map, which keeps its colours. */
+@media (forced-colors: active) {
+  .map__dot {
+    forced-color-adjust: none;
+  }
 }

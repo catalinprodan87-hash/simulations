@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useId, useMemo, useReducer, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { assumptionReasoning, getCharacterUpdate, nameAndAge } from '../data/query';
-import { FUTURE_IDS, type FutureId, type SimulationData } from '../data/schema';
+import type { FutureId, SimulationData } from '../data/schema';
 import { futureTone } from './tone';
 import { initialStory, sceneToTimeline, storyEnded, storyProgress, storyReducer } from '../sim/story';
 import { getStoredVoice, pickVoice, rankVoices, sceneSpeech, setStoredVoice, voiceId, voiceLabels } from './narration';
@@ -232,7 +232,7 @@ export function StoryPlayer({ id, data, future }: Props) {
   const focusPeople = scene.focusCharacters.flatMap((cid) => people.filter((c) => c.id === cid));
   const chartDef = data.manifest.indicators.find((d) => d.id === chartId);
   const character = people.find((c) => c.id === characterId);
-  const otherFutures = FUTURE_IDS.filter((f) => f !== future);
+  const otherFutures = data.manifest.futures.map((m) => m.id).filter((f) => f !== future);
   const futureTitle = (f: FutureId) => data.manifest.futures.find((m) => m.id === f)?.title ?? f;
   const percent = Math.round(storyProgress(state, scenes) * 100);
   /** One progress segment per scene: done scenes are full, the current one fills with its time, later ones are empty. */

@@ -38,16 +38,15 @@ export function FigureTile({ data, future, level, year, def, onOpen, showStart, 
       <span className="tile__label">{def.label}</span>{' '}
       {point ? (
         <span className="tile__value">
-          <span className="tile__num" data-long={numeralSize(numeral)}>
-            {numeral}
+          {/* The arrow stays on the numeral's line however the unit wraps; its word is read after the unit. */}
+          <span className="tile__figure">
+            <span className="tile__num" data-long={numeralSize(numeral)}>
+              {numeral}
+            </span>
+            {arrow && <span className="tile__arrow" aria-hidden="true"> {arrow}</span>}
           </span>
           {def.unit && !hug && <small className="tile__unit"> {def.unit}</small>}
-          {arrow && (
-            <span className="tile__arrow">
-              <span aria-hidden="true"> {arrow}</span>
-              <span className="visually-hidden">, {ARROW_WORDS[arrow]}</span>
-            </span>
-          )}
+          {arrow && <span className="visually-hidden">, {ARROW_WORDS[arrow]}</span>}
         </span>
       ) : (
         <span className="tile__value tile__value--none">

@@ -1,6 +1,6 @@
 .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(8.25rem, 100%), 1fr));
   gap: 10px 14px;
   margin: 0;
   padding: 0;
@@ -41,21 +41,26 @@
   font-variant-numeric: tabular-nums;
 }
 
+.tile__figure {
+  white-space: nowrap;
+}
+
 .tile__num {
-  font: 800 38px/0.95 var(--display);
+  font: 800 2.375rem/0.95 var(--display);
+  font-size-adjust: ch-width 0.474; /* Big Shoulders' own digit width: a wider fallback font shrinks to fit the same space */
 }
 
 /* Long numerals (8,300,678,000) shrink so they fit the cell instead of overflowing it. */
 .tile__num[data-long='l'] {
-  font-size: 30px;
+  font-size: 1.875rem;
 }
 
 .tile__num[data-long='xl'] {
-  font-size: 22px;
+  font-size: 1.375rem;
 }
 
 .tile__unit {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 400;
   color: var(--mute);
   overflow-wrap: anywhere;
@@ -67,16 +72,16 @@
 }
 
 .tile__value--none {
-  font: 800 38px/0.95 var(--display);
+  font: 800 2.375rem/0.95 var(--display);
   color: var(--mute);
 }
 
 .tile__value--none .tile__unit {
-  font: 400 13px/1.3 var(--font);
+  font: 400 0.8125rem/1.3 var(--font);
 }
 
 .tile__label {
-  font-size: 14px;
+  font-size: 0.875rem;
   margin-top: 2px;
 }
 
@@ -86,6 +91,6 @@
 }
 
 .tile__start {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--mute);
 }

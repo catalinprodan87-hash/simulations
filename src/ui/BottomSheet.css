@@ -67,3 +67,10 @@
 .bsheet[data-snap='peek']:not(.bsheet--dragging) .bsheet__body {
   visibility: hidden;
 }
+
+/* Forced colours drop the grip's fill. */
+@media (forced-colors: active) {
+  .bsheet__grip {
+    background: ButtonText;
+  }
+}

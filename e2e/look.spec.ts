@@ -14,6 +14,9 @@ const surface = ['rgb(255, 255, 255)', 'rgb(30, 29, 64)'] as const;
 /** A 2px ink edge. The width is what catches a missing --ink: the border goes, and its colour falls back to the text's, which is ink too. */
 const inkEdge = (selector: string): Style[] => [[selector, 'borderLeftWidth', '2px', '2px'], [selector, 'borderLeftColor', ...ink]];
 const danger = ['rgb(163, 38, 27)', 'rgb(255, 138, 125)'] as const;
+const WHITE = 'rgb(255, 255, 255)';
+/** The dot key keeps its light panel in dark mode, like the map: its dots are drawn for a light ground. */
+const keyPanel = ['rgba(247, 247, 251, 0.92)', 'rgba(247, 247, 251, 0.92)'] as const;
 /** The fills of futures 1 to 3 are the same in both modes. */
 const fill = (n: 1 | 2 | 3) => [['rgb(66, 70, 216)', 'rgb(199, 64, 31)', 'rgb(13, 127, 105)'][n - 1], ['rgb(66, 70, 216)', 'rgb(199, 64, 31)', 'rgb(13, 127, 105)'][n - 1]] as const;
 
@@ -48,14 +51,14 @@ const SCREENS: Screen[] = [
     name: 'explore',
     url: `${SIM}/explore?future=fractured&year=2033&level=romania`,
     h1: 'Mankind 2040',
-    styles: [[".split__seg[data-tone='2']", 'backgroundColor', ...fill(2)], ['.scrub__year', 'backgroundColor', ...fill(2)]],
+    styles: [[".split__seg[data-tone='2']", 'backgroundColor', ...fill(2)], ['.scrub__year', 'backgroundColor', ...fill(2)], ['.scrub__year', 'color', WHITE, WHITE], ['.map__key', 'backgroundColor', ...keyPanel], ['.map__key', 'color', ink[0], ink[0]]],
     ready: async (page) => {
       await mapReady(page);
       await settled(page);
       await openPanel(page, 'half');
     },
   },
-  { name: 'compare', url: `${SIM}/compare`, h1: 'Compare futures', styles: [['.compare__col', 'backgroundColor', ...surface], ...inkEdge('.compare__col'), [".compare__col[data-tone='3']", 'borderTopColor', ...fill(3)]], ready: (page) => expect(page.getByRole('region')).toHaveCount(3) },
+  { name: 'compare', url: `${SIM}/compare`, h1: 'Compare futures', styles: [['.scrub__year', 'backgroundColor', ...ink], ['.scrub__year', 'color', 'rgb(247, 247, 251)', 'rgb(20, 19, 46)'], ['.compare__col', 'backgroundColor', ...surface], ...inkEdge('.compare__col'), [".compare__col[data-tone='3']", 'borderTopColor', ...fill(3)]], ready: (page) => expect(page.getByRole('region')).toHaveCount(3) },
   { name: 'reality', url: `${SIM}/reality`, h1: 'Reality check', styles: [['.reality__row', 'backgroundColor', ...surface], ...inkEdge('.reality__row'), [".reality__future[data-tone='2']", 'borderTopColor', ...fill(2)]], ready: (page) => expect(page.getByRole('listitem').first()).toBeVisible() },
   {
     name: 'you',
@@ -193,4 +196,65 @@ test('sheets: surface, ink edge and a title in the display face, in light and da
     }
     await sheet.getByRole('button', { name: 'Close' }).click();
   }
+});
+
+test('on the map, which stays light, the focus ring stays dark in dark mode', async ({ page }) => {
+  const dark = 'rgb(26, 24, 68)';
+  const phone = (page.viewportSize()?.width ?? 0) < 768;
+  await page.emulateMedia({ colorScheme: 'dark' });
+  for (const url of [`${SIM}/explore`, `${SIM}/story/ai-boom`]) {
+    await page.goto(url);
+    await mapReady(page);
+    await page.keyboard.press('Tab'); // the ring shows for keyboard focus
+    const ringOf = async (part: ReturnType<Page['locator']>) => {
+      await part.focus();
+      await expect(part).toHaveCSS('outline-style', 'solid');
+      return part.evaluate((el) => getComputedStyle(el).outlineColor);
+    };
+    expect(await ringOf(page.getByRole('link', { name: 'OpenStreetMap' })), 'credit link').toBe(dark);
+    // The map itself takes focus too (arrow keys move it): its ring is inside, since the map's box clips what is outside.
+    const canvas = page.locator('.maplibregl-canvas');
+    expect(await ringOf(canvas), 'the map').toBe(dark);
+    expect(await canvas.evaluate((el) => parseFloat(getComputedStyle(el).outlineOffset) + parseFloat(getComputedStyle(el).outlineWidth))).toBeLessThanOrEqual(0);
+    // On a desktop the button sits under the map, on the dark page: there the ring is light.
+    expect(await ringOf(page.getByRole('button', { name: 'Meet someone in the crowd' })), 'meet button').toBe(phone ? dark : 'rgb(236, 235, 247)');
+  }
+});
+
+test('forced colours keep the shapes: bands, split bar, selected and pressed marks, story progress', async ({ page }, testInfo) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  const look = (selector: string, pseudo?: string) =>
+    page.locator(selector).first().evaluate((el, p) => {
+      const s = getComputedStyle(el, p);
+      return { bg: s.backgroundColor, border: s.borderTopStyle === 'none' ? 0 : parseFloat(s.borderTopWidth) };
+    }, pseudo);
+  const shot = (name: string) => page.screenshot({ path: testInfo.outputPath(`forced-${name}-${testInfo.project.name}.png`) });
+
+  await page.goto(SIM);
+  await expect(page.locator('.band__link')).toHaveCount(3);
+  expect((await look('.band__link')).border).toBeGreaterThanOrEqual(1);
+  await shot('entry');
+
+  await page.goto(`${SIM}/explore`);
+  await mapReady(page);
+  await openPanel(page, 'half');
+  const canvas = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect((await look('.split__seg')).border).toBeGreaterThanOrEqual(1);
+  expect((await look(".split__seg[aria-pressed='true']", '::after')).bg, 'the selected mark').not.toBe(canvas);
+  const level = (pressed: boolean) => look(`.levels .btn[aria-pressed='${pressed}']`);
+  expect((await level(true)).bg, 'pressed and not pressed look different').not.toBe((await level(false)).bg);
+  await shot('explore');
+
+  await page.goto(`${SIM}/story/ai-boom`);
+  await page.getByRole('button', { name: 'Pause', exact: true }).click();
+  await mapReady(page);
+  await page.getByRole('button', { name: 'Next scene' }).click(); // the first segment is full now
+  expect((await look('.story__seg')).border).toBeGreaterThanOrEqual(1);
+  expect((await look('.story__seg-fill')).bg, 'the progress fill').not.toBe(canvas);
+  const onTop = await page.locator('.story__seg').first().evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    return el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+  });
+  expect(onTop, 'the progress is not under the year').toBe(true);
+  await shot('story');
 });

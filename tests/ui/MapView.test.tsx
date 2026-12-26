@@ -1,9 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { useState } from 'react';
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LEVEL_VIEWS } from '../../src/sim/level';
 import { drift, generateFigures } from '../../src/sim/figures';
+import type { Character, Story } from '../../src/data/schema';
 import type { TimelineState } from '../../src/sim/timeline';
 import { MapView, aimCamera } from '../../src/ui/MapView';
 import { Sheet } from '../../src/ui/Sheet';
@@ -61,9 +63,11 @@ const fake = vi.hoisted(() => {
       this.flightData.push(eventData);
     }
     flightData: unknown[] = [];
-    jumpTo(o: unknown) {
+    jumpTo(o: unknown, eventData?: unknown) {
       this.jumped.push(o);
+      this.jumpData.push(eventData);
     }
+    jumpData: unknown[] = [];
     easeTo(o: unknown) {
       this.eased.push(o);
     }
@@ -109,7 +113,7 @@ describe('aimCamera', () => {
     { left: 0, top: 220, right: 390, bottom: 338 },
   ];
   /** Where a place lands on the map, in Web Mercator. */
-  const at = (view: { center: [number, number]; zoom: number }, [lng, lat]: [number, number]) => {
+  const at = (view: { center: [number, number]; zoom: number }, [lng, lat]: [number, number], size = { width: 390, height: 338 }) => {
     const world = 512 * 2 ** view.zoom;
     const y = (d: number) => 0.5 - Math.log(Math.tan(Math.PI / 4 + (d * Math.PI) / 360)) / (2 * Math.PI);
     return { x: size.width / 2 + ((lng - view.center[0]) / 360) * world, y: size.height / 2 + (y(lat) - y(view.center[1])) * world };
@@ -142,6 +146,50 @@ describe('aimCamera', () => {
     expect(close.zoom).toBeLessThan(3);
     for (const v of [wide, close]) for (const p of [lagos, saoPaulo]) expect(clear(at(v, p))).toBe(true);
   });
+
+  // The maps of three phones and what lies over them, as measured in the browser with the dot key at its longest (five
+  // rows): the meet button, the key, the zoom buttons, and everything from the credit down.
+  const PHONES = [
+    { phone: '390x844', size: { width: 390, height: 338 }, creditTop: 219 },
+    { phone: '360x640', size: { width: 360, height: 280 }, creditTop: 159 },
+    { phone: '320x568', size: { width: 320, height: 280 }, creditTop: 159 },
+  ];
+  const FINGER = 14; // half the least room a finger needs
+
+  for (const { phone, size, creditTop } of PHONES) {
+    it(`finds a view for every scene of the three real stories at ${phone}, with each person in focus free to tap`, () => {
+      const over = [
+        { left: 8, top: 8, right: 250, bottom: 52 },
+        { left: 8, top: 60, right: 144, bottom: 158 },
+        { left: size.width - 54, top: 11, right: size.width - 10, bottom: 99 },
+        { left: 0, top: creditTop, right: size.width, bottom: size.height },
+      ];
+      const hidden = { before: [] as string[], after: [] as string[] };
+      for (const future of ['ai-boom', 'fractured', 'managed']) {
+        const read = (file: string) => JSON.parse(readFileSync(`public/simulations/mankind-2040/futures/${future}/${file}.json`, 'utf8'));
+        const people = read('characters') as Character[];
+        (read('story') as Story).scenes.forEach((scene, i) => {
+          const homes = people.filter((c) => scene.focusCharacters.includes(c.id)).map((c) => c.home);
+          expect(homes).toHaveLength(scene.focusCharacters.length);
+          const aimed = aimCamera(scene.camera, homes, size, over);
+          for (const [when, view] of [['before', scene.camera], ['after', aimed]] as const) {
+            const free = homes.every((home) => {
+              const { x, y } = at(view, home, size);
+              const p = { left: x - FINGER, right: x + FINGER, top: y - FINGER, bottom: y + FINGER };
+              // Half a pixel is lost in the rounding from pixels to degrees and back.
+              return (
+                p.left > -0.5 && p.right < size.width + 0.5 && p.top > -0.5 && p.bottom < size.height + 0.5 &&
+                over.every((b) => p.right < b.left + 0.5 || p.left > b.right - 0.5 || p.bottom < b.top + 0.5 || p.top > b.bottom - 0.5)
+              );
+            });
+            if (!free) hidden[when].push(`${future} scene ${i + 1}`);
+          }
+        });
+      }
+      expect(hidden.after).toEqual([]);
+      expect(hidden.before.length, 'the aim has something to do').toBeGreaterThan(0);
+    });
+  }
 });
 
 describe('MapView', () => {
@@ -612,6 +660,49 @@ describe('MapView', () => {
       expect(map.flown).toHaveLength(0);
       expect(map.jumped).toEqual([expect.objectContaining({ center: camB.center, zoom: camB.zoom })]);
       vi.unstubAllGlobals();
+    });
+
+    describe('when the map is resized (a phone is turned)', () => {
+      const open = async (props: Partial<React.ComponentProps<typeof MapView>> = { camera: camA, cameraKey: 0 }) => {
+        fake.state.last = undefined;
+        const utils = render(view(props));
+        await mapReady();
+        const map = fake.state.last!;
+        map.jumped.length = map.jumpData.length = 0;
+        return { map, ...utils };
+      };
+
+      it("goes back to the scene's camera at once, as its own move", async () => {
+        const { map } = await open();
+        act(() => map.emit('resize'));
+        expect(map.jumped).toEqual([expect.objectContaining({ center: camA.center, zoom: camA.zoom })]);
+        expect(map.jumpData).toEqual([{ ownMove: true }]);
+        expect(map.flown).toHaveLength(0);
+      });
+
+      it('leaves a map the visitor has moved alone, until the next scene moves it again', async () => {
+        const { map, rerender } = await open();
+        act(() => map.emit('move', { originalEvent: {} })); // a drag, a pinch or the + button
+        act(() => map.emit('resize'));
+        expect(map.jumped).toHaveLength(0);
+        rerender(view({ camera: camB, cameraKey: 1 }));
+        act(() => map.emit('resize'));
+        expect(map.jumped).toEqual([expect.objectContaining({ center: camB.center, zoom: camB.zoom })]);
+      });
+
+      it("does not count the map's own moves, or a resize's, as the visitor's", async () => {
+        const { map } = await open();
+        act(() => map.emit('move', { ownMove: true }));
+        act(() => map.emit('move', {}));
+        act(() => map.emit('resize'));
+        expect(map.jumped).toHaveLength(1);
+      });
+
+      it('stays where it is in Explore, which has no scene', async () => {
+        const { map } = await open({});
+        act(() => map.emit('resize'));
+        expect(map.jumped).toHaveLength(0);
+      });
     });
 
     it('with a camera, a manual zoom into another band neither changes the level nor glides', async () => {
