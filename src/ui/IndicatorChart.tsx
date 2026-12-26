@@ -3,8 +3,8 @@ import { FIRST_YEAR, FUTURE_IDS, LAST_YEAR, YEARS } from '../data/schema';
 import type { FutureId, IndicatorPoint, Level, SimulationData, Year } from '../data/schema';
 import { LEVEL_NAMES, formatCompact, formatValue } from './labels';
 import { NoteWithSources, SourceLink } from './SourceLink';
-import './Chart.css';
 import { ConfidenceChip } from './ConfidenceChip';
+import './Chart.css';
 
 const W = 640;
 const H = 300;

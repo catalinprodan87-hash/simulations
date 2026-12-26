@@ -9,9 +9,9 @@ import { BackToSim } from './BackToSim';
 import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from './LoadError';
 import { NewTabNote, NoteWithSources, SourceLink } from './SourceLink';
 import { LEVEL_NAMES, themeLabel } from './labels';
+import { ConfidenceChip } from './ConfidenceChip';
 import './Explore.css';
 import './About.css';
-import { ConfidenceChip } from './ConfidenceChip';
 
 const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const numberWord = (n: number) => NUMBER_WORDS[n] ?? String(n);

@@ -7,10 +7,10 @@ import { BackToSim } from './BackToSim';
 import { NoteWithSources, SourceLink } from './SourceLink';
 import { realityBadge, type RealityBadge } from '../sim/realityCheck';
 import { LEVEL_NAMES, formatValue } from './labels';
+import { ConfidenceChip } from './ConfidenceChip';
 import './Chart.css';
 import './Reality.css';
 import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from './LoadError';
-import { ConfidenceChip } from './ConfidenceChip';
 
 const BADGE_TEXT: Record<RealityBadge, string> = { close: 'Close', off: 'Off', 'way-off': 'Way off' };
 const NOTICE = 'Starts in 2027: 2026 is the starting point, built from published figures, so the simulation matches it by design.';

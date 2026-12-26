@@ -15,15 +15,17 @@ test('reality check: loads, launch notice, rows with sources, no sideways scroll
   await expect(rows.first()).toContainText('Source:');
   await expect(rows.first().getByText('Close').first()).toBeVisible();
   await expect(page.locator('body')).not.toContainText('NaN');
-  // Each badge word stays whole: long values ("22,370 USD (2021 PPP)") must wrap, not squeeze "Close" into "Clos/e".
-  const badgeLines = await page.locator('.reality__badge, .reality__row .badge').evaluateAll((els) =>
+  // Each badge or chip word stays whole: long values ("22,370 USD (2021 PPP)") must wrap, not squeeze "Close" into "Clos/e".
+  const badgeLines = await page.locator('.reality__badge, .reality__row .chip').evaluateAll((els) =>
     els.map((el) => {
       const r = document.createRange();
       r.selectNodeContents(el);
-      return { text: el.textContent, lines: new Set([...r.getClientRects()].map((b) => Math.round(b.top))).size };
+      return { text: el.textContent, kind: el.className, lines: new Set([...r.getClientRects()].map((b) => Math.round(b.top))).size };
     }),
   );
-  expect(badgeLines.length).toBeGreaterThan(0);
+  // Both kinds must be measured, so this guard can't go quiet if a class is renamed again.
+  expect(badgeLines.some((b) => b.kind.includes('reality__badge'))).toBe(true);
+  expect(badgeLines.some((b) => /\bchip\b/.test(b.kind))).toBe(true);
   expect(badgeLines.filter((b) => b.lines !== 1), 'badges broken across lines').toEqual([]);
   await expectNoHorizontalScroll(page);
   await snapshot(page, testInfo, 'reality');
