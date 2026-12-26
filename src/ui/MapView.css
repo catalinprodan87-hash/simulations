@@ -50,14 +50,19 @@
   border-radius: 50%;
 }
 
-.map__dot--good { background: #2b3fd1; }
-.map__dot--ok { background: #7d8b99; }
-.map__dot--low { background: #c2553f; }
+.map__dot--good { background: #1a1844; }
+.map__dot--ok { background: #66688f; }
+.map__dot--low { background: #b0245e; }
+.map__dot--good,
+.map__dot--ok,
+.map__dot--low {
+  box-shadow: 0 0 0 1.5px #fff;
+}
 .map__dot--person {
   width: 12px;
   height: 12px;
-  background: #16202b;
-  box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #16202b;
+  background: #1a1844;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #1a1844;
 }
 
 .map__bar {
@@ -128,7 +133,9 @@
   gap: 2px;
   margin: 0;
   padding: 6px 8px;
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  /* The map stays light in dark mode, so the key over it does too. */
+  background: rgb(247 247 251 / 92%);
+  color: #1a1844;
   border-radius: 4px;
   font-size: 0.75rem;
 }
