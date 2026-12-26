@@ -49,7 +49,7 @@ afterEach(() => vi.useRealTimers());
 describe('ExploreScreen keeps its state in the URL', () => {
   it('writes the future, year and level to the URL when they change', async () => {
     await open();
-    await userEvent.click(screen.getByRole('button', { name: /Managed title/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Managed/ }));
     await userEvent.click(screen.getByRole('button', { name: 'Romania' }));
     expect(search().get('future')).toBe('managed');
     expect(search().get('level')).toBe('romania');
@@ -75,7 +75,7 @@ describe('ExploreScreen keeps its state in the URL', () => {
   it('gives the memoised map a stable onZoomLevel across renders', async () => {
     await open();
     await userEvent.click(screen.getByRole('button', { name: 'Romania' }));
-    await userEvent.click(screen.getByRole('button', { name: /Managed title/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Managed/ }));
     const fns = new Set(map.calls.map((c) => c.onZoomLevel));
     expect(fns.size).toBe(1);
   });

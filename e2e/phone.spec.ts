@@ -57,6 +57,15 @@ test.describe('phone layout', () => {
     await expect(page.getByRole('button', { name: 'Play' })).toBeVisible();
     await expect(page.locator('.scrub__year')).toBeVisible();
     await expect(page.getByLabel('Year')).toBeVisible();
+    // The big year box, Play and the slider lie fully inside the sheet.
+    const inside = (await sheet(page).boundingBox())!;
+    for (const loc of [page.locator('.scrub__year'), page.getByRole('button', { name: 'Play' }), page.getByLabel('Year')]) {
+      const b = (await loc.boundingBox())!;
+      expect(b.x).toBeGreaterThanOrEqual(inside.x);
+      expect(b.x + b.width).toBeLessThanOrEqual(inside.x + inside.width + 0.5);
+      expect(b.y).toBeGreaterThanOrEqual(inside.y);
+      expect(b.y + b.height).toBeLessThanOrEqual(inside.y + inside.height + 0.5);
+    }
     await expect(page.getByRole('list', { name: 'Headlines' })).toBeHidden();
     await expectTouchTargets(page);
     await page.screenshot({ path: testInfo.outputPath('explore-peek-phone.png') });
@@ -205,6 +214,43 @@ test.describe('desktop layout', () => {
     expect(map.height).toBeLessThanOrEqual(460);
     expect(await page.locator('.explore').evaluate((el) => getComputedStyle(el).maxWidth)).not.toBe('none');
   });
+});
+
+test('the split bar switches the future', async ({ page }) => {
+  await page.goto(URL);
+  await openPanel(page, 'half');
+  await page.getByLabel('Year').fill('2033');
+  const fractured = page.getByRole('button', { name: /Fractured/ });
+  await fractured.click();
+  await expect(fractured).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByLabel('Year')).toHaveValue('2033');
+  await expect(page.locator('.scrub__year')).toHaveText('2033');
+  await expect(page.locator('.scrub__year')).toHaveCSS('background-color', 'rgb(199, 64, 31)');
+});
+
+test('uneven likelihoods (90 / 7 / 3) at 320px: every segment keeps its name and 44px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.route('**/mankind-2040/manifest.json', async (route) => {
+    const res = await route.fetch();
+    const m = await res.json();
+    [90, 7, 3].forEach((percent, i) => (m.futures[i].likelihood.percent = percent));
+    await route.fulfill({ response: res, json: m });
+  });
+  await page.goto(URL);
+  await openPanel(page, 'half');
+  const segs = page.locator('.split__seg');
+  await expect(segs).toHaveCount(3);
+  for (let i = 0; i < 3; i++) {
+    const seg = segs.nth(i);
+    const b = (await seg.boundingBox())!;
+    expect(b.width).toBeGreaterThanOrEqual(44);
+    expect(b.height).toBeGreaterThanOrEqual(44);
+    expect(await seg.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    for (const part of ['.split__title', '.split__odds']) {
+      expect(await seg.locator(part).evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    }
+  }
+  await expectNoHorizontalScroll(page);
 });
 
 test('phone is the only size with the sheet (sanity)', async ({ page }) => {

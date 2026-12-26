@@ -8,14 +8,7 @@
   border-radius: 4px;
 }
 
-.futures {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
-}
-
 .btn,
-.future,
 .link-btn {
   font: inherit;
   color: var(--ink);
@@ -39,36 +32,92 @@
   background: var(--ink);
 }
 
-/* The futures keep a border-and-tint marking (small grey text would not read on ink). */
-.future[aria-pressed='true'] {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
+/* The future bar: one segment per future, as wide as it is likely. */
+.split__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  color: var(--mute);
+  font-size: var(--step--1);
 }
 
-.future {
+.split {
+  display: flex;
+  gap: 3px;
+}
+
+.split__seg {
+  flex-basis: 0;
+  flex-shrink: 1;
+  min-width: 64px;
+  min-height: 56px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
-  min-height: 44px;
-  padding: 8px 12px;
+  justify-content: center;
+  padding: 6px 8px;
+  overflow: hidden;
+  font: inherit;
+  color: #fff;
   text-align: left;
-  background: transparent;
-  border: 2px solid var(--mute);
-  border-radius: 4px;
+  background: var(--tone-fill);
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
 }
 
-.future__title {
-  font-weight: 700;
+/* The selected mark: a 5px ink bar just below the segment, on the page background. */
+.split__seg {
+  position: relative;
+  overflow: visible;
+  margin-bottom: 8px;
 }
 
-.future__odds {
-  font-size: var(--step--1);
-  color: var(--mute);
+.split__seg[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 5px;
+  background: var(--ink);
 }
 
-.future__odds .chip {
-  margin-left: 6px;
+.split__title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.split__odds {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+@media (max-width: 359px) {
+  /* A 64px segment cannot hold "Fractured" at 18px with padding, so give the small ones a little more. */
+  .split__seg {
+    min-width: 72px;
+    padding: 6px 4px;
+  }
+
+  .split__title {
+    font-size: 18px;
+  }
+
+  .split__likely {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
 }
 
 .link-btn {
@@ -117,18 +166,32 @@
   flex: 1;
   min-width: 0;
   min-height: 44px;
-  accent-color: var(--accent);
+  accent-color: var(--tone);
 }
 
+/* The year as a tab torn from the almanac, in the future's colour. */
 .scrub__year {
-  font-size: var(--step-1);
-  font-weight: 700;
+  flex: none;
+  padding: 0 8px;
+  font-family: var(--display);
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1;
+  color: #fff;
+  background: var(--tone-fill);
+  border-radius: 4px;
   font-variant-numeric: tabular-nums;
 }
 
+@media (max-width: 359px) {
+  .scrub__year {
+    font-size: 48px;
+  }
+}
+
 @media (min-width: 768px) {
-  .futures {
-    grid-template-columns: repeat(3, 1fr);
+  .scrub__year {
+    font-size: 88px;
   }
 }
 
