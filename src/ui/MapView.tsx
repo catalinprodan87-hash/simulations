@@ -127,6 +127,75 @@ function addLayers(map: MapLibreMap, tone: Tone) {
 const prefersReducedMotion = () =>
   typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+type Camera = { center: [number, number]; zoom: number };
+type Box = { left: number; top: number; right: number; bottom: number };
+
+/** Room around a person in focus: the ring (23 px), and the name under it. The second is the least a finger needs. */
+const PERSON_ROOM = [
+  { side: 26, under: 34 },
+  { side: 14, under: 14 },
+];
+const AIM_STEP_PX = 6;
+
+/**
+ * Moves a story camera as little as possible so its people in focus are clear of what lies over the map (`covered`, in map
+ * pixels). It zooms out, a quarter step at a time, only when they do not fit at the scene's zoom. The answer is a plain
+ * centre, not a padding, which would stay on the map and shift later moves.
+ */
+export function aimCamera(camera: Camera, people: [number, number][], size: { width: number; height: number }, covered: Box[]): Camera {
+  if (!people.length || !size.width || !size.height) return camera;
+  const mercY = (lat: number) => 0.5 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / (2 * Math.PI);
+  const [lng, lat] = camera.center;
+  for (let zoom = camera.zoom; zoom >= camera.zoom - 3; zoom -= 0.25) {
+    const world = 512 * 2 ** zoom; // the whole world's width in pixels
+    const at = people.map(([pLng, pLat]) => ({
+      x: size.width / 2 + ((pLng - lng) / 360) * world,
+      y: size.height / 2 + (mercY(pLat) - mercY(lat)) * world,
+    }));
+    for (const { side, under } of PERSON_ROOM) {
+      const clear = (dx: number, dy: number) =>
+        at.every(({ x, y }) => {
+          const p = { left: x + dx - side, right: x + dx + side, top: y + dy - side, bottom: y + dy + under };
+          return (
+            p.left >= 0 && p.right <= size.width && p.top >= 0 && p.bottom <= size.height &&
+            covered.every((b) => p.right <= b.left || p.left >= b.right || p.bottom <= b.top || p.top >= b.bottom)
+          );
+        });
+      let best: { dx: number; dy: number; far: number } | undefined;
+      const reach = (px: number) => Math.ceil(px / AIM_STEP_PX) * AIM_STEP_PX;
+      for (let dx = -reach(size.width); dx <= size.width; dx += AIM_STEP_PX)
+        for (let dy = -reach(size.height); dy <= size.height; dy += AIM_STEP_PX) {
+          const far = dx * dx + dy * dy;
+          if ((!best || far < best.far) && clear(dx, dy)) best = { dx, dy, far };
+        }
+      if (!best) continue;
+      if (!best.far) return { center: camera.center, zoom };
+      const y = mercY(lat) - best.dy / world;
+      return {
+        center: [lng - (best.dx / world) * 360, (Math.atan(Math.exp((0.5 - y) * 2 * Math.PI)) * 360) / Math.PI - 90],
+        zoom,
+      };
+    }
+  }
+  return camera;
+}
+
+/** What lies over a phone's story map: the button, the dot key, the zoom buttons, and everything from the credit down (the year). */
+function coveredParts(section: HTMLElement, canvas: HTMLElement): Box[] {
+  const map = canvas.getBoundingClientRect();
+  const boxes = [...section.querySelectorAll('.map__meet, .map__key, .maplibregl-ctrl-top-right .maplibregl-ctrl')].map((el) => {
+    const b = el.getBoundingClientRect();
+    return { left: b.left - map.left, top: b.top - map.top, right: b.right - map.left, bottom: b.bottom - map.top };
+  });
+  const credit = canvas.querySelector('.maplibregl-ctrl-bottom-right')?.getBoundingClientRect();
+  if (credit) {
+    // The credit is empty until the tiles name their sources, so its button's height (44 px and its margin) is always kept free.
+    const top = credit.bottom - Math.max(credit.height, 54) - map.top;
+    boxes.push({ left: 0, top, right: map.width, bottom: map.height });
+  }
+  return boxes;
+}
+
 /**
  * The living map: OpenFreeMap tiles, a drifting crowd built from the population mix, and the named characters.
  * The panel is passed as children, so it keeps working when the map cannot load.
@@ -134,6 +203,7 @@ const prefersReducedMotion = () =>
 export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectFigure, camera, highlight, cameraKey, children }: Props) {
   const { future, year, level } = state;
   const box = useRef<HTMLDivElement>(null);
+  const section = useRef<HTMLElement>(null);
   const mapRef = useRef<MapLibreMap>();
   const [ready, setReady] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
@@ -145,6 +215,17 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
   levelRef.current = level;
   const cameraRef = useRef(camera);
   cameraRef.current = camera;
+  // Joined to a string so a new array of the same ids changes nothing.
+  const highlightKey = highlight?.join('|') ?? '';
+  // Where a story's camera really goes: on phones the people in focus must not end up under the credit, the key or a button.
+  const aim = (to: Camera): Camera => {
+    if (!phoneScreen() || !section.current || !box.current) return to;
+    const ids = highlightKey.split('|');
+    const homes = data.futures[future].characters.filter((c) => ids.includes(c.id)).map((c) => c.home);
+    return aimCamera(to, homes, { width: box.current.clientWidth, height: box.current.clientHeight }, coveredParts(section.current, box.current));
+  };
+  const aimRef = useRef(aim);
+  aimRef.current = aim;
   const tone = futureTone(data.manifest.futures, future);
   const toneRef = useRef(tone);
   toneRef.current = tone;
@@ -193,6 +274,8 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
           tileTimer = undefined;
         });
         m.addControl(new NavigationControl({ showCompass: false }), 'top-right');
+        // The first scene: only now are the controls there to be measured, and nothing has been drawn yet.
+        if (cameraRef.current && phoneScreen()) m.jumpTo(aimRef.current(cameraRef.current), OWN_MOVE);
         // The style, sprites or worker failing before the first load means no map: say so and stop the map.
         // A failed tile (the event names its source) never does: MapLibre keeps the rest of the map.
         m.on('error', (e) => {
@@ -299,15 +382,14 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
   useEffect(() => {
     const map = mapRef.current;
     if (!map || camLng === undefined || camLat === undefined || camZoom === undefined) return;
-    const target = { center: [camLng, camLat] as [number, number], zoom: camZoom };
+    const target = aimRef.current({ center: [camLng, camLat], zoom: camZoom });
     if (prefersReducedMotion()) map.jumpTo(target, OWN_MOVE);
     else map.flyTo({ ...target, essential: true }, OWN_MOVE);
   }, [camLng, camLat, camZoom, cameraKey]);
 
   const anyDead = data.futures[future].characters.some((c) => c.level === level && diedBy(c, year));
 
-  // Named characters at the level in view. The highlight is joined to a string so a new array of the same ids changes nothing.
-  const highlightKey = highlight?.join('|') ?? '';
+  // Named characters at the level in view.
   useEffect(() => {
     if (!ready) return;
     const people = data.futures[future].characters.filter((c) => c.level === level);
@@ -349,7 +431,6 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
   };
 
   // Is the map on screen? On phones people spend most of their time in the panel below it.
-  const section = useRef<HTMLElement>(null);
   const key = useRef<HTMLUListElement>(null);
   const onScreen = useRef(true);
   useEffect(() => {

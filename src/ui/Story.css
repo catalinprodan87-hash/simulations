@@ -2,7 +2,7 @@
   /* The big year's size; its line is 0.8 of it, and half of that line hangs over the map. */
   --year-size: clamp(150px, 15vw, 200px);
   --year-half: calc(var(--year-size) * 0.4);
-  --map-height: min(68vh, 560px);
+  --map-height: max(300px, min(68vh, 560px));
   max-width: 72rem;
   margin: 0 auto;
   padding: 16px var(--gutter) 64px;
@@ -83,7 +83,7 @@
 }
 
 .story__place {
-  font-size: clamp(20px, 2.2vw, 28px);
+  font-size: min(clamp(1.25rem, 2.2vw, 1.75rem), 3.2vw); /* the cap keeps it in its column at large text sizes */
   font-weight: 700;
   line-height: 1.2;
 }
@@ -126,7 +126,7 @@
 .story__seg-fill {
   display: block;
   height: 100%;
-  background: var(--tone-fill);
+  background: var(--tone); /* lighter than the fill in dark mode, so it stands out from --soft */
 }
 
 .story__controls {
@@ -160,11 +160,11 @@
     background: color-mix(in srgb, var(--ink) 8%, transparent);
   }
 
-  /* Ink-filled controls keep their text contrast; the cue is a soft ring. */
+  /* Ink-filled controls keep their text contrast; the cue is a ring. */
   .story__ctl--main:hover,
   .story__aloud[aria-pressed='true']:hover {
     background: var(--ink);
-    box-shadow: 0 0 0 3px var(--soft);
+    box-shadow: 0 0 0 3px var(--mute);
   }
 }
 
@@ -301,8 +301,13 @@
 
 @media (hover: hover) {
   .story__watch:hover {
-    box-shadow: 0 0 0 3px var(--soft);
+    box-shadow: 0 0 0 3px var(--mute);
   }
+}
+
+.story__focus .panel__sub {
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .story__focus .panel__sub:first-child {
@@ -314,7 +319,9 @@
  * The focus details follow and scroll with the page.
  */
 .story--phone {
-  --year-size: clamp(88px, min(38vw, 18vh), 150px);
+  /* 148px is the longest place name (Bucharest), the gap and the gutters; four digits are about twice the font size wide.
+     So every place fits beside the year, and the caption never moves between scenes. */
+  --year-size: clamp(80px, min(38vw, 18vh, (100vw - 148px) / 2), 150px);
   --map-height: max(280px, 40vh);
   max-width: none;
   padding: 0 0 48px;
@@ -323,7 +330,7 @@
 /* A custom property takes any value, so the usual "write it twice" fallback would not work here. */
 @supports (height: 1dvh) {
   .story--phone {
-    --year-size: clamp(88px, min(38vw, 18dvh), 150px);
+    --year-size: clamp(80px, min(38vw, 18dvh, (100vw - 148px) / 2), 150px);
     --map-height: max(280px, 40dvh);
   }
 }
@@ -349,6 +356,11 @@
   height: var(--map-height);
 }
 
+/* No map: only the notice takes room. */
+.story--phone .map:has(.map__notice) {
+  height: auto;
+}
+
 .story--phone .map__canvas {
   height: 100%;
   min-height: 0;
@@ -360,17 +372,17 @@
   padding: 12px var(--gutter) 6px;
 }
 
-/* The year is pulled up over the map; a long place name drops to its own line. */
+/* The year is pulled up over the map, but never so far that the place's line touches it. Very large text wraps the place. */
 .story--phone .story__when {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px 12px;
-  margin-top: -60px;
+  margin-top: max(-60px, calc(1.5rem + 4px - var(--year-size) * 0.8));
   padding: 0 var(--gutter);
 }
 
 .story--phone .story__place {
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 
 .story--phone .story__narration {
@@ -385,6 +397,20 @@
 
 .story--phone .story__focus {
   padding: 0 var(--gutter);
+}
+
+/* The narrowest phones: each control is as wide as its word needs, on one line. Very large text moves a control to its own row. */
+@media (max-width: 359.98px) {
+  .story__controls {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .story__ctl {
+    flex: 1 1 auto;
+    padding: 0 4px;
+    white-space: nowrap;
+  }
 }
 
 @media (min-width: 768px) {
