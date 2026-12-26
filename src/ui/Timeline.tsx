@@ -6,8 +6,9 @@ import type { SimulationData } from '../data/schema';
 import { SPEEDS, YEAR_MS } from '../sim/timeline';
 import type { TimelineAction, TimelineState } from '../sim/timeline';
 import { assumptionReasoning } from '../data/query';
-import { LikelihoodOdds } from './LikelihoodOdds';
-import { LEVEL_NAMES } from './labels';
+import { ConfidenceChip } from './ConfidenceChip';
+import { CONFIDENCE_LABELS, LEVEL_NAMES } from './labels';
+import { futureTone } from './tone';
 import './Timeline.css';
 
 export type TimelineProps = {
@@ -35,24 +36,33 @@ export function Timeline({ data, state, dispatch, part = 'all' }: TimelineProps)
   const current = data.manifest.futures.find((f) => f.id === future);
   const reasoning = assumptionReasoning(data, current?.likelihood.assumption);
 
+  const futureList = data.manifest.futures;
+  const tone = futureTone(futureList, future);
   const futures = (
     <>
-      <div className="futures" role="group" aria-label="Future">
+      <div className="split__label">
+        <span>How likely is each future?</span>
+        {current && <ConfidenceChip confidence={current.likelihood.confidence} />}
+      </div>
+      <div className="split" role="group" aria-label="Future" data-tone={tone}>
         {FUTURE_IDS.map((id) => {
-          const f = data.manifest.futures.find((m) => m.id === id);
+          const f = futureList.find((m) => m.id === id);
           if (!f) return null;
           return (
             <button
               key={id}
               type="button"
-              className="future"
+              className="split__seg"
+              data-tone={futureTone(futureList, id)}
               aria-pressed={future === id}
+              style={{ flexGrow: f.likelihood.percent }}
               onClick={() => dispatch({ type: 'setFuture', future: id })}
             >
-              <span className="future__title">{f.title}</span>
-              <span className="future__odds">
-                <LikelihoodOdds percent={f.likelihood.percent} confidence={f.likelihood.confidence} />
+              <span className="split__title">{f.shortTitle}</span>{' '}
+              <span className="split__odds">
+                {f.likelihood.percent}% <span className="split__likely">likely</span>
               </span>
+              <span className="visually-hidden">, {CONFIDENCE_LABELS[f.likelihood.confidence]}</span>
             </button>
           );
         })}
@@ -82,7 +92,7 @@ export function Timeline({ data, state, dispatch, part = 'all' }: TimelineProps)
   );
   const scrub = (
     <>
-      <div className="scrub">
+      <div className="scrub" data-tone={tone}>
         <button type="button" className="btn" onClick={() => dispatch({ type: playing ? 'pause' : 'play' })}>
           {playing ? 'Pause' : 'Play'}
         </button>
@@ -122,14 +132,14 @@ export function Timeline({ data, state, dispatch, part = 'all' }: TimelineProps)
   if (part === 'rest') {
     return (
       <div className="controls controls--rest">
-        {speeds}
         {futures}
         {levels}
+        {speeds}
       </div>
     );
   }
   return (
-    <div className="controls">
+    <div className="controls" data-tone={tone}>
       {futures}
       {levels}
       {scrub}

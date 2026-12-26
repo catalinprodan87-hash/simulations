@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { vi } from 'vitest';
@@ -11,14 +11,33 @@ const data = makeData();
 describe('Timeline controls', () => {
   it('shows each future with its likelihood and "Speculative", and reveals the reasoning on tap', async () => {
     render(<Timeline data={data} state={initialTimeline()} dispatch={vi.fn()} />, { wrapper: MemoryRouter });
-    expect(screen.getByRole('button', { name: /Boom title.*40% likely.*Speculative/ })).toBeInTheDocument();
-    expect(screen.getAllByText('Speculative')).toHaveLength(3);
+    expect(screen.getByRole('button', { name: /Boom.*40% likely.*Speculative/ })).toBeInTheDocument();
+    expect(screen.getAllByText('Speculative')).toHaveLength(1);
     expect(screen.getByText('Boom title: Plain-English reasoning for odds')).not.toBeVisible();
     await userEvent.click(screen.getByRole('button', { name: /Why these likelihoods\?/ }));
     expect(screen.getByText('Boom title: Plain-English reasoning for odds')).toBeInTheDocument();
     const toggle = screen.getByRole('button', { name: /Why these likelihoods\?/ });
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
     expect(document.getElementById(toggle.getAttribute('aria-controls') ?? '')).toHaveTextContent('Boom title');
+  });
+
+  it('sizes the segments by likelihood in manifest order and tones them by position', () => {
+    render(<Timeline data={data} state={initialTimeline()} dispatch={vi.fn()} />, { wrapper: MemoryRouter });
+    const segs = within(screen.getByRole('group', { name: 'Future' })).getAllByRole('button');
+    expect(segs.map((b) => b.style.flexGrow)).toEqual(['40', '35', '25']);
+    expect(segs.map((b) => b.getAttribute('data-tone'))).toEqual(['1', '2', '3']);
+    expect(segs[0]).toHaveAttribute('aria-pressed', 'true');
+    expect(segs[0]).toHaveClass('split__seg');
+  });
+
+  it('puts the chip in the row above the bar, and orders the rest part Future, Level, Speed', () => {
+    render(<Timeline data={data} state={initialTimeline()} dispatch={vi.fn()} part="rest" />, { wrapper: MemoryRouter });
+    const chip = screen.getByText('Speculative');
+    expect(chip).toHaveClass('chip');
+    const split = document.querySelector('.split') as HTMLElement;
+    expect(chip.compareDocumentPosition(split) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const order = ['Future', 'Level', 'Speed'].map((n) => screen.getByRole('group', { name: n }));
+    for (let i = 0; i < 2; i++) expect(order[i].compareDocumentPosition(order[i + 1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('ends the reasoning with a link to How this works', async () => {
@@ -42,7 +61,7 @@ describe('Timeline controls', () => {
   it('dispatches future, level, speed and year changes', async () => {
     const dispatch = vi.fn();
     render(<Timeline data={data} state={initialTimeline()} dispatch={dispatch} />, { wrapper: MemoryRouter });
-    await userEvent.click(screen.getByRole('button', { name: /Managed title/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Managed/ }));
     await userEvent.click(screen.getByRole('button', { name: 'Romania' }));
     await userEvent.click(screen.getByRole('button', { name: '2x' }));
     fireEvent.change(screen.getByLabelText('Year'), { target: { value: '2033' } });
