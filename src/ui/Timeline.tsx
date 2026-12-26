@@ -37,6 +37,7 @@ export function Timeline({ data, state, dispatch, part = 'all' }: TimelineProps)
   const reasoning = assumptionReasoning(data, current?.likelihood.assumption);
 
   const futureList = data.manifest.futures;
+  const tight = futureList.some((f) => f.likelihood.percent < 15 || f.shortTitle.length > 9);
   const tone = futureTone(futureList, future);
   const futures = (
     <>
@@ -44,7 +45,7 @@ export function Timeline({ data, state, dispatch, part = 'all' }: TimelineProps)
         <span>How likely is each future?</span>
         {current && <ConfidenceChip confidence={current.likelihood.confidence} />}
       </div>
-      <div className="split" role="group" aria-label="Future" data-tone={tone}>
+      <div className={`split${tight ? ' split--tight' : ''}`} role="group" aria-label="Future" data-tone={tone}>
         {FUTURE_IDS.map((id) => {
           const f = futureList.find((m) => m.id === id);
           if (!f) return null;
