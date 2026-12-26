@@ -662,6 +662,8 @@ describe('MapView', () => {
       const { rerender } = render(view({ camera: camA }));
       await mapReady();
       const map = fake.state.last!;
+      expect(map.jumped).toEqual([expect.objectContaining({ center: camA.center, zoom: camA.zoom })]); // the first scene, aimed before it is drawn
+      map.jumped.length = 0;
       rerender(view({ camera: camB }, 'romania'));
       expect(map.flown).toHaveLength(0);
       expect(map.jumped).toEqual([expect.objectContaining({ center: camB.center, zoom: camB.zoom })]);

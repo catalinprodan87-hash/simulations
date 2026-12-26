@@ -363,6 +363,34 @@ for (const [width, height] of PHONES) {
   });
 }
 
+for (const [width, height] of [[844, 390], [1280, 800]] as const) {
+  test(`at ${width}x${height} the people in focus are on the map, clear of the credit and the year`, async ({ page, baseURL }, testInfo) => {
+    test.skip(testInfo.project.name !== (width === 1280 ? 'desktop' : 'phone'), 'one size per project');
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: 'reduce' }); // each scene is in place at once
+    // The first scene, and one whose camera leaves a person outside the map.
+    await page.goto('./#/sim/mankind-2040/story/fractured');
+    await pauseThenMap(page);
+    const get = async (file: string) => (await page.request.get(`${baseURL}simulations/mankind-2040/futures/fractured/${file}.json`)).json();
+    const [people, story] = [(await get('characters')) as Character[], (await get('story')) as { scenes: { focusCharacters: string[] }[] }];
+    for (const n of [1, 12]) {
+      await goToScene(page, n);
+      for (const id of story.scenes[n - 1].focusCharacters) {
+        const person = people.find((c) => c.id === id)!;
+        const over = await page.evaluate((home) => {
+          const m = (window as any).__map;
+          const box = m.getCanvas().getBoundingClientRect();
+          const p = m.project(home);
+          const at = { x: box.left + p.x, y: box.top + p.y };
+          const inside = (r: DOMRect) => at.x > r.left && at.x < r.right && at.y > r.top && at.y < r.bottom;
+          return { onMap: inside(box), under: ['.maplibregl-ctrl-attrib', '.story__year', '.maplibregl-ctrl-top-right .maplibregl-ctrl'].filter((q) => inside(document.querySelector(q)!.getBoundingClientRect())) };
+        }, person.home as [number, number]);
+        expect(over, `${person.name} in scene ${n}`).toEqual({ onMap: true, under: [] });
+      }
+    }
+  });
+}
+
 for (const [from, to] of [[{ width: 640, height: 360 }, { width: 360, height: 640 }], [{ width: 844, height: 390 }, { width: 390, height: 844 }]] as const) {
   test(`turning a phone from ${from.width}x${from.height} aims the scene again, unless the visitor moved the map`, async ({ page, baseURL }, testInfo) => {
     test.skip(testInfo.project.name !== 'phone', 'sets its own sizes');

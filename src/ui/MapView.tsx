@@ -180,7 +180,7 @@ export function aimCamera(camera: Camera, people: [number, number][], size: { wi
   return camera;
 }
 
-/** What lies over a phone's story map: the button, the dot key, the zoom buttons, and everything from the credit down (the year). */
+/** What lies over a story's map: on phones the button and the dot key, everywhere the zoom buttons and everything from the credit down (the year). */
 function coveredParts(section: HTMLElement, canvas: HTMLElement): Box[] {
   const map = canvas.getBoundingClientRect();
   const boxes = [...section.querySelectorAll('.map__meet, .map__key, .maplibregl-ctrl-top-right .maplibregl-ctrl')].map((el) => {
@@ -217,9 +217,10 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
   cameraRef.current = camera;
   // Joined to a string so a new array of the same ids changes nothing.
   const highlightKey = highlight?.join('|') ?? '';
-  // Where a story's camera really goes: on phones the people in focus must not end up under the credit, the key or a button.
+  // Where a story's camera really goes: the people in focus must not end up outside the map, or under the credit, the year,
+  // the key or a button.
   const aim = (to: Camera): Camera => {
-    if (!phoneScreen() || !section.current || !box.current) return to;
+    if (!section.current || !box.current) return to;
     const ids = highlightKey.split('|');
     const homes = data.futures[future].characters.filter((c) => ids.includes(c.id)).map((c) => c.home);
     return aimCamera(to, homes, { width: box.current.clientWidth, height: box.current.clientHeight }, coveredParts(section.current, box.current));
@@ -279,7 +280,7 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
         });
         m.addControl(new NavigationControl({ showCompass: false }), 'top-right');
         // The first scene: only now are the controls there to be measured, and nothing has been drawn yet.
-        if (cameraRef.current && phoneScreen()) m.jumpTo(aimRef.current(cameraRef.current), OWN_MOVE);
+        if (cameraRef.current) m.jumpTo(aimRef.current(cameraRef.current), OWN_MOVE);
         // A visitor's own move (a drag, a pinch, a key, the zoom buttons) carries the event it came from.
         m.on('move', (e) => {
           if ((e as unknown as { originalEvent?: unknown } | undefined)?.originalEvent) visitorMoved.current = true;
