@@ -22,7 +22,9 @@ export type TimelineAction =
   | { type: 'setYear'; year: Year }
   | { type: 'setFuture'; future: FutureId }
   | { type: 'setLevel'; level: Level }
-  | { type: 'setSpeed'; speed: Speed };
+  | { type: 'setSpeed'; speed: Speed }
+  /** Show the view an address names, paused; the speed is the reader's own setting and stays. */
+  | { type: 'open'; view: TimelineState };
 
 export function initialTimeline(): TimelineState {
   return { future: 'ai-boom', year: FIRST_YEAR, level: 'world', playing: false, speed: 1 };
@@ -65,5 +67,7 @@ export function timelineReducer(s: TimelineState, a: TimelineAction): TimelineSt
       return { ...s, level: a.level };
     case 'setSpeed':
       return { ...s, speed: a.speed };
+    case 'open':
+      return { ...a.view, playing: false, speed: s.speed };
   }
 }

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { BottomSheet } from './BottomSheet';
 import { useIsPhone } from './media';
-import { Link, useMatch, useParams, useSearchParams } from 'react-router-dom';
+import { Link, matchPath, useMatch, useParams, useSearchParams } from 'react-router-dom';
 import { loadSimulation } from '../data/load';
 import type { Level, SimulationData } from '../data/schema';
 import { startStateFromParams, timelineReducer } from '../sim/timeline';
@@ -41,6 +41,21 @@ export function ExploreScreen() {
     if (playing || !onExplore) return;
     setParamsRef.current({ future, year: String(year), level }, { replace: true });
   }, [future, year, level, playing]); // onExplore and setParams are left out on purpose (see above)
+
+  // A link to another Explore view, or Back to one, changes only the address: this screen stays, so it opens that view
+  // itself. The browser reports those as popstate; the write above is a replace, which it does not report.
+  useEffect(() => {
+    const onAddress = () => {
+      const [path, search = ''] = window.location.hash.slice(1).split('?');
+      if (matchPath('/sim/:id/explore', path)?.params.id !== id) return;
+      dispatch({ type: 'open', view: startStateFromParams(new URLSearchParams(search)) });
+      setCharacterId(undefined);
+      setChartId(undefined);
+      setFigure(undefined);
+    };
+    window.addEventListener('popstate', onAddress);
+    return () => window.removeEventListener('popstate', onAddress);
+  }, [id]);
 
   const onZoomLevel = useCallback((level: Level) => dispatch({ type: 'setLevel', level }), []);
 

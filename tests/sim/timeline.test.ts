@@ -75,3 +75,9 @@ describe('parseYearParam', () => {
     for (const bad of [null, '', '2025', '2041', '20x0', '2030.5', '-2030', ' 2030', '0x7e0']) expect(parseYearParam(bad)).toBeNull();
   });
 });
+
+it("open shows an address's view, paused, and keeps the reader's speed", () => {
+  const playing = { ...initialTimeline(), playing: true, speed: 2 as const };
+  const view = { ...initialTimeline(), future: 'managed' as const, year: 2035, level: 'romania' as const };
+  expect(timelineReducer(playing, { type: 'open', view })).toEqual({ future: 'managed', year: 2035, level: 'romania', playing: false, speed: 2 });
+});

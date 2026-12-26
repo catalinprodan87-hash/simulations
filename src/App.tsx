@@ -1,6 +1,6 @@
 import { Component, useEffect, useRef } from 'react';
 import type { ErrorInfo, ReactNode } from 'react';
-import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { HashRouter, Outlet, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { HomePage } from './shell/HomePage';
 import { AboutScreen } from './ui/About';
 import { CompareScreen } from './ui/CompareView';
@@ -44,14 +44,32 @@ function RouteEffects() {
     if (previous.current === pathname) return; // first load: leave focus and scroll alone
     previous.current = pathname;
     window.scrollTo(0, 0);
-    const h1 = document.querySelector('h1');
-    if (h1) {
+    const focusTitle = () => {
+      const h1 = document.querySelector('h1');
+      if (!h1) return null;
       if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1');
       h1.focus({ preventScroll: true });
-    }
+      return h1;
+    };
+    let title = focusTitle();
+    // Most screens swap their loading title for the real one when the data arrives. The browser then drops focus on the
+    // body, so give it to the new title, unless the reader has moved on meanwhile.
+    const swaps = new MutationObserver(() => {
+      if (title?.isConnected) return;
+      if (document.activeElement === document.body) title = focusTitle();
+      else swaps.disconnect();
+    });
+    swaps.observe(document.body, { childList: true, subtree: true });
+    return () => swaps.disconnect();
   }, [pathname]);
 
   return null;
+}
+
+/** Another simulation in the address starts its screen afresh: no data, error or open sheet of the last one stays behind. */
+function Simulation() {
+  const { id } = useParams();
+  return <Outlet key={id} />;
 }
 
 /** Last resort: a screen that throws while rendering shows this instead of a white page. */
@@ -91,14 +109,16 @@ export function App() {
       <HashRouter>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/sim/:id" element={<SimEntry />} />
-          <Route path="/sim/:id/explore" element={<ExploreScreen />} />
-          <Route path="/sim/:id/compare" element={<CompareScreen />} />
-          <Route path="/sim/:id/story/:future" element={<StoryScreen />} />
-          <Route path="/sim/:id/you" element={<Your2040Screen />} />
-          <Route path="/sim/:id/reality" element={<RealityCheckScreen />} />
-          <Route path="/sim/:id/about" element={<AboutScreen />} />
-          <Route path="/sim/:id/*" element={<NotFound />} />
+          <Route path="/sim/:id" element={<Simulation />}>
+            <Route index element={<SimEntry />} />
+            <Route path="explore" element={<ExploreScreen />} />
+            <Route path="compare" element={<CompareScreen />} />
+            <Route path="story/:future" element={<StoryScreen />} />
+            <Route path="you" element={<Your2040Screen />} />
+            <Route path="reality" element={<RealityCheckScreen />} />
+            <Route path="about" element={<AboutScreen />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
         <RouteEffects />
