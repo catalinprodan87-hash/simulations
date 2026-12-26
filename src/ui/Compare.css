@@ -52,7 +52,7 @@
 .compare__col {
   min-width: 0;
   padding: 16px;
-  border: 2px solid var(--soft);
+  border: 2px solid var(--ink);
   border-top: 6px solid var(--tone-fill);
   border-radius: 4px;
   background: var(--surface);

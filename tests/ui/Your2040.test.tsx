@@ -124,6 +124,13 @@ describe('Your2040', () => {
 });
 
 describe('Your2040Screen', () => {
+  it('gives each result column its future\'s tone, by position', async () => {
+    const user = setup();
+    await fill(user, '30–44', 'Office and admin', 'Bucharest');
+    const cols = screen.getAllByRole('listitem').filter((li) => li.classList.contains('you__col'));
+    expect(cols.map((c) => c.getAttribute('data-tone'))).toEqual(['1', '2', '3']);
+  });
+
   it('shows the form when the simulation has archetypes', async () => {
     const data = makeData();
     data.archetypes = [archetype];

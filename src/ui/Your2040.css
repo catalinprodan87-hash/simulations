@@ -7,7 +7,7 @@
 .you__group {
   margin: 0;
   padding: 12px 14px;
-  border: 2px solid var(--soft);
+  border: 2px solid var(--ink);
   border-radius: 4px;
   background: var(--surface);
   min-width: 0;
@@ -41,16 +41,22 @@
   width: 20px;
   height: 20px;
   margin: 0;
-  accent-color: var(--accent);
+  accent-color: var(--ink);
 }
 
 .you__option:has(input:checked) {
-  border-color: var(--accent);
+  color: var(--paper);
+  background: var(--ink);
   font-weight: 600;
 }
 
+/* The control sits on the dark pressed fill, so it flips to the light colour. */
+.you__option:has(input:checked) input {
+  accent-color: var(--paper);
+}
+
 .you__option:has(input:focus-visible) {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
 }
 
@@ -60,18 +66,19 @@
   justify-self: start;
   font: inherit;
   font-weight: 700;
-  color: var(--surface);
-  background: var(--accent);
-  border: 2px solid var(--accent);
+  color: var(--paper);
+  background: var(--ink);
+  border: 2px solid var(--ink);
   border-radius: 4px;
   cursor: pointer;
 }
 
 .you__heading {
   margin: 0 0 8px;
+  font-family: var(--display);
   font-size: var(--step-2);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  line-height: 1.05;
 }
 
 .you__heading:focus {

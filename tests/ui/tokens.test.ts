@@ -82,3 +82,22 @@ for (const [mode, m] of Object.entries(modes)) {
     }
   });
 }
+
+describe('Reality check badge colours', () => {
+  const rcss = readFileSync('src/ui/Reality.css', 'utf8');
+  const colour = (cls: string, from = 0) => {
+    const at = rcss.indexOf(`.reality__badge--${cls} {`, from);
+    return /color:\s*(#[0-9a-fA-F]{6})/.exec(rcss.slice(at, rcss.indexOf('}', at)))?.[1];
+  };
+  const darkFrom = rcss.indexOf('prefers-color-scheme: dark');
+  for (const cls of ['close', 'off']) {
+    it(`${cls} reaches 4.5:1 on --surface in light and dark`, () => {
+      const light = colour(cls);
+      const dark = colour(cls, darkFrom);
+      expect(light, 'light colour').toBeDefined();
+      expect(dark, 'dark colour').toBeDefined();
+      expect(contrast(light!, prop(modes.light.root, 'surface')!)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(dark!, prop(modes.dark.root, 'surface')!)).toBeGreaterThanOrEqual(4.5);
+    });
+  }
+});
