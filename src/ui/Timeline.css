@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 12px;
   padding: 16px;
-  background: var(--paper);
+  background: var(--surface);
   border: 2px solid var(--ink);
   border-radius: 4px;
 }
@@ -20,6 +20,8 @@
   font: inherit;
   color: var(--ink);
   cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .btn {
@@ -27,15 +29,20 @@
   min-width: 44px;
   padding: 0 16px;
   background: transparent;
-  border: 2px solid var(--line);
+  border: 2px solid var(--ink);
   border-radius: 4px;
-  font-weight: 650;
+  font-weight: 600;
 }
 
-.btn[aria-pressed='true'],
+.btn[aria-pressed='true'] {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+/* The futures keep a border-and-tint marking (small grey text would not read on ink). */
 .future[aria-pressed='true'] {
-  border-color: var(--cobalt);
-  background: color-mix(in srgb, var(--cobalt) 12%, transparent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 .future {
@@ -47,7 +54,7 @@
   padding: 8px 12px;
   text-align: left;
   background: transparent;
-  border: 2px solid var(--line);
+  border: 2px solid var(--mute);
   border-radius: 4px;
 }
 
@@ -57,7 +64,7 @@
 
 .future__odds {
   font-size: var(--step--1);
-  color: var(--slate);
+  color: var(--mute);
 }
 
 .future__odds .badge {
@@ -70,9 +77,9 @@
   padding: 0;
   background: none;
   border: 0;
-  color: var(--cobalt);
+  color: var(--accent);
   font-size: var(--step--1);
-  font-weight: 650;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -80,8 +87,8 @@
 .why {
   margin: 0;
   padding: 12px;
-  border-left: 3px solid var(--cobalt);
-  color: var(--slate);
+  border-left: 3px solid var(--accent);
+  color: var(--mute);
   font-size: var(--step--1);
 }
 
@@ -110,12 +117,12 @@
   flex: 1;
   min-width: 0;
   min-height: 44px;
-  accent-color: var(--cobalt);
+  accent-color: var(--accent);
 }
 
 .scrub__year {
   font-size: var(--step-1);
-  font-weight: 800;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 

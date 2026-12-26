@@ -355,6 +355,38 @@ describe('validateSimulation', () => {
     expect(errorsFor(dir).join('\n')).toMatch(/manifest\.json: futures\.1\.likelihood/);
   });
 
+  it('a future without a tagline → schema error naming "futures.1.tagline"', () => {
+    const dir = copyFixture();
+    mutate(dir, 'manifest.json', (d) => {
+      delete d.futures[1].tagline;
+    });
+    expect(errorsFor(dir).join('\n')).toContain('futures.1.tagline');
+  });
+
+  it('a shortTitle over 12 characters is rejected; exactly 12 passes', () => {
+    const dir = copyFixture();
+    mutate(dir, 'manifest.json', (d) => {
+      d.futures[0].shortTitle = 'x'.repeat(13);
+    });
+    expect(errorsFor(dir).join('\n')).toContain('futures.0.shortTitle');
+    mutate(dir, 'manifest.json', (d) => {
+      d.futures[0].shortTitle = 'x'.repeat(12);
+    });
+    expect(errorsFor(dir).join('\n')).not.toContain('futures.0.shortTitle');
+  });
+
+  it('a tagline over 60 characters is rejected; exactly 60 passes', () => {
+    const dir = copyFixture();
+    mutate(dir, 'manifest.json', (d) => {
+      d.futures[0].tagline = 'x'.repeat(61);
+    });
+    expect(errorsFor(dir).join('\n')).toContain('futures.0.tagline');
+    mutate(dir, 'manifest.json', (d) => {
+      d.futures[0].tagline = 'x'.repeat(60);
+    });
+    expect(errorsFor(dir).join('\n')).not.toContain('futures.0.tagline');
+  });
+
   it('2026 values differ between futures → "2026 differs between futures"', () => {
     const dir = copyFixture();
     mutate(dir, 'futures/fractured/indicators.json', (d) => {

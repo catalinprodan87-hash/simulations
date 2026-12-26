@@ -13,6 +13,8 @@
     {
       "id": "ai-boom",
       "title": "AI Boom, Uneven Gains",
+      "shortTitle": "AI Boom",
+      "tagline": "Fast AI and strong growth, but jobs and wealth concentrate.",
       "summary": "AI spreads fast and the economy grows strongly, but jobs and wealth concentrate, births fall further and loneliness rises.",
       "likelihood": {
         "percent": 40,
@@ -23,6 +25,8 @@
     {
       "id": "fractured",
       "title": "Fractured World",
+      "shortTitle": "Fractured",
+      "tagline": "Wars, energy shocks and rival blocs slow growth and AI.",
       "summary": "Wars, energy shocks and rival blocs slow growth and AI; migration pressure is high and Romania sits on a tense border.",
       "likelihood": {
         "percent": 35,
@@ -33,6 +37,8 @@
     {
       "id": "managed",
       "title": "Managed Transition",
+      "shortTitle": "Managed",
+      "tagline": "Steady AI, better-shared gains, fast-growing clean energy.",
       "summary": "AI arrives steadily and its gains are shared better; clean energy grows fast, safety nets adapt and happiness holds up.",
       "likelihood": {
         "percent": 25,

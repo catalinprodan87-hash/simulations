@@ -14,8 +14,10 @@
   align-items: center;
   min-height: 44px;
   font-size: var(--step--1);
-  font-weight: 650;
-  color: var(--cobalt);
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .compare__controls {
@@ -27,7 +29,7 @@
   flex-direction: column;
   gap: 4px;
   font-size: var(--step--1);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .compare__pick select {
@@ -36,8 +38,8 @@
   font: inherit;
   font-size: max(16px, var(--step--1)); /* under 16px iOS zooms the page when the select is focused */
   color: var(--ink);
-  background: var(--paper);
-  border: 2px solid var(--line);
+  background: var(--surface);
+  border: 2px solid var(--ink);
   border-radius: 4px;
 }
 
@@ -50,22 +52,22 @@
 .compare__col {
   min-width: 0;
   padding: 16px;
-  border: 2px solid var(--line);
+  border: 2px solid var(--soft);
   border-radius: 4px;
-  background: var(--paper);
+  background: var(--surface);
 }
 
 .compare__title {
   margin: 0;
   font-size: var(--step-1);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 .compare__odds {
   margin: 2px 0 12px;
   font-size: var(--step--1);
-  color: var(--slate);
+  color: var(--mute);
 }
 
 .compare__odds .badge {
@@ -81,8 +83,8 @@
 }
 
 .compare__row--big {
-  background: color-mix(in srgb, var(--cobalt) 8%, transparent);
-  border-left: 4px solid var(--cobalt);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border-left: 4px solid var(--accent);
   padding-left: 8px;
 }
 
@@ -90,16 +92,16 @@
   display: block;
   padding-top: 6px;
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--cobalt);
+  color: var(--accent);
 }
 
 .compare__person p {
   margin: 0;
   font-size: var(--step--1);
-  color: var(--slate);
+  color: var(--mute);
 }
 
 @media (min-width: 768px) {
@@ -129,5 +131,5 @@
 .compare__none {
   margin: 0;
   font-size: var(--step--1);
-  color: var(--slate);
+  color: var(--mute);
 }

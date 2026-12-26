@@ -5,7 +5,7 @@
 .panel__title {
   margin: 0 0 12px;
   font-size: var(--step-2);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
@@ -13,14 +13,14 @@
 .panel__sub {
   margin: 28px 0 8px;
   font-size: var(--step-0);
-  font-weight: 750;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--slate);
+  color: var(--mute);
 }
 
 .panel__empty {
-  color: var(--slate);
+  color: var(--mute);
 }
 
 .headlines,
@@ -41,16 +41,16 @@
   flex-direction: column;
   gap: 2px;
   padding-left: 12px;
-  border-left: 3px solid var(--cobalt);
+  border-left: 3px solid var(--accent);
 }
 
 .headline span {
-  color: var(--slate);
+  color: var(--mute);
   font-size: var(--step--1);
 }
 
 .indicators {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--soft);
 }
 
 .indicator,
@@ -65,7 +65,7 @@
   text-align: left;
   background: none;
   border: 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--soft);
   cursor: pointer;
 }
 
@@ -77,7 +77,7 @@
 
 .indicator:hover,
 .person:hover {
-  background: color-mix(in srgb, var(--cobalt) 8%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
 .indicator__value {
@@ -88,15 +88,15 @@
 
 .indicator__value small {
   font-weight: 400;
-  color: var(--slate);
+  color: var(--mute);
 }
 
 .indicator__value--none {
-  color: var(--slate);
+  color: var(--mute);
 }
 
 .indicator__arrow {
-  color: var(--cobalt);
+  color: var(--accent);
 }
 
 .person {
@@ -109,7 +109,7 @@
 }
 
 .person__update {
-  color: var(--slate);
+  color: var(--mute);
   font-size: var(--step--1);
 }
 
@@ -133,7 +133,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 16px var(--gutter) 24px;
-  background: var(--paper);
+  background: var(--surface);
   border-top: 3px solid var(--ink);
   border-radius: 8px 8px 0 0;
 }
@@ -159,12 +159,12 @@
 .sheet__title {
   margin: 0;
   font-size: var(--step-1);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .card__meta {
   margin: 0 0 8px;
-  color: var(--slate);
+  color: var(--mute);
   font-weight: 600;
 }
 
@@ -176,7 +176,7 @@
 }
 
 .card__profile dt {
-  color: var(--slate);
+  color: var(--mute);
 }
 
 .card__profile dd {
@@ -198,36 +198,36 @@
   grid-template-columns: 3.2rem 1fr;
   gap: 8px;
   padding: 8px 8px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--soft);
   font-size: var(--step--1);
 }
 
 .life__item--now {
-  background: color-mix(in srgb, var(--cobalt) 14%, transparent);
-  border-left: 3px solid var(--cobalt);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-left: 3px solid var(--accent);
   font-weight: 600;
 }
 
 .life__year {
-  font-weight: 750;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .figure {
   padding: 12px;
-  border: 2px dashed var(--line);
+  border: 2px dashed var(--soft);
   border-radius: 4px;
 }
 
 .figure__tag {
   margin: 0 0 4px;
   font-size: var(--step--1);
-  color: var(--slate);
+  color: var(--mute);
 }
 
 .figure__line {
   margin: 0;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .sheet:focus {
