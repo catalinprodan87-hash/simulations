@@ -27,6 +27,17 @@ vi.mock('../../src/ui/MapView', () => ({
     );
   }),
 }));
+// The real caption, with every render recorded, so a test can see one that lasts a single frame.
+const captions = vi.hoisted(() => ({ calls: [] as { text: string; speaking?: number }[] }));
+vi.mock('../../src/ui/StoryCaption', async (original) => {
+  const { StoryCaption } = await original<typeof import('../../src/ui/StoryCaption')>();
+  return {
+    StoryCaption: (props: { text: string; speaking?: number }) => {
+      captions.calls.push(props);
+      return <StoryCaption {...props} />;
+    },
+  };
+});
 const lastMap = () => map.calls[map.calls.length - 1];
 
 const scene = (over: Partial<StoryScene>): StoryScene => ({
@@ -65,6 +76,7 @@ const live = () => document.querySelector('[aria-live="polite"]') as HTMLElement
 
 beforeEach(() => {
   map.calls.length = 0;
+  captions.calls.length = 0;
   vi.useFakeTimers();
   // Testing Library spots fake timers by the global `jest`; give it vitest's clock so user-event does not wait forever.
   vi.stubGlobal('jest', { advanceTimersByTime: vi.advanceTimersByTime.bind(vi) });
@@ -357,6 +369,7 @@ class FakeUtterance {
   lang = '';
   rate = 1;
   voice: unknown = null;
+  onstart: (() => void) | null = null;
   onend: (() => void) | null = null;
   onerror: ((e: { error: string }) => void) | null = null;
   constructor(public text: string) {}
@@ -734,6 +747,144 @@ describe('StoryPlayer read aloud: waiting and restarts', () => {
     expect(sp.log.spoken.length).toBe(n);
     expect(sp.texts()).not.toContain('Second narration.');
     expect(sp.synth.resume).toHaveBeenCalledTimes(r); // the deferred speak never ran at all
+  });
+});
+
+describe('StoryPlayer read aloud: the lit-up sentence', () => {
+  const THREE = [
+    scene({ narration: 'First one. Second one. Third one.' }),
+    scene({ year: 2030, narration: 'Fourth one. Fifth one. Sixth one.' }),
+  ];
+  type Speech = ReturnType<typeof installSpeech>;
+  /** Utterance `i` of everything spoken so far starts: 0 is the intro, 1 the first sentence. */
+  const start = (sp: Speech, i: number) => act(() => sp.log.spoken[i].onstart?.());
+  const region = () => document.querySelector('.story__narration') as HTMLElement;
+  const withClass = (c: string) => [...region().querySelectorAll(`.${c}`)].map((e) => e.textContent);
+  const lit = () => withClass('sentence--lit');
+  const past = () => withClass('sentence--past');
+  const expectPlain = () => {
+    expect(lit()).toEqual([]);
+    expect(past()).toEqual([]);
+  };
+  const press = (name: string) => screen.getByRole('button', { name });
+  /** Read aloud is on and the second sentence is being spoken. */
+  async function speakingSecond(voices?: Parameters<typeof installSpeech>[0]) {
+    const sp = installSpeech(voices);
+    const { user } = setup(THREE);
+    await user.click(toggle());
+    start(sp, 2);
+    expect(lit()).toEqual(['Second one.']);
+    return { sp, user };
+  }
+
+  it('lights nothing before speech starts, nor while the year and place are spoken', async () => {
+    const sp = installSpeech();
+    const { user } = setup(THREE);
+    expectPlain();
+    await user.click(toggle());
+    expectPlain();
+    start(sp, 0);
+    expectPlain();
+  });
+
+  it('lights the sentence being spoken, dims the earlier ones, and holds it until the next one starts', async () => {
+    const { sp } = await speakingSecond();
+    expect(past()).toEqual(['First one.']);
+    act(() => sp.log.spoken[2].onend?.());
+    expect(lit()).toEqual(['Second one.']);
+    start(sp, 3);
+    expect(lit()).toEqual(['Third one.']);
+    expect(past()).toEqual(['First one.', 'Second one.']);
+  });
+
+  it('clears when the last sentence ends', async () => {
+    const { sp } = await speakingSecond();
+    start(sp, 3);
+    sp.finishAll();
+    expectPlain();
+  });
+
+  it.each(['Pause', 'Next scene', 'Read aloud'])('clears on "%s", and a late start from the cancelled speech lights nothing', async (name) => {
+    const { sp, user } = await speakingSecond();
+    const old = [...sp.log.spoken];
+    await user.click(press(name));
+    expectPlain();
+    act(() => old.forEach((u) => u.onstart?.()));
+    expectPlain();
+  });
+
+  it('after Next, the new scene lights its own sentences', async () => {
+    const { sp, user } = await speakingSecond();
+    const n = sp.log.spoken.length;
+    await user.click(press('Next scene'));
+    start(sp, n + 1);
+    expect(lit()).toEqual(['Fourth one.']);
+  });
+
+  it('clears on an error', async () => {
+    const { sp } = await speakingSecond();
+    act(() => sp.log.spoken[2].onerror?.({ error: 'not-allowed' }));
+    expectPlain();
+  });
+
+  it('clears when the tab is hidden', async () => {
+    await speakingSecond();
+    act(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    expectPlain();
+  });
+
+  it('an engine that never reports a start lights nothing, and the last end still finishes the scene', async () => {
+    const sp = installSpeech();
+    const { user } = setup(THREE);
+    await user.click(toggle());
+    advance(5_000);
+    expectPlain();
+    sp.finishAll();
+    expectPlain();
+    advance(5_500); // the scene's own 10 s: without the end it would wait for the cap
+    expect(caption()).toHaveTextContent('2030 · World');
+  });
+
+  it('when the stall cap moves the story on, not even the first render of the new caption is lit', async () => {
+    await speakingSecond();
+    advance(10_000 + MAX_SPEECH_WAIT_MS + 500); // no end event ever comes
+    expect(caption()).toHaveTextContent('2030 · World');
+    const renders = captions.calls.filter((c) => c.text === THREE[1].narration);
+    expect(renders.length).toBeGreaterThan(0);
+    expect(renders.map((c) => c.speaking).filter((n) => n !== undefined)).toEqual([]);
+    expectPlain();
+  });
+
+  it('after the local-voice retry only the starts of the retry count', async () => {
+    const { sp } = await speakingSecond([
+      { lang: 'en-GB', name: 'Libby Online (Natural)', voiceURI: 'net', localService: false },
+      { lang: 'en-GB', name: 'Daniel', voiceURI: 'dan', localService: true },
+    ]);
+    const n = sp.log.spoken.length;
+    act(() => sp.log.spoken[2].onerror?.({ error: 'network' }));
+    expectPlain(); // at once, before the retry speaks
+    advance(0);
+    expect(sp.log.spoken.length).toBe(n * 2);
+    start(sp, 3); // the failed run
+    expectPlain();
+    start(sp, n + 1);
+    expect(lit()).toEqual(['First one.']);
+  });
+
+  it('leaves the live region\'s text and politeness alone', async () => {
+    const sp = installSpeech();
+    const { user } = setup(THREE);
+    const text = '2026, World. First one. Second one. Third one.';
+    expect(region().textContent).toBe(text);
+    await user.click(toggle());
+    const before = { text: region().textContent, live: region().getAttribute('aria-live') };
+    expect(before).toEqual({ text, live: 'off' });
+    start(sp, 2);
+    expect(lit()).toEqual(['Second one.']);
+    expect({ text: region().textContent, live: region().getAttribute('aria-live') }).toEqual(before);
   });
 });
 

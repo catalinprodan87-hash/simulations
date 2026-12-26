@@ -13,6 +13,7 @@ import { LikelihoodOdds } from './LikelihoodOdds';
 import { IndicatorChart } from './IndicatorChart';
 import { MapView } from './MapView';
 import { Sheet } from './Sheet';
+import { StoryCaption } from './StoryCaption';
 import { LEVEL_NAMES, formatValue } from './labels';
 import { useIsPhone } from './media';
 import { ConfidenceChip } from './ConfidenceChip';
@@ -127,6 +128,11 @@ export function StoryPlayer({ id, data, future }: Props) {
   // nothing speaks and the flag waits: the next run (Play, Watch again, closing a sheet) then speaks synchronously, which is
   // fine because each of those is a click too.
   const fromGesture = useRef(false);
+  // The chunk being spoken, from its utterance's start event: 0 is the year and place, n is sentence n - 1 of the caption.
+  // Undefined when nothing is spoken, or when the browser never reports a start (then nothing lights up).
+  // It carries the scene run it was started in: a new scene renders once before the cleanup below clears the old chunk.
+  const [speaking, setSpeaking] = useState<{ chunk: number; index: number; run: number }>();
+  const speakingChunk = speaking?.index === sceneIndex && speaking.run === sceneRun ? speaking.chunk : undefined;
   useEffect(() => {
     if (!speakNow) return;
     const synth = window.speechSynthesis;
@@ -139,7 +145,11 @@ export function StoryPlayer({ id, data, future }: Props) {
     const run = (voice: SpeechSynthesisVoice | undefined, canRetry: boolean) => {
       const mine = ++attempt;
       const alive = () => live && mine === attempt;
-      const done = () => alive() && dispatch({ type: 'speechDone' });
+      const done = () => {
+        if (!alive()) return;
+        setSpeaking(undefined);
+        dispatch({ type: 'speechDone' });
+      };
       held.length = 0;
       speakingVoice.current = voice;
       chunks.forEach((text, i) => {
@@ -147,11 +157,15 @@ export function StoryPlayer({ id, data, future }: Props) {
         u.lang = voice ? voice.lang.replace('_', '-') : 'en-GB';
         u.rate = 1;
         if (voice) u.voice = voice;
+        u.onstart = () => {
+          if (alive()) setSpeaking({ chunk: i, index: sceneIndex, run: sceneRun });
+        };
         u.onerror = (e) => {
           if (!alive()) return;
           // A network voice that fails (offline): try the scene once more with the best voice on the device.
           if (canRetry && voice?.localService === false && (e.error === 'network' || e.error === 'synthesis-failed')) {
             attempt++;
+            setSpeaking(undefined);
             networkFailed.current = true;
             synth.cancel();
             const local = pickVoice(voices.current.filter((v) => v.localService !== false), chosenRef.current);
@@ -178,6 +192,7 @@ export function StoryPlayer({ id, data, future }: Props) {
       live = false;
       timers.forEach(clearTimeout);
       held.length = 0;
+      setSpeaking(undefined);
       synth.cancel();
     };
   }, [speakNow, sceneIndex, sceneRun, scenes, voiceRun]);
@@ -320,7 +335,7 @@ export function StoryPlayer({ id, data, future }: Props) {
                   <span className="visually-hidden">
                     {year}, {LEVEL_NAMES[level]}.{' '}
                   </span>
-                  {scene.narration}
+                  <StoryCaption text={scene.narration} speaking={speakingChunk ? speakingChunk - 1 : undefined} />
                 </p>
               </>
             )}

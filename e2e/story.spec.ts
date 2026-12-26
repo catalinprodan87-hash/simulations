@@ -317,3 +317,52 @@ test('read aloud: the voice picker lists the device voices, looks right and reme
   await expect.poll(() => page.evaluate(() => localStorage.getItem('simulations.voice'))).toBeNull();
   expect(errors).toEqual([]);
 });
+
+test('read aloud: the lit sentence follows the voice', async ({ page }, testInfo) => {
+  await page.unroute('**/futures/ai-boom/story.json');
+  await page.addInitScript(() => {
+    class FakeUtterance {
+      lang = '';
+      rate = 1;
+      voice = null;
+      onstart: (() => void) | null = null;
+      onend: (() => void) | null = null;
+      onerror: ((e: unknown) => void) | null = null;
+      constructor(public text: string) {}
+    }
+    // The queue stays on window, so the test says when each chunk starts.
+    (window as any).__queue = [];
+    (window as any).SpeechSynthesisUtterance = FakeUtterance;
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: {
+        getVoices: () => [],
+        speak: (u: FakeUtterance) => (window as any).__queue.push(u),
+        cancel: () => ((window as any).__queue = []),
+      },
+    });
+  });
+  const errors = watchErrors(page);
+  await page.goto('./#/sim/mankind-2040/story/ai-boom');
+  await mapReady(page);
+  await page.getByRole('button', { name: 'Read aloud' }).click();
+  await expect.poll(() => page.evaluate(() => (window as any).__queue.length)).toBeGreaterThan(2);
+  const start = (i: number) => page.evaluate((n) => (window as any).__queue[n].onstart(), i);
+  const sentences = await page.locator('.story__narration .sentence').allTextContents();
+  const lit = page.locator('.sentence--lit');
+  await expect(lit).toHaveCount(0);
+
+  await start(1); // chunk 0 is the year and place
+  await expect(lit).toHaveText([sentences[0]]);
+  await start(2);
+  await expect(lit).toHaveText([sentences[1]]);
+  await expect(page.locator('.sentence--past')).toHaveText([sentences[0]]);
+  await expectNoHorizontalScroll(page);
+  await page.waitForTimeout(300); // the fade is over
+  await snapshot(page, testInfo, 'story-lit-sentence');
+
+  await page.getByRole('button', { name: 'Pause' }).click();
+  await expect(lit).toHaveCount(0);
+  await expect(page.locator('.sentence--past')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
