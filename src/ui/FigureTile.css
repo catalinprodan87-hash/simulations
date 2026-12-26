@@ -1,7 +1,4 @@
-/* The homepage's cards use the names .tiles and .tile too, and every stylesheet is loaded on every screen. So these rules
-   name the screens and the button they are for: they must not reach the cards, nor the cards' rules win here. */
-.panel .tiles,
-.story .tiles {
+.tiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
   gap: 10px 14px;
@@ -10,12 +7,11 @@
   list-style: none;
 }
 
-.panel .tiles > li,
-.story .tiles > li {
+.tiles > li {
   min-width: 0;
 }
 
-button.tile {
+.tile {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -34,7 +30,7 @@ button.tile {
   cursor: pointer;
 }
 
-button.tile:hover {
+.tile:hover {
   background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 

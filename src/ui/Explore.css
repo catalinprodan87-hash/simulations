@@ -33,8 +33,11 @@
 }
 
 .explore__status--error {
-  color: var(--danger);
+  margin: 12px 0 0;
+  font-size: var(--step-1);
   font-weight: 600;
+  line-height: 1.4;
+  color: var(--danger);
 }
 
 .explore__compare {
@@ -91,13 +94,29 @@
   font-weight: 600;
 }
 
-/* Nothing loaded, so there is no map to leave room for: the title gets its full size and may wrap. */
-.explore--phone:has(> .explore__status--error) .explore__head {
-  grid-template-rows: 44px auto;
+/* Nothing loaded, on any screen: the same big title and message as the not-found page, with no map to leave room for. */
+.explore:has(> .explore__status--error) .explore__head {
+  display: block;
   height: auto;
+  margin: 0;
 }
 
-.explore--phone:has(> .explore__status--error) .explore__title {
-  font-size: clamp(2rem, 7vw, 3rem);
-  line-height: 1;
+.explore:has(> .explore__status--error) .explore__title {
+  padding-bottom: 0.08em;
+  font-size: var(--step-page);
+  line-height: 0.9;
+}
+
+/* The phone layout has no page padding of its own, so an error page brings back the usual one. */
+.explore--phone:has(> .explore__status--error) {
+  padding: 16px var(--gutter) 64px;
+}
+
+.explore--phone:has(> .explore__status--error) .explore__head {
+  padding: 0;
+}
+
+.explore--phone .explore__status--error {
+  margin: 12px 0 0;
+  padding: 0;
 }

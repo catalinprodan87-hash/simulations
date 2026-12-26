@@ -289,6 +289,12 @@ for (const longTitles of [false, true]) {
   }
 }
 
+for (const width of [320, 360]) {
+  test(`uneven likelihoods (90 / 7 / 3) at ${width}px with 12-character titles, web fonts blocked: names and percentages stay inside their segment`, async ({ page }) => {
+    await expectSegmentsHold(page, width, [90, 7, 3], ['Uncontrolled', 'Fragmentedly', 'Managedwisel'], 'blocked');
+  });
+}
+
 for (const fonts of ['real', 'blocked'] as const) {
   for (const width of [320, 360]) {
     test(`20 / 20 / 60 with three 9-character titles at ${width}px, web fonts ${fonts}: names and percentages stay inside their segment`, async ({ page }) => {
@@ -311,11 +317,13 @@ test('the selected future: its mark sits 3px under the segment, and the focus ri
     return {
       gap: -parseFloat(mark.bottom) - parseFloat(mark.height),
       ring: ring.outlineStyle,
+      colour: ring.outlineColor,
       ringOuterEdge: parseFloat(ring.outlineOffset) + parseFloat(ring.outlineWidth),
     };
   });
   expect(look.gap).toBe(3);
   expect(look.ring).toBe('solid');
+  expect(look.colour).toBe('rgb(255, 255, 255)');
   // Outside the segment the mark and the next segment would cover part of the ring.
   expect(look.ringOuterEdge).toBeLessThanOrEqual(0);
 });
@@ -327,6 +335,8 @@ test('hovering a pressed button rings it in --mute, a colour that can be seen', 
   await expect(pressed).toHaveAttribute('aria-pressed', 'true');
   await pressed.hover();
   await expect(pressed).toHaveCSS('box-shadow', 'rgb(87, 89, 127) 0px 0px 0px 3px');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(pressed).toHaveCSS('box-shadow', 'rgb(174, 176, 210) 0px 0px 0px 3px');
 });
 
 test('phone is the only size with the sheet (sanity)', async ({ page }) => {

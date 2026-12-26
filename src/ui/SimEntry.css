@@ -19,8 +19,8 @@
 
 .entry__title {
   margin: 8px 0 0;
-  /* The vw cap keeps the title on screen when text is zoomed. */
-  font-size: min(clamp(3.5rem, 16vw, 6rem), 18vw);
+  padding-bottom: 0.08em; /* the tight line height leaves descenders hanging below the line */
+  font-size: var(--step-page);
 }
 
 .entry__lede,
