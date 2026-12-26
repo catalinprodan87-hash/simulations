@@ -134,5 +134,6 @@ test('the map tint follows the future', async ({ page }) => {
   await openPanel(page); // phone: the panel starts at peek
   await page.getByRole('button', { name: /Fractured/ }).first().click();
   await expect.poll(land).toBe('#fbeae4');
+  await expect(page.getByText('Map unavailable')).toHaveCount(0);
   expect(errors).toEqual([]);
 });

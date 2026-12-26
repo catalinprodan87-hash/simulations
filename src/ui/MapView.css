@@ -145,6 +145,22 @@
   margin: 8px var(--gutter);
 }
 
+/* The map stays light in dark mode, so the button floating over it does too. */
+.explore--phone .map__meet,
+.story--phone .map__meet {
+  background: rgb(247 247 251 / 92%);
+  color: #1a1844;
+  border-color: #1a1844;
+}
+
+@media (hover: hover) {
+  .explore--phone .map__meet:hover,
+  .story--phone .map__meet:hover {
+    background: #1a1844;
+    color: #f7f7fb;
+  }
+}
+
 /* Phone: map zoom buttons are real touch targets (44 px). */
 .explore--phone .maplibregl-ctrl-group button,
 .story--phone .maplibregl-ctrl-group button {

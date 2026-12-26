@@ -4,6 +4,9 @@ import type { Tone } from './tone';
 /** Crowd dot colours by mood; MapView.css uses the same values for the key. */
 export const MOOD_COLOURS = { good: '#1a1844', ok: '#66688f', low: '#b0245e' };
 
+/** The ink of the named people and the map's own text; MapView.css uses it for the person dot. */
+export const PERSON_INK = '#1a1844';
+
 /** A future's fill colour, as in styles.css (`--tone-fill`): the map's own layers cannot read CSS variables. */
 export const TONE_FILLS: Record<Tone, string> = { 1: '#4246d8', 2: '#c7401f', 3: '#0d7f69' };
 
