@@ -1,6 +1,6 @@
 # Almanac restyle: design
 
-Date: 8 December 2026. Status: draft for the user's approval.
+Date: 8 December 2026. Updated 26 December 2026 after the builder check. Status: waiting for the user's approval.
 Mock-ups: `docs/mockups/2-almanac.html` and `docs/mockups/3-lamplight.html` (boards in `docs/mockups/shots/`).
 
 ## Intent
@@ -20,12 +20,12 @@ Why it matters: the app's core message is "three futures, none certain". Drawing
    - story mode: the **big year** as the scene headline, overlapping the bottom of the map;
    - Explore: the **big year** above the existing slider, and the **future switcher as one bar split by likelihood**;
    - everywhere: **confidence chips** that show how sure a number is by their fill (filled = projection, half = estimate, outline = speculative), always with the word;
-   - the map **tinted in the selected future's colour** (background, water, roads, labels, crowd dots), changing when the future changes.
+   - the map **tinted in the selected future's colour** (background, water, roads, labels; not the crowd dots), changing when the future changes.
 3. **Lit-up sentence:** when read aloud is on and speaking, the sentence being spoken in the story caption is highlighted. Earlier sentences in the scene are dimmed, later ones shown normally.
 
 ## Non-goals
 
-- No new features, data, routes or content. The text stays as it is, except labels the new layout needs (e.g. the band's "40%").
+- No new features or routes, and no change to the numbers, sources, headlines, characters or stories. The only new content is a short name and a one-line description for each future (see Data), plus labels the new layout needs (e.g. the band's "40%").
 - No tear-off year tabs. The user chose to keep the slider (option A), with the big year shown above it.
 - Atlas and Lamplight are not built. From Lamplight only the lit-up sentence is taken.
 - No word-by-word highlighting. Sentence level only.
@@ -58,6 +58,22 @@ The map tint:
 
 ## Design decisions
 
+### Data: a short name and a tagline for each future
+
+The user chose this over hiding descriptions on phones or accepting very tall bands. The full summaries (about 120 characters) don't fit in bands sized by likelihood on a phone, and the full titles don't fit in the split bar.
+
+Each future in `manifest.json` gets two required fields, checked by the schema and so by `validate:data`:
+
+| Future | `shortTitle` (12 characters at most) | `tagline` (60 characters at most) |
+|---|---|---|
+| AI Boom, Uneven Gains | AI Boom | Fast AI and strong growth, but jobs and wealth concentrate. |
+| Fractured World | Fractured | Wars, energy shocks and rival blocs slow growth and AI. |
+| Managed Transition | Managed | Steady AI, better-shared gains, fast-growing clean energy. |
+
+- Each tagline only restates that future's existing `summary`. It adds no new claim.
+- The full `summary` stays in the data. No screen shows it today. On wide screens, where the bands have room, the band shows the summary instead of the tagline.
+- The limits go into the simulation-content skill, and the test data and fixtures get the new fields.
+
 ### Colours
 
 Light mode (from the Almanac mock-up):
@@ -78,7 +94,9 @@ White text on each future colour is at least 4.9:1.
 
 **Dark mode:** the same roles on a deep indigo ground. The builder picks the exact values, within these limits: background near `#14132e` (not near-black grey), text near `#ecebf7`, and lighter future colours that keep AA against the background. White or ink text on the bands must also keep AA. Every pair is checked.
 
-**Mood dots on the map:** feeling good = ink (light) or near-white (dark), feeling ok = a mid lavender grey, feeling low = future 2's orange. The map key shows the same colours. This replaces today's cobalt/grey/red.
+**The map stays light in dark mode**, as it does today, and is only tinted. That means three map palettes, not six. In story mode the big year then sits half on a light map and half on a dark page, so its dark-mode colour needs at least 3:1 against both.
+
+**Mood dots on the map** look the same in every future and in both modes: feeling good = ink, feeling ok = a mid lavender grey, feeling low = a raspberry red (about `#b0245e`). Raspberry, not future 2's orange, so low mood stays visible on the orange-tinted map. Each dot gets a thin light ring so it stands out on any tint. The map key shows the same colours. This replaces today's cobalt, grey and red.
 
 ### Type
 
@@ -96,7 +114,7 @@ As in the mock-up:
 
 - the title "Mankind 2040" large, then the description from the manifest;
 - "Watch a future" with a chip for the likelihoods' confidence;
-- three bands in future colours. Heights are proportional to likelihood, with a minimum height so the smallest band still holds its title and percentage. Each shows the title, the manifest summary and the percentage. **Each band is a link that starts that future's story**, replacing today's two steps ("Watch a future" opens a list, then you pick);
+- three bands in future colours. Heights are proportional to likelihood, with a minimum height so the smallest band still holds its title and percentage. Each shows the title, the tagline (the full summary on wide screens) and the percentage. **Each band is a link that starts that future's story**, replacing today's two steps ("Watch a future" opens a list, then you pick);
 - under the bands: "Explore freely" and "Your 2040", then the links (Compare futures, Reality check, How this works);
 - "Why these likelihoods?" stays (today's shared-reasoning disclosure), placed under the bands.
 
@@ -124,11 +142,12 @@ The bands' order is the manifest's order.
 
 ### Explore
 
-- The map is tinted in the selected future's colour. The level switch (World / Romania / Bucharest) sits on the map as today, restyled.
+- The map is tinted in the selected future's colour. The level switch (World / Romania / Bucharest) stays where it is today, in the controls and not on the map, restyled.
 - The **big year** is shown in a box above or beside the slider (Big Shoulders, about 64px on a phone, white on the future colour). **The slider stays** as the control: same input, keyboard and screen-reader behaviour. Play and the speeds stay.
-- The **future switcher becomes one bar split by likelihood**: three segments with widths proportional to likelihood, each in its future colour, with the short name and "40% likely". The selected one is marked by more than colour (e.g. a thick ink bar and its pressed state). It keeps today's semantics (a group of toggle buttons) and 44px targets. Very narrow segments may drop "likely" but keep the percentage.
-- The indicators panel takes the tile style of the mock-up (big numeral, label, change since 2026, chip) where it shows current values. Charts keep their behaviour, restyled with the new colours. A chart line's colour is the selected future's.
-- The phone bottom sheet keeps its peek/half/full behaviour.
+- The **future switcher becomes one bar split by likelihood**: three segments with widths proportional to likelihood, each in its future colour, with the `shortTitle` and "40% likely". The selected one is marked by more than colour (e.g. a thick ink bar and its pressed state). It keeps today's semantics (a group of toggle buttons) and 44px targets. Very narrow segments may drop "likely" but keep the percentage.
+- **Every indicator in the panel becomes a tile:** big numeral with its unit, label, confidence chip, today's rising/falling/steady arrow, and a plain comparison line with the starting value ("2026: 6.5%"), left out when the year is 2026. The chip is new here: today the list shows no confidence until you open the chart. Tapping a tile still opens its chart.
+- Charts still show all three futures. Each line takes its own future's colour and keeps its dash pattern and marker shape, so colour is never the only cue.
+- **Phone bottom sheet:** the first view (peek) holds Play, the big year box and the slider. Pulling the sheet up shows the split bar first, then the level switch, the speeds and the panel. The sheet keeps its peek/half/full behaviour, and the peek must leave most of the map visible.
 
 ### Compare, Reality check, Your 2040, How this works, home, errors
 
@@ -144,6 +163,7 @@ These get the new tokens, type and chips. Where Compare shows the three futures 
 ## Done when
 
 - Every screen above is restyled in light and dark mode, at phone and desktop sizes, and matches the mock-up's character on the three mocked screens.
+- The three futures have a short name and a tagline in the data, inside the limits.
 - Bands start stories, the big year shows in story mode and Explore, the split bar switches futures, the map tint follows the future, and the lit-up sentence follows the voice.
 - All contrast pairs pass AA. The e2e checks pass at both sizes, with new checks for: a band starting its story, the split bar switching the future (and the tint changing), and the lit-up sentence following speech (with a mocked speechSynthesis, as the existing read-aloud tests do).
 - `npm run check` passes.
