@@ -66,8 +66,12 @@
 }
 
 .tile__value--none {
+  font: 800 38px/0.95 var(--display);
   color: var(--mute);
-  font-weight: 700;
+}
+
+.tile__value--none .tile__unit {
+  font: 400 13px/1.3 var(--font);
 }
 
 .tile__label {

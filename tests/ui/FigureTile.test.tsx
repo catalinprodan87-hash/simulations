@@ -1,7 +1,7 @@
 import { vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { FigureTile } from '../../src/ui/FigureTile';
+import { FigureTile, numeralSize } from '../../src/ui/FigureTile';
 import { withUnit } from '../../src/ui/labels';
 import type { IndicatorDef } from '../../src/data/schema';
 import { makeData } from './makeData';
@@ -53,5 +53,30 @@ describe('FigureTile', () => {
     render(tile({ onOpen }));
     await userEvent.click(screen.getByRole('button'));
     expect(onOpen).toHaveBeenCalledWith('happiness');
+  });
+});
+
+describe('numeralSize', () => {
+  it('shrinks from 8 characters and again from 10', () => {
+    expect(numeralSize('1,234.5')).toBeUndefined(); // 7
+    expect(numeralSize('1,234,567')).toBe('l'); // 9
+    expect(numeralSize('12,345.67')).toBe('l'); // 9
+    expect(numeralSize('1234,567')).toBe('l'); // 8
+    expect(numeralSize('8,300,678,000')).toBe('xl');
+    expect(numeralSize('123,456,78')).toBe('xl'); // 10
+  });
+});
+
+describe('FigureTile text', () => {
+  it('puts the percent in the numeral and spaces the parts apart', () => {
+    render(tile({ def: def('jobs'), year: 2026 }));
+    const b = screen.getByRole('button');
+    expect(b.querySelector('.tile__num')).toHaveTextContent('100%');
+    expect(b.querySelector('.tile__unit')).toBeNull();
+    expect(b.textContent).not.toMatch(/ , /);
+  });
+  it('has no stray space before the trend word', () => {
+    render(tile());
+    expect(screen.getByRole('button').textContent).toMatch(/\/10 ↑, rising/);
   });
 });

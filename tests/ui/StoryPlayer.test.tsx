@@ -207,8 +207,7 @@ describe('StoryPlayer', () => {
   it('lists the focus indicators with value, unit, trend and confidence; one with no value says so', async () => {
     const { user } = setup();
     const happiness = screen.getByRole('button', { name: /Happiness/ });
-    expect(happiness).toHaveTextContent('Happiness5 /10');
-    expect(happiness).toHaveTextContent('Projection');
+    expect(happiness).toHaveTextContent('Happiness 5 /10 Projection');
     await user.click(screen.getByRole('button', { name: 'Next scene' }));
     expect(screen.getByRole('button', { name: /GDP per person/ })).toHaveTextContent('— no data');
     await user.click(screen.getByRole('button', { name: 'Next scene' }));
