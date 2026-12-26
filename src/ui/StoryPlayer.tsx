@@ -236,10 +236,13 @@ export function StoryPlayer({ id, data, future }: Props) {
   const otherFutures = FUTURE_IDS.filter((f) => f !== future);
   const futureTitle = (f: FutureId) => data.manifest.futures.find((m) => m.id === f)?.title ?? f;
   const percent = Math.round(storyProgress(state, scenes) * 100);
+  /** One progress segment per scene: done scenes are full, the current one fills with its time, later ones are empty. */
+  const segmentPercent = (i: number) =>
+    i === state.index ? Math.min(100, Math.round((state.elapsedInScene / scene.durationMs) * 100)) : i < state.index ? 100 : 0;
   const base = `/sim/${id}`;
 
   return (
-    <main className={`story${phone ? ' story--phone' : ''}`} data-tone={futureTone(data.manifest.futures, future)}>
+    <main className={`story${phone ? ' story--phone' : ''}${ended ? ' story--ended' : ''}`} data-tone={futureTone(data.manifest.futures, future)}>
       <header className="story__head">
         <BackToSim id={id} title={data.manifest.title} className="story__back" />
         <p className="story__count">
@@ -262,8 +265,32 @@ export function StoryPlayer({ id, data, future }: Props) {
           />
         </div>
 
+        {/* The scene's headline: the year straddles the map's lower edge, the place sits beside or under it. */}
+        {!ended && (
+          <h2 className="story__when">
+            <span className="story__year">{year}</span>
+            <span className="visually-hidden">{' · '}</span>
+            <span className="story__place">{LEVEL_NAMES[level]}</span>
+          </h2>
+        )}
+
         <div className="story__side">
           <section className="story__card" aria-label="This scene">
+            <div
+              className="story__progress"
+              role="progressbar"
+              aria-label="Story progress"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={percent}
+            >
+              {scenes.map((_, i) => (
+                <span key={i} className="story__seg">
+                  <span className="story__seg-fill" style={{ width: `${segmentPercent(i)}%` }} />
+                </span>
+              ))}
+            </div>
+
             {ended ? (
               <div className="story__end">
                 <h2 className="story__end-title" ref={endRef} tabIndex={-1}>
@@ -274,7 +301,7 @@ export function StoryPlayer({ id, data, future }: Props) {
                     const m = data.manifest.futures.find((x) => x.id === f);
                     return (
                       <li key={f}>
-                        <Link to={`${base}/story/${f}`} className="story__link">
+                        <Link to={`${base}/story/${f}`} className="story__link story__watch" data-tone={futureTone(data.manifest.futures, f)}>
                           Watch {futureTitle(f)}
                           {m && (
                             <span className="story__odds">
@@ -326,30 +353,15 @@ export function StoryPlayer({ id, data, future }: Props) {
                 </ul>
               </div>
             ) : (
-              <>
-                <h2 className="story__when">
-                  {year} · {LEVEL_NAMES[level]}
-                </h2>
-                {/* Changes once per scene, never on a tick, so a screen reader announces each scene once. */}
-                <p className="story__narration" aria-live={readAloud ? 'off' : 'polite'} aria-atomic="true">
-                  <span className="visually-hidden">
-                    {year}, {LEVEL_NAMES[level]}.{' '}
-                  </span>
-                  <StoryCaption text={scene.narration} speaking={speakingChunk ? speakingChunk - 1 : undefined} />
-                </p>
-              </>
+              // Changes once per scene, never on a tick, so a screen reader announces each scene once.
+              <p className="story__narration" aria-live={readAloud ? 'off' : 'polite'} aria-atomic="true">
+                <span className="visually-hidden">
+                  {year}, {LEVEL_NAMES[level]}.{' '}
+                </span>
+                <StoryCaption text={scene.narration} speaking={speakingChunk ? speakingChunk - 1 : undefined} />
+              </p>
             )}
 
-            <div
-              className="story__progress"
-              role="progressbar"
-              aria-label="Story progress"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={percent}
-            >
-              <span className="story__progress-fill" style={{ width: `${percent}%` }} />
-            </div>
             <div className="story__controls">
               <button type="button" className="story__ctl" aria-label="Previous scene" onClick={() => dispatch({ type: 'prev' })}>
                 <span aria-hidden="true">‹ </span>Previous

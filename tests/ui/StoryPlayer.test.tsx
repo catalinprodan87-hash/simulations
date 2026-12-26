@@ -204,6 +204,41 @@ describe('StoryPlayer', () => {
     expect(bar).toHaveAttribute('aria-valuenow', String(Math.round((10 / 24) * 100)));
   });
 
+  it('puts the year and place between the map and the caption, and drops them on the end screen', async () => {
+    const { user } = setup();
+    const heading = caption();
+    expect(heading.textContent).toBe('2026 · World');
+    expect(heading).toHaveClass('story__when');
+    expect(heading.parentElement).toHaveClass('story__stage');
+    expect(heading.previousElementSibling).toContainElement(screen.getByRole('region', { name: 'Living map' }));
+    expect(heading.nextElementSibling).toHaveClass('story__side');
+    expect(heading.querySelector('.story__year')).toHaveTextContent(/^2026$/);
+    expect(heading.querySelector('.story__place')).toHaveTextContent(/^World$/);
+    for (let i = 0; i < 3; i++) await user.click(screen.getByRole('button', { name: 'Next scene' }));
+    expect(screen.queryByRole('heading', { level: 2, name: /·/ })).toBeNull();
+    expect(document.querySelector('.story__year')).toBeNull();
+  });
+
+  it('draws the progress as one segment per scene: done ones full, later ones empty', async () => {
+    const { user } = setup();
+    const fills = () =>
+      [...screen.getByRole('progressbar').querySelectorAll('.story__seg')].map((seg) => (seg.firstElementChild as HTMLElement).style.width);
+    expect(fills()).toEqual(['0%', '0%', '0%']);
+    await user.click(screen.getByRole('button', { name: 'Next scene' }));
+    expect(fills()).toEqual(['100%', '0%', '0%']);
+    advance(4_000); // half of scene 2
+    expect(fills()).toEqual(['100%', '50%', '0%']);
+    for (let i = 0; i < 2; i++) await user.click(screen.getByRole('button', { name: 'Next scene' }));
+    expect(fills()).toEqual(['100%', '100%', '100%']);
+  });
+
+  it('gives each "Watch" link on the end screen its own future\'s colour', async () => {
+    const { user } = setup(SCENES, 'fractured');
+    for (let i = 0; i < 3; i++) await user.click(screen.getByRole('button', { name: 'Next scene' }));
+    expect(screen.getByRole('link', { name: /^Watch Boom title/ })).toHaveAttribute('data-tone', '1');
+    expect(screen.getByRole('link', { name: /^Watch Managed title/ })).toHaveAttribute('data-tone', '3');
+  });
+
   it('lists the focus indicators with value, unit, trend and confidence; one with no value says so', async () => {
     const { user } = setup();
     const happiness = screen.getByRole('button', { name: /Happiness/ });

@@ -182,6 +182,14 @@
   max-width: calc(100% - 16px);
 }
 
+/* Story mode: the big year hangs over the map's lower edge, so the licence credit moves up out of its way. */
+.story:not(.story--ended) .maplibregl-ctrl-bottom-right {
+  bottom: var(--year-half);
+}
+.story--phone:not(.story--ended) .maplibregl-ctrl-bottom-right {
+  bottom: 64px;
+}
+
 /* The credit wraps inside the screen instead of running off its edge, in small type. */
 .explore--phone .maplibregl-ctrl-attrib.maplibregl-compact,
 .story--phone .maplibregl-ctrl-attrib.maplibregl-compact {
