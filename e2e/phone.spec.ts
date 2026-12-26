@@ -121,6 +121,20 @@ test.describe('phone layout', () => {
     await expect(credit).toBeVisible();
   });
 
+  for (const [width, height] of [[667, 375], [640, 360], [568, 320]] as const) {
+    test(`on a phone held sideways at ${width}x${height} the map credit is in view above the sheet and clear of the rest`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto('./#/sim/mankind-2040/explore?future=fractured&year=2035&level=bucharest'); // after a death: the longest key
+      await mapReady(page);
+      const link = page.getByRole('link', { name: 'OpenStreetMap' });
+      await expect(link).toBeVisible();
+      const credit = (await page.locator('.maplibregl-ctrl-attrib').boundingBox())!;
+      const sheet = (await page.getByTestId('bottom-sheet').boundingBox())!;
+      expect(credit.y + credit.height, 'the sheet covers the credit').toBeLessThanOrEqual(sheet.y);
+      await expectApart(page, ['.map__meet', '.map__key', '.maplibregl-ctrl-top-right .maplibregl-ctrl', '.maplibregl-ctrl-attrib']);
+    });
+  }
+
   test('the credit never covers the key, even at a larger text size', async ({ page }) => {
     await page.goto(URL);
     const credit = page.locator('.maplibregl-ctrl-attrib');

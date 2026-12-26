@@ -221,6 +221,21 @@ test('on the map, which stays light, the focus ring stays dark in dark mode', as
   }
 });
 
+test("the map's own buttons show the focus ring, also in forced colours", async ({ page }) => {
+  await page.goto(`${SIM}/explore`);
+  await mapReady(page);
+  for (const forcedColors of ['none', 'active'] as const) {
+    await page.emulateMedia({ forcedColors });
+    await page.locator('.maplibregl-canvas').focus();
+    for (const part of ['.maplibregl-ctrl-zoom-in', '.maplibregl-ctrl-zoom-out', '.maplibregl-ctrl-attrib-button']) {
+      await page.keyboard.press('Tab');
+      await expect(page.locator(part)).toBeFocused();
+      await expect(page.locator(part), `${part}, forced colours ${forcedColors}`).toHaveCSS('outline-style', 'solid');
+      await expect(page.locator(part)).toHaveCSS('outline-width', '3px');
+    }
+  }
+});
+
 test('forced colours keep the shapes: bands, split bar, selected and pressed marks, story progress', async ({ page }, testInfo) => {
   await page.emulateMedia({ forcedColors: 'active' });
   const look = (selector: string, pseudo?: string) =>

@@ -23,6 +23,15 @@
   outline-offset: -3px;
 }
 
+/* MapLibre's own buttons swap the outline for a blue glow, which forced colours drop: they get the app's ring, drawn inside
+   so the button beside it does not cover it. */
+.map__canvas .maplibregl-ctrl-group button:focus:focus-visible,
+.map__canvas .maplibregl-ctrl-attrib-button:focus:focus-visible {
+  outline: 3px solid #1a1844;
+  outline-offset: -3px;
+  box-shadow: none;
+}
+
 .map__hint {
   margin: 6px 0 0;
   font-size: var(--step--1);
@@ -214,6 +223,16 @@
   top: calc(var(--map-key-bottom, 148px) + 6px);
   bottom: auto;
   max-width: calc(100% - 16px);
+}
+
+/* A phone held sideways has no room for the credit between the key and the sheet: it sits beside the meet button instead.
+   In rem, so that with a larger text size, when the button takes the row, it stays under the key. */
+@media (max-height: 480px) and (min-width: 35rem) {
+  .explore--phone .maplibregl-ctrl-bottom-right {
+    top: 0;
+    right: 56px;
+    max-width: calc(100% - 304px); /* the button, the zoom buttons and the gaps */
+  }
 }
 
 /* Story mode: the big year hangs over the map's lower edge, so the licence credit moves up out of its way. */
