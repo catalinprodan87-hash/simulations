@@ -30,3 +30,24 @@ describe('IndicatorChart source', () => {
     expect(document.querySelector('.chart__note a')).toHaveAttribute('title', 'World Happiness Report');
   });
 });
+
+describe('IndicatorChart tones', () => {
+  const group = (id: string) => document.querySelector(`[data-series="${id}"]`)!;
+  it('keeps today\'s dash patterns and markers in the normal order', () => {
+    render(<IndicatorChart data={makeData()} indicatorId="happiness" level="world" future="ai-boom" year={2030} />);
+    expect(group('ai-boom')).toHaveAttribute('data-tone', '1');
+    expect(group('managed')).toHaveAttribute('data-tone', '3');
+    const dash = (id: string) => group(id).querySelector('path')?.getAttribute('stroke-dasharray') ?? '';
+    expect([dash('ai-boom'), dash('fractured'), dash('managed')]).toEqual(['', '8 5', '2 4']);
+    expect(group('ai-boom').querySelector('circle')).not.toBeNull();
+    expect(group('fractured').querySelector('rect')).not.toBeNull();
+    expect(group('managed').querySelector('polygon')).not.toBeNull();
+  });
+  it('goes by position in the manifest, not by id', () => {
+    const data = makeData();
+    data.manifest.futures.reverse();
+    render(<IndicatorChart data={data} indicatorId="happiness" level="world" future="ai-boom" year={2030} />);
+    expect(group('managed')).toHaveAttribute('data-tone', '1');
+    expect(group('managed').querySelector('circle')).not.toBeNull();
+  });
+});

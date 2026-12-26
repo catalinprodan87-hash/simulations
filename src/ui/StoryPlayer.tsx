@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useMemo, useReducer, useRef, useState } 
 import { Link } from 'react-router-dom';
 import { assumptionReasoning, getCharacterUpdate, nameAndAge, getIndicator, trendArrow } from '../data/query';
 import { FUTURE_IDS, type FutureId, type SimulationData } from '../data/schema';
+import { futureTone } from './tone';
 import { initialStory, sceneToTimeline, storyEnded, storyProgress, storyReducer } from '../sim/story';
 import { getStoredVoice, pickVoice, rankVoices, sceneSpeech, setStoredVoice, voiceId, voiceLabels } from './narration';
 import { BackToSim } from './BackToSim';
@@ -223,7 +224,7 @@ export function StoryPlayer({ id, data, future }: Props) {
   const base = `/sim/${id}`;
 
   return (
-    <main className={`story${phone ? ' story--phone' : ''}`}>
+    <main className={`story${phone ? ' story--phone' : ''}`} data-tone={futureTone(data.manifest.futures, future)}>
       <header className="story__head">
         <BackToSim id={id} title={data.manifest.title} className="story__back" />
         <p className="story__count">

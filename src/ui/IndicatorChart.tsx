@@ -2,6 +2,7 @@ import { assumptionText, getIndicator, getSeries, sourceTitle } from '../data/qu
 import { FIRST_YEAR, FUTURE_IDS, LAST_YEAR, YEARS } from '../data/schema';
 import type { FutureId, IndicatorPoint, Level, SimulationData, Year } from '../data/schema';
 import { LEVEL_NAMES, formatCompact, formatValue } from './labels';
+import { futureTone, type Tone } from './tone';
 import { NoteWithSources, SourceLink } from './SourceLink';
 import './Chart.css';
 import { ConfidenceChip } from './ConfidenceChip';
@@ -12,11 +13,11 @@ const PAD = { l: 64, r: 16, t: 16, b: 36 };
 /** Year labels: the ends are anchored inward so 2026 and 2040 are never cut off. */
 const X_TICKS = [FIRST_YEAR, 2030, 2035, LAST_YEAR];
 
-/** Each future: its own colour, dash pattern and marker shape, so colour is never the only cue. */
-const STYLE: Record<FutureId, { colour: string; dash: string; marker: 'circle' | 'square' | 'triangle' }> = {
-  'ai-boom': { colour: 'var(--f-boom)', dash: '', marker: 'circle' },
-  fractured: { colour: 'var(--f-fractured)', dash: '8 5', marker: 'square' },
-  managed: { colour: 'var(--f-managed)', dash: '2 4', marker: 'triangle' },
+/** Each tone: its own dash pattern and marker shape (the colour comes from --tone), so colour is never the only cue. */
+const STYLE: Record<Tone, { dash: string; marker: 'circle' | 'square' | 'triangle' }> = {
+  1: { dash: '', marker: 'circle' },
+  2: { dash: '8 5', marker: 'square' },
+  3: { dash: '2 4', marker: 'triangle' },
 };
 
 function Marker({ shape, x, y }: { shape: 'circle' | 'square' | 'triangle'; x: number; y: number }) {
@@ -79,6 +80,7 @@ export function IndicatorChart({ data, indicatorId, level, future, year }: Indic
   const assumption = assumptionText(data, current?.assumption);
   const futureTitle = (f: FutureId) => data.manifest.futures.find((m) => m.id === f)?.title ?? f;
   const unit = def?.unit ?? '';
+  const toneOf = (f: FutureId) => futureTone(data.manifest.futures, f);
 
   return (
     <div className="chart">
@@ -104,9 +106,10 @@ export function IndicatorChart({ data, indicatorId, level, future, year }: Indic
         ))}
         <line className="chart__now" x1={x(year)} y1={PAD.t} x2={x(year)} y2={H - PAD.b} />
         {all.map(({ id, points }) => {
-          const st = STYLE[id];
+          const tone = toneOf(id);
+          const st = STYLE[tone];
           return (
-            <g key={id} data-series={id} style={{ stroke: st.colour, fill: st.colour }}>
+            <g key={id} data-series={id} data-tone={tone} style={{ stroke: 'var(--tone)', fill: 'var(--tone)' }}>
               {segments(points).map((d, i) => (
                 <path key={i} d={d} fill="none" strokeWidth={id === future ? 3 : 2} strokeDasharray={st.dash || undefined} />
               ))}
@@ -120,10 +123,10 @@ export function IndicatorChart({ data, indicatorId, level, future, year }: Indic
 
       <ul className="chart__legend" aria-label="Legend">
         {FUTURE_IDS.map((f) => (
-          <li key={f}>
-            <svg width="34" height="14" aria-hidden="true" style={{ stroke: STYLE[f].colour, fill: STYLE[f].colour }}>
-              <line x1="0" y1="7" x2="34" y2="7" strokeWidth="3" strokeDasharray={STYLE[f].dash || undefined} />
-              <Marker shape={STYLE[f].marker} x={17} y={7} />
+          <li key={f} data-tone={toneOf(f)}>
+            <svg width="34" height="14" aria-hidden="true" style={{ stroke: 'var(--tone)', fill: 'var(--tone)' }}>
+              <line x1="0" y1="7" x2="34" y2="7" strokeWidth="3" strokeDasharray={STYLE[toneOf(f)].dash || undefined} />
+              <Marker shape={STYLE[toneOf(f)].marker} x={17} y={7} />
             </svg>
             {futureTitle(f)}
           </li>

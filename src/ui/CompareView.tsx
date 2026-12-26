@@ -6,6 +6,7 @@ import { FIRST_YEAR, FUTURE_IDS, KEY_INDICATORS, LAST_YEAR } from '../data/schem
 import type { FutureId, Level, SimulationData, Year } from '../data/schema';
 import { biggestDifferences } from '../sim/compare';
 import { parseYearParam, startStateFromParams } from '../sim/timeline';
+import { futureTone } from './tone';
 import { IndicatorChart } from './IndicatorChart';
 import { Sheet } from './Sheet';
 import { BackToSim } from './BackToSim';
@@ -132,7 +133,7 @@ export function CompareView({ id, data, year, level, future, onYearChange, onLev
           // Death years can differ between futures, so read this future's own record of the person.
           const own = character ? data.futures[f.id].characters.find((x) => x.id === character.id) : undefined;
           return (
-            <section key={f.id} className="compare__col" aria-labelledby={`col-${f.id}`}>
+            <section key={f.id} className="compare__col" data-tone={futureTone(data.manifest.futures, f.id)} aria-labelledby={`col-${f.id}`}>
               <h2 className="compare__title" id={`col-${f.id}`}>
                 {f.title}
               </h2>
