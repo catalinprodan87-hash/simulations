@@ -15,10 +15,10 @@ import { MapView } from './MapView';
 import { Sheet } from './Sheet';
 import { LEVEL_NAMES, formatValue } from './labels';
 import { useIsPhone } from './media';
+import { ConfidenceChip } from './ConfidenceChip';
 import './Chart.css';
 import './Panel.css';
 import './Story.css';
-import { ConfidenceChip } from './ConfidenceChip';
 
 const ARROW_WORDS = { '↑': 'rising', '↓': 'falling', '→': 'steady', '': '' } as const;
 /** How often the clock ticks while playing. */

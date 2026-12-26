@@ -3,7 +3,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 400;
   line-height: 1;
   padding: 4px 8px 4px 6px;
@@ -30,8 +30,18 @@
   background: linear-gradient(90deg, currentColor 50%, transparent 50%);
 }
 
+/* Author colours can vanish on a forced background, so the dot uses system colours. */
 @media (forced-colors: active) {
   .chip::before {
     forced-color-adjust: none;
+    border-color: CanvasText;
+  }
+
+  .chip--projection::before {
+    background: CanvasText;
+  }
+
+  .chip--estimate::before {
+    background: linear-gradient(90deg, CanvasText 50%, transparent 50%);
   }
 }

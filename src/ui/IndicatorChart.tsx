@@ -4,8 +4,8 @@ import type { FutureId, IndicatorPoint, Level, SimulationData, Year } from '../d
 import { LEVEL_NAMES, formatCompact, formatValue } from './labels';
 import { futureTone, type Tone } from './tone';
 import { NoteWithSources, SourceLink } from './SourceLink';
-import './Chart.css';
 import { ConfidenceChip } from './ConfidenceChip';
+import './Chart.css';
 
 const W = 640;
 const H = 300;
