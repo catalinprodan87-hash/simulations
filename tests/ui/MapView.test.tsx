@@ -116,6 +116,18 @@ describe('MapView', () => {
       expect(map.background()).toBe('#fbeae4');
     });
 
+    it("recolours the story focus ring with the future's fill", async () => {
+      fake.state.last = undefined;
+      const { rerender } = render(view('ai-boom'));
+      await mapReady();
+      const map = fake.state.last!;
+      act(() => map.emit('load'));
+      const ring = () => map.paints.filter((p) => p[0] === 'characters-focus' && p[1] === 'circle-stroke-color').map((p) => p[2]).at(-1);
+      expect(ring()).toBe('#4246d8');
+      rerender(view('fractured'));
+      expect(ring()).toBe('#c7401f');
+    });
+
     it('ends on the latest future when it changed before the map loaded', async () => {
       fake.state.last = undefined;
       const { rerender } = render(view('ai-boom'));

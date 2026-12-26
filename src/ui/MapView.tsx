@@ -8,7 +8,7 @@ import { diedBy } from '../data/query';
 import type { TimelineState } from '../sim/timeline';
 import type { FigureCardProps } from './FigureCard';
 import { PHONE_QUERY } from './media';
-import { MOOD_COLOURS, TONE_FILLS, tintMap } from './mapTint';
+import { MOOD_COLOURS, PERSON_INK, TONE_FILLS, tintMap } from './mapTint';
 import { futureTone, type Tone } from './tone';
 import { useSheetOpen } from './Sheet';
 import './MapView.css';
@@ -101,13 +101,13 @@ function addLayers(map: MapLibreMap, tone: Tone) {
     paint: {
       'circle-radius': 10,
       'circle-color': '#ffffff',
-      'circle-stroke-color': '#1a1844',
+      'circle-stroke-color': PERSON_INK,
       'circle-stroke-width': 2,
       'circle-opacity': FADE_DEAD,
       'circle-stroke-opacity': FADE_DEAD,
     },
   });
-  map.addLayer({ id: 'characters', type: 'circle', source: 'characters', paint: { 'circle-radius': 5, 'circle-color': '#1a1844', 'circle-opacity': FADE_DEAD } });
+  map.addLayer({ id: 'characters', type: 'circle', source: 'characters', paint: { 'circle-radius': 5, 'circle-color': PERSON_INK, 'circle-opacity': FADE_DEAD } });
   map.addLayer({
     id: 'character-names',
     type: 'symbol',
@@ -120,7 +120,7 @@ function addLayers(map: MapLibreMap, tone: Tone) {
       'text-anchor': 'top',
       'text-optional': true,
     },
-    paint: { 'text-color': '#1a1844', 'text-halo-color': '#ffffff', 'text-halo-width': 1.5, 'text-opacity': FADE_DEAD },
+    paint: { 'text-color': PERSON_INK, 'text-halo-color': '#ffffff', 'text-halo-width': 1.5, 'text-opacity': FADE_DEAD },
   });
 }
 
