@@ -27,6 +27,17 @@ vi.mock('../../src/ui/MapView', () => ({
     );
   }),
 }));
+// The real caption, with every render recorded, so a test can see one that lasts a single frame.
+const captions = vi.hoisted(() => ({ calls: [] as { text: string; speaking?: number }[] }));
+vi.mock('../../src/ui/StoryCaption', async (original) => {
+  const { StoryCaption } = await original<typeof import('../../src/ui/StoryCaption')>();
+  return {
+    StoryCaption: (props: { text: string; speaking?: number }) => {
+      captions.calls.push(props);
+      return <StoryCaption {...props} />;
+    },
+  };
+});
 const lastMap = () => map.calls[map.calls.length - 1];
 
 const scene = (over: Partial<StoryScene>): StoryScene => ({
@@ -65,6 +76,7 @@ const live = () => document.querySelector('[aria-live="polite"]') as HTMLElement
 
 beforeEach(() => {
   map.calls.length = 0;
+  captions.calls.length = 0;
   vi.useFakeTimers();
   // Testing Library spots fake timers by the global `jest`; give it vitest's clock so user-event does not wait forever.
   vi.stubGlobal('jest', { advanceTimersByTime: vi.advanceTimersByTime.bind(vi) });
@@ -829,6 +841,16 @@ describe('StoryPlayer read aloud: the lit-up sentence', () => {
     expectPlain();
     advance(5_500); // the scene's own 10 s: without the end it would wait for the cap
     expect(caption()).toHaveTextContent('2030 · World');
+  });
+
+  it('when the stall cap moves the story on, not even the first render of the new caption is lit', async () => {
+    await speakingSecond();
+    advance(10_000 + MAX_SPEECH_WAIT_MS + 500); // no end event ever comes
+    expect(caption()).toHaveTextContent('2030 · World');
+    const renders = captions.calls.filter((c) => c.text === THREE[1].narration);
+    expect(renders.length).toBeGreaterThan(0);
+    expect(renders.map((c) => c.speaking).filter((n) => n !== undefined)).toEqual([]);
+    expectPlain();
   });
 
   it('after the local-voice retry only the starts of the retry count', async () => {
