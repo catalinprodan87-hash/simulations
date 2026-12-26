@@ -21,7 +21,7 @@ test('the whole journey: home, entry, story pick, explore, Bucharest, a person, 
     await expectTouchTargets(page);
     if (i < stories.length - 1) {
       await page.getByRole('link', { name: /Mankind 2040|Back/ }).first().click();
-        }
+    }
   }
   await page.getByRole('link', { name: 'Jump into Explore here' }).click();
   await expect(page).toHaveURL(/#\/sim\/mankind-2040\/explore\?future=managed/);

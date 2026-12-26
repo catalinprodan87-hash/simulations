@@ -80,10 +80,10 @@ export function SimEntry() {
             <ul className="entry__whys">
               {futures.map((f) => (
                 <li key={f.id}>
-                  <button type="button" className="entry__why-btn" aria-label={`Why ${f.title} is ${f.likelihood.percent}% likely`}
+                  <button type="button" className="entry__why-btn"
                     aria-expanded={whyOpen === f.id} aria-controls={`why-${f.id}`}
                     onClick={() => setWhyOpen(whyOpen === f.id ? undefined : f.id)}>
-                    Why this likelihood?
+                    Why {f.title} is {f.likelihood.percent}% likely
                   </button>
                   <p className="entry__why" id={`why-${f.id}`} hidden={whyOpen !== f.id}>
                     {assumptionReasoning(data, f.likelihood.assumption) ?? 'No reasoning recorded for this estimate.'}{' '}

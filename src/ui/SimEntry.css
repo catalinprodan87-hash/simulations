@@ -19,11 +19,8 @@
 
 .entry__title {
   margin: 8px 0 0;
-  font-family: var(--display);
-  font-weight: 900;
-  font-size: clamp(3.5rem, 16vw, 6rem);
-  line-height: 0.9;
-  text-transform: none;
+  /* The vw cap keeps the title on screen when text is zoomed. */
+  font-size: min(clamp(3.5rem, 16vw, 6rem), 18vw);
 }
 
 .entry__lede,
@@ -62,12 +59,20 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  /* Height follows likelihood (160, 140, 100px for 40, 35, 25) and still grows with text zoom. */
-  min-height: max(100px, calc(var(--pct) * 4px));
+  /* Height follows likelihood (160, 140, 100px for 40, 35, 25 at default text size) and grows with text zoom. */
+  min-height: max(6.25rem, calc(var(--pct) * var(--band-unit, 0.25rem)));
   padding: 12px 20px;
   color: #fff;
   background: var(--tone-fill);
+  border-radius: 4px;
   text-decoration: none;
+}
+
+/* On narrow phones the text wraps more and fills the smaller bands; a larger unit keeps the sizes true to the likelihoods. */
+@media (max-width: 374.98px) {
+  .band__link {
+    --band-unit: 0.36rem;
+  }
 }
 
 .band__text {
@@ -80,13 +85,13 @@
 .band__title {
   font-family: var(--display);
   font-weight: 800;
-  font-size: 28px;
+  font-size: 1.75rem;
   line-height: 1;
   overflow-wrap: anywhere;
 }
 
 .band__desc {
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.35;
 }
 
@@ -112,16 +117,16 @@
 .band__pct {
   font-family: var(--display);
   font-weight: 900;
-  font-size: 54px;
+  font-size: 3.375rem;
   line-height: 0.9;
 }
 
 .band__sign {
-  font-size: 26px;
+  font-size: 1.625rem;
 }
 
 .band__likely {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -134,14 +139,22 @@
 
 .entry__big {
   display: flex;
+  width: 100%;
   flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
   gap: 4px;
   min-height: 72px;
   padding: 12px 14px;
   color: var(--ink);
   background: var(--surface);
   border: 2px solid var(--ink);
+  border-radius: 4px;
   text-decoration: none;
+}
+
+.entry__pair .entry__big {
+  justify-content: flex-start;
 }
 
 .entry__big:hover .entry__big-title {
