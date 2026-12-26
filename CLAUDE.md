@@ -12,6 +12,7 @@ This is a **personal project**, completely separate from Coral Travel (work).
 ## Project
 - Design: docs/superpowers/specs/2026-12-01-mankind-2040-design.md
 - Plan: docs/superpowers/plans/2026-12-01-mankind-2040-plan.md
+- Look of the app (Almanac restyle; where it differs from the first design, this one counts): docs/superpowers/specs/2026-12-08-almanac-restyle-design.md and docs/superpowers/plans/2026-12-26-almanac-restyle-plan.md
 - Prompts and models: START-HERE.md
 - Content rules: the simulation-content skill (.claude/skills/simulation-content/).
 
@@ -22,7 +23,7 @@ This is a **personal project**, completely separate from Coral Travel (work).
 
 ## Finishing work (always apply)
 - Fix every review finding (Critical, Important and Minor) before proposing or starting the next task. If a finding cannot or should not be fixed, say why and ask the user.
-- Before anything is pushed or merged to `main`, run the quick gate yourself: `npm run check` (unit tests, then the build, which also runs the data checks and the type-check, then the browser checks at both sizes; about 2 minutes). Push to `main` only when it passes. If it fails, fix the cause and run it again; never weaken a test to pass.
+- Before anything is pushed or merged to `main`, run the quick gate yourself: `npm run check` (unit tests, then the build, which also runs the data checks and the type-check, then the browser checks at both sizes; about 6 to 7 minutes in a cloud session). Push to `main` only when it passes. If it fails, fix the cause and run it again; never weaken a test to pass.
 - The full `tester` agent (.claude/agents/tester.md) is slow (it hunts for missing tests and smoke-tests every route). Run it only when the user asks for a full test, or before a release (the app is called finished, or a big milestone such as the end of the plan).
 
 ## Commands
