@@ -132,6 +132,17 @@
   margin: 0;
 }
 
+@container (max-width: 11rem) {
+  .you__facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .you__facts dd {
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+  }
+}
+
 .you__path-title {
   margin: 0 0 4px;
   font-size: var(--step--1);

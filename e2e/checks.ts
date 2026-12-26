@@ -122,10 +122,10 @@ export async function doubleText(page: Page) {
 }
 
 /** Text that is on the page but cut off: outside the screen's sides, or wider than a box that hides or clips it. */
-export async function expectNoTextCutOff(page: Page) {
-  const cut = await page.evaluate(() => {
+export async function expectNoTextCutOff(page: Page, root = 'main') {
+  const cut = await page.evaluate((rootSelector) => {
     const out: string[] = [];
-    const walk = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT);
+    const walk = document.createTreeWalker(document.querySelector(rootSelector)!, NodeFilter.SHOW_TEXT);
     for (let node = walk.nextNode(); node; node = walk.nextNode()) {
       const el = node.parentElement!;
       if (!node.textContent!.trim() || !el.checkVisibility({ visibilityProperty: true })) continue;
@@ -144,7 +144,7 @@ export async function expectNoTextCutOff(page: Page) {
       if (r.left < left - 0.5 || r.right > right + 0.5) out.push(`"${node.textContent!.trim().slice(0, 40)}" ${Math.round(r.left)}..${Math.round(r.right)} in ${Math.round(left)}..${Math.round(right)}`);
     }
     return out;
-  });
+  }, root);
   expect(cut, 'text cut off').toEqual([]);
 }
 

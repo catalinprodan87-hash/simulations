@@ -50,6 +50,7 @@
 }
 
 .compare__col {
+  container-type: inline-size; /* large text: the rows and facts inside ask how much room there is */
   min-width: 0;
   padding: 16px;
   border: 2px solid var(--ink);
@@ -126,6 +127,13 @@
   .compare__rows .indicator {
     flex-direction: row;
     align-items: baseline;
+  }
+}
+
+@container (max-width: 11rem) {
+  .compare__rows .indicator {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 

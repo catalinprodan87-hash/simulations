@@ -31,8 +31,8 @@
 }
 
 .about__count {
+  display: inline-block; /* goes to the next line whole, and still wraps when it is wider than the screen */
   color: var(--mute);
-  white-space: nowrap;
 }
 
 .about__theme,

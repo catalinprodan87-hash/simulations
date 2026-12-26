@@ -6,7 +6,8 @@
 
 .home__title {
   margin: 0;
-  font-size: var(--step-4);
+  font-size: min(var(--step-4), 18vw); /* the cap keeps it on screen when text is zoomed */
+  overflow-wrap: anywhere;
 }
 
 .home__lede {
