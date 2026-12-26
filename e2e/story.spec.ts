@@ -73,7 +73,9 @@ async function expectYearOverMap(page: Page) {
   expect(year.x + year.width, 'the year is cut off').toBeLessThanOrEqual(page.viewportSize()!.width);
   const place = (await page.locator('.story__place').boundingBox())!;
   expect(overlap(place, (await page.locator('.map__bar').boundingBox())!), 'the place covers the map hint').toBe(false);
+  expect(place.y, 'the place sits wholly below the map').toBeGreaterThanOrEqual(edge - 0.5);
   const credit = page.locator('.maplibregl-ctrl-attrib');
+  expect(overlap((await credit.boundingBox())!, place), 'the place covers the map credit').toBe(false);
   expect(overlap((await credit.boundingBox())!, year), 'the year covers the map credit').toBe(false);
   await page.getByRole('link', { name: 'OpenStreetMap' }).click({ trial: true }); // nothing on top of it
 }
@@ -83,7 +85,7 @@ test.beforeEach(async ({ page, baseURL }) => {
   await page.route('**/futures/ai-boom/story.json', (route) => route.fulfill({ json: story }));
 });
 
-test('story mode: plays, steps, pauses, jumps into Explore and ends with choices', async ({ page }, testInfo) => {
+test('story mode: the first screen fits, Next and Previous step, Pause stops and Play goes on', async ({ page }, testInfo) => {
   const errors = watchErrors(page);
   const phone = testInfo.project.name === 'phone';
   await page.goto('./#/sim/mankind-2040/story/ai-boom');
@@ -135,6 +137,17 @@ test('story mode: plays, steps, pauses, jumps into Explore and ends with choices
   expect(await bar.getAttribute('aria-valuenow')).toBe(paused);
   await page.getByRole('button', { name: 'Play' }).click();
   await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('story mode: cards and charts hold the story, and Explore opens at the scene', async ({ page }, testInfo) => {
+  const errors = watchErrors(page);
+  await page.goto('./#/sim/mankind-2040/story/ai-boom');
+  await mapReady(page);
+  await page.getByRole('button', { name: 'Next scene' }).click();
+  await expect(page.getByText('Scene 2 of 12')).toBeVisible();
+  const when = page.locator('.story__when');
+  const bar = page.getByRole('progressbar', { name: 'Story progress' });
 
   // A focus person opens a card; a focus number opens a chart with its confidence.
   // (The main button sits behind the modal sheet, so it is found by its class, not by its role.)
@@ -168,9 +181,15 @@ test('story mode: plays, steps, pauses, jumps into Explore and ends with choices
   await expect(page.getByRole('slider', { name: 'Year' })).toHaveValue(year);
   await page.goBack();
   await expect(page.getByRole('heading', { level: 1, name: 'E2E story: the boom' })).toBeVisible();
-
-  // Step through to the end: the end panel.
   await expect(page.getByText('Scene 1 of 12')).toBeVisible(); // a fresh visit starts again
+  expect(errors).toEqual([]);
+});
+
+test('story mode: ends with choices, and Watch again starts over', async ({ page }, testInfo) => {
+  const errors = watchErrors(page);
+  await page.goto('./#/sim/mankind-2040/story/ai-boom');
+  await mapReady(page);
+  // Step through to the end: the end panel.
   for (let i = 0; i < SCENES; i++) await page.getByRole('button', { name: 'Next scene' }).click();
   await expect(page.getByRole('heading', { name: 'End of this future' })).toBeVisible();
   await expect(page.getByRole('link', { name: /^Watch / })).toHaveCount(2);
@@ -206,6 +225,81 @@ test('without Google Fonts the first screen still holds and nothing scrolls side
   await snapshot(page, testInfo, 'story-no-fonts');
 });
 
+test('a phone held sideways and a short phone keep the year, the place and the credit apart', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'phone', 'sets its own sizes');
+  for (const size of [{ width: 844, height: 390 }, { width: 667, height: 375 }]) {
+    await page.setViewportSize(size);
+    await page.goto('./#/sim/mankind-2040/story/ai-boom');
+    await page.reload();
+    await mapReady(page);
+    await expectYearOverMap(page);
+    await expectNoHorizontalScroll(page);
+  }
+});
+
+test('on the narrowest phone each control keeps its word on one line, also at a doubled text size', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'phone', 'sets its own size');
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('./#/sim/mankind-2040/story/ai-boom');
+  await mapReady(page);
+  for (const root of ['16px', '32px']) {
+    await page.evaluate((size) => (document.documentElement.style.fontSize = size), root);
+    for (const ctl of await page.locator('.story__ctl').all()) {
+      const { lines, fits } = await ctl.evaluate((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const line = parseFloat(getComputedStyle(el).fontSize);
+        return { lines: range.getBoundingClientRect().height / line, fits: el.scrollWidth <= el.clientWidth };
+      });
+      expect(lines, 'on one line').toBeLessThan(2);
+      expect(fits, 'inside its button').toBe(true);
+      const box = (await ctl.boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(320);
+    }
+    await expectTouchTargets(page);
+    await expectNoHorizontalScroll(page);
+  }
+});
+
+test('on a phone the caption stays put from scene to scene', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'phone', 'phone layout');
+  await page.goto('./#/sim/mankind-2040/story/ai-boom');
+  await mapReady(page);
+  await page.getByRole('button', { name: 'Pause' }).click();
+  const tops: number[] = [];
+  for (const place of ['World', 'Romania', 'Bucharest']) {
+    await expect(page.locator('.story__place')).toHaveText(place);
+    tops.push((await page.locator('.story__narration').boundingBox())!.y);
+    await page.getByRole('button', { name: 'Next scene' }).click();
+  }
+  expect(tops).toEqual([tops[0], tops[0], tops[0]]);
+});
+
+test('on a phone the people in focus can be tapped on the map', async ({ page, baseURL }, testInfo) => {
+  test.skip(testInfo.project.name !== 'phone', 'phone layout');
+  await page.unroute('**/futures/ai-boom/story.json'); // the real story: scene 11 has two people far apart
+  const people = (await (await page.request.get(`${baseURL}simulations/mankind-2040/futures/ai-boom/characters.json`)).json()) as Character[];
+  await page.goto('./#/sim/mankind-2040/story/ai-boom');
+  await mapReady(page);
+  await page.getByRole('button', { name: 'Pause' }).click();
+  for (let i = 2; i <= 11; i++) await page.getByRole('button', { name: 'Next scene' }).click();
+  await expect(page.getByText(/^Scene 11 of/)).toBeVisible();
+  await settled(page);
+  for (const id of ['w04', 'w01']) {
+    const person = people.find((c) => c.id === id)!;
+    const at = await page.evaluate((home) => {
+      const m = (window as any).__map;
+      const box = m.getCanvas().getBoundingClientRect();
+      const p = m.project(home);
+      return { x: box.left + p.x, y: box.top + p.y };
+    }, person.home as [number, number]);
+    await page.touchscreen.tap(at.x, at.y);
+    await expect(page.getByRole('dialog', { name: person.name })).toBeVisible();
+    await page.getByRole('button', { name: 'Close' }).click();
+  }
+});
+
 test('when the map tiles cannot load, the story captions and controls still work', async ({ page }, testInfo) => {
   // Review Focus 4: no map is no reason to stop the story.
   await page.route('https://tiles.openfreemap.org/**', (route) => route.abort());
@@ -214,6 +308,16 @@ test('when the map tiles cannot load, the story captions and controls still work
   await expect(page.getByText('Scene 1 of 12')).toBeVisible();
   await expect(page.locator('.story__narration')).toContainText('Scene 1:');
   await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible(); // it plays
+  await expectFirstScreen(page);
+  if (testInfo.project.name === 'phone') {
+    // Short phones too: no empty space where the map would be.
+    const normal = page.viewportSize()!;
+    for (const size of [{ width: 390, height: 664 }, { width: 360, height: 640 }]) {
+      await page.setViewportSize(size);
+      await expectFirstScreen(page);
+    }
+    await page.setViewportSize(normal);
+  }
   await page.getByRole('button', { name: 'Next scene' }).click();
   await expect(page.getByText('Scene 2 of 12')).toBeVisible();
   await expect(page.locator('.story__when')).toContainText('· Romania');

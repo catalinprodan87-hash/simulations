@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LEVEL_VIEWS } from '../../src/sim/level';
 import { drift, generateFigures } from '../../src/sim/figures';
 import type { TimelineState } from '../../src/sim/timeline';
-import { MapView } from '../../src/ui/MapView';
+import { MapView, aimCamera } from '../../src/ui/MapView';
 import { Sheet } from '../../src/ui/Sheet';
 import { makeData } from './makeData';
 
@@ -98,6 +98,51 @@ function setup(state: TimelineState = base) {
 }
 
 const mapReady = () => waitFor(() => expect(fake.state.last).toBeDefined());
+
+describe('aimCamera', () => {
+  // A phone's map (390 by 338) with the meet button, the dot key, the zoom buttons and everything from the credit down.
+  const size = { width: 390, height: 338 };
+  const covered = [
+    { left: 8, top: 8, right: 250, bottom: 52 },
+    { left: 8, top: 60, right: 131, bottom: 150 },
+    { left: 336, top: 10, right: 380, bottom: 99 },
+    { left: 0, top: 220, right: 390, bottom: 338 },
+  ];
+  /** Where a place lands on the map, in Web Mercator. */
+  const at = (view: { center: [number, number]; zoom: number }, [lng, lat]: [number, number]) => {
+    const world = 512 * 2 ** view.zoom;
+    const y = (d: number) => 0.5 - Math.log(Math.tan(Math.PI / 4 + (d * Math.PI) / 360)) / (2 * Math.PI);
+    return { x: size.width / 2 + ((lng - view.center[0]) / 360) * world, y: size.height / 2 + (y(lat) - y(view.center[1])) * world };
+  };
+  const clear = (p: { x: number; y: number }) =>
+    p.x > 0 && p.x < size.width && p.y > 0 && p.y < size.height && covered.every((b) => p.x < b.left || p.x > b.right || p.y < b.top || p.y > b.bottom);
+
+  it('leaves a camera alone when its people are already clear, or when nothing is measured', () => {
+    const view = { center: [3.38, 6.52] as [number, number], zoom: 2.5 };
+    expect(aimCamera(view, [[3.38, 6.52]], size, covered.slice(0, 3))).toEqual(view);
+    expect(aimCamera(view, [], size, covered)).toEqual(view);
+    expect(aimCamera(view, [[3.38, 6.52]], { width: 0, height: 0 }, [])).toEqual(view);
+  });
+
+  it('moves the map so a person under the credit is clear of everything over the map', () => {
+    const view = { center: [10, 20] as [number, number], zoom: 1.6 };
+    const lagos: [number, number] = [3.3792, 6.5244];
+    expect(clear(at(view, lagos))).toBe(false);
+    const aimed = aimCamera(view, [lagos], size, covered);
+    expect(aimed.zoom).toBe(1.6);
+    expect(clear(at(aimed, lagos))).toBe(true);
+  });
+
+  it('zooms out only when two people do not fit at the scene\'s zoom', () => {
+    const lagos: [number, number] = [3.3792, 6.5244];
+    const saoPaulo: [number, number] = [-46.6333, -23.5505];
+    const wide = aimCamera({ center: [-21.6, -8.5], zoom: 1.8 }, [lagos, saoPaulo], size, covered);
+    expect(wide.zoom).toBe(1.8);
+    const close = aimCamera({ center: [-21.6, -8.5], zoom: 3 }, [lagos, saoPaulo], size, covered);
+    expect(close.zoom).toBeLessThan(3);
+    for (const v of [wide, close]) for (const p of [lagos, saoPaulo]) expect(clear(at(v, p))).toBe(true);
+  });
+});
 
 describe('MapView', () => {
   describe('the tint', () => {
