@@ -4,9 +4,10 @@
 
 .panel__title {
   margin: 0 0 12px;
+  font-family: var(--display);
   font-size: var(--step-2);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 800;
+  line-height: 1.05;
   font-variant-numeric: tabular-nums;
 }
 
@@ -14,8 +15,6 @@
   margin: 28px 0 8px;
   font-size: var(--step-0);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--mute);
 }
 
@@ -95,10 +94,6 @@
   color: var(--mute);
 }
 
-.indicator__arrow {
-  color: var(--accent);
-}
-
 .person {
   flex-direction: column;
   gap: 2px;
@@ -134,7 +129,7 @@
   overscroll-behavior: contain;
   padding: 16px var(--gutter) 24px;
   background: var(--surface);
-  border-top: 3px solid var(--ink);
+  border-top: 2px solid var(--ink);
   border-radius: 8px 8px 0 0;
 }
 
@@ -158,8 +153,10 @@
 
 .sheet__title {
   margin: 0;
-  font-size: var(--step-1);
-  font-weight: 700;
+  font-family: var(--display);
+  font-size: var(--step-2);
+  font-weight: 800;
+  line-height: 1.05;
 }
 
 .card__meta {

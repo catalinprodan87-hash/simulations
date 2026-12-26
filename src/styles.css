@@ -108,11 +108,6 @@ a {
   outline-offset: 3px;
 }
 
-/* Tabular figures only where numbers must line up (years, values): in this face 'tnum' also widens punctuation. */
-.num {
-  font-variant-numeric: tabular-nums;
-}
-
 .visually-hidden {
   position: absolute;
   width: 1px;

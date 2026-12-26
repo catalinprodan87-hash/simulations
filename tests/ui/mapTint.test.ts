@@ -108,5 +108,6 @@ describe('colours copied into CSS and the map', () => {
     for (const mood of ['good', 'ok', 'low'] as const)
       expect(new RegExp(`\\.map__dot--${mood} \\{ background: (#[0-9a-f]{6})`, 'i').exec(mapCss)![1]).toBe(MOOD_COLOURS[mood]);
     expect(/background: (#[0-9a-f]{6})/i.exec(rule('.map__dot--person'))![1]).toBe(PERSON_INK);
+    expect(/0 0 0 3\.5px (#[0-9a-f]{6})/i.exec(rule('.map__dot--person'))![1], 'its outer ring').toBe(PERSON_INK);
   });
 });

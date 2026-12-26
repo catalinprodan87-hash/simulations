@@ -1,0 +1,139 @@
+import { expect, test, type Page } from '@playwright/test';
+import { expectNoHorizontalScroll, expectTouchTargets, mapReady, openPanel, settled } from './checks';
+import { useRealFonts } from './realFonts';
+
+/* The Almanac look on every screen: page colours, title face, tap targets and fit, in light and dark, with a screenshot of each. */
+
+const SIM = './#/sim/mankind-2040';
+
+type Screen = { name: string; url: string; h1: string; before?: (page: Page) => Promise<void>; ready?: (page: Page) => Promise<void> };
+
+const SCREENS: Screen[] = [
+  {
+    name: 'home',
+    url: './',
+    h1: 'Simulations',
+    ready: async (page) => {
+      // The cards share the class names "tiles" and "tile" with the figure tiles, whose styles must not reach them.
+      const card = page.locator('.tile--live');
+      await expect(card).toHaveCSS('border-left-width', '2px');
+      const list = (await page.locator('.home .tiles').boundingBox())!;
+      const phone = (page.viewportSize()?.width ?? 0) < 768;
+      expect((await card.boundingBox())!.width).toBeGreaterThan(list.width * (phone ? 0.99 : 0.6));
+    },
+  },
+  { name: 'entry', url: SIM, h1: 'Mankind 2040', ready: (page) => expect(page.locator('.band__link')).toHaveCount(3) },
+  {
+    name: 'story',
+    url: `${SIM}/story/ai-boom`,
+    h1: 'AI Boom, Uneven Gains',
+    ready: async (page) => {
+      await page.getByRole('button', { name: 'Pause', exact: true }).click(); // the scene stays put while we measure
+      await mapReady(page);
+      await settled(page);
+    },
+  },
+  {
+    name: 'explore',
+    url: `${SIM}/explore?future=fractured&year=2033&level=romania`,
+    h1: 'Mankind 2040',
+    ready: async (page) => {
+      await mapReady(page);
+      await settled(page);
+      await openPanel(page, 'half');
+    },
+  },
+  { name: 'compare', url: `${SIM}/compare`, h1: 'Compare futures', ready: (page) => expect(page.getByRole('region')).toHaveCount(3) },
+  { name: 'reality', url: `${SIM}/reality`, h1: 'Reality check', ready: (page) => expect(page.getByRole('listitem').first()).toBeVisible() },
+  {
+    name: 'you',
+    url: `${SIM}/you`,
+    h1: 'Your 2040',
+    ready: async (page) => {
+      for (const [group, choice] of [['Your age today', '30–44'], ['Your work', 'Office and admin'], ['Where you live', 'Bucharest']]) {
+        await page.getByRole('group', { name: group }).getByText(choice, { exact: true }).click();
+      }
+      await page.getByRole('button', { name: 'Show my 2040' }).click();
+      await expect(page.locator('.you__col')).toHaveCount(3);
+    },
+  },
+  { name: 'about', url: `${SIM}/about`, h1: 'How this works', ready: (page) => expect(page.getByRole('list', { name: 'Sources used' })).toBeVisible() },
+  { name: 'not-found', url: `${SIM}/nothing-here`, h1: 'Page not found' },
+  {
+    name: 'load-error',
+    url: `${SIM}/explore`,
+    h1: 'Could not load the simulation',
+    before: async (page) => {
+      await page.route('**/mankind-2040/manifest.json', (route) => route.fulfill({ status: 500, body: '' }));
+    },
+    ready: (page) => expect(page.getByRole('alert')).toBeVisible(),
+  },
+];
+
+const MODES = [
+  ['light', 'rgb(247, 247, 251)', 'rgb(255, 255, 255)', 'rgb(26, 24, 68)'],
+  ['dark', 'rgb(20, 19, 46)', 'rgb(30, 29, 64)', 'rgb(236, 235, 247)'],
+] as const;
+
+/** The real title face has loaded, so what follows measures it and not a fallback. */
+async function fontsReady(page: Page) {
+  await page.waitForFunction(() => document.fonts.ready.then(() => [...document.fonts].some((f) => f.family.includes('Big Shoulders') && f.status === 'loaded')));
+}
+
+for (const screen of SCREENS) {
+  test(`${screen.name}: the Almanac look in light and dark, nothing cut off or too small to tap`, async ({ page }, testInfo) => {
+    await useRealFonts(page);
+    await screen.before?.(page);
+    await page.goto(screen.url);
+    const h1 = page.getByRole('heading', { level: 1, name: screen.h1 });
+    await expect(h1).toBeVisible();
+    await screen.ready?.(page);
+    await fontsReady(page);
+
+    const size = page.viewportSize()!;
+    const phone = size.width < 768;
+    for (const [mode, paper] of MODES) {
+      await page.emulateMedia({ colorScheme: mode });
+      await expect(page.locator('body')).toHaveCSS('background-color', paper);
+      expect(await h1.evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/^"Big Shoulders Display"/);
+      for (const at of phone ? [size, { width: 320, height: 700 }] : [size]) {
+        await page.setViewportSize(at);
+        await expectNoHorizontalScroll(page);
+        await expectTouchTargets(page);
+        const small = at === size ? '' : '-320';
+        await page.screenshot({ path: testInfo.outputPath(`${screen.name}-${mode}${small}-${testInfo.project.name}.png`), fullPage: true });
+      }
+      await page.setViewportSize(size);
+    }
+  });
+}
+
+test('sheets: surface, ink edge and a title in the display face, in light and dark', async ({ page }, testInfo) => {
+  await useRealFonts(page);
+  await page.goto(`${SIM}/explore?future=managed&year=2033&level=romania`);
+  await openPanel(page, 'half');
+  await fontsReady(page);
+  const sub = page.locator('.panel__sub').first();
+  await expect(sub).toHaveCSS('text-transform', 'none');
+  await expect(sub).toHaveCSS('letter-spacing', 'normal');
+  for (const [name, opener] of [
+    ['chart', page.getByRole('button', { name: /open chart/i }).first()],
+    ['person', page.locator('.person').first()],
+  ] as const) {
+    await opener.click();
+    const sheet = page.getByRole('dialog');
+    await expect(sheet).toBeVisible();
+    for (const [mode, , surface, ink] of MODES) {
+      await page.emulateMedia({ colorScheme: mode });
+      await expect(sheet).toHaveCSS('background-color', surface);
+      await expect(sheet).toHaveCSS('border-top', `2px solid ${ink}`);
+      const title = sheet.locator('.sheet__title');
+      await expect(title).toHaveCSS('font-family', /^"Big Shoulders Display"/);
+      await expect(title).toHaveCSS('font-weight', '800');
+      await expectNoHorizontalScroll(page);
+      await expectTouchTargets(page);
+      await page.screenshot({ path: testInfo.outputPath(`sheet-${name}-${mode}-${testInfo.project.name}.png`) });
+    }
+    await sheet.getByRole('button', { name: 'Close' }).click();
+  }
+});

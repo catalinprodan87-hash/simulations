@@ -35,10 +35,10 @@
     background: color-mix(in srgb, var(--ink) 8%, transparent);
   }
 
-  /* Pressed: ink stays, the cue is a soft ring so the text keeps its contrast. */
+  /* Pressed: ink stays, the cue is a ring around it so the text keeps its contrast. */
   .btn[aria-pressed='true']:hover {
     background: var(--ink);
-    box-shadow: 0 0 0 3px var(--soft);
+    box-shadow: 0 0 0 3px var(--mute);
   }
 }
 
@@ -70,7 +70,7 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  margin-bottom: 14px; /* room for the focus ring and the selected mark */
+  margin-bottom: 8px; /* room for the selected mark */
   padding: 6px 8px;
   font: inherit;
   color: #fff;
@@ -81,18 +81,19 @@
   cursor: pointer;
 }
 
-/* The ring stays close so the whole of it shows; the mark below sits clear of it. */
+/* The ring is drawn inside: outside, the mark below and the next segment would cover part of it. White on the fill is AA. */
 .split__seg:focus-visible {
-  outline-offset: 2px;
+  outline-color: #fff;
+  outline-offset: -4px;
 }
 
-/* The selected mark: a 5px ink bar below the segment and its focus ring, on the page background. */
+/* The selected mark: a 5px ink bar 3px below the segment, on the page background. */
 .split__seg[aria-pressed='true']::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -14px;
+  bottom: -8px;
   height: 5px;
   background: var(--ink);
 }
@@ -101,6 +102,7 @@
   font-family: var(--display);
   font-weight: 800;
   font-size: 22px;
+  font-size-adjust: ch-width 0.474; /* Big Shoulders' own digit width at this weight: a wider fallback font shrinks to fit the same space */
   line-height: 1.1;
   white-space: nowrap;
 }
@@ -115,13 +117,24 @@
   font-size: 18px;
 }
 
-@media (max-width: 359px) {
+/* Three long short titles still fit side by side on a narrow phone. */
+@media (max-width: 374.98px) {
   .split__title {
-    font-size: 18px;
+    font-size: 20px;
   }
 
   .split--tight .split__title {
-    font-size: 16px;
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 359px) {
+  .split__title {
+    font-size: 17px;
+  }
+
+  .split--tight .split__title {
+    font-size: 15px;
   }
 
   .split__likely {

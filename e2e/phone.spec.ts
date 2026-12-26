@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { expectNoHorizontalScroll, expectTouchTargets, mapReady, openPanel, pointOf, settledSheet, watchErrors } from './checks';
+import { useRealFonts } from './realFonts';
 
 const isPhone = (page: Page) => (page.viewportSize()?.width ?? 0) < 768;
 const URL = './#/sim/mankind-2040/explore';
@@ -241,41 +242,92 @@ test('the split bar switches the future', async ({ page }) => {
   await expect(page.locator('.scrub__year')).toHaveCSS('background-color', 'rgb(199, 64, 31)');
 });
 
+/** Explore with other likelihoods (and short titles) in the manifest: every segment keeps its name and percentage inside. */
+async function expectSegmentsHold(page: Page, width: number, percents: number[], titles?: string[], fonts: 'real' | 'blocked' = 'real') {
+  if (fonts === 'real') await useRealFonts(page);
+  else await page.route(/fonts\.(googleapis|gstatic)\.com/, (route) => route.abort());
+  await page.setViewportSize({ width, height: 700 });
+  await page.route('**/mankind-2040/manifest.json', async (route) => {
+    const res = await route.fetch();
+    const m = await res.json();
+    percents.forEach((percent, i) => (m.futures[i].likelihood.percent = percent));
+    titles?.forEach((t, i) => (m.futures[i].shortTitle = t));
+    await route.fulfill({ response: res, json: m });
+  });
+  await page.goto(URL);
+  await openPanel(page, 'half');
+  const segs = page.locator('.split__seg');
+  await expect(segs).toHaveCount(3);
+  await page.evaluate(() => document.fonts.ready);
+  const boxes = await segs.evaluateAll((els) =>
+    els.map((el) => {
+      const r = el.getBoundingClientRect();
+      const inner = ['.split__title', '.split__odds'].map((q) => el.querySelector(q)!.getBoundingClientRect());
+      return { l: r.left, r: r.right, w: r.width, h: r.height, inner: inner.map((i) => ({ l: i.left, r: i.right })) };
+    }),
+  );
+  boxes.forEach((b, i) => {
+    expect(b.w).toBeGreaterThanOrEqual(44);
+    expect(b.h).toBeGreaterThanOrEqual(44);
+    for (const inn of b.inner) {
+      expect(inn.l).toBeGreaterThanOrEqual(b.l - 0.5);
+      expect(inn.r).toBeLessThanOrEqual(b.r + 0.5);
+    }
+    if (i > 0) expect(b.l).toBeGreaterThanOrEqual(boxes[i - 1].r - 0.5);
+  });
+  // Explore clips what runs off its side, so the page never scrolls for it: the bar itself must hold its segments.
+  const bar = (await page.locator('.split').boundingBox())!;
+  expect(boxes[2].r).toBeLessThanOrEqual(bar.x + bar.width + 0.5);
+  await expectNoHorizontalScroll(page);
+}
+
 for (const longTitles of [false, true]) {
   for (const width of [320, 360, 390, 1280]) {
     test(`uneven likelihoods (90 / 7 / 3) at ${width}px${longTitles ? ' with 12-character titles' : ''}: names and percentages stay inside their segment`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 700 });
-      await page.route('**/mankind-2040/manifest.json', async (route) => {
-        const res = await route.fetch();
-        const m = await res.json();
-        [90, 7, 3].forEach((percent, i) => (m.futures[i].likelihood.percent = percent));
-        if (longTitles) ['Uncontrolled', 'Fragmentedly', 'Managedwisely'.slice(0, 12)].forEach((t, i) => (m.futures[i].shortTitle = t));
-        await route.fulfill({ response: res, json: m });
-      });
-      await page.goto(URL);
-      await openPanel(page, 'half');
-      const segs = page.locator('.split__seg');
-      await expect(segs).toHaveCount(3);
-      const boxes = await segs.evaluateAll((els) =>
-        els.map((el) => {
-          const r = el.getBoundingClientRect();
-          const inner = ['.split__title', '.split__odds'].map((q) => el.querySelector(q)!.getBoundingClientRect());
-          return { l: r.left, r: r.right, w: r.width, h: r.height, inner: inner.map((i) => ({ l: i.left, r: i.right })) };
-        }),
-      );
-      boxes.forEach((b, i) => {
-        expect(b.w).toBeGreaterThanOrEqual(44);
-        expect(b.h).toBeGreaterThanOrEqual(44);
-        for (const inn of b.inner) {
-          expect(inn.l).toBeGreaterThanOrEqual(b.l - 0.5);
-          expect(inn.r).toBeLessThanOrEqual(b.r + 0.5);
-        }
-        if (i > 0) expect(b.l).toBeGreaterThanOrEqual(boxes[i - 1].r - 0.5);
-      });
-      await expectNoHorizontalScroll(page);
+      await expectSegmentsHold(page, width, [90, 7, 3], longTitles ? ['Uncontrolled', 'Fragmentedly', 'Managedwisel'] : undefined);
     });
   }
 }
+
+for (const fonts of ['real', 'blocked'] as const) {
+  for (const width of [320, 360]) {
+    test(`20 / 20 / 60 with three 9-character titles at ${width}px, web fonts ${fonts}: names and percentages stay inside their segment`, async ({ page }) => {
+      await expectSegmentsHold(page, width, [20, 20, 60], ['Downwards', 'Meltdowns', 'Framework'], fonts);
+    });
+  }
+}
+
+test('the selected future: its mark sits 3px under the segment, and the focus ring is drawn inside it, whole', async ({ page }) => {
+  await page.goto(URL);
+  await openPanel(page, 'half');
+  const seg = page.locator(".split__seg[aria-pressed='true']");
+  await page.getByRole('button', { name: /Fractured/ }).click();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab'); // back by keyboard, so the ring shows
+  await expect(seg).toBeFocused();
+  const look = await seg.evaluate((el) => {
+    const mark = getComputedStyle(el, '::after');
+    const ring = getComputedStyle(el);
+    return {
+      gap: -parseFloat(mark.bottom) - parseFloat(mark.height),
+      ring: ring.outlineStyle,
+      ringOuterEdge: parseFloat(ring.outlineOffset) + parseFloat(ring.outlineWidth),
+    };
+  });
+  expect(look.gap).toBe(3);
+  expect(look.ring).toBe('solid');
+  // Outside the segment the mark and the next segment would cover part of the ring.
+  expect(look.ringOuterEdge).toBeLessThanOrEqual(0);
+});
+
+test('hovering a pressed button rings it in --mute, a colour that can be seen', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'hover needs a mouse');
+  await page.goto(URL);
+  const pressed = page.getByRole('button', { name: 'World', exact: true });
+  await expect(pressed).toHaveAttribute('aria-pressed', 'true');
+  await pressed.hover();
+  await expect(pressed).toHaveCSS('box-shadow', 'rgb(87, 89, 127) 0px 0px 0px 3px');
+});
 
 test('phone is the only size with the sheet (sanity)', async ({ page }) => {
   await page.goto(URL);

@@ -153,6 +153,11 @@
   text-decoration: none;
 }
 
+/* "Coming soon": the way on stands clear of the sentence above it. */
+.entry__lede + .entry__big {
+  margin-top: 20px;
+}
+
 .entry__pair .entry__big {
   justify-content: flex-start;
 }

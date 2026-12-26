@@ -49,6 +49,10 @@
   text-underline-offset: 3px;
 }
 
+.explore > .controls {
+  margin-bottom: 16px;
+}
+
 /* Phone: the map fills the screen under a compact header; the controls and panel live in the bottom sheet. */
 .explore--phone {
   --head: 92px;
@@ -85,4 +89,15 @@
   padding: 16px var(--gutter);
   font-size: var(--step-1);
   font-weight: 600;
+}
+
+/* Nothing loaded, so there is no map to leave room for: the title gets its full size and may wrap. */
+.explore--phone:has(> .explore__status--error) .explore__head {
+  grid-template-rows: 44px auto;
+  height: auto;
+}
+
+.explore--phone:has(> .explore__status--error) .explore__title {
+  font-size: clamp(2rem, 7vw, 3rem);
+  line-height: 1;
 }
