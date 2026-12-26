@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { expectNoHorizontalScroll, openPanel, snapshot, watchErrors } from './checks';
+import { useRealFonts } from './realFonts';
 
 test('entry screen: three bands, pair with likelihoods, explore opens', async ({ page }, testInfo) => {
   const errors = watchErrors(page);
@@ -18,8 +19,8 @@ test('entry screen: three bands, pair with likelihoods, explore opens', async ({
   await expect(choices).toHaveCount(3);
   for (let i = 0; i < 3; i++) {
     await expect(choices.nth(i)).toContainText(/\d+% likely/);
-    await expect(choices.nth(i)).toContainText('Speculative');
   }
+  await expect(page.locator('.entry__watch .chip')).toHaveText('Speculative');
   await expect(page.getByRole('button', { name: /Why these likelihoods/ })).toHaveCount(1);
   await page.getByRole('button', { name: /Why these likelihoods/ }).click();
   await expect(page.locator('#why-shared')).toBeVisible();
@@ -129,19 +130,47 @@ test('a mistyped simulation address explains itself in plain words and leads hom
   expect(errors).toEqual([]);
 });
 
-test('on a phone the band heights follow the likelihoods, 40 : 35 : 25', async ({ page }) => {
-  test.skip((page.viewportSize()?.width ?? 0) >= 768, 'phone only');
-  await page.goto('./#/sim/mankind-2040');
-  await expect(page.locator('.band__link')).toHaveCount(3);
-  // The ratio comes from the min-height rule; with the web fonts blocked the fallback face is wider, wraps the text
-  // and grows a band, so take the text out to test the rule alone.
-  await page.addStyleTag({ content: '.band__text { display: none; }' });
-  const h = await page.locator('.band__link').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
-  const total = h[0] + h[1] + h[2];
-  [0.4, 0.35, 0.25].forEach((share, i) => expect(Math.abs(h[i] / total - share)).toBeLessThan(0.03));
-});
+for (const width of [320, 360, 390]) {
+  test(`at ${width}px the band heights follow the likelihoods, 40 : 35 : 25`, async ({ page }) => {
+    test.skip((page.viewportSize()?.width ?? 0) >= 768, 'phone only');
+    await useRealFonts(page);
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('./#/sim/mankind-2040');
+    await expect(page.locator('.band__link')).toHaveCount(3);
+    await page.evaluate(() => document.fonts.ready);
+    const h = await page.locator('.band__link').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
+    const total = h[0] + h[1] + h[2];
+    [0.4, 0.35, 0.25].forEach((share, i) => expect(Math.abs(h[i] / total / share - 1), `band ${i}: ${h}`).toBeLessThan(0.03));
+  });
+}
+
+for (const width of [320, 390]) {
+  test(`at 200% text and ${width}px nothing scrolls sideways and the band text stays inside its band`, async ({ page }) => {
+    test.skip((page.viewportSize()?.width ?? 0) >= 768, 'phone only');
+    await useRealFonts(page);
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('./#/sim/mankind-2040');
+    await expect(page.locator('.band__link')).toHaveCount(3);
+    await page.addStyleTag({ content: 'html { font-size: 32px; }' });
+    await page.evaluate(() => document.fonts.ready);
+    await expectNoHorizontalScroll(page);
+    const outside = await page.evaluate(() => {
+      const bad: string[] = [];
+      for (const link of document.querySelectorAll('.band__link')) {
+        const box = link.getBoundingClientRect();
+        for (const el of link.querySelectorAll('.band__title, .band__desc, .band__pct, .band__likely')) {
+          const r = el.getBoundingClientRect();
+          if (r.left < box.left - 0.5 || r.right > box.right + 0.5 || r.top < box.top - 0.5 || r.bottom > box.bottom + 0.5) bad.push(el.className);
+        }
+      }
+      return bad;
+    });
+    expect(outside).toEqual([]);
+  });
+}
 
 test('uneven likelihoods keep every band 100px or more, text inside, no sideways scroll', async ({ page }) => {
+  await useRealFonts(page);
   // Routed before the first load: the app keeps loaded data for the rest of the visit.
   await page.route('**/mankind-2040/manifest.json', async (route) => {
     const res = await route.fetch();
@@ -151,17 +180,22 @@ test('uneven likelihoods keep every band 100px or more, text inside, no sideways
   });
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto('./#/sim/mankind-2040');
-  const links = page.locator('.band__link');
-  await expect(links).toHaveCount(3);
-  for (let i = 0; i < 3; i++) {
-    const box = await links.nth(i).boundingBox();
-    expect(box!.height).toBeGreaterThanOrEqual(99.5);
-    for (const sel of ['.band__title', '.band__pct']) {
-      const inner = await links.nth(i).locator(sel).boundingBox();
-      expect(inner!.x).toBeGreaterThanOrEqual(box!.x);
-      expect(inner!.x + inner!.width).toBeLessThanOrEqual(box!.x + box!.width + 0.5);
-      expect(inner!.y).toBeGreaterThanOrEqual(box!.y);
-      expect(inner!.y + inner!.height).toBeLessThanOrEqual(box!.y + box!.height + 0.5);
+  await expect(page.locator('.band__link')).toHaveCount(3);
+  await expect(page.locator('.band__pct').first()).toContainText('90');
+  await page.evaluate(() => document.fonts.ready);
+  const boxes = await page.evaluate(() =>
+    [...document.querySelectorAll('.band__link')].map((link) => {
+      const r = (el: Element) => el.getBoundingClientRect().toJSON();
+      return { box: r(link), title: r(link.querySelector('.band__title')!), pct: r(link.querySelector('.band__pct')!) };
+    }),
+  );
+  for (const { box, title, pct } of boxes) {
+    expect(box.height).toBeGreaterThanOrEqual(99.5);
+    for (const inner of [title, pct]) {
+      expect(inner.left).toBeGreaterThanOrEqual(box.left - 0.5);
+      expect(inner.right).toBeLessThanOrEqual(box.right + 0.5);
+      expect(inner.top).toBeGreaterThanOrEqual(box.top - 0.5);
+      expect(inner.bottom).toBeLessThanOrEqual(box.bottom + 0.5);
     }
   }
   await expectNoHorizontalScroll(page);
