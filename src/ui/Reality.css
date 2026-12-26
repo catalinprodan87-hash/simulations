@@ -70,13 +70,8 @@
   justify-content: space-between;
   gap: 4px 12px;
   padding: 8px 0;
-  border-top: 1px solid var(--soft);
-}
-
-/* Each future's column wears its colour as a 4px bar. */
-.reality__future[data-tone] {
+  /* Each future's column wears its colour as a 4px bar. */
   border-top: 4px solid var(--tone-fill);
-  padding-top: 8px;
 }
 
 .reality__future dt {

@@ -159,5 +159,5 @@
 }
 
 .tile--live:hover {
-  box-shadow: 0 0 0 3px var(--soft);
+  box-shadow: 0 0 0 3px var(--mute);
 }
