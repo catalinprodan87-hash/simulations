@@ -8,5 +8,5 @@ without the network. They were downloaded from fonts.gstatic.com, the files the 
 - `public-sans-latin.woff2`: Public Sans, copyright 2015 The Public Sans Project Authors
   (https://github.com/uswds/public-sans)
 
-Both are licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org). The full licence
-text could not be fetched from the allowed hosts; read it at the address above or in each project's repository.
+Both are licensed under the SIL Open Font License, Version 1.1. The full texts are in `OFL-big-shoulders-display.txt`
+and `OFL-public-sans.txt`.
