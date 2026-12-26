@@ -1,13 +1,19 @@
 :root {
-  --fog: #e8ecef;
-  --paper: #f7f9fa;
-  --ink: #16202b;
-  --slate: #56626f;
-  --cobalt: #2b3fd1;
-  --line: #c6cfd7;
+  --paper: #f7f7fb;
+  --surface: #ffffff;
+  --ink: #1a1844;
+  --mute: #57597f;
+  --soft: #dedfec;
+  --accent: var(--ink);
   --danger: #a3261b;
 
-  --font: 'Schibsted Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Outside a toned page, shared components fall back to ink. */
+  --tone: var(--ink);
+  --tone-fill: #1a1844;
+  --tone-year: var(--ink);
+
+  --font: 'Public Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Big Shoulders Display', 'Arial Narrow', 'Roboto Condensed', ui-sans-serif, sans-serif;
   --step--1: 0.875rem;
   --step-0: 1rem;
   --step-1: 1.25rem;
@@ -18,16 +24,58 @@
   color-scheme: light;
 }
 
+/* One colour per future, by position in the manifest. --tone-lit lives here, not on :root: a custom property is
+   resolved where it is declared, so on :root it would ignore the tone. */
+[data-tone] {
+  --tone-lit: color-mix(in srgb, var(--tone) 22%, var(--surface));
+}
+
+[data-tone='1'] {
+  --tone: #4246d8;
+  --tone-fill: #4246d8;
+  --tone-year: #4246d8;
+}
+
+[data-tone='2'] {
+  --tone: #c7401f;
+  --tone-fill: #c7401f;
+  --tone-year: #c7401f;
+}
+
+[data-tone='3'] {
+  --tone: #0d7f69;
+  --tone-fill: #0d7f69;
+  --tone-year: #0d7f69;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
-    --fog: #121820;
-    --paper: #1a222c;
-    --ink: #e6ebf0;
-    --slate: #9aa6b2;
-    --cobalt: #8796ff;
-    --line: #34404c;
+    --paper: #14132e;
+    --surface: #1e1d40;
+    --ink: #ecebf7;
+    --mute: #aeb0d2;
+    --soft: #34335c;
     --danger: #ff8a7d;
     color-scheme: dark;
+  }
+
+  [data-tone] {
+    --tone-lit: color-mix(in srgb, var(--tone) 28%, var(--surface));
+  }
+
+  [data-tone='1'] {
+    --tone: #a3a6ff;
+    --tone-year: #565ae8;
+  }
+
+  [data-tone='2'] {
+    --tone: #ff9b7d;
+    --tone-year: #c7401f;
+  }
+
+  [data-tone='3'] {
+    --tone: #5fd3b8;
+    --tone-year: #0d7f69;
   }
 }
 
@@ -43,7 +91,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--fog);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font);
   font-size: var(--step-0);
@@ -56,7 +104,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--cobalt);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -91,12 +139,21 @@ h1:focus {
   outline: none;
 }
 
+h1 {
+  font-family: var(--display);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: 0;
+}
+
 .source-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--cobalt);
-  font-weight: 650;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* A short link inside running text: an ordinary inline link, so its line keeps the paragraph's spacing. Links inside

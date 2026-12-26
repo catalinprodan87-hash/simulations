@@ -7,16 +7,16 @@
 .you__group {
   margin: 0;
   padding: 12px 14px;
-  border: 2px solid var(--line);
+  border: 2px solid var(--soft);
   border-radius: 4px;
-  background: var(--paper);
+  background: var(--surface);
   min-width: 0;
 }
 
 .you__legend {
   padding: 0 4px;
   font-size: var(--step--1);
-  font-weight: 750;
+  font-weight: 700;
 }
 
 .you__options {
@@ -32,7 +32,7 @@
   min-height: 44px;
   min-width: 44px;
   padding: 0 12px;
-  border: 2px solid var(--line);
+  border: 2px solid var(--soft);
   border-radius: 4px;
   cursor: pointer;
 }
@@ -41,16 +41,16 @@
   width: 20px;
   height: 20px;
   margin: 0;
-  accent-color: var(--cobalt);
+  accent-color: var(--accent);
 }
 
 .you__option:has(input:checked) {
-  border-color: var(--cobalt);
-  font-weight: 650;
+  border-color: var(--accent);
+  font-weight: 600;
 }
 
 .you__option:has(input:focus-visible) {
-  outline: 3px solid var(--cobalt);
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -59,10 +59,10 @@
   padding: 0 20px;
   justify-self: start;
   font: inherit;
-  font-weight: 750;
-  color: var(--paper);
-  background: var(--cobalt);
-  border: 2px solid var(--cobalt);
+  font-weight: 700;
+  color: var(--surface);
+  background: var(--accent);
+  border: 2px solid var(--accent);
   border-radius: 4px;
   cursor: pointer;
 }
@@ -70,7 +70,7 @@
 .you__heading {
   margin: 0 0 8px;
   font-size: var(--step-2);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
@@ -84,7 +84,7 @@
 
 .you__caveat {
   margin: 0 0 16px;
-  color: var(--slate);
+  color: var(--mute);
 }
 
 /* The columns are a list here (Compare uses a div), so drop the list's own indent. */
@@ -106,8 +106,8 @@
 
 .you__facts dt {
   font-size: var(--step--1);
-  font-weight: 650;
-  color: var(--slate);
+  font-weight: 600;
+  color: var(--mute);
 }
 
 .you__facts dd {
@@ -117,7 +117,7 @@
 .you__path-title {
   margin: 0 0 4px;
   font-size: var(--step--1);
-  font-weight: 750;
+  font-weight: 700;
 }
 
 .you__path {

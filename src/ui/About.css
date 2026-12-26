@@ -28,16 +28,16 @@
 }
 
 .about__count {
-  color: var(--slate);
+  color: var(--mute);
   white-space: nowrap;
 }
 
 .about__theme,
 .about__box {
   margin-top: 8px;
-  border: 2px solid var(--line);
+  border: 2px solid var(--soft);
   border-radius: 4px;
-  background: var(--paper);
+  background: var(--surface);
 }
 
 .about__theme > summary,
@@ -49,11 +49,13 @@
   padding: 0 12px;
   cursor: pointer;
   font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .about__why > summary {
   padding: 0;
-  color: var(--cobalt);
+  color: var(--accent);
   font-size: var(--step--1);
 }
 
@@ -74,7 +76,7 @@
 .about__assumption,
 .about__source {
   padding: 10px 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--soft);
 }
 
 .about__assumption p,
@@ -84,7 +86,7 @@
 
 .about__applies,
 .about__meta {
-  color: var(--slate);
+  color: var(--mute);
   font-size: var(--step--1);
 }
 
