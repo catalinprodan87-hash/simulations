@@ -1,14 +1,14 @@
 .reality__intro {
-  color: var(--slate);
+  color: var(--mute);
   margin: 0 0 12px;
 }
 
 .reality__notice {
   margin: 0 0 16px;
   padding: 12px 14px;
-  border: 1px solid var(--cobalt);
+  border: 1px solid var(--accent);
   border-radius: 10px;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .reality__list {
@@ -21,8 +21,8 @@
 
 .reality__row {
   padding: 14px;
-  background: var(--paper);
-  border: 1px solid var(--line);
+  background: var(--surface);
+  border: 1px solid var(--soft);
   border-radius: 12px;
   overflow-wrap: anywhere;
 }
@@ -30,14 +30,14 @@
 .reality__what {
   margin: 0;
   font-size: var(--step-1);
-  font-weight: 750;
+  font-weight: 700;
 }
 
 .reality__where,
 .reality__note {
   margin: 2px 0 8px;
   font-size: var(--step--1);
-  color: var(--slate);
+  color: var(--mute);
 }
 
 .reality__actual {
@@ -46,13 +46,13 @@
 
 .reality__tag {
   font-size: var(--step--1);
-  font-weight: 650;
-  color: var(--slate);
+  font-weight: 600;
+  color: var(--mute);
 }
 
 .reality__source {
   font-size: var(--step--1);
-  color: var(--slate);
+  color: var(--mute);
 }
 
 .reality__futures {
@@ -68,11 +68,11 @@
   justify-content: space-between;
   gap: 4px 12px;
   padding: 8px 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--soft);
 }
 
 .reality__future dt {
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .reality__future dd {
@@ -135,6 +135,8 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--cobalt);
-  font-weight: 650;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

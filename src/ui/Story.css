@@ -18,15 +18,17 @@
   align-items: center;
   min-height: 44px;
   font-size: var(--step--1);
-  font-weight: 650;
-  color: var(--cobalt);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .story__count {
   margin: 0;
   font-size: var(--step--1);
-  font-weight: 650;
-  color: var(--slate);
+  font-weight: 600;
+  color: var(--mute);
   font-variant-numeric: tabular-nums;
 }
 
@@ -34,9 +36,6 @@
   grid-column: 1 / -1;
   margin: 0;
   font-size: var(--step-2);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
 }
 
 /* Desktop: the map and the caption side by side. */
@@ -60,7 +59,7 @@
 
 .story__card {
   padding: 16px;
-  background: var(--paper);
+  background: var(--surface);
   border: 2px solid var(--ink);
   border-radius: 4px;
 }
@@ -68,7 +67,7 @@
 .story__when {
   margin: 0 0 6px;
   font-size: var(--step-1);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
@@ -83,14 +82,14 @@
   height: 8px;
   margin: 0 0 12px;
   overflow: hidden;
-  background: var(--line);
+  background: var(--soft);
   border-radius: 4px;
 }
 
 .story__progress-fill {
   display: block;
   height: 100%;
-  background: var(--cobalt);
+  background: var(--accent);
 }
 
 .story__controls {
@@ -106,7 +105,7 @@
   font-weight: 700;
   color: var(--ink);
   background: transparent;
-  border: 2px solid var(--line);
+  border: 2px solid var(--ink);
   border-radius: 4px;
   cursor: pointer;
 }
@@ -134,21 +133,15 @@
   font-weight: 700;
   color: var(--ink);
   background: transparent;
-  border: 2px solid var(--line);
+  border: 2px solid var(--ink);
   border-radius: 4px;
   cursor: pointer;
 }
 
-@media (hover: hover) {
-  .story__aloud:hover {
-    border-color: var(--cobalt);
-  }
-}
-
 .story__aloud[aria-pressed='true'] {
-  color: var(--ink);
-  background: color-mix(in srgb, var(--cobalt) 14%, var(--paper));
-  border-color: var(--cobalt);
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
 }
 
 .story__voice {
@@ -172,8 +165,8 @@
   font: inherit;
   font-size: max(16px, var(--step--1)); /* under 16px iOS zooms the page when the select is focused */
   color: var(--ink);
-  background: var(--paper);
-  border: 2px solid var(--line);
+  background: var(--surface);
+  border: 2px solid var(--ink);
   border-radius: 4px;
 }
 
@@ -182,7 +175,7 @@
   margin: 0;
   font-size: 0.8rem;
   line-height: 1.35;
-  color: var(--slate);
+  color: var(--mute);
 }
 
 .story__jump:only-child {
@@ -195,14 +188,16 @@
   justify-content: center;
   min-height: 44px;
   font-size: var(--step--1);
-  font-weight: 650;
-  color: var(--cobalt);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .story__end-title {
   margin: 0 0 8px;
   font-size: var(--step-1);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
@@ -222,19 +217,14 @@
   min-height: 44px;
   padding: 0 14px;
   font: inherit;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--ink);
   text-align: left;
   text-decoration: none;
   background: transparent;
-  border: 2px solid var(--line);
+  border: 2px solid var(--ink);
   border-radius: 4px;
   cursor: pointer;
-}
-
-.story__link:hover,
-.story__ctl:hover {
-  border-color: var(--cobalt);
 }
 
 .story__again {
@@ -337,8 +327,8 @@
   margin-left: auto;
   padding-left: 12px;
   font-size: var(--step--1);
-  font-weight: 500;
-  color: var(--slate);
+  font-weight: 400;
+  color: var(--mute);
 }
 
 .story__why-btn {
@@ -348,16 +338,18 @@
   padding: 0;
   font: inherit;
   font-size: var(--step--1);
-  font-weight: 650;
-  color: var(--cobalt);
+  font-weight: 600;
+  color: var(--accent);
   background: none;
   border: 0;
   cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .story__why {
   font-size: var(--step--1);
-  color: var(--slate);
+  color: var(--mute);
 }
 
 .story__why p {

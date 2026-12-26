@@ -7,7 +7,7 @@
 .home__title {
   margin: 0;
   font-size: var(--step-4);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.035em;
 }
@@ -17,7 +17,7 @@
   margin: 20px 0 0;
   font-size: var(--step-1);
   line-height: 1.45;
-  color: var(--slate);
+  color: var(--mute);
 }
 
 /* The year ruler: 15 ticks, one per simulated year; "now" is the cobalt one. */
@@ -46,7 +46,7 @@
 .ruler__tick--now:nth-child(odd) {
   height: 28px;
   margin-top: 0;
-  border-left: 3px solid var(--cobalt);
+  border-left: 3px solid var(--accent);
 }
 
 .ruler__tick:last-child {
@@ -62,7 +62,7 @@
   left: -2px;
   font-size: var(--step--1);
   font-weight: 600;
-  color: var(--slate);
+  color: var(--mute);
 }
 
 .ruler__tick:last-child .ruler__year {
@@ -71,7 +71,7 @@
 }
 
 .ruler__tick--now .ruler__year {
-  color: var(--cobalt);
+  color: var(--accent);
 }
 
 .home__list {
@@ -79,7 +79,7 @@
 }
 
 .home__status {
-  color: var(--slate);
+  color: var(--mute);
 }
 
 .home__status--error {
@@ -107,12 +107,12 @@
 }
 
 .tile--live {
-  background: var(--paper);
+  background: var(--surface);
   border: 2px solid var(--ink);
 }
 
 .tile--soon {
-  border: 2px dashed var(--line);
+  border: 2px dashed var(--soft);
 }
 
 .tile__body {
@@ -126,18 +126,18 @@
 
 .tile__title {
   font-size: var(--step-2);
-  font-weight: 750;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
 
 .tile--soon .tile__title {
-  color: var(--slate);
+  color: var(--mute);
   font-weight: 600;
 }
 
 .tile__tagline {
-  color: var(--slate);
+  color: var(--mute);
   max-width: 30rem;
 }
 
@@ -145,20 +145,20 @@
   margin-top: auto;
   padding-top: 20px;
   font-size: var(--step--1);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .tile--live .tile__cue {
-  color: var(--cobalt);
+  color: var(--accent);
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
 
 .tile--soon .tile__cue {
-  color: var(--slate);
+  color: var(--mute);
 }
 
 .tile--live:hover {
-  border-color: var(--cobalt);
+  border-color: var(--accent);
 }
