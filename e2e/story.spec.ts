@@ -237,12 +237,12 @@ test('a phone held sideways and a short phone keep the year, the place and the c
   }
 });
 
-test('on the narrowest phone each control keeps its word on one line, also at a doubled text size', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'phone', 'sets its own size');
-  await page.setViewportSize({ width: 320, height: 568 });
+test('each control keeps its word on one line at every width, also at a doubled text size', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'phone', 'sets its own sizes');
   await page.goto('./#/sim/mankind-2040/story/ai-boom');
   await mapReady(page);
-  for (const root of ['16px', '32px']) {
+  for (const [width, height, root] of [[320, 568, '16px'], [320, 568, '32px'], [768, 1024, '16px'], [844, 390, '16px'], [1280, 800, '32px']] as const) {
+    await page.setViewportSize({ width, height });
     await page.evaluate((size) => (document.documentElement.style.fontSize = size), root);
     for (const ctl of await page.locator('.story__ctl').all()) {
       const { lines, fits } = await ctl.evaluate((el) => {
@@ -251,11 +251,12 @@ test('on the narrowest phone each control keeps its word on one line, also at a 
         const line = parseFloat(getComputedStyle(el).fontSize);
         return { lines: range.getBoundingClientRect().height / line, fits: el.scrollWidth <= el.clientWidth };
       });
-      expect(lines, 'on one line').toBeLessThan(2);
+      expect(lines, `on one line at ${width}, ${root}`).toBeLessThan(2);
       expect(fits, 'inside its button').toBe(true);
       const box = (await ctl.boundingBox())!;
       expect(box.x).toBeGreaterThanOrEqual(0);
-      expect(box.x + box.width).toBeLessThanOrEqual(320);
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+      expect(box.height).toBeGreaterThanOrEqual(43.5);
     }
     await expectTouchTargets(page);
     await expectNoHorizontalScroll(page);
