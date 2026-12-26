@@ -124,3 +124,15 @@ test('the keyboard can meet someone in the crowd', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(page.getByRole('dialog')).toContainText('not a real person');
 });
+
+test('the map tint follows the future', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('./#/sim/mankind-2040/explore');
+  await mapReady(page);
+  const land = () => page.evaluate(() => (window as any).__map.getPaintProperty('background', 'background-color'));
+  await expect.poll(land).toBe('#e9e9f8');
+  await openPanel(page); // phone: the panel starts at peek
+  await page.getByRole('button', { name: /Fractured/ }).first().click();
+  await expect.poll(land).toBe('#fbeae4');
+  expect(errors).toEqual([]);
+});

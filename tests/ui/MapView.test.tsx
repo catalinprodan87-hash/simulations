@@ -35,6 +35,17 @@ const fake = vi.hoisted(() => {
       for (const fn of this.handlers[type] ?? []) fn(e);
     }
     addControl() {}
+    paints: [string, string, unknown][] = [];
+    getStyle() {
+      return { layers: [{ id: 'background', type: 'background' }] };
+    }
+    setPaintProperty(id: string, prop: string, value: unknown) {
+      if (this.removed) throw new Error('painted a removed map');
+      this.paints.push([id, prop, value]);
+    }
+    background() {
+      return this.paints.filter((p) => p[0] === 'background').map((p) => p[2]).at(-1);
+    }
     addSource() {}
     addLayer() {}
     getSource(id: string) {
@@ -89,6 +100,58 @@ function setup(state: TimelineState = base) {
 const mapReady = () => waitFor(() => expect(fake.state.last).toBeDefined());
 
 describe('MapView', () => {
+  describe('the tint', () => {
+    const view = (future: TimelineState['future']) => (
+      <MapView data={makeData()} state={{ ...base, future }} onZoomLevel={vi.fn()} onSelectCharacter={vi.fn()} onSelectFigure={vi.fn()} />
+    );
+
+    it("paints the map in the state's future colour after load, and again when the future changes", async () => {
+      fake.state.last = undefined;
+      const { rerender } = render(view('ai-boom'));
+      await mapReady();
+      const map = fake.state.last!;
+      act(() => map.emit('load'));
+      expect(map.background()).toBe('#e9e9f8');
+      rerender(view('fractured'));
+      expect(map.background()).toBe('#fbeae4');
+    });
+
+    it('ends on the latest future when it changed before the map loaded', async () => {
+      fake.state.last = undefined;
+      const { rerender } = render(view('ai-boom'));
+      await mapReady();
+      const map = fake.state.last!;
+      rerender(view('managed'));
+      expect(map.paints).toEqual([]);
+      act(() => map.emit('load'));
+      expect(map.background()).toBe('#e1f1ec');
+    });
+
+    it('tints on style.load too, so the grey map never shows', async () => {
+      fake.state.last = undefined;
+      render(view('fractured'));
+      await mapReady();
+      act(() => fake.state.last!.emit('style.load'));
+      expect(fake.state.last!.background()).toBe('#fbeae4');
+    });
+
+    it('never paints a map that failed or was removed', async () => {
+      fake.state.throwOnCreate = true;
+      render(view('ai-boom'));
+      expect(await screen.findByText(/Map unavailable/)).toBeInTheDocument();
+      fake.state.throwOnCreate = false;
+      fake.state.last = undefined;
+      const { rerender } = render(view('ai-boom'));
+      await mapReady();
+      const map = fake.state.last!;
+      act(() => map.emit('error', { error: new Error('style failed') }));
+      expect(map.removed).toBe(true);
+      expect(() => act(() => map.emit('style.load'))).not.toThrow();
+      rerender(view('managed'));
+      expect(map.paints).toEqual([]);
+    });
+  });
+
   it('shows "Map unavailable" when the style fails to load, and the panel still renders', async () => {
     fake.state.last = undefined;
     setup();

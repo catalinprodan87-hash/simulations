@@ -8,6 +8,8 @@ import { diedBy } from '../data/query';
 import type { TimelineState } from '../sim/timeline';
 import type { FigureCardProps } from './FigureCard';
 import { PHONE_QUERY } from './media';
+import { MOOD_COLOURS, TONE_FILLS, tintMap } from './mapTint';
+import { futureTone, type Tone } from './tone';
 import { useSheetOpen } from './Sheet';
 import './MapView.css';
 
@@ -20,8 +22,6 @@ const SEEDS: Record<Level, number> = { world: 11, romania: 23, bucharest: 37 };
 const DRIFT_FRAME_MS = 100;
 /** Phones draw the map at up to 1.5x pixel density: sharp enough, and a full-screen map stays light on the CPU. */
 const phoneScreen = () => typeof window.matchMedia === 'function' && window.matchMedia(PHONE_QUERY).matches;
-/** Dot colours by mood; MapView.css uses the same values for the key. */
-const MOOD_COLOURS = { good: '#2b3fd1', ok: '#7d8b99', low: '#c2553f' };
 const TAP_RADIUS_PX = 12;
 const EMPTY: FeatureCollection = { type: 'FeatureCollection', features: [] };
 /** Marks camera moves the map makes itself, so their zoom events never change the level. */
@@ -71,7 +71,7 @@ function figureFeatures(figures: Figure[], t: number, amp: number): FeatureColle
 /** Someone who has died keeps a faded marker, so the family's update can still be opened from the map. */
 const FADE_DEAD: DataDrivenPropertyValueSpecification<number> = ['case', ['==', ['get', 'dead'], true], 0.4, 1];
 
-function addLayers(map: MapLibreMap) {
+function addLayers(map: MapLibreMap, tone: Tone) {
   map.addSource('figures', { type: 'geojson', data: EMPTY });
   map.addLayer({
     id: 'figures',
@@ -80,7 +80,9 @@ function addLayers(map: MapLibreMap) {
     paint: {
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 1.6, 6, 2.2, 11, 3],
       'circle-color': ['match', ['get', 'mood'], 'low', MOOD_COLOURS.low, 'good', MOOD_COLOURS.good, MOOD_COLOURS.ok],
-      'circle-opacity': 0.75,
+      'circle-opacity': 0.9,
+      'circle-stroke-color': '#ffffff',
+      'circle-stroke-width': 0.75,
     },
   });
   map.addSource('characters', { type: 'geojson', data: EMPTY });
@@ -90,7 +92,7 @@ function addLayers(map: MapLibreMap) {
     type: 'circle',
     source: 'characters',
     filter: ['==', ['get', 'focus'], true],
-    paint: { 'circle-radius': 19, 'circle-color': '#ffffff', 'circle-opacity': 0.25, 'circle-stroke-color': '#2b3fd1', 'circle-stroke-width': 4 },
+    paint: { 'circle-radius': 19, 'circle-color': '#ffffff', 'circle-opacity': 0.25, 'circle-stroke-color': TONE_FILLS[tone], 'circle-stroke-width': 4 },
   });
   map.addLayer({
     id: 'characters-halo',
@@ -99,13 +101,13 @@ function addLayers(map: MapLibreMap) {
     paint: {
       'circle-radius': 10,
       'circle-color': '#ffffff',
-      'circle-stroke-color': '#16202b',
+      'circle-stroke-color': '#1a1844',
       'circle-stroke-width': 2,
       'circle-opacity': FADE_DEAD,
       'circle-stroke-opacity': FADE_DEAD,
     },
   });
-  map.addLayer({ id: 'characters', type: 'circle', source: 'characters', paint: { 'circle-radius': 5, 'circle-color': '#16202b', 'circle-opacity': FADE_DEAD } });
+  map.addLayer({ id: 'characters', type: 'circle', source: 'characters', paint: { 'circle-radius': 5, 'circle-color': '#1a1844', 'circle-opacity': FADE_DEAD } });
   map.addLayer({
     id: 'character-names',
     type: 'symbol',
@@ -118,7 +120,7 @@ function addLayers(map: MapLibreMap) {
       'text-anchor': 'top',
       'text-optional': true,
     },
-    paint: { 'text-color': '#16202b', 'text-halo-color': '#ffffff', 'text-halo-width': 1.5, 'text-opacity': FADE_DEAD },
+    paint: { 'text-color': '#1a1844', 'text-halo-color': '#ffffff', 'text-halo-width': 1.5, 'text-opacity': FADE_DEAD },
   });
 }
 
@@ -143,6 +145,9 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
   levelRef.current = level;
   const cameraRef = useRef(camera);
   cameraRef.current = camera;
+  const tone = futureTone(data.manifest.futures, future);
+  const toneRef = useRef(tone);
+  toneRef.current = tone;
 
   useEffect(() => {
     let cancelled = false;
@@ -214,9 +219,13 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
           setReady(false);
           setUnavailable(true);
         });
+        // Tint as soon as the style is in, so the grey map never shows; a removed map gets no paint call.
+        m.on('style.load', () => {
+          if (mapRef.current === m) tintMap(m, toneRef.current);
+        });
         m.on('load', () => {
           loaded = true;
-          addLayers(m);
+          addLayers(m, toneRef.current);
           setReady(true);
         });
         m.on('zoomend', (e) => {
@@ -265,6 +274,14 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
       mapRef.current = undefined;
     };
   }, []);
+
+  // The tint follows the future; only a loaded, live map is painted (a failed one was removed and cleared from mapRef).
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map) return;
+    tintMap(map, tone);
+    map.setPaintProperty('characters-focus', 'circle-stroke-color', TONE_FILLS[tone]);
+  }, [ready, tone]);
 
   // Level picked with the buttons: fly there, unless the camera is already in that zoom band.
   // A story's camera drives the map instead, so the level never pulls it elsewhere.
