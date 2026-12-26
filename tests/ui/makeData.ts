@@ -69,7 +69,9 @@ export function makeData(): SimulationData {
       futures: FUTURE_IDS.map((id, i) => ({
         id: id as FutureId,
         title: ['Boom title', 'Fractured title', 'Managed title'][i],
-        summary: '',
+        shortTitle: ['Boom', 'Fractured', 'Managed'][i],
+        tagline: ['Boom tagline', 'Fractured tagline', 'Managed tagline'][i],
+        summary: ['Boom summary', 'Fractured summary', 'Managed summary'][i],
         likelihood: { percent: [40, 35, 25][i], confidence: 'speculative' as const, assumption: 'a-like' },
       })),
       themes: ['work'],

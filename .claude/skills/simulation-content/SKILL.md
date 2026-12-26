@@ -27,6 +27,7 @@ sources.json entry: `{id, title, publisher, year, url}`.
 
 ## 3. Futures
 - All futures share the same real starting year and split apart afterwards.
+- Each future has a `shortTitle` (≤ 12 characters, for the split bar) and a `tagline` (≤ 60 characters, for its band). The tagline only restates the `summary`; it adds no new claim.
 - Each future is driven by a few named drivers (e.g. AI speed, world stability), written in assumptions.json in plain English with reasoning.
 - Keep cause and effect consistent inside a future: tech → jobs → income and wealth → housing and family → health → happiness; energy → prices → politics → conflict.
 - Futures must be clearly different: for the key indicators at the top level in the final year, the relative spread (max−min)/|mean| should be ≥ 10% for most of them.

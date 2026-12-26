@@ -13,6 +13,8 @@
     {
       "id": "ai-boom",
       "title": "AI Boom, Uneven Gains",
+      "shortTitle": "AI Boom",
+      "tagline": "Fast AI, medium stability.",
       "summary": "Fast AI, medium stability.",
       "likelihood": {
         "percent": 40,
@@ -23,6 +25,8 @@
     {
       "id": "fractured",
       "title": "Fractured World",
+      "shortTitle": "Fractured",
+      "tagline": "Medium/slow AI, low stability.",
       "summary": "Medium/slow AI, low stability.",
       "likelihood": {
         "percent": 35,
@@ -33,6 +37,8 @@
     {
       "id": "managed",
       "title": "Managed Transition",
+      "shortTitle": "Managed",
+      "tagline": "Steady AI, high stability.",
       "summary": "Steady AI, high stability.",
       "likelihood": {
         "percent": 25,

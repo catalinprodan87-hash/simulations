@@ -57,6 +57,10 @@ export const ManifestSchema = z.object({
       z.object({
         id: futureId,
         title: nonEmpty,
+        /** Short name for the split bar. */
+        shortTitle: z.string().min(1).max(12),
+        /** One line for the future's band; only restates the summary. */
+        tagline: z.string().min(1).max(60),
         summary: z.string(),
         /**
          * Rough chance (%) that this future is the closest match to what actually happens.
