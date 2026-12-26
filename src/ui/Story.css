@@ -1,4 +1,8 @@
 .story {
+  /* The big year's size; its line is 0.8 of it, and half of that line hangs over the map. */
+  --year-size: clamp(150px, 15vw, 200px);
+  --year-half: calc(var(--year-size) * 0.4);
+  --map-height: min(68vh, 560px);
   max-width: 72rem;
   margin: 0 auto;
   padding: 16px var(--gutter) 64px;
@@ -38,58 +42,91 @@
   font-size: var(--step-2);
 }
 
-/* Desktop: the map and the caption side by side. */
+/* Desktop: the map with the year on its lower edge on the left, the caption and its details on the right. */
 .story__stage {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 24px;
+  grid-template-rows: auto 1fr;
+  column-gap: 32px;
   align-items: start;
+}
+
+.story__map {
+  grid-area: 1 / 1;
 }
 
 .story__map .map {
   margin: 0;
 }
 
+/* In the map's own grid cell, moved down to its lower edge. Taps go through to the map. */
+.story__when {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(12px, 1.9vw, 24px);
+  margin: calc(var(--map-height) - var(--year-half)) 0 0;
+  padding: 0 14px;
+  pointer-events: none;
+}
+
+.story__year {
+  font-family: var(--display);
+  font-size: var(--year-size);
+  font-size-adjust: ch-width 0.507; /* Big Shoulders' own digit width: a wider fallback font shrinks to fit the same space */
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  color: var(--tone-year);
+}
+
+.story__place {
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* No map: the year goes under the notice instead of floating where the map would end. */
+.story__stage:has(.map__notice) .story__when {
+  grid-row: 2;
+  margin-top: 16px;
+}
+
 .story__side {
+  grid-area: 1 / 2 / span 2;
   display: flex;
   flex-direction: column;
   gap: 8px;
   min-width: 0;
 }
 
-.story__card {
-  padding: 16px;
-  background: var(--surface);
-  border: 2px solid var(--ink);
-  border-radius: 4px;
-}
-
-.story__when {
-  margin: 0 0 6px;
-  font-size: var(--step-1);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
-
 .story__narration {
-  margin: 0 0 14px;
-  font-size: var(--step-0);
-  line-height: 1.45;
+  margin: 0 0 18px;
+  font-size: 1.125rem;
+  line-height: 1.48;
 }
 
+/* One segment per scene. */
 .story__progress {
-  height: 8px;
-  margin: 0 0 12px;
+  display: flex;
+  gap: 3px;
+  margin: 0 0 14px;
+}
+
+.story__seg {
+  flex: 1;
+  height: 5px;
   overflow: hidden;
   background: var(--soft);
-  border-radius: 4px;
+  border-radius: 1px;
 }
 
-.story__progress-fill {
+.story__seg-fill {
   display: block;
   height: 100%;
-  background: var(--accent);
+  background: var(--tone-fill);
 }
 
 .story__controls {
@@ -137,7 +174,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 4px 12px;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 .story__aloud {
@@ -242,8 +279,30 @@
   cursor: pointer;
 }
 
-.story__again {
-  border-color: var(--ink);
+/* Another future, on its own colour, like its band on the entry screen. */
+.story__watch,
+.story__watch:hover {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-height: 56px;
+  padding: 8px 14px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--tone-fill);
+  border-color: var(--tone-fill);
+}
+
+.story__watch .story__odds {
+  margin: 0;
+  padding: 0;
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .story__watch:hover {
+    box-shadow: 0 0 0 3px var(--soft);
+  }
 }
 
 .story__focus .panel__sub:first-child {
@@ -255,8 +314,18 @@
  * The focus details follow and scroll with the page.
  */
 .story--phone {
+  --year-size: clamp(88px, min(38vw, 18vh), 150px);
+  --map-height: max(280px, 40vh);
   max-width: none;
   padding: 0 0 48px;
+}
+
+/* A custom property takes any value, so the usual "write it twice" fallback would not work here. */
+@supports (height: 1dvh) {
+  .story--phone {
+    --year-size: clamp(88px, min(38vw, 18dvh), 150px);
+    --map-height: max(280px, 40dvh);
+  }
 }
 
 .story--phone .story__head {
@@ -277,8 +346,7 @@
 .story--phone .map {
   position: relative;
   margin: 0;
-  height: max(280px, 46vh);
-  height: max(280px, 46dvh);
+  height: var(--map-height);
 }
 
 .story--phone .map__canvas {
@@ -290,13 +358,19 @@
 
 .story--phone .story__card {
   padding: 12px var(--gutter) 6px;
-  border-width: 0 0 2px;
-  border-radius: 0;
 }
 
+/* The year is pulled up over the map; a long place name drops to its own line. */
 .story--phone .story__when {
-  font-size: var(--step-0);
-  margin-bottom: 2px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: -60px;
+  padding: 0 var(--gutter);
+}
+
+.story--phone .story__place {
+  font-size: 20px;
 }
 
 .story--phone .story__narration {
@@ -306,11 +380,7 @@
 }
 
 .story--phone .story__progress {
-  margin-bottom: 8px;
-}
-
-.story--phone .story__extras {
-  margin-top: 0;
+  margin-bottom: 10px;
 }
 
 .story--phone .story__focus {
@@ -319,12 +389,17 @@
 
 @media (min-width: 768px) {
   .story__map .map__canvas {
-    height: min(68vh, 560px);
+    height: var(--map-height);
+  }
+
+  /* The map's hint and dot key start under the year. (On a phone they float over the map.) */
+  .story:not(.story--ended) .map__bar {
+    margin-top: calc(var(--year-half) + 16px);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .story__progress-fill {
+  .story__seg-fill {
     transition: width 120ms linear;
   }
 }

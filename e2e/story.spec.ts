@@ -50,6 +50,34 @@ async function buildStory(page: Page, baseURL: string) {
   return story;
 }
 
+type Box = { x: number; y: number; width: number; height: number };
+const overlap = (a: Box, b: Box) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+
+/** The year and place, the caption and every control are on the first screen, with no scrolling. */
+async function expectFirstScreen(page: Page) {
+  const view = page.viewportSize()!;
+  for (const target of [page.locator('.story__when'), page.locator('.story__narration'), page.getByRole('button', { name: 'Previous scene' }), page.getByRole('button', { name: /Pause|Play/ }), page.getByRole('button', { name: 'Next scene' }), page.getByRole('link', { name: 'Jump into Explore here' })]) {
+    const box = (await target.boundingBox())!;
+    expect(box.y + box.height, 'inside the first screen').toBeLessThanOrEqual(view.height);
+    expect(box.x + box.width).toBeLessThanOrEqual(view.width);
+  }
+}
+
+/** The big year straddles the map's lower edge, and the map's licence credit stays clear of it and tappable. */
+async function expectYearOverMap(page: Page) {
+  const map = (await page.locator('.map__canvas').boundingBox())!;
+  const year = (await page.locator('.story__year').boundingBox())!;
+  const edge = map.y + map.height;
+  expect(year.y, 'the year starts over the map').toBeLessThan(edge);
+  expect(year.y + year.height, 'and ends below it').toBeGreaterThan(edge);
+  expect(year.x + year.width, 'the year is cut off').toBeLessThanOrEqual(page.viewportSize()!.width);
+  const place = (await page.locator('.story__place').boundingBox())!;
+  expect(overlap(place, (await page.locator('.map__bar').boundingBox())!), 'the place covers the map hint').toBe(false);
+  const credit = page.locator('.maplibregl-ctrl-attrib');
+  expect(overlap((await credit.boundingBox())!, year), 'the year covers the map credit').toBe(false);
+  await page.getByRole('link', { name: 'OpenStreetMap' }).click({ trial: true }); // nothing on top of it
+}
+
 test.beforeEach(async ({ page, baseURL }) => {
   const story = await buildStory(page, baseURL!);
   await page.route('**/futures/ai-boom/story.json', (route) => route.fulfill({ json: story }));
@@ -70,11 +98,7 @@ test('story mode: plays, steps, pauses, jumps into Explore and ends with choices
 
   // On a phone the caption and every control fit on the first screen, with no scrolling.
   const view = page.viewportSize()!;
-  for (const target of [when, page.locator('.story__narration'), page.getByRole('button', { name: 'Previous scene' }), page.getByRole('button', { name: /Pause|Play/ }), page.getByRole('button', { name: 'Next scene' }), page.getByRole('link', { name: 'Jump into Explore here' })]) {
-    const box = (await target.boundingBox())!;
-    expect(box.y + box.height, 'inside the first screen').toBeLessThanOrEqual(view.height);
-    expect(box.x + box.width).toBeLessThanOrEqual(view.width);
-  }
+  await expectFirstScreen(page);
   if (phone) {
     const map = (await page.getByLabel('Living map').boundingBox())!;
     expect(map.height).toBeGreaterThanOrEqual(280);
@@ -85,9 +109,10 @@ test('story mode: plays, steps, pauses, jumps into Explore and ends with choices
     expect(credit.y + credit.height).toBeLessThanOrEqual(map.y + map.height + 1);
   } else {
     const map = (await page.getByLabel('Living map').boundingBox())!;
-    const card = (await when.boundingBox())!;
-    expect(card.x).toBeGreaterThan(map.x + map.width - 1); // side by side
+    const caption = (await page.locator('.story__narration').boundingBox())!;
+    expect(caption.x).toBeGreaterThan(map.x + map.width - 1); // side by side
   }
+  await expectYearOverMap(page);
 
   // Next and Previous.
   await page.getByRole('button', { name: 'Next scene' }).click();
@@ -163,6 +188,22 @@ test('story mode: plays, steps, pauses, jumps into Explore and ends with choices
   await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
 
   expect(errors).toEqual([]);
+});
+
+test('without Google Fonts the first screen still holds and nothing scrolls sideways', async ({ page }, testInfo) => {
+  await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) => route.abort());
+  await page.goto('./#/sim/mankind-2040/story/ai-boom');
+  await mapReady(page);
+  await page.getByRole('button', { name: 'Pause' }).click();
+  // World, Romania and Bucharest: the longest place name is the tightest beside the year.
+  for (let i = 1; i <= 3; i++) {
+    await expect(page.getByText(`Scene ${i} of 12`)).toBeVisible();
+    await expectFirstScreen(page);
+    await expectYearOverMap(page);
+    await expectNoHorizontalScroll(page);
+    if (i < 3) await page.getByRole('button', { name: 'Next scene' }).click();
+  }
+  await snapshot(page, testInfo, 'story-no-fonts');
 });
 
 test('when the map tiles cannot load, the story captions and controls still work', async ({ page }, testInfo) => {
