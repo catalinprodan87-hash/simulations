@@ -80,6 +80,17 @@ async function expectYearOverMap(page: Page) {
   await page.getByRole('link', { name: 'OpenStreetMap' }).click({ trial: true }); // nothing on top of it
 }
 
+/**
+ * The story plays by itself from the start, so on a slow map it would move on while the test waits. Pause it first, then
+ * wait for the map: the story stays on the scene it was on. Tests about playing press Play again.
+ */
+async function pauseThenMap(page: Page) {
+  await page.getByRole('button', { name: 'Pause' }).click();
+  await expect(page.getByRole('button', { name: 'Play' })).toBeVisible();
+  await mapReady(page);
+}
+const play = (page: Page) => page.getByRole('button', { name: 'Play' }).click();
+
 test.beforeEach(async ({ page, baseURL }) => {
   const story = await buildStory(page, baseURL!);
   await page.route('**/futures/ai-boom/story.json', (route) => route.fulfill({ json: story }));
@@ -93,7 +104,8 @@ test('story mode: the first screen fits, Next and Previous step, Pause stops and
   await expect(page.getByRole('heading', { level: 1, name: 'E2E story: the boom' })).toBeVisible();
   await expect(page.getByRole('link', { name: /home$/ })).toBeVisible();
   await expect(page.getByText('Scene 1 of 12')).toBeVisible();
-  await mapReady(page);
+  await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible(); // it plays by itself
+  await pauseThenMap(page);
   const when = page.locator('.story__when');
   await expect(when).toContainText('2026 · World');
   await expect(page.locator('.story__narration')).toContainText('Scene 1:');
@@ -131,6 +143,7 @@ test('story mode: the first screen fits, Next and Previous step, Pause stops and
 
   // Pause stops the progress bar; Play starts it again.
   const bar = page.getByRole('progressbar', { name: 'Story progress' });
+  await play(page);
   await page.getByRole('button', { name: 'Pause' }).click();
   const paused = await bar.getAttribute('aria-valuenow');
   await page.waitForTimeout(1500);
@@ -143,9 +156,10 @@ test('story mode: the first screen fits, Next and Previous step, Pause stops and
 test('story mode: cards and charts hold the story, and Explore opens at the scene', async ({ page }, testInfo) => {
   const errors = watchErrors(page);
   await page.goto('./#/sim/mankind-2040/story/ai-boom');
-  await mapReady(page);
+  await pauseThenMap(page);
   await page.getByRole('button', { name: 'Next scene' }).click();
   await expect(page.getByText('Scene 2 of 12')).toBeVisible();
+  await play(page); // a playing story is what a card must hold
   const when = page.locator('.story__when');
   const bar = page.getByRole('progressbar', { name: 'Story progress' });
 
@@ -167,6 +181,7 @@ test('story mode: cards and charts hold the story, and Explore opens at the scen
   await expect(mainButton).toHaveText(/Pause/);
   await expect.poll(async () => Number(await bar.getAttribute('aria-valuenow')), { timeout: 10_000 }).toBeGreaterThan(held);
 
+  await page.getByRole('button', { name: 'Pause' }).click(); // the scene must not change between reading it and the jump
   await page.evaluate(() => window.scrollTo(0, 0));
   await settled(page);
   await expectNoHorizontalScroll(page);
@@ -188,7 +203,7 @@ test('story mode: cards and charts hold the story, and Explore opens at the scen
 test('story mode: ends with choices, and Watch again starts over', async ({ page }, testInfo) => {
   const errors = watchErrors(page);
   await page.goto('./#/sim/mankind-2040/story/ai-boom');
-  await mapReady(page);
+  await pauseThenMap(page);
   // Step through to the end: the end panel.
   for (let i = 0; i < SCENES; i++) await page.getByRole('button', { name: 'Next scene' }).click();
   await expect(page.getByRole('heading', { name: 'End of this future' })).toBeVisible();
@@ -212,8 +227,7 @@ test('story mode: ends with choices, and Watch again starts over', async ({ page
 test('without Google Fonts the first screen still holds and nothing scrolls sideways', async ({ page }, testInfo) => {
   await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) => route.abort());
   await page.goto('./#/sim/mankind-2040/story/ai-boom');
-  await mapReady(page);
-  await page.getByRole('button', { name: 'Pause' }).click();
+  await pauseThenMap(page);
   // World, Romania and Bucharest: the longest place name is the tightest beside the year.
   for (let i = 1; i <= 3; i++) {
     await expect(page.getByText(`Scene ${i} of 12`)).toBeVisible();
@@ -231,7 +245,7 @@ test('a phone held sideways and a short phone keep the year, the place and the c
     await page.setViewportSize(size);
     await page.goto('./#/sim/mankind-2040/story/ai-boom');
     await page.reload();
-    await mapReady(page);
+    await pauseThenMap(page);
     await expectYearOverMap(page);
     await expectNoHorizontalScroll(page);
   }
@@ -240,7 +254,8 @@ test('a phone held sideways and a short phone keep the year, the place and the c
 test('each control keeps its word on one line at every width, also at a doubled text size', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'phone', 'sets its own sizes');
   await page.goto('./#/sim/mankind-2040/story/ai-boom');
-  await mapReady(page);
+  await pauseThenMap(page);
+  await play(page); // "Pause" is the wider of the main button's two words
   for (const [width, height, root] of [[320, 568, '16px'], [320, 568, '32px'], [768, 1024, '16px'], [844, 390, '16px'], [1280, 800, '32px']] as const) {
     await page.setViewportSize({ width, height });
     await page.evaluate((size) => (document.documentElement.style.fontSize = size), root);
@@ -266,8 +281,7 @@ test('each control keeps its word on one line at every width, also at a doubled 
 test('on a phone the caption stays put from scene to scene', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'phone', 'phone layout');
   await page.goto('./#/sim/mankind-2040/story/ai-boom');
-  await mapReady(page);
-  await page.getByRole('button', { name: 'Pause' }).click();
+  await pauseThenMap(page);
   const tops: number[] = [];
   for (const place of ['World', 'Romania', 'Bucharest']) {
     await expect(page.locator('.story__place')).toHaveText(place);
@@ -282,8 +296,7 @@ test('on a phone the people in focus can be tapped on the map', async ({ page, b
   await page.unroute('**/futures/ai-boom/story.json'); // the real story: scene 11 has two people far apart
   const people = (await (await page.request.get(`${baseURL}simulations/mankind-2040/futures/ai-boom/characters.json`)).json()) as Character[];
   await page.goto('./#/sim/mankind-2040/story/ai-boom');
-  await mapReady(page);
-  await page.getByRole('button', { name: 'Pause' }).click();
+  await pauseThenMap(page);
   for (let i = 2; i <= 11; i++) await page.getByRole('button', { name: 'Next scene' }).click();
   await expect(page.getByText(/^Scene 11 of/)).toBeVisible();
   await settled(page);
@@ -308,7 +321,8 @@ test('when the map tiles cannot load, the story captions and controls still work
   await expect(page.getByText('Map unavailable', { exact: false })).toBeVisible();
   await expect(page.getByText('Scene 1 of 12')).toBeVisible();
   await expect(page.locator('.story__narration')).toContainText('Scene 1:');
-  await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible(); // it plays
+  await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible(); // it plays, though the map failed
+  await page.getByRole('button', { name: 'Pause' }).click();
   await expectFirstScreen(page);
   if (testInfo.project.name === 'phone') {
     // Short phones too: no empty space where the map would be.
@@ -371,12 +385,13 @@ test('read aloud: speaks each scene of the real ai-boom story, at both sizes', a
   const errors = watchErrors(page);
   await page.goto('./#/sim/mankind-2040/story/ai-boom');
   await expect(page.getByText(/^Scene 1 of \d+$/)).toBeVisible();
-  await mapReady(page);
+  await pauseThenMap(page);
   const spoken = () => page.evaluate(() => (window as any).__spoken as string[]);
 
   const toggle = page.getByRole('button', { name: 'Read aloud' });
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
   expect(await spoken()).toEqual([]);
+  await play(page); // a paused story is silent
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
   const narration = (await page.locator('.story__narration').textContent())!.replace(/^\d{4}, \w+\.\s*/, '');
@@ -437,7 +452,8 @@ test('read aloud: the voice picker lists the device voices, looks right and reme
   });
   const errors = watchErrors(page);
   await page.goto('./#/sim/mankind-2040/story/ai-boom');
-  await mapReady(page);
+  await pauseThenMap(page);
+  await play(page); // the choice is made while the voice is live
   await expect(page.getByLabel('Voice')).toHaveCount(0);
   await page.getByRole('button', { name: 'Read aloud' }).click();
 
@@ -455,7 +471,8 @@ test('read aloud: the voice picker lists the device voices, looks right and reme
   await select.selectOption({ label: 'Daniel (UK)' });
   await expect.poll(() => page.evaluate(() => localStorage.getItem('simulations.voice'))).toBe('dan');
   await page.reload();
-  await mapReady(page);
+  await pauseThenMap(page);
+  await play(page);
   await page.getByRole('button', { name: 'Read aloud' }).click();
   await expect(page.getByLabel('Voice')).toHaveValue('dan');
 
@@ -490,7 +507,8 @@ test('read aloud: the lit sentence follows the voice', async ({ page }, testInfo
   });
   const errors = watchErrors(page);
   await page.goto('./#/sim/mankind-2040/story/ai-boom');
-  await mapReady(page);
+  await pauseThenMap(page);
+  await play(page); // a paused story is silent
   await page.getByRole('button', { name: 'Read aloud' }).click();
   await expect.poll(() => page.evaluate(() => (window as any).__queue.length)).toBeGreaterThan(2);
   const start = (i: number) => page.evaluate((n) => (window as any).__queue[n].onstart(), i);
