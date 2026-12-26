@@ -178,6 +178,19 @@ test.describe('phone layout', () => {
     expect(await page.evaluate(() => document.body.style.overflow)).not.toBe('hidden');
   });
 
+  test('on a 320px screen no tile is wider than its cell, and tapping one opens its chart', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto(URL);
+    await openPanel(page, 'full');
+    const tiles = page.locator('.tiles .tile');
+    await expect(tiles.first()).toBeVisible();
+    const over = await tiles.evaluateAll((els) => els.filter((el) => el.scrollWidth > el.clientWidth).map((el) => `${el.textContent} ${el.scrollWidth}>${el.clientWidth}`));
+    expect(over).toEqual([]);
+    await tiles.first().scrollIntoViewIfNeeded();
+    await tiles.first().click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+  });
+
   test('the indicator chart opens above the sheet at half too', async ({ page }) => {
     await page.goto(URL);
     await openPanel(page, 'half');

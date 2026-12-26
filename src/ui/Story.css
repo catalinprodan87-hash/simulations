@@ -235,15 +235,6 @@
   margin-top: 16px;
 }
 
-.story__indicator {
-  flex-wrap: wrap;
-}
-
-.story__indicator .indicator__value {
-  white-space: normal;
-  text-align: right;
-}
-
 /*
  * Phone: map on top (about half the screen), caption and controls under it, all on one screen.
  * The focus details follow and scroll with the page.

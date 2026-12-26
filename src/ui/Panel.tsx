@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { getCharacterUpdate, nameAndAge, getHeadlines, getIndicator, indicatorListed, indicatorsAtLevel, trendArrow } from '../data/query';
+import { getCharacterUpdate, nameAndAge, getHeadlines, indicatorListed, indicatorsAtLevel } from '../data/query';
 import type { SimulationData } from '../data/schema';
 import type { TimelineState } from '../sim/timeline';
 import { CharacterCard } from './CharacterCard';
 import { IndicatorChart } from './IndicatorChart';
 import { Sheet } from './Sheet';
-import { LEVEL_NAMES, formatValue } from './labels';
+import { FigureTile } from './FigureTile';
+import { LEVEL_NAMES } from './labels';
 import './Panel.css';
-
-const ARROW_WORDS = { '↑': 'rising', '↓': 'falling', '→': 'steady', '': '' } as const;
 
 type PanelProps = {
   data: SimulationData;
@@ -69,36 +68,12 @@ export function Panel({ data, state, characterId, onCharacterChange, chartId: sh
       {headlines.length === 0 && <p className="panel__empty">No headlines for this year.</p>}
 
       <h3 className="panel__sub">Indicators</h3>
-      <ul className="indicators">
-        {indicators.map((def) => {
-          const point = getIndicator(data, future, level, def.id, year);
-          const prev = getIndicator(data, future, level, def.id, year - 1);
-          const arrow = trendArrow(prev?.value, point?.value);
-          return (
-            <li key={def.id}>
-              <button type="button" className="indicator" onClick={() => setChartId(def.id)}>
-                <span className="indicator__label">{def.label}</span>
-                {point ? (
-                  <span className="indicator__value">
-                    {formatValue(point.value)} <small>{def.unit}</small>
-                    {arrow && (
-                      <span className="indicator__arrow">
-                        {' '}
-                        <span aria-hidden="true">{arrow}</span>
-                        <span className="visually-hidden">, {ARROW_WORDS[arrow]}</span>
-                      </span>
-                    )}
-                  </span>
-                ) : (
-                  <span className="indicator__value indicator__value--none">
-                    — <small>no data</small>
-                  </span>
-                )}
-                <span className="visually-hidden">, open chart</span>
-              </button>
-            </li>
-          );
-        })}
+      <ul className="tiles">
+        {indicators.map((def) => (
+          <li key={def.id}>
+            <FigureTile data={data} future={future} level={level} year={year} def={def} onOpen={setChartId} showStart />
+          </li>
+        ))}
       </ul>
 
       {characters.length > 0 && <h3 className="panel__sub">People</h3>}

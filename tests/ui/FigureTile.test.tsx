@@ -1,0 +1,57 @@
+import { vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { FigureTile } from '../../src/ui/FigureTile';
+import { withUnit } from '../../src/ui/labels';
+import type { IndicatorDef } from '../../src/data/schema';
+import { makeData } from './makeData';
+
+const data = makeData();
+const def = (id: string): IndicatorDef => data.manifest.indicators.find((d) => d.id === id)!;
+const tile = (over: Partial<Parameters<typeof FigureTile>[0]> = {}) => (
+  <FigureTile data={data} future="ai-boom" level="world" year={2030} def={def('happiness')} onOpen={() => {}} showStart {...over} />
+);
+
+describe('withUnit', () => {
+  it('joins a value and its unit', () => {
+    expect(withUnit(6.5, '%')).toBe('6.5%');
+    expect(withUnit(22370, 'USD (2021 PPP)')).toBe('22,370 USD (2021 PPP)');
+    expect(withUnit(3, '')).toBe('3');
+  });
+});
+
+describe('FigureTile', () => {
+  it('names value, trend, confidence, the 2026 start and the chart', () => {
+    render(tile());
+    expect(screen.getByRole('button', { name: /^Happiness.*5\.4.*\/10.*rising.*Projection.*2026: 5 \/10.*open chart$/ })).toBeInTheDocument();
+  });
+
+  it('leaves out the 2026 line in 2026, without showStart, or with no 2026 value', () => {
+    const a = render(tile({ year: 2026 }));
+    expect(a.container.textContent).not.toContain('2026:');
+    a.unmount();
+    const b = render(tile({ showStart: false }));
+    expect(b.container.textContent).not.toContain('2026:');
+    b.unmount();
+    const d = makeData();
+    for (const f of Object.values(d.futures)) f.indicators = f.indicators.map((s) => (s.indicator === 'happiness' ? { ...s, values: { ...s.values, 2026: undefined as never } } : s));
+    const c = render(tile({ data: d }));
+    expect(c.container.textContent).not.toContain('2026:');
+  });
+
+  it('shows a dash and "no data", with no chip, when this year has no value', () => {
+    const { container } = render(tile({ def: def('gdp'), future: 'managed' }));
+    const b = screen.getByRole('button');
+    expect(b).toHaveTextContent('—');
+    expect(b).toHaveTextContent('no data');
+    expect(container.querySelector('.chip')).toBeNull();
+    expect(container.textContent).not.toContain('2026:');
+  });
+
+  it('calls onOpen with the indicator id', async () => {
+    const onOpen = vi.fn();
+    render(tile({ onOpen }));
+    await userEvent.click(screen.getByRole('button'));
+    expect(onOpen).toHaveBeenCalledWith('happiness');
+  });
+});

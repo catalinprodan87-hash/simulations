@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useReducer, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { assumptionReasoning, getCharacterUpdate, nameAndAge, getIndicator, trendArrow } from '../data/query';
+import { assumptionReasoning, getCharacterUpdate, nameAndAge } from '../data/query';
 import { FUTURE_IDS, type FutureId, type SimulationData } from '../data/schema';
 import { initialStory, sceneToTimeline, storyEnded, storyProgress, storyReducer } from '../sim/story';
 import { getStoredVoice, pickVoice, rankVoices, sceneSpeech, setStoredVoice, voiceId, voiceLabels } from './narration';
@@ -12,14 +12,13 @@ import { LikelihoodOdds } from './LikelihoodOdds';
 import { IndicatorChart } from './IndicatorChart';
 import { MapView } from './MapView';
 import { Sheet } from './Sheet';
-import { LEVEL_NAMES, formatValue } from './labels';
+import { LEVEL_NAMES } from './labels';
 import { useIsPhone } from './media';
 import './Chart.css';
 import './Panel.css';
 import './Story.css';
-import { ConfidenceChip } from './ConfidenceChip';
+import { FigureTile } from './FigureTile';
 
-const ARROW_WORDS = { '↑': 'rising', '↓': 'falling', '→': 'steady', '': '' } as const;
 /** How often the clock ticks while playing. */
 const TICK_MS = 100;
 /** One tick never counts more than this, so a sleeping laptop does not skip a story. */
@@ -403,36 +402,12 @@ export function StoryPlayer({ id, data, future }: Props) {
 
           <section className="story__focus" aria-label="In focus">
             <h3 className="panel__sub">Numbers in focus</h3>
-            <ul className="indicators">
-              {focusIndicators.map((def) => {
-                const point = getIndicator(data, future, level, def.id, year);
-                const arrow = trendArrow(getIndicator(data, future, level, def.id, year - 1)?.value, point?.value);
-                return (
-                  <li key={def.id}>
-                    <button type="button" className="indicator story__indicator" onClick={() => openChart(def.id)}>
-                      <span className="indicator__label">{def.label}</span>
-                      {point ? (
-                        <span className="indicator__value">
-                          {formatValue(point.value)} <small>{def.unit}</small>
-                          {arrow && (
-                            <span className="indicator__arrow">
-                              {' '}
-                              <span aria-hidden="true">{arrow}</span>
-                              <span className="visually-hidden">, {ARROW_WORDS[arrow]}</span>
-                            </span>
-                          )}{' '}
-                          <ConfidenceChip confidence={point.confidence} />
-                        </span>
-                      ) : (
-                        <span className="indicator__value indicator__value--none">
-                          — <small>no data</small>
-                        </span>
-                      )}
-                      <span className="visually-hidden">, open chart</span>
-                    </button>
-                  </li>
-                );
-              })}
+            <ul className="tiles">
+              {focusIndicators.map((def) => (
+                <li key={def.id}>
+                  <FigureTile data={data} future={future} level={level} year={year} def={def} onOpen={openChart} className="story__indicator" />
+                </li>
+              ))}
             </ul>
             {focusPeople.length > 0 && <h3 className="panel__sub">People in focus</h3>}
             <ul className="people">
