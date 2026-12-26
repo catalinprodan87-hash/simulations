@@ -228,6 +228,8 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
   aimRef.current = aim;
   /** The visitor has moved the map since its last own move: then a resize must not take it away from them. */
   const visitorMoved = useRef(false);
+  /** The map was resized during a flight: aim again when the flight is over. */
+  const aimAfterFlight = useRef(false);
   const tone = futureTone(data.manifest.futures, future);
   const toneRef = useRef(tone);
   toneRef.current = tone;
@@ -283,8 +285,17 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
           if ((e as unknown as { originalEvent?: unknown } | undefined)?.originalEvent) visitorMoved.current = true;
         });
         // Turning the phone or resizing the window changes what lies over the map: aim the scene again, without a flight.
-        m.on('resize', () => {
+        // A flight under way may finish first: an address bar folding away resizes the map too, and must not cut it short.
+        const aimAgain = () => {
+          aimAfterFlight.current = false;
           if (cameraRef.current && !visitorMoved.current) m.jumpTo(aimRef.current(cameraRef.current), OWN_MOVE);
+        };
+        m.on('resize', () => {
+          if (m.isMoving()) aimAfterFlight.current = true;
+          else aimAgain();
+        });
+        m.on('moveend', () => {
+          if (aimAfterFlight.current) aimAgain();
         });
         // The style, sprites or worker failing before the first load means no map: say so and stop the map.
         // A failed tile (the event names its source) never does: MapLibre keeps the rest of the map.
@@ -393,6 +404,7 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
     const map = mapRef.current;
     if (!map || camLng === undefined || camLat === undefined || camZoom === undefined) return;
     visitorMoved.current = false;
+    aimAfterFlight.current = false; // this scene is aimed at the new size anyway
     const target = aimRef.current({ center: [camLng, camLat], zoom: camZoom });
     if (prefersReducedMotion()) map.jumpTo(target, OWN_MOVE);
     else map.flyTo({ ...target, essential: true }, OWN_MOVE);

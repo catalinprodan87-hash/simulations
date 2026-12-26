@@ -58,7 +58,13 @@ const fake = vi.hoisted(() => {
     }
     center = { lng: 15, lat: 25 };
     eased: unknown[] = [];
+    moving = false;
+    isMoving() {
+      return this.moving;
+    }
     flyTo(o: unknown, eventData?: unknown) {
+      if (this.moving) this.emit('moveend', {}); // as MapLibre does: a new flight first ends the one under way
+      this.moving = true;
       this.flown.push(o);
       this.flightData.push(eventData);
     }
@@ -686,8 +692,40 @@ describe('MapView', () => {
         act(() => map.emit('resize'));
         expect(map.jumped).toHaveLength(0);
         rerender(view({ camera: camB, cameraKey: 1 }));
+        map.moving = false; // the flight there is over
         act(() => map.emit('resize'));
         expect(map.jumped).toEqual([expect.objectContaining({ center: camB.center, zoom: camB.zoom })]);
+      });
+
+      it('lets a flight finish first (an address bar folding away must not cut it short), then aims once', async () => {
+        const { map, rerender } = await open();
+        rerender(view({ camera: camB, cameraKey: 1 }));
+        act(() => map.emit('resize'));
+        act(() => map.emit('resize'));
+        expect(map.jumped).toHaveLength(0);
+        map.moving = false;
+        act(() => map.emit('moveend', { ownMove: true }));
+        act(() => map.emit('moveend', { ownMove: true }));
+        expect(map.jumped).toEqual([expect.objectContaining({ center: camB.center, zoom: camB.zoom })]);
+      });
+
+      it('does not aim after the flight if the visitor took hold of the map meanwhile', async () => {
+        const { map, rerender } = await open();
+        rerender(view({ camera: camB, cameraKey: 1 }));
+        act(() => map.emit('resize'));
+        act(() => map.emit('move', { originalEvent: {} }));
+        map.moving = false;
+        act(() => map.emit('moveend', { originalEvent: {} }));
+        expect(map.jumped).toHaveLength(0);
+      });
+
+      it('a next scene that cuts the flight short still flies: the waiting aim is dropped', async () => {
+        const { map, rerender } = await open();
+        rerender(view({ camera: camB, cameraKey: 1 }));
+        act(() => map.emit('resize'));
+        rerender(view({ camera: camA, cameraKey: 2 }));
+        expect(map.flown).toHaveLength(2);
+        expect(map.jumped).toHaveLength(0);
       });
 
       it("does not count the map's own moves, or a resize's, as the visitor's", async () => {
