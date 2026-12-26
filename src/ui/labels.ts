@@ -105,3 +105,10 @@ export const THEME_LABELS: Record<string, string> = {
 export function themeLabel(id: string): string {
   return THEME_LABELS[id] ?? id.replace(/[-_]+/g, ' ').replace(/^./, (c) => c.toUpperCase());
 }
+
+/** A number with its unit: "6.5%", "22,370 USD (2021 PPP)". Only a percent sign hugs the number. */
+export function withUnit(value: number, unit: string): string {
+  const n = formatValue(value);
+  if (!unit) return n;
+  return unit === '%' ? `${n}%` : `${n} ${unit}`;
+}

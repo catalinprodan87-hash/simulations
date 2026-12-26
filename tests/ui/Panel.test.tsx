@@ -23,7 +23,7 @@ describe('Panel', () => {
   it('lists indicators for the level in manifest order, with unit and a trend arrow', () => {
     render(<Panel data={data} state={state} />);
     const buttons = screen.getAllByRole('button', { name: /open chart/ });
-    expect(buttons.map((b) => b.querySelector('.indicator__label')?.textContent)).toEqual(['Happiness', 'GDP per person', 'Jobs index']);
+    expect(buttons.map((b) => b.querySelector('.tile__label')?.textContent)).toEqual(['Happiness', 'GDP per person', 'Jobs index']);
     expect(screen.queryByText('Metro network')).toBeNull();
     const jobs = screen.getByRole('button', { name: /Jobs index/ });
     expect(jobs).toHaveTextContent('90');
@@ -35,6 +35,14 @@ describe('Panel', () => {
     render(<Panel data={data} state={state} />);
     expect(screen.getByRole('button', { name: /^Jobs index.*90.*%.*steady.*open chart$/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^GDP per person.*—.*no data.*open chart$/ })).toBeInTheDocument();
+  });
+
+  it('gives every tile with a value a confidence chip', () => {
+    render(<Panel data={data} state={state} />);
+    const tiles = screen.getAllByRole('button', { name: /open chart/ });
+    const withValue = tiles.filter((b) => !/no data/.test(b.textContent ?? ''));
+    expect(withValue.length).toBeGreaterThan(0);
+    withValue.forEach((b) => expect(b.querySelector('.chip')).not.toBeNull());
   });
 
   it('moves focus into the sheet, keeps Tab inside it and returns focus to the opener on close', async () => {
