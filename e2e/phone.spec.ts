@@ -241,30 +241,41 @@ test('the split bar switches the future', async ({ page }) => {
   await expect(page.locator('.scrub__year')).toHaveCSS('background-color', 'rgb(199, 64, 31)');
 });
 
-test('uneven likelihoods (90 / 7 / 3) at 320px: every segment keeps its name and 44px', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 700 });
-  await page.route('**/mankind-2040/manifest.json', async (route) => {
-    const res = await route.fetch();
-    const m = await res.json();
-    [90, 7, 3].forEach((percent, i) => (m.futures[i].likelihood.percent = percent));
-    await route.fulfill({ response: res, json: m });
-  });
-  await page.goto(URL);
-  await openPanel(page, 'half');
-  const segs = page.locator('.split__seg');
-  await expect(segs).toHaveCount(3);
-  for (let i = 0; i < 3; i++) {
-    const seg = segs.nth(i);
-    const b = (await seg.boundingBox())!;
-    expect(b.width).toBeGreaterThanOrEqual(44);
-    expect(b.height).toBeGreaterThanOrEqual(44);
-    expect(await seg.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
-    for (const part of ['.split__title', '.split__odds']) {
-      expect(await seg.locator(part).evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
-    }
+for (const longTitles of [false, true]) {
+  for (const width of [320, 360, 390, 1280]) {
+    test(`uneven likelihoods (90 / 7 / 3) at ${width}px${longTitles ? ' with 12-character titles' : ''}: names and percentages stay inside their segment`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 700 });
+      await page.route('**/mankind-2040/manifest.json', async (route) => {
+        const res = await route.fetch();
+        const m = await res.json();
+        [90, 7, 3].forEach((percent, i) => (m.futures[i].likelihood.percent = percent));
+        if (longTitles) ['Uncontrolled', 'Fragmentedly', 'Managedwisely'.slice(0, 12)].forEach((t, i) => (m.futures[i].shortTitle = t));
+        await route.fulfill({ response: res, json: m });
+      });
+      await page.goto(URL);
+      await openPanel(page, 'half');
+      const segs = page.locator('.split__seg');
+      await expect(segs).toHaveCount(3);
+      const boxes = await segs.evaluateAll((els) =>
+        els.map((el) => {
+          const r = el.getBoundingClientRect();
+          const inner = ['.split__title', '.split__odds'].map((q) => el.querySelector(q)!.getBoundingClientRect());
+          return { l: r.left, r: r.right, w: r.width, h: r.height, inner: inner.map((i) => ({ l: i.left, r: i.right })) };
+        }),
+      );
+      boxes.forEach((b, i) => {
+        expect(b.w).toBeGreaterThanOrEqual(44);
+        expect(b.h).toBeGreaterThanOrEqual(44);
+        for (const inn of b.inner) {
+          expect(inn.l).toBeGreaterThanOrEqual(b.l - 0.5);
+          expect(inn.r).toBeLessThanOrEqual(b.r + 0.5);
+        }
+        if (i > 0) expect(b.l).toBeGreaterThanOrEqual(boxes[i - 1].r - 0.5);
+      });
+      await expectNoHorizontalScroll(page);
+    });
   }
-  await expectNoHorizontalScroll(page);
-});
+}
 
 test('phone is the only size with the sheet (sanity)', async ({ page }) => {
   await page.goto(URL);

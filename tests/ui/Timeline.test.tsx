@@ -30,6 +30,19 @@ describe('Timeline controls', () => {
     expect(segs[0]).toHaveClass('split__seg');
   });
 
+  it('marks a tight bar only when a likelihood is under 15% or a short title is over 9 characters', () => {
+    const { container, rerender } = render(<Timeline data={data} state={initialTimeline()} dispatch={vi.fn()} />, { wrapper: MemoryRouter });
+    expect(container.querySelector('.split')).not.toHaveClass('split--tight');
+    const tight = structuredClone(data);
+    tight.manifest.futures[2].likelihood.percent = 10;
+    rerender(<Timeline data={tight} state={initialTimeline()} dispatch={vi.fn()} />);
+    expect(container.querySelector('.split')).toHaveClass('split--tight');
+    const long = structuredClone(data);
+    long.manifest.futures[0].shortTitle = 'Uncontrolled';
+    rerender(<Timeline data={long} state={initialTimeline()} dispatch={vi.fn()} />);
+    expect(container.querySelector('.split')).toHaveClass('split--tight');
+  });
+
   it('puts the chip in the row above the bar, and orders the rest part Future, Level, Speed', () => {
     render(<Timeline data={data} state={initialTimeline()} dispatch={vi.fn()} part="rest" />, { wrapper: MemoryRouter });
     const chip = screen.getByText('Speculative');

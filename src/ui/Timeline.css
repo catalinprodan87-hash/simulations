@@ -59,17 +59,19 @@
 }
 
 .split__seg {
+  position: relative;
   flex-basis: 0;
   flex-shrink: 1;
-  min-width: 64px;
+  /* Never narrower than its own title, so neighbours cannot be run into. */
+  min-width: min-content;
   min-height: 56px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
+  margin-bottom: 14px; /* room for the focus ring and the selected mark */
   padding: 6px 8px;
-  overflow: hidden;
   font: inherit;
   color: #fff;
   text-align: left;
@@ -79,19 +81,18 @@
   cursor: pointer;
 }
 
-/* The selected mark: a 5px ink bar just below the segment, on the page background. */
-.split__seg {
-  position: relative;
-  overflow: visible;
-  margin-bottom: 8px;
+/* The ring stays close so the whole of it shows; the mark below sits clear of it. */
+.split__seg:focus-visible {
+  outline-offset: 2px;
 }
 
+/* The selected mark: a 5px ink bar below the segment and its focus ring, on the page background. */
 .split__seg[aria-pressed='true']::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -8px;
+  bottom: -14px;
   height: 5px;
   background: var(--ink);
 }
@@ -109,15 +110,18 @@
   white-space: nowrap;
 }
 
-@media (max-width: 359px) {
-  /* A 64px segment cannot hold "Fractured" at 18px with padding, so give the small ones a little more. */
-  .split__seg {
-    min-width: 72px;
-    padding: 6px 4px;
-  }
+/* A tight bar (a small likelihood or a long short title) gets smaller titles. */
+.split--tight .split__title {
+  font-size: 18px;
+}
 
+@media (max-width: 359px) {
   .split__title {
     font-size: 18px;
+  }
+
+  .split--tight .split__title {
+    font-size: 16px;
   }
 
   .split__likely {
