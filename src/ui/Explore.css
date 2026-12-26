@@ -95,7 +95,7 @@
 }
 
 /* Nothing loaded, on any screen: the same big title and message as the not-found page, with no map to leave room for. */
-.explore:has(> .explore__status--error) .explore__head {
+.explore:has(> .explore__status--error) > header {
   display: block;
   height: auto;
   margin: 0;
@@ -107,12 +107,16 @@
   line-height: 0.9;
 }
 
+.explore:has(> .explore__status--error) > header .explore__title {
+  margin-top: 8px;
+}
+
 /* The phone layout has no page padding of its own, so an error page brings back the usual one. */
 .explore--phone:has(> .explore__status--error) {
   padding: 16px var(--gutter) 64px;
 }
 
-.explore--phone:has(> .explore__status--error) .explore__head {
+.explore--phone:has(> .explore__status--error) > header {
   padding: 0;
 }
 
