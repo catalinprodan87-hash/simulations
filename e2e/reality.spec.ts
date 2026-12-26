@@ -37,6 +37,6 @@ test('the entry screen links to the reality check', async ({ page }) => {
   await expect(page).toHaveURL(/#\/sim\/mankind-2040\/reality$/);
   await expect(page.getByText('Starts in 2027: 2026 is the starting point, built from published figures, so the simulation matches it by design.')).toBeVisible();
   await page.getByRole('link', { name: /home$/ }).click();
-  await expect(page.getByRole('button', { name: /Watch a future/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Watch a future' })).toBeVisible();
   expect(errors).toEqual([]);
 });

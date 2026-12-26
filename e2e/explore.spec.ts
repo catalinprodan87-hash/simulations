@@ -53,7 +53,7 @@ test('explore honours ?year= and ?level= and links back to the entry screen', as
   await snapshot(page, testInfo, 'explore-deep-link');
   await page.getByRole('link', { name: 'Mankind 2040 home' }).click();
   await expect(page).toHaveURL(/#\/sim\/mankind-2040$/);
-  await expect(page.getByRole('button', { name: /Watch a future/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Watch a future' })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
