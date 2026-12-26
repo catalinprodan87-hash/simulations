@@ -41,3 +41,6 @@ pnpm-debug.log*
 
 # Claude Code: keep shared settings, ignore personal ones
 .claude/settings.local.json
+
+# Side-by-side checkouts for parallel work
+.worktrees/

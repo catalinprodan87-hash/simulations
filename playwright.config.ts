@@ -6,7 +6,8 @@ import { defineConfig, devices } from '@playwright/test';
  * Run: npm run test:e2e   (first time / after a clean install: npm run e2e:install)
  */
 // Same port as .claude/launch.json: Vite allows one dev server per project, so reuse it when it is already running.
-const PORT = 5180;
+// Checkouts built side by side set E2E_PORT, so each one tests its own server and never another checkout's.
+const PORT = Number(process.env.E2E_PORT ?? 5180);
 
 export default defineConfig({
   testDir: './e2e',
