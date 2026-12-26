@@ -255,7 +255,6 @@
   margin: 0 0 8px;
   font-size: var(--step-1);
   font-weight: 700;
-  letter-spacing: -0.02em;
 }
 
 .story__end-links {
@@ -308,11 +307,6 @@
   .story__watch:hover {
     box-shadow: 0 0 0 3px var(--mute);
   }
-}
-
-.story__focus .panel__sub {
-  text-transform: none;
-  letter-spacing: 0;
 }
 
 .story__focus .panel__sub:first-child {
@@ -473,6 +467,31 @@
   /* Shadows are dropped in forced colours: the line stays, in the text's own colour. */
   .sentence--lit {
     text-decoration-color: currentColor;
+  }
+
+  /* The plate the browser paints behind the big year would cover what is next to it. */
+  .story__progress,
+  .story:not(.story--phone) .map__bar {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Fills are dropped too: edges and system colours draw the progress and the pressed button. */
+  .story__seg {
+    height: 9px;
+    border: 1px solid ButtonText;
+  }
+
+  .story__seg-fill {
+    background: Highlight;
+  }
+
+  .story__aloud[aria-pressed='true'],
+  .story__aloud[aria-pressed='true']:hover {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
+    border-color: Highlight;
   }
 }
 

@@ -58,27 +58,32 @@
 
 /* Phone: the map fills the screen under a compact header; the controls and panel live in the bottom sheet. */
 .explore--phone {
-  --head: 92px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   max-width: none;
   padding: 0;
   overflow: clip;
 }
 
+/* The two links, then the title under them. With large text the links wrap and the header grows; the map takes what is left. */
 .explore--phone .explore__head {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-rows: 44px 40px;
+  flex: none;
+  flex-flow: row wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 0 12px;
-  height: var(--head);
   margin: 0;
-  padding: 0 var(--gutter);
-  box-sizing: border-box;
+  padding: 0 var(--gutter) 8px;
 }
 
 .explore--phone .explore__title {
-  grid-column: 1 / -1;
-  grid-row: 2;
+  order: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 40px;
   font-size: var(--step-1);
   line-height: 1.1;
 }

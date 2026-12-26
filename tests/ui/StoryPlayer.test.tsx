@@ -247,9 +247,8 @@ describe('StoryPlayer', () => {
     expect(screen.getByRole('button', { name: /GDP per person/ })).toHaveTextContent('— no data');
     await user.click(screen.getByRole('button', { name: 'Next scene' }));
     const metro = screen.getByRole('button', { name: /Metro network/ });
-    expect(metro).toHaveTextContent('114 km');
-    expect(metro).toHaveTextContent('→');
-    expect(metro).toHaveTextContent(', steady');
+    expect(metro).toHaveAccessibleName(/114 ?km, steady/);
+    expect(metro).toHaveTextContent('114 →'); // the arrow stays with its number
   });
 
   it('opens the chart with source and confidence from a focus indicator, for the scene level', async () => {

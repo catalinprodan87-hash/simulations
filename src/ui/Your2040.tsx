@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { loadSimulation } from '../data/load';
-import { AGE_BANDS, FUTURE_IDS, JOB_FAMILIES, LEVELS } from '../data/schema';
+import { AGE_BANDS, JOB_FAMILIES, LEVELS } from '../data/schema';
 import type { AgeBand, JobFamily, Level, SimulationData } from '../data/schema';
 import { isExactMatch, matchArchetype, type Your2040Input } from '../sim/archetype';
 import { ComingSoon } from './ComingSoon';
@@ -141,10 +141,9 @@ export function Your2040({ id, data }: { id: string; data: SimulationData }) {
             illustration, not a forecast.
           </p>
           <ul className="compare__cols" role="list">
-            {FUTURE_IDS.map((f) => {
+            {data.manifest.futures.map(({ id: f, title }) => {
               const fut = match.futures[f];
               const s = fut.snapshot;
-              const title = data.manifest.futures.find((m) => m.id === f)?.title ?? f;
               return (
                 <li key={f} className="compare__col you__col" data-tone={futureTone(data.manifest.futures, f)}>
                   <h3 className="compare__title">{title}</h3>

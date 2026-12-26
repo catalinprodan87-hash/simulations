@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { expectNoHorizontalScroll, expectTouchTargets, mapReady, openPanel, pointOf, settledSheet, watchErrors } from './checks';
+import { doubleText, expectApart, expectNoHorizontalScroll, expectNoTextCutOff, expectTouchTargets, mapReady, openPanel, pointOf, settledSheet, watchErrors } from './checks';
 import { useRealFonts } from './realFonts';
 
 const isPhone = (page: Page) => (page.viewportSize()?.width ?? 0) < 768;
@@ -200,6 +200,41 @@ test.describe('phone layout', () => {
     await tiles.first().click();
     await expect(page.getByRole('dialog')).toBeVisible();
   });
+
+  for (const [width, height] of [[320, 568], [360, 640], [390, 844]] as const) {
+    test(`at 200% text and ${width}px nothing in Explore is cut off, overlaps or scrolls sideways`, async ({ page }, testInfo) => {
+      await useRealFonts(page);
+      await page.setViewportSize({ width, height });
+      await page.goto(URL);
+      await mapReady(page);
+      await doubleText(page);
+      await expect(page.locator('.maplibregl-ctrl-attrib')).toBeVisible();
+      await expect.poll(() => page.evaluate(() => {
+        const box = (q: string) => document.querySelector(q)!.getBoundingClientRect();
+        return box('.maplibregl-ctrl-attrib').top >= box('.map__key').bottom; // the credit follows the key's new size
+      })).toBe(true);
+      await expectApart(page, ['.explore__back', '.explore__compare', '.explore__title', '.map__canvas']);
+      await expectApart(page, ['.map__meet', '.map__key', '.maplibregl-ctrl-top-right .maplibregl-ctrl', '.maplibregl-ctrl-attrib']);
+      await expectNoTextCutOff(page);
+      await expectNoHorizontalScroll(page);
+      await expectTouchTargets(page);
+      await page.getByRole('button', { name: 'Play' }).click(); // "Pause" is the wider word: the slider keeps its room beside it
+      await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
+      await expectTouchTargets(page);
+      await page.getByRole('button', { name: 'Pause' }).click();
+      await page.screenshot({ path: testInfo.outputPath(`explore-200-${width}.png`) });
+      await openPanel(page, 'full');
+      await expectNoTextCutOff(page);
+      await expectNoHorizontalScroll(page);
+      const wide = await page.locator('.tiles .tile').evaluateAll((els) => els.filter((el) => el.scrollWidth > el.clientWidth).map((el) => el.textContent));
+      expect(wide, 'tiles wider than their cell').toEqual([]);
+      // The text is really doubled, not held at its old size in px.
+      for (const [part, px] of [['.tile__label', '28px'], ['.tile__unit', '26px'], ['.split__odds', '26px']]) {
+        await expect(page.locator(part).first()).toHaveCSS('font-size', px);
+      }
+      await page.screenshot({ path: testInfo.outputPath(`explore-200-panel-${width}.png`) });
+    });
+  }
 
   test('the indicator chart opens above the sheet at half too', async ({ page }) => {
     await page.goto(URL);

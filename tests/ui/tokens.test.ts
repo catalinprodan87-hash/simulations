@@ -44,6 +44,17 @@ describe('root fallbacks outside a toned page', () => {
     expect(fill).toBeDefined();
     expect(contrast('#ffffff', fill!)).toBeGreaterThanOrEqual(4.5);
   });
+
+  it("the year box is --ink with --paper text, which stands out from the surface around it in both modes", () => {
+    const tcss = readFileSync('src/ui/Timeline.css', 'utf8');
+    const box = /\n\.scrub__year \{([^}]*)\}/.exec(tcss)![1];
+    expect(box).toMatch(/color: var\(--paper\);/);
+    expect(box).toMatch(/background: var\(--ink\);/);
+    for (const { root } of Object.values(modes)) {
+      expect(contrast(prop(root, 'paper')!, prop(root, 'ink')!)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(prop(root, 'ink')!, prop(root, 'surface')!)).toBeGreaterThanOrEqual(3);
+    }
+  });
 });
 
 for (const [mode, m] of Object.entries(modes)) {

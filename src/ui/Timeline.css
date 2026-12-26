@@ -1,4 +1,5 @@
 .controls {
+  container-type: inline-size; /* the split bar asks how much room there is, in the reader's text size */
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -108,7 +109,7 @@
 }
 
 .split__odds {
-  font-size: 13px;
+  font-size: 0.8125rem;
   white-space: nowrap;
 }
 
@@ -147,6 +148,18 @@
   }
 }
 
+/* The same with a larger text size: three times "40% likely" no longer fits, the percentages alone do. */
+@container (max-width: 16rem) {
+  .split__likely {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
 .link-btn {
   align-self: flex-start;
   min-height: 44px;
@@ -156,6 +169,7 @@
   color: var(--accent);
   font-size: var(--step--1);
   font-weight: 600;
+  text-align: left;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -204,10 +218,16 @@
   font-size: 64px;
   font-weight: 900;
   line-height: 1;
-  color: #fff;
-  background: var(--tone-fill);
+  /* No future's colour here (Compare): ink on paper, turned round. */
+  color: var(--paper);
+  background: var(--ink);
   border-radius: 4px;
   font-variant-numeric: tabular-nums;
+}
+
+[data-tone] .scrub__year {
+  color: #fff;
+  background: var(--tone-fill);
 }
 
 @media (max-width: 359px) {
@@ -222,6 +242,18 @@
   }
 }
 
+/* A small screen with a doubled text size: the year box, big in its own right, gives its room to the slider. */
+@container (max-width: 14rem) {
+  .scrub,
+  .scrub__label {
+    gap: 8px;
+  }
+
+  .scrub .scrub__year {
+    font-size: 32px;
+  }
+}
+
 /* In the phone's bottom sheet the controls lose their own frame; the sheet is the frame. */
 .controls--bar,
 .controls--rest {
@@ -229,4 +261,31 @@
   background: none;
   border: 0;
   border-radius: 0;
+}
+
+/* Forced colours drop fills and shadows: edges and system colours draw the shapes and the marks instead. */
+@media (forced-colors: active) {
+  .btn[aria-pressed='true'],
+  .btn[aria-pressed='true']:hover {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
+    border-color: Highlight;
+  }
+
+  .split__seg {
+    border: 2px solid ButtonText;
+  }
+
+  .split__seg:focus-visible {
+    outline-color: ButtonText;
+  }
+
+  /* Still 3px under the segment, whose new edge is 2px. */
+  .split__seg[aria-pressed='true']::after {
+    left: -2px;
+    right: -2px;
+    bottom: -10px;
+    background: Highlight;
+  }
 }

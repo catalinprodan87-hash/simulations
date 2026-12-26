@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Dispatch } from 'react';
 import { Link } from 'react-router-dom';
-import { FIRST_YEAR, LAST_YEAR, LEVELS, FUTURE_IDS } from '../data/schema';
+import { FIRST_YEAR, LAST_YEAR, LEVELS } from '../data/schema';
 import type { SimulationData } from '../data/schema';
 import { SPEEDS, YEAR_MS } from '../sim/timeline';
 import type { TimelineAction, TimelineState } from '../sim/timeline';
@@ -46,27 +46,23 @@ export function Timeline({ data, state, dispatch, part = 'all' }: TimelineProps)
         {current && <ConfidenceChip confidence={current.likelihood.confidence} />}
       </div>
       <div className={`split${tight ? ' split--tight' : ''}`} role="group" aria-label="Future" data-tone={tone}>
-        {FUTURE_IDS.map((id) => {
-          const f = futureList.find((m) => m.id === id);
-          if (!f) return null;
-          return (
-            <button
-              key={id}
-              type="button"
-              className="split__seg"
-              data-tone={futureTone(futureList, id)}
-              aria-pressed={future === id}
-              style={{ flexGrow: f.likelihood.percent }}
-              onClick={() => dispatch({ type: 'setFuture', future: id })}
-            >
-              <span className="split__title">{f.shortTitle}</span>{' '}
-              <span className="split__odds">
-                {f.likelihood.percent}% <span className="split__likely">likely</span>
-              </span>
-              <span className="visually-hidden">, {CONFIDENCE_LABELS[f.likelihood.confidence]}</span>
-            </button>
-          );
-        })}
+        {futureList.map((f) => (
+          <button
+            key={f.id}
+            type="button"
+            className="split__seg"
+            data-tone={futureTone(futureList, f.id)}
+            aria-pressed={future === f.id}
+            style={{ flexGrow: f.likelihood.percent }}
+            onClick={() => dispatch({ type: 'setFuture', future: f.id })}
+          >
+            <span className="split__title">{f.shortTitle}</span>{' '}
+            <span className="split__odds">
+              {f.likelihood.percent}% <span className="split__likely">likely</span>
+            </span>
+            <span className="visually-hidden">, {CONFIDENCE_LABELS[f.likelihood.confidence]}</span>
+          </button>
+        ))}
       </div>
       <button type="button" className="link-btn" aria-expanded={showWhy}
         aria-controls="likelihood-why" onClick={() => setShowWhy((v) => !v)}>

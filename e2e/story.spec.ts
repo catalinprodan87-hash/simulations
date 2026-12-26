@@ -1,7 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import { StorySchema, type Character, type IndicatorSeries, type Manifest } from '../src/data/schema';
 import { checkStory } from '../scripts/validate-data';
-import { expectNoHorizontalScroll, expectTouchTargets, mapReady, settled, snapshot, watchErrors } from './checks';
+import { doubleText, expectApart, expectNoHorizontalScroll, expectNoTextCutOff, expectTouchTargets, mapReady, settled, snapshot, watchErrors } from './checks';
+import { useRealFonts } from './realFonts';
 
 /* Story mode, with the real app and real data. The test serves its own ai-boom story (12 scenes, the longest captions
  * the rules allow), built from the REAL manifest, indicators and characters, so every id in it is valid. */
@@ -278,29 +279,25 @@ test('each control keeps its word on one line at every width, also at a doubled 
   }
 });
 
-test('on a phone the caption stays put from scene to scene', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'phone', 'phone layout');
-  await page.goto('./#/sim/mankind-2040/story/ai-boom');
-  await pauseThenMap(page);
-  const tops: number[] = [];
-  for (const place of ['World', 'Romania', 'Bucharest']) {
-    await expect(page.locator('.story__place')).toHaveText(place);
-    tops.push((await page.locator('.story__narration').boundingBox())!.y);
-    await page.getByRole('button', { name: 'Next scene' }).click();
-  }
-  expect(tops).toEqual([tops[0], tops[0], tops[0]]);
-});
+/** The phones every story scene must work on. */
+const PHONES = [[390, 844], [360, 640], [320, 568]] as const;
 
-test('on a phone the people in focus can be tapped on the map', async ({ page, baseURL }, testInfo) => {
-  test.skip(testInfo.project.name !== 'phone', 'phone layout');
-  await page.unroute('**/futures/ai-boom/story.json'); // the real story: scene 11 has two people far apart
-  const people = (await (await page.request.get(`${baseURL}simulations/mankind-2040/futures/ai-boom/characters.json`)).json()) as Character[];
-  await page.goto('./#/sim/mankind-2040/story/ai-boom');
-  await pauseThenMap(page);
-  for (let i = 2; i <= 11; i++) await page.getByRole('button', { name: 'Next scene' }).click();
-  await expect(page.getByText(/^Scene 11 of/)).toBeVisible();
+/** Next until the story is on scene n, then wait for its camera. */
+async function goToScene(page: Page, n: number) {
+  for (;;) {
+    const at = Number(/Scene (\d+)/.exec((await page.locator('.story__count').textContent())!)![1]);
+    if (at >= n) break;
+    await page.getByRole('button', { name: 'Next scene' }).click();
+    await expect(page.locator('.story__count')).toHaveText(new RegExp(`^Scene ${at + 1} of`));
+  }
   await settled(page);
-  for (const id of ['w04', 'w01']) {
+}
+
+/** Tap where a person of the real ai-boom story is drawn on the map: their card must open. */
+async function tapPeople(page: Page, baseURL: string, ids: string[]) {
+  const people = (await (await page.request.get(`${baseURL}simulations/mankind-2040/futures/ai-boom/characters.json`)).json()) as Character[];
+  await page.evaluate(() => window.scrollTo(0, 0)); // on a short screen the Next button scrolled the map away
+  for (const id of ids) {
     const person = people.find((c) => c.id === id)!;
     const at = await page.evaluate((home) => {
       const m = (window as any).__map;
@@ -309,10 +306,87 @@ test('on a phone the people in focus can be tapped on the map', async ({ page, b
       return { x: box.left + p.x, y: box.top + p.y };
     }, person.home as [number, number]);
     await page.touchscreen.tap(at.x, at.y);
-    await expect(page.getByRole('dialog', { name: person.name })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: person.name }), `${person.name} can be tapped`).toBeVisible();
     await page.getByRole('button', { name: 'Close' }).click();
   }
-});
+}
+
+for (const [width, height] of PHONES) {
+  test(`at ${width}x${height} the caption stays put from scene to scene`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone layout');
+    await page.setViewportSize({ width, height });
+    await page.goto('./#/sim/mankind-2040/story/ai-boom');
+    await pauseThenMap(page);
+    const tops: number[] = [];
+    for (const place of ['World', 'Romania', 'Bucharest']) {
+      await expect(page.locator('.story__place')).toHaveText(place);
+      tops.push((await page.locator('.story__narration').boundingBox())!.y);
+      await page.getByRole('button', { name: 'Next scene' }).click();
+    }
+    expect(tops).toEqual([tops[0], tops[0], tops[0]]);
+  });
+
+  test(`at ${width}x${height} the people in focus can be tapped on the map, and the dot key is clear of the credit and the year`, async ({ page, baseURL }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone layout');
+    await page.unroute('**/futures/ai-boom/story.json'); // the real story: scene 11 has two people far apart
+    await page.setViewportSize({ width, height });
+    await page.goto('./#/sim/mankind-2040/story/ai-boom');
+    await pauseThenMap(page);
+    await settled(page);
+    await tapPeople(page, baseURL!, ['w01']); // the first scene is aimed before the map is drawn
+    await goToScene(page, 11);
+    await tapPeople(page, baseURL!, ['w04', 'w01']);
+    // Scene 11 is after a death, so the key has its fifth row: it wraps instead of making the key wide.
+    await expect(page.locator('.map__key li')).toHaveCount(5);
+    expect((await page.locator('.map__key').boundingBox())!.width).toBeLessThanOrEqual(137);
+    await expectApart(page, ['.map__meet', '.map__key', '.maplibregl-ctrl-attrib', '.maplibregl-ctrl-top-right .maplibregl-ctrl', '.story__year', '.story__place']);
+    await page.screenshot({ path: testInfo.outputPath(`story-11-${width}.png`) });
+  });
+
+  test(`at 200% text and ${width}x${height} nothing in the story is cut off, overlaps or scrolls sideways`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone layout');
+    await page.unroute('**/futures/ai-boom/story.json');
+    await useRealFonts(page);
+    await page.setViewportSize({ width, height });
+    await page.goto('./#/sim/mankind-2040/story/ai-boom');
+    await pauseThenMap(page);
+    await doubleText(page);
+    for (const n of [1, 11]) { // four rows in the dot key, then five
+      await goToScene(page, n);
+      await expectApart(page, ['.story__back', '.story__count', '.story__title', '.map__canvas']);
+      await expectApart(page, ['.map__meet', '.map__key', '.maplibregl-ctrl-attrib', '.maplibregl-ctrl-top-right .maplibregl-ctrl', '.story__year', '.story__place']);
+      await expectNoTextCutOff(page);
+      await expectNoHorizontalScroll(page);
+      await expectTouchTargets(page);
+      await page.screenshot({ path: testInfo.outputPath(`story-200-${n}-${width}.png`), fullPage: true });
+    }
+  });
+}
+
+for (const [from, to] of [[{ width: 640, height: 360 }, { width: 360, height: 640 }], [{ width: 844, height: 390 }, { width: 390, height: 844 }]] as const) {
+  test(`turning a phone from ${from.width}x${from.height} aims the scene again, unless the visitor moved the map`, async ({ page, baseURL }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'sets its own sizes');
+    await page.unroute('**/futures/ai-boom/story.json');
+    await page.setViewportSize(from);
+    await page.goto('./#/sim/mankind-2040/story/ai-boom');
+    await pauseThenMap(page);
+    await goToScene(page, 11);
+    const view = () => page.evaluate(() => { const m = (window as any).__map; return { ...m.getCenter(), zoom: m.getZoom(), width: m.getCanvas().clientWidth }; });
+    const turned = (width: number) => expect.poll(async () => (await view()).width).toBeLessThanOrEqual(width);
+    await page.setViewportSize(to);
+    await turned(to.width);
+    await tapPeople(page, baseURL!, ['w04', 'w01']);
+
+    await page.getByRole('button', { name: 'Zoom in' }).click();
+    await settled(page);
+    const mine = await view();
+    await page.setViewportSize({ width: to.width - 30, height: to.height });
+    await turned(to.width - 30);
+    const after = await view();
+    expect(after.zoom).toBeCloseTo(mine.zoom, 3);
+    expect(after.lng).toBeCloseTo(mine.lng, 3);
+  });
+}
 
 test('when the map tiles cannot load, the story captions and controls still work', async ({ page }, testInfo) => {
   // Review Focus 4: no map is no reason to stop the story.

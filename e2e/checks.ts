@@ -115,3 +115,48 @@ export async function pointOf(page: Page, layer: string) {
   }, layer);
 }
 
+/** Double the reader's text size, the way browsers' own text-size settings reach rem units. */
+export async function doubleText(page: Page) {
+  await page.addStyleTag({ content: 'html { font-size: 32px !important; }' });
+  await page.evaluate(() => document.fonts.ready);
+}
+
+/** Text that is on the page but cut off: outside the screen's sides, or wider than a box that hides or clips it. */
+export async function expectNoTextCutOff(page: Page) {
+  const cut = await page.evaluate(() => {
+    const out: string[] = [];
+    const walk = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT);
+    for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+      const el = node.parentElement!;
+      if (!node.textContent!.trim() || !el.checkVisibility({ visibilityProperty: true })) continue;
+      if (el.closest('.visually-hidden, .map__hint, .split__likely, [inert], .maplibregl-map')) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const r = range.getBoundingClientRect();
+      let left = 0;
+      let right = document.documentElement.clientWidth;
+      for (let up: HTMLElement | null = el; up; up = up.parentElement) {
+        if (getComputedStyle(up).overflowX === 'visible') continue;
+        const b = up.getBoundingClientRect();
+        left = Math.max(left, b.left);
+        right = Math.min(right, b.right);
+      }
+      if (r.left < left - 0.5 || r.right > right + 0.5) out.push(`"${node.textContent!.trim().slice(0, 40)}" ${Math.round(r.left)}..${Math.round(r.right)} in ${Math.round(left)}..${Math.round(right)}`);
+    }
+    return out;
+  });
+  expect(cut, 'text cut off').toEqual([]);
+}
+
+/** None of these parts lies over another one. */
+export async function expectApart(page: Page, selectors: string[]) {
+  const over = await page.evaluate((all) => {
+    const boxes = all.map((q) => ({ q, r: document.querySelector(q)!.getBoundingClientRect() }));
+    return boxes.flatMap((a, i) =>
+      boxes.slice(i + 1)
+        .filter((b) => a.r.left < b.r.right - 0.5 && b.r.left < a.r.right - 0.5 && a.r.top < b.r.bottom - 0.5 && b.r.top < a.r.bottom - 0.5)
+        .map((b) => `${a.q} and ${b.q}`),
+    );
+  }, selectors);
+  expect(over, 'parts that overlap').toEqual([]);
+}

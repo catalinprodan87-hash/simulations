@@ -1,5 +1,5 @@
 import { assumptionText, getIndicator, getSeries, sourceTitle } from '../data/query';
-import { FIRST_YEAR, FUTURE_IDS, LAST_YEAR, YEARS } from '../data/schema';
+import { FIRST_YEAR, LAST_YEAR, YEARS } from '../data/schema';
 import type { FutureId, IndicatorPoint, Level, SimulationData, Year } from '../data/schema';
 import { LEVEL_NAMES, formatCompact, formatValue } from './labels';
 import { futureTone, type Tone } from './tone';
@@ -36,7 +36,7 @@ export type IndicatorChartProps = {
 
 export function IndicatorChart({ data, indicatorId, level, future, year }: IndicatorChartProps) {
   const def = data.manifest.indicators.find((i) => i.id === indicatorId);
-  const all = FUTURE_IDS.map((f) => ({ id: f, points: getSeries(data, f, level, indicatorId) }));
+  const all = data.manifest.futures.map(({ id: f }) => ({ id: f, points: getSeries(data, f, level, indicatorId) }));
   const values = all.flatMap((s) => s.points.flatMap((p) => (p ? [p.value] : [])));
 
   if (values.length === 0) {
@@ -122,7 +122,7 @@ export function IndicatorChart({ data, indicatorId, level, future, year }: Indic
       </svg>
 
       <ul className="chart__legend" aria-label="Legend">
-        {FUTURE_IDS.map((f) => {
+        {all.map(({ id: f }) => {
           const tone = toneOf(f);
           const st = STYLE[tone];
           return (

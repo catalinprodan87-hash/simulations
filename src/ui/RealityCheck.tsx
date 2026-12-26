@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { loadSimulation } from '../data/load';
-import { FIRST_YEAR, FUTURE_IDS } from '../data/schema';
+import { FIRST_YEAR } from '../data/schema';
 import type { RealityRow, SimulationData } from '../data/schema';
 import { BackToSim } from './BackToSim';
 import { NoteWithSources, SourceLink } from './SourceLink';
@@ -39,9 +39,8 @@ function Row({ data, row }: { data: SimulationData; row: RealityRow }) {
       </p>
       {row.note && <p className="reality__note"><NoteWithSources data={data} text={row.note} /></p>}
       <dl className="reality__futures">
-        {FUTURE_IDS.map((f) => {
+        {data.manifest.futures.map(({ id: f, title }) => {
           const sim = row.simulated[f];
-          const title = data.manifest.futures.find((m) => m.id === f)?.title ?? f;
           const simKnown = typeof sim === 'number' && Number.isFinite(sim);
           const badge = realityBadge(sim, row.actual);
           return (

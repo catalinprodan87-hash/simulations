@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -75,8 +76,13 @@ describe('FigureTile text', () => {
     expect(b.querySelector('.tile__unit')).toBeNull();
     expect(b.textContent).not.toMatch(/ , /);
   });
-  it('has no stray space before the trend word', () => {
+  it('says number, unit and trend in that order, with no stray space before the trend word', () => {
     render(tile());
-    expect(screen.getByRole('button').textContent).toMatch(/\/10 ↑, rising/);
+    expect(screen.getByRole('button')).toHaveAccessibleName('Happiness 5.4/10, rising Projection 2026: 5 /10, open chart');
+  });
+  it('keeps the trend arrow with its number, so a unit that wraps never leaves it on a line of its own', () => {
+    const { container } = render(tile());
+    expect(container.querySelector('.tile__figure')!.textContent).toBe('5.4 ↑');
+    expect(readFileSync('src/ui/FigureTile.css', 'utf8')).toMatch(/\.tile__figure \{[^}]*white-space: nowrap;/);
   });
 });

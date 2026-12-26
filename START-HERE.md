@@ -5,6 +5,8 @@ Everything Claude Code needs is already in this folder:
 ```
 docs/superpowers/specs/2026-12-01-mankind-2040-design.md   the approved design
 docs/superpowers/plans/2026-12-01-mankind-2040-plan.md     the 14-task build plan
+docs/superpowers/specs/2026-12-08-almanac-restyle-design.md the look of the app (Almanac restyle; where it differs from the first design, this one counts)
+docs/superpowers/plans/2026-12-26-almanac-restyle-plan.md   the plan that built that look
 setup/agents/                                               futurist, storyteller, implementer, code-reviewer, content-reviewer (Prompt A moves them to .claude/agents/)
 START-HERE.md                                               this file: all prompts, in order
 CLAUDE.md                                                   isolation rules: personal project, never touches Coral Travel
@@ -31,7 +33,7 @@ Run the prompts below in Claude Code, in order. Wait for each one to finish and 
 
 Switch the main session's model with `/model`. Agents use their own model automatically.
 
-Before anything goes to `main`, run the quick gate: `npm run check` (about 2 minutes). The `tester` agent (Opus, added 4 Dec 2026) is the slow, full test: run it only when asked or before a release (see CLAUDE.md, Finishing work).
+Before anything goes to `main`, run the quick gate: `npm run check` (about 6 to 7 minutes in a cloud session). The `tester` agent (Opus, added 4 Dec 2026) is the slow, full test: run it only when asked or before a release (see CLAUDE.md, Finishing work).
 
 ---
 
