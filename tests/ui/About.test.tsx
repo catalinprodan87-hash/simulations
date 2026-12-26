@@ -70,7 +70,7 @@ describe('About', () => {
     setup();
     const section = screen.getByRole('heading', { name: 'How sure is each number?' }).closest('section')!;
     for (const [label, cls] of [['Projection', 'projection'], ['Estimate', 'estimate'], ['Speculative', 'speculative']]) {
-      expect(within(section).getByText(label, { selector: '.badge' })).toHaveClass('badge', `badge--${cls}`);
+      expect(within(section).getByText(label, { selector: '.chip' })).toHaveClass('chip', `chip--${cls}`);
     }
     expect(section).toHaveTextContent('Every indicator value in the app carries one of three labels, and so does each future\u2019s likelihood.');
     expect(section).toHaveTextContent('Taken from a published forecast, or filled in between the years it gives. The source is named.');

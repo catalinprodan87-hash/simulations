@@ -49,7 +49,7 @@ describe('CompareView', () => {
     expect(target()).toBeVisible();
     expect(screen.getByText('Plain-English reasoning for odds')).toBeVisible();
     expect(within(target()!).getByRole('link', { name: 'More on how this works' })).toHaveAttribute('href', '/sim/mini/about');
-    cols.forEach((c) => expect(within(c).getByText('Speculative')).toHaveClass('badge', 'badge--speculative'));
+    cols.forEach((c) => expect(within(c).getByText('Speculative')).toHaveClass('chip', 'chip--speculative'));
   });
 
   it('passes the future on to Explore, and leaves it out when there is none', () => {

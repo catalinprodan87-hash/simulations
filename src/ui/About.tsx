@@ -8,9 +8,10 @@ import type { Confidence, SimulationData } from '../data/schema';
 import { BackToSim } from './BackToSim';
 import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from './LoadError';
 import { NewTabNote, NoteWithSources, SourceLink } from './SourceLink';
-import { CONFIDENCE_LABELS, LEVEL_NAMES, themeLabel } from './labels';
+import { LEVEL_NAMES, themeLabel } from './labels';
 import './Explore.css';
 import './About.css';
+import { ConfidenceChip } from './ConfidenceChip';
 
 const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const numberWord = (n: number) => NUMBER_WORDS[n] ?? String(n);
@@ -107,7 +108,7 @@ function Confidence({ data }: { data: SimulationData }) {
           return (
             <div key={c} className="about__label">
               <dt>
-                <span className={`badge badge--${c}`}>{CONFIDENCE_LABELS[c]}</span>
+                <ConfidenceChip confidence={c} />
               </dt>
               <dd>
                 {DEFINITIONS[c]}{' '}

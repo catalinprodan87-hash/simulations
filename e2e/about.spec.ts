@@ -14,7 +14,7 @@ test('how this works: opens from the entry screen, sections work, links are safe
     await expect(page.getByRole('heading', { level: 2, name: h })).toBeVisible();
   }
   await expect(page.getByText(/Mankind 2040 shows three possible futures for 2026 to 2040/)).toBeVisible();
-  await expect(page.locator('.about__label .badge')).toHaveCount(3);
+  await expect(page.locator('.about__label .chip')).toHaveCount(3);
   await expect(page.getByText(/[\d,]+ numbers in all\. The [\d,]+ for 2026 are the shared starting point/)).toBeVisible();
   await expect(page.getByText(/so (under 1|more than 99|\d+)% of them are speculative\./)).toBeVisible();
 

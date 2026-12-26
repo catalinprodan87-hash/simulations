@@ -1,11 +1,11 @@
 import type { Confidence } from '../data/schema';
-import { CONFIDENCE_LABELS } from './labels';
+import { ConfidenceChip } from './ConfidenceChip';
 
-/** "40% likely" plus the confidence badge ("Speculative"), the same wherever a future is offered. */
+/** "40% likely" plus the confidence chip ("Speculative"), the same wherever a future is offered. */
 export function LikelihoodOdds({ percent, confidence }: { percent: number; confidence: Confidence }) {
   return (
     <>
-      {percent}% likely <span className={`badge badge--${confidence}`}>{CONFIDENCE_LABELS[confidence]}</span>
+      {percent}% likely <ConfidenceChip confidence={confidence} />
     </>
   );
 }

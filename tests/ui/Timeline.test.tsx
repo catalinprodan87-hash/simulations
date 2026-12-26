@@ -36,7 +36,7 @@ describe('Timeline controls', () => {
     const target = document.getElementById(toggle.getAttribute('aria-controls') ?? '');
     expect(target).not.toBeNull();
     expect(target).not.toBeVisible();
-    expect(screen.getAllByText('Speculative')[0]).toHaveClass('badge', 'badge--speculative');
+    expect(screen.getAllByText('Speculative')[0]).toHaveClass('chip', 'chip--speculative');
   });
 
   it('dispatches future, level, speed and year changes', async () => {

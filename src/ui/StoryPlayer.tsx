@@ -12,11 +12,12 @@ import { LikelihoodOdds } from './LikelihoodOdds';
 import { IndicatorChart } from './IndicatorChart';
 import { MapView } from './MapView';
 import { Sheet } from './Sheet';
-import { CONFIDENCE_LABELS, LEVEL_NAMES, formatValue } from './labels';
+import { LEVEL_NAMES, formatValue } from './labels';
 import { useIsPhone } from './media';
 import './Chart.css';
 import './Panel.css';
 import './Story.css';
+import { ConfidenceChip } from './ConfidenceChip';
 
 const ARROW_WORDS = { '↑': 'rising', '↓': 'falling', '→': 'steady', '': '' } as const;
 /** How often the clock ticks while playing. */
@@ -420,7 +421,7 @@ export function StoryPlayer({ id, data, future }: Props) {
                               <span className="visually-hidden">, {ARROW_WORDS[arrow]}</span>
                             </span>
                           )}{' '}
-                          <span className={`badge badge--${point.confidence}`}>{CONFIDENCE_LABELS[point.confidence]}</span>
+                          <ConfidenceChip confidence={point.confidence} />
                         </span>
                       ) : (
                         <span className="indicator__value indicator__value--none">

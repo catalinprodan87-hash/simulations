@@ -6,10 +6,11 @@ import type { RealityRow, SimulationData } from '../data/schema';
 import { BackToSim } from './BackToSim';
 import { NoteWithSources, SourceLink } from './SourceLink';
 import { realityBadge, type RealityBadge } from '../sim/realityCheck';
-import { CONFIDENCE_LABELS, LEVEL_NAMES, formatValue } from './labels';
+import { LEVEL_NAMES, formatValue } from './labels';
 import './Chart.css';
 import './Reality.css';
 import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from './LoadError';
+import { ConfidenceChip } from './ConfidenceChip';
 
 const BADGE_TEXT: Record<RealityBadge, string> = { close: 'Close', off: 'Off', 'way-off': 'Way off' };
 const NOTICE = 'Starts in 2027: 2026 is the starting point, built from published figures, so the simulation matches it by design.';
@@ -29,7 +30,7 @@ function Row({ data, row }: { data: SimulationData; row: RealityRow }) {
       <p className="reality__actual">
         <span className="reality__tag">Published figure</span> <strong>{show(row.actual)}</strong>
         {known && unit}{' '}
-        <span className={`badge badge--${row.confidence}`}>{CONFIDENCE_LABELS[row.confidence]}</span>
+        <ConfidenceChip confidence={row.confidence} />
         <span className="reality__source">
           {' '}
           Source: <SourceLink data={data} id={row.source} />

@@ -1,0 +1,37 @@
+/* Draws in currentColor, so it is white on a coloured band and muted on paper. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  padding: 4px 8px 4px 6px;
+  border-radius: 99px;
+  border: 1.5px solid currentColor;
+  white-space: nowrap;
+}
+
+.chip::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  box-sizing: border-box;
+}
+
+.chip--projection::before {
+  background: currentColor;
+}
+
+.chip--estimate::before {
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+
+@media (forced-colors: active) {
+  .chip::before {
+    forced-color-adjust: none;
+  }
+}

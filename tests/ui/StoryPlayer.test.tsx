@@ -275,7 +275,7 @@ describe('StoryPlayer', () => {
     const { user } = setup(SCENES, 'fractured');
     for (let i = 0; i < 3; i++) await user.click(screen.getByRole('button', { name: 'Next scene' }));
     const boom = screen.getByRole('link', { name: /Watch Boom title.*40% likely.*Speculative/ });
-    expect(within(boom).getByText('Speculative')).toHaveClass('badge', 'badge--speculative');
+    expect(within(boom).getByText('Speculative')).toHaveClass('chip', 'chip--speculative');
     expect(screen.getByRole('link', { name: /Watch Managed title.*25% likely.*Speculative/ })).toBeInTheDocument();
     const why = screen.getByRole('button', { name: /Why these likelihoods\?/ });
     const target = document.getElementById(why.getAttribute('aria-controls') ?? '')!;
