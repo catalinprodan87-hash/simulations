@@ -122,21 +122,32 @@ export function IndicatorChart({ data, indicatorId, level, future, year }: Indic
       </svg>
 
       <ul className="chart__legend" aria-label="Legend">
-        {FUTURE_IDS.map((f) => (
-          <li key={f} data-tone={toneOf(f)}>
-            <svg width="34" height="14" aria-hidden="true" style={{ stroke: 'var(--tone)', fill: 'var(--tone)' }}>
-              <line x1="0" y1="7" x2="34" y2="7" strokeWidth="3" strokeDasharray={STYLE[toneOf(f)].dash || undefined} />
-              <Marker shape={STYLE[toneOf(f)].marker} x={17} y={7} />
-            </svg>
-            {futureTitle(f)}
-          </li>
-        ))}
+        {FUTURE_IDS.map((f) => {
+          const tone = toneOf(f);
+          const st = STYLE[tone];
+          return (
+            <li key={f} data-tone={tone}>
+              <svg width="34" height="14" aria-hidden="true" style={{ stroke: 'var(--tone)', fill: 'var(--tone)' }}>
+                <line x1="0" y1="7" x2="34" y2="7" strokeWidth="3" strokeDasharray={st.dash || undefined} />
+                <Marker shape={st.marker} x={17} y={7} />
+              </svg>
+              {futureTitle(f)}
+            </li>
+          );
+        })}
       </ul>
 
       <div className="chart__point">
         <p className="chart__value">
           {year}, {futureTitle(future)}:{' '}
-          <strong>{current ? `${formatValue(current.value)} ${unit}`.trim() : '— no data'}</strong>
+          {current ? (
+            <>
+              <strong>{formatValue(current.value)}</strong>
+              {unit && <span className="chart__unit"> {unit}</span>}
+            </>
+          ) : (
+            <strong className="chart__none">— no data</strong>
+          )}
         </p>
         {current && (
           <>

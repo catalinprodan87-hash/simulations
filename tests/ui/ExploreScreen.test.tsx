@@ -56,6 +56,14 @@ describe('ExploreScreen keeps its state in the URL', () => {
     expect(search().get('year')).toBe('2026');
   });
 
+  it('tints the page with the selected future by position, and follows a change', async () => {
+    await open('/sim/mini/explore?future=fractured');
+    const main = screen.getByRole('main');
+    expect(main).toHaveAttribute('data-tone', '2');
+    await userEvent.click(screen.getByRole('button', { name: /Managed title/ }));
+    expect(main).toHaveAttribute('data-tone', '3');
+  });
+
   it('carries the future to Compare', async () => {
     await open('/sim/mini/explore?future=fractured&year=2033&level=romania');
     const link = screen.getByRole('link', { name: 'Compare futures' });

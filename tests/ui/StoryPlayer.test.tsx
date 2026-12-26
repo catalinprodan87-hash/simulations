@@ -76,6 +76,11 @@ afterEach(() => {
 });
 
 describe('StoryPlayer', () => {
+  it('carries the story\'s future colour on <main>, by position', () => {
+    setup(SCENES, 'fractured');
+    expect(screen.getByRole('main')).toHaveAttribute('data-tone', '2');
+  });
+
   it('shows the back link, the story title, the scene count, the year and level, and the narration', () => {
     setup();
     expect(screen.getByRole('link', { name: 'Mini home' })).toHaveAttribute('href', '/sim/mini');

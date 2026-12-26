@@ -49,5 +49,15 @@ describe('IndicatorChart tones', () => {
     render(<IndicatorChart data={data} indicatorId="happiness" level="world" future="ai-boom" year={2030} />);
     expect(group('managed')).toHaveAttribute('data-tone', '1');
     expect(group('managed').querySelector('circle')).not.toBeNull();
+    for (const id of ['ai-boom', 'fractured', 'managed']) {
+      const li = document.querySelector(`.chart__legend li[data-tone="${group(id).getAttribute('data-tone')}"]`)!;
+      expect(li).toHaveTextContent(data.manifest.futures.find((f) => f.id === id)!.title);
+    }
+  });
+  it('keeps the headline text and puts the unit in its own element', () => {
+    render(<IndicatorChart data={makeData()} indicatorId="happiness" level="world" future="ai-boom" year={2030} />);
+    const p = document.querySelector('.chart__value')!;
+    expect(p.querySelector('strong')!.textContent).toMatch(/^[\d.,]+$/);
+    expect(p.querySelector('.chart__unit')).not.toBeNull();
   });
 });
