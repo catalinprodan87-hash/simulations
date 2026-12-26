@@ -371,11 +371,14 @@
   margin: 4px 0;
 }
 
-/* Read aloud: the sentence being spoken gets a soft underlay in the future's colour, the ones before it are muted. */
+/* Read aloud: the sentence being spoken gets a soft underlay in the future's colour, the ones before it are muted.
+   The underlay is too pale to be the only mark, so a line in the full colour goes with it. Neither moves the text. */
 .sentence--lit {
   box-shadow: inset 0 -0.42em 0 var(--tone-lit);
   -webkit-box-decoration-break: clone; /* each line of a wrapped sentence gets its own underlay */
   box-decoration-break: clone;
+  text-decoration: underline 2px var(--tone);
+  text-underline-offset: 0.15em;
 }
 
 /* A colour, not opacity, so the contrast stays a known AA pair. */
@@ -384,9 +387,9 @@
 }
 
 @media (forced-colors: active) {
-  /* Shadows are dropped in forced colours. */
+  /* Shadows are dropped in forced colours: the line stays, in the text's own colour. */
   .sentence--lit {
-    text-decoration: underline;
+    text-decoration-color: currentColor;
   }
 }
 
