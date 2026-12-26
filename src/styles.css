@@ -19,6 +19,8 @@
   --step-1: 1.25rem;
   --step-2: 1.75rem;
   --step-4: clamp(2.75rem, 9vw, 5.5rem);
+  /* The big page title: entry, not found, load error. The 18vw cap keeps it on screen when text is zoomed. */
+  --step-page: min(clamp(3.5rem, 16vw, 6rem), 18vw);
   --gutter: 16px;
   --measure: 38rem;
   color-scheme: light;

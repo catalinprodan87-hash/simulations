@@ -102,7 +102,7 @@
   font-family: var(--display);
   font-weight: 800;
   font-size: 22px;
-  font-size-adjust: ch-width 0.474; /* Big Shoulders' own digit width at this weight: a wider fallback font shrinks to fit the same space */
+  font-size-adjust: ch-width 0.474; /* the width of Big Shoulders' "0" at weight 800 (0.4735em, measured from the file in e2e/fonts), so a wider fallback font shrinks to the same space */
   line-height: 1.1;
   white-space: nowrap;
 }

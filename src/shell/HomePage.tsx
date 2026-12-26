@@ -66,20 +66,20 @@ export function HomePage() {
           </p>
         )}
         {state.kind === 'ready' && (
-          <ul className="tiles">
+          <ul className="home__cards">
             {state.entries.map((entry) => (
-              <li key={entry.id} className={`tile tile--${entry.status}`}>
+              <li key={entry.id} className={`home__card home__card--${entry.status}`}>
                 {entry.status === 'live' ? (
-                  <Link className="tile__body" to={`/sim/${entry.id}`}>
-                    <span className="tile__title">{entry.title}</span>
-                    <span className="tile__tagline">{entry.tagline}</span>
-                    <span className="tile__cue">Open simulation</span>
+                  <Link className="home__card-body" to={`/sim/${entry.id}`}>
+                    <span className="home__card-title">{entry.title}</span>
+                    <span className="home__card-tagline">{entry.tagline}</span>
+                    <span className="home__card-cue">Open simulation</span>
                   </Link>
                 ) : (
-                  <div className="tile__body">
-                    <span className="tile__title">{entry.title}</span>
-                    <span className="tile__tagline">{entry.tagline}</span>
-                    <span className="tile__cue">Coming soon</span>
+                  <div className="home__card-body">
+                    <span className="home__card-title">{entry.title}</span>
+                    <span className="home__card-tagline">{entry.tagline}</span>
+                    <span className="home__card-cue">Coming soon</span>
                   </div>
                 )}
               </li>
