@@ -5,6 +5,19 @@
   line-height: 1;
 }
 
+/* Only the number is big; a long unit such as "USD (2021 PPP)" stays at body size and may wrap. */
+.chart__value .chart__none {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: inherit;
+}
+
+.chart__unit {
+  font-family: var(--font);
+  font-size: var(--step-0, 1rem);
+  font-weight: 400;
+}
+
 .chart__svg {
   display: block;
   width: 100%;
