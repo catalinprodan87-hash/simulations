@@ -1,15 +1,8 @@
-.chart {
-  --f-boom: #2b3fd1;
-  --f-fractured: #b8480c;
-  --f-managed: #0d7a62;
-}
-
-@media (prefers-color-scheme: dark) {
-  .chart {
-    --f-boom: #8796ff;
-    --f-fractured: #ff9a5c;
-    --f-managed: #4fd1b0;
-  }
+.chart__value strong {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1;
 }
 
 .chart__svg {

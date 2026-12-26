@@ -30,6 +30,11 @@ function setup(over: { level?: 'world' | 'romania' | 'bucharest'; year?: number;
 }
 
 describe('CompareView', () => {
+  it('gives the columns tones 1, 2 and 3', () => {
+    setup();
+    expect(screen.getAllByRole('region').map((c) => c.getAttribute('data-tone'))).toEqual(['1', '2', '3']);
+  });
+
   it('shows one column per future with its likelihood, and one shared reasoning disclosure', async () => {
     const user = userEvent.setup();
     setup();

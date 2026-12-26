@@ -11,6 +11,7 @@ import { MapView } from './MapView';
 import { Panel } from './Panel';
 import { Sheet } from './Sheet';
 import { BackToSim } from './BackToSim';
+import { futureTone } from './tone';
 import { Timeline } from './Timeline';
 import './Explore.css';
 import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from './LoadError';
@@ -55,7 +56,7 @@ export function ExploreScreen() {
   }, [id]);
 
   return (
-    <main className={`explore${phone ? ' explore--phone' : ''}`}>
+    <main className={`explore${phone ? ' explore--phone' : ''}`} data-tone={data ? futureTone(data.manifest.futures, future) : undefined}>
       <header className="explore__head">
         <BackToSim id={id} title={data?.manifest.title} />
         <h1 className="explore__title" tabIndex={-1}>{data?.manifest.title ?? (error ? loadFailureTitle(error) : 'Loading')}</h1>

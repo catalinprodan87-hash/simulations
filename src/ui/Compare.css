@@ -53,15 +53,18 @@
   min-width: 0;
   padding: 16px;
   border: 2px solid var(--soft);
+  border-top: 6px solid var(--tone-fill);
   border-radius: 4px;
   background: var(--surface);
 }
 
 .compare__title {
   margin: 0;
+  font-family: var(--display);
   font-size: var(--step-1);
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -0.02em;
+  color: var(--tone);
 }
 
 .compare__odds {
