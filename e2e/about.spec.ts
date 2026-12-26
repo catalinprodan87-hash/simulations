@@ -54,13 +54,12 @@ test('how this works: opens from the entry screen, sections work, links are safe
   await page.getByRole('link', { name: 'How this works' }).click();
   await expect(h1).toBeVisible();
   await page.getByRole('link', { name: 'Mankind 2040 home' }).click();
-  await expect(page.getByRole('button', { name: /Watch a future/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Watch a future' })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
 test('the shared "Why these likelihoods?" reasoning links to How this works', async ({ page }) => {
   await page.goto('./#/sim/mankind-2040');
-  await page.getByRole('button', { name: /Watch a future/ }).click();
   await page.getByRole('button', { name: /Why these likelihoods/ }).click();
   await page.getByRole('link', { name: 'More on how this works' }).click();
   await expect(page).toHaveURL(/#\/sim\/mankind-2040\/about$/);

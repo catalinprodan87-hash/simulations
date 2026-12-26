@@ -19,7 +19,7 @@ describe('SimEntry error state', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(/Check the link/);
     expect(screen.getByRole('alert')).not.toHaveTextContent(/manifest/);
     expect(screen.getByRole('heading', { level: 1, name: 'Simulation not found' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Watch a future/ })).toBeNull();
+    expect(screen.queryByRole('heading', { name: /Watch a future/ })).toBeNull();
     expect(screen.queryByRole('link', { name: /Explore freely/ })).toBeNull();
   });
   it('a failed download says to check the connection, not the link', async () => {

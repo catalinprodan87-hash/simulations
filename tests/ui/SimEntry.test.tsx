@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { vi } from 'vitest';
@@ -30,14 +30,19 @@ const renderEntry = () =>
     </MemoryRouter>,
   );
 
+const stubPhone = (matches: boolean) =>
+  vi.stubGlobal('matchMedia', (q: string) => ({
+    matches, media: q, addEventListener: () => {}, removeEventListener: () => {},
+    addListener: () => {}, removeListener: () => {}, onchange: null, dispatchEvent: () => false,
+  }));
+afterEach(() => vi.unstubAllGlobals());
+
 describe('SimEntry', () => {
-  it('shows the three big buttons with the right routes', async () => {
+  it('shows the heading, the pair and the links with the right routes', async () => {
     renderEntry();
     expect(await screen.findByRole('heading', { level: 1, name: 'Mini' })).toBeInTheDocument();
-    const watch = screen.getByRole('button', { name: /Watch a future/ });
-    expect(watch).toHaveTextContent('▶ Watch a future');
-    expect(watch).toHaveAccessibleName(/^Watch a future/);
-    expect(watch).toHaveTextContent('Story mode: a guided story through one of three futures');
+    expect(screen.getByRole('heading', { level: 2, name: 'Watch a future' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Watch a future/ })).toBeNull();
     expect(screen.getByRole('link', { name: /Explore freely/ })).toHaveAttribute('href', '/sim/mankind-2040/explore');
     expect(screen.getByRole('link', { name: /Your 2040/ })).toHaveAttribute('href', '/sim/mankind-2040/you');
     expect(screen.getByRole('link', { name: /Compare the futures/ })).toHaveAttribute('href', '/sim/mankind-2040/compare');
@@ -45,26 +50,62 @@ describe('SimEntry', () => {
     expect(screen.getByRole('link', { name: /Back to all simulations/ })).toHaveAttribute('href', '/');
   });
 
-  it('"Watch a future" offers the 3 futures with likelihood, speculative, and one shared reasoning toggle', async () => {
+  it('shows each future as a band link, in manifest order, with likelihood and confidence', async () => {
     renderEntry();
-    await userEvent.click(await screen.findByRole('button', { name: /Watch a future/ }));
-    const boom = screen.getByRole('link', { name: /Boom title.*40% likely.*Speculative/ });
-    expect(boom).toHaveAttribute('href', '/sim/mankind-2040/story/ai-boom');
-    expect(screen.getByRole('link', { name: /Fractured title/ })).toHaveAttribute('href', '/sim/mankind-2040/story/fractured');
-    expect(screen.getByRole('link', { name: /Managed title/ })).toHaveAttribute('href', '/sim/mankind-2040/story/managed');
-    expect(screen.getAllByText('Speculative')).toHaveLength(3);
-    const toggles = screen.getAllByRole('button', { name: /Why these likelihoods\?/ });
+    await screen.findByRole('heading', { level: 2, name: 'Watch a future' });
+    const bands = document.querySelectorAll('ul.bands > li.band > a.band__link');
+    expect(bands).toHaveLength(3);
+    expect([...bands].map((b) => b.getAttribute('data-tone'))).toEqual(['1', '2', '3']);
+    expect(screen.getByRole('link', { name: /Boom title.*Boom.*40% likely.*Speculative/ })).toHaveAttribute('href', '/sim/mankind-2040/story/ai-boom');
+    expect(screen.getByRole('link', { name: /Fractured title.*35% likely.*Speculative/ })).toHaveAttribute('href', '/sim/mankind-2040/story/fractured');
+    expect(screen.getByRole('link', { name: /Managed title.*25% likely.*Speculative/ })).toHaveAttribute('href', '/sim/mankind-2040/story/managed');
+  });
+
+  it('shows the summary on a wide screen and the tagline on a phone', async () => {
+    renderEntry();
+    await screen.findByText('Boom summary');
+    expect(screen.queryByText('Boom tagline')).toBeNull();
+    cleanup();
+    stubPhone(true);
+    renderEntry();
+    await screen.findByText('Boom tagline');
+    expect(screen.queryByText('Boom summary')).toBeNull();
+  });
+
+  it('has exactly one chip in the "Watch a future" heading row', async () => {
+    renderEntry();
+    const h = await screen.findByRole('heading', { level: 2, name: 'Watch a future' });
+    expect(h.parentElement!.querySelectorAll('.chip')).toHaveLength(1);
+    expect(h.parentElement!.querySelector('.chip')).toHaveTextContent('Speculative');
+  });
+
+  it('leaves out the description line when it is empty, and shows it otherwise', async () => {
+    renderEntry();
+    await screen.findByRole('heading', { level: 2, name: 'Watch a future' });
+    expect(document.querySelector('.entry__lede')).toBeNull();
+    cleanup();
+    load.mockImplementation(async () => {
+      const d = makeData();
+      d.manifest.description = 'A picture, not a prediction.';
+      return d;
+    });
+    renderEntry();
+    expect(await screen.findByText('A picture, not a prediction.')).toBeInTheDocument();
+  });
+
+  it('with one shared assumption there is one reasoning toggle', async () => {
+    renderEntry();
+    const toggles = await screen.findAllByRole('button', { name: /Why these likelihoods\?/ });
     expect(toggles).toHaveLength(1);
     expect(screen.queryByRole('button', { name: /Why .* is \d+% likely/ })).toBeNull();
     await userEvent.click(toggles[0]);
     expect(screen.getByText(/Plain-English reasoning for odds/)).toBeVisible();
   });
 
-  it('links to How this works under the big buttons, and from the shared reasoning', async () => {
+  it('links to How this works, and from the shared reasoning', async () => {
     renderEntry();
     const link = await screen.findByRole('link', { name: 'How this works: sources, assumptions and how sure each number is' });
     expect(link).toHaveAttribute('href', '/sim/mankind-2040/about');
-    await userEvent.click(screen.getByRole('button', { name: /Watch a future/ }));
     const more = screen.getByRole('link', { name: 'More on how this works', hidden: true });
     expect(more).toHaveAttribute('href', '/sim/mankind-2040/about');
     expect(more).not.toBeVisible();
@@ -75,7 +116,7 @@ describe('SimEntry', () => {
   it('with distinct assumptions each future has its own toggle and reasoning', async () => {
     load.mockImplementation(async () => distinctData());
     renderEntry();
-    await userEvent.click(await screen.findByRole('button', { name: /Watch a future/ }));
+    await screen.findByRole('heading', { level: 2, name: 'Watch a future' });
     expect(screen.queryByRole('button', { name: /Why these likelihoods\?/ })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'Why Fractured title is 35% likely' }));
     expect(screen.getByText('Fractured own reasoning')).toBeVisible();
@@ -87,12 +128,7 @@ describe('SimEntry', () => {
 
   it('closing sets aria-expanded false and hides the controlled content; IDREFs always resolve', async () => {
     renderEntry();
-    const watch = await screen.findByRole('button', { name: /Watch a future/ });
-    expect(document.getElementById(watch.getAttribute('aria-controls') ?? '')).not.toBeVisible();
-    await userEvent.click(watch);
-    expect(watch).toHaveAttribute('aria-expanded', 'true');
-    expect(document.getElementById('entry-futures')).toBeVisible();
-    const why = screen.getByRole('button', { name: /Why these likelihoods\?/ });
+    const why = await screen.findByRole('button', { name: /Why these likelihoods\?/ });
     const target = () => document.getElementById(why.getAttribute('aria-controls') ?? '');
     expect(target()).not.toBeVisible();
     await userEvent.click(why);
@@ -100,9 +136,6 @@ describe('SimEntry', () => {
     await userEvent.click(why);
     expect(why).toHaveAttribute('aria-expanded', 'false');
     expect(target()).not.toBeVisible();
-    await userEvent.click(watch);
-    expect(watch).toHaveAttribute('aria-expanded', 'false');
-    expect(document.getElementById('entry-futures')).not.toBeVisible();
   });
 });
 
