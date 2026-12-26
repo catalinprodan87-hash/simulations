@@ -16,19 +16,35 @@ function prop(body: string, name: string): string | undefined {
   return new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})\\b`).exec(body)?.[1];
 }
 
+/** The tone's share in `--tone-lit: color-mix(in srgb, var(--tone) NN%, ...)`, as a fraction. */
+function litShare(body: string): number {
+  const m = /--tone-lit:\s*color-mix\(in srgb,\s*var\(--tone\)\s+(\d+)%/.exec(body);
+  expect(m, '--tone-lit declaration').not.toBeNull();
+  return Number(m![1]) / 100;
+}
+
 const darkAt = css.indexOf('prefers-color-scheme: dark');
+const lightFill = (n: number) => prop(block(`[data-tone='${n}']`), 'tone-fill');
 const modes = {
   light: {
     root: block(':root'),
     tone: (n: number) => block(`[data-tone='${n}']`),
-    lit: 22,
+    plain: block('[data-tone] {'),
   },
   dark: {
     root: block(':root', darkAt),
     tone: (n: number) => block(`[data-tone='${n}']`, darkAt),
-    lit: 28,
+    plain: block('[data-tone] {', darkAt),
   },
 } as const;
+
+describe('root fallbacks outside a toned page', () => {
+  it('white on --tone-fill reaches 4.5:1', () => {
+    const fill = prop(modes.light.root, 'tone-fill');
+    expect(fill).toBeDefined();
+    expect(contrast('#ffffff', fill!)).toBeGreaterThanOrEqual(4.5);
+  });
+});
 
 for (const [mode, m] of Object.entries(modes)) {
   describe(`${mode} tokens`, () => {
@@ -37,13 +53,11 @@ for (const [mode, m] of Object.entries(modes)) {
       expect(v, `--${name}`).toBeDefined();
       return v as string;
     };
-    const paper = () => get('paper');
-    const surface = () => get('surface');
 
     it('text colours reach 4.5:1 on paper and surface', () => {
       for (const n of ['ink', 'mute', 'danger']) {
-        expect(contrast(get(n), paper()), n).toBeGreaterThanOrEqual(4.5);
-        expect(contrast(get(n), surface()), n).toBeGreaterThanOrEqual(4.5);
+        expect(contrast(get(n), get('paper')), n).toBeGreaterThanOrEqual(4.5);
+        expect(contrast(get(n), get('surface')), n).toBeGreaterThanOrEqual(4.5);
       }
     });
 
@@ -51,22 +65,20 @@ for (const [mode, m] of Object.entries(modes)) {
       it(`tone ${n} passes`, () => {
         const body = m.tone(n);
         const tone = prop(body, 'tone');
-        const fill = prop(m.tone(n).length ? lightOrOwn(body, n) : body, 'tone-fill');
+        // The fill is the same in both modes, so the dark block may leave it out.
+        const fill = prop(body, 'tone-fill') ?? lightFill(n);
         const year = prop(body, 'tone-year');
         expect(tone, '--tone').toBeDefined();
+        expect(fill, '--tone-fill').toBeDefined();
         expect(year, '--tone-year').toBeDefined();
-        expect(contrast(tone!, paper())).toBeGreaterThanOrEqual(4.5);
-        expect(contrast(tone!, surface())).toBeGreaterThanOrEqual(4.5);
+        expect(contrast(tone!, get('paper'))).toBeGreaterThanOrEqual(4.5);
+        expect(contrast(tone!, get('surface'))).toBeGreaterThanOrEqual(4.5);
         expect(contrast('#ffffff', fill!)).toBeGreaterThanOrEqual(4.5);
-        expect(contrast(year!, paper())).toBeGreaterThanOrEqual(3);
+        expect(contrast(year!, get('paper'))).toBeGreaterThanOrEqual(3);
         // The lit underlay is color-mix(tone, surface); ink must stay readable on it.
-        expect(contrast(get('ink'), mix(tone!, surface(), m.lit / 100))).toBeGreaterThanOrEqual(4.5);
+        const lit = mix(tone!, get('surface'), litShare(m.plain));
+        expect(contrast(get('ink'), lit)).toBeGreaterThanOrEqual(4.5);
       });
     }
   });
-}
-
-// The fill is the same in both modes, so the dark block may leave it out and inherit the light one.
-function lightOrOwn(body: string, n: number): string {
-  return prop(body, 'tone-fill') ? body : modes.light.tone(n);
 }
