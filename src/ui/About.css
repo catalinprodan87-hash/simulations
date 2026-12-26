@@ -49,8 +49,6 @@
   padding: 0 12px;
   cursor: pointer;
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .about__why > summary {

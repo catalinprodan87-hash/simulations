@@ -20,8 +20,6 @@
   font: inherit;
   color: var(--ink);
   cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .btn {
@@ -37,6 +35,18 @@
 .btn[aria-pressed='true'] {
   color: var(--paper);
   background: var(--ink);
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+
+  /* Pressed: ink stays, the cue is a soft ring so the text keeps its contrast. */
+  .btn[aria-pressed='true']:hover {
+    background: var(--ink);
+    box-shadow: 0 0 0 3px var(--soft);
+  }
 }
 
 /* The futures keep a border-and-tint marking (small grey text would not read on ink). */

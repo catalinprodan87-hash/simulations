@@ -7,9 +7,6 @@
 .home__title {
   margin: 0;
   font-size: var(--step-4);
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.035em;
 }
 
 .home__lede {
@@ -20,7 +17,7 @@
   color: var(--mute);
 }
 
-/* The year ruler: 15 ticks, one per simulated year; "now" is the cobalt one. */
+/* The year ruler: 15 ticks, one per simulated year; "now" is the accented one. */
 .ruler {
   display: grid;
   grid-template-columns: repeat(15, 1fr);

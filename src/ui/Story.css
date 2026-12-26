@@ -116,6 +116,21 @@
   border-color: var(--ink);
 }
 
+@media (hover: hover) {
+  .story__ctl:hover,
+  .story__aloud:hover,
+  .story__link:hover {
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+
+  /* Ink-filled controls keep their text contrast; the cue is a soft ring. */
+  .story__ctl--main:hover,
+  .story__aloud[aria-pressed='true']:hover {
+    background: var(--ink);
+    box-shadow: 0 0 0 3px var(--soft);
+  }
+}
+
 .story__extras {
   display: flex;
   flex-wrap: wrap;
