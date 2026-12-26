@@ -6,8 +6,8 @@
 .reality__notice {
   margin: 0 0 16px;
   padding: 12px 14px;
-  border: 1px solid var(--accent);
-  border-radius: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
   font-weight: 600;
 }
 
@@ -22,15 +22,17 @@
 .reality__row {
   padding: 14px;
   background: var(--surface);
-  border: 1px solid var(--soft);
-  border-radius: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
   overflow-wrap: anywhere;
 }
 
 .reality__what {
   margin: 0;
-  font-size: var(--step-1);
-  font-weight: 700;
+  font-family: var(--display);
+  font-size: var(--step-2);
+  font-weight: 800;
+  line-height: 1;
 }
 
 .reality__where,
@@ -71,8 +73,15 @@
   border-top: 1px solid var(--soft);
 }
 
+/* Each future's column wears its colour as a 4px bar. */
+.reality__future[data-tone] {
+  border-top: 4px solid var(--tone-fill);
+  padding-top: 8px;
+}
+
 .reality__future dt {
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--tone);
 }
 
 .reality__future dd {
@@ -123,7 +132,6 @@
   .reality__future {
     flex-direction: column;
     align-items: flex-start;
-    border-top: 0;
   }
 }
 
@@ -135,7 +143,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--accent);
+  color: var(--ink);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;

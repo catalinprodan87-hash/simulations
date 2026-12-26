@@ -29,6 +29,13 @@ function setup(rows: RealityRow[]) {
 }
 
 describe('RealityCheck', () => {
+  it('gives each future column its tone, by position', () => {
+    setup([row()]);
+    const item = screen.getByRole('listitem');
+    const cols = Array.from(item.querySelectorAll('.reality__future'));
+    expect(cols.map((c) => c.getAttribute('data-tone'))).toEqual(['1', '2', '3']);
+  });
+
   it('renders a row with indicator, level, year, actual with source, simulated per future and a text badge', () => {
     setup([row({ actual: 5.44, simulated: { 'ai-boom': 5.44, fractured: 9, managed: 5.9 } })]);
     const item = screen.getByRole('listitem');

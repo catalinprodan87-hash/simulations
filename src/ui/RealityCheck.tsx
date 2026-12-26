@@ -7,6 +7,7 @@ import { BackToSim } from './BackToSim';
 import { NoteWithSources, SourceLink } from './SourceLink';
 import { realityBadge, type RealityBadge } from '../sim/realityCheck';
 import { LEVEL_NAMES, formatValue } from './labels';
+import { futureTone } from './tone';
 import { ConfidenceChip } from './ConfidenceChip';
 import './Chart.css';
 import './Reality.css';
@@ -44,7 +45,7 @@ function Row({ data, row }: { data: SimulationData; row: RealityRow }) {
           const simKnown = typeof sim === 'number' && Number.isFinite(sim);
           const badge = realityBadge(sim, row.actual);
           return (
-            <div key={f} className="reality__future">
+            <div key={f} className="reality__future" data-tone={futureTone(data.manifest.futures, f)}>
               <dt>{title}</dt>
               <dd>
                 {show(sim)}

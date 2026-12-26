@@ -16,6 +16,7 @@ import {
   PLACE_CHOICES,
   PLACE_PHRASES,
 } from './labels';
+import { futureTone } from './tone';
 import './Compare.css';
 import './Reality.css';
 import './Your2040.css';
@@ -145,7 +146,7 @@ export function Your2040({ id, data }: { id: string; data: SimulationData }) {
               const s = fut.snapshot;
               const title = data.manifest.futures.find((m) => m.id === f)?.title ?? f;
               return (
-                <li key={f} className="compare__col you__col">
+                <li key={f} className="compare__col you__col" data-tone={futureTone(data.manifest.futures, f)}>
                   <h3 className="compare__title">{title}</h3>
                   <dl className="you__facts">
                     <dt>Job</dt>
