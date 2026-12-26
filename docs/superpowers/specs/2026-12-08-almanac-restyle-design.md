@@ -1,6 +1,6 @@
 # Almanac restyle: design
 
-Date: 8 December 2026. Updated 26 December 2026 after the builder check. Status: waiting for the user's approval.
+Date: 8 December 2026. Updated 26 December 2026 after the builder check. Status: approved by the user on 26 December 2026.
 Mock-ups: `docs/mockups/2-almanac.html` and `docs/mockups/3-lamplight.html` (boards in `docs/mockups/shots/`).
 
 ## Intent
