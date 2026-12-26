@@ -363,3 +363,28 @@
 .story__why p {
   margin: 4px 0;
 }
+
+/* Read aloud: the sentence being spoken gets a soft underlay in the future's colour, the ones before it are muted. */
+.sentence--lit {
+  box-shadow: inset 0 -0.42em 0 var(--tone-lit, #d5d6f6);
+  -webkit-box-decoration-break: clone; /* each line of a wrapped sentence gets its own underlay */
+  box-decoration-break: clone;
+}
+
+/* A colour, not opacity, so the contrast stays a known AA pair. */
+.sentence--past {
+  color: var(--mute, var(--slate));
+}
+
+@media (forced-colors: active) {
+  /* Shadows are dropped in forced colours. */
+  .sentence--lit {
+    text-decoration: underline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sentence {
+    transition: box-shadow 150ms ease, color 150ms ease;
+  }
+}
