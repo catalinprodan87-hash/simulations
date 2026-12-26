@@ -357,6 +357,10 @@ test('read aloud: the lit sentence follows the voice', async ({ page }, testInfo
   await start(2);
   await expect(lit).toHaveText([sentences[1]]);
   await expect(page.locator('.sentence--past')).toHaveText([sentences[0]]);
+  // It is really painted: a missing colour token would drop the underlay without an error.
+  await expect(lit).not.toHaveCSS('box-shadow', 'none');
+  await expect(lit).toHaveCSS('text-decoration-line', 'underline');
+  await expect(lit).toHaveCSS('text-decoration-thickness', '2px');
   await expectNoHorizontalScroll(page);
   await page.waitForTimeout(300); // the fade is over
   await snapshot(page, testInfo, 'story-lit-sentence');

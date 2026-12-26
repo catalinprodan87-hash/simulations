@@ -822,6 +822,38 @@ describe('StoryPlayer read aloud: the lit-up sentence', () => {
     expect(lit()).toEqual(['Fourth one.']);
   });
 
+  it('after Pause and Play nothing is lit until the new speech starts a sentence', async () => {
+    const { sp, user } = await speakingSecond();
+    const n = sp.log.spoken.length;
+    await user.click(press('Pause'));
+    await user.click(press('Play'));
+    advance(0);
+    expect(sp.log.spoken.length).toBe(n * 2);
+    expectPlain();
+    start(sp, n); // the year and place again
+    expectPlain();
+    start(sp, n + 1);
+    expect(lit()).toEqual(['First one.']);
+    expect(past()).toEqual([]);
+  });
+
+  it('a voice change clears the light, and only the new voice\'s starts light a sentence', async () => {
+    const { sp } = await speakingSecond([
+      { lang: 'en-GB', name: 'Daniel', voiceURI: 'dan' },
+      { lang: 'en-US', name: 'Samantha', voiceURI: 'sam' },
+    ]);
+    const n = sp.log.spoken.length;
+    act(() => void fireEvent.change(screen.getByRole('combobox', { name: 'Voice' }), { target: { value: 'sam' } }));
+    localStorage.clear(); // the choice is stored: it must not reach the next test
+    expectPlain();
+    advance(0);
+    expect(sp.log.spoken.length).toBe(n * 2);
+    start(sp, 3); // the old voice
+    expectPlain();
+    start(sp, n + 2);
+    expect(lit()).toEqual(['Second one.']);
+  });
+
   it('clears on an error', async () => {
     const { sp } = await speakingSecond();
     act(() => sp.log.spoken[2].onerror?.({ error: 'not-allowed' }));
