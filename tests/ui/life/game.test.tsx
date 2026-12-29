@@ -1,0 +1,419 @@
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { clearSimulationCache } from '../../../src/data/load';
+import type { FutureId, Year } from '../../../src/data/schema';
+import { liveTo } from '../../../src/life/engine';
+import { beginLife, clearSession, getSession, updateSession, type LifeSession } from '../../../src/life/session';
+import type { Character, Life } from '../../../src/life/types';
+import { LifeScreen } from '../../../src/ui/life/LifeScreen';
+import type { SuggestionsProps } from '../../../src/ui/life/Suggestions';
+import { PLAY_MS } from '../../../src/ui/life/YearScreen';
+import { person, testContext } from '../../life/testNumbers';
+import { serveFiles } from './fromDisk';
+
+// The block of suggestions has its own tests; here it is one button for each thing it can report.
+vi.mock('../../../src/ui/life/Suggestions', () => ({
+  Suggestions: (p: SuggestionsProps) => (
+    <section aria-label={`Changes in ${p.year}`}>
+      <p>before: {Object.keys(p.choices).join(' ') || 'none'}</p>
+      <button type="button" aria-pressed={p.chosen === 'raise'} onClick={() => p.onChoose('raise')}>Better job</button>
+      <button type="button" onClick={() => p.onChoose(null)}>Nothing</button>
+      <button type="button" onClick={() => p.onNote('adopt a cat')}>Write</button>
+    </section>
+  ),
+}));
+
+const ID = 'mankind-2040';
+const FUTURE: FutureId = 'fractured';
+const ctx = testContext(FUTURE);
+
+beforeEach(() => {
+  clearSession(ID);
+  clearSimulationCache();
+  serveFiles();
+  vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+});
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+const show = (id = ID) =>
+  render(
+    <MemoryRouter initialEntries={[`/sim/${id}/you`]}>
+      <Routes>
+        <Route path="/sim/:id/you" element={<LifeScreen />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+
+const button = (name: string | RegExp) => screen.getByRole('button', { name });
+const press = (name: string | RegExp) => fireEvent.click(button(name));
+const year = () => Number(screen.getByRole('heading', { level: 1 }).textContent!.slice(0, 4));
+
+async function live(over: Partial<Character> = {}, seed = 'abc', session: Partial<LifeSession> = {}): Promise<Life> {
+  const life = { character: person(over), seed };
+  beginLife(ID, life, FUTURE);
+  updateSession(ID, session);
+  show();
+  await screen.findByRole('group', { name: /Map of/ }, { timeout: 5000 });
+  return life;
+}
+
+/** The years in which something turns this life. */
+const turns = (life: Life, choices = {}): Year[] =>
+  liveTo(life, ctx, choices, 2040).filter((r) => r.events.some((e) => e.turning)).map((r) => r.view.year);
+
+/** A life whose first turning point comes after a few quiet years. */
+function withQuietYears() {
+  for (let k = 0; ; k++) {
+    const life = { character: person(), seed: `q${k}` };
+    const [first] = turns(life);
+    if (first >= 2029 && first <= 2035) return { life, first };
+  }
+}
+
+describe('loading', () => {
+  it('says so when the numbers of a life do not load', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    serveFiles('/life.json');
+    show();
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Could not load the simulation');
+    expect(screen.getByRole('link', { name: /home$/ })).toHaveAttribute('href', `/sim/${ID}`);
+  });
+
+  it('says when there is no such simulation', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    show('nothing-here');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Simulation not found' })).toBeInTheDocument();
+  });
+
+  it('starts with the questions, and finds a life that is under way', async () => {
+    const { unmount } = show();
+    expect(await screen.findByRole('button', { name: 'Create your character' })).toBeInTheDocument();
+    unmount();
+    await live({}, 'abc', { year: 2030 });
+    expect(year()).toBe(2030);
+  });
+});
+
+describe('a year', () => {
+  it('2026 says who you are, that nothing has happened, and what you can do', async () => {
+    await live();
+    expect(year()).toBe(2026);
+    expect(screen.getByRole('heading', { name: 'This is you' })).toBeInTheDocument();
+    expect(screen.getByText(/^You are 35, work in an office/)).toBeInTheDocument();
+    expect(screen.getByText(/Nothing has happened yet\. Each year you can change something, or just press Play\./)).toBeInTheDocument();
+    expect(screen.getByText(/A possible life, not a prediction or advice/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'How this works' })).toHaveAttribute('href', `/sim/${ID}/about`);
+  });
+
+  it('shows only what matters to this person', async () => {
+    await live({ matters: ['health', 'friends'] });
+    const meters = within(screen.getByRole('list', { name: 'What matters to you' }));
+    expect(meters.getAllByRole('button').map((b) => b.querySelector('.meter__name')!.textContent)).toEqual(['Health', 'Friends']);
+  });
+
+  it('has the news of Bucharest first, then Romania, with ways into Explore at this future and year', async () => {
+    await live({}, 'abc', { year: 2031 });
+    expect(screen.getByRole('link', { name: 'Explore Bucharest in 2031' })).toHaveAttribute('href', `/sim/${ID}/explore?future=${FUTURE}&year=2031&level=bucharest`);
+    const places = within(screen.getByRole('region', { name: 'In the news' })).getAllByRole('heading', { level: 3 });
+    expect(places.map((h) => h.textContent)).toEqual(['Bucharest', 'Romania']);
+  });
+
+  it('next year applies the choice of this year and tells what became of it', async () => {
+    const life = await live();
+    press('Better job');
+    expect(getSession(ID).choices).toEqual({ 2026: 'raise' });
+    expect(button('Better job')).toHaveAttribute('aria-pressed', 'true');
+    button('Next year').focus();
+    press('Next year');
+    expect(year()).toBe(2027);
+    expect(button('Next year')).toHaveFocus();
+    const record = liveTo(life, ctx, { 2026: 'raise' }, 2027)[1];
+    expect(screen.getByText('Look for a better-paid job').closest('p')).toHaveTextContent(
+      `Your change in 2026: Look for a better-paid job. ${record.action!.result === 'worked' ? 'It worked' : 'It did not work'}.`,
+    );
+    const events = within(screen.getByRole('region', { name: 'What happened' }));
+    for (const e of record.events) expect(events.getAllByText(e.text)[0]).toBeInTheDocument();
+    // the changes of the years before are known to the suggestions, this year has none yet
+    expect(screen.getByText('before: 2026')).toBeInTheDocument();
+    expect(button('Better job')).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('a choice can be taken back, and own words are kept for the story', async () => {
+    await live();
+    press('Better job');
+    press('Nothing');
+    expect(getSession(ID).choices).toEqual({});
+    press('Write');
+    expect(getSession(ID).notes).toEqual({ 2026: 'adopt a cat' });
+    press('Next year');
+    expect(screen.getByText('adopt a cat').closest('p')).toHaveTextContent('In 2026 you wrote: adopt a cat. The numbers stay as they are.');
+  });
+
+  it('a choice that is not possible is told as such', async () => {
+    await live({ home: 'rent' }, 'abc', { year: 2027, choices: { 2026: 'sell' } });
+    expect(screen.getByText('Sell your flat and rent').closest('p')).toHaveTextContent('Your change in 2026: Sell your flat and rent. Not possible.');
+  });
+
+  it('says the year and what happened once, politely', async () => {
+    const life = await live();
+    press('Next year');
+    const texts = liveTo(life, ctx, {}, 2027)[1].events.map((e) => e.text).join(' ');
+    expect(screen.getAllByRole('status').map((s) => s.textContent)).toEqual([`2027. ${texts}`]);
+  });
+});
+
+describe('play', () => {
+  const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
+
+  it('goes through quiet years at a calm pace and stops at a turning point', async () => {
+    const { life, first } = withQuietYears();
+    await live(life.character, life.seed);
+    vi.useFakeTimers();
+    press('Play');
+    expect(year()).toBe(2027);
+    expect(button('Pause')).toBeInTheDocument();
+    // while the years pass there is nothing to choose
+    expect(screen.queryByRole('region', { name: /^Changes in/ })).toBeNull();
+    wait(PLAY_MS - 1);
+    expect(year()).toBe(2027);
+    wait(1);
+    expect(year()).toBe(2028);
+    wait(PLAY_MS * 20);
+    expect(year()).toBe(first);
+    expect(button('Play')).toBeInTheDocument();
+    expect(screen.getByText(/Play stopped here/)).toBeInTheDocument();
+    expect(getSession(ID).choices).toEqual({});
+  });
+
+  it('reaches 2040 and stops there, from one turning point to the next', async () => {
+    const life = await live();
+    vi.useFakeTimers();
+    const stops: Year[] = [];
+    while (getSession(ID).stage === 'year') {
+      press('Play');
+      wait(PLAY_MS * 20);
+      stops.push(getSession(ID).year);
+    }
+    expect(stops).toEqual([...turns(life).filter((y) => y < 2040), 2040]);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/^2040\. You are 49/);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveFocus();
+    wait(PLAY_MS * 5);
+    expect(getSession(ID).year).toBe(2040);
+  });
+
+  it('pauses by hand, when a panel opens, when the map opens something, and when the page is hidden', async () => {
+    const { life } = withQuietYears();
+    await live(life.character, life.seed);
+    vi.useFakeTimers();
+    const stands = () => {
+      const now = year();
+      wait(PLAY_MS * 3);
+      expect(year()).toBe(now);
+      expect(button('Play')).toBeInTheDocument();
+      act(() => updateSession(ID, { year: 2026 }));
+    };
+    press('Play');
+    press('Pause');
+    stands();
+
+    press('Play');
+    fireEvent.click(screen.getAllByRole('button', { name: /Money.*Where does this come from/ })[0]);
+    expect(screen.getByRole('dialog', { name: 'Where does this come from?' })).toBeInTheDocument();
+    press('Close');
+    stands();
+
+    press('Play');
+    press(/^Home/);
+    press('Back to 2027');
+    stands();
+
+    press('Play');
+    const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
+    act(() => void document.dispatchEvent(new Event('visibilitychange')));
+    hidden.mockReturnValue(false);
+    stands();
+  });
+
+  it('Next year stops it and goes one year on', async () => {
+    const { life } = withQuietYears();
+    await live(life.character, life.seed);
+    vi.useFakeTimers();
+    press('Play');
+    press('Next year');
+    expect(year()).toBe(2028);
+    wait(PLAY_MS * 3);
+    expect(year()).toBe(2028);
+  });
+});
+
+describe('looking back', () => {
+  it('shows an earlier year without letting it change, and comes back', async () => {
+    await live({}, 'abc', { year: 2030, choices: { 2029: 'raise' }, notes: { 2029: 'adopt a cat' } });
+    press('Look at 2029');
+    expect(year()).toBe(2029);
+    expect(screen.queryByRole('region', { name: /^Changes in/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Next year' })).toBeNull();
+    const chose = within(screen.getByRole('region', { name: 'What you changed in 2029' }));
+    expect(chose.getByText(/Look for a better-paid job\./)).toHaveTextContent('adopt a cat');
+    press('Look at 2028');
+    expect(year()).toBe(2028);
+    press('Back to 2030');
+    expect(year()).toBe(2030);
+    expect(getSession(ID).choices).toEqual({ 2029: 'raise' });
+  });
+
+  it('stops at 2026', async () => {
+    await live({}, 'abc', { year: 2027 });
+    press('Look at 2026');
+    expect(button('Look at 2025')).toHaveAttribute('aria-disabled', 'true');
+    press('Look at 2025');
+    expect(year()).toBe(2026);
+  });
+
+  it('starting again asks first, names what is lost, and then lives on from there', async () => {
+    await live({}, 'abc', { year: 2032, choices: { 2027: 'club', 2029: 'raise', 2031: 'sport' }, notes: { 2030: 'adopt a cat' } });
+    for (const y of [2031, 2030, 2029]) press(`Look at ${y}`);
+    press('Start again from 2029');
+    const dialog = within(screen.getByRole('dialog', { name: 'Start again from 2029?' }));
+    expect(dialog.getAllByRole('listitem').map((l) => l.textContent)).toEqual([
+      '2029: Look for a better-paid job', '2030: “adopt a cat”', '2031: Run or exercise twice a week',
+    ]);
+    fireEvent.click(dialog.getByRole('button', { name: 'Keep my life as it is' }));
+    expect(getSession(ID)).toMatchObject({ year: 2032, looking: 2029 });
+    press('Start again from 2029');
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Start again from 2029' }));
+    expect(getSession(ID)).toMatchObject({ year: 2029, looking: undefined, choices: { 2027: 'club' }, notes: {} });
+    expect(button('Next year')).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1 })).toHaveFocus());
+  });
+});
+
+describe('the map', () => {
+  it('home opens the money of the month as a table that adds up, and closing goes back to its label', async () => {
+    await live({ partner: true, partnerPay: 800 });
+    button(/^Home/).focus();
+    press(/^Home/);
+    expect(screen.getByRole('heading', { name: 'Your home' })).toHaveFocus();
+    const rows = within(screen.getByRole('table', { name: 'Money in a month of 2026' })).getAllByRole('row');
+    const amount = Object.fromEntries(rows.map((r) => {
+      const [name, value] = [within(r).getByRole('rowheader').textContent!, within(r).getByRole('cell').textContent!];
+      return [name, Number(value.replace(/[€,]/g, '').replace('−', '-'))];
+    }));
+    expect(amount['Your own income'] + amount['Your partner’s income']).toBe(amount['Comes in']);
+    expect(amount['Comes in'] + amount.Housing + amount.Energy + amount['Basic costs']).toBe('Left' in amount ? amount.Left : -amount.Short);
+    fireEvent.keyDown(screen.getByRole('heading', { name: 'Your home' }), { key: 'Escape' });
+    expect(screen.queryByRole('table')).toBeNull();
+    await waitFor(() => expect(button(/^Home/)).toHaveFocus());
+  });
+
+  it('a thing in the city opens its news item', async () => {
+    await live({}, 'abc', { year: 2036 });
+    const map = within(screen.getByRole('list', { name: 'On the map' }));
+    const thing = map.getAllByRole('button').find((b) => !/^(Home|You|Metro|\+)/.test(b.textContent!))!;
+    fireEvent.click(thing);
+    expect(screen.getByText(/It stands at an example spot on the map/)).toBeInTheDocument();
+    expect(screen.getByText('Speculative')).toBeInTheDocument();
+    press('Back to 2036');
+    expect(screen.getByRole('heading', { name: 'What happened' })).toBeInTheDocument();
+  });
+});
+
+describe('where a number comes from', () => {
+  it('opens for a meter with city and own numbers, and gives the focus back', async () => {
+    const u = userEvent.setup();
+    await live({ matters: ['work'] }, 'abc', { year: 2031 });
+    const meter = screen.getByRole('button', { name: /^Work/ });
+    await u.click(meter);
+    const dialog = screen.getByRole('dialog', { name: 'Where does this come from?' });
+    const row = within(dialog).getByText('Unemployment, Bucharest').closest('li')!;
+    expect(within(row).getByText('4.5%')).toBeInTheDocument();
+    expect(within(row).getByText('2031, Fractured World')).toBeInTheDocument();
+    expect(within(row).getByText('Speculative')).toBeInTheDocument();
+    expect(within(dialog).getAllByText(/A value for tests only/).length).toBeGreaterThan(0);
+    await u.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(meter).toHaveFocus();
+  });
+
+  it('opens for an event', async () => {
+    await live({}, 'abc', { year: 2027 });
+    fireEvent.click(within(screen.getByRole('region', { name: 'What happened' })).getAllByRole('button', { name: /^Where does this come from/ })[0]);
+    expect(screen.getByRole('dialog', { name: 'Where does this come from?' })).toBeInTheDocument();
+  });
+});
+
+describe('2040', () => {
+  const end = (session: Partial<LifeSession> = {}, over: Partial<Character> = {}) => live(over, 'abc', { year: 2040, stage: 'end', ...session });
+
+  it('says who you are, and says so when nothing was changed', async () => {
+    await end();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/You are 49/);
+    expect(screen.getByText(/You changed nothing in this life/)).toBeInTheDocument();
+    expect(screen.queryByText('Without your changes')).toBeNull();
+    expect(button('Same life, new luck')).toBeInTheDocument();
+    expect(screen.getByText(/A possible life, not a prediction or advice/)).toBeInTheDocument();
+  });
+
+  it('puts each thing beside 2026 and beside the same life without your changes', async () => {
+    await end({ choices: { 2026: 'club' } }, { matters: ['friends', 'home'] });
+    expect(screen.getAllByText('Without your changes')).toHaveLength(2);
+    expect(screen.getByText('The share of your home that is yours is the same with and without your changes.')).toBeInTheDocument();
+  });
+
+  it('places you among the 100 once they have been lived, and says how many died', async () => {
+    await end({}, { matters: ['money', 'health'] });
+    expect(await screen.findByText(/^(\d+|None) of \d+ ha(s|ve) less left each month than you, \d+ about the same, and (\d+|none) ha(s|ve) more\.$/)).toBeInTheDocument();
+    expect(screen.getByText(/of \d+ ha(s|ve) a long-lasting illness\.$/)).toBeInTheDocument();
+    expect(screen.getByText(/(\d+ of the 100 died before the end of 2040|All 100 are still living)/)).toBeInTheDocument();
+    expect(screen.getByText(/lost a job at least once/)).toBeInTheDocument();
+  });
+
+  it('shows the same life in the three futures and names what was not possible', async () => {
+    const life = await end({ choices: { 2026: 'sell' } }, { matters: ['money'] });
+    const table = within(screen.getByRole('region', { name: 'Your 2040 in each future' }));
+    expect(table.getAllByRole('columnheader')).toHaveLength(3);
+    expect(table.getAllByRole('cell').length).toBeGreaterThanOrEqual(3);
+    expect(screen.getByText('In 2026 “Sell your flat and rent” was not possible in any of the three futures, so it changed nothing there.')).toBeInTheDocument();
+    expect(life.seed).toBe('abc');
+  });
+
+  it('tells the story with choices and own words, and opens a year of it', async () => {
+    await end({ choices: { 2027: 'raise' }, notes: { 2030: 'adopt a cat' } });
+    const story = within(screen.getByRole('region', { name: 'Your story' }));
+    expect(story.getAllByRole('listitem')).toHaveLength(15);
+    expect(story.getByText(/^You chose: Look for a better-paid job\. It (worked|did not work)\.$/)).toBeInTheDocument();
+    expect(story.getByText('adopt a cat')).toBeInTheDocument();
+    press('Look at 2030');
+    expect(year()).toBe(2030);
+    press('Back to 2040');
+    expect(getSession(ID)).toMatchObject({ stage: 'end', year: 2040, looking: undefined });
+  });
+
+  it('lives again with new luck, in another future, or as someone new', async () => {
+    const life = await end({ choices: { 2027: 'raise' } });
+    press('Same choices, new luck');
+    expect(getSession(ID)).toMatchObject({ stage: 'year', year: 2026, future: FUTURE, choices: { 2027: 'raise' } });
+    expect(getSession(ID).life!.seed).not.toBe(life.seed);
+    expect(screen.getByText(/Your changes from before come along/)).toBeInTheDocument();
+
+    act(() => updateSession(ID, { life, stage: 'end', year: 2040 }));
+    press('Replay in Managed Transition');
+    expect(getSession(ID)).toMatchObject({ stage: 'year', year: 2026, future: 'managed', life });
+
+    act(() => updateSession(ID, { stage: 'end', year: 2040 }));
+    press('Start a new life');
+    expect(await screen.findByRole('button', { name: 'Create your character' })).toBeInTheDocument();
+    expect(getSession(ID).life).toBeUndefined();
+  });
+
+  it('links to 2040 in this future and to the comparison', async () => {
+    await end();
+    expect(screen.getByRole('link', { name: 'Explore 2040 in this future' })).toHaveAttribute('href', `/sim/${ID}/explore?future=${FUTURE}&year=2040&level=bucharest`);
+    expect(screen.getByRole('link', { name: 'Compare the futures' })).toHaveAttribute('href', expect.stringContaining(`/sim/${ID}/compare`));
+  });
+});

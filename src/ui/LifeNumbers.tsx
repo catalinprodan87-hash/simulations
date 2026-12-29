@@ -1,10 +1,7 @@
 import { useState } from 'react';
 import { loadLife } from '../data/load';
-import { LIFE_NUMBERS, type LifeNumberId } from '../life/numbers';
 import type { LifeData, SimulationData } from '../data/schema';
-import { ConfidenceChip } from './ConfidenceChip';
-import { NoteWithSources, SourceLink } from './SourceLink';
-import { formatValue } from './labels';
+import { LifeNumberRow } from './LifeNumberRow';
 import './LifeNumbers.css';
 
 /** Readable headings for the first part of a number's id. */
@@ -37,11 +34,6 @@ const GROUPS: Record<string, string> = {
   act: 'What your own choices cost and change',
 };
 
-const UNITS: Record<string, string> = { 'points, 0 to 100': 'points out of 100' };
-
-/** A percent sign hugs its number also with words after it: "3.5% a year". */
-const amount = (v: number, unit: string) => `${formatValue(v)}${unit.startsWith('%') ? '' : ' '}${unit}`;
-
 type Entry = LifeData['numbers'][number];
 
 function grouped(numbers: Entry[]): [string, Entry[]][] {
@@ -53,43 +45,6 @@ function grouped(numbers: Entry[]): [string, Entry[]][] {
   // The order of the headings above, which is the order of the numbers' own list.
   const order = Object.keys(GROUPS);
   return [...groups].sort(([a], [b]) => order.indexOf(a) - order.indexOf(b));
-}
-
-function Row({ data, n }: { data: SimulationData; n: Entry }) {
-  const spec = LIFE_NUMBERS[n.id as LifeNumberId];
-  const unit = UNITS[spec.unit] ?? spec.unit;
-  const assumption = data.assumptions.find((a) => a.id === n.assumption);
-  return (
-    <li className="lifenum__row">
-      <p className="lifenum__what">{spec.what}</p>
-      <p>
-        <strong className="lifenum__value">{amount(n.mid, unit)}</strong> <ConfidenceChip confidence={n.confidence} />
-      </p>
-      <p className="lifenum__meta">
-        Range {formatValue(n.low)} to {amount(n.high, unit)} ({spec.spread === 'people' ? 'how people differ' : 'how unsure the average is'})
-      </p>
-      {n.source && (
-        <p className="lifenum__meta">
-          Source: <SourceLink data={data} id={n.source} />
-        </p>
-      )}
-      {assumption && (
-        <>
-          <p className="lifenum__meta">
-            Assumption: <NoteWithSources data={data} text={assumption.text} />
-          </p>
-          <details className="lifenum__why">
-            <summary>
-              Why<span className="visually-hidden">: {spec.what}</span>
-            </summary>
-            <p className="lifenum__meta">
-              <NoteWithSources data={data} text={assumption.reasoning} />
-            </p>
-          </details>
-        </>
-      )}
-    </li>
-  );
 }
 
 /** Every personal number behind a calculated life; the file is fetched only when the reader opens the list. */
@@ -124,7 +79,7 @@ export function LifeNumbers({ id, data }: { id: string; data: SimulationData }) 
               </summary>
               <ul className="lifenum__list" role="list">
                 {list.map((n) => (
-                  <Row key={n.id} data={data} n={n} />
+                  <LifeNumberRow key={n.id} data={data} n={n} />
                 ))}
               </ul>
             </details>
