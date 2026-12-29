@@ -1,0 +1,46 @@
+import { readFileSync } from 'node:fs';
+import { PlaceSchema, type CityThingDef, type FutureId, type Headline, type Place, type SimulationData } from '../../src/data/schema';
+import type { CityThing, LifeView, MapInput } from '../../src/life/types';
+
+const read = (file: string): unknown => JSON.parse(readFileSync(`${process.cwd()}/public/simulations/mankind-2040/${file}`, 'utf8'));
+export const placeText = () => readFileSync(`${process.cwd()}/public/simulations/mankind-2040/places/titan.json`, 'utf8');
+export const titan = (): Place => PlaceSchema.parse(read('places/titan.json'));
+export const cityThings = () => read('city-things.json') as CityThingDef[];
+export const headlinesOf = (f: FutureId) => read(`futures/${f}/headlines.json`) as Headline[];
+/** The app's own data, only the parts the map reads. */
+export const realSim = (): SimulationData =>
+  ({ futures: Object.fromEntries((['ai-boom', 'fractured', 'managed'] as const).map((f) => [f, { headlines: headlinesOf(f), indicators: read(`futures/${f}/indicators.json`) }])) }) as unknown as SimulationData;
+
+export const aView = (over: Partial<LifeView> = {}): LifeView => ({
+  year: 2030,
+  age: 38,
+  alive: true,
+  abroad: false,
+  work: { status: 'working', kind: 'office', pay: 900, lossRisk: 3, fourDay: false, remote: false, side: false },
+  household: { partner: true, partnerPay: 800, children: [4, 9] },
+  home: { tenure: 'rent', spot: 'start', owned: 0, cost: 500, share: 35 },
+  money: { income: 1700, home: 500, energy: 100, living: 700, left: 400, savings: 2000 },
+  free: 20,
+  health: { ill: false },
+  levels: { family: 50, friends: 50, learning: 50, safety: 50 },
+  ...over,
+});
+
+export const aThing = (id: string, over: Partial<CityThing> = {}): CityThing => ({
+  id,
+  kind: 'cooling',
+  label: `Label ${id}`,
+  headline: { title: `Title ${id}`, blurb: 'Text', year: 2029 },
+  isNew: false,
+  ...over,
+});
+
+export const anInput = (over: Partial<MapInput> = {}): MapInput => ({
+  future: 'managed',
+  tone: 3,
+  year: 2030,
+  view: aView(),
+  things: [],
+  mood: { haze: 0.3, lit: 0.6, heat: false, blackout: false },
+  ...over,
+});
