@@ -72,6 +72,8 @@ export type State = {
   kids: readonly Kid[];
   /** Ages of children who live with their other parent and are paid for. */
   away: readonly number[];
+  /** Children they have had, wherever they live now, grown up or not. */
+  children: number;
   tenure: Tenure;
   spot: HomeSpot;
   cheaper: boolean;

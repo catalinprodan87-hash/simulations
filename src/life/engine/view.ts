@@ -48,6 +48,7 @@ export function start(run: Run): State {
     partnerRetired: c.partner && c.age >= retireAge(run, 'other', 0),
     kids: c.children.map((age) => ({ age, ours: c.partner, ex: 0 })),
     away: [],
+    children: c.children.length,
     tenure: c.home,
     spot: 'start',
     cheaper: false,

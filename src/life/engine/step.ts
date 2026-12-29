@@ -319,6 +319,7 @@ function haveChild(run: Run, s: State) {
   if (s.status !== 'retired' && !s.stopped && s.status !== 'student') s.pay *= byGender(run.c.gender, woman, man);
   if (!s.partnerRetired) s.partnerPay *= byGender(run.c.gender, man, woman);
   s.kids = [...s.kids, { age: 0, ours: true, ex: 0 }];
+  s.children++;
   s.childBorn = true;
 }
 
