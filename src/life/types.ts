@@ -144,6 +144,8 @@ export type Suggestion = {
   tally: Tally;
   /** The same count for each thing that matters to this person. */
   byMatter: Partial<Record<Matter, Tally>>;
+  /** Average change in savings in 2040, in euros. */
+  savings?: number;
 };
 
 /** 100 lives with this person's data, from 2026, making ordinary decisions as often as people do. */
