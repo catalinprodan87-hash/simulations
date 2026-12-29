@@ -2,6 +2,7 @@ import { act, render, screen, waitFor } from '@testing-library/react';
 import { vi } from 'vitest';
 import { App, AppErrorBoundary } from '../../src/App';
 import { loadSimulation, SimulationNotFoundError } from '../../src/data/load';
+import { serveFiles } from '../ui/life/fromDisk';
 import { makeData } from '../ui/makeData';
 
 vi.mock('../../src/data/load', async (original) => ({
@@ -34,12 +35,16 @@ describe('App routes', () => {
 
 describe('the life and the sample lives', () => {
   it('/you shows the life screen, loaded on demand behind a "Loading…" status', async () => {
-    window.location.hash = '#/sim/mini/you';
+    const { loadSimulation: load } = await vi.importActual<typeof import('../../src/data/load')>('../../src/data/load');
+    vi.mocked(loadSimulation).mockImplementation(load);
+    serveFiles();
+    window.location.hash = '#/sim/mankind-2040/you';
     render(<App />);
     expect(screen.getByRole('status')).toHaveTextContent('Loading…');
     await waitFor(() => expect(screen.queryByRole('status')).toBeNull());
     expect(screen.getByRole('heading', { level: 1, name: 'Your 2040' })).toBeInTheDocument();
-    expect(document.title).toBe('Your 2040 – Mini');
+    expect(document.title).toBe('Your 2040 – Mankind 2040');
+    vi.unstubAllGlobals();
   });
 
   it('/samples shows Sample lives under that title', async () => {
