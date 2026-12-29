@@ -2,7 +2,7 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 're
 import { PLACE_NAMES, type PlaceId } from '../life/numbers';
 import type { Size } from './camera';
 import { alongTrack, dotsOf, inAll, placeNames, placeSigns, type Spots } from './cityLabels';
-import { beside, drawn, frameOf, lighter, lineFacts, openSections, shifts } from './cityLines';
+import { beside, drawn, frameOf, lighter, lineFacts, openingNews, openSections, shifts } from './cityLines';
 import { useDark } from './media';
 import { INK, LOOKS, YOU } from './palette';
 import type { P } from './plan';
@@ -28,6 +28,7 @@ export function CityMap({ city, year, future, tone, home, abroad = false, withou
 
   const frame = useMemo(() => frameOf(city), [city]);
   const lines = useMemo(() => lineFacts(city, future, year), [city, future, year]);
+  const news = useMemo(() => openingNews(city, future, year), [city, future, year]);
   const scale = width / (frame.east - frame.west);
   const size: Size = { width, height: Math.round((frame.north - frame.south) * scale) };
   const picture = useMemo(() => {
@@ -157,6 +158,14 @@ export function CityMap({ city, year, future, tone, home, abroad = false, withou
               </li>
             ))}
           </ul>
+          {news.length > 0 && (
+            <>
+              <p className="citymap__head" id={`${id}-news`}>Opened since 2026, as in the news of this future</p>
+              <ul role="list" aria-labelledby={`${id}-news`}>
+                {news.map((n) => <li key={n.headline}><b>{n.year}</b>{' '}<span>{n.headline}</span></li>)}
+              </ul>
+            </>
+          )}
           <p className="citymap__head" id={`${id}-places`}>Neighbourhoods</p>
           <ul role="list" aria-labelledby={`${id}-places`}>
             {city.places.map((p) => {

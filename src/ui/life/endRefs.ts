@@ -4,7 +4,7 @@
  */
 import type { LifeNumberId } from '../../life/numbers';
 import { WORK_KINDS, type Character, type LifeNumbers, type LifeView, type Ref } from '../../life/types';
-import { abroadId, birthId, deathIds, illnessId, partnerId, separationId } from '../../life/engine/chances';
+import { abroadId, birthId, deathIds, illDeathIds, illnessId, partnerId, separationId } from '../../life/engine/chances';
 import { city, numbers } from '../../life/words';
 import { meterRefs, type Traced } from './meterRefs';
 
@@ -61,6 +61,8 @@ export function hundredRefs(c: Character, n: LifeNumbers): Traced {
     ...list(!c.ill, ...ages.map(illnessId), 'illness.women', 'illness.airPass'),
     // died, or lost their partner
     ...list(true, ...ages.flatMap(deathIds)),
+    // who said whether they are ill has the risk of the ill or of the others
+    ...list(c.ill !== undefined, ...ages.flatMap(illDeathIds)),
     ...(works ? city('unemployment', 'tasksAutomatedShare') : []),
     ...(!owner || c.partner ? city('avgRentEur') : []),
     ...(fertile.length > 0 ? city('birthsPerWoman') : []),

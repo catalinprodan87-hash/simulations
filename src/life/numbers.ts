@@ -21,6 +21,11 @@ export const PLACE_NAMES: Record<PlaceId, string> = {
   aviatiei: 'Aviației', obor: 'Obor', titan: 'Titan', berceni: 'Berceni', rahova: 'Rahova', 'drumul-taberei': 'Drumul Taberei',
 };
 
+/** The metro line that stops in each neighbourhood today; the data check compares it with the lines of the city map. */
+export const PLACE_METRO: Record<PlaceId, string | undefined> = {
+  aviatiei: 'M2', obor: 'M1', titan: 'M1', berceni: 'M2', rahova: undefined, 'drumul-taberei': 'M5',
+};
+
 /** People of Bucharest by sector, census of 2021 (source bucharest-sectors-census-2021), each sector counted as its neighbourhood here. */
 export const SECTOR_PEOPLE: Record<PlaceId, number> = {
   aviatiei: 217367, obor: 291557, titan: 374737, berceni: 268018, rahova: 240288, 'drumul-taberei': 324994,

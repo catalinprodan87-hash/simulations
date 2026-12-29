@@ -93,8 +93,8 @@ const LATER: { id: string; name: keyof typeof COLOURS; stations: (string | { nam
   {
     id: 'm2-north',
     name: 'M2',
-    stations: ['Pipera', { name: 'Strada Petricani (no name yet)', at: [26.1245, 44.4802] }, { name: 'Bulevardul Pipera (no name yet)', at: [26.1262, 44.4885] }],
-    opens: [{ future: 'managed', year: 2037, headline: 'Self-driving shuttles join the bus network in two districts' }],
+    stations: ['Pipera', { name: 'First stop after Pipera (no name yet)', at: [26.1245, 44.4802] }, { name: 'Petricani (no name yet)', at: [26.1262, 44.4885] }],
+    opens: [{ future: 'managed', year: 2037, headline: 'M2 metro reaches Petricani, and self-driving shuttles start in two districts' }],
   },
 ];
 

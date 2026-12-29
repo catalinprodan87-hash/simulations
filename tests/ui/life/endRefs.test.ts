@@ -26,9 +26,18 @@ describe('the counts of the 100 lives', () => {
     for (const id of ['jobLoss.under30', 'jobLoss.over50', 'ordinary.birthUnder30', 'illness.60plus', 'student.finishAge', 'retire.ageMan']) expect(at35).not.toContain(id);
   });
 
-  it('leaves out work for someone retired, births from 45, and new illness for someone who is ill', () => {
+  it('names how much more often the ill die to whoever said if they are ill, and only to them', () => {
+    const at55 = (ill?: boolean) => person({ age: 55, ill });
+    for (const ill of [true, false]) {
+      expect(refsOf(at55(ill))).toEqual(expect.arrayContaining(['death.illUnder65', 'death.ill65plus', 'illness.under30']));
+      expect(movedBy(at55(ill), 'death.illUnder65')).toBe(true);
+    }
+    expect(refsOf(at55()).filter((id) => id.startsWith('death.ill'))).toEqual([]);
+  });
+
+  it('leaves out work for someone retired, births from 45, and falling ill for someone who is ill', () => {
     const old = refsOf(person({ age: 70, work: 'retired', ill: true }));
-    expect(old.filter((id) => /^(job|exposure|ordinary\.birth|illness)/.test(id))).toEqual([]);
+    expect(old.filter((id) => /^(job|exposure|ordinary\.birth|illness\.airPass)/.test(id))).toEqual([]);
     expect(old).not.toContain('unemployment');
     expect(hundredRefs(person({ ill: true }), ctx.numbers).lines).toContain('You told us that you have a long-lasting illness. In this model it stays, so every one of the 100 has one.');
   });
