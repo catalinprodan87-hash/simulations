@@ -842,6 +842,86 @@
       "source": "eurostat-adult-learning-2022",
       "assumption": "a-life-long-courses",
       "note": "24.7% of adults took part in courses outside formal education in 12 months, 2022 (eurostat-adult-learning-2022), 40 hours on average (eurostat-learning-hours-2022). About 8% of them longer than 100 hours: 24.7 x 0.08 = 2.0%. With 1.4% in formal education and some who do not finish: about 2."
+    },
+    {
+      "id": "pay.pensionGrowthPass",
+      "low": 0,
+      "mid": 40,
+      "high": 50,
+      "confidence": "speculative",
+      "source": "pension-freeze-2026",
+      "assumption": "a-life-pension-rise",
+      "note": "Rule: inflation plus 50% of the real growth of average gross pay. Applied: no rise in 2025 and 2026 (pension-freeze-2026), 7.3% in January 2027, inflation of 2025 only (pension-rise-2027). Middle: 50% x 4 years out of 5 = 40. Low: as in 2025 to 2027, none of the growth. High: the rule every year. Prices are not covered in skipped years, which the number leaves out. Read in a search extract, not at the source: (pension-freeze-2026) (pension-rise-2027)."
+    },
+    {
+      "id": "cost.leastShare",
+      "low": 50,
+      "mid": 62,
+      "high": 80,
+      "confidence": "estimate",
+      "source": "eurostat-spending-fifths-2020",
+      "assumption": "a-life-least-spending",
+      "note": "Spending per adult in 2020: lowest income fifth 5,523, all households 8,766 = 63% (eurostat-spending-fifths-2020). Check in euros: 5,523 x 2.68 lei (eurostat-buying-power-2020) / 12 = 1,233 lei a month, x 1.56 for prices to 2026 (eurostat-prices-2025) (eurostat-prices-monthly-2026) = 1,927, without the 37.8% for housing and energy (eurostat-spending-parts-2020) = 1,199 lei = 230 euros, 60% of 380. Middle: 62. High: the low value of the basic costs, 305 / 380 = 80%."
+    },
+    {
+      "id": "loan.debtRate",
+      "low": 8,
+      "mid": 10.5,
+      "high": 14,
+      "confidence": "speculative",
+      "source": "bnr-bulletin-jul-2026",
+      "assumption": "a-life-debt",
+      "note": "New consumer loans in lei, July 2026: 9.55%, with fees 10.59% (bnr-bulletin-jul-2026). End of 2022: 14.12% with fees, the high value. Low: 8.1%, loans longer than five years. Kept at the level of today because no forecast exists."
+    },
+    {
+      "id": "loan.debtLimit",
+      "low": 10,
+      "mid": 18,
+      "high": 24,
+      "confidence": "estimate",
+      "source": "bnr-loan-limits-2019",
+      "assumption": "a-life-debt",
+      "note": "Payments up to 40% of net income (bnr-loan-limits-2019) for five years (bnr-consumer-loan-years) at 10.59% a year (bnr-bulletin-jul-2026): 0.40 x 46.4 = 18.6 months of net income, rounded to 18. Usual size: 16,500 euros in Romania in 2026 (consumer-loan-size-2026) / 1,102 of average net pay = 15 months; Bucharest 18,600 / 1,402 = 13. Low: what a careful bank lends. High: several loans, or limits exceeded, which banks may do for up to 15% of new loans. Read in a search extract, not at the source: (bnr-loan-limits-2019) (bnr-consumer-loan-years) (consumer-loan-size-2026)."
+    },
+    {
+      "id": "pay.growthUnder30",
+      "low": 1.5,
+      "mid": 2.6,
+      "high": 3.8,
+      "confidence": "estimate",
+      "source": "eurostat-pay-spread-2022",
+      "assumption": "a-life-pay-age",
+      "note": "Average pay of people under 30 as a share of all: 0.74 in 2002, 0.785 in 2006, 0.86 in 2010, 0.84 in 2014 (eurostat-pay-spread-2022). The same generation eight years later, in the group over 30: 1.00, 1.04, 1.03 and 1.06 (eurostat-pay-by-age-2022), so 3.8, 3.5, 2.3 and 3.0% a year faster than average pay, 3.15 on average. Without a third for job changes (topel-ward-1992) it is 2.1. Halfway: 2.6. Read in a search extract, not at the source: (topel-ward-1992)."
+    },
+    {
+      "id": "pay.growth30to44",
+      "low": 0.2,
+      "mid": 0.9,
+      "high": 1.8,
+      "confidence": "estimate",
+      "source": "eurostat-pay-spread-2022",
+      "assumption": "a-life-pay-age",
+      "note": "The generation of 30-39 against all: 0.964 in 2002 and 2006, 1.04 in 2014; eight years later 1.004, 0.998 and 1.064 (eurostat-pay-spread-2022) (eurostat-pay-by-age-2022): 0.5, 0.4 and 0.3% a year, 0.4 on average, for ages of about 35 to 43. From 30 to 34 growth is still about 2%. (5 x 2 + 10 x 0.4) / 15 = 0.9."
+    },
+    {
+      "id": "pay.growth45plus",
+      "low": -1,
+      "mid": -0.2,
+      "high": 0.5,
+      "confidence": "estimate",
+      "source": "eurostat-pay-spread-2022",
+      "assumption": "a-life-pay-age",
+      "note": "The generation of 40-49 against all: 1.066 in 2002, 1.024 in 2006, 0.998 in 2014; eight years later 1.073, 1.027 and 0.94 (eurostat-pay-spread-2022) (eurostat-pay-by-age-2022): +0.1, 0.0 and -0.7% a year, -0.2 on average. The last group includes everyone over 50. Minus means slower than average pay, not a fall in pay."
+    },
+    {
+      "id": "pay.starter",
+      "low": -32,
+      "mid": -22,
+      "high": -12,
+      "confidence": "estimate",
+      "source": "eurostat-pay-by-age-2022",
+      "assumption": "a-life-pay-age",
+      "note": "Pay under 30 against all in the same activity, 2022: IT -19%, education -21%, health -22%, public administration -23%, trade -16%, construction -7%, all work -13% (eurostat-pay-by-age-2022). That group is about 26 on average, three years into work: -15 on average, minus 3 x 2.6 = about -22. Low and high: about 10 points either way, a judgement."
     }
   ],
   "droppedActions": [],
@@ -1471,7 +1551,7 @@
     },
     {
       "id": "eurostat-yearly-moves-2025",
-      "title": "Labour market transitions, annual data, Romania, 2025 (dataset lfsi_long_a)",
+      "title": "Labour market transitions, annual data (dataset lfsi_long_a)",
       "publisher": "Eurostat",
       "year": 2026,
       "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_long_a/default/table"
@@ -1548,7 +1628,7 @@
     },
     {
       "id": "eurostat-city-rents-2026",
-      "title": "Average rent in capital cities by type of dwelling, Bucharest, 2026 (dataset prc_colc_rents)",
+      "title": "Average rent per month in cities by type of dwelling, 2026 (dataset prc_colc_rents)",
       "publisher": "Eurostat",
       "year": 2026,
       "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_rents/default/table"
@@ -1629,6 +1709,83 @@
       "publisher": "Digi24",
       "year": 2025,
       "url": "https://www.digi24.ro/stiri/economie/alocatiile-copiilor-raman-inghetate-si-in-2026-dupa-ce-guvernul-a-suspendat-pentru-al-doilea-an-la-rand-majorarea-cu-inflatia-3572255"
+    },
+    {
+      "id": "eurostat-spending-fifths-2020",
+      "title": "Average household spending by income fifth, Romania, 2020 (dataset hbs_exp_t133)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t133/default/table"
+    },
+    {
+      "id": "eurostat-spending-parts-2020",
+      "title": "What the lowest income fifth spends its money on, Romania, 2020 (dataset hbs_str_t223)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_str_t223/default/table"
+    },
+    {
+      "id": "eurostat-buying-power-2020",
+      "title": "Purchasing power parities, Romania, 2020 (dataset prc_ppp_ind)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind/default/table"
+    },
+    {
+      "id": "eurostat-pay-by-age-2022",
+      "title": "Average monthly pay by age and activity, Romania, 2022 (dataset earn_ses22_20)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses22_20/default/table"
+    },
+    {
+      "id": "pension-rise-2027",
+      "title": "Pensions rise by 7.3% from 1 January 2027 after two years without a rise (reference point 81 to 87 lei)",
+      "publisher": "Mediafax",
+      "year": 2026,
+      "url": "https://www.mediafax.ro/social/pensiile-cresc-de-la-1-ianuarie-2027-dupa-doi-ani-de-inghetare-guvernul-a-stabilit-noile-valori-si-conditiile-de-indexare-a-pensiilor-militare-23862902"
+    },
+    {
+      "id": "pension-freeze-2026",
+      "title": "Why pensions were not raised in 2025 and 2026, and the rule of inflation plus half of the real growth of pay",
+      "publisher": "Capital",
+      "year": 2026,
+      "url": "https://www.capital.ro/guvernul-explica-de-ce-pensiile-nu-au-fost-majorate-in-2025-si-2026-cand-ar-putea-fi-reluata-indexarea.html"
+    },
+    {
+      "id": "bnr-loan-limits-2019",
+      "title": "National Bank limits on payments from 1 January 2019: 40% of net income for consumer loans in lei",
+      "publisher": "KPMG Romania",
+      "year": 2019,
+      "url": "https://kpmg.com/ro/ro/home/publicatii/2019/01/debt-to-income-ratio-loans-2019-restricted.html"
+    },
+    {
+      "id": "bnr-consumer-loan-years",
+      "title": "Consumer loans limited to five years (National Bank Regulation 24/2011)",
+      "publisher": "AvocatNet",
+      "year": 2011,
+      "url": "https://www.avocatnet.ro/articol_26647/Regulamentul-BNR-nr-24-2011-creditele-destinate-persoanelor-fizice.html"
+    },
+    {
+      "id": "consumer-loan-size-2026",
+      "title": "Average personal loan in the first half of 2026: about 16,500 euros in Romania, 18,600 in Bucharest",
+      "publisher": "Forbes Romania (reporting Imobiliare.ro Finance)",
+      "year": 2026,
+      "url": "https://www.forbes.ro/?p=508278"
+    },
+    {
+      "id": "topel-ward-1992",
+      "title": "Job Mobility and the Careers of Young Men (at least a third of early pay growth comes from changing jobs)",
+      "publisher": "Topel and Ward / NBER",
+      "year": 1988,
+      "url": "https://www.nber.org/papers/w2649"
+    },
+    {
+      "id": "chernina-gimpelson-2022",
+      "title": "Do Wages Grow with Experience? Deciphering the Russian Puzzle (IZA Discussion Paper 15068: pay grows with experience, but older generations earn less)",
+      "publisher": "Chernina and Gimpelson / IZA",
+      "year": 2022,
+      "url": "https://docs.iza.org/dp15068.pdf"
     }
   ],
   "assumptions": [
@@ -1972,6 +2129,50 @@
       ],
       "text": "About 35 in 100 people out of work find work within a year.",
       "reasoning": "Official figures for Romania lie far apart. Of people unemployed in one year, 11 to 21% have work a year later in the labour force survey [eurostat-yearly-moves-2025] and 35 to 43% in the income survey [eurostat-silc-moves-2025]. By quarter, 8 to 15% of those out of work for less than a year find work [eurostat-quarterly-job-finding-2025], about 39% over four quarters. In the Bucharest region fewer people are unemployed, but they stay so longer: about 52% for a year or more, against 36% in the country [eurostat-regional-long-unemployment-2025] [eurostat-long-unemployment-2025]. Cut in that proportion, 40% becomes 30%. The regional sample is small, so the value is halfway, 35%."
+    },
+    {
+      "id": "a-life-pension-rise",
+      "theme": "wealth-inequality",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "About 40% of the real growth of pay reaches pensions already being paid: the 50% in the law, applied in about four years out of five.",
+      "reasoning": "The law raises pensions by inflation plus half of the real growth of pay. It was not applied in 2025 and 2026 [pension-freeze-2026]; the rise of January 2027 is 7.3%, the inflation of 2025 only, because real pay did not grow that year [pension-rise-2027]. More people over 65 and high public debt make further skipped years likely; extra rises outside the rule have also happened. Inflation lost in a skipped year is not counted here."
+    },
+    {
+      "id": "a-life-least-spending",
+      "theme": "way-of-living",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "People whose money has run out live on about 62% of the usual basic costs.",
+      "reasoning": "The lowest income fifth spends 63% as much per adult as the average household [eurostat-spending-fifths-2020]. In money of 2026 and without housing and energy that is about 230 euros a month, 60% of the basic costs used here. Both ways give nearly the same. Someone with no income at all may spend less, with help from relatives that no survey counts."
+    },
+    {
+      "id": "a-life-debt",
+      "theme": "wealth-inequality",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "A consumer loan costs about 10.5% a year with fees until 2040, as today. The most people can owe is a loan whose payments take 40% of net income for five years, about 18 months of income.",
+      "reasoning": "With fees, new consumer loans cost 14.1% at the end of 2022, 13.1% in 2023, 11.0% in 2024, 11.4% in 2025 and 10.6% in July 2026 [bnr-bulletin-jul-2026]. No forecast exists. The limits are 40% of net income [bnr-loan-limits-2019] and five years [bnr-consumer-loan-years]; it could not be confirmed that the five years still apply, but banks still compare offers over that time. Banks lend less to people with low or unsteady pay, and nothing to most people without work."
+    },
+    {
+      "id": "a-life-pay-age",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Pay starts about 22% below the average of the kind of work, then grows about 2.6% a year faster than average pay until 30, 0.9% faster between 30 and 44, and 0.2% slower from 45.",
+      "reasoning": "The pay surveys of 2002 to 2022 [eurostat-pay-spread-2022] [eurostat-pay-by-age-2022] allow the same generation to be followed instead of comparing young and old in one year, which would mix age with less schooling among older people. This matters: in Russia pay looks flat with age in any single year but grows with experience once generations are separated [chernina-gimpelson-2022]. At least a third of early pay growth in the US came from changing jobs [topel-ward-1992]; the model counts such moves apart, but Romanians change jobs rarely, so half of that third is taken off. The groups are averages, not the same persons: people who stop working early are missing after 50."
     }
   ]
 }

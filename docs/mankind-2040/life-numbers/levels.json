@@ -140,9 +140,9 @@
       "mid": 3,
       "high": 6,
       "confidence": "speculative",
-      "source": "eurostat-labour-flows-2025",
+      "source": "eurostat-yearly-moves-2025",
       "assumption": "a-life-what-counts",
-      "note": "Unemployment in Bucharest is 3.0% in the app's 2026 data, so 3 points is as much as the whole usual risk of being out of work. Check: 21.1% of Romanians out of work had a job a year later in 2024 and 14.5% in 2025 (source eurostat-labour-flows-2025), about 18%, so one year out of work in 14 lowers the average chance by about (97 - 18) / 14 = 5.6 points and counts. Low: half of the usual risk. High: 6% of 97, the share used for money."
+      "note": "Unemployment in Bucharest is 3.0% in the app's 2026 data, so 3 points is as much as the whole usual risk of being out of work. Check: 21.1% of Romanians out of work had a job a year later in 2024 and 14.5% in 2025 (source eurostat-yearly-moves-2025), about 18%, so one year out of work in 14 lowers the average chance by about (97 - 18) / 14 = 5.6 points and counts. Low: half of the usual risk. High: 6% of 97, the share used for money."
     },
     {
       "id": "little.time",
@@ -657,8 +657,8 @@
       "url": "https://www.researchgate.net/publication/26874619_Half_standard_deviation_estimate_of_the_minimally_important_difference_in_HRQOL_scores"
     },
     {
-      "id": "eurostat-labour-flows-2025",
-      "title": "Labour market transitions, annual data: people out of work who had a job a year later (lfsi_long_a)",
+      "id": "eurostat-yearly-moves-2025",
+      "title": "Labour market transitions, annual data (dataset lfsi_long_a)",
       "publisher": "Eurostat",
       "year": 2026,
       "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_long_a/default/table"
@@ -714,7 +714,7 @@
     },
     {
       "id": "eurostat-city-rents-2026",
-      "title": "Average rent per month in cities by type of dwelling, 2026 (prc_colc_rents)",
+      "title": "Average rent per month in cities by type of dwelling, 2026 (dataset prc_colc_rents)",
       "publisher": "Eurostat",
       "year": 2026,
       "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_rents/default/table"
