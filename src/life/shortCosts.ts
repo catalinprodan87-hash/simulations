@@ -28,7 +28,7 @@ export function shortCosts(id: ActionId, view: LifeView, ctx: LifeContext): stri
     }
     case 'sell': return `${percent(n('home.sellFees'))} of the price, then rent every month`;
     case 'smaller': return `${money('act.smaller.cost')} and less space`;
-    case 'moveOut': return `${money('act.smaller.cost')}, then about ${eur(usualRentNow(view, ctx))} a month in rent`;
+    case 'moveOut': return `${money('act.smaller.cost')}, then ${eur(usualRentNow(view, ctx))} a month plus basic costs`;
     case 'insulate': return `${money('act.insulate.cost')}, paid once`;
     case 'child': return `${eur((n('cost.adult') * n('cost.child')) / 100)} a month, and hours of care`;
     case 'together': return hours('act.together.hours', 'free ');
