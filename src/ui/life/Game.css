@@ -120,6 +120,7 @@
 
 .hud__row {
   display: flex;
+  flex-wrap: wrap;
   align-items: stretch;
   min-height: 64px;
 }
@@ -148,32 +149,33 @@
   padding: 0 10px 0.04em;
   background: var(--tone-year);
   color: #fff;
-  font-size: min(4.25rem, 22vw);
+  font-size: min(4.25rem, 17.4vw);
   line-height: 0.95;
   font-variant-numeric: tabular-nums;
 }
 
 .hud__where {
-  flex: 1 1 5rem;
+  flex: 1 1 5.25rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
   min-width: 0;
-  padding: 4px 4px 4px 12px;
+  padding: 4px 4px 4px 10px;
   line-height: 1.2;
 }
 
 .hud__where strong {
   font-family: var(--display);
-  font-size: 1.375rem;
+  font-size: min(1.375rem, 5.7vw);
   font-weight: 800;
   line-height: 1.05;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .hud__leave {
   flex: none;
   justify-content: center;
+  margin-left: auto;
   padding: 0 12px 0 8px;
 }
 
@@ -338,7 +340,7 @@
 }
 
 .lsheet__foot button {
-  flex: 1 1 7rem;
+  flex: 1 1 40%;
 }
 
 .lsheet--side {
@@ -547,7 +549,7 @@
   position: relative;
   z-index: 2;
   width: fit-content;
-  margin-top: -3.25rem;
+  margin-top: -52px;
   padding: 0 12px 0.03em;
   background: var(--tone-year);
   color: #fff;
@@ -728,7 +730,7 @@
 
 .story-year {
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
+  grid-template-columns: min(4.5rem, 28vw) minmax(0, 1fr);
   gap: 0 12px;
   padding: 6px 0;
   border-top: 1px solid var(--soft);
@@ -768,6 +770,8 @@ button.story-year__when {
 }
 
 .story-year__mine {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   width: fit-content;
   padding: 1px 8px;
   background: var(--you);
@@ -857,7 +861,6 @@ button.story-year__when {
   }
 
   .lsheet__foot button {
-    flex-basis: 5rem;
     min-height: 44px;
   }
 }
