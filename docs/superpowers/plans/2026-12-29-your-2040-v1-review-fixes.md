@@ -49,3 +49,16 @@ New or changed numbers keep the rules of section 7a of the simulation-content sk
 |---|---|---|
 | 43 of 100 couples of 34 who already have two children have another: births follow age only | new `ordinary.birthFirst`, `ordinary.birthSecond`, `ordinary.birthThird` (avg, times as likely as a woman of that age on average, by children already there: none, one, two or more), so that the average by age stays as published | people, then model |
 | The story of 2040 repeats an income line for each quiet year | quiet years in a row become one line, for example "2027 to 2034: quiet years. Left each month: €770, then €830." with the years still reachable | screens |
+
+## Fourth round: after the second independent review (no critical findings)
+
+| Finding | Decision | Who |
+|---|---|---|
+| Pay abroad compares own pay with Bucharest's average, but the typical pay there is that of Romanians from the whole country | new `pay.countryAverage` (avg, € net a month in 2026, whole country); payThere divides by it | levels, then model |
+| `ordinary.buy` was set with buying switched off | set with buying switched on, from the share who can pay then (about 6.2%) | money |
+| Births about a tenth below the published rate since they follow family size | the four by-age numbers set again on the mix of couples that the model really has over the first five years, by age | people |
+| Which changes help depends on the years left | stays: the result is the average over all years left to 2040, and the card says so. Put to the user at hand-over | none |
+| `cost.savedShare` compares a net figure with one before new loans | compare like with like | money |
+| Abroad: 82% have work within a year, the note says 76% | make the two agree | levels |
+| Parents always cover what a student lacks; deaths lower without a cause given | said on How this works | texts |
+| "I'd rather not say" about illness counts as none | stays, because nothing is known then; the question says so, and How this works too | texts |
