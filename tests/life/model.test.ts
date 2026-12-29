@@ -409,6 +409,7 @@ function checkEvents(events: LifeEvent[], before: LifeView, after: LifeView, c: 
     must(e.refs.every((r) => ('number' in r ? REFS.has(r.number) : INDICATORS.has(`${r.indicator} ${r.level}`))), 'refs', e);
   }
   must(!has('quiet') || k.length === 1, 'a quiet year with news', k);
+  must(!has('income') || k.some((x) => x !== 'income'), 'an income sentence on its own', k);
   for (const x of ['separated', 'partnerDied', 'partnerJobLost', 'partnerRetired'] as const) must(!has(x) || before.household.partner, x, before);
   must(!has('metPartner') || !before.household.partner, 'met a partner', before);
   must(!has('separated') || !has('partnerDied'), 'separated and widowed', k);

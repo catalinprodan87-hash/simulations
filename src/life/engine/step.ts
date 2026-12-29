@@ -126,7 +126,7 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
 
   endHabits(run, s, i, did, say);
 
-  if (say && ev) cityNews(run, s, i, ev, say, shown);
+  if (say && ev) cityNews(run, s, i, ev, say, shown, action?.result === 'worked' ? did : undefined);
   return action;
 }
 
@@ -511,24 +511,41 @@ function endHabits(run: Run, s: State, i: number, did: ActionId | undefined, say
   }
 }
 
-/** A rent rise of 5% or more, and a sentence for a year in which nothing else happened. */
-function cityNews(run: Run, s: State, i: number, ev: NonNullable<Events>, say: Say, before: ReturnType<typeof moneyOf>) {
+/** News and changes whose own sentence already tells what they do to an income. */
+const TELLS_OWN: readonly string[] = ['jobLost', 'jobFound', 'firstJob', 'stoppedWork', 'retired', 'childBorn', 'course', 'switch', 'raise', 'fourday', 'abroad', 'back'];
+const TELLS_PARTNER: readonly string[] = ['partnerJobLost', 'partnerJobFound', 'partnerRetired', 'partnerDied', 'separated', 'metPartner', 'abroad', 'back'];
+
+/**
+ * A rent rise of 5% or more, and what else changed: one sentence for a year in which nothing happened; beside other news, an income that
+ * changed by as much as counts (`little.money`), so that nobody takes the pay rise of a year for the effect of its news.
+ */
+function cityNews(run: Run, s: State, i: number, ev: NonNullable<Events>, say: Say, before: ReturnType<typeof moneyOf>, did: ActionId | undefined) {
   const now = s.i;
   const rise = 100 * (run.w.rent[now] / run.w.rent[i] - 1);
   if (s.tenure === 'rent' && !s.abroad && rise >= 5) {
     say('rentJump', true, `Rents in the city go up by ${percent(rise)} in a year, and yours is now ${about(rentIn(run, s, now))} a month.`, [...numbers(`rent.${s.place}`), ...city('avgRentEur')]);
   }
-  if (ev.length > 0) return;
   const m = moneyOf(run, s, now);
   const left = Math.abs(m.left) < 5 ? 'what comes in and what goes out are about equal' : m.left > 0 ? `you have about ${eur(m.left)} left each month` : `you are about ${eur(m.left)} short each month`;
   const change = (word: string, by: number, refs: Ref[]) => ({ word, by, refs });
-  const changes = [
+  const incomes = [
     change('Your own income', m.own - before.own, [...(s.status === 'working' ? numbers('pay.growthPass', experienceId(s.age), 'pay.yearLuck') : s.status === 'retired' || s.stopped ? numbers('pay.growthPass', 'pay.pensionGrowthPass') : numbers('pay.benefit', 'pay.benefitMonths')), ...city('gdpPerPerson')]),
     change("Your partner's income", m.partner - before.partner, [...numbers('pay.growthPass', ...(s.partnerRetired ? (['pay.pensionGrowthPass'] as const) : ([experienceId(s.age), 'pay.yearLuck'] as const))), ...city('gdpPerPerson')]),
+  ];
+  const told = (c: (typeof incomes)[number]) => `${c.word} ${c.by > 0 ? 'goes up' : 'goes down'} by about ${eur(c.by)} a month`;
+  if (ev.length > 0) {
+    const news = [...ev.map((e) => e.kind as string), did ?? ''];
+    for (const [k, tells] of [TELLS_OWN, TELLS_PARTNER].entries()) {
+      if (Math.abs(incomes[k].by) >= run.n('little.money') && !news.some((x) => tells.includes(x))) say('income', false, `${told(incomes[k])}.`, incomes[k].refs);
+    }
+    return;
+  }
+  const changes = [
+    ...incomes,
     change(owns(s) ? 'What your home costs' : 'Your rent', m.home - before.home, owns(s) ? numbers('loan.rate', 'cost.inflation') : [...numbers(`rent.${s.place}`), ...city('avgRentEur')]),
     change('Your energy bill', m.energy - before.energy, [...numbers('cost.energy'), ...city('energyPriceIndex')]),
   ].sort((a, b) => Math.abs(b.by) - Math.abs(a.by));
   const [top] = changes;
   if (Math.abs(top.by) < 5) say('quiet', false, `Little changes this year, and ${left}.`, numbers('cost.adult'));
-  else say('quiet', false, `${top.word} ${top.by > 0 ? 'goes up' : 'goes down'} by about ${eur(top.by)} a month, and ${left}.`, [...top.refs, ...numbers('cost.adult')]);
+  else say('quiet', false, `${told(top)}, and ${left}.`, [...top.refs, ...numbers('cost.adult')]);
 }

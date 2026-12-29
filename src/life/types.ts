@@ -128,7 +128,7 @@ export type Ref = { number: LifeNumberId } | { indicator: string; level: 'romani
 
 export const EVENT_KINDS = [
   'jobLost', 'jobFound', 'stillOut', 'partnerJobLost', 'partnerJobFound', 'partnerRetired', 'pensionFrozen', 'firstJob', 'retired', 'ill', 'stoppedWork', 'separated', 'metPartner', 'childBorn',
-  'parentDied', 'partnerDied', 'childGrown', 'loanPaid', 'rentJump', 'sideClosed', 'debt', 'action', 'quiet',
+  'parentDied', 'partnerDied', 'childGrown', 'loanPaid', 'rentJump', 'sideClosed', 'debt', 'action', 'income', 'quiet',
 ] as const;
 export type EventKind = (typeof EVENT_KINDS)[number];
 
@@ -144,7 +144,7 @@ export type LifeEvent = {
 /** One lived year: how it starts, and what happened on the way into it. */
 export type YearRecord = {
   view: LifeView;
-  /** Never empty from 2027 on: a year without news has one 'quiet' event. Empty in 2026. */
+  /** Never empty from 2027 on: a year without news has one 'quiet' event; 'income' stands only beside other news. Empty in 2026. */
   events: LifeEvent[];
   /** What became of the action chosen the year before. */
   action?: { id: ActionId; result: 'worked' | 'failed' | 'notPossible' };

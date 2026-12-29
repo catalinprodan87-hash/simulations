@@ -316,6 +316,19 @@ describe('moving to another neighbourhood', () => {
     expect(words((await screen.findByRole('heading', { level: 3, name: 'Move to Rahova' })).closest('li')!)).toContain('part of the difference is the building');
   });
 
+  it('says what buying or selling does to savings and home together on the card, not only under More', async () => {
+    const card = async (name: RegExp) =>
+      words((await screen.findByRole('heading', { level: 3, name })).closest('li')!);
+    const only = (id: 'buy' | 'sell', wealth: number) => fake({ suggest: vi.fn(async (): Promise<Suggestion[]> => [{ id, tally: t(20, 12), byMatter: { money: t(20, 12) }, wealth }]) });
+    const { unmount } = render(<Year client={only('sell', -74_000)} who={{ character: person({ home: 'own', savings: 9000, matters: ['money'] }), seed: 'x' }} />);
+    const sold = await card(/^Sell your flat/);
+    expect(sold).toContain('This result leaves out what you own: on average about €74,000 less by 2040 in savings and home together, after loans and the costs of this deal.');
+    expect(sold).not.toContain('part of the difference is the building');
+    unmount();
+    render(<Year client={only('buy', 31_000)} who={{ character: person({ home: 'rent', pay: 2500, savings: 60_000, matters: ['money'] }), seed: 'x' }} />);
+    expect(await card(/^Buy a flat/)).toContain('This result leaves out what you own: on average about €31,000 more by 2040');
+  });
+
   it('tells a tenant nothing of selling', async () => {
     render(<Year client={fake({ suggest: vi.fn(async (): Promise<Suggestion[]> => [{ id: 'move-aviatiei', tally: t(20, 12), byMatter: {}, wealth: 21_000 }]) })} />);
     const card = (await screen.findByRole('heading', { level: 3, name: 'Move to Aviației' })).closest('li')!;

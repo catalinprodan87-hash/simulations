@@ -40,7 +40,8 @@ const round = (_: string, v: unknown) => (typeof v === 'number' ? Number(v.toPre
 function fingerprint(years: YearRecord[]): string {
   const asBefore = years.map((r) => {
     const { place: _place, worth: _worth, cheaper: _cheaper, owed: _owed, ...home } = r.view.home;
-    return { ...r, view: { ...r.view, home } };
+    // The sentence about an income that changes beside other news is new; it changes nothing in the life.
+    return { ...r, events: r.events.filter((e) => e.kind !== 'income'), view: { ...r.view, home } };
   });
   return createHash('sha256').update(JSON.stringify(asBefore, round).replaceAll('"price.titan"', '"home.price"')).digest('hex').slice(0, 16);
 }

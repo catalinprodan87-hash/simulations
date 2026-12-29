@@ -113,12 +113,13 @@ export function Trip({ id, of }: { id: ActionId; of: YearOf }) {
   ) : null;
 }
 
-const ownersMove = (id: ActionId, { home, abroad }: YearOf['view']) => isMove(id) && !abroad && (home.tenure === 'own' || home.tenure === 'loan');
+/** A change that sells or buys a home. */
+const isDeal = (id: ActionId, { home, abroad }: YearOf['view']) => id === 'buy' || id === 'sell' || (isMove(id) && !abroad && (home.tenure === 'own' || home.tenure === 'loan'));
 
-/** An owner who moves sells one flat and buys another: what that does to what they own, which the result leaves out. */
+/** Whoever buys a home, sells it, or as an owner moves: what that does to what they own, which the result leaves out. */
 export function OwnersMoney({ id, of, wealth }: { id: ActionId; of: YearOf; wealth?: number }) {
-  if (!isMove(id) || !ownersMove(id, of.view)) return null;
-  const building = partlyTheBuilding(placeOf(id), of.view);
+  if (!isDeal(id, of.view)) return null;
+  const building = isMove(id) ? partlyTheBuilding(placeOf(id), of.view) : null;
   const change = wealth === undefined ? undefined
     : Math.abs(wealth) < LEAST_WEALTH ? `on average it changes by less than ${eur(LEAST_WEALTH)} by 2040, ${TOGETHER}`
     : `on average about ${eur(wealth)} ${wealth > 0 ? 'more' : 'less'} by 2040 in ${TOGETHER}`;
@@ -175,8 +176,8 @@ function Details({ id, of, result, under }: { id: ActionId; of: YearOf; result: 
   const ctx = contexts[future];
   const why = actionWhy(id, view, ctx, year);
   const costs = actionCosts(id, view, ctx);
-  // On the card of an owner's move it stands already.
-  const owned = ownersMove(id, view) ? null : wealthLine(result.wealth);
+  // On the card of a deal it stands already.
+  const owned = isDeal(id, view) ? null : wealthLine(result.wealth);
   const Sub = LOWER[under];
   const where = () => onWhere(actionTitle(id, view), unique([...why.refs, ...costs.refs, ...matters.flatMap((m) => numbers(LITTLE[m]))]));
   return (
