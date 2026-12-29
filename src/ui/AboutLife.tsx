@@ -63,7 +63,7 @@ const METHOD: [string, string[]][] = [
   [
     'Health and you',
     [
-      'If you say you have a long-lasting illness, you start with it. If you would rather not say, you start without one, and until one starts your chance of dying in the 100 lives is the published average.',
+      'If you say you have a long-lasting illness, you start with it. If you would rather not say, you start without one, and your chance of dying in the 100 lives is the published average, also after an illness starts.',
       'The figures on long-lasting illness are those of Romania’s cities, because Bucharest is not published alone. Under 45 they rest on few answers.',
       'In the 100 lives an illness raises the chance of dying, by the factors in the numbers below, under Deaths. The deaths at each age stay as published, so people without an illness die less often than the average. The factors come from studies in other countries; no Romanian study was found.',
       '“Another gender” uses the average of women and men, because the statistics have no better number.',

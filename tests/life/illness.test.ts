@@ -2,7 +2,7 @@
 // Illness and dying: the published death rates, split between people with a long-lasting illness and people without one.
 import { describe, expect, it } from 'vitest';
 import { liveTo } from '../../src/life/engine';
-import { deathChance, deathRisks, dyingChance, illDeathIds, illShare } from '../../src/life/engine/chances';
+import { deathChance, deathRisks, dyingChance, illDeathIds, illnessChance, illShare } from '../../src/life/engine/chances';
 import { newRun, type Run } from '../../src/life/engine/state';
 import { step } from '../../src/life/engine/step';
 import { start } from '../../src/life/engine/view';
@@ -68,7 +68,7 @@ describe('the split of the published death rate', () => {
 });
 
 describe('who dies', () => {
-  it('someone ill has the higher risk, someone well the lower one, and no answer the published rate until they fall ill', () => {
+  it('someone ill has the higher risk, someone well the lower one, and no answer the published rate, also once they fall ill', () => {
     for (const age of [30, 64, 65, 90]) {
       const at = (ill?: boolean) => {
         const run = runOf({ age, ill, work: 'retired', pay: 500 });
@@ -79,8 +79,48 @@ describe('who dies', () => {
       expect([at(true), at(false), at()]).toEqual([risks.ill, risks.well, risks.all]);
       const unsaid = start(run);
       unsaid.ill = true;
-      expect(dyingChance(run, unsaid)).toBe(risks.ill);
+      expect(dyingChance(run, unsaid)).toBe(risks.all);
     }
+  });
+
+  it('whoever did not say has the published rate in every year of the 100 lives, before and after an illness', () => {
+    let after = 0;
+    for (let k = 0; k < 200; k++) {
+      const run = runOf({ age: 60, gender: 'man', work: 'retired', pay: 600 }, testContext('managed'), `h${k}`);
+      const s = start(run);
+      while (s.alive && s.i < 14) {
+        expect(dyingChance(run, s)).toBe(deathChance(run, 'man', s.age));
+        after += +s.ill;
+        step(run, s, undefined, undefined);
+      }
+    }
+    expect(after).toBeGreaterThan(200);
+  });
+
+  it.each(GENDERS.flatMap((g) => [30, 45, 55, 60, 65, 70, 76].map((age) => [age, g] as const)))('by 2040, %i, %s: as many have died as published without an answer, and with yes and no together', (age, gender) => {
+    const ctx = flatContext();
+    /** Of 100 people with this answer, how many have died after 14 years: the chances of each year, worked through. */
+    const died = (ill?: boolean) => {
+      const run = runOf({ age, gender, ill, work: 'retired', pay: 600 }, ctx);
+      const at = (year: number, sick: boolean) => ({ ...start(run), age: age + year, ill: sick });
+      let [well, sick] = ill ? [0, 100] : [100, 0];
+      for (let y = 0; y < 14; y++) {
+        const falls = well * (1 - dyingChance(run, at(y, false))) * illnessChance(run, at(y, false));
+        sick = sick * (1 - dyingChance(run, at(y, true))) + falls;
+        well = well * (1 - dyingChance(run, at(y, false))) - falls;
+      }
+      return 100 - well - sick;
+    };
+    const run = runOf({ age, gender }, ctx);
+    let alive = 100;
+    for (let y = 0; y < 14; y++) alive *= 1 - deathChance(run, gender, age + y);
+    const published = 100 - alive;
+    expect(died()).toBeCloseTo(published, 8);
+    const p = illShare(run, gender, age);
+    const mix = p * died(true) + (1 - p) * died(false);
+    // A little under it, by 1 in 100 at most: ill people die sooner, so among those still alive fewer are ill than the share that the split of the rate uses.
+    expect(mix).toBeLessThanOrEqual(published + 0.05);
+    expect(mix).toBeGreaterThan(published - 1.2);
   });
 
   it.each([[58, 'man'], [68, 'woman'], [82, 'man']] as const)('over thousands of lives of %i, %s: the published rate comes out, and the ratio too', (age, gender) => {

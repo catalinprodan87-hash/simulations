@@ -43,7 +43,7 @@ export type Character = {
   savings: number;
   /** Rent, or the payment of today's home loan, a month. Left out when not answered or when neither applies: the model then uses a typical one. */
   homePay?: number;
-  /** Has a long-lasting illness that limits daily life today. Left out when the reader prefers not to say: none is then assumed. */
+  /** Has a long-lasting illness that limits daily life today. Left out when the reader prefers not to say: they start without one, and the published chance of dying stays theirs. */
   ill?: boolean;
   /** One to five, in the order picked. */
   matters: Matter[];

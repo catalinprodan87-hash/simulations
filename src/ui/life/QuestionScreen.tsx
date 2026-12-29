@@ -43,7 +43,7 @@ function hintFor(id: QuestionId, draft: Draft): string | undefined {
       return draft.work === 'student' ? `${INCOME_HINT} Help from your parents counts too.` : INCOME_HINT;
     case 'place': return 'If you live somewhere else, choose the one most like yours.';
     case 'savings': return 'All of it together, in euros.';
-    case 'health': return 'Count one that limits your daily life. If you’d rather not say, the game assumes you have none.';
+    case 'health': return 'Count one that limits your daily life. If you’d rather not say, you start without one, and the 100 lives use the average chance of dying.';
     case 'parents': return 'If you’d rather not say, the game leaves them out.';
     case 'matters': return 'Pick up to five. Each year, suggestions aim for these.';
     default: return undefined;

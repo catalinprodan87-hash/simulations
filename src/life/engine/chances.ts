@@ -152,10 +152,13 @@ export function deathRisks(run: Run, g: Gender, age: number): { all: number; wel
   return k * well <= 1 ? { all, well, ill: k * well } : { all, well: Math.max(0, (all - p) / (1 - p)), ill: 1 };
 }
 
-/** The risk of this life. Someone who did not say whether they are ill has the published one, which stands for both groups, until they fall ill. */
+/**
+ * The risk of this life. Whoever did not say whether they are ill has the published one all their life, which stands for ill and well
+ * together: to raise it once they fall ill would count the illnesses inside it a second time.
+ */
 export function dyingChance(run: Run, s: State): number {
   const risks = deathRisks(run, run.c.gender, s.age);
-  return s.ill ? risks.ill : run.c.ill === undefined ? risks.all : risks.well;
+  return run.c.ill === undefined ? risks.all : s.ill ? risks.ill : risks.well;
 }
 
 export const separationId = (age: number): LifeNumberId => (age < 40 ? 'separation.under40' : 'separation.over40');

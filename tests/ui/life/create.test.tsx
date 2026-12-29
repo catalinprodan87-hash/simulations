@@ -387,7 +387,7 @@ describe('rent, loan payment and health', () => {
     const u = user();
     show();
     expect(title()).toHaveTextContent('Do you have a long-lasting illness or health problem?');
-    expect(screen.getByText(/If you’d rather not say, the game assumes you have none\./)).toBeInTheDocument();
+    expect(screen.getByText(/If you’d rather not say, you start without one, and the 100 lives use the average chance of dying\./)).toBeInTheDocument();
     expect(screen.getAllByRole('button', { pressed: false }).map((b) => b.textContent)).toEqual(['Yes', 'No', 'I’d rather not say']);
     await press(u, 'Yes');
     expect(getSession(ID).draft.ill).toBe(true);
