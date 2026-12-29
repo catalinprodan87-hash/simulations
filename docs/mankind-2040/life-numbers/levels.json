@@ -302,12 +302,22 @@
     },
     {
       "id": "act.abroad.job",
-      "low": 45,
-      "mid": 55,
-      "high": 64,
+      "low": 40,
+      "mid": 45,
+      "high": 55,
       "confidence": "estimate",
       "source": "eurostat-first-job-2021",
-      "note": "People born in another EU country who have worked or are still looking, 2021: 40% in Italy, 40% in Germany and 46% in Spain had their first paid job in less than 3 months, and 65%, 56% and 62% in less than 6 (source eurostat-first-job-2021). With France, Austria and Belgium, by where Romanians live: 45% and 64%. Middle: halfway, 55. Check: within a year it was 76%, and 68% of Romanian-born people of working age had a job in 2015/16 (source oecd-talent-abroad-2019). People who never worked there are left out, and many in Germany did not answer. The Eurostat figures were read at the source; the other was read in a search extract, not at the source."
+      "note": "People born in another EU country who have worked or are still looking, 2021: 40% in Italy, 40% in Germany and 45% in Spain had their first paid job in less than 3 months, and 65%, 56% and 62% in less than 6 (source eurostat-first-job-2021). With France, Austria and Belgium, by where Romanians live: 45% and 64%. Middle: 45, those with work in less than 3 months. Low: Italy and Germany. High: halfway to 6 months. Check: 60% of the others find work within the year, as after losing a job, so 45 + 0.6 x 55 = 78% have worked within a year; the same table gives 77%. People who never worked there are left out, and many in Germany did not answer. In 2015/16, 68% of Romanian-born people of working age had a job (source oecd-talent-abroad-2019). The Eurostat figures were read at the source; the other was read in a search extract, not at the source."
+    },
+    {
+      "id": "pay.countryAverage",
+      "low": 830,
+      "mid": 850,
+      "high": 860,
+      "confidence": "estimate",
+      "source": "ins-pay-sectors-oct-2026",
+      "assumption": "a-life-abroad-pay",
+      "note": "This is the median, not the mean: pay abroad here is what the middle Romanian there gets, so it goes with the middle pay at home. Mean net pay in Romania in October 2026: 5,755 lei (source ins-pay-sectors-oct-2026), divided by 5.22 lei per euro, the 2026 average (source ecb-euro-rates-2026), = 1,102 euros. In October 2025, 50.7% of full-time employees earned 7,000 lei or less before tax, against a mean of 9,003 (source ins-full-time-pay-oct-2025), so the median is just under 0.78 of the mean. In 2022 it was 4,700 lei for full-time employees (source eurostat-pay-quantiles-2022) against a mean of 6,210 (source eurostat-mean-pay-2022), 0.76. Middle: 0.77 x 1,102 = 850. Low and high: 0.757 and 0.778. Tax takes about the same share at both levels. What people who left had earned before is not known. The Eurostat figures were read at the source; the others were read in a search extract, not at the source."
     },
     {
       "id": "act.abroad.typicalPay",
@@ -317,7 +327,7 @@
       "confidence": "estimate",
       "source": "eurostat-net-earnings-2025",
       "assumption": "a-life-abroad-pay",
-      "note": "Full-time median pay before tax as a share of the mean, 2022: Germany 3,469 (source eurostat-pay-quantiles-2022) of 3,652 (source eurostat-mean-pay-2022), Italy 2,259 of 2,583, Spain 2,000 of 2,247. Times median income of citizens of other EU countries against nationals, 2025: 0.80, 0.71 and 0.83 (source eurostat-income-citizenship-2025). That gives 76%, 62% and 74% of the average wage. For Germany the median of Romanians is used instead, 2,762 a month in 2024 (source iw-pay-nationality-2026), 60% with 4.4% growth to 2025 (source eurostat-full-time-pay-2025). After tax (source eurostat-net-earnings-2025) and with the rise in wages of 2026, 2% to 4% (source eurostat-wage-index-2026): Germany 2,050, Italy 1,750, Spain 1,800, France 2,130, Austria 2,780, Belgium 2,690, Netherlands 3,340, Ireland 3,340; by where Romanians live 2,010, rounded to 2,000. Low: Romanians trail other EU citizens everywhere as in Germany, 0.60 / 0.76, 1,770. High: no such gap, weighted by where Romanians moved in 2023 and 2024 (source eurostat-romanians-moving-2024), 2,300. Income is per household member, so it stands in for pay. The German median was read in a search extract, not at the source."
+      "note": "Full-time median pay before tax as a share of the mean, 2022: Germany 3,469 (source eurostat-pay-quantiles-2022) of 3,652 (source eurostat-mean-pay-2022), Italy 2,259 of 2,583, Spain 2,000 of 2,247. Times median income of citizens of other EU countries against nationals, 2025: 0.80, 0.71 and 0.83 (source eurostat-income-citizenship-2025). That gives 76%, 62% and 74% of the average wage. For Germany the median of Romanians is used instead, 2,762 a month in 2024 (source iw-pay-nationality-2026), 60% with 4.4% growth to 2025 (source eurostat-full-time-pay-2025). After tax (source eurostat-net-earnings-2025) and with the rise in wages of 2026, 2% to 4% (source eurostat-wage-index-2026): Germany 2,050, Italy 1,750, Spain 1,800, France 2,130, Austria 2,780, Belgium 2,690, Netherlands 3,340, Ireland 3,340; by where Romanians live 2,010, rounded to 2,000. Low: Romanians trail other EU citizens everywhere as in Germany, 0.60 / 0.76, 1,770. High: no such gap, weighted by where Romanians moved in 2023 and 2024 (source eurostat-romanians-moving-2024), 2,300. Income is per household member, so it stands in for pay. These are medians of people from all of Romania, so the figure belongs to someone on the median pay of the whole country, not on Bucharest's average. The German median was read in a search extract, not at the source."
     },
     {
       "id": "act.abroad.payPass",
@@ -327,7 +337,7 @@
       "confidence": "speculative",
       "source": "hirsch-premigration-2013",
       "assumption": "a-life-abroad-pay",
-      "note": "Men who moved to Germany from Poland, Romania and the former Soviet Union, 2,247 people, 1980 to 2007: 10% more pay before the move went with 3.0% more pay in Germany, and 1.6% more when people with the same education are compared (source hirsch-premigration-2013). Middle: 30, because own pay here includes education. Low: 16. High: those from Romania after 15 years or more, 0.244 + 0.168 = 0.41. They were ethnic Germans, and pay before the move was worked out from their job, not asked."
+      "note": "Men who moved to Germany from Poland, Romania and the former Soviet Union, 2,247 people, 1980 to 2007: 10% more pay before the move went with 3.0% more pay in Germany, and 1.6% more when people with the same education are compared (source hirsch-premigration-2013). It is counted from the median pay in Romania, because the typical pay abroad is a median of Romanians from the whole country. Middle: 30, because own pay here includes education. Low: 16. High: those from Romania after 15 years or more, 0.244 + 0.168 = 0.41. They were ethnic Germans, and pay before the move was worked out from their job, not asked."
     },
     {
       "id": "act.abroad.paySpread",
@@ -1208,8 +1218,8 @@
         "fractured",
         "managed"
       ],
-      "text": "A Romanian with average pay in Bucharest who works full time in western Europe earns about 2,000 euros net a month. About 30% of being above or below Bucharest's average pay goes along: someone on 750 euros gets about 1,660, on 1,250 about 1,940, on 1,900 about 2,200 and on 3,000 about 2,520. One in ten gets at least 20% less than that and one in ten at least 30% more. After inflation, pay there rises by 0.2% a year to 2040, as it did from 2015 to 2025.",
-      "reasoning": "Citizens of other EU countries have less income there than nationals [eurostat-income-citizenship-2025], and pay of Romanians and other foreigners is well below the average [iw-pay-nationality-2026] [italy-foreign-workers-2026] [ine-pay-nationality-2022]. Part of the position goes along [hirsch-premigration-2013], and degrees often do not: 38% of graduates from other EU countries work below their level [eurostat-overqualification-2025]. So people on low pay gain and people on high pay often lose. Outside Germany no pay of Romanians alone could be read, so other EU citizens stand in for them. Check for one person who rents, before savings, with housing of 593 euros in Bucharest and 710 abroad, and basic costs with energy of 460 and 640: on 750 euros, 300 short in Bucharest and 310 left abroad; on 1,250, 200 and 580; on 1,900, 850 and 840; on 3,000, 1,950 and 1,160. The study covers men, most of whom came before 2000, and today's movers may keep more of their position."
+      "text": "A Romanian with the median pay of the whole country, about 850 euros net, who works full time in western Europe earns about 2,000 euros net a month. About 30% of being above or below that median goes along: someone on 750 euros gets about 1,930, on 1,250 about 2,250, on 1,900 about 2,550 and on 3,000 about 2,920. One in ten gets at least 20% less than that and one in ten at least 30% more. After inflation, pay there rises by 0.2% a year to 2040, as it did from 2015 to 2025.",
+      "reasoning": "Citizens of other EU countries have less income there than nationals [eurostat-income-citizenship-2025], and pay of Romanians and other foreigners is well below the average [iw-pay-nationality-2026] [italy-foreign-workers-2026] [ine-pay-nationality-2022]. Part of the position goes along [hirsch-premigration-2013], and degrees often do not: 38% of graduates from other EU countries work below their level [eurostat-overqualification-2025]. The pay abroad is a median, so it is matched with median pay in Romania [ins-full-time-pay-oct-2025]; that people who left had earned the median is assumed. So people on low pay gain most and people on high pay can lose. Outside Germany no pay of Romanians alone could be read, so other EU citizens stand in for them. Check for one person who rents, before savings, with housing of 593 euros in Bucharest and 710 abroad, and basic costs with energy of 460 and 640: on 750 euros, 300 short in Bucharest and 580 left abroad; on 1,250, 200 and 900; on 1,900, 850 and 1,200; on 3,000, 1,950 and 1,570. The study covers men, most of whom came before 2000, and today's movers may keep more of their position."
     },
     {
       "id": "a-life-let-flat",
