@@ -122,13 +122,14 @@ export const conceiveChance = (run: Run, s: State) => (s.partner && s.age < 45 ?
 const BIRTHS: Record<ReturnType<typeof womanBand>, LifeNumberId> = {
   under30: 'ordinary.birthUnder30', '30to34': 'ordinary.birth30to34', '35to39': 'ordinary.birth35to39', '40to44': 'ordinary.birth40to44',
 };
+export const birthId = (age: number): LifeNumberId => BIRTHS[womanBand(age)];
 /**
  * Having a child in an ordinary year: today's rate at this age, by the children they already have, moving with the city's births per
  * woman. Trying for a child (`conceiveChance`) goes by age alone: it is about how fast a pregnancy comes, not about wanting one.
  */
 export const ordinaryBirth = (run: Run, s: State) =>
   s.partner && s.age < 45
-    ? clamp((run.n(BIRTHS[womanBand(s.age)]) / 100) * run.n(s.children === 0 ? 'ordinary.birthFirst' : s.children === 1 ? 'ordinary.birthSecond' : 'ordinary.birthThird', 1) * (run.w.birthsPerWoman[next(s.i)] / run.w.birthsPerWoman[0]))
+    ? clamp((run.n(birthId(s.age)) / 100) * run.n(s.children === 0 ? 'ordinary.birthFirst' : s.children === 1 ? 'ordinary.birthSecond' : 'ordinary.birthThird', 1) * (run.w.birthsPerWoman[next(s.i)] / run.w.birthsPerWoman[0]))
     : 0;
 
 export const partnerId = (age: number): LifeNumberId => (age < 40 ? 'ordinary.partnerUnder40' : age < 60 ? 'ordinary.partnerOver40' : 'ordinary.partnerOver60');

@@ -13,7 +13,7 @@ import { againFrom, getSession, lookAt, nextYear, updateSession } from '../../li
 import { beforeYear } from '../../life/choices';
 import type { Choices, LifeView, Matter } from '../../life/types';
 import type { Insets } from '../../scene/props';
-import { Sheet } from '../Sheet';
+import { AskSheet, NOT_SAVED } from '../AskSheet';
 import { LEVEL_NAMES } from '../labels';
 import { useMedia } from '../media';
 import { Events } from './Events';
@@ -300,13 +300,9 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
       </LifeSheet>
 
       {asked && (
-        <Sheet title={`Start again from ${shown}?`} onClose={() => setAsked(false)}>
-          <Again year={shown} until={year} choices={choices} notes={notes} views={(y) => records[y - FIRST_YEAR].view} />
-          <div className="again__buttons">
-            <button type="button" className="game__go" onClick={startAgain}>Start again from {shown}</button>
-            <button type="button" className="game__other" onClick={() => setAsked(false)}>Keep my life as it is</button>
-          </div>
-        </Sheet>
+        <AskSheet what={`Start again from ${shown}`} onGo={startAgain} onClose={() => setAsked(false)}>
+          <Again year={shown} until={year} choices={choices} notes={notes} views={(y) => records[Math.min(y, year) - FIRST_YEAR].view} />
+        </AskSheet>
       )}
     </>
   );
@@ -368,26 +364,36 @@ function CityNews({ sim, simId, future, year }: { sim: SimulationData; simId: st
   );
 }
 
-type AgainProps = { year: Year; until: Year; choices: Choices; notes: Partial<Record<Year, string>>; views: (y: Year) => LifeView };
+type AgainProps = {
+  year: Year;
+  /** The year being lived. After a replay, choices and notes of later years still wait for theirs. */
+  until: Year;
+  choices: Choices;
+  notes: Partial<Record<Year, string>>;
+  /** The life in a year, or, for a year still to come, as it is now. */
+  views: (y: Year) => LifeView;
+};
 
-/** What is lost by starting again. */
+/** What is lost by starting again: all that was chosen or written from that year on. */
 function Again({ year, until, choices, notes, views }: AgainProps) {
-  const lost = YEARS.filter((y) => y >= year && y <= until && (choices[y] || notes[y]));
+  const lost = YEARS.filter((y) => y >= year && (choices[y] || notes[y]));
   return (
     <>
       <p>Everything after {year} is lived again. The luck of this life stays the same.</p>
       {lost.length === 0 ? (
-        <p>You changed nothing from {year} on, so no change is lost.</p>
+        <p>You chose and wrote nothing from {year} on, so nothing of that is lost.</p>
       ) : (
         <>
-          <p>These changes are lost:</p>
+          <p>You will lose what you chose and wrote from {year} on:</p>
           <ul>
             {lost.map((y) => (
               <li key={y}>
                 {y}: {[choices[y] && actionTitle(choices[y], views(y)), notes[y] && `“${notes[y]}”`].filter(Boolean).join(', ')}
+                {y > until && ' (still waiting for its year)'}
               </li>
             ))}
           </ul>
+          <p>{NOT_SAVED}</p>
         </>
       )}
     </>

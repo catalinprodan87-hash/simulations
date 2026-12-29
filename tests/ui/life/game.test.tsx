@@ -293,6 +293,39 @@ describe('looking back', () => {
     expect(button('Next year')).toBeInTheDocument();
     await waitFor(() => expect(screen.getByRole('heading', { level: 1 })).toHaveFocus());
   });
+
+  it('starting again also names what still waits for its year after a replay', async () => {
+    await live({}, 'abc', { year: 2029, choices: { 2026: 'save', 2029: 'club', 2035: 'sport' }, notes: { 2027: 'adopt a cat', 2036: 'learn the violin' } });
+    for (const y of [2028, 2027]) press(`Look at ${y}`);
+    press('Start again from 2027');
+    const dialog = within(screen.getByRole('dialog'));
+    expect(dialog.getAllByRole('listitem').map((l) => l.textContent)).toEqual([
+      '2027: “adopt a cat”', '2029: Join a neighbourhood club',
+      '2035: Run or exercise twice a week (still waiting for its year)', '2036: “learn the violin” (still waiting for its year)',
+    ]);
+    fireEvent.click(dialog.getByRole('button', { name: 'Start again from 2027' }));
+    expect(getSession(ID)).toMatchObject({ choices: { 2026: 'save' }, notes: {} });
+  });
+
+  it.each([
+    ['a change', { choices: { 2035: 'sport' } }],
+    ['a note', { notes: { 2035: 'learn the violin' } }],
+  ] as const)('starting again never says that nothing is lost while %s waits for its year', async (_, waiting) => {
+    await live({}, 'abc', { year: 2029, ...waiting });
+    press('Look at 2028');
+    press('Start again from 2028');
+    expect(within(screen.getByRole('dialog')).getAllByRole('listitem')).toHaveLength(1);
+    expect(screen.getByRole('dialog')).toHaveTextContent('You will lose what you chose and wrote from 2028 on');
+  });
+
+  it('starting again says so when nothing was chosen or written from that year on', async () => {
+    await live({}, 'abc', { year: 2029, choices: { 2026: 'save' } });
+    press('Look at 2028');
+    press('Start again from 2028');
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveTextContent('You chose and wrote nothing from 2028 on, so nothing of that is lost.');
+    expect(within(dialog).queryByRole('listitem')).toBeNull();
+  });
 });
 
 describe('the map', () => {
@@ -382,6 +415,26 @@ describe('2040', () => {
     expect(table.getAllByRole('cell').length).toBeGreaterThanOrEqual(3);
     expect(screen.getByText('In 2026 “Sell your flat and rent” was not possible in any of the three futures, so it changed nothing there.')).toBeInTheDocument();
     expect(life.seed).toBe('abc');
+  });
+
+  it('says where the counts of the 100 lives come from, once there are any', async () => {
+    await end({}, { matters: ['money'] });
+    const part = within(screen.getByRole('region', { name: '100 lives like yours' }));
+    fireEvent.click(await part.findByRole('button', { name: /^Where does this come from/ }));
+    const dialog = within(screen.getByRole('dialog', { name: 'Where does this come from?' }));
+    expect(dialog.getByText(/^Counted at the end of 2040/)).toBeInTheDocument();
+    expect(dialog.getByText('Unemployment, Bucharest')).toBeInTheDocument();
+    expect(dialog.getByText('Employees in Bucharest or Romania who lose their job (not by choice)')).toBeInTheDocument();
+    expect(dialog.getAllByText('2040, Fractured World').length).toBeGreaterThan(0);
+    expect(dialog.queryByText('2040, AI Boom, Uneven Gains')).toBeNull();
+  });
+
+  it('says where the table of the three futures comes from, with the city numbers of each', async () => {
+    await end({}, { matters: ['work'] });
+    const part = within(screen.getByRole('region', { name: 'The same life in each future' }));
+    fireEvent.click(part.getByRole('button', { name: /^Where does this come from/ }));
+    const row = within(screen.getByRole('dialog')).getByText('Unemployment, Bucharest').closest('li')!;
+    for (const f of ['AI Boom, Uneven Gains', 'Fractured World', 'Managed Transition']) expect(within(row).getByText(`2040, ${f}`)).toBeInTheDocument();
   });
 
   it('tells the story with choices and own words, and opens a year of it', async () => {
