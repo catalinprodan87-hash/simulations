@@ -80,7 +80,7 @@ describe('loading', () => {
     serveFiles('/life.json');
     show();
     expect(await screen.findByRole('alert')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Your 2040');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Could not load the simulation');
     expect(screen.getByRole('link', { name: /home$/ })).toHaveAttribute('href', `/sim/${ID}`);
   });
 

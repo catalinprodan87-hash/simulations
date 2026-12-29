@@ -250,7 +250,6 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
               client && (
                 <div className="year__choice">
                   <Suggestions
-                    key={shown}
                     sim={sim} client={client} contexts={contexts} life={life} future={future} choices={past} year={shown} view={view}
                     chosen={chosen} note={notes[shown]} onWhere={(title, refs) => onWhere({ title, refs })}
                     onChoose={(action) => {

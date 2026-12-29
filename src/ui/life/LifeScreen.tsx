@@ -15,7 +15,11 @@ import { Game } from './Game';
 export type Loaded = { sim: SimulationData; bundle: LifeBundle; contexts: Record<FutureId, LifeContext> };
 
 async function load(id: string): Promise<Loaded> {
-  const [sim, bundle] = await Promise.all([loadSimulation(id), loadLife(id).catch((e: unknown) => loadSimulation(id).then(() => Promise.reject(e)))]);
+  const life = loadLife(id);
+  // Reported below, after an unknown simulation, which says more.
+  life.catch(() => {});
+  const sim = await loadSimulation(id);
+  const bundle = await life;
   const contexts = Object.fromEntries(FUTURE_IDS.map((f) => [f, lifeContext(sim, bundle.life, f)])) as Record<FutureId, LifeContext>;
   return { sim, bundle, contexts };
 }
@@ -62,7 +66,7 @@ export function LifeScreen() {
       <main className="explore">
         <header className="explore__head">
           <BackToSim id={id} />
-          <h1 className="explore__title" tabIndex={-1}>{error === 'not-found' ? loadFailureTitle(error) : 'Your 2040'}</h1>
+          <h1 className="explore__title" tabIndex={-1}>{error ? loadFailureTitle(error) : 'Your 2040'}</h1>
         </header>
         {error ? <LoadError kind={error} /> : <p className="explore__status" role="status">Loading…</p>}
       </main>
