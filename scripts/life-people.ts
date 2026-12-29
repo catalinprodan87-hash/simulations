@@ -25,6 +25,11 @@ const WITH_PARENTS: Record<Sex, number[]> = {
   man: [82, 55, 27, 17, 12, 9, 7, 5, 3, 2, 1, 0, 0, 0, 0],
   woman: [80, 44, 17, 9, 6, 5, 5, 4, 3, 2, 1, 0, 0, 0, 0],
 };
+/** Living with a child but without a partner, %, same source. Their children can be grown up. */
+const LONE_PARENTS: Record<Sex, number[]> = {
+  man: [0.2, 1.0, 2.0, 3.6, 5.0, 6.0, 5.9, 4.8, 3.8, 3.0, 2.9, 2.8, 3.2, 3.8, 5.2],
+  woman: [1.4, 3.7, 6.5, 11.5, 15.1, 17.2, 16.1, 12.6, 10.4, 9.5, 9.8, 10.7, 12.0, 12.9, 14.0],
+};
 /** With a job, % in 2025, Bucharest-Ilfov (lfst_r_lfe2emprt), 25-34, 35-44, 45-54, 55-64. Below 25: own split of the 21% at 15-24. */
 const EMPLOYED: Record<Sex, number[]> = {
   man: [12, 42, 91.5, 91.5, 93.7, 93.7, 92.7, 92.7, 85, 55, 0, 0, 0, 0, 0],
@@ -90,7 +95,7 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
   );
   const total = cells.reduce((sum, c) => sum + c.weight, 0);
   const leftOut = 1 - total / cells.reduce((sum, c) => sum + c.all, 0);
-  const keys = ['partner', 'work', 'kind', 'pay', 'partnerWork', 'partnerKind', 'partnerPay', 'home', 'loan', 'saved', 'children', 'parents', 'alone', 'ill', 'matters'] as const;
+  const keys = ['partner', 'work', 'kind', 'pay', 'partnerWork', 'partnerKind', 'partnerPay', 'home', 'loan', 'saved', 'children', 'parents', 'ill', 'matters'] as const;
   const traits = Object.fromEntries(keys.map((k) => [k, spread(k, count)])) as Record<(typeof keys)[number], number[]>;
   const kindAt = (u: number): WorkKind => {
     let sum = 0;
@@ -101,6 +106,8 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
     Math.max(numbers['pay.minimum'].mid, quantile(numbers[`pay.${kind}`], u) * payAtAge(numbers, age) * (sex === 'woman' ? (2 * (1 - gap)) / (2 - gap) : 2 / (2 - gap)));
   const pension = (u: number, sex: Sex) => quantile({ ...numbers['pay.office'], ...PENSION }, u) * (sex === 'woman' ? 0.9 : 1.13);
 
+  /** People without a partner so far, each counted as the share of lone parents at their age. */
+  const singles: Record<Sex, number> = { man: 0, woman: 0 };
   let cell = 0;
   let before = 0;
   const people = Array.from({ length: count }, (_, k): Character => {
@@ -126,11 +133,18 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
     const partnerPay = !partner ? 0 : theirs ? payOf(kindAt(u('partnerKind')), other, age, u('partnerPay')) : age >= 55 ? pension(u('partnerPay'), other) : 0;
 
     // Children were born around their parent's 26th to 34th birthday; those of 19 and over have left the costs of the household.
-    const wanted = partner ? pick(u('children'), CHILDREN) : u('alone') < (sex === 'woman' ? 0.2 : 0.06) && age < 60 ? 1 + +(u('children') > 0.7) : 0;
+    // Lone parents: as many as in the census, spread evenly by age over the people without a partner, because they are too few to leave
+    // to a mixed order. They have one child, or two for three in ten (own estimate).
+    const sumBefore = singles[sex];
+    if (!partner) singles[sex] += LONE_PARENTS[sex][b] / (100 - PARTNER[sex][b]);
+    const lone = Math.round(singles[sex]) > Math.round(sumBefore);
+    const wanted = partner ? pick(u('children'), CHILDREN) : lone ? 1 + +(u('children') > 0.7) : 0;
     const first = 27 + (sex === 'man' ? 3 : 0) + Math.round(8 * (luck(`p${k}`, 'firstChild', 0) - 0.5));
-    const children = Array.from({ length: wanted }, (_, c) => age - first - 4 * c).filter((a) => a >= 0 && a < 19);
+    // Someone counted as a lone parent has a child already.
+    const eldest = lone ? Math.max(0, age - first) : age - first;
+    const children = Array.from({ length: wanted }, (_, c) => eldest - 4 * c).filter((a) => a >= 0 && a < 19);
 
-    const parents = !partner && children.length === 0 && 100 * u('parents') < WITH_PARENTS[sex][b] / (1 - PARTNER[sex][b] / 100);
+    const parents = !partner && wanted === 0 && u('parents') < WITH_PARENTS[sex][b] / (100 - PARTNER[sex][b] - LONE_PARENTS[sex][b]);
     // Nobody pays off a loan that takes more of the income than a bank allows.
     const canPay = (numbers['loan.maxShare'].mid / 100) * (pay + partnerPay) > 0.0033 * numbers['home.price'].mid;
     const home: Tenure = parents ? 'parents' : 100 * u('home') < RENTS[b] ? 'rent' : canPay && 100 * u('loan') < LOANS[b] ? 'loan' : 'own';

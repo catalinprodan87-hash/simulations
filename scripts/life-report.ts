@@ -234,6 +234,7 @@ ${table(['Trait', 'Share', 'After'], [
     ['Living with a partner', some((c) => c.partner), 'Census 2021'],
     ['Own / pay a loan / rent / with parents', (['own', 'loan', 'rent', 'parents'] as const).map((h) => some((c) => c.home === h)).join(' / '), 'Census 2021; loans are an own estimate'],
     ['Couples with a child under 19', pct(share(people.filter((c) => c.partner), (c) => c.children.length > 0)), 'own estimate; census 42% with one under 25'],
+    ['Women of 30 to 49 without a partner who live with a child under 19', pct(share(people.filter((c) => c.gender === 'woman' && !c.partner && c.age >= 30 && c.age < 50), (c) => c.children.length > 0)), 'census 27 to 45%, by age, children of any age'],
     ['Average pay of those who work', euros(results[0].facts.pay2026), 'the app\'s pay numbers; INS has €1,398'],
     ['Savings: middle / average', `${euros(results[0].facts.savedStart)} / ${euros(results[0].facts.savedMeanStart)}`, 'survey of 2026, whole country'],
   ], true)}
@@ -262,13 +263,13 @@ ${table(['', ...heads, 'Known'], [
     ['at 45 to 64', ...f('paired45', pct), '64%'],
     ['at 65 and over', ...f('paired65', pct), '46%'],
     ['Own their home in 2040 (2026: ' + pct(results[0].facts.ownStart) + ')', ...f('ownEnd', pct), ''],
-    ['Years in which tenants and people with parents could pay for a home', ...f('couldBuy', pct1), '9.1% is what `ordinary.buy` was set with'],
+    ['Years in which tenants and people with parents could pay for a home', ...f('couldBuy', pct1), 'about 3.8% where `ordinary.buy` was set'],
     ['Tenants and people with parents who buy, a year', ...f('buys', pct1), '2.9% without help from family, 4.2% in all (sales of 2025)'],
     ['Lived with parents in 2026 and still do in 2040', ...f('stillWithParents', pct), 'about 10% live with parents at 35 to 44'],
     ['Move abroad a year, not retired', ...f('leaveWorking', pct1), '1.5% under 40, 0.8% at 40 to 59'],
     ['Move abroad a year, retired', ...f('leaveRetired', pct1), 'about 0.2%'],
     ['Saved in the first year, middle worker, of income', ...f('savingWorker', pct), '9% not spent (Romania 2020), money later spent on cars and repairs in it'],
-    ['Saved in the first year, all together, of income', ...f('savingAll', pct), '5.2% put into savings of all kinds (Romania, 2019 to 2025)'],
+    ['Saved in the first year, all together, of income', ...f('savingAll', pct), '4.3% put into savings of all kinds, after new loans (Romania, 2019 to 2025)'],
   ])}
 
 ## Money

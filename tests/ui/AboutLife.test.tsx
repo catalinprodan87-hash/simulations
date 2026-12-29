@@ -68,6 +68,7 @@ describe('How a life is calculated', () => {
       'If you move abroad, your household goes with you. Some adults have a job there from the start; the others look for one.',
       'Life abroad uses one average for western Europe.',
       'You start in Titan, with the rent or loan payment you give, or a usual one.',
+      'If you study and live with your parents, they pay what you are short of each month.',
       'If you say you have a long-lasting illness, you start with it. If you would rather not say, the game assumes you have none.',
       '“Another gender” uses the average of women and men, because the statistics have no better number.',
       'You do not die in the life you play.',

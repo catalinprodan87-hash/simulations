@@ -26,7 +26,7 @@ const METHOD: [string, string[]][] = [
     [
       'You start in Titan, with the rent or loan payment you give, or a usual one.',
       'If you are single, you may meet someone and move in together. A new partner is your age and has no children.',
-      'If you live with your parents, you pay one amount a month for your share of everything. In any year you may move out to a rented flat when what comes in would cover it. Meeting a partner also moves you out.',
+      'If you live with your parents, you pay one amount a month for your share of everything. If you study and live with your parents, they pay what you are short of each month. In any year you may move out to a rented flat when what comes in would cover it. Meeting a partner also moves you out.',
       'If you move abroad, your household goes with you. Some adults have a job there from the start; the others look for one. Life abroad uses one average for western Europe.',
     ],
   ],

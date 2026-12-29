@@ -11,15 +11,15 @@ export type Compared = { what: string; game: [string, string, string]; known: st
 export const COMPARED: Compared[] = [
   {
     what: 'Births a year per 1,000 women of 20 to 44, first five years',
-    game: ['39', '38', '40'],
+    game: ['45', '43', '46'],
     known: '44 (Eurostat 2024)',
-    verdict: 'About a tenth lower in the game. Births follow age and the children a couple already has, and how many children couples of each age have in Bucharest is an estimate.',
+    verdict: 'Close, but not a separate check: the chances of a birth were set to give the published figure.',
   },
   {
     what: 'Deaths a year per 1,000 adults, first year',
     game: ['12.3', '12.3', '12.3'],
     known: '13.5 (Eurostat 2024)',
-    verdict: 'A little lower in the game.',
+    verdict: 'A little lower in the game: the rates are those expected for 2033, used from the first year.',
   },
   {
     what: 'With a long illness in 2040, at 55 to 64',
@@ -37,11 +37,11 @@ export const COMPARED: Compared[] = [
     what: 'Tenants and people with parents who buy, a year',
     game: ['1.8%', '1.8%', '1.9%'],
     known: '2.9% without help from family, 4.2% in all (sales of 2025)',
-    verdict: 'Does not fit: fewer buy in the game. Those who can pay buy and leave the group, and people who move out of their parents’ home have rent to pay and little saved.',
+    verdict: 'Does not fit: fewer buy in the game, because fewer can pay. Even if everyone who could pay bought at once, it would be 2.3%. Those who can pay buy and leave the group, and people who move out of their parents’ home have rent to pay and little saved.',
   },
   {
     what: 'Lived with parents in 2026 and still do in 2040',
-    game: ['16%', '20%', '16%'],
+    game: ['18%', '20%', '17%'],
     known: 'about 10% live with parents at 35 to 44',
     verdict: 'Higher in the game. It is not quite the same group: these people all lived with their parents in 2026.',
   },
