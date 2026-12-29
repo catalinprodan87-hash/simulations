@@ -303,7 +303,7 @@ export type HomeSpot = (typeof HOME_SPOTS)[number];
 
 /** What a city object looks like on the map. Each one in city-things.json is tied to a headline. */
 export const THING_KINDS = [
-  'cowork', 'cooling', 'robots', 'shelter', 'march', 'food', 'bus', 'school', 'flood', 'nursery', 'club', 'clinic', 'solar', 'trees', 'homes',
-  'works', 'cars',
+  'cowork', 'cooling', 'robots', 'shelter', 'food', 'bus', 'school', 'flood', 'nursery', 'club', 'clinic', 'solar', 'trees', 'homes',
+  'works', 'cars', 'cafe', 'quietcafe', 'hospital', 'playground', 'bikelane', 'stock', 'potholes', 'cellar', 'siren', 'shuttle',
 ] as const;
 export type ThingKind = (typeof THING_KINDS)[number];

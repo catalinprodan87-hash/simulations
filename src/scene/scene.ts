@@ -429,7 +429,7 @@ export function createScene(canvas: HTMLCanvasElement, place: Place, options: { 
         sheet.castShadow = false;
         city.add(sheet);
         if (showNew) move(id, 2, (k) => sheet.position.setY(-1.6 + 1.6 * smooth(k)));
-      } else if (t.kind === 'bus' && spot.way) {
+      } else if ((t.kind === 'bus' || t.kind === 'shuttle') && spot.way) {
         const { line, stop } = spot.way;
         const from = Math.max(0, stop - 95);
         const road = part(line, from, Math.min(lineLength(line), stop + 1));
