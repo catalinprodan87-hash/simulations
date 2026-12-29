@@ -124,8 +124,8 @@
     "futures": [
       "ai-boom"
     ],
-    "text": "High earners bid up city housing. Bucharest rent for a two-room flat rises from EUR 593 to about EUR 900 a month in 2026 prices; housing takes about 36% of income for Bucharest households (28% in 2026). The metro grows to about 102 km (M6 airport line 2027, then M4 and M5 extensions), commute times fall to about 33 minutes as more people work from home. World urban share reaches about 62%.",
-    "reasoning": "Rents follow top incomes where housing supply is slow; Bucharest asking rents already rose about 10% in a year to mid-2026. Public money from fast growth funds metro projects already planned."
+    "text": "High earners bid up city housing. Bucharest rent for a two-room flat rises from EUR 593 to about EUR 900 a month in 2026 prices; housing takes about 36% of income for Bucharest households (28% in 2026). The metro grows to about 105 km (M6 airport line 2033, M4 south to Eroii Revoluției 2037, M5 to Piața Iancului 2038), and commute times fall to about 33 minutes as more people work from home. World urban share reaches about 62%.",
+    "reasoning": "Rents follow top incomes where housing supply is slow; Bucharest asking rents already rose about 10% in a year to mid-2026. Public money from fast growth funds metro projects already planned. Metro openings are assumed: M6 could open in 2032 at the earliest, because its trains take 44 months and its signalling 40 from contracts not yet tendered [economedia-metro-m6-2026] [money-metro-m6-2032]; works on M5 start in 2028 at the earliest [buletin-metro-m5-2028], and the mayor of Sector 4 names 2033 for M4 south [economica-metro-m4-2026]. Delays are added to each. Commutes follow home working (4% to 16% of workers), not the opening years. The metro carries about 20% of public transport riders [economedia-metro-share-2024]. At the same use per km, the 25.5 km of new lines (32% more) would carry about 6% of them; with 10 minutes saved by each, an assumption, that is at most 0.6 of the 4 minutes."
   },
   {
     "id": "boom-social",
@@ -286,8 +286,8 @@
     "futures": [
       "fractured"
     ],
-    "text": "Bucharest stagnates. Real rent for a two-room flat stays near EUR 620 a month, but energy bills push housing costs to about 33% of income. The metro reaches only about 90 km (the M6 airport line opens late, other lines are delayed); commutes lengthen to about 40 minutes. World urban share reaches about 61%.",
-    "reasoning": "A shrinking population holds rents down while energy costs rise; public investment is cut in favour of defence."
+    "text": "Bucharest stagnates. Real rent for a two-room flat stays near EUR 620 a month, but energy bills push housing costs to about 33% of income. The metro reaches about 94 km (M6 opens to Tokyo in 2034 and to the airport in 2037; the extensions of M2, M4 and M5 do not open by 2040); commutes lengthen to about 40 minutes. World urban share reaches about 61%.",
+    "reasoning": "A shrinking population holds rents down while energy costs rise; public investment is cut in favour of defence. Metro openings are assumed: M6 could open in 2032 at the earliest, because its trains take 44 months and its signalling 40 from contracts not yet tendered [economedia-metro-m6-2026] [money-metro-m6-2032]; two years are added for the southern section and five for the airport section."
   },
   {
     "id": "frac-social",
@@ -448,8 +448,8 @@
     "futures": [
       "managed"
     ],
-    "text": "Cities invest in transport and affordable housing. Bucharest rent rises to about EUR 750 a month in 2026 prices but incomes rise faster, so housing stays near 27% of income. The metro grows to about 108 km (M6 in 2027, M4 north, M2 and M5 extensions); commutes fall to about 30 minutes. World urban share reaches about 62.5%.",
-    "reasoning": "EU and rebuilding funds pay for planned metro lines; an affordable-housing programme limits rent growth."
+    "text": "Cities invest in transport and affordable housing. Bucharest rent rises to about EUR 750 a month in 2026 prices but incomes rise faster, so housing stays near 27% of income. The metro grows to about 111 km (M6 in 2033, M5 to Piața Iancului and M4 south to Eroii Revoluției in 2036, M2 to Petricani in 2037, M4 to Gara Progresul in 2038); commutes fall to about 30 minutes. World urban share reaches about 62.5%.",
+    "reasoning": "EU and rebuilding funds pay for planned metro lines; an affordable-housing programme limits rent growth. Metro openings are assumed: M6 could open in 2032 at the earliest, because its trains take 44 months and its signalling 40 from contracts not yet tendered [economedia-metro-m6-2026] [money-metro-m6-2032]; works on M5 start in 2028 at the earliest [buletin-metro-m5-2028], and the mayor of Sector 4 names 2033 for M4 south [economica-metro-m4-2026]. Delays are added to each. Commutes fall evenly, by 0.5 minutes a year, with no step when a line opens; the fall is assumed to come mainly from home working (4% to 15% of workers), traffic management, buses and cycle lanes. The metro carries about 20% of public transport riders [economedia-metro-share-2024]. At the same use per km, M6 (18% more km) would carry about 3.6% of them; with 10 minutes saved by each, an assumption, that is at most 0.4 minutes, and at most 0.8 of the 7 minutes for all 32 km."
   },
   {
     "id": "man-social",
