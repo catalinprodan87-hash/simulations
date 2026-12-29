@@ -42,3 +42,10 @@ New or changed numbers keep the rules of section 7a of the simulation-content sk
 | Moving abroad hurts money for 75 of 100 | check `act.abroad.typicalPay` at the source; new `act.abroad.payGrowth` (avg % a year, real pay there), instead of the fixed 2026 level | levels |
 | A suggestion can show with 1 life helped against 0 | a change is suggested only when it helps at least 5 more lives of 100 than it hurts; the rest stay under All other changes. When none does: "No change clearly helps more lives than it hurts this year." | suggestions |
 | A child never helps, selling never helps | stays: it follows from the evidence and from what the meters count; the cards say what is not counted | none |
+
+## Third round: after playing a life
+
+| Finding | Decision | Who |
+|---|---|---|
+| 43 of 100 couples of 34 who already have two children have another: births follow age only | new `ordinary.birthFirst`, `ordinary.birthSecond`, `ordinary.birthThird` (avg, times as likely as a woman of that age on average, by children already there: none, one, two or more), so that the average by age stays as published | people, then model |
+| The story of 2040 repeats an income line for each quiet year | quiet years in a row become one line, for example "2027 to 2034: quiet years. Left each month: €770, then €830." with the years still reachable | screens |
