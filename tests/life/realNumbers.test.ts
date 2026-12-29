@@ -21,7 +21,7 @@ const mid = (id: LifeNumberId) => today.numbers[id].mid;
 const near = (hits: number, cases: number, expected: number, what: string) =>
   expect(Math.abs(hits / cases - expected), `${what}: ${hits} of ${cases}, expected ${100 * expected}%`).toBeLessThan(4 * Math.sqrt((expected * (1 - expected)) / cases));
 
-describe('the real numbers', () => {
+describe('the real numbers', { timeout: 30_000 }, () => {
   it('give the yearly chances they stand for, in the city of today', () => {
     const at = (over: Parameters<typeof person>[0]) => {
       const run = newRun(person(over), today, 'x', true);

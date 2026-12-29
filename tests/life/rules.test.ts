@@ -2,7 +2,7 @@
 // Rules of the model that came out of its first independent review, each checked where nothing else happens.
 import { describe, expect, it } from 'vitest';
 import { FUTURE_IDS } from '../../src/data/schema';
-import { actionCosts, optionsIn } from '../../src/life/actions';
+import { actionCosts, actionWhy, optionsIn } from '../../src/life/actions';
 import { liveTo } from '../../src/life/engine';
 import { finding } from '../../src/life/engine/chances';
 import { cityPay } from '../../src/life/engine/money';
@@ -160,6 +160,35 @@ describe('moving abroad', () => {
     };
     near(rate(59), 1500, 0.4);
     near(rate(60), 1500, 0.1);
+  });
+});
+
+describe('why a change comes up now', () => {
+  const why = (id: 'abroad' | 'remote', c: Partial<Character>, ctx = calm(), choices: Choices = {}, year = 2026) => {
+    const { view } = live(c, ctx, choices).find((r) => r.view.year === year)!;
+    return { ...actionWhy(id, view, ctx, year as 2026), view };
+  };
+  it('quotes pay in western Europe only to people who can work', () => {
+    for (const c of [{}, { work: 'student', pay: 200 }, { work: 'looking', pay: 0 }] as Partial<Character>[])
+      expect(why('abroad', c).text).toBe('A Romanian who works full time in western Europe typically gets about €2,100 net a month, in euros of 2026.');
+    const retired = why('abroad', { age: 72, work: 'retired', pay: 500 });
+    expect(retired.text).toBe('Your €500 a month would stay the same in western Europe, where basic costs are about 1.5 times as high.');
+    expect(retired.refs).toEqual([{ number: 'act.abroad.living' }]);
+    expect(why('abroad', { age: 72, work: 'retired', pay: 0 }).text).toBe('Basic costs in western Europe are about 1.5 times as high as here.');
+    const ill = why('abroad', {}, calm({ 'illness.30to44': 100, 'illness.stopWork': 100 }), {}, 2028);
+    expect(ill.view.work).toMatchObject({ status: 'out', chance: 0 });
+    expect(ill.text).toMatch(/^Your €540 a month would stay the same/);
+    // And so it is: the pension does not change with the move.
+    const [before, after] = live({ age: 72, work: 'retired', pay: 500, savings: 9000 }, calm(), { 2026: 'abroad' });
+    expect([after.view.abroad, after.view.work.pay]).toEqual([true, before.view.work.pay]);
+  });
+
+  it('quotes the trip to work in Bucharest only to people who live there', () => {
+    expect(why('remote', {}).text).toMatch(/^The average trip to work takes \d+ minutes each way\.$/);
+    const away = why('remote', { savings: 9000 }, calm({ 'act.abroad.job': 100 }), { 2026: 'abroad' }, 2027);
+    expect(away.view).toMatchObject({ abroad: true, work: { status: 'working' } });
+    expect(away.text).toBe('People who work from home part of the week do so about 2.5 days a week.');
+    expect(away.refs).toEqual([{ number: 'act.remote.days' }]);
   });
 });
 

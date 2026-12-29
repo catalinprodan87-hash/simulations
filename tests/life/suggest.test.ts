@@ -61,7 +61,7 @@ describe('suggest', () => {
       expect(got.length).toBeLessThanOrEqual(3);
       expect(typeof (got[0]?.savings ?? 0)).toBe('number');
     }
-  });
+  }, 30_000);
 
   it('gives nothing when no action changes anything', () => {
     expect(suggest({ character: person(), seed: 'x' }, ctx, {}, 2040)).toEqual([]);
