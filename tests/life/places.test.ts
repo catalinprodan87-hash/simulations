@@ -119,7 +119,7 @@ describe('a tenant moves', () => {
   it('without the money for it, the reason names what is missing', () => {
     const poor = option({ pay: 900, savings: 100 }, 'move-berceni');
     expect(poor.possible).toBe(false);
-    expect(poor.reason).toMatch(/^Moving costs about €500, €400 more than your savings and what you have left in a year\.$/);
+    expect(poor.reason).toMatch(/^Moving costs about €500, €400 more than your savings and what you would have left in a year with the rent there\.$/);
     expect(poor.reasonRefs).toContainEqual({ number: 'act.smaller.cost' });
     // A few cents missing are never "€0 more".
     expect(option({ pay: 900, savings: 499 }, 'move-berceni').reason).toContain(', a little more than');
@@ -133,6 +133,42 @@ describe('a tenant moves', () => {
     expect(live({ ...c, pay: 700 })[0].view.money.left).toBeLessThan(-100);
     expect(option({ ...c, pay: 700 }, 'move-rahova').possible).toBe(true);
     expect(option({ ...c, pay: 700 }, 'move-aviatiei').possible).toBe(false);
+  });
+});
+
+describe('a tenant pays for the move with what the new rent leaves', () => {
+  const start = live({})[0].view.money;
+  /** Someone with this much left each month today. */
+  const leaves = (left: number, savings = 100): Partial<Character> => ({ pay: 1200 - start.left + left, savings });
+
+  it('a year of what is left is counted at the rent there, dearer or cheaper', () => {
+    const dearer = (cityRent * (mid('rent.obor') - mid('rent.titan'))) / 100;
+    // €100 a month today pays for the move twice over, but in Obor little of it stays.
+    const no = option(leaves(100), 'move-obor');
+    expect(no.reason).toMatch(/^Moving costs about €500, €\d+ more than your savings and what you would have left in a year with the rent there\.$/);
+    expect(option(leaves(dearer + 34), 'move-obor').possible).toBe(true);
+    expect(option(leaves(dearer + 33), 'move-obor').possible).toBe(false);
+    // A lower rent leaves more: €40 short today, but not there.
+    expect(option(leaves(-20, 0), 'move-rahova').possible).toBe(true);
+    expect(option(leaves(-60, 0), 'move-rahova').possible).toBe(false);
+  });
+
+  it('nobody who can move spends the last of their savings on it and lives on less', () => {
+    let moved = 0;
+    for (let left = -100; left <= 400; left += 10) {
+      for (const savings of [0, 100, 300, 600]) {
+        for (const to of others('titan')) {
+          const c = leaves(left, savings);
+          if (!option(c, moveId(to)).possible) continue;
+          moved++;
+          const [, after] = live(c, calm(), { 2026: moveId(to) }, 2027);
+          expect(after.view.money.savings, `${to} ${left} ${savings}`).toBeGreaterThanOrEqual(-1e-6);
+          // Only someone who is short already, and moves to a lower rent, can still be short there.
+          if (left >= 0) expect(after.events.some((e) => e.kind === 'debt'), `${to} ${left} ${savings}`).toBe(false);
+        }
+      }
+    }
+    expect(moved).toBeGreaterThan(500);
   });
 });
 

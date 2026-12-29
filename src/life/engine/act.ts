@@ -18,7 +18,7 @@ export const KIND_WORDS: Record<WorkKind, string> = {
   public: 'public administration',
 };
 
-/** Money an action costs, paid once. What a move to another neighbourhood costs is worked out by `tenantMoves` and `movePlan`. */
+/** Money an action costs, paid once. What a move to another neighbourhood costs is worked out by `whyNotMove` and `movePlan`. */
 const COSTS: Partial<Record<ActionId, LifeNumberId>> = {
   course: 'act.course.cost', insulate: 'act.insulate.cost', check: 'act.check.cost', side: 'act.side.cost',
   hobby: 'act.hobby.cost', abroad: 'act.abroad.cost', smaller: 'act.smaller.cost', moveOut: 'act.smaller.cost', back: 'act.back.cost',
@@ -121,14 +121,15 @@ function whyNotMove(run: Run, s: State, id: MoveId): No | string | null {
     const plan = movePlan(run, s, to);
     return typeof plan === 'string' ? { text: plan, refs: moveRefs(s, to) } : null;
   }
-  const { left } = moneyOf(run, s, s.i);
-  const cost = run.n('act.smaller.cost');
-  const missing = cost - s.savings - Math.max(0, 12 * left);
-  if (missing > 0) return { text: `Moving costs about ${eur(cost)}, ${more(missing)} more than your savings and what you have left in a year.`, refs: numbers('act.smaller.cost', 'cost.adult') };
   // As with a first flat: nobody takes on a higher rent they cannot pay. A lower one always helps.
   const dearer = rentThere(run, s, to, s.i) - rentIn(run, s, s.i);
-  if (dearer <= 0 || !isShort(left - dearer)) return null;
-  return { text: `You would be about ${eur(left - dearer)} short each month with the rent there.`, refs: moveRefs(s, to) };
+  const left = moneyOf(run, s, s.i).left - dearer;
+  if (dearer > 0 && isShort(left)) return { text: `You would be about ${eur(left)} short each month with the rent there.`, refs: moveRefs(s, to) };
+  // The move is paid in the year that already has the new rent.
+  const cost = run.n('act.smaller.cost');
+  const missing = cost - s.savings - Math.max(0, 12 * left);
+  if (missing <= 0) return null;
+  return { text: `Moving costs about ${eur(cost)}, ${more(missing)} more than your savings and what you would have left in a year with the rent there.`, refs: [...moveRefs(s, to), ...numbers('cost.adult')] };
 }
 
 /** Moving to another neighbourhood. The flat stays the same kind: as large, and as much dearer or cheaper than usual, as the one before. */
