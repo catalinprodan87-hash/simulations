@@ -35,6 +35,8 @@ export type State = {
   age: number;
   /** Average pay in the city compared with 2026. */
   level: number;
+  /** The same in western Europe. */
+  levelAbroad: number;
   alive: boolean;
   abroad: boolean;
   yearsAbroad: number;

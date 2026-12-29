@@ -84,6 +84,15 @@ describe('moving abroad', () => {
     expect(away[0][0]).toBeCloseTo(mid('act.abroad.rent') * grown.world.rent[0], 6);
   });
 
+  it('pay there grows by its own number, for the reader and a partner, also in the years before the move', () => {
+    const ctx = testContext('managed', { ...CALM, ...there, 'act.abroad.payGrowth': 2, 'pay.growthPass': 100, 'jobLoss.base': 0 });
+    const years = live({ pay: average, partner: true, partnerPay: average }, ctx, { 2030: 'abroad' });
+    years.slice(5).forEach((r, k) => {
+      expect(r.view.work.pay).toBeCloseTo(2000 * 1.02 ** (k + 5), 6);
+      expect(r.view.household.partnerPay).toBeCloseTo(2000 * 1.02 ** (k + 5), 6);
+    });
+  });
+
   it('with work found in the first months the whole year is paid, and the sentence says so', () => {
     const c = { pay: average, savings: 20000 };
     const [, year] = live(c, calm({ ...there, 'cost.savedShare': 100 }), { 2026: 'abroad' });
@@ -203,6 +212,27 @@ describe('living with parents, and costs that cannot be paid', () => {
     expect(money).toMatchObject({ home: 0, energy: 0, living: 210, left: 990 });
     expect(home.cost).toBe(0);
     expect(live({ home: 'parents', partner: true, partnerPay: 800, children: [2] }, ctx)[0].view.money.living).toBeCloseTo(2 * 210 + 160, 6);
+  });
+
+  it('an adult with their parents moves out as often as the number says, when they could pay for it', () => {
+    const ctx = calm({ 'ordinary.leaveParents': 30, 'cost.adult': 400, 'jobFind.year': 0 });
+    const tenure = (c: Partial<Character>, seed: string) => live({ home: 'parents', age: 25, ...c }, ctx, {}, 2027, seed)[1];
+    const moved = seeds(1500).map((seed) => tenure({}, seed)).filter((r) => r.view.home.tenure === 'rent');
+    near(moved.length, 1500, 0.3);
+    const usual = live({}, ctx)[0].view;
+    expect(moved[0].view.money).toMatchObject({ home: usual.money.home, energy: usual.money.energy, living: usual.money.living });
+    expect(texts([moved[0]])).toEqual(["You move out of your parents' home and rent a flat for about €490 a month."]);
+    // Pay that covers the costs with their parents, but not a flat of their own.
+    for (const c of [{ pay: 900 }, { work: 'student', pay: 200, age: 19 }, { work: 'looking', pay: 200 }] as Partial<Character>[])
+      expect(seeds(200).some((seed) => tenure(c, seed).view.home.tenure !== 'parents')).toBe(false);
+    // Nobody who does not live with their parents is concerned.
+    expect(live({}, calm({ 'ordinary.leaveParents': 100 })).some((r) => texts([r]).join().includes('move out'))).toBe(false);
+  });
+
+  it('in a year with a new partner the move is told once', () => {
+    const [, year] = live({ home: 'parents', age: 25 }, calm({ 'ordinary.leaveParents': 100, 'ordinary.partnerUnder40': 100 }));
+    expect(texts([year])).toHaveLength(1);
+    expect(texts([year])[0]).toMatch(/^You meet someone and move in together in a rented flat/);
   });
 
   it('the sentence never says that more is missing than the basic costs, and the shortage stays visible', () => {
