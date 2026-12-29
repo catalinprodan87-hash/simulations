@@ -49,9 +49,11 @@ test('the question: six choices with their numbers, where they come from, and th
 for (const [name, size, big] of [
   ['320 px', { width: 320, height: 568 }, false],
   ['320 px with 200% text', { width: 320, height: 568 }, true],
+  ['a phone on its side', { width: 667, height: 375 }, false],
   ['1280 px', { width: 1280, height: 800 }, false],
 ] as const) {
-  test(`${name}: the question and the moves fit, in light and dark`, async ({ page }) => {
+  test(`${name}: the question and the moves fit, in light and dark`, async ({ page }, info) => {
+    test.skip(size.width === 667 && info.project.name === 'desktop', 'phone sizes');
     test.setTimeout(60_000);
     await page.setViewportSize(size);
     await live(page, { year: 2028 }, 'abc', { savings: 40_000 });
@@ -76,11 +78,27 @@ for (const [name, size, big] of [
   });
 }
 
-test('a move: the name follows it in every year, back in the past and at the end', async ({ page }) => {
+/** What the home on the map opens: the neighbourhood it names, and what housing takes from a month. */
+async function homeNow(page: Page) {
+  await page.locator('.maplabel[data-kind=home] button').press('Enter');
+  const card = page.locator('.mapcard');
+  const name = (await card.getByRole('heading', { name: /^Your home in/ }).textContent())!.replace('Your home in ', '');
+  const housing = Number((await card.getByRole('row', { name: /^Housing/ }).getByRole('cell').textContent())!.replace(/\D/g, ''));
+  await button(page, /^Back to \d{4}$/).last().click();
+  await expect(card).toHaveCount(0);
+  return { name, housing };
+}
+
+test('a move: name, map and money change together, and hold when looking back, leaving, at the end and when it is lived again', async ({ page }) => {
   test.setTimeout(90_000);
   const errors = watchErrors(page);
-  await live(page, { year: 2027 }, 'abc', { savings: 60_000, place: 'berceni' });
+  const map = (name: string) => page.getByRole('group', { name: `Map of ${name}`, exact: true });
+  await page.goto('./#/sim/mankind-2040');
+  await live(page, { year: 2027 }, 'abc', { savings: 60_000, place: 'berceni', partner: false, partnerPay: 0, children: [] });
   await expect(where(page)).toContainText('in Berceni');
+  await expect(map('Berceni')).toBeVisible();
+  const before = await homeNow(page);
+  expect(before.name).toBe('Berceni');
   await suggested(page);
   // Among the suggestions or among all other changes, whichever these lives give.
   const move = page.getByRole('heading', { name: /^Move to Obor/ });
@@ -93,21 +111,64 @@ test('a move: the name follows it in every year, back in the past and at the end
   await card.getByRole('button', { name: /^Choose/ }).click();
   await button(page, 'Next year').click();
   await expect(where(page)).toContainText('in Obor');
+  await expect(map('Obor')).toBeVisible();
   await expect(page.locator('.events__did')).toContainText('Obor');
+  const after = await homeNow(page);
+  expect(after.name).toBe('Obor');
+  // Someone alone who gave no rent pays the usual one of the neighbourhood, which the map of the city names.
+  await button(page, 'See the map of Bucharest').click();
+  const city = page.getByRole('dialog', { name: 'Bucharest in 2028' });
+  await city.getByRole('button', { name: /^Obor/ }).click();
+  const usual = Number((await city.locator('dd').first().textContent())!.match(/€([\d,]+)/)![1].replace(',', ''));
+  expect(Math.abs(after.housing - usual)).toBeLessThanOrEqual(5);
+  expect(after.housing).not.toBe(before.housing);
+  await page.keyboard.press('Escape');
+
   await button(page, 'Look at 2027').click();
   await expect(where(page)).toContainText('in Berceni');
+  await expect(map('Berceni')).toBeVisible();
+  expect(await homeNow(page)).toEqual(before);
   await button(page, 'Back to 2028').click();
   await expect(where(page)).toContainText('in Obor');
-  await page.evaluate(async () => {
+
+  // The browser's Back button leaves the game, and the way back finds the same home.
+  await page.goBack();
+  await page.getByRole('link', { name: /Back to my life/ }).click();
+  await expect(where(page)).toContainText('in Obor');
+  await expect(map('Obor')).toBeVisible();
+  expect(await homeNow(page)).toEqual(after);
+
+  const jump = (patch: object) => page.evaluate(async (patch) => {
     const s = await import(/* @vite-ignore */ '/simulations/src/life/session.ts' as string);
-    s.updateSession('mankind-2040', { year: 2040, stage: 'end' });
-  });
+    s.updateSession('mankind-2040', patch);
+  }, patch);
+  await jump({ year: 2040, stage: 'end' });
   await expect(page.locator('.end__title')).toContainText('Obor');
   await expect(page.getByText('Without your changes you would live in Berceni.')).toBeVisible();
   await expect(page.getByRole('row', { name: /^Where you live/ })).toContainText('Obor');
   // Nobody in this life ever lived there.
   await expect(page.locator('.end')).not.toContainText('Titan');
   await expectNoHorizontalScroll(page);
+
+  // The year of the move once more, without it.
+  await button(page, 'Look at 2027').click();
+  await button(page, 'Start again from 2027').click();
+  const dialog = page.getByRole('dialog', { name: 'Start again from 2027?' });
+  await expect(dialog.getByRole('listitem')).toHaveText(['2027: Move to Obor']);
+  await dialog.getByRole('button', { name: 'Start again from 2027' }).click();
+  expect(await homeNow(page)).toEqual(before);
+  await button(page, 'Next year').click();
+  await expect(page.locator('.hud__year')).toHaveText(/^2028/);
+  await expect(where(page)).toContainText('in Berceni');
+  await expect(map('Berceni')).toBeVisible();
+  const stayed = await homeNow(page);
+  expect(stayed.name).toBe('Berceni');
+  expect(stayed.housing).not.toBe(after.housing);
+
+  // Nothing is kept on the device: a reload starts afresh, with no home left over.
+  await page.reload();
+  await expect(button(page, 'Create your character')).toBeVisible();
+  await expect(page.locator('.lifemap')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 

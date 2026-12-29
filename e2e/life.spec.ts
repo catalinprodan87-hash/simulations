@@ -1,21 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
-import { doubleText, expectNoHorizontalScroll, expectNoTextCutOff, expectTouchTargets, snapshot, watchErrors } from './checks';
+import { doubleText, expectNoHorizontalScroll, expectNoTextCutOff, expectTouchTargets, snapshot, tabTo, watchErrors } from './checks';
 import { useTestLife } from './life-data';
 import { live, without3d } from './life-session';
 import { useRealFonts } from './realFonts';
 
 const isPhone = (page: Page) => (page.viewportSize()?.width ?? 0) < 768;
 const year = (page: Page) => page.locator('.hud__year');
-
-/** Tab until the focus is on something with this name. */
-async function tabTo(page: Page, name: RegExp) {
-  for (let i = 0; i < 80; i++) {
-    await page.keyboard.press('Tab');
-    const at = await page.evaluate(() => (document.activeElement?.getAttribute('aria-label') || document.activeElement?.textContent) ?? '');
-    if (name.test(at.trim())) return;
-  }
-  throw new Error(`Tab never reached ${name}`);
-}
 
 test.beforeEach(async ({ page }) => {
   await useRealFonts(page);

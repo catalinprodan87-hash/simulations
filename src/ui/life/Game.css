@@ -65,14 +65,15 @@
   visibility: hidden;
 }
 
-/* The words stand in the part that nothing covers. */
+/* The words stand in the part that nothing covers. With too little room they start at its top and scroll. */
 .game__nomap {
   position: absolute;
   inset: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
   gap: 8px;
   text-align: center;
   font-weight: 600;
