@@ -22,6 +22,7 @@ import {
   KEY_INDICATORS,
   LAST_YEAR,
   LEVELS,
+  LIFE_FILES,
   RegistrySchema,
   SIM_FILES,
   YEARS,
@@ -41,6 +42,7 @@ import {
   type Story,
 } from '../src/data/schema';
 import { levelForZoom } from '../src/sim/level';
+import { checkLife, checkPlace, checkThings } from './validate-life';
 import { MOOD_LABELS, POP_AGE_LABELS, POP_JOB_LABELS } from '../src/ui/labels';
 
 export const MAX_UPDATE_CHARS = 280;
@@ -585,8 +587,21 @@ export function inspectSimulation(dir: string, options: ValidateOptions = {}): I
     if (stories[f])
       checkStory(futureFilePath(f, FUTURE_FILES.story.file), stories[f]!, { manifest, indicators: indicators[f], characters: characters[f] }, errors);
 
+  // A calculated life is optional for a simulation. Once one of its files is there, the others are listed as not written yet.
+  const hasLife = Object.values(LIFE_FILES).some((f) => fs.existsSync(path.join(dir, f.path)));
+  const optional = <T>(rel: string, l: Loaded<T>) => {
+    if (hasLife && l.status === 'absent') pending.push(rel);
+    return ok(l);
+  };
+  const life = optional(LIFE_FILES.life.path, readFile(dir, LIFE_FILES.life.path, LIFE_FILES.life.schema, errors));
+  if (life) checkLife(life, refs, errors);
+  const things = optional(LIFE_FILES.things.path, readFile(dir, LIFE_FILES.things.path, LIFE_FILES.things.schema, errors));
+  if (things) checkThings(things, headlines, errors);
+  const place = optional(LIFE_FILES.place.path, readFile(dir, LIFE_FILES.place.path, LIFE_FILES.place.schema, errors));
+  if (place) checkPlace(place, errors);
+
   if (sources) {
-    const cited = citedSourceIds([manifest, baseline, assumptions, reality, ...FUTURE_IDS.flatMap((f) => [indicators[f], headlines[f]])], sources.map((x) => x.id));
+    const cited = citedSourceIds([manifest, baseline, assumptions, life, reality, ...FUTURE_IDS.flatMap((f) => [indicators[f], headlines[f]])], sources.map((x) => x.id));
     for (const src of sources)
       if (!cited.has(src.id)) errors.push(`${SIM_FILES.sources.path}: source '${src.id}' is not cited by any number, note or reasoning`);
   }
@@ -597,6 +612,7 @@ export function inspectSimulation(dir: string, options: ValidateOptions = {}): I
     const files: [string, unknown][] = [
       [SIM_FILES.baseline.path, baseline],
       [SIM_FILES.realityCheck.path, reality],
+      [LIFE_FILES.life.path, life],
       ...FUTURE_IDS.map((f): [string, unknown] => [futureFilePath(f, FUTURE_FILES.indicators.file), indicators[f]]),
     ];
     for (const [file, doc] of files) errors.push(...noteProblems(file, doc, ids, asmIds));

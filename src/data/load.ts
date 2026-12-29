@@ -2,11 +2,15 @@ import type { z } from 'zod';
 import {
   FUTURE_FILES,
   FUTURE_IDS,
+  LIFE_FILES,
   SIM_FILES,
   describeIssues,
   futureFilePath,
   type FutureData,
+  type CityThingDef,
   type FutureId,
+  type LifeData,
+  type Place,
   type SimulationData,
 } from './schema';
 
@@ -55,22 +59,46 @@ async function loadFuture(base: string, future: FutureId): Promise<FutureData> {
   };
 }
 
-const cache = new Map<string, Promise<SimulationData>>();
-
-/** Forget cached loads (tests). */
-export const clearSimulationCache = () => cache.clear();
-
-/** Load a simulation once per id; a failed load is evicted so the next call retries. */
-export function loadSimulation(id: string): Promise<SimulationData> {
+/** Load once per id; a failed load is evicted so the next call retries. */
+function cached<T>(cache: Map<string, Promise<T>>, id: string, load: (id: string) => Promise<T>): Promise<T> {
   let p = cache.get(id);
   if (!p) {
-    p = fetchSimulation(id);
+    p = load(id);
     cache.set(id, p);
     p.catch(() => {
       if (cache.get(id) === p) cache.delete(id);
     });
   }
   return p;
+}
+
+const cache = new Map<string, Promise<SimulationData>>();
+const lifeCache = new Map<string, Promise<LifeBundle>>();
+
+/** Forget cached loads (tests). */
+export const clearSimulationCache = () => {
+  cache.clear();
+  lifeCache.clear();
+};
+
+/** Load a simulation once per id; a failed load is evicted so the next call retries. */
+export const loadSimulation = (id: string): Promise<SimulationData> => cached(cache, id, fetchSimulation);
+
+/** The data of a calculated life. */
+export type LifeBundle = { life: LifeData; things: CityThingDef[]; place: Place };
+
+/** Load the life model's files, once per simulation. Rejects when one is missing or invalid. */
+export const loadLife = (id: string): Promise<LifeBundle> => cached(lifeCache, id, fetchLife);
+
+async function fetchLife(id: string): Promise<LifeBundle> {
+  const base = simulationBaseUrl(id);
+  const need = async <S extends z.ZodTypeAny>(f: { path: string; schema: S }): Promise<z.infer<S>> => {
+    const data = await fetchJson(base, f.path, f.schema);
+    if (data === undefined) throw new Error(`${f.path} missing for simulation "${id}"`);
+    return data;
+  };
+  const [life, things, place] = await Promise.all([need(LIFE_FILES.life), need(LIFE_FILES.things), need(LIFE_FILES.place)]);
+  return { life, things, place };
 }
 
 /** The simulation has no manifest: the id in the address is wrong or the simulation does not exist. */

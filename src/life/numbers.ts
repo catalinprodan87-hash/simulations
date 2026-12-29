@@ -1,0 +1,252 @@
+/*
+ * The personal numbers behind a calculated life (Your 2040). This list is the contract between the research
+ * (public/simulations/<id>/life.json), the life model (src/life) and the data check: every id here must be in the
+ * data file with a low, middle and high value, a confidence label and a source or an assumption.
+ *
+ * Money is in 2026 euros, after tax. City numbers (rent, unemployment, automation, energy...) are not here: they come
+ * from the future's own indicators.
+ *
+ * spread
+ *   'people'  low, middle and high are how people differ (about the 10th, 50th and 90th of 100 people).
+ *             Each life draws its own value.
+ *   'average' low and high say how unsure the average is. Every life uses the middle; the range is shown to the reader.
+ */
+export type Spread = 'people' | 'average';
+export type NumberSpec = { unit: string; spread: Spread; what: string };
+
+const avg = (unit: string, what: string): NumberSpec => ({ unit, spread: 'average', what });
+const ppl = (unit: string, what: string): NumberSpec => ({ unit, spread: 'people', what });
+
+const MONTH = '€ a month';
+const YEARLY = '% a year';
+const HOURS = 'hours a week';
+const POINTS = 'points, 0 to 100';
+
+export const LIFE_NUMBERS = {
+  // ---------------------------------------------------------------- pay
+  'pay.office': ppl(MONTH, 'Net full-time pay in Bucharest, office and administration'),
+  'pay.tech': ppl(MONTH, 'Net full-time pay in Bucharest, IT and engineering'),
+  'pay.trades': ppl(MONTH, 'Net full-time pay in Bucharest, construction, repair and manufacturing'),
+  'pay.transport': ppl(MONTH, 'Net full-time pay in Bucharest, transport and storage'),
+  'pay.care': ppl(MONTH, 'Net full-time pay in Bucharest, health and social care'),
+  'pay.education': ppl(MONTH, 'Net full-time pay in Bucharest, education'),
+  'pay.services': ppl(MONTH, 'Net full-time pay in Bucharest, shops, hotels, restaurants and personal services'),
+  'pay.public': ppl(MONTH, 'Net full-time pay in Bucharest, public administration'),
+  'pay.womenGap': avg('%', "How much lower women's average pay is than men's in Romania"),
+  'pay.pensionShare': avg('%', 'First state pension as a share of the last net pay'),
+  'pay.benefit': avg(MONTH, 'Unemployment benefit'),
+  'pay.benefitMonths': avg('months', 'How long unemployment benefit is paid'),
+  'pay.growthPass': avg('%', 'Share of the growth in GDP per person that reaches real pay'),
+  'pay.aiDrag': avg('%', 'Change in pay when tasks done by machines rise by 10 points, for work fully exposed to them (minus = lower)'),
+  'pay.yearLuck': ppl('%', "How one person's real pay moves in a year, compared with the average for that work"),
+  'exposure.office': avg('%', 'Share of the tasks in office work that AI and machines could take over'),
+  'exposure.tech': avg('%', 'The same, IT and engineering'),
+  'exposure.trades': avg('%', 'The same, construction, repair and manufacturing'),
+  'exposure.transport': avg('%', 'The same, transport and storage'),
+  'exposure.care': avg('%', 'The same, health and social care'),
+  'exposure.education': avg('%', 'The same, education'),
+  'exposure.services': avg('%', 'The same, shops and services'),
+  'exposure.public': avg('%', 'The same, public administration'),
+
+  // ---------------------------------------------------------------- keeping and finding work
+  'jobLoss.base': avg(YEARLY, 'Employees in Bucharest or Romania who lose their job (not by choice)'),
+  'jobLoss.under30': avg('times', 'Risk under 30, compared with the average'),
+  'jobLoss.over50': avg('times', 'Risk from 50, compared with the average'),
+  'jobLoss.public': avg('times', 'Risk in public administration, education and health, compared with the average'),
+  'jobLoss.unemploymentPass': avg('%', 'Rise in the risk when unemployment rises by 10% of its level (3.0 to 3.3)'),
+  'jobLoss.aiPass': avg('%', 'Rise in the risk when tasks done by machines rise by 10 points, for work fully exposed to them'),
+  'jobFind.year': avg('%', 'People out of work who find work within a year'),
+  'jobFind.over50': avg('times', 'The same from 50, compared with the average'),
+  'jobFind.unemploymentPass': avg('%', 'Fall in the chance when unemployment rises by 10% of its level'),
+  'jobFind.payChange': ppl('%', 'Pay in the new job after losing one, compared with the old one'),
+  'student.finishAge': avg('years', 'Age at the end of university studies'),
+  'retire.ageMan': avg('years', 'Legal retirement age, men'),
+  'retire.ageWoman2026': avg('years', 'Legal retirement age, women, in 2026'),
+  'retire.ageWoman2035': avg('years', 'Legal retirement age, women, from 2035'),
+
+  // ---------------------------------------------------------------- costs
+  'cost.adult': avg(MONTH, 'Basic living costs of the first adult, without rent, loan and energy'),
+  'cost.secondAdult': avg('%', "A second adult's basic costs, as a share of the first's"),
+  'cost.child': avg('%', "A child's basic costs, as a share of the first adult's"),
+  'cost.energy': avg(MONTH, 'Energy bill of a two-room flat in 2026'),
+  'cost.ownHome': avg(MONTH, 'Building costs, repairs, tax and insurance of a flat you own'),
+  'cost.withParents': avg(MONTH, 'What an adult living with parents pays towards the home'),
+  'cost.savedShare': ppl('%', 'Share of the money left after basic costs that people really save'),
+  'cost.inflation': avg(YEARLY, 'Average inflation 2027 to 2040, to turn loan rates into real ones'),
+  'savings.realReturn': avg(YEARLY, 'Return on savings after inflation'),
+
+  // ---------------------------------------------------------------- home
+  'rent.titan': avg('%', 'Rent of a two-room flat in Titan, as a share of the city average rent in the data'),
+  'rent.family': avg('%', 'How much more a flat costs to rent with children at home'),
+  'home.price': avg('€', 'Price of a two-room flat in Titan in 2026'),
+  'home.family': avg('%', 'How much more a flat for a family with children costs to buy'),
+  'home.priceFollowsRent': avg('%', 'Share of a change in rents that also shows in home prices'),
+  'home.buyFees': avg('%', 'Notary, bank and agent costs when buying, as a share of the price'),
+  'home.sellFees': avg('%', 'Costs when selling, as a share of the price'),
+  'loan.deposit': avg('%', 'Own money needed for a home loan, as a share of the price'),
+  'loan.rate': avg(YEARLY, 'Interest on a home loan in lei, long-run average'),
+  'loan.years': avg('years', 'Length of a home loan'),
+  'loan.maxShare': avg('%', 'Largest share of net income the monthly payment may take'),
+  'loan.maxAge': avg('years', 'Oldest age at which the loan must be paid back'),
+  'loan.leftToday': avg('%', 'Share of the price that people with a home loan today still owe'),
+
+  // ---------------------------------------------------------------- health and death
+  'illness.under30': avg(YEARLY, 'New long-lasting illness that limits daily life, under 30'),
+  'illness.30to44': avg(YEARLY, 'The same, 30 to 44'),
+  'illness.45to59': avg(YEARLY, 'The same, 45 to 59'),
+  'illness.60plus': avg(YEARLY, 'The same, 60 and over'),
+  'illness.women': avg('times', "Women's risk compared with the average of women and men"),
+  'illness.airPass': avg('%', 'Rise in the risk when fine dust (PM2.5) is 5 µg/m³ higher'),
+  'illness.payLoss': ppl('%', 'Pay lost after a long-lasting illness'),
+  'illness.stopWork': avg('%', 'People who stop working within a year of a long-lasting illness'),
+  'death.man18to29': avg('per 1,000 a year', 'Deaths, men 18 to 29, Romania'),
+  'death.man30to44': avg('per 1,000 a year', 'Deaths, men 30 to 44'),
+  'death.man45to59': avg('per 1,000 a year', 'Deaths, men 45 to 59'),
+  'death.man60to69': avg('per 1,000 a year', 'Deaths, men 60 to 69'),
+  'death.man70to79': avg('per 1,000 a year', 'Deaths, men 70 to 79'),
+  'death.man80plus': avg('per 1,000 a year', 'Deaths, men 80 and over'),
+  'death.woman18to29': avg('per 1,000 a year', 'Deaths, women 18 to 29'),
+  'death.woman30to44': avg('per 1,000 a year', 'Deaths, women 30 to 44'),
+  'death.woman45to59': avg('per 1,000 a year', 'Deaths, women 45 to 59'),
+  'death.woman60to69': avg('per 1,000 a year', 'Deaths, women 60 to 69'),
+  'death.woman70to79': avg('per 1,000 a year', 'Deaths, women 70 to 79'),
+  'death.woman80plus': avg('per 1,000 a year', 'Deaths, women 80 and over'),
+  'parents.motherOlder': avg('years', 'How much older a mother is than her child, on average'),
+  'parents.fatherOlder': avg('years', 'How much older a father is than his child, on average'),
+
+  // ---------------------------------------------------------------- partner and children
+  'separation.under40': avg(YEARLY, 'Couples living together who separate, under 40'),
+  'separation.over40': avg(YEARLY, 'Couples living together who separate, from 40'),
+  'separation.childrenStayWoman': avg('%', 'After a separation, children who live mostly with their mother'),
+  'separation.oneChild': avg('%', 'Share of net pay a parent living apart pays for one child'),
+  'separation.twoChildren': avg('%', 'The same, two children'),
+  'separation.threeChildren': avg('%', 'The same, three or more children'),
+  'conceive.under30': avg('%', 'Couples trying for a child who have one within about a year, woman under 30'),
+  'conceive.30to34': avg('%', 'The same, woman 30 to 34'),
+  'conceive.35to39': avg('%', 'The same, woman 35 to 39'),
+  'conceive.40to44': avg('%', 'The same, woman 40 to 44'),
+  'child.hoursWoman': avg(HOURS, 'Extra unpaid work of a mother with a child under 7'),
+  'child.hoursMan': avg(HOURS, 'Extra unpaid work of a father with a child under 7'),
+  'child.olderShare': avg('%', 'Care for a child of 7 to 17, as a share of the care for a child under 7'),
+  'child.payWoman': avg('%', "Change in a mother's pay after a birth, average over the next ten years"),
+  'child.payMan': avg('%', "Change in a father's pay after a birth, average over the next ten years"),
+
+  // ---------------------------------------------------------------- time
+  'time.personal': avg(HOURS, 'Sleep, meals and personal care'),
+  'time.work': avg(HOURS, 'Paid working hours in a full-time job'),
+  'time.houseworkWoman': avg(HOURS, 'Housework of a woman, without child care'),
+  'time.houseworkMan': avg(HOURS, 'Housework of a man, without child care'),
+
+  // ---------------------------------------------------------------- worded levels (family, friends, learning, feeling safe)
+  'family.start': avg(POINTS, 'Closeness to family at the start, living alone'),
+  'family.partner': avg('points', 'Closeness added by living with a partner'),
+  'family.child': avg('points', 'Closeness added by a child at home (counted for two at most)'),
+  'family.abroad': avg('points', 'Change in closeness while living abroad'),
+  'friends.start': avg(POINTS, 'Closeness to friends at the start'),
+  'friends.perFreeHour': avg('points', 'Change for each free hour a week gained or lost since the start'),
+  'friends.lonelinessPass': avg('points', 'Change when the share of lonely people in the city rises by 1 point'),
+  'friends.abroad': avg('points', 'Change in closeness to friends in the first years abroad'),
+  'learning.start': avg(POINTS, 'Learning at the start'),
+  'safety.start': avg(POINTS, 'Feeling safe at the start'),
+  'safety.conflictPass': avg('points', 'Change when the conflict index near Romania rises by 10'),
+  'safety.savings': avg('points', 'Added by savings that cover three months of costs'),
+  'level.fade': avg(YEARLY, 'How much of a gain in closeness or learning fades each year when nothing is done'),
+
+  // ---------------------------------------------------------------- what counts as a change ("changed little" below it)
+  'little.money': avg(MONTH, 'Smallest difference in money left that counts'),
+  'little.work': avg('points', 'Smallest difference in the yearly chance of having work that counts'),
+  'little.time': avg(HOURS, 'Smallest difference in free time that counts'),
+  'little.home': avg('points', 'Smallest difference in the share of the home you own that counts'),
+  'little.health': avg('points', 'Smallest difference in the share of years without a long-lasting illness that counts'),
+  'little.level': avg('points', 'Smallest difference in a worded level that counts'),
+
+  // ---------------------------------------------------------------- what people ordinarily do in a year (for the 100 lives)
+  'ordinary.birthUnder30': avg(YEARLY, 'Couples living together who have a child, woman under 30, Bucharest'),
+  'ordinary.birth30to34': avg(YEARLY, 'The same, woman 30 to 34'),
+  'ordinary.birth35to39': avg(YEARLY, 'The same, woman 35 to 39'),
+  'ordinary.birth40to44': avg(YEARLY, 'The same, woman 40 to 44'),
+  'ordinary.partnerUnder40': avg(YEARLY, 'Single people who start living with a partner, under 40'),
+  'ordinary.partnerOver40': avg(YEARLY, 'The same, from 40'),
+  'ordinary.jobChange': avg(YEARLY, 'Employees who move to a new employer by choice'),
+  'ordinary.buy': avg(YEARLY, 'Tenants and adults living with parents who buy a home'),
+  'ordinary.abroadUnder40': avg(YEARLY, 'Adults in Bucharest who move abroad, under 40'),
+  'ordinary.abroadOver40': avg(YEARLY, 'The same, from 40'),
+  'ordinary.course': avg(YEARLY, 'Adults who finish a longer job training course'),
+
+  // ---------------------------------------------------------------- actions: what they cost, how often they work, what they change
+  'act.course.cost': avg('€', 'Price of a longer evening course in digital or AI skills'),
+  'act.course.hours': avg(HOURS, 'Time it takes, for one year'),
+  'act.course.finish': avg('%', 'People who finish it'),
+  'act.course.pay': ppl('%', 'Change in pay for those who finish'),
+  'act.course.jobLoss': avg('%', 'Change in the risk of losing the job for those who finish (minus = lower)'),
+  'act.course.learning': avg('points', 'Change in learning'),
+  'act.switch.works': avg('%', 'People who manage to move to another kind of work within a year'),
+  'act.switch.pay': ppl('%', 'Change in pay when moving to another kind of work'),
+  'act.raise.works': avg('%', 'People actively looking who find a better-paid job within a year'),
+  'act.raise.pay': ppl('%', 'Change in pay when changing employer by choice'),
+  'act.raise.hours': ppl(HOURS, 'Change in working hours in the new job'),
+  'act.raise.newJobRisk': avg('times', 'Risk of losing the job in the first year with a new employer, compared with later'),
+  'act.fourday.works': avg('%', 'People who ask for a four-day week with less pay and get it'),
+  'act.remote.works': avg('%', 'People in office, tech, public or education work who ask to work from home and get it'),
+  'act.remote.days': avg('days a week', 'Days at home'),
+  'act.remote.friends': avg('points', 'Change in closeness to friends'),
+  'act.smaller.rent': avg('%', 'Change in rent when moving to a cheaper flat nearby'),
+  'act.smaller.cost': avg('€', 'Cost of moving house in the city'),
+  'act.insulate.cost': avg('€', 'Insulating a flat (windows and walls), own share'),
+  'act.insulate.energy': ppl('%', 'Change in the energy bill'),
+  'act.meet.times': avg('times', 'Chance of finding a partner in a year when making time for it, compared with not'),
+  'act.meet.hours': avg(HOURS, 'Time it takes'),
+  'act.together.hours': avg(HOURS, 'One evening a week for family'),
+  'act.together.family': ppl('points', 'Change in closeness to family'),
+  'act.club.hours': avg(HOURS, 'Time in a club or as a volunteer'),
+  'act.club.keepsUp': avg('%', 'People still taking part after a year'),
+  'act.club.friends': ppl('points', 'Change in closeness to friends for those who keep it up'),
+  'act.sport.hours': avg(HOURS, 'Time for running or similar twice a week'),
+  'act.sport.keepsUp': avg('%', 'People still doing it after a year'),
+  'act.sport.illness': avg('%', 'Change in the risk of a long-lasting illness for those who keep it up (minus = lower)'),
+  'act.check.cost': avg('€', 'A full private health check'),
+  'act.check.illness': avg('%', 'Change in the risk of a long-lasting illness after a general health check (minus = lower)'),
+  'act.save.keepsUp': avg('%', 'People who keep a budget going after a year'),
+  'act.save.cut': ppl('%', 'Change in basic living costs for those who keep it up'),
+  'act.side.cost': avg('€', 'Money to start a small business on the side'),
+  'act.side.hours': avg(HOURS, 'Time it takes'),
+  'act.side.closes': avg(YEARLY, 'New small businesses in Romania that close'),
+  'act.side.income': ppl(MONTH, 'Net income from a small side business while it runs'),
+  'act.ready.cost': avg('€', 'Water, food, light and medicine for a few days'),
+  'act.ready.safety': avg('points', 'Change in feeling safe'),
+  'act.hobby.cost': avg('€', 'A year of a hobby course'),
+  'act.hobby.hours': avg(HOURS, 'Time it takes'),
+  'act.hobby.keepsUp': avg('%', 'People still doing it after a year'),
+  'act.hobby.learning': ppl('points', 'Change in learning for those who keep it up'),
+  'act.abroad.cost': avg('€', 'Cost of moving to western Europe'),
+  'act.abroad.job': avg('%', 'Romanians who have work in western Europe within a year of arriving'),
+  'act.abroad.pay': ppl('times', 'Net pay in western Europe compared with Bucharest, for Romanians in similar work'),
+  'act.abroad.living': avg('times', 'Basic living costs in western Europe compared with Bucharest'),
+  'act.abroad.rent': avg('times', 'Rent in western Europe compared with Bucharest'),
+  'act.abroad.returns': avg(YEARLY, 'Romanians abroad who come back'),
+  'act.back.cost': avg('€', 'Cost of moving back'),
+  'act.back.pay': ppl('%', 'Pay after coming back, compared with people who never left'),
+} as const satisfies Record<string, NumberSpec>;
+
+export type LifeNumberId = keyof typeof LIFE_NUMBERS;
+export const LIFE_NUMBER_IDS = Object.keys(LIFE_NUMBERS) as LifeNumberId[];
+
+/** What someone can choose. An action the research cannot support is listed in life.json `droppedActions` and never offered. */
+export const ACTION_IDS = [
+  'course', 'switch', 'raise', 'fourday', 'remote', 'buy', 'sell', 'smaller', 'insulate', 'child', 'meet',
+  'together', 'club', 'sport', 'check', 'save', 'side', 'ready', 'abroad', 'back', 'hobby',
+] as const;
+export type ActionId = (typeof ACTION_IDS)[number];
+
+/** The number ids an action needs of its own; they may be missing only when the action is dropped. */
+export const actionNumberIds = (action: string): LifeNumberId[] => LIFE_NUMBER_IDS.filter((id) => id.startsWith(`act.${action}.`));
+
+/** Example spots in the neighbourhood: where you start, a cheaper flat, a flat you buy. 'abroad' keeps the map on the last one. */
+export const HOME_SPOTS = ['start', 'cheaper', 'bought'] as const;
+export type HomeSpot = (typeof HOME_SPOTS)[number];
+
+/** What a city object looks like on the map. Each one in city-things.json is tied to a headline. */
+export const THING_KINDS = [
+  'cowork', 'cooling', 'robots', 'shelter', 'march', 'food', 'bus', 'school', 'flood', 'nursery', 'club', 'clinic', 'solar', 'trees', 'homes',
+] as const;
+export type ThingKind = (typeof THING_KINDS)[number];

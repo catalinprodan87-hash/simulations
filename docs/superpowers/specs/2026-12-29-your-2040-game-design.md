@@ -1,6 +1,6 @@
 # Your 2040, the game: design and versions
 
-Status: waiting for the user's confirmation. Date: 29 Dec 2026.
+Status: approved by the user on 29 Dec 2026. Plan: docs/superpowers/plans/2026-12-29-your-2040-v1-plan.md.
 Replaces section 12.2 (Your 2040) of the first design, and its non-goals "a 3D, game-style world" and "stepping in" as far as the visitor's **own life** goes. Nobody can change the world's events.
 
 ## 1. What and why
@@ -82,7 +82,7 @@ These are reasons to recheck data and assumptions, not targets. If researched nu
 | **3. Your people** | Partner, children and parents as characters with their own events; an "And if?" test, such as losing your job in 2030; saving a life on your device, only if you choose to; read aloud |
 | **4. Beyond Bucharest** | Other Romanian cities, real data for the main countries Romanians move to, a look inside your home |
 
-Each version is complete, goes live only after the full test, and is followed by the user's feedback before the next one is planned.
+Each version is complete, is fully reviewed and tested by Claude so the user doesn't have to (user's rule, 29 Dec 2026), goes live only after that, and is followed by the user's feedback before the next one is planned.
 
 ## 9. How version 1 is built
 | Wave | At the same time | Then |

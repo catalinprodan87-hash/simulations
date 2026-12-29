@@ -16,7 +16,7 @@ In the user's words: "the outcome it's not positive and not negative, it's based
 - If a task would need anything outside these rules, stop and ask.
 
 ## Project
-- Goal since 29 Dec 2026: **Your 2040 is the main feature**, a game-like life you live year by year in 3D Bucharest. Story mode, Explore, Compare, Reality check and How this works stay. Design (where it differs from the older ones, this one counts): docs/superpowers/specs/2026-12-29-your-2040-game-design.md
+- Goal since 29 Dec 2026: **Your 2040 is the main feature**, a game-like life you live year by year in 3D Bucharest. Story mode, Explore, Compare, Reality check and How this works stay. Design (where it differs from the older ones, this one counts): docs/superpowers/specs/2026-12-29-your-2040-game-design.md and docs/superpowers/plans/2026-12-29-your-2040-v1-plan.md
 - Design: docs/superpowers/specs/2026-12-01-mankind-2040-design.md
 - Plan: docs/superpowers/plans/2026-12-01-mankind-2040-plan.md
 - Look of the app (Almanac restyle; where it differs from the first design, this one counts): docs/superpowers/specs/2026-12-08-almanac-restyle-design.md and docs/superpowers/plans/2026-12-26-almanac-restyle-plan.md
@@ -31,6 +31,7 @@ In the user's words: "the outcome it's not positive and not negative, it's based
 ## Finishing work (always apply)
 - Fix every review finding (Critical, Important and Minor) before proposing or starting the next task. If a finding cannot or should not be fixed, say why and ask the user.
 - Before anything is pushed or merged to `main`, run the quick gate yourself: `npm run check` (unit tests, then the build, which also runs the data checks and the type-check, then the browser checks at both sizes; about 6 to 7 minutes in a cloud session). Push to `main` only when it passes. If it fails, fix the cause and run it again; never weaken a test to pass.
+- After every version of Your 2040 is built (1 to 4 in the game design), do the full review and testing yourself, so the user doesn't have to: an independent review of the whole version, the full `tester` agent, playing complete lives in the browser at phone and desktop size, and every finding fixed. Only then hand it over, saying what was tested and what could not be.
 - The full `tester` agent (.claude/agents/tester.md) is slow (it hunts for missing tests and smoke-tests every route). Run it only when the user asks for a full test, or before a release (the app is called finished, or a big milestone such as the end of the plan).
 
 ## Commands

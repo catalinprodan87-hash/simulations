@@ -72,6 +72,17 @@ sources.json entry: `{id, title, publisher, year, url}`.
 - Written to the reader in every field, snapshots included ("You live alone", not "Lives alone"). Shared wording: healthy = "Good, no chronic illness"; homes "Your own flat" / "A rented flat"; working hours belong in the job, not health. Straight apostrophes.
 - Happiness is plausible against that place's final-year happiness indicator in that future; the average across a place's archetypes stays within about ±0.5 of it.
 
+## 7a. Calculated lives (Your 2040, the game)
+- The reader's own life is calculated from `life.json`, the future's city numbers and luck; it is not written. The texts around it only say what the model did.
+- **The outcome is neither positive nor negative.** It follows from data and the best stated assumptions. Good choices can end badly and bad ones well, as often as the data says. If a result looks too good, too bad or too tidy, check the number behind it; never adjust the result, and never add a number, rule or text to balance it.
+- Every number in `life.json` has a low, middle and high value, a `confidence`, a `source` or an `assumption`, and a `note` with the arithmetic. `spread` in `src/life/numbers.ts` says whether the range is how people differ or how unsure the average is.
+- Effects of actions come from studies of what happens to people who do it, not from what should happen. Prefer trials and register data over surveys of the willing; people who choose something often differ from those who don't, so say so and use the lower, corrected effect. An effect near zero stays near zero. No usable data: drop the action and give the reason.
+- Decisions happen only when the reader makes them. Chance happens unasked: job loss, illness, separation, deaths around you, prices. The reader never dies; the 100 lives can, and the app says how many did.
+- Never state a fact about the reader's family that they did not give (such as living parents).
+- Text: "you", one plain sentence per event, what happened and nothing more. No comfort, praise, blame, lesson, irony or drama; no "unfortunately", "luckily", "finally", "at last". The same tone for a job lost and a job found.
+- A suggestion says why now (a number), what it costs, and its result out of 100 lives, hurt included. Never "you should", never advice on health, law or money.
+- Objects on the map stand for a news item in the data, at an example spot, and say so. No real school, clinic or shop is shown closing.
+
 ## 8. Style
 - English, plain and concrete. Numbers with units. No moralising, no partisan framing; describe what happens and to whom.
 - Treat politics, war and other sensitive topics evenhandedly and factually.

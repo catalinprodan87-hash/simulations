@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { ACTION_IDS, THING_KINDS, type LifeNumberId } from '../life/numbers';
 
 /*
  * Data shapes for a simulation in the Simulations shell (spec §8).
@@ -288,6 +289,65 @@ export const FUTURE_FILES = {
   characters: { file: 'characters.json', schema: z.array(CharacterSchema) },
   populationMix: { file: 'population-mix.json', schema: z.array(PopulationMixSchema) },
   story: { file: 'story.json', schema: StorySchema },
+} as const;
+
+/** One personal number of the life model: its range, label and where it comes from. */
+export const LifeNumberSchema = z.object({
+  id: nonEmpty,
+  low: z.number().finite(),
+  mid: z.number().finite(),
+  high: z.number().finite(),
+  confidence: z.enum(CONFIDENCE),
+  source: z.string().optional(),
+  assumption: z.string().optional(),
+  /** How the value follows from the source, in one or two sentences. */
+  note: nonEmpty,
+});
+export type LifeNumber = Omit<z.infer<typeof LifeNumberSchema>, 'id'> & { id: LifeNumberId };
+
+/** life.json: every number in src/life/numbers.ts, and the actions the research could not support. */
+export const LifeDataSchema = z.object({
+  numbers: z.array(LifeNumberSchema),
+  droppedActions: z.array(z.object({ id: z.enum(ACTION_IDS), reason: nonEmpty })),
+});
+export type LifeData = z.infer<typeof LifeDataSchema>;
+
+/** city-things.json: objects on the neighbourhood map, each tied to one Bucharest headline of its future. */
+export const CityThingDefSchema = z.object({
+  id: nonEmpty,
+  kind: z.enum(THING_KINDS),
+  future: futureId,
+  label: z.string().min(1).max(30),
+  /** First and (optional) last year it stands there. */
+  from: z.number().int().min(FIRST_YEAR).max(LAST_YEAR),
+  to: z.number().int().min(FIRST_YEAR).max(LAST_YEAR).optional(),
+  /** Exact title of the headline; its year is `from`. */
+  headline: nonEmpty,
+});
+export type CityThingDef = z.infer<typeof CityThingDefSchema>;
+
+const metres = z.tuple([z.number().finite(), z.number().finite()]);
+/** places/<id>.json: a neighbourhood prepared from OpenStreetMap, in metres from its centre (x east, y north). */
+export const PlaceSchema = z.object({
+  id: nonEmpty,
+  name: nonEmpty,
+  attribution: nonEmpty,
+  centre: lngLat,
+  buildings: z.array(z.object({ ring: z.array(metres).min(3), height: z.number().positive() })),
+  roads: z.array(z.object({ line: z.array(metres).min(2), width: z.number().positive() })),
+  parks: z.array(z.array(metres).min(3)),
+  water: z.array(z.array(metres).min(3)),
+  /** Index of the example building for each home spot. */
+  homes: z.object({ start: z.number().int().min(0), cheaper: z.number().int().min(0), bought: z.number().int().min(0) }),
+  metro: metres,
+});
+export type Place = z.infer<typeof PlaceSchema>;
+
+/** Data of a calculated life. Loaded only by the screens that need it. */
+export const LIFE_FILES = {
+  life: { path: 'life.json', schema: LifeDataSchema },
+  things: { path: 'city-things.json', schema: z.array(CityThingDefSchema) },
+  place: { path: 'places/titan.json', schema: PlaceSchema },
 } as const;
 
 export const futureFilePath = (future: FutureId, file: string) => `futures/${future}/${file}`;
