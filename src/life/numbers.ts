@@ -259,7 +259,7 @@ export const LIFE_NUMBER_IDS = Object.keys(LIFE_NUMBERS) as LifeNumberId[];
 
 /** What someone can choose. An action the research cannot support is listed in life.json `droppedActions` and never offered. */
 export const ACTION_IDS = [
-  'course', 'switch', 'raise', 'fourday', 'remote', 'buy', 'sell', 'smaller', 'insulate', 'child',
+  'course', 'switch', 'raise', 'fourday', 'remote', 'buy', 'sell', 'smaller', 'moveOut', 'insulate', 'child',
   'together', 'club', 'sport', 'check', 'save', 'side', 'abroad', 'back', 'hobby',
 ] as const;
 export type ActionId = (typeof ACTION_IDS)[number];

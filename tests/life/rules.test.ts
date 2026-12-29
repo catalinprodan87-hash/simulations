@@ -1,7 +1,7 @@
 // @vitest-environment node
 // Rules of the model that came out of its first independent review, each checked where nothing else happens.
 import { describe, expect, it } from 'vitest';
-import { FUTURE_IDS } from '../../src/data/schema';
+import { FUTURE_IDS, type Year } from '../../src/data/schema';
 import { actionCosts, actionWhy, optionsIn } from '../../src/life/actions';
 import { liveTo } from '../../src/life/engine';
 import { finding } from '../../src/life/engine/chances';
@@ -10,7 +10,7 @@ import { newRun, type State } from '../../src/life/engine/state';
 import { step } from '../../src/life/engine/step';
 import { start, viewOf } from '../../src/life/engine/view';
 import { moneyOf } from '../../src/life/engine/money';
-import { score } from '../../src/life/meters';
+import { describe as describeMeter, score } from '../../src/life/meters';
 import type { Character, Choices, LifeContext, YearRecord } from '../../src/life/types';
 import { CALM, TEST_VALUES, flatContext, person, testContext } from './testNumbers';
 
@@ -249,6 +249,8 @@ describe('what the reader tells about home and health', () => {
 });
 
 describe('living with parents, and costs that cannot be paid', () => {
+  const reasonIn = (c: Partial<Character>, ctx: LifeContext, choices: Choices = {}, year: Year = 2026) => optionsIn({ character: person(c), seed: 'x' }, ctx, choices, year).find((o) => o.id === 'moveOut')!.reason;
+
   it('an adult with their parents pays one amount for everything', () => {
     const ctx = calm({ 'cost.withParents': 210, 'cost.adult': 400, 'cost.child': 40 });
     const { money, home } = live({ home: 'parents', age: 24 }, ctx)[0].view;
@@ -257,23 +259,36 @@ describe('living with parents, and costs that cannot be paid', () => {
     expect(live({ home: 'parents', partner: true, partnerPay: 800, children: [2] }, ctx)[0].view.money.living).toBeCloseTo(2 * 210 + 160, 6);
   });
 
-  it('an adult with their parents moves out as often as the number says, when they could pay for it', () => {
-    const ctx = calm({ 'ordinary.leaveParents': 30, 'cost.adult': 400, 'jobFind.year': 0 });
-    const tenure = (c: Partial<Character>, seed: string) => live({ home: 'parents', age: 25, ...c }, ctx, {}, 2027, seed)[1];
-    const moved = seeds(1500).map((seed) => tenure({}, seed)).filter((r) => r.view.home.tenure === 'rent');
-    near(moved.length, 1500, 0.3);
-    const usual = live({}, ctx)[0].view;
-    expect(moved[0].view.money).toMatchObject({ home: usual.money.home, energy: usual.money.energy, living: usual.money.living });
-    expect(texts([moved[0]])).toEqual(["You move out of your parents' home and rent a flat for about €490 a month."]);
+  it("moving out alone is the reader's decision: it never happens unasked", () => {
+    const ctx = calm({ 'ordinary.leaveParents': 100, 'cost.adult': 400 });
+    expect(live({ home: 'parents', age: 25 }, ctx).every((r) => r.view.home.tenure === 'parents')).toBe(true);
+  });
+
+  it('someone who can pay for a flat can move out to one: usual rent, own costs, and the price of a move', () => {
+    const ctx = calm({ 'cost.adult': 400 });
+    const c: Partial<Character> = { home: 'parents', age: 25, savings: 3000 };
+    expect(reasonIn(c, ctx)).toBeUndefined();
+    const [before, after] = live(c, ctx, { 2026: 'moveOut' });
+    const usual = live({}, ctx)[1].view;
+    expect(after.action).toEqual({ id: 'moveOut', result: 'worked' });
+    expect(after.view.home.tenure).toBe('rent');
+    expect(after.view.money).toMatchObject({ home: usual.money.home, energy: usual.money.energy, living: usual.money.living, oneOff: mid('act.smaller.cost') });
+    expect(texts([after])).toEqual(["You move out of your parents' home and rent a flat for about €490 a month."]);
+    expect(actionCosts('moveOut', before.view, ctx).text).toBe('About €500 to move, then about €490 a month in rent, and energy and basic costs of your own.');
+    expect(actionWhy('moveOut', before.view, ctx, 2026).text).toBe(`Living with your parents costs you about €${mid('cost.withParents')} a month.`);
+  });
+
+  it('says plainly why moving out is not possible', () => {
+    const ctx = calm({ 'cost.adult': 400 });
     // Pay that covers the costs with their parents, but not a flat of their own.
     for (const c of [{ pay: 900 }, { work: 'student', pay: 200, age: 19 }, { work: 'looking', pay: 200 }] as Partial<Character>[])
-      expect(seeds(200).some((seed) => tenure(c, seed).view.home.tenure !== 'parents')).toBe(false);
-    // Nobody who does not live with their parents is concerned.
-    expect(live({}, calm({ 'ordinary.leaveParents': 100 })).some((r) => texts([r]).join().includes('move out'))).toBe(false);
+      expect(reasonIn({ home: 'parents', age: 25, savings: 3000, ...c }, ctx)).toMatch(/^You would be about €\d+ short each month after rent, energy and basic costs\.$/);
+    expect(reasonIn({}, ctx)).toBe('This is for people who live with their parents.');
+    expect(reasonIn({ home: 'parents', savings: 9000 }, ctx, { 2026: 'abroad' }, 2027)).toBe('You live abroad now.');
   });
 
   it('in a year with a new partner the move is told once', () => {
-    const [, year] = live({ home: 'parents', age: 25 }, calm({ 'ordinary.leaveParents': 100, 'ordinary.partnerUnder40': 100 }));
+    const [, year] = live({ home: 'parents', age: 25 }, calm({ 'ordinary.partnerUnder40': 100 }));
     expect(texts([year])).toHaveLength(1);
     expect(texts([year])[0]).toMatch(/^You meet someone and move in together in a rented flat/);
   });
@@ -342,6 +357,39 @@ describe('a new partner', () => {
 });
 
 describe('smaller rules', () => {
+  it('what is missing for a flat is said, also when both amounts round to the same', () => {
+    const ctx = calm();
+    const say = (savings: number) => optionsIn({ character: person({ savings, pay: 3000 }), seed: 'x' }, ctx, {}, 2026).find((o) => o.id === 'buy')!.reason;
+    const own = 1000 * Number(/€(\d+),\d00/.exec(say(0)!)![1]) + Number(/€\d+,(\d00)/.exec(say(0)!)![1]);
+    expect(say(0)).toMatch(/and have no savings\.$/);
+    // The exact amount lies within €50 of the rounded one.
+    const near = Array.from({ length: 101 }, (_, k) => own - 50 + k).map(say).filter((r) => r?.startsWith('You need'));
+    expect(near.length).toBeGreaterThan(0);
+    near.forEach((r) => expect(r).toMatch(/, (€\d+|a little) more than you have saved\.$/));
+    expect(near.join()).not.toContain('€0');
+  });
+
+  it('a choice that was not possible names its year and stops the play', () => {
+    const [, , year] = live({ home: 'rent' }, calm(), { 2027: 'sell' }, 2028);
+    expect(year.events).toEqual([expect.objectContaining({ kind: 'action', turning: true, text: 'What you chose in 2027 was not possible: you need to own your home first.' })]);
+  });
+
+  it('a few cents missing is not "€0 short"', () => {
+    const [{ view }] = live({});
+    const left = (v: number) => ({ ...view, abroad: false, money: { ...view.money, left: v } });
+    expect(describeMeter('money', left(-0.3)).main).toBe('€0 left each month');
+    expect(describeMeter('money', left(-3)).main).toBe('€5 short each month');
+    expect(actionWhy('save', left(-0.3), calm(), 2026).text).toBe('You have about €0 left each month.');
+    expect(actionWhy('back', left(-0.3), calm(), 2026).text).toBe('Abroad you have about €0 left each month.');
+  });
+
+  it('debt is told in one correct sentence', () => {
+    const told = [500, 900].flatMap((homePay) => live({ work: 'services', pay: 500, savings: 0, homePay }, calm(), {}, 2030)).flatMap((r) => r.events.filter((e) => e.kind === 'debt').map((e) => e.text));
+    expect(told).toHaveLength(2);
+    expect(told[0]).toMatch(/^What comes in is not enough: you live on about €[\d,]+ a month less than basic costs, and you owe about €[\d,]+\.$/);
+    expect(told[1]).toMatch(/^What comes in is not enough: nothing is left for basic costs of about €[\d,]+ a month, and you owe about €[\d,]+\.$/);
+  });
+
   it('full-time pay never falls below the minimum wage, which grows with average pay', () => {
     const over = { ...CALM, 'pay.minimum': 520, 'pay.growthPass': 100, 'pay.yearLuck': [-30, 0, 5] as [number, number, number] };
     for (const f of FUTURE_IDS) {

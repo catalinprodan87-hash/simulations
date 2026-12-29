@@ -18,7 +18,7 @@ import {
 } from './chances';
 import { averageGrowth, experience, experienceId, luckyKind, payGrowth, payIn } from './growth';
 import { HABITS, benefitFor, freeHours, moneyOf, ownIncome, owns, partnerIncome, partnerPensionFor, payLoan, pensionFor, priceIn, rentIn, savingsAfter, usedFree } from './money';
-import { CHILD_GROWN, OLDEST, byGender, retireAge, type Events, type Run, type State } from './state';
+import { CHILD_GROWN, OLDEST, byGender, retireAge, yearOf, type Events, type Run, type State } from './state';
 
 type Say = (kind: EventKind, turning: boolean, text: string, refs: Ref[]) => void;
 
@@ -51,7 +51,7 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
     const why = whyNot(run, s, choice);
     if (why) {
       action = { id: choice, result: 'notPossible' };
-      say?.('action', false, `What you chose is not possible this year: ${why.charAt(0).toLowerCase()}${why.slice(1)}`, []);
+      say?.('action', true, `What you chose in ${yearOf(i)} was not possible: ${why.charAt(0).toLowerCase()}${why.slice(1)}`, []);
     } else {
       did = choice;
       another = choice === 'switch' && s.status === 'out';
@@ -118,7 +118,6 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
   if (diesAt) s.alive = false;
 
   retire(run, s, say);
-  leaveParents(run, s, i, say);
 
   endHabits(run, s, i, did, say);
 
@@ -139,6 +138,8 @@ function ordinaryYear(run: Run, s: State, did: ActionId | undefined) {
   if (free('raise') && did !== 'switch' && s.status === 'working' && d('jobChange', i) < n('ordinary.jobChange') / 100) changeEmployer(run, s);
   // The rate is that of people who could pay for a home; `buy` does nothing for the others.
   if (free('buy') && did !== 'sell' && !s.abroad && !owns(s) && d('ordinaryBuy', i) < n('ordinary.buy') / 100) buy(run, s);
+  // The rate is that of adults with their parents who could pay for a rented flat.
+  if (free('moveOut') && s.tenure === 'parents' && d('leaveParents', i) < n('ordinary.leaveParents') / 100 && whyNot(run, s, 'moveOut') === null) act(run, s, 'moveOut', undefined);
   if (s.abroad) {
     if (free('back') && did !== 'abroad' && d('ordinaryBack', i) < n('act.abroad.returns') / 100) comeBack(run, s);
   } else if (free('abroad') && did !== 'back' && d('ordinaryAbroad', i) < n(abroadId(s.age)) / 100) {
@@ -256,7 +257,7 @@ function settle(run: Run, s: State, surplus: number, income: number, basics: num
   if (short && !s.short) {
     // When more is missing than the basic costs, bills stay unpaid too: the money left each month shows by how much.
     const less = after.short > basics + 60 ? `nothing is left for basic costs of about ${eur(basics / 12)} a month` : `you live on about ${eur(after.short / 12)} a month less than basic costs`;
-    say?.('debt', true, `${hadSavings ? 'Your savings are gone, and ' : 'What comes in is not enough: '}${less}${owing && !s.owing ? ` and owe about ${eur(s.savings)}` : ''}.`, refs);
+    say?.('debt', true, `${hadSavings ? 'Your savings are gone, and ' : 'What comes in is not enough: '}${less}${owing && !s.owing ? `, and you owe about ${eur(s.savings)}` : ''}.`, refs);
   } else if (owing && !s.owing) {
     say?.('debt', true, `${hadSavings ? 'Your savings are gone, and you' : 'You'} owe about ${eur(s.savings)}.`, refs);
   } else if (!owing && s.owing) {
@@ -295,20 +296,6 @@ function meetPartner(run: Run, s: State, i: number, age: number, say: Say | unde
   if (leaves) toRent(s);
   const money = out ? 'they have no paid work today' : `they bring in ${about(partnerIncome(run, s))} a month`;
   say?.('metPartner', true, `You meet someone and move in together${leaves ? ' in a rented flat' : ''}; ${money}.`, [...numbers(partnerId(age), 'ordinary.partnerWorks', `pay.${kind}`, ...(leaves ? (['rent.titan'] as const) : []))]);
-}
-
-/**
- * Someone who still lives with their parents moves out to a rented flat, when what comes in would cover the usual rent, energy and basic
- * costs there. Like meeting a partner it is chance, for the reader too: no choice in the app stands for it.
- */
-function leaveParents(run: Run, s: State, i: number, say: Say | undefined) {
-  if (s.tenure !== 'parents' || run.d('leaveParents', i) >= run.n('ordinary.leaveParents') / 100) return;
-  const out = { ...s };
-  toRent(out);
-  const month = moneyOf(run, out, s.i);
-  if (month.left < 0) return;
-  toRent(s);
-  say?.('movedOut', true, `You move out of your parents' home and rent a flat for ${about(month.home)} a month.`, [...numbers('ordinary.leaveParents', 'rent.titan', 'cost.adult'), ...city('avgRentEur')]);
 }
 
 /** The change in pay after a birth counts for each birth. */

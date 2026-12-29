@@ -23,7 +23,7 @@ export function describeMap(place: Place, input: MapInput): string {
   if (view.abroad) out.push('You live abroad. The map shows the home you left, with its windows dark.');
   else out.push(`Your home is yellow: ${SPOT[view.home.spot]}.`, household(view.household));
   if (commute(input)) out.push(view.work.status === 'student' ? 'A yellow line shows your way to classes, by metro.' : 'A yellow line shows your way to work, by metro.');
-  else if (!view.abroad && view.work.status === 'working') out.push('You work from home.');
+  else if (!view.abroad && view.work.status === 'working') out.push('You work from home part of the week.');
   if (without) out.push(without.abroad ? 'Without your changes you would live abroad.' : 'A dashed outline shows where you would live without your changes.');
   const named = things.map((t) => `${t.label} (${t.isNew ? 'new this year' : `since ${t.headline.year}`})`);
   out.push(named.length ? `From the news, at example spots: ${named.join(', ')}.` : 'No news items stand on the map this year.');

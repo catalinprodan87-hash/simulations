@@ -12,6 +12,9 @@ export function rounded(value: number): number {
 /** "€1,250", without a sign: the sentence around it says "short" or "less". */
 export const eur = (value: number): string => `€${Math.abs(rounded(value)).toLocaleString('en-GB')}`;
 
+/** Whether money left is said as "short": by the amount shown, so nobody reads "€0 short". */
+export const isShort = (left: number): boolean => rounded(left) < 0;
+
 /** "about €1,250", or "nothing" when it rounds to zero. */
 export const about = (value: number): string => (Math.abs(value) < 2.5 ? 'nothing' : `about ${eur(value)}`);
 

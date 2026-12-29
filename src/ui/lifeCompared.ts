@@ -35,13 +35,13 @@ export const COMPARED: Compared[] = [
   },
   {
     what: 'Tenants and people with parents who buy, a year',
-    game: ['1.8%', '1.8%', '1.9%'],
+    game: ['1.7%', '1.8%', '1.9%'],
     known: '2.9% without help from family, 4.2% in all (sales of 2025)',
     verdict: 'Does not fit: fewer buy in the game, because fewer can pay. Even if everyone who could pay bought at once, it would be 2.3%. Those who can pay buy and leave the group, and people who move out of their parents’ home have rent to pay and little saved.',
   },
   {
     what: 'Lived with parents in 2026 and still do in 2040',
-    game: ['18%', '20%', '17%'],
+    game: ['17%', '20%', '16%'],
     known: 'about 10% live with parents at 35 to 44',
     verdict: 'Higher in the game. It is not quite the same group: these people all lived with their parents in 2026.',
   },
