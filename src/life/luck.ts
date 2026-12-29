@@ -80,7 +80,5 @@ export const drawn = (n: LifeNumber, id: LifeNumberId, seed: string): number =>
 
 /** A new life's luck. */
 export function newSeed(): string {
-  const parts = new Uint32Array(2);
-  crypto.getRandomValues(parts);
-  return Array.from(parts, (p) => p.toString(36)).join('-');
+  return Array.from(crypto.getRandomValues(new Uint32Array(3)), (n) => n.toString(36)).join('-');
 }

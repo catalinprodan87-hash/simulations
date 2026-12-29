@@ -1,4 +1,4 @@
-import { FIRST_YEAR, YEARS } from './schema';
+import { FIRST_YEAR, YEARS } from './years';
 import type { Character, Confidence, FutureId, Headline, IndicatorDef, IndicatorPoint, Level, SimulationData, Year } from './schema';
 
 /** One point of an indicator, or undefined when the indicator, level, future or year is absent. */

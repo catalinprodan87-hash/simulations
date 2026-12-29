@@ -4,6 +4,7 @@
  */
 import { useSyncExternalStore } from 'react';
 import { FIRST_YEAR, LAST_YEAR, type FutureId, type Year } from '../data/schema';
+import { beforeYear } from './choices';
 import type { Character, Choices, Life } from './types';
 
 /** Where the reader is: the welcome page, the questions, the choice of a future, a year of the life, or 2040. */
@@ -77,8 +78,7 @@ export function lookAt(simId: string, year: Year): void {
 /** Live on from an earlier year: what was chosen or written from that year on is forgotten, the luck stays. */
 export function againFrom(simId: string, year: Year): void {
   const s = getSession(simId);
-  const before = <T>(by: Partial<Record<Year, T>>) => Object.fromEntries(Object.entries(by).filter(([y]) => Number(y) < year)) as Partial<Record<Year, T>>;
-  updateSession(simId, { stage: 'year', year, looking: undefined, choices: before(s.choices), notes: before(s.notes) });
+  updateSession(simId, { stage: 'year', year, looking: undefined, choices: beforeYear(s.choices, year), notes: beforeYear(s.notes, year) });
 }
 
 const subscribe = (l: () => void) => {

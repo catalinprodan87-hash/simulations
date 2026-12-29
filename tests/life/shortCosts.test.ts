@@ -25,6 +25,10 @@ it('moving abroad names what it costs most: the job here, and dearer living or a
   expect(shortCosts('abroad', viewOf({ age: 22, home: 'parents' }), ctx)).toMatch(/^€[\d,]+, your job here, rent to pay there$/);
 });
 
+it('moving out names the move, the rent and the basic costs that come with it', () => {
+  expect(shortCosts('moveOut', viewOf({ age: 22, home: 'parents' }), ctx)).toMatch(/^€500, then €[\d,]+ a month plus basic costs$/);
+});
+
 it('gives the same amounts as the full sentence', () => {
   // Buying adds the fees to the deposit: that is what the bank and the notary ask for together.
   for (const id of ACTION_IDS.filter((x: ActionId) => x !== 'buy')) {

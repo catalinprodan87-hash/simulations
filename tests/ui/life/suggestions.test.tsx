@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { FUTURE_IDS, type FutureId, type SimulationData, type Year } from '../../../src/data/schema';
 import { liveTo } from '../../../src/life/engine';
 import { createLivesClient, type LivesClient, type TriedAction } from '../../../src/life/livesClient';
+import { beforeYear } from '../../../src/life/choices';
 import type { Choices, LifeContext, Suggestion, Tally } from '../../../src/life/types';
 import { savingsLine } from '../../../src/ui/life/ChangeCard';
 import { Suggestions } from '../../../src/ui/life/Suggestions';
@@ -37,7 +38,7 @@ function Year({ client, start = 2027, future = 'fractured', who = life }: { clie
   const [year, setYear] = useState<Year>(start);
   const [choices, setChoices] = useState<Choices>({});
   const [notes, setNotes] = useState<Partial<Record<Year, string>>>({});
-  const past = Object.fromEntries(Object.entries(choices).filter(([y]) => Number(y) < year)) as Choices;
+  const past = beforeYear(choices, year);
   const view = liveTo(who, contexts[future], past, year).at(-1)!.view;
   return (
     <>
@@ -64,7 +65,7 @@ describe('the suggestions', () => {
     expect(course).toContain('58 closer25 same17 further');
     expect(course).toContain('Out of 100 lives like yours: closer to what matters in 58, about the same in 25, further away in 17.');
     expect(course).not.toMatch(/Machines do|What it costs|saved by 2040/);
-    expect(screen.getAllByText(/Out of 100 lives like yours, by 2040:/)).toHaveLength(1);
+    expect(screen.getAllByText(/Out of 100 lives like yours, on average over the years to 2040:/)).toHaveLength(1);
   });
 
   it('more: why now, the full cost and the savings', async () => {
@@ -81,10 +82,11 @@ describe('the suggestions', () => {
 
   it('how it is counted is one tap away', async () => {
     render(<Year client={fake()} />);
-    const text = screen.getByText(/the same life and luck with and without it, until 2040, compared by what matters to you.*less than about 10 lives between two changes says little/);
+    const text = screen.getByText(/takes your life as it is this year and plays 100 ways it can go on, with the change and without it, with the same luck.*less than about 10 lives between two changes says little/);
     expect(text).not.toBeVisible();
     await userEvent.click(button('How is this counted?'));
     expect(text).toBeVisible();
+    expect(screen.getByText(/These lives also make ordinary decisions, as often as people do, and can end/)).toBeVisible();
     expect(screen.getByText(/average over all the years left to 2040.*lasts only a short time counts for less when many years are left/)).toBeVisible();
     // The two numbers come from the data.
     const n = (id: 'act.together.keepsUp' | 'act.habit.keepsLater') => contexts.fractured.numbers[id].mid;
