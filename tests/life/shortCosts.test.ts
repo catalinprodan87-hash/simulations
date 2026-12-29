@@ -19,6 +19,12 @@ it('fits about one line, is never empty and never broken', () => {
     }
 });
 
+it('moving abroad names what it costs most: the job here, and dearer living or a first rent', () => {
+  expect(shortCosts('abroad', viewOf(), ctx)).toMatch(/^€[\d,]+, your job here, higher costs there$/);
+  expect(shortCosts('abroad', viewOf({ age: 70, work: 'retired', home: 'own' }), ctx)).toMatch(/^€[\d,]+, higher costs there$/);
+  expect(shortCosts('abroad', viewOf({ age: 22, home: 'parents' }), ctx)).toMatch(/^€[\d,]+, your job here, rent to pay there$/);
+});
+
 it('gives the same amounts as the full sentence', () => {
   // Buying adds the fees to the deposit: that is what the bank and the notary ask for together.
   for (const id of ACTION_IDS.filter((x: ActionId) => x !== 'buy')) {

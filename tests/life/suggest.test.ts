@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { optionsIn } from '../../src/life/actions';
 import { tryAction } from '../../src/life/engine';
 import { ACTION_IDS, type ActionId } from '../../src/life/numbers';
-import { best, suggest } from '../../src/life/suggest';
+import { CLEAR_GAP, best, suggest } from '../../src/life/suggest';
 import type { Matter, Suggestion, Tally } from '../../src/life/types';
 import { person, testContext } from './testNumbers';
 
@@ -11,17 +11,19 @@ const t = (helped: number, hurt: number): Tally => ({ helped, little: 100 - help
 const s = (id: ActionId, tally: Tally, byMatter: Partial<Record<Matter, Tally>>): Suggestion => ({ id, tally, byMatter });
 
 describe('best', () => {
-  it('keeps only what helps more lives than it hurts, at most three', () => {
+  it('keeps only what helps at least 5 more lives than it hurts, at most three', () => {
+    expect(CLEAR_GAP).toBe(5);
     const all = [
-      s('course', t(10, 10), { money: t(90, 0) }),
+      s('course', t(14, 10), { money: t(90, 0) }),
       s('raise', t(9, 10), { money: t(90, 0) }),
-      s('save', t(2, 1), { money: t(2, 1) }),
-      s('club', t(3, 1), { money: t(3, 1) }),
-      s('sport', t(4, 1), { money: t(4, 1) }),
-      s('hobby', t(5, 1), { money: t(5, 1) }),
+      s('save', t(6, 1), { money: t(6, 1) }),
+      s('club', t(7, 1), { money: t(7, 1) }),
+      s('sport', t(8, 1), { money: t(8, 1) }),
+      s('hobby', t(9, 1), { money: t(9, 1) }),
     ];
     expect(best(all).map((x) => x.id)).toEqual(['hobby', 'sport', 'club']);
     expect(best(all.slice(0, 2))).toEqual([]);
+    expect(best(all.slice(0, 3)).map((x) => x.id)).toEqual(['save']);
   });
 
   it('orders by the average over the chosen things of helped minus hurt, not by the overall count', () => {
@@ -57,7 +59,7 @@ describe('suggest', () => {
       const tried = optionsIn(life, ctx, {}, 2029).filter((o) => o.possible).map((o) => ({ id: o.id, ...tryAction(life, ctx, {}, 2029, o.id) }));
       const got = suggest(life, ctx, {}, 2029);
       expect(got).toEqual(best(tried));
-      got.forEach((g) => expect(g.tally.helped).toBeGreaterThan(g.tally.hurt));
+      got.forEach((g) => expect(g.tally.helped).toBeGreaterThanOrEqual(g.tally.hurt + CLEAR_GAP));
       expect(got.length).toBeLessThanOrEqual(3);
       expect(typeof (got[0]?.savings ?? 0)).toBe('number');
     }

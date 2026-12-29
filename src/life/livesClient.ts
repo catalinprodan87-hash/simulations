@@ -17,7 +17,7 @@ export type TriedAction = { tally: Tally; byMatter: Suggestion['byMatter']; savi
  * one that was left are dropped: their promises never settle.
  */
 export interface LivesClient {
-  /** The best actions for what matters to this person in this year, at most three; empty when none helps more lives than it hurts. */
+  /** The best actions for what matters to this person in this year, at most three; empty when none clearly helps more lives than it hurts. */
   suggest(future: FutureId, life: Life, choices: Choices, year: Year): Promise<Suggestion[]>;
   /** One action over 100 lives, also for another future. */
   tryIn(future: FutureId, life: Life, choices: Choices, year: Year, action: ActionId): Promise<TriedAction>;

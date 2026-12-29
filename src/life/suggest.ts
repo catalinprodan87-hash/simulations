@@ -6,16 +6,18 @@ import type { ActionId } from './numbers';
 import type { Character, Choices, Life, LifeContext, Suggestion } from './types';
 
 export const MOST_SUGGESTIONS = 3;
+/** How many more of the 100 lives a change must help than hurt: with only 100 lives, a smaller gap says little. */
+export const CLEAR_GAP = 5;
 
 /**
- * Only actions that help more lives than they hurt, ordered by the plain average over the chosen things of (helped - hurt).
+ * Only actions that clearly help more lives than they hurt, ordered by the plain average over the chosen things of (helped - hurt).
  * The number of chosen things is the same for every action of a person, so the sum gives the same order as the average.
  * Nothing else counts; ties keep the order in which the actions came.
  */
 export function best(tried: Suggestion[]): Suggestion[] {
   const sum = (s: Suggestion) => Object.values(s.byMatter).reduce((all, t) => all + t.helped - t.hurt, 0);
   return tried
-    .filter((s) => s.tally.helped > s.tally.hurt)
+    .filter((s) => s.tally.helped - s.tally.hurt >= CLEAR_GAP)
     .sort((a, b) => sum(b) - sum(a))
     .slice(0, MOST_SUGGESTIONS);
 }

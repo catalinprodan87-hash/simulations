@@ -85,13 +85,22 @@ describe('the suggestions', () => {
     expect(text).not.toBeVisible();
     await userEvent.click(button('How is this counted?'));
     expect(text).toBeVisible();
+    expect(screen.getByText(/average over all the years left to 2040.*lasts only a short time counts for less when many years are left/)).toBeVisible();
+    // The two numbers come from the data.
+    const n = (id: 'act.together.keepsUp' | 'act.habit.keepsLater') => contexts.fractured.numbers[id].mid;
+    expect(screen.getByText(new RegExp(`of 100 who start one evening a week for family, about ${n('act.together.keepsUp')} still do after a year.* ${n('act.habit.keepsLater')} of every 100`))).toBeVisible();
+    await userEvent.click(button('Where do these numbers come from?'));
+    expect(calls.where).toHaveBeenLastCalledWith('How is this counted?', [{ number: 'act.together.keepsUp' }, { number: 'act.habit.keepsLater' }]);
   });
 
-  it('say so when nothing helps more than it hurts', async () => {
+  it('say so when no change makes a clear difference; the rest of the block stays', async () => {
     render(<Year client={fake({ suggest: async () => [] })} />);
-    expect(await screen.findByText('For what matters to you, no change helps more lives than it hurts this year.')).toBeInTheDocument();
+    expect(await screen.findByText('No change makes a clear difference this year.')).toBeInTheDocument();
     expect(button('Chosen: Change nothing')).toBeInTheDocument();
-    expect(button(/All other changes/)).toBeInTheDocument();
+    expect(button('Write my own')).toBeInTheDocument();
+    await userEvent.click(button(/All other changes/));
+    await userEvent.click(button(/^Look for a better-paid job/));
+    await waitFor(() => expect(words(card('better-paid'))).toContain('3 closer36 same61 further'));
   });
 
   it('say so when they cannot be calculated, and can be asked again', async () => {
