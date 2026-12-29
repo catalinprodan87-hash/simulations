@@ -11,7 +11,7 @@ export async function liveALife(page: Page, year = 2031, future = 'fractured') {
       const session = await import(/* @vite-ignore */ url);
       const character = {
         gender: 'woman', age: 34, work: 'office', pay: 1100, partner: false, partnerPay: 0,
-        children: [], home: 'rent', savings: 3000, matters: ['money'],
+        children: [], place: 'titan', home: 'rent', savings: 3000, matters: ['money'],
       };
       session.beginLife('mankind-2040', { character, seed: 's' }, future);
       session.updateSession('mankind-2040', { year });
@@ -25,19 +25,19 @@ export const without3d = (page: Page) =>
   page.addInitScript(() => void delete (window as { WebGL2RenderingContext?: unknown }).WebGL2RenderingContext);
 
 /** A life under way, put in memory through the module the page itself uses. */
-export async function live(page: Page, session: object = {}, seed = 'abc') {
+export async function live(page: Page, session: object = {}, seed = 'abc', who: object = {}) {
   await page.goto('./#/sim/mankind-2040/you');
   await expect(page.getByRole('button', { name: 'Create your character' })).toBeVisible();
   await page.evaluate(
-    async ({ session, seed }) => {
+    async ({ session, seed, who }) => {
       const s = await import(/* @vite-ignore */ '/simulations/src/life/session.ts' as string);
       const character = {
         gender: 'woman', age: 34, work: 'office', pay: 1500, partner: true, partnerPay: 1000, children: [4, 7], parentsAlive: 2,
-        home: 'rent', savings: 6000, matters: ['money', 'work', 'family', 'health'],
+        place: 'titan', home: 'rent', savings: 6000, matters: ['money', 'work', 'family', 'health'], ...who,
       };
       s.beginLife('mankind-2040', { character, seed }, 'fractured');
       s.updateSession('mankind-2040', session);
     },
-    { session, seed },
+    { session, seed, who },
   );
 }

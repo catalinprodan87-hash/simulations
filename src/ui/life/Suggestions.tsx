@@ -1,12 +1,13 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { LAST_YEAR, type FutureId, type SimulationData, type Year } from '../../data/schema';
-import { actionTitle, optionsIn } from '../../life/actions';
+import { actionTitle, optionsIn, type ActionOption } from '../../life/actions';
 import type { LivesClient } from '../../life/livesClient';
-import type { ActionId } from '../../life/numbers';
+import { PLACE_NAMES, isMove, moveId, placeOf, type ActionId } from '../../life/numbers';
 import type { Choices, Life, LifeContext, LifeView, Ref } from '../../life/types';
 import { numbers, plain } from '../../life/words';
-import { Choose, Legend, OtherChange, SuggestedChange, WhereOf } from './ChangeCard';
+import { Choose, Legend, NotCounted, OtherChange, SuggestedChange, WhereOf, type YearOf } from './ChangeCard';
 import { questionKey, useSuggestions } from './changeResults';
+import { and } from './lifeWords';
 import { OwnWords } from './OwnWords';
 import './Suggestions.css';
 
@@ -49,7 +50,9 @@ function Changes(props: SuggestionsProps) {
   const key = questionKey(props, future);
   const options = useMemo(() => optionsIn(life, contexts[future], choices, year), [key, contexts]);
   const suggested = answer && 'value' in answer ? answer.value : [];
-  const others = options.filter((o) => !suggested.some((s) => s.id === o.id));
+  // Nobody moves to where they live already.
+  const others = options.filter((o) => !suggested.some((s) => s.id === o.id) && o.id !== moveId(view.home.place));
+  const moves = others.filter((o) => isMove(o.id));
   const chosenOther = others.some((o) => o.id === chosen) ? chosen : undefined;
 
   // While a new year is being tried, its place keeps the height that the last results had.
@@ -153,22 +156,48 @@ function Changes(props: SuggestionsProps) {
         </h3>
         <div id="changes-others" hidden={open !== 'others'}>
           {open === 'others' && (
-            <ul className="changes__list">
-              {others.map((o) =>
-                o.possible ? (
-                  <OtherChange key={`${key} ${o.id}`} id={o.id} of={props} />
-                ) : (
-                  <li key={o.id} className="change change--no">
-                    <h4 className="change__title">{actionTitle(o.id, view)}</h4>
-                    <p>Not possible this year: {o.reason}</p>
-                    <WhereOf id={o.id} of={props} refs={o.reasonRefs} />
-                  </li>
-                ),
-              )}
-            </ul>
+            <>
+              <ul className="changes__list">
+                {others.filter((o) => !isMove(o.id)).map((o) => <Other key={`${key} ${o.id}`} option={o} of={props} />)}
+              </ul>
+              {moves.length > 0 && <Moves key={key} moves={moves} of={props} />}
+            </>
           )}
         </div>
       </div>
+    </section>
+  );
+}
+
+/** One of the other changes, or the reason why it is not possible. */
+function Other({ option: o, of, under: Heading = 'h4' }: { option: ActionOption; of: YearOf; under?: 'h4' | 'h5' }) {
+  if (o.possible) return <OtherChange id={o.id} of={of} under={Heading} />;
+  return (
+    <li className="change change--no">
+      <Heading className="change__title">{actionTitle(o.id, of.view)}</Heading>
+      <p>Not possible this year: {o.reason}</p>
+      <WhereOf id={o.id} of={of} refs={o.reasonRefs} />
+    </li>
+  );
+}
+
+/** The other neighbourhoods together. A reason that holds for all of them (living abroad or with parents) is said once. */
+function Moves({ moves, of }: { moves: ActionOption[]; of: YearOf }) {
+  const [{ reason }] = moves;
+  const none = moves.length > 1 && moves.every((o) => !o.possible && o.reason === reason && !o.reasonRefs?.length);
+  return (
+    <section className="changes__moves" aria-labelledby="changes-moves">
+      <h4 id="changes-moves">Move to another neighbourhood</h4>
+      {none ? (
+        <p>To {and(moves.map((o) => (isMove(o.id) ? PLACE_NAMES[placeOf(o.id)] : '')))}: not possible this year. {reason}</p>
+      ) : (
+        <>
+          <NotCounted />
+          <ul className="changes__list">
+            {moves.map((o) => <Other key={o.id} option={o} of={of} under="h5" />)}
+          </ul>
+        </>
+      )}
     </section>
   );
 }

@@ -75,3 +75,22 @@ export function homePayRanges(ctx: LifeContext, place: PlaceId): Option<number>[
 
 /** Where someone lives: a neighbourhood, or western Europe. */
 export const livesIn = (view: LifeView): string => (view.abroad ? 'western Europe' : PLACE_NAMES[view.home.place]);
+
+/**
+ * How much longer or shorter the trip to work is after a move, in minutes; nothing for someone who does not travel to work any more.
+ * The difference is under two hours a week, too small to count in the 100 lives, so the card always says it.
+ */
+export function tripAfterMove(to: PlaceId, view: LifeView, ctx: LifeContext): string | undefined {
+  const { status, chance } = view.work;
+  if (status === 'retired' || (status === 'out' && chance === 0)) return undefined;
+  const [here, there] = [view.home.place, to].map((p) => Number(plain(tripFrom(p, ctx, view.year))));
+  const d = Math.abs(there - here);
+  if (d === 0) return `as long as from ${PLACE_NAMES[view.home.place]}, on average`;
+  return `${plain(d)} ${d === 1 ? 'minute' : 'minutes'} ${there > here ? 'longer' : 'shorter'} each way, on average`;
+}
+
+/** An owner's move from or to Aviației compares its newer flats with the older ones elsewhere. */
+export const partlyTheBuilding = (to: PlaceId, view: LifeView): string | undefined =>
+  to === 'aviatiei' || view.home.place === 'aviatiei'
+    ? 'The price in Aviației is that of the usual flat advertised there, mostly a newer one. An older flat there is worth less, so part of the difference is the building.'
+    : undefined;

@@ -34,6 +34,8 @@ test('the real numbers: from the questions to 2040 with one change', async ({ pa
   await press('€800 to €1,200');
   await page.getByRole('spinbutton').fill('5');
   await press('Continue');
+  await asks('Which neighbourhood do you live in?');
+  await press(/^Titan/);
   await press('I rent');
   await press('€400 to €550');
   await press('€2,000 to €10,000');

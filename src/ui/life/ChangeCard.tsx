@@ -5,12 +5,13 @@ import { actionCosts, actionTitle, actionWhy, optionsIn } from '../../life/actio
 import { LITTLE } from '../../life/engine';
 import type { TriedAction } from '../../life/livesClient';
 import { MATTER_LABELS } from '../../life/meters';
-import type { ActionId } from '../../life/numbers';
+import { isMove, placeOf, type ActionId } from '../../life/numbers';
 import type { Ref, Suggestion, Tally } from '../../life/types';
 import { shortCosts } from '../../life/shortCosts';
 import { eur, numbers } from '../../life/words';
 import { futureTone } from '../tone';
 import { useTried, type Answered } from './changeResults';
+import { partlyTheBuilding, tripAfterMove } from './places';
 import type { SuggestionsProps } from './Suggestions';
 
 /** What a card needs to know about the year. */
@@ -56,6 +57,11 @@ export function Result({ tally, of = 'closer to what matters' }: { tally: Tally;
 /** Below this the average says nothing worth a line. */
 const LEAST_SAVINGS = 1000;
 
+/** What the results of a move leave out. */
+export const NotCounted = () => (
+  <p className="change__small">Not counted: reputation, schools, noise, safety, or leaving friends nearby.</p>
+);
+
 /** Savings leave out the flat itself, so buying and selling say so, and how many own more or less of a home where that was counted. */
 export function savingsLine(id: ActionId, { savings, byMatter }: Pick<TriedAction, 'byMatter'> & { savings?: number }): string | null {
   if (savings === undefined || !(Math.abs(savings) >= LEAST_SAVINGS)) return null;
@@ -99,6 +105,33 @@ export const Costs = ({ id, of }: { id: ActionId; of: YearOf }) => (
   </span>
 );
 
+/** What a move does to the trip to work, on every card of a move. */
+export function Trip({ id, of }: { id: ActionId; of: YearOf }) {
+  const trip = isMove(id) ? tripAfterMove(placeOf(id), of.view, of.contexts[of.future]) : undefined;
+  return trip ? (
+    <span className="change__costs">
+      <strong>Trip to work:</strong> {trip}
+    </span>
+  ) : null;
+}
+
+const ownersMove = (id: ActionId, { home, abroad }: YearOf['view']) => isMove(id) && !abroad && (home.tenure === 'own' || home.tenure === 'loan');
+
+/** An owner who moves sells one flat and buys another: what that does to savings, which the result leaves out. */
+export function OwnersMoney({ id, of, savings }: { id: ActionId; of: YearOf; savings?: number }) {
+  if (!isMove(id) || !ownersMove(id, of.view)) return null;
+  const building = partlyTheBuilding(placeOf(id), of.view);
+  const change = savings === undefined ? undefined
+    : Math.abs(savings) < LEAST_SAVINGS ? `by less than ${eur(LEAST_SAVINGS)} on average by 2040`
+    : `on average, about ${eur(savings)} ${savings > 0 ? 'more' : 'less'} saved by 2040`;
+  return (
+    <>
+      {change && <p className="change__small">Selling and buying cost money and change your savings, which this result leaves out: {change}, not counting the value of the flat.</p>}
+      {building && <p className="change__small">{building}</p>}
+    </>
+  );
+}
+
 /** "Where does this come from?" for a sentence about one change; nothing when the sentence holds no number. */
 export const WhereOf = ({ id, of, refs = [] }: { id: ActionId; of: YearOf; refs?: Ref[] }) =>
   refs.length === 0 ? null : (
@@ -133,7 +166,8 @@ function InFuture({ id, of, future }: { id: ActionId; of: YearOf; future: Future
 }
 
 /** The heading that names a card: the headings under More are one level lower. */
-type Title = 'h3' | 'h4';
+type Title = 'h3' | 'h4' | 'h5';
+const LOWER = { h3: 'h4', h4: 'h5', h5: 'h6' } as const;
 
 const unique = (refs: Ref[]) => [...new Map(refs.map((r) => [JSON.stringify(r), r])).values()];
 
@@ -143,8 +177,9 @@ function Details({ id, of, result, under }: { id: ActionId; of: YearOf; result: 
   const ctx = contexts[future];
   const why = actionWhy(id, view, ctx, year);
   const costs = actionCosts(id, view, ctx);
-  const saved = savingsLine(id, result);
-  const Sub = under === 'h3' ? 'h4' : 'h5';
+  // On the card of an owner's move the savings stand already.
+  const saved = ownersMove(id, view) ? null : savingsLine(id, result);
+  const Sub = LOWER[under];
   const where = () => onWhere(actionTitle(id, view), unique([...why.refs, ...costs.refs, ...matters.flatMap((m) => numbers(LITTLE[m]))]));
   return (
     <>
@@ -201,6 +236,7 @@ function Body({ id, of, under, answer, again }: { id: ActionId; of: YearOf; unde
   return (
     <>
       <ResultOf answer={answer} again={again} />
+      {result && <OwnersMoney id={id} of={of} savings={result.savings} />}
       <div className="change__buttons">
         <Choose title={title} chosen={chosen} onChoose={() => of.onChoose(chosen ? null : id)} />
         <button type="button" className="change__link" aria-expanded={more && !!result} aria-controls={moreId} disabled={!result} onClick={() => setMore(!more)}>
@@ -223,6 +259,8 @@ export function SuggestedChange({ suggestion, of }: { suggestion: Suggestion; of
       <h3 className="change__title">{actionTitle(id, of.view)}</h3>
       <div className="change__body">
         <p><Costs id={id} of={of} /></p>
+        <Trip id={id} of={of} />
+        {isMove(id) && <NotCounted />}
         <Body id={id} of={of} under="h3" answer={{ value: suggestion }} />
       </div>
     </li>
@@ -230,20 +268,20 @@ export function SuggestedChange({ suggestion, of }: { suggestion: Suggestion; of
 }
 
 /** One of all the other changes: its name and cost, and tried on the 100 lives when it is opened. */
-export function OtherChange({ id, of }: { id: ActionId; of: YearOf }) {
+export function OtherChange({ id, of, under: Heading = 'h4' }: { id: ActionId; of: YearOf; under?: Title }) {
   const [open, setOpen] = useState(false);
   const bodyId = useId();
   const [answer, again] = useTried(of, of.future, id, open);
   return (
     <li className="change" data-chosen={of.chosen === id}>
-      <h4 className="change__title">
+      <Heading className="change__title">
         <button type="button" className="change__open" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen(!open)}>
-          <span>{actionTitle(id, of.view)}</span> <Costs id={id} of={of} />
+          <span>{actionTitle(id, of.view)}</span> <Costs id={id} of={of} /> <Trip id={id} of={of} />
           {of.chosen === id && !open && <When />}
         </button>
-      </h4>
+      </Heading>
       <div id={bodyId} className="change__body" hidden={!open}>
-        {open && <Body id={id} of={of} under="h4" answer={answer} again={again} />}
+        {open && <Body id={id} of={of} under={Heading} answer={answer} again={again} />}
       </div>
     </li>
   );

@@ -218,6 +218,104 @@ describe('all other changes', () => {
   });
 });
 
+describe('moving to another neighbourhood', () => {
+  const others = async (who = life) => {
+    render(<Year client={fake()} who={who} />);
+    await ready();
+    await userEvent.click(button(/All other changes/));
+    return within(screen.getByRole('region', { name: 'Move to another neighbourhood' }));
+  };
+
+  it('has its five moves together, without the one to where they live, and says once what is not counted', async () => {
+    const group = await others();
+    expect(group.getByRole('heading', { level: 4 })).toHaveTextContent('Move to another neighbourhood');
+    expect(group.getAllByRole('heading', { level: 5 }).map((h) => /Move to (Aviației|Obor|Titan|Berceni|Rahova|Drumul Taberei)/.exec(h.textContent!)![1])).toEqual([
+      'Aviației', 'Obor', 'Berceni', 'Rahova', 'Drumul Taberei',
+    ]);
+    expect(document.body.textContent!.match(/Not counted: reputation, schools, noise, safety, or leaving friends nearby\./g)).toHaveLength(1);
+    // Nowhere else among the other changes.
+    expect(screen.getAllByRole('heading', { name: /^Move to (Aviației|Obor|Titan|Berceni|Rahova|Drumul Taberei)/ })).toHaveLength(5);
+  });
+
+  it('gives the reason for a move that cannot be paid, with its numbers', async () => {
+    const poor = { character: person({ savings: 100, pay: 650, homePay: 325, matters: ['money', 'work'] }), seed: 'x' };
+    const group = await others(poor);
+    const no = group.getAllByText(/^Not possible this year: /);
+    expect(no.length).toBeGreaterThan(0);
+    await userEvent.click(within(no[0].closest('li')!).getByRole('button', { name: /Where does this come from/ }));
+    expect(calls.where).toHaveBeenCalled();
+  });
+
+  it('says a reason that holds for all of them once', async () => {
+    const group = await others({ character: person({ age: 24, home: 'parents', matters: ['money', 'work'] }), seed: 'x' });
+    expect(group.queryAllByRole('listitem')).toHaveLength(0);
+    expect(group.getByText(/^To Aviației, Obor, Berceni, Rahova and Drumul Taberei: not possible this year\. .+/)).toBeInTheDocument();
+  });
+
+  it('is a card like the others when it is suggested, with what is not counted', async () => {
+    const MOVE: Suggestion = { id: 'move-rahova', tally: t(40, 12), byMatter: { money: t(60, 5), work: t(0, 0) }, savings: 4000 };
+    render(<Year client={fake({ suggest: vi.fn(async () => [COURSE, MOVE]) })} />);
+    await ready();
+    const move = screen.getByRole('heading', { level: 3, name: 'Move to Rahova' }).closest('li')!;
+    expect(words(move)).toMatch(/Costs: .*Not counted: reputation, schools, noise, safety, or leaving friends nearby\./);
+    expect(words(card('evening course'))).not.toContain('Not counted');
+    await userEvent.click(button(/^More about: Move to Rahova/));
+    expect(words(move)).toContain('the average trip to work takes');
+    await userEvent.click(button(/^Choose: Move to Rahova/));
+    expect(calls.choose).toHaveBeenLastCalledWith('move-rahova');
+    await userEvent.click(button(/All other changes/));
+    expect(screen.getAllByRole('heading', { name: /^Move to (Aviației|Obor|Berceni|Drumul Taberei)/ })).toHaveLength(4);
+  });
+
+  it('always says the change in the trip to work, except to someone who no longer travels to it', async () => {
+    const group = await others({ character: person({ savings: 30_000, matters: ['money', 'work'] }), seed: 'x' });
+    // In the test numbers: Titan +1, Obor -5, Rahova +7.
+    expect(group.getByRole('button', { name: /^Move to Obor/ })).toHaveTextContent('Trip to work: 6 minutes shorter each way, on average');
+    expect(group.getByRole('button', { name: /^Move to Rahova/ })).toHaveTextContent('Trip to work: 6 minutes longer each way, on average');
+  });
+
+  it('says nothing of a trip to someone retired', async () => {
+    const group = await others({ character: person({ age: 70, work: 'retired', savings: 30_000, matters: ['money', 'work'] }), seed: 'x' });
+    expect(group.getByRole('button', { name: /^Move to Obor/ })).not.toHaveTextContent('Trip to work');
+  });
+
+  it('tells an owner what selling and buying does to savings, and what the price in Aviației stands for', async () => {
+    const owner = (place: 'titan' | 'aviatiei') => ({ character: person({ place, home: 'own', savings: 90_000, matters: ['money', 'work'] }), seed: 'x' });
+    const moves: Suggestion[] = [
+      { id: 'move-rahova', tally: t(40, 12), byMatter: { money: t(40, 12) }, savings: 21_000 },
+      { id: 'move-aviatiei', tally: t(20, 12), byMatter: { money: t(20, 12) }, savings: -400 },
+    ];
+    const { unmount } = render(<Year client={fake({ suggest: vi.fn(async () => moves) })} who={owner('titan')} />);
+    const rahova = words((await screen.findByRole('heading', { level: 3, name: 'Move to Rahova' })).closest('li')!);
+    expect(rahova).toContain('Selling and buying cost money and change your savings, which this result leaves out: on average, about €21,000 more saved by 2040, not counting the value of the flat.');
+    expect(rahova).toMatch(/Costs: about €.* to sell and buy/);
+    expect(rahova).not.toContain('Aviației');
+    const newer = words(screen.getByRole('heading', { level: 3, name: 'Move to Aviației' }).closest('li')!);
+    expect(newer).toContain('by less than €1,000 on average by 2040');
+    expect(newer).toContain('mostly a newer one. An older flat there is worth less, so part of the difference is the building.');
+    unmount();
+    render(<Year client={fake({ suggest: vi.fn(async () => [moves[0]]) })} who={owner('aviatiei')} />);
+    expect(words((await screen.findByRole('heading', { level: 3, name: 'Move to Rahova' })).closest('li')!)).toContain('part of the difference is the building');
+  });
+
+  it('tells a tenant nothing of selling', async () => {
+    render(<Year client={fake({ suggest: vi.fn(async (): Promise<Suggestion[]> => [{ id: 'move-aviatiei', tally: t(20, 12), byMatter: {}, savings: 21_000 }]) })} />);
+    const card = (await screen.findByRole('heading', { level: 3, name: 'Move to Aviației' })).closest('li')!;
+    expect(words(card)).not.toMatch(/Selling|building/);
+  });
+
+  it('own words know where they live', async () => {
+    const inObor = { character: person({ place: 'obor', savings: 30_000, matters: ['money', 'work'] }), seed: 'x' };
+    render(<Year client={fake()} who={inObor} />);
+    await ready();
+    await userEvent.click(button('Write my own'));
+    await userEvent.type(screen.getByLabelText('What would you change in 2027?'), 'move to Titan{Enter}');
+    expect(screen.getByText(/^Understood as:/)).toHaveTextContent('Understood as: Move to Titan');
+    expect(words(document.querySelector('.own__reply')!)).toContain('Not counted: reputation');
+    expect(calls.choose).not.toHaveBeenCalled();
+  });
+});
+
 describe('own words', () => {
   const write = async (text: string) => {
     await userEvent.click(button('Write my own'));

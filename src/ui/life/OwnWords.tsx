@@ -1,10 +1,10 @@
 /* The reader's own words: shown back before they count, or kept for the story while the numbers stay the same. */
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { actionCosts, actionTitle, type ActionOption } from '../../life/actions';
-import type { ActionId } from '../../life/numbers';
+import { actionCosts, actionTitle, actionWhy, type ActionOption } from '../../life/actions';
+import { isMove, type ActionId } from '../../life/numbers';
 import type { Ref } from '../../life/types';
 import { MAX_WISH, readWish, soundsLikeHarm, tidy } from '../../life/readWish';
-import { Costs, ResultOf, WhereOf, type YearOf } from './ChangeCard';
+import { Costs, NotCounted, OwnersMoney, ResultOf, Trip, WhereOf, type YearOf } from './ChangeCard';
 import { useTried } from './changeResults';
 
 /** 112 is the emergency number. depreHUB: free, confidential, day and night, as findahelpline.com lists it (seen in a web search, 29 Dec 2026). */
@@ -46,7 +46,7 @@ export function OwnWords({ of, options, note, onNote }: Props) {
       setText('');
       return setReply({ kind: 'harm' });
     }
-    const id = readWish(words);
+    const id = readWish(words, of.view.home.place);
     // A change the research could not support is not among the options: there is no data for it either.
     if (id && options.some((o) => o.id === id)) return setReply({ kind: 'understood', id, text: words });
     keep(words, 'The numbers stay the same, because the game has no data to calculate this.');
@@ -98,6 +98,7 @@ export function OwnWords({ of, options, note, onNote }: Props) {
 
 function Understood({ id, of, reason, reasonRefs, onYes, onNo }: { id: ActionId; of: YearOf; reason?: string; reasonRefs?: Ref[]; onYes: () => void; onNo: (why: string) => void }) {
   const [answer, again] = useTried(of, of.future, id, reason === undefined);
+  const ctx = of.contexts[of.future];
   return (
     <>
       <p>Understood as: <strong>{actionTitle(id, of.view)}</strong></p>
@@ -110,8 +111,11 @@ function Understood({ id, of, reason, reasonRefs, onYes, onNo }: { id: ActionId;
       ) : (
         <>
           <p><Costs id={id} of={of} /></p>
+          <Trip id={id} of={of} />
+          {isMove(id) && <NotCounted />}
           <ResultOf answer={answer} again={again} />
-          <WhereOf id={id} of={of} refs={actionCosts(id, of.view, of.contexts[of.future]).refs} />
+          {answer && 'value' in answer && <OwnersMoney id={id} of={of} savings={answer.value.savings} />}
+          <WhereOf id={id} of={of} refs={[...actionCosts(id, of.view, ctx).refs, ...(isMove(id) ? actionWhy(id, of.view, ctx, of.year).refs : [])]} />
           <div className="change__buttons">
             <button type="button" className="change__choose" onClick={onYes}>Yes, choose this</button>
             <button type="button" className="change__choose" onClick={() => onNo('The numbers stay the same, because you kept it only in the story.')}>No, only in the story</button>
