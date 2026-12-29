@@ -42,6 +42,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
   const record = records[shown - FIRST_YEAR];
   const before = records[shown - FIRST_YEAR - 1];
   const { view } = record;
+  const lived = useMemo(() => records.slice(0, shown - FIRST_YEAR + 1).map((r) => r.view), [records, shown]);
   const world = sim.manifest.futures.find((f) => f.id === future)!;
 
   const side = useMedia(SIDE_QUERY);
@@ -179,7 +180,10 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
         <ul className="meters" aria-label="What matters to you" role="list" data-many={life.character.matters.length > 2 || undefined}>
           {life.character.matters.map((m) => (
             <Meter key={m} matter={m} view={view} start={records[0].view}
-              onOpen={(title, lines) => onWhere({ title, lines, refs: meterRefs(m, view, life.character) })} />
+              onOpen={(title, said) => {
+                const { refs, lines } = meterRefs(m, lived, life.character);
+                onWhere({ title, lines: [...said, ...lines], refs });
+              }} />
           ))}
         </ul>
       </header>
@@ -219,7 +223,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
         }
       >
         {card ? (
-          <MapCard opened={opened} view={view} simId={simId} sim={sim} future={future} onWhere={onWhere} />
+          <MapCard opened={opened} lived={lived} character={life.character} simId={simId} sim={sim} future={future} onWhere={onWhere} />
         ) : (
           <>
             <section aria-labelledby="year-what">

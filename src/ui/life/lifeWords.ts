@@ -118,7 +118,8 @@ export function withAndWithout(matter: Matter, mine: LifeView, without: LifeView
     if (mine.health.ill === without.health.ill) return alike('the same');
     return mine.health.ill ? 'With your changes you are ill; without them you are not.' : 'With your changes you are not ill; without them you are.';
   }
-  const [a, b] = [score(matter, mine), score(matter, without)];
+  // Free time is told in the hours shown beside it, also for someone out of work.
+  const [a, b] = matter === 'time' ? [mine.free, without.free] : [score(matter, mine), score(matter, without)];
   if (a === null || b === null) return a === b ? alike('the same') : 'Your changes led to a different working life, so the two do not compare.';
   const d = a - b;
   // Exactly the same and nearly the same are two different things to say.
@@ -165,7 +166,7 @@ export function amongTheHundred(matter: Matter, view: LifeView, hundred: Hundred
   if (mine === null) return { text: `You are ${view.work.status === 'retired' ? 'retired' : 'studying'}, so there is no number of yours to place among them.` };
   const place = placeAmong(mine, others, ctx.numbers[LITTLE[matter]].mid);
   const who = matter === 'work' && others.length < living ? ` of working age` : '';
-  return { text: `${place.below || 'None'} of ${place.of}${who} ${THEY[matter](place.below)[0]}, ${place.same} about the same, and ${place.above || 'none'} ${THEY[matter](place.above)[1]}.`, place };
+  return { text: `${place.below || 'None'} of ${place.of}${who} ${THEY[matter](place.below)[0]}, ${place.same} about the same, and ${place.above || 'none'} ${THEY[matter](place.above)[1]}.${matter === 'time' ? ' For anyone out of work, a full working week is counted as if they had a job.' : ''}`, place };
 }
 
 /** Rounded amounts that still add up: income less housing, energy and basic costs is what is left. */

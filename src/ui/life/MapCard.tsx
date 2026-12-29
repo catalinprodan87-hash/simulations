@@ -1,7 +1,7 @@
 /* What a tap on the map opens: a news item, or the home with the money of a month. */
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import type { CityThing, LifeView } from '../../life/types';
+import type { Character, CityThing, LifeView } from '../../life/types';
 import { describe } from '../../life/meters';
 import { ConfidenceChip } from '../ConfidenceChip';
 import { WhereButton } from './Events';
@@ -9,9 +9,10 @@ import type { Opened, ScreenProps } from './Game';
 import { household, monthTable } from './lifeWords';
 import { moneyRefs } from './meterRefs';
 
-type Props = Pick<ScreenProps, 'simId' | 'sim' | 'future' | 'onWhere'> & { opened: Opened; view: LifeView };
+type Props = Pick<ScreenProps, 'simId' | 'sim' | 'future' | 'onWhere'> & { opened: Opened; /** Every year from 2026 to the one on show. */ lived: LifeView[]; character: Character };
 
-export function MapCard({ opened, view, ...rest }: Props) {
+export function MapCard({ opened, lived, character, ...rest }: Props) {
+  const view = lived[lived.length - 1];
   const title = useRef<HTMLHeadingElement>(null);
   const id = opened === 'home' ? 'home' : opened.thing.id;
   useEffect(() => title.current?.focus({ preventScroll: true }), [id]);
@@ -19,12 +20,12 @@ export function MapCard({ opened, view, ...rest }: Props) {
   return (
     <div className="mapcard">
       <h2 className="game__h2" tabIndex={-1} ref={title}>{name}</h2>
-      {opened === 'home' ? <Home view={view} {...rest} /> : <Thing thing={opened.thing} {...rest} />}
+      {opened === 'home' ? <Home lived={lived} character={character} {...rest} /> : <Thing thing={opened.thing} {...rest} />}
     </div>
   );
 }
 
-function Thing({ thing, simId, sim, future }: Omit<Props, 'opened' | 'view'> & { thing: CityThing }) {
+function Thing({ thing, simId, sim, future }: Omit<Props, 'opened' | 'lived' | 'character'> & { thing: CityThing }) {
   const { headline } = thing;
   const world = sim.manifest.futures.find((f) => f.id === future)?.title ?? future;
   return (
@@ -44,8 +45,10 @@ function Thing({ thing, simId, sim, future }: Omit<Props, 'opened' | 'view'> & {
 
 const euros = (v: number) => `€${Math.abs(v).toLocaleString('en-GB')}`;
 
-function Home({ view, onWhere }: Omit<Props, 'opened'>) {
+function Home({ lived, character, onWhere }: Omit<Props, 'opened'>) {
+  const view = lived[lived.length - 1];
   const m = monthTable(view);
+  const traced = moneyRefs(lived, character);
   const { main, detail } = describe('home', view);
   const saved = describe('money', view).detail;
   const parts = [m.own, m.partner, m.other].filter((v) => v !== 0).length;
@@ -62,7 +65,7 @@ function Home({ view, onWhere }: Omit<Props, 'opened'>) {
             <>
               <Row name="Your own income" value={euros(m.own)} />
               {m.partner !== 0 && <Row name="Your partner’s income" value={euros(m.partner)} />}
-              {m.other !== 0 && <Row name="Side business and child support" value={`${m.other < 0 ? '−' : ''}${euros(m.other)}`} />}
+              {m.other !== 0 && <Row name="Other income" value={`${m.other < 0 ? '−' : ''}${euros(m.other)}`} />}
             </>
           )}
           <Row name="Comes in" value={euros(m.income)} sum />
@@ -72,10 +75,13 @@ function Home({ view, onWhere }: Omit<Props, 'opened'>) {
           <Row name={m.left < 0 ? 'Short' : 'Left'} value={euros(m.left)} sum />
         </tbody>
       </table>
+      {m.other !== 0 && (
+        <p className="game__small">Other income can be a side business, maintenance for children, help from your parents while you study, or rent from your flat while you live abroad.</p>
+      )}
       <p className="game__small">
         In 2026 euros, rounded to €5. {saved}.{(view.money.oneOff ?? 0) >= 5 ? ` One-off costs this year: ${euros(Math.round((view.money.oneOff ?? 0) / 5) * 5)}, not in the table.` : ''}
       </p>
-      <WhereButton about="Money in a month" onClick={() => onWhere({ title: `Money in a month of ${view.year}`, refs: moneyRefs(view), lines: ['What came in during 2026 is what you entered. The numbers below move it from there and set the costs.'] })} />
+      <WhereButton about="Money in a month" onClick={() => onWhere({ title: `Money in a month of ${view.year}`, refs: traced.refs, lines: ['What came in during 2026 is what you entered. The numbers below move it from there and set the costs.', ...traced.lines] })} />
     </>
   );
 }

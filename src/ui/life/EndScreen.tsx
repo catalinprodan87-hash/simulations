@@ -49,6 +49,7 @@ export function EndScreen(props: ScreenProps) {
   const mine = futures.find((f) => f.id === future)!;
   const now = records[records.length - 1].view;
   const start = records[0].view;
+  const lived = useMemo(() => records.map((r) => r.view), [records]);
   const other = without[without.length - 1].view;
   const changed = records.some((r) => r.action);
   const matters = life.character.matters;
@@ -81,8 +82,8 @@ export function EndScreen(props: ScreenProps) {
               <Thing key={m} matter={m} now={now} start={start} without={changed ? other : undefined} ctx={ctx} waiting={waiting}
                 onWhere={() => onWhere({
                   title: `${MATTER_LABELS[m]}: ${describe(m, now).main}`,
-                  refs: [...meterRefs(m, now, life.character), ...numbers(LITTLE[m])],
-                  lines: ['It starts from what you entered for 2026, and these numbers move it. The last one says how small a difference counts as “about the same”.'],
+                  refs: [...meterRefs(m, lived, life.character).refs, ...numbers(LITTLE[m])],
+                  lines: [...meterRefs(m, lived, life.character).lines, 'It starts from what you entered for 2026, and these numbers move it. The last one says how small a difference counts as “about the same”.'],
                 })} />
             ))}
           </ul>
@@ -143,7 +144,7 @@ export function EndScreen(props: ScreenProps) {
 
       {opened && (
         <Sheet title={`On the map in ${LAST_YEAR}`} onClose={onClose}>
-          <MapCard opened={opened} view={now} simId={simId} sim={sim} future={future} onWhere={onWhere} />
+          <MapCard opened={opened} lived={lived} character={life.character} simId={simId} sim={sim} future={future} onWhere={onWhere} />
         </Sheet>
       )}
     </>
