@@ -61,12 +61,12 @@
     {
       "id": "illness.payLoss",
       "low": 0,
-      "mid": 4,
-      "high": 20,
+      "mid": 3,
+      "high": 8,
       "confidence": "speculative",
       "source": "biro-accident-2023",
       "assumption": "a-life-illness-work",
-      "note": "For people who go on working. After a mild accident with 3 to 12 months off in Hungary, pay is 5% lower on return and 2.5% lower one to two years later, compared with what it would have been (source biro-accident-2023). Average income, people who stop included, is 5% lower two years after a sudden hospital stay in the Netherlands (source garcia-gomez-2013). The middle, 4, is between them. How far people differ is a judgement: about one in ten lose nothing, one in ten lose 20% or more. Read in a search extract, not at the source: (source garcia-gomez-2013)."
+      "note": "For people who go on working. After a mild accident with 3 to 12 months off in Hungary, those back at work earned 5.0% less on return, 2.1% less a year later and 2.8% less two years later than without the accident (source biro-accident-2023). The middle, 3, is near the lasting loss. High: the loss on return of the groups hit hardest, 8.3% at 20 to 30 years and 9.4% with less than a year in the job. Low: no loss. That one person in ten is at each end is a judgement. Studies that count people who stopped working are left out, because stopping is a separate number here."
     },
     {
       "id": "illness.stopWork",
@@ -125,12 +125,21 @@
     },
     {
       "id": "death.man80plus",
-      "low": 108,
-      "mid": 115,
-      "high": 124,
+      "low": 94,
+      "mid": 102,
+      "high": 111,
       "confidence": "estimate",
       "source": "eurostat-life-table-bucharest",
-      "note": "Men, from 80: 124 deaths per 1,000 a year in Bucharest-Ilfov, average of 2023 and 2024 (source eurostat-life-table-bucharest), against 124 in Romania (source eurostat-life-table-ro). Eurostat's projection for Romania has the risk 7% lower in 2033, the middle of these years, than in 2025, and 13% lower in 2040 (source eurostat-mortality-projection-2025). Middle: Bucharest with the 2033 fall. Low: with the 2040 fall. High: the higher of today's two rates. One rate covers everyone from 80, so it is too high at 80 and too low at 90."
+      "note": "Men, 80 to 89: 110.9 deaths per 1,000 a year in Bucharest-Ilfov, average of 2023 and 2024 (source eurostat-life-table-bucharest), against 111.3 in Romania (source eurostat-life-table-ro). Eurostat's projection for Romania has the risk 8% lower in 2033, the middle of these years, than in 2025, and 15% lower in 2040 (source eurostat-mortality-projection-2025). Middle: Bucharest with the 2033 fall. Low: with the 2040 fall. High: the higher of today's two rates."
+    },
+    {
+      "id": "death.man90plus",
+      "low": 204,
+      "mid": 217,
+      "high": 240,
+      "confidence": "estimate",
+      "source": "eurostat-life-table-bucharest",
+      "note": "Men from 90. Men of 90 in Bucharest-Ilfov had 3.8 years left on average in 2023 and 2024 (source eurostat-life-table-bucharest), in Romania 3.9 (source eurostat-life-table-ro). One yearly risk that gives those years is 1 / (years + 0.5): 233 per 1,000 in Bucharest-Ilfov, 227 in Romania. Eurostat's projection for Romania has the risk 7% lower in 2033 than in 2025 and 13% lower in 2040 (source eurostat-mortality-projection-2025). Middle: Bucharest with the 2033 fall. Low: with the 2040 fall. High: the projection's own level for 2033 at 90 to 99."
     },
     {
       "id": "death.woman18to29",
@@ -179,12 +188,21 @@
     },
     {
       "id": "death.woman80plus",
-      "low": 89,
-      "mid": 95,
-      "high": 105,
+      "low": 74,
+      "mid": 80,
+      "high": 90,
       "confidence": "estimate",
       "source": "eurostat-life-table-bucharest",
-      "note": "Women, from 80: 103 deaths per 1,000 a year in Bucharest-Ilfov, average of 2023 and 2024 (source eurostat-life-table-bucharest), against 105 in Romania (source eurostat-life-table-ro). Eurostat's projection for Romania has the risk 7% lower in 2033, the middle of these years, than in 2025, and 13% lower in 2040 (source eurostat-mortality-projection-2025). Middle: Bucharest with the 2033 fall. Low: with the 2040 fall. High: the higher of today's two rates. One rate covers everyone from 80, so it is too high at 80 and too low at 90."
+      "note": "Women, 80 to 89: 87.6 deaths per 1,000 a year in Bucharest-Ilfov, average of 2023 and 2024 (source eurostat-life-table-bucharest), against 90.1 in Romania (source eurostat-life-table-ro). Eurostat's projection for Romania has the risk 9% lower in 2033, the middle of these years, than in 2025, and 16% lower in 2040 (source eurostat-mortality-projection-2025). Middle: Bucharest with the 2033 fall. Low: with the 2040 fall. High: the higher of today's two rates."
+    },
+    {
+      "id": "death.woman90plus",
+      "low": 180,
+      "mid": 192,
+      "high": 213,
+      "confidence": "estimate",
+      "source": "eurostat-life-table-bucharest",
+      "note": "Women from 90. Women of 90 in Bucharest-Ilfov had 4.35 years left on average in 2023 and 2024 (source eurostat-life-table-bucharest), in Romania 4.2 (source eurostat-life-table-ro). One yearly risk that gives those years is 1 / (years + 0.5): 206 per 1,000 in Bucharest-Ilfov, 213 in Romania. Eurostat's projection for Romania has the risk 7% lower in 2033 than in 2025 and 13% lower in 2040 (source eurostat-mortality-projection-2025). Middle: Bucharest with the 2033 fall. Low: with the 2040 fall. High: Romania today."
     },
     {
       "id": "parents.motherOlder",
@@ -440,13 +458,23 @@
     },
     {
       "id": "ordinary.partnerOver40",
-      "low": 0.8,
-      "mid": 1.3,
-      "high": 2.6,
+      "low": 1.3,
+      "mid": 2.0,
+      "high": 3.0,
       "confidence": "speculative",
       "source": "eurostat-census-family-region-2021",
       "assumption": "a-life-partner",
-      "note": "No yearly rate is published. The share living with a partner in Bucharest-Ilfov stays at 63 to 65% from 40 to 64 (source eurostat-census-family-region-2021); with 0.6% of couples parting, 1.1% of single people a year keep it there. Of never-married people in Romania 3 to 4% married in 2024 at 40-44 and 1.5% at 50-54 (source eurostat-first-marriage-rates-ro), and fewer do later. 1.3% lies between, for all ages from 40."
+      "note": "From 40 to 59. No yearly rate is published. The share living with a partner in Bucharest-Ilfov stays at 63 to 65% over these ages (source eurostat-census-family-region-2021). Each year 0.6% of couples part and about 0.4% lose a partner to death; 2.0% of single people a year keep the share there. Cross-check: of never-married people in Romania 3.1% of men and 3.6% of women married in 2024 at 40-44, 2.3 and 2.5% at 45-49, 1.6 and 1.5% at 50-54, about 1% at 55-59 (source eurostat-first-marriage-rates-ro)."
+    },
+    {
+      "id": "ordinary.partnerOver60",
+      "low": 0.2,
+      "mid": 0.5,
+      "high": 1.2,
+      "confidence": "speculative",
+      "source": "eurostat-census-family-region-2021",
+      "assumption": "a-life-partner",
+      "note": "From 60. No yearly rate is published. In Romania 2,280 widowed people married in 2024 (source eurostat-marriages-previous-status-ro), 0.13% of the 1.8 million widowed, and 1,376 never-married people of 60 or over (source eurostat-first-marriages-ro), 0.4% of them; stocks from the 2021 census (source eurostat-census-marital-ro-2021). Low: marriages only. Middle: about twice that, for couples who do not marry. High: the most that fits the census, where the share living with a partner falls from 63% at 60-64 to 52% at 70-74 (source eurostat-census-family-region-2021)."
     },
     {
       "id": "act.sport.hours",
@@ -776,6 +804,27 @@
       "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_nsinrt/default/table"
     },
     {
+      "id": "eurostat-marriages-previous-status-ro",
+      "title": "Marriages by sex and previous marital status: Romania 2024 (demo_nmsta)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_nmsta/default/table"
+    },
+    {
+      "id": "eurostat-first-marriages-ro",
+      "title": "First-time marrying persons by age and sex: Romania 2024 (demo_nsinagec)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_nsinagec/default/table"
+    },
+    {
+      "id": "eurostat-census-marital-ro-2021",
+      "title": "Census 2021: population by age and marital status, Romania (cens_21m)",
+      "publisher": "Eurostat",
+      "year": 2024,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/cens_21m/default/table"
+    },
+    {
       "id": "eurostat-divorce-duration-ro",
       "title": "Divorces by duration of marriage: Romania 2019-2024 (demo_ndivdur), set against marriages of each year",
       "publisher": "Eurostat",
@@ -915,8 +964,8 @@
         "fractured",
         "managed"
       ],
-      "text": "After a long-lasting illness about 7% of people stop working within a year. Those who go on working earn about 4% less for the middle person, nothing less for one in ten, and 20% less or more for one in ten.",
-      "reasoning": "The studies are from other countries and measure sudden hospital stays, accidents or diagnosed disease, not limits in daily life: 7 points less employment and 5% less income in the Netherlands [garcia-gomez-2013], 3 points less employment in Ireland [tilda-shocks-2026], 7 to 15 points more early exit from work in Europeans from 55 up [share-chronic-exit-2026], and 5% lower pay on return, 2.5% after one to two years, after mild accidents in Hungary [biro-accident-2023]. The gap in employment is much larger in Romania (51% against 74%) [ro-disability-strategy-2022], which may mean that people there lose work more often after an illness, or only that they had less work before; no study separates the two. How far people differ in lost pay is a judgement."
+      "text": "After a long-lasting illness about 7% of people stop working within a year. Those who go on working earn about 3% less for the middle person, nothing less for one in ten, and 8% less or more for one in ten.",
+      "reasoning": "The studies are from other countries and measure sudden hospital stays, accidents or diagnosed disease, not limits in daily life: 7 points less employment in the Netherlands [garcia-gomez-2013], 3 points less employment in Ireland [tilda-shocks-2026], 7 to 15 points more early exit from work in Europeans from 55 up [share-chronic-exit-2026], and, for people back at work after mild accidents in Hungary, 5% lower pay on return and 2 to 3% one and two years later [biro-accident-2023]. Pay lost by people who stop is not in the pay number, because stopping has its own. An illness that never goes away may cost more pay than a mild accident; no study read here measures that for people who go on working. The gap in employment is much larger in Romania , 51% of people with some limits work against 74% of those without [ro-disability-strategy-2022], which may mean that people there lose work more often after an illness, or only that they had less work before; no study separates the two. How far people differ in lost pay is a judgement."
     },
     {
       "id": "a-life-separation",
@@ -927,7 +976,7 @@
         "managed"
       ],
       "text": "About 1.4% of couples under 40 and 0.6% of couples over 40 part in a year, married or not.",
-      "reasoning": "Bucharest's divorces (2,117 in 2024) [ins-divorce-bucharest-2024] are 0.61% of its married couples [eurostat-census-marital-2021]. Divorces are placed by age with the national ages (average 40.3 for women and 43.9 for men, most at 35-39) [ins-divorce-age-2025]: about 45% under 40, which is an estimate. In the census 29% of married people in Bucharest-Ilfov are under 40 [eurostat-census-marital-region-2021]. That gives 0.94% and 0.48%. How many couples are unmarried is uncertain: the 2021 census puts 59% of Bucharest's couples under 30 and 35% at 30-49 in a consensual union [eurostat-census-family-2021], but it also finds only 472,000 of the 690,000 married residents in a married couple, so it probably mixes the two up; and in a household survey only 4% of children living with two parents in Romania have unmarried ones [eurostat-children-parents-ro-2025]. A quarter under 40 and a tenth over 40 are used, parting three times as often as married ones; the range over 16 countries is 1.5 to 5 times [liefbroer-unions-2006]. Marriages that end without a divorce are not added. The number of divorces is falling: 22,715 in Romania in 2023 and 20,692 in 2024 [eurostat-divorce-duration-ro]."
+      "reasoning": "Bucharest had 2,117 divorces in 2024 [ins-divorce-bucharest-2024], 0.61% of its married couples [eurostat-census-marital-2021]. Divorces are placed by age with the national ages: 40.3 on average for women and 43.9 for men, most at 35-39 [ins-divorce-age-2025]. About 45% under 40 is an estimate from those. In the census 29% of married people in Bucharest-Ilfov are under 40 [eurostat-census-marital-region-2021]. That gives 0.94% and 0.48%. How many couples are unmarried is uncertain: the 2021 census puts 59% of Bucharest's couples under 30 and 35% at 30-49 in a consensual union [eurostat-census-family-2021], but it also finds only 472,000 of the 690,000 married residents in a married couple, so it probably mixes the two up; and in a household survey only 4% of children living with two parents in Romania have unmarried ones [eurostat-children-parents-ro-2025]. A quarter under 40 and a tenth over 40 are used, parting three times as often as married ones; the range over 16 countries is 1.5 to 5 times [liefbroer-unions-2006]. Marriages that end without a divorce are not added. The number of divorces is falling: 22,715 in Romania in 2023 and 20,692 in 2024 [eurostat-divorce-duration-ro]."
     },
     {
       "id": "a-life-partner",
@@ -937,8 +986,8 @@
         "fractured",
         "managed"
       ],
-      "text": "In a year about 6.5% of single people under 40 and 1.3% of those over 40 start living with a partner. It happens by chance, at the same rate for everyone in the age band.",
-      "reasoning": "No yearly rate is published for Romania. The rates are set so that, with the separation rates, the share living with a partner is close to the 2021 census for Bucharest-Ilfov: 40% at 25-29, 54% at 30-34, 60% at 35-39 and 63 to 65% from 40 to 64 [eurostat-census-family-region-2021]. They give 43, 56, 65 and 69%. The model is left a little higher because legally married people (55% at 30-34, 60 to 62% from 35 to 64) [eurostat-census-marital-region-2021] are nearly as many as people counted in any couple, so some couples are missing from the count. First marriages give a second look: 9% of never-married men and 11 to 13% of never-married women of 25-34 married in 2024 [eurostat-first-marriage-rates-ro]. That is higher than 6.5%, but it is the peak age and leaves out divorced people; under 25 and from 35 it is lower. One rate for 18 to 39 is therefore too low around 25-34 and too high before and after. Over 40 the same holds: too low at 40-49, too high from 60. Men and women get the same rate, although after 60 many more women than men live alone."
+      "text": "In a year about 6.5% of single people under 40, 2% of those of 40 to 59 and 0.5% of those from 60 start living with a partner. It happens by chance, at the same rate for everyone in the age band.",
+      "reasoning": "No yearly rate is published for Romania. The rates are set so that, with separations and deaths of partners, the share living with a partner is close to the 2021 census for Bucharest-Ilfov: 40% at 25-29, 54% at 30-34, 60% at 35-39, 63 to 65% from 40 to 64, 58% at 65-69 and 52% at 70-74 [eurostat-census-family-region-2021]. They give 43, 56, 65, 64 to 69, 58 and 50%. Up to 60 the model is left a little higher because legally married people, 55% at 30-34 and 60 to 62% from 35 to 64 [eurostat-census-marital-region-2021], are nearly as many as people counted in any couple, so some couples are missing from the count. First marriages give a second look: 9% of never-married men and 11 to 13% of never-married women of 25-34 married in 2024, and about 2% at 40 to 59 [eurostat-first-marriage-rates-ro]. One rate for 18 to 39 is too low around 25-34 and too high before and after. From 60 only 0.13% of widowed people marry in a year [eurostat-marriages-previous-status-ro]; that as many again or more move in together without marrying is a judgement. Men and women get the same rate, although after 60 many more women than men live alone."
     },
     {
       "id": "a-life-births",
