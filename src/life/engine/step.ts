@@ -32,6 +32,7 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
   const why = choice ? whyNot(run, s, choice) : null;
   const deal = choice && !why ? dealFor(run, s, choice) : undefined;
   s.oneOff = 0;
+  s.dealFees = 0;
   s.onceHours = 0;
   const keep = 1 - n('level.fade') / 100;
   s.gain = { together: s.together ? s.gain.together : s.gain.together * keep, club: s.club ? s.gain.club : s.gain.club * keep, hobby: s.gain.hobby * keep, course: s.gain.course * keep };
@@ -388,7 +389,7 @@ function separate(run: Run, s: State, age: number, say: Say | undefined) {
   const fees = (price * n('home.sellFees')) / 100;
   const each = (price - fees - s.balance) / 2;
   s.savings += each;
-  s.oneOff += fees / 2;
+  s.dealFees += fees / 2;
   toRent(s);
   s.owing = s.savings < -5;
   say?.('separated', false, `The flat is sold, each of you ${each >= 0 ? 'keeps' : 'still owes'} ${about(each)}, and you rent from now on.`, numbers(`price.${s.place}`, 'home.sellFees', `rent.${s.place}`));

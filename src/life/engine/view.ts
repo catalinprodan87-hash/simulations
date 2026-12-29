@@ -75,6 +75,7 @@ export function start(run: Run): State {
     gain: { together: 0, club: 0, hobby: 0, course: 0 },
     onceHours: 0,
     oneOff: 0,
+    dealFees: 0,
     parents: {
       mother: living === 2 && mother <= OLDEST_PARENT,
       father: living === 2 && father <= OLDEST_PARENT,
@@ -175,7 +176,7 @@ export function viewOf(run: Run, s: State): LifeView {
       cost: m.home,
       share: housing <= 0 ? 0 : m.income <= 0 ? MAX_SHARE : Math.min(MAX_SHARE, (100 * housing) / m.income),
     },
-    money: { income: m.income, home: m.home, energy: m.energy, living: m.living, left: m.left, savings: s.savings, oneOff: s.oneOff, ...parts(m) },
+    money: { income: m.income, home: m.home, energy: m.energy, living: m.living, left: m.left, savings: s.savings, oneOff: s.oneOff + s.dealFees, ...parts(m) },
     free,
     ...(s.status === 'out' ? { freeAsIfWorking: gainedHours(run, s, s.i) } : {}),
     health: { ill: s.ill },

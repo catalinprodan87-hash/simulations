@@ -96,6 +96,13 @@ export function dealFor(run: Run, s: State, id: ActionId): Deal {
   return typeof plan === 'string' ? {} : plan;
 }
 
+/** The money of a deal: the fees are part of it, paid at once in full, whatever else the year brings. */
+function settleDeal(s: State, { sale, buy }: Deal) {
+  if (sale) s.savings += sale.net;
+  if (buy) s.savings -= buy.deposit + buy.fees;
+  s.dealFees += (sale?.fees ?? 0) + (buy?.fees ?? 0);
+}
+
 /** The rent a tenant would pay in year i in another neighbourhood: the same kind of flat, so it changes as the usual rents do. */
 const rentThere = (run: Run, s: State, to: PlaceId, i: number) => (rentIn(run, s, i) * run.n(`rent.${to}`)) / run.n(`rent.${s.place}`);
 
@@ -130,8 +137,7 @@ function moveTo(run: Run, s: State, to: PlaceId, { sale, buy: plan }: Deal, ev: 
   const refs = moveRefs(s, to);
   let text: string;
   if (sale && plan) {
-    s.savings += sale.price - s.balance - plan.deposit;
-    s.oneOff += sale.fees + plan.fees;
+    settleDeal(s, { sale, buy: plan });
     Object.assign(s, { place: to, spot: 'bought', tenure: plan.loan > 0 ? 'loan' : 'own', balance: plan.loan, payment: plan.payment, insulated: false });
     const paid = plan.loan > 0 ? `with a new loan of ${about(plan.loan)} that costs ${eur(plan.payment)} a month` : 'without a loan';
     text = `You sell your flat in ${PLACE_NAMES[from]} for about ${eur(sale.price)} and buy one in ${PLACE_NAMES[to]} for about ${eur(plan.price)}, ${paid}.`;
@@ -305,8 +311,7 @@ export function finishCourse(run: Run, s: State) {
 }
 
 export function buy(run: Run, s: State, plan: BuyPlan): void {
-  s.savings -= plan.deposit;
-  s.oneOff += plan.fees;
+  settleDeal(s, { buy: plan });
   s.size = familySize(run, s);
   Object.assign(s, { tenure: plan.loan > 0 ? 'loan' : 'own', spot: 'bought', cheaper: false, balance: plan.loan, payment: plan.payment, homeOurs: s.partner });
 }
@@ -433,8 +438,7 @@ export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = d
     }
     case 'sell': {
       const sale = deal.sale!;
-      s.savings += sale.price - s.balance;
-      s.oneOff += sale.fees;
+      settleDeal(s, { sale });
       toRent(s);
       say(`You sell your flat, keep ${about(Math.max(0, sale.net))} after the loan and costs, and rent another one nearby.`, `price.${s.place}`, 'home.sellFees', `rent.${s.place}`);
       return 'worked';

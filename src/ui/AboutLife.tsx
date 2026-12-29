@@ -49,7 +49,7 @@ const METHOD: [string, string[]][] = [
     [
       'You can move to another of the six, unless you live abroad or with your parents.',
       'A tenant pays for the move, and the rent goes up or down in proportion to the usual rents of the two neighbourhoods. The move is not possible when your savings and a year of the money you have left do not cover it, or when a higher rent would leave you short.',
-      'An owner sells the flat, pays off what is owed on it and buys one of the same size there, with the costs of selling and of buying. What the sale leaves goes into the new flat, a loan by the usual bank rules covers what is missing, and savings cover what no bank lends. When that is not enough, the move is not possible.',
+      'An owner sells the flat, pays off what is owed on it and buys one of the same size there. The costs of selling and of buying are paid out of the same money. What the sale leaves goes into the new flat, a loan by the usual bank rules covers what is missing, and savings cover what no bank lends. When that is not enough, the move is not possible.',
     ],
   ],
   [

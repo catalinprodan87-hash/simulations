@@ -7,6 +7,8 @@
  * Some of these lives differ from version 1, because a rule of it was wrong. Each has its new fingerprint, and in `changed` the first
  * year that differs and why. The rules corrected:
  * 1. What a year offers is judged by the state the reader saw, before pay moves and before last year's course has ended.
+ * 2. The fees of selling and buying a home are paid out of the money of that deal, not out of the part of the year's money that people
+ *    would have spent.
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';

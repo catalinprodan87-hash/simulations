@@ -1,0 +1,104 @@
+// @vitest-environment node
+// Selling, buying and moving as an owner: the fees are paid out of the money of the deal, at once and once.
+import { describe, expect, it } from 'vitest';
+import { context } from '../../scripts/life-measure';
+import { FUTURE_IDS } from '../../src/data/schema';
+import { liveTo } from '../../src/life/engine';
+import { act, dealFor, whyNot } from '../../src/life/engine/act';
+import { owns, priceIn } from '../../src/life/engine/money';
+import { newRun, type Run, type State } from '../../src/life/engine/state';
+import { step } from '../../src/life/engine/step';
+import { start, viewOf } from '../../src/life/engine/view';
+import { luck } from '../../src/life/luck';
+import { score } from '../../src/life/meters';
+import { PLACE_IDS, isMove, moveId, type ActionId } from '../../src/life/numbers';
+import type { Character, LifeContext } from '../../src/life/types';
+import { person, testContext } from './testNumbers';
+
+const DEALS: ActionId[] = ['buy', 'sell', ...PLACE_IDS.map(moveId)];
+/** Savings, and what the home is worth less what is owed on it. */
+const wealth = (run: Run, s: State) => s.savings + (owns(s) ? priceIn(run, s.place, s.size, s.i) - s.balance : 0);
+const feesOf = (run: Run, s: State, id: ActionId) => {
+  const { sale, buy } = dealFor(run, s, id);
+  return (sale?.fees ?? 0) + (buy?.fees ?? 0);
+};
+
+/** Many states in which each deal is possible; a tenant who moves deals in no home. */
+function states(ctx: LifeContext, ordinary: boolean) {
+  const out: { run: Run; s: State; id: ActionId }[] = [];
+  for (let k = 0; k < 400; k++) {
+    const u = (key: string) => luck(`d${k}`, key, 0);
+    const c = person({
+      age: 24 + Math.floor(u('age') * 50), home: (['own', 'loan', 'rent'] as const)[k % 3], place: PLACE_IDS[k % 6], pay: 900 + u('pay') * 4000, savings: u('none') < 0.3 ? 0 : u('savings') ** 2 * 200_000,
+      partner: k % 2 > 0, partnerPay: k % 2 > 0 ? 1200 : 0, children: k % 5 ? [] : [7],
+    });
+    const run = newRun(c, ctx, `d${k}`, ordinary);
+    const s = start(run);
+    for (let y = Math.floor(u('years') * 8); y > 0 && s.alive; y--) step(run, s, undefined, undefined);
+    for (const id of DEALS) if (s.alive && (owns(s) || !isMove(id)) && whyNot(run, s, id) === null) out.push({ run, s, id });
+  }
+  return out;
+}
+
+describe('the fees of a home deal', () => {
+  it('leave what they own smaller by exactly the fees, at once, and nothing is left to be paid out of the year', () => {
+    const seen = new Set<string>();
+    for (const future of FUTURE_IDS) {
+      for (const { run, s, id } of states(testContext(future), false)) {
+        const after = { ...s, oneOff: 0, dealFees: 0 };
+        const fees = feesOf(run, s, id);
+        act(run, after, id, undefined);
+        expect(fees).toBeGreaterThan(0);
+        expect(wealth(run, after) - wealth(run, s), id).toBeCloseTo(-fees, 4);
+        expect([after.oneOff, after.dealFees]).toEqual([0, fees]);
+        // Nobody is put into debt by a deal, nor deeper into it.
+        expect(after.savings).toBeGreaterThanOrEqual(Math.min(0, s.savings) - 1e-6);
+        seen.add(id);
+      }
+    }
+    expect([...seen].sort()).toEqual([...DEALS].sort());
+  });
+
+  it('a year later too: the year is that of someone who had the new home and what was left of the money all along', () => {
+    let compared = 0;
+    for (const future of FUTURE_IDS) {
+      for (const { run, s, id } of states(testContext(future), false)) {
+        const dealt = { ...s, dealFees: 0 };
+        act(run, dealt, id, undefined);
+        const after = { ...s };
+        step(run, after, id, undefined);
+        step(run, dealt, undefined, undefined);
+        expect(after.savings, `${future} ${id}`).toBeCloseTo(dealt.savings, 4);
+        expect(wealth(run, after), `${future} ${id}`).toBeCloseTo(wealth(run, dealt), 4);
+        compared++;
+      }
+    }
+    expect(compared).toBeGreaterThan(1000);
+  });
+
+  it('count once in the money meter, as a cost of that year', () => {
+    for (const { run, s, id } of states(testContext('managed'), false).slice(0, 200)) {
+      const fees = feesOf(run, s, id);
+      const after = { ...s };
+      step(run, after, id, undefined);
+      const view = viewOf(run, after);
+      if (after.separated !== s.separated) continue;
+      expect(view.money.oneOff).toBeCloseTo(fees, 6);
+      expect(score('money', view)).toBeCloseTo(view.money.left - fees / 12, 6);
+      step(run, after, undefined, undefined);
+      if (after.separated === s.separated) expect(viewOf(run, after).money.oneOff).toBe(0);
+    }
+  });
+
+  it('an owner in Rahova with €5,000 saved who moves to a dearer flat in Obor on a loan has no more saved a year later', () => {
+    const c: Character = { gender: 'woman', age: 35, work: 'office', pay: 2600, partner: false, partnerPay: 0, children: [], place: 'rahova', home: 'own', savings: 5000, matters: ['money', 'home'] };
+    const life = { character: c, seed: 'sg2' };
+    const [stays, moves] = [{}, { 2026: 'move-obor' as const }].map((choices) => liveTo(life, context('managed'), choices, 2027)[1]);
+    expect(moves.action?.result).toBe('worked');
+    expect(moves.view.home.tenure).toBe('loan');
+    expect(moves.events[0].text).toMatch(/^You sell your flat in Rahova for about €[\d,]+ and buy one in Obor for about €[\d,]+, with a new loan of about €[\d,]+ that costs €\d+ a month\.$/);
+    expect(moves.view.money.savings).toBeLessThan(stays.view.money.savings);
+    // The loan covers what the sale does not, so the €5,000 stay, and the year adds the usual part of what is left.
+    expect(moves.view.money.savings).toBeGreaterThan(5000);
+  });
+});

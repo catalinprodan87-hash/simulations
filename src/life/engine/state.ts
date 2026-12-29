@@ -110,7 +110,10 @@ export type State = {
   gain: { together: number; club: number; hobby: number; course: number };
   /** Hours a week that only this year took. */
   onceHours: number;
+  /** One-off costs of the year that come out of the year's money, then out of savings. */
   oneOff: number;
+  /** The year's costs of selling and buying a home, already paid out of the money of that deal. */
+  dealFees: number;
   /** Living parents the reader told us about. `one`: only one lives, and we don't know which. */
   parents: { mother: boolean; father: boolean; one: boolean };
   /** Free hours at the start that count for closeness to friends. */
