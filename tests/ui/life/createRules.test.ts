@@ -1,4 +1,4 @@
-import { PAY_RANGES, QUESTIONS, SAVINGS_RANGES, asked, toCharacter, type Draft } from '../../../src/ui/life/questions';
+import { HOME_PAY_RANGES, PAY_RANGES, QUESTIONS, SAVINGS_RANGES, asked, toCharacter, type Draft } from '../../../src/ui/life/questions';
 import { randomCharacter } from '../../../src/ui/life/randomCharacter';
 import { GENDERS, MATTERS, WORKS, WORK_KINDS, type Character } from '../../../src/life/types';
 
@@ -18,7 +18,7 @@ const ids = (d: Draft) => asked(d).map((q) => q.id);
 describe('the list of questions', () => {
   it('is in one fixed order', () => {
     expect(QUESTIONS.map((q) => q.id)).toEqual([
-      'gender', 'age', 'work', 'pay', 'household', 'partnerPay', 'children', 'home', 'savings', 'parents', 'matters',
+      'gender', 'age', 'work', 'pay', 'household', 'partnerPay', 'children', 'home', 'savings', 'health', 'parents', 'matters',
     ]);
   });
 
@@ -33,6 +33,7 @@ describe('the list of questions', () => {
   });
 
   it('stores the middle of each range', () => {
+    expect(HOME_PAY_RANGES.map((r) => r.value)).toEqual([200, 325, 475, 650, 875, 1250]);
     expect(PAY_RANGES.map((r) => r.value)).toEqual([0, 400, 650, 1000, 1500, 2300, 3650, 5500]);
     expect(SAVINGS_RANGES.map((r) => r.value)).toEqual([0, 1000, 6000, 20000, 55000, 120000]);
   });
@@ -44,6 +45,12 @@ const done: Draft = {
 };
 
 describe('toCharacter', () => {
+  it('keeps rent and health only when said, and rent only where there is one', () => {
+    expect(toCharacter({ ...done, homePay: 475, ill: true })).toMatchObject({ homePay: 475, ill: true });
+    expect('homePay' in toCharacter({ ...done, home: 'own', homePay: 475 })!).toBe(false);
+    expect('ill' in toCharacter({ ...done, ill: undefined })!).toBe(false);
+  });
+
   it('leaves out what was not said and drops stale partner pay', () => {
     const c = toCharacter(done)!;
     expect(c).toEqual({
@@ -57,6 +64,7 @@ describe('toCharacter', () => {
   it('gives nothing while an answer is missing or no longer fits', () => {
     expect(toCharacter({ ...done, matters: [] })).toBeNull();
     expect(toCharacter({ ...done, work: 'looking' })).toBeNull();
+    expect(toCharacter({ ...done, work: 'student' })).toBeNull();
     expect(toCharacter({ ...done, age: 20, children: [7] })).toBeNull();
     expect(toCharacter({ ...done, home: 'parents', parentsAlive: 0 })).toBeNull();
     expect(toCharacter({ ...done, home: undefined })).toBeNull();
@@ -67,7 +75,7 @@ function check(c: Character) {
   expect(GENDERS).toContain(c.gender);
   expect(Number.isInteger(c.age) && c.age >= 18 && c.age <= 90).toBe(true);
   expect(WORKS).toContain(c.work);
-  if (c.work === 'looking') expect(WORK_KINDS).toContain(c.lastWork);
+  if (c.work === 'looking' || c.work === 'student') expect(WORK_KINDS).toContain(c.lastWork);
   else expect('lastWork' in c).toBe(false);
   if (c.work === 'student') expect(c.age).toBeLessThanOrEqual(27);
   if (c.work === 'retired') expect(c.age).toBeGreaterThanOrEqual(60);
@@ -84,6 +92,12 @@ function check(c: Character) {
   }
   expect(SAVINGS_RANGES.map((r) => r.value)).toContain(c.savings);
   expect([0, 1, 2]).toContain(c.parentsAlive);
+  expect(typeof c.ill).toBe('boolean');
+  if (c.home === 'rent' || c.home === 'loan') {
+    expect(HOME_PAY_RANGES.map((r) => r.value)).toContain(c.homePay);
+    // never more than comes into the home, apart from the smallest range
+    expect(c.homePay!).toBeLessThanOrEqual(Math.max(HOME_PAY_RANGES[0].value, c.pay + c.partnerPay));
+  } else expect('homePay' in c).toBe(false);
   if (c.age >= 80) expect(c.parentsAlive).toBe(0);
   if (c.home === 'parents') {
     expect(c.age).toBeLessThanOrEqual(34);
@@ -108,6 +122,19 @@ describe('randomCharacter', () => {
     expect(people.some((p) => p.partner && p.children.length > 0)).toBe(true);
     expect(people.some((p) => p.home === 'parents')).toBe(true);
     expect(people.some((p) => p.pay === 0)).toBe(true);
+  });
+
+  it('draws illness by age', () => {
+    const random = seeded(11);
+    const people = Array.from({ length: 4000 }, () => randomCharacter(random));
+    const share = (from: number, to: number) => {
+      const group = people.filter((p) => p.age >= from && p.age <= to);
+      return group.filter((p) => p.ill).length / group.length;
+    };
+    expect(share(18, 34)).toBeGreaterThan(0.015);
+    expect(share(18, 34)).toBeLessThan(0.075);
+    expect(share(75, 90)).toBeGreaterThan(0.71);
+    expect(share(75, 90)).toBeLessThan(0.83);
   });
 
   it('holds at both ends of the random numbers', () => {
