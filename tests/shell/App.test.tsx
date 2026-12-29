@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { vi } from 'vitest';
 import { App, AppErrorBoundary } from '../../src/App';
 import { loadSimulation, SimulationNotFoundError } from '../../src/data/load';
@@ -136,6 +136,42 @@ describe('error boundary', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(/Something went wrong/);
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'go back to all simulations' })).toHaveAttribute('href', '#/');
+    quiet.mockRestore();
+    window.removeEventListener('error', handled);
+  });
+
+  it('shows the page of a new address, by its link or the Back button, and tries the home page again', () => {
+    const quiet = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const handled = (e: ErrorEvent) => e.preventDefault();
+    window.addEventListener('error', handled);
+    let broken = '#/broken';
+    const Screen = () => {
+      if (window.location.hash === broken) throw new Error('kaboom');
+      return <p>A page that works</p>;
+    };
+    window.location.hash = '#/broken';
+    render(
+      <AppErrorBoundary>
+        <Screen />
+      </AppErrorBoundary>,
+    );
+    const link = () => screen.getByRole('link', { name: 'go back to all simulations' });
+    // The browser goes to the new address only after the click has been handled.
+    fireEvent.click(link(), { cancelable: true });
+    window.location.hash = '#/';
+    act(() => void window.dispatchEvent(new HashChangeEvent('hashchange')));
+    expect(screen.getByText('A page that works')).toBeInTheDocument();
+    cleanup();
+
+    broken = '#/';
+    render(
+      <AppErrorBoundary>
+        <Screen />
+      </AppErrorBoundary>,
+    );
+    broken = '';
+    fireEvent.click(link());
+    expect(screen.getByText('A page that works')).toBeInTheDocument();
     quiet.mockRestore();
     window.removeEventListener('error', handled);
   });

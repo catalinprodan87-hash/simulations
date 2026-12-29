@@ -113,7 +113,7 @@ describe('money and home', () => {
 
   it('buying needs the deposit, an affordable payment and an age that allows a loan; the reason names the amount', () => {
     const reason = (c: Partial<Character>) => optionsIn({ character: person(c), seed: 'x' }, contexts.managed, {}, 2026).find((o) => o.id === 'buy')!;
-    expect(reason({ savings: 3000, pay: 3000 })).toEqual({ id: 'buy', possible: false, reason: expect.stringMatching(/^You need about €18,900 of your own for the deposit and fees, €15,900 more than you have saved\.$/) });
+    expect(reason({ savings: 3000, pay: 3000 })).toEqual({ id: 'buy', possible: false, reason: expect.stringMatching(/^You need about €18,900 of your own for the deposit and fees, €15,900 more than you have saved\.$/), reasonRefs: expect.arrayContaining([{ number: 'home.price' }, { number: 'loan.deposit' }, { number: 'home.buyFees' }]) });
     expect(reason({ savings: 25000, pay: 700 }).reason).toMatch(/On your income a bank lends about €/);
     expect(reason({ savings: 25000, pay: 3000, age: 72 }).reason).toMatch(/paid back by age 70/);
     expect(reason({ savings: 25000, pay: 3000 })).toEqual({ id: 'buy', possible: true });

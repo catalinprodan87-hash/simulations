@@ -1,4 +1,4 @@
-import { Component, Suspense, lazy, useEffect, useRef } from 'react';
+import { Component, Suspense, lazy, useEffect, useRef, useState } from 'react';
 import type { ErrorInfo, ReactNode } from 'react';
 import { HashRouter, Outlet, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { HomePage } from './shell/HomePage';
@@ -68,11 +68,12 @@ function RouteEffects() {
   return null;
 }
 
-/** The life game is loaded only when someone opens it. */
-const LifeScreen = lazy(() => import('./ui/life/LifeScreen').then((m) => ({ default: m.LifeScreen })));
+/** The life game is loaded only when someone opens it. React remembers a load that failed for good, so each visit has its own. */
+const loadLifeScreen = () => lazy(() => import('./ui/life/LifeScreen').then((m) => ({ default: m.LifeScreen })));
 
 function LifeRoute() {
   const { id = '' } = useParams();
+  const [LifeScreen] = useState(loadLifeScreen);
   return (
     <Suspense
       fallback={
@@ -104,6 +105,17 @@ export class AppErrorBoundary extends Component<{ children: ReactNode }, { faile
     return { failed: true };
   }
 
+  /** Another address, by the link below or the browser's Back button, is another try. Any sooner, the same screen would throw again. */
+  again = () => this.state.failed && this.setState({ failed: false });
+
+  componentDidMount() {
+    window.addEventListener('hashchange', this.again);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('hashchange', this.again);
+  }
+
   componentDidCatch(error: Error, info: ErrorInfo) {
     console.error(error, info.componentStack);
   }
@@ -117,7 +129,7 @@ export class AppErrorBoundary extends Component<{ children: ReactNode }, { faile
         </h1>
         <p className="explore__status explore__status--error" role="alert">
           Something went wrong showing this page. Reload the page, or{' '}
-          <a href="#/" onClick={() => this.setState({ failed: false })}>
+          <a href="#/" onClick={() => /^#?\/?$/.test(window.location.hash) && this.again()}>
             go back to all simulations
           </a>
           .

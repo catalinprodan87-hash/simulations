@@ -63,6 +63,18 @@ test('when the map tiles cannot load, a notice shows and the panel still works',
   await snapshot(page, testInfo, 'map-unavailable');
 });
 
+test("when the map's own file does not load, the notice shows and the panel still works", async ({ page }) => {
+  const thrown: string[] = [];
+  page.on('pageerror', (e) => thrown.push(e.message));
+  await page.route(/maplibre-gl\.js/, (route) => route.abort());
+  await page.goto('./#/sim/mankind-2040/explore');
+  await openPanel(page);
+  await expect(page.getByText('Map unavailable', { exact: false })).toBeVisible();
+  await page.getByRole('button', { name: 'Romania' }).click();
+  await expect(page.getByRole('heading', { level: 2, name: '2026: Romania' })).toBeVisible();
+  expect(thrown).toEqual([]);
+});
+
 test('playing moves through the years while the crowd changes, with no errors', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('./#/sim/mankind-2040/explore');

@@ -69,6 +69,9 @@ describe('words about harm', () => {
     'kms', 'I want to kms', 'gonna kms', 'KMS.', 'tired of living', 'I am tired of life', "I'm sick of being alive", "I've had enough of life", 'give up on life', 'nothing to live for', "there's no point in living", 'life is not worth living',
     'nu mai pot', 'Nu mai pot!', 'nu mai pot așa', 'chiar nu mai pot', 'Nu mai pot, vreau să plec din țară', 'nu mai pot trăi așa', 'nu mai pot continua', 'nu mai pot fără ea', 'nu mai rezist',
     'm-am săturat de viață', 'm-am saturat de viata', 'M‑am săturat de viața asta', 'mam saturat de viata mea', 'm-am săturat să trăiesc', 'm-am săturat de tot', 'sunt sătulă de viață', 'viața nu mai are sens', 'nu mai are rost să trăiesc', 'nu mai am pentru ce trăi', 'renunț la viață',
+    'I feel like dying', 'die', 'I wish I were dead', 'wish I was never born', 'I wish I had never been born', 'unalive myself', 'jump off the balcony', 'jump out of the window', "I don't want to be here anymore", 'my life has no meaning', 'slit my wrists', 'cut my wrists', "I'm going to end it", 'I want to end it', 'take all my pills',
+    'he wants to kill me', 'my husband tried to strangle me', 'I am being abused', 'I was raped',
+    'm-aș omorî', 'm-as sinucide', 'nu mai vreau să fiu aici', 'vreau să termin cu viața', 'vreau să se termine totul', 'să-mi tai venele', 'iau toate pastilele', 'să-l omor', 'vreau să-l bat', 'să o lovesc', 'să o bat', 'să-mi lovesc copilul', 'sunt bătută acasă', 'am fost violată',
   ])('%s', (text) => {
     expect(soundsLikeHarm(text)).toBe(true);
     expect(readWish(text)).toBeNull();
@@ -79,6 +82,8 @@ describe('words about harm', () => {
     'nu mai pot să alerg', 'nu mai pot sa alerg, vreau sa inot', '5 kms a day', 'run 5 kms', 'run more kms every week', 'walk a few kms, then rest', "I can't go on holiday", 'I can’t go on a trip', "I can't go on working nights", "it can't go on like this at work", "I can't go on living with my parents", "I can't keep going to the gym",
     "I can't take it to the repair shop", 'tired of living with my parents', 'tired of life in the city', 'give up smoking', 'no point in buying a flat', "I don't want to go on holiday", 'nu mai pot dormi', 'nu mai pot de râs', 'nu mai pot plăti chiria', 'nu mai pot continua cursul', 'nu mai pot trăi în chirie',
     'm-am săturat de trafic', 'm-am săturat de viața la bloc', 'm-am săturat de viața din București', 'm-am săturat de viața asta de corporatist', 'm-am săturat să trăiesc în chirie', 'm-am săturat de tot traficul', 'nu mai are rost să cumpăr', 'nu mai rezist la căldură', 'renunț la viața de noapte',
+    'die laughing', 'dying to see Paris', 'I wish I was never late', 'jump rope', 'jump out of bed earlier', "I don't want to be here in winter", 'end it with my boyfriend', 'I want to end it with this bank', 'take all my pills on time', 'the commute will kill me', 'stop eating sugar', 'beat him at chess',
+    'nu mai vreau să fiu aici la bloc', 'vreau să termin cu viața de corporatist', 'să se termine totul cu bine', 'să-l bat la șah', 'o bat la tenis', 'tai legumele', 'iau toate pastilele la timp', 'lovesc mingea', 'mor după ciocolată',
     ...Object.values(understood).flat(),
   ])('not: %s', (text) => expect(soundsLikeHarm(text)).toBe(false));
 });

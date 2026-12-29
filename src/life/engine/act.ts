@@ -1,7 +1,7 @@
 /* What someone can choose: when it is possible, what it costs and what comes of it. */
 import { quantile } from '../luck';
 import type { ActionId, LifeNumberId } from '../numbers';
-import { WORK_KINDS, type WorkKind } from '../types';
+import { WORK_KINDS, type Ref, type WorkKind } from '../types';
 import { about, city, eur, isShort, monthly, numbers, plain } from '../words';
 import { luckyKind, payLevel } from './growth';
 import { familySize, freeHours, moneyOf, next, owns, paymentFor, priceIn, usedFree } from './money';
@@ -64,26 +64,35 @@ export const saferKinds = (run: Run, s: State): WorkKind[] =>
 const NEEDS_JOB = 'You need a job first.';
 const wait = (since: number, s: State) => s.i - since < AGAIN_AFTER;
 
-/** Why this action is not possible for this person now, in one sentence, or null when it is. */
-export function whyNot(run: Run, s: State, id: ActionId): string | null {
-  if (run.ctx.dropped.has(id)) return 'There is no usable data for this choice, so it is not calculated.';
+const only = (yes: boolean, id: LifeNumberId): LifeNumberId[] => (yes ? [id] : []);
+
+export type No = { text: string; refs: Ref[] };
+
+/** Why this action is not possible for this person now, in one sentence with the numbers behind it, or null when it is. */
+export function whyNot(run: Run, s: State, id: ActionId): No | null {
+  if (run.ctx.dropped.has(id)) return { text: 'There is no usable data for this choice, so it is not calculated.', refs: [] };
   const own = whyNotOwn(run, s, id);
-  if (own) return own;
+  if (own) return typeof own === 'string' ? { text: own, refs: [] } : own;
   const hours = HOURS[id];
   if (hours) {
     const free = Math.max(0, freeHours(run, s, s.i) - usedFree(run, s));
-    if (free < run.n(hours)) return `It takes about ${plain(run.n(hours))} hours a week, and you have ${plain(free)} free${usedFree(run, s) > 0 ? ' besides what you already do' : ''}.`;
+    if (free < run.n(hours)) {
+      return {
+        text: `It takes about ${plain(run.n(hours))} hours a week, and you have ${plain(free)} free${usedFree(run, s) > 0 ? ' besides what you already do' : ''}.`,
+        refs: numbers(hours, 'time.personal', ...only(s.status === 'working' || s.status === 'student', 'time.work')),
+      };
+    }
   }
   const cost = COSTS[id];
   // Going back needs no savings: what is missing becomes debt.
   if (cost && id !== 'back') {
     const have = s.savings + Math.max(0, 12 * moneyOf(run, s, s.i).left);
-    if (have < run.n(cost)) return `It costs about ${eur(run.n(cost))}, more than your savings and what you have left in a year.`;
+    if (have < run.n(cost)) return { text: `It costs about ${eur(run.n(cost))}, more than your savings and what you have left in a year.`, refs: numbers(cost) };
   }
   return null;
 }
 
-function whyNotOwn(run: Run, s: State, id: ActionId): string | null {
+function whyNotOwn(run: Run, s: State, id: ActionId): No | string | null {
   switch (id) {
     case 'course':
       if (s.status === 'student') return 'You are already studying.';
@@ -107,7 +116,8 @@ function whyNotOwn(run: Run, s: State, id: ActionId): string | null {
       if (s.abroad) return 'You live abroad now.';
       if (owns(s)) return 'You already own your home.';
       const plan = buyPlan(run, s);
-      return typeof plan === 'string' ? plan : null;
+      if (typeof plan !== 'string') return null;
+      return { text: plan, refs: [...numbers('home.price', ...only(s.kids.length > 0, 'home.family'), 'home.priceFollowsRent', 'home.buyFees', 'loan.deposit', 'loan.maxShare', 'loan.maxAge', 'loan.rate', 'loan.years'), ...city('avgRentEur')] };
     }
     case 'sell':
       if (s.abroad) return 'You live abroad now.';
@@ -123,7 +133,11 @@ function whyNotOwn(run: Run, s: State, id: ActionId): string | null {
       const out = { ...s };
       toRent(out);
       const { left } = moneyOf(run, out, s.i);
-      return isShort(left) ? `You would be about ${eur(left)} short each month after rent, energy and basic costs.` : null;
+      if (!isShort(left)) return null;
+      return {
+        text: `You would be about ${eur(left)} short each month after rent, energy and basic costs.`,
+        refs: [...numbers('rent.titan', ...only(s.kids.length > 0, 'rent.family'), 'cost.energy', 'cost.adult'), ...city('avgRentEur', 'energyPriceIndex')],
+      };
     }
     case 'insulate':
       if (s.abroad) return 'You live abroad now.';

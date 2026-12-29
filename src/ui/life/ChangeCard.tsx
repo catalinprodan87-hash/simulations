@@ -99,6 +99,14 @@ export const Costs = ({ id, of }: { id: ActionId; of: YearOf }) => (
   </span>
 );
 
+/** "Where does this come from?" for a sentence about one change; nothing when the sentence holds no number. */
+export const WhereOf = ({ id, of, refs = [] }: { id: ActionId; of: YearOf; refs?: Ref[] }) =>
+  refs.length === 0 ? null : (
+    <button type="button" className="change__link" onClick={() => of.onWhere(actionTitle(id, of.view), unique(refs))}>
+      Where does this come from? <span className="visually-hidden">{actionTitle(id, of.view)}</span>
+    </button>
+  );
+
 /** The same change in another future, asked for when the card is opened. */
 function InFuture({ id, of, future }: { id: ActionId; of: YearOf; future: FutureId }) {
   const { life, choices, year, contexts, sim } = of;
