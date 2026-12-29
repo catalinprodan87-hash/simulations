@@ -87,6 +87,7 @@ describe('How a life is calculated', () => {
       'If you say you have a long-lasting illness, you start with it. If you would rather not say, you start without one, and your chance of dying in the 100 lives is the published average, also after an illness starts.',
       '“Another gender” uses the average of women and men, because the statistics have no better number.',
       'You do not die in the life you play.',
+      'They are you with other luck ahead: what has already shown itself in your life, such as what your small business brings in, is the same in all 100.',
       'These lives also make ordinary decisions, as often as people do, and can die. The app says how many did.',
       'Of the people without a home of their own who could pay for one, about half buy it in a year. Whoever has chosen to sell and rent stays a tenant, unless they choose to buy again.',
       'How often a couple in them has a child follows the woman’s age and the children the couple already has.',

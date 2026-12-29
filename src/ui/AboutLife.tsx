@@ -75,6 +75,7 @@ const METHOD: [string, string[]][] = [
     'The 100 lives',
     [
       'To show where you stand, the app plays 100 lives with your answers. To test a change, it takes your life as it is that year and plays 100 ways it can go on, with the change and without it, with the same luck.',
+      'They are you with other luck ahead: what has already shown itself in your life, such as what your small business brings in, is the same in all 100.',
       'These lives also make ordinary decisions, as often as people do, and can die. The app says how many did.',
       'Of the people without a home of their own who could pay for one, about half buy it in a year. Whoever has chosen to sell and rent stays a tenant, unless they choose to buy again.',
       'How often a couple in them has a child follows the woman’s age and the children the couple already has.',

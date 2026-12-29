@@ -5,7 +5,7 @@ import { score } from '../meters';
 import type { ActionId, LifeNumberId } from '../numbers';
 import { MATTERS, type Character, type Choices, type Hundred, type Life, type LifeContext, type LifeEvent, type LifeView, type Matter, type Tally, type YearRecord } from '../types';
 import { rounded } from '../words';
-import { LAST, newRun, yearOf, type State } from './state';
+import { LAST, newRun, yearOf, type Run, type State } from './state';
 import { stateAt } from './run';
 import { step } from './step';
 import { start, viewOf } from './view';
@@ -66,27 +66,34 @@ export const LITTLE: Record<Matter, LifeNumberId> = {
 const none = (): Tally => ({ helped: 0, little: 0, hurt: 0 });
 const count = (t: Tally, better: number) => void (better > 0 ? t.helped++ : better < 0 ? t.hurt++ : t.little++);
 
-/** One life from `from` to 2040, one view a year for as long as it lasts. */
-function ahead(character: Character, ctx: LifeContext, seed: string, from: State, action: ActionId | undefined): LifeView[] {
-  const run = newRun(character, ctx, seed, true);
-  const s = { ...from };
+type From = { life: Life; ctx: LifeContext; run: Run; state: State };
+
+/** One of the 100 ways the reader's life can go on: their state, all that has already shown itself in their life, and luck of its own. */
+const oneOf = ({ life, ctx, run, state }: From, k: number) => ({ run: newRun(life.character, ctx, `${life.seed}~${k}`, true, run.seen), state: { ...state } });
+/** The same from the life itself, for checks. */
+export const aheadOf = (life: Life, ctx: LifeContext, choices: Choices, year: Year, k: number) => oneOf({ life, ctx, ...stateAt(life, ctx, choices, year) }, k);
+
+/** That life to 2040, one view a year for as long as it lasts. */
+function ahead(from: From, k: number, action: ActionId | undefined): LifeView[] {
+  const { run, state: s } = oneOf(from, k);
+  const first = s.i;
   const views: LifeView[] = [];
   while (s.alive && s.i < LAST) {
-    step(run, s, s.i === from.i ? action : undefined, undefined);
+    step(run, s, s.i === first ? action : undefined, undefined);
     if (s.alive) views.push(viewOf(run, s));
   }
   return views;
 }
 
 /** The same 100 pasts and futures without the action; kept for the next action of the same person and year. */
-let kept: { key: string; ctx: LifeContext; from: State; possible: (id: ActionId) => boolean; without: LifeView[][] } | undefined;
+let kept: { key: string; ctx: LifeContext; from: From; possible: (id: ActionId) => boolean; without: LifeView[][] } | undefined;
 
 function withoutAction(life: Life, ctx: LifeContext, choices: Choices, year: Year) {
   const key = JSON.stringify([life, beforeYear(choices, year), year]);
   if (kept?.key === key && kept.ctx === ctx) return kept;
-  const { run, state } = stateAt(life, ctx, choices, year);
-  const without = Array.from({ length: LIVES }, (_, k) => ahead(life.character, ctx, `${life.seed}~${k}`, state, undefined));
-  kept = { key, ctx, from: state, possible: (id) => whyNot(run, state, id) === null, without };
+  const from: From = { life, ctx, ...stateAt(life, ctx, choices, year) };
+  const without = Array.from({ length: LIVES }, (_, k) => ahead(from, k, undefined));
+  kept = { key, ctx, from, possible: (id) => whyNot(from.run, from.state, id) === null, without };
   return kept;
 }
 
@@ -120,14 +127,15 @@ export type Pair = {
 };
 
 /**
- * The reader's life up to `year`, then 100 ways it can go on, each with and without the action and with the same luck.
+ * The reader's life up to `year`, then 100 ways it can go on, each with and without the action and with the same luck. They are the same
+ * person: what the reader's life has already shown of them stays, and what has not happened yet differs from life to life.
  * For every chosen thing the average over the years left is compared; see LITTLE for what counts as a change.
  */
 export function pairs(life: Life, ctx: LifeContext, choices: Choices, year: Year, action: ActionId, matters: readonly Matter[]): Pair[] {
   const { from, possible, without } = withoutAction(life, ctx, choices, year);
   const can = possible(action);
   return without.map((a, k) => {
-    const b = can ? ahead(life.character, ctx, `${life.seed}~${k}`, from, action) : a;
+    const b = can ? ahead(from, k, action) : a;
     const [endA, endB] = [a.at(-1), b.at(-1)];
     const changes: Pair['changes'] = {};
     const sizes: Pair['sizes'] = {};

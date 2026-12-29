@@ -135,15 +135,31 @@ export type Run = {
   ordinary: boolean;
   /** Luck, 0 to 1, of one event in year i. */
   d: (key: string, i: number) => number;
-  /** This life's own value of a number. */
+  /** This life's own value of a number. It is asked for only once it takes effect: what it brings, costs or changes is then known. */
   own: (id: LifeNumberId) => number;
+  /** A draw made once for a whole life, 0 to 1, asked for like `own`. */
+  once: (key: OnceKey) => number;
+  /** The values asked for so far, by `own` and `once`. */
+  seen: Map<string, number>;
   /** The average; `neutral` stands in for a number that left with a dropped action. */
   n: (id: LifeNumberId, neutral?: number) => number;
 };
 
-export function newRun(c: Character, ctx: LifeContext, seed: string, ordinary: boolean): Run {
+/** `payPlace`: where their first pay lies among people in that work. `partnerAbroadPay`: where a partner's pay lies in western Europe. */
+export type OnceKey = 'payPlace' | 'partnerAbroadPay';
+
+/**
+ * `known`: what the reader's life has already shown (`Run.seen` of that life). A life that goes on from there is the same person with
+ * other luck ahead, so these values stay the reader's, and only the others are drawn anew.
+ */
+export function newRun(c: Character, ctx: LifeContext, seed: string, ordinary: boolean, known?: ReadonlyMap<string, number>): Run {
   const lucky = luckOf(seed);
-  const values = new Map<LifeNumberId, number>();
+  const seen = new Map<string, number>(known);
+  const once = (key: string, value: () => number) => {
+    let v = seen.get(key);
+    if (v === undefined) seen.set(key, (v = value()));
+    return v;
+  };
   return {
     c,
     ctx,
@@ -151,15 +167,9 @@ export function newRun(c: Character, ctx: LifeContext, seed: string, ordinary: b
     ordinary,
     d: (key, i) => lucky(key, FIRST_YEAR + i),
     n: (id, neutral = 0) => ctx.numbers[id]?.mid ?? neutral,
-    own: (id) => {
-      let v = values.get(id);
-      if (v === undefined) {
-        const n = ctx.numbers[id];
-        v = LIFE_NUMBERS[id].spread === 'people' ? quantile(n, lucky(id, 0)) : n.mid;
-        values.set(id, v);
-      }
-      return v;
-    },
+    seen,
+    own: (id) => once(id, () => (LIFE_NUMBERS[id].spread === 'people' ? quantile(ctx.numbers[id], lucky(id, 0)) : ctx.numbers[id].mid)),
+    once: (key) => once(key, () => lucky(key, FIRST_YEAR)),
   };
 }
 

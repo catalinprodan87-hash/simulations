@@ -26,7 +26,7 @@ export function start(run: Run): State {
     stopped: false,
     kind,
     // Someone looking for work told us what they get now, not what their work pays: that is drawn from pay in their kind of work.
-    pay: status === 'out' ? payIn(run, kind!, 0, run.d('payPlace', 0), c.gender) * (c.ill ? 1 - Math.abs(run.own('illness.payLoss')) / 100 : 1) : c.pay,
+    pay: status === 'out' ? payIn(run, kind!, 0, run.once('payPlace'), c.gender) * (c.ill ? 1 - Math.abs(run.own('illness.payLoss')) / 100 : 1) : c.pay,
     least: status === 'working' ? leastOf(run, c.pay) : 1,
     // How long someone has been looking is not asked: the model starts counting today.
     monthsOut: 0,

@@ -95,7 +95,7 @@ export function partnerIncome(run: Run, s: State): number {
   if (s.partnerRetired) return s.partnerPay + s.partnerPensionThere;
   if (s.partnerOut) return s.partnerMonthsOut < run.n('pay.benefitMonths') ? s.partnerBenefit : 0;
   const pay = partnerFullPay(run, s);
-  return s.abroad && pay > 0 ? payThere(run, s, pay, quantile(run.ctx.numbers['act.abroad.paySpread'], run.d('partnerAbroadPay', 0))) : pay;
+  return s.abroad && pay > 0 ? payThere(run, s, pay, quantile(run.ctx.numbers['act.abroad.paySpread'], run.once('partnerAbroadPay'))) : pay;
 }
 
 /** What the other parents pay towards children who live here. */
