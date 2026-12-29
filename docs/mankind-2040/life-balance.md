@@ -81,7 +81,7 @@ Each of these is real. It is left out because no usable number was found, becaus
 - The chance of moving abroad follows age only, not children or a home.
 - Finding a partner follows age only, not gender or children at home.
 - The chance of separating is the same with and without children.
-- Moving out of the parents' home and buying a home do not follow age.
+- How often the 100 lives move out of their parents' home or buy a home does not follow age.
 - All private work has the same basic chance of losing the job, apart from how much of it machines may do.
 <!-- end of left out -->
 

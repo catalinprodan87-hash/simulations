@@ -158,7 +158,7 @@ function leansOf(): { base: { short: number; saved: number }; leans: Lean[] } {
 const NAMES: Record<FutureId, string> = { 'ai-boom': 'AI boom', fractured: 'Fractured', managed: 'Managed' };
 const ACTIONS: Record<ActionId, string> = {
   course: 'Evening course', switch: 'Safer kind of work', raise: 'Better-paid job', fourday: 'Four-day week', remote: 'Work from home', buy: 'Buy a flat', sell: 'Sell and rent',
-  smaller: 'Cheaper flat', insulate: 'Insulate the flat', child: 'Try for a child', together: 'Evening for family', club: 'Club', sport: 'Exercise', check: 'Health check',
+  smaller: 'Cheaper flat', moveOut: "Move out of the parents' home", insulate: 'Insulate the flat', child: 'Try for a child', together: 'Evening for family', club: 'Club', sport: 'Exercise', check: 'Health check',
   save: 'Budget', side: 'Side business', hobby: 'Hobby course', abroad: 'Move abroad', back: 'Come back',
 };
 const n0 = (v: number) => (Number.isFinite(v) ? Math.round(v).toLocaleString('en-US') : '–');

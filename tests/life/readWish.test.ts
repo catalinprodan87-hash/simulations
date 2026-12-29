@@ -11,6 +11,7 @@ const understood: Record<ActionId, string[]> = {
   buy: ['buy a flat', 'Buy my first apartment!', 'I want to buy a house with a garden', 'buy a flat with my wife', 'My wife and I want to buy a flat', 'vreau să-mi cumpăr un apartament', 'cumparam o casa', 'sa iau un credit ipotecar'],
   sell: ['sell the flat', 'Sell your flat and rent', 'sell my house', 'sa vand apartamentul', 'să ne vindem casa'],
   smaller: ['Move to a cheaper flat nearby', 'move to a smaller apartment', 'find a cheaper place', 'ma mut intr-un apartament mai ieftin', 'o chirie mai mică'],
+  moveOut: ['Move out to a rented flat', 'move out', "move out of my parents' house", 'move out of my family home', 'rent a flat', 'rent my own place', 'get my own place', 'vreau să mă mut de la părinți', 'sa plec de la parinti', 'sa inchiriez un apartament', 'sa ma mut in chirie'],
   insulate: ['insulate my flat', 'better insulation', 'izolez apartamentul', 'anveloparea blocului', 'termoizolație'],
   child: ['have a baby', 'have another child', 'Try for a child', 'we want kids', 'start a family', 'become a mother', 'să facem un copil', 'vreau copii', 'vreau să devin tată', 'inca un copil'],
   together: ['spend more time with my family', 'Keep one evening a week for family', 'visit my parents more often', 'time for my kids', 'mai mult timp cu familia', 'sa petrec timp cu copiii', 'sa-mi vizitez parintii mai des'],
@@ -33,7 +34,7 @@ describe('what is understood', () => {
 const notUnderstood = {
   'the game has no such change': [
     'get a dog', 'adopt a cat', 'adoptez un caine', 'quit my job', 'retire', 'get married', 'divorce', 'win the lottery', 'travel the world', 'nu stiu', 'learn German',
-    'go to university', 'ask for a raise', 'find a job', 'a second job', 'make new friends', 'stop smoking', 'sa ma las de fumat', 'plant a tree', 'vreau sa ma mut',
+    'go to university', 'ask for a raise', 'find a job', 'a second job', 'make new friends', 'stop smoking', 'sa ma las de fumat', 'plant a tree', 'vreau sa ma mut', 'move out of the city', 'move out of Bucharest', 'rent a car', 'inchiriez o masina', 'rent out my flat',
   ],
   'one word is the same, the meaning is not': [
     'sell the car', 'vand masina', 'buy a car', 'buy furniture for my flat', 'buy a house plant', 'move in with my girlfriend', 'save time', 'save energy', 'save the planet', 'my baby',

@@ -29,6 +29,7 @@ export function actionTitle(id: ActionId, view: LifeView): string {
     case 'buy': return 'Buy a flat';
     case 'sell': return 'Sell your flat and rent';
     case 'smaller': return 'Move to a cheaper flat nearby';
+    case 'moveOut': return 'Move out to a rented flat';
     case 'insulate': return 'Insulate your flat';
     case 'child': return 'Try for a child';
     case 'together': return view.abroad ? 'Call family one evening a week' : 'Keep one evening a week for family';
@@ -86,6 +87,11 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
       return said(`Selling costs about ${percent(n('home.sellFees'))} of the price, and you pay rent from then on.`, 'home.sellFees', 'rent.titan');
     case 'smaller':
       return said(`About ${eur(n('act.smaller.cost'))} to move, and less space, which the results do not count.`, 'act.smaller.cost', 'act.smaller.rent');
+    case 'moveOut':
+      return said(
+        `About ${eur(n('act.smaller.cost'))} to move, then about ${eur(usualRentNow(view, ctx))} a month in rent, and energy and basic costs of your own.`,
+        'act.smaller.cost', 'rent.titan', ...(view.household.children.length > 0 ? (['rent.family'] as const) : []), 'cost.energy', 'cost.adult',
+      );
     case 'insulate':
       return said(`About ${eur(n('act.insulate.cost'))}, paid once.`, 'act.insulate.cost', 'act.insulate.energy');
     case 'child':
@@ -132,6 +138,12 @@ export function flatPrice(view: LifeView, ctx: LifeContext): number {
   return n('home.price') * family * (1 + (n('home.priceFollowsRent') / 100) * (rent[view.year - FIRST_YEAR] / rent[0] - 1));
 }
 
+/** Usual rent of a flat in the neighbourhood for this household. */
+export function usualRentNow(view: LifeView, ctx: LifeContext): number {
+  const n = (x: LifeNumberId) => ctx.numbers[x].mid;
+  return ((ctx.world.rent[view.year - FIRST_YEAR] * n('rent.titan')) / 100) * (view.household.children.length > 0 ? 1 + n('rent.family') / 100 : 1);
+}
+
 /** Why it comes up now: one sentence with a number of this person or the city. */
 export function actionWhy(id: ActionId, view: LifeView, ctx: LifeContext, year: Year): Said {
   const w = ctx.world;
@@ -163,6 +175,8 @@ export function actionWhy(id: ActionId, view: LifeView, ctx: LifeContext, year: 
     case 'sell':
     case 'smaller':
       return said(`${describe('home', view).detail}.`, numbers('rent.titan', 'cost.energy'), city('avgRentEur'));
+    case 'moveOut':
+      return said(`Living with your parents costs you about ${eur(view.money.living - (view.money.maintenanceOut ?? 0))} a month.`, numbers('cost.withParents'));
     case 'insulate':
       return said(`Your energy bill is about ${eur(view.money.energy)} a month.`, numbers('cost.energy'), city('energyPriceIndex'));
     case 'child': {

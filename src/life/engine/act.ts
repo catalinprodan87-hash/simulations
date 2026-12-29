@@ -21,7 +21,7 @@ export const KIND_WORDS: Record<WorkKind, string> = {
 /** Money an action costs, paid once. */
 const COSTS: Partial<Record<ActionId, LifeNumberId>> = {
   course: 'act.course.cost', insulate: 'act.insulate.cost', check: 'act.check.cost', side: 'act.side.cost',
-  hobby: 'act.hobby.cost', abroad: 'act.abroad.cost', smaller: 'act.smaller.cost', back: 'act.back.cost',
+  hobby: 'act.hobby.cost', abroad: 'act.abroad.cost', smaller: 'act.smaller.cost', moveOut: 'act.smaller.cost', back: 'act.back.cost',
 };
 /** Hours a week an action takes. A course and a side business make free time less; the others are a use of it. */
 const HOURS: Partial<Record<ActionId, LifeNumberId>> = {
@@ -116,6 +116,15 @@ function whyNotOwn(run: Run, s: State, id: ActionId): string | null {
       if (s.abroad) return 'You live abroad now.';
       if (s.tenure !== 'rent') return 'This is for people who rent.';
       return s.cheaper ? 'You already live in a cheaper flat.' : null;
+    case 'moveOut': {
+      if (s.abroad) return 'You live abroad now.';
+      if (s.tenure !== 'parents') return 'This is for people who live with their parents.';
+      const out = { ...s };
+      toRent(out);
+      const { left } = moneyOf(run, out, s.i);
+      // Under €2.50 it would read as €0.
+      return left < -2.5 ? `You would be about ${eur(left)} short each month after rent, energy and basic costs.` : null;
+    }
     case 'insulate':
       if (s.abroad) return 'You live abroad now.';
       if (!owns(s)) return 'You need to own your home first.';
@@ -328,6 +337,10 @@ export function act(run: Run, s: State, id: ActionId, ev: Events): Outcome {
       s.cheaper = true;
       s.spot = 'cheaper';
       say(`You move to a cheaper flat nearby, at about ${eur(now().home)} a month.`, 'act.smaller.rent', 'act.smaller.cost', 'rent.titan');
+      return 'worked';
+    case 'moveOut':
+      toRent(s);
+      say(`You move out of your parents' home and rent a flat for ${about(now().home)} a month.`, 'act.smaller.cost', 'rent.titan', 'cost.adult', 'cost.energy');
       return 'worked';
     case 'insulate':
       s.insulated = true;

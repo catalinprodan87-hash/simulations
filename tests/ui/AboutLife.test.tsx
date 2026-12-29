@@ -53,8 +53,8 @@ describe('How a life is calculated', () => {
     setup();
     const text = section().textContent!;
     for (const said of [
-      'You make the decisions: changing job, buying or selling a home, having a child, moving abroad and the other changes.',
-      'Chance does the rest: losing a job and finding one, a long-lasting illness, meeting a partner, separating, moving out of your parents’ home, and deaths around you.',
+      'You make the decisions: moving out of your parents’ home, changing job, buying or selling a home, having a child, moving abroad and the other changes.',
+      'Chance does the rest: losing a job and finding one, a long-lasting illness, meeting a partner, separating, and deaths around you.',
       'Rents, energy prices and the job market come from the city numbers of the future you choose.',
       'The same choices can end differently.',
       'When studies end you look for your first job.',
@@ -64,7 +64,7 @@ describe('How a life is calculated', () => {
       'Pay follows the city, changes with your age and moves up or down with your own luck each year. It grows most under 30 and hardly at all from 45.',
       'If you are single, you may meet someone and move in together. A new partner is your age and has no children.',
       'If you live with your parents, you pay one amount a month for your share of everything.',
-      'you may move out to a rented flat when what comes in would cover it. Meeting a partner also moves you out.',
+      'You can move out to a rented flat when what comes in would cover it. Meeting a partner also moves you out.',
       'If you move abroad, your household goes with you. Some adults have a job there from the start; the others look for one.',
       'Life abroad uses one average for western Europe.',
       'You start in Titan, with the rent or loan payment you give, or a usual one.',
@@ -95,7 +95,7 @@ describe('How a life is calculated', () => {
       'Moving abroad follows age only, not children or a home.',
       'Finding a partner follows age only, not gender or children at home.',
       'Separating is as likely with children as without.',
-      'Moving out of your parents’ home and buying a home do not follow age.',
+      'How often the 100 lives move out of their parents’ home or buy a home does not follow age.',
       'All private work has the same basic chance of losing the job, apart from how much of it machines may do.',
     ])
       expect(within(left).getByText(line)).toBeVisible();
