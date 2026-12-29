@@ -203,6 +203,26 @@
       "note": "No trial of family evenings was found. Trials of courses for couples raised relationship quality by 0.244 standard deviations (source hawkins-marriage-education-2008), later and larger ones by 0.114 (source hawkins-acf-2022). Average 0.18 x 20 = 3.6 points. Low and high person: 3.6 - 7.7 = -4 and 3.6 + 7.7 = 11. More time together went with lower satisfaction for some women (source shared-time-couples-2015). Read in a search extract, not at the source."
     },
     {
+      "id": "act.together.keepsUp",
+      "low": 28,
+      "mid": 42,
+      "high": 55,
+      "confidence": "speculative",
+      "source": "oscarsson-resolutions-2020",
+      "assumption": "a-life-habit-keeps",
+      "note": "No count of families keeping a weekly evening was found. In a trial in Sweden 55% said they still kept their New Year's resolution after a year (source oscarsson-resolutions-2020). In an older study 40% did after six months and 19% after two years (source cordis-resolutions); halfway as a ratio, square root of 40 x 19 = 28. Middle: (28 + 55) / 2 = 42. Read in a search extract, not at the source."
+    },
+    {
+      "id": "act.habit.keepsLater",
+      "low": 55,
+      "mid": 75,
+      "high": 85,
+      "confidence": "speculative",
+      "source": "cncs-volunteer-retention",
+      "assumption": "a-life-habit-keeps",
+      "note": "About 70% of volunteers in a US panel went on from one year to the next, 79% of those giving 12 weeks or more (source cncs-volunteer-retention). Middle: 75, between the two. Low: 54% of all gym memberships last a year (source hfa-gym-retention-2026), new members included. High: members who have stayed longer leave less often, 85 is a judgement. No figure was found for the second and later years alone, or for family evenings. Read in a search extract, not at the source."
+    },
+    {
       "id": "act.club.hours",
       "low": 2,
       "mid": 3,
@@ -273,31 +293,61 @@
     {
       "id": "act.abroad.cost",
       "low": 1500,
-      "mid": 4000,
+      "mid": 3500,
       "high": 8000,
       "confidence": "speculative",
       "source": "moving-germany-cost-2026",
       "assumption": "a-life-abroad-move-costs",
-      "note": "Guides put the one-off cost for a single person at 3,000 to 8,000 euros (source moving-germany-cost-2026). Built up: travel and moving things 1,000, a month in a temporary room 900, deposit of two months' rent 2 x 890 = 1,780, together 3,680, rounded to 4,000 with first purchases. Low: a shared room and one car or bus trip. High: the top of the guides. Read in a search extract, not at the source."
+      "note": "Guides put the one-off cost for a single person at 3,000 to 8,000 euros (source moving-germany-cost-2026). Built up: travel and moving things 1,000, a month in a temporary room 900, deposit of two months' rent 2 x 710 = 1,420, together 3,320, about 3,500 with first purchases. Low: a shared room and one car or bus trip. High: the top of the guides. Read in a search extract, not at the source."
     },
     {
       "id": "act.abroad.job",
-      "low": 58,
-      "mid": 72,
-      "high": 80,
+      "low": 45,
+      "mid": 55,
+      "high": 64,
       "confidence": "estimate",
-      "source": "oecd-talent-abroad-2019",
-      "note": "68% of Romanian-born people of working age in OECD countries had a job in 2015/16, 75% of those who had found it before leaving (source oecd-talent-abroad-2019). Middle: (68 + 75) / 2 = 71.5, rounded to 72. Check: 74.5% of citizens of other EU countries aged 20 to 64 worked in 2025, by where Romanians live (Italy 70.1, Germany 80.5, Spain 74.4) (source eurostat-employment-citizenship-2025); they have mostly been there longer. High: Germany, 80. Low: 57.8% of all recent migrants in the EU (source oecd-imo-2025-recent-migrants). No figure for exactly one year was found. The Eurostat figures were read at the source; the others were read in a search extract, not at the source."
+      "source": "eurostat-first-job-2021",
+      "note": "People born in another EU country who have worked or are still looking, 2021: 40% in Italy, 40% in Germany and 46% in Spain had their first paid job in less than 3 months, and 65%, 56% and 62% in less than 6 (source eurostat-first-job-2021). With France, Austria and Belgium, by where Romanians live: 45% and 64%. Middle: halfway, 55. Check: within a year it was 76%, and 68% of Romanian-born people of working age had a job in 2015/16 (source oecd-talent-abroad-2019). People who never worked there are left out, and many in Germany did not answer. The Eurostat figures were read at the source; the other was read in a search extract, not at the source."
     },
     {
-      "id": "act.abroad.pay",
-      "low": 0.95,
-      "mid": 1.45,
-      "high": 2.1,
-      "confidence": "speculative",
+      "id": "act.abroad.typicalPay",
+      "low": 1770,
+      "mid": 2000,
+      "high": 2300,
+      "confidence": "estimate",
       "source": "eurostat-net-earnings-2025",
-      "assumption": "a-life-abroad-average",
-      "note": "Net pay of a single person on the average wage, 2025: Italy 27,788, Germany 36,535, Spain 27,041, France 32,346, Austria 42,347, Belgium 36,414, Netherlands 40,793, Ireland 47,027 euros a year (source eurostat-net-earnings-2025); by where Romanians live 31,832, or 2,653 a month, plus 3% for 2026 = 2,732. Less 25% (immigrants earn 34% less at entry, 21% less after five years (source oecd-imo-2025-earnings-gap)): 2,049. Bucharest: 7,283 lei (source ins-bucharest-pay-aug-2026) = 1,398 euros. 2,049 / 1,398 = 1.47, rounded to 1.45. Low: a graduate on 1.3 times the Bucharest average who works below their level for 1,750, between net pay on 50% and 67% of the average wage there: 1,750 / 1,817 = 0.96. High: a low-paid worker on 950 in Bucharest who earns the net pay on 67% of the average wage there, 2,040: 2.1. The Eurostat figures were read at the source; the others were read in a search extract, not at the source."
+      "assumption": "a-life-abroad-pay",
+      "note": "Full-time median pay before tax as a share of the mean, 2022: Germany 3,469 (source eurostat-pay-quantiles-2022) of 3,652 (source eurostat-mean-pay-2022), Italy 2,259 of 2,583, Spain 2,000 of 2,247. Times median income of citizens of other EU countries against nationals, 2025: 0.80, 0.71 and 0.83 (source eurostat-income-citizenship-2025). That gives 76%, 62% and 74% of the average wage. For Germany the median of Romanians is used instead, 2,762 a month in 2024 (source iw-pay-nationality-2026), 60% with 4.4% growth to 2025 (source eurostat-full-time-pay-2025). After tax (source eurostat-net-earnings-2025) and with the rise in wages of 2026, 2% to 4% (source eurostat-wage-index-2026): Germany 2,050, Italy 1,750, Spain 1,800, France 2,130, Austria 2,780, Belgium 2,690, Netherlands 3,340, Ireland 3,340; by where Romanians live 2,010, rounded to 2,000. Low: Romanians trail other EU citizens everywhere as in Germany, 0.60 / 0.76, 1,770. High: no such gap, weighted by where Romanians moved in 2023 and 2024 (source eurostat-romanians-moving-2024), 2,300. Income is per household member, so it stands in for pay. The German median was read in a search extract, not at the source."
+    },
+    {
+      "id": "act.abroad.payPass",
+      "low": 16,
+      "mid": 30,
+      "high": 41,
+      "confidence": "speculative",
+      "source": "hirsch-premigration-2013",
+      "assumption": "a-life-abroad-pay",
+      "note": "Men who moved to Germany from Poland, Romania and the former Soviet Union, 2,247 people, 1980 to 2007: 10% more pay before the move went with 3.0% more pay in Germany, and 1.6% more when people with the same education are compared (source hirsch-premigration-2013). Middle: 30, because own pay here includes education. Low: 16. High: those from Romania after 15 years or more, 0.244 + 0.168 = 0.41. They were ethnic Germans, and pay before the move was worked out from their job, not asked."
+    },
+    {
+      "id": "act.abroad.paySpread",
+      "low": -20,
+      "mid": 0,
+      "high": 30,
+      "confidence": "speculative",
+      "source": "eurostat-pay-quantiles-2022",
+      "assumption": "a-life-abroad-pay",
+      "note": "Middle: the typical pay itself. Low: a tenth of all full-time employees there earned less than 49% of the average wage in 2022 (source eurostat-pay-quantiles-2022), which is 1,640 net, 18% below 2,000; migrants are more often in the lowest-paid jobs, so 20% below. High: the net pay on the average wage there, 2,730 euros (source eurostat-net-earnings-2025), is 37% above 2,000; part of that comes from people's own position, which is counted separately, so 30%. No spread for Romanians alone was found."
+    },
+    {
+      "id": "act.abroad.payGrowth",
+      "low": 0,
+      "mid": 0.2,
+      "high": 0.6,
+      "confidence": "estimate",
+      "source": "eurostat-net-pay-west-2025",
+      "assumption": "a-life-abroad-pay",
+      "note": "Net pay of a single person on 67% of the average wage, 2015 to 2025 (source eurostat-net-pay-west-2025), after consumer prices (source eurostat-prices-west-2025), % a year: Germany 0.9, Italy -0.1, Spain -0.4, France -0.1, Austria 0.6, Belgium 0.4, Netherlands 0.8, Ireland 2.1; by where Romanians live 0.22, and 0.24 on the average wage. The series starts anew in 2024, so the step from 2023 to 2024 is taken from average full-time pay (source eurostat-full-time-pay-2025), for the Netherlands from prices. Check: full-time pay before tax rose 0.1 a year. Low and high: that pay before tax over every ten years from 1996-2006 to 2015-2025, without the Netherlands (no figures), gave 0.0 to 0.6. That pay there goes on like this to 2040 is assumed."
     },
     {
       "id": "act.abroad.living",
@@ -311,13 +361,23 @@
     },
     {
       "id": "act.abroad.rent",
-      "low": 1.2,
-      "mid": 1.5,
-      "high": 1.9,
+      "low": 0.85,
+      "mid": 1.2,
+      "high": 1.5,
       "confidence": "speculative",
       "source": "eurostat-city-rents-2026",
       "assumption": "a-life-abroad-average",
-      "note": "Capitals 2026 (for the Netherlands The Hague), by where Romanians live: one bedroom 1,398 euros against 720 in Bucharest = 1.94, two bedrooms 1,815 against 1,050 = 1.73 (source eurostat-city-rents-2026), average 1.84. Whole countries, asking rent per square metre 2026: Germany 9.00 (source immoscout-rents-q1-2026), Italy 15.09 (source gpg-italy-rents-2026), Spain 15.10 (source idealista-spain-rents-2026), together about 13, against 10.8 in Bucharest (source rentumo-rents-dec-2026): 1.2. Middle: the average of both, 1.5. Low: the countries. High: one bedroom in a capital. The Eurostat figures were read at the source; the others were read in a search extract, not at the source."
+      "note": "Compared with 593 euros for a two-room flat in Bucharest (source storia-rent-2026). A room in a shared flat, 2026: Italy 575 (source italy-room-rents-2026), Germany 510 (source germany-room-rents-2026), Spain 425 (source spain-room-rents-2026), by where Romanians live 517: 0.87. A flat of one's own: capitals 1.84 times Bucharest (source eurostat-city-rents-2026); whole countries, asking rent per square metre, Germany 9.00 (source immoscout-rents-q1-2026), Italy 15.09 (source gpg-italy-rents-2026), Spain 15.10 (source idealista-spain-rents-2026), about 13 against 10.8 (source rentumo-rents-dec-2026), 1.2 times; average 1.5. Middle: half share, half do not, 1.2. The Eurostat figures were read at the source; the others were read in a search extract, not at the source."
+    },
+    {
+      "id": "act.abroad.letFlat",
+      "low": 13,
+      "mid": 29,
+      "high": 63,
+      "confidence": "speculative",
+      "source": "eurostat-home-owners-2021",
+      "assumption": "a-life-let-flat",
+      "note": "Homes in Bucharest-Ilfov where the owner does not live, 2021: 56,853 let to a tenant (source eurostat-home-owners-2021) and 298,184 empty (source eurostat-empty-homes-2021), so 16% of the two are let. A let flat brings about 85% of the rent: tax is 10% of 80% of the rent, 8% (source anaf-rent-tax-2026), and one month in twelve without a tenant takes another 8%. Low: 0.16 x 85 = 13. High: three in four owners let, 0.75 x 85 = 63. Middle: square root of 13.6 x 63 = 29. Building costs are not in it. The Eurostat figures were read at the source; the other was read in a search extract, not at the source."
     },
     {
       "id": "act.abroad.returns",
@@ -346,7 +406,7 @@
       "confidence": "speculative",
       "source": "ambrosini-returnees-2012",
       "assumption": "a-life-return-pay",
-      "note": "People who came back to Romania earned 0.084 log points more than those who never left, about 8.8%, with age, education, gender and family held equal, 2003 data (source ambrosini-returnees-2012). In Estonia it was 12% right after the return and 7.1% after three years (source estonia-return-premium-2016). Middle: (8.8 + 7.1) / 2 = 8. No correction for who comes back: it raised the figure in Romania, to 0.16, but cut it elsewhere, from 24% to 16% (source wahba-return-selection-2015). Range between people: 20 points either way, a judgement; 44% of returned graduates work below their level, against 19% of those who stayed (source oecd-romania-return-2019). The figures from the IZA paper were read at the source; the others were read in a search extract, not at the source."
+      "note": "People who came back to Romania earned 0.084 log points more than those who never left, about 8.8%, with age, education, gender and family held equal, 2003 data (source ambrosini-returnees-2012). In Estonia it was 12% right after the return and 7.1% after three years (source estonia-return-premium-2016). Middle: (8.8 + 7.1) / 2 = 8. No correction for who comes back: it raised the figure in Romania, to 0.16, but cut it elsewhere, from 24% to 16% (source wahba-return-selection-2015). It is counted on what the person would earn in Bucharest, not on the pay abroad. Range between people: 20 points either way, a judgement; 44% of returned graduates work below their level, against 19% of those who stayed (source oecd-romania-return-2019). The figures from the IZA paper were read at the source; the others were read in a search extract, not at the source."
     },
     {
       "id": "ordinary.abroadUnder40",
@@ -360,13 +420,23 @@
     },
     {
       "id": "ordinary.abroadOver40",
-      "low": 0.4,
-      "mid": 0.52,
-      "high": 0.65,
+      "low": 0.6,
+      "mid": 0.77,
+      "high": 0.97,
       "confidence": "estimate",
       "source": "storia-bucharest-migration-2025",
       "assumption": "a-life-emigration-bucharest",
-      "note": "As for people under 40: Bucharest had 89,000 of Romania's leavers in 2020 to 2024 (source storia-bucharest-migration-2025), 8.4%. In those years 58,040 Romanian citizens aged 40 or more left the country a year (source eurostat-emigrants-by-age): x 8.4% = 4,870 out of 929,399 people of that age in Bucharest (source eurostat-bucharest-ages) = 0.52%. Low: the 52,249 of 2020 give 0.47%, less because more of Bucharest's leavers may be foreigners. High: the whole country in 2024, 67,845 out of 10.53 million = 0.64%. Between 40 and 64 the rate is higher than the average, after 65 much lower. The Eurostat figures were read at the source; the others were read in a search extract, not at the source."
+      "note": "Ages 40 to 59. Bucharest had 89,000 of the 1,060,425 people who left Romania in 2020 to 2024 (source storia-bucharest-migration-2025), 8.4%. In those years 47,231 Romanian citizens aged 40 to 59 left the country a year (source eurostat-emigrants-by-age): x 8.4% = 3,960 out of 513,819 people of that age in Bucharest (source eurostat-bucharest-ages) = 0.77%. Low: the 43,257 of 2020 give 0.71%, less because more of Bucharest's leavers may be foreigners. High: the whole country in 2024, 54,390 out of 5.63 million = 0.97%. The Eurostat figures were read at the source; the other was read in a search extract, not at the source."
+    },
+    {
+      "id": "ordinary.abroadOver60",
+      "low": 0.15,
+      "mid": 0.22,
+      "high": 0.27,
+      "confidence": "estimate",
+      "source": "storia-bucharest-migration-2025",
+      "assumption": "a-life-emigration-bucharest",
+      "note": "As for ages 40 to 59: Bucharest had 8.4% of Romania's leavers in 2020 to 2024 (source storia-bucharest-migration-2025). In those years 10,809 Romanian citizens aged 60 or more left the country a year (source eurostat-emigrants-by-age): x 8.4% = 907 out of 415,580 people of that age in Bucharest (source eurostat-bucharest-ages) = 0.22%. Low: the 8,929 of 2021 give 0.18%, less because more of Bucharest's leavers may be foreigners. High: the whole country in 2024, 13,455 out of 4.90 million = 0.27%. The Eurostat figures were read at the source; the other was read in a search extract, not at the source."
     }
   ],
   "droppedActions": [
@@ -671,25 +741,11 @@
       "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table"
     },
     {
-      "id": "oecd-imo-2025-earnings-gap",
-      "title": "Migration to OECD countries declined in 2024 but remained high (International Migration Outlook 2025: immigrants earn 34% less at entry, 21% less after five years)",
-      "publisher": "OECD",
-      "year": 2025,
-      "url": "https://www.oecd.org/en/about/news/press-releases/2025/11/migration-to-oecd-countries-declined-in-2024-but-remained-high-by-historical-standards.html"
-    },
-    {
       "id": "iw-pay-nationality-2026",
       "title": "IW comparison: who earns most in Germany? (median full-time pay by nationality: Romania 2,762 euros)",
       "publisher": "MiGAZIN (reporting IW)",
       "year": 2026,
       "url": "https://www.migazin.de/2026/01/13/iw-vergleich-wer-verdient-am-meisten-in-deutschland/"
-    },
-    {
-      "id": "bundestag-pay-nationality-2026",
-      "title": "Low pay of full-time employees by nationality, 2024 and 2025 (Drucksache 21/7621)",
-      "publisher": "German Bundestag",
-      "year": 2026,
-      "url": "https://dserver.bundestag.de/btd/21/076/2107621.pdf"
     },
     {
       "id": "eurostat-overqualification-2025",
@@ -760,20 +816,6 @@
       "publisher": "OECD",
       "year": 2019,
       "url": "https://www.oecd.org/en/publications/talent-abroad-a-review-of-romanian-emigrants_bac53150-en/full-report/component-8.html"
-    },
-    {
-      "id": "eurostat-employment-citizenship-2025",
-      "title": "Employment rates by citizenship, ages 20 to 64, 2025 (lfsa_ergan)",
-      "publisher": "Eurostat",
-      "year": 2026,
-      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsa_ergan/default/table"
-    },
-    {
-      "id": "oecd-imo-2025-recent-migrants",
-      "title": "International Migration Outlook 2025: recent developments (57.8% of recent migrants in the EU employed, 2024)",
-      "publisher": "OECD",
-      "year": 2025,
-      "url": "https://www.oecd.org/en/publications/2025/11/international-migration-outlook-2025_355ae9fd/full-report/recent-developments-in-international-migration-movements-and-labour-market-inclusion-of-immigrants_203de29e.html"
     },
     {
       "id": "moving-germany-cost-2026",
@@ -865,6 +907,153 @@
       "publisher": "Eurostat",
       "year": 2026,
       "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjangrp3/default/table"
+    },
+    {
+      "id": "hirsch-premigration-2013",
+      "title": "Does better pre-migration performance accelerate immigrants' wage assimilation? (IZA Discussion Paper 7240)",
+      "publisher": "Hirsch, Jahn, Toomet and Hochfellner / IZA",
+      "year": 2013,
+      "url": "https://docs.iza.org/dp7240.pdf"
+    },
+    {
+      "id": "eurostat-first-job-2021",
+      "title": "People born abroad by time needed to find the first paid job in the country, 2021 (dataset lfso_21obst04)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfso_21obst04/default/table"
+    },
+    {
+      "id": "eurostat-pay-quantiles-2022",
+      "title": "Monthly earnings by quantiles and working time, 2022 (dataset earn_ses22_mdeci)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses22_mdeci/default/table"
+    },
+    {
+      "id": "eurostat-crowding-citizenship-2024",
+      "title": "Overcrowding rate by citizenship, 2024 (dataset ilc_lvho15)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho15/default/table"
+    },
+    {
+      "id": "eurostat-empty-homes-2021",
+      "title": "Census 2021: dwellings by occupancy status and region (dataset cens_21dwob_r3)",
+      "publisher": "Eurostat",
+      "year": 2025,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/cens_21dwob_r3/default/table"
+    },
+    {
+      "id": "eurostat-home-owners-2021",
+      "title": "Census 2021: dwellings by type of building, ownership status and region (dataset cens_21dwbo_r2)",
+      "publisher": "Eurostat",
+      "year": 2025,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/cens_21dwbo_r2/default/table"
+    },
+    {
+      "id": "ine-pay-nationality-2022",
+      "title": "Structure of Earnings Survey 2022, main results (workers from other EU countries earn 7.7% less than the average)",
+      "publisher": "INE (Spain)",
+      "year": 2024,
+      "url": "https://www.ine.es/metodologia/t22/ees_prinre22.pdf"
+    },
+    {
+      "id": "italy-foreign-workers-2026",
+      "title": "Foreigners in the labour market in Italy, 16th yearly report (permanent employees from outside the EU: 21,711 euros a year in 2025)",
+      "publisher": "Ministry of Labour (Italy)",
+      "year": 2026,
+      "url": "https://www.lavoro.gov.it/documenti-e-norme/studi-e-statistiche/xvi-rapporto-mdl-stranieri-2026-rev"
+    },
+    {
+      "id": "spain-room-rents-2026",
+      "title": "Rooms in shared flats: supply up 19%, average price 425 euros a month (idealista)",
+      "publisher": "El Cronista (reporting idealista)",
+      "year": 2026,
+      "url": "https://www.cronista.com/espana/economia-finanzas/alquileres-la-oferta-de-habitaciones-en-pisos-compartidos-crece-un-19-y-el-precio-medio-alcanza-425-euros"
+    },
+    {
+      "id": "italy-room-rents-2026",
+      "title": "Prices of single rooms fall by 6.2% in a year (Immobiliare.it, August 2026)",
+      "publisher": "AGI (reporting Immobiliare.it)",
+      "year": 2026,
+      "url": "https://www.agi.it/economia/news/2026-08-12/affitto-stanze-studenti-38483571/"
+    },
+    {
+      "id": "germany-room-rents-2026",
+      "title": "Student housing costs, winter 2026/27: a room in a shared flat costs 510 euros on average",
+      "publisher": "WG-Gesucht and Moses Mendelssohn Institut",
+      "year": 2026,
+      "url": "https://www.wg-gesucht.de/presse/studentische-wohnkosten/wintersemester-2026-2027-wg-zimmer-mieten"
+    },
+    {
+      "id": "anaf-rent-tax-2026",
+      "title": "Tax on rent from letting a home (10% after a flat 20% for costs)",
+      "publisher": "ANAF (Romanian tax office)",
+      "year": 2026,
+      "url": "https://static.anaf.ro/static/10/Galati/cedarea_folosintei.pdf"
+    },
+    {
+      "id": "oscarsson-resolutions-2020",
+      "title": "A large-scale experiment on New Year's resolutions (PLOS ONE 15)",
+      "publisher": "Oscarsson et al. / PLOS ONE",
+      "year": 2020,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7725288"
+    },
+    {
+      "id": "cordis-resolutions",
+      "title": "What does science say about all the failed New Year's resolutions? (40% kept after six months, 19% after two years)",
+      "publisher": "CORDIS, European Commission",
+      "year": 2023,
+      "url": "https://cordis.europa.eu/article/id/442773-trending-science-what-does-science-say-about-all-the-failed-new-year-s-resolutions"
+    },
+    {
+      "id": "eurostat-mean-pay-2022",
+      "title": "Mean monthly earnings by sex, age and occupation, 2022 (earn_ses22_21)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses22_21/default/table"
+    },
+    {
+      "id": "eurostat-income-citizenship-2025",
+      "title": "Mean and median income by group of citizenship, ages 20 to 64, 2025 (ilc_di15)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di15/default/table"
+    },
+    {
+      "id": "eurostat-full-time-pay-2025",
+      "title": "Average full-time adjusted salary per employee, western Europe, 1996 to 2025 (nama_10_fte)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table"
+    },
+    {
+      "id": "eurostat-wage-index-2026",
+      "title": "Labour cost index: wages and salaries, yearly change, first three quarters of 2026 (lc_lci_r2_q)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lc_lci_r2_q/default/table"
+    },
+    {
+      "id": "eurostat-romanians-moving-2024",
+      "title": "Immigration by citizenship: Romanian citizens who moved to western Europe, 2023 and 2024 (migr_imm1ctz)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/migr_imm1ctz/default/table"
+    },
+    {
+      "id": "eurostat-net-pay-west-2025",
+      "title": "Annual net earnings of a single person without children, western Europe, 2015 to 2025 (earn_nt_net)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table"
+    },
+    {
+      "id": "eurostat-prices-west-2025",
+      "title": "Consumer prices (HICP), yearly average index, western Europe, 1996 to 2025 (prc_hicp_aind)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table"
     }
   ],
   "assumptions": [
@@ -990,6 +1179,17 @@
       "reasoning": "No figure for hobby courses was found. Gym memberships are the nearest thing that is counted: 54.4% last a year [hfa-gym-retention-2026]. In Norway 37% of new gym members exercised regularly through the first year [norway-gym-novices]."
     },
     {
+      "id": "a-life-habit-keeps",
+      "theme": "way-of-living",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "About 42% of people who start a weekly evening for family still keep it after a year. After the first year, 75% of those who have kept a habit going keep it for another year.",
+      "reasoning": "The first figure comes from people who made New Year's resolutions and were asked themselves [oscarsson-resolutions-2020] [cordis-resolutions], so it may be too high; an evening with other people may last better than a goal of one's own. The second comes from volunteers in the United States [cncs-volunteer-retention] and gym members [hfa-gym-retention-2026]. One rate is used for family evenings, clubs and sport."
+    },
+    {
       "id": "a-life-abroad-average",
       "theme": "migration",
       "futures": [
@@ -997,8 +1197,30 @@
         "fractured",
         "managed"
       ],
-      "text": "Life abroad is one average for western Europe, weighted by where Romanian citizens live: Italy 35%, Germany 26%, Spain 20%, France 5%, Austria 5%, Belgium 4%, the Netherlands 2% and Ireland 2%. The UK is left out because Eurostat has no figures for it after 2019. The person's pay is about 1.45 times what the same person earns in Bucharest, basic costs are 1.4 times and rent is 1.5 times.",
-      "reasoning": "Counts of citizens: [eurostat-romanians-abroad-2025]. Pay: net pay there [eurostat-net-earnings-2025], less the gap between immigrants and locals (34% in the first year, 21% after five; in Germany the median Romanian earns 2,762 euros before tax, 31% less than the median of everyone, 4,014) [oecd-imo-2025-earnings-gap] [iw-pay-nationality-2026] [bundestag-pay-nationality-2026], against Bucharest's average [ins-bucharest-pay-aug-2026]. The comparison is with Bucharest, where pay is 28% above the national average, so it is smaller than the usual figures for Romania. People with a degree often work below their level abroad: 38% of graduates from other EU countries in these countries, from 21% in Belgium to 46% in Italy [eurostat-overqualification-2025], so some earn less than at home. People in low-paid work in Bucharest gain most. Costs: price levels give 1.55 for all household spending and 1.26 for food [eurostat-price-levels-2025], which is a large part of basic costs. Rent: half of the movers are taken to live in a big city and half elsewhere. Check on a single person with average pay, before savings: 1,398 euros less rent of 593, energy of about 100 and basic costs of about 450 leaves about 255 a month in Bucharest; 2,049 less 890, 140 and 630 leaves about 390 abroad. Pay is about 650 euros higher and what is left about 135 higher, because rent and prices take the rest."
+      "text": "Life abroad is one average for western Europe, weighted by where Romanian citizens live: Italy 35%, Germany 26%, Spain 20%, France 5%, Austria 5%, Belgium 4%, the Netherlands 2% and Ireland 2%. The UK is left out because Eurostat has no figures for it after 2019. Basic costs are 1.4 times those in Bucharest. Half of the people who move share a flat and half rent one of their own, so housing costs 1.2 times a two-room flat in Bucharest.",
+      "reasoning": "Counts of citizens: [eurostat-romanians-abroad-2025]. Costs: price levels give 1.55 for all household spending and 1.26 for food, which is a large part of basic costs [eurostat-price-levels-2025]. Housing: no count of how Romanians who move are housed was found. In 2024, 42% of citizens of other EU countries in Italy lived in an overcrowded home, 26% in Germany and 10% in Spain [eurostat-crowding-citizenship-2024], so sharing is common but not the rule; half is a judgement. Room prices are mostly from university towns. Couples and families need more room than one person, so for them the figure may be too low."
+    },
+    {
+      "id": "a-life-abroad-pay",
+      "theme": "migration",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "A Romanian with average pay in Bucharest who works full time in western Europe earns about 2,000 euros net a month. About 30% of being above or below Bucharest's average pay goes along: someone on 750 euros gets about 1,660, on 1,250 about 1,940, on 1,900 about 2,200 and on 3,000 about 2,520. One in ten gets at least 20% less than that and one in ten at least 30% more. After inflation, pay there rises by 0.2% a year to 2040, as it did from 2015 to 2025.",
+      "reasoning": "Citizens of other EU countries have less income there than nationals [eurostat-income-citizenship-2025], and pay of Romanians and other foreigners is well below the average [iw-pay-nationality-2026] [italy-foreign-workers-2026] [ine-pay-nationality-2022]. Part of the position goes along [hirsch-premigration-2013], and degrees often do not: 38% of graduates from other EU countries work below their level [eurostat-overqualification-2025]. So people on low pay gain and people on high pay often lose. Outside Germany no pay of Romanians alone could be read, so other EU citizens stand in for them. Check for one person who rents, before savings, with housing of 593 euros in Bucharest and 710 abroad, and basic costs with energy of 460 and 640: on 750 euros, 300 short in Bucharest and 310 left abroad; on 1,250, 200 and 580; on 1,900, 850 and 840; on 3,000, 1,950 and 1,160. The study covers men, most of whom came before 2000, and today's movers may keep more of their position."
+    },
+    {
+      "id": "a-life-let-flat",
+      "theme": "cities-housing",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Owners who move abroad get on average about 29% of a normal rent for their flat, counting those who leave it empty. About one in three lets it.",
+      "reasoning": "No survey of owners who moved abroad was found. In Bucharest and Ilfov five times as many homes stood empty in 2021 as were let with a contract the census saw [eurostat-empty-homes-2021] [eurostat-home-owners-2021]. Some of the empty ones were new, being sold or in poor state, and some rents are not declared, so an ordinary flat in Titan is more likely to be let than that. The middle is taken between the census and three in four."
     },
     {
       "id": "a-life-abroad-move-costs",
@@ -1008,7 +1230,7 @@
         "fractured",
         "managed"
       ],
-      "text": "Moving to western Europe costs a single person about 4,000 euros, and moving back about 2,000.",
+      "text": "Moving to western Europe costs a single person about 3,500 euros, and moving back about 2,000.",
       "reasoning": "No survey of what Romanian movers really pay was found; the figures come from moving firms and guides [moving-germany-cost-2026] [eurotransit-moves-2026] [eerelo-moves-2026]. The deposit for the flat is counted as a cost, though most of it comes back when leaving."
     },
     {
@@ -1030,7 +1252,7 @@
         "fractured",
         "managed"
       ],
-      "text": "In a normal year about 1.5% of people aged 20 to 39 in Bucharest, and 0.52% of people from 40, move abroad for a year or more. All of them are taken to go to western Europe.",
+      "text": "In a normal year about 1.5% of people aged 20 to 39 in Bucharest, and 0.77% of those aged 40 to 59 and 0.22% of those aged 60 or more move abroad for a year or more. All of them are taken to go to western Europe.",
       "reasoning": "No count of people leaving Bucharest by age was found. INS counts the leavers in total [storia-bucharest-migration-2025]; the share of Romanian citizens among them and their ages are national figures [eurostat-emigrants-by-age], used for Bucharest. The separate count of people who left for good is not added, because Romania's figure already rests on arrivals reported by the other countries [eurostat-migration-metadata]. Bucharest had 8.4% of the leavers and 9.0% of the population, so its rates come out close to the country's. Each future's own migration trend is not included."
     }
   ]

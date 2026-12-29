@@ -3,9 +3,9 @@ import { useRef, useState, type FormEvent, type MouseEvent, type ReactNode, type
 import { MAX_MATTERS, type Matter } from '../../life/types';
 import { Summary } from './Summary';
 import {
-  GENDER_OPTIONS, HOME_OPTIONS, HOUSEHOLD_OPTIONS, MATTER_OPTIONS, MAX_AGE, MAX_CHILDREN, MAX_CHILD_AGE, MIN_AGE,
+  GENDER_OPTIONS, HOME_OPTIONS, HOME_PAY_RANGES, HOUSEHOLD_OPTIONS, ILL_OPTIONS, MATTER_OPTIONS, MAX_AGE, MAX_CHILDREN, MAX_CHILD_AGE, MIN_AGE,
   MIN_PARENT_GAP, PARENTS_OPTIONS, PAY_RANGES, SAVINGS_RANGES, WORK_KIND_OPTIONS, WORK_OPTIONS,
-  answered, hasKind, householdOf, oldestChildAt, validAge, validChildAge, withHousehold,
+  answered, hasKind, householdOf, oldestChildAt, paysForHome, validAge, validChildAge, withHousehold,
   type Draft, type Option, type Question, type QuestionId,
 } from './questions';
 
@@ -26,15 +26,15 @@ type Props = {
   onBack: () => void;
 };
 
+const INCOME_HINT = 'Pay, pension or benefit, and maintenance if you get it.';
+
 function hintFor(id: QuestionId, draft: Draft): string | undefined {
   switch (id) {
     case 'age': return `From ${MIN_AGE} to ${MAX_AGE}.`;
     case 'pay':
-      if (draft.work === 'retired') return 'Your pension, and anything else that comes in.';
-      if (draft.work === 'student') return 'From a job or a scholarship. Help from your parents counts too.';
-      if (draft.work === 'looking') return 'Your benefit, and anything else that comes in.';
-      return 'Your pay, and anything else that comes in.';
+      return draft.work === 'student' ? `${INCOME_HINT} Help from your parents counts too.` : INCOME_HINT;
     case 'savings': return 'All of it together, in euros.';
+    case 'health': return 'Count one that limits your daily life. If you’d rather not say, the game assumes you have none.';
     case 'parents': return 'If you’d rather not say, the game leaves them out.';
     case 'matters': return 'Pick up to five. Each year, suggestions aim for these.';
     default: return undefined;
@@ -103,11 +103,14 @@ function Answer(props: Props) {
           onPick={(partnerPay) => onAnswer({ ...draft, partnerPay })} />
       );
     case 'children': return <ChildrenAnswer {...props} />;
-    case 'home':
+    case 'home': return <HomeAnswer {...props} />;
+    case 'health': {
+      const chosen = !answered(draft, 'health') ? undefined : draft.ill === undefined ? 'unsaid' : draft.ill ? 'yes' : 'no';
       return (
-        <Choices options={HOME_OPTIONS} chosen={draft.home === 'parents' ? undefined : draft.home}
-          onPick={(home) => onAnswer({ ...draft, home })} />
+        <Choices options={ILL_OPTIONS} chosen={chosen}
+          onPick={(v) => onAnswer({ ...draft, ill: v === 'unsaid' ? undefined : v === 'yes' })} />
       );
+    }
     case 'savings':
       return <Choices options={SAVINGS_RANGES} chosen={draft.savings} onPick={(savings) => onAnswer({ ...draft, savings })} />;
     case 'parents': {
@@ -188,6 +191,68 @@ function WorkAnswer({ draft, onDraft, onAnswer }: Props) {
           </h2>
           <Choices grid labelledBy="create-kinds" options={WORK_KIND_OPTIONS} chosen={draft.lastWork}
             onPick={(lastWork) => onAnswer({ ...draft, lastWork })} />
+        </>
+      )}
+    </>
+  );
+}
+
+const HOME_PAY = {
+  rent: {
+    title: 'What is your rent each month?',
+    note: 'For the whole home, without bills. The game uses the middle of your range (€200 if under €250, €1,250 if over €1,000), or a typical rent if you’d rather not say.',
+  },
+  loan: {
+    title: 'What do you pay on the loan each month?',
+    note: 'For the whole home, without bills. The game uses the middle of your range (€200 if under €250, €1,250 if over €1,000), or a typical payment if you’d rather not say.',
+  },
+};
+
+const HOME_PAY_OPTIONS: Option<number | 'unsaid'>[] = [...HOME_PAY_RANGES, { value: 'unsaid', label: 'I’d rather not say' }];
+
+/** A tenant or someone with a loan is asked the amount on the same screen, and the two are kept together. */
+function HomeAnswer({ draft, onAnswer }: Props) {
+  const [home, setHome] = useState(draft.home === 'parents' ? undefined : draft.home);
+  const amounts = useRef<HTMLHeadingElement | null>(null);
+  const focusAmounts = useRef(false);
+  const ask = paysForHome(home) ? HOME_PAY[home] : undefined;
+  // An amount belongs to the home it was given for: a rent is not a loan payment.
+  const chosen = home !== draft.home || !('homePay' in draft || draft.matters?.length) ? undefined : draft.homePay ?? 'unsaid';
+  return (
+    <>
+      <Choices
+        options={HOME_OPTIONS}
+        chosen={home}
+        onPick={(picked) => {
+          if (!paysForHome(picked)) {
+            const next: Draft = { ...draft, home: picked };
+            delete next.homePay;
+            return onAnswer(next);
+          }
+          if (picked === home) amounts.current?.focus();
+          else focusAmounts.current = true;
+          setHome(picked);
+        }}
+      />
+      {ask && (
+        <>
+          <h2
+            className="create__sub"
+            id="create-amount"
+            tabIndex={-1}
+            ref={(el) => {
+              amounts.current = el;
+              if (el && focusAmounts.current) {
+                focusAmounts.current = false;
+                el.focus();
+              }
+            }}
+          >
+            {ask.title}
+          </h2>
+          <p className="create__note">{ask.note}</p>
+          <Choices grid labelledBy="create-amount" options={HOME_PAY_OPTIONS} chosen={chosen}
+            onPick={(v) => onAnswer({ ...draft, home, homePay: v === 'unsaid' ? undefined : v })} />
         </>
       )}
     </>

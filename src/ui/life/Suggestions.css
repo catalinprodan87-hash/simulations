@@ -50,7 +50,7 @@
   flex-direction: column;
 }
 
-/* The outlines of three cards, about as high as real ones on a phone until the height of those is known. */
+/* The outlines of three cards, as high as real ones on a phone until the height of those is known. */
 .changes__wait {
   flex: 1;
   display: flex;
@@ -67,7 +67,7 @@
 }
 
 .changes__place[aria-busy='true']:not([style*='height']) {
-  min-height: 62rem;
+  min-height: 33rem;
 }
 
 /* ---------------------------------------------------------------- one change */
@@ -80,16 +80,17 @@
 }
 
 .changes .change__title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 2px 12px;
-  padding: 10px 12px;
+  padding: 8px 12px 6px;
   font-family: var(--font);
   font-size: 1.0625rem;
   font-weight: 700;
   line-height: 1.25;
+}
+
+.change__costs {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.35;
 }
 
 .change__when {
@@ -101,31 +102,36 @@
   border-color: var(--you);
 }
 
-.change[data-chosen='true'] > .change__title {
+.change[data-chosen='true'] > .change__title,
+.change--nothing[data-chosen='true'] {
   background: var(--you);
   color: var(--on-you);
 }
 
-.change__body {
+.change__body:not([hidden]) {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 0 12px 12px;
+  gap: 6px;
+  padding: 4px 12px 8px;
 }
 
-.change[data-chosen] > .change__title + * {
-  padding-top: 6px;
-}
-
-.change--nothing .change__body {
-  flex-direction: row;
+/* As plain a choice as the others, on one line. */
+.change--nothing {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 0 12px;
+  padding: 3px 4px 3px 12px;
 }
 
-.change--nothing .change__body p {
-  flex: 1 1 10rem;
+.changes .change--nothing .change__title {
+  padding: 4px 0;
+}
+
+.change--nothing .change__choose[aria-pressed='true'],
+.change--nothing .change__choose[aria-pressed='true']:hover {
+  border-color: var(--on-you);
 }
 
 .change--no {
@@ -142,6 +148,10 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 16px;
+}
+
+.change__buttons .change__link {
+  align-self: center;
 }
 
 .change__choose {
@@ -193,47 +203,62 @@
 
 /* ---------------------------------------------------------------- the result out of 100 */
 
-.change__result {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+/* Room for the bar and its numbers, which are on their way. */
+.change__wait {
+  min-height: 38px;
 }
 
-/* Room for the sentence and the bar that are on their way. */
-.change__result--wait {
-  min-height: 7rem;
-  color: var(--mute);
-}
-
+.change__wait,
 .change__pending {
   color: var(--mute);
 }
 
 .tally {
   display: flex;
-  height: 16px;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tally__bar {
+  display: flex;
+  height: 14px;
   border: 2px solid var(--ink);
   background: var(--surface);
 }
 
-.tally__part {
+.tally__bar i {
   flex: 0 1 0;
 }
 
-.tally__part + .tally__part {
+.tally__bar i + i {
   border-left: 2px solid var(--ink);
 }
 
-.tally__start {
-  white-space: nowrap;
+.tally__numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Each part stays together, and still breaks when the text is larger than the line. */
+.changes__legend span {
+  display: inline-block;
 }
 
 .tally__key {
   display: inline-block;
   width: 0.75em;
   height: 0.75em;
-  margin-right: 0.3em;
+  margin-right: 0.35em;
   border: 2px solid var(--ink);
+}
+
+.changes__key {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--step--1);
 }
 
 .is-closer {
@@ -280,10 +305,6 @@
   margin-top: 8px;
 }
 
-.change__list .tally {
-  height: 12px;
-}
-
 .change__of {
   font-weight: 700;
 }
@@ -315,6 +336,12 @@
   text-align: left;
   cursor: pointer;
   position: relative;
+}
+
+.change__open {
+  flex-direction: column;
+  align-items: flex-start;
+  flex-wrap: nowrap;
 }
 
 .changes__fold > h3 > button {
@@ -353,8 +380,10 @@
   color: var(--on-you);
 }
 
-.changes__fold .change[data-chosen] .change__when {
+.changes__fold .change .change__when {
   padding: 0;
+  background: none;
+  color: inherit;
 }
 
 .changes__fold > div:not([hidden]) {
@@ -400,6 +429,12 @@
 .own__form .change__choose,
 .own__reply > .change__choose {
   align-self: flex-start;
+}
+
+.own__reply a {
+  padding: 10px 2px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .own__reply:focus {

@@ -27,9 +27,14 @@ export const REMOTE_KINDS: readonly WorkKind[] = ['office', 'tech', 'public', 'e
 /** `ex`: pay of the other parent when they live apart and pay towards this child, else 0. `ours`: shared with today's partner. */
 export type Kid = { age: number; ours: boolean; ex: number };
 
+/** How a search for work began. 'lost': after a job, and the next pay is compared with it. 'first': after studies. 'new': the pay is known already. */
+export type Search = 'lost' | 'first' | 'new';
+
 export type State = {
   i: number;
   age: number;
+  /** Average pay in the city compared with 2026. */
+  level: number;
   alive: boolean;
   abroad: boolean;
   yearsAbroad: number;
@@ -38,7 +43,10 @@ export type State = {
   stopped: boolean;
   kind: WorkKind | null;
   pay: number;
+  /** Pay never falls below this share of the minimum wage: all of it, or less for someone who told us less than a full-time minimum. */
+  least: number;
   monthsOut: number;
+  search: Search;
   /** What they get a month while out of work, as long as it lasts. */
   benefit: number;
   /** First year with a new employer. */
@@ -53,8 +61,11 @@ export type State = {
   lastMove: number;
   partner: boolean;
   partnerPay: number;
+  partnerLeast: number;
   partnerOut: boolean;
   partnerMonthsOut: number;
+  partnerSearch: Search;
+  partnerBenefit: number;
   partnerRetired: boolean;
   kids: readonly Kid[];
   /** Ages of children who live with their other parent and are paid for. */
@@ -62,6 +73,8 @@ export type State = {
   tenure: Tenure;
   spot: HomeSpot;
   cheaper: boolean;
+  /** The rent they told us, at the level of 2026; null when it is a usual one. */
+  ownRent: number | null;
   /** Bought or owned together with today's partner. */
   homeOurs: boolean;
   /** Price of the home compared with a two-room flat. */
@@ -78,9 +91,10 @@ export type State = {
   sport: boolean;
   checked: boolean;
   club: boolean;
+  together: boolean;
   budget: boolean;
   insulated: boolean;
-  /** Gains in closeness and learning that fade. */
+  /** Gains in closeness and learning. They fade when what brought them has ended. */
   gain: { together: number; club: number; hobby: number; course: number };
   /** Hours a week that only this year took. */
   onceHours: number;

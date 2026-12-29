@@ -17,9 +17,9 @@ export function moneyRefs(view: LifeView): Ref[] {
       ...when(status === 'out', 'pay.benefit', 'pay.benefitMonths'),
       ...when(status === 'retired', 'pay.pensionShare', 'pay.pensionGrowthPass'),
       ...when(side, 'act.side.income'),
-      ...when(view.abroad, 'act.abroad.pay', 'act.abroad.living', 'act.abroad.rent'),
+      ...when(view.abroad, 'act.abroad.typicalPay', 'act.abroad.payPass', 'act.abroad.paySpread', 'act.abroad.living', 'act.abroad.rent'),
       ...when(tenure === 'rent' || view.abroad, 'rent.titan'),
-      ...when(tenure === 'loan', 'loan.rate', 'loan.years', 'home.price'),
+      ...when(tenure === 'loan', 'loan.rate', 'loan.years', 'loan.yearsLeft', 'home.price'),
       ...when(tenure === 'own' || tenure === 'loan', 'cost.ownHome'),
       ...when(tenure === 'parents' && !view.abroad, 'cost.withParents'),
       ...when(tenure !== 'parents' || view.abroad, 'cost.energy'),
@@ -40,13 +40,13 @@ export function meterRefs(matter: Matter, view: LifeView, { gender }: Character)
       const { status, kind } = view.work;
       if (status === 'student') return numbers('student.finishAge');
       if (status === 'retired') return numbers('retire.ageMan', 'retire.ageWoman2026', 'retire.ageWoman2035', 'pay.pensionShare');
-      if (status === 'out') return [...numbers(...(view.abroad ? (['act.abroad.job'] as const) : (['jobFind.year', ...when(view.age >= 50, 'jobFind.over50'), 'jobFind.unemploymentPass'] as const))), ...(view.abroad ? [] : city('unemployment'))];
+      if (status === 'out') return [...numbers(...(view.abroad ? (['act.abroad.job'] as const) : (['jobFind.year', 'jobFind.later', ...when(view.age >= 50, 'jobFind.over50'), 'jobFind.unemploymentPass'] as const))), ...(view.abroad ? [] : city('unemployment'))];
       return [
         ...numbers(
           'jobLoss.base',
           ...when(view.age < 30, 'jobLoss.under30'),
           ...when(view.age >= 50, 'jobLoss.over50'),
-          ...when(kind === 'public' || kind === 'education' || kind === 'care', 'jobLoss.public'),
+          kind === 'public' || kind === 'education' || kind === 'care' ? 'jobLoss.public' : 'jobLoss.private',
           ...(kind ? ([`exposure.${kind}`] as const) : []),
           'jobLoss.aiPass',
           'jobLoss.unemploymentPass',
@@ -63,7 +63,7 @@ export function meterRefs(matter: Matter, view: LifeView, { gender }: Character)
         ? [...numbers('rent.titan', 'cost.energy'), ...city('avgRentEur', 'energyPriceIndex')]
         : view.home.tenure === 'parents'
           ? numbers('cost.withParents')
-          : [...numbers('home.price', 'home.priceFollowsRent', ...when(view.home.tenure === 'loan', 'loan.rate', 'loan.years', 'loan.leftToday'), 'cost.ownHome', 'cost.energy'), ...city('avgRentEur', 'energyPriceIndex')];
+          : [...numbers('home.price', 'home.priceFollowsRent', ...when(view.home.tenure === 'loan', 'loan.rate', 'loan.years', 'loan.yearsLeft', 'loan.leftToday'), 'cost.ownHome', 'cost.energy'), ...city('avgRentEur', 'energyPriceIndex')];
     case 'health': return [...numbers(illnessId(view.age), 'illness.women', 'illness.airPass'), ...city('airQualityPm25')];
     case 'family':
       return numbers('family.start', ...when(view.household.partner, 'family.partner'), ...when(view.household.children.length > 0, 'family.child'), ...when(view.abroad, 'family.abroad'), 'level.fade');

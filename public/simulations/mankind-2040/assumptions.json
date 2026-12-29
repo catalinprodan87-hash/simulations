@@ -669,8 +669,8 @@
       "fractured",
       "managed"
     ],
-    "text": "About 80% of the growth in output per person reaches pay after inflation.",
-    "reasoning": "In Romania pay grew nearly twice as fast as productivity over the last decade [oecd-survey-romania-2026], a catch-up that cannot go on for good. In richer countries productivity outgrew the pay of the middle worker in 15 of 24 countries [oecd-decoupling-2017]. 80% lies between them, nearer to the second. Low 60%, high 110%."
+    "text": "Pay after inflation grows about 1.2 times as fast as output per person.",
+    "reasoning": "From 2015 to 2025 real net pay in Romania grew 1.8 times as fast as output per person [eurostat-output-per-person-2025] [eurostat-net-pay-history-2025] [eurostat-prices-2025], and the OECD also finds pay growing at nearly twice the pace of productivity [oecd-survey-romania-2026]. Part of that came from pay's share of output, up from 32 to 38% [eurostat-labour-share-2025]. In Poland, Czechia, Hungary, Slovakia and Bulgaria it is 42 to 44%, in the EU 48%. If the share stays put, pay grows as fast as output; if it covers half of the distance to those neighbours by 2040, 1.2 times as fast. In richer countries productivity outgrew the pay of the middle worker in 15 of 24 countries [oecd-decoupling-2017], and since 2019 the Romanian share has not risen, so the full record is only the high value."
   },
   {
     "id": "a-life-ai-pay",
@@ -713,7 +713,7 @@
       "fractured",
       "managed"
     ],
-    "text": "People under 30 lose their job about 1.7 times as often as the average, people from 50 about 0.75 times as often. Public work ends a bit less than half as often.",
+    "text": "People under 30 lose their job about 1.7 times as often as the average, people from 50 about 0.75 times as often. Jobs in public work, schools and health end a bit less than half as often as the average, all others about 1.14 times as often.",
     "reasoning": "Unemployment is 15.4% at 15-29 and 3.8% at 55-74, against 6.1% overall [eurostat-unemployment-age-2025]. The young figure includes people who never had a job, so the ratio of 2.5 is cut to 1.7. For older people a ratio of 0.62, and a chance of finding work of about 0.8 of the average, give 0.5; many of them are farmers who are rarely counted as unemployed, and the OECD finds higher rates among the oldest employees [oecd-displaced-2013], so 0.75. In other countries private jobs end two to three times as often as public ones [iza-public-private-2023]."
   },
   {
@@ -724,8 +724,8 @@
       "fractured",
       "managed"
     ],
-    "text": "About 1.1 in 100 employees in Bucharest lose their job in a year without choosing to and are out of work after it.",
-    "reasoning": "No count of dismissals exists for the city. The rate follows from two facts: 3% unemployment and about 35% of people out of work finding work within a year. In steps of one year the flows balance at 3 x 0.35 / 97 = 1.1%. It fits the labour force survey, where 0.5 to 0.9% of employed Romanians were unemployed a year later [eurostat-yearly-moves-2025], which misses people who found a new job in between."
+    "text": "About 1.2 in 100 employees in Bucharest lose their job in a year without choosing to.",
+    "reasoning": "No count of dismissals exists for the city. The rate is the one that, together with the chances of finding a first job and a new job, gives 3% unemployment in a simulated population of working age. It fits the labour force survey: 0.5 to 0.9% of employed Romanians were unemployed a year later [eurostat-yearly-moves-2025], and the simulation gives 0.9%. Quarterly figures are higher, about 2.4% over a year [eurostat-quarterly-moves-2026], for a country with twice the unemployment of the city."
   },
   {
     "id": "a-life-new-job-pay",
@@ -768,8 +768,8 @@
       "fractured",
       "managed"
     ],
-    "text": "An adult living with parents pays about 80 euros a month towards the home: roughly a third of energy and building costs plus some help with the household.",
-    "reasoning": "No Romanian amount was found. In the US 72% of young adults living with a parent pay something [pew-parents-2024]. A third of about 80 euros of energy and 75 euros of flat costs is about 50 euros; 30 euros are added for shared household costs. Some pay nothing."
+    "text": "An adult living with parents pays about 240 euros a month in all: own spending of about 160 euros and about half of a full share of food and bills.",
+    "reasoning": "Own spending is clothing, hygiene, phone, transport, health and a little culture in the decent-life basket for one adult [fes-basket-2026]. A full share of food and bills would add about 150 euros. No Romanian figure says how much of it is paid. In the US 72% of young adults living with a parent pay something towards the home [pew-parents-2024], so half is used. Some pay nothing."
   },
   {
     "id": "a-life-saved-share",
@@ -856,7 +856,7 @@
       "fractured",
       "managed"
     ],
-    "text": "Of employees who actively look for a better job for a year, about 13% change employer. The new job pays about 6% more in the middle case, a few percent less for one in ten, and hours stay the same on average.",
+    "text": "Of employees who actively look for a better job for a year, about 13% change employer. The new job pays about 3% more in the middle case, about 6% more on average, a few percent less for one in ten, and hours stay the same on average.",
     "reasoning": "About 1% of employed Romanians change job from one quarter to the next [eurostat-job-to-job-2025], 3 to 4% a year. In Europe 13% of employees search, and they are six times as likely to move [ecb-job-search-2026]. That gives 11 to 15% for searchers. Bucharest is not more mobile than the country: 3.6% of its employed people had been in the job for less than a year in 2025, against 4.7% in Romania [eurostat-new-jobs-2025]. Pay rises on moving by choice are published for other countries [ireland-job-switchers-2024] [oecd-career-choices-2024]; the spread and the change in hours are guesses."
   },
   {
@@ -944,8 +944,8 @@
       "fractured",
       "managed"
     ],
-    "text": "Each year about 4 in 100 Bucharest adults who rent or live with parents buy a home.",
-    "reasoning": "About 30,000 units were sold in Bucharest in eight months of 2025 [ancpi-bucharest-2025], about 45,000 in a year, parking spaces included. If a quarter are not homes and half of the rest go to people without a home here, 17,000 homes with 1.7 adults each are 29,000 adults. About 16% of townspeople rent [colliers-tenants-2026] and about as many or more adults live with parents, together about 530,000. That gives 5.4%; buyers from outside the city bring it down to about 4%."
+    "text": "Of the tenants who could pay for a home, about 19 in 100 buy one in a year.",
+    "reasoning": "About 30,000 units were sold in Bucharest in eight months of 2025 [ancpi-bucharest-2025], about 45,000 in a year, parking spaces included. If a quarter are not homes and half of the rest go to people without a home here, 17,000 homes with 1.7 adults each are 29,000 adults. About 16% of townspeople rent [colliers-tenants-2026] and about as many or more adults live with parents, together about 530,000. That gives 5.4%; buyers from outside the city bring it down to about 4%. That rate is used for tenants alone, because no figure separates them from people who live with parents. In the life model 20 to 23% of tenants can pay the deposit and the loan, so 4% of all tenants means about 19% of those who can."
   },
   {
     "id": "a-life-long-courses",
@@ -966,8 +966,8 @@
       "fractured",
       "managed"
     ],
-    "text": "Besides the growth everyone shares, one person's pay moves by up to 8% a year either way for eight people in ten.",
-    "reasoning": "Across Europe 25% of workers fall and 22% rise by a tenth of the pay scale in a year; counting changes of more than 5% in real pay instead gives nearly the same shares [bachmann-occupations-2019]. That means a spread of about 7%. The figure includes people who changed job or hours and errors in the answers, so 6% is used for people who stay. In Romania 15% moved down and 19% up in 2025 [eurostat-labour-income-moves-2025]."
+    "text": "Besides the growth everyone shares, the pay of a person who keeps the job moves by up to 5% a year either way for eight people in ten.",
+    "reasoning": "In Romania 15% of workers moved down and 19% up by a tenth of the pay scale in 2025 [eurostat-labour-income-moves-2025]. Across Europe such moves are about as common as changes of more than 5% in real pay [bachmann-occupations-2019]. That means a spread of about 5%. It includes people who changed job or hours, errors in the answers and swings that do not last, so 4% is used for people who stay."
   },
   {
     "id": "a-life-job-finding",
@@ -977,8 +977,8 @@
       "fractured",
       "managed"
     ],
-    "text": "About 35 in 100 people out of work find work within a year.",
-    "reasoning": "Official figures for Romania lie far apart. Of people unemployed in one year, 11 to 21% have work a year later in the labour force survey [eurostat-yearly-moves-2025] and 35 to 43% in the income survey [eurostat-silc-moves-2025]. By quarter, 8 to 15% of those out of work for less than a year find work [eurostat-quarterly-job-finding-2025], about 39% over four quarters. In the Bucharest region fewer people are unemployed, but they stay so longer: about 52% for a year or more, against 36% in the country [eurostat-regional-long-unemployment-2025] [eurostat-long-unemployment-2025]. Cut in that proportion, 40% becomes 30%. The regional sample is small, so the value is halfway, 35%."
+    "text": "About 88 in 100 graduates find a first job within a year. Of people who lose a job, 60 in 100 find a new one within a year; of those still looking after a year, half do so in each further year.",
+    "reasoning": "In the Bucharest region 90 to 96% of graduates are in work one to three years after finishing, in Romania 84 to 88% [eurostat-regional-graduates-work-2025] [eurostat-graduates-work-2025]. For the others the length of unemployment and the counted moves into work do not agree. In Romania 36% of the unemployed are out for a year or more and 16% for two or more [eurostat-long-unemployment-2025], which means that 75% leave in the first year and 55% in later ones, some of them because they stop looking. The survey counts only 39% and 19% a year as moves into work [eurostat-quarterly-job-finding-2025], the income survey 35 to 43% of all unemployed people [eurostat-silc-moves-2025]. The model has no way to stop looking, so its values stay nearer to the lengths, and lower because people in the Bucharest region stay unemployed longer, 52% for a year or more in a small sample [eurostat-regional-long-unemployment-2025]."
   },
   {
     "id": "a-life-pension-rise",
@@ -988,8 +988,8 @@
       "fractured",
       "managed"
     ],
-    "text": "In one year out of three pensions are not raised at all and lose that year's inflation. In the other years they are raised by inflation plus about 60% of the real growth of pay.",
-    "reasoning": "The record since 2010 has six years without a rise in eighteen [pension-point-history] [pension-freeze-2021] [pension-freeze-2026]. The law gives inflation plus half of the real growth of pay, but over 2009-2025 the other years brought more, about 78% of that growth [eurostat-net-pay-history-2025] [eurostat-prices-2025], partly to make up for the frozen years. 60% lies between the law and the record. Using 50% together with the freezes would leave out those larger rises. The rise of January 2027 is 7.3%, the inflation of 2025 [pension-rise-2027]."
+    "text": "In one year out of three pensions are not raised at all and lose that year's inflation. In the other years they are raised by inflation plus the full real growth of pay. Together that gives pensions about 41% of the real growth of pay, as from 2009 to 2025.",
+    "reasoning": "The record since 2010 has six years without a rise in eighteen [pension-point-history] [pension-freeze-2021] [pension-freeze-2026]. The law gives inflation plus half of the real growth of pay, but large rises after the frozen years brought more. From 2009 to 2025, frozen years included, pensions got 41% of the real growth of pay [eurostat-net-pay-history-2025] [eurostat-prices-2025]. With years without a rise drawn by chance, a pass of 100% in the other years gives the same 41%. The rise of January 2027 is 7.3%, the inflation of 2025 [pension-rise-2027], so 2027 is not a frozen year. When pay grows slowly, frozen years weigh more and pensions get a smaller part."
   },
   {
     "id": "a-life-least-spending",
@@ -1043,8 +1043,8 @@
       "fractured",
       "managed"
     ],
-    "text": "After a long-lasting illness about 7% of people stop working within a year. Those who go on working earn about 4% less for the middle person, nothing less for one in ten, and 20% less or more for one in ten.",
-    "reasoning": "The studies are from other countries and measure sudden hospital stays, accidents or diagnosed disease, not limits in daily life: 7 points less employment and 5% less income in the Netherlands [garcia-gomez-2013], 3 points less employment in Ireland [tilda-shocks-2026], 7 to 15 points more early exit from work in Europeans from 55 up [share-chronic-exit-2026], and 5% lower pay on return, 2.5% after one to two years, after mild accidents in Hungary [biro-accident-2023]. The gap in employment is much larger in Romania (51% against 74%) [ro-disability-strategy-2022], which may mean that people there lose work more often after an illness, or only that they had less work before; no study separates the two. How far people differ in lost pay is a judgement."
+    "text": "After a long-lasting illness about 7% of people stop working within a year. Those who go on working earn about 3% less for the middle person, nothing less for one in ten, and 8% less or more for one in ten.",
+    "reasoning": "The studies are from other countries and measure sudden hospital stays, accidents or diagnosed disease, not limits in daily life: 7 points less employment in the Netherlands [garcia-gomez-2013], 3 points less employment in Ireland [tilda-shocks-2026], 7 to 15 points more early exit from work in Europeans from 55 up [share-chronic-exit-2026], and, for people back at work after mild accidents in Hungary, 5% lower pay on return and 2 to 3% one and two years later [biro-accident-2023]. Pay lost by people who stop is not in the pay number, because stopping has its own. An illness that never goes away may cost more pay than a mild accident; no study read here measures that for people who go on working. The gap in employment is much larger in Romania , 51% of people with some limits work against 74% of those without [ro-disability-strategy-2022], which may mean that people there lose work more often after an illness, or only that they had less work before; no study separates the two. How far people differ in lost pay is a judgement."
   },
   {
     "id": "a-life-separation",
@@ -1055,7 +1055,7 @@
       "managed"
     ],
     "text": "About 1.4% of couples under 40 and 0.6% of couples over 40 part in a year, married or not.",
-    "reasoning": "Bucharest's divorces (2,117 in 2024) [ins-divorce-bucharest-2024] are 0.61% of its married couples [eurostat-census-marital-2021]. Divorces are placed by age with the national ages (average 40.3 for women and 43.9 for men, most at 35-39) [ins-divorce-age-2025]: about 45% under 40, which is an estimate. In the census 29% of married people in Bucharest-Ilfov are under 40 [eurostat-census-marital-region-2021]. That gives 0.94% and 0.48%. How many couples are unmarried is uncertain: the 2021 census puts 59% of Bucharest's couples under 30 and 35% at 30-49 in a consensual union [eurostat-census-family-2021], but it also finds only 472,000 of the 690,000 married residents in a married couple, so it probably mixes the two up; and in a household survey only 4% of children living with two parents in Romania have unmarried ones [eurostat-children-parents-ro-2025]. A quarter under 40 and a tenth over 40 are used, parting three times as often as married ones; the range over 16 countries is 1.5 to 5 times [liefbroer-unions-2006]. Marriages that end without a divorce are not added. The number of divorces is falling: 22,715 in Romania in 2023 and 20,692 in 2024 [eurostat-divorce-duration-ro]."
+    "reasoning": "Bucharest had 2,117 divorces in 2024 [ins-divorce-bucharest-2024], 0.61% of its married couples [eurostat-census-marital-2021]. Divorces are placed by age with the national ages: 40.3 on average for women and 43.9 for men, most at 35-39 [ins-divorce-age-2025]. About 45% under 40 is an estimate from those. In the census 29% of married people in Bucharest-Ilfov are under 40 [eurostat-census-marital-region-2021]. That gives 0.94% and 0.48%. How many couples are unmarried is uncertain: the 2021 census puts 59% of Bucharest's couples under 30 and 35% at 30-49 in a consensual union [eurostat-census-family-2021], but it also finds only 472,000 of the 690,000 married residents in a married couple, so it probably mixes the two up; and in a household survey only 4% of children living with two parents in Romania have unmarried ones [eurostat-children-parents-ro-2025]. A quarter under 40 and a tenth over 40 are used, parting three times as often as married ones; the range over 16 countries is 1.5 to 5 times [liefbroer-unions-2006]. Marriages that end without a divorce are not added. The number of divorces is falling: 22,715 in Romania in 2023 and 20,692 in 2024 [eurostat-divorce-duration-ro]."
   },
   {
     "id": "a-life-partner",
@@ -1065,8 +1065,8 @@
       "fractured",
       "managed"
     ],
-    "text": "In a year about 6.5% of single people under 40 and 1.3% of those over 40 start living with a partner. It happens by chance, at the same rate for everyone in the age band.",
-    "reasoning": "No yearly rate is published for Romania. The rates are set so that, with the separation rates, the share living with a partner is close to the 2021 census for Bucharest-Ilfov: 40% at 25-29, 54% at 30-34, 60% at 35-39 and 63 to 65% from 40 to 64 [eurostat-census-family-region-2021]. They give 43, 56, 65 and 69%. The model is left a little higher because legally married people (55% at 30-34, 60 to 62% from 35 to 64) [eurostat-census-marital-region-2021] are nearly as many as people counted in any couple, so some couples are missing from the count. First marriages give a second look: 9% of never-married men and 11 to 13% of never-married women of 25-34 married in 2024 [eurostat-first-marriage-rates-ro]. That is higher than 6.5%, but it is the peak age and leaves out divorced people; under 25 and from 35 it is lower. One rate for 18 to 39 is therefore too low around 25-34 and too high before and after. Over 40 the same holds: too low at 40-49, too high from 60. Men and women get the same rate, although after 60 many more women than men live alone."
+    "text": "In a year about 6.5% of single people under 40, 2% of those of 40 to 59 and 0.5% of those from 60 start living with a partner. It happens by chance, at the same rate for everyone in the age band.",
+    "reasoning": "No yearly rate is published for Romania. The rates are set so that, with separations and deaths of partners, the share living with a partner is close to the 2021 census for Bucharest-Ilfov: 40% at 25-29, 54% at 30-34, 60% at 35-39, 63 to 65% from 40 to 64, 58% at 65-69 and 52% at 70-74 [eurostat-census-family-region-2021]. They give 43, 56, 65, 64 to 69, 58 and 50%. Up to 60 the model is left a little higher because legally married people, 55% at 30-34 and 60 to 62% from 35 to 64 [eurostat-census-marital-region-2021], are nearly as many as people counted in any couple, so some couples are missing from the count. First marriages give a second look: 9% of never-married men and 11 to 13% of never-married women of 25-34 married in 2024, and about 2% at 40 to 59 [eurostat-first-marriage-rates-ro]. One rate for 18 to 39 is too low around 25-34 and too high before and after. From 60 only 0.13% of widowed people marry in a year [eurostat-marriages-previous-status-ro]; that as many again or more move in together without marrying is a judgement. Men and women get the same rate, although after 60 many more women than men live alone."
   },
   {
     "id": "a-life-births",
@@ -1245,6 +1245,17 @@
     "reasoning": "No figure for hobby courses was found. Gym memberships are the nearest thing that is counted: 54.4% last a year [hfa-gym-retention-2026]. In Norway 37% of new gym members exercised regularly through the first year [norway-gym-novices]."
   },
   {
+    "id": "a-life-habit-keeps",
+    "theme": "way-of-living",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About 42% of people who start a weekly evening for family still keep it after a year. After the first year, 75% of those who have kept a habit going keep it for another year.",
+    "reasoning": "The first figure comes from people who made New Year's resolutions and were asked themselves [oscarsson-resolutions-2020] [cordis-resolutions], so it may be too high; an evening with other people may last better than a goal of one's own. The second comes from volunteers in the United States [cncs-volunteer-retention] and gym members [hfa-gym-retention-2026]. One rate is used for family evenings, clubs and sport."
+  },
+  {
     "id": "a-life-abroad-average",
     "theme": "migration",
     "futures": [
@@ -1252,8 +1263,30 @@
       "fractured",
       "managed"
     ],
-    "text": "Life abroad is one average for western Europe, weighted by where Romanian citizens live: Italy 35%, Germany 26%, Spain 20%, France 5%, Austria 5%, Belgium 4%, the Netherlands 2% and Ireland 2%. The UK is left out because Eurostat has no figures for it after 2019. The person's pay is about 1.45 times what the same person earns in Bucharest, basic costs are 1.4 times and rent is 1.5 times.",
-    "reasoning": "Counts of citizens: [eurostat-romanians-abroad-2025]. Pay: net pay there [eurostat-net-earnings-2025], less the gap between immigrants and locals (34% in the first year, 21% after five; in Germany the median Romanian earns 2,762 euros before tax, 31% less than the median of everyone, 4,014) [oecd-imo-2025-earnings-gap] [iw-pay-nationality-2026] [bundestag-pay-nationality-2026], against Bucharest's average [ins-bucharest-pay-aug-2026]. The comparison is with Bucharest, where pay is 28% above the national average, so it is smaller than the usual figures for Romania. People with a degree often work below their level abroad: 38% of graduates from other EU countries in these countries, from 21% in Belgium to 46% in Italy [eurostat-overqualification-2025], so some earn less than at home. People in low-paid work in Bucharest gain most. Costs: price levels give 1.55 for all household spending and 1.26 for food [eurostat-price-levels-2025], which is a large part of basic costs. Rent: half of the movers are taken to live in a big city and half elsewhere. Check on a single person with average pay, before savings: 1,398 euros less rent of 593, energy of about 100 and basic costs of about 450 leaves about 255 a month in Bucharest; 2,049 less 890, 140 and 630 leaves about 390 abroad. Pay is about 650 euros higher and what is left about 135 higher, because rent and prices take the rest."
+    "text": "Life abroad is one average for western Europe, weighted by where Romanian citizens live: Italy 35%, Germany 26%, Spain 20%, France 5%, Austria 5%, Belgium 4%, the Netherlands 2% and Ireland 2%. The UK is left out because Eurostat has no figures for it after 2019. Basic costs are 1.4 times those in Bucharest. Half of the people who move share a flat and half rent one of their own, so housing costs 1.2 times a two-room flat in Bucharest.",
+    "reasoning": "Counts of citizens: [eurostat-romanians-abroad-2025]. Costs: price levels give 1.55 for all household spending and 1.26 for food, which is a large part of basic costs [eurostat-price-levels-2025]. Housing: no count of how Romanians who move are housed was found. In 2024, 42% of citizens of other EU countries in Italy lived in an overcrowded home, 26% in Germany and 10% in Spain [eurostat-crowding-citizenship-2024], so sharing is common but not the rule; half is a judgement. Room prices are mostly from university towns. Couples and families need more room than one person, so for them the figure may be too low."
+  },
+  {
+    "id": "a-life-abroad-pay",
+    "theme": "migration",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "A Romanian with average pay in Bucharest who works full time in western Europe earns about 1,850 euros net a month. About 30% of being above or below Bucharest's average pay goes along: someone on 750 euros gets about 1,540, on 1,250 about 1,790, on 1,900 about 2,030 and on 3,000 about 2,330. One in ten gets at least 20% less than that and one in ten at least 40% more.",
+    "reasoning": "Pay of Romanians and other foreigners is well below the average there [iw-pay-nationality-2026] [italy-foreign-workers-2026] [ine-pay-nationality-2022]. Part of the position goes along [hirsch-premigration-2013], and degrees often do not: 38% of graduates from other EU countries work below their level [eurostat-overqualification-2025]. So people on low pay gain and people on high pay often lose. Check for one person who rents, before savings, with housing of 593 euros in Bucharest and 710 abroad, and basic costs with energy of 460 and 640: on 750 euros, 300 short in Bucharest and 180 left abroad; on 1,250, 200 and 430; on 1,900, 850 and 670; on 3,000, 1,950 and 970. The study covers men, most of whom came before 2000, and today's movers may keep more of their position."
+  },
+  {
+    "id": "a-life-let-flat",
+    "theme": "cities-housing",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Owners who move abroad get on average about 29% of a normal rent for their flat, counting those who leave it empty. About one in three lets it.",
+    "reasoning": "No survey of owners who moved abroad was found. In Bucharest and Ilfov five times as many homes stood empty in 2021 as were let with a contract the census saw [eurostat-empty-homes-2021] [eurostat-home-owners-2021]. Some of the empty ones were new, being sold or in poor state, and some rents are not declared, so an ordinary flat in Titan is more likely to be let than that. The middle is taken between the census and three in four."
   },
   {
     "id": "a-life-abroad-move-costs",
@@ -1263,7 +1296,7 @@
       "fractured",
       "managed"
     ],
-    "text": "Moving to western Europe costs a single person about 4,000 euros, and moving back about 2,000.",
+    "text": "Moving to western Europe costs a single person about 3,500 euros, and moving back about 2,000.",
     "reasoning": "No survey of what Romanian movers really pay was found; the figures come from moving firms and guides [moving-germany-cost-2026] [eurotransit-moves-2026] [eerelo-moves-2026]. The deposit for the flat is counted as a cost, though most of it comes back when leaving."
   },
   {
@@ -1285,7 +1318,7 @@
       "fractured",
       "managed"
     ],
-    "text": "In a normal year about 1.5% of people aged 20 to 39 in Bucharest, and 0.52% of people from 40, move abroad for a year or more. All of them are taken to go to western Europe.",
+    "text": "In a normal year about 1.5% of people aged 20 to 39 in Bucharest, and 0.77% of those aged 40 to 59 and 0.22% of those aged 60 or more move abroad for a year or more. All of them are taken to go to western Europe.",
     "reasoning": "No count of people leaving Bucharest by age was found. INS counts the leavers in total [storia-bucharest-migration-2025]; the share of Romanian citizens among them and their ages are national figures [eurostat-emigrants-by-age], used for Bucharest. The separate count of people who left for good is not added, because Romania's figure already rests on arrivals reported by the other countries [eurostat-migration-metadata]. Bucharest had 8.4% of the leavers and 9.0% of the population, so its rates come out close to the country's. Each future's own migration trend is not included."
   }
 ]

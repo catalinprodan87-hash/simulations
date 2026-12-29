@@ -100,12 +100,12 @@
     },
     {
       "id": "pay.benefit",
-      "low": 115,
-      "mid": 190,
-      "high": 280,
+      "low": 85,
+      "mid": 160,
+      "high": 250,
       "confidence": "estimate",
-      "source": "ro-unemployment-benefit-2026",
-      "note": "660 lei plus 3, 5, 7 or 10% of past gross pay, minus 10% health contribution (source ro-unemployment-benefit-2026). Middle: 660 + 5% of 8,500 lei = 1,085, x 0.9 / 5.22 = 187 euros. Low: 660 lei alone = 114. High: 10% of 9,500 lei = 278. Some guides still print a lower base of 495 lei. Read in a search extract, not at the source: (source ro-unemployment-benefit-2026)."
+      "source": "ro-unemployment-benefit-base-2026",
+      "note": "75% of the reference value of 660 lei = 495 lei (source ro-unemployment-benefit-base-2026), plus 3, 5, 7 or 10% of past gross pay by years worked, minus 10% health contribution (source ro-unemployment-benefit-2026). Middle: 495 + 5% of 8,500 lei = 920, x 0.9 / 5.22 = 159 euros. Low: 495 lei alone = 85. High: 495 + 10% of 9,500 lei = 249. Read in a search extract, not at the source: (source ro-unemployment-benefit-base-2026) (source ro-unemployment-benefit-2026)."
     },
     {
       "id": "pay.benefitMonths",
@@ -117,14 +117,23 @@
       "note": "Paid for 6, 9 or 12 months, depending on the years of contributions; 12 months from 10 years (source ro-unemployment-benefit-2026). The middle case is used for everyone. Read in a search extract, not at the source: (source ro-unemployment-benefit-2026)."
     },
     {
+      "id": "pay.minimum",
+      "low": 493,
+      "mid": 505,
+      "high": 517,
+      "confidence": "estimate",
+      "source": "ro-minimum-wage-jul-2026",
+      "note": "Full-time minimum wage after tax: 2,699 lei from July 2026, 125 lei more than before (source ro-minimum-wage-jul-2026), so 2,574 lei from January to June. Average of the year: 2,636.5 lei / 5.22 = 505 euros. Low and high: the first and the second half of the year. Read in a search extract, not at the source: (source ro-minimum-wage-jul-2026)."
+    },
+    {
       "id": "pay.growthPass",
-      "low": 60,
-      "mid": 80,
-      "high": 110,
+      "low": 70,
+      "mid": 120,
+      "high": 185,
       "confidence": "speculative",
-      "source": "oecd-decoupling-2017",
+      "source": "eurostat-output-per-person-2025",
       "assumption": "a-life-growth-to-pay",
-      "note": "Romania: real pay per employee grew 7% a year over a decade, nearly double productivity (source oecd-survey-romania-2026). Rich countries 1995-2013: productivity outgrew median pay in 15 of 24 (source oecd-decoupling-2017). 80 is set between them. Read in a search extract, not at the source: (source oecd-decoupling-2017) (source oecd-survey-romania-2026)."
+      "note": "Romania 2015 to 2025: real GDP per person 8,090 to 11,540 euros, 1.43 times (source eurostat-output-per-person-2025); net pay 3.08 times (source eurostat-net-pay-history-2025) and prices 1.60 times (source eurostat-prices-2025), so real pay 1.92 times. In logs 0.653 / 0.355 = 184%, and 181% from 2009: the high value. Pay's share of GDP rose from 32.1 to 38.2% (source eurostat-labour-share-2025); at a steady share the figure is near 100. Half of the way to the 43% of its neighbours adds 0.061 to a growth of 0.33 in logs = 119%. Low: productivity outgrew median pay in 15 of 24 richer countries (source oecd-decoupling-2017). Read in a search extract, not at the source: (source oecd-decoupling-2017)."
     },
     {
       "id": "pay.aiDrag",
@@ -138,13 +147,13 @@
     },
     {
       "id": "pay.yearLuck",
-      "low": -8,
+      "low": -5,
       "mid": 0,
-      "high": 8,
+      "high": 5,
       "confidence": "estimate",
-      "source": "bachmann-occupations-2019",
+      "source": "eurostat-labour-income-moves-2025",
       "assumption": "a-life-pay-luck",
-      "note": "In a year 25% of European workers fall and 22% rise by at least a tenth of the pay scale, nearly the same as changes above 5% in real pay (source bachmann-occupations-2019). A quarter beyond -5% means a spread of 5 / 0.67 = 7.4%. Job changes and errors are in it, so 6% is used: 1.28 x 6 = 7.7, rounded to 8. Romania in 2025: 15% down, 19% up (source eurostat-labour-income-moves-2025)."
+      "note": "In 2025 15% of Romanians moved down and 19% up by at least a tenth of the pay scale (source eurostat-labour-income-moves-2025), about the same as a change above 5% in real pay (source bachmann-occupations-2019). 17% beyond 5% on each side is a spread of 5 / 0.95 = 5.2%. Job changers, errors in the answers and swings that do not last are in it, and here the changes add up over the years, so 4% is used: 1.28 x 4 = 5. The cut from 5.2 to 4 is a judgement."
     },
     {
       "id": "exposure.office",
@@ -229,12 +238,12 @@
     {
       "id": "jobLoss.base",
       "low": 0.6,
-      "mid": 1.1,
-      "high": 2,
+      "mid": 1.2,
+      "high": 2.4,
       "confidence": "estimate",
       "source": "eurostat-yearly-moves-2025",
       "assumption": "a-life-job-loss-rate",
-      "note": "0.5 to 0.9% of employed Romanians were unemployed a year later, 2022 to 2025 (source eurostat-yearly-moves-2025); people who found work in between are missing. To keep the 3% unemployment of the city steady when 35% find work in a year: 3 x 0.35 / 97 = 1.08%. The survey puts the Bucharest region lower, at 1.8% in 2025 (source eurostat-regional-unemployment-2025): 1.8 x 0.35 / 98 = 0.6%, the low value. High: 3 x 0.55 / 97 = 1.7%, and a little more if some who lose a job stop looking."
+      "note": "Set so that the chances here together give the city's 3% unemployment. A stationary population of 23 to 64, simulated with 88% first jobs, 60% and then 50% finding work and 2.5 times the risk in a new job: 1.2% gives 3.0% out of work, about 45% of them after studies, 40% for 12 months or more and 20% for 24 or more. Low: in Romania 0.5 to 0.9% of the employed were unemployed a year later (source eurostat-yearly-moves-2025); the simulation gives 0.9%, and the survey has unemployment in the region at only 1.8% (source eurostat-regional-unemployment-2025). High: 0.6% a quarter over the last nine quarters, 2.4% a year (source eurostat-quarterly-moves-2026), but in a country with 6% unemployment."
     },
     {
       "id": "jobLoss.under30",
@@ -264,7 +273,17 @@
       "confidence": "estimate",
       "source": "iza-public-private-2023",
       "assumption": "a-life-job-loss-age",
-      "note": "Private jobs end two to three times as often as public ones (source iza-public-private-2023), twice in an earlier paper (source iza-public-job-loss-2019). With 2.5 times and about 20% public jobs: 1 / (0.8 x 2.5 + 0.2) = 0.45."
+      "note": "Private jobs end two to three times as often as public ones (source iza-public-private-2023), twice in an earlier paper (source iza-public-job-loss-2019). With 2.5 times and about 20% public jobs: 1 / (0.8 x 2.5 + 0.2) = 0.45. Private work then has 1.14 times the average, so that all work together gives the average."
+    },
+    {
+      "id": "jobLoss.private",
+      "low": 1.1,
+      "mid": 1.14,
+      "high": 1.16,
+      "confidence": "estimate",
+      "source": "iza-public-private-2023",
+      "assumption": "a-life-job-loss-age",
+      "note": "The other side of the public figure, so that the average of all work stays 1: with 20% public jobs at 0.45, (1 - 0.2 x 0.45) / 0.8 = 1.14. The same with 0.6 and 0.35 gives 1.10 and 1.16. Private jobs end two to three times as often as public ones (source iza-public-private-2023); in the region 19% of jobs are in public work, schools and health (source eurostat-regional-jobs-2025)."
     },
     {
       "id": "jobLoss.unemploymentPass",
@@ -286,14 +305,34 @@
       "note": "Relative effect: for each 100 points of exposure above the average of all kinds of work (below it, the other way). Switzerland, late 2022 to 2026: job loss rose 27 to 31% more with 50 points more exposure (source dorn-ai-unemployment-2026), so 29 x 2 = 58% for 100 points. Tasks done by machines rose about 2.4 points a year (source wef-foj-2025), 4 years = about 10 points. Denmark: no effect after two years (source humlum-vestergaard-2025). Middle: (0 + 58) / 2 = 29, rounded to 30. Read in a search extract, not at the source: (source humlum-vestergaard-2025)."
     },
     {
+      "id": "jobFind.firstJob",
+      "low": 75,
+      "mid": 88,
+      "high": 93,
+      "confidence": "estimate",
+      "source": "eurostat-regional-graduates-work-2025",
+      "assumption": "a-life-job-finding",
+      "note": "Graduates in work one to three years after finishing, average 2022 to 2025: 92% in the Bucharest region (94, 96, 90, 90) (source eurostat-regional-graduates-work-2025) and 86% in Romania (source eurostat-graduates-work-2025). If half of those still looking find work in each later year, 0.54 of the ones who miss the first year are out on average between years one and three. Taking off 2% for jobs lost again: Bucharest 1 - 5.7 / 0.54 = 89%, Romania 1 - 12.2 / 0.54 = 77%. The regional sample is small, so a little under it: 88."
+    },
+    {
       "id": "jobFind.year",
-      "low": 20,
-      "mid": 35,
+      "low": 39,
+      "mid": 60,
+      "high": 75,
+      "confidence": "estimate",
+      "source": "eurostat-long-unemployment-2025",
+      "assumption": "a-life-job-finding",
+      "note": "First year after losing a job. Average 2022 to 2025, Romania: 36% of the unemployed are out for 12 months or more, 16% for 24 or more (source eurostat-long-unemployment-2025). Chances of 75% in the first year and 55% a year later give exactly that, but they count everyone who leaves unemployment, also those who stop looking: the high value. Low: 11.5% a quarter find work = 39% a year (source eurostat-quarterly-job-finding-2025). In other countries 30 to 90% of people who lost a job are back within a year (source oecd-employment-outlook-2018). 60 with 50 later gives 40% and 20%, between Romania and the region's 52% (source eurostat-regional-long-unemployment-2025). Read in a search extract, not at the source: (source oecd-employment-outlook-2018)."
+    },
+    {
+      "id": "jobFind.later",
+      "low": 19,
+      "mid": 50,
       "high": 55,
       "confidence": "estimate",
-      "source": "eurostat-quarterly-job-finding-2025",
+      "source": "eurostat-long-unemployment-2025",
       "assumption": "a-life-job-finding",
-      "note": "People out of work for less than a year: 12, 8, 15 and 11% found work in a quarter, 2022 to 2025 (source eurostat-quarterly-job-finding-2025), 11.5% on average: 1 - 0.885^4 = 39%, about 40. Check against people unemployed for 12 months or more, average 2022 to 2025: 36% in Romania (source eurostat-long-unemployment-2025), so 64% leave within a year: 40 into work and 24 who stop looking, which fits. Bucharest-Ilfov: 52%, small sample (source eurostat-regional-long-unemployment-2025), so 48% leave: 40 x 48 / 64 = 30. Middle of 40 and 30: 35. Low: 11 to 21% in the yearly labour survey (source eurostat-yearly-moves-2025). High: 35 to 43% in the income survey (source eurostat-silc-moves-2025) plus faster finding right after a job loss."
+      "note": "Of the unemployed 36% are out for 12 months or more and 16% for 24 or more, average 2022 to 2025 (source eurostat-long-unemployment-2025): 16.2 / 36.35 = 45% are still there a year later, so 55% leave in a year. That includes people who stop looking: the high value. Low: only those who find work, 5.25% a quarter = 19% a year (source eurostat-quarterly-job-finding-2025). The middle is near the high value, so that the length of unemployment stays right, and a little lower because it stays longer in Bucharest (source eurostat-regional-long-unemployment-2025)."
     },
     {
       "id": "jobFind.over50",
@@ -311,7 +350,7 @@
       "high": 6,
       "confidence": "estimate",
       "source": "elsby-hobijn-sahin-2013",
-      "note": "55% of the swings come from slower finding (source elsby-hobijn-sahin-2013): the pace falls by about 5.5% when unemployment rises by 10%. Over a year: chance 35 to 33.4%, a fall of about 4%. With 5% more job loss: 1.05 / 0.96 = 1.09, close to the 10% asked for. Read in a search extract, not at the source: (source elsby-hobijn-sahin-2013)."
+      "note": "55% of the swings come from slower finding (source elsby-hobijn-sahin-2013): the pace falls by about 5.5% when unemployment rises by 10%. Over a year: chance 60 to 57.9% or 50 to 48.1%, a fall of about 4%. With 5% more job loss: 1.05 / 0.96 = 1.09, close to the 10% asked for. Read in a search extract, not at the source: (source elsby-hobijn-sahin-2013)."
     },
     {
       "id": "jobFind.payChange",
@@ -408,23 +447,23 @@
     },
     {
       "id": "cost.withParents",
-      "low": 0,
-      "mid": 80,
-      "high": 200,
+      "low": 160,
+      "mid": 240,
+      "high": 310,
       "confidence": "speculative",
-      "source": "pew-parents-2024",
+      "source": "fes-basket-2026",
       "assumption": "a-life-parents-share",
-      "note": "A third of energy (80) and flat costs (75) is about 50 euros, plus about 30 for the shared household. In the US 72% of young adults living with a parent pay something (source pew-parents-2024); no Romanian amount was found. Read in a search extract, not at the source: (source pew-parents-2024)."
+      "note": "All basic costs of such a person: own spending, food, bills and help at home. From the basket for one adult (source fes-basket-2026), in lei: hygiene 180, services 332, health 82, and half of clothing 245, equipment 143, education and culture 72 and holidays 192 = 920 lei = 176 euros, less about 15 for things shared at home = 160: the low value, when parents pay the rest. High: a full share, 256 euros for a second adult plus about 55 for a third of energy (80) and flat costs (75) = 310. Between them 150; in the US 72% of young adults living with a parent pay something (source pew-parents-2024), most not all of it. About half: 160 + 80 = 240. Read in a search extract, not at the source: (source pew-parents-2024)."
     },
     {
       "id": "cost.savedShare",
       "low": 0,
-      "mid": 20,
-      "high": 60,
+      "mid": 7,
+      "high": 28,
       "confidence": "speculative",
-      "source": "eurostat-median-saving-2020",
+      "source": "eurostat-household-placements-2025",
       "assumption": "a-life-saved-share",
-      "note": "The median employee saved 9.1% of income in 2020 (source eurostat-median-saving-2020); with half of income left after basic costs that is 18%, rounded to 20. High: the best-off fifth saved 33% (source eurostat-median-saving-income-2020), with 55% left: 60. Low: households as a whole saved -0.4% in 2025 (source eurostat-saving-rate-2025)."
+      "note": "Money that stays saved. Households added cash, deposits, securities, listed shares, funds and life insurance worth 5.2% of their income a year on average, 2019 to 2025, between 2.5 and 7.8% (source eurostat-household-placements-2025) (source eurostat-household-accounts-2025). In the life model 7, with 28 for one person in ten and 0 for another, gives 5.3% for all together and 3% for the middle worker; 20 and 60 gave 14% and 9%. The 9% of income that the median employee did not spend in 2020 (source eurostat-median-saving-2020) also pays for cars, big repairs and weddings, which the model does not have. The saving rate of -0.4% (source eurostat-saving-rate-2025) is not used: in the same accounts households borrow 125 billion lei net in 2025 and add 104 billion net, a gap of 21% of income."
     },
     {
       "id": "cost.inflation",
@@ -565,6 +604,15 @@
       "note": "Home loans outstanding in October 2026: 124.5 billion lei (source bnr-home-loans-oct-2026), about 550,000 borrowers (542,055 in August 2024 (source bnr-mortgage-holders-2024)): 226,000 lei = 42,400 euros at the October rate of 5.34. Against today's price of 110,000 euros: 39%. Borrowers with two loans or a dearer home would change it. Read in a search extract, not at the source: (source bnr-home-loans-oct-2026) (source bnr-mortgage-holders-2024)."
     },
     {
+      "id": "loan.yearsLeft",
+      "low": 12,
+      "mid": 15,
+      "high": 19,
+      "confidence": "estimate",
+      "source": "bnr-stability-report-2025",
+      "note": "All home loans in March 2025: 111 billion lei in 578,618 loans = 191,800 lei each, 1,720 lei a month at 6.7%, given for 22.2 years on average (source bnr-stability-report-2025). At that payment a debt of 191,800 lei is paid off in 175 months = 14.6 years. Check: 39% of 106,000 euros over 15 years at 5.75% is 343 euros a month = 1,790 lei, close to the 1,720. Low and high: judgements; the high one is further away because new loans now run for 30 years."
+    },
+    {
       "id": "act.course.cost",
       "low": 900,
       "mid": 1600,
@@ -652,12 +700,12 @@
     {
       "id": "act.raise.pay",
       "low": -3,
-      "mid": 6,
+      "mid": 3,
       "high": 20,
       "confidence": "estimate",
-      "source": "ireland-job-switchers-2024",
+      "source": "us-job-switchers-2026",
       "assumption": "a-life-raise-works",
-      "note": "Ireland 2019-2023: people who changed employer gained 5.9% more than those who stayed (source ireland-job-switchers-2024). OECD: +7.4% at 45-54 and +3.5% at 55-64 for moves by choice (source oecd-career-choices-2024). Middle: 6. Some accept less pay for other reasons, so the low end is below zero; the ends are a judgement. Read in a search extract, not at the source: (source ireland-job-switchers-2024) (source oecd-career-choices-2024)."
+      "note": "The middle person gains less than the average. Medians, United States 2026: 8% for people who changed employer, 5% for those who stayed (source us-job-switchers-2026) = 3 points. Averages: 2 points in France and Italy (source france-italy-job-moves), 5.9 in Ireland (source ireland-job-switchers-2024), 7.4 at 45-54 and 3.5 at 55-64 in the OECD (source oecd-career-choices-2024). Middle 3 with a long upper end gives an average of about 6. Some accept less pay for other reasons, so the low end is below zero; the ends are a judgement. Read in a search extract, not at the source: (source us-job-switchers-2026) (source france-italy-job-moves) (source ireland-job-switchers-2024) (source oecd-career-choices-2024)."
     },
     {
       "id": "act.raise.hours",
@@ -825,13 +873,22 @@
     },
     {
       "id": "ordinary.buy",
-      "low": 2,
-      "mid": 4,
-      "high": 6,
+      "low": 20,
+      "mid": 30,
+      "high": 45,
       "confidence": "speculative",
-      "source": "ancpi-bucharest-2025",
+      "source": "ancpi-bucharest-year-2025",
       "assumption": "a-life-buyers",
-      "note": "30,000 units sold from May to December 2025 (source ancpi-bucharest-2025) = 45,000 a year; x 0.75 homes x 0.5 bought by people without one = 17,000; x 1.7 adults = 29,000 of about 530,000 adults who rent or live with parents = 5.4%, less for buyers from outside: 4. Read in a search extract, not at the source: (source ancpi-bucharest-2025)."
+      "note": "People without a home who could pay for one and buy it in a year. 46,321 units sold in Bucharest in 2025 (source ancpi-bucharest-year-2025) x 0.75 homes x 0.5 bought by people without one x 1.7 adults = 29,500; a quarter less for buyers from outside = 22,100 of about 530,000 adults who rent or live with parents = 4.2%. About 31% of first-time buyers in England had help from family (source english-housing-survey-2025), which the model does not have: 4.2 x 0.69 = 2.9% buy on their own. In the life model 9.1% of these people can pay in a year, with the lower savings used now: 2.9 / 9.1 = 32%, rounded to 30. Low: 14.5% could pay with the higher savings used before, 2.9 / 14.5 = 20%. High: 2.9 / 6.5 = 45%, because buyers leave the group. Read in a search extract, not at the source: (source ancpi-bucharest-year-2025) (source english-housing-survey-2025)."
+    },
+    {
+      "id": "ordinary.partnerWorks",
+      "low": 77,
+      "mid": 81,
+      "high": 86,
+      "confidence": "estimate",
+      "source": "eurostat-regional-employment-rate-2025",
+      "note": "Employment rate at 20 to 64 in the Bucharest region: 81.1% in 2024 and in 2025 (source eurostat-regional-employment-rate-2025). Low: women, 77.0%. High: men, 85.5% in 2025 and 86.1% in 2024."
     },
     {
       "id": "ordinary.course",
@@ -845,13 +902,13 @@
     },
     {
       "id": "pay.pensionGrowthPass",
-      "low": 40,
-      "mid": 60,
-      "high": 78,
+      "low": 50,
+      "mid": 100,
+      "high": 120,
       "confidence": "speculative",
-      "source": "pension-freeze-2026",
+      "source": "pension-point-history",
       "assumption": "a-life-pension-rise",
-      "note": "For years in which pensions are raised; years without a rise are counted apart. Rule in the law: inflation plus 50% of the real growth of average gross pay (source pension-freeze-2026). Record: from 2009 to 2025 the pension point rose 2.77 times, 732.8 to 2,032 lei (source pension-point-history), prices 1.94 times (source eurostat-prices-2025), net pay 4.62 times (source eurostat-net-pay-history-2025). After inflation pensions got 41% of the growth of pay, and 78% when the years without a rise are left out. Middle: between 50 and 78, nearer to the law now in force. Low: a year with less than the rule gives. Read in a search extract, not at the source: (source pension-freeze-2026) (source pension-point-history)."
+      "note": "Only for years in which pensions are raised. Record 2009 to 2025: pension point 2.77 times (source pension-point-history), prices 1.94 times (source eurostat-prices-2025), net pay 4.62 times (source eurostat-net-pay-history-2025). After inflation, in logs: 0.360 / 0.869 = 41% of the growth of pay, years without a rise included. The model draws those years by chance, one in three, whatever pay does. At the record's yearly growth and inflation it then gives 9% with a pass of 50, 27% with 78 and 41% with 100, so 100. Low: the rule in the law, half of real pay growth (source pension-freeze-2026). In the raised years themselves the share was 78%, because pay grew faster in them. High: a judgement. Read in a search extract, not at the source: (source pension-freeze-2026) (source pension-point-history)."
     },
     {
       "id": "pay.pensionFrozen",
@@ -1182,13 +1239,6 @@
       "url": "https://www.pewresearch.org/social-trends/2024/01/25/financial-help-and-independence-in-young-adulthood/"
     },
     {
-      "id": "kruk-savings-2026",
-      "title": "Debt Barometer 2026 (57.9% save in a usual month; median saver about 1,000 lei, average 2,200 lei)",
-      "publisher": "Mediafax (reporting Kantar for KRUK)",
-      "year": 2026,
-      "url": "https://www.mediafax.ro/stirile-zilei/aproape-6-din-10-romani-economisesc-lunar-dar-3-din-4-nu-fac-fata-unor-cheltuieli-neprevazute-ce-arata-datele-studiului-barometrul-datoriilor-2026-23844524"
-    },
-    {
       "id": "bnr-inflation-nov-2026",
       "title": "Inflation Report, November 2026 (7.4% at the end of 2026, 3.7% at the end of 2027, 2.5% in September 2028)",
       "publisher": "National Bank of Romania",
@@ -1495,13 +1545,6 @@
       "publisher": "Timesheet.io (reporting Eurostat)",
       "year": 2026,
       "url": "https://timesheet.io/en/blog/self-employed-vs-employed-hours-income"
-    },
-    {
-      "id": "ancpi-bucharest-2025",
-      "title": "Flats sold in 2025 (about 30,000 units in Bucharest from May to December; 7,555 in Sector 3)",
-      "publisher": "Economica.net (reporting ANCPI)",
-      "year": 2026,
-      "url": "https://www.economica.net/apartamente-tranzactii-2025_904622.html"
     },
     {
       "id": "colliers-tenants-2026",
@@ -1817,6 +1860,118 @@
       "publisher": "Eurostat",
       "year": 2026,
       "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table"
+    },
+    {
+      "id": "eurostat-graduates-work-2025",
+      "title": "Employment rates of young people by years since completing education, Romania, 2025 (dataset edat_lfse_24)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_24/default/table"
+    },
+    {
+      "id": "eurostat-regional-graduates-work-2025",
+      "title": "Employment rates of young people by years since completing education, București-Ilfov, 2025 (dataset edat_lfse_33)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_33/default/table"
+    },
+    {
+      "id": "eurostat-quarterly-moves-2026",
+      "title": "Labour market transitions by quarter, Romania, 2024 to 2026 (dataset lfsi_long_q)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_long_q/default/table"
+    },
+    {
+      "id": "eurostat-output-per-person-2025",
+      "title": "Real GDP per person, Romania, 2009 to 2025 (dataset nama_10_pc)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_pc/default/table"
+    },
+    {
+      "id": "eurostat-labour-share-2025",
+      "title": "Compensation of employees as a share of GDP, 2015 to 2025 (dataset nama_10_gdp)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table"
+    },
+    {
+      "id": "eurostat-regional-employment-rate-2025",
+      "title": "Employment rate at 20 to 64, București-Ilfov, 2025 (dataset lfst_r_lfe2emprt)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2emprt/default/table"
+    },
+    {
+      "id": "bnr-stability-report-2025",
+      "title": "Financial Stability Report, June 2025: home loans (table 2.1), wealth and deposits of households (section 2.2.1), in Romanian",
+      "publisher": "National Bank of Romania",
+      "year": 2025,
+      "url": "https://www.bnr.ro/uploads/editor/211457983.pdf"
+    },
+    {
+      "id": "ro-unemployment-benefit-base-2026",
+      "title": "How unemployment benefit is calculated in 2026: 75% of the reference value of 660 lei = 495 lei",
+      "publisher": "Digi24",
+      "year": 2026,
+      "url": "https://www.digi24.ro/stiri/actualitate/social/cati-bani-primesc-de-la-stat-romanii-care-raman-fara-loc-de-munca-in-2026-cum-se-calculeaza-indemnizatia-de-somaj-3819855"
+    },
+    {
+      "id": "us-job-switchers-2026",
+      "title": "Job switchers against job stayers, first quarter of 2026: median pay +8% and +5%",
+      "publisher": "Money (reporting the Bank of America Institute)",
+      "year": 2026,
+      "url": "https://money.com/job-switching-wage-gains/"
+    },
+    {
+      "id": "france-italy-job-moves",
+      "title": "Job-to-job flows and wage dynamics in France and Italy (working paper 756)",
+      "publisher": "Banque de France",
+      "year": 2020,
+      "url": "https://www.banque-france.fr/index.php/en/publications-and-statistics/publications/job-job-flows-and-wage-dynamics-france-and-italy"
+    },
+    {
+      "id": "oecd-employment-outlook-2018",
+      "title": "OECD Employment Outlook 2018, chapter on job loss and return to work in nine countries",
+      "publisher": "OECD",
+      "year": 2018,
+      "url": "https://www.oecd.org/en/publications/2018/07/oecd-employment-outlook-2018_g1g8f61d/full-report/component-8.html"
+    },
+    {
+      "id": "eurostat-household-placements-2025",
+      "title": "What households add to deposits, funds and other financial assets each year, Romania, 2014 to 2025 (dataset nasa_10_f_tr)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/nasa_10_f_tr/default/table"
+    },
+    {
+      "id": "eurostat-household-accounts-2025",
+      "title": "Income, saving, investment and net borrowing of households, Romania, 2014 to 2025 (dataset nasa_10_nf_tr)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/nasa_10_nf_tr/default/table"
+    },
+    {
+      "id": "eurostat-household-wealth-2025",
+      "title": "Cash and deposits held by households, Romania, 2012 to 2025 (dataset nasa_10_f_bs)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/nasa_10_f_bs/default/table"
+    },
+    {
+      "id": "ancpi-bucharest-year-2025",
+      "title": "Property sales in 2025: 46,321 units in Bucharest",
+      "publisher": "Economedia (reporting ANCPI)",
+      "year": 2026,
+      "url": "https://economedia.ro/?p=314844"
+    },
+    {
+      "id": "english-housing-survey-2025",
+      "title": "English Housing Survey 2024 to 2025: how first-time buyers paid the deposit",
+      "publisher": "UK government",
+      "year": 2025,
+      "url": "https://www.gov.uk/government/statistics/chapters-for-english-housing-survey-2024-to-2025-headline-findings-on-demographics-and-household-resilience/chapter-2-housing-costs-and-affordability"
     }
   ],
   "assumptions": [
@@ -1850,8 +2005,8 @@
         "fractured",
         "managed"
       ],
-      "text": "About 80% of the growth in output per person reaches pay after inflation.",
-      "reasoning": "In Romania pay grew nearly twice as fast as productivity over the last decade [oecd-survey-romania-2026], a catch-up that cannot go on for good. In richer countries productivity outgrew the pay of the middle worker in 15 of 24 countries [oecd-decoupling-2017]. 80% lies between them, nearer to the second. Low 60%, high 110%."
+      "text": "Pay after inflation grows about 1.2 times as fast as output per person.",
+      "reasoning": "From 2015 to 2025 real net pay in Romania grew 1.8 times as fast as output per person [eurostat-output-per-person-2025] [eurostat-net-pay-history-2025] [eurostat-prices-2025], and the OECD also finds pay growing at nearly twice the pace of productivity [oecd-survey-romania-2026]. Part of that came from pay's share of output, up from 32 to 38% [eurostat-labour-share-2025]. In Poland, Czechia, Hungary, Slovakia and Bulgaria it is 42 to 44%, in the EU 48%. If the share stays put, pay grows as fast as output; if it covers half of the distance to those neighbours by 2040, 1.2 times as fast. In richer countries productivity outgrew the pay of the middle worker in 15 of 24 countries [oecd-decoupling-2017], and since 2019 the Romanian share has not risen, so the full record is only the high value."
     },
     {
       "id": "a-life-ai-pay",
@@ -1894,7 +2049,7 @@
         "fractured",
         "managed"
       ],
-      "text": "People under 30 lose their job about 1.7 times as often as the average, people from 50 about 0.75 times as often. Public work ends a bit less than half as often.",
+      "text": "People under 30 lose their job about 1.7 times as often as the average, people from 50 about 0.75 times as often. Jobs in public work, schools and health end a bit less than half as often as the average, all others about 1.14 times as often.",
       "reasoning": "Unemployment is 15.4% at 15-29 and 3.8% at 55-74, against 6.1% overall [eurostat-unemployment-age-2025]. The young figure includes people who never had a job, so the ratio of 2.5 is cut to 1.7. For older people a ratio of 0.62, and a chance of finding work of about 0.8 of the average, give 0.5; many of them are farmers who are rarely counted as unemployed, and the OECD finds higher rates among the oldest employees [oecd-displaced-2013], so 0.75. In other countries private jobs end two to three times as often as public ones [iza-public-private-2023]."
     },
     {
@@ -1905,8 +2060,8 @@
         "fractured",
         "managed"
       ],
-      "text": "About 1.1 in 100 employees in Bucharest lose their job in a year without choosing to and are out of work after it.",
-      "reasoning": "No count of dismissals exists for the city. The rate follows from two facts: 3% unemployment and about 35% of people out of work finding work within a year. In steps of one year the flows balance at 3 x 0.35 / 97 = 1.1%. It fits the labour force survey, where 0.5 to 0.9% of employed Romanians were unemployed a year later [eurostat-yearly-moves-2025], which misses people who found a new job in between."
+      "text": "About 1.2 in 100 employees in Bucharest lose their job in a year without choosing to.",
+      "reasoning": "No count of dismissals exists for the city. The rate is the one that, together with the chances of finding a first job and a new job, gives 3% unemployment in a simulated population of working age. It fits the labour force survey: 0.5 to 0.9% of employed Romanians were unemployed a year later [eurostat-yearly-moves-2025], and the simulation gives 0.9%. Quarterly figures are higher, about 2.4% over a year [eurostat-quarterly-moves-2026], for a country with twice the unemployment of the city."
     },
     {
       "id": "a-life-new-job-pay",
@@ -1949,8 +2104,8 @@
         "fractured",
         "managed"
       ],
-      "text": "An adult living with parents pays about 80 euros a month towards the home: roughly a third of energy and building costs plus some help with the household.",
-      "reasoning": "No Romanian amount was found. In the US 72% of young adults living with a parent pay something [pew-parents-2024]. A third of about 80 euros of energy and 75 euros of flat costs is about 50 euros; 30 euros are added for shared household costs. Some pay nothing."
+      "text": "An adult living with parents pays about 240 euros a month in all: own spending of about 160 euros and about half of a full share of food and bills.",
+      "reasoning": "Own spending is clothing, hygiene, phone, transport, health and a little culture in the decent-life basket for one adult [fes-basket-2026]. A full share of food and bills would add about 150 euros. No Romanian figure says how much of it is paid. In the US 72% of young adults living with a parent pay something towards the home [pew-parents-2024], so half is used. Some pay nothing."
     },
     {
       "id": "a-life-saved-share",
@@ -1960,8 +2115,8 @@
         "fractured",
         "managed"
       ],
-      "text": "Of the money left after basic costs, half of people save 20% or less. One in ten saves nothing, one in ten 60% or more. The rest goes on extras.",
-      "reasoning": "Romanian households as a whole save almost nothing: the saving rate was -0.4% of income in 2025 and below zero in most years since 2016 [eurostat-saving-rate-2025]. The typical employee does better: 9.1% of income in 2020, a year with fewer chances to spend [eurostat-median-saving-2020]. Surveys give more, a median saver of about 1,000 lei a month among the 58% who save [kruk-savings-2026]. About half of a typical income is left after basic costs, so 9% of income is about 20% of what is left."
+      "text": "Of the money left after basic costs, half of people keep 7% or less as lasting savings. One in ten keeps nothing, one in ten 28% or more. The rest goes on extras and on large things such as a car, repairs or a wedding.",
+      "reasoning": "Eurostat's saving rate for Romanian households, -0.4% in 2025 and below zero in most years [eurostat-saving-rate-2025], cannot be taken as it is. It is what remains when spending is taken from income, and undeclared income may be missing from it. The same accounts show households 125 billion lei short in 2025 [eurostat-household-accounts-2025] and at the same time 104 billion lei richer in financial assets after new debts [eurostat-household-placements-2025]. Counted from the money itself, they put aside 5.2% of income a year from 2019 to 2025. Cash and deposits grew from 167 to 511 billion lei from 2014 to 2025 [eurostat-household-wealth-2025], 1.9 times after inflation [eurostat-prices-2025]; at the end of 2025 they were about 26,800 lei for each inhabitant. They are held very unevenly: 0.6% of depositors own 28% of all deposits [bnr-stability-report-2025]. The median employee has 9.1% of income left over in 2020, 15.3% in 2015 and nothing in 2010 [eurostat-median-saving-2020], but much of that is spent later. The best-off fifth keeps the largest part, 33% in 2020 [eurostat-median-saving-income-2020], so a lower share for money at the top would go against the data, and one share is used for everyone. People in Bucharest earn more and may save more; no figure for the city was found."
     },
     {
       "id": "a-life-savings-return",
@@ -2037,7 +2192,7 @@
         "fractured",
         "managed"
       ],
-      "text": "Of employees who actively look for a better job for a year, about 13% change employer. The new job pays about 6% more in the middle case, a few percent less for one in ten, and hours stay the same on average.",
+      "text": "Of employees who actively look for a better job for a year, about 13% change employer. The new job pays about 3% more in the middle case, about 6% more on average, a few percent less for one in ten, and hours stay the same on average.",
       "reasoning": "About 1% of employed Romanians change job from one quarter to the next [eurostat-job-to-job-2025], 3 to 4% a year. In Europe 13% of employees search, and they are six times as likely to move [ecb-job-search-2026]. That gives 11 to 15% for searchers. Bucharest is not more mobile than the country: 3.6% of its employed people had been in the job for less than a year in 2025, against 4.7% in Romania [eurostat-new-jobs-2025]. Pay rises on moving by choice are published for other countries [ireland-job-switchers-2024] [oecd-career-choices-2024]; the spread and the change in hours are guesses."
     },
     {
@@ -2125,8 +2280,8 @@
         "fractured",
         "managed"
       ],
-      "text": "Each year about 4 in 100 Bucharest adults who rent or live with parents buy a home.",
-      "reasoning": "About 30,000 units were sold in Bucharest in eight months of 2025 [ancpi-bucharest-2025], about 45,000 in a year, parking spaces included. If a quarter are not homes and half of the rest go to people without a home here, 17,000 homes with 1.7 adults each are 29,000 adults. About 16% of townspeople rent [colliers-tenants-2026] and about as many or more adults live with parents, together about 530,000. That gives 5.4%; buyers from outside the city bring it down to about 4%."
+      "text": "Of the people without a home of their own who could pay for one, about 30 in 100 buy it in a year.",
+      "reasoning": "46,321 units were sold in Bucharest in 2025 [ancpi-bucharest-year-2025], parking spaces included. If a quarter are not homes and half of the homes go to people without one, 17,400 homes with 1.7 adults each are 29,500 adults, and about 22,100 without buyers from outside the city. About 16% of townspeople rent [colliers-tenants-2026] and about as many or more adults live with parents, together about 530,000. So about 4.2% buy in a year. Sales to owners who move or invest are left out; no Romanian figure gives their share, so the half is a guess. Some buyers could not pay alone: in England 31% of first-time buyers had help from family [english-housing-survey-2025]. That leaves 2.9%. In the life model about 9% of people without a home have the deposit and the income in a year, which gives about 30%. Fewer than 2.9% buy in the model, about 2%, because those who can pay buy soon and leave the group, and because nobody there gets help."
     },
     {
       "id": "a-life-long-courses",
@@ -2147,8 +2302,8 @@
         "fractured",
         "managed"
       ],
-      "text": "Besides the growth everyone shares, one person's pay moves by up to 8% a year either way for eight people in ten.",
-      "reasoning": "Across Europe 25% of workers fall and 22% rise by a tenth of the pay scale in a year; counting changes of more than 5% in real pay instead gives nearly the same shares [bachmann-occupations-2019]. That means a spread of about 7%. The figure includes people who changed job or hours and errors in the answers, so 6% is used for people who stay. In Romania 15% moved down and 19% up in 2025 [eurostat-labour-income-moves-2025]."
+      "text": "Besides the growth everyone shares, the pay of a person who keeps the job moves by up to 5% a year either way for eight people in ten.",
+      "reasoning": "In Romania 15% of workers moved down and 19% up by a tenth of the pay scale in 2025 [eurostat-labour-income-moves-2025]. Across Europe such moves are about as common as changes of more than 5% in real pay [bachmann-occupations-2019]. That means a spread of about 5%. It includes people who changed job or hours, errors in the answers and swings that do not last, so 4% is used for people who stay."
     },
     {
       "id": "a-life-job-finding",
@@ -2158,8 +2313,8 @@
         "fractured",
         "managed"
       ],
-      "text": "About 35 in 100 people out of work find work within a year.",
-      "reasoning": "Official figures for Romania lie far apart. Of people unemployed in one year, 11 to 21% have work a year later in the labour force survey [eurostat-yearly-moves-2025] and 35 to 43% in the income survey [eurostat-silc-moves-2025]. By quarter, 8 to 15% of those out of work for less than a year find work [eurostat-quarterly-job-finding-2025], about 39% over four quarters. In the Bucharest region fewer people are unemployed, but they stay so longer: about 52% for a year or more, against 36% in the country [eurostat-regional-long-unemployment-2025] [eurostat-long-unemployment-2025]. Cut in that proportion, 40% becomes 30%. The regional sample is small, so the value is halfway, 35%."
+      "text": "About 88 in 100 graduates find a first job within a year. Of people who lose a job, 60 in 100 find a new one within a year; of those still looking after a year, half do so in each further year.",
+      "reasoning": "In the Bucharest region 90 to 96% of graduates are in work one to three years after finishing, in Romania 84 to 88% [eurostat-regional-graduates-work-2025] [eurostat-graduates-work-2025]. For the others the length of unemployment and the counted moves into work do not agree. In Romania 36% of the unemployed are out for a year or more and 16% for two or more [eurostat-long-unemployment-2025], which means that 75% leave in the first year and 55% in later ones, some of them because they stop looking. The survey counts only 39% and 19% a year as moves into work [eurostat-quarterly-job-finding-2025], the income survey 35 to 43% of all unemployed people [eurostat-silc-moves-2025]. The model has no way to stop looking, so its values stay nearer to the lengths, and lower because people in the Bucharest region stay unemployed longer, 52% for a year or more in a small sample [eurostat-regional-long-unemployment-2025]."
     },
     {
       "id": "a-life-pension-rise",
@@ -2169,8 +2324,8 @@
         "fractured",
         "managed"
       ],
-      "text": "In one year out of three pensions are not raised at all and lose that year's inflation. In the other years they are raised by inflation plus about 60% of the real growth of pay.",
-      "reasoning": "The record since 2010 has six years without a rise in eighteen [pension-point-history] [pension-freeze-2021] [pension-freeze-2026]. The law gives inflation plus half of the real growth of pay, but over 2009-2025 the other years brought more, about 78% of that growth [eurostat-net-pay-history-2025] [eurostat-prices-2025], partly to make up for the frozen years. 60% lies between the law and the record. Using 50% together with the freezes would leave out those larger rises. The rise of January 2027 is 7.3%, the inflation of 2025 [pension-rise-2027]."
+      "text": "In one year out of three pensions are not raised at all and lose that year's inflation. In the other years they are raised by inflation plus the full real growth of pay. Together that gives pensions about 41% of the real growth of pay, as from 2009 to 2025.",
+      "reasoning": "The record since 2010 has six years without a rise in eighteen [pension-point-history] [pension-freeze-2021] [pension-freeze-2026]. The law gives inflation plus half of the real growth of pay, but large rises after the frozen years brought more. From 2009 to 2025, frozen years included, pensions got 41% of the real growth of pay [eurostat-net-pay-history-2025] [eurostat-prices-2025]. With years without a rise drawn by chance, a pass of 100% in the other years gives the same 41%. The rise of January 2027 is 7.3%, the inflation of 2025 [pension-rise-2027], so 2027 is not a frozen year. When pay grows slowly, frozen years weigh more and pensions get a smaller part."
     },
     {
       "id": "a-life-least-spending",

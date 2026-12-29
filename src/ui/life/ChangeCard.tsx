@@ -1,11 +1,13 @@
-/* One change the reader can make: why now, what it costs, and how 100 lives went with and without it. */
+/* One change the reader can make: what it costs and how 100 lives went with and without it, and more on demand. */
 import { useId, useMemo, useState } from 'react';
 import type { FutureId } from '../../data/schema';
 import { actionCosts, actionTitle, actionWhy, optionsIn } from '../../life/actions';
 import { LITTLE } from '../../life/engine';
+import type { TriedAction } from '../../life/livesClient';
 import { MATTER_LABELS } from '../../life/meters';
 import type { ActionId } from '../../life/numbers';
 import type { Ref, Suggestion, Tally } from '../../life/types';
+import { shortCosts } from '../../life/shortCosts';
 import { eur, numbers } from '../../life/words';
 import { futureTone } from '../tone';
 import { useTried, type Answered } from './changeResults';
@@ -13,7 +15,7 @@ import type { SuggestionsProps } from './Suggestions';
 
 /** What a card needs to know about the year. */
 export type YearOf = Omit<SuggestionsProps, 'note' | 'onNote'>;
-type Result = Omit<Suggestion, 'id'>;
+type TallyOf = Omit<Suggestion, 'id'>;
 
 const PARTS = [
   ['helped', 'closer'],
@@ -21,83 +23,66 @@ const PARTS = [
   ['hurt', 'further'],
 ] as const;
 
-/** 100 parts in three patterns, in the order of the sentence beside it, which says the same in words. */
-function Bar({ tally }: { tally: Tally }) {
+const Key = ({ look }: { look: (typeof PARTS)[number][1] }) => <i className={`tally__key is-${look}`} aria-hidden="true" />;
+
+/** What the three patterns stand for: said once, above the cards. */
+export function Legend() {
   return (
-    <span className="tally" aria-hidden="true">
-      {PARTS.map(([part, look]) => tally[part] > 0 && <i key={part} className={`tally__part is-${look}`} style={{ flexGrow: tally[part] }} />)}
-    </span>
+    <p className="changes__legend">
+      Out of 100 lives like yours, by 2040:{' '}
+      <span><Key look="closer" />closer to what matters to you,</span> <span><Key look="same" />about the same,</span>{' '}
+      <span><Key look="further" />further away.</span>
+    </p>
   );
 }
 
-/** The pattern of a part before its words; it never stays behind at the end of a line. */
-function Part({ look, words }: { look: 'closer' | 'same' | 'further'; words: string }) {
-  const [first, ...rest] = words.split(' ');
+/** 100 parts in three patterns with their numbers below; a screen reader gets one sentence instead. */
+export function Result({ tally, of = 'closer to what matters' }: { tally: Tally; of?: string }) {
   return (
-    <>
-      <span className="tally__start">
-        <i className={`tally__key is-${look}`} aria-hidden="true" />
-        {first}
-      </span>{' '}
-      {rest.join(' ')}
-    </>
-  );
-}
-
-function TallyWords({ tally: { helped, little, hurt }, short = false }: { tally: Tally; short?: boolean }) {
-  return (
-    <>
-      <Part look="closer" words={short ? `closer in ${helped},` : `closer to what matters in ${helped},`} />{' '}
-      <Part look="same" words={short ? `same in ${little},` : `about the same in ${little},`} />{' '}
-      <Part look="further" words={short ? `further in ${hurt}` : `further away in ${hurt}.`} />
-    </>
+    <div className="tally">
+      <p className="visually-hidden">
+        Out of 100 lives like yours: {of} in {tally.helped}, about the same in {tally.little}, further away in {tally.hurt}.
+      </p>
+      <span className="tally__bar" aria-hidden="true">
+        {PARTS.map(([part, look]) => tally[part] > 0 && <i key={part} className={`is-${look}`} style={{ flexGrow: tally[part] }} />)}
+      </span>
+      <span className="tally__numbers" aria-hidden="true">
+        {PARTS.map(([part, look]) => <span key={part}><Key look={look} />{tally[part]} {look}</span>)}
+      </span>
+    </div>
   );
 }
 
 /** Below this the average says nothing worth a line. */
 const LEAST_SAVINGS = 1000;
 
-export function savingsLine(savings: number | undefined): string | null {
+/** Savings leave out the flat itself, so buying and selling say so, and how many own more or less of a home where that was counted. */
+export function savingsLine(id: ActionId, { savings, byMatter }: Pick<TriedAction, 'byMatter'> & { savings?: number }): string | null {
   if (savings === undefined || !(Math.abs(savings) >= LEAST_SAVINGS)) return null;
-  return `On average about ${eur(savings)} ${savings > 0 ? 'more' : 'less'} saved by 2040.`;
+  const line = `On average about ${eur(savings)} ${savings > 0 ? 'more' : 'less'} saved by 2040`;
+  if (id !== 'buy' && id !== 'sell') return `${line}.`;
+  const owners = (id === 'buy' ? byMatter.home?.helped : byMatter.home?.hurt) ?? 0;
+  return `${line}, not counting the value of the flat${owners > 0 ? `; ${owners} of the 100 own a ${id === 'buy' ? 'larger' : 'smaller'} share of their home` : ''}.`;
 }
 
-export function ResultOf({ answer, again }: { answer: Answered<Result>; again?: () => void }) {
-  if (!answer) return <p className="change__result change__result--wait">Trying it on 100 lives like yours…</p>;
+export function ResultOf({ answer, again }: { answer: Answered<TallyOf>; again?: () => void }) {
+  if (!answer) return <p className="change__wait">Trying it on 100 lives…</p>;
   if ('failed' in answer) {
     return (
-      <p className="change__result">
+      <p>
         The 100 lives could not be calculated.{' '}
         {again && <button type="button" className="change__link" onClick={again}>Try again</button>}
       </p>
     );
   }
-  const { tally, savings } = answer.value;
-  const saved = savingsLine(savings);
-  return (
-    <div className="change__result">
-      <p>
-        Out of 100 lives like yours: <TallyWords tally={tally} />
-      </p>
-      <Bar tally={tally} />
-      {saved && <p>{saved}</p>}
-    </div>
-  );
+  return <Result tally={answer.value.tally} />;
 }
 
-/** Why now, what it costs and the result, the same wherever a change is shown. */
-export function ChangeFacts({ id, of, answer, again }: { id: ActionId; of: YearOf; answer: Answered<Result>; again?: () => void }) {
-  const ctx = of.contexts[of.future];
-  return (
-    <>
-      <p>{actionWhy(id, of.view, ctx, of.year).text}</p>
-      <p>
-        <strong>What it costs:</strong> {actionCosts(id, of.view, ctx).text}
-      </p>
-      <ResultOf answer={answer} again={again} />
-    </>
-  );
-}
+export const Costs = ({ id, of }: { id: ActionId; of: YearOf }) => (
+  <span className="change__costs">
+    <strong>Costs:</strong> {shortCosts(id, of.view, of.contexts[of.future])}
+  </span>
+);
 
 /** The same change in another future, asked for when the card is opened. */
 function InFuture({ id, of, future }: { id: ActionId; of: YearOf; future: FutureId }) {
@@ -118,10 +103,7 @@ function InFuture({ id, of, future }: { id: ActionId; of: YearOf; future: Future
       ) : 'failed' in answer ? (
         <span>The 100 lives could not be calculated.</span>
       ) : (
-        <>
-          <span><TallyWords tally={answer.value.tally} short /></span>
-          <Bar tally={answer.value.tally} />
-        </>
+        <Result tally={answer.value.tally} />
       )}
     </li>
   );
@@ -129,18 +111,21 @@ function InFuture({ id, of, future }: { id: ActionId; of: YearOf; future: Future
 
 const unique = (refs: Ref[]) => [...new Map(refs.map((r) => [JSON.stringify(r), r])).values()];
 
-function Details({ id, of, result }: { id: ActionId; of: YearOf; result: Result }) {
+function Details({ id, of, result }: { id: ActionId; of: YearOf; result: TallyOf }) {
   const { life, contexts, future, view, year, sim, onWhere } = of;
   const { matters } = life.character;
-  const title = actionTitle(id, view);
-  const where = () => {
-    const ctx = contexts[future];
-    onWhere(title, unique([
-      ...actionWhy(id, view, ctx, year).refs, ...actionCosts(id, view, ctx).refs, ...matters.flatMap((m) => numbers(LITTLE[m])),
-    ]));
-  };
+  const ctx = contexts[future];
+  const why = actionWhy(id, view, ctx, year);
+  const costs = actionCosts(id, view, ctx);
+  const saved = savingsLine(id, result);
+  const where = () => onWhere(actionTitle(id, view), unique([...why.refs, ...costs.refs, ...matters.flatMap((m) => numbers(LITTLE[m]))]));
   return (
     <>
+      <p>{why.text}</p>
+      <p>
+        <strong>What it costs:</strong> {costs.text}
+      </p>
+      {saved && <p>{saved}</p>}
       <h4>For each thing that matters to you</h4>
       <ul className="change__list">
         {matters.map((m) => {
@@ -149,10 +134,7 @@ function Details({ id, of, result }: { id: ActionId; of: YearOf; result: Result 
             <li key={m}>
               <span className="change__of">{MATTER_LABELS[m]}</span>
               {tally ? (
-                <>
-                  <span><TallyWords tally={tally} short /></span>
-                  <Bar tally={tally} />
-                </>
+                <Result tally={tally} of="closer" />
               ) : (
                 <span>Does not apply in any of these 100 lives.</span>
               )}
@@ -183,42 +165,44 @@ export function Choose({ title, chosen, onChoose }: { title: string; chosen: boo
 
 const When = () => <span className="change__when">Starts next year</span>;
 
-function Body({ id, of, answer, again }: { id: ActionId; of: YearOf; answer: Answered<Result>; again?: () => void }) {
+function Body({ id, of, answer, again }: { id: ActionId; of: YearOf; answer: Answered<TallyOf>; again?: () => void }) {
   const [more, setMore] = useState(false);
   const moreId = useId();
   const chosen = of.chosen === id;
   const title = actionTitle(id, of.view);
   const result = answer && 'value' in answer ? answer.value : undefined;
   return (
-    <div className="change__body">
-      <ChangeFacts id={id} of={of} answer={answer} again={again} />
+    <>
+      <ResultOf answer={answer} again={again} />
       <div className="change__buttons">
         <Choose title={title} chosen={chosen} onChoose={() => of.onChoose(chosen ? null : id)} />
         <button type="button" className="change__link" aria-expanded={more && !!result} aria-controls={moreId} disabled={!result} onClick={() => setMore(!more)}>
-          More about this result<span className="visually-hidden">: {title}</span>
+          {more ? 'Less' : 'More'} <span className="visually-hidden">about: {title}</span>
         </button>
+        {chosen && <When />}
       </div>
       <div id={moreId} className="change__more" hidden={!more || !result}>
         {more && result && <Details id={id} of={of} result={result} />}
       </div>
-    </div>
+    </>
   );
 }
 
-/** A suggestion: everything but the details is open. */
+/** A suggestion: its name, what it costs and its result; the rest is under More. */
 export function SuggestedChange({ suggestion, of }: { suggestion: Suggestion; of: YearOf }) {
   const { id } = suggestion;
   return (
     <li className="change" data-chosen={of.chosen === id}>
-      <h3 className="change__title">
-        <span>{actionTitle(id, of.view)}</span> {of.chosen === id && <When />}
-      </h3>
-      <Body id={id} of={of} answer={{ value: suggestion }} />
+      <h3 className="change__title">{actionTitle(id, of.view)}</h3>
+      <div className="change__body">
+        <p><Costs id={id} of={of} /></p>
+        <Body id={id} of={of} answer={{ value: suggestion }} />
+      </div>
     </li>
   );
 }
 
-/** One of all the other changes: closed, and tried on the 100 lives when it is opened. */
+/** One of all the other changes: its name and cost, and tried on the 100 lives when it is opened. */
 export function OtherChange({ id, of }: { id: ActionId; of: YearOf }) {
   const [open, setOpen] = useState(false);
   const bodyId = useId();
@@ -227,10 +211,11 @@ export function OtherChange({ id, of }: { id: ActionId; of: YearOf }) {
     <li className="change" data-chosen={of.chosen === id}>
       <h4 className="change__title">
         <button type="button" className="change__open" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen(!open)}>
-          <span>{actionTitle(id, of.view)}</span> {of.chosen === id && <When />}
+          <span>{actionTitle(id, of.view)}</span> <Costs id={id} of={of} />
+          {of.chosen === id && !open && <When />}
         </button>
       </h4>
-      <div id={bodyId} hidden={!open}>
+      <div id={bodyId} className="change__body" hidden={!open}>
         {open && <Body id={id} of={of} answer={answer} again={again} />}
       </div>
     </li>
