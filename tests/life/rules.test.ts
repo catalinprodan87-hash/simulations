@@ -5,7 +5,7 @@ import { FUTURE_IDS } from '../../src/data/schema';
 import { actionCosts, actionWhy, optionsIn } from '../../src/life/actions';
 import { liveTo } from '../../src/life/engine';
 import { finding } from '../../src/life/engine/chances';
-import { cityPay } from '../../src/life/engine/money';
+import { benefitFor } from '../../src/life/engine/money';
 import { newRun, type State } from '../../src/life/engine/state';
 import { step } from '../../src/life/engine/step';
 import { start } from '../../src/life/engine/view';
@@ -61,40 +61,53 @@ describe('pensions', () => {
 
 describe('moving abroad', () => {
   const there = { 'act.abroad.typicalPay': 2000, 'act.abroad.payPass': 50, 'act.abroad.paySpread': 0, 'act.abroad.job': 100 } satisfies Over;
-  const average = cityPay(newRun(person(), calm(), 'x', false));
+  const median = mid('pay.countryAverage');
 
-  it('pay there is the typical pay, moved by part of how far own pay is from the average here', () => {
-    for (const factor of [0.5, 1, 2.25]) {
-      const [, year] = live({ pay: average * factor }, calm(there), { 2026: 'abroad' });
+  it('pay there is the typical pay, moved by part of how far own pay is from the median in Romania', () => {
+    for (const factor of [0.6, 1, 2.25]) {
+      const [, year] = live({ pay: median * factor }, calm(there), { 2026: 'abroad' });
       expect(year.view.work).toMatchObject({ status: 'working' });
       expect(year.view.work.pay).toBeCloseTo(2000 * Math.sqrt(factor), 6);
     }
-    const [low, high] = [-20, 30].map((v) => live({ pay: average }, calm({ ...there, 'act.abroad.paySpread': v }), { 2026: 'abroad' })[1].view.work.pay);
+    const [low, high] = [-20, 30].map((v) => live({ pay: median }, calm({ ...there, 'act.abroad.paySpread': v }), { 2026: 'abroad' })[1].view.work.pay);
     expect([low, high]).toEqual([expect.closeTo(1600, 6), expect.closeTo(2600, 6)]);
   });
 
   it('pay, energy and housing there stay as they are in 2026, whatever happens here', () => {
     const grown = testContext('managed', { ...CALM, ...there, 'pay.growthPass': 100 });
-    const pay = live({ pay: average }, grown, { 2030: 'abroad' }).map((r) => r.view.work.pay);
+    const pay = live({ pay: median }, grown, { 2030: 'abroad' }).map((r) => r.view.work.pay);
     const gdp = grown.world.gdpPerPerson;
-    expect(pay[4]).toBeCloseTo((average * gdp[4]) / gdp[0], 6);
+    expect(pay[4]).toBeCloseTo((median * gdp[4]) / gdp[0], 6);
     pay.slice(5).forEach((v) => expect(v).toBeCloseTo(2000, 6));
-    const away = live({ pay: average }, grown, { 2030: 'abroad' }).slice(5).map((r) => [r.view.home.cost, r.view.money.energy]);
+    const away = live({ pay: median }, grown, { 2030: 'abroad' }).slice(5).map((r) => [r.view.home.cost, r.view.money.energy]);
     away.forEach((v) => expect(v).toEqual(away[0]));
     expect(away[0][0]).toBeCloseTo(mid('act.abroad.rent') * grown.world.rent[0], 6);
   });
 
   it('pay there grows by its own number, for the reader and a partner, also in the years before the move', () => {
     const ctx = testContext('managed', { ...CALM, ...there, 'act.abroad.payGrowth': 2, 'pay.growthPass': 100, 'jobLoss.base': 0 });
-    const years = live({ pay: average, partner: true, partnerPay: average }, ctx, { 2030: 'abroad' });
+    const years = live({ pay: median, partner: true, partnerPay: median }, ctx, { 2030: 'abroad' });
     years.slice(5).forEach((r, k) => {
       expect(r.view.work.pay).toBeCloseTo(2000 * 1.02 ** (k + 5), 6);
       expect(r.view.household.partnerPay).toBeCloseTo(2000 * 1.02 ** (k + 5), 6);
     });
   });
 
+  it('someone who stays on the median here as pay grows gets the typical pay whenever they move', () => {
+    const grown = testContext('managed', { ...CALM, ...there, 'pay.growthPass': 100 });
+    for (const [year, k] of [[2026, 1], [2030, 5], [2037, 12]] as const)
+      expect(live({ pay: median * 1.44 }, grown, { [year]: 'abroad' })[k].view.work.pay).toBeCloseTo(2400, 6);
+  });
+
+  it('unemployment benefit there is higher in the same proportion as pay', () => {
+    const run = newRun(person(), calm(there), 'x', false);
+    const s = start(run);
+    expect(benefitFor(run, s, 5000)).toBe(mid('pay.benefit'));
+    expect(benefitFor(run, { ...s, abroad: true }, 5000)).toBeCloseTo((mid('pay.benefit') * 2000) / median, 9);
+  });
+
   it('with work found in the first months the whole year is paid, and the sentence says so', () => {
-    const c = { pay: average, savings: 20000 };
+    const c = { pay: median, savings: 20000 };
     const [, year] = live(c, calm({ ...there, 'cost.savedShare': 100 }), { 2026: 'abroad' });
     expect(texts([year])).toEqual([`You move to western Europe, for about €2,800, and start work there for about €2,000 a month.`]);
     expect(year.view.money.savings).toBeCloseTo(20000 + 12 * year.view.money.left - mid('act.abroad.cost'), 4);
@@ -112,7 +125,7 @@ describe('moving abroad', () => {
   });
 
   it('a partner finds work there with the same chance and has a pay of their own', () => {
-    const years = seeds(1500).map((seed) => live({ partner: true, partnerPay: average, savings: 9000 }, calm({ ...there, 'act.abroad.job': 60, 'jobFind.year': 0.0001 }), { 2026: 'abroad' }, 2027, seed)[1].view);
+    const years = seeds(1500).map((seed) => live({ partner: true, partnerPay: median, savings: 9000 }, calm({ ...there, 'act.abroad.job': 60, 'jobFind.year': 0.0001 }), { 2026: 'abroad' }, 2027, seed)[1].view);
     const working = years.filter((v) => v.household.partnerPay > 0);
     near(working.length, 1500, 0.6);
     working.forEach((v) => expect(v.household.partnerPay).toBeCloseTo(2000, 6));
@@ -128,12 +141,12 @@ describe('moving abroad', () => {
   it('an owner lets the flat for part of a usual rent and goes on paying for it', () => {
     const ctx = calm({ ...there, 'act.abroad.letFlat': 40, 'act.abroad.rent': 1 });
     const rent = live({}, ctx)[0].view.home.cost;
-    const [, tenant] = live({ pay: average }, ctx, { 2026: 'abroad' });
-    const [, owner] = live({ pay: average, home: 'own' }, ctx, { 2026: 'abroad' });
+    const [, tenant] = live({ pay: median }, ctx, { 2026: 'abroad' });
+    const [, owner] = live({ pay: median, home: 'own' }, ctx, { 2026: 'abroad' });
     expect(owner.view.money.income - tenant.view.money.income).toBeCloseTo(0.4 * rent, 6);
     expect(owner.view.money.home - tenant.view.money.home).toBeCloseTo(mid('cost.ownHome'), 6);
     // Back home the flat is their own again and brings in nothing.
-    const back = live({ pay: average, home: 'own', savings: 20000 }, ctx, { 2026: 'abroad', 2028: 'back' }, 2029)[3].view;
+    const back = live({ pay: median, home: 'own', savings: 20000 }, ctx, { 2026: 'abroad', 2028: 'back' }, 2029)[3].view;
     expect(back.money).toMatchObject({ home: mid('cost.ownHome'), income: back.work.pay });
     const said = (home: Character['home']) => actionCosts('abroad', live({ home }, ctx)[0].view, ctx).text;
     expect(said('own')).toContain('letting your flat here');

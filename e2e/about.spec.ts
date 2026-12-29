@@ -10,7 +10,7 @@ test('how this works: opens from the entry screen, sections work, links are safe
   await expect(h1).toBeVisible();
   await expect(h1).toBeFocused();
   await expect(page).toHaveTitle('How this works – Mankind 2040');
-  for (const h of ['What you are looking at', 'How a life is calculated', 'How sure is each number?', 'The assumptions', 'Sources', 'Keeping it honest']) {
+  for (const h of ['What you are looking at', 'How a life is calculated', 'What a life leaves out', 'Compared with real figures', 'How sure is each number?', 'The assumptions', 'Sources', 'Keeping it honest']) {
     await expect(page.getByRole('heading', { level: 2, name: h })).toBeVisible();
   }
   await expect(page.getByText(/Mankind 2040 shows three possible futures for 2026 to 2040/)).toBeVisible();
@@ -48,6 +48,14 @@ test('how this works: opens from the entry screen, sections work, links are safe
   await expectTouchTargets(page);
   await expectNoHorizontalScroll(page);
   await snapshot(page, testInfo, 'about');
+
+  await page.getByText('More that is left out').click();
+  await expect(page.getByText('Costs and rents abroad stay as they are in 2026.')).toBeVisible();
+  await expectTouchTargets(page);
+  await expectNoHorizontalScroll(page);
+  for (const [part, shot] of [['about-left', 'about-left-out'], ['about-compared', 'about-compared']]) {
+    await page.locator(`section[aria-labelledby="${part}"]`).screenshot({ path: testInfo.outputPath(`${shot}-${testInfo.project.name}.png`) });
+  }
 
   // The numbers behind a life are fetched only on asking. A short list stands in for the file, and a missing file says so.
   await page.route('**/mankind-2040/life.json', (route) => route.fulfill({ status: 404, body: '' }));

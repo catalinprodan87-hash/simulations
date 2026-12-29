@@ -64,7 +64,7 @@ export function moneyRefs(lived: LifeView[], c: Character): Traced {
     lines: home.lines,
     refs: [
       ...ids(here, 'pay.growthPass', growthId(view.age), 'pay.yearLuck', 'pay.aiDrag', ...when<LifeNumberId>(!!kind, `exposure.${kind!}`)),
-      ...ids(status === 'working' && abroad, 'act.abroad.typicalPay', 'act.abroad.payGrowth', 'act.abroad.payPass', 'act.abroad.paySpread'),
+      ...ids(status === 'working' && abroad, 'act.abroad.typicalPay', 'act.abroad.payGrowth', 'act.abroad.payPass', 'pay.countryAverage', 'act.abroad.paySpread'),
       ...ids(status === 'out', 'pay.benefit', 'pay.benefitMonths'),
       ...ids(status === 'retired', 'pay.pensionShare', 'pay.pensionGrowthPass'),
       ...ids(side, 'act.side.income'),

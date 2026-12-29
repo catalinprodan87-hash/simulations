@@ -384,7 +384,7 @@ export function act(run: Run, s: State, id: ActionId, ev: Events): Outcome {
       goAbroad(run, s);
       say(
         `You move to western Europe, for about ${eur(n('act.abroad.cost'))}${s.status === 'working' ? `, and start work there${monthly(' for', now().own)}` : s.status === 'out' && !s.stopped ? ', and look for work there' : ''}.`,
-        'act.abroad.cost', 'act.abroad.job', 'act.abroad.typicalPay', 'act.abroad.payPass', 'act.abroad.paySpread', 'act.abroad.living', 'act.abroad.rent', ...(owns(s) ? (['act.abroad.letFlat'] as const) : []),
+        'act.abroad.cost', 'act.abroad.job', 'act.abroad.typicalPay', 'pay.countryAverage', 'act.abroad.payPass', 'act.abroad.paySpread', 'act.abroad.living', 'act.abroad.rent', ...(owns(s) ? (['act.abroad.letFlat'] as const) : []),
       );
       return 'worked';
     case 'back':

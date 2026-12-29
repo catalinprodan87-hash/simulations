@@ -5,7 +5,7 @@ import { newRun, type State } from '../../src/life/engine/state';
 import { step } from '../../src/life/engine/step';
 import { start } from '../../src/life/engine/view';
 import { FUTURE_IDS } from '../../src/data/schema';
-import { lossChance } from '../../src/life/engine/chances';
+import { conceiveChance, lossChance } from '../../src/life/engine/chances';
 import { payGrowth } from '../../src/life/engine/growth';
 import { WORK_KINDS, type Character, type LifeContext } from '../../src/life/types';
 import { TEST_VALUES, flatContext, person, testContext } from './testNumbers';
@@ -44,8 +44,7 @@ function rate(c: Character, ctx: LifeContext, ordinary: boolean, count: (before:
   return [hits, cases] as const;
 }
 
-// Thousands of lives take seconds, and more on a busy machine.
-describe('rates match the numbers put in', { timeout: 30_000 }, () => {
+describe('rates match the numbers put in', () => {
   it('job loss: the average, by age, and in public work', () => {
     const lost = (b: State, a: State) => (b.status === 'working' && !b.newJob ? a.lostJob : null);
     near(...rate(person({ age: 31 }), flatContext(), false, lost), riskOfPrivate / 100, 'private work');
@@ -132,10 +131,41 @@ describe('rates match the numbers put in', { timeout: 30_000 }, () => {
     near(...rate(c, ctx, false, (b, a) => (b.parents.father ? !a.parents.father : null), 9), mid('death.man70to79') / 1000, 'father');
   });
 
+  it('births in the 100 lives follow the children a couple already has, at home or not', () => {
+    const born = (b: State, a: State) => (b.partner ? a.childBorn : null);
+    const couple = person({ age: 34, partner: true, partnerPay: 900 });
+    const usual = mid('ordinary.birth30to34') / 100;
+    near(...rate(couple, flatContext(), true, born, 1), usual * mid('ordinary.birthFirst'), 'the first');
+    near(...rate({ ...couple, children: [3] }, flatContext(), true, born, 1), usual * mid('ordinary.birthSecond'), 'the second');
+    for (const children of [[3, 6], [1, 3, 6]]) near(...rate({ ...couple, children }, flatContext(), true, born, 1), usual * mid('ordinary.birthThird'), 'a third or later');
+    // Grown up: the older one has left the costs of the household.
+    const late = flatContext({ 'ordinary.birth35to39': 20 });
+    near(...rate({ ...couple, age: 38, children: [10, 19] }, late, true, born, 1), 0.2 * mid('ordinary.birthThird'), 'with one grown up');
+    // Living with the other parent since a separation.
+    const apart = flatContext({ 'separation.under40': 100, 'separation.childrenStayWoman': 0, 'ordinary.partnerUnder40': 100, 'ordinary.birthUnder30': 20, 'ordinary.birthFirst': 0, 'ordinary.birthSecond': 0, 'ordinary.birthThird': 3 });
+    const [hits, cases] = rate({ ...couple, age: 25, children: [3, 5] }, apart, true, (b, a) => (b.partner && b.away.length === 2 ? a.childBorn : null), 4);
+    near(hits, cases, 0.6, 'living with their other parent');
+    // A child born in these years counts as well.
+    const one = flatContext({ 'ordinary.birthUnder30': 100, 'ordinary.birthFirst': 1, 'ordinary.birthSecond': 0 });
+    const [again, years] = rate({ ...couple, age: 24 }, one, true, (b, a) => (b.partner && b.kids.length === 1 ? a.childBorn : null), 5);
+    expect(years).toBeGreaterThan(LIVES);
+    expect(again).toBe(0);
+  });
+
+  it('trying for a child works by age alone, whatever children there are', () => {
+    const chance = (children: number[]) => {
+      const run = newRun(person({ age: 34, partner: true, partnerPay: 900, children }), flatContext(), 'x', true);
+      return conceiveChance(run, start(run));
+    };
+    expect(chance([3, 6])).toBe(chance([]));
+    expect(chance([])).toBeCloseTo(mid('conceive.30to34') / 100, 9);
+  });
+
   it('the 100 lives: births, ordinary moves and deaths', () => {
     const couple = person({ age: 30, partner: true, partnerPay: 900, savings: 0 });
-    near(...rate(couple, flatContext(), true, (b, a) => (b.partner ? a.childBorn : null), 5), mid('ordinary.birth30to34') / 100, 'births 30 to 34');
-    near(...rate({ ...couple, age: 40 }, flatContext(), true, (b, a) => (b.partner ? a.childBorn : null), 5), mid('ordinary.birth40to44') / 100, 'births 40 to 44');
+    const anyFamily = flatContext({ 'ordinary.birthFirst': 1, 'ordinary.birthSecond': 1, 'ordinary.birthThird': 1 });
+    near(...rate(couple, anyFamily, true, (b, a) => (b.partner ? a.childBorn : null), 5), mid('ordinary.birth30to34') / 100, 'births 30 to 34');
+    near(...rate({ ...couple, age: 40 }, anyFamily, true, (b, a) => (b.partner ? a.childBorn : null), 5), mid('ordinary.birth40to44') / 100, 'births 40 to 44');
     near(...rate(person({ age: 31 }), flatContext(), true, (b, a) => (b.status === 'working' && !b.abroad && !a.abroad ? a.lastMove === b.i : null)), mid('ordinary.jobChange') / 100, 'job change');
     near(...rate(person({ age: 20 }), flatContext(), true, (b, a) => (b.abroad ? null : a.abroad)), mid('ordinary.abroadUnder40') / 100, 'abroad');
     near(...rate(person({ age: 20 }), flatContext({ 'ordinary.abroadUnder40': 100 }), true, (b, a) => (b.abroad ? !a.abroad : null)), mid('act.abroad.returns') / 100, 'back');

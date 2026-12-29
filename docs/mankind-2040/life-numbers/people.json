@@ -408,43 +408,73 @@
     },
     {
       "id": "ordinary.birthUnder30",
-      "low": 11,
-      "mid": 14,
-      "high": 17,
-      "confidence": "estimate",
+      "low": 10.1,
+      "mid": 12.9,
+      "high": 15.7,
+      "confidence": "speculative",
       "source": "eurostat-births-by-age-bucharest",
       "assumption": "a-life-births",
-      "note": "Births per 1,000 women in Bucharest-Ilfov in 2024: 36 at 20-24, 66 at 25-29, 73 at 30-34, 41 at 35-39 and 10 at 40-44 (source eurostat-births-by-age-bucharest); Bucharest itself is 3% higher, 1.23 births per woman (source eurostat-fertility-bucharest-2024). Women living with a partner in 2021: 21, 46, 57, 61 and 62% (source eurostat-census-family-region-2021), counted about 7% too low. 95% of births are given to couples. From 20 to 29: 102 x 1.03 x 0.95 / (66 x 1.07) = 14%."
+      "note": "The chance before the children already there are counted. Births per 1,000 women in Bucharest-Ilfov in 2024: 36 at 20-24, 66 at 25-29, 73 at 30-34, 41 at 35-39 and 9.5 at 40-44 (source eurostat-births-by-age-bucharest); Bucharest itself is 3.5% higher, 1.23 births per woman (source eurostat-fertility-bucharest-2024). All births are counted for couples, because here only couples have children. At 20 to 29 the people played live with a partner in 33 of 100 cases, and the three factors by children average 1.28 over these couples: 54 / (0.325 x 1.28) = 129 per 1,000, 12.9%. One number for all under 30 gives 20% too many births at 20-24 and 10% too few at 25-29. The share and the average come from a sample built like the city and played for its first five years, so they are estimates."
     },
     {
       "id": "ordinary.birth30to34",
-      "low": 9.5,
-      "mid": 12,
-      "high": 14,
-      "confidence": "estimate",
+      "low": 14.2,
+      "mid": 18.0,
+      "high": 21.0,
+      "confidence": "speculative",
       "source": "eurostat-births-by-age-bucharest",
       "assumption": "a-life-births",
-      "note": "Births per 1,000 women in Bucharest-Ilfov in 2024: 36 at 20-24, 66 at 25-29, 73 at 30-34, 41 at 35-39 and 10 at 40-44 (source eurostat-births-by-age-bucharest); Bucharest itself is 3% higher, 1.23 births per woman (source eurostat-fertility-bucharest-2024). Women living with a partner in 2021: 21, 46, 57, 61 and 62% (source eurostat-census-family-region-2021), counted about 7% too low. 95% of births are given to couples. 73 x 1.03 x 0.95 / (57 x 1.07) = 12%."
+      "note": "The chance before the children already there are counted. Births per 1,000 women in Bucharest-Ilfov in 2024: 36 at 20-24, 66 at 25-29, 73 at 30-34, 41 at 35-39 and 9.5 at 40-44 (source eurostat-births-by-age-bucharest); Bucharest itself is 3.5% higher, 1.23 births per woman (source eurostat-fertility-bucharest-2024). All births are counted for couples, because here only couples have children. The people played live with a partner in 55 of 100 cases; of these couples 24, 51 and 25% have 0, 1 and 2 or more children, and the three factors average 0.76 over them: 75 / (0.547 x 0.761) = 180 per 1,000, 18%. The share and the average come from a sample built like the city and played for its first five years, so they are estimates."
     },
     {
       "id": "ordinary.birth35to39",
-      "low": 5,
-      "mid": 6.2,
-      "high": 8,
-      "confidence": "estimate",
+      "low": 8.3,
+      "mid": 10.3,
+      "high": 13.3,
+      "confidence": "speculative",
       "source": "eurostat-births-by-age-bucharest",
       "assumption": "a-life-births",
-      "note": "Births per 1,000 women in Bucharest-Ilfov in 2024: 36 at 20-24, 66 at 25-29, 73 at 30-34, 41 at 35-39 and 10 at 40-44 (source eurostat-births-by-age-bucharest); Bucharest itself is 3% higher, 1.23 births per woman (source eurostat-fertility-bucharest-2024). Women living with a partner in 2021: 21, 46, 57, 61 and 62% (source eurostat-census-family-region-2021), counted about 7% too low. 95% of births are given to couples. 41 x 1.03 x 0.95 / (61 x 1.07) = 6.2%."
+      "note": "The chance before the children already there are counted. Births per 1,000 women in Bucharest-Ilfov in 2024: 36 at 20-24, 66 at 25-29, 73 at 30-34, 41 at 35-39 and 9.5 at 40-44 (source eurostat-births-by-age-bucharest); Bucharest itself is 3.5% higher, 1.23 births per woman (source eurostat-fertility-bucharest-2024). All births are counted for couples, because here only couples have children. The people played live with a partner in 64 of 100 cases; of these couples 17, 47 and 36% have 0, 1 and 2 or more children, and the three factors average 0.65 over them: 42.6 / (0.64 x 0.647) = 103 per 1,000, 10.3%. The share and the average come from a sample built like the city and played for its first five years, so they are estimates."
     },
     {
       "id": "ordinary.birth40to44",
-      "low": 1.1,
-      "mid": 1.5,
-      "high": 2.1,
-      "confidence": "estimate",
+      "low": 1.7,
+      "mid": 2.3,
+      "high": 3.2,
+      "confidence": "speculative",
       "source": "eurostat-births-by-age-bucharest",
       "assumption": "a-life-births",
-      "note": "Births per 1,000 women in Bucharest-Ilfov in 2024: 36 at 20-24, 66 at 25-29, 73 at 30-34, 41 at 35-39 and 10 at 40-44 (source eurostat-births-by-age-bucharest); Bucharest itself is 3% higher, 1.23 births per woman (source eurostat-fertility-bucharest-2024). Women living with a partner in 2021: 21, 46, 57, 61 and 62% (source eurostat-census-family-region-2021), counted about 7% too low. 95% of births are given to couples. 9.5 x 1.03 x 0.95 / (62 x 1.07) = 1.4%."
+      "note": "The chance before the children already there are counted. Births per 1,000 women in Bucharest-Ilfov in 2024: 36 at 20-24, 66 at 25-29, 73 at 30-34, 41 at 35-39 and 9.5 at 40-44 (source eurostat-births-by-age-bucharest); Bucharest itself is 3.5% higher, 1.23 births per woman (source eurostat-fertility-bucharest-2024). All births are counted for couples, because here only couples have children. The people played live with a partner in 64 of 100 cases; of these couples 19, 46 and 34% have 0, 1 and 2 or more children, and the three factors average 0.68 over them: 9.9 / (0.637 x 0.68) = 23 per 1,000, 2.3%. The share and the average come from a sample built like the city and played for its first five years, so they are estimates."
+    },
+    {
+      "id": "ordinary.birthFirst",
+      "low": 1.5,
+      "mid": 1.75,
+      "high": 2.0,
+      "confidence": "speculative",
+      "source": "eurostat-birth-order-ro",
+      "assumption": "a-life-birth-order",
+      "note": "Times the chance for the woman's age, for couples without a child. In Romania 42% of births at 30-34 were first children in 2024 (source eurostat-birth-order-ro); with about a quarter of couples childless at that age, an estimate, that is 1.7 times the average couple. Only the proportions between the three factors matter, because the chances by age are set to go with them. Here 79 of 100 couples who are childless at 34 have a child by 44. No Romanian figure for couples was found to check that."
+    },
+    {
+      "id": "ordinary.birthSecond",
+      "low": 0.4,
+      "mid": 0.55,
+      "high": 0.7,
+      "confidence": "speculative",
+      "source": "eurostat-birth-order-ro",
+      "assumption": "a-life-birth-order",
+      "note": "Times the chance for the woman's age, for couples with one child. Set by a check: of Romanian women born in 1978 to 1980 with one child at the end of the year they turned 34, 22% had a second by 44 (source eurostat-birth-order-ro), about 27% if only the 8 in 10 with a partner can. Here it is 30% over the same ages, 35 to 44, and 37% with the year at 34, a little more than the check. What gives way as well: national births by order in 2024 would give about 0.85 times the average couple, and here it is 0.43 to 0.85, lowest under 30. The mix of couples by children behind this is an estimate."
+    },
+    {
+      "id": "ordinary.birthThird",
+      "low": 0.15,
+      "mid": 0.25,
+      "high": 0.4,
+      "confidence": "speculative",
+      "source": "eurostat-birth-order-ro",
+      "assumption": "a-life-birth-order",
+      "note": "Times the chance for the woman's age, for couples with two children or more. Set by a check: of Romanian women born in 1978 to 1980 with two children at the end of the year they turned 34, 10 to 11% had a third by 44 (source eurostat-birth-order-ro), about 13% if only the 8 in 10 with a partner can. Here it is 15% over the same ages, 35 to 44, and 19% with the year at 34, a little more than the check. What gives way as well: national births by order in 2024 would give about 0.5 times the average couple, here 0.2 to 0.4; Bucharest has fewer large families, 4% against 11% of couples with children (source eurostat-census-family-size-2021). The mix of couples is an estimate."
     },
     {
       "id": "ordinary.partnerUnder40",
@@ -966,6 +996,27 @@
       "publisher": "Eurostat",
       "year": 2026,
       "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvps09/default/table"
+    },
+    {
+      "id": "eurostat-birth-order-ro",
+      "title": "Live births by mother's year of birth and birth order: Romania 1995-2024 (demo_fordager), set against women of each age (demo_pjan)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_fordager/default/table"
+    },
+    {
+      "id": "eurostat-census-family-size-2021",
+      "title": "Census 2021: families by household composition and size, Romania and Bucharest (cens_21fhcs_r3)",
+      "publisher": "Eurostat",
+      "year": 2024,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/cens_21fhcs_r3/default/table"
+    },
+    {
+      "id": "eurostat-couples-children-ro-2025",
+      "title": "Adults by number of children and household composition: Romania 2025 (lfst_hhaceday)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfst_hhaceday/default/table"
     }
   ],
   "assumptions": [
@@ -1021,8 +1072,8 @@
         "fractured",
         "managed"
       ],
-      "text": "In Bucharest about 14% of couples have a child in a year when the woman is under 30, 12% at 30-34, 6.2% at 35-39 and 1.5% at 40-44.",
-      "reasoning": "Births by age are published for Bucharest-Ilfov [eurostat-births-by-age-bucharest], and women living with a partner by age in the 2021 census [eurostat-census-family-region-2021]. Two judgements remain: 5% of births are to women who do not live with a partner, and the census misses about 7% of couples. With the model's own share of women in couples the rates give about 1.06 births per woman from 18 to 44 in couples, and a little under 1.2 with births outside them and before 20; 1.23 was published for 2024 [eurostat-fertility-bucharest-2024]. The published number fell from 1.65 in 2022; if it goes on falling, these rates are too high. The rate under 30 is high because few women of that age live with a partner and many of those who do are about to have a child."
+      "text": "In Bucharest about 17% of couples have a child in a year when the woman is under 30, 14% at 30-34, 6.7% at 35-39 and 1.6% at 40-44.",
+      "reasoning": "Births by age are published for Bucharest-Ilfov [eurostat-births-by-age-bucharest]. They are put on the couples the model has: people built like the city, with the share living with a partner by age from the 2021 census [eurostat-census-family-region-2021], played for the first five years. Births from 20 to 44 then come out at 43 per 1,000 women, as published for women of the same ages, and at 1.17 per woman; with births before 20 that is the 1.23 published for 2024 [eurostat-fertility-bucharest-2024]. About one birth in twenty is probably to a woman without a partner; here couples get these too, so couples have slightly too many. The published number fell from 1.65 in 2022; if it goes on falling, these rates are too high. These are averages over all couples of an age. The numbers used are set before counting the children already there, which has its own assumption."
     },
     {
       "id": "a-life-maintenance",
@@ -1078,6 +1129,17 @@
       ],
       "text": "Of adults who live with their parents and could pay the usual rent, about 12% a year move out to live alone.",
       "reasoning": "The rate is set with a simulation, not measured. People start at 18 with their parents, find a partner at 6.5% a year, and can pay when they work and earn at least about 1,000 euros a month: usual rent of 545 plus 460 for basic costs and energy. At any age from 25 about 3 in 10 of those still at home can. In Romania 72 to 80% of people of 25-34 living with their parents work full time [eurostat-parents-home-work-ro], but many earn less than that. The survey and the census do not agree: 47% against 33% live with their parents at 25-29 [eurostat-parents-home-ro] [eurostat-census-family-region-2021]. In Bucharest-Ilfov the census has 22% at 25-29 and 7% at 40-44, partly because many people move there without their parents, so the national shares are used. The result depends little on the rate above 15%, because those who stay are then mostly people who cannot pay. People who move back to their parents are not counted, so the rate is net of them. Each table shows people of different ages in one year, not the same people getting older."
+    },
+    {
+      "id": "a-life-birth-order",
+      "theme": "natality",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "A couple without a child is about three times as likely to have one in a year as a couple of the same age with one child, and seven times as likely as a couple with two or more.",
+      "reasoning": "Births by order are published for Romania [eurostat-birth-order-ro], not for Bucharest, and nobody publishes couples by age and number of children. The mix of couples is therefore the one of the people played, an estimate. Over their first five years, couples without a child are 24% at 30-34, 17% at 35-39 and 19% at 40-44. At the start, of couples of 25 to 49 with children under 19, 62% have one, 31% two and 7% more; the census counts 62, 34 and 4% in Bucharest for couples with children under 25 [eurostat-census-family-size-2021]. Without children are 36% of them, against 27% of women of 25 to 49 in households of one couple in Romania [eurostat-couples-children-ro-2025]; Bucharest has more couples without children for each couple with them [eurostat-census-family-size-2021]. So couples fit what is known. Women without a partner have too few children in the sample: 2 in 10 of those under 60 are given one or two, while in Bucharest-Ilfov 27% of women without a partner at 30-34 and 39 to 45% at 35 to 49 are single mothers [eurostat-census-family-region-2021]. That does not touch these numbers. The three factors, 1.75, 0.55 and 0.25, and the four chances by age go together: the average factor over the couples played is 1.28 under 30, 0.76 at 30-34, 0.65 at 35-39 and 0.68 at 40-44. The factors for one and for two children were set on Romanian women born in 1978 to 1980 [eurostat-birth-order-ro]; their births at 35 to 44, 0.23 to 0.25 per woman, are close to today's 0.25 in Bucharest-Ilfov [eurostat-births-by-age-bucharest]. Here 30 and 15 of 100 couples with one and two children have another at 35 to 44, against about 27 and 13. Couples who start without a child at 29 have, by 45, no child in 4 of 100, one in 51, two in 39 and three or more in 7, probably too few without a child. The wait between two births is not modelled."
     }
   ]
 }
