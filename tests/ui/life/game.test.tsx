@@ -385,13 +385,30 @@ describe('2040', () => {
   it('tells the story with choices and own words, and opens a year of it', async () => {
     await end({ choices: { 2027: 'raise' }, notes: { 2030: 'adopt a cat' } });
     const story = within(screen.getByRole('region', { name: 'Your story' }));
-    expect(story.getAllByRole('listitem')).toHaveLength(15);
+    // every year is there once, also the quiet ones inside their line
+    const years = screen.getByRole('region', { name: 'Your story' }).querySelectorAll('.story-year__when');
+    expect([...years].map((y) => Number(y.textContent!.slice(-4)))).toEqual(Array.from({ length: 15 }, (_, i) => 2026 + i));
     expect(story.getByText(/^You chose: Look for a better-paid job\. It (worked|did not work)\.$/)).toBeInTheDocument();
     expect(story.getByText('adopt a cat')).toBeInTheDocument();
     press('Look at 2030');
     expect(year()).toBe(2030);
     press('Back to 2040');
     expect(getSession(ID)).toMatchObject({ stage: 'end', year: 2040, looking: undefined });
+  });
+
+  it('puts quiet years in a row in one line that opens, and keeps every other year on its own', async () => {
+    const life = await end({ choices: { 2027: 'raise' } });
+    const records = liveTo(life, ctx, { 2027: 'raise' }, 2040);
+    const region = screen.getByRole('region', { name: 'Your story' });
+    const runs = [...region.querySelectorAll('details')];
+    expect(runs.length).toBeGreaterThan(0);
+    const inside = runs.flatMap((d) => [...d.querySelectorAll('.story-year__when')].map((y) => Number(y.textContent!.slice(-4))));
+    for (const y of inside) {
+      expect(y).not.toBe(2027);
+      expect(records[y - 2026].events.every((e) => e.kind === 'quiet')).toBe(true);
+    }
+    expect(runs[0].open).toBe(false);
+    expect(runs[0].querySelector('summary')).toHaveTextContent(/^\d{4} (to|and) \d{4}, quiet years\. Left each month: €[\d,]+( short)? in \d{4}, €[\d,]+( short)? in \d{4}\.$/);
   });
 
   it('lives again with new luck, in another future, or as someone new', async () => {

@@ -643,13 +643,21 @@
   font-weight: 600;
 }
 
+/* The link is taller than its words: they stand close under the sentence. */
+.thing > .game__link {
+  margin-top: -12px;
+}
+
 /* The strip and its sentence come later: their place is kept. */
 .thing__among {
   display: flex;
   flex-direction: column;
   gap: 6px;
   width: 100%;
-  min-height: 4.75rem;
+}
+
+.thing__among[data-waiting] {
+  min-height: 4.5rem;
 }
 
 .strip {
@@ -765,6 +773,21 @@ button.story-year__when {
   padding-top: 10px;
 }
 
+.story-run {
+  border-top: 1px solid var(--soft);
+}
+
+.story-run summary {
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--mute);
+  cursor: pointer;
+}
+
+.game .story-run ol {
+  padding-bottom: 12px;
+}
+
 .story-year__quiet {
   color: var(--mute);
 }
@@ -834,6 +857,10 @@ button.story-year__when {
 
   .end {
     padding: 0 32px 64px;
+  }
+
+  .thing__among[data-waiting] {
+    min-height: 3rem;
   }
 
   .game .end__year {

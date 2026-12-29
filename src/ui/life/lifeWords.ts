@@ -130,6 +130,13 @@ export function withAndWithout(matter: Matter, mine: LifeView, without: LifeView
   return `With your changes: ${much}${word}.`;
 }
 
+/** Quiet years in a row, in one line. */
+export function quietYears(views: LifeView[]): string {
+  const [first, last] = [views[0], views[views.length - 1]];
+  const left = ({ money }: LifeView) => `${eur(money.left)}${money.left < 0 ? ' short' : ''}`;
+  return `${first.year} ${views.length === 2 ? 'and' : 'to'} ${last.year}, quiet years. Left each month: ${left(first)} in ${first.year}, ${left(last)} in ${last.year}.`;
+}
+
 export type Place = { below: number; same: number; above: number; of: number };
 
 /** Where a score falls among the others; closer than `little` counts as the same. */

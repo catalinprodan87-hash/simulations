@@ -4,20 +4,20 @@
  */
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { FIRST_YEAR, LAST_YEAR, type FutureId } from '../../data/schema';
+import { FIRST_YEAR, LAST_YEAR, type FutureId, type Year } from '../../data/schema';
 import { actionTitle } from '../../life/actions';
 import { LITTLE, liveTo } from '../../life/engine';
 import { newSeed } from '../../life/luck';
 import { MATTER_LABELS, describe } from '../../life/meters';
-import { clearSession, lookAt, replayLife } from '../../life/session';
-import type { Hundred, LifeContext, LifeView, Matter } from '../../life/types';
+import { clearSession, lookAt, replayLife, type LifeSession } from '../../life/session';
+import type { Choices, Hundred, LifeContext, LifeView, Matter, YearRecord } from '../../life/types';
 import { numbers } from '../../life/words';
 import { Sheet } from '../Sheet';
 import { futureTone } from '../tone';
 import { Events, WhereButton } from './Events';
 import type { ScreenProps } from './Game';
 import { MapCard } from './MapCard';
-import { RESULTS, amongTheHundred, inShort, sinceStart, whoYouAre, withAndWithout, type Place } from './lifeWords';
+import { RESULTS, amongTheHundred, inShort, quietYears, sinceStart, whoYouAre, withAndWithout, type Place } from './lifeWords';
 import { meterRefs } from './meterRefs';
 
 type Waiting = { hundred?: Hundred; failed: boolean };
@@ -98,27 +98,7 @@ export function EndScreen(props: ScreenProps) {
         </Part>
 
         <Part id="end-story" title="Your story">
-          <ol className="story-years" role="list">
-            {records.map((r, i) => {
-              const y = r.view.year;
-              const [chose, wrote] = [choices[y], notes[y]];
-              const became = records[i + 1]?.action?.result;
-              return (
-                <li key={y} className="story-year">
-                  {y === LAST_YEAR ? <span className="story-year__when">{y}</span> : (
-                    <button type="button" className="story-year__when" onClick={() => lookAt(simId, y)}>
-                      <span className="visually-hidden">Look at</span> {y}
-                    </button>
-                  )}
-                  <div className="story-year__what">
-                    {y === FIRST_YEAR ? <p>{whoYouAre(r.view)}</p> : r.events.map((e, k) => <p key={k} className={e.kind === 'quiet' ? 'story-year__quiet' : undefined}>{e.text}</p>)}
-                    {chose && y < LAST_YEAR && <p className="story-year__mine">You chose: {actionTitle(chose, r.view)}. {became ? `${RESULTS[became]}.` : ''}</p>}
-                    {wrote && <p className="story-year__mine">You wrote: <q>{wrote}</q></p>}
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
+          <Story records={records} choices={choices} notes={notes} onYear={(y) => lookAt(simId, y)} />
         </Part>
 
         <Part id="end-next" title="What next?">
@@ -158,6 +138,53 @@ const Part = ({ id, title, children }: { id: string; title: string; children: Re
   </section>
 );
 
+type StoryProps = { records: YearRecord[]; choices: Choices; notes: LifeSession['notes']; onYear: (year: Year) => void };
+
+/** Year by year. Quiet years in a row are one line that opens into its years. */
+function Story({ records, choices, notes, onYear }: StoryProps) {
+  const told = (r: YearRecord) => {
+    const { year } = r.view;
+    return year === FIRST_YEAR || r.events.some((e) => e.kind !== 'quiet') || (choices[year] && year < LAST_YEAR) || notes[year];
+  };
+  const runs: YearRecord[][] = [];
+  for (const r of records) {
+    const last = runs[runs.length - 1];
+    if (last && !told(r) && !told(last[0])) last.push(r);
+    else runs.push([r]);
+  }
+  const line = (r: YearRecord) => {
+    const { year } = r.view;
+    const became = records[year - FIRST_YEAR + 1]?.action?.result;
+    const [chose, wrote] = [choices[year], notes[year]];
+    return (
+      <li key={year} className="story-year">
+        {year === LAST_YEAR ? <span className="story-year__when">{year}</span> : (
+          <button type="button" className="story-year__when" onClick={() => onYear(year)}>
+            <span className="visually-hidden">Look at</span> {year}
+          </button>
+        )}
+        <div className="story-year__what">
+          {year === FIRST_YEAR ? <p>{whoYouAre(r.view)}</p> : r.events.map((e, k) => <p key={k} className={e.kind === 'quiet' ? 'story-year__quiet' : undefined}>{e.text}</p>)}
+          {chose && year < LAST_YEAR && <p className="story-year__mine">You chose: {actionTitle(chose, r.view)}. {became ? `${RESULTS[became]}.` : ''}</p>}
+          {wrote && <p className="story-year__mine">You wrote: <q>{wrote}</q></p>}
+        </div>
+      </li>
+    );
+  };
+  return (
+    <ol className="story-years" role="list">
+      {runs.map((run) => run.length === 1 ? line(run[0]) : (
+        <li key={run[0].view.year}>
+          <details className="story-run">
+            <summary>{quietYears(run.map((r) => r.view))}</summary>
+            <ol className="story-years" role="list">{run.map(line)}</ol>
+          </details>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 type ThingProps = { matter: Matter; now: LifeView; start: LifeView; without?: LifeView; ctx: LifeContext; waiting: Waiting; onWhere: () => void };
 
 function Thing({ matter, now, start, without, ctx, waiting, onWhere }: ThingProps) {
@@ -174,7 +201,7 @@ function Thing({ matter, now, start, without, ctx, waiting, onWhere }: ThingProp
       <p className="thing__said">
         {without ? withAndWithout(matter, now, without, ctx.numbers[LITTLE[matter]].mid) : `${sinceStart(matter, now, start)}.`}
       </p>
-      <div className="thing__among">
+      <div className="thing__among" data-waiting={!waiting.hundred && !waiting.failed || undefined}>
         {among?.place && <Strip {...among.place} />}
         {among ? <p>{among.text}</p> : <p className="game__small">{waiting.failed ? 'The 100 lives could not be calculated.' : 'Living 100 lives like yours…'}</p>}
       </div>
