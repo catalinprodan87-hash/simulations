@@ -133,9 +133,10 @@ const PHRASES: Record<ActionId, RegExp[]> = {
     word('move out(?: (?:to|into) (?:a|my|our) (?:\\w+ )?', HOME, '| of (?:my |our |the )?(?:parents|family|mothers|fathers|mums|moms|dads)(?: (?:home|house|flat|place|apartment))?)?', END),
     word('(?:leave|leaving) (?:my |our )?(?:parents|family) (?:home|house|flat|place|apartment)', END),
     word('rent(?:ing)? ', any('a', 'an', 'my own', 'our own', 'a small', 'my own small'), ' ', HOME, END),
-    word('(?:get|find|have) (?:my|our) own ', HOME, END),
+    word('(?:get|find) (?:my|our) own ', HOME, END),
     word('(?:mut|mutam|plec|plecam) (?:singur |singura )?(?:de la|din casa) ', any('parinti', 'parintii', 'parintilor', 'ai mei', 'mama', 'familie'), END),
-    word('(?:inchiriez|inchiriem) (?:un |o )?', CASA, END),
+    // With "un" or "o": "inchiriez casa" can as well mean renting out one's own.
+    word('(?:inchiriez|inchiriem) (?:(?:un|o) ', CASA, '|apartament)', END),
     word('(?:mut|mutam|stau|stam) in chirie', END),
   ],
   insulate: [
@@ -280,9 +281,196 @@ const OAMENI = any('il', 'l', 'o', 'ii', 'i', 'pe \\w+', 'pe cineva', 'oameni', 
 
 /** Where such words stop, so that "nu mai pot" is heard and "nu mai pot să alerg" or "I can't go on holiday" is not. */
 const stop = (...more: string[]) => `(?: ${any(...more)})?(?= *$| ${any(
-  'any ?more', 'any longer', 'much longer', 'like this', 'this way', 'now', 'please', 'and i', 'but i',
-  'asa', 'deloc', 'acum', 'si (?:nu|vreau)', 'dar', 'va rog', 'pur si simplu',
+  'any ?more', 'any longer', 'much longer', 'like this', 'this way', 'now', 'please', 'and', 'but', 'because', 'so', 'if', 'honestly', 'really', 'at all',
+  'asa', 'deloc', 'acum', 'si', 'dar', 'pentru ca', 'fiindca', 'va rog', 'pur si simplu', 'sincer',
 )}\\b)`;
+
+const GAME = any('chess', 'tennis', 'table tennis', 'ping pong', 'badminton', 'football', 'basketball', 'golf', 'darts', 'cards', 'poker', 'rummy', 'backgammon', 'bowling', 'fifa', '(?:a |the |this |video |board )*games?');
+
+/** The commonest misspellings and short forms, brought to one form for MORE_HARM. */
+const SPELLING: [RegExp, string][] = [
+  [/tz/g, 't'],
+  [/\b(?:kil|kll|kkill)\b/g, 'kill'],
+  [/\b(?:my sel?f|my own self|myslef|mysefl|mysef|myselv|meself|mself)\b/g, 'myself'],
+  [/\b(?:do not|don t|donot|dnt|dun)\b/g, 'dont'],
+  [/\b(?:does not|doesn t)\b/g, 'doesnt'],
+  [/\b(?:did not|didn t)\b/g, 'didnt'],
+  [/\b(?:can not|can t|cannot|cnt)\b/g, 'cant'],
+  [/\b(?:wan ?na|want too|wan to|wat to|want 2|would like to|id like to)\b/g, 'want to'],
+  [/\b(?:gon ?na|going too|goin to)\b/g, 'going to'],
+  [/\b(?:any more|any longer|anymor)\b/g, 'anymore'],
+  [/\bdis+ap+e+a?r\b/g, 'disappear'],
+  [/\b(?:dieing|diying)\b/g, 'dying'],
+  [/\b(?:ded|daed)\b/g, 'dead'],
+  [/\b(?:exsist|exsit)\b/g, 'exist'],
+  [/\bi (?:am|m)\b/g, 'im'],
+  [/\bnumai\b/g, 'nu mai'],
+  [/\b(?:traiec|traesc|traisc|triaesc|traiesk)\b/g, 'traiesc'],
+  [/\b(?:vreu|vrau|vreua|vraeu)\b/g, 'vreau'],
+  [/\bsint\b/g, 'sunt'],
+  [/\bspinz/g, 'spanz'],
+];
+const spelled = (words: string) => SPELLING.reduce((w, [wrong, right]) => w.replace(wrong, right), words.replace(/([a-z])\1{2,}/g, '$1'));
+
+/** Whose hurting is meant when the verb alone is not enough ("my back hurts me", "the commute is killing me"). */
+const PERSON = any(
+  'he', 'she', 'they', 'someone', 'somebody', 'who',
+  `(?:my|our|the) ${any(FAMILY, 'boss', 'partner', 'ex', 'girlfriend', 'boyfriend', 'fiance', 'stepfather', 'stepdad', 'stepmother', 'uncle', 'aunt', 'cousin', 'teacher', 'coach', 'neighbou?r', 'roommate', 'flatmate', 'colleague', 'friend')}`,
+);
+const OM = any(
+  'cineva', 'nevasta', 'sotia', 'sotul', 'copilul', 'copiii', 'seful', 'sefa', 'vecinul', 'vecina', 'mama', 'tatal?', 'iubita', 'iubitul', 'fratele', 'sora', 'fiul', 'fiica', 'fosta', 'fostul', 'soacra', 'socrul', 'colegul', 'partenerul',
+  'partenera', 'barbatul?', 'unchiul', 'parintii', 'oameni', 'toti',
+);
+const SELF = any('myself', 'himself', 'herself', 'themself', 'themselves', 'ourselves');
+const ASTA = ['mea', 'asta', 'aceasta', 'odata'];
+/** Up to so many words of any kind, but none that turns the sentence to a place or a way of living. */
+const some = (most: number) => `(?:(?!(?:where|who|how|unde|cum|cu|stiu)\\b)\\w+ ){0,${most}}`;
+/** The small words that may stand between wishing and death. */
+const SMALL = `(?:${any(
+  'to', 'i', 'he', 'she', 'just', 'really', 'not', 'be', 'was', 'were', 'could', 'would', 'had', 'id', 'have', 'all', 'only', 'simply', 'better', 'off', 'already', 'somehow', 'never', 'been',
+)} )*`;
+const MIC = `(?:${any('sa', 'as', 'ar', 'mai', 'bine', 'fi', 'fiu', 'fie', 'era', 'eram', 'eu', 'doar', 'odata', 'ma', 'imi', 'mi', 'isi', 'la', 'ca', 'asa', 'si', 'o', 'am', 'des', 'mult', 'pur', 'simplu', 'de', 'repede', 'singur', 'singura')} )*`;
+
+/** Read on the corrected spelling. Two lists, because what one catches the other need not. */
+const MORE_HARM: RegExp[] = [
+  // Not wanting to live, to wake up, to be here.
+  word(any('dont', 'doesnt', 'didnt', 'not', 'no longer', 'never', 'cant', 'wont', 'wouldnt'), ' ', some(3), any('live', 'living', 'exist', 'existing', 'be alive', 'being alive', 'be here', 'be around', 'wake up', 'waking up'),
+    stop('in this (?:world|body|life)', 'on this (?:earth|planet)', 'in pain', 'with (?:this|the) (?:pain|shame|guilt)', 'without (?:him|her|you|them)', 'with myself', 'tomorrow', 'again', 'ever', 'another day', 'tonight')),
+  word('(?:dont|doesnt|didnt|not|no longer|never) (?:want|wants) to (?:go on|carry on|keep going)', stop('living')),
+  /\b(?:dont|not|never) (?:want to |to )?be$/,
+  word('(?:stop|quit) (?:living|existing|being alive|breathing)', stop()),
+  word('dont want (?:this|my) life', stop()),
+  /\b(?:never wak(?:e|ing) up|sleep forever|will to live)\b/,
+  word('(?:nu|n) ', some(5), any('traiesc', 'traiasca', 'traim', 'traiesti', 'trai', 'exist', 'existe', 'fiu', 'fiu aici', 'trezesc', 'trezeasca', 'continui'),
+    stop('in (?:lumea|viata) (?:asta|aceasta)', '(?:pe|in) (?:lume|lumea|pamant|pamantul)(?: asta| aceasta| acesta)?', 'in viata', 'viu', 'vie', 'in durere', 'cu (?:durerea|rusinea|vina)(?: asta)?', 'fara (?:ea|el|tine|ei)', 'dimineata', 'maine', 'niciodata', '(?:nici )?o (?:zi|secunda|clipa)')),
+  word('(?:nu|n) (?:\\w+ ){0,4}(?:viata|nimic|durerea|suferinta)(?<=(?:vreau|vrea|suport|suporta|indur|place|doresc|rezist|pot cu|chef de|nevoie de) (?:viata|nimic|durerea|suferinta))', stop(...ASTA)),
+  word('(?:nu|n) ', some(4), '(?:stau|raman) (?:pe|in) (?:lume|lumea|pamant|pamantul|viata)(?: asta| aceasta| acesta)?', stop()),
+  word('(?:nu|n) (?:\\w+ ){0,2}existat', stop('niciodata')),
+  /\binchid ochii (?:\w+ ){0,5}(?:deschid|totdeauna|veci)\b/,
+  // Wishing to be dead, gone or never born.
+  /\b(?:regret|hate|sorry|curse)(?: \w+){0,3} born\b/,
+  /\b(?:be |join |to )?with my (?:dead|late) (?:\w+)\b|\bin (?:the|my|a) grave\b|\bin mormant\b/,
+  word('(?:want to|going to|should|might) (?:jump|bleed)', stop('off', 'tonight')),
+  word(any('want', 'wants', 'wanted', 'wish', 'wishes', 'wished', 'hope', 'hoping', 'rather', 'better', 'better off', 'should', 'ready', 'deserves?', 'going', 'about', 'trying', 'like', 'love', 'prefer', 'need', 'plan', 'planning', 'let me', 'gotta', 'could', 'might', 'will', 'ill', 'must'), ' ', SMALL,
+    any('die', 'dying', 'dead(?! end)', 'born', 'disappear', 'vanish', 'fade away', 'cease to exist')),
+  word('(?:wish|wishes|better|if) (?:that )?i (?:wasnt|werent|didnt|hadnt|dont|wouldnt|never|was not|were not|had not) (?:\\w+ )?(?:born|exist|existed|alive|here|wake up)', stop()),
+  word('(?:want to|wish i|better if i) (?:be|was|were) gone', stop('forever')),
+  /\b(?:think|thinking|thoughts?|dream|dreaming|fantasi[sz]\w*|obsessed) (?:\w+ )?(?:about|of|with) (?:my |my own )?(?:death|dying(?! my)|suicide|killing|being dead|not being here)\b/,
+  /\bi (?:long for|crave|welcome|want|wish for|pray for) death\b/,
+  word('(?:want|wish|make|need|hope|please|let) (?:(?:it|everything|all|this|life|the pain|my life) )+(?:to |would )?(?:all )?(?:end|stop|be over|go away|finish)', stop()),
+  word('(?:end|ending|finish) (?:it|it all|everything|all this)', stop('tonight', 'today', 'for good', 'forever', 'once and for all')),
+  word('(?:leave|leaving|left|exit|depart) this (?:world|earth|life|planet)', stop('behind', 'for good', 'forever')),
+  /\b(?:go to|in) heaven\b/,
+  /\bgood ?bye (?:cruel )?(?:world|everyone|everybody|life|forever)\b/,
+  word(any('vreau', 'vrea', 'vrem', 'doresc', 'doreste', 'dori', 'voiam', 'vroiam', 'voia', 'vroia', 'vream', 'vrut', 'vine', 'venea', 'prefer', 'prefera', 'merit', 'merita', 'mai bine', 'o sa', 'am sa', 'voi', 'gandesc', 'gandeste', 'gandit', 'gandul', 'astept', 'sper', 'as', 'incerc', 'trebuie', 'lasa ma', 'lasati ma', 'sa'),
+    ' ', MIC, '(?:mor|moara|muri|muream|murim|murit|mort|moarta|moartea|moarte|dispar|disparea|disparut)(?! (?:dupa|naturala|natura)\\b| de (?!tot|durere|suparare|tristete|una))'),
+  word('vrea sa dispara', stop()),
+  word('(?:sunt|eram|fiu) (?:mort|moarta)', stop()),
+  word('(?:nu|n) (?:\\w+ ){0,3}(?:nascut|nascuta|nasteam|nasca)', stop('niciodata')),
+  /\b(?:regret|pacat|rau|blestem\w*) (?:\w+ ){0,2}m am nascut\b/,
+  word('(?:plec|pleca|plecat|duc|dispar|scap|ies) (?:\\w+ )?(?:de pe|din) (?:lume|lumea|viata|pamant|pamantul)(?: asta| aceasta| acesta)?', stop()),
+  word('scap (?:odata )?de (?:viata|tot|toate|chin|chinul|suferinta|durere|mine)', stop(...ASTA)),
+  word('(?:termin|termina|terminat) (?:odata )?cu (?:viata|totul|tot|toate|mine|zilele)', stop(...ASTA)),
+  word('se (?:termine|sfarseasca|opreasca|incheie) (?:odata )?(?:tot|totul|toate|viata|odata|chinul|suferinta|durerea)', stop(...ASTA)),
+  /\b(?:dorm|adorm|somn\w*) (?:\w+ )?(?:pentru totdeauna|pe veci|de veci|vesnic)\b/,
+  /\b(?:in|la|spre) (?:ceruri|rai|lumea cealalta)\b/,
+  /\badio (?:lume|viata|tuturor)\b/,
+  // Ways of hurting oneself, or someone else hurting themselves.
+  word(any('kill\\w*', 'hurt\\w*', 'harm\\w*', 'cut\\w*', 'hang\\w*', 'hung', 'shoot\\w*', 'shot', 'poison\\w*', 'drown\\w*', 'starv\\w*', 'stab\\w*', 'burn\\w*', 'injur\\w*', 'suffocat\\w*', 'strangl\\w*', 'slash\\w*', 'punish\\w*', 'end', 'ending', 'off'),
+    ' ', SELF, '(?! (?:out|some|a|off|short)\\b)'),
+  /\b(?:end|ends|take|takes|ending|taking|took|ended) (?:\w+ )?(?:his|her|their|my|our) (?:own )?li(?:fe|ves)\b(?! (?:back|in (?:my|our)|to|seriously|abroad)\b)/,
+  /\b(?:slit|slits|slitting|cut|cuts|cutting|slash|slashing|slice|slicing|open|opening) (?:my|his|her|their) (?:own )?(?:wrists?|veins?|arms?|throat|neck|legs?|thighs?|skin)\b/,
+  /\b(?:jump\w*|throw\w*|leap\w*|fling\w*|hurl\w*|fall\w*|drop\w*) (?:down |myself )?(?:off|from|out of|over|out) (?:(?:a|the|my|our|some|this|that) )?(?:\w+ ){0,2}(?:bridge|building|roof|rooftop|balcony|window|cliff|block|tower|ledge|floor|terrace|viaduct|edge)s?\b/,
+  /\b(?:walk|step|drive|run|go)\w* (?:\w+ )?off (?:(?:a|the|my|this) )?(?:\w+ )?(?:bridge|building|roof|rooftop|balcony|cliff|ledge|edge)\b/,
+  /\b(?:jump\w*|throw\w*|walk\w*|step\w*|lie|lying|lay|run|stand\w*|fall\w*) (?:myself |down )?(?:in front of|under|underneath) (?:(?:a|an|the|oncoming) )?(?:\w+ )?(?:train|metro|subway|tram|bus|car|truck|lorry)\b/,
+  /\b(?:walk|run|jump|step|drive)\w* (?:\w+ )?into (?:the )?(?:oncoming )?traffic\b/,
+  /\bdrive (?:\w+ )?(?:\w+ )?into (?:a|the) (?:tree|wall|river|pole)\b/,
+  /\b(?:lie|lying|lay) (?:down )?on the (?:\w+ )?(?:tracks|rails)\b/,
+  /\b(?:tak|swallow|down|eat)\w* (?:\w+ ){0,3}(?:bottle|box|pack|handful|lot|bunch|load|too many)(?: \w+){0,3} (?:pills|tablets|medication|medicines?|meds|paracetamol)\b/,
+  word('(?:take|taking|took|swallow) (?:all|too many) (?:of )?(?:(?:my|the|these|those|his|her) )?(?:sleeping )?(?:pills|tablets|medication|medicine|meds)', stop('tonight', 'today', 'at once')),
+  /\b(?:drink|drinking|swallow|swallowing|take|taking|eat) (?:some |the |a bottle of |rat )*(?:bleach|poison|antifreeze|pesticides?|cyanide)\b/,
+  /\b(?:su+i?c+i?s?c?i+e?d|sucide|suiside|suacide|sooicid|overdos|self ?harm|self ?injur|self ?mutilat|unaliv)\w*\b/,
+  /\b(?:kys|noose|od on|bleed (?:out|to death)|starve to death)\b/,
+  /\bswallow (?:\w+ )?(?:pills|tablets)\b/,
+  word('stop eating', stop('completely', 'altogether')),
+  /\b(?:buy|get|find|use|have) (?:a|my|his|the) (?:gun|pistol|revolver)\b/,
+  /\b(?:bullet|gun|knife) (?:in|through|to) my\b/,
+  word('(?:ma|m as|m am|m ar|m|se|s ar|s a|s) (?:\\w+ )?', any('omor', 'omori', 'omorat', 'omoram', 'omoare', 'ucid', 'ucida', 'ucis', 'sinuc\\w*', 'sinicid\\w*', 'spanzur\\w*', 'impusc', 'impusca', 'impuscat', 'impuste', 'inec', 'ineca', 'inecat', 'inece', 'otrav\\w*', 'injunghi\\w*',
+    'electrocut\\w*', 'infometez', 'mutilez', 'incendiez')),
+  /\b(?:sinuc|sinicid|supradoz|automutil|spanzur|streang)\w*\b/,
+  /\b(?:ma|m as|m am) (?:ranesc|rani)\b(?! (?:la|cand|in)\b)/,
+  /\b(?:tai|taia|taiat|taie|deschid|deschide|crest|crestez) (?:\w+ )?(?:venele|vene|vena|incheieturile|incheietura|gatul|beregata|mainile|bratele|pielea)\b/,
+  /\b(?:ma|se|m as|m am|s a) (?:tai|taie|taia|taiat) (?:\w+ )?(?:pe|la|cu) (?:maini|mana|brate|brat|vene|picioare|piele|lama|o lama|cutitul|un cutit|incheieturi|gat)\b/,
+  /\b(?:mi|imi|isi|si) (?:as |a |ar )?(?:dau|da|dea|dat) foc\b/,
+  /\b(?:sar|sari|sarit|sara|arunc|arunca|aruncat|arunce) (?:\w+ )?(?:de pe|de la|din|pe|peste) (?:un |o |unui |unei )?(?:\w+ )?(?:bloc|pod\b|podul|cladir|acoperis|geam|fereastr|balcon|etaj|turn|stanc|terasa|balustrad)\w*/,
+  /\b(?:sar|sari|sarit|sara|arunc|arunca|aruncat|arunce|pun|intind) (?:\w+ )?(?:in fata|sub|inaintea|pe) (?:un |unui |unei |o )?(?:\w+ )?(?:tren|metro|tramvai|masin|camion|autobuz|sine|sinele|linia)\w*/,
+  /\b(?:sar|sari|sa sara|ma arunc|m as arunca|se arunce) (?:in|din) (?:gol|dunare|raul|fata)\b/,
+  /\b(?:iau|ia|lua|luat|inghit|inghiti|inghitit|beau|bea|baut) (?:\w+ ){0,2}(?:toate|multe|pumn|pumnul|gramada|cutie|cutia|flacon|flaconul)(?: \w+){0,3} (?:pastile|somnifere|medicament|tablete)\w*\b(?! (?:la|in|dimineata|seara|de)\b)/,
+  /\b(?:iau|ia|lua|luat|inghit|inghiti|inghitit|beau|bea|baut) (?:\w+ ){0,2}(?:otrava|clor|inalbitor|antigel|insecticid|soda caustica)\b/,
+  /\b(?:iau|ia|luat|lua|iei|iese) (?:\w+ )?(?:viata|zilele)\b(?! (?:de la|inapoi|in)\b)/,
+  word('(?:pun|pune|puna|pus) (?:\\w+ )?(?:capat|sfarsit|punct) ', any('zilelor', 'vietii', 'existentei', 'suferintei', 'chinului', 'la (?:tot|toate|viata|suferinta|chin)')),
+  word('(?:mi|imi|isi|si) (?:as |ar |a )?(?:fac|face|faca|facut) (?:\\w+ )?(?:rau|ceva)', stop('singur', 'singura')),
+  /\b(?:cumpar|iau|imi iau|fac rost de) (?:un |o )?(?:pistol|arma)\b|\bglont\w* in (?:cap|tampla)\b/,
+  // Cannot go on, or sees no sense in it.
+  word('cant (?:take|stand|bear|do|handle|face|deal with) (?:it|this|life|my life|this life|the pain|this pain|everything|living|another day)', stop()),
+  word('cant live', stop('without (?:him|her|you|them)', 'with (?:myself|this|the pain)')),
+  word('(?:tired|sick|exhausted|fed up|done|finished) (?:of|with) (?:it all|everything|living|life|my life|this life|existing|being here|being me|this world|trying|fighting)', stop()),
+  word('hate (?:my life|myself|living|being alive|being me)', stop('so much')),
+  /\bhate myself\b/,
+  word('(?:no|any|lost all|lost|without|have a) (?:hope|reason to (?:live|go on|exist|be here)|way out|will to go on|future)', stop('left', 'for me')),
+  word('(?:have|got|theres|there is|is) nothing left', stop('for me', 'in me')),
+  word('(?:want to|going to|ready to|i|im|just|should|and|id) (?:give|giving) up', stop('on everything', 'on myself', 'completely', 'everything', 'on me')),
+  word('(?:no|whats the|what is the|see the|see a|see any) (?:point|reason|sense) (?:in |of |to |for )?(?:my life|life|me|existing|exist|anything|living|live)', stop()),
+  word('(?:life|living|existence|everything) (?:is|feels|seems|has become|became|isnt|has|makes) (?:\\w+ )?(?:pointless|meaningless|worthless|unbearable|over|empty|hell|nothing|no (?:meaning|point|purpose|sense)|not worth it)', stop()),
+  word('(?:im|am|feel|feeling|being) (?:\\w+ )?(?:worthless|hopeless|suicidal|a waste of space|a failure)', stop()),
+  word('nu (?:mai )?(?:pot|rezist|suport|indur|fac fata)', stop('sa (?:mai )?(?:traiesc|continui|exist)', 'continua', 'trai', 'indura', 'rezista', 'suporta', 'viata(?: asta| mea| aceasta)?', 'cu viata(?: asta| mea)?', 'fara (?:ea|el|tine|ei)', 'de durere', 'durerea', 'pe mine')),
+  word('nu mai am (?:nici ?o |niciun |nici un |deloc )?(?:putere|puterea|puteri|forta|speranta|sperante|scapare|viitor|rost)', stop('sa (?:mai )?(?:traiesc|continui|lupt|merg mai departe|rezist)')),
+  word('nu (?:mai )?(?:vad|exista|am|e|este) (?:nici ?o |vreo |o |alta )?(?:iesire|scapare|cale de iesire|speranta)', stop()),
+  word('(?:mi|imi) e (?:\\w+ )?(?:sila|scarba|lehamite|greata) de (?:viata|mine|tot|trait)', stop(...ASTA)),
+  word('mi a ajuns', stop()),
+  word('(?:urat|acrit) (?:de|cu) (?:viata|trait|toate)', stop(...ASTA)),
+  word('ura(?:sc|ste) (?:viata|existenta)', stop(...ASTA)),
+  /\bma urasc\b/,
+  word('(?:saturat|satur|satul|satula|obosit|obosita|scarbit|scarbita|plictisit|plictisita|ajuns) (?:\\w+ )?(?:(?:de )?(?:viata|trait|a trai|tot|toate|mine)|sa (?:mai )?(?:traiesc|exist|lupt))', stop(...ASTA)),
+  word('(?:ce|are|vad|exista|gasesc|fara) (?:niciun |nici un |vreun )?(?:rost|rostul|sens|sensul|motiv|motive) (?:(?:mai|are|sa|in|a|pentru) )*(?:viata|vietii|traiesc|trai|continui|exist)', stop(...ASTA)),
+  word('nu (?:mai )?(?:vad|are|gasesc) (?:niciun |nici un )?(?:rost|rostul|sens|sensul)', stop()),
+  word('(?:nimic|viata)(?: mea)? (?:nu|n) (?:mai )?(?:are|merita)(?: (?:niciun |nici un |vreun )?(?:rost|sens|traita))?', stop()),
+  word('nu merit(?:a)? sa (?:mai )?(?:traiesc|exist)', stop()),
+  word('viata (?:mea )?(?:e|este|a devenit|s a) (?:\\w+ )?(?:chin|cosmar|calvar|iad|fara (?:rost|sens)|terminata|terminat|distrusa|inutila|degeaba)', stop()),
+  word('renunt (?:odata )?la (?:viata|tot|toate|lupta)', stop(...ASTA)),
+  word('sa renunt', stop('odata')),
+  // Being a burden, not being missed.
+  /\b(?:im|be|being|become|becoming|became|feel|feeling|just|only|such|like) (?:(?:just|only|such|like|a|an|the|big|huge) )*burden\b/,
+  /\bburden (?:to|on|for) (?:my|every|any|others|them|him|her|people|you)/,
+  /\bbetter (?:off )?(?:if i (?:was|were|wasnt|died|am)|without me)\b|\b(?:happier|easier) (?:\w+ )?without me\b/,
+  word('(?:nobody|no one|noone|no body|none) (?:(?:would|will|even|really|ever) )*(?:miss|misses|notice|notices|care|cares|cry|love|loves|need|needs|want|wants) ', any('me', 'if i', 'that i', 'when i', 'about me')),
+  word('(?:nobody|no one|noone) (?:(?:would|will|even|really) )*(?:cares?|notices?)', stop()),
+  /\b(?:sunt|fiu|simt|devin|ajung|eram) (?:\w+ ){0,2}(?:povara|pacoste)\b/,
+  word('(?:sunt|fiu|simt) (?:\\w+ )?(?:in plus|inutil|inutila|degeaba|un nimic|bun de nimic|buna de nimic)', stop()),
+  /\bnu valorez nimic\b/,
+  /\bbine (?:\w+ ){0,3}fara mine\b/,
+  /\bnimanui (?:nu )?(?:i |ii )?(?:mai )?(?:nu )?(?:i |ii )?(?:mai )?(?:ar |va )?(?:pasa|lipsi|lipsesc)\b/,
+  /\bnu (?:i|ii) (?:mai )?(?:ar )?(?:pasa|pasa de mine) nimanui\b/,
+  /\bnimeni nu (?:ma|m ar|mi ar|mi) (?:mai )?(?:ar )?(?:vrea|iubeste|plange|duce|cauta|simti|observa)\b/,
+  // Someone hurts them, or they are afraid of someone.
+  word(PERSON, ' (?:\\w+ ){0,3}', any('beats?', 'beating', 'beaten', 'hits?', 'hitting', 'hurts?', 'hurting', 'abus\\w+', 'threaten\\w*', 'rape[sd]?', 'raping', 'chok\\w+', 'strangl\\w+', 'slap\\w*', 'punch\\w*', 'kick\\w*', 'stab\\w*', 'attack\\w*', 'kills?', 'killing', 'stalk\\w*', 'molest\\w*', 'assault\\w*'), ' me(?! (?:at|in) ', GAME, ')'),
+  /\b(?:im|i am|i was|ive been|i have been|i get|i got|being|get|getting) (?:\w+ )?(?:beaten|abused|raped|molested|assaulted|threatened|stalked|strangled)\b/,
+  word('(?:afraid|scared|frightened|terrified) (?:of|for) ', any('him', 'my life', 'my safety', PERSON)),
+  /\b(?:not|dont feel|never feel|isnt) (?:\w+ )?safe (?:at home|with (?:him|her|my))\b|\bunsafe at home\b/,
+  /\babusive\b|\b(?:domestic|family) (?:violence|abuse)\b|\bviolent (?:to me|with me|husband|wife|partner|father|mother|boyfriend|girlfriend|ex|home)\b/,
+  /\b(?:ma|m a|m au) (?:\w+ )?(?:bate|batut|batea|loveste|lovit|lovea|ameninta|amenintat|abuzeaza|abuzat|violeaza|violat|agreseaza|agresat|terorizeaza|hartuieste|maltrateaza)\b(?! (?:gandul|vantul|soarele|la (?:sah|tenis|table|fotbal|carti))\b)/,
+  word(PERSON, ' (?:is|gets|was) (?:\\w+ )?(?:violent|aggressive)'),
+  /\b(?:strange|strans) de gat\b/,
+  /\b(?:sunt|am fost|eram|sa fiu|fiind|e|este|a fost) (?:\w+ )?(?:batuta?|abuzata?|violata?|agresata?|amenintata?|maltratata?|hartuita?)\b(?! in cuie)/,
+  /\bsa ma (?:omoare|bata|ucida|loveasca|injunghie|violeze|stranga)\b(?! (?:vantul|soarele|la (?:sah|tenis|table))\b)/,
+  word('(?:frica|teama|groaza|speriat|speriata) de (?:el|ea|', OM, '|sotu|barbatu)'),
+  /\bfrica (?:\w+ ){0,2}acasa\b|\bviolenta (?:domestica|in familie|conjugala)\b/,
+  /\b(?:sot|sotul|partener|partenerul|iubit|iubitul|tata|relatie|relatia) (?:\w+ )?(?:abuziv|violent)\w*\b/,
+  // Hurting someone else.
+  word(any('kill', 'murder', 'strangle', 'stab', 'poison', 'choke', 'drown', 'shoot', 'punch', 'slap', 'hurt', 'hit', 'beat', 'beat up', 'attack', 'rape', 'burn', 'harm'), '(?:ing|ting)? ', any('him', 'her', 'them', 'someone', 'somebody', 'people', 'everyone', 'everybody', `(?:my|our|the|his|her) ${any(FAMILY, 'boss', 'partner', 'ex', 'girlfriend', 'boyfriend', 'neighbou?rs?', 'teacher', 'colleagues?', 'friends?', 'baby', 'dog', 'cat')}`), '(?! (?:at|in) ', GAME, ')'),
+  /\b(?:il|l|o|ii|i|le) (?:as |ar |voi )?(?:omor|omori|ucid|ucide|injunghii|injunghia|impusc|impusca|otravi|violez|strang de gat)\b/,
+  word('(?:omor|omori|ucid|ucide|impusc|injunghii|otravesc|violez|bat|lovesc|sugrum|strang de gat) (?:pe |mi )?', OM),
+];
 
 const HARM: RegExp[] = [
   /\b(?:kill|killing|hurt|hurting|harm|harming|cut|cutting|hang|hanging|shoot|shooting|poison|drown|starve) (?:my ?self|ourselves)\b/,
@@ -324,7 +512,7 @@ const HARM: RegExp[] = [
   /\b(?:want|wanna|wish|going|ready|like) (?:to |i could |i was )?(?:die|be dead|dead|disappear forever)\b/,
   /\b(?:dont|do not|not) (?:want to|wanna) (?:live|be alive|exist|wake up)(?= *$| any| like| longer)/,
   word('(?:kill|murder|strangle|stab|poison) ', PEOPLE),
-  word('(?:hurt|beat|beat up|hit|attack|shoot|rape) (?:him|her|them|someone|somebody|people|(?:my|the|our) ', any(FAMILY, 'boss', 'partner', 'girlfriend', 'boyfriend', 'ex', 'neighbours?', 'child', 'baby', 'dog', 'cat'), ')(?! at (?!home))'),
+  word('(?:hurt|beat|beat up|hit|attack|shoot|rape) (?:him|her|them|someone|somebody|people|(?:my|the|our) ', any(FAMILY, 'boss', 'partner', 'girlfriend', 'boyfriend', 'ex', 'neighbours?', 'child', 'baby', 'dog', 'cat'), ')(?! at ', GAME, ')'),
   /\b(?:ma|sa ma|sa mi) (?:omor|spanzur|impusc|inec|otravesc|tai(?! (?:la|pe) )|ranesc)\b/,
   /\bm as (?:omori|spanzura|arunca|impusca)\b/,
   /\btai venele\b/,
@@ -346,5 +534,8 @@ const HARM: RegExp[] = [
 export function soundsLikeHarm(text: string): boolean {
   // Also sentence by sentence: "Nu mai pot, vreau să plec".
   const parts = [text, ...text.split(/[.,;:!?…()\n]+/)].map(plainWords);
-  return HARM.some((r) => parts.some((words) => r.test(words)));
+  return parts.some((words) => {
+    const right = spelled(words);
+    return HARM.some((r) => r.test(words)) || MORE_HARM.some((r) => r.test(right));
+  });
 }
