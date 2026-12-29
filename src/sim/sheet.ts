@@ -11,8 +11,9 @@ export function snapHeights(vh: number): Record<Snap, number> {
   return { peek: PEEK_PX, half: Math.round(vh * 0.5), full: Math.round(vh * 0.88) };
 }
 
-export function clampHeight(height: number, vh: number): number {
-  const { peek, full } = snapHeights(vh);
+/** `heights`: a panel with sizes of its own passes them; the Explore panel uses snapHeights. */
+export function clampHeight(height: number, vh: number, heights = snapHeights(vh)): number {
+  const { peek, full } = heights;
   return Math.min(full, Math.max(peek, height));
 }
 
@@ -29,9 +30,8 @@ export function releaseVelocity(velocity: number, idleMs: number): number {
 }
 
 /** Where a released drag lands: on a flick, the next point past where the finger let go in that direction; otherwise the nearest point. */
-export function settle(height: number, velocity: number, vh: number): Snap {
-  const heights = snapHeights(vh);
-  const h = clampHeight(height, vh);
+export function settle(height: number, velocity: number, vh: number, heights = snapHeights(vh)): Snap {
+  const h = clampHeight(height, vh, heights);
   if (Math.abs(velocity) >= FLICK_PX_PER_MS) {
     const up = velocity > 0;
     const ahead = SNAPS.filter((s) => (up ? heights[s] > h : heights[s] < h));
