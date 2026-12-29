@@ -298,7 +298,7 @@ Each action is tried in 2026 by everyone for whom it is possible, over 100 lives
 | Better-paid job | 191 | 1 / 98 / 1 | 1 / 98 / 1 | 1 / 98 / 1 | 36% |
 | Four-day week | 191 | 9 / 83 / 8 | 9 / 83 / 8 | 9 / 83 / 8 | 28% |
 | Work from home | 83 | 3 / 97 / 0 | 5 / 95 / 0 | 3 / 97 / 0 | 21% |
-| Cheaper flat | 44 | 26 / 74 / 0 | 25 / 75 / 0 | 25 / 75 / 0 | 39% |
+| Cheaper flat | 45 | 25 / 75 / 0 | 24 / 76 / 0 | 25 / 75 / 0 | 38% |
 | Move abroad | 229 | 9 / 62 / 29 | 12 / 62 / 26 | 10 / 63 / 27 | 16% |
 | Move to Aviației | 88 | 0 / 48 / 52 | 0 / 47 / 53 | 0 / 47 / 53 | 3% |
 | Move to Obor | 164 | 4 / 62 / 34 | 4 / 62 / 34 | 4 / 62 / 34 | 10% |
@@ -362,7 +362,7 @@ By age, managed future:
 | Better-paid job | 2 / 97 / 1 | 1 / 98 / 1 | – |
 | Four-day week | 8 / 81 / 11 | 9 / 85 / 6 | – |
 | Work from home | 3 / 97 / 0 | 2 / 98 / 0 | – |
-| Cheaper flat | 22 / 78 / 0 | 39 / 61 / 0 | 23 / 77 / 0 |
+| Cheaper flat | 21 / 79 / 0 | 39 / 61 / 0 | 23 / 77 / 0 |
 | Move abroad | 16 / 54 / 30 | 10 / 65 / 25 | 0 / 71 / 29 |
 | Move to Aviației | 0 / 56 / 44 | 0 / 42 / 58 | 0 / 0 / 100 |
 | Move to Obor | 6 / 69 / 25 | 3 / 55 / 42 | 7 / 81 / 12 |

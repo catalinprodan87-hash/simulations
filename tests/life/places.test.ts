@@ -137,6 +137,17 @@ describe('a tenant moves', () => {
 });
 
 describe('a tenant pays for the move with what the new rent leaves', () => {
+  it('a cheaper flat too: the year after the move has the lower rent', () => {
+    const cheaper = (pay: number) => optionsIn({ character: person({ pay, savings: 0 }), seed: 'x' }, calm(), {}, 2026).find((o) => o.id === 'smaller')!.possible;
+    const cost = TEST_VALUES['act.smaller.cost'][1];
+    const cut = (-TEST_VALUES['act.smaller.rent'][1] / 100) * live({ pay: 900 })[0].view.home.cost;
+    // What is left each month at the old rent rises with the pay; the move becomes possible as soon as a year at the new rent covers it.
+    const at = (pay: number) => live({ pay, savings: 0 })[0].view.money.left;
+    const first = Array.from({ length: 300 }, (_, i) => 500 + 5 * i).find(cheaper)!;
+    expect(12 * at(first)).toBeLessThan(cost);
+    expect(12 * (at(first) + cut)).toBeGreaterThanOrEqual(cost);
+    expect(12 * (at(first - 5) + cut)).toBeLessThan(cost);
+  });
   const start = live({})[0].view.money;
   /** Someone with this much left each month today. */
   const leaves = (left: number, savings = 100): Partial<Character> => ({ pay: 1200 - start.left + left, savings });

@@ -76,7 +76,7 @@ const METHOD: [string, string[]][] = [
     [
       'To show where you stand, the app plays 100 lives with your answers. To test a change, it takes your life as it is that year and plays 100 ways it can go on, with the change and without it, with the same luck.',
       'These lives also make ordinary decisions, as often as people do, and can die. The app says how many did.',
-      'Of the people without a home of their own who could pay for one, about half buy it in a year. Whoever has chosen to sell and rent does not, until you choose to buy again.',
+      'Of the people without a home of their own who could pay for one, about half buy it in a year. Whoever has chosen to sell and rent stays a tenant, unless they choose to buy again.',
       'How often a couple in them has a child follows the woman’s age and the children the couple already has.',
       'These lives never move to another neighbourhood on their own: people do move within Bucharest, but where to is not published.',
       // The same figure as CLEAR_GAP in the suggestions; a test holds the two together.

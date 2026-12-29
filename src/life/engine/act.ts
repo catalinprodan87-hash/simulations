@@ -186,7 +186,8 @@ export function whyNot(run: Run, s: State, id: ActionId): No | null {
   const cost = COSTS[id];
   // Going back needs no savings: what is missing becomes debt. Moving out was judged above, with the rent paid.
   if (cost && id !== 'back' && id !== 'moveOut') {
-    const have = s.savings + Math.max(0, 12 * moneyOf(run, s, s.i).left);
+    // A cheaper flat is paid in the year that already has the lower rent.
+    const have = s.savings + Math.max(0, 12 * moneyOf(run, id === 'smaller' ? { ...s, cheaper: true } : s, s.i).left);
     if (have < run.n(cost)) return { text: `It costs about ${eur(run.n(cost))}, more than your savings and what you have left in a year.`, refs: numbers(cost) };
   }
   return null;
