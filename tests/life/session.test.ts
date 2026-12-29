@@ -5,7 +5,7 @@ import type { Life } from '../../src/life/types';
 
 const life: Life = {
   seed: 'x',
-  character: { gender: 'woman', age: 34, work: 'office', pay: 1000, partner: false, partnerPay: 0, children: [], home: 'rent', savings: 0, matters: ['money'] },
+  character: { gender: 'woman', age: 34, work: 'office', pay: 1000, partner: false, partnerPay: 0, children: [], place: 'titan', home: 'rent', savings: 0, matters: ['money'] },
 };
 
 beforeEach(() => clearSession('mini'));

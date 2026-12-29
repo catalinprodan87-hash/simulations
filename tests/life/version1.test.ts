@@ -1,0 +1,46 @@
+// @vitest-environment node
+/*
+ * Someone who lives in Titan and never moves lives the life of version 1, to the last cent and word. version1.json holds the test
+ * numbers and city numbers of that day and a fingerprint of 36 lives in each future, made with the code of version 1 (commit 81a27ab).
+ * Moves abroad are left out: they now earn a pension there.
+ */
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+import { FUTURE_IDS, type FutureId, type LifeNumber } from '../../src/data/schema';
+import { liveTo } from '../../src/life/engine';
+import { LIFE_NUMBER_IDS } from '../../src/life/numbers';
+import type { Character, Choices, CityWorld, LifeContext, YearRecord } from '../../src/life/types';
+import { TEST_VALUES } from './testNumbers';
+
+type Frozen = {
+  numbers: Record<string, [number, number, number]>;
+  worlds: Record<FutureId, CityWorld>;
+  lives: { character: Omit<Character, 'place'>; seed: string; choices: Choices; lived: Record<FutureId, string> }[];
+};
+const v1 = JSON.parse(readFileSync('tests/life/version1.json', 'utf8')) as Frozen;
+
+/** The numbers of version 1 where it had them; what is new takes today's test values, but nobody in Titan travels longer than before. */
+const numbers = Object.fromEntries(
+  LIFE_NUMBER_IDS.map((id) => {
+    const [low, mid, high] = id === 'commute.titan' ? [0, 0, 0] : (v1.numbers[id === 'price.titan' ? 'home.price' : id] ?? TEST_VALUES[id]);
+    return [id, { id, low, mid, high, confidence: 'speculative', assumption: 'a-life-test', note: 'Test value.' } satisfies LifeNumber];
+  }),
+) as LifeContext['numbers'];
+
+const round = (_: string, v: unknown) => (typeof v === 'number' ? Number(v.toPrecision(10)) : v);
+function fingerprint(years: YearRecord[]): string {
+  const asBefore = years.map((r) => {
+    const { place: _place, worth: _worth, ...home } = r.view.home;
+    return { ...r, view: { ...r.view, home } };
+  });
+  return createHash('sha256').update(JSON.stringify(asBefore, round).replaceAll('"price.titan"', '"home.price"')).digest('hex').slice(0, 16);
+}
+
+it.each(FUTURE_IDS)('in Titan and without a move, every life is the one of version 1: %s', (future) => {
+  const ctx: LifeContext = { numbers, dropped: new Set(), world: v1.worlds[future] };
+  expect(v1.lives.length).toBe(36);
+  for (const { character, seed, choices, lived } of v1.lives) {
+    expect(fingerprint(liveTo({ character: { ...character, place: 'titan' }, seed }, ctx, choices, 2040)), seed).toBe(lived[future]);
+  }
+});

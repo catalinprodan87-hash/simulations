@@ -10,14 +10,18 @@ import type { Character, LifeContext } from '../../src/life/types';
 
 export const TEST_VALUES: Record<LifeNumberId, [number, number, number]> = {
   'pay.office': [750, 1150, 2000], 'pay.tech': [1300, 2300, 4200], 'pay.trades': [600, 900, 1500], 'pay.transport': [600, 900, 1500], 'pay.care': [750, 1200, 2200], 'pay.education': [750, 1050, 1500], 'pay.services': [520, 720, 1200], 'pay.public': [850, 1250, 2000],
-  'pay.countryAverage': [980, 1000, 1020], 'pay.womenGap': [2, 4, 9], 'pay.pensionShare': [35, 45, 55], 'pay.pensionGrowthPass': [0, 40, 60], 'pay.pensionFrozen': [5, 12, 25], 'pay.minimum': [500, 520, 540], 'pay.benefit': [200, 260, 350], 'pay.benefitMonths': [6, 9, 12], 'pay.growthPass': [40, 65, 90], 'pay.growthUnder30': [1, 2.5, 4], 'pay.growth30to44': [0, 1, 2], 'pay.growth45plus': [-1, -0.3, 0.5], 'pay.starter': [-35, -25, -15], 'pay.aiDrag': [-4, -1.5, 1], 'pay.yearLuck': [-8, 0, 9],
+  'pay.countryAverage': [980, 1000, 1020], 'pay.womenGap': [2, 4, 9], 'pay.pensionShare': [35, 45, 55], 'pay.pensionGrowthPass': [0, 40, 60], 'pay.pensionFrozen': [5, 12, 25], 'pay.pensionYears': [33, 35, 38], 'pay.pensionYearAbroad': [1.7, 2.2, 2.5], 'pay.minimum': [500, 520, 540], 'pay.benefit': [200, 260, 350], 'pay.benefitMonths': [6, 9, 12], 'pay.growthPass': [40, 65, 90], 'pay.growthUnder30': [1, 2.5, 4], 'pay.growth30to44': [0, 1, 2], 'pay.growth45plus': [-1, -0.3, 0.5], 'pay.starter': [-35, -25, -15], 'pay.aiDrag': [-4, -1.5, 1], 'pay.yearLuck': [-8, 0, 9],
   'exposure.office': [40, 55, 70], 'exposure.tech': [30, 45, 60], 'exposure.trades': [10, 18, 28], 'exposure.transport': [15, 28, 45], 'exposure.care': [10, 20, 30], 'exposure.education': [12, 24, 35], 'exposure.services': [20, 32, 45], 'exposure.public': [30, 45, 55],
   'jobLoss.base': [1.5, 2.5, 4], 'jobLoss.under30': [1.2, 1.6, 2], 'jobLoss.over50': [0.7, 0.9, 1.1], 'jobLoss.public': [0.2, 0.35, 0.6], 'jobLoss.private': [1.1, 1.2, 1.3], 'jobLoss.unemploymentPass': [5, 8, 12], 'jobLoss.aiPass': [0, 8, 20],
   'jobFind.year': [45, 58, 70], 'jobFind.later': [20, 32, 45], 'jobFind.firstJob': [55, 70, 80], 'jobFind.over50': [0.5, 0.65, 0.8], 'jobFind.unemploymentPass': [3, 5, 8], 'jobFind.payChange': [-25, -4, 12], 'student.finishAge': [22, 23, 25], 'retire.ageMan': [65, 65, 65], 'retire.ageWoman2026': [62.5, 62.8, 63], 'retire.ageWoman2035': [65, 65, 65],
   'cost.adult': [320, 420, 560], 'cost.secondAdult': [50, 60, 70], 'cost.child': [30, 40, 55], 'cost.leastShare': [55, 70, 85], 'cost.energy': [60, 85, 120], 'cost.ownHome': [50, 75, 120], 'cost.withParents': [120, 200, 300], 'cost.savedShare': [10, 35, 70], 'cost.inflation': [2.5, 3.2, 4.5], 'savings.realReturn': [-1, 0.3, 1.5],
-  'rent.titan': [75, 82, 90], 'rent.family': [10, 20, 35], 'home.price': [85000, 102000, 125000], 'home.family': [20, 35, 50], 'home.priceFollowsRent': [50, 80, 110], 'home.buyFees': [2, 3.5, 5], 'home.sellFees': [1.5, 3, 5],
+  'rent.aviatiei': [105, 118, 130], 'rent.obor': [85, 95, 105], 'rent.titan': [75, 82, 90], 'rent.berceni': [68, 76, 85], 'rent.rahova': [58, 66, 75], 'rent.drumul-taberei': [70, 79, 88],
+  'price.aviatiei': [135000, 162000, 195000], 'price.obor': [100000, 121000, 145000], 'price.titan': [85000, 102000, 125000], 'price.berceni': [78000, 94000, 112000], 'price.rahova': [66000, 80000, 96000], 'price.drumul-taberei': [82000, 99000, 118000],
+  'commute.aviatiei': [-10, -6, -2], 'commute.obor': [-8, -5, -2], 'commute.titan': [-3, 1, 5], 'commute.berceni': [0, 4, 8], 'commute.rahova': [2, 7, 12], 'commute.drumul-taberei': [0, 5, 10],
+  'rent.family': [10, 20, 35], 'home.family': [20, 35, 50], 'home.priceFollowsRent': [50, 80, 110], 'home.buyFees': [2, 3.5, 5], 'home.sellFees': [1.5, 3, 5],
   'loan.deposit': [15, 15, 25], 'loan.rate': [5, 6, 7.5], 'loan.years': [25, 28, 30], 'loan.maxShare': [40, 40, 45], 'loan.maxAge': [65, 70, 75], 'loan.leftToday': [35, 50, 65], 'loan.yearsLeft': [12, 17, 22], 'loan.debtRate': [8, 10.5, 14], 'loan.debtLimit': [3, 6, 12],
-  'illness.under30': [0.4, 0.7, 1.2], 'illness.30to44': [0.7, 1.1, 1.8], 'illness.45to59': [1.6, 2.4, 3.5], 'illness.60plus': [3, 4.6, 7], 'illness.women': [1, 1.08, 1.15], 'illness.airPass': [1, 3, 7], 'illness.payLoss': [3, 15, 40], 'illness.stopWork': [10, 18, 28],
+  'illness.under30': [0.4, 0.7, 1.2], 'illness.30to44': [0.7, 1.1, 1.8], 'illness.45to59': [1.6, 2.4, 3.5], 'illness.60plus': [3, 4.6, 7], 'illness.now18to44': [1, 2.5, 6], 'illness.now45to64': [12.5, 17.8, 27], 'illness.now65plus': [54, 63, 75], 'illness.women': [1, 1.08, 1.15], 'illness.airPass': [1, 3, 7], 'illness.payLoss': [3, 15, 40], 'illness.stopWork': [10, 18, 28],
+  'death.illUnder65': [1.9, 2.5, 3.5], 'death.ill65plus': [1.4, 1.8, 2.2],
   'death.man18to29': [0.7, 0.9, 1.1], 'death.man30to44': [1.7, 2, 2.4], 'death.man45to59': [7, 8, 9], 'death.man60to69': [21, 24, 27], 'death.man70to79': [46, 50, 55], 'death.man80plus': [125, 135, 150], 'death.man90plus': [240, 260, 290],
   'death.woman18to29': [0.2, 0.3, 0.4], 'death.woman30to44': [0.6, 0.8, 1], 'death.woman45to59': [2.7, 3.2, 3.7], 'death.woman60to69': [9, 10.5, 12], 'death.woman70to79': [25, 29, 33], 'death.woman80plus': [105, 115, 125], 'death.woman90plus': [220, 240, 260],
   'parents.motherOlder': [25, 27, 29], 'parents.fatherOlder': [28, 30, 33],
@@ -80,6 +84,6 @@ export function flatContext(over: Partial<Record<LifeNumberId, Override>> = {}, 
 }
 
 export const person = (over: Partial<Character> = {}): Character => ({
-  gender: 'woman', age: 35, work: 'office', pay: 1200, partner: false, partnerPay: 0, children: [], home: 'rent', savings: 6000,
+  gender: 'woman', age: 35, work: 'office', pay: 1200, partner: false, partnerPay: 0, children: [], place: 'titan', home: 'rent', savings: 6000,
   matters: ['money', 'work', 'time'], ...over,
 });

@@ -1,0 +1,347 @@
+{
+  "numbers": [
+    {
+      "id": "illness.now18to44",
+      "low": 1,
+      "mid": 2.5,
+      "high": 6,
+      "confidence": "estimate",
+      "source": "eurostat-limits-cities-ro-2025",
+      "assumption": "a-life-illness-now",
+      "note": "Same question as the yearly rates: limited for at least six months by a health problem, somewhat or severely. Bucharest is not published alone, so Romania's cities stand in (source eurostat-limits-cities-ro-2025). Cities, 16-44: 3.9% in 2023, 1.1% in 2025, after the survey changed in 2024; halfway 2.5. The whole country: 6.1% and 2.1% (source eurostat-limits-ro-2025), halfway 4.1. Low: cities in 2025. High: the country in 2023. Check: the yearly rates added up from 16, over the ages of Bucharest-Ilfov (source eurostat-population-bucharest-2025), give 2.7% (1.2% with the low rates, 6.2% with the high ones). No figure for 18-44 is published. So few people are limited at this age that the figure rests on a small number of answers."
+    },
+    {
+      "id": "illness.now45to64",
+      "low": 12.5,
+      "mid": 17.8,
+      "high": 27,
+      "confidence": "estimate",
+      "source": "eurostat-limits-cities-ro-2025",
+      "assumption": "a-life-illness-now",
+      "note": "Same question as the yearly rates: limited for at least six months by a health problem, somewhat or severely. Bucharest is not published alone, so Romania's cities stand in (source eurostat-limits-cities-ro-2025). Cities, 45-64: 23.0% in 2023, 12.6% in 2025, after the survey changed in 2024; halfway 17.8. The whole country: 27.2% and 15.5% (source eurostat-limits-ro-2025), halfway 21.4. Low: cities in 2025. High: the country in 2023. Check: the yearly rates added up from 16, over the ages of Bucharest-Ilfov (source eurostat-population-bucharest-2025), give 17.7% (12.5% with the low rates, 27.0% with the high ones). Inside the group it runs from about 4% at 45 to 41% at 64."
+    },
+    {
+      "id": "illness.now65plus",
+      "low": 54,
+      "mid": 63,
+      "high": 75,
+      "confidence": "estimate",
+      "source": "eurostat-limits-cities-ro-2025",
+      "assumption": "a-life-illness-now",
+      "note": "Same question as the yearly rates: limited for at least six months by a health problem, somewhat or severely. Bucharest is not published alone, so Romania's cities stand in (source eurostat-limits-cities-ro-2025). Cities, 65 and over: 71.8% in 2023, 54.1% in 2025, after the survey changed in 2024; halfway 63.0. The whole country: 74.8% and 59.2% (source eurostat-limits-ro-2025), halfway 67.0. Low: cities in 2025. High: the country in 2023. Check: the yearly rates added up from 16, over the ages of Bucharest-Ilfov (source eurostat-population-bucharest-2025), give 63.0% (54.0% with the low rates, 75.0% with the high ones). Only 10.4% and 5.3% are severely limited. People in care homes are not asked. Inside the group it runs from about 44% at 65 to 81% at 85."
+    },
+    {
+      "id": "death.illUnder65",
+      "low": 1.9,
+      "mid": 2.5,
+      "high": 3.5,
+      "confidence": "estimate",
+      "source": "gali-review-2018",
+      "assumption": "a-life-illness-death",
+      "note": "Three routes. One, the same question as our illness, Belgium, ten years: 1.8 times the deaths when somewhat limited and 3.0 when severely, age, sex and social position taken into account (source gali-review-2018); at Romania's mix, 85% to 15% (source eurostat-limits-ro-2025), 1.98 at all ages. That study found no clear pattern by age and no significant effect at 15 to 49 (source gali-mortality-belgium-2015). Two, Dutch men of 55: 1.87 with a mild disability, 5.21 when it limits moving about, 7.85 for washing and dressing (source disability-mortality-netherlands-2011); 88% mild gives 2.3 to 2.6. Three, Spain: 2.22 under 65 and 1.49 from 65, so 1.22 / 0.49 = 2.5 times the extra risk (source gali-mortality-spain-2024), but for severe limits only. With 18% of deaths from 15 up under 65 in Belgium then (source eurostat-deaths-belgium-2008): 0.98 / (0.82 + 0.18 x 2.5) = 0.77 extra from 65 and 1.93 under 65, so 2.9. Middle: 2.5, inside the second route. Low: Dutch mild cases only. High: half mild, half limited in moving, 3.5. The Dutch disability is stricter than ours, which raises the ratio; the Spanish figures also take out other health measures, which lowers it. The age results of the Belgian study were read at the source by a second reader; the rest, except Eurostat, was read in search extracts, not at the source."
+    },
+    {
+      "id": "death.ill65plus",
+      "low": 1.4,
+      "mid": 1.8,
+      "high": 2.2,
+      "confidence": "estimate",
+      "source": "gali-review-2018",
+      "assumption": "a-life-illness-death",
+      "note": "Same question as our illness, Belgium, ten years: 1.8 times the deaths when somewhat limited and 3.0 when severely, age, sex and social position taken into account (source gali-review-2018). At Romania's mix from 65, 85% to 15% (source eurostat-limits-ro-2025), 1.98 at all ages. In Spain the extra risk under 65 is 2.5 times that from 65, for severe limits only (source gali-mortality-spain-2024); if that holds for all, 0.77 is left from 65: 1.8. Compare: 1.7 for disabled Americans of 85 and over (source disability-mortality-us-2024). Low: Spain at all ages, 1.27 and 2.04, 0.85 x 1.27 + 0.15 x 2.04 = 1.39; other health measures are taken out there, so this is too low for us. High: no fall with age and England's 'more than twice' at 30 to 100, compared at the same ages (source health-foundation-disability-deaths), 2.2. People in care homes are mostly missing, which lowers the ratio. Read in search extracts, not at the source: all but the Eurostat figures."
+    },
+    {
+      "id": "pay.pensionYears",
+      "low": 33,
+      "mid": 35,
+      "high": 39,
+      "confidence": "estimate",
+      "source": "oecd-romania-social-2025",
+      "assumption": "a-life-pension-years",
+      "note": "New pensioners had 35 years of contributions on average in 2022, rising to 39 by 2040 (source oecd-romania-social-2025); that report cites the national projection. It belongs to pay.pensionShare, 55%: that lies between all old-age pensions, 52.6% of the average net wage (source ins-pensions-q3-2026), and those with a full career, 57.9% in early 2026 (source ins-pensions-q1-2026); a full career is 35 years for men. So one year brings 55 / 35 = 1.57% of pay. Low: a working life at today's rates, 32.7 years in 2025, 36.0 for men and 29.1 for women, some of it without contributions (source eurostat-working-life-ro-2025). High: the projection for 2040. The Eurostat figures were read at the source; the others were read in a search extract, not at the source."
+    },
+    {
+      "id": "pay.pensionYearAbroad",
+      "low": 1.7,
+      "mid": 2.2,
+      "high": 2.5,
+      "confidence": "estimate",
+      "source": "eurostat-net-earnings-2025",
+      "assumption": "a-life-pension-abroad",
+      "note": "State pension for one year of work, % of pay before tax. Italy 33% paid in (source inps-pension-formula) x 5.514% a year at 67 (source italy-pension-coefficient-2027) = 1.82. Germany 42.52 euros a month (source german-pension-value-2026) x 12 / 51,944 (source german-average-pay-2026) = 0.98. Spain 100% for 37 years = 2.70 (source spain-pension-rules-2027). France 50% / 43 (source french-pension-formula) + 6.20% / 20.1877 x 1.4587 (source french-pension-points-2026) = 1.61. Austria 1.78 (source austria-pension-account-2026). Belgium 60% / 45 = 1.33 (source belgium-pension-formula). Pay before tax is 1.22, 1.45, 1.24, 1.29, 1.38 and 1.53 times net at the pay in act.abroad.typicalPay (source eurostat-net-earnings-2025), so 2.21, 1.42, 3.36, 2.07, 2.46 and 2.04% of net pay. Flat pensions: Netherlands 2% (source dutch-pension-years) of 1,767 euros (source dutch-pension-amount-2026) / 3,340 = 1.06; Ireland 299.30 a week / 40 (source irish-pension-2026) = 0.97. Weighted as typicalPay, by where Romanians live (source eurostat-romanians-abroad-2025): 2.19. This is before tax on the pension and at the rules of 2026 and 2027, so if anything slightly high. Low: by where they moved in 2023 and 2024 (source eurostat-romanians-moving-2024) 2.09, less a fifth for tax and lower pensions later; Germany's 53.3% after 45 years (source oecd-germany-pension-2025) is a quarter below today's rule. High: a short career, where Spain gives 50% for 15 years, 2.35, and workplace pensions, which are left out. The Eurostat figures were read at the source; the others were read in search extracts, not at the source."
+    }
+  ],
+  "droppedActions": [],
+  "sources": [
+    {
+      "id": "eurostat-limits-cities-ro-2025",
+      "title": "Level of disability (activity limitation) by sex, age and degree of urbanisation: cities in Romania, 2023 to 2025 (hlth_silc_20)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_silc_20/default/table"
+    },
+    {
+      "id": "eurostat-population-bucharest-2025",
+      "title": "Population on 1 January by single year of age: Bucharest-Ilfov 2025 (demo_r_d2jan)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_d2jan/default/table"
+    },
+    {
+      "id": "eurostat-working-life-ro-2025",
+      "title": "Duration of working life: Romania 2025 (lfsi_dwl_a)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_dwl_a/default/table"
+    },
+    {
+      "id": "eurostat-deaths-belgium-2008",
+      "title": "Deaths by age: Belgium 2002, 2005 and 2008 (demo_magec)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_magec/default/table"
+    },
+    {
+      "id": "gali-review-2018",
+      "title": "Measuring disability: a systematic review of the validity and reliability of the Global Activity Limitations Indicator (deaths over ten years in Belgium: 1.8 times with mild and 3.0 times with severe limits)",
+      "publisher": "Archives of Public Health",
+      "year": 2018,
+      "url": "https://link.springer.com/article/10.1186/s13690-018-0270-8"
+    },
+    {
+      "id": "gali-mortality-belgium-2015",
+      "title": "The global activity limitation indicator and self-rated health: two complementary predictors of mortality (Belgian health survey 2001, deaths to 2010)",
+      "publisher": "Archives of Public Health",
+      "year": 2015,
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4426645/"
+    },
+    {
+      "id": "gali-mortality-spain-2024",
+      "title": "Predictive value of the Global Activity Limitation Indicator (GALI) on all-cause mortality (42,991 people in Spain, deaths to 2021)",
+      "publisher": "Public Health",
+      "year": 2024,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38460397/"
+    },
+    {
+      "id": "disability-mortality-netherlands-2011",
+      "title": "Mortality risk associated with disability: a population-based record linkage study (Netherlands)",
+      "publisher": "American Journal of Public Health",
+      "year": 2011,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22021307/"
+    },
+    {
+      "id": "disability-mortality-us-2024",
+      "title": "Disability mortality disparity: risk of mortality for disabled adults nearly twice that for nondisabled adults, 2008-19",
+      "publisher": "Health Affairs",
+      "year": 2024,
+      "url": "https://www.healthaffairs.org/doi/10.1377/hlthaff.2023.01197"
+    },
+    {
+      "id": "health-foundation-disability-deaths",
+      "title": "Inequalities in mortality rates by disability (England, ages 30 to 100, 2011 census)",
+      "publisher": "The Health Foundation",
+      "year": 2025,
+      "url": "https://www.health.org.uk/evidence-hub/health-inequalities/inequalities-in-mortality-rates-by-disability"
+    },
+    {
+      "id": "nicola-mortality-2022",
+      "title": "Multimorbidity, activity limitation and self-reported health all predict mortality risk, but better measures were required (Northern Ireland, over 50)",
+      "publisher": "Journal of Clinical Epidemiology",
+      "year": 2022,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34910980"
+    },
+    {
+      "id": "ins-pensions-q1-2026",
+      "title": "Pensions in the first quarter of 2026: net old-age pension after a full career 57.9% of the average net wage",
+      "publisher": "Economica.net (reporting INS)",
+      "year": 2026,
+      "url": "https://www.economica.net/cat-este-pensia-medie-in-romania-si-cati-pensionari-sunt-in-tara-noastra-date-ins-t1-2026_949756.html"
+    },
+    {
+      "id": "german-pension-value-2026",
+      "title": "Pensions in Germany rise by 4.24% on 1 July 2026 (value of one pension point 42.52 euros a month)",
+      "publisher": "Deutsche Rentenversicherung",
+      "year": 2026,
+      "url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/260305-rentenanpassung-2026"
+    },
+    {
+      "id": "german-average-pay-2026",
+      "title": "Pension value and average pay for one pension point in Germany (provisional 2026: 51,944 euros a year)",
+      "publisher": "Ihre Vorsorge",
+      "year": 2026,
+      "url": "https://www.ihre-vorsorge.de/altersvorsorge-lexikon/A/aktueller-rentenwert"
+    },
+    {
+      "id": "german-pension-abroad-years",
+      "title": "Working and studying abroad: years in other EU countries are added up for the minimum of five years",
+      "publisher": "Deutsche Rentenversicherung",
+      "year": 2026,
+      "url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Azubis-Studierende-und-Berufseinsteiger/Im-Ausland-arbeiten-und-studieren/im-ausland-arbeiten-und-studieren_detailseite.html"
+    },
+    {
+      "id": "inps-pension-formula",
+      "title": "How the Italian pension is calculated (33% of employees' pay is credited each year)",
+      "publisher": "INPS",
+      "year": 2026,
+      "url": "https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.49949.il-calcolo-della-pensione.html"
+    },
+    {
+      "id": "italy-pension-coefficient-2027",
+      "title": "Why retiring in 2027 pays less in Italy: at 67 the yearly pension is 5.514% of the sum credited, 5.608% until 2026",
+      "publisher": "Orizzonte Scuola",
+      "year": 2026,
+      "url": "https://www.orizzontescuola.it/perche-andare-in-pensione-nel-2027-sara-meno-conveniente-i-nuovi-coefficienti/"
+    },
+    {
+      "id": "italy-pension-age-2027",
+      "title": "Pensions: requirements for 2027 and 2028 (67 years and one month in 2027, 20 years of contributions)",
+      "publisher": "INPS",
+      "year": 2026,
+      "url": "https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.03.pensioni-requisiti-aggiornati-per-il-2027-e-il-2028.html"
+    },
+    {
+      "id": "spain-pension-rules-2027",
+      "title": "The Spanish retirement pension: 50% after 15 years, 100% after 37 years from 2027, average of 300 months, paid 14 times a year",
+      "publisher": "OCU",
+      "year": 2026,
+      "url": "https://www.ocu.org/inversiones/ahorrar/planes-de-pensiones/articulos/2026/06/la-pension-de-jubilacion-en-2026"
+    },
+    {
+      "id": "spain-pension-age-2027",
+      "title": "Spain's retirement age set to 67 from 2027 (65 with at least 38 years and six months)",
+      "publisher": "idealista",
+      "year": 2026,
+      "url": "https://www.idealista.com/en/news/lifestyle-in-spain/2026/04/23/892050-it-s-official-spain-s-retirement-age-set-to-67-from-2027"
+    },
+    {
+      "id": "french-pension-formula",
+      "title": "Pension of an employee in the private sector in France (50% of the average of the 25 best years, full after 172 quarters)",
+      "publisher": "Service-Public.fr",
+      "year": 2026,
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F21552"
+    },
+    {
+      "id": "french-pension-points-2026",
+      "title": "Agirc-Arrco points: value 1.4587 euros from November 2026, price 20.1877 euros",
+      "publisher": "LégiSocial",
+      "year": 2026,
+      "url": "https://www.legisocial.fr/reperes-sociaux/point-retraite-complementaire-agirc-arrco-2027.html"
+    },
+    {
+      "id": "austria-pension-account-2026",
+      "title": "Austrian pension account: 1.78% of a year's pay is credited",
+      "publisher": "WKO",
+      "year": 2026,
+      "url": "https://www.wko.at/sozialversicherung/pensionsberechnung-neurecht"
+    },
+    {
+      "id": "belgium-pension-formula",
+      "title": "Pension of employees in Belgium: each year's pay divided by 45, times 60%",
+      "publisher": "Federal Pensions Service (SFPD)",
+      "year": 2026,
+      "url": "https://www.sfpd.fgov.be/en/pension-amount/calculation/types-of-pensions/employees"
+    },
+    {
+      "id": "dutch-pension-years",
+      "title": "What is AOW: 2% of the Dutch state pension for each year lived or worked there",
+      "publisher": "Nederland Wereldwijd",
+      "year": 2026,
+      "url": "https://www.nederlandwereldwijd.nl/aow-buiten-nederland/wat-is-aow"
+    },
+    {
+      "id": "dutch-pension-amount-2026",
+      "title": "AOW from 1 July 2026: 1,662.16 euros a month for a single person and 104.78 holiday pay, before tax",
+      "publisher": "Knab",
+      "year": 2026,
+      "url": "https://bieb.knab.nl/pensioen/aow-dit-zijn-de-regels-en-de-bedragen"
+    },
+    {
+      "id": "irish-pension-2026",
+      "title": "Pension changes in 2026: Irish state pension 299.30 euros a week with 2,080 weekly contributions",
+      "publisher": "Zurich Ireland",
+      "year": 2026,
+      "url": "https://www.zurich.ie/blog/pension-changes-2026"
+    },
+    {
+      "id": "oecd-germany-pension-2025",
+      "title": "Pensions at a Glance 2025: Germany (53.3% of net pay after a full career from 22 on average pay)",
+      "publisher": "OECD",
+      "year": 2025,
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/pensions-at-a-glance-2025-country-notes_e320013d/germany_19b4c9d2/c480c8fa-en.pdf"
+    },
+    {
+      "id": "eu-pensions-coordination",
+      "title": "Pensions when you have worked in several EU countries: a separate pension from each",
+      "publisher": "European Commission",
+      "year": 2026,
+      "url": "https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/what-are-your-rights/pensions_en"
+    },
+    {
+      "id": "eu-regulation-883-pro-rata",
+      "title": "Regulation (EC) No 883/2004, Article 52: award of benefits (share by years worked in each country)",
+      "publisher": "European Union",
+      "year": 2004,
+      "url": "https://legislation.gov.uk/eur/2004/883/article/52/2020-01-31"
+    },
+    {
+      "id": "eu-regulation-883-under-one-year",
+      "title": "Regulation (EC) No 883/2004, Article 57: periods of insurance or residence of less than one year",
+      "publisher": "European Union",
+      "year": 2004,
+      "url": "https://legislation.gov.uk/eur/2004/883/article/57/2013-07-01"
+    },
+    {
+      "id": "ro-tax-foreign-pensions-2026",
+      "title": "Tax duties of Romanians who get a pension from abroad in 2026 (10% above 3,000 lei a month)",
+      "publisher": "Digi24",
+      "year": 2026,
+      "url": "https://www.digi24.ro/digieconomic/consumer/ce-obligatii-fiscale-au-romanii-care-primesc-pensii-din-strainatate-in-2026-cand-se-plateste-impozit-si-cine-datoreaza-cass-127505"
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "a-life-illness-now",
+      "theme": "health",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "About 2.5% of people of 18 to 44, 17.8% of those of 45 to 64 and 63% of those of 65 and over already have a long-lasting illness that limits daily life. Romania's cities stand in for Bucharest.",
+      "reasoning": "Same survey, same question and same choice as the yearly rates of falling ill: halfway between the surveys of 2023 and 2025 in cities, because nothing found says which is nearer the truth [eurostat-limits-cities-ro-2025]. The shares and the yearly rates agree. Starting with 1.0% at 16, the rates add up to 1.2% at 18, 2% at 30, 4% at 40, 4% at 45, 12% at 50, 20% at 55, 27% at 60, 41% at 64, 44% at 65, 57% at 70, 67% at 75, 75% at 80 and 81% at 85; over the ages of Bucharest-Ilfov 2.7, 17.7 and 63.0% [eurostat-population-bucharest-2025]. One share for a whole age group is therefore far too high at 45 and at 65 and too low at 64 and at 85; the shares by single age above are closer. The whole country has more limited people, halfway 4.1, 21.4 and 67.0% [eurostat-limits-ro-2025]. What is not certain: the two surveys differ by a factor of more than three under 45, and there the city figures rest on few answers."
+    },
+    {
+      "id": "a-life-illness-death",
+      "theme": "health",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "In one year, people under 65 with a long-lasting illness that limits daily life die about 2.5 times as often as people of the same age without one, and people of 65 and over about 1.8 times. The number of deaths at each age stays as published.",
+      "reasoning": "Studies with the same survey question: Belgium [gali-review-2018] [gali-mortality-belgium-2015] and Spain [gali-mortality-spain-2024]. Whether the ratio falls with age is not settled: it does in Northern Ireland [nicola-mortality-2022], in the United States at the oldest ages [disability-mortality-us-2024] and in Spain for severe limits; the Belgian study found no clear pattern and no significant effect at 15 to 49. No ratio for people under 65 with all degrees of limits could be read, so three routes are compared: the ratio at all ages (1.98), men of 55 in the Netherlands (2.3 to 2.6) [disability-mortality-netherlands-2011] and the ratio at all ages with the Spanish gap by age (2.9). The middle is 2.5. No study from Romania was found. The ratio says who dies, not why: part of it comes from income, smoking and the like, which go with illness, and it is right here because it only spreads the published deaths over the two groups. The studies compare people by their answer at the start and follow them for seven to ten years; some fall ill or recover later, so the ratio within one year may be higher. The yearly rates of falling ill were set as if both groups died equally often. With these ratios the share ill among the living comes out lower after 14 years: about 1 point from 46, 3 from 60 and 4 from 66."
+    },
+    {
+      "id": "a-life-pension-years",
+      "theme": "wealth-inequality",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "A Romanian pension of 55% of the last pay stands for 35 years of contributions. Each year fewer takes off one thirty-fifth.",
+      "reasoning": "New pensioners had 35 years on average in 2022 [oecd-romania-social-2025]. Romanian pensions add up points year by year, so the pension moves in proportion to the years. The model does not know anyone's years before 2026: someone who never works abroad keeps the whole 55%. If working lives grow to 39 years, as projected for 2040, the 55% would stand for more years and one year would be worth less, 1.4% instead of 1.57%. People need 15 years for a Romanian pension; years in other EU countries count towards that."
+    },
+    {
+      "id": "a-life-pension-abroad",
+      "theme": "migration",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Each year worked in western Europe brings a state pension of about 2.2% of the net pay there, for life. There is no minimum number of years, because years in other EU countries are added up. No tax is taken off.",
+      "reasoning": "Every country pays its own part [eu-pensions-coordination], by the years worked there out of all years [eu-regulation-883-pro-rata]. Minimums such as 5 years in Germany [german-pension-abroad-years], 15 in Spain [spain-pension-rules-2027], 20 in Italy [italy-pension-age-2027] and 10 in Ireland are met with the Romanian years. Less than one year in a country brings no pension there [eu-regulation-883-under-one-year]; it is meant to be counted by the others. In Spain a full pension equals average pay: the pay of 300 months is divided by 350 and paid 14 times a year. The share there is taken from a career of 37 years or more; with a shorter one a year brings more. Tax: a pension from abroad is taxed in Romania at 10% only above 3,000 lei a month [ro-tax-foreign-pensions-2026], about 575 euros, which six years at typical pay (264 euros) do not reach; the other country may tax it. Prices: the amount is in euros of 2026 at the pay there, and the points or sums credited are taken to follow pay until retirement; after that it is taken to keep up with prices there. It is not touched by years without a rise in Romania. Age: Germany, Spain and Italy pay from 67 or a little later [spain-pension-age-2027] [italy-pension-age-2027], two years after Romania, and Italy pays people with small sums only from about 71. Workplace pensions are left out except the French one, which is compulsory. Undeclared work brings nothing. The rules of 2026 and 2027 are taken to hold to 2040."
+    }
+  ]
+}

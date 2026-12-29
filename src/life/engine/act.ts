@@ -1,10 +1,10 @@
 /* What someone can choose: when it is possible, what it costs and what comes of it. */
 import { quantile } from '../luck';
-import type { ActionId, LifeNumberId } from '../numbers';
+import { PLACE_NAMES, isMove, placeOf, type ActionId, type LifeNumberId, type MoveId, type PlaceId } from '../numbers';
 import { WORK_KINDS, type Ref, type WorkKind } from '../types';
 import { about, city, eur, isShort, monthly, numbers, plain } from '../words';
 import { luckyKind, payLevel } from './growth';
-import { familySize, freeHours, moneyOf, next, owns, paymentFor, priceIn, usedFree } from './money';
+import { familySize, freeHours, moneyOf, next, owns, paymentFor, priceIn, rentIn, usedFree } from './money';
 import { AGAIN_AFTER, REMOTE_KINDS, type Events, type Run, type State } from './state';
 
 export const KIND_WORDS: Record<WorkKind, string> = {
@@ -18,7 +18,7 @@ export const KIND_WORDS: Record<WorkKind, string> = {
   public: 'public administration',
 };
 
-/** Money an action costs, paid once. */
+/** Money an action costs, paid once. What a move to another neighbourhood costs is worked out by `tenantMoves` and `movePlan`. */
 const COSTS: Partial<Record<ActionId, LifeNumberId>> = {
   course: 'act.course.cost', insulate: 'act.insulate.cost', check: 'act.check.cost', side: 'act.side.cost',
   hobby: 'act.hobby.cost', abroad: 'act.abroad.cost', smaller: 'act.smaller.cost', moveOut: 'act.smaller.cost', back: 'act.back.cost',
@@ -33,28 +33,102 @@ const lessFree = (id: ActionId) => id === 'course' || id === 'side';
 export type BuyPlan = { price: number; deposit: number; fees: number; loan: number; payment: number };
 
 /**
- * Buying: in cash when savings cover the price, else with the largest loan the bank gives (all but the deposit, a payment of at
- * most `loan.maxShare` of the household's pay, paid back by `loan.maxAge`), and the rest from savings. A string says why not.
+ * Paying for a home: in cash when `have` covers the price, else with a loan (never the deposit, a payment of at most `loan.maxShare`
+ * of the household's pay, paid back by `loan.maxAge`), and the rest from `have`. A string says why not; `lack` ends it with what is
+ * missing. The loan is the largest the bank gives, or `wanted` when that is less.
  */
-export function buyPlan(run: Run, s: State): BuyPlan | string {
-  const price = priceIn(run, familySize(run, s), s.i);
+function payFor(run: Run, s: State, price: number, have: number, lack: (needed: number) => string, wanted = Infinity): BuyPlan | string {
   const fees = (price * run.n('home.buyFees')) / 100;
-  if (s.savings >= price + fees) return { price, deposit: price, fees, loan: 0, payment: 0 };
+  if (have >= price + fees) return { price, deposit: price, fees, loan: 0, payment: 0 };
   const own = (price * run.n('loan.deposit')) / 100 + fees;
-  /** What is missing, not what they have: both amounts could round to the same one. */
-  const lack = (needed: number) =>
-    s.savings <= 5 ? ', and have no savings' : `, ${needed - s.savings < 2.5 ? 'a little' : eur(needed - s.savings)} more than you have saved`;
-  if (s.savings < own) return `You need about ${eur(own)} of your own for the deposit and fees${lack(own)}.`;
+  if (have < own) return `You need about ${eur(own)} of your own for the deposit and fees${lack(own)}.`;
   const years = Math.min(run.n('loan.years'), Math.floor(run.n('loan.maxAge') - s.age));
   if (years < 1) return `A home loan must be paid back by age ${plain(run.n('loan.maxAge'))}, so you need the full ${eur(price + fees)}${lack(price + fees)}.`;
   const m = moneyOf(run, s, s.i);
   const affordable = ((run.n('loan.maxShare') / 100) * (m.own + m.partner)) / paymentFor(run, 1, years);
-  const loan = Math.min(price - (own - fees), affordable);
-  const deposit = price - loan;
-  if (s.savings < deposit + fees) {
-    return `On your income a bank lends ${about(loan)}, so you need ${eur(deposit + fees)} of your own${lack(deposit + fees)}.`;
+  const most = Math.min(price - (own - fees), affordable);
+  if (have < price - most + fees) {
+    return `On your income a bank lends ${about(most)}, so you need ${eur(price - most + fees)} of your own${lack(price - most + fees)}.`;
   }
-  return { price, deposit, fees, loan, payment: paymentFor(run, loan, years) };
+  const loan = Math.min(most, wanted);
+  return { price, deposit: price - loan, fees, loan, payment: paymentFor(run, loan, years) };
+}
+
+/** What is missing, not what they have: both amounts could round to the same one. */
+const more = (missing: number) => (missing < 2.5 ? 'a little' : eur(missing));
+
+/** Buying where they live, from savings and the largest loan the bank gives. A string says why not. */
+export const buyPlan = (run: Run, s: State): BuyPlan | string =>
+  payFor(run, s, priceIn(run, s.place, familySize(run, s), s.i), s.savings, (needed) =>
+    s.savings <= 5 ? ', and have no savings' : `, ${more(needed - s.savings)} more than you have saved`,
+  );
+
+export type MovePlan = { sale: ReturnType<typeof saleOf>; buy: BuyPlan };
+
+/**
+ * An owner's move: the flat is sold, what is owed on it is paid off, and one of the same size is bought there. What the sale leaves
+ * goes into the new flat; a loan covers only what is still missing, by the same rules as any home loan, and savings cover what no
+ * bank lends. When the sale and the savings cover everything, there is no loan. A string says why not.
+ */
+export function movePlan(run: Run, s: State, to: PlaceId): MovePlan | string {
+  const sale = saleOf(run, s);
+  const have = s.savings + sale.net;
+  const and = s.savings > 5 ? ' and savings' : '';
+  const owing = s.savings < -5 ? ' after your debts' : '';
+  if (have < 0) return `What your flat sells for${and} would not cover what you owe and the costs of selling: about ${more(-have)} is missing.`;
+  const price = priceIn(run, to, s.size, s.i);
+  const lack = (needed: number) => `, ${more(needed - have)} more than your flat${and} would bring${owing}`;
+  const plan = payFor(run, s, price, have, lack, Math.max(0, price * (1 + run.n('home.buyFees') / 100) - sale.net));
+  return typeof plan === 'string' ? plan : { sale, buy: plan };
+}
+
+/** The rent a tenant would pay in year i in another neighbourhood: the same kind of flat, so it changes as the usual rents do. */
+const rentThere = (run: Run, s: State, to: PlaceId, i: number) => (rentIn(run, s, i) * run.n(`rent.${to}`)) / run.n(`rent.${s.place}`);
+
+const moveRefs = (s: State, to: PlaceId): Ref[] =>
+  owns(s)
+    ? [...numbers(`price.${s.place}`, `price.${to}`, ...only(s.size > 1, 'home.family'), 'home.priceFollowsRent', 'home.sellFees', 'home.buyFees', 'loan.deposit', 'loan.maxShare', 'loan.maxAge', 'loan.rate', 'loan.years'), ...city('avgRentEur')]
+    : [...numbers('act.smaller.cost', `rent.${s.place}`, `rent.${to}`), ...city('avgRentEur')];
+
+/** Why they cannot move to this neighbourhood now, or null. */
+function whyNotMove(run: Run, s: State, id: MoveId): No | string | null {
+  const to = placeOf(id);
+  if (s.abroad) return 'You live abroad now.';
+  if (to === s.place) return `You already live in ${PLACE_NAMES[to]}.`;
+  if (s.tenure === 'parents') return "You live in your parents' home: move out first, then choose a neighbourhood.";
+  if (owns(s)) {
+    const plan = movePlan(run, s, to);
+    return typeof plan === 'string' ? { text: plan, refs: moveRefs(s, to) } : null;
+  }
+  const { left } = moneyOf(run, s, s.i);
+  const cost = run.n('act.smaller.cost');
+  const missing = cost - s.savings - Math.max(0, 12 * left);
+  if (missing > 0) return { text: `Moving costs about ${eur(cost)}, ${more(missing)} more than your savings and what you have left in a year.`, refs: numbers('act.smaller.cost', 'cost.adult') };
+  // As with a first flat: nobody takes on a higher rent they cannot pay. A lower one always helps.
+  const dearer = rentThere(run, s, to, s.i) - rentIn(run, s, s.i);
+  if (dearer <= 0 || !isShort(left - dearer)) return null;
+  return { text: `You would be about ${eur(left - dearer)} short each month with the rent there.`, refs: moveRefs(s, to) };
+}
+
+/** Moving to another neighbourhood. The flat stays the same kind: as large, and as much dearer or cheaper than usual, as the one before. */
+function moveTo(run: Run, s: State, to: PlaceId, ev: Events) {
+  const from = s.place;
+  const refs = moveRefs(s, to);
+  let text: string;
+  if (owns(s)) {
+    const { sale, buy: plan } = movePlan(run, s, to) as MovePlan;
+    s.savings += sale.price - s.balance - plan.deposit;
+    s.oneOff += sale.fees + plan.fees;
+    Object.assign(s, { place: to, spot: 'bought', tenure: plan.loan > 0 ? 'loan' : 'own', balance: plan.loan, payment: plan.payment, insulated: false });
+    const paid = plan.loan > 0 ? `with a new loan of ${about(plan.loan)} that costs ${eur(plan.payment)} a month` : 'without a loan';
+    text = `You sell your flat in ${PLACE_NAMES[from]} for about ${eur(sale.price)} and buy one in ${PLACE_NAMES[to]} for about ${eur(plan.price)}, ${paid}.`;
+  } else {
+    s.oneOff += run.n('act.smaller.cost');
+    if (s.ownRent !== null) s.ownRent *= run.n(`rent.${to}`) / run.n(`rent.${from}`);
+    s.place = to;
+    text = `You move to ${PLACE_NAMES[to]} and rent a flat there for ${about(rentIn(run, s, next(s.i)))} a month.`;
+  }
+  ev?.push({ kind: 'action', text, turning: false, refs });
 }
 
 /** Kinds of work with fewer tasks for machines than this one. */
@@ -93,6 +167,7 @@ export function whyNot(run: Run, s: State, id: ActionId): No | null {
 }
 
 function whyNotOwn(run: Run, s: State, id: ActionId): No | string | null {
+  if (isMove(id)) return whyNotMove(run, s, id);
   switch (id) {
     case 'course':
       if (s.status === 'student') return 'You are already studying.';
@@ -117,7 +192,7 @@ function whyNotOwn(run: Run, s: State, id: ActionId): No | string | null {
       if (owns(s)) return 'You already own your home.';
       const plan = buyPlan(run, s);
       if (typeof plan !== 'string') return null;
-      return { text: plan, refs: [...numbers('home.price', ...only(s.kids.length > 0, 'home.family'), 'home.priceFollowsRent', 'home.buyFees', 'loan.deposit', 'loan.maxShare', 'loan.maxAge', 'loan.rate', 'loan.years'), ...city('avgRentEur')] };
+      return { text: plan, refs: [...numbers(`price.${s.place}`, ...only(s.kids.length > 0, 'home.family'), 'home.priceFollowsRent', 'home.buyFees', 'loan.deposit', 'loan.maxShare', 'loan.maxAge', 'loan.rate', 'loan.years'), ...city('avgRentEur')] };
     }
     case 'sell':
       if (s.abroad) return 'You live abroad now.';
@@ -136,7 +211,7 @@ function whyNotOwn(run: Run, s: State, id: ActionId): No | string | null {
       if (!isShort(left)) return null;
       return {
         text: `You would be about ${eur(left)} short each month after rent, energy and basic costs.`,
-        refs: [...numbers('rent.titan', ...only(s.kids.length > 0, 'rent.family'), 'cost.energy', 'cost.adult'), ...city('avgRentEur', 'energyPriceIndex')],
+        refs: [...numbers(`rent.${s.place}`, ...only(s.kids.length > 0, 'rent.family'), 'cost.energy', 'cost.adult'), ...city('avgRentEur', 'energyPriceIndex')],
       };
     }
     case 'insulate':
@@ -172,12 +247,12 @@ function whyNotOwn(run: Run, s: State, id: ActionId): No | string | null {
 
 /** Selling: the price, less the loan and the costs of selling. */
 export function saleOf(run: Run, s: State) {
-  const price = priceIn(run, s.size, s.i);
+  const price = priceIn(run, s.place, s.size, s.i);
   const fees = (price * run.n('home.sellFees')) / 100;
   return { price, fees, net: price - fees - s.balance };
 }
 
-/** The home is gone: from now on they rent another flat nearby at the usual rent. */
+/** The home is gone: from now on they rent another flat in the same neighbourhood at the usual rent. */
 export function toRent(s: State) {
   Object.assign(s, { tenure: 'rent', spot: 'cheaper', cheaper: false, ownRent: null, balance: 0, payment: 0, size: 1, insulated: false, homeOurs: false });
 }
@@ -279,6 +354,10 @@ export function act(run: Run, s: State, id: ActionId, ev: Events): Outcome {
   const cost = COSTS[id];
   if (cost && id !== 'abroad' && id !== 'back') s.oneOff += n(cost);
   if (lessFree(id)) s.onceHours += n(HOURS[id]!);
+  if (isMove(id)) {
+    moveTo(run, s, placeOf(id), ev);
+    return 'worked';
+  }
 
   switch (id) {
     case 'course': {
@@ -337,7 +416,7 @@ export function act(run: Run, s: State, id: ActionId, ev: Events): Outcome {
         plan.loan > 0
           ? `You buy a flat for about ${eur(plan.price)}, with ${eur(plan.deposit)} of your own and a loan that costs ${eur(plan.payment)} a month.`
           : `You buy a flat for about ${eur(plan.price)} from your savings.`,
-        'home.price', 'loan.deposit', 'loan.rate', 'loan.years', 'home.buyFees',
+        `price.${s.place}`, 'loan.deposit', 'loan.rate', 'loan.years', 'home.buyFees',
       );
       return 'worked';
     }
@@ -346,19 +425,19 @@ export function act(run: Run, s: State, id: ActionId, ev: Events): Outcome {
       s.savings += sale.price - s.balance;
       s.oneOff += sale.fees;
       toRent(s);
-      say(`You sell your flat, keep ${about(Math.max(0, sale.net))} after the loan and costs, and rent another one nearby.`, 'home.price', 'home.sellFees', 'rent.titan');
+      say(`You sell your flat, keep ${about(Math.max(0, sale.net))} after the loan and costs, and rent another one nearby.`, `price.${s.place}`, 'home.sellFees', `rent.${s.place}`);
       return 'worked';
     }
     case 'smaller':
       s.cheaper = true;
       s.spot = 'cheaper';
-      say(`You move to a cheaper flat nearby, at about ${eur(now().home)} a month.`, 'act.smaller.rent', 'act.smaller.cost', 'rent.titan');
+      say(`You move to a cheaper flat nearby, at about ${eur(now().home)} a month.`, 'act.smaller.rent', 'act.smaller.cost', `rent.${s.place}`);
       return 'worked';
     case 'moveOut':
       toRent(s);
       ev?.push({
         kind: 'action', turning: false, text: `You move out of your parents' home and rent a flat for ${about(now().home)} a month.`,
-        refs: [...numbers('act.smaller.cost', 'rent.titan', ...(s.kids.length > 0 ? (['rent.family'] as const) : []), 'cost.adult', 'cost.energy'), ...city('avgRentEur')],
+        refs: [...numbers('act.smaller.cost', `rent.${s.place}`, ...(s.kids.length > 0 ? (['rent.family'] as const) : []), 'cost.adult', 'cost.energy'), ...city('avgRentEur')],
       });
       return 'worked';
     case 'insulate':

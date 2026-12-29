@@ -1032,8 +1032,8 @@
       "fractured",
       "managed"
     ],
-    "text": "A long-lasting illness that limits daily life starts each year in about 0.25% of healthy people under 30, 0.3% at 30-44, 1.8% at 45-59 and 5.7% from 60. It does not go away again in these lives, so the rates are net: new cases minus recoveries.",
-    "reasoning": "The measure is the European survey question on being limited by a health problem for at least six months, 'somewhat' or 'severely', so it includes milder cases; severe limits alone are 1.2% of people of 16-64 and 8.9% from 65 in 2025 [eurostat-limits-ro-2025]. No yearly rate of new cases by age was found for Romania. The share limited fell from 15.7% to 6.9% at 16-64 and from 74.8% to 56.8% from 65 between 2023 and 2024 because the survey changed, not because health did; healthy life years rose from 59.2 to 65.0 in the same step [eurostat-healthy-years-ro]. The middle aims between the two surveys, because nothing found says which is nearer the truth. Yearly rates from 16 (0.6% limited at the start) then give 12% of people of 16-64. Started at 25 with nobody ill, they give 6% at 45, 28% at 60, 70% at 75 and 22% as the average over 25 to 75. Recovery: the rates are set to the share of people limited, so recoveries are already taken off and the real number of new cases is higher. Deaths: ill people die earlier, which lowers the real share, and the model gives everyone the same risk of dying; that is also inside the net rates. A life that starts at 60 or later starts without illness, although a third to a half of people of that age already have one."
+    "text": "A long-lasting illness that limits daily life starts each year in about 0.08% of healthy people under 30, 0.15% at 30-44, 1.75% at 45-59 and 5.2% from 60. It does not go away again in these lives, so the rates are net: new cases minus recoveries.",
+    "reasoning": "The measure is the European survey question on being limited by a health problem for at least six months, 'somewhat' or 'severely', so it includes milder cases; severe limits alone are 0.7% of people of 16-64 and 5.3% from 65 in Romania's cities in 2025 [eurostat-limits-cities-ro-2025]. Cities stand in for Bucharest, which is not published alone. No yearly rate of new cases by age was found for Romania. In cities the share limited fell from 12.2% to 3.9% at 16-64 and from 71.8% to 52.8% from 65 between 2023 and 2024 because the survey changed, not because health did; in the whole country healthy life years rose from 59.2 to 65.0 in the same step [eurostat-healthy-years-ro]. The middle aims halfway between the surveys of 2023 and 2025, because nothing found says which is nearer the truth. Yearly rates from 16 (1.0% limited at the start) then give 9% of people of 16-64, over the ages of Bucharest-Ilfov [eurostat-population-bucharest-2025]. Started at 25 with nobody ill, they give 3% at 45, 25% at 60, 67% at 75 and 20% as the average over 25 to 75. The rates under 45 rest on few answers. Recovery: the rates are set to the share of people limited, so recoveries are already taken off and the real number of new cases is higher. Deaths: ill people die earlier, which lowers the real share. In the model they do too, with the risk of dying of people who are ill, but these rates were set without that. The share ill among the living therefore comes out lower than with the rates alone: after 14 years about 1 point from 46, 3 from 60 and 4 from 66. The reader says whether they have such an illness today. \"I'd rather not say\" counts as none, although by these rates about 27% of people of 60 and 57% of those of 70 have one."
   },
   {
     "id": "a-life-illness-work",
@@ -1342,5 +1342,71 @@
     ],
     "text": "In a normal year about 1.5% of people aged 20 to 39 in Bucharest, and 0.77% of those aged 40 to 59 and 0.22% of those aged 60 or more move abroad for a year or more. All of them are taken to go to western Europe.",
     "reasoning": "No count of people leaving Bucharest by age was found. INS counts the leavers in total [storia-bucharest-migration-2025]; the share of Romanian citizens among them and their ages are national figures [eurostat-emigrants-by-age], used for Bucharest. The separate count of people who left for good is not added, because Romania's figure already rests on arrivals reported by the other countries [eurostat-migration-metadata]. Bucharest had 8.4% of the leavers and 9.0% of the population, so its rates come out close to the country's. Each future's own migration trend is not included."
+  },
+  {
+    "id": "a-life-place-adverts",
+    "theme": "cities-housing",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "The usual flat in a neighbourhood is the middle one among the flats advertised there, new blocks included, measured the same way in all six. In Aviației that is mostly a newer flat; an older one there costs about 17% less, about 118% of the city's average rent and 160,000 euros to buy.",
+    "reasoning": "Nobody publishes what tenants really pay or buyers really paid by neighbourhood, so adverts are the only measure that exists for all six. Someone who moves in finds what is advertised, not what the neighbours have. In Aviației two rooms cost 3,583 euros per square metre, almost the same as in blocks from after 2000 (3,602) and well above older ones (3,000) [vdi-aviatiei-2026], so most adverts there are for newer flats. Elsewhere the age of the block matters much less: in Rahova 1,760 against 1,673 euros, 5% more [vdi-rahova-price-2026]; in Berceni 1,899 against 1,786, 6% more, read once on the same site and not found again; in Aviației 20% more. For Titan, Obor and Drumul Taberei both figures were not found. The middle values keep the advertised flat, because taking the new blocks out in one neighbourhood only would make the six impossible to compare; the low values for Aviației are for an older block. Flats are assumed to sell the same 3.6% below the asking price everywhere [flat-negotiation-2025]."
+  },
+  {
+    "id": "a-life-place-commute",
+    "theme": "cities-housing",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "The trip to work of someone in a neighbourhood differs from the city average as much as the calculated trip from there to the city's jobs does. Nearer jobs are taken more often than distant ones, and 40% of the trips are by car.",
+    "reasoning": "Homes: flats and houses on the map [openfreemap-bucharest-2026], scaled to the people in each sector [bucharest-sectors-census-2021]; for each of the six, the homes within 1.2 km of its middle (Berceni is long, so of two points). Jobs, the average of three views: staff of firms by sector [firmeo-bucharest-2025], which puts too many in Sectors 1 and 2 because head offices are registered there; large office districts [knight-frank-offices-2025], with the space outside the three published ones split evenly over five others, a guess; and shops, schools, clinics and offices on the map. Public transport: leaving home between 7:30 and 8:30 with the published timetable [tpbi-timetable-2026], read from the copy kept by Mobility Database, with walking, waiting and changes, or on foot where that is quicker. Rides on the street take 20% longer than in the timetable, because measured speed at rush hour is 12.3 km/h [bucharest-bus-speed-2026]. Car: 10 km in 43 minutes at rush hour [tomtom-bucharest-2025], roads 1.35 times as long as the straight line and 5 minutes to park, both guesses. How strongly people prefer near jobs is set so that the city comes to the 37 minutes of the survey, which covers Bucharest and Ilfov together [sdworx-commute-2026], while the homes and jobs here are those of Bucharest only. If every job were equally likely, the city would take 43.6 minutes and the differences would be -5.5, -6.8, +2.5, +4.4, +5.0 and +4.0. The ranges hold the middle 80% of 72 versions with other jobs, speeds and shares of cars, widened by up to two minutes. The six average +0.5, not zero, and need not be zero: they are six places of many, and the city average also counts the centre and everywhere else. The shares of trips are from 2015, and one speed for cars everywhere is too simple."
+  },
+  {
+    "id": "a-life-illness-now",
+    "theme": "health",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About 2.5% of people of 18 to 44, 17.8% of those of 45 to 64 and 63% of those of 65 and over already have a long-lasting illness that limits daily life. Romania's cities stand in for Bucharest.",
+    "reasoning": "Same survey, same question and same choice as the yearly rates of falling ill: halfway between the surveys of 2023 and 2025 in cities, because nothing found says which is nearer the truth [eurostat-limits-cities-ro-2025]. The shares and the yearly rates agree. Starting with 1.0% at 16, the rates add up to 1.2% at 18, 2% at 30, 4% at 40, 4% at 45, 12% at 50, 20% at 55, 27% at 60, 41% at 64, 44% at 65, 57% at 70, 67% at 75, 75% at 80 and 81% at 85; over the ages of Bucharest-Ilfov 2.7, 17.7 and 63.0% [eurostat-population-bucharest-2025]. One share for a whole age group is therefore far too high at 45 and at 65 and too low at 64 and at 85; the shares by single age above are closer. The whole country has more limited people, halfway 4.1, 21.4 and 67.0% [eurostat-limits-ro-2025]. What is not certain: the two surveys differ by a factor of more than three under 45, and there the city figures rest on few answers."
+  },
+  {
+    "id": "a-life-illness-death",
+    "theme": "health",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "In one year, people under 65 with a long-lasting illness that limits daily life die about 2.5 times as often as people of the same age without one, and people of 65 and over about 1.8 times. The number of deaths at each age stays as published.",
+    "reasoning": "Studies with the same survey question: Belgium [gali-review-2018] [gali-mortality-belgium-2015] and Spain [gali-mortality-spain-2024]. Whether the ratio falls with age is not settled: it does in Northern Ireland [nicola-mortality-2022], in the United States at the oldest ages [disability-mortality-us-2024] and in Spain for severe limits; the Belgian study found no clear pattern and no significant effect at 15 to 49. No ratio for people under 65 with all degrees of limits could be read, so three routes are compared: the ratio at all ages (1.98), men of 55 in the Netherlands (2.3 to 2.6) [disability-mortality-netherlands-2011] and the ratio at all ages with the Spanish gap by age (2.9). The middle is 2.5. No study from Romania was found. The ratio says who dies, not why: part of it comes from income, smoking and the like, which go with illness, and it is right here because it only spreads the published deaths over the two groups. The studies compare people by their answer at the start and follow them for seven to ten years; some fall ill or recover later, so the ratio within one year may be higher. The yearly rates of falling ill were set as if both groups died equally often. With these ratios the share ill among the living comes out lower after 14 years: about 1 point from 46, 3 from 60 and 4 from 66."
+  },
+  {
+    "id": "a-life-pension-years",
+    "theme": "wealth-inequality",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "A Romanian pension of 55% of the last pay stands for 35 years of contributions. Each year fewer takes off one thirty-fifth.",
+    "reasoning": "New pensioners had 35 years on average in 2022 [oecd-romania-social-2025]. Romanian pensions add up points year by year, so the pension moves in proportion to the years. The model does not know anyone's years before 2026: someone who never works abroad keeps the whole 55%. If working lives grow to 39 years, as projected for 2040, the 55% would stand for more years and one year would be worth less, 1.4% instead of 1.57%. People need 15 years for a Romanian pension; years in other EU countries count towards that."
+  },
+  {
+    "id": "a-life-pension-abroad",
+    "theme": "migration",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Each year worked in western Europe brings a state pension of about 2.2% of the net pay there, for life. There is no minimum number of years, because years in other EU countries are added up. No tax is taken off.",
+    "reasoning": "Every country pays its own part [eu-pensions-coordination], by the years worked there out of all years [eu-regulation-883-pro-rata]. Minimums such as 5 years in Germany [german-pension-abroad-years], 15 in Spain [spain-pension-rules-2027], 20 in Italy [italy-pension-age-2027] and 10 in Ireland are met with the Romanian years. Less than one year in a country brings no pension there [eu-regulation-883-under-one-year]; it is meant to be counted by the others. In Spain a full pension equals average pay: the pay of 300 months is divided by 350 and paid 14 times a year. The share there is taken from a career of 37 years or more; with a shorter one a year brings more. Tax: a pension from abroad is taxed in Romania at 10% only above 3,000 lei a month [ro-tax-foreign-pensions-2026], about 575 euros, which six years at typical pay (264 euros) do not reach; the other country may tax it. Prices: the amount is in euros of 2026 at the pay there, and the points or sums credited are taken to follow pay until retirement; after that it is taken to keep up with prices there. It is not touched by years without a rise in Romania. Age: Germany, Spain and Italy pay from 67 or a little later [spain-pension-age-2027] [italy-pension-age-2027], two years after Romania, and Italy pays people with small sums only from about 71. Workplace pensions are left out except the French one, which is compulsory. Undeclared work brings nothing. The rules of 2026 and 2027 are taken to hold to 2040."
   }
 ]

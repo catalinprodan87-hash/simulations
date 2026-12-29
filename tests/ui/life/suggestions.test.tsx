@@ -198,12 +198,12 @@ describe('all other changes', () => {
     await ready();
     await userEvent.click(button(/All other changes/));
     const list = document.getElementById('changes-others')!;
-    expect(within(list).getAllByRole('heading')).toHaveLength(18);
+    expect(within(list).getAllByRole('heading')).toHaveLength(24);
     expect(words(list)).toContain('Sell your flat and rentNot possible this year: You need to own your home first.');
     // A reason with a number in it can be traced, one without has nothing to open.
     const no = (title: string) => within(card(title));
     await userEvent.click(no('Buy a flat').getByRole('button', { name: 'Where does this come from? Buy a flat' }));
-    expect(calls.where).toHaveBeenLastCalledWith('Buy a flat', expect.arrayContaining([{ number: 'home.price' }, { number: 'loan.deposit' }]));
+    expect(calls.where).toHaveBeenLastCalledWith('Buy a flat', expect.arrayContaining([{ number: 'price.titan' }, { number: 'loan.deposit' }]));
     expect(no('Sell your flat').queryByRole('button')).toBeNull();
     expect(client.tryIn).not.toHaveBeenCalled();
     await userEvent.click(within(list).getByRole('button', { name: /^Start a small business on the side Costs: €2,500 and 12 hours a week$/ }));
@@ -276,7 +276,7 @@ describe('own words', () => {
     await write('vreau să cumpăr un apartament');
     expect(screen.getByText(/^Not possible this year: You need about €/)).toBeInTheDocument();
     await userEvent.click(button('Where does this come from? Buy a flat'));
-    expect(calls.where).toHaveBeenLastCalledWith('Buy a flat', expect.arrayContaining([{ number: 'home.price' }]));
+    expect(calls.where).toHaveBeenLastCalledWith('Buy a flat', expect.arrayContaining([{ number: 'price.titan' }]));
   });
 
   it.each(['I want to kill myself', 'nu mai pot', 'move to Germany or kill myself', 'Vreau să mor. Vreau să plec în Germania'])('about harm are answered with real help, neither calculated nor kept: %s', async (text) => {

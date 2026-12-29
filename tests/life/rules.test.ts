@@ -198,7 +198,7 @@ describe('why a change comes up now', () => {
   });
 
   it('quotes the trip to work in Bucharest only to people who live there', () => {
-    expect(why('remote', {}).text).toMatch(/^The average trip to work takes \d+ minutes each way\.$/);
+    expect(why('remote', {}).text).toMatch(/^The average trip to work from Titan takes \d+ minutes each way\.$/);
     const away = why('remote', { savings: 9000 }, calm({ 'act.abroad.job': 100 }), { 2026: 'abroad' }, 2027);
     expect(away.view).toMatchObject({ abroad: true, work: { status: 'working' } });
     expect(away.text).toBe('People who work from home part of the week do so about 2.5 days a week.');
@@ -220,7 +220,7 @@ describe('what the reader tells about home and health', () => {
 
   it("today's loan: what is left is what the payment pays off in the years left, and never more than the price allows", () => {
     const ctx = calm({ 'loan.yearsLeft': 10, 'loan.rate': 6, 'loan.leftToday': 40, 'loan.deposit': 15 });
-    const price = mid('home.price');
+    const price = mid('price.titan');
     const owed = (v: YearRecord['view']) => (1 - v.home.owned / 100) * price;
     const factor = (1 - 1.005 ** -120) / 0.005;
     const typical = live({ home: 'loan' }, ctx)[0].view;

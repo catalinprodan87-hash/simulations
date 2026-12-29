@@ -3,7 +3,7 @@ import { FUTURE_IDS, type FutureId, type LifeData, type SimulationData, type Yea
 import { readFileSync } from 'node:fs';
 import { optionsIn } from '../src/life/actions';
 import { pairs } from '../src/life/engine';
-import { deathChance, illnessChance, lossChance, ordinaryBirth, partnerChance, separationChance } from '../src/life/engine/chances';
+import { dyingChance, illnessChance, lossChance, ordinaryBirth, partnerChance, separationChance } from '../src/life/engine/chances';
 import { buyPlan } from '../src/life/engine/act';
 import { ownIncome, owns } from '../src/life/engine/money';
 import { LAST, newRun, type State } from '../src/life/engine/state';
@@ -68,7 +68,7 @@ export function liveAll(people: readonly Character[], ctx: LifeContext, lives: n
       const couldBuy = [could()];
       while (s.alive && s.i < LAST) {
         const chances = {
-          jobLoss: lossChance(run, s), illness: illnessChance(run, s), death: deathChance(run, character.gender, s.age),
+          jobLoss: lossChance(run, s), illness: illnessChance(run, s), death: dyingChance(run, s),
           separation: separationChance(run, s), partner: partnerChance(run, s), birth: ordinaryBirth(run, s),
         };
         s.lostJob = s.separated = s.childBorn = false;

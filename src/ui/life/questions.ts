@@ -224,6 +224,8 @@ export function toCharacter(d: Draft): Character | null {
     partnerPay: d.partner ? d.partnerPay! : 0,
     children: [...(d.children ?? [])],
     ...(d.parentsAlive === undefined ? {} : { parentsAlive: d.parentsAlive }),
+    // Asked in version 2 of the screens; until then everyone lives in Titan.
+    place: d.place ?? 'titan',
     home: d.home!,
     savings: d.savings!,
     ...(paysForHome(d.home) && d.homePay !== undefined ? { homePay: d.homePay } : {}),

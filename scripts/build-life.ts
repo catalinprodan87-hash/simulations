@@ -1,5 +1,5 @@
 /*
- * Joins the three research files (docs/mankind-2040/life-numbers/) into the app's data: life.json, and the sources and
+ * Joins the research files (docs/mankind-2040/life-numbers/) into the app's data: life.json, and the sources and
  * assumptions they need. Run it after a change in the research, then `npm run validate:data`:
  *   npx tsx scripts/build-life.ts
  * It can run again and again: life assumptions (a-life-…) and sources that nothing cites any more are taken out.
@@ -15,7 +15,7 @@ const sim = 'public/simulations/mankind-2040';
 const read = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T;
 const write = (path: string, data: unknown) => writeFileSync(path, `${JSON.stringify(data, null, 2)}\n`);
 
-const parts = ['money', 'people', 'levels'].map((p) => read<Part>(`docs/mankind-2040/life-numbers/${p}.json`));
+const parts = ['money', 'people', 'levels', 'places', 'health'].map((p) => read<Part>(`docs/mankind-2040/life-numbers/${p}.json`));
 
 const numbers = parts.flatMap((p) => p.numbers).sort((a, b) => LIFE_NUMBER_IDS.indexOf(a.id as never) - LIFE_NUMBER_IDS.indexOf(b.id as never));
 // Actions the research dropped before the game knew them are no longer in the game at all.
