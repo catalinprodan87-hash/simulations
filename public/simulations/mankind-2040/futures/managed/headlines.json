@@ -52,8 +52,8 @@
     "year": 2026,
     "level": "bucharest",
     "theme": "cities-housing",
-    "title": "Metro to the airport due next year",
-    "blurb": "The network stays at about 79 km and 64 stations in 2026. The M6 line to Otopeni airport is due to open in 2027."
+    "title": "Airport metro: 3.77 billion lei signed, trains not yet ordered",
+    "blurb": "The money is for the southern section of M6 and 12 trains. The structure is due in 2028 and 2029; the network stays at about 79 km and 64 stations."
   },
   {
     "year": 2026,
@@ -108,8 +108,8 @@
     "year": 2027,
     "level": "bucharest",
     "theme": "cities-housing",
-    "title": "M6 metro line to Otopeni airport opens",
-    "blurb": "The network grows to 93.6 km. Trains reach the airport from the north of the city in under half an hour."
+    "title": "Metrorex opens the tender for the airport metro's 12 trains",
+    "blurb": "The contract runs for 44 months once signed. The metro network stays at 79.4 km."
   },
   {
     "year": 2027,
@@ -486,8 +486,8 @@
     "year": 2033,
     "level": "bucharest",
     "theme": "cities-housing",
-    "title": "M5 extension opens; metro network reaches 102 km",
-    "blurb": "The line runs further east under the city centre. Average one-way commutes fall to 33.5 minutes, from 37 in 2026."
+    "title": "M6 metro line to Otopeni airport opens",
+    "blurb": "The 14.2 km line runs from 1 Mai to Otopeni airport and takes the network from 79.4 to 93.6 km."
   },
   {
     "year": 2033,
@@ -681,9 +681,9 @@
   {
     "year": 2036,
     "level": "bucharest",
-    "theme": "education",
-    "title": "AI tutors in every Bucharest school",
-    "blurb": "52.3% of young adults in the city hold a degree. Teachers spend more time on projects and less on marking."
+    "theme": "cities-housing",
+    "title": "M5 metro reaches Piața Iancului and M4 reaches Eroii Revoluției",
+    "blurb": "The M5 section from Eroilor and the first part of the M4 extension from Gara de Nord take the network to 104.9 km."
   },
   {
     "year": 2036,
@@ -746,7 +746,7 @@
     "level": "bucharest",
     "theme": "technology",
     "title": "Self-driving shuttles join the bus network in two districts",
-    "blurb": "The trial routes link metro stations to new housing estates. Drivers move to supervision and maintenance jobs."
+    "blurb": "The trial routes link metro stations to new housing estates; drivers move to supervision and maintenance jobs. The M2 metro extension from Pipera to Petricani also opens."
   },
   {
     "year": 2037,
@@ -807,16 +807,16 @@
   {
     "year": 2038,
     "level": "bucharest",
-    "theme": "natality",
-    "title": "Births per woman in Bucharest reach 1.33",
-    "blurb": "Still far below the 2.1 that keeps a population stable without migration, but up from 1.2 in 2026."
+    "theme": "cities-housing",
+    "title": "M4 metro extension opens from Eroii Revoluției to Gara Progresul",
+    "blurb": "The second part of the southern extension takes the network to 112.4 km."
   },
   {
     "year": 2038,
     "level": "bucharest",
     "theme": "way-of-living",
     "title": "More Bucharesters walk and cycle to work",
-    "blurb": "With the metro at 108 km and new bike lanes, the average one-way commute is down to 31 minutes."
+    "blurb": "With 14% of workers mainly at home and new bike lanes, the average one-way commute is down to 31 minutes."
   },
   {
     "year": 2039,
