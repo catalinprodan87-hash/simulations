@@ -458,12 +458,12 @@
     {
       "id": "cost.savedShare",
       "low": 0,
-      "mid": 20,
-      "high": 60,
+      "mid": 7,
+      "high": 28,
       "confidence": "speculative",
-      "source": "eurostat-median-saving-2020",
+      "source": "eurostat-household-placements-2025",
       "assumption": "a-life-saved-share",
-      "note": "The median employee saved 9.1% of income in 2020 (source eurostat-median-saving-2020); with half of income left after basic costs that is 18%, rounded to 20. High: the best-off fifth saved 33% (source eurostat-median-saving-income-2020), with 55% left: 60. Low: households as a whole saved -0.4% in 2025 (source eurostat-saving-rate-2025)."
+      "note": "Money that stays saved. Households added cash, deposits, securities, listed shares, funds and life insurance worth 5.2% of their income a year on average, 2019 to 2025, between 2.5 and 7.8% (source eurostat-household-placements-2025) (source eurostat-household-accounts-2025). In the life model 7, with 28 for one person in ten and 0 for another, gives 5.3% for all together and 3% for the middle worker; 20 and 60 gave 14% and 9%. The 9% of income that the median employee did not spend in 2020 (source eurostat-median-saving-2020) also pays for cars, big repairs and weddings, which the model does not have. The saving rate of -0.4% (source eurostat-saving-rate-2025) is not used: in the same accounts households borrow 125 billion lei net in 2025 and add 104 billion net, a gap of 21% of income."
     },
     {
       "id": "cost.inflation",
@@ -873,13 +873,13 @@
     },
     {
       "id": "ordinary.buy",
-      "low": 9,
-      "mid": 19,
-      "high": 30,
+      "low": 20,
+      "mid": 30,
+      "high": 45,
       "confidence": "speculative",
-      "source": "ancpi-bucharest-2025",
+      "source": "ancpi-bucharest-year-2025",
       "assumption": "a-life-buyers",
-      "note": "Tenants who could pay for a home and buy one in a year. Units sold: 30,000 from May to December 2025 (source ancpi-bucharest-2025) = 45,000 a year; x 0.75 homes x 0.5 bought by people without one x 1.7 adults = 29,000 of about 530,000 adults who rent or live with parents = 5.4%, less for buyers from outside: 4%. In the life model 20 to 23% of tenants have the deposit and the income for the loan. 4 / 21.5 = 19%. Low: 2 / 23 = 9%. High: 6 / 20 = 30%. Read in a search extract, not at the source: (source ancpi-bucharest-2025)."
+      "note": "People without a home who could pay for one and buy it in a year. 46,321 units sold in Bucharest in 2025 (source ancpi-bucharest-year-2025) x 0.75 homes x 0.5 bought by people without one x 1.7 adults = 29,500; a quarter less for buyers from outside = 22,100 of about 530,000 adults who rent or live with parents = 4.2%. About 31% of first-time buyers in England had help from family (source english-housing-survey-2025), which the model does not have: 4.2 x 0.69 = 2.9% buy on their own. In the life model 9.1% of these people can pay in a year, with the lower savings used now: 2.9 / 9.1 = 32%, rounded to 30. Low: 14.5% could pay with the higher savings used before, 2.9 / 14.5 = 20%. High: 2.9 / 6.5 = 45%, because buyers leave the group. Read in a search extract, not at the source: (source ancpi-bucharest-year-2025) (source english-housing-survey-2025)."
     },
     {
       "id": "ordinary.partnerWorks",
@@ -1239,13 +1239,6 @@
       "url": "https://www.pewresearch.org/social-trends/2024/01/25/financial-help-and-independence-in-young-adulthood/"
     },
     {
-      "id": "kruk-savings-2026",
-      "title": "Debt Barometer 2026 (57.9% save in a usual month; median saver about 1,000 lei, average 2,200 lei)",
-      "publisher": "Mediafax (reporting Kantar for KRUK)",
-      "year": 2026,
-      "url": "https://www.mediafax.ro/stirile-zilei/aproape-6-din-10-romani-economisesc-lunar-dar-3-din-4-nu-fac-fata-unor-cheltuieli-neprevazute-ce-arata-datele-studiului-barometrul-datoriilor-2026-23844524"
-    },
-    {
       "id": "bnr-inflation-nov-2026",
       "title": "Inflation Report, November 2026 (7.4% at the end of 2026, 3.7% at the end of 2027, 2.5% in September 2028)",
       "publisher": "National Bank of Romania",
@@ -1552,13 +1545,6 @@
       "publisher": "Timesheet.io (reporting Eurostat)",
       "year": 2026,
       "url": "https://timesheet.io/en/blog/self-employed-vs-employed-hours-income"
-    },
-    {
-      "id": "ancpi-bucharest-2025",
-      "title": "Flats sold in 2025 (about 30,000 units in Bucharest from May to December; 7,555 in Sector 3)",
-      "publisher": "Economica.net (reporting ANCPI)",
-      "year": 2026,
-      "url": "https://www.economica.net/apartamente-tranzactii-2025_904622.html"
     },
     {
       "id": "colliers-tenants-2026",
@@ -1919,7 +1905,7 @@
     },
     {
       "id": "bnr-stability-report-2025",
-      "title": "Financial Stability Report, June 2025, table 2.1 on home loans (in Romanian)",
+      "title": "Financial Stability Report, June 2025: home loans (table 2.1), wealth and deposits of households (section 2.2.1), in Romanian",
       "publisher": "National Bank of Romania",
       "year": 2025,
       "url": "https://www.bnr.ro/uploads/editor/211457983.pdf"
@@ -1951,6 +1937,41 @@
       "publisher": "OECD",
       "year": 2018,
       "url": "https://www.oecd.org/en/publications/2018/07/oecd-employment-outlook-2018_g1g8f61d/full-report/component-8.html"
+    },
+    {
+      "id": "eurostat-household-placements-2025",
+      "title": "What households add to deposits, funds and other financial assets each year, Romania, 2014 to 2025 (dataset nasa_10_f_tr)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/nasa_10_f_tr/default/table"
+    },
+    {
+      "id": "eurostat-household-accounts-2025",
+      "title": "Income, saving, investment and net borrowing of households, Romania, 2014 to 2025 (dataset nasa_10_nf_tr)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/nasa_10_nf_tr/default/table"
+    },
+    {
+      "id": "eurostat-household-wealth-2025",
+      "title": "Cash and deposits held by households, Romania, 2012 to 2025 (dataset nasa_10_f_bs)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/nasa_10_f_bs/default/table"
+    },
+    {
+      "id": "ancpi-bucharest-year-2025",
+      "title": "Property sales in 2025: 46,321 units in Bucharest",
+      "publisher": "Economedia (reporting ANCPI)",
+      "year": 2026,
+      "url": "https://economedia.ro/?p=314844"
+    },
+    {
+      "id": "english-housing-survey-2025",
+      "title": "English Housing Survey 2024 to 2025: how first-time buyers paid the deposit",
+      "publisher": "UK government",
+      "year": 2025,
+      "url": "https://www.gov.uk/government/statistics/chapters-for-english-housing-survey-2024-to-2025-headline-findings-on-demographics-and-household-resilience/chapter-2-housing-costs-and-affordability"
     }
   ],
   "assumptions": [
@@ -2094,8 +2115,8 @@
         "fractured",
         "managed"
       ],
-      "text": "Of the money left after basic costs, half of people save 20% or less. One in ten saves nothing, one in ten 60% or more. The rest goes on extras.",
-      "reasoning": "Romanian households as a whole save almost nothing: the saving rate was -0.4% of income in 2025 and below zero in most years since 2016 [eurostat-saving-rate-2025]. The typical employee does better: 9.1% of income in 2020, a year with fewer chances to spend [eurostat-median-saving-2020]. Surveys give more, a median saver of about 1,000 lei a month among the 58% who save [kruk-savings-2026]. About half of a typical income is left after basic costs, so 9% of income is about 20% of what is left."
+      "text": "Of the money left after basic costs, half of people keep 7% or less as lasting savings. One in ten keeps nothing, one in ten 28% or more. The rest goes on extras and on large things such as a car, repairs or a wedding.",
+      "reasoning": "Eurostat's saving rate for Romanian households, -0.4% in 2025 and below zero in most years [eurostat-saving-rate-2025], cannot be taken as it is. It is what remains when spending is taken from income, and undeclared income may be missing from it. The same accounts show households 125 billion lei short in 2025 [eurostat-household-accounts-2025] and at the same time 104 billion lei richer in financial assets after new debts [eurostat-household-placements-2025]. Counted from the money itself, they put aside 5.2% of income a year from 2019 to 2025. Cash and deposits grew from 167 to 511 billion lei from 2014 to 2025 [eurostat-household-wealth-2025], 1.9 times after inflation [eurostat-prices-2025]; at the end of 2025 they were about 26,800 lei for each inhabitant. They are held very unevenly: 0.6% of depositors own 28% of all deposits [bnr-stability-report-2025]. The median employee has 9.1% of income left over in 2020, 15.3% in 2015 and nothing in 2010 [eurostat-median-saving-2020], but much of that is spent later. The best-off fifth keeps the largest part, 33% in 2020 [eurostat-median-saving-income-2020], so a lower share for money at the top would go against the data, and one share is used for everyone. People in Bucharest earn more and may save more; no figure for the city was found."
     },
     {
       "id": "a-life-savings-return",
@@ -2259,8 +2280,8 @@
         "fractured",
         "managed"
       ],
-      "text": "Of the tenants who could pay for a home, about 19 in 100 buy one in a year.",
-      "reasoning": "About 30,000 units were sold in Bucharest in eight months of 2025 [ancpi-bucharest-2025], about 45,000 in a year, parking spaces included. If a quarter are not homes and half of the rest go to people without a home here, 17,000 homes with 1.7 adults each are 29,000 adults. About 16% of townspeople rent [colliers-tenants-2026] and about as many or more adults live with parents, together about 530,000. That gives 5.4%; buyers from outside the city bring it down to about 4%. That rate is used for tenants alone, because no figure separates them from people who live with parents. In the life model 20 to 23% of tenants can pay the deposit and the loan, so 4% of all tenants means about 19% of those who can."
+      "text": "Of the people without a home of their own who could pay for one, about 30 in 100 buy it in a year.",
+      "reasoning": "46,321 units were sold in Bucharest in 2025 [ancpi-bucharest-year-2025], parking spaces included. If a quarter are not homes and half of the homes go to people without one, 17,400 homes with 1.7 adults each are 29,500 adults, and about 22,100 without buyers from outside the city. About 16% of townspeople rent [colliers-tenants-2026] and about as many or more adults live with parents, together about 530,000. So about 4.2% buy in a year. Sales to owners who move or invest are left out; no Romanian figure gives their share, so the half is a guess. Some buyers could not pay alone: in England 31% of first-time buyers had help from family [english-housing-survey-2025]. That leaves 2.9%. In the life model about 9% of people without a home have the deposit and the income in a year, which gives about 30%. Fewer than 2.9% buy in the model, about 2%, because those who can pay buy soon and leave the group, and because nobody there gets help."
     },
     {
       "id": "a-life-long-courses",
