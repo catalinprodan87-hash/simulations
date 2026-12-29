@@ -26,14 +26,14 @@ function ownAnswer(lived: LifeView[], c: Character): boolean {
 /** What became of the rent or loan payment they told us, as far as it still says something about today's. */
 function answerWords(lived: LifeView[], c: Character): string[] {
   if (c.homePay === undefined) return [];
-  const { abroad, home: { tenure, spot, place } } = lived[lived.length - 1];
+  const { abroad, home: { tenure, place, ...home } } = lived[lived.length - 1];
   const told = `about ${eur(c.homePay)} a month in 2026`;
   if (!ownAnswer(lived, c)) {
     return when(tenure === 'loan' && c.home === 'loan', `The payment you told us, ${told}, was for your loan of that time. This is a new one, from when you bought your flat in ${PLACE_NAMES[place]}.`);
   }
   if (tenure === 'loan') return [`Your loan payment is your own answer: ${told}. It is fixed in lei, so inflation makes it smaller.`];
   if (abroad) return [];
-  const cheaper = spot === 'cheaper' ? ', and the move to a cheaper flat lowered it' : '';
+  const cheaper = home.cheaper ? ', and the move to a cheaper flat lowered it' : '';
   if (place === c.place) return [`Your rent is your own answer: ${told}. It moves with rents in the city${cheaper}.`];
   const [first, now] = [PLACE_NAMES[c.place], PLACE_NAMES[place]];
   return [`Your rent starts from your own answer: ${told}, in ${first}. For ${now} it is changed in proportion to the usual rents in ${first} and ${now}. It moves with rents in the city${cheaper}.`];
@@ -48,14 +48,10 @@ function soldIn(lived: LifeView[]): PlaceId[] {
   return [...new Set(lived.slice(from).map((v) => v.home.place))].filter((p) => p !== place);
 }
 
-/** A tenant who took a cheaper flat: the move from the flat of 2026 shows it. After selling or moving out, a rented flat starts at the usual rent. */
-const tookCheaper = (lived: LifeView[]) =>
-  lived.every((v) => v.home.tenure === 'rent' && !v.abroad) && lived[0].home.spot === 'start' && lived[lived.length - 1].home.spot === 'cheaper';
-
 /** What housing and energy cost a month. */
 function housing(lived: LifeView[], c: Character): Traced {
   const view = lived[lived.length - 1];
-  const { abroad, home: { tenure, spot }, household: { children } } = view;
+  const { abroad, home: { tenure, cheaper }, household: { children } } = view;
   if (tenure === 'parents' && !abroad) return { refs: numbers('cost.withParents'), lines: [] };
   const own = ownAnswer(lived, c);
   const owner = tenure === 'own' || tenure === 'loan';
@@ -66,7 +62,7 @@ function housing(lived: LifeView[], c: Character): Traced {
     refs: [
       ...ids(tenure === 'rent' && !abroad && !own, `rent.${view.home.place}`, ...when<LifeNumberId>(children.length > 0, 'rent.family')),
       ...ids(tenure === 'rent' && !abroad && own && view.home.place !== c.place, `rent.${c.place}`, `rent.${view.home.place}`),
-      ...ids(tenure === 'rent' && !abroad && spot === 'cheaper' && (own || tookCheaper(lived)), 'act.smaller.rent'),
+      ...ids(tenure === 'rent' && !abroad && cheaper === true, 'act.smaller.rent'),
       ...ids(tenure === 'loan' && !own, `price.${view.home.place}`, 'loan.rate', ...(today ? (['loan.leftToday', 'loan.yearsLeft'] as const) : (['loan.deposit', 'loan.years', ...sold.map((p) => `price.${p}` as const), ...when<LifeNumberId>(sold.length > 0, 'home.sellFees', 'home.buyFees')] as const))),
       ...ids(tenure === 'loan', 'cost.inflation'),
       ...ids(owner, 'cost.ownHome'),

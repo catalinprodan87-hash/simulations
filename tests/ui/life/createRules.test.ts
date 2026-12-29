@@ -2,7 +2,7 @@ import { PAY_RANGES, QUESTIONS, SAVINGS_RANGES, asked, toCharacter, withPlace, t
 import { realContext } from './realNumbers';
 import { randomCharacter } from '../../../src/ui/life/randomCharacter';
 import { homePayRanges, placeFacts } from '../../../src/ui/life/places';
-import { PLACE_IDS, type PlaceId } from '../../../src/life/numbers';
+import { PLACE_IDS, SECTOR_PEOPLE, type PlaceId } from '../../../src/life/numbers';
 import { loanToday } from '../../../src/life/engine/money';
 import { GENDERS, MATTERS, WORKS, WORK_KINDS, type Character } from '../../../src/life/types';
 
@@ -190,13 +190,13 @@ describe('randomCharacter', () => {
     expect(people.some((p) => p.pay === 0)).toBe(true);
   });
 
-  it('gives each neighbourhood the same chance, with a rent of that place', () => {
+  it('gives each neighbourhood the chance its sector has in the census', () => {
     const random = seeded(3);
     const people = Array.from({ length: 6000 }, () => randomCharacter(ctx, random));
     for (const p of PLACE_IDS) {
       const there = people.filter((c) => c.place === p);
-      expect(there.length / people.length).toBeGreaterThan(0.14);
-      expect(there.length / people.length).toBeLessThan(0.195);
+      const all = PLACE_IDS.reduce((sum, q) => sum + SECTOR_PEOPLE[q], 0);
+      expect(Math.abs(there.length / people.length - SECTOR_PEOPLE[p] / all)).toBeLessThan(0.02);
     }
   });
 
@@ -207,8 +207,9 @@ describe('randomCharacter', () => {
       const group = people.filter((p) => p.age >= from && p.age <= to);
       return group.filter((p) => p.ill).length / group.length;
     };
-    expect(share(18, 34)).toBeGreaterThan(0.015);
-    expect(share(18, 34)).toBeLessThan(0.075);
+    // As the model has it for Romania's cities today: about 1% at 18, 2.5% at 34, 67% at 75 and 85% at 90.
+    expect(share(18, 34)).toBeGreaterThan(0.005);
+    expect(share(18, 34)).toBeLessThan(0.04);
     expect(share(75, 90)).toBeGreaterThan(0.71);
     expect(share(75, 90)).toBeLessThan(0.83);
   });

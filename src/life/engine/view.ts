@@ -169,6 +169,7 @@ export function viewOf(run: Run, s: State): LifeView {
       tenure: s.tenure,
       place: s.place,
       spot: s.spot,
+      ...(s.cheaper && s.tenure === 'rent' ? { cheaper: true as const } : {}),
       ...(owns(s) ? { worth: priceIn(run, s.place, s.size, s.i) } : {}),
       owned: ownedShare(run, s, s.i),
       cost: m.home,

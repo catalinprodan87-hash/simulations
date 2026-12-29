@@ -8,18 +8,10 @@
 import { illShare } from '../src/life/engine/chances';
 import { newRun } from '../src/life/engine/state';
 import { luck, quantile } from '../src/life/luck';
-import { PLACE_IDS, type PlaceId } from '../src/life/numbers';
+import { PLACE_IDS, SECTOR_PEOPLE, type PlaceId } from '../src/life/numbers';
 import { MATTERS, WORK_KINDS, type Character, type Gender, type LifeContext, type LifeNumbers, type Matter, type Tenure, type WorkKind } from '../src/life/types';
 
 type Sex = 'man' | 'woman';
-
-/**
- * People of Bucharest by sector, census of 2021 (source bucharest-sectors-census-2021), each sector counted as its neighbourhood here.
- * The people played stand for Bucharest and Ilfov together, and Ilfov has no neighbourhood of its own: a rule of this report.
- */
-export const SECTOR_PEOPLE: Record<PlaceId, number> = {
-  aviatiei: 217367, obor: 291557, titan: 374737, berceni: 268018, rahova: 240288, 'drumul-taberei': 324994,
-};
 
 /** People on 1 January 2025, Bucharest-Ilfov, by five-year age group from 15-19 to 85 and over (demo_r_pjangroup). */
 const PEOPLE: Record<Sex, number[]> = {

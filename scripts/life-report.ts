@@ -9,12 +9,12 @@ import { fork } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { FUTURE_IDS, LAST_YEAR, YEARS, type FutureId } from '../src/data/schema';
-import { LIFE_NUMBERS, LIFE_NUMBER_IDS, PLACE_IDS, PLACE_NAMES, isMove, type ActionId, type LifeNumberId, type PlaceId } from '../src/life/numbers';
+import { LIFE_NUMBERS, LIFE_NUMBER_IDS, PLACE_IDS, PLACE_NAMES, SECTOR_PEOPLE, isMove, type ActionId, type LifeNumberId, type PlaceId } from '../src/life/numbers';
 import { newRun } from '../src/life/engine/state';
 import { start, viewOf } from '../src/life/engine/view';
 import { MATTERS, type Character, type LifeContext, type LifeView, type Matter } from '../src/life/types';
 import { MATTER_LABELS } from '../src/life/meters';
-import { SECTOR_PEOPLE, TYPICAL, cityPeople } from './life-people';
+import { TYPICAL, cityPeople } from './life-people';
 import { AGES, RATES, context, emptyDeaths, emptyRates, liveAll, illRatio, testActions, type AgeId, type Deaths, type Lived, type Rate, type RateId, type Tested } from './life-measure';
 
 const FILE = 'docs/mankind-2040/life-balance.md';

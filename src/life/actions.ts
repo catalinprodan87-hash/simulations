@@ -192,7 +192,7 @@ function moveWhy(to: PlaceId, view: LifeView, ctx: LifeContext): Said {
   const { place, tenure } = view.home;
   const [here, there] = [eur(m.here), eur(m.there)];
   const home =
-    m.what === 'price' ? (here === there ? `A flat like yours costs about ${there} there too` : `A flat like yours costs about ${there} there, and yours about ${here}`)
+    m.what === 'price' ? (here === there ? `The usual flat as large as yours costs about ${there} there, as it does in ${PLACE_NAMES[place]}` : `The usual flat as large as yours costs about ${there} there, and yours about ${here}`)
     : tenure !== 'rent' || view.abroad ? `The usual rent there is about ${there} a month${here === there ? ', as' : `, and ${here}`} in ${PLACE_NAMES[place]}`
     : here === there ? `Your rent would stay at about ${there} a month`
     : `Your rent would be about ${there} a month, not ${here}`;

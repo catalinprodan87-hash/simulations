@@ -21,6 +21,11 @@ export const PLACE_NAMES: Record<PlaceId, string> = {
   aviatiei: 'Aviației', obor: 'Obor', titan: 'Titan', berceni: 'Berceni', rahova: 'Rahova', 'drumul-taberei': 'Drumul Taberei',
 };
 
+/** People of Bucharest by sector, census of 2021 (source bucharest-sectors-census-2021), each sector counted as its neighbourhood here. */
+export const SECTOR_PEOPLE: Record<PlaceId, number> = {
+  aviatiei: 217367, obor: 291557, titan: 374737, berceni: 268018, rahova: 240288, 'drumul-taberei': 324994,
+};
+
 const avg = (unit: string, what: string): NumberSpec => ({ unit, spread: 'average', what });
 const ppl = (unit: string, what: string): NumberSpec => ({ unit, spread: 'people', what });
 

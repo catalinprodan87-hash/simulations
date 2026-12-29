@@ -1,7 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { PLACE_NAMES, type PlaceId } from '../life/numbers';
 import type { Size } from './camera';
-import { dotsOf, inAll, placeNames, placeSigns, type Spots } from './cityLabels';
+import { alongTrack, dotsOf, inAll, placeNames, placeSigns, type Spots } from './cityLabels';
 import { beside, drawn, frameOf, lighter, lineFacts, openSections, shifts } from './cityLines';
 import { useDark } from './media';
 import { INK, LOOKS, YOU } from './palette';
@@ -41,6 +41,7 @@ export function CityMap({ city, year, future, tone, home, abroad = false, withou
       river: city.river.map((r) => path(r.map(px))).join(''),
       sections: sections.map(({ line, isNew }) => ({ id: line.id, colour: line.colour, isNew, d: line.paths.map((p) => path(beside(p.map(px), side.get(p)! * (LINE + 0.6)))).join('') })),
       stations: sections.flatMap(({ line }) => line.stations.map((s) => ({ at: px(s.at), colour: line.colour }))),
+      track: sections.flatMap(({ line }) => line.paths.flatMap((p) => alongTrack(p.map((at) => { const [x, y] = px(at); return { x, y }; })))),
     };
   }, [city, frame, scale, future, year]);
 
@@ -75,7 +76,7 @@ export function CityMap({ city, year, future, tone, home, abroad = false, withou
     };
     const area = { left: 2, top: 2, right: size.width - 2, bottom: size.height - 2 };
     const stations = picture.stations.map(({ at: [x, y] }) => ({ x, y }));
-    const names = placeNames(city.places.map((p) => ({ id: p.id, ...point(p.at), ...measure(p.id) })), area, stations);
+    const names = placeNames(city.places.map((p) => ({ id: p.id, ...point(p.at), ...measure(p.id) })), area, stations, picture.track);
     const taken = [...names.values(), ...dotsOf(city.places.map((p) => point(p.at)))];
     const next = inAll(names, placeSigns(signs.map((s) => ({ id: s.id, line: s.line, ...measure(s.id), at: s.at.map(point) })), area, taken, stations));
     setSpots((old) => (old.size === next.size && [...next].every(([k, v]) => old.get(k)?.left === v.left && old.get(k)?.top === v.top) ? old : next));

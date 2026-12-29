@@ -4,7 +4,7 @@ import { vi } from 'vitest';
 import { FUTURE_IDS, YEARS, type FutureId, type Year } from '../../src/data/schema';
 import { PLACE_IDS, PLACE_NAMES } from '../../src/life/numbers';
 import { CityMap } from '../../src/scene/CityMap';
-import { dotsOf, placeNames, placeSigns } from '../../src/scene/cityLabels';
+import { alongTrack, dotsOf, placeNames, placeSigns } from '../../src/scene/cityLabels';
 import { beside, drawn, frameOf, lineFacts, openSections, shifts } from '../../src/scene/cityLines';
 import type { Rect } from '../../src/scene/labels';
 import { LOOKS } from '../../src/scene/palette';
@@ -115,6 +115,18 @@ describe('line colours', () => {
 });
 
 describe('names and signs on the map', () => {
+  it('sees a track at even distances, also across its bends', () => {
+    expect(alongTrack([{ x: 0, y: 0 }, { x: 18, y: 0 }, { x: 18, y: 18 }])).toEqual([{ x: 12, y: 0 }, { x: 18, y: 6 }, { x: 18, y: 18 }]);
+  });
+
+  it('puts a name on the side where it covers no track', () => {
+    const area = { left: 0, top: 0, right: 400, bottom: 400 };
+    const above = alongTrack([{ x: 100, y: 160 }, { x: 300, y: 160 }]);
+    const name = [{ id: 'a', x: 200, y: 200, w: 100, h: 40 }];
+    expect(placeNames(name, area, []).get('a')!.bottom).toBeLessThan(200);
+    expect(placeNames(name, area, [], above).get('a')!.top).toBeGreaterThan(200);
+  });
+
   const crosses = (a: Rect, b: Rect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
   const f = frameOf(city);
   // Problems are collected in a list: one check at the end is much quicker than thousands.
@@ -127,10 +139,11 @@ describe('names and signs on the map', () => {
     for (const future of ['managed', 'fractured'] as const) {
       const lines = lineFacts(city, future, 2036);
       const stations = lines.flatMap((l) => l.along.map(px));
+      const track = openSections(city, future, 2036).flatMap(({ line }) => line.paths.flatMap((p) => alongTrack(p.map(px))));
       for (const home of PLACE_IDS)
         for (const without of PLACE_IDS.filter((p) => p !== home)) {
-          const wide = (id: (typeof PLACE_IDS)[number]) => (id === without ? 138 : Math.max(id === home ? 76 : 44, PLACE_NAMES[id].length * 8 + 19));
-          const names = placeNames(city.places.map((p) => ({ id: p.id, ...px(p.at), w: wide(p.id), h: 44 })), area, stations);
+          const wide = (id: (typeof PLACE_IDS)[number]) => (id === without ? (width < 400 ? 92 : 138) : Math.max(id === home ? 76 : 44, PLACE_NAMES[id].length * 8 + 19));
+          const names = placeNames(city.places.map((p) => ({ id: p.id, ...px(p.at), w: wide(p.id), h: p.id === without && width < 400 ? 58 : 44 })), area, stations, track);
           const signs = placeSigns(lines.flatMap((l) => l.at.map((e, i) => ({ id: `${l.name}-${i}`, line: l.name, w: e.isNew ? 62 : 27, h: 19, at: [e.at, ...l.along].map(px) }))), area, [...names.values(), ...dots], stations);
           const say = (what: string) => problems.push(`${future}, home ${home}, without ${without}: ${what}`);
           const all = [...names, ...signs];

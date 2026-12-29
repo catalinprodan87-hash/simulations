@@ -30,14 +30,27 @@ const pushed = (r: Rect, area: Rect): Rect => {
 const dotOf = (p: Point): Rect => ({ left: p.x - DOT, right: p.x + DOT, top: p.y - DOT, bottom: p.y + DOT });
 const covered = (r: Rect, points: Point[]) => points.filter((p) => p.x > r.left && p.x < r.right && p.y > r.top && p.y < r.bottom).length;
 
-/** The best side for every name at once: none over another name or another dot, and as few stations covered as can be. */
-export function placeNames(names: Box[], area: Rect, stations: Point[]): Map<string, Rect> {
+/** Points at even distances along a track, to see how much of it something covers. */
+export function alongTrack(track: Point[], step = 12): Point[] {
+  const out: Point[] = [];
+  let rest = 0;
+  for (let i = 1; i < track.length; i++) {
+    const [a, b] = [track[i - 1], track[i]];
+    const long = Math.hypot(b.x - a.x, b.y - a.y);
+    for (let d = step - rest; d <= long; d += step) out.push({ x: a.x + ((b.x - a.x) * d) / long, y: a.y + ((b.y - a.y) * d) / long });
+    rest = (rest + long) % step;
+  }
+  return out;
+}
+
+/** The best side for every name at once: none over another name or another dot, and as few stations and as little track covered as can be. */
+export function placeNames(names: Box[], area: Rect, stations: Point[], track: Point[] = []): Map<string, Rect> {
   const dots = names.map(dotOf);
   const options = names.map((n, i) =>
     SIDES.map((side, k) => {
       const box = pushed(beside(n, n.w, n.h, side, 7), area);
       const onDots = dots.reduce((s, d, j) => s + (j === i ? shared(box, d) * 0.3 : shared(box, d)), 0);
-      return { box, cost: onDots * 20 + covered(box, stations) * 3 + k * 0.5 };
+      return { box, cost: onDots * 20 + covered(box, stations) * 3 + covered(box, track) * 1.5 + k * 0.5 };
     }).sort((a, b) => a.cost - b.cost),
   );
   let best: Rect[] = [];

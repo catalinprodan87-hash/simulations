@@ -41,6 +41,14 @@ describe('housing', () => {
   });
 });
 
+it('a cheaper flat is named also when the flat before it was not the first one', () => {
+  const owner = person({ home: 'own' });
+  const calm = testContext('managed', CALM);
+  const lived = (choices: Choices) => liveTo({ character: owner, seed: 'r' }, calm, choices, 2030).map((r) => r.view);
+  expect(ids(moneyRefs(lived({ 2026: 'sell' }), owner).refs)).not.toContain('act.smaller.rent');
+  expect(ids(moneyRefs(lived({ 2026: 'sell', 2028: 'smaller' }), owner).refs)).toContain('act.smaller.rent');
+});
+
 describe('housing after a move', () => {
   const calm = testContext('managed', CALM);
   const moved = (character: Character, choices: Choices, year = 2032) => liveTo({ character, seed: 'r' }, calm, choices, year).map((r) => r.view);

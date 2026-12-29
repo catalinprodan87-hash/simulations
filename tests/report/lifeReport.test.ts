@@ -2,10 +2,10 @@
 import { describe, expect, it } from 'vitest';
 import { illShare } from '../../src/life/engine/chances';
 import { newRun } from '../../src/life/engine/state';
-import { PLACE_IDS } from '../../src/life/numbers';
+import { PLACE_IDS, SECTOR_PEOPLE } from '../../src/life/numbers';
 import type { LifeNumberId } from '../../src/life/numbers';
 import type { LifeNumbers } from '../../src/life/types';
-import { SECTOR_PEOPLE, cityPeople } from '../../scripts/life-people';
+import { cityPeople } from '../../scripts/life-people';
 import { context, emptyDeaths, illRatio, liveAll, type Cell } from '../../scripts/life-measure';
 
 const ctx = context('managed');

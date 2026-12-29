@@ -280,14 +280,14 @@ describe('title, costs and why', () => {
     const [, costs, why] = said({ home: 'loan' }, 'berceni');
     expect(costs.text).toBe('About €6,400 in costs to sell your flat and buy one there, and what you owe on it, about €51,000, is paid off first; when the sale and your savings do not cover it all, a loan at 6% pays for what the sale does not.');
     expect(said({ home: 'own' }, 'berceni')[1].text).not.toContain('owe');
-    expect(why.text).toBe(`A flat like yours costs about €94,000 there, and yours about €102,000; the average trip to work takes ${minutes('berceni')} minutes each way, not ${minutes('titan')}.`);
+    expect(why.text).toBe(`The usual flat as large as yours costs about €94,000 there, and yours about €102,000; the average trip to work takes ${minutes('berceni')} minutes each way, not ${minutes('titan')}.`);
   });
 
   it('says nothing about the trip to work to someone whose working life is over, and says plainly when nothing changes', () => {
     expect(said({ age: 75, work: 'retired', pay: 700 }, 'rahova')[2].text).toBe('Your rent would be about €390 a month, not €490.');
     const same = calm({ 'rent.obor': mid('rent.titan'), 'commute.obor': mid('commute.titan'), 'price.obor': mid('price.titan') });
     expect(said({}, 'obor', same)[2].text).toBe(`Your rent would stay at about €490 a month; the average trip to work takes ${minutes('titan')} minutes each way, as from Titan.`);
-    expect(said({ home: 'own' }, 'obor', same)[2].text).toMatch(/^A flat like yours costs about €102,000 there too;/);
+    expect(said({ home: 'own' }, 'obor', same)[2].text).toMatch(/^The usual flat as large as yours costs about €102,000 there, as it does in Titan;/);
   });
 
   it('the amounts are those of the move itself', () => {

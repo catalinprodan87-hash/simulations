@@ -1,18 +1,13 @@
 /*
  * "Surprise me": a person to start from, who can be seen and changed. The spread of ages, work, money and households
- * here is only a way to get a consistent person; it is not a picture of Bucharest and feeds no result.
+ * here is only a way to get a consistent person, apart from the neighbourhood and illness; it is not a picture of Bucharest and feeds no result.
  */
 import { MATTERS, WORK_KINDS } from '../../life/types';
-import { PLACE_IDS } from '../../life/numbers';
+import { illShare } from '../../life/engine/chances';
+import { PLACE_IDS, SECTOR_PEOPLE } from '../../life/numbers';
 import type { Character, LifeContext, Tenure, Work } from '../../life/types';
 import { homePayRanges } from './places';
 import { MAX_AGE, MAX_CHILD_AGE, MIN_AGE, hasKind, paysForHome } from './questions';
-
-/*
- * How many in a hundred have a long-lasting illness that limits daily life, up to each age: the middle shares for
- * Romania written in the notes of the `illness.*` numbers in life.json. Under 25 takes the youngest share given.
- */
-const ILL_BY_AGE: [upTo: number, percent: number][] = [[34, 3.9], [44, 6.7], [54, 15], [64, 32], [74, 59], [MAX_AGE, 77]];
 
 /* Which of the ranges of the neighbourhood (0 is the lowest): around its usual rent, and around a usual payment of today's loans. */
 const RENTS = [1, 2, 2, 3, 3];
@@ -62,8 +57,9 @@ export function randomCharacter(ctx: LifeContext, random: () => number = Math.ra
     : age >= 40 ? pick([1, 2, 2] as const)
     : pick([1, 2, 2, 2] as const);
 
-  // The census counts people by sector, not by neighbourhood: no source says how many live in each of the six, so each is as likely.
-  const place = pick(PLACE_IDS);
+  // As likely as people live in its sector: how many live in the neighbourhoods themselves is not published.
+  let at = random() * PLACE_IDS.reduce((sum, p) => sum + SECTOR_PEOPLE[p], 0);
+  const place = PLACE_IDS.find((p) => (at -= SECTOR_PEOPLE[p]) < 0) ?? PLACE_IDS[PLACE_IDS.length - 1];
   const ranges = homePayRanges(ctx, place).map((r) => r.value);
 
   const partnerPay = partner ? pick([0, 650, 1000, 1500, 2300, 3650]) : 0;
@@ -73,7 +69,7 @@ export function randomCharacter(ctx: LifeContext, random: () => number = Math.ra
     const fits = (home === 'rent' ? RENTS : LOAN_PAYMENTS).map((at) => ranges[at]).filter((v) => v <= most);
     return fits.length ? pick(fits) : ranges[0];
   };
-  const ill = chance(ILL_BY_AGE.find(([upTo]) => age <= upTo)![1] / 100);
+  const ill = chance(illShare({ ctx, n: (id) => ctx.numbers[id].mid }, gender, age));
 
   const left = [...MATTERS];
   const matters = Array.from({ length: whole(2, 4) }, () => left.splice(whole(0, left.length - 1), 1)[0]);

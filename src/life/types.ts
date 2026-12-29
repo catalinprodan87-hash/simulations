@@ -89,6 +89,8 @@ export type LifeView = {
     /** The neighbourhood they live in; while abroad, the one they left and would come back to. */
     place: PlaceId;
     spot: HomeSpot;
+    /** They rent a flat they chose because it is cheaper than the one before. */
+    cheaper?: true;
     /** What the flat they own would sell for now, before costs; left out for everyone else. */
     worth?: number;
     /** Share of the home that is theirs, 0 to 100. */

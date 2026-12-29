@@ -91,7 +91,7 @@ export const illnessId = (age: number): LifeNumberId =>
   byAge(age, [[30, 'illness.under30'], [45, 'illness.30to44'], [60, 'illness.45to59'], [Infinity, 'illness.60plus']]);
 
 /** Falling ill within a year at this age, in the air of 2026 and without the effect of habits. */
-function illnessRate(run: Run, g: Gender, age: number): number {
+function illnessRate(run: Pick<Run, 'n'>, g: Gender, age: number): number {
   const women = run.n('illness.women');
   // The number compares women with the average, so men are as far on the other side of it.
   return (run.n(illnessId(age)) / 100) * byGender(g, women, 2 - women);
@@ -122,7 +122,7 @@ const illShares = new WeakMap<LifeContext['numbers'], Partial<Record<Gender, num
  * Share of people of this age who have a long-lasting illness today: the model's own yearly rates added up from 16. The published
  * shares (`illness.now…`) cover wide age groups, in which the share rises about tenfold from 45 to 64; the added-up shares fit them.
  */
-export function illShare(run: Run, g: Gender, age: number): number {
+export function illShare(run: Pick<Run, 'n' | 'ctx'>, g: Gender, age: number): number {
   const { numbers } = run.ctx;
   let kept = illShares.get(numbers);
   if (!kept) illShares.set(numbers, (kept = {}));
