@@ -54,7 +54,7 @@ describe('toCharacter', () => {
   it('leaves out what was not said and drops stale partner pay', () => {
     const c = toCharacter(done)!;
     expect(c).toEqual({
-      gender: 'woman', age: 40, work: 'office', pay: 1500, partner: false, partnerPay: 0, children: [], home: 'rent',
+      gender: 'woman', age: 40, work: 'office', pay: 1500, partner: false, partnerPay: 0, children: [], place: 'titan', home: 'rent',
       savings: 1000, matters: ['money'],
     });
     expect('parentsAlive' in c).toBe(false);
