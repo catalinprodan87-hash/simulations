@@ -1,7 +1,7 @@
 /* The start of a life, and what one year of it looks like from outside. */
 import type { LifeView } from '../types';
 import { lossChance, workNextYear } from './chances';
-import { familySize, freeHours, loanToday, moneyOf, ownedShare, priceIn } from './money';
+import { familySize, freeHours, loanToday, moneyOf, ownedShare, priceIn, socialHours } from './money';
 import { luckyKind, payIn } from './growth';
 import { OLDEST_PARENT, isKind, retireAge, yearOf, type Run, type State } from './state';
 
@@ -72,13 +72,13 @@ export function start(run: Run): State {
   };
   if (s.tenure === 'loan' || s.tenure === 'own') s.size = familySize(run, s);
   if (s.tenure === 'loan') Object.assign(s, loanToday(run, priceIn(run, s.size, 0), s.age));
-  s.startFree = freeHours(run, s, 0);
+  s.startFree = socialHours(run, s, 0);
   return s;
 }
 
 const level = (v: number) => Math.max(0, Math.min(100, v));
 
-function levels(run: Run, s: State, free: number, costs: number): LifeView['levels'] {
+function levels(run: Run, s: State, costs: number): LifeView['levels'] {
   const { n, w } = run;
   const i = s.i;
   const awayFade = (1 - n('level.fade') / 100) ** Math.max(0, s.yearsAbroad - 1);
@@ -89,7 +89,7 @@ function levels(run: Run, s: State, free: number, costs: number): LifeView['leve
     // The loss of the first years abroad fades.
     friends: level(
       n('friends.start') +
-        n('friends.perFreeHour') * (free - s.startFree) +
+        n('friends.perFreeHour') * (socialHours(run, s, i) - s.startFree) +
         n('friends.lonelinessPass') * (w.loneliness[i] - w.loneliness[0]) +
         (s.abroad ? n('friends.abroad') * awayFade : 0) +
         (s.remote ? n('act.remote.friends') : 0) +
@@ -139,6 +139,6 @@ export function viewOf(run: Run, s: State): LifeView {
     money: { income: m.income, home: m.home, energy: m.energy, living: m.living, left: m.left, savings: s.savings, oneOff: s.oneOff },
     free,
     health: { ill: s.ill },
-    levels: levels(run, s, free, costs),
+    levels: levels(run, s, costs),
   };
 }

@@ -638,5 +638,654 @@
     ],
     "text": "In 2026 about 4 million Romanian-born people live abroad, and about 3.5% of Romania's residents are international migrants (born abroad or foreign citizens).",
     "reasoning": "Estimates of the diaspora vary widely with the definition (born in Romania, Romanian citizens, or people of Romanian origin); about 4 million Romanian-born people abroad is a rough middle value, not a verified count. Residents born abroad include many people born in Moldova, plus foreign workers and Ukrainians under protection."
+  },
+  {
+    "id": "a-life-pay-bucharest",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "A job in Bucharest pays more than the same kind of work in the country: about 25% more in trades, transport, shops and services, 10% in public administration, 5% in schools and hospitals, and nothing more in IT. Office work gets what is left of the city average once the other kinds of work are counted.",
+    "reasoning": "Regional accounts for 2023 give pay per employee in the Bucharest region divided by the country [eurostat-regional-pay-2023] [eurostat-regional-employees-2023]: all work 1.64, manufacturing 2.08, construction 1.70, trade, transport and hotels 1.67, IT 0.88, public work, schools and health together 1.22. Those ratios are too high as a level, because the monthly pay survey gives only 1.28 for all work [ins-pay-bucharest-sep-2026] and head offices are counted in the capital. Scaled by 1.28 / 1.64 they are 1.62, 1.33, 1.30, 0.69 and 0.95. The values used lie between the scaled ratios and 1. Shares of jobs, set after the 2025 survey for the region [eurostat-regional-jobs-2025] (industry 10%, construction 8, trade, transport and hotels 34, IT 9, public work, schools and health 19): office 22, IT and engineering 12, trades 15, transport 7, care 6, education 5, services 26, public 7. The split inside its groups is an estimate."
+  },
+  {
+    "id": "a-life-pay-spread",
+    "theme": "wealth-inequality",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "In trades and transport pay is spread as among skilled manual workers in the whole country. In offices, IT and care it is spread widely, in schools and public administration narrowly, because pay there follows a grid.",
+    "reasoning": "Pay survey of 2022, full-time employees [eurostat-pay-spread-2022]. Skilled manual workers: lowest tenth 556, middle 834, highest tenth 1,497, average 948 euros gross. Non-manual workers: 562, 1,196, 2,806 and 1,523. The second group covers shop staff and managers at once, a log spread of about 0.63; inside one kind of work it must be smaller: 0.50 for office, IT and care, 0.40 for public administration and 0.35 for education."
+  },
+  {
+    "id": "a-life-growth-to-pay",
+    "theme": "wealth-inequality",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About 80% of the growth in output per person reaches pay after inflation.",
+    "reasoning": "In Romania pay grew nearly twice as fast as productivity over the last decade [oecd-survey-romania-2026], a catch-up that cannot go on for good. In richer countries productivity outgrew the pay of the middle worker in 15 of 24 countries [oecd-decoupling-2017]. 80% lies between them, nearer to the second. Low 60%, high 110%."
+  },
+  {
+    "id": "a-life-ai-pay",
+    "theme": "ai",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Pay in kinds of work that AI can take over more than average falls behind, pay in the others gets ahead. For 100 points more exposure than the average, the gap is about 14% when machines take over 10 more points of all tasks. Office work, 17 points above the average, falls behind by about 2.4%.",
+    "reasoning": "The effect on the average worker is already in the growth of each future, so only the difference between kinds of work is counted here. Both studies compare groups with each other. US 1980-2016: 10 points more of a group's tasks lost to machines went with 13 to 14% lower pay [acemoglu-restrepo-2022]. When 10 points of all tasks move to machines, work with 100 points more exposure loses about 21 points more (10 / 0.48, the average exposure), which gives 28%. Danish registers find no difference between more and less exposed workers after two years [humlum-vestergaard-2025]. 14% is halfway."
+  },
+  {
+    "id": "a-life-ai-exposure",
+    "theme": "ai",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "The share of tasks AI and machines could take over is about 65% in office work, 50% in transport and in shops and services, 45% in IT and in public administration, 35% in trades and in care, and 25% in education.",
+    "reasoning": "Published figures measure different things. McKinsey counts working time that could technically be automated: 87% in office support, 43% in health [mckinsey-occupations-2023]; 73% in hotels and food, 60% in manufacturing, 53% in retail [mckinsey-automation-2017]; 37% in public administration [mckinsey-front-runners-2017]. Goldman Sachs counts tasks generative AI alone could do: 46% in office support, 6% in construction [gs-genai-gdp-2023]. PwC counts jobs at high risk: 52% in transport, 34% in retail, 21% in health, 8% in education [pwc-robots-2018]. The middle value lies between them. For IT and education no single figure could be confirmed, so those two are guesses. Weighted by the jobs in the city it comes to about 48%, close to the 46% for all work."
+  },
+  {
+    "id": "a-life-ai-job-loss",
+    "theme": "ai",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "The risk of losing a job rises more in kinds of work that AI can take over more than average, and less in the others. For 100 points more exposure than the average, the risk rises by about 30% more when machines take over 10 more points of all tasks.",
+    "reasoning": "The effect on the average worker is already in the unemployment of each future, so only the difference between kinds of work is counted here. The one study with full registers of job loss is Swiss: from late 2022 to 2026 job loss rose 27 to 31% more in occupations at the 90th than at the 10th percentile of exposure, 50 points apart [dorn-ai-unemployment-2026]. In about four years machines took over roughly 10 points more of all tasks, at the pace employers report [wef-foj-2025]. That gives 58% for 100 points. Switzerland uses AI more than most of Europe and protects jobs less, and Danish registers show no effect on work or pay after two years [humlum-vestergaard-2025]. 30% is about halfway between zero and 58%."
+  },
+  {
+    "id": "a-life-job-loss-age",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "People under 30 lose their job about 1.7 times as often as the average, people from 50 about 0.75 times as often. Public work ends a bit less than half as often.",
+    "reasoning": "Unemployment is 15.4% at 15-29 and 3.8% at 55-74, against 6.1% overall [eurostat-unemployment-age-2025]. The young figure includes people who never had a job, so the ratio of 2.5 is cut to 1.7. For older people a ratio of 0.62, and a chance of finding work of about 0.8 of the average, give 0.5; many of them are farmers who are rarely counted as unemployed, and the OECD finds higher rates among the oldest employees [oecd-displaced-2013], so 0.75. In other countries private jobs end two to three times as often as public ones [iza-public-private-2023]."
+  },
+  {
+    "id": "a-life-job-loss-rate",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About 1.1 in 100 employees in Bucharest lose their job in a year without choosing to and are out of work after it.",
+    "reasoning": "No count of dismissals exists for the city. The rate follows from two facts: 3% unemployment and about 35% of people out of work finding work within a year. In steps of one year the flows balance at 3 x 0.35 / 97 = 1.1%. It fits the labour force survey, where 0.5 to 0.9% of employed Romanians were unemployed a year later [eurostat-yearly-moves-2025], which misses people who found a new job in between."
+  },
+  {
+    "id": "a-life-new-job-pay",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "After losing a job, half of the people who find a new one earn at least 6% less than before. One in ten loses 30% or more, one in ten gains 12% or more.",
+    "reasoning": "In Estonia, the closest country studied, new jobs paid no less on average [iza-wol-displacement]. In western Europe earnings are 10 to 30% lower five years on, but part of that is time without work [bertheau-job-loss-2022], which the model counts separately. The middle lies between them; the spread is a guess guided by the 37% who move down and 28% who move up when they change occupation [bachmann-occupations-2019]."
+  },
+  {
+    "id": "a-life-basic-costs",
+    "theme": "way-of-living",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Basic costs of one adult are the decent-life basket without housing, utilities and savings, and with half of clothing, education, culture and holidays. Building charges that tenants pay too (water, cleaning, lift, about 35 euros) are added.",
+    "reasoning": "The basket of September 2026 has its own table for one adult [fes-basket-2026]. The other half of clothing, culture and holidays counts as extras, paid from the money left. People on low pay live on less than this, so the low value leaves those three and new equipment out. The high value is the full basket plus 10% for prices in Bucharest, which is a guess. The building charges are an estimate."
+  },
+  {
+    "id": "a-life-own-home-cost",
+    "theme": "cities-housing",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Repairs of a flat cost its owner about 0.5% of its price a year on average.",
+    "reasoning": "The common rule of 1% a year [flat-yearly-cost-2026] is advice, not a measurement. In blocks the outside is shared and partly paid by the city, and many repairs are put off. Half of the rule is used, with the full rule as the high value."
+  },
+  {
+    "id": "a-life-parents-share",
+    "theme": "way-of-living",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "An adult living with parents pays about 80 euros a month towards the home: roughly a third of energy and building costs plus some help with the household.",
+    "reasoning": "No Romanian amount was found. In the US 72% of young adults living with a parent pay something [pew-parents-2024]. A third of about 80 euros of energy and 75 euros of flat costs is about 50 euros; 30 euros are added for shared household costs. Some pay nothing."
+  },
+  {
+    "id": "a-life-saved-share",
+    "theme": "wealth-inequality",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Of the money left after basic costs, half of people save 20% or less. One in ten saves nothing, one in ten 60% or more. The rest goes on extras.",
+    "reasoning": "Romanian households as a whole save almost nothing: the saving rate was -0.4% of income in 2025 and below zero in most years since 2016 [eurostat-saving-rate-2025]. The typical employee does better: 9.1% of income in 2020, a year with fewer chances to spend [eurostat-median-saving-2020]. Surveys give more, a median saver of about 1,000 lei a month among the 58% who save [kruk-savings-2026]. About half of a typical income is left after basic costs, so 9% of income is about 20% of what is left."
+  },
+  {
+    "id": "a-life-savings-return",
+    "theme": "wealth-inequality",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Savings lose about 0.5% of their value a year after inflation and tax, because about half of the money sits in current accounts that pay almost nothing.",
+    "reasoning": "In July 2026 current accounts held 47% of the bank savings of households and paid 0.51% in lei; term deposits paid 5.03% [bnr-bulletin-jul-2026]. Prices rose 8.2% in that month [eurostat-prices-monthly-2026]. The central bank expects inflation near 2.5% in 2028 [bnr-inflation-nov-2026]. With term deposits near 4.5% later, the mix pays about 2.4% after tax against 2.9% inflation. Someone who keeps everything in term deposits gains about 1%."
+  },
+  {
+    "id": "a-life-prices-follow-rents",
+    "theme": "cities-housing",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Over the years to 2040 home prices follow rents one to one.",
+    "reasoning": "From 2015 to 2025 rents in Romania rose 57% [eurostat-prices-2025] and home prices 65% [eurostat-home-prices-2026]: prices moved 1.1 times as much as rents. Across 18 rich countries they also move together over the long run [rents-prices-oecd-18]. In single years they drift apart: prices rose 12% in the year to mid-2026, faster than rents."
+  },
+  {
+    "id": "a-life-loan-rate",
+    "theme": "cities-housing",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "A home loan in lei costs about 5.75% a year on average until 2040, the same as today.",
+    "reasoning": "New loans cost 7.05% at the end of 2022, 6.82% in 2023, 6.01% in 2024, 5.77% in 2025 and 5.75% in July 2026 [bnr-bulletin-jul-2026]. The central bank expects inflation to fall to 2.5% by 2028 [bnr-inflation-nov-2026], which would pull rates down; high public debt and further price shocks would push them up. No forecast to 2040 exists. With 2.9% inflation it means about 2.8% a year after inflation."
+  },
+  {
+    "id": "a-life-course-learning",
+    "theme": "education",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Finishing a year-long course adds about 8 points to learning on a scale of 0 to 100.",
+    "reasoning": "No study uses such a scale. 8 points is set below half of one of the five worded levels (20 points each), because a course fills one year and covers one field."
+  },
+  {
+    "id": "a-life-course-effect",
+    "theme": "education",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "A finished course raises pay by about 1% on average and hardly changes the risk of losing the job.",
+    "reasoning": "A trial that gave Swiss adults course vouchers by lot found no average effect on earnings or jobs after a year [schwerdt-vouchers-2012], although few people used the voucher because of it. Studies that compare people who train with those who do not give 2.6% per course, and less when they correct for who takes part [haelermans-borghans-2012]. The middle is about halfway between zero and 2.6%. The spread between people is a guess: some lose working time and gain nothing, some move to a better job."
+  },
+  {
+    "id": "a-life-switch-works",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Of people who try to move to another kind of work, about 8% manage it within a year.",
+    "reasoning": "In Europe 3% of workers change occupation in a year, but only 0.5% in Romania, the lowest of all countries studied [bachmann-occupations-2019]. People who search are about six times as likely to move as those who do not [ecb-job-search-2026]. That gives 3% with the Romanian rate and 18% with the European one. The Romanian survey probably misses some moves and Bucharest has more kinds of work, so a value between the two is used, nearer to the Romanian one."
+  },
+  {
+    "id": "a-life-raise-works",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Of employees who actively look for a better job for a year, about 13% change employer. The new job pays about 6% more in the middle case, a few percent less for one in ten, and hours stay the same on average.",
+    "reasoning": "About 1% of employed Romanians change job from one quarter to the next [eurostat-job-to-job-2025], 3 to 4% a year. In Europe 13% of employees search, and they are six times as likely to move [ecb-job-search-2026]. That gives 11 to 15% for searchers. Bucharest is not more mobile than the country: 3.6% of its employed people had been in the job for less than a year in 2025, against 4.7% in Romania [eurostat-new-jobs-2025]. Pay rises on moving by choice are published for other countries [ireland-job-switchers-2024] [oecd-career-choices-2024]; the spread and the change in hours are guesses."
+  },
+  {
+    "id": "a-life-new-job-risk",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "In the first year with a new employer the risk of losing the job is about 2.5 times the later risk.",
+    "reasoning": "In Spain jobs up to two years old end 3.4 times as often as older ones [bde-job-destruction-2015], but Spain has many fixed-term contracts and few Romanians do. Trial periods and shorter notice still make new jobs less safe in Romania."
+  },
+  {
+    "id": "a-life-four-days",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About 45% of people who ask for four days a week with less pay get it.",
+    "reasoning": "Where the law gives a right to ask, 60 to over 90% of requests are granted [flexible-work-rights-eu]. In Romania the employer only has to consider the request where possible [ro-labour-code-107] and part-time office jobs are rare. No Romanian count of requests exists, so the value is set below all three countries."
+  },
+  {
+    "id": "a-life-remote",
+    "theme": "way-of-living",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About 40% of people in office, IT, public or school work who ask to work from home get it, usually for two days a week. Working at home two days takes about 2 points off closeness to friends.",
+    "reasoning": "Large office companies mostly allow some days at home [colliers-office-2026], but only 3.6% of all employed Romanians ever work from home [eurostat-home-working-2025], and schools and public offices rarely offer it. 40% lies between the two. Fully remote staff report loneliness more often than on-site staff, 25 against 16%, and mixed schedules lie in between at 21% [gallup-remote-loneliness-2024]. People who work at home also differ in other ways, so about half of the 5-point gap is used."
+  },
+  {
+    "id": "a-life-moving-cost",
+    "theme": "cities-housing",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Moving to another rented flat costs about 460 euros: the movers and part of an agency fee.",
+    "reasoning": "Agencies ask up to one month of rent [renting-costs-2026], some ask half and some flats are let without one, so about 280 euros is used for a flat of about 410 euros. The deposit is not counted because it comes back."
+  },
+  {
+    "id": "a-life-insulate",
+    "theme": "energy",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "The outside wall of a two-room flat is about 30 m² and its windows about 7 m². Insulating both cuts heating by about a fifth, the same as in measured homes elsewhere.",
+    "reasoning": "Dutch bills show about 19% less gas after insulation, and measured savings are often a third to a half of the promised ones [dutch-insulation-2026]. Heating is about 40% of the yearly energy bill of a flat here, the rest is electricity and hot water, which insulation does not change. Many blocks in Titan are already insulated, so for some flats the saving is close to nothing."
+  },
+  {
+    "id": "a-life-budget-keeping",
+    "theme": "way-of-living",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About 30% of people who start a budget still keep it after a year. They spend about 2% less on basic costs.",
+    "reasoning": "In a test with 9,035 users of a money app those who set a budget did not spend less than before, and use faded over the weeks [irrational-labs-budgeting]. The people who go on for a year are a more motivated group, so a small cut is allowed for them. No study followed Romanians."
+  },
+  {
+    "id": "a-life-side-business",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "A small business on the side costs about 1,000 euros to start, takes about 9 hours a week and brings about 180 euros a month after tax in the middle case. One in ten loses a little money each month.",
+    "reasoning": "British surveys report averages of 368 to 470 pounds a month [uk-side-hours-2025] [monzo-side-2026]; surveys of people who already have such a business miss those who stopped, and an average is above the middle person. At Bucharest pay, 9 hours is about a quarter of a working week: 0.225 of about 1,150 euros is 260 euros, but the self-employed in Romania earn only about half as much as employees [self-employed-income-eu], which gives about 130. 180 lies between them."
+  },
+  {
+    "id": "a-life-buyers",
+    "theme": "cities-housing",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Each year about 4 in 100 Bucharest adults who rent or live with parents buy a home.",
+    "reasoning": "About 30,000 units were sold in Bucharest in eight months of 2025 [ancpi-bucharest-2025], about 45,000 in a year, parking spaces included. If a quarter are not homes and half of the rest go to people without a home here, 17,000 homes with 1.7 adults each are 29,000 adults. About 16% of townspeople rent [colliers-tenants-2026] and about as many or more adults live with parents, together about 530,000. That gives 5.4%; buyers from outside the city bring it down to about 4%."
+  },
+  {
+    "id": "a-life-long-courses",
+    "theme": "education",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About 2 in 100 adults finish a longer job training course in a year.",
+    "reasoning": "25.6% of Romanian adults took part in some learning in twelve months, 1.4% in formal education [eurostat-adult-learning-2022]. Other courses are short, 40 hours on average [eurostat-learning-hours-2022]. If lengths thin out evenly around that average, about 8% of these courses last more than 100 hours."
+  },
+  {
+    "id": "a-life-pay-luck",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Besides the growth everyone shares, one person's pay moves by up to 8% a year either way for eight people in ten.",
+    "reasoning": "Across Europe 25% of workers fall and 22% rise by a tenth of the pay scale in a year; counting changes of more than 5% in real pay instead gives nearly the same shares [bachmann-occupations-2019]. That means a spread of about 7%. The figure includes people who changed job or hours and errors in the answers, so 6% is used for people who stay. In Romania 15% moved down and 19% up in 2025 [eurostat-labour-income-moves-2025]."
+  },
+  {
+    "id": "a-life-job-finding",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About 35 in 100 people out of work find work within a year.",
+    "reasoning": "Official figures for Romania lie far apart. Of people unemployed in one year, 11 to 21% have work a year later in the labour force survey [eurostat-yearly-moves-2025] and 35 to 43% in the income survey [eurostat-silc-moves-2025]. By quarter, 8 to 15% of those out of work for less than a year find work [eurostat-quarterly-job-finding-2025], about 39% over four quarters. In the Bucharest region fewer people are unemployed, but they stay so longer: about 52% for a year or more, against 36% in the country [eurostat-regional-long-unemployment-2025] [eurostat-long-unemployment-2025]. Cut in that proportion, 40% becomes 30%. The regional sample is small, so the value is halfway, 35%."
+  },
+  {
+    "id": "a-life-pension-rise",
+    "theme": "wealth-inequality",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "In one year out of three pensions are not raised at all and lose that year's inflation. In the other years they are raised by inflation plus about 60% of the real growth of pay.",
+    "reasoning": "The record since 2010 has six years without a rise in eighteen [pension-point-history] [pension-freeze-2021] [pension-freeze-2026]. The law gives inflation plus half of the real growth of pay, but over 2009-2025 the other years brought more, about 78% of that growth [eurostat-net-pay-history-2025] [eurostat-prices-2025], partly to make up for the frozen years. 60% lies between the law and the record. Using 50% together with the freezes would leave out those larger rises. The rise of January 2027 is 7.3%, the inflation of 2025 [pension-rise-2027]."
+  },
+  {
+    "id": "a-life-least-spending",
+    "theme": "way-of-living",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "People whose money has run out live on about 62% of the usual basic costs.",
+    "reasoning": "The lowest income fifth spends 63% as much per adult as the average household [eurostat-spending-fifths-2020]. In money of 2026 and without housing and energy that is about 230 euros a month, 60% of the basic costs used here. Both ways give nearly the same. Someone with no income at all may spend less, with help from relatives that no survey counts."
+  },
+  {
+    "id": "a-life-debt",
+    "theme": "wealth-inequality",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "A consumer loan costs about 10.5% a year with fees until 2040, as today. The most people can owe is a loan whose payments take 40% of net income for five years, about 18 months of income.",
+    "reasoning": "With fees, new consumer loans cost 14.1% at the end of 2022, 13.1% in 2023, 11.0% in 2024, 11.4% in 2025 and 10.6% in July 2026 [bnr-bulletin-jul-2026]. No forecast exists. The limits are 40% of net income [bnr-loan-limits-2019] and five years [bnr-consumer-loan-years]; it could not be confirmed that the five years still apply, but banks still compare offers over that time. Banks lend less to people with low or unsteady pay, and nothing to most people without work."
+  },
+  {
+    "id": "a-life-pay-age",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Pay starts about 22% below the average of the kind of work, then grows about 2.6% a year faster than average pay until 30, 0.9% faster between 30 and 44, and 0.2% slower from 45.",
+    "reasoning": "The pay surveys of 2002 to 2022 [eurostat-pay-spread-2022] [eurostat-pay-by-age-2022] allow the same generation to be followed instead of comparing young and old in one year, which would mix age with less schooling among older people. This matters: in Russia pay looks flat with age in any single year but grows with experience once generations are separated [chernina-gimpelson-2022]. At least a third of early pay growth in the US came from changing jobs [topel-ward-1992]; the model counts such moves apart, but Romanians change jobs rarely, so half of that third is taken off. The groups are averages, not the same persons: people who stop working early are missing after 50."
+  },
+  {
+    "id": "a-life-illness",
+    "theme": "health",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "A long-lasting illness that limits daily life starts each year in about 0.25% of healthy people under 30, 0.3% at 30-44, 1.8% at 45-59 and 5.7% from 60. It does not go away again in these lives, so the rates are net: new cases minus recoveries.",
+    "reasoning": "The measure is the European survey question on being limited by a health problem for at least six months, 'somewhat' or 'severely', so it includes milder cases; severe limits alone are 1.2% of people of 16-64 and 8.9% from 65 in 2025 [eurostat-limits-ro-2025]. No yearly rate of new cases by age was found for Romania. The share limited fell from 15.7% to 6.9% at 16-64 and from 74.8% to 56.8% from 65 between 2023 and 2024 because the survey changed, not because health did; healthy life years rose from 59.2 to 65.0 in the same step [eurostat-healthy-years-ro]. The middle aims between the two surveys, because nothing found says which is nearer the truth. Yearly rates from 16 (0.6% limited at the start) then give 12% of people of 16-64. Started at 25 with nobody ill, they give 6% at 45, 28% at 60, 70% at 75 and 22% as the average over 25 to 75. Recovery: the rates are set to the share of people limited, so recoveries are already taken off and the real number of new cases is higher. Deaths: ill people die earlier, which lowers the real share, and the model gives everyone the same risk of dying; that is also inside the net rates. A life that starts at 60 or later starts without illness, although a third to a half of people of that age already have one."
+  },
+  {
+    "id": "a-life-illness-work",
+    "theme": "health",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "After a long-lasting illness about 7% of people stop working within a year. Those who go on working earn about 4% less for the middle person, nothing less for one in ten, and 20% less or more for one in ten.",
+    "reasoning": "The studies are from other countries and measure sudden hospital stays, accidents or diagnosed disease, not limits in daily life: 7 points less employment and 5% less income in the Netherlands [garcia-gomez-2013], 3 points less employment in Ireland [tilda-shocks-2026], 7 to 15 points more early exit from work in Europeans from 55 up [share-chronic-exit-2026], and 5% lower pay on return, 2.5% after one to two years, after mild accidents in Hungary [biro-accident-2023]. The gap in employment is much larger in Romania (51% against 74%) [ro-disability-strategy-2022], which may mean that people there lose work more often after an illness, or only that they had less work before; no study separates the two. How far people differ in lost pay is a judgement."
+  },
+  {
+    "id": "a-life-separation",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About 1.4% of couples under 40 and 0.6% of couples over 40 part in a year, married or not.",
+    "reasoning": "Bucharest's divorces (2,117 in 2024) [ins-divorce-bucharest-2024] are 0.61% of its married couples [eurostat-census-marital-2021]. Divorces are placed by age with the national ages (average 40.3 for women and 43.9 for men, most at 35-39) [ins-divorce-age-2025]: about 45% under 40, which is an estimate. In the census 29% of married people in Bucharest-Ilfov are under 40 [eurostat-census-marital-region-2021]. That gives 0.94% and 0.48%. How many couples are unmarried is uncertain: the 2021 census puts 59% of Bucharest's couples under 30 and 35% at 30-49 in a consensual union [eurostat-census-family-2021], but it also finds only 472,000 of the 690,000 married residents in a married couple, so it probably mixes the two up; and in a household survey only 4% of children living with two parents in Romania have unmarried ones [eurostat-children-parents-ro-2025]. A quarter under 40 and a tenth over 40 are used, parting three times as often as married ones; the range over 16 countries is 1.5 to 5 times [liefbroer-unions-2006]. Marriages that end without a divorce are not added. The number of divorces is falling: 22,715 in Romania in 2023 and 20,692 in 2024 [eurostat-divorce-duration-ro]."
+  },
+  {
+    "id": "a-life-partner",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "In a year about 6.5% of single people under 40 and 1.3% of those over 40 start living with a partner. It happens by chance, at the same rate for everyone in the age band.",
+    "reasoning": "No yearly rate is published for Romania. The rates are set so that, with the separation rates, the share living with a partner is close to the 2021 census for Bucharest-Ilfov: 40% at 25-29, 54% at 30-34, 60% at 35-39 and 63 to 65% from 40 to 64 [eurostat-census-family-region-2021]. They give 43, 56, 65 and 69%. The model is left a little higher because legally married people (55% at 30-34, 60 to 62% from 35 to 64) [eurostat-census-marital-region-2021] are nearly as many as people counted in any couple, so some couples are missing from the count. First marriages give a second look: 9% of never-married men and 11 to 13% of never-married women of 25-34 married in 2024 [eurostat-first-marriage-rates-ro]. That is higher than 6.5%, but it is the peak age and leaves out divorced people; under 25 and from 35 it is lower. One rate for 18 to 39 is therefore too low around 25-34 and too high before and after. Over 40 the same holds: too low at 40-49, too high from 60. Men and women get the same rate, although after 60 many more women than men live alone."
+  },
+  {
+    "id": "a-life-births",
+    "theme": "natality",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "In Bucharest about 14% of couples have a child in a year when the woman is under 30, 12% at 30-34, 6.2% at 35-39 and 1.5% at 40-44.",
+    "reasoning": "Births by age are published for Bucharest-Ilfov [eurostat-births-by-age-bucharest], and women living with a partner by age in the 2021 census [eurostat-census-family-region-2021]. Two judgements remain: 5% of births are to women who do not live with a partner, and the census misses about 7% of couples. With the model's own share of women in couples the rates give about 1.06 births per woman from 18 to 44 in couples, and a little under 1.2 with births outside them and before 20; 1.23 was published for 2024 [eurostat-fertility-bucharest-2024]. The published number fell from 1.65 in 2022; if it goes on falling, these rates are too high. The rate under 30 is high because few women of that age live with a partner and many of those who do are about to have a child."
+  },
+  {
+    "id": "a-life-maintenance",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "A parent living apart pays about 20% of net pay for one child, 27% for two and 40% for three or more, about four fifths of the legal ceiling.",
+    "reasoning": "The Civil Code sets ceilings of a quarter, a third and a half of net income [civil-code-529]. Courts can set less, and some parents pay less or nothing. No statistics on amounts awarded or paid were found. The middle is a judgement, and it can be too high if non-payment is common."
+  },
+  {
+    "id": "a-life-child-pay",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "A birth lowers a mother's pay by about 13% on average over the next ten years and leaves a father's unchanged.",
+    "reasoning": "The number combines time out of work and lower pay, because the model has no other place for a mother's years out of work. Jobs: women with and without children are compared within the same education [eurostat-mothers-work-2025], and half and half with a degree and with high school, as in Bucharest [eurostat-education-bucharest-2025]. This still compares different women, not the same woman before and after; event studies that correct for that also find lasting falls in most countries [child-penalty-atlas], and in Finland too [iza-motherhood-2025]. Without looking at education the fall would seem much larger (75.6% with no child, 61.2% with two), because women with less education have more children and less work. Pay: about 4% less per child on average, more in Central and Eastern Europe [motherhood-meta-2020]. With a degree the total is nearer 7%, with high school nearer 18%. Lower pay during parental leave is not counted. Two births count twice."
+  },
+  {
+    "id": "a-life-time",
+    "theme": "way-of-living",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "A week has 168 hours. After 78 for sleep, meals and care, 40 for work, about 6 for the way to work and housework, a woman in a full-time job keeps about 21 free hours and a man about 31. With a child under 7 that is about 12 and 27.",
+    "reasoning": "Check against time diaries: employed women in Romania had 20 hours of free time a week in 2010 and employed men 27.5 [eurostat-time-work-2010]. Couples with a child under 6 had 19 and 26, but those mothers worked for pay only 16 hours a week on average [eurostat-time-household-2010]; at full-time work the same data give about 12. All women and men have more free time now than in 2010 [ins-time-use-2025], and men's diaries hold about 4 hours more work than the usual 40, so men come out a little high. The hours for a child are net: what a parent loses in free time, not all the hours of care. In Romania a small child adds 13 hours of family work to a mother's week at equal paid work, but only 9 come out of her free time; the other 4 come out of sleep and personal care. For a father it is 5 and 4. Housework here includes travel for the home. The 2010 round is the newest with these groups for Romania, and the sum assumes that paid work costs mothers the same free time as other women. The housework of retired people is higher than here."
+  },
+  {
+    "id": "a-life-sport",
+    "theme": "health",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "People who keep up running or similar twice a week have about 11% less risk of a long-lasting illness.",
+    "reasoning": "Trials draw lots, so they are not misled by healthier people choosing to exercise. The two best trial results are far apart: 18% less walking disability in people of 70-89 who already had some limits [life-trial-2014], and 4% fewer deaths, not statistically certain, in 29 trials of more than a year, with no fall in new heart disease [ballin-2021]. The middle is taken. It may be too low for people who really keep it up, because trials also count those who stop, and too high for younger people, for whom no trial measures this. Injuries are not counted separately."
+  },
+  {
+    "id": "a-life-level-scale",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Family, friends, learning and feeling safe are kept as a level from 0 to 100, shown as five words. The same rule is used for all four: people differ with a standard deviation of 20 points, below 40 is low, 50 is the middle and 60 is high. An effect from a study, given in standard deviations, is multiplied by 20. Where only a share of people is known, the average level is the one that puts that share on the right side of the matching line.",
+    "reasoning": "The standard deviation of life satisfaction in Romania is 1.99 on a scale of 0 to 10 [wdh-romania-2021], which is 20 points on a scale of 0 to 100. No survey measures these four levels on one scale, so they are judgements with a real anchor each. Where a study gives an average effect but not how much people differ around it, the individual effect is taken to differ with a standard deviation of 6 points (0.3 standard deviations), so the 10th and 90th person are 7.7 points below and above the average. That includes people for whom the action changed nothing or made things worse."
+  },
+  {
+    "id": "a-life-family-closeness",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Living with a partner adds about 4 points of closeness to family and a child at home about 1 point. Moving abroad takes away about 2.",
+    "reasoning": "Partner: in Romanian cities, two adults rate their personal relationships 0.6 points out of 10 higher than one adult [eurostat-relationships-2022], and people living alone are lonely more often than others (13.9% against 3.6%) [oecd-living-alone-lonely], but part of both gaps is who finds a partner. With other traits held equal the gap in loneliness is 3 percentage points [jrc-loneliness-chapter-2024], about 3 points on the scale, and people followed over time showed no change in loneliness when they moved in together [buecker-life-events-2021]. The middle of 3 and 6, taken as a ratio, is 4. Child: satisfaction with personal relationships is only slightly higher with children [eurostat-relationships-2022], and loneliness rose lastingly after the first child [buecker-life-events-2021]. These studies measure loneliness and satisfaction with relationships, not love for a child, so the child figure is the weaker one. Abroad: migrants are a little lonelier than others [migrant-loneliness-meta-2026], but distance alone has not been shown to reduce closeness between parents and grown children [german-ageing-solidarity]; half of the migrant gap is given to family."
+  },
+  {
+    "id": "a-life-friends-links",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "More free time brings friends only slightly closer: about 0.1 point for each extra hour a week. One point more lonely people in the city goes with 0.9 points less closeness to friends for everyone. Moving abroad takes away about 4 points.",
+    "reasoning": "Retirement is the best natural test of free time, because it frees many hours at once. It did not change loneliness and only cut social isolation a little for a while [elsa-retirement-loneliness-2025]. That study covers people over 50 in England, so for younger people it is a reasoned step. It is assumed that retiring frees about 30 hours a week. The city link moves everyone's level by the shift that turns 15% lonely into 16%."
+  },
+  {
+    "id": "a-life-learning-level",
+    "theme": "education",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Someone who took part in a course or training in the last 12 months counts as high on learning (60 or more). A year of a hobby course adds about 8 points for those who keep going.",
+    "reasoning": "In Romanian cities 36.0% of people aged 25 to 64 took part in learning in 12 months in 2022 [eurostat-learning-cities-2022]. In Bucharest-Ilfov 20.5% took part in just four weeks in 2025 [eurostat-learning-regions], four times as many as in 2022, so the level is moving and the survey year matters. The gain comes from a randomised trial of photography and quilting courses with older people, where the measure was memory [synapse-2014]; it is the nearest trial of a hobby course that was found. Training at work teaches more, 0.63 standard deviations [arthur-training-2003], but that measures what was taught at work, so it is used only for the top of the range."
+  },
+  {
+    "id": "a-life-safety-links",
+    "theme": "conflict",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Feeling safe falls by about 0.7 points when the conflict index near Romania rises by 10, and savings for three months of costs add about 3 points.",
+    "reasoning": "Conflict: 24% of Romanians name escalation of the war as their greatest fear at an index of 100 [avangarde-fears-dec-2026]. It is assumed that this share moves in step with the index and that half of the people it adds or removes change between feeling safe and unsafe. If nobody does, because people get used to it, the effect is 0; if all do, 1.3. Savings: gifts of cash in a trial raised people's own rating of their finances by up to 0.11 standard deviations, and the effect faded [nber-cash-w32784]. In a survey, people with three to six months of savings scored about 14 points higher [vanguard-emergency-savings], but they also differ in other ways. The middle of the two, taken as a ratio, is 3."
+  },
+  {
+    "id": "a-life-level-fade",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Each year without doing anything, about 40% of a gain in closeness or learning is lost.",
+    "reasoning": "In trials of courses for couples the gain fell from 0.244 to 0.143 standard deviations by the follow-up [hawkins-marriage-education-2008], a loss of 41%, mostly measured within a year. Skills that are not used for more than a year fall by 1.4 standard deviations [arthur-skill-decay-1998], more than most courses add, so for learning the loss can be complete."
+  },
+  {
+    "id": "a-life-what-counts",
+    "theme": "baseline",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "A difference counts when a person would notice it. For money, free time and the share of the home owned that is about 6% of the usual amount. For the chance of having work it is 3 points, as much as the whole share of people out of work in Bucharest in a normal year. For health it is 6 points, so one year more or less with a long-lasting illness out of 14 counts. For the worded levels it is 6 points (0.3 standard deviations).",
+    "reasoning": "Employees notice a pay rise from about 5% to 8% of pay [smallest-pay-rise-2016]; using the same share for free time and home ownership is a reasoned step. For health, patients call a change of 4 to 7 points out of 100 important [walters-brazier-2005]. For scales of feeling, reviews put the smallest change people notice at half a standard deviation [norman-half-sd-2003] or closer to 0.3 [farivar-half-sd]; the lower one is used because it is the later correction and because the levels here are averages over several years. The limits come from these studies, not from what the actions do."
+  },
+  {
+    "id": "a-life-activity-hours",
+    "theme": "way-of-living",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "An evening a week for family takes 3 hours, a club or volunteering 3 hours and a hobby course 3 hours, travel included. These hours are a use of free time, not a loss of it.",
+    "reasoning": "No survey gives these times directly. Free time in Romania is 4 hours 24 minutes on a weekday [ins-free-time-2025], so an evening is most of that. In a trial, couples were asked for 90 minutes a week together [coulter-malouff-2013]. In a volunteering trial, only people giving more than 2 hours a week kept the benefit [heal-hoa-volunteering-2024]. A course is one session of about 1.5 to 2 hours, plus travel and practice. Free time spent as a person chooses is still free time by most definitions, so these hours show how free time is filled; only the time spent travelling, about an hour a week, can be seen as taken from it."
+  },
+  {
+    "id": "a-life-together-effect",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "One evening a week for family brings people about 4 points closer on average; for about one in four it changes nothing or makes things worse.",
+    "reasoning": "No trial of a weekly family evening with grown-ups was found. The nearest are trials of courses for couples, with gains of 0.244 standard deviations in older ones [hawkins-marriage-education-2008] and 0.114 in later, larger ones [hawkins-acf-2022]. A diary study found that the quality of shared time matters rather than the amount, and that more time together went with lower satisfaction for some women [shared-time-couples-2015]. The average of the two figures is used for all kinds of family."
+  },
+  {
+    "id": "a-life-club-effect",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Joining a club or volunteering, and keeping it up for a year, brings people about 4 points closer to friends on average; about one in four gets nothing from it or loses.",
+    "reasoning": "In a trial with lonely older people, volunteering cut loneliness by 0.41 standard deviations [heal-hoa-volunteering-2024]. Most people are not lonely and have less to gain, so half of that is used. It is the same size as the average of randomised trials against loneliness, 0.198 [masi-loneliness-2011]. Newer reviews report larger effects, mainly for therapy with people who are already lonely."
+  },
+  {
+    "id": "a-life-hobby-keeps",
+    "theme": "way-of-living",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About 55% of people who start a hobby course are still doing it after a year.",
+    "reasoning": "No figure for hobby courses was found. Gym memberships are the nearest thing that is counted: 54.4% last a year [hfa-gym-retention-2026]. In Norway 37% of new gym members exercised regularly through the first year [norway-gym-novices]."
+  },
+  {
+    "id": "a-life-abroad-average",
+    "theme": "migration",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Life abroad is one average for western Europe, weighted by where Romanian citizens live: Italy 35%, Germany 26%, Spain 20%, France 5%, Austria 5%, Belgium 4%, the Netherlands 2% and Ireland 2%. The UK is left out because Eurostat has no figures for it after 2019. The person's pay is about 1.45 times what the same person earns in Bucharest, basic costs are 1.4 times and rent is 1.5 times.",
+    "reasoning": "Counts of citizens: [eurostat-romanians-abroad-2025]. Pay: net pay there [eurostat-net-earnings-2025], less the gap between immigrants and locals (34% in the first year, 21% after five; in Germany the median Romanian earns 2,762 euros before tax, 31% less than the median of everyone, 4,014) [oecd-imo-2025-earnings-gap] [iw-pay-nationality-2026] [bundestag-pay-nationality-2026], against Bucharest's average [ins-bucharest-pay-aug-2026]. The comparison is with Bucharest, where pay is 28% above the national average, so it is smaller than the usual figures for Romania. People with a degree often work below their level abroad: 38% of graduates from other EU countries in these countries, from 21% in Belgium to 46% in Italy [eurostat-overqualification-2025], so some earn less than at home. People in low-paid work in Bucharest gain most. Costs: price levels give 1.55 for all household spending and 1.26 for food [eurostat-price-levels-2025], which is a large part of basic costs. Rent: half of the movers are taken to live in a big city and half elsewhere. Check on a single person with average pay, before savings: 1,398 euros less rent of 593, energy of about 100 and basic costs of about 450 leaves about 255 a month in Bucharest; 2,049 less 890, 140 and 630 leaves about 390 abroad. Pay is about 650 euros higher and what is left about 135 higher, because rent and prices take the rest."
+  },
+  {
+    "id": "a-life-abroad-move-costs",
+    "theme": "migration",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Moving to western Europe costs a single person about 4,000 euros, and moving back about 2,000.",
+    "reasoning": "No survey of what Romanian movers really pay was found; the figures come from moving firms and guides [moving-germany-cost-2026] [eurotransit-moves-2026] [eerelo-moves-2026]. The deposit for the flat is counted as a cost, though most of it comes back when leaving."
+  },
+  {
+    "id": "a-life-return-pay",
+    "theme": "migration",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "People who come back earn on average about 8% more than those who never left. One in ten earns at least 12% less and one in ten at least 28% more.",
+    "reasoning": "In Romania in 2003, people who had come back earned 0.084 log points more, about 8.8%, with age, education, gender and family held equal [ambrosini-returnees-2012]. In Estonia it was 12% right after the return and 7.1% after three years [estonia-return-premium-2016]. The studies disagree on who comes back: correcting for it raised the figure in Romania [ambrosini-returnees-2012] and cut it by about a third in another country [wahba-return-selection-2015], so no correction is made. Returning graduates work below their level more often than those who stayed, 44% against 19% [oecd-romania-return-2019], so many earn less. The width of the range is a judgement."
+  },
+  {
+    "id": "a-life-emigration-bucharest",
+    "theme": "migration",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "In a normal year about 1.5% of people aged 20 to 39 in Bucharest, and 0.52% of people from 40, move abroad for a year or more. All of them are taken to go to western Europe.",
+    "reasoning": "No count of people leaving Bucharest by age was found. INS counts the leavers in total [storia-bucharest-migration-2025]; the share of Romanian citizens among them and their ages are national figures [eurostat-emigrants-by-age], used for Bucharest. The separate count of people who left for good is not added, because Romania's figure already rests on arrivals reported by the other countries [eurostat-migration-metadata]. Bucharest had 8.4% of the leavers and 9.0% of the population, so its rates come out close to the country's. Each future's own migration trend is not included."
   }
 ]

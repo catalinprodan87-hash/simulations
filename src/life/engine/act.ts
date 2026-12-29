@@ -224,10 +224,10 @@ function lookAgain(run: Run, s: State) {
   if (s.partner && !s.partnerRetired && s.partnerPay > 0) Object.assign(s, { partnerOut: true, partnerMonthsOut: 99 });
 }
 
-/** Studies end: a kind of work (the one they named, or any with equal chances) and pay at their own place in it. */
+/** Studies end: a kind of work (the one they named, or any with equal chances) and starting pay at their own place in it. */
 export function startWorkingLife(run: Run, s: State) {
   s.kind ??= luckyKind(run, 'kind', 0);
-  const level = payLevel(run, s.kind, s.i, run.c.gender);
+  const level = payLevel(run, s.kind, s.i, run.c.gender) * Math.max(0, 1 + run.n('pay.starter') / 100);
   s.pay = quantile(run.ctx.numbers[`pay.${s.kind}`], run.d('payPlace', 0)) * level * (s.ill ? 1 - Math.abs(run.own('illness.payLoss')) / 100 : 1);
   Object.assign(s, { status: 'out', monthsOut: 99, benefit: 0 });
 }

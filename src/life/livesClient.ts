@@ -1,21 +1,46 @@
-/* The 100 lives behind suggestions and the end page. Everything is asked for through this client, so it can run in the background. */
+/*
+ * The 100 lives behind suggestions and the end page. Everything is asked for through this client: it works through the questions
+ * one small piece at a time, in a worker, or in the page itself (with a pause after each piece) where a worker is not available.
+ */
 import type { FutureId, LifeData, SimulationData, Year } from '../data/schema';
 import { optionsIn } from './actions';
-import { hundred, tryAction } from './engine';
+import type { ToWorker } from './livesWorker';
 import type { ActionId } from './numbers';
+import { answer, best, type Question } from './suggest';
 import type { Character, Choices, Hundred, Life, LifeContext, Suggestion, Tally } from './types';
 import { lifeContext } from './world';
 
-export type TriedAction = { tally: Tally; byMatter: Suggestion['byMatter'] };
+export type TriedAction = { tally: Tally; byMatter: Suggestion['byMatter']; savings: number };
 
+/**
+ * Results are remembered. When `suggest` moves on to another year (or another life or other earlier choices), questions about the
+ * one that was left are dropped: their promises never settle.
+ */
 export interface LivesClient {
   /** The best actions for what matters to this person in this year, at most three; empty when none helps more lives than it hurts. */
   suggest(future: FutureId, life: Life, choices: Choices, year: Year): Promise<Suggestion[]>;
   /** One action over 100 lives, also for another future. */
   tryIn(future: FutureId, life: Life, choices: Choices, year: Year, action: ActionId): Promise<TriedAction>;
   hundred(future: FutureId, character: Character): Promise<Hundred>;
+  /** Ends the worker and drops what was asked. Asking again starts a new one. */
   dispose(): void;
 }
+
+type Answer = TriedAction | Hundred;
+type Job = {
+  key: string;
+  /** The life, earlier choices and year it is about; none for the 100 lives, which are never dropped. */
+  moment?: string;
+  question: Question;
+  waiting: { resolve: (a: Answer) => void; reject: (e: unknown) => void }[];
+};
+
+/** A worker that says nothing for this long is given up. One action takes well under a second, also on a slow phone. */
+const SILENCE_MS = 15_000;
+/** A whole life in three futures needs under 1,000. */
+const MOST_REMEMBERED = 3000;
+
+const never = <T>() => new Promise<T>(() => {});
 
 export function createLivesClient(sim: SimulationData, life: LifeData): LivesClient {
   const contexts = new Map<FutureId, LifeContext>();
@@ -24,15 +49,132 @@ export function createLivesClient(sim: SimulationData, life: LifeData): LivesCli
     if (!c) contexts.set(f, (c = lifeContext(sim, life, f)));
     return c;
   };
+
+  const known = new Map<string, Answer>();
+  let queue: Job[] = [];
+  let running: Job | undefined;
+  let latest = '';
+  let worker: Worker | undefined;
+  let told = new Set<FutureId>();
+  let inPage = typeof Worker === 'undefined';
+  let timer: ReturnType<typeof setTimeout> | undefined;
+
+  function endWorker() {
+    worker?.terminate();
+    worker = undefined;
+    told = new Set();
+    clearTimeout(timer);
+  }
+
+  /** The worker did not start, broke or fell silent: from now on the page does the work, beginning with the open question. */
+  function giveUp(from: Worker | undefined) {
+    if (from !== worker) return;
+    endWorker();
+    inPage = true;
+    if (running) start(running);
+  }
+
+  function done(job: Job, value: Answer) {
+    known.set(job.key, value);
+    if (known.size > MOST_REMEMBERED) known.delete(known.keys().next().value!);
+    job.waiting.forEach((w) => w.resolve(value));
+    running = undefined;
+    next();
+  }
+
+  function start(job: Job) {
+    const { question } = job;
+    if (!inPage) {
+      try {
+        if (!worker) {
+          const w = (worker = new Worker(new URL('./livesWorker.ts', import.meta.url), { type: 'module' }));
+          w.onmessage = (e: MessageEvent<Answer>) => {
+            if (w !== worker || !running) return;
+            clearTimeout(timer);
+            done(running, e.data);
+          };
+          w.onmessageerror = () => giveUp(w);
+          w.onerror = (e) => {
+            e.preventDefault();
+            giveUp(w);
+          };
+        }
+        const w = worker;
+        const context = told.has(question.future) ? undefined : ctx(question.future);
+        w.postMessage({ question, context } satisfies ToWorker);
+        told.add(question.future);
+        timer = setTimeout(() => giveUp(w), SILENCE_MS);
+        return;
+      } catch {
+        endWorker();
+        inPage = true;
+      }
+    }
+    timer = setTimeout(() => {
+      let value: Answer;
+      try {
+        value = answer(question, ctx(question.future));
+      } catch (e) {
+        job.waiting.forEach((w) => w.reject(e));
+        running = undefined;
+        return next();
+      }
+      done(job, value);
+    });
+  }
+
+  function next() {
+    if (running) return;
+    running = queue.shift();
+    if (running) start(running);
+  }
+
+  /** `first`: the reader is waiting for exactly this one. */
+  function ask(question: Question, key: string, moment?: string, first = false): Promise<Answer> {
+    const value = known.get(key);
+    if (value) return Promise.resolve(value);
+    return new Promise((resolve, reject) => {
+      let job = running?.key === key ? running : queue.find((j) => j.key === key);
+      if (!job) queue.push((job = { key, moment, question, waiting: [] }));
+      if (first && job !== running) queue = [job, ...queue.filter((j) => j !== job)];
+      job.waiting.push({ resolve, reject });
+      next();
+    });
+  }
+
+  /** What a question about a year depends on: only the choices of the years before it. */
+  function about(l: Life, choices: Choices, year: Year) {
+    const before = Object.fromEntries(Object.entries(choices).filter(([y]) => Number(y) < year)) as Choices;
+    return { before, moment: JSON.stringify([l, before, year]) };
+  }
+
+  const tryOne = (future: FutureId, l: Life, choices: Choices, year: Year, action: ActionId, first: boolean) => {
+    const { before, moment } = about(l, choices, year);
+    return ask({ kind: 'try', future, life: l, choices: before, year, action }, `${future} ${action} ${moment}`, moment, first) as Promise<TriedAction>;
+  };
+
   return {
-    suggest: async (f, l, choices, year) =>
-      optionsIn(l, ctx(f), choices, year)
-        .filter((o) => o.possible)
-        .map((o) => ({ id: o.id, ...tryAction(l, ctx(f), choices, year, o.id) }))
-        .filter((s) => s.tally.helped > s.tally.hurt)
-        .slice(0, 3),
-    tryIn: async (f, l, choices, year, action) => tryAction(l, ctx(f), choices, year, action),
-    hundred: async (f, character) => hundred(character, ctx(f)),
-    dispose: () => {},
+    suggest: async (future, l, choices, year) => {
+      const possible = optionsIn(l, ctx(future), choices, year).filter((o) => o.possible);
+      const { moment } = about(l, choices, year);
+      const mine = (latest = `${future} ${moment}`);
+      queue = queue.filter((j) => j.moment === undefined || j.moment === moment);
+      const tried = await Promise.all(possible.map(async ({ id }) => ({ id, ...(await tryOne(future, l, choices, year, id, false)) })));
+      return mine === latest ? best(tried) : never();
+    },
+    tryIn: async (future, l, choices, year, action) => {
+      ctx(future);
+      return tryOne(future, l, choices, year, action, true);
+    },
+    hundred: async (future, character) => {
+      ctx(future);
+      return ask({ kind: 'hundred', future, character }, `${future} hundred ${JSON.stringify(character)}`) as Promise<Hundred>;
+    },
+    dispose: () => {
+      endWorker();
+      queue = [];
+      running = undefined;
+      latest = '';
+    },
   };
 }

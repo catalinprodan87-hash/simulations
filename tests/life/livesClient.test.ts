@@ -1,0 +1,190 @@
+// @vitest-environment node
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { hundred, tryAction } from '../../src/life/engine';
+import { createLivesClient } from '../../src/life/livesClient';
+import { answer, suggest, type Question } from '../../src/life/suggest';
+import type { Life, LifeContext } from '../../src/life/types';
+import { person, testContext, testLifeData, testSim } from './testNumbers';
+
+const data = testLifeData();
+const ctx = testContext('fractured');
+const life: Life = { character: person(), seed: 'x' };
+const make = () => createLivesClient(testSim, data);
+const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
+/** 'waiting' when a promise has not settled after everything else had its turn. */
+const settled = (p: Promise<unknown>) => Promise.race([p.then(() => 'answered', () => 'failed'), pause(50).then(() => 'waiting')]);
+
+/** Stands in for the browser's worker: the same messages, copied the way a browser copies them. */
+class FakeWorker {
+  static made: FakeWorker[] = [];
+  /** 'fails' never starts; 'crashes' stops at the third question; 'silent' never answers. */
+  static mode: 'works' | 'refuses' | 'fails' | 'crashes' | 'silent' = 'works';
+  onmessage: ((e: { data: unknown }) => void) | null = null;
+  onerror: ((e: unknown) => void) | null = null;
+  onmessageerror: (() => void) | null = null;
+  asked: Question[] = [];
+  ended = false;
+  private contexts = new Map<string, LifeContext>();
+  constructor(readonly url: URL, readonly options: unknown) {
+    if (FakeWorker.mode === 'refuses') throw new Error('no workers here');
+    FakeWorker.made.push(this);
+  }
+  postMessage(message: { context?: LifeContext; question: Question }) {
+    const { context, question } = structuredClone(message);
+    this.asked.push(question);
+    if (context) this.contexts.set(context.world.future, context);
+    const { mode } = FakeWorker;
+    setTimeout(() => {
+      if (this.ended || mode === 'silent') return;
+      if (mode === 'fails' || (mode === 'crashes' && this.asked.length === 3)) return this.onerror?.({ preventDefault() {} });
+      this.onmessage?.({ data: structuredClone(answer(question, this.contexts.get(question.future)!)) });
+    });
+  }
+  terminate() {
+    this.ended = true;
+  }
+}
+
+beforeEach(() => {
+  FakeWorker.made = [];
+  FakeWorker.mode = 'works';
+});
+afterEach(() => void vi.unstubAllGlobals());
+
+describe.each(['no worker', 'works', 'refuses', 'fails', 'crashes'] as const)('the same results: %s', (mode) => {
+  beforeEach(() => {
+    if (mode === 'no worker') return;
+    FakeWorker.mode = mode;
+    vi.stubGlobal('Worker', FakeWorker);
+  });
+
+  it('suggest, tryIn and hundred', async () => {
+    const client = make();
+    const [s, t, h] = await Promise.all([
+      client.suggest('fractured', life, { 2026: 'course' }, 2028),
+      client.tryIn('managed', life, { 2026: 'course' }, 2028, 'abroad'),
+      client.hundred('ai-boom', life.character),
+    ]);
+    expect(s).toEqual(suggest(life, ctx, { 2026: 'course' }, 2028));
+    expect(t).toEqual(tryAction(life, testContext('managed'), { 2026: 'course' }, 2028, 'abroad'));
+    expect(h).toEqual(hundred(life.character, testContext('ai-boom')));
+    client.dispose();
+  });
+});
+
+describe('asking', () => {
+  beforeEach(() => vi.stubGlobal('Worker', FakeWorker));
+
+  it('starts one worker, only when something is asked', async () => {
+    const client = make();
+    expect(FakeWorker.made).toHaveLength(0);
+    await client.suggest('fractured', life, {}, 2027);
+    await client.tryIn('managed', life, {}, 2027, 'raise');
+    expect(FakeWorker.made).toHaveLength(1);
+    expect(FakeWorker.made[0].options).toEqual({ type: 'module' });
+  });
+
+  it('remembers results per future, life, choices and year', async () => {
+    const client = make();
+    await client.suggest('fractured', life, {}, 2027);
+    const { asked } = FakeWorker.made[0];
+    const once = asked.length;
+    await client.suggest('fractured', life, {}, 2027);
+    await client.tryIn('fractured', { ...life }, {}, 2027, 'raise');
+    // A choice of this year or a later one is not part of the question.
+    await client.suggest('fractured', life, { 2027: 'raise', 2030: 'club' }, 2027);
+    expect(asked).toHaveLength(once);
+    await client.tryIn('fractured', life, { 2026: 'club' }, 2027, 'raise');
+    await client.tryIn('managed', life, {}, 2027, 'raise');
+    await client.tryIn('fractured', { ...life, seed: 'y' }, {}, 2027, 'raise');
+    await client.tryIn('fractured', life, {}, 2028, 'raise');
+    expect(asked).toHaveLength(once + 4);
+    await client.hundred('fractured', life.character);
+    await client.hundred('fractured', { ...life.character });
+    expect(asked).toHaveLength(once + 5);
+  });
+
+  it('two of the same question at once are calculated once, and both are answered', async () => {
+    const client = make();
+    const [a, b] = await Promise.all([client.suggest('fractured', life, {}, 2027), client.suggest('fractured', life, {}, 2027)]);
+    expect(a).toEqual(b);
+    const { asked } = FakeWorker.made[0];
+    expect(new Set(asked.map((q) => q.kind === 'try' && q.action)).size).toBe(asked.length);
+  });
+
+  it('the latest year wins: years left behind are not calculated and never answer', async () => {
+    const client = make();
+    const left = [2027, 2028, 2029].map((y) => client.suggest('fractured', life, {}, y));
+    const tried = client.tryIn('managed', life, {}, 2029, 'raise');
+    const stays = client.hundred('fractured', life.character);
+    expect(await client.suggest('fractured', life, {}, 2030)).toEqual(suggest(life, ctx, {}, 2030));
+    for (const p of [...left, tried]) expect(await settled(p)).toBe('waiting');
+    expect(await settled(stays)).toBe('answered');
+    // At most the question that was already running.
+    expect(FakeWorker.made[0].asked.filter((q) => q.kind === 'try' && q.year !== 2030).length).toBeLessThanOrEqual(1);
+    // Coming back asks again.
+    expect(await client.suggest('fractured', life, {}, 2028)).toEqual(suggest(life, ctx, {}, 2028));
+  });
+
+  it('answers a card opened by the reader before the rest of the suggestions', async () => {
+    const client = make();
+    const all = client.suggest('fractured', life, {}, 2027);
+    await client.tryIn('managed', life, {}, 2027, 'raise');
+    expect(FakeWorker.made[0].asked.length).toBeLessThanOrEqual(3);
+    await all;
+  });
+
+  it('dispose ends the worker; a later question starts a new one', async () => {
+    const client = make();
+    const p = client.suggest('fractured', life, {}, 2027);
+    await pause(5);
+    client.dispose();
+    expect(FakeWorker.made[0].ended).toBe(true);
+    expect(await settled(p)).toBe('waiting');
+    expect(await client.suggest('fractured', life, {}, 2027)).toEqual(suggest(life, ctx, {}, 2027));
+    expect(FakeWorker.made).toHaveLength(2);
+  });
+
+  it('goes on in the page when the worker never answers', async () => {
+    FakeWorker.mode = 'silent';
+    vi.useFakeTimers();
+    try {
+      const client = make();
+      const p = client.tryIn('fractured', life, {}, 2027, 'raise');
+      await vi.advanceTimersByTimeAsync(60_000);
+      expect(await p).toEqual(tryAction(life, ctx, {}, 2027, 'raise'));
+      expect(FakeWorker.made[0].ended).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe('in the page itself', () => {
+  it('gives the page a turn between two actions', async () => {
+    const client = make();
+    let turns = 0;
+    const tick = setInterval(() => turns++, 0);
+    await client.suggest('fractured', life, {}, 2027);
+    clearInterval(tick);
+    expect(turns).toBeGreaterThan(5);
+  });
+
+  it('says so when the data is incomplete', async () => {
+    const client = createLivesClient(testSim, { ...data, numbers: data.numbers.slice(1) });
+    await expect(client.suggest('fractured', life, {}, 2027)).rejects.toThrow(/missing/);
+    await expect(client.tryIn('fractured', life, {}, 2027, 'raise')).rejects.toThrow(/missing/);
+    await expect(client.hundred('fractured', life.character)).rejects.toThrow(/missing/);
+  });
+});
+
+it('the worker file answers a question with the context it was given', async () => {
+  const sent: unknown[] = [];
+  const port = { onmessage: null as null | ((e: { data: unknown }) => void), postMessage: (x: unknown) => void sent.push(x) };
+  vi.stubGlobal('self', port);
+  await import('../../src/life/livesWorker');
+  const question: Question = { kind: 'try', future: 'fractured', life, choices: {}, year: 2027, action: 'raise' };
+  port.onmessage!({ data: { context: ctx, question } });
+  port.onmessage!({ data: { question: { kind: 'hundred', future: 'fractured', character: life.character } } });
+  expect(sent).toEqual([tryAction(life, ctx, {}, 2027, 'raise'), hundred(life.character, ctx)]);
+});

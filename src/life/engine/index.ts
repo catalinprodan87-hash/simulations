@@ -1,9 +1,10 @@
 /* The life model: one life year by year, 100 lives like it, and what an action changes over 100 lives. */
 import type { Year } from '../../data/schema';
-import { FIRST_YEAR } from '../../data/schema';
+import { FIRST_YEAR, LAST_YEAR } from '../../data/schema';
 import { score } from '../meters';
 import type { ActionId, LifeNumberId } from '../numbers';
 import { MATTERS, type Character, type Choices, type Hundred, type Life, type LifeContext, type LifeEvent, type LifeView, type Matter, type Tally, type YearRecord } from '../types';
+import { rounded } from '../words';
 import { LAST, newRun, yearOf, type State } from './state';
 import { stateAt } from './run';
 import { step } from './step';
@@ -89,20 +90,38 @@ function withoutAction(life: Life, ctx: LifeContext, choices: Choices, year: Yea
   return kept;
 }
 
+export type Tried = {
+  tally: Tally;
+  byMatter: Partial<Record<Matter, Tally>>;
+  /**
+   * Average difference in savings in 2040 (euros of 2026, rounded for reading; below zero = less saved or more owed), over the lives
+   * that reach 2040. It shows the other side of buying and selling: a deposit and the sale of a home move money between savings
+   * and the home, so the money score leaves them out.
+   */
+  savings: number;
+};
+
 /**
  * The reader's life up to `year`, then 100 ways it can go on, each with and without the action and with the same luck.
  * For every chosen thing the average over the years left is compared; see LITTLE for what counts as a change.
  */
-export function tryAction(life: Life, ctx: LifeContext, choices: Choices, year: Year, action: ActionId): { tally: Tally; byMatter: Partial<Record<Matter, Tally>> } {
+export function tryAction(life: Life, ctx: LifeContext, choices: Choices, year: Year, action: ActionId): Tried {
   const { from, possible, without } = withoutAction(life, ctx, choices, year);
   const matters = life.character.matters;
   const byMatter: Partial<Record<Matter, Tally>> = Object.fromEntries(matters.map((m) => [m, none()]));
   const tally = none();
+  let saved = 0;
+  let reached = 0;
   const can = possible(action);
   const applies = new Set<Matter>();
   for (let k = 0; k < LIVES; k++) {
     const a = without[k];
     const b = can ? ahead(life.character, ctx, `${life.seed}~${k}`, from, action) : a;
+    const [endA, endB] = [a.at(-1), b.at(-1)];
+    if (endA?.year === LAST_YEAR && endB?.year === LAST_YEAR) {
+      saved += endB.money.savings - endA.money.savings;
+      reached++;
+    }
     let sum = 0;
     for (const m of matters) {
       const change = changeIn(m, a, b, ctx.numbers[LITTLE[m]].mid);
@@ -115,7 +134,7 @@ export function tryAction(life: Life, ctx: LifeContext, choices: Choices, year: 
   }
   // Work means nothing to someone who is retired in all 100 lives: no result rather than "changed little".
   for (const m of matters) if (!applies.has(m)) delete byMatter[m];
-  return { tally, byMatter };
+  return { tally, byMatter, savings: reached > 0 ? rounded(saved / reached) : 0 };
 }
 
 /** Average difference in a score over the years in which it applies to both lives; 0 when smaller than `little`, null without such years. */

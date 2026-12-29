@@ -34,7 +34,7 @@ export type State = {
   abroad: boolean;
   yearsAbroad: number;
   status: 'working' | 'out' | 'student' | 'retired';
-  /** An illness ended their working life before retirement age. */
+  /** An illness ended their working life before retirement age; stays true after it. */
   stopped: boolean;
   kind: WorkKind | null;
   pay: number;
@@ -87,6 +87,7 @@ export type State = {
   oneOff: number;
   /** Living parents the reader told us about. `one`: only one lives, and we don't know which. */
   parents: { mother: boolean; father: boolean; one: boolean };
+  /** Free hours at the start that count for closeness to friends. */
   startFree: number;
   /** Own income a month shown at the start of the year, for "more than before". */
   shown: number;

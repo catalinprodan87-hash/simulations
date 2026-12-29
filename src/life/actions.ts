@@ -85,7 +85,7 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
     case 'sell':
       return said(`Selling costs about ${percent(n('home.sellFees'))} of the price, and you pay rent from then on.`, 'home.sellFees', 'rent.titan');
     case 'smaller':
-      return said(`About ${eur(n('act.smaller.cost'))} to move, and a simpler or smaller flat.`, 'act.smaller.cost', 'act.smaller.rent');
+      return said(`About ${eur(n('act.smaller.cost'))} to move, and less space, which the results do not count.`, 'act.smaller.cost', 'act.smaller.rent');
     case 'insulate':
       return said(`About ${eur(n('act.insulate.cost'))}, paid once.`, 'act.insulate.cost', 'act.insulate.energy');
     case 'child':
