@@ -95,7 +95,7 @@ describe('the suggestions', () => {
 
   it('say so when no change makes a clear difference; the rest of the block stays', async () => {
     render(<Year client={fake({ suggest: async () => [] })} />);
-    expect(await screen.findByText('No change makes a clear difference this year.')).toBeInTheDocument();
+    expect(await screen.findByText('No change clearly helps more lives than it hurts this year.')).toBeInTheDocument();
     expect(button('Chosen: Change nothing')).toBeInTheDocument();
     expect(button('Write my own')).toBeInTheDocument();
     await userEvent.click(button(/All other changes/));

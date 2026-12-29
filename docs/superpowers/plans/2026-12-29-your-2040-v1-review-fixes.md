@@ -40,5 +40,5 @@ New or changed numbers keep the rules of section 7a of the simulation-content sk
 | 3.0% of tenants buy in a year | `ordinary.buy` set again from the measured share who can pay (14 to 15% of tenant-years), counting only sales to people without a home, not all sales | money |
 | 30% still live with their parents after 14 years | new `ordinary.leaveParents` (avg %, adults living with parents who move out to live alone in a year, only when they can pay the rent) | people |
 | Moving abroad hurts money for 75 of 100 | check `act.abroad.typicalPay` at the source; new `act.abroad.payGrowth` (avg % a year, real pay there), instead of the fixed 2026 level | levels |
-| A suggestion can show with 1 life helped against 0 | a change is suggested only when it helps at least 5 more lives of 100 than it hurts; the rest stay under All other changes. When none does: "No change makes a clear difference this year." | suggestions |
+| A suggestion can show with 1 life helped against 0 | a change is suggested only when it helps at least 5 more lives of 100 than it hurts; the rest stay under All other changes. When none does: "No change clearly helps more lives than it hurts this year." | suggestions |
 | A child never helps, selling never helps | stays: it follows from the evidence and from what the meters count; the cards say what is not counted | none |

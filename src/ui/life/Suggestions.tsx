@@ -116,7 +116,7 @@ function Changes(props: SuggestionsProps) {
             <button type="button" className="change__link" onClick={again}>Try again</button>
           </p>
         ) : suggested.length === 0 ? (
-          <p>No change makes a clear difference this year.</p>
+          <p>No change clearly helps more lives than it hurts this year.</p>
         ) : (
           <ul className="changes__list">
             {suggested.map((s) => <SuggestedChange key={`${key} ${s.id}`} suggestion={s} of={props} />)}
