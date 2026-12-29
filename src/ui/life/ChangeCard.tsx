@@ -1,0 +1,223 @@
+/* One change the reader can make: what it costs and how 100 lives went with and without it, and more on demand. */
+import { useId, useMemo, useState } from 'react';
+import type { FutureId } from '../../data/schema';
+import { actionCosts, actionTitle, actionWhy, optionsIn } from '../../life/actions';
+import { LITTLE } from '../../life/engine';
+import type { TriedAction } from '../../life/livesClient';
+import { MATTER_LABELS } from '../../life/meters';
+import type { ActionId } from '../../life/numbers';
+import type { Ref, Suggestion, Tally } from '../../life/types';
+import { shortCosts } from '../../life/shortCosts';
+import { eur, numbers } from '../../life/words';
+import { futureTone } from '../tone';
+import { useTried, type Answered } from './changeResults';
+import type { SuggestionsProps } from './Suggestions';
+
+/** What a card needs to know about the year. */
+export type YearOf = Omit<SuggestionsProps, 'note' | 'onNote'>;
+type TallyOf = Omit<Suggestion, 'id'>;
+
+const PARTS = [
+  ['helped', 'closer'],
+  ['little', 'same'],
+  ['hurt', 'further'],
+] as const;
+
+const Key = ({ look }: { look: (typeof PARTS)[number][1] }) => <i className={`tally__key is-${look}`} aria-hidden="true" />;
+
+/** What the three patterns stand for: said once, above the cards. */
+export function Legend() {
+  return (
+    <p className="changes__legend">
+      Out of 100 lives like yours, by 2040:{' '}
+      <span><Key look="closer" />closer to what matters to you,</span> <span><Key look="same" />about the same,</span>{' '}
+      <span><Key look="further" />further away.</span>
+    </p>
+  );
+}
+
+/** 100 parts in three patterns with their numbers below; a screen reader gets one sentence instead. */
+export function Result({ tally, of = 'closer to what matters' }: { tally: Tally; of?: string }) {
+  return (
+    <div className="tally">
+      <p className="visually-hidden">
+        Out of 100 lives like yours: {of} in {tally.helped}, about the same in {tally.little}, further away in {tally.hurt}.
+      </p>
+      <span className="tally__bar" aria-hidden="true">
+        {PARTS.map(([part, look]) => tally[part] > 0 && <i key={part} className={`is-${look}`} style={{ flexGrow: tally[part] }} />)}
+      </span>
+      <span className="tally__numbers" aria-hidden="true">
+        {PARTS.map(([part, look]) => <span key={part}><Key look={look} />{tally[part]} {look}</span>)}
+      </span>
+    </div>
+  );
+}
+
+/** Below this the average says nothing worth a line. */
+const LEAST_SAVINGS = 1000;
+
+/** Savings leave out the flat itself, so buying and selling say so, and how many own more or less of a home where that was counted. */
+export function savingsLine(id: ActionId, { savings, byMatter }: Pick<TriedAction, 'byMatter'> & { savings?: number }): string | null {
+  if (savings === undefined || !(Math.abs(savings) >= LEAST_SAVINGS)) return null;
+  const line = `On average about ${eur(savings)} ${savings > 0 ? 'more' : 'less'} saved by 2040`;
+  if (id !== 'buy' && id !== 'sell') return `${line}.`;
+  const owners = (id === 'buy' ? byMatter.home?.helped : byMatter.home?.hurt) ?? 0;
+  return `${line}, not counting the value of the flat${owners > 0 ? `; ${owners} of the 100 own a ${id === 'buy' ? 'larger' : 'smaller'} share of their home` : ''}.`;
+}
+
+export function ResultOf({ answer, again }: { answer: Answered<TallyOf>; again?: () => void }) {
+  if (!answer) return <p className="change__wait">Trying it on 100 lives…</p>;
+  if ('failed' in answer) {
+    return (
+      <p>
+        The 100 lives could not be calculated.{' '}
+        {again && <button type="button" className="change__link" onClick={again}>Try again</button>}
+      </p>
+    );
+  }
+  return <Result tally={answer.value.tally} />;
+}
+
+export const Costs = ({ id, of }: { id: ActionId; of: YearOf }) => (
+  <span className="change__costs">
+    <strong>Costs:</strong> {shortCosts(id, of.view, of.contexts[of.future])}
+  </span>
+);
+
+/** The same change in another future, asked for when the card is opened. */
+function InFuture({ id, of, future }: { id: ActionId; of: YearOf; future: FutureId }) {
+  const { life, choices, year, contexts, sim } = of;
+  const reason = useMemo(
+    () => optionsIn(life, contexts[future], choices, year).find((o) => o.id === id)?.reason,
+    [life, contexts, future, choices, year, id],
+  );
+  const [answer] = useTried(of, future, id, reason === undefined);
+  const { futures } = sim.manifest;
+  return (
+    <li>
+      <span className="change__of" data-tone={futureTone(futures, future)}>{futures.find((f) => f.id === future)?.title}</span>
+      {reason !== undefined ? (
+        <span>Not possible there: {reason}</span>
+      ) : !answer ? (
+        <span className="change__pending">Trying it on 100 lives…</span>
+      ) : 'failed' in answer ? (
+        <span>The 100 lives could not be calculated.</span>
+      ) : (
+        <Result tally={answer.value.tally} />
+      )}
+    </li>
+  );
+}
+
+const unique = (refs: Ref[]) => [...new Map(refs.map((r) => [JSON.stringify(r), r])).values()];
+
+function Details({ id, of, result }: { id: ActionId; of: YearOf; result: TallyOf }) {
+  const { life, contexts, future, view, year, sim, onWhere } = of;
+  const { matters } = life.character;
+  const ctx = contexts[future];
+  const why = actionWhy(id, view, ctx, year);
+  const costs = actionCosts(id, view, ctx);
+  const saved = savingsLine(id, result);
+  const where = () => onWhere(actionTitle(id, view), unique([...why.refs, ...costs.refs, ...matters.flatMap((m) => numbers(LITTLE[m]))]));
+  return (
+    <>
+      <p>{why.text}</p>
+      <p>
+        <strong>What it costs:</strong> {costs.text}
+      </p>
+      {saved && <p>{saved}</p>}
+      <h4>For each thing that matters to you</h4>
+      <ul className="change__list">
+        {matters.map((m) => {
+          const tally = result.byMatter[m];
+          return (
+            <li key={m}>
+              <span className="change__of">{MATTER_LABELS[m]}</span>
+              {tally ? (
+                <Result tally={tally} of="closer" />
+              ) : (
+                <span>Does not apply in any of these 100 lives.</span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <h4>In the other futures</h4>
+      <ul className="change__list">
+        {sim.manifest.futures.filter((f) => f.id !== future).map((f) => <InFuture key={f.id} id={id} of={of} future={f.id} />)}
+      </ul>
+      <button type="button" className="change__link" onClick={where}>
+        Where does this come from?
+      </button>
+    </>
+  );
+}
+
+/** The choose button: pressed while chosen, and pressing it again takes the choice back. */
+export function Choose({ title, chosen, onChoose }: { title: string; chosen: boolean; onChoose: () => void }) {
+  return (
+    <button type="button" className="change__choose" aria-pressed={chosen} onClick={onChoose}>
+      {chosen ? 'Chosen' : 'Choose'}
+      <span className="visually-hidden">: {title}</span>
+    </button>
+  );
+}
+
+const When = () => <span className="change__when">Starts next year</span>;
+
+function Body({ id, of, answer, again }: { id: ActionId; of: YearOf; answer: Answered<TallyOf>; again?: () => void }) {
+  const [more, setMore] = useState(false);
+  const moreId = useId();
+  const chosen = of.chosen === id;
+  const title = actionTitle(id, of.view);
+  const result = answer && 'value' in answer ? answer.value : undefined;
+  return (
+    <>
+      <ResultOf answer={answer} again={again} />
+      <div className="change__buttons">
+        <Choose title={title} chosen={chosen} onChoose={() => of.onChoose(chosen ? null : id)} />
+        <button type="button" className="change__link" aria-expanded={more && !!result} aria-controls={moreId} disabled={!result} onClick={() => setMore(!more)}>
+          {more ? 'Less' : 'More'} <span className="visually-hidden">about: {title}</span>
+        </button>
+        {chosen && <When />}
+      </div>
+      <div id={moreId} className="change__more" hidden={!more || !result}>
+        {more && result && <Details id={id} of={of} result={result} />}
+      </div>
+    </>
+  );
+}
+
+/** A suggestion: its name, what it costs and its result; the rest is under More. */
+export function SuggestedChange({ suggestion, of }: { suggestion: Suggestion; of: YearOf }) {
+  const { id } = suggestion;
+  return (
+    <li className="change" data-chosen={of.chosen === id}>
+      <h3 className="change__title">{actionTitle(id, of.view)}</h3>
+      <div className="change__body">
+        <p><Costs id={id} of={of} /></p>
+        <Body id={id} of={of} answer={{ value: suggestion }} />
+      </div>
+    </li>
+  );
+}
+
+/** One of all the other changes: its name and cost, and tried on the 100 lives when it is opened. */
+export function OtherChange({ id, of }: { id: ActionId; of: YearOf }) {
+  const [open, setOpen] = useState(false);
+  const bodyId = useId();
+  const [answer, again] = useTried(of, of.future, id, open);
+  return (
+    <li className="change" data-chosen={of.chosen === id}>
+      <h4 className="change__title">
+        <button type="button" className="change__open" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen(!open)}>
+          <span>{actionTitle(id, of.view)}</span> <Costs id={id} of={of} />
+          {of.chosen === id && !open && <When />}
+        </button>
+      </h4>
+      <div id={bodyId} className="change__body" hidden={!open}>
+        {open && <Body id={id} of={of} answer={answer} again={again} />}
+      </div>
+    </li>
+  );
+}

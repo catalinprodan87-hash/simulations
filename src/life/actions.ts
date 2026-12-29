@@ -120,7 +120,7 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
   }
 }
 
-function flatPrice(view: LifeView, ctx: LifeContext): number {
+export function flatPrice(view: LifeView, ctx: LifeContext): number {
   const n = (x: LifeNumberId) => ctx.numbers[x].mid;
   const { rent } = ctx.world;
   const family = view.household.children.length > 0 ? 1 + n('home.family') / 100 : 1;

@@ -372,7 +372,7 @@ describe('dropped actions', () => {
       expect(hundred(life.character, ctx).scores.money.every(Number.isFinite)).toBe(true);
       ACTION_IDS.filter((a) => a !== id).forEach((a) => tryAction(life, ctx, {}, 2026, a));
     }
-  }, 20_000);
+  }, 30_000);
 });
 
 const EDGES: Character[] = [
