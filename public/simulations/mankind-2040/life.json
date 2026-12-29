@@ -81,6 +81,16 @@
       "note": "Net pay in public administration, October 2026: 6,969 lei (source ins-pay-sectors-oct-2026) x 1.10 for Bucharest, divided by 5.22 lei per euro, the 2026 average (source ecb-euro-rates-2026), = 1469 euros on average, x 0.91 = 1340. The 10th and 90th person follow from a log spread of 0.40, narrower than the 0.63 of all non-manual workers (source eurostat-pay-spread-2022). Read in a search extract, not at the source: (source ins-pay-sectors-oct-2026)."
     },
     {
+      "id": "pay.countryAverage",
+      "low": 830,
+      "mid": 850,
+      "high": 860,
+      "confidence": "estimate",
+      "source": "ins-pay-sectors-oct-2026",
+      "assumption": "a-life-abroad-pay",
+      "note": "This is the median, not the mean: pay abroad here is what the middle Romanian there gets, so it goes with the middle pay at home. Mean net pay in Romania in October 2026: 5,755 lei (source ins-pay-sectors-oct-2026), divided by 5.22 lei per euro, the 2026 average (source ecb-euro-rates-2026), = 1,102 euros. In October 2025, 50.7% of full-time employees earned 7,000 lei or less before tax, against a mean of 9,003 (source ins-full-time-pay-oct-2025), so the median is just under 0.78 of the mean. In 2022 it was 4,700 lei for full-time employees (source eurostat-pay-quantiles-2022) against a mean of 6,210 (source eurostat-mean-pay-2022), 0.76. Middle: 0.77 x 1,102 = 850. Low and high: 0.757 and 0.778. Tax takes about the same share at both levels. What people who left had earned before is not known. The Eurostat figures were read at the source; the others were read in a search extract, not at the source."
+    },
+    {
       "id": "pay.womenGap",
       "low": 3.2,
       "mid": 4.8,
@@ -528,12 +538,12 @@
     {
       "id": "cost.savedShare",
       "low": 0,
-      "mid": 7,
-      "high": 28,
+      "mid": 6,
+      "high": 22,
       "confidence": "speculative",
       "source": "eurostat-household-placements-2025",
       "assumption": "a-life-saved-share",
-      "note": "Money that stays saved. Households added cash, deposits, securities, listed shares, funds and life insurance worth 5.2% of their income a year on average, 2019 to 2025, between 2.5 and 7.8% (source eurostat-household-placements-2025) (source eurostat-household-accounts-2025). In the life model 7, with 28 for one person in ten and 0 for another, gives 5.3% for all together and 3% for the middle worker; 20 and 60 gave 14% and 9%. The 9% of income that the median employee did not spend in 2020 (source eurostat-median-saving-2020) also pays for cars, big repairs and weddings, which the model does not have. The saving rate of -0.4% (source eurostat-saving-rate-2025) is not used: in the same accounts households borrow 125 billion lei net in 2025 and add 104 billion net, a gap of 21% of income."
+      "note": "Money that stays saved, after new debts. From 2019 to 2025 households added cash, deposits, securities, listed shares, funds and life insurance worth 5.2% of their income (source eurostat-household-placements-2025) (source eurostat-household-accounts-2025). In the same years they took 95.6 billion lei of new loans after repayments, about 42 of them for homes: from 75 billion in March 2019 (source bnr-stability-report-2025) to 117.3 at the end of 2025 (source bnr-bulletin-jul-2026). The other 53 billion are 0.9% of income, so 4.3% remains. In the life model, also after debts, 6 with 22 for one person in ten and 0 for another gives 4.4%, and 3% for the middle worker. The 9% that the median employee did not spend in 2020 (source eurostat-median-saving-2020) also pays for cars, big repairs and weddings, which the model does not have. The saving rate of -0.4% (source eurostat-saving-rate-2025) is not used: the same accounts disagree with each other by 21% of income in 2025."
     },
     {
       "id": "cost.inflation",
@@ -1411,13 +1421,13 @@
     },
     {
       "id": "ordinary.buy",
-      "low": 20,
-      "mid": 30,
-      "high": 45,
+      "low": 30,
+      "mid": 50,
+      "high": 90,
       "confidence": "speculative",
       "source": "ancpi-bucharest-year-2025",
       "assumption": "a-life-buyers",
-      "note": "People without a home who could pay for one and buy it in a year. 46,321 units sold in Bucharest in 2025 (source ancpi-bucharest-year-2025) x 0.75 homes x 0.5 bought by people without one x 1.7 adults = 29,500; a quarter less for buyers from outside = 22,100 of about 530,000 adults who rent or live with parents = 4.2%. About 31% of first-time buyers in England had help from family (source english-housing-survey-2025), which the model does not have: 4.2 x 0.69 = 2.9% buy on their own. In the life model 9.1% of these people can pay in a year, with the lower savings used now: 2.9 / 9.1 = 32%, rounded to 30. Low: 14.5% could pay with the higher savings used before, 2.9 / 14.5 = 20%. High: 2.9 / 6.5 = 45%, because buyers leave the group. Read in a search extract, not at the source: (source ancpi-bucharest-year-2025) (source english-housing-survey-2025)."
+      "note": "People without a home who could pay for one and buy it in a year. No survey counts them, so the number is set by what comes out. 46,321 units sold in Bucharest in 2025 (source ancpi-bucharest-year-2025) x 0.75 homes x 0.5 bought by people without one x 1.7 adults = 29,500; a quarter less for buyers from outside = 22,100 of about 530,000 adults who rent or live with parents = 4.2%; without the 31% helped by family, as in England (source english-housing-survey-2025), 2.9%. The life model does not reach that: with a chance of 30, 50, 90 and 100% it gives 1.6, 1.9, 2.2 and 2.3% a year, because those who can pay buy and few others follow. 50, because 49% of renters who are no longer students rent only until they buy (source storia-renters-2026). Then 3.8% can pay in a year. Read in a search extract, not at the source: (source ancpi-bucharest-year-2025) (source english-housing-survey-2025) (source storia-renters-2026)."
     },
     {
       "id": "ordinary.leaveParents",
@@ -1884,12 +1894,12 @@
     },
     {
       "id": "act.abroad.job",
-      "low": 45,
-      "mid": 55,
-      "high": 64,
+      "low": 40,
+      "mid": 45,
+      "high": 55,
       "confidence": "estimate",
       "source": "eurostat-first-job-2021",
-      "note": "People born in another EU country who have worked or are still looking, 2021: 40% in Italy, 40% in Germany and 46% in Spain had their first paid job in less than 3 months, and 65%, 56% and 62% in less than 6 (source eurostat-first-job-2021). With France, Austria and Belgium, by where Romanians live: 45% and 64%. Middle: halfway, 55. Check: within a year it was 76%, and 68% of Romanian-born people of working age had a job in 2015/16 (source oecd-talent-abroad-2019). People who never worked there are left out, and many in Germany did not answer. The Eurostat figures were read at the source; the other was read in a search extract, not at the source."
+      "note": "People born in another EU country who have worked or are still looking, 2021: 40% in Italy, 40% in Germany and 45% in Spain had their first paid job in less than 3 months, and 65%, 56% and 62% in less than 6 (source eurostat-first-job-2021). With France, Austria and Belgium, by where Romanians live: 45% and 64%. Middle: 45, those with work in less than 3 months. Low: Italy and Germany. High: halfway to 6 months. Check: 60% of the others find work within the year, as after losing a job, so 45 + 0.6 x 55 = 78% have worked within a year; the same table gives 77%. People who never worked there are left out, and many in Germany did not answer. In 2015/16, 68% of Romanian-born people of working age had a job (source oecd-talent-abroad-2019). The Eurostat figures were read at the source; the other was read in a search extract, not at the source."
     },
     {
       "id": "act.abroad.typicalPay",
@@ -1899,7 +1909,7 @@
       "confidence": "estimate",
       "source": "eurostat-net-earnings-2025",
       "assumption": "a-life-abroad-pay",
-      "note": "Full-time median pay before tax as a share of the mean, 2022: Germany 3,469 (source eurostat-pay-quantiles-2022) of 3,652 (source eurostat-mean-pay-2022), Italy 2,259 of 2,583, Spain 2,000 of 2,247. Times median income of citizens of other EU countries against nationals, 2025: 0.80, 0.71 and 0.83 (source eurostat-income-citizenship-2025). That gives 76%, 62% and 74% of the average wage. For Germany the median of Romanians is used instead, 2,762 a month in 2024 (source iw-pay-nationality-2026), 60% with 4.4% growth to 2025 (source eurostat-full-time-pay-2025). After tax (source eurostat-net-earnings-2025) and with the rise in wages of 2026, 2% to 4% (source eurostat-wage-index-2026): Germany 2,050, Italy 1,750, Spain 1,800, France 2,130, Austria 2,780, Belgium 2,690, Netherlands 3,340, Ireland 3,340; by where Romanians live 2,010, rounded to 2,000. Low: Romanians trail other EU citizens everywhere as in Germany, 0.60 / 0.76, 1,770. High: no such gap, weighted by where Romanians moved in 2023 and 2024 (source eurostat-romanians-moving-2024), 2,300. Income is per household member, so it stands in for pay. The German median was read in a search extract, not at the source."
+      "note": "Full-time median pay before tax as a share of the mean, 2022: Germany 3,469 (source eurostat-pay-quantiles-2022) of 3,652 (source eurostat-mean-pay-2022), Italy 2,259 of 2,583, Spain 2,000 of 2,247. Times median income of citizens of other EU countries against nationals, 2025: 0.80, 0.71 and 0.83 (source eurostat-income-citizenship-2025). That gives 76%, 62% and 74% of the average wage. For Germany the median of Romanians is used instead, 2,762 a month in 2024 (source iw-pay-nationality-2026), 60% with 4.4% growth to 2025 (source eurostat-full-time-pay-2025). After tax (source eurostat-net-earnings-2025) and with the rise in wages of 2026, 2% to 4% (source eurostat-wage-index-2026): Germany 2,050, Italy 1,750, Spain 1,800, France 2,130, Austria 2,780, Belgium 2,690, Netherlands 3,340, Ireland 3,340; by where Romanians live 2,010, rounded to 2,000. Low: Romanians trail other EU citizens everywhere as in Germany, 0.60 / 0.76, 1,770. High: no such gap, weighted by where Romanians moved in 2023 and 2024 (source eurostat-romanians-moving-2024), 2,300. Income is per household member, so it stands in for pay. These are medians of people from all of Romania, so the figure belongs to someone on the median pay of the whole country, not on Bucharest's average. The German median was read in a search extract, not at the source."
     },
     {
       "id": "act.abroad.payGrowth",
@@ -1919,7 +1929,7 @@
       "confidence": "speculative",
       "source": "hirsch-premigration-2013",
       "assumption": "a-life-abroad-pay",
-      "note": "Men who moved to Germany from Poland, Romania and the former Soviet Union, 2,247 people, 1980 to 2007: 10% more pay before the move went with 3.0% more pay in Germany, and 1.6% more when people with the same education are compared (source hirsch-premigration-2013). Middle: 30, because own pay here includes education. Low: 16. High: those from Romania after 15 years or more, 0.244 + 0.168 = 0.41. They were ethnic Germans, and pay before the move was worked out from their job, not asked."
+      "note": "Men who moved to Germany from Poland, Romania and the former Soviet Union, 2,247 people, 1980 to 2007: 10% more pay before the move went with 3.0% more pay in Germany, and 1.6% more when people with the same education are compared (source hirsch-premigration-2013). It is counted from the median pay in Romania, because the typical pay abroad is a median of Romanians from the whole country. Middle: 30, because own pay here includes education. Low: 16. High: those from Romania after 15 years or more, 0.244 + 0.168 = 0.41. They were ethnic Germans, and pay before the move was worked out from their job, not asked."
     },
     {
       "id": "act.abroad.paySpread",

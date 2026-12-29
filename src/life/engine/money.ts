@@ -6,8 +6,7 @@
  * and rent stay as they are in 2026, because no number says how they move. Losing and finding work there follow the city, for the
  * same reason.
  */
-import { average, quantile } from '../luck';
-import { WORK_KINDS, type LifeNumbers } from '../types';
+import { quantile } from '../luck';
 import { FOUR_DAYS, LAST, byGender, type Run, type State } from './state';
 
 export type Money = {
@@ -32,22 +31,17 @@ const share = (run: Run, id: Parameters<Run['n']>[0]) => run.n(id) / 100;
 const supportShare = (run: Run, n: number) =>
   n <= 0 ? 0 : share(run, n === 1 ? 'separation.oneChild' : n === 2 ? 'separation.twoChildren' : 'separation.threeChildren');
 
-const cityPays = new WeakMap<LifeNumbers, number>();
-/** Average net full-time pay in Bucharest in 2026. No number says how common each kind of work is, so it is the plain average of them. */
-export function cityPay(run: Run): number {
-  const { numbers } = run.ctx;
-  let v = cityPays.get(numbers);
-  if (v === undefined) cityPays.set(numbers, (v = WORK_KINDS.reduce((sum, k) => sum + average(numbers[`pay.${k}`]), 0) / WORK_KINDS.length));
-  return v;
-}
-
 /** Pay of a full-time job in Bucharest, never below the minimum wage, which grows with average pay. */
 export const fullPay = (run: Run, s: State) => Math.max(s.pay, run.n('pay.minimum') * s.level * s.least);
 const partnerFullPay = (run: Run, s: State) => (s.partnerPay > 0 ? Math.max(s.partnerPay, run.n('pay.minimum') * s.level * s.partnerLeast) : 0);
 
-/** Pay abroad: the typical one, moved by part of how far `pay` is from the average here in the same year, and by this person's own difference (%). */
+/**
+ * Pay abroad: the typical one, moved by part of how far `pay` is from the median in Romania, and by this person's own difference (%).
+ * The typical pay is that of Romanians from the whole country, so own pay is compared with the whole country too. The median grows
+ * from 2026 as average pay does here (`level`), or everyone would look better paid each year.
+ */
 const payThere = (run: Run, s: State, pay: number, own: number) =>
-  run.n('act.abroad.typicalPay') * s.levelAbroad * (pay / (cityPay(run) * s.level)) ** share(run, 'act.abroad.payPass') * Math.max(0, 1 + own / 100);
+  run.n('act.abroad.typicalPay') * s.levelAbroad * (pay / (run.n('pay.countryAverage') * s.level)) ** share(run, 'act.abroad.payPass') * Math.max(0, 1 + own / 100);
 
 /** Net pay of the job: a four-day week and life abroad included. */
 export const jobPay = (run: Run, s: State) =>
@@ -55,7 +49,7 @@ export const jobPay = (run: Run, s: State) =>
 
 /** Unemployment benefit a month, never more than the pay before. Abroad it is higher in the same proportion as pay. */
 export const benefitFor = (run: Run, s: State, before: number) =>
-  Math.min(before, run.n('pay.benefit') * (s.abroad ? run.n('act.abroad.typicalPay') / cityPay(run) : 1));
+  Math.min(before, run.n('pay.benefit') * (s.abroad ? run.n('act.abroad.typicalPay') / run.n('pay.countryAverage') : 1));
 
 /** What someone gets as a pension after work. */
 export const pensionFor = (run: Run, s: State) => fullPay(run, s) * (s.fourDay ? FOUR_DAYS : 1) * share(run, 'pay.pensionShare');

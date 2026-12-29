@@ -17,7 +17,7 @@ export function moneyRefs(view: LifeView): Ref[] {
       ...when(status === 'out', 'pay.benefit', 'pay.benefitMonths'),
       ...when(status === 'retired', 'pay.pensionShare', 'pay.pensionGrowthPass'),
       ...when(side, 'act.side.income'),
-      ...when(view.abroad, 'act.abroad.typicalPay', 'act.abroad.payPass', 'act.abroad.paySpread', 'act.abroad.living', 'act.abroad.rent'),
+      ...when(view.abroad, 'act.abroad.typicalPay', 'pay.countryAverage', 'act.abroad.payPass', 'act.abroad.paySpread', 'act.abroad.living', 'act.abroad.rent'),
       ...when(tenure === 'rent' || view.abroad, 'rent.titan'),
       ...when(tenure === 'loan', 'loan.rate', 'loan.years', 'loan.yearsLeft', 'home.price'),
       ...when(tenure === 'own' || tenure === 'loan', 'cost.ownHome'),

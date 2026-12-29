@@ -196,7 +196,7 @@ function findWork(run: Run, s: State, another: boolean, sameYear: boolean, month
   const compared = sameYear && Math.abs(pay - s.shown) >= 5 ? `, ${eur(pay - s.shown)} ${pay > s.shown ? 'more' : 'less'} than before` : '';
   const when = sameYear && months < 11.5 ? ` after about ${months < 1.5 ? 'a month' : `${Math.round(months)} months`}` : '';
   say?.('jobFound', true, `You find work in ${KIND_WORDS[s.kind!]}${when}${monthly(', for', pay)}${compared}.`, [
-    ...numbers(...(another ? (['act.switch.works', 'act.switch.pay'] as const) : [found, ...(lost ? (['jobFind.payChange'] as const) : []), ...(s.abroad ? (['act.abroad.typicalPay', 'act.abroad.payPass', 'act.abroad.paySpread'] as const) : [])])),
+    ...numbers(...(another ? (['act.switch.works', 'act.switch.pay'] as const) : [found, ...(lost ? (['jobFind.payChange'] as const) : []), ...(s.abroad ? (['act.abroad.typicalPay', 'pay.countryAverage', 'act.abroad.payPass', 'act.abroad.paySpread'] as const) : [])])),
     ...city('unemployment'),
   ]);
   return pay;

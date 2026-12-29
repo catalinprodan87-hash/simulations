@@ -1,6 +1,7 @@
 import type { Hundred, LifeView, Matter } from '../../../src/life/types';
 import { liveTo } from '../../../src/life/engine';
 import { amongTheHundred, household, inShort, monthTable, placeAmong, sinceStart, whoYouAre, withAndWithout } from '../../../src/ui/life/lifeWords';
+import { moneyRefs } from '../../../src/ui/life/meterRefs';
 import { person, testContext } from '../../life/testNumbers';
 
 const ctx = testContext('fractured');
@@ -11,6 +12,14 @@ const money = (left: number): LifeView => {
   const v = view();
   return { ...v, money: { ...v.money, left } };
 };
+
+describe('where the money of a month comes from', () => {
+  it('names the pay in Romania that own pay is compared with, only for someone abroad', () => {
+    const median = { number: 'pay.countryAverage' };
+    expect(moneyRefs(view({}, { abroad: true }))).toContainEqual(median);
+    expect(moneyRefs(view())).not.toContainEqual(median);
+  });
+});
 
 describe('who you are', () => {
   it('says age, work, home and household in one sentence', () => {
