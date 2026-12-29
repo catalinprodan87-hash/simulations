@@ -4,7 +4,7 @@ import { actionTitle, optionsIn } from '../../life/actions';
 import type { LivesClient } from '../../life/livesClient';
 import type { ActionId } from '../../life/numbers';
 import type { Choices, Life, LifeContext, LifeView, Ref } from '../../life/types';
-import { Choose, OtherChange, SuggestedChange } from './ChangeCard';
+import { Choose, Legend, OtherChange, SuggestedChange } from './ChangeCard';
 import { questionKey, useSuggestions } from './changeResults';
 import { OwnWords } from './OwnWords';
 import './Suggestions.css';
@@ -40,6 +40,7 @@ export function Suggestions(props: SuggestionsProps) {
 function Changes(props: SuggestionsProps) {
   const { life, contexts, future, choices, year, view, chosen, note, onChoose, onNote } = props;
   const [answer, again] = useSuggestions(props, future);
+  const [how, setHow] = useState(false);
   const [open, setOpen] = useState<'own' | 'others' | null>(null);
   const key = questionKey(props, future);
   const options = useMemo(() => optionsIn(life, contexts[future], choices, year), [key, contexts]);
@@ -70,17 +71,18 @@ function Changes(props: SuggestionsProps) {
       <p className="visually-hidden" role="status">{said}</p>
 
       <div className="change change--nothing" data-chosen={!chosen}>
-        <h3 className="change__title"><span>Change nothing</span></h3>
-        <div className="change__body">
-          <p>Life goes on without a change from you.</p>
-          <Choose title="Change nothing" chosen={!chosen} onChoose={() => onChoose(null)} />
-        </div>
+        <h3 className="change__title">Change nothing</h3>
+        <Choose title="Change nothing" chosen={!chosen} onChoose={() => onChoose(null)} />
       </div>
 
-      <p className="change__small">
-        Every change is tried on 100 lives like yours: the same life and luck with and without it, until 2040, compared by what matters to you. Chance plays a
-        part, so a difference of less than about 10 lives between two changes says little.
-      </p>
+      <div className="changes__key">
+        <Legend />
+        <button type="button" className="change__link" aria-expanded={how} aria-controls="changes-how" onClick={() => setHow(!how)}>How is this counted?</button>
+        <p id="changes-how" hidden={!how}>
+          Every change is tried on 100 lives like yours: the same life and luck with and without it, until 2040, compared by what matters to you. Chance plays
+          a part, so a difference of less than about 10 lives between two changes says little.
+        </p>
+      </div>
 
       <div ref={place} className="changes__place" aria-busy={!answer} style={answer ? undefined : { minHeight: height }}>
         {!answer ? (
@@ -128,7 +130,7 @@ function Changes(props: SuggestionsProps) {
                   <OtherChange key={`${key} ${o.id}`} id={o.id} of={props} />
                 ) : (
                   <li key={o.id} className="change change--no">
-                    <h4 className="change__title"><span>{actionTitle(o.id, view)}</span></h4>
+                    <h4 className="change__title">{actionTitle(o.id, view)}</h4>
                     <p>Not possible this year: {o.reason}</p>
                   </li>
                 ),
