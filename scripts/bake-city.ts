@@ -45,16 +45,16 @@ const TRACK = 25;
 const STEP = 10;
 
 /** Yellow is only ever "you" in this app, so M1, yellow on the signs in the stations, is brown here. The rest is close to the signs. */
-const COLOURS = { M1: '#8f6236', M2: '#2d6bd0', M3: '#cf3a3f', M4: '#2f8a45', M5: '#8a4fc4', M6: '#c23d86' };
+const COLOURS = { M1: '#8f6236', M2: '#2d6bd0', M3: '#cf3a3f', M4: '#2b8040', M5: '#8a4fc4', M6: '#c23d86' };
 
 const SHARED = ['Eroilor', 'Izvor', 'Piața Unirii 1', 'Timpuri Noi', 'Mihai Bravu', 'Dristor 1', 'Nicolae Grigorescu 1'];
-/** Today's lines as runs of stations, by their names in OpenStreetMap. */
+/** Today's lines as runs of stations, by their names in OpenStreetMap. A run ends where lines meet or fork. */
 const TODAY: { name: keyof typeof COLOURS; runs: string[][] }[] = [
   { name: 'M1', runs: [['Dristor 2', 'Piața Muncii', 'Piața Iancului', 'Obor', 'Ștefan cel Mare', 'Piața Victoriei 1', 'Gara de Nord 1', 'Basarab 1', 'Crângași', 'Petrache Poenaru', 'Grozăvești', 'Eroilor'], SHARED, ['Nicolae Grigorescu 1', 'Titan', 'Costin Georgian', 'Republica', 'Pantelimon']] },
   { name: 'M2', runs: [['Pipera', 'Aurel Vlaicu', 'Aviatorilor', 'Piața Victoriei 2', 'Piața Romană', 'Universitate', 'Piața Unirii 2', 'Tineretului', 'Eroii Revoluției', 'Constantin Brâncoveanu', 'Piața Sudului', 'Apărătorii Patriei', 'Dimitrie Leonida', 'Berceni', 'Tudor Arghezi']] },
   { name: 'M3', runs: [['Preciziei', 'Păcii', 'Gorjului', 'Lujerului', 'Politehnica', 'Eroilor'], SHARED, ['Nicolae Grigorescu 1', '1 Decembrie 1918', 'Nicolae Teclu', 'Anghel Saligny']] },
   { name: 'M4', runs: [['Gara de Nord 2', 'Basarab 2', 'Grivița', '1 Mai', 'Jiului', 'Parc Bazilescu', 'Laminorului', 'Străulești']] },
-  { name: 'M5', runs: [['Râul Doamnei', 'Constantin Brâncuși', 'Romancierilor', 'Parc Drumul Taberei', 'Tudor Vladimirescu', 'Favorit', 'Orizont', 'Academia Militară', 'Eroilor 2'], ['Romancierilor', 'Valea Ialomiței']] },
+  { name: 'M5', runs: [['Râul Doamnei', 'Constantin Brâncuși', 'Romancierilor'], ['Valea Ialomiței', 'Romancierilor'], ['Romancierilor', 'Parc Drumul Taberei', 'Tudor Vladimirescu', 'Favorit', 'Orizont', 'Academia Militară', 'Eroilor 2']] },
 ];
 
 type Opening = NonNullable<CityLine['opens']>[number];
