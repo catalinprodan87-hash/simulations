@@ -176,7 +176,7 @@ function moveCosts(to: PlaceId, view: LifeView, ctx: LifeContext): Said {
   if (m.what === 'rent') return { text: `About ${eur(m.oneOff)} to move, then about ${eur(m.there)} a month in rent.`, refs: [...numbers('act.smaller.cost', ...sources), ...city('avgRentEur')] };
   const owed = m.here * (1 - owned / 100);
   return {
-    text: `About ${eur(m.oneOff)} in costs to sell your flat and buy one there${owed >= 2.5 ? `, and what you owe on it, about ${eur(owed)}, is paid off first` : ''}; when the sale and your savings do not cover it all, a loan at ${percent(ctx.numbers['loan.rate'].mid)} pays for what the sale does not.`,
+    text: `About ${eur(m.oneOff)} in costs to sell your flat and buy one there${owed >= 2.5 ? `, and what you owe on it, about ${eur(owed)}, is paid off first` : ''}; what the sale leaves and your savings go into it, and a loan at ${percent(ctx.numbers['loan.rate'].mid)} covers what they do not.`,
     refs: [...numbers('home.sellFees', 'home.buyFees', ...sources, 'home.priceFollowsRent', 'loan.rate', 'loan.deposit', 'loan.years', 'loan.maxShare', 'loan.maxAge'), ...city('avgRentEur')],
   };
 }

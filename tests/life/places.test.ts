@@ -197,24 +197,25 @@ describe('an owner moves', () => {
     expect(texts([after])).toEqual(['You sell your flat in Titan for about €102,000 and buy one in Rahova for about €80,000, without a loan.']);
   });
 
-  it('to a dearer place: the loan is what the sale leaves open, not the largest a bank gives, and savings stay', () => {
+  it('to a dearer place: the loan is what the sale and the savings leave open, not the largest a bank gives', () => {
     const ctx = calm({ 'cost.savedShare': 0 });
     const [before, after] = live({ home: 'own', pay: 4000, savings: 5000 }, ctx, { 2026: 'move-aviatiei' }, 2027);
-    const loan = mid('price.aviatiei') + fees('titan', 'aviatiei') - mid('price.titan');
+    const loan = mid('price.aviatiei') + fees('titan', 'aviatiei') - mid('price.titan') - 5000;
     const factor = (1 - (1 + mid('loan.rate') / 1200) ** (-12 * mid('loan.years'))) / (mid('loan.rate') / 1200);
     expect(after.view.home.tenure).toBe('loan');
     // A year of payments and inflation later.
     expect(after.view.home.cost - mid('cost.ownHome')).toBeCloseTo(loan / factor / (1 + mid('cost.inflation') / 100), 6);
     expect(texts([after])[0]).toMatch(/^You sell your flat in Titan for about €102,000 and buy one in Aviației for about €162,000, with a new loan of about €\d\d,000 that costs €\d+ a month\.$/);
-    // The fees come out of what is left that year first, so nobody is poorer than the costs.
-    expect(after.view.money.savings).toBeGreaterThanOrEqual(before.view.money.savings);
+    // The savings went into it, and nothing of this year's money is saved here.
+    expect(before.view.money.savings).toBe(5000);
+    expect(after.view.money.savings).toBe(0);
   });
 
   it('with a loan: what is owed is paid off, and the new one keeps to the rules of buying', () => {
     const c = { home: 'loan' as const, pay: 2600, savings: 4000, age: 45 };
     const [before, after] = live(c, calm(), { 2026: 'move-berceni' }, 2027);
     const owed = mid('price.titan') * (1 - before.view.home.owned / 100);
-    const loan = owed + mid('price.berceni') + fees('titan', 'berceni') - mid('price.titan');
+    const loan = owed + mid('price.berceni') + fees('titan', 'berceni') - mid('price.titan') - 4000;
     const years = mid('loan.maxAge') - 45;
     const factor = (1 - (1 + mid('loan.rate') / 1200) ** (-12 * years)) / (mid('loan.rate') / 1200);
     expect((after.view.home.cost - mid('cost.ownHome')) * (1 + mid('cost.inflation') / 100)).toBeCloseTo(loan / factor, 6);
@@ -325,7 +326,7 @@ describe('title, costs and why', () => {
 
   it('for an owner: both sets of costs, what is owed, and both prices', () => {
     const [, costs, why] = said({ home: 'loan' }, 'berceni');
-    expect(costs.text).toBe('About €6,400 in costs to sell your flat and buy one there, and what you owe on it, about €51,000, is paid off first; when the sale and your savings do not cover it all, a loan at 6% pays for what the sale does not.');
+    expect(costs.text).toBe('About €6,400 in costs to sell your flat and buy one there, and what you owe on it, about €51,000, is paid off first; what the sale leaves and your savings go into it, and a loan at 6% covers what they do not.');
     expect(said({ home: 'own' }, 'berceni')[1].text).not.toContain('owe');
     expect(why.text).toBe(`The usual flat as large as yours costs about €94,000 there, and yours about €102,000; the average trip to work takes ${minutes('berceni')} minutes each way, not ${minutes('titan')}.`);
   });

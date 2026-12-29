@@ -97,9 +97,37 @@ describe('the fees of a home deal', () => {
     expect(moves.action?.result).toBe('worked');
     expect(moves.view.home.tenure).toBe('loan');
     expect(moves.events[0].text).toMatch(/^You sell your flat in Rahova for about €[\d,]+ and buy one in Obor for about €[\d,]+, with a new loan of about €[\d,]+ that costs €\d+ a month\.$/);
-    expect(moves.view.money.savings).toBeLessThan(stays.view.money.savings);
-    // The loan covers what the sale does not, so the €5,000 stay, and the year adds the usual part of what is left.
-    expect(moves.view.money.savings).toBeGreaterThan(5000);
+    // The sale and the €5,000 go into it first, so only the usual part of a year's leftover is saved since.
+    expect(moves.view.money.savings).toBeLessThan(stays.view.money.savings - 4000);
+    expect(moves.view.money.savings).toBeGreaterThanOrEqual(0);
+  });
+});
+
+describe('an owner’s move', () => {
+  it('borrows only what the sale and the savings together do not cover, as in buying', () => {
+    let loans = 0;
+    for (const future of FUTURE_IDS) {
+      for (const { run, s, id } of states(testContext(future), false)) {
+        if (!isMove(id)) continue;
+        const { sale, buy } = dealFor(run, s, id);
+        expect(buy!.loan, id).toBeCloseTo(Math.max(0, buy!.price + buy!.fees - sale!.net - s.savings), 4);
+        const after = { ...s };
+        act(run, after, id, undefined);
+        if (buy!.loan > 0) expect(after.savings).toBe(0);
+        loans += +(buy!.loan > 0);
+      }
+    }
+    expect(loans).toBeGreaterThan(100);
+  });
+
+  it('a little more in savings changes the loan by as little', () => {
+    const loan = (savings: number) => {
+      const run = newRun(person({ age: 45, pay: 2500, home: 'own', place: 'berceni', savings }), context('managed'), 'q', false);
+      return dealFor(run, start(run), 'move-obor').buy!.loan;
+    };
+    for (let savings = 0; savings <= 60_000; savings += 1000) expect(loan(savings) - loan(savings + 1000), String(savings)).toBeLessThanOrEqual(1000.01);
+    expect(loan(0)).toBeGreaterThan(10_000);
+    expect(loan(60_000)).toBe(0);
   });
 });
 

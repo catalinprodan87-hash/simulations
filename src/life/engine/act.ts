@@ -70,9 +70,8 @@ export function buyPlan(run: Run, s: State): BuyPlan | string {
 export type MovePlan = { sale: ReturnType<typeof saleOf>; buy: BuyPlan };
 
 /**
- * An owner's move: the flat is sold, what is owed on it is paid off, and one of the same size is bought there. What the sale leaves
- * goes into the new flat; a loan covers only what is still missing, by the same rules as any home loan, and savings cover what no
- * bank lends. When the sale and the savings cover everything, there is no loan. A string says why not.
+ * An owner's move: the flat is sold, what is owed on it is paid off, and one of the same size is bought there. As in `buyPlan`, what the
+ * sale leaves and the savings go into the new flat, and a loan covers only what they do not. A string says why not.
  */
 export function movePlan(run: Run, s: State, to: PlaceId): MovePlan | string {
   const sale = saleOf(run, s);
@@ -82,7 +81,7 @@ export function movePlan(run: Run, s: State, to: PlaceId): MovePlan | string {
   if (have < 0) return `What your flat sells for${and} would not cover what you owe and the costs of selling: about ${more(-have)} is missing.`;
   const price = priceIn(run, to, s.size, s.i);
   const lack = (needed: number) => `, ${more(needed - have)} more than your flat${and} would bring${owing}`;
-  const plan = payFor(run, s, price, have, lack, Math.max(0, price * (1 + run.n('home.buyFees') / 100) - sale.net));
+  const plan = payFor(run, s, price, have, lack, price * (1 + run.n('home.buyFees') / 100) - have);
   return typeof plan === 'string' ? plan : { sale, buy: plan };
 }
 
@@ -146,7 +145,7 @@ function moveTo(run: Run, s: State, to: PlaceId, { sale, buy: plan }: Deal, ev: 
   if (sale && plan) {
     settleDeal(s, { sale, buy: plan });
     Object.assign(s, { place: to, spot: 'bought', tenure: plan.loan > 0 ? 'loan' : 'own', balance: plan.loan, payment: plan.payment, insulated: false });
-    const paid = plan.loan > 0 ? `with a new loan of ${about(plan.loan)} that costs ${eur(plan.payment)} a month` : 'without a loan';
+    const paid = plan.loan > 0 ? `with a new loan of ${about(plan.loan)}${plan.payment >= 2.5 ? ` that costs ${eur(plan.payment)} a month` : ''}` : 'without a loan';
     text = `You sell your flat in ${PLACE_NAMES[from]} for about ${eur(sale.price)} and buy one in ${PLACE_NAMES[to]} for about ${eur(plan.price)}, ${paid}.`;
   } else {
     s.oneOff += run.n('act.smaller.cost');
@@ -440,7 +439,7 @@ export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = d
       buy(run, s, plan);
       say(
         plan.loan > 0
-          ? `You buy a flat for about ${eur(plan.price)}, with ${eur(plan.deposit)} of your own and a loan that costs ${eur(plan.payment)} a month.`
+          ? `You buy a flat for about ${eur(plan.price)}, with ${eur(plan.deposit)} of your own and a loan ${plan.payment >= 2.5 ? `that costs ${eur(plan.payment)} a month` : `of ${about(plan.loan)}`}.`
           : `You buy a flat for about ${eur(plan.price)} from your savings.`,
         `price.${s.place}`, 'loan.deposit', 'loan.rate', 'loan.years', 'home.buyFees',
       );
