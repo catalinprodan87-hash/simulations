@@ -1,5 +1,5 @@
 /* The six neighbourhoods as a reader sees them: where each one is, what a flat costs there and how long the trip to work takes. */
-import { FIRST_YEAR } from '../../data/schema';
+import { FIRST_YEAR, type Year } from '../../data/schema';
 import { tripFrom } from '../../life/actions';
 import { PLACE_IDS, PLACE_NAMES, type LifeNumberId, type PlaceId } from '../../life/numbers';
 import type { LifeContext, LifeView, Ref } from '../../life/types';
@@ -23,21 +23,24 @@ const FLAT_NOTES: Partial<Record<PlaceId, string>> = {
 
 export type PlaceFacts = { id: PlaceId; name: string; where: string; rent: string; price: string; trip: string; note?: string };
 
-/** Usual rent of a two-room flat there in 2026, in euros a month. */
-const rentToday = (ctx: LifeContext, place: PlaceId) => (ctx.world.rent[0] * ctx.numbers[`rent.${place}`].mid) / 100;
+/** Usual rent of a two-room flat there, in euros a month. */
+const usualRent = (ctx: LifeContext, place: PlaceId, year: Year = FIRST_YEAR) => (ctx.world.rent[year - FIRST_YEAR] * ctx.numbers[`rent.${place}`].mid) / 100;
+/** Usual price of a two-room flat there: it follows the city's rents, as in the model. */
+const usualPrice = (ctx: LifeContext, place: PlaceId, year: Year) =>
+  ctx.numbers[`price.${place}`].mid * (1 + (ctx.numbers['home.priceFollowsRent'].mid / 100) * (ctx.world.rent[year - FIRST_YEAR] / ctx.world.rent[0] - 1));
 
-/** 2026 is the same year in all three futures, so any of their contexts will do. */
-export function placeFacts(ctx: LifeContext): PlaceFacts[] {
+/** The six in a year. 2026 is the same in all three futures, so for that year any of their contexts will do. */
+export function placeFacts(ctx: LifeContext, year: Year = FIRST_YEAR): PlaceFacts[] {
   return PLACE_IDS.map((id, i) => {
-    const trip = plain(tripFrom(id, ctx, FIRST_YEAR));
-    const more = Number(trip) - Number(plain(ctx.world.commuteMinutes[0]));
+    const trip = plain(tripFrom(id, ctx, year));
+    const more = Number(trip) - Number(plain(ctx.world.commuteMinutes[year - FIRST_YEAR]));
     return {
       id,
       name: PLACE_NAMES[id],
       // The list holds one neighbourhood of each sector, in their order.
       where: `Sector ${i + 1}, ${TRANSPORT[id]}`,
-      rent: `${eur(rentToday(ctx, id))} a month`,
-      price: eur(ctx.numbers[`price.${id}`].mid),
+      rent: `${eur(usualRent(ctx, id, year))} a month`,
+      price: eur(usualPrice(ctx, id, year)),
       trip: `${trip} minutes, ${more === 0 ? 'the city average' : `${plain(more)} ${more > 0 ? 'more' : 'less'} than the city average`}`,
       ...(FLAT_NOTES[id] ? { note: FLAT_NOTES[id] } : {}),
     };
@@ -50,6 +53,9 @@ export const PLACE_REFS: Ref[] = [
   ...numbers(...PLACE_IDS.flatMap((p): LifeNumberId[] => [`rent.${p}`, `price.${p}`, `commute.${p}`])),
 ];
 
+/** What the numbers of one of them come from, in a later year. */
+export const placeRefs = (p: PlaceId): Ref[] => [...city('avgRentEur', 'commuteMinutes'), ...numbers(`rent.${p}`, `price.${p}`, 'home.priceFollowsRent', `commute.${p}`)];
+
 /*
  * The ranges for a rent or a loan payment, as shares of the usual rent there, so that the usual one falls near the middle in every
  * neighbourhood. They serve for a loan too: the usual payment of today's loans falls in the second or third range in all six.
@@ -61,7 +67,7 @@ const EDGES = [0.46, 0.73, 1.01, 1.38, 1.83];
  * as four fifths of the lowest edge and five quarters of the highest one.
  */
 export function homePayRanges(ctx: LifeContext, place: PlaceId): Option<number>[] {
-  const usual = rentToday(ctx, place);
+  const usual = usualRent(ctx, place);
   const edges = EDGES.map((share) => Math.round((usual * share) / 50) * 50);
   const euros = (v: number) => `€${v.toLocaleString('en-GB')}`;
   const near = (v: number) => Math.round(v / 10) * 10;

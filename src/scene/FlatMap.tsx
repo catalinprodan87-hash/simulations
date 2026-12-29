@@ -35,7 +35,7 @@ export function FlatMap({ place, input, insets, focus, onThing, onHome }: LifeMa
   const dark = useDark();
   const town = useMemo(() => readTown(place), [place]);
   const paths = useMemo(() => townPaths(place), [place]);
-  const items = useMemo(() => labelItems(input), [input]);
+  const items = useMemo(() => labelItems(input, place.stop), [input, place]);
   const { view, without, mood } = input;
   const layout = useMemo(() => layOut(town, view.home.spot, input.things), [town, view.home.spot, input.things]);
   const look = LOOKS[input.tone][dark || mood.blackout ? 'night' : 'day'];
@@ -63,7 +63,7 @@ export function FlatMap({ place, input, insets, focus, onThing, onHome }: LifeMa
 
   const people = 1 + (view.household.partner ? 1 : 0) + view.household.children.length;
   useLayoutEffect(() => {
-    const anchors = new Map([['home', toPixels(layout.home.at)], ['you', toPixels([layout.people[0], layout.people[1] + 8])], ['work', toPixels(place.metro)], ['abroad', toPixels([layout.home.at[0] + 60, layout.home.at[1] + 60])]]);
+    const anchors = new Map([['home', toPixels(layout.home.at)], ['you', toPixels([layout.people[0], layout.people[1] + 8])], ['work', toPixels(place.stop.at)], ['abroad', toPixels([layout.home.at[0] + 60, layout.home.at[1] + 60])]]);
     if (without && !without.abroad) anchors.set('without', toPixels(town.homes[without.home.spot].mid));
     for (const [id, t] of layout.things) anchors.set(thingLabelId(id), toPixels([t.at[0], t.at[1] + 6]));
     const [half, high] = [((people - 1) * 2.5 + 3) * scale, 3 * scale];
@@ -88,7 +88,7 @@ export function FlatMap({ place, input, insets, focus, onThing, onHome }: LifeMa
           {input.things.flatMap((t) => layout.things.get(t.id)?.buildings ?? []).map((i) => <path key={`sun-${i}`} d={`${path(place.buildings[i].ring)}Z`} fill={look.outline} fillOpacity="0.55" />)}
           {input.things.flatMap((t) => layout.things.get(t.id)?.many ?? []).map(([x, y], i) => <circle key={`tree-${i}`} cx={x} cy={-y} r="4.5" fill={look.tree} />)}
           <rect x="-4000" y="-4000" width="8000" height="8000" fill={look.sky} fillOpacity={mood.haze * 0.5} />
-          {commute(input) && <line x1={layout.home.at[0]} y1={-layout.home.at[1]} x2={place.metro[0]} y2={-place.metro[1]} stroke={YOU} strokeWidth="3" />}
+          {commute(input, place.stop.kind) && <line x1={layout.home.at[0]} y1={-layout.home.at[1]} x2={place.stop.at[0]} y2={-place.stop.at[1]} stroke={YOU} strokeWidth="3" />}
           <path d={home} fill={YOU} fillOpacity={view.abroad ? 0.35 : 1} stroke={look.outline} strokeWidth="1.4" />
           {without && !without.abroad && <path d={`${path(town.homes[without.home.spot].ring)}Z`} fill="none" stroke={look.outline} strokeWidth="2.4" strokeDasharray="6 4" />}
           {!view.abroad && (
@@ -99,9 +99,18 @@ export function FlatMap({ place, input, insets, focus, onThing, onHome }: LifeMa
               ))}
             </g>
           )}
-          <g transform={`translate(${place.metro[0]} ${-place.metro[1]})`}>
-            <rect x="-6" y="-6" width="12" height="12" rx="2" fill={look.strong} />
-            <path d="M-3 3.2V-3.2L0 0.6L3 -3.2V3.2" fill="none" stroke="#fff" strokeWidth="1.5" />
+          <g transform={`translate(${place.stop.at[0]} ${-place.stop.at[1]})`}>
+            {place.stop.kind === 'metro' ? (
+              <>
+                <rect x="-6" y="-6" width="12" height="12" rx="2" fill={look.strong} />
+                <path d="M-3 3.2V-3.2L0 0.6L3 -3.2V3.2" fill="none" stroke="#fff" strokeWidth="1.5" />
+              </>
+            ) : (
+              <>
+                <circle r="6.6" fill="#fff" stroke={look.strong} strokeWidth="1.4" />
+                <path d="M-2.6 -2.6H2.6V2.4H-2.6ZM-2.6 -0.2H2.6M-1.6 -4.4H1.6M0 -4.4V-2.6M-3.4 4.2H3.4" fill="none" stroke={look.strong} strokeWidth="1.1" />
+              </>
+            )}
           </g>
           {input.things.map((t) => {
             const p = layout.things.get(t.id);

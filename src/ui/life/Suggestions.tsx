@@ -26,6 +26,8 @@ export type SuggestionsProps = {
   chosen?: ActionId;
   /** Own words kept for the story this year. */
   note?: string;
+  /** A change to open and go to, picked elsewhere. */
+  show?: { id: ActionId };
   /** null = change nothing. */
   onChoose: (action: ActionId | null) => void;
   /** Own words that cannot be calculated: kept for the story, the numbers stay as they are. */
@@ -42,7 +44,7 @@ export function Suggestions(props: SuggestionsProps) {
 const NONE = 'No change clearly helps more lives than it hurts this year.';
 
 function Changes(props: SuggestionsProps) {
-  const { life, contexts, future, choices, year, view, chosen, note, onChoose, onNote, onWhere } = props;
+  const { life, contexts, future, choices, year, view, chosen, note, show, onChoose, onNote, onWhere } = props;
   const [answer, again] = useSuggestions(props, future);
   const [how, setHow] = useState(false);
   const { 'act.together.keepsUp': keepsUp, 'act.habit.keepsLater': keepsLater } = contexts[future].numbers;
@@ -62,6 +64,19 @@ function Changes(props: SuggestionsProps) {
     if (answer) setHeight(place.current?.offsetHeight || undefined);
   }, [answer]);
 
+  // A change picked elsewhere: once the suggestions are there its card stands still, and is opened and gets the focus.
+  const block = useRef<HTMLElement>(null);
+  const went = useRef<typeof show>();
+  useEffect(() => {
+    if (!show || went.current === show) return;
+    if (!answer) return place.current?.focus();
+    const card = block.current?.querySelector<HTMLElement>(`[data-change="${show.id}"]`);
+    if (!card) return setOpen('others');
+    went.current = show;
+    // Among the suggestions a card has no button to open it: there its name takes the focus.
+    (card.querySelector<HTMLElement>('.change__open') ?? card.querySelector<HTMLElement>('.change__title'))?.focus();
+  }, [show, answer, open]);
+
   // Said once for a screen reader: how many suggestions a year has when they are there, and a choice when it changes.
   const [said, setSaid] = useState('');
   const before = useRef({ key, chosen, answer: undefined as typeof answer });
@@ -74,7 +89,7 @@ function Changes(props: SuggestionsProps) {
   }, [key, chosen, view, answer, year]);
 
   return (
-    <section className="changes" aria-labelledby="changes-title">
+    <section className="changes" aria-labelledby="changes-title" ref={block}>
       <h2 id="changes-title">Change something?</h2>
       <p className="visually-hidden" role="status">{said}</p>
 
@@ -170,8 +185,8 @@ function Changes(props: SuggestionsProps) {
 }
 
 /** One of the other changes, or the reason why it is not possible. */
-function Other({ option: o, of, under: Heading = 'h4' }: { option: ActionOption; of: YearOf; under?: 'h4' | 'h5' }) {
-  if (o.possible) return <OtherChange id={o.id} of={of} under={Heading} />;
+function Other({ option: o, of, under: Heading = 'h4' }: { option: ActionOption; of: YearOf & Pick<SuggestionsProps, 'show'>; under?: 'h4' | 'h5' }) {
+  if (o.possible) return <OtherChange id={o.id} of={of} under={Heading} show={of.show?.id === o.id ? of.show : undefined} />;
   return (
     <li className="change change--no">
       <Heading className="change__title">{actionTitle(o.id, of.view)}</Heading>
@@ -182,7 +197,7 @@ function Other({ option: o, of, under: Heading = 'h4' }: { option: ActionOption;
 }
 
 /** The other neighbourhoods together. A reason that holds for all of them (living abroad or with parents) is said once. */
-function Moves({ moves, of }: { moves: ActionOption[]; of: YearOf }) {
+function Moves({ moves, of }: { moves: ActionOption[]; of: YearOf & Pick<SuggestionsProps, 'show'> }) {
   const [{ reason }] = moves;
   const none = moves.length > 1 && moves.every((o) => !o.possible && o.reason === reason && !o.reasonRefs?.length);
   return (

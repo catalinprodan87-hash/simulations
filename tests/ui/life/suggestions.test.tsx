@@ -7,7 +7,7 @@ import { createLivesClient, type LivesClient, type TriedAction } from '../../../
 import { beforeYear } from '../../../src/life/choices';
 import type { Choices, LifeContext, Suggestion, Tally } from '../../../src/life/types';
 import { savingsLine } from '../../../src/ui/life/ChangeCard';
-import { Suggestions } from '../../../src/ui/life/Suggestions';
+import { Suggestions, type SuggestionsProps } from '../../../src/ui/life/Suggestions';
 import { person, testContext, testLifeData, testSim } from '../../life/testNumbers';
 import { makeData } from '../makeData';
 
@@ -34,7 +34,7 @@ const calls = { choose: vi.fn(), note: vi.fn(), where: vi.fn() };
 beforeEach(() => Object.values(calls).forEach((f) => f.mockReset()));
 
 /** Holds the choice and the note, as the year screen does. */
-function Year({ client, start = 2027, future = 'fractured', who = life }: { client: LivesClient; start?: Year; future?: FutureId; who?: typeof life }) {
+function Year({ client, start = 2027, future = 'fractured', who = life, show }: { client: LivesClient; start?: Year; future?: FutureId; who?: typeof life; show?: SuggestionsProps['show'] }) {
   const [year, setYear] = useState<Year>(start);
   const [choices, setChoices] = useState<Choices>({});
   const [notes, setNotes] = useState<Partial<Record<Year, string>>>({});
@@ -43,7 +43,7 @@ function Year({ client, start = 2027, future = 'fractured', who = life }: { clie
   return (
     <>
       <button onClick={() => setYear((year + 1) as Year)}>Next year</button>
-      <Suggestions sim={sim} client={client} contexts={contexts} life={who} future={future} choices={past} year={year} view={view} chosen={choices[year]} note={notes[year]}
+      <Suggestions sim={sim} client={client} contexts={contexts} life={who} future={future} choices={past} year={year} view={view} chosen={choices[year]} note={notes[year]} show={show}
         onChoose={(a) => { calls.choose(a); setChoices({ ...choices, [year]: a ?? undefined }); }}
         onNote={(n) => { calls.note(n); setNotes({ ...notes, [year]: n ?? undefined }); }}
         onWhere={calls.where} />
@@ -267,8 +267,25 @@ describe('moving to another neighbourhood', () => {
     expect(screen.getAllByRole('heading', { name: /^Move to (Aviației|Obor|Berceni|Drumul Taberei)/ })).toHaveLength(4);
   });
 
+  it('opens the card of a move picked on the map of the city, with the focus on it, and chooses nothing', async () => {
+    const client = fake();
+    const who = { character: person({ savings: 30_000, pay: 2500 }), seed: 'x' };
+    const { rerender } = render(<Year client={client} who={who} />);
+    await ready();
+    rerender(<Year client={client} who={who} show={{ id: 'move-obor' }} />);
+    const move = await screen.findByRole('button', { name: /^Move to Obor/ });
+    await waitFor(() => expect(move).toHaveFocus());
+    expect(move).toHaveAttribute('aria-expanded', 'true');
+    expect(calls.choose).not.toHaveBeenCalled();
+    // The reader can close it; picked again on the map, it opens again.
+    await userEvent.click(move);
+    expect(move).toHaveAttribute('aria-expanded', 'false');
+    rerender(<Year client={client} who={who} show={{ id: 'move-obor' }} />);
+    await waitFor(() => expect(move).toHaveAttribute('aria-expanded', 'true'));
+  });
+
   it('always says the change in the trip to work, except to someone who no longer travels to it', async () => {
-    const group = await others({ character: person({ savings: 30_000, matters: ['money', 'work'] }), seed: 'x' });
+    const group = await others({ character: person({ savings: 30_000, pay: 2500, matters: ['money', 'work'] }), seed: 'x' });
     // In the test numbers: Titan +1, Obor -5, Rahova +7.
     expect(group.getByRole('button', { name: /^Move to Obor/ })).toHaveTextContent('Trip to work: 6 minutes shorter each way, on average');
     expect(group.getByRole('button', { name: /^Move to Rahova/ })).toHaveTextContent('Trip to work: 6 minutes longer each way, on average');

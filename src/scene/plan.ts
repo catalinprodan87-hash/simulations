@@ -36,7 +36,40 @@ export function repeatable(seed: number): () => number {
 }
 
 type Block = { ring: P[]; height: number; mid: P; reach: number };
-export type Town = { place: Place; blocks: Block[]; homes: Record<HomeSpot, Block> };
+type Piece = { a: P; b: P; width: number };
+export type Town = {
+  place: Place;
+  blocks: Block[];
+  homes: Record<HomeSpot, Block>;
+  /** Buildings and pieces of street that reach the square around a point: some neighbourhoods have two thousand buildings. */
+  near: (p: P) => { blocks: Block[]; streets: Piece[] };
+};
+
+/** Side of a square in metres, and how far around it what is listed there reaches. */
+const SQUARE = 40;
+const AROUND = 32;
+const NONE = { blocks: [], streets: [] };
+function squares(blocks: Block[], roads: Place['roads']): Town['near'] {
+  const list = new Map<string, { blocks: Block[]; streets: Piece[] }>();
+  const put = (x0: number, x1: number, y0: number, y1: number, add: (to: { blocks: Block[]; streets: Piece[] }) => void) => {
+    for (let x = Math.floor((x0 - AROUND) / SQUARE); x <= Math.floor((x1 + AROUND) / SQUARE); x++)
+      for (let y = Math.floor((y0 - AROUND) / SQUARE); y <= Math.floor((y1 + AROUND) / SQUARE); y++) {
+        const key = `${x},${y}`;
+        if (!list.has(key)) list.set(key, { blocks: [], streets: [] });
+        add(list.get(key)!);
+      }
+  };
+  for (const b of blocks) {
+    const [xs, ys] = [b.ring.map((p) => p[0]), b.ring.map((p) => p[1])];
+    put(Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys), (to) => to.blocks.push(b));
+  }
+  for (const { line, width } of roads)
+    for (let i = 1; i < line.length; i++) {
+      const [a, b] = [line[i - 1], line[i]];
+      put(Math.min(a[0], b[0]) - width / 2, Math.max(a[0], b[0]) + width / 2, Math.min(a[1], b[1]) - width / 2, Math.max(a[1], b[1]) + width / 2, (to) => to.streets.push({ a, b, width }));
+    }
+  return ([x, y]) => list.get(`${Math.floor(x / SQUARE)},${Math.floor(y / SQUARE)}`) ?? NONE;
+}
 
 export function readTown(place: Place): Town {
   const blocks = place.buildings.map(({ ring, height }) => {
@@ -44,13 +77,13 @@ export function readTown(place: Place): Town {
     return { ring, height, mid, reach: Math.max(...ring.map((p) => distance(p, mid))) };
   });
   const { start, cheaper, bought } = place.homes;
-  return { place, blocks, homes: { start: blocks[start], cheaper: blocks[cheaper], bought: blocks[bought] } };
+  return { place, blocks, near: squares(blocks, place.roads), homes: { start: blocks[start], cheaper: blocks[cheaper], bought: blocks[bought] } };
 }
 
-/** Metres from a point to the nearest wall; 0 inside a building. Buildings further than `within` do not count. */
+/** Metres from a point to the nearest wall; 0 inside a building. Buildings further than `within` (at most AROUND) do not count. */
 function toWall(town: Town, p: P, within: number): number {
   let best = within;
-  for (const b of town.blocks) {
+  for (const b of town.near(p).blocks) {
     if (distance(p, b.mid) > b.reach + within) continue;
     if (inside(p, b.ring)) return 0;
     for (let i = 0; i < b.ring.length; i++) best = Math.min(best, toSegment(p, b.ring[i], b.ring[(i + 1) % b.ring.length]));
@@ -58,7 +91,7 @@ function toWall(town: Town, p: P, within: number): number {
   return best;
 }
 function onStreet(town: Town, p: P, margin: number, least = 4): boolean {
-  return town.place.roads.some(({ line, width }) => width >= least && line.some((q, i) => i > 0 && toSegment(p, line[i - 1], q) < width / 2 + margin));
+  return town.near(p).streets.some(({ a, b, width }) => width >= least && toSegment(p, a, b) < width / 2 + margin);
 }
 const inWater = (town: Town, p: P) => town.place.water.some((w) => inside(p, w));
 
@@ -71,19 +104,20 @@ export function isSeen(town: Town, p: P): boolean {
   const rise = Math.tan(VIEW_TILT);
   for (let d = 4; d < 90; d += 4) {
     const q = shift(p, 0, -d);
-    if (town.blocks.some((b) => b.height > d * rise + 3 && distance(q, b.mid) <= b.reach && inside(q, b.ring))) return false;
+    if (town.near(q).blocks.some((b) => b.height > d * rise + 3 && inside(q, b.ring))) return false;
   }
   return true;
 }
 
 /** The nearest free and visible ground to a wished point, away from what is already there. */
-function freeSpot(town: Town, wish: P, room: number, taken: { at: P; room: number }[], wide = room * 0.7): P {
+function freeSpot(town: Town, wish: P, room: number, taken: { at: P; room: number }[], wide = room * 0.7, ok: (p: P) => boolean = () => true): P {
   let hiddenButFree: P | null = null;
-  for (let r = 0; r <= 110; r += 5)
+  // Ground in sight close by comes first, then ground behind a building; only where there is neither, further away.
+  for (let r = 0; r <= 400 && !(r > 110 && hiddenButFree); r += 5)
     for (let k = 0; k < Math.max(1, Math.round(r / 3)); k++) {
       const a = (k / Math.max(1, Math.round(r / 3))) * Math.PI * 2;
       const p: P = [wish[0] + r * Math.cos(a), wish[1] + r * Math.sin(a)];
-      if (taken.some((t) => distance(t.at, p) < t.room + room) || !isFree(town, p, room)) continue;
+      if (taken.some((t) => distance(t.at, p) < t.room + room) || !isFree(town, p, room) || !ok(p)) continue;
       if ([[0, 0], [wide, 0], [-wide, 0], [0, -wide]].every(([right, away]) => isSeen(town, shift(p, right, away)))) return p;
       hiddenButFree ??= p;
     }
@@ -135,15 +169,15 @@ export function part(line: Line, from: number, to: number): Line {
  * The street nearest to a point, followed for a while in both directions. Streets come in short pieces, so the next
  * piece is the one that starts where this one ends and turns the least.
  */
-export function street(town: Town, near: P, width: [number, number], metres: number, ok: (p: P) => boolean = () => true): { line: Line; at: number; width: number } | null {
+export function street(town: Town, near: P, width: [number, number], metres: number, ok: (p: P, turn: number) => boolean = () => true): { line: Line; at: number; width: number } | null {
   const pieces = town.place.roads.filter((r) => r.width >= width[0] && r.width <= width[1]);
   let best: { d: number; piece: number; along: number } | null = null;
   pieces.forEach(({ line }, piece) => {
     const l = lineLength(line);
     for (let s = 0; s <= l; s += 4) {
-      const p = along(line, s).at;
+      const { at: p, turn } = along(line, s);
       const d = distance(p, near);
-      if ((!best || d < best.d) && ok(p)) best = { d, piece, along: s };
+      if ((!best || d < best.d) && ok(p, turn)) best = { d, piece, along: s };
     }
   });
   if (!best) return null;
@@ -186,9 +220,58 @@ export function street(town: Town, near: P, width: [number, number], metres: num
  */
 const SPOTS: P[] = [[-40, -30], [42, -34], [-58, 10], [52, 6], [-84, -36], [4, -66], [-46, -72], [84, -40], [-96, 8], [92, 4], [48, -78], [-90, -84]];
 const FIRST: Partial<Record<ThingKind, number>> = { cowork: 0, food: 0, nursery: 0, cooling: 1, robots: 2, club: 2, homes: 3, school: 4, clinic: 7 };
+/** Kinds that show one year's event. */
+const PASSING: ReadonlySet<ThingKind> = new Set(['march', 'flood', 'works']);
 /** Metres of free ground an object needs around it. */
 const ROOM: Partial<Record<ThingKind, number>> = { march: 18, robots: 8 };
 const ROOM_USUAL = 11;
+
+/** The ground each model covers, in metres around its middle: left, right, back, front (see objects.ts). */
+type Foot = [number, number, number, number];
+const FOOT: Record<ThingKind, Foot> = {
+  cowork: [-10, 10, -6.5, 11], cooling: [-8, 8, -8, 8], robots: [-9, 10, -5, 7], shelter: [-6, 12, -7, 7], march: [-23, 23, -7, 9], food: [-7, 14, -7, 15],
+  bus: [-10, 10, -3, 3], school: [-11, 11, -6, 6], flood: [-22, 22, -9, 9], nursery: [-7.5, 13.5, -5.5, 10], club: [-8, 8, -8, 8], clinic: [-8.5, 8.5, -6, 6],
+  homes: [-10, 10, -6.5, 7.5], works: [-10, 14.6, -4, 4], cars: [-27, 27, -5, 5], solar: [0, 0, 0, 0], trees: [0, 0, 0, 0],
+};
+/** The corners of that ground where the model stands. */
+export function footprint(kind: ThingKind, at: P, turn: number): P[] {
+  const [left, right, back, front] = FOOT[kind];
+  const [c, s] = [Math.cos(turn), Math.sin(turn)];
+  return ([[left, front], [right, front], [right, back], [left, back]] as P[]).map(([x, z]) => [at[0] + x * c + z * s, at[1] + x * s - z * c]);
+}
+/** The people at home stand within a ring; its square is kept clear. */
+export const peopleGround = ([x, y]: P): P[] => [[x - 7, y - 7], [x + 7, y - 7], [x + 7, y + 7], [x - 7, y + 7]];
+/** The stairs of the metro or the tram shelter. */
+export const stopGround = (place: Place): P[] => {
+  const [x, y] = place.stop.at;
+  return ([[-6, -5], [10, -5], [10, 5], [-6, 5]] as P[]).map(([right, away]) => shift([x, y], right, away));
+};
+const TOUCH = 0.01;
+/** Whether two outlines without dents share ground; touching is not sharing. */
+export function overlap(a: P[], b: P[]): boolean {
+  for (const ring of [a, b])
+    for (let i = 0; i < ring.length; i++) {
+      const [p, q] = [ring[i], ring[(i + 1) % ring.length]];
+      const l = distance(p, q) || 1;
+      const side = ([x, y]: P) => ((q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0])) / l;
+      const [as, bs] = [a.map(side), b.map(side)];
+      if (Math.max(...as) <= Math.min(...bs) + TOUCH || Math.max(...bs) <= Math.min(...as) + TOUCH) return false;
+    }
+  return true;
+}
+/** Whether an outline touches a building or water. */
+export function blocked(town: Town, ring: P[]): boolean {
+  const mid = middle(ring);
+  const reach = Math.max(...ring.map((p) => distance(p, mid)));
+  const points = ring.flatMap((p, i): P[] => {
+    const q = ring[(i + 1) % ring.length];
+    return [0, 0.25, 0.5, 0.75].map((t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
+  });
+  return (
+    points.some((p) => inWater(town, p)) ||
+    town.blocks.some((b) => distance(b.mid, mid) < b.reach + reach && (points.some((p) => inside(p, b.ring)) || b.ring.some((p) => inside(p, ring))))
+  );
+}
 
 export type Spot = {
   at: P;
@@ -223,20 +306,44 @@ function solarRoofs(town: Town, home: P): number[] {
     .map((b) => b.i);
 }
 
+/** Where the search for a row of trees starts, seen from the home: metres to the right and further away. */
+const ROWS: P[] = [[0, -30], [-60, -30], [60, -30], [0, 40], [0, -90], [-110, 0], [110, 0]];
+const FULL_ROW = 12;
+/** Places for trees on both sides of a street, where neither a wall nor another street is in the way. */
+function besideStreet(town: Town, { line, width }: { line: Line; width: number }): P[] {
+  const many: P[] = [];
+  for (let d = 6; d < lineLength(line); d += 13)
+    for (const side of [-1, 1]) {
+      const { at, turn } = along(line, d);
+      const p: P = [at[0] - Math.sin(turn) * side * (width / 2 + 4), at[1] + Math.cos(turn) * side * (width / 2 + 4)];
+      if (toWall(town, p, 5) >= 4 && !onStreet(town, p, 0.5) && !inWater(town, p)) many.push(p);
+    }
+  return many;
+}
+
 export function layOut(town: Town, spot: HomeSpot, things: CityThing[]): Layout {
   const home = town.homes[spot];
   const front = (p: P) => isSeen(town, p);
   const people = freeSpot(town, shift(home.mid, 6, -(home.reach + 12)), 7, [], 11);
   const taken: { at: P; room: number }[] = [{ at: people, room: 13 }];
+  const covered: P[][] = [peopleGround(people), stopGround(town.place)];
+  const fits = (kind: ThingKind) => (at: P, turn: number) => {
+    const ring = footprint(kind, at, turn);
+    return !covered.some((c) => overlap(c, ring)) && !blocked(town, ring);
+  };
   const out = new Map<string, Spot>();
   const usedSpots = new Set<number>();
   const count = new Map<ThingKind, number>();
-  // Oldest first, so that what stands there stays where it is. An event of one year has its own kind of place.
-  for (const t of [...things].sort((a, b) => a.headline.year - b.headline.year || a.id.localeCompare(b.id))) {
+  // Oldest first, so that what stands there stays where it is. What is gone the next year comes last and moves nothing.
+  const passing = (t: CityThing) => Number(PASSING.has(t.kind));
+  for (const t of [...things].sort((a, b) => passing(a) - passing(b) || a.headline.year - b.headline.year || a.id.localeCompare(b.id))) {
     const nth = count.get(t.kind) ?? 0;
     count.set(t.kind, nth + 1);
     const onRoad = (near: P, width: [number, number], metres: number): Spot | null => {
-      const s = street(town, near, width, metres, front);
+      const free = fits(t.kind);
+      const wider: [number, number] = [4, 20];
+      // The street it belongs on, in sight; else a smaller or a larger one; else one behind a building.
+      const s = street(town, near, width, metres, (p, turn) => front(p) && free(p, turn)) ?? street(town, near, wider, metres, (p, turn) => front(p) && free(p, turn)) ?? street(town, near, wider, metres, free);
       if (!s) return null;
       const { at, turn } = along(s.line, s.at);
       return { at, turn, way: { line: s.line, stop: s.at, width: s.width } };
@@ -251,34 +358,34 @@ export function layOut(town: Town, spot: HomeSpot, things: CityThing[]): Layout 
     else if (t.kind === 'cars') place = onRoad(shift(home.mid, -50, -20), [7, 14], 40);
     else if (t.kind === 'works') place = onRoad(shift(home.mid, 34, 0), [4, 8], 16);
     else if (t.kind === 'trees') {
-      const s = onRoad(shift(home.mid, 0, -30), [7, 20], 130);
-      if (s?.way) {
-        const { line, width } = s.way;
-        const many: P[] = [];
-        for (let d = 6; d < lineLength(line); d += 13)
-          for (const side of [-1, 1]) {
-            const { at, turn } = along(line, d);
-            const p: P = [at[0] - Math.sin(turn) * side * (width / 2 + 4), at[1] + Math.cos(turn) * side * (width / 2 + 4)];
-            if (toWall(town, p, 5) >= 4 && !onStreet(town, p, 0.5)) many.push(p);
-          }
+      // The nearest street with room for a row of trees; where walls stand close, the one with the most room.
+      for (const [right, away] of ROWS) {
+        const s = onRoad(shift(home.mid, right, away), [7, 20], 130);
+        const many = s?.way ? besideStreet(town, s.way) : [];
+        if (!s || many.length <= (place?.many?.length ?? 0)) continue;
         const label = many.filter(front).sort((a, b) => distance(a, shift(home.mid, -30, -40)) - distance(b, shift(home.mid, -30, -40)))[0];
         place = { at: label ?? s.at, turn: 0, many };
+        if (many.length >= FULL_ROW) break;
       }
     } else if (t.kind === 'solar') {
       const buildings = solarRoofs(town, home.mid);
       const at = buildings.length ? town.blocks[buildings[0]].mid : home.mid;
       place = { at, turn: 0, buildings };
     } else if (t.kind === 'shelter') {
-      place = { at: freeSpot(town, nth ? shift(town.place.metro, 20, 6) : town.place.metro, 9, taken), turn: FACING };
+      const stop = town.place.stop.at;
+      place = { at: freeSpot(town, nth ? shift(stop, 20, 6) : stop, 9, taken, undefined, (p) => fits(t.kind)(p, FACING)), turn: FACING };
     }
     if (!place) {
       let k = (FIRST[t.kind] ?? 0) + nth * 5;
       while (usedSpots.has(k % SPOTS.length) && usedSpots.size < SPOTS.length) k++;
       usedSpots.add(k % SPOTS.length);
       const [right, away] = SPOTS[k % SPOTS.length];
-      place = { at: freeSpot(town, shift(home.mid, right, away), ROOM[t.kind] ?? ROOM_USUAL, taken), turn: FACING };
+      place = { at: freeSpot(town, shift(home.mid, right, away), ROOM[t.kind] ?? ROOM_USUAL, taken, undefined, (p) => fits(t.kind)(p, FACING)), turn: FACING };
     }
-    if (!place.many && !place.buildings) taken.push({ at: place.at, room: ROOM[t.kind] ?? ROOM_USUAL });
+    if (!place.many && !place.buildings) {
+      taken.push({ at: place.at, room: ROOM[t.kind] ?? ROOM_USUAL });
+      covered.push(footprint(t.kind, place.at, place.turn));
+    }
     out.set(t.id, place);
   }
   // New trees leave the view to the other objects open.

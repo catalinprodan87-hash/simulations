@@ -15,11 +15,12 @@ import { numbers } from '../../life/words';
 import { NewLifeSheet } from '../NewLifeSheet';
 import { Sheet } from '../Sheet';
 import { futureTone } from '../tone';
+import { CityWay } from './CityView';
 import { Events, WhereButton } from './Events';
 import { futuresRefs, hundredRefs } from './endRefs';
 import type { ScreenProps } from './Game';
 import { MapCard } from './MapCard';
-import { RESULTS, amongTheHundred, homeWithout, inShort, quietYears, sinceStart, whoYouAre, withAndWithout, type Place } from './lifeWords';
+import { RESULTS, amongTheHundred, inShort, quietYears, sinceStart, whoYouAre, withAndWithout, type Place } from './lifeWords';
 import { meterRefs } from './meterRefs';
 import { livesIn } from './places';
 
@@ -45,7 +46,7 @@ function useHundred({ client, future, life }: Pick<ScreenProps, 'client' | 'futu
 }
 
 export function EndScreen(props: ScreenProps) {
-  const { simId, sim, contexts, life, future, session, heading, records, without, opened, onClose, onWhere } = props;
+  const { simId, sim, contexts, life, future, session, heading, records, without, opened, onClose, onWhere, onCity } = props;
   const { choices, notes } = session;
   const ctx = contexts[future];
   const { futures } = sim.manifest;
@@ -75,6 +76,7 @@ export function EndScreen(props: ScreenProps) {
         <p className="end__world">
           This was {mine.title}. A possible life, not a prediction or advice. <Link to={`/sim/${simId}/about`}>How this works</Link>
         </p>
+        <CityWay view={now} without={other} onCity={onCity} />
 
         <Part id="end-last" title={`What happened in ${LAST_YEAR}`}>
           <Events record={records[records.length - 1]} before={records[records.length - 2]} note={notes[LAST_YEAR - 1]} onWhere={onWhere} />
@@ -82,7 +84,6 @@ export function EndScreen(props: ScreenProps) {
 
         <Part id="end-matters" title="What matters to you">
           {!changed && <p>You changed nothing in this life, so there is no other version of it to compare with.</p>}
-          {changed && homeWithout(now, other) && <p>{homeWithout(now, other)}</p>}
           <ul className="end__things" role="list">
             {matters.map((m) => (
               <Thing key={m} matter={m} now={now} start={start} without={changed ? other : undefined} ctx={ctx} waiting={waiting}

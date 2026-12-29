@@ -1,10 +1,17 @@
 import { readFileSync } from 'node:fs';
-import { PlaceSchema, type CityThingDef, type FutureId, type Headline, type Place, type SimulationData } from '../../src/data/schema';
-import type { CityThing, LifeView, MapInput } from '../../src/life/types';
+import { CitySchema, PlaceSchema, type City, type CityThingDef, type FutureId, type Headline, type Place, type SimulationData } from '../../src/data/schema';
+import type { HomeSpot, PlaceId } from '../../src/life/numbers';
+import type { CityThing, LifeView } from '../../src/life/types';
+import type { MapYear } from '../../src/scene/props';
 
 const read = (file: string): unknown => JSON.parse(readFileSync(`${process.cwd()}/public/simulations/mankind-2040/${file}`, 'utf8'));
-export const placeText = () => readFileSync(`${process.cwd()}/public/simulations/mankind-2040/places/titan.json`, 'utf8');
-export const titan = (): Place => PlaceSchema.parse(read('places/titan.json'));
+export const placeText = (id: PlaceId) => readFileSync(`${process.cwd()}/public/simulations/mankind-2040/places/${id}.json`, 'utf8');
+export const cityText = () => readFileSync(`${process.cwd()}/public/simulations/mankind-2040/city.json`, 'utf8');
+export const thePlace = (id: PlaceId): Place => PlaceSchema.parse(read(`places/${id}.json`));
+export const theCity = (): City => CitySchema.parse(read('city.json'));
+export const titan = () => thePlace('titan');
+/** The home of a life in a neighbourhood. */
+export const homeIn = (place: PlaceId, spot: HomeSpot = 'start') => ({ ...aView().home, spot, place });
 export const cityThings = () => read('city-things.json') as CityThingDef[];
 export const headlinesOf = (f: FutureId) => read(`futures/${f}/headlines.json`) as Headline[];
 /** The app's own data, only the parts the map reads. */
@@ -35,7 +42,7 @@ export const aThing = (id: string, over: Partial<CityThing> = {}): CityThing => 
   ...over,
 });
 
-export const anInput = (over: Partial<MapInput> = {}): MapInput => ({
+export const anInput = (over: Partial<MapYear> = {}): MapYear => ({
   future: 'managed',
   tone: 3,
   year: 2030,

@@ -15,6 +15,8 @@ const GROUPS: Record<string, string> = {
   cost: 'Living costs',
   savings: 'Savings',
   rent: 'Rent',
+  price: 'Price of a flat',
+  commute: 'Trip to work',
   home: 'Buying and selling a home',
   loan: 'Home loans',
   illness: 'Long-lasting illness',

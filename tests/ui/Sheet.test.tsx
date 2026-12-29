@@ -32,6 +32,20 @@ describe('Sheet', () => {
     document.body.style.overflow = '';
   });
 
+  it('with one sheet over another, Escape closes the one on top only', async () => {
+    const user = userEvent.setup();
+    const [under, over] = [vi.fn(), vi.fn()];
+    const a = render(<Sheet title="A" onClose={under}><p>a</p></Sheet>);
+    const b = render(<Sheet title="B" onClose={over}><p>b</p></Sheet>);
+    await user.keyboard('{Escape}');
+    expect(over).toHaveBeenCalledTimes(1);
+    expect(under).not.toHaveBeenCalled();
+    b.unmount();
+    await user.keyboard('{Escape}');
+    expect(under).toHaveBeenCalledTimes(1);
+    a.unmount();
+  });
+
   it('keeps Tab inside across inputs, selects, summaries and links', async () => {
     const user = userEvent.setup();
     render(

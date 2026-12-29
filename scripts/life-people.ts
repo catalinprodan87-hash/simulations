@@ -5,10 +5,21 @@
  * hand: each trait is spread evenly over the 300 (one person for each 300th of the scale, in a fixed mixed order), so
  * the same people come out every time and small groups are neither missing nor doubled by chance.
  */
+import { illShare } from '../src/life/engine/chances';
+import { newRun } from '../src/life/engine/state';
 import { luck, quantile } from '../src/life/luck';
-import { MATTERS, WORK_KINDS, type Character, type Gender, type LifeNumbers, type Matter, type Tenure, type WorkKind } from '../src/life/types';
+import { PLACE_IDS, type PlaceId } from '../src/life/numbers';
+import { MATTERS, WORK_KINDS, type Character, type Gender, type LifeContext, type LifeNumbers, type Matter, type Tenure, type WorkKind } from '../src/life/types';
 
 type Sex = 'man' | 'woman';
+
+/**
+ * People of Bucharest by sector, census of 2021 (source bucharest-sectors-census-2021), each sector counted as its neighbourhood here.
+ * The people played stand for Bucharest and Ilfov together, and Ilfov has no neighbourhood of its own: a rule of this report.
+ */
+export const SECTOR_PEOPLE: Record<PlaceId, number> = {
+  aviatiei: 217367, obor: 291557, titan: 374737, berceni: 268018, rahova: 240288, 'drumul-taberei': 324994,
+};
 
 /** People on 1 January 2025, Bucharest-Ilfov, by five-year age group from 15-19 to 85 and over (demo_r_pjangroup). */
 const PEOPLE: Record<Sex, number[]> = {
@@ -53,12 +64,6 @@ const SAVED: readonly [share: number, months: number][] = [[25, 0], [48, 1], [70
 /** Women's age at a birth: 29 on average today (eurostat-mother-age-ro), men about three years more. Children per person: own estimate, about 1.3. */
 const CHILDREN: readonly [share: number, count: number][] = [[22, 0], [65, 1], [93, 2], [100, 3]];
 
-/**
- * With a long-lasting illness that limits daily life, %: Romania, between the surveys of 2023 and 2025 (eurostat-limits-ro-2025), as
- * the model's own chances aim at. Below 25 and from 85 own estimates. Work and illness are mixed as if they had nothing to do with each other.
- */
-const ILL = [2, 2, 3.9, 3.9, 6.7, 6.7, 15, 15, 32, 32, 59, 59, 77, 77, 87];
-
 const band = (age: number) => Math.min(14, Math.floor((age - 15) / 5));
 const pick = <T,>(u: number, table: readonly (readonly [number, T])[]): T => table.find(([to]) => 100 * u < to)?.[1] ?? table[table.length - 1][1];
 
@@ -95,8 +100,15 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
   );
   const total = cells.reduce((sum, c) => sum + c.weight, 0);
   const leftOut = 1 - total / cells.reduce((sum, c) => sum + c.all, 0);
-  const keys = ['partner', 'work', 'kind', 'pay', 'partnerWork', 'partnerKind', 'partnerPay', 'home', 'loan', 'saved', 'children', 'parents', 'ill', 'matters'] as const;
+  const keys = ['partner', 'work', 'kind', 'pay', 'partnerWork', 'partnerKind', 'partnerPay', 'home', 'loan', 'saved', 'children', 'parents', 'matters', 'place'] as const;
   const traits = Object.fromEntries(keys.map((k) => [k, spread(k, count)])) as Record<(typeof keys)[number], number[]>;
+  const sectors = PLACE_IDS.reduce((sum, p) => sum + SECTOR_PEOPLE[p], 0);
+  const placeAt = (u: number): PlaceId => {
+    let sum = 0;
+    return PLACE_IDS.find((p) => (sum += SECTOR_PEOPLE[p]) > u * sectors) ?? 'titan';
+  };
+  // Who is ill already, by age and sex, as the model itself reckons it for Romania's cities.
+  const model = newRun(TYPICAL[0].character, { numbers } as LifeContext, 'shares', true);
   const kindAt = (u: number): WorkKind => {
     let sum = 0;
     return WORK_KINDS.find((k) => (sum += JOBS[k]) > 100 * u) ?? 'services';
@@ -108,6 +120,8 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
 
   /** People without a partner so far, each counted as the share of lone parents at their age. */
   const singles: Record<Sex, number> = { man: 0, woman: 0 };
+  /** The chances of being ill added up so far: one ill person each time the sum passes another whole one, so every age has its share. */
+  const sick: Record<Sex, number> = { man: 0, woman: 0 };
   let cell = 0;
   let before = 0;
   const people = Array.from({ length: count }, (_, k): Character => {
@@ -116,10 +130,11 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
     const { sex, age } = cells[cell];
     const b = band(age);
     const u = (key: (typeof keys)[number]) => traits[key][k];
+    const place = placeAt(u('place'));
     const job = EMPLOYED[sex][b];
     const jobAndLooking = job * (1 + LOOKING[b] / 100);
-    const place = 100 * u('work') * (age >= 25 && age < 55 ? jobAndLooking / 100 : 1);
-    const status = place < job ? 'working' : place < jobAndLooking ? 'looking' : age < 25 ? 'student' : 'retired';
+    const rank = 100 * u('work') * (age >= 25 && age < 55 ? jobAndLooking / 100 : 1);
+    const status = rank < job ? 'working' : rank < jobAndLooking ? 'looking' : age < 25 ? 'student' : 'retired';
     const kind = kindAt(u('kind'));
     const pay =
       status === 'working' ? payOf(kind, sex, age, u('pay'))
@@ -144,9 +159,13 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
     const eldest = lone ? Math.max(0, age - first) : age - first;
     const children = Array.from({ length: wanted }, (_, c) => eldest - 4 * c).filter((a) => a >= 0 && a < 19);
 
+    const illBefore = sick[sex];
+    sick[sex] += illShare(model, sex, age);
+    const ill = Math.round(sick[sex]) > Math.round(illBefore);
+
     const parents = !partner && wanted === 0 && u('parents') < WITH_PARENTS[sex][b] / (100 - PARTNER[sex][b] - LONE_PARENTS[sex][b]);
     // Nobody pays off a loan that takes more of the income than a bank allows.
-    const canPay = (numbers['loan.maxShare'].mid / 100) * (pay + partnerPay) > 0.0033 * numbers['price.titan'].mid;
+    const canPay = (numbers['loan.maxShare'].mid / 100) * (pay + partnerPay) > 0.0033 * numbers[`price.${place}`].mid;
     const home: Tenure = parents ? 'parents' : 100 * u('home') < RENTS[b] ? 'rent' : canPay && 100 * u('loan') < LOANS[b] ? 'loan' : 'own';
 
     // Between two points of the survey, months of basic costs are spread evenly.
@@ -158,8 +177,8 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
 
     const m = Math.floor(u('matters') * 84);
     return {
-      place: 'titan', gender: sex, age, work: status === 'working' ? kind : status, ...(status === 'looking' || status === 'student' ? { lastWork: kind } : {}),
-      pay: roundTo(pay, 10), partner, partnerPay: roundTo(partnerPay, 10), children, home, savings: roundTo(savings, 100), ill: 100 * u('ill') < ILL[b], matters: threes[m],
+      place: place, gender: sex, age, work: status === 'working' ? kind : status, ...(status === 'looking' || status === 'student' ? { lastWork: kind } : {}),
+      pay: roundTo(pay, 10), partner, partnerPay: roundTo(partnerPay, 10), children, home, savings: roundTo(savings, 100), ill, matters: threes[m],
     };
   });
   return { people, leftOut };

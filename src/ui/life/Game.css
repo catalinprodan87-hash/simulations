@@ -49,7 +49,23 @@
   font-weight: 600;
 }
 
-/* A neighbourhood without a map: the words stand in the part that nothing covers. */
+/* The map, or in its place that it is on its way or did not load. */
+.game__stage,
+.game__drawn {
+  position: absolute;
+  inset: 0;
+}
+
+.game__stage:focus {
+  outline: none;
+}
+
+/* The map of another neighbourhood waits to be redrawn, and is not shown for this one. */
+.game__drawn[data-away] {
+  visibility: hidden;
+}
+
+/* The words stand in the part that nothing covers. */
 .game__nomap {
   position: absolute;
   inset: 0;
@@ -57,7 +73,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 8px;
   text-align: center;
   font-weight: 600;
 }
@@ -65,7 +81,13 @@
 .game__nomap > * {
   flex: none;
   max-width: calc(100% - 2 * var(--gutter));
-  margin: 0;
+}
+
+.game__nomap-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
 }
 
 .game__h2 {
@@ -124,6 +146,77 @@
   .game__other:hover {
     background: color-mix(in srgb, var(--ink) 8%, var(--surface));
   }
+}
+
+/* ---- the map of the city, in a dialog ---- */
+.cityway {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* A dialog wide enough for the map with its key beside it. */
+.sheet:has(> .cityview) {
+  max-width: 62rem;
+}
+
+.cityview:focus {
+  outline: none;
+}
+
+:where(.cityview) button {
+  font: inherit;
+  color: inherit;
+}
+
+.cityview :is(p, dl, dd) {
+  margin: 0;
+}
+
+.cityview__how {
+  margin-bottom: 12px;
+}
+
+.cityplace {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 34rem;
+}
+
+.cityplace dl {
+  width: 100%;
+  border-top: 1px solid var(--soft);
+}
+
+.cityplace dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--soft);
+}
+
+.cityplace dt {
+  flex: 0 0 8rem;
+}
+
+.cityplace dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cityplace__move {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.cityplace .game__go {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 /* ---- the bar over the map ---- */

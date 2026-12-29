@@ -10,7 +10,7 @@ import { between, flightTime, freeArea, isSame, keepInside, LENS, viewOf, type S
 import { commute } from './describe';
 import { building, dashedOutline, drawWindows, ground, laneMarks, ribbons, windowTexture } from './geometry';
 import { thingLabelId } from './items';
-import { LABEL_HEIGHT, makePaints, mesh, metroModel, paint, panelMesh, pegGeometry, thingModel, treeMesh } from './objects';
+import { LABEL_HEIGHT, makePaints, mesh, paint, panelMesh, pegGeometry, stopModel, thingModel, treeMesh } from './objects';
 import { INK, LOOKS, YOU, YOU_WALL, type Look } from './palette';
 import { along, around, distance, inside, layOut, lineLength, nearer, parkTrees, part, puddle, readTown, VIEW_TURN, type Layout, type Mark, type P } from './plan';
 import type { Insets, LifeMapProps } from './props';
@@ -35,6 +35,8 @@ export type LifeScene = {
 type Move = { from: number; length: number; step: (t: number) => void; casts: boolean };
 
 const TREES = 1100;
+/** A lake within this many metres of the stop belongs in the wide view. */
+const SHORE = 350;
 /** Milliseconds between two frames that count as slow: under 22 pictures a second. */
 const SLOW = 45;
 const WARM = new THREE.Color('#ffb36b');
@@ -111,7 +113,7 @@ export function createScene(canvas: HTMLCanvasElement, place: Place, options: { 
     return q;
   };
   const lake = [...place.water].sort((a, b) => b.length - a.length)[0] ?? [];
-  const shore: Mark[] = [...lake].sort((a, b) => distance(a, place.metro) - distance(b, place.metro)).slice(0, 1).map((at) => ({ at }));
+  const shore: Mark[] = [...lake].sort((a, b) => distance(a, place.stop.at) - distance(b, place.stop.at)).slice(0, 1).filter((p) => distance(p, place.stop.at) < SHORE).map((at) => ({ at }));
   const homeAt = new Set<number>(Object.values(place.homes));
   const blocks = place.buildings.map((b, i) => building(b.ring, b.height, i));
   const rest = blocks.filter((_, i) => !homeAt.has(i));
@@ -148,10 +150,10 @@ export function createScene(canvas: HTMLCanvasElement, place: Place, options: { 
     trees.instanceMatrix.needsUpdate = true;
   }
   scene.add(trees);
-  const metro = metroModel(paints);
-  metro.position.copy(v3(place.metro));
-  metro.rotation.y = VIEW_TURN;
-  scene.add(metro);
+  const stop = stopModel(place.stop.kind, paints);
+  stop.position.copy(v3(place.stop.at));
+  stop.rotation.y = VIEW_TURN;
+  scene.add(stop);
 
   // ------------------------------------------------------------ what changes from year to year
   const life = new THREE.Group();
@@ -335,6 +337,8 @@ export function createScene(canvas: HTMLCanvasElement, place: Place, options: { 
     return [1.06, ...(household.partner ? [1] : []), ...household.children.map(grown)];
   }
 
+  const byStop = (of: MapInput) => commute(of, place.stop.kind);
+
   // ------------------------------------------------------------ one year
   function drawLife(now: MapInput, plan: Layout, before: MapInput | null) {
     empty(life);
@@ -374,7 +378,7 @@ export function createScene(canvas: HTMLCanvasElement, place: Place, options: { 
 
     // The way to work, or away.
     const start = v3(plan.home.at, plan.home.height);
-    const way = commute(now) ? v3(place.metro, 6) : v.abroad ? v3([plan.home.at[0] + 360, plan.home.at[1] + 210], 260) : null;
+    const way = byStop(now) ? v3(place.stop.at, 6) : v.abroad ? v3([plan.home.at[0] + 360, plan.home.at[1] + 210], 260) : null;
     if (way) {
       const top = start.clone().lerp(way, 0.5);
       top.y = Math.max(start.y, way.y) + (v.abroad ? 60 : 24);
@@ -385,8 +389,8 @@ export function createScene(canvas: HTMLCanvasElement, place: Place, options: { 
       const total = line.geometry.index?.count ?? 0;
       const dot = new THREE.Mesh(new THREE.SphereGeometry(2.3, 18, 14), you);
       life.add(line, dot);
-      anchors.set(v.abroad ? 'abroad' : 'work', v.abroad ? curve.getPointAt(0.34) : v3(place.metro, 13));
-      const fresh = !before || commute(before) !== commute(now) || before.view.abroad !== v.abroad || before.view.home.spot !== v.home.spot;
+      anchors.set(v.abroad ? 'abroad' : 'work', v.abroad ? curve.getPointAt(0.34) : v3(place.stop.at, 13));
+      const fresh = !before || byStop(before) !== byStop(now) || before.view.abroad !== v.abroad || before.view.home.spot !== v.home.spot;
       // The line grows once; every year the dot goes there, and back home from work.
       move('way', v.abroad ? 2.6 : 4.4, (t) => {
         line.geometry.setDrawRange(0, fresh ? Math.ceil((total * Math.min(1, t * 2.2)) / 3) * 3 : total);
@@ -456,11 +460,13 @@ export function createScene(canvas: HTMLCanvasElement, place: Place, options: { 
     // With two homes to show, people can stand at the near edge: the picture moves towards them, clear of the map credit.
     const both = !!without && !without.abroad && without.home.spot !== input.view.home.spot;
     if (without && !without.abroad) marks.push({ at: town.homes[without.home.spot].mid, height: town.homes[without.home.spot].height });
-    // The wide view takes in the metro and the shore of the lake.
-    if (focus === 'area') marks.push({ at: place.metro }, ...shore);
+    // The wide view takes in the stop and the shore of a lake near it.
+    if (focus === 'area') marks.push({ at: place.stop.at }, ...shore);
     const box = around(marks);
-    const at = both ? nearer(box.at, 12) : box.at;
-    return viewOf(at, { across: Math.max(wide ? 128 : 66, box.across + 30), deep: Math.max(wide ? 76 : 48, box.deep + 12) }, size, insets);
+    // Near things look larger: in a deep picture what stands at its near edge needs more room in front. A shore gives that room.
+    const front = focus === 'area' && !shore.length ? box.deep * 0.2 : 0;
+    const at = both || front ? nearer(box.at, (both ? 12 : 0) + front) : box.at;
+    return viewOf(at, { across: Math.max(wide ? 128 : 66, box.across + 30), deep: Math.max(wide ? 76 : 48, box.deep + 12 + front) }, size, insets);
   }
   function goThere(quick: boolean, longest = 2) {
     const [from, to] = [view, wished()];

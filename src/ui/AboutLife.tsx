@@ -1,16 +1,20 @@
 /* The three parts of How this works about the life game: how a life is calculated, what it leaves out, and how it compares. */
 import { Link } from 'react-router-dom';
 import type { SimulationData } from '../data/schema';
+import { PLACE_IDS, PLACE_NAMES } from '../life/numbers';
 import { LifeNumbers } from './LifeNumbers';
 import { COMPARED, PLAYED, REPORT_DATE } from './lifeCompared';
+
+const NEIGHBOURHOODS = PLACE_IDS.map((p) => PLACE_NAMES[p]);
+const SIX = `${NEIGHBOURHOODS.slice(0, -1).join(', ')} or ${NEIGHBOURHOODS.at(-1)}`;
 
 const METHOD: [string, string[]][] = [
   [
     'Choices and chance',
     [
-      'You make the decisions: moving out of your parents’ home, changing job, buying or selling a home, having a child, moving abroad and the other changes.',
+      'You make the decisions: moving out of your parents’ home, changing job, buying or selling a home, moving to another neighbourhood, having a child, moving abroad and the other changes.',
       'Chance does the rest: losing a job and finding one, a long-lasting illness, meeting a partner, separating, and deaths around you. How often follows published figures and stated assumptions. The same choices can end differently.',
-      'Rents, energy prices and the job market come from the city numbers of the future you choose.',
+      'Rents, home prices, energy prices, the job market and travel times come from the city numbers of the future you choose.',
     ],
   ],
   [
@@ -22,9 +26,35 @@ const METHOD: [string, string[]][] = [
     ],
   ],
   [
-    'Who you live with, and where',
+    'Pensions after work abroad',
     [
-      'You start in Titan, with the rent or loan payment you give, or a usual one.',
+      'Years worked abroad do not count as worked in Romania. Each country pays for the years worked there.',
+      'The pension from Romania is the usual share of what your work pays here, and each year worked abroad takes off one year’s worth of the working years behind the average Romanian pension. Each year worked in western Europe adds a pension that is a set share of the pay there. A partner’s is worked out the same way.',
+      'The pension from abroad is counted before tax and at today’s rules, and from Romania’s retirement age, although some countries pay later. The shares are in the numbers below.',
+    ],
+  ],
+  [
+    'Where you live',
+    [
+      `You choose one of six neighbourhoods, one in each sector: ${SIX}. If you live elsewhere, you choose the one most like yours.`,
+      'What differs between them is the usual rent, the price of a flat and the average trip to work. The rent or loan payment you give replaces the usual one.',
+      'The air is the city’s in all six, because a whole year of measurements was not found for each. Reputation, schools, noise and safety are not scored.',
+      'Over the years all six follow the city’s change in rent, price and travel time: no source was found for differences between them.',
+      'Aviației’s rent and price are those of the usual flat advertised there, mostly a newer one.',
+      'The trips to work are calculated from the public timetable and an assumed speed for cars, not taken from a survey. Where the jobs are is the main uncertainty.',
+    ],
+  ],
+  [
+    'Moving to another neighbourhood',
+    [
+      'You can move to another of the six, unless you live abroad or with your parents.',
+      'A tenant pays for the move, and the rent goes up or down in proportion to the usual rents of the two neighbourhoods. The move is not possible when your savings and a year of the money you have left do not cover it, or when a higher rent would leave you short.',
+      'An owner sells the flat, pays off what is owed on it and buys one of the same size there, with the costs of selling and of buying. What the sale leaves goes into the new flat, a loan by the usual bank rules covers what is missing, and savings cover what no bank lends. When that is not enough, the move is not possible.',
+    ],
+  ],
+  [
+    'Who you live with',
+    [
       'If you are single, you may meet someone and move in together. A new partner is your age and has no children.',
       'If you live with your parents, you pay one amount a month for your share of everything. If you study and live with your parents, they pay what you are short of each month. You can move out to a rented flat when what comes in would cover it. Meeting a partner also moves you out.',
       'If you move abroad, your household goes with you. Some adults have a job there from the start; the others look for one. Life abroad uses one average for western Europe.',
@@ -33,7 +63,9 @@ const METHOD: [string, string[]][] = [
   [
     'Health and you',
     [
-      'If you say you have a long-lasting illness, you start with it. If you would rather not say, the game assumes you have none.',
+      'If you say you have a long-lasting illness, you start with it. If you would rather not say, you start without one, and until one starts your chance of dying in the 100 lives is the published average.',
+      'The figures on long-lasting illness are those of Romania’s cities, because Bucharest is not published alone. Under 45 they rest on few answers.',
+      'In the 100 lives an illness raises the chance of dying, by the factors in the numbers below, under Deaths. The deaths at each age stay as published, so people without an illness die less often than the average. The factors come from studies in other countries; no Romanian study was found.',
       '“Another gender” uses the average of women and men, because the statistics have no better number.',
       'You do not die in the life you play.',
     ],
@@ -44,6 +76,7 @@ const METHOD: [string, string[]][] = [
       'To show where you stand, the app plays 100 lives with your answers. To test a change, it takes your life as it is that year and plays 100 ways it can go on, with the change and without it, with the same luck.',
       'These lives also make ordinary decisions, as often as people do, and can die. The app says how many did.',
       'How often a couple in them has a child follows the woman’s age and the children the couple already has.',
+      'These lives never move to another neighbourhood on their own: people do move within Bucharest, but where to is not published.',
       // The same figure as CLEAR_GAP in the suggestions; a test holds the two together.
       'A change is suggested only when it helps at least 5 more of the 100 lives than it hurts. You can still choose any other.',
       'It is a possible life, not advice. Nothing you enter leaves the page.',
@@ -70,7 +103,15 @@ const LEFT_OUT: [string, string[]][] = [
       'Starting a small business once you are retired: no figures were found. One that already runs goes on.',
     ],
   ],
-  ['Home', ['Other parts of the city: every home is a flat in one example area, Titan.', 'The space, light and street you lose in a smaller or cheaper flat.', 'What living on your own means to you, beyond money.']],
+  [
+    'Home',
+    [
+      'Other neighbourhoods: there are six, and a home anywhere else is counted as in the one you choose.',
+      'Where you work: the trip is the average from your neighbourhood.',
+      'The space, light and street you lose in a smaller or cheaper flat.',
+      'What living on your own means to you, beyond money.',
+    ],
+  ],
   [
     'Family and health',
     [
@@ -90,7 +131,7 @@ const LEFT_OUT: [string, string[]][] = [
   [
     'Chances that are the same for everyone, though in life they differ',
     [
-      'A long-lasting illness does not change the chance of dying.',
+      'All long-lasting illnesses count alike, mild or severe.',
       'Moving abroad follows age only, not children or a home.',
       'Finding a partner follows age only, not gender or children at home.',
       'Separating is as likely with children as without.',
@@ -107,7 +148,7 @@ const MORE_LEFT_OUT = [
   'Children stop costing money in the year they turn 19, also when they study.',
   'Mental health is not counted apart.',
   'Costs and rents abroad stay as they are in 2026.',
-  'A pension after years of work abroad is counted as if those years had been worked in Bucharest.',
+  'Tax on a pension from abroad, and most workplace pensions there.',
   'The three futures change little about life abroad, apart from losing and finding work.',
 ];
 

@@ -7,6 +7,7 @@ import { liveTo } from '../../../src/life/engine';
 import { beginLife, clearSession, getSession, updateSession, type LifeSession } from '../../../src/life/session';
 import type { Character, Life } from '../../../src/life/types';
 import { LifeScreen } from '../../../src/ui/life/LifeScreen';
+import { placeFacts } from '../../../src/ui/life/places';
 import type { SuggestionsProps } from '../../../src/ui/life/Suggestions';
 import { PLAY_MS } from '../../../src/ui/life/YearScreen';
 import { person, testContext } from '../../life/testNumbers';
@@ -17,6 +18,7 @@ vi.mock('../../../src/ui/life/Suggestions', () => ({
   Suggestions: (p: SuggestionsProps) => (
     <section aria-label={`Changes in ${p.year}`}>
       <p>before: {Object.keys(p.choices).join(' ') || 'none'}</p>
+      {p.show && <p>asked for: {p.show.id}</p>}
       <button type="button" aria-pressed={p.chosen === 'raise'} onClick={() => p.onChoose('raise')}>Better job</button>
       <button type="button" onClick={() => p.onChoose(null)}>Nothing</button>
       <button type="button" onClick={() => p.onNote('adopt a cat')}>Write</button>
@@ -63,6 +65,14 @@ async function live(over: Partial<Character> = {}, seed = 'abc', session: Partia
   return life;
 }
 
+/** Which files have been fetched since. */
+function asked() {
+  const urls: string[] = [];
+  const real = fetch;
+  vi.stubGlobal('fetch', (url: string) => (urls.push(url), real(url)));
+  return (part: string) => urls.filter((u) => u.includes(part)).map((u) => u.slice(u.lastIndexOf('/') + 1));
+}
+
 /** The years in which something turns this life. */
 const turns = (life: Life, choices = {}): Year[] =>
   liveTo(life, ctx, choices, 2040).filter((r) => r.events.some((e) => e.turning)).map((r) => r.view.year);
@@ -98,6 +108,150 @@ describe('loading', () => {
     unmount();
     await live({}, 'abc', { year: 2030 });
     expect(year()).toBe(2030);
+  });
+});
+
+describe('the map', () => {
+  it('is the one of the neighbourhood the home is in', async () => {
+    await live({ place: 'obor' });
+    expect(await screen.findByRole('group', { name: 'Map of Obor' }, { timeout: 5000 })).toBeInTheDocument();
+  });
+  it('of another neighbourhood is fetched only when it is needed', async () => {
+    const files = asked();
+    await live({ place: 'obor' }, 'abc', { year: 2028 });
+    expect(files('/places/')).toEqual(['obor.json']);
+    expect(files('city.json')).toEqual([]);
+  });
+
+  it('follows a move, a look back and the way back to the present', async () => {
+    await live({ savings: 90_000, homePay: 325 }, 'abc', { year: 2030, choices: { 2027: 'move-obor' } });
+    expect(await screen.findByRole('group', { name: 'Map of Obor' }, { timeout: 5000 })).toBeInTheDocument();
+    press('Look at 2029');
+    press('Look at 2028');
+    press('Look at 2027');
+    expect(await screen.findByRole('group', { name: 'Map of Titan' }, { timeout: 5000 })).toBeInTheDocument();
+    press('Back to 2030');
+    expect(await screen.findByRole('group', { name: 'Map of Obor' }, { timeout: 5000 })).toBeInTheDocument();
+  });
+
+  it('that does not load is said in words, is not replaced by another, and can be tried again', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    serveFiles('/places/obor.json');
+    beginLife(ID, { character: person({ savings: 90_000, homePay: 325 }), seed: 'abc' }, FUTURE);
+    updateSession(ID, { year: 2027, choices: { 2027: 'move-obor' } });
+    show();
+    await screen.findByRole('group', { name: 'Map of Titan' }, { timeout: 5000 });
+    press('Next year');
+    expect(await screen.findByText('The map of Obor did not load.')).toBeInTheDocument();
+    expect(document.querySelector('.game__drawn')).toHaveAttribute('data-away');
+    // The game goes on.
+    press('Next year');
+    expect(year()).toBe(2029);
+    serveFiles();
+    press('Try again');
+    expect(await screen.findByRole('group', { name: 'Map of Obor' }, { timeout: 5000 })).toBeInTheDocument();
+    expect(screen.queryByText('The map of Obor did not load.')).toBeNull();
+    expect(document.querySelector('.game__drawn')).not.toHaveAttribute('data-away');
+  });
+});
+
+describe('the map of the city', () => {
+  const rich = { savings: 90_000, homePay: 325 };
+  const open = async (over: Partial<Character> = rich, session: Partial<LifeSession> = {}) => {
+    await live(over, 'abc', session);
+    button('See the map of Bucharest').focus();
+    press('See the map of Bucharest');
+    return screen.findByRole('dialog', { name: /^Bucharest in/ });
+  };
+  const tap = async (dialog: HTMLElement, name: string) => {
+    await within(dialog).findByRole('group', { name: /^Map of Bucharest/ });
+    const list = within(dialog).getByRole('list', { name: 'Neighbourhoods on the map' });
+    const target = within(list).getAllByRole('button').find((x) => x.textContent!.includes(name))!;
+    target.focus();
+    fireEvent.click(target);
+    return target;
+  };
+
+  it('opens from the year on show, closes with Escape and gives the focus back', async () => {
+    const u = userEvent.setup();
+    const dialog = await open(rich, { year: 2030, looking: 2028 });
+    expect(dialog).toHaveAccessibleName('Bucharest in 2028');
+    expect(await within(dialog).findByRole('group', { name: 'Map of Bucharest in 2028' })).toBeInTheDocument();
+    await u.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(button('See the map of Bucharest')).toHaveFocus();
+  });
+
+  it('gives the numbers of a neighbourhood in that year, and goes back to what was pressed', async () => {
+    const dialog = await open(rich, { year: 2030 });
+    const pressed = await tap(dialog, 'Obor');
+    expect(within(dialog).getByRole('heading', { name: 'Obor' })).toHaveFocus();
+    expect(dialog).toHaveTextContent('Sector 2');
+    const facts = placeFacts(ctx, 2030).find((f) => f.id === 'obor')!;
+    for (const said of [facts.rent, facts.price, facts.trip]) expect(dialog).toHaveTextContent(said);
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Back to the map' }));
+    expect(pressed).toHaveFocus();
+  });
+
+  it('leads to the card of the move, and chooses nothing', async () => {
+    const dialog = await open(rich, { year: 2028 });
+    await tap(dialog, 'Obor');
+    expect(dialog).toHaveTextContent('Nothing is chosen yet.');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'See the move to Obor' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.getByText('asked for: move-obor')).toBeInTheDocument();
+    expect(getSession(ID).choices).toEqual({});
+  });
+
+  it('says why a move is not possible, and offers none at home, in the past or at the end', async () => {
+    const poor = await open({ savings: 0, pay: 650, homePay: 325 }, { year: 2026 });
+    await tap(poor, 'Aviației');
+    expect(poor).toHaveTextContent('Moving to Aviației is not possible this year');
+    expect(within(poor).queryByRole('button', { name: /^See the move/ })).toBeNull();
+    fireEvent.click(within(poor).getByRole('button', { name: 'Back to the map' }));
+    await tap(poor, 'Titan');
+    expect(poor).toHaveTextContent('You live here.');
+    expect(within(poor).queryByRole('button', { name: /^See the move/ })).toBeNull();
+    act(() => updateSession(ID, { year: 2030, looking: 2028 }));
+    fireEvent.click(within(poor).getByRole('button', { name: 'Back to the map' }));
+    await tap(poor, 'Aviației');
+    expect(poor).not.toHaveTextContent(/not possible|You can move/);
+  });
+
+  it('names where the life without changes went on, beside the way to the map', async () => {
+    const dialog = await open(rich, { year: 2030, choices: { 2027: 'move-obor' } });
+    expect(screen.getByText('Without your changes you would live in Titan.')).toBeInTheDocument();
+    await tap(dialog, 'Titan');
+    expect(dialog).toHaveTextContent('Without your changes you would live here.');
+  });
+
+  it('says when it does not load, and tries again', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    serveFiles('/city.json');
+    const dialog = await open();
+    expect(await within(dialog).findByText('The map of Bucharest did not load.')).toBeInTheDocument();
+    serveFiles();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Try again' }));
+    expect(await within(dialog).findByRole('group', { name: 'Map of Bucharest in 2026' })).toBeInTheDocument();
+  });
+
+  it('stays open under "Where does this come from?", which Escape closes first', async () => {
+    const u = userEvent.setup();
+    const dialog = await open();
+    await tap(dialog, 'Obor');
+    await u.click(within(dialog).getByRole('button', { name: /^Where does this come from\?/ }));
+    expect(screen.getAllByRole('dialog')).toHaveLength(2);
+    await u.keyboard('{Escape}');
+    expect(screen.getByRole('dialog')).toBe(dialog);
+    await u.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('is there in 2040 too', async () => {
+    const dialog = await open(rich, { year: 2040, stage: 'end', choices: { 2027: 'move-obor' } });
+    await tap(dialog, 'Titan');
+    expect(dialog).toHaveTextContent('Without your changes you would live here.');
+    expect(within(dialog).queryByRole('button', { name: /^See the move/ })).toBeNull();
   });
 });
 
@@ -435,9 +589,11 @@ describe('the neighbourhood', () => {
   });
 
   it('without a map the life goes on, and home still opens', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    serveFiles('/places/rahova.json');
     beginLife(ID, { character: person({ ...rich, place: 'rahova' }), seed: 'abc' }, FUTURE);
     show();
-    expect(await screen.findByText('There is no map of Rahova to show.')).toBeInTheDocument();
+    expect(await screen.findByText('The map of Rahova did not load.')).toBeInTheDocument();
     press('Your home and money');
     expect(screen.getByRole('heading', { name: 'Your home in Rahova' })).toHaveFocus();
     press('Back to 2026');

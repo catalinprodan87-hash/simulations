@@ -1,5 +1,5 @@
 /* One change the reader can make: what it costs and how 100 lives went with and without it, and more on demand. */
-import { useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { FutureId } from '../../data/schema';
 import { actionCosts, actionTitle, actionWhy, optionsIn } from '../../life/actions';
 import { LITTLE } from '../../life/engine';
@@ -15,7 +15,7 @@ import { partlyTheBuilding, tripAfterMove } from './places';
 import type { SuggestionsProps } from './Suggestions';
 
 /** What a card needs to know about the year. */
-export type YearOf = Omit<SuggestionsProps, 'note' | 'onNote'>;
+export type YearOf = Omit<SuggestionsProps, 'note' | 'onNote' | 'show'>;
 type TallyOf = Omit<Suggestion, 'id'>;
 
 const PARTS = [
@@ -255,8 +255,8 @@ function Body({ id, of, under, answer, again }: { id: ActionId; of: YearOf; unde
 export function SuggestedChange({ suggestion, of }: { suggestion: Suggestion; of: YearOf }) {
   const { id } = suggestion;
   return (
-    <li className="change" data-chosen={of.chosen === id}>
-      <h3 className="change__title">{actionTitle(id, of.view)}</h3>
+    <li className="change" data-chosen={of.chosen === id} data-change={id}>
+      <h3 className="change__title" tabIndex={-1}>{actionTitle(id, of.view)}</h3>
       <div className="change__body">
         <p><Costs id={id} of={of} /></p>
         <Trip id={id} of={of} />
@@ -268,12 +268,15 @@ export function SuggestedChange({ suggestion, of }: { suggestion: Suggestion; of
 }
 
 /** One of all the other changes: its name and cost, and tried on the 100 lives when it is opened. */
-export function OtherChange({ id, of, under: Heading = 'h4' }: { id: ActionId; of: YearOf; under?: Title }) {
-  const [open, setOpen] = useState(false);
+export function OtherChange({ id, of, under: Heading = 'h4', show }: { id: ActionId; of: YearOf; under?: Title; /** Picked elsewhere: open it. */ show?: object }) {
+  const [open, setOpen] = useState(!!show);
+  useEffect(() => {
+    if (show) setOpen(true);
+  }, [show]);
   const bodyId = useId();
   const [answer, again] = useTried(of, of.future, id, open);
   return (
-    <li className="change" data-chosen={of.chosen === id}>
+    <li className="change" data-chosen={of.chosen === id} data-change={id}>
       <Heading className="change__title">
         <button type="button" className="change__open" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen(!open)}>
           <span>{actionTitle(id, of.view)}</span> <Costs id={id} of={of} /> <Trip id={id} of={of} />

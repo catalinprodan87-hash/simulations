@@ -18,7 +18,8 @@ import { AskSheet, NOT_SAVED } from '../AskSheet';
 import { LEVEL_NAMES } from '../labels';
 import { useMedia } from '../media';
 import { Events } from './Events';
-import type { ScreenProps } from './Game';
+import { CityWay } from './CityView';
+import type { ScreenProps, Shown } from './Game';
 import { LifeSheet, rem, type SheetControl } from './LifeSheet';
 import { MapCard } from './MapCard';
 import { Suggestions } from './Suggestions';
@@ -33,13 +34,15 @@ export const SIDE_QUERY = '(min-width: 768px), (min-width: 560px) and (max-heigh
 const FEW_LINES = 22;
 
 type Props = ScreenProps & {
-  /** "Where does this come from?" is open. */
+  /** "Where does this come from?" or the map of the city is open. */
   asking: boolean;
+  /** A move picked on the map of the city. */
+  show?: Shown;
   onInsets: (insets: Insets) => void;
   onCover: (covered: boolean) => void;
 };
 
-export function YearScreen({ simId, sim, contexts, life, future, session, heading, client, records, opened, asking, onClose, onWhere, onInsets, onCover }: Props) {
+export function YearScreen({ simId, sim, contexts, life, future, session, heading, client, records, without, opened, asking, show, onClose, onWhere, onCity, onInsets, onCover }: Props) {
   const ctx = contexts[future];
   const { year, looking, choices, notes } = session;
   const shown = looking ?? year;
@@ -124,6 +127,11 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
       if (!from.current || document.activeElement !== from.current) heading.current?.focus({ preventScroll: true });
     };
   };
+
+  // The move picked on the map of the city is shown among the changes.
+  useEffect(() => {
+    if (show) sheet.current?.open();
+  }, [show]);
 
   // The map keeps its subject in the part that nothing covers.
   const hud = useRef<HTMLElement>(null);
@@ -262,6 +270,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
                 <Events record={record} before={before} note={notes[shown - 1]} onWhere={onWhere} />
               )}
               {stopped === shown && looking === undefined && <p className="game__small">Play stopped here. Press Play to go on.</p>}
+              <CityWay view={view} without={without[shown - FIRST_YEAR].view} onCity={onCity} />
             </section>
             {low && meters}
 
@@ -278,7 +287,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
                 <div className="year__choice">
                   <Suggestions
                     sim={sim} client={client} contexts={contexts} life={life} future={future} choices={past} year={shown} view={view}
-                    chosen={chosen} note={notes[shown]} onWhere={(title, refs) => onWhere({ title, refs })}
+                    chosen={chosen} note={notes[shown]} show={show?.year === shown ? show : undefined} onWhere={(title, refs) => onWhere({ title, refs })}
                     onChoose={(action) => {
                       const { [shown]: _, ...rest } = getSession(simId).choices;
                       updateSession(simId, { choices: action ? { ...rest, [shown]: action } : rest });

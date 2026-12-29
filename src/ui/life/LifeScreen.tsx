@@ -1,7 +1,7 @@
 /* The life game at /sim/:id/you: loads what it needs, then the questions, the years, and 2040. Where the reader is lives in the session. */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { loadLife, loadSimulation, type LifeBundle } from '../../data/load';
+import { loadLife, loadPlace, loadSimulation, type LifeBundle } from '../../data/load';
 import { FUTURE_IDS, type FutureId, type SimulationData } from '../../data/schema';
 import { useSession } from '../../life/session';
 import type { LifeContext } from '../../life/types';
@@ -62,6 +62,11 @@ export function LifeScreen() {
   useEffect(() => {
     if (loaded) prepareMap();
   }, [loaded]);
+  // The map of the neighbourhood they chose too. If it does not load, that is dealt with where it is shown.
+  const place = session.draft.place;
+  useEffect(() => {
+    if (loaded && place) loadPlace(id, place).catch(() => {});
+  }, [loaded, id, place]);
 
   const life = session.life;
   const future = session.future;

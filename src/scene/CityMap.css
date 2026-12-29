@@ -1,0 +1,178 @@
+/* The key asks how much room this component has, not how wide the window is. */
+.citymap {
+  container: city / inline-size;
+  color: var(--ink);
+}
+
+.citymap__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+@container city (min-width: 44rem) {
+  .citymap__columns {
+    grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+}
+
+.citymap__frame {
+  width: 100%;
+  max-width: 34rem;
+}
+
+.citymap__map {
+  position: relative;
+  overflow: hidden;
+  background: var(--tone-lit, var(--surface));
+}
+
+.citymap__map svg {
+  display: block;
+}
+
+.citymap ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Placed by measuring, so nothing on the map has transitions (styles.css gives everything a short one). */
+.citymap__map * {
+  transition-property: none;
+}
+
+.citymap__spot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: 60%;
+}
+
+.citymap__places button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.citymap__pill {
+  display: block;
+  padding: 3px 8px;
+  border: 1.5px solid var(--mute);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  /* Large text grows with the map's room, so that six names still fit beside each other. */
+  font-size: min(var(--step--1), 5cqi);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.citymap__pill b {
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.citymap__pill small {
+  display: block;
+  font-size: min(0.75rem, 4.2cqi);
+}
+
+[data-role='home'] .citymap__pill {
+  border-color: #1a1844;
+  background: #ffb21a;
+  color: #1a1844;
+}
+
+[data-role='without'] .citymap__pill {
+  border: 2px dashed var(--ink);
+}
+
+.citymap__places button:focus-visible {
+  outline: none;
+}
+
+.citymap__places button:focus-visible .citymap__pill {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.citymap__sign {
+  display: inline-block;
+  padding: 1px 5px;
+  border: 1px solid #fff;
+  border-radius: 3px;
+  color: #fff;
+  font-size: min(0.75rem, 4.4cqi);
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.citymap__sign[data-new] {
+  outline: 2px solid var(--ink);
+}
+
+.citymap__credit {
+  margin: 0;
+  color: var(--mute);
+  font-size: 0.75rem;
+}
+
+.citymap__credit a {
+  display: inline-block;
+  padding: 14px 0;
+  color: inherit;
+}
+
+.citymap__facts {
+  min-width: 0;
+  max-width: var(--measure);
+}
+
+.citymap__head {
+  margin: 0 0 6px;
+  font-weight: 650;
+}
+
+.citymap__facts ul {
+  margin-bottom: 18px;
+}
+
+.citymap__facts li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  align-items: baseline;
+  padding: 6px 0;
+  border-top: 1px solid var(--soft);
+}
+
+.citymap__facts li > span:last-child {
+  flex: 1 1 11rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.citymap__facts .citymap__sign {
+  flex: none;
+  font-size: 0.8125rem;
+}
+
+.citymap__note {
+  margin: 0;
+  color: var(--mute);
+  font-size: var(--step--1);
+}

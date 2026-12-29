@@ -202,8 +202,24 @@ export function thingModel(kind: ThingKind, p: Paints, wallPaint: THREE.Material
   return g;
 }
 
-/** The metro station: a glass stair hall and a post with the sign. Always there, because it is. */
-export function metroModel(p: Paints): THREE.Group {
+/** The tram stop: a platform beside its rails, an open shelter with a bench, and a post with a round sign that shows a tram. */
+function tramModel(p: Paints): THREE.Group {
+  const g = new THREE.Group();
+  g.add(mesh(box(17, 0.7, 5), p.white, 0, 0.35, 0), mesh(box(8, 0.5, 4), p.strong, -2.4, 6, -0.2), mesh(box(7.4, 4.2, 0.3), p.glass, -2.4, 3.2, -2), mesh(box(5, 0.5, 1.2), p.figure, -2.4, 1.9, -1.2));
+  for (const x of [-6, 1.2]) g.add(mesh(post(5.4, 0.3), p.figure, x, 3.2, 1.4));
+  for (const z of [4, 6]) g.add(mesh(box(24, 0.35, 0.5), p.figure, 0, 0.3, z));
+  for (let x = -10.5; x <= 10.5; x += 3) g.add(mesh(box(0.9, 0.2, 3.4), p.pale, x, 0.15, 5));
+  g.add(mesh(post(9, 0.45), p.figure, 7, 4.5, 0.6), mesh(new THREE.CylinderGeometry(2.5, 2.5, 0.7, 24).rotateX(Math.PI / 2), p.strong, 7, 10.8, 0.6));
+  const tram = mergeGeometries([box(2.6, 2.1, 0.2), box(1.7, 0.25, 0.2).translate(0, 1.75, 0), box(0.25, 0.6, 0.2).translate(0, 1.35, 0)]);
+  g.add(mesh(tram, p.white, 7, 10.5, 1.1), mesh(box(2, 0.7, 0.2), p.glass, 7, 10.9, 1.25));
+  return g;
+}
+
+/** What stands at the stop of the neighbourhood. Always there, because it is. */
+export const stopModel = (kind: 'metro' | 'tram', p: Paints): THREE.Group => (kind === 'metro' ? metroModel(p) : tramModel(p));
+
+/** The metro station: a glass stair hall and a post with the sign. */
+function metroModel(p: Paints): THREE.Group {
   const g = new THREE.Group();
   g.add(mesh(box(9, 4.6, 6), p.glass, 0, 2.3, 0), mesh(box(10.4, 0.8, 7.4), p.white, 0, 5, 0), mesh(post(9, 0.45), p.figure, 7.4, 4.5, 3), mesh(box(4, 4, 0.8), p.strong, 7.4, 10.4, 3));
   // The letter M, as four strokes.

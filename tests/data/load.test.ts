@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { vi } from 'vitest';
 import { loadFailure } from '../../src/ui/LoadError';
-import { clearSimulationCache, loadSimulation, SimulationNotFoundError } from '../../src/data/load';
+import { clearSimulationCache, loadCity, loadLife, loadPlace, loadSimulation, SimulationNotFoundError } from '../../src/data/load';
 
 const FIXTURE = path.join(__dirname, 'fixtures', 'mini-sim');
 const PREFIX = `${import.meta.env.BASE_URL}simulations/mini-sim/`;
@@ -105,5 +105,59 @@ describe('loadSimulation', () => {
   it('a JSON content-type with a body that is not JSON rejects', async () => {
     serveFixture({ 'futures/fractured/headlines.json': 'badjson' });
     await expect(loadSimulation('mini-sim')).rejects.toThrow(/headlines\.json/);
+  });
+});
+
+describe('the files of a calculated life', () => {
+  const REAL = path.join(process.cwd(), 'public', 'simulations', 'mankind-2040');
+  const asked: string[] = [];
+  /** The app's own files; a path in `fail` answers with that status. */
+  const serve = (fail: Record<string, number> = {}, swap: Record<string, string> = {}) => {
+    asked.length = 0;
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const rel = String(input).split('/mankind-2040/')[1];
+      asked.push(rel);
+      if (fail[rel]) return new Response('', { status: fail[rel] });
+      return new Response(fs.readFileSync(path.join(REAL, swap[rel] ?? rel), 'utf8'), { headers: { 'Content-Type': 'application/json' } });
+    });
+  };
+  beforeEach(() => clearSimulationCache());
+
+  it('loads the life without any map', async () => {
+    serve();
+    const life = await loadLife('mankind-2040');
+    expect(life.life.numbers.length).toBeGreaterThan(50);
+    expect(asked.sort()).toEqual(['city-things.json', 'life.json']);
+  });
+  it('downloads only the neighbourhood asked for, and only once', async () => {
+    serve();
+    const [a, b] = [await loadPlace('mankind-2040', 'rahova'), await loadPlace('mankind-2040', 'rahova')];
+    expect(a).toBe(b);
+    expect(a.stop.kind).toBe('tram');
+    expect(asked).toEqual(['places/rahova.json']);
+    expect((await loadPlace('mankind-2040', 'obor')).name).toBe('Obor');
+  });
+  it('tries a failed neighbourhood again, and leaves the others alone', async () => {
+    serve({ 'places/obor.json': 500 });
+    await expect(loadPlace('mankind-2040', 'obor')).rejects.toThrow(/obor\.json/);
+    await loadPlace('mankind-2040', 'titan');
+    serve();
+    expect((await loadPlace('mankind-2040', 'obor')).id).toBe('obor');
+    await loadPlace('mankind-2040', 'titan');
+    expect(asked).toEqual(['places/obor.json']);
+  });
+  it('rejects a missing neighbourhood and a file that holds another one', async () => {
+    serve({ 'places/obor.json': 404 }, { 'places/berceni.json': 'places/titan.json' });
+    await expect(loadPlace('mankind-2040', 'obor')).rejects.toThrow(/missing/);
+    await expect(loadPlace('mankind-2040', 'berceni')).rejects.toThrow(/holds "titan"/);
+  });
+  it('loads the city once, and again after a failure', async () => {
+    serve({ 'city.json': 500 });
+    await expect(loadCity('mankind-2040')).rejects.toThrow(/city\.json/);
+    serve();
+    const city = await loadCity('mankind-2040');
+    expect(city.places).toHaveLength(6);
+    expect(await loadCity('mankind-2040')).toBe(city);
+    expect(asked).toEqual(['city.json']);
   });
 });
