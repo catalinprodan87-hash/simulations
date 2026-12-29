@@ -485,15 +485,6 @@
       "note": "July 2026: 47% of household deposits in current accounts at 0.51%, the rest in term deposits at 5.03% (source bnr-bulletin-jul-2026). Later, with term deposits at 4.5%: (0.47 x 0.5 + 0.53 x 4.5) x 0.9 after tax = 2.4%, minus 2.9% inflation = -0.5. Low: past years; term deposits paid 4.8 to 7.2% at the end of 2022 to 2025 while prices rose 5.8 to 12% a year (source eurostat-prices-2025). High: all in term deposits or state bonds."
     },
     {
-      "id": "rent.titan",
-      "low": 85,
-      "mid": 92,
-      "high": 100,
-      "confidence": "estimate",
-      "source": "titan-rent-2-rooms-2026",
-      "note": "Same website, October 2026: two rooms in Titan 549 euros (source titan-rent-2-rooms-2026), in Bucharest 600 (source bucharest-rent-2-rooms-2026): 91.5%. The city average in the data, 593 euros, is also for two rooms (source storia-rent-2026), so Titan is about 545 euros. These are asking rents. Read in a search extract, not at the source: (source titan-rent-2-rooms-2026) (source bucharest-rent-2-rooms-2026)."
-    },
-    {
       "id": "rent.family",
       "low": 9,
       "mid": 27,
@@ -501,15 +492,6 @@
       "confidence": "estimate",
       "source": "eurostat-city-rents-2026",
       "note": "Three rooms against two in Bucharest: 700 / 550 = +27% in adverts (source imospot-rents-2026); 1,050 / 720 = +46% in the better areas (source eurostat-city-rents-2026). Titan: 600 / 549 = +9%, from only 17 adverts (source vdi-titan-2026). The middle one is used. Read in a search extract, not at the source: (source imospot-rents-2026) (source vdi-titan-2026)."
-    },
-    {
-      "id": "home.price",
-      "low": 98000,
-      "mid": 106000,
-      "high": 118000,
-      "confidence": "estimate",
-      "source": "titan-price-2-rooms-2026",
-      "note": "Median asking price of a two-room flat in Titan, October 2026: 109,900 euros (source titan-price-2-rooms-2026), 110,000 on another site (source vdi-titan-2026). Flats sell about 3.6% below the last asking price (source flat-negotiation-2025): 110,000 x 0.964 = 106,000. Check: 545 x 12 / 106,000 = 6.2% rent a year, the same as the 6.2% published for the city. Read in a search extract, not at the source: (source titan-price-2-rooms-2026) (source vdi-titan-2026) (source flat-negotiation-2025)."
     },
     {
       "id": "home.family",
