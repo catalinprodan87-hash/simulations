@@ -3,42 +3,42 @@
     {
       "id": "illness.now18to44",
       "low": 1,
-      "mid": 4,
+      "mid": 2.5,
       "high": 6,
       "confidence": "estimate",
-      "source": "eurostat-limits-ro-2025",
+      "source": "eurostat-limits-cities-ro-2025",
       "assumption": "a-life-illness-now",
-      "note": "Same question as the yearly rates: limited for at least six months by a health problem, somewhat or severely (source eurostat-limits-ro-2025). Romania, 16-44: 6.1% in 2023, 2.1% in 2025, after the survey changed in 2024; halfway 4.1, so 4. No figure for 18-44 is published. Not known for Bucharest alone; in Romania's cities 3.9% and 1.1% (source eurostat-limits-cities-ro-2025), halfway 2.5. Low: cities in 2025. High: the country in 2023. Check: the yearly rates added up from 16, over the ages of Bucharest-Ilfov (source eurostat-population-bucharest-2025), give 4.9% (2.5% with the low rates, 7.8% with the high ones)."
+      "note": "Same question as the yearly rates: limited for at least six months by a health problem, somewhat or severely. Bucharest is not published alone, so Romania's cities stand in (source eurostat-limits-cities-ro-2025). Cities, 16-44: 3.9% in 2023, 1.1% in 2025, after the survey changed in 2024; halfway 2.5. The whole country: 6.1% and 2.1% (source eurostat-limits-ro-2025), halfway 4.1. Low: cities in 2025. High: the country in 2023. Check: the yearly rates added up from 16, over the ages of Bucharest-Ilfov (source eurostat-population-bucharest-2025), give 2.7% (1.2% with the low rates, 6.2% with the high ones). No figure for 18-44 is published. So few people are limited at this age that the figure rests on a small number of answers."
     },
     {
       "id": "illness.now45to64",
       "low": 12.5,
-      "mid": 21,
+      "mid": 17.8,
       "high": 27,
       "confidence": "estimate",
-      "source": "eurostat-limits-ro-2025",
+      "source": "eurostat-limits-cities-ro-2025",
       "assumption": "a-life-illness-now",
-      "note": "Same question as the yearly rates: limited for at least six months by a health problem, somewhat or severely (source eurostat-limits-ro-2025). Romania, 45-64: 27.2% in 2023, 15.5% in 2025, after the survey changed in 2024; halfway 21.4, so 21. In Romania's cities 23.0% and 12.6% (source eurostat-limits-cities-ro-2025), halfway 17.8. Low: cities in 2025. High: the country in 2023. Check: the yearly rates added up from 16, over the ages of Bucharest-Ilfov (source eurostat-population-bucharest-2025), give 21.5% (15.0% low, 28.4% high). Inside the group it runs from about 8% at 45 to 45% at 64."
+      "note": "Same question as the yearly rates: limited for at least six months by a health problem, somewhat or severely. Bucharest is not published alone, so Romania's cities stand in (source eurostat-limits-cities-ro-2025). Cities, 45-64: 23.0% in 2023, 12.6% in 2025, after the survey changed in 2024; halfway 17.8. The whole country: 27.2% and 15.5% (source eurostat-limits-ro-2025), halfway 21.4. Low: cities in 2025. High: the country in 2023. Check: the yearly rates added up from 16, over the ages of Bucharest-Ilfov (source eurostat-population-bucharest-2025), give 17.7% (12.5% with the low rates, 27.0% with the high ones). Inside the group it runs from about 4% at 45 to 41% at 64."
     },
     {
       "id": "illness.now65plus",
       "low": 54,
-      "mid": 67,
+      "mid": 63,
       "high": 75,
       "confidence": "estimate",
-      "source": "eurostat-limits-ro-2025",
+      "source": "eurostat-limits-cities-ro-2025",
       "assumption": "a-life-illness-now",
-      "note": "Same question as the yearly rates: limited for at least six months by a health problem, somewhat or severely (source eurostat-limits-ro-2025). Romania, 65 and over: 74.8% in 2023, 59.2% in 2025, after the survey changed in 2024; halfway 67.0. In Romania's cities 71.8% and 54.1% (source eurostat-limits-cities-ro-2025), halfway 63. Low: cities in 2025. High: the country in 2023. Only 12.6% and 8.9% are severely limited. People in care homes are not asked. Check: the yearly rates added up from 16, over the ages of Bucharest-Ilfov (source eurostat-population-bucharest-2025), give 66.9% (58.6% low, 75.4% high). Inside the group it runs from about 48% at 65 to 84% at 85."
+      "note": "Same question as the yearly rates: limited for at least six months by a health problem, somewhat or severely. Bucharest is not published alone, so Romania's cities stand in (source eurostat-limits-cities-ro-2025). Cities, 65 and over: 71.8% in 2023, 54.1% in 2025, after the survey changed in 2024; halfway 63.0. The whole country: 74.8% and 59.2% (source eurostat-limits-ro-2025), halfway 67.0. Low: cities in 2025. High: the country in 2023. Check: the yearly rates added up from 16, over the ages of Bucharest-Ilfov (source eurostat-population-bucharest-2025), give 63.0% (54.0% with the low rates, 75.0% with the high ones). Only 10.4% and 5.3% are severely limited. People in care homes are not asked. Inside the group it runs from about 44% at 65 to 81% at 85."
     },
     {
       "id": "death.illUnder65",
       "low": 1.9,
-      "mid": 2.7,
+      "mid": 2.5,
       "high": 3.5,
       "confidence": "estimate",
       "source": "gali-review-2018",
       "assumption": "a-life-illness-death",
-      "note": "Same question as our illness, Belgium, ten years: 1.8 times the deaths when somewhat limited and 3.0 when severely, age, sex and social position taken into account (source gali-review-2018). At Romania's mix, 85% to 15% (source eurostat-limits-ro-2025), 1.98 at all ages. Younger people differ more: in Spain, severely limited, 2.22 under 65 and 1.49 from 65, so 1.22 / 0.49 = 2.5 times the extra risk (source gali-mortality-spain-2024). 18% of deaths from 15 up were under 65 in Belgium then (source eurostat-deaths-belgium-2008): 0.98 / (0.82 + 0.18 x 2.5) = 0.77 extra from 65 and 1.93 under 65, so 2.9. Second way, Dutch men of 55: 1.87 with a mild disability, 5.21 when it limits moving about, 7.85 for washing and dressing (source disability-mortality-netherlands-2011); 88% mild gives 2.3 to 2.6. Middle: 2.7. Low: mild cases only. High: half mild, half limited in moving, 3.5. The Dutch disability is stricter than ours, which raises the ratio; the Spanish figures also take out other health measures, which lowers it. Read in search extracts, not at the source: all but the Eurostat figures."
+      "note": "Three routes. One, the same question as our illness, Belgium, ten years: 1.8 times the deaths when somewhat limited and 3.0 when severely, age, sex and social position taken into account (source gali-review-2018); at Romania's mix, 85% to 15% (source eurostat-limits-ro-2025), 1.98 at all ages. That study found no clear pattern by age and no significant effect at 15 to 49 (source gali-mortality-belgium-2015). Two, Dutch men of 55: 1.87 with a mild disability, 5.21 when it limits moving about, 7.85 for washing and dressing (source disability-mortality-netherlands-2011); 88% mild gives 2.3 to 2.6. Three, Spain: 2.22 under 65 and 1.49 from 65, so 1.22 / 0.49 = 2.5 times the extra risk (source gali-mortality-spain-2024), but for severe limits only. With 18% of deaths from 15 up under 65 in Belgium then (source eurostat-deaths-belgium-2008): 0.98 / (0.82 + 0.18 x 2.5) = 0.77 extra from 65 and 1.93 under 65, so 2.9. Middle: 2.5, inside the second route. Low: Dutch mild cases only. High: half mild, half limited in moving, 3.5. The Dutch disability is stricter than ours, which raises the ratio; the Spanish figures also take out other health measures, which lowers it. The age results of the Belgian study were read at the source by a second reader; the rest, except Eurostat, was read in search extracts, not at the source."
     },
     {
       "id": "death.ill65plus",
@@ -48,7 +48,7 @@
       "confidence": "estimate",
       "source": "gali-review-2018",
       "assumption": "a-life-illness-death",
-      "note": "Same question as our illness, Belgium, ten years: 1.8 times the deaths when somewhat limited and 3.0 when severely, age, sex and social position taken into account (source gali-review-2018). At Romania's mix from 65, 85% to 15% (source eurostat-limits-ro-2025), 1.98 at all ages. The extra risk under 65 is 2.5 times that from 65 (source gali-mortality-spain-2024), so 0.77 is left from 65: 1.8. Compare: 1.7 for disabled Americans of 85 and over (source disability-mortality-us-2024). Low: Spain at all ages, 1.27 and 2.04, 0.85 x 1.27 + 0.15 x 2.04 = 1.39; other health measures are taken out there, so this is too low for us. High: no fall with age and England's 'more than twice' at 30 to 100, compared at the same ages (source health-foundation-disability-deaths), 2.2. People in care homes are mostly missing, which lowers the ratio. Read in search extracts, not at the source: all but the Eurostat figures."
+      "note": "Same question as our illness, Belgium, ten years: 1.8 times the deaths when somewhat limited and 3.0 when severely, age, sex and social position taken into account (source gali-review-2018). At Romania's mix from 65, 85% to 15% (source eurostat-limits-ro-2025), 1.98 at all ages. In Spain the extra risk under 65 is 2.5 times that from 65, for severe limits only (source gali-mortality-spain-2024); if that holds for all, 0.77 is left from 65: 1.8. Compare: 1.7 for disabled Americans of 85 and over (source disability-mortality-us-2024). Low: Spain at all ages, 1.27 and 2.04, 0.85 x 1.27 + 0.15 x 2.04 = 1.39; other health measures are taken out there, so this is too low for us. High: no fall with age and England's 'more than twice' at 30 to 100, compared at the same ages (source health-foundation-disability-deaths), 2.2. People in care homes are mostly missing, which lowers the ratio. Read in search extracts, not at the source: all but the Eurostat figures."
     },
     {
       "id": "pay.pensionYears",
@@ -68,14 +68,14 @@
       "confidence": "estimate",
       "source": "eurostat-net-earnings-2025",
       "assumption": "a-life-pension-abroad",
-      "note": "State pension for one year of work, % of pay before tax. Italy 33% paid in (source inps-pension-formula) x 5.514% a year at 67 (source italy-pension-coefficient-2027) = 1.82. Germany 42.52 euros a month (source german-pension-value-2026) x 12 / 51,944 (source german-average-pay-2026) = 0.98. Spain 100% for 37 years = 2.70 (source spain-pension-rules-2027). France 50% / 43 (source french-pension-formula) + 6.20% / 20.1877 x 1.4587 (source french-pension-points-2026) = 1.61. Austria 1.78 (source austria-pension-account-2026). Belgium 60% / 45 = 1.33 (source belgium-pension-formula). Pay before tax is 1.22, 1.45, 1.24, 1.29, 1.38 and 1.53 times net at the pay in act.abroad.typicalPay (source eurostat-net-earnings-2025), so 2.21, 1.42, 3.36, 2.07, 2.46 and 2.04% of net pay. Flat pensions: Netherlands 2% (source dutch-pension-years) of 1,767 euros (source dutch-pension-amount-2026) / 3,340 = 1.06; Ireland 299.30 a week / 40 (source irish-pension-2026) = 0.97. Weighted as typicalPay, by where Romanians live (source eurostat-romanians-abroad-2025): 2.19. Low: by where they moved in 2023 and 2024 (source eurostat-romanians-moving-2024) 2.09, less a fifth for tax and lower pensions later; Germany's 53.3% after 45 years (source oecd-germany-pension-2025) is a quarter below today's rule. High: a short career, where Spain gives 50% for 15 years, 2.35, and workplace pensions, which are left out. The Eurostat figures were read at the source; the others were read in search extracts, not at the source."
+      "note": "State pension for one year of work, % of pay before tax. Italy 33% paid in (source inps-pension-formula) x 5.514% a year at 67 (source italy-pension-coefficient-2027) = 1.82. Germany 42.52 euros a month (source german-pension-value-2026) x 12 / 51,944 (source german-average-pay-2026) = 0.98. Spain 100% for 37 years = 2.70 (source spain-pension-rules-2027). France 50% / 43 (source french-pension-formula) + 6.20% / 20.1877 x 1.4587 (source french-pension-points-2026) = 1.61. Austria 1.78 (source austria-pension-account-2026). Belgium 60% / 45 = 1.33 (source belgium-pension-formula). Pay before tax is 1.22, 1.45, 1.24, 1.29, 1.38 and 1.53 times net at the pay in act.abroad.typicalPay (source eurostat-net-earnings-2025), so 2.21, 1.42, 3.36, 2.07, 2.46 and 2.04% of net pay. Flat pensions: Netherlands 2% (source dutch-pension-years) of 1,767 euros (source dutch-pension-amount-2026) / 3,340 = 1.06; Ireland 299.30 a week / 40 (source irish-pension-2026) = 0.97. Weighted as typicalPay, by where Romanians live (source eurostat-romanians-abroad-2025): 2.19. This is before tax on the pension and at the rules of 2026 and 2027, so if anything slightly high. Low: by where they moved in 2023 and 2024 (source eurostat-romanians-moving-2024) 2.09, less a fifth for tax and lower pensions later; Germany's 53.3% after 45 years (source oecd-germany-pension-2025) is a quarter below today's rule. High: a short career, where Spain gives 50% for 15 years, 2.35, and workplace pensions, which are left out. The Eurostat figures were read at the source; the others were read in search extracts, not at the source."
     }
   ],
   "droppedActions": [],
   "sources": [
     {
       "id": "eurostat-limits-cities-ro-2025",
-      "title": "Level of disability (activity limitation) by sex, age and degree of urbanisation: cities in Romania, 2023 and 2025 (hlth_silc_20)",
+      "title": "Level of disability (activity limitation) by sex, age and degree of urbanisation: cities in Romania, 2023 to 2025 (hlth_silc_20)",
       "publisher": "Eurostat",
       "year": 2026,
       "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_silc_20/default/table"
@@ -113,7 +113,7 @@
       "title": "The global activity limitation indicator and self-rated health: two complementary predictors of mortality (Belgian health survey 2001, deaths to 2010)",
       "publisher": "Archives of Public Health",
       "year": 2015,
-      "url": "https://link.springer.com/article/10.1186/s13690-015-0073-0"
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4426645/"
     },
     {
       "id": "gali-mortality-spain-2024",
@@ -307,8 +307,8 @@
         "fractured",
         "managed"
       ],
-      "text": "About 4% of people of 18 to 44, 21% of those of 45 to 64 and 67% of those of 65 and over already have a long-lasting illness that limits daily life. Romania's figures stand in for Bucharest.",
-      "reasoning": "Same survey, same question and same choice as the yearly rates in a-life-illness: halfway between the surveys of 2023 and 2025, because nothing found says which is nearer the truth [eurostat-limits-ro-2025]. The shares and the yearly rates agree. Added up from 16, the rates give 1% at 18, 4% at 30, 7% at 40, 8% at 45, 16% at 50, 23% at 55, 30% at 60, 45% at 64, 48% at 65, 61% at 70, 71% at 75, 78% at 80 and 84% at 85; over the ages of Bucharest-Ilfov 4.9, 21.5 and 66.9% [eurostat-population-bucharest-2025]. One share for a whole age group is therefore far too high at 45 and at 65 and too low at 64 and at 85; the shares by single age above are closer. Cities in Romania have fewer limited people, halfway 2.5, 17.8 and 63% [eurostat-limits-cities-ro-2025], but the yearly rates are for the whole country, and Bucharest is not published on its own. What is not certain: the two surveys differ by a factor of three under 45."
+      "text": "About 2.5% of people of 18 to 44, 17.8% of those of 45 to 64 and 63% of those of 65 and over already have a long-lasting illness that limits daily life. Romania's cities stand in for Bucharest.",
+      "reasoning": "Same survey, same question and same choice as the yearly rates in a-life-illness: halfway between the surveys of 2023 and 2025 in cities, because nothing found says which is nearer the truth [eurostat-limits-cities-ro-2025]. The shares and the yearly rates agree. Starting with 1.0% at 16, the rates add up to 1.2% at 18, 2% at 30, 4% at 40, 4% at 45, 12% at 50, 20% at 55, 27% at 60, 41% at 64, 44% at 65, 57% at 70, 67% at 75, 75% at 80 and 81% at 85; over the ages of Bucharest-Ilfov 2.7, 17.7 and 63.0% [eurostat-population-bucharest-2025]. One share for a whole age group is therefore far too high at 45 and at 65 and too low at 64 and at 85; the shares by single age above are closer. The whole country has more limited people, halfway 4.1, 21.4 and 67.0% [eurostat-limits-ro-2025]. What is not certain: the two surveys differ by a factor of more than three under 45, and there the city figures rest on few answers."
     },
     {
       "id": "a-life-illness-death",
@@ -318,8 +318,8 @@
         "fractured",
         "managed"
       ],
-      "text": "In one year, people under 65 with a long-lasting illness that limits daily life die about 2.7 times as often as people of the same age without one, and people of 65 and over about 1.8 times. The number of deaths at each age stays as published.",
-      "reasoning": "Studies with the same survey question: Belgium [gali-review-2018] [gali-mortality-belgium-2015] and Spain [gali-mortality-spain-2024]. That the ratio falls with age is also found in Northern Ireland [nicola-mortality-2022], the United States [disability-mortality-us-2024] and by comparing age groups in Spain. No ratio for people under 65 with all degrees of limits could be read, so it is worked out from the ratio at all ages and the gap between the age groups; the Netherlands gives about the same [disability-mortality-netherlands-2011]. No study from Romania was found. The ratio says who dies, not why: part of it comes from income, smoking and the like, which go with illness, and it is right here because it only spreads the published deaths over the two groups. The studies compare people by their answer at the start and follow them for seven to ten years; some fall ill or recover later, so the ratio within one year may be higher. The yearly rates of falling ill were set as if both groups died equally often. With these ratios the share ill among the living comes out lower after 14 years: about 1 point from 46, 3 from 60 and 4 from 66."
+      "text": "In one year, people under 65 with a long-lasting illness that limits daily life die about 2.5 times as often as people of the same age without one, and people of 65 and over about 1.8 times. The number of deaths at each age stays as published.",
+      "reasoning": "Studies with the same survey question: Belgium [gali-review-2018] [gali-mortality-belgium-2015] and Spain [gali-mortality-spain-2024]. Whether the ratio falls with age is not settled: it does in Northern Ireland [nicola-mortality-2022], in the United States at the oldest ages [disability-mortality-us-2024] and in Spain for severe limits; the Belgian study found no clear pattern and no significant effect at 15 to 49. No ratio for people under 65 with all degrees of limits could be read, so three routes are compared: the ratio at all ages (1.98), men of 55 in the Netherlands (2.3 to 2.6) [disability-mortality-netherlands-2011] and the ratio at all ages with the Spanish gap by age (2.9). The middle is 2.5. No study from Romania was found. The ratio says who dies, not why: part of it comes from income, smoking and the like, which go with illness, and it is right here because it only spreads the published deaths over the two groups. The studies compare people by their answer at the start and follow them for seven to ten years; some fall ill or recover later, so the ratio within one year may be higher. The yearly rates of falling ill were set as if both groups died equally often. With these ratios the share ill among the living comes out lower after 14 years: about 1 point from 46, 3 from 60 and 4 from 66."
     },
     {
       "id": "a-life-pension-years",

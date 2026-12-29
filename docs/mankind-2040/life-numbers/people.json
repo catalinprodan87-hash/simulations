@@ -2,43 +2,43 @@
   "numbers": [
     {
       "id": "illness.under30",
-      "low": 0.1,
-      "mid": 0.25,
-      "high": 0.45,
+      "low": 0.02,
+      "mid": 0.08,
+      "high": 0.35,
       "confidence": "estimate",
-      "source": "eurostat-limits-ro-2025",
+      "source": "eurostat-limits-cities-ro-2025",
       "assumption": "a-life-illness",
-      "note": "Net new cases, set so that yearly rates run from 16 to old age, deaths left aside, give Romania's real share of people limited by health (source eurostat-limits-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 6.3, 8.5, 17.3, 39.3, 66.8 and 85.6% in 2023; 1.5, 3.2, 8.0, 24.3, 50.2 and 69.9% in 2025, after the survey changed in 2024. The middle aims between the two and gives 3.9, 6.7, 15, 32, 59 and 77%. Low fits 2025, high fits 2023."
+      "note": "Net new cases, set so that yearly rates run from 16 to old age, deaths left aside, give the real share of people limited by health in Romania's cities (source eurostat-limits-cities-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 3.6, 5.3, 13.4, 35.7, 63.4 and 86.8% in 2023; 0.7, 1.8, 5.8, 22.0, 47.6 and 63.6% in 2025, after the survey changed in 2024. The middle aims halfway and gives 2.2, 3.5, 11, 27, 55 and 72%, starting with 1.0% at 16, set from the halfway 1.35% at 16-24. Over the ages of Bucharest-Ilfov (source eurostat-population-bucharest-2025) that is 2.7, 17.7 and 63.0% at 18-44, 45-64 and 65 and over. Low fits the cities in 2025, starting with 0.5%. High fits the whole country in 2023 (source eurostat-limits-ro-2025)."
     },
     {
       "id": "illness.30to44",
-      "low": 0.15,
-      "mid": 0.3,
-      "high": 0.45,
+      "low": 0.1,
+      "mid": 0.15,
+      "high": 0.25,
       "confidence": "estimate",
-      "source": "eurostat-limits-ro-2025",
+      "source": "eurostat-limits-cities-ro-2025",
       "assumption": "a-life-illness",
-      "note": "Net new cases, set so that yearly rates run from 16 to old age, deaths left aside, give Romania's real share of people limited by health (source eurostat-limits-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 6.3, 8.5, 17.3, 39.3, 66.8 and 85.6% in 2023; 1.5, 3.2, 8.0, 24.3, 50.2 and 69.9% in 2025, after the survey changed in 2024. The middle aims between the two and gives 3.9, 6.7, 15, 32, 59 and 77%. Low fits 2025, high fits 2023."
+      "note": "Net new cases, set so that yearly rates run from 16 to old age, deaths left aside, give the real share of people limited by health in Romania's cities (source eurostat-limits-cities-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 3.6, 5.3, 13.4, 35.7, 63.4 and 86.8% in 2023; 0.7, 1.8, 5.8, 22.0, 47.6 and 63.6% in 2025, after the survey changed in 2024. The middle aims halfway and gives 2.2, 3.5, 11, 27, 55 and 72%, starting with 1.0% at 16, set from the halfway 1.35% at 16-24. Over the ages of Bucharest-Ilfov (source eurostat-population-bucharest-2025) that is 2.7, 17.7 and 63.0% at 18-44, 45-64 and 65 and over. Low fits the cities in 2025, starting with 0.5%. High fits the whole country in 2023 (source eurostat-limits-ro-2025)."
     },
     {
       "id": "illness.45to59",
-      "low": 1.35,
-      "mid": 1.8,
-      "high": 2.3,
+      "low": 1.25,
+      "mid": 1.75,
+      "high": 2.6,
       "confidence": "estimate",
-      "source": "eurostat-limits-ro-2025",
+      "source": "eurostat-limits-cities-ro-2025",
       "assumption": "a-life-illness",
-      "note": "Net new cases, set so that yearly rates run from 16 to old age, deaths left aside, give Romania's real share of people limited by health (source eurostat-limits-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 6.3, 8.5, 17.3, 39.3, 66.8 and 85.6% in 2023; 1.5, 3.2, 8.0, 24.3, 50.2 and 69.9% in 2025, after the survey changed in 2024. The middle aims between the two and gives 3.9, 6.7, 15, 32, 59 and 77%. Low fits 2025, high fits 2023."
+      "note": "Net new cases, set so that yearly rates run from 16 to old age, deaths left aside, give the real share of people limited by health in Romania's cities (source eurostat-limits-cities-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 3.6, 5.3, 13.4, 35.7, 63.4 and 86.8% in 2023; 0.7, 1.8, 5.8, 22.0, 47.6 and 63.6% in 2025, after the survey changed in 2024. The middle aims halfway and gives 2.2, 3.5, 11, 27, 55 and 72%, starting with 1.0% at 16, set from the halfway 1.35% at 16-24. Over the ages of Bucharest-Ilfov (source eurostat-population-bucharest-2025) that is 2.7, 17.7 and 63.0% at 18-44, 45-64 and 65 and over. Low fits the cities in 2025, starting with 0.5%. High fits the whole country in 2023 (source eurostat-limits-ro-2025)."
     },
     {
       "id": "illness.60plus",
-      "low": 4.8,
-      "mid": 5.7,
-      "high": 7.1,
+      "low": 4.25,
+      "mid": 5.2,
+      "high": 6.9,
       "confidence": "estimate",
-      "source": "eurostat-limits-ro-2025",
+      "source": "eurostat-limits-cities-ro-2025",
       "assumption": "a-life-illness",
-      "note": "Net new cases, set so that yearly rates run from 16 to old age, deaths left aside, give Romania's real share of people limited by health (source eurostat-limits-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 6.3, 8.5, 17.3, 39.3, 66.8 and 85.6% in 2023; 1.5, 3.2, 8.0, 24.3, 50.2 and 69.9% in 2025, after the survey changed in 2024. The middle aims between the two and gives 3.9, 6.7, 15, 32, 59 and 77%. Low fits 2025, high fits 2023."
+      "note": "Net new cases, set so that yearly rates run from 16 to old age, deaths left aside, give the real share of people limited by health in Romania's cities (source eurostat-limits-cities-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 3.6, 5.3, 13.4, 35.7, 63.4 and 86.8% in 2023; 0.7, 1.8, 5.8, 22.0, 47.6 and 63.6% in 2025, after the survey changed in 2024. The middle aims halfway and gives 2.2, 3.5, 11, 27, 55 and 72%, starting with 1.0% at 16, set from the halfway 1.35% at 16-24. Over the ages of Bucharest-Ilfov (source eurostat-population-bucharest-2025) that is 2.7, 17.7 and 63.0% at 18-44, 45-64 and 65 and over. Low fits the cities in 2025, starting with 0.5%. High fits the whole country in 2023 (source eurostat-limits-ro-2025)."
     },
     {
       "id": "illness.women",
@@ -1028,8 +1028,8 @@
         "fractured",
         "managed"
       ],
-      "text": "A long-lasting illness that limits daily life starts each year in about 0.25% of healthy people under 30, 0.3% at 30-44, 1.8% at 45-59 and 5.7% from 60. It does not go away again in these lives, so the rates are net: new cases minus recoveries.",
-      "reasoning": "The measure is the European survey question on being limited by a health problem for at least six months, 'somewhat' or 'severely', so it includes milder cases; severe limits alone are 1.2% of people of 16-64 and 8.9% from 65 in 2025 [eurostat-limits-ro-2025]. No yearly rate of new cases by age was found for Romania. The share limited fell from 15.7% to 6.9% at 16-64 and from 74.8% to 56.8% from 65 between 2023 and 2024 because the survey changed, not because health did; healthy life years rose from 59.2 to 65.0 in the same step [eurostat-healthy-years-ro]. The middle aims between the two surveys, because nothing found says which is nearer the truth. Yearly rates from 16 (0.6% limited at the start) then give 12% of people of 16-64. Started at 25 with nobody ill, they give 6% at 45, 28% at 60, 70% at 75 and 22% as the average over 25 to 75. Recovery: the rates are set to the share of people limited, so recoveries are already taken off and the real number of new cases is higher. Deaths: ill people die earlier, which lowers the real share. In the model they do too, with the ratios of a-life-illness-death, but these rates were set without that. The share ill among the living therefore comes out lower than with the rates alone: after 14 years about 1 point from 46, 3 from 60 and 4 from 66. The reader says whether they have such an illness today. \"I'd rather not say\" counts as none, although by these rates about 30% of people of 60 and 61% of those of 70 have one."
+      "text": "A long-lasting illness that limits daily life starts each year in about 0.08% of healthy people under 30, 0.15% at 30-44, 1.75% at 45-59 and 5.2% from 60. It does not go away again in these lives, so the rates are net: new cases minus recoveries.",
+      "reasoning": "The measure is the European survey question on being limited by a health problem for at least six months, 'somewhat' or 'severely', so it includes milder cases; severe limits alone are 0.7% of people of 16-64 and 5.3% from 65 in Romania's cities in 2025 [eurostat-limits-cities-ro-2025]. Cities stand in for Bucharest, which is not published alone. No yearly rate of new cases by age was found for Romania. In cities the share limited fell from 12.2% to 3.9% at 16-64 and from 71.8% to 52.8% from 65 between 2023 and 2024 because the survey changed, not because health did; in the whole country healthy life years rose from 59.2 to 65.0 in the same step [eurostat-healthy-years-ro]. The middle aims halfway between the surveys of 2023 and 2025, because nothing found says which is nearer the truth. Yearly rates from 16 (1.0% limited at the start) then give 9% of people of 16-64, over the ages of Bucharest-Ilfov [eurostat-population-bucharest-2025]. Started at 25 with nobody ill, they give 3% at 45, 25% at 60, 67% at 75 and 20% as the average over 25 to 75. The rates under 45 rest on few answers. Recovery: the rates are set to the share of people limited, so recoveries are already taken off and the real number of new cases is higher. Deaths: ill people die earlier, which lowers the real share. In the model they do too, with the ratios of a-life-illness-death, but these rates were set without that. The share ill among the living therefore comes out lower than with the rates alone: after 14 years about 1 point from 46, 3 from 60 and 4 from 66. The reader says whether they have such an illness today. \"I'd rather not say\" counts as none, although by these rates about 27% of people of 60 and 57% of those of 70 have one."
     },
     {
       "id": "a-life-illness-work",
