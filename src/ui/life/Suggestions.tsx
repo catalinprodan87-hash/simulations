@@ -5,7 +5,7 @@ import type { LivesClient } from '../../life/livesClient';
 import type { ActionId } from '../../life/numbers';
 import type { Choices, Life, LifeContext, LifeView, Ref } from '../../life/types';
 import { numbers, plain } from '../../life/words';
-import { Choose, Legend, OtherChange, SuggestedChange } from './ChangeCard';
+import { Choose, Legend, OtherChange, SuggestedChange, WhereOf } from './ChangeCard';
 import { questionKey, useSuggestions } from './changeResults';
 import { OwnWords } from './OwnWords';
 import './Suggestions.css';
@@ -161,6 +161,7 @@ function Changes(props: SuggestionsProps) {
                   <li key={o.id} className="change change--no">
                     <h4 className="change__title">{actionTitle(o.id, view)}</h4>
                     <p>Not possible this year: {o.reason}</p>
+                    <WhereOf id={o.id} of={props} refs={o.reasonRefs} />
                   </li>
                 ),
               )}

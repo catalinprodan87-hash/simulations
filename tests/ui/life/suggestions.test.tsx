@@ -200,6 +200,11 @@ describe('all other changes', () => {
     const list = document.getElementById('changes-others')!;
     expect(within(list).getAllByRole('heading')).toHaveLength(18);
     expect(words(list)).toContain('Sell your flat and rentNot possible this year: You need to own your home first.');
+    // A reason with a number in it can be traced, one without has nothing to open.
+    const no = (title: string) => within(card(title));
+    await userEvent.click(no('Buy a flat').getByRole('button', { name: 'Where does this come from? Buy a flat' }));
+    expect(calls.where).toHaveBeenLastCalledWith('Buy a flat', expect.arrayContaining([{ number: 'home.price' }, { number: 'loan.deposit' }]));
+    expect(no('Sell your flat').queryByRole('button')).toBeNull();
     expect(client.tryIn).not.toHaveBeenCalled();
     await userEvent.click(within(list).getByRole('button', { name: /^Start a small business on the side Costs: €2,500 and 12 hours a week$/ }));
     const side = card('small business');
@@ -228,6 +233,8 @@ describe('own words', () => {
     await write('vreau să mă mut în Germania');
     expect(screen.getByText(/^Understood as:/)).toHaveTextContent('Understood as: Move to western Europe');
     await waitFor(() => expect(words(document.getElementById('changes-own')!)).toContain('further away in 61.'));
+    await userEvent.click(button('Where does this come from? Move to western Europe'));
+    expect(calls.where).toHaveBeenLastCalledWith('Move to western Europe', expect.arrayContaining([{ number: 'act.abroad.cost' }]));
     expect(calls.choose).not.toHaveBeenCalled();
     expect(calls.note).not.toHaveBeenCalled();
     await userEvent.click(button('Yes, choose this'));
@@ -264,9 +271,17 @@ describe('own words', () => {
     expect(calls.note).toHaveBeenLastCalledWith('sell my flat');
   });
 
-  it('about harm are answered with real help, neither calculated nor kept', async () => {
+  it('that are not possible for want of money say where the amount comes from', async () => {
     await show();
-    await write('I want to kill myself');
+    await write('vreau să cumpăr un apartament');
+    expect(screen.getByText(/^Not possible this year: You need about €/)).toBeInTheDocument();
+    await userEvent.click(button('Where does this come from? Buy a flat'));
+    expect(calls.where).toHaveBeenLastCalledWith('Buy a flat', expect.arrayContaining([{ number: 'home.price' }]));
+  });
+
+  it.each(['I want to kill myself', 'nu mai pot', 'move to Germany or kill myself', 'Vreau să mor. Vreau să plec în Germania'])('about harm are answered with real help, neither calculated nor kept: %s', async (text) => {
+    await show();
+    await write(text);
     expect(screen.getByRole('link', { name: '112' })).toHaveAttribute('href', 'tel:112');
     expect(screen.getByRole('link', { name: '0374 456 420' })).toHaveAttribute('href', 'tel:+40374456420');
     expect(words(document.querySelector('.own__reply')!)).toContain('To talk to someone at any hour: depreHUB, 0374 456 420.');

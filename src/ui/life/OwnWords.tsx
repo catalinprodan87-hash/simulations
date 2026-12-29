@@ -1,9 +1,10 @@
 /* The reader's own words: shown back before they count, or kept for the story while the numbers stay the same. */
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { actionTitle, type ActionOption } from '../../life/actions';
+import { actionCosts, actionTitle, type ActionOption } from '../../life/actions';
 import type { ActionId } from '../../life/numbers';
+import type { Ref } from '../../life/types';
 import { MAX_WISH, readWish, soundsLikeHarm, tidy } from '../../life/readWish';
-import { Costs, ResultOf, type YearOf } from './ChangeCard';
+import { Costs, ResultOf, WhereOf, type YearOf } from './ChangeCard';
 import { useTried } from './changeResults';
 
 /** 112 is the emergency number. depreHUB: free, confidential, day and night, as findahelpline.com lists it (seen in a web search, 29 Dec 2026). */
@@ -67,7 +68,7 @@ export function OwnWords({ of, options, note, onNote }: Props) {
       <div ref={answer} tabIndex={-1} className="own__reply">
         {reply?.kind === 'harm' && <Help />}
         {reply?.kind === 'understood' && (
-          <Understood id={reply.id} of={of} reason={options.find((o) => o.id === reply.id)?.reason}
+          <Understood id={reply.id} of={of} {...options.find((o) => o.id === reply.id)}
             onYes={() => {
               of.onChoose(reply.id);
               setText('');
@@ -95,7 +96,7 @@ export function OwnWords({ of, options, note, onNote }: Props) {
   );
 }
 
-function Understood({ id, of, reason, onYes, onNo }: { id: ActionId; of: YearOf; reason?: string; onYes: () => void; onNo: (why: string) => void }) {
+function Understood({ id, of, reason, reasonRefs, onYes, onNo }: { id: ActionId; of: YearOf; reason?: string; reasonRefs?: Ref[]; onYes: () => void; onNo: (why: string) => void }) {
   const [answer, again] = useTried(of, of.future, id, reason === undefined);
   return (
     <>
@@ -103,12 +104,14 @@ function Understood({ id, of, reason, onYes, onNo }: { id: ActionId; of: YearOf;
       {reason !== undefined ? (
         <>
           <p>Not possible this year: {reason}</p>
+          <WhereOf id={id} of={of} refs={reasonRefs} />
           <button type="button" className="change__choose" onClick={() => onNo('The numbers stay the same, because it is not possible this year.')}>Keep it only in the story</button>
         </>
       ) : (
         <>
           <p><Costs id={id} of={of} /></p>
           <ResultOf answer={answer} again={again} />
+          <WhereOf id={id} of={of} refs={actionCosts(id, of.view, of.contexts[of.future]).refs} />
           <div className="change__buttons">
             <button type="button" className="change__choose" onClick={onYes}>Yes, choose this</button>
             <button type="button" className="change__choose" onClick={() => onNo('The numbers stay the same, because you kept it only in the story.')}>No, only in the story</button>

@@ -51,7 +51,7 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
     const why = whyNot(run, s, choice);
     if (why) {
       action = { id: choice, result: 'notPossible' };
-      say?.('action', true, `What you chose in ${yearOf(i)} was not possible: ${why.charAt(0).toLowerCase()}${why.slice(1)}`, []);
+      say?.('action', true, `What you chose in ${yearOf(i)} was not possible: ${why.text.charAt(0).toLowerCase()}${why.text.slice(1)}`, why.refs);
     } else {
       did = choice;
       another = choice === 'switch' && s.status === 'out';
