@@ -3,6 +3,7 @@ import { FIRST_YEAR, type Year } from '../data/years';
 import { KIND_WORDS, whyNot } from './engine/act';
 import { conceiveId, illnessId } from './engine/chances';
 import { stateAt } from './engine/run';
+import { homeSize, usualPrice, usualRent } from './homes';
 import { describe } from './meters';
 import { ACTION_IDS, PLACE_NAMES, isMove, placeOf, type ActionId, type LifeNumberId, type PlaceId } from './numbers';
 import type { Choices, Life, LifeContext, LifeView, Ref } from './types';
@@ -115,7 +116,7 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
       const { status, chance } = view.work;
       const works = status === 'student' || status === 'working' || (status === 'out' && chance !== 0);
       const owner = view.home.tenure === 'own' || view.home.tenure === 'loan';
-      const letting = (ctx.world.rent[view.year - FIRST_YEAR] * n(`rent.${place}`) * n('act.abroad.letFlat')) / 10000;
+      const letting = (usualRent(ctx, place, view.year) * n('act.abroad.letFlat')) / 100;
       return said(
         `About ${eur(n('act.abroad.cost'))} to move${status === 'working' ? ', your job here' : ''}, and distance from family and friends; ${works ? `${outOf('act.abroad.job')} have work there within the first months, ` : ''}basic costs there are about ${plain(n('act.abroad.living'))} times as high, and housing, often shared or smaller, costs about ${plain(n('act.abroad.rent'))} times the average rent here${owner ? `, while letting your flat here brings in about ${eur(letting)} a month on average and its costs go on` : ''}.`,
         'act.abroad.cost', ...(works ? (['act.abroad.job'] as const) : []), 'act.abroad.living', 'act.abroad.rent', ...(owner ? (['act.abroad.letFlat', `rent.${place}`] as const) : []), 'family.abroad', 'friends.abroad',
@@ -129,18 +130,12 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
 }
 
 /** Price of a flat for this household in the neighbourhood they live in, or in another one. */
-export function flatPrice(view: LifeView, ctx: LifeContext, place: PlaceId = view.home.place): number {
-  const n = (x: LifeNumberId) => ctx.numbers[x].mid;
-  const { rent } = ctx.world;
-  const family = view.household.children.length > 0 ? 1 + n('home.family') / 100 : 1;
-  return n(`price.${place}`) * family * (1 + (n('home.priceFollowsRent') / 100) * (rent[view.year - FIRST_YEAR] / rent[0] - 1));
-}
+export const flatPrice = (view: LifeView, ctx: LifeContext, place: PlaceId = view.home.place): number =>
+  usualPrice(ctx, place, view.year, homeSize(ctx, view.household.children.length > 0));
 
 /** Usual rent of a flat for this household in the neighbourhood they live in, or in another one. */
-export function usualRentNow(view: LifeView, ctx: LifeContext, place: PlaceId = view.home.place): number {
-  const n = (x: LifeNumberId) => ctx.numbers[x].mid;
-  return ((ctx.world.rent[view.year - FIRST_YEAR] * n(`rent.${place}`)) / 100) * (view.household.children.length > 0 ? 1 + n('rent.family') / 100 : 1);
-}
+export const usualRentNow = (view: LifeView, ctx: LifeContext, place: PlaceId = view.home.place): number =>
+  usualRent(ctx, place, view.year, view.household.children.length > 0);
 
 /** The average trip to work each way from a neighbourhood, in minutes. */
 export const tripFrom = (place: PlaceId, ctx: LifeContext, year: Year): number =>

@@ -13,6 +13,7 @@ import { LIFE_NUMBERS, LIFE_NUMBER_IDS, PLACE_IDS, PLACE_NAMES, SECTOR_PEOPLE, i
 import { newRun } from '../src/life/engine/state';
 import { start, viewOf } from '../src/life/engine/view';
 import { MATTERS, type Character, type LifeContext, type LifeView, type Matter } from '../src/life/types';
+import { usualPrice } from '../src/life/homes';
 import { MATTER_LABELS } from '../src/life/meters';
 import { TYPICAL, cityPeople } from './life-people';
 import { AGES, RATES, context, emptyDeaths, emptyRates, liveAll, illRatio, testActions, type AgeId, type Deaths, type Lived, type Rate, type RateId, type Tested } from './life-measure';
@@ -137,7 +138,7 @@ function atPlace(views: LifeView[], ctx: LifeContext, place: PlaceId, i: number)
     rent: of((v) => v.home.tenure === 'rent', (v) => v.money.home),
     // The payment and what the flat costs its owner besides.
     loan: of((v) => v.home.tenure === 'loan', (v) => v.money.home),
-    price: ctx.numbers[`price.${place}`].mid * Math.max(0, 1 + (ctx.numbers['home.priceFollowsRent'].mid / 100) * (ctx.world.rent[i] / ctx.world.rent[0] - 1)),
+    price: usualPrice(ctx, place, YEARS[i]),
     trip: ctx.world.commuteMinutes[i] + ctx.numbers[`commute.${place}`].mid,
     free: of(works, (v) => v.free),
     leftMiddle: middle(here.map((v) => v.money.left)), leftMean: mean(here.map((v) => v.money.left)), short: share(here, inShort),

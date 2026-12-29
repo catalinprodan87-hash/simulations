@@ -6,9 +6,11 @@
  * and rent stay as they are in 2026, because no number says how they move. Losing and finding work there follow the city, for the
  * same reason.
  */
+import { FIRST_YEAR } from '../../data/years';
+import { cityRent, homeSize, usualPrice, usualRent } from '../homes';
 import { quantile } from '../luck';
 import type { PlaceId } from '../numbers';
-import { FOUR_DAYS, LAST, byGender, type Run, type State } from './state';
+import { FOUR_DAYS, LAST, byGender, yearOf, type Run, type State } from './state';
 
 export type Money = {
   own: number;
@@ -107,20 +109,14 @@ function supportIn(run: Run, s: State): number {
   return sum;
 }
 
-/** Average rent of a flat in Bucharest in year i, for a family or not; rents abroad are compared with it. */
-const cityRent = (run: Run, family: boolean, i: number) => run.w.rent[i] * (family ? 1 + share(run, 'rent.family') : 1);
-/** Usual rent of a flat in a neighbourhood. */
-export const usualRent = (run: Run, place: PlaceId, family: boolean, i: number) => cityRent(run, family, i) * share(run, `rent.${place}`);
-
 /** Their rent here: the one they told us, which moves with the city's rents, or the usual one. */
 export const rentIn = (run: Run, s: State, i: number) =>
-  (s.ownRent === null ? usualRent(run, s.place, s.kids.length > 0, i) : (s.ownRent * run.w.rent[i]) / run.w.rent[0]) * (s.cheaper ? 1 + share(run, 'act.smaller.rent') : 1);
+  (s.ownRent === null ? usualRent(run.ctx, s.place, yearOf(i), s.kids.length > 0) : (s.ownRent * run.w.rent[i]) / run.w.rent[0]) * (s.cheaper ? 1 + share(run, 'act.smaller.rent') : 1);
 
 /** Price of a home of this size in a neighbourhood in year i. */
-export const priceIn = (run: Run, place: PlaceId, size: number, i: number) =>
-  run.n(`price.${place}`) * size * Math.max(0, 1 + share(run, 'home.priceFollowsRent') * (run.w.rent[i] / run.w.rent[0] - 1));
+export const priceIn = (run: Run, place: PlaceId, size: number, i: number) => usualPrice(run.ctx, place, yearOf(i), size);
 
-export const familySize = (run: Run, s: State) => (s.kids.length > 0 ? 1 + share(run, 'home.family') : 1);
+export const familySize = (run: Run, s: State) => homeSize(run.ctx, s.kids.length > 0);
 
 export const owns = (s: State) => s.tenure === 'own' || s.tenure === 'loan';
 
@@ -136,8 +132,8 @@ export function moneyOf(run: Run, s: State, i: number): Money {
 
   // Abroad they rent; a flat they own in Bucharest stays theirs, still costs what it costs, and brings in part of a usual rent.
   const flat = owns(s) ? s.payment + run.n('cost.ownHome') : 0;
-  const home = flat + (abroad ? cityRent(run, s.kids.length > 0, 0) * run.n('act.abroad.rent', 1) : s.tenure === 'rent' ? rentIn(run, s, i) : 0);
-  const letting = abroad && owns(s) ? usualRent(run, s.place, s.size > 1, i) * share(run, 'act.abroad.letFlat') : 0;
+  const home = flat + (abroad ? cityRent(run.ctx, FIRST_YEAR, s.kids.length > 0) * run.n('act.abroad.rent', 1) : s.tenure === 'rent' ? rentIn(run, s, i) : 0);
+  const letting = abroad && owns(s) ? usualRent(run.ctx, s.place, yearOf(i), s.size > 1) * share(run, 'act.abroad.letFlat') : 0;
 
   const prices = abroad ? run.n('act.abroad.living', 1) : 1;
   // With their parents, one amount for each adult covers the home, the energy and all basic costs.
