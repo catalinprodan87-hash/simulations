@@ -267,6 +267,10 @@ export type ActionId = (typeof ACTION_IDS)[number];
 /** The number ids an action needs of its own; they may be missing only when the action is dropped. */
 export const actionNumberIds = (action: string): LifeNumberId[] => LIFE_NUMBER_IDS.filter((id) => id.startsWith(`act.${action}.`));
 
+/** The neighbourhoods of Bucharest someone can live in, one in each sector (1 to 6, in this order). */
+export const PLACE_IDS = ['aviatiei', 'obor', 'titan', 'berceni', 'rahova', 'drumul-taberei'] as const;
+export type PlaceId = (typeof PLACE_IDS)[number];
+
 /** Example spots in the neighbourhood: where you start, a cheaper flat, a flat you buy. 'abroad' keeps the map on the last one. */
 export const HOME_SPOTS = ['start', 'cheaper', 'bought'] as const;
 export type HomeSpot = (typeof HOME_SPOTS)[number];

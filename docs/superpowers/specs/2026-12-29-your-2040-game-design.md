@@ -1,6 +1,7 @@
 # Your 2040, the game: design and versions
 
 Status: approved by the user on 29 Dec 2026. Plan: docs/superpowers/plans/2026-12-29-your-2040-v1-plan.md.
+Version 1 is live since 29 Dec 2026. Version 2, details and plan: docs/superpowers/plans/2026-12-29-your-2040-v2-plan.md.
 Replaces section 12.2 (Your 2040) of the first design, and its non-goals "a 3D, game-style world" and "stepping in" as far as the visitor's **own life** goes. Nobody can change the world's events.
 
 ## 1. What and why
@@ -49,7 +50,7 @@ These are reasons to recheck data and assumptions, not targets. If researched nu
 ## 5. Suggestions and choices
 - Up to three a year, ordered by how often they bring people like you closer to what you chose.
 - Each says what it costs and its result out of 100 lives: "helped 58, changed little 25, hurt 17", with the other futures one tap away.
-- **How "helped" is counted:** the same life with the same luck, with and without the action, compared over the years left to 2040, for each thing you chose. Their plain average is used only to order the list. Only actions that help more often than they hurt are suggested; you can still choose any other.
+- **How "helped" is counted:** the same life with the same luck, with and without the action, compared over the years left to 2040, for each thing you chose. Their plain average is used only to order the list. Only actions that help at least 5 more lives of 100 than they hurt are suggested; you can still choose any other. (The average over all years left was confirmed by the user on 29 Dec 2026.)
 - **Moving abroad** uses one sourced average for western Europe, labelled Estimate. The map stays on the home you left, with a card for your life abroad. Country by country comes in version 4.
 - If nothing helps, the app says so.
 - **Write your own:** matched by keywords, always shown back before it counts. If it can't be calculated, it goes into the story and the numbers stay the same. No live AI.
