@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { expectHeadingsInOrder, expectNoHorizontalScroll, expectTouchTargets, watchErrors } from './checks';
 import { useTestLife } from './life-data';
 import { live, without3d } from './life-session';
+import { useRealFonts } from './realFonts';
 
 /* What a life does when a part of the app does not arrive, what it leaves behind, and people at the edges on the real numbers. */
 
@@ -22,6 +23,19 @@ test('the game does not load: the page says so, and it opens once the connection
   await page.getByRole('link', { name: /Mankind 2040/ }).click();
   await page.getByRole('link', { name: 'Live your 2040' }).click();
   await expect(button(page, 'Create your character')).toBeVisible();
+});
+
+test('the fonts arrive late: nothing moves under the finger on the first page', async ({ page }) => {
+  let arrive = () => {};
+  await useRealFonts(page, new Promise((go) => (arrive = go)));
+  await page.goto('./#/sim/mankind-2040/you', { waitUntil: 'commit' });
+  const start = button(page, 'Create your character');
+  await expect(start).toBeVisible();
+  const before = await start.boundingBox();
+  arrive();
+  const arrived = () => page.evaluate(() => ['Public Sans', 'Big Shoulders Display'].every((n) => [...document.fonts].some((f) => f.family.replace(/["']/g, '') === n && f.status === 'loaded')));
+  await expect.poll(arrived).toBe(true);
+  expect(await start.boundingBox()).toEqual(before);
 });
 
 test('the 3D map does not load: the flat map takes its place, with its buttons', async ({ page }) => {

@@ -1,3 +1,17 @@
+/* Until Public Sans arrives, Arial takes its place at the same width, so lines break alike and no button moves under a finger. */
+@font-face {
+  font-family: 'Public Sans stand-in';
+  font-weight: 400;
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 103.6%;
+}
+@font-face {
+  font-family: 'Public Sans stand-in';
+  font-weight: 700;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  size-adjust: 98.9%;
+}
+
 :root {
   --paper: #f7f7fb;
   --surface: #ffffff;
@@ -12,7 +26,7 @@
   --tone-fill: #1a1844;
   --tone-year: var(--ink);
 
-  --font: 'Public Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Public Sans', 'Public Sans stand-in', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --display: 'Big Shoulders Display', 'Arial Narrow', 'Roboto Condensed', ui-sans-serif, sans-serif;
   --step--1: 0.875rem;
   --step-0: 1rem;
