@@ -10,7 +10,7 @@ export type Gender = (typeof GENDERS)[number];
 /** Kinds of paid work. */
 export const WORK_KINDS = ['office', 'tech', 'trades', 'transport', 'care', 'education', 'services', 'public'] as const;
 export type WorkKind = (typeof WORK_KINDS)[number];
-/** What someone answers. 'looking' = out of work today; the model then uses the work kind in `lastWork`. */
+/** What someone answers. 'looking' = out of work today. `lastWork` names the kind of work for someone looking or studying. */
 export const WORKS = [...WORK_KINDS, 'looking', 'student', 'retired'] as const;
 export type Work = (typeof WORKS)[number];
 
@@ -26,7 +26,7 @@ export type Character = {
   /** Exact age in 2026, 18 to 90. */
   age: number;
   work: Work;
-  /** Only with work 'looking': the kind of work they had or want. */
+  /** With work 'looking': the kind of work they had or want. With 'student': what they study for. Drawn by luck when left out. */
   lastWork?: WorkKind;
   /** Own net income a month in euros: pay, or a pension or student income. The middle of the range picked. */
   pay: number;

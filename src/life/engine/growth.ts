@@ -7,6 +7,10 @@ import { byGender, type Run } from './state';
 /** Real growth in average pay from year i to i + 1, before the effect of machines. */
 export const averageGrowth = (run: Run, i: number) => (run.w.gdpPerPerson[i + 1] / run.w.gdpPerPerson[i] - 1) * (run.n('pay.growthPass') / 100);
 
+export const experienceId = (age: number) => (age < 30 ? 'pay.growthUnder30' : age < 45 ? 'pay.growth30to44' : 'pay.growth45plus');
+/** What a year of work at this age adds to pay, on top of the average. */
+export const experience = (run: Run, age: number) => run.n(experienceId(age)) / 100;
+
 /** The same for one kind of work (or, when it is not known, for the average). */
 export function payGrowth(run: Run, kind: WorkKind | null, i: number): number {
   if (!kind) return averageGrowth(run, i);

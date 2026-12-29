@@ -16,7 +16,7 @@ import {
   conceiveChance, conceiveId, deathChance, deathIds, findChance, illnessChance, illnessId, lossChance, ordinaryBirth, partnerChance, partnerId, partnerLossChance,
   searchTime, separationChance, separationId,
 } from './chances';
-import { averageGrowth, luckyKind, payGrowth, payLevel } from './growth';
+import { averageGrowth, experience, experienceId, luckyKind, payGrowth, payLevel } from './growth';
 import { freeHours, moneyOf, ownIncome, owns, partnerIncome, payLoan, priceIn, rentIn, savingsAfter, usedFree } from './money';
 import { CHILD_GROWN, FOUR_DAYS, OLDEST, byGender, retireAge, type Events, type Run, type State } from './state';
 
@@ -137,6 +137,8 @@ function ordinaryYear(run: Run, s: State, did: ActionId | undefined) {
     finishCourse(run, s);
   }
   if (free('raise') && did !== 'switch' && s.status === 'working' && d('jobChange', i) < n('ordinary.jobChange') / 100) changeEmployer(run, s);
+  // `ordinary.buy` counts everyone who buys among all tenants. Here only those who can afford it do, so fewer of the 100 lives buy
+  // than the rate says; raising it for the others would need a number that does not exist.
   if (free('buy') && did !== 'sell' && !s.abroad && !owns(s) && d('ordinaryBuy', i) < n('ordinary.buy') / 100) buy(run, s);
   if (s.abroad) {
     if (free('back') && did !== 'abroad' && d('ordinaryBack', i) < n('act.abroad.returns') / 100) comeBack(run, s);
@@ -386,15 +388,18 @@ function fallIll(run: Run, s: State, i: number, age: number, say: Say | undefine
   say?.('ill', true, `${text}${pay}.`, [...refs, ...numbers('illness.payLoss')]);
 }
 
-/** Pay follows the city and one's own luck; pensions follow part of the city's growth and never fall below prices. */
+/**
+ * Pay follows the city, a year more of experience and one's own luck, new each year; the changes add up. Out of work it only
+ * follows the city. Pensions follow part of the city's growth and never fall below prices.
+ */
 function movePay(run: Run, s: State, i: number) {
   const { n, d, ctx } = run;
   const pension = 1 + Math.max(0, averageGrowth(run, i)) * (n('pay.pensionGrowthPass') / 100);
   const mine = (key: string) => aroundAverage(ctx.numbers['pay.yearLuck'], d(key, i)) / 100;
   if (s.status === 'retired' || s.stopped) s.pay *= pension;
-  else if (s.status === 'working') s.pay *= Math.max(0, 1 + payGrowth(run, s.kind, i) + mine('payLuck'));
+  else if (s.status === 'working') s.pay *= Math.max(0, 1 + payGrowth(run, s.kind, i) + experience(run, s.age) + mine('payLuck'));
   else if (s.status === 'out') s.pay *= Math.max(0, 1 + payGrowth(run, s.kind, i));
-  if (s.partner) s.partnerPay *= s.partnerRetired ? pension : Math.max(0, 1 + payGrowth(run, null, i) + (s.partnerOut ? 0 : mine('partnerPayLuck')));
+  if (s.partner) s.partnerPay *= s.partnerRetired ? pension : Math.max(0, 1 + payGrowth(run, null, i) + (s.partnerOut ? 0 : experience(run, s.age) + mine('partnerPayLuck')));
 }
 
 function retire(run: Run, s: State, say: Say | undefined) {
@@ -404,7 +409,7 @@ function retire(run: Run, s: State, say: Say | undefined) {
   const refs = numbers('retire.ageMan', 'retire.ageWoman2026', 'retire.ageWoman2035', 'pay.pensionShare');
   if (over && s.status !== 'retired' && s.status !== 'student') {
     if (!s.stopped) s.pay *= share * (s.fourDay ? FOUR_DAYS : 1);
-    Object.assign(s, { status: 'retired', stopped: false, fourDay: false, remote: false, extraHours: 0, newJob: false });
+    Object.assign(s, { status: 'retired', fourDay: false, remote: false, extraHours: 0, newJob: false });
     say?.('retired', true, `You reach retirement age${monthly(', and your pension is', s.pay)}.`, refs);
   }
   if (s.status === 'student' && s.age >= Math.max(n('student.finishAge'), run.c.age + 1)) {
@@ -416,7 +421,7 @@ function retire(run: Run, s: State, say: Say | undefined) {
       // Studies can end at any moment of the year, and the search starts there.
       if (searchTime(findChance(run, s), run.d('firstJob', s.i)) <= 1 - run.d('studiesEnd', s.i)) {
         newJob(s, s.kind, s.pay);
-        say?.('firstJob', true, `You finish your studies and start work in ${KIND_WORDS[s.kind!]}, for about ${eur(ownIncome(run, s))} a month.`, numbers('student.finishAge', 'jobFind.year', `pay.${s.kind!}`));
+        say?.('firstJob', true, `You finish your studies and start work in ${KIND_WORDS[s.kind!]}, for about ${eur(ownIncome(run, s))} a month.`, numbers('student.finishAge', 'jobFind.year', `pay.${s.kind!}`, 'pay.starter'));
       } else say?.('firstJob', true, 'You finish your studies and look for your first job.', numbers('student.finishAge', 'jobFind.year'));
     }
   }
@@ -451,8 +456,8 @@ function cityNews(run: Run, s: State, i: number, ev: NonNullable<Events>, say: S
   const left = Math.abs(m.left) < 5 ? 'what comes in and what goes out are about equal' : m.left > 0 ? `you have about ${eur(m.left)} left each month` : `you are about ${eur(m.left)} short each month`;
   const change = (word: string, by: number, refs: Ref[]) => ({ word, by, refs });
   const changes = [
-    change('Your own income', m.own - before.own, [...numbers('pay.growthPass', 'pay.yearLuck'), ...city('gdpPerPerson')]),
-    change("Your partner's income", m.partner - before.partner, [...numbers('pay.growthPass', 'pay.yearLuck'), ...city('gdpPerPerson')]),
+    change('Your own income', m.own - before.own, [...(s.status === 'working' ? numbers('pay.growthPass', experienceId(s.age), 'pay.yearLuck') : s.status === 'retired' || s.stopped ? numbers('pay.growthPass', 'pay.pensionGrowthPass') : numbers('pay.benefit', 'pay.benefitMonths')), ...city('gdpPerPerson')]),
+    change("Your partner's income", m.partner - before.partner, [...numbers('pay.growthPass', ...(s.partnerRetired ? (['pay.pensionGrowthPass'] as const) : ([experienceId(s.age), 'pay.yearLuck'] as const))), ...city('gdpPerPerson')]),
     change(owns(s) ? 'What your home costs' : 'Your rent', m.home - before.home, owns(s) ? numbers('loan.rate', 'cost.inflation') : [...numbers('rent.titan'), ...city('avgRentEur')]),
     change('Your energy bill', m.energy - before.energy, [...numbers('cost.energy'), ...city('energyPriceIndex')]),
   ].sort((a, b) => Math.abs(b.by) - Math.abs(a.by));

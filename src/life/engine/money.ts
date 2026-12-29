@@ -178,12 +178,12 @@ export const usedFree = (run: Run, s: State) => (s.club ? run.n('act.club.hours'
  * Free hours a week: what is left after sleep, work or studies, travel, housework, children, a course and a side business.
  * A club, sport, a hobby and evenings with family are a use of free time, as in time-use surveys: they do not make it less.
  */
-export function freeHours(run: Run, s: State, i: number): number {
+export function freeHours(run: Run, s: State, i: number, asIfWorking = false): number {
   const { n } = run;
   const g = run.c.gender;
   let busy = n('time.personal') + byGender(g, n('time.houseworkWoman'), n('time.houseworkMan')) + s.onceHours;
   // Full-time studies are counted as a full-time week.
-  if (s.status === 'working' || s.status === 'student') {
+  if (s.status === 'working' || s.status === 'student' || asIfWorking) {
     const days = 5 * (s.fourDay ? FOUR_DAYS : 1);
     const travelDays = Math.max(0, days - (s.remote ? n('act.remote.days') : 0));
     busy += n('time.work') * (s.fourDay ? FOUR_DAYS : 1) + (s.status === 'working' ? s.extraHours : 0);
@@ -201,5 +201,11 @@ export function freeHours(run: Run, s: State, i: number): number {
 /** Ratio of year i to 2026, to the power that makes a 10% rise change something by `pass` %. */
 export const passOn = (series: number[], i: number, pass: number) =>
   (series[i] / series[0]) ** (Math.log(Math.max(0.01, 1 + pass / 100)) / Math.log(1.1));
+
+/**
+ * Free hours that count for closeness to friends. The studies behind that number are about retirement and shorter work, so the
+ * hours that come from being out of work, or from an illness that ended work, are left out: a full-time week is counted instead.
+ */
+export const socialHours = (run: Run, s: State, i: number) => freeHours(run, s, i, s.status === 'out' || s.stopped);
 
 export const next = (i: number) => Math.min(LAST, i + 1);

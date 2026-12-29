@@ -17,7 +17,7 @@ const kinds = (events: LifeEvent[]) => events.map((e) => e.kind);
 /** No chance events at all: what is left is the arithmetic. */
 const CALM = {
   'jobLoss.base': 0, 'illness.under30': 0, 'illness.30to44': 0, 'illness.45to59': 0, 'illness.60plus': 0, 'separation.under40': 0, 'separation.over40': 0,
-  'ordinary.partnerUnder40': 0, 'ordinary.partnerOver40': 0, 'pay.yearLuck': 0, 'pay.growthPass': 0, 'pay.aiDrag': 0, 'cost.savedShare': 50,
+  'ordinary.partnerUnder40': 0, 'ordinary.partnerOver40': 0, 'pay.yearLuck': 0, 'pay.growthUnder30': 0, 'pay.growth30to44': 0, 'pay.growth45plus': 0, 'pay.growthPass': 0, 'pay.aiDrag': 0, 'cost.savedShare': 50,
   'death.man18to29': 0, 'death.woman18to29': 0, 'death.man30to44': 0, 'death.woman30to44': 0, 'death.man45to59': 0, 'death.woman45to59': 0,
   'death.man60to69': 0, 'death.woman60to69': 0, 'death.man70to79': 0, 'death.woman70to79': 0, 'death.man80plus': 0, 'death.woman80plus': 0,
   'savings.realReturn': 0,
@@ -163,6 +163,35 @@ describe('a working life', () => {
     expect(score('work', old[5].view)).toBeNull();
   });
 
+  it('a first job starts at starting pay, and pay grows with experience at each age', () => {
+    const ctx = flatContext({ ...CALM, 'jobFind.year': 99.9, 'jobFind.payChange': 0, 'pay.tech': 2000, 'pay.womenGap': 0, 'pay.starter': -25, 'pay.growthUnder30': 4, 'pay.growth30to44': 1, 'pay.growth45plus': -1 });
+    const student = liveTo({ character: person({ age: 22, work: 'student', lastWork: 'tech', pay: 300 }), seed: 'a' }, ctx, {}, 2040);
+    const first = student.findIndex((r) => r.view.work.status === 'working');
+    expect(student[first].view.work).toMatchObject({ kind: 'tech' });
+    expect(student[first].view.work.pay).toBeCloseTo(1500, 4);
+    student.slice(first + 1).forEach((r, k) => {
+      const before = student[first + k].view;
+      expect(r.view.work.pay / before.work.pay).toBeCloseTo(before.age < 30 ? 1.04 : 1.01, 8);
+    });
+    const couple = liveTo({ character: person({ age: 50, partner: true, partnerPay: 1000 }), seed: 'a' }, ctx, {}, 2027);
+    expect(couple[1].view.work.pay).toBeCloseTo(1200 * 0.99, 6);
+    expect(couple[1].view.household.partnerPay).toBeCloseTo(990, 6);
+  });
+
+  it('hours free from losing work do not bring friends closer, hours free from retiring do', () => {
+    const friends = (c: Partial<Character>, over: Parameters<typeof flatContext>[0]) =>
+      liveTo({ character: person(c), seed: 'a' }, flatContext({ ...CALM, ...over }), {}, 2027).map((r) => [r.view.free, r.view.levels.friends]);
+    const [[freeA, a], [freeB, b]] = friends({ age: 40 }, { 'jobLoss.base': 98, 'jobFind.year': 0 });
+    expect(freeB).toBeGreaterThan(freeA + 30);
+    expect(b).toBeCloseTo(a, 6);
+    const stopped = friends({ age: 40 }, { 'illness.30to44': 98, 'illness.stopWork': 100 });
+    expect(stopped[1][1]).toBeCloseTo(stopped[0][1], 6);
+    const retired = friends({ age: 64, gender: 'man' }, {});
+    expect(retired[1][1]).toBeGreaterThan(retired[0][1] + 5);
+    const found = friends({ age: 40, work: 'looking', lastWork: 'office' }, { 'jobFind.year': 99.9 });
+    expect(found[1][1]).toBeCloseTo(found[0][1], 6);
+  });
+
   it('an illness can end it, and it does not come back', () => {
     const ctx = flatContext({ ...CALM, 'illness.30to44': 100, 'illness.stopWork': 100 });
     const years = liveTo({ character: person(), seed: 'a' }, ctx, {}, 2040);
@@ -243,6 +272,16 @@ describe('an action over 100 lives', () => {
     }
     const retired = { character: person({ age: 70, work: 'retired', matters: ['work', 'time'] }), seed: 'z' };
     expect(Object.keys(tryAction(retired, contexts.managed, {}, 2028, 'hobby').byMatter)).toEqual(['time']);
+  });
+
+  it('says how much more or less is saved by 2040, which the money score leaves out', () => {
+    const owner = { character: person({ home: 'own', pay: 2500, matters: ['money', 'home'] }), seed: 'z' };
+    const sold = tryAction(owner, contexts.managed, {}, 2028, 'sell');
+    expect(sold.savings).toBeGreaterThan(20000);
+    expect(sold.savings % 1000).toBe(0);
+    expect(tryAction({ ...owner, character: { ...owner.character, home: 'rent', savings: 40000 } }, contexts.managed, {}, 2026, 'insulate').savings).toBe(0);
+    const costly = testContext('managed', { 'act.check.cost': 5000, 'act.check.illness': 0 });
+    expect(tryAction({ character: person({ savings: 20000 }), seed: 'z' }, costly, {}, 2028, 'check').savings).toBeLessThan(0);
   });
 
   it('is the same whether or not another action was tried before it', () => {
