@@ -128,13 +128,13 @@
     },
     {
       "id": "pay.aiDrag",
-      "low": -14,
-      "mid": -7,
-      "high": 0,
+      "low": -28,
+      "mid": -14,
+      "high": 4,
       "confidence": "speculative",
       "source": "acemoglu-restrepo-2022",
       "assumption": "a-life-ai-pay",
-      "note": "US 1980-2016: an effect of -1.31 to -1.42, so 10 points of tasks lost = 13 to 14% lower pay (acemoglu-restrepo-2022). Denmark after two years of AI chatbots: under 2%, not different from zero (humlum-vestergaard-2025). Middle: (-14 + 0) / 2 = -7. Read in a search extract, not at the source: (acemoglu-restrepo-2022) (humlum-vestergaard-2025)."
+      "note": "Relative effect: for each 100 points of exposure above the average of all kinds of work (below it, the other way). US groups: -1.31 to -1.42% pay for each point more of their tasks lost (acemoglu-restrepo-2022). When all tasks shift by 10 points, 100 points more exposure means 10 / 0.48 = 20.8 points more: 20.8 x -1.35 = -28. Denmark: no difference after two years, more than 2% either way ruled out (humlum-vestergaard-2025); over about 5 points of tasks, that is up to 4% for 10 points. Middle: (-28 + 0) / 2 = -14. Read in a search extract, not at the source: (acemoglu-restrepo-2022) (humlum-vestergaard-2025)."
     },
     {
       "id": "pay.yearLuck",
@@ -229,12 +229,12 @@
     {
       "id": "jobLoss.base",
       "low": 0.6,
-      "mid": 1.2,
-      "high": 2.2,
+      "mid": 1.1,
+      "high": 2,
       "confidence": "estimate",
       "source": "eurostat-yearly-moves-2025",
       "assumption": "a-life-job-loss-rate",
-      "note": "0.5 to 0.9% of employed Romanians were unemployed a year later, 2022 to 2025 (eurostat-yearly-moves-2025); people who found work in between are missing. To keep the 3% unemployment of the city steady when 40% find work in a year: 3 x 0.40 / 97 = 1.24%. The survey puts the Bucharest region lower, at 1.8% in 2025 (eurostat-regional-unemployment-2025): 1.8 x 0.40 / 98 = 0.7%, near the low value."
+      "note": "0.5 to 0.9% of employed Romanians were unemployed a year later, 2022 to 2025 (eurostat-yearly-moves-2025); people who found work in between are missing. To keep the 3% unemployment of the city steady when 35% find work in a year: 3 x 0.35 / 97 = 1.08%. The survey puts the Bucharest region lower, at 1.8% in 2025 (eurostat-regional-unemployment-2025): 1.8 x 0.35 / 98 = 0.6%, the low value. High: 3 x 0.55 / 97 = 1.7%, and a little more if some who lose a job stop looking."
     },
     {
       "id": "jobLoss.under30",
@@ -278,22 +278,22 @@
     {
       "id": "jobLoss.aiPass",
       "low": 0,
-      "mid": 15,
-      "high": 80,
+      "mid": 30,
+      "high": 60,
       "confidence": "speculative",
-      "source": "gs-ai-workforce-2025",
+      "source": "dorn-ai-unemployment-2026",
       "assumption": "a-life-ai-job-loss",
-      "note": "Goldman Sachs: 6 to 7% of workers displaced, range 3 to 14% (gs-ai-workforce-2025). In AI Boom unemployment averages 4.1%, 37% above today, which adds 1.2% x 0.185 x 14 years = 3 of these 7 points. The other 4 = 1.2% x 14 years x 1.69 (tens of points) x 0.49 exposure x 28%. For 14% displaced: about 80%. Denmark so far: no effect (humlum-vestergaard-2025). Between 0 and 28: about 15. Read in a search extract, not at the source: (humlum-vestergaard-2025)."
+      "note": "Relative effect: for each 100 points of exposure above the average of all kinds of work (below it, the other way). Switzerland, late 2022 to 2026: job loss rose 27 to 31% more with 50 points more exposure (dorn-ai-unemployment-2026), so 29 x 2 = 58% for 100 points. Tasks done by machines rose about 2.4 points a year (wef-foj-2025), 4 years = about 10 points. Denmark: no effect after two years (humlum-vestergaard-2025). Middle: (0 + 58) / 2 = 29, rounded to 30. Read in a search extract, not at the source: (humlum-vestergaard-2025)."
     },
     {
       "id": "jobFind.year",
       "low": 20,
-      "mid": 40,
-      "high": 60,
+      "mid": 35,
+      "high": 55,
       "confidence": "estimate",
       "source": "eurostat-quarterly-job-finding-2025",
       "assumption": "a-life-job-finding",
-      "note": "People out of work for less than a year: 12, 8, 15 and 11% found work in a quarter, 2022 to 2025 (eurostat-quarterly-job-finding-2025), 11.5% on average: 1 - 0.885^4 = 39%. Income survey: 35 to 43% have work a year later (eurostat-silc-moves-2025). Low: 11 to 21% in the yearly labour survey (eurostat-yearly-moves-2025). High: 65% leave unemployment within a year if nobody stops looking, because 35.1% are out of work longer (eurostat-long-unemployment-2025)."
+      "note": "People out of work for less than a year: 12, 8, 15 and 11% found work in a quarter, 2022 to 2025 (eurostat-quarterly-job-finding-2025), 11.5% on average: 1 - 0.885^4 = 39%, about 40. Check against people unemployed for 12 months or more, average 2022 to 2025: 36% in Romania (eurostat-long-unemployment-2025), so 64% leave within a year: 40 into work and 24 who stop looking, which fits. Bucharest-Ilfov: 52%, small sample (eurostat-regional-long-unemployment-2025), so 48% leave: 40 x 48 / 64 = 30. Middle of 40 and 30: 35. Low: 11 to 21% in the yearly labour survey (eurostat-yearly-moves-2025). High: 35 to 43% in the income survey (eurostat-silc-moves-2025) plus faster finding right after a job loss."
     },
     {
       "id": "jobFind.over50",
@@ -311,7 +311,7 @@
       "high": 6,
       "confidence": "estimate",
       "source": "elsby-hobijn-sahin-2013",
-      "note": "55% of the swings come from slower finding (elsby-hobijn-sahin-2013): the pace falls by about 5.5% when unemployment rises by 10%. Over a year: chance 40 to 38.3%, a fall of 4%. With 5% more job loss: 1.05 / 0.96 = 1.09, close to the 10% asked for. Read in a search extract, not at the source: (elsby-hobijn-sahin-2013)."
+      "note": "55% of the swings come from slower finding (elsby-hobijn-sahin-2013): the pace falls by about 5.5% when unemployment rises by 10%. Over a year: chance 35 to 33.4%, a fall of about 4%. With 5% more job loss: 1.05 / 0.96 = 1.09, close to the 10% asked for. Read in a search extract, not at the source: (elsby-hobijn-sahin-2013)."
     },
     {
       "id": "jobFind.payChange",
@@ -380,12 +380,12 @@
     },
     {
       "id": "cost.child",
-      "low": 30,
-      "mid": 55,
-      "high": 66,
+      "low": 15,
+      "mid": 40,
+      "high": 51,
       "confidence": "estimate",
       "source": "fes-basket-2026",
-      "note": "The same items (fes-basket-2026): first child 4,335 - 3,144 = 1,191 lei = 228 euros, 60% of 380; second child 5,295 - 4,335 = 960 lei = 184 euros, 48%. Average 54%. Low: 30%, the usual scale for comparing households. High: the first child with a full school year. The state child allowance is not taken off."
+      "note": "Net of the state child allowance. The same items as for adults (fes-basket-2026): first child 4,335 - 3,144 = 1,191 lei = 228 euros, second child 5,295 - 4,335 = 960 lei = 184 euros, average 206. Allowance from 2 to 18 years in 2026: 292 lei / 5.22 = 56 euros (child-allowance-2026). 206 - 56 = 150 euros = 39% of the first adult's 380, rounded to 40. Low: 30% on the usual scale for comparing households, 114 - 56 = 58 euros = 15%. High: 66% (250 euros, a first child of school age) - 56 = 194 euros = 51%. Under 2 the allowance is 719 lei; it has not been raised with prices since 2025. Read in a search extract, not at the source: (child-allowance-2026)."
     },
     {
       "id": "cost.energy",
@@ -1608,6 +1608,27 @@
       "publisher": "European Central Bank",
       "year": 2026,
       "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip"
+    },
+    {
+      "id": "eurostat-regional-long-unemployment-2025",
+      "title": "Long-term unemployment by region, București-Ilfov, 2025 (dataset lfst_r_lfu2ltu)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfu2ltu/default/table"
+    },
+    {
+      "id": "dorn-ai-unemployment-2026",
+      "title": "Generative AI and Unemployment (IZA Discussion Paper 19192; Swiss registers to October 2026: job loss up 27 to 31% more in the most exposed tenth of occupations than in the least exposed)",
+      "publisher": "Dorn, Etingin-Frati, Klaeui, Mueller and Siegenthaler / IZA",
+      "year": 2026,
+      "url": "https://docs.iza.org/dp19192.pdf"
+    },
+    {
+      "id": "child-allowance-2026",
+      "title": "State child allowance frozen in 2026: 292 lei a month from 2 to 18 years, 719 lei under 2",
+      "publisher": "Digi24",
+      "year": 2025,
+      "url": "https://www.digi24.ro/stiri/economie/alocatiile-copiilor-raman-inghetate-si-in-2026-dupa-ce-guvernul-a-suspendat-pentru-al-doilea-an-la-rand-majorarea-cu-inflatia-3572255"
     }
   ],
   "assumptions": [
@@ -1652,8 +1673,8 @@
         "fractured",
         "managed"
       ],
-      "text": "When machines take over 10 more points of tasks, pay in fully exposed work ends about 7% lower than it would have been. Pay in work with half the exposure ends half as much lower.",
-      "reasoning": "The two best measurements are far apart. Over 1980-2016 in the US, a group that lost 10 points of its tasks to machines ended with 13 to 14% lower pay [acemoglu-restrepo-2022]. Two years of AI chatbots in Denmark changed earnings by less than 2% [humlum-vestergaard-2025]. 7% is the middle. It also fits the finding that most exposed jobs are changed rather than replaced [ilo-genai-2025]. The range covers both studies."
+      "text": "Pay in kinds of work that AI can take over more than average falls behind, pay in the others gets ahead. For 100 points more exposure than the average, the gap is about 14% when machines take over 10 more points of all tasks. Office work, 17 points above the average, falls behind by about 2.4%.",
+      "reasoning": "The effect on the average worker is already in the growth of each future, so only the difference between kinds of work is counted here. Both studies compare groups with each other. US 1980-2016: 10 points more of a group's tasks lost to machines went with 13 to 14% lower pay [acemoglu-restrepo-2022]. When 10 points of all tasks move to machines, work with 100 points more exposure loses about 21 points more (10 / 0.48, the average exposure), which gives 28%. Danish registers find no difference between more and less exposed workers after two years [humlum-vestergaard-2025]. 14% is halfway."
     },
     {
       "id": "a-life-ai-exposure",
@@ -1674,8 +1695,8 @@
         "fractured",
         "managed"
       ],
-      "text": "When machines take over 10 more points of tasks, the risk of losing a fully exposed job rises by about 15%, on top of the rise that already comes with higher unemployment in the city.",
-      "reasoning": "If AI is widely used, 6 to 7% of workers would lose their job because of it, 3 to 14% under other assumptions [gs-ai-workforce-2025]. In AI Boom, higher unemployment alone already adds about 3 job losses per 100 people by 2040 in this model. The remaining 4 would ask for about 30%. But that would push unemployment among the lives of this model well above the city figure of 4.2% in 2040, and the first registers show no effect [humlum-vestergaard-2025]. 15% is halfway between zero and 30%. The top of the range matches 14% displaced."
+      "text": "The risk of losing a job rises more in kinds of work that AI can take over more than average, and less in the others. For 100 points more exposure than the average, the risk rises by about 30% more when machines take over 10 more points of all tasks.",
+      "reasoning": "The effect on the average worker is already in the unemployment of each future, so only the difference between kinds of work is counted here. The one study with full registers of job loss is Swiss: from late 2022 to 2026 job loss rose 27 to 31% more in occupations at the 90th than at the 10th percentile of exposure, 50 points apart [dorn-ai-unemployment-2026]. In about four years machines took over roughly 10 points more of all tasks, at the pace employers report [wef-foj-2025]. That gives 58% for 100 points. Switzerland uses AI more than most of Europe and protects jobs less, and Danish registers show no effect on work or pay after two years [humlum-vestergaard-2025]. 30% is about halfway between zero and 58%."
     },
     {
       "id": "a-life-job-loss-age",
@@ -1696,8 +1717,8 @@
         "fractured",
         "managed"
       ],
-      "text": "About 1.2 in 100 employees in Bucharest lose their job in a year without choosing to and are out of work after it.",
-      "reasoning": "No count of dismissals exists for the city. The rate follows from two facts: 3% unemployment and about 40% of people out of work finding work within a year. In steps of one year the flows balance at 3 x 0.40 / 97 = 1.2%. It fits the labour force survey, where 0.5 to 0.9% of employed Romanians were unemployed a year later [eurostat-yearly-moves-2025], which misses people who found a new job in between."
+      "text": "About 1.1 in 100 employees in Bucharest lose their job in a year without choosing to and are out of work after it.",
+      "reasoning": "No count of dismissals exists for the city. The rate follows from two facts: 3% unemployment and about 35% of people out of work finding work within a year. In steps of one year the flows balance at 3 x 0.35 / 97 = 1.1%. It fits the labour force survey, where 0.5 to 0.9% of employed Romanians were unemployed a year later [eurostat-yearly-moves-2025], which misses people who found a new job in between."
     },
     {
       "id": "a-life-new-job-pay",
@@ -1949,8 +1970,8 @@
         "fractured",
         "managed"
       ],
-      "text": "About 40 in 100 people out of work find work within a year.",
-      "reasoning": "Official figures for Romania lie far apart. Of people unemployed in one year, 11 to 21% have work a year later in the labour force survey [eurostat-yearly-moves-2025] and 35 to 43% in the income survey [eurostat-silc-moves-2025]. By quarter, 8 to 15% of those out of work for less than a year find work [eurostat-quarterly-job-finding-2025], about 39% over four quarters. Someone who has just lost a job is best described by the last group. Leaving unemployment is not the same as finding work: about as many people stop looking."
+      "text": "About 35 in 100 people out of work find work within a year.",
+      "reasoning": "Official figures for Romania lie far apart. Of people unemployed in one year, 11 to 21% have work a year later in the labour force survey [eurostat-yearly-moves-2025] and 35 to 43% in the income survey [eurostat-silc-moves-2025]. By quarter, 8 to 15% of those out of work for less than a year find work [eurostat-quarterly-job-finding-2025], about 39% over four quarters. In the Bucharest region fewer people are unemployed, but they stay so longer: about 52% for a year or more, against 36% in the country [eurostat-regional-long-unemployment-2025] [eurostat-long-unemployment-2025]. Cut in that proportion, 40% becomes 30%. The regional sample is small, so the value is halfway, 35%."
     }
   ]
 }
