@@ -19,7 +19,7 @@ import {
 import { futureTone } from './tone';
 import './Compare.css';
 import './Reality.css';
-import './Your2040.css';
+import './SampleLives.css';
 
 type Choice = { ageBand?: AgeBand; jobFamily?: JobFamily; place?: Level };
 
@@ -61,7 +61,7 @@ function Group<T extends string>({
 /** "Office worker" → "office worker" inside the heading, but an acronym such as "IT project manager" stays. */
 const lowerFirst = (s: string) => (/^[A-Z]{2}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
 
-export function Your2040({ id, data }: { id: string; data: SimulationData }) {
+export function SampleLives({ id, data }: { id: string; data: SimulationData }) {
   const [choice, setChoice] = useState<Choice>({});
   const [input, setInput] = useState<Your2040Input>();
   const heading = useRef<HTMLHeadingElement>(null);
@@ -91,11 +91,15 @@ export function Your2040({ id, data }: { id: string; data: SimulationData }) {
     <main className="explore compare you">
       <header className="compare__head">
         <BackToSim id={id} title={data.manifest.title} />
-        <h1 className="explore__title" tabIndex={-1}>Your 2040</h1>
+        <h1 className="explore__title" tabIndex={-1}>Sample lives</h1>
       </header>
       <p className="reality__intro">
         Pick three things and see someone like you in 2040, 14 years older, in each future. Nothing you choose is stored
         or sent anywhere.
+      </p>
+      <p className="reality__intro">
+        These are {data.archetypes.length} written lives, also for Romania and the world. To live one of your own, year by
+        year in Bucharest, go to <Link to={`/sim/${id}/you`}>Live your 2040</Link>.
       </p>
       <form className="you__form" onSubmit={submit}>
         <Group
@@ -182,7 +186,7 @@ export function Your2040({ id, data }: { id: string; data: SimulationData }) {
   );
 }
 
-export function Your2040Screen() {
+export function SampleLivesScreen() {
   const { id = '' } = useParams();
   const [data, setData] = useState<SimulationData>();
   const [error, setError] = useState<LoadFailure>();
@@ -198,14 +202,14 @@ export function Your2040Screen() {
     };
   }, [id]);
 
-  if (data && data.archetypes.length === 0) return <ComingSoon kind="you" title={data.manifest.title} />;
-  if (data) return <Your2040 id={id} data={data} />;
+  if (data && data.archetypes.length === 0) return <ComingSoon kind="samples" title={data.manifest.title} />;
+  if (data) return <SampleLives id={id} data={data} />;
 
   return (
     <main className="explore">
       <header className="explore__head">
         <BackToSim id={id} />
-        <h1 className="explore__title" tabIndex={-1}>{error ? loadFailureTitle(error) : 'Your 2040'}</h1>
+        <h1 className="explore__title" tabIndex={-1}>{error ? loadFailureTitle(error) : 'Sample lives'}</h1>
       </header>
       {error ? <LoadError kind={error} /> : <p className="explore__status">Loading the simulation…</p>}
     </main>

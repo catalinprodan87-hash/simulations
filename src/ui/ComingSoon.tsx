@@ -5,10 +5,10 @@ import './SimEntry.css';
 
 const TEXT = {
   story: { title: 'Story mode', soon: 'Story mode is coming soon.' },
-  you: { title: 'Your 2040', soon: 'Your 2040 is coming soon.' },
+  samples: { title: 'Sample lives', soon: 'Sample lives are coming soon.' },
 } as const;
 
-export function ComingSoon({ kind, title }: { kind: 'story' | 'you'; title?: string }) {
+export function ComingSoon({ kind, title }: { kind: 'story' | 'samples'; title?: string }) {
   const { id = '', future } = useParams();
   const base = `/sim/${id}`;
   const back = <BackToSim id={id} title={title} className="entry__back" />;

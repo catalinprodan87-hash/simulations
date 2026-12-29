@@ -161,9 +161,9 @@ describe('ComingSoon and NotFound', () => {
     expect(screen.queryByRole('link', { name: /Explore this future instead/ })).toBeNull();
     expect(screen.getAllByRole('link').every((l) => l.getAttribute('href') === '/sim/mankind-2040')).toBe(true);
   });
-  it('you: honest message and explore link', () => {
-    at('/sim/mankind-2040/you', '/sim/:id/you', <ComingSoon kind="you" />);
-    expect(screen.getByText('Your 2040 is coming soon.')).toBeInTheDocument();
+  it('samples: honest message and explore link', () => {
+    at('/sim/mankind-2040/samples', '/sim/:id/samples', <ComingSoon kind="samples" />);
+    expect(screen.getByText('Sample lives are coming soon.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Explore/ })).toHaveAttribute('href', '/sim/mankind-2040/explore');
   });
   it('not found: message and link to the entry screen', () => {

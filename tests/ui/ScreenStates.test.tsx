@@ -6,7 +6,7 @@ import { CompareScreen } from '../../src/ui/CompareView';
 import { ExploreScreen } from '../../src/ui/ExploreScreen';
 import { RealityCheckScreen } from '../../src/ui/RealityCheck';
 import { StoryScreen } from '../../src/ui/StoryScreen';
-import { Your2040Screen } from '../../src/ui/Your2040';
+import { SampleLivesScreen } from '../../src/ui/SampleLives';
 import { ComingSoon } from '../../src/ui/ComingSoon';
 import { makeData } from './makeData';
 
@@ -21,7 +21,7 @@ const SCREENS: [string, string, string, React.ReactElement][] = [
   ['explore', '/sim/mini/explore', '/sim/:id/explore', <ExploreScreen />],
   ['compare', '/sim/mini/compare', '/sim/:id/compare', <CompareScreen />],
   ['story', '/sim/mini/story/ai-boom', '/sim/:id/story/:future', <StoryScreen />],
-  ['you', '/sim/mini/you', '/sim/:id/you', <Your2040Screen />],
+  ['samples', '/sim/mini/samples', '/sim/:id/samples', <SampleLivesScreen />],
   ['reality', '/sim/mini/reality', '/sim/:id/reality', <RealityCheckScreen />],
 ];
 const at = (url: string, path: string, el: React.ReactElement) =>
@@ -61,10 +61,10 @@ describe('Compare loading', () => {
   });
 });
 
-describe('Your 2040 and Coming soon', () => {
+describe('Sample lives and Coming soon', () => {
   it('use "<title> home" once loaded', async () => {
     load.mockResolvedValue(makeData());
-    at('/sim/mini/you', '/sim/:id/you', <Your2040Screen />);
+    at('/sim/mini/samples', '/sim/:id/samples', <SampleLivesScreen />);
     expect(await screen.findByRole('link', { name: 'Mini home' })).toHaveAttribute('href', '/sim/mini');
     expect(screen.queryByRole('link', { name: 'Back to the start' })).toBeNull();
   });
