@@ -1,0 +1,983 @@
+{
+  "numbers": [
+    {
+      "id": "illness.under30",
+      "low": 0.15,
+      "mid": 0.25,
+      "high": 0.35,
+      "confidence": "estimate",
+      "source": "eurostat-hly-romania-2024",
+      "assumption": "a-life-illness",
+      "note": "Net new cases, set so that yearly rates run from 16 to old age give Romania's real share of people limited by health. Healthy life years of 59.2 in 2023 and 65 in 2024, after a break in the series (source eurostat-hly-romania-2024), mean about 15% and 8% of people aged 16-64, and about 75% and 58% from 65 on. The middle aims between the two years. At 0.25% a year, with 2% already limited at 16, about 5% are limited at 30. Low fits the 2024 series, high the 2023 one."
+    },
+    {
+      "id": "illness.30to44",
+      "low": 0.25,
+      "mid": 0.4,
+      "high": 0.6,
+      "confidence": "estimate",
+      "source": "eurostat-hly-romania-2024",
+      "assumption": "a-life-illness",
+      "note": "Net new cases, set so that yearly rates run from 16 to old age give Romania's real share of people limited by health. Healthy life years of 59.2 in 2023 and 65 in 2024, after a break in the series (source eurostat-hly-romania-2024), mean about 15% and 8% of people aged 16-64, and about 75% and 58% from 65 on. The middle aims between the two years. At 0.4% a year the share goes from about 5% at 30 to about 11% at 45. Low fits the 2024 series, high the 2023 one."
+    },
+    {
+      "id": "illness.45to59",
+      "low": 0.8,
+      "mid": 1.2,
+      "high": 1.7,
+      "confidence": "estimate",
+      "source": "eurostat-hly-romania-2024",
+      "assumption": "a-life-illness",
+      "note": "Net new cases, set so that yearly rates run from 16 to old age give Romania's real share of people limited by health. Healthy life years of 59.2 in 2023 and 65 in 2024, after a break in the series (source eurostat-hly-romania-2024), mean about 15% and 8% of people aged 16-64, and about 75% and 58% from 65 on. The middle aims between the two years. At 1.2% a year the share goes from about 11% at 45 to about 26% at 60. With the younger bands this gives 12% of people aged 16-64 (target about 11.5%)."
+    },
+    {
+      "id": "illness.60plus",
+      "low": 4.5,
+      "mid": 5.5,
+      "high": 7.5,
+      "confidence": "estimate",
+      "source": "eurostat-hly-romania-2024",
+      "assumption": "a-life-illness",
+      "note": "Net new cases, set so that yearly rates run from 16 to old age give Romania's real share of people limited by health. Healthy life years of 59.2 in 2023 and 65 in 2024, after a break in the series (source eurostat-hly-romania-2024), mean about 15% and 8% of people aged 16-64, and about 75% and 58% from 65 on. The middle aims between the two years. At 5.5% a year the share goes from about 26% at 60 to 44% at 65 and 68% at 75, and is 66% over all people from 65 (target about 66%)."
+    },
+    {
+      "id": "illness.women",
+      "low": 1.0,
+      "mid": 1.1,
+      "high": 1.15,
+      "confidence": "estimate",
+      "source": "pension-years-ro-2026",
+      "note": "Years without limits after 65 in 2024: 6.8 for men and 7.1 for women (source pension-years-ro-2026). With about 14.8 and 18.5 years left at 65, 54% and 62% of that time is lived with a limit. As yearly risks that is 0.78 against 0.96, so women are at about 1.10 times the average. Low: no difference once women's longer lives are counted."
+    },
+    {
+      "id": "illness.airPass",
+      "low": 0,
+      "mid": 7,
+      "high": 22,
+      "confidence": "estimate",
+      "source": "elapse-stroke-2021",
+      "note": "Per 5 µg/m³ more PM2.5. New disability, the closest outcome: +3% per 3.7 µg/m³ in the US, not statistically certain (source hrs-pm-disability-2024), and +7.7% per 10 µg/m³ in China (source china-pm-disability-2020), both about +4% per 5. New strokes in Europe: +10% per 5 (source elapse-stroke-2021). The middle of 4 and 10 is 7. High: +22% for major chronic diseases together in the UK (source ukb-pm-chronic-2026)."
+    },
+    {
+      "id": "illness.payLoss",
+      "low": 0,
+      "mid": 4,
+      "high": 20,
+      "confidence": "speculative",
+      "source": "garcia-gomez-2013",
+      "assumption": "a-life-illness-work",
+      "note": "For people who go on working. Average income, people who stop included, is 5% lower two years after a sudden hospital stay in the Netherlands (source garcia-gomez-2013); pay is 2.5% lower for up to two years after a mild accident with 3 to 12 months off in Hungary (source biro-accident-2023). The middle, 4, is between them. How far people differ is a judgement: about one in ten lose nothing, one in ten lose 20% or more."
+    },
+    {
+      "id": "illness.stopWork",
+      "low": 3,
+      "mid": 7,
+      "high": 15,
+      "confidence": "estimate",
+      "source": "garcia-gomez-2013",
+      "assumption": "a-life-illness-work",
+      "note": "Fewer people have a job after a sudden hospital stay in the Netherlands: 7 points, with no recovery later (source garcia-gomez-2013). Low: 3 points by the next interview after a new long-term disease in Ireland, people over 50 (source tilda-shocks-2026). High: 15 points more early exit from work with severe disease, Europeans from 55 up (source share-chronic-exit-2026). In Romania 51% of people with some limits work, 74% of those without (source ro-disability-strategy-2022), but part of that gap was there before the illness."
+    },
+    {
+      "id": "death.man18to29",
+      "low": 0.7,
+      "mid": 0.8,
+      "high": 0.9,
+      "confidence": "estimate",
+      "source": "georank-ro-life-table",
+      "note": "Chance of dying in a year: 0.06% at 18, 0.07% at 21 and 0.10% at 30 (source georank-ro-life-table). Average over the band: about 0.8 per 1,000. Check: all the age bands together give a life expectancy of 73.1 for men and 80.2 for women, against 72.9 and 79.9 in the UN projection for 2026."
+    },
+    {
+      "id": "death.man30to44",
+      "low": 1.8,
+      "mid": 2.0,
+      "high": 2.2,
+      "confidence": "projection",
+      "source": "poppyramid-ro-mortality",
+      "note": "1.13 per 1,000 at 30-34 (source poppyramid-ro-mortality); 0.25% a year at 40 and 0.39% at 44 (source georank-ro-life-table), so about 1.8 at 35-39 and 3.1 at 40-44. Average of the three: 2.0."
+    },
+    {
+      "id": "death.man45to59",
+      "low": 9,
+      "mid": 9.8,
+      "high": 10.6,
+      "confidence": "projection",
+      "source": "poppyramid-ro-mortality",
+      "note": "5.41 per 1,000 at 45-49 and 14.90 at 55-59 (source poppyramid-ro-mortality); 50-54 in between on a steady rise, 8.98. Average: 9.8."
+    },
+    {
+      "id": "death.man60to69",
+      "low": 23,
+      "mid": 25,
+      "high": 27,
+      "confidence": "projection",
+      "source": "poppyramid-ro-mortality",
+      "note": "29.16 per 1,000 at 65-69 (source poppyramid-ro-mortality); 60-64 on a steady rise from 14.90 at 55-59: 20.8. Average: 25. The rate at 60 alone is 1.88% a year (source georank-ro-life-table)."
+    },
+    {
+      "id": "death.man70to79",
+      "low": 46,
+      "mid": 50,
+      "high": 54,
+      "confidence": "estimate",
+      "source": "georank-ro-life-table",
+      "note": "Chance of dying in a year: 3.46% at 70, 5.13% at 75 and 8.0% at 80 (source georank-ro-life-table), so about 42 per 1,000 at 70-74 and 64 at 75-79. More men are in the younger half, which gives about 50."
+    },
+    {
+      "id": "death.man80plus",
+      "low": 115,
+      "mid": 125,
+      "high": 135,
+      "confidence": "estimate",
+      "source": "georank-ro-life-table",
+      "note": "8.0% a year at 80 (source georank-ro-life-table) and 160.7 per 1,000 at 85-89 (source poppyramid-ro-mortality); about 133 over all men from 80, scaled by 117/125 to the deaths counted. The two sexes together match the count of deaths: 41.8% of deaths were at 80 or over in December 2025 (source ins-deaths-dec-2025), so about 100,200 of the 239,691 of 2025 (source ins-deaths-2025-press), among the 4.5% of people aged 80 or over (source eurostat-80plus-ro-2025), about 857,000: 117 per 1,000. One rate covers everyone from 80, so it is too high at 80 and too low at 90."
+    },
+    {
+      "id": "death.woman18to29",
+      "low": 0.2,
+      "mid": 0.3,
+      "high": 0.4,
+      "confidence": "estimate",
+      "source": "georank-ro-life-table",
+      "note": "Chance of dying in a year: 0.02% at 18 and 21, and 0.04% at 30 (source georank-ro-life-table). Average over the band: about 0.3 per 1,000."
+    },
+    {
+      "id": "death.woman30to44",
+      "low": 0.7,
+      "mid": 0.8,
+      "high": 0.9,
+      "confidence": "projection",
+      "source": "poppyramid-ro-mortality",
+      "note": "0.48 per 1,000 at 30-34 (source poppyramid-ro-mortality); 0.09% a year at 40 and 0.15% at 44 (source georank-ro-life-table), so about 0.75 at 35-39 and 1.2 at 40-44. Average of the three: 0.8."
+    },
+    {
+      "id": "death.woman45to59",
+      "low": 3.4,
+      "mid": 3.7,
+      "high": 4.0,
+      "confidence": "projection",
+      "source": "poppyramid-ro-mortality",
+      "note": "2.15 per 1,000 at 45-49 and 5.50 at 55-59 (source poppyramid-ro-mortality); 50-54 in between on a steady rise, 3.44. Average: 3.7."
+    },
+    {
+      "id": "death.woman60to69",
+      "low": 9.7,
+      "mid": 10.5,
+      "high": 11.3,
+      "confidence": "projection",
+      "source": "poppyramid-ro-mortality",
+      "note": "12.64 per 1,000 at 65-69 (source poppyramid-ro-mortality); 60-64 on a steady rise from 5.50 at 55-59: 8.3. Average: 10.5."
+    },
+    {
+      "id": "death.woman70to79",
+      "low": 27,
+      "mid": 30,
+      "high": 33,
+      "confidence": "estimate",
+      "source": "georank-ro-life-table",
+      "note": "Chance of dying in a year: 1.64% at 70, 2.96% at 75 and 5.59% at 80 (source georank-ro-life-table), so about 22 per 1,000 at 70-74 and 41 at 75-79. More women are in the younger half, which gives about 30."
+    },
+    {
+      "id": "death.woman80plus",
+      "low": 105,
+      "mid": 113,
+      "high": 122,
+      "confidence": "estimate",
+      "source": "georank-ro-life-table",
+      "note": "5.59% a year at 80 (source georank-ro-life-table) and 144.7 per 1,000 at 85-89 (source poppyramid-ro-mortality); about 121 over all women from 80, scaled by 117/125 to the deaths counted. The two sexes together match the count of deaths: 41.8% of deaths were at 80 or over in December 2025 (source ins-deaths-dec-2025), so about 100,200 of the 239,691 of 2025 (source ins-deaths-2025-press), among the 4.5% of people aged 80 or over (source eurostat-80plus-ro-2025), about 857,000: 117 per 1,000. One rate covers everyone from 80, so it is too high at 80 and too low at 90."
+    },
+    {
+      "id": "parents.motherOlder",
+      "low": 25,
+      "mid": 26,
+      "high": 27,
+      "confidence": "estimate",
+      "source": "un-childbearing-age-ro",
+      "note": "Average age of mothers at a birth in Romania: 26.5 in 1960 and 27.0 in 2010 (source un-childbearing-age-ro), 25.4 in 1990 (source georank-birth-ro). People aged 18 to 90 today were born between these years; the average is about 26."
+    },
+    {
+      "id": "parents.fatherOlder",
+      "low": 28,
+      "mid": 29,
+      "high": 31,
+      "confidence": "estimate",
+      "source": "ins-first-marriage-2025",
+      "note": "The mother's 26 years plus the usual age gap. At a first marriage in 2025 men were 31.7 and women 28.4, 3.3 years apart (source ins-first-marriage-2025); fathers in Slovenia are almost 3 years older than mothers (source slovenia-fathers-2014). No Romanian average for fathers was found."
+    },
+    {
+      "id": "separation.under40",
+      "low": 1.1,
+      "mid": 1.9,
+      "high": 3.0,
+      "confidence": "speculative",
+      "source": "ins-divorce-bucharest-2024",
+      "assumption": "a-life-separation",
+      "note": "Bucharest had 2,117 divorces in 2024 (source ins-divorce-bucharest-2024) among 762,100 married people, 381,000 couples (source census-bucharest-2021): 0.56% a year. Placed by age, that is about 1.05% under 40. In 16 European countries unmarried couples part 1.5 to 5 times as often (source liefbroer-unions-2006); 3 times is used. With 3 in 10 young couples unmarried the average is 1.7%, and 1.9% with separations that do not become a divorce that year. Low: divorces only. High: 5 times as often."
+    },
+    {
+      "id": "separation.over40",
+      "low": 0.4,
+      "mid": 0.55,
+      "high": 0.9,
+      "confidence": "speculative",
+      "source": "ins-divorce-bucharest-2024",
+      "assumption": "a-life-separation",
+      "note": "Bucharest had 2,117 divorces in 2024 (source ins-divorce-bucharest-2024) among 762,100 married people, 381,000 couples (source census-bucharest-2021): 0.56% a year. Placed by age, that is about 0.41% from 40. With 8% of couples unmarried and parting 3 times as often (source liefbroer-unions-2006) the average is 0.48%, and 0.55% with separations that do not become a divorce that year. Low: divorces only."
+    },
+    {
+      "id": "separation.childrenStayWoman",
+      "low": 75,
+      "mid": 80,
+      "high": 88,
+      "confidence": "estimate",
+      "source": "ins-single-parents-2023",
+      "note": "Of 402,701 single-parent families in Romania in 2023, 321,308 were mothers with children: 80% (source ins-single-parents-2023). This also counts widowed parents. No court statistics were found; lawyers' estimates start at 75%, and an older count gave 84.5% mothers."
+    },
+    {
+      "id": "separation.oneChild",
+      "low": 12,
+      "mid": 20,
+      "high": 25,
+      "confidence": "speculative",
+      "source": "civil-code-529",
+      "assumption": "a-life-maintenance",
+      "note": "The law sets a ceiling, up to a quarter of net income (source civil-code-529), and the court may set less. No figures on what parents really pay were found, so the middle is placed at about four fifths of the ceiling; high is the ceiling."
+    },
+    {
+      "id": "separation.twoChildren",
+      "low": 17,
+      "mid": 27,
+      "high": 33,
+      "confidence": "speculative",
+      "source": "civil-code-529",
+      "assumption": "a-life-maintenance",
+      "note": "The law sets a ceiling, up to a third of net income (source civil-code-529), and the court may set less. No figures on what parents really pay were found, so the middle is placed at about four fifths of the ceiling; high is the ceiling."
+    },
+    {
+      "id": "separation.threeChildren",
+      "low": 25,
+      "mid": 40,
+      "high": 50,
+      "confidence": "speculative",
+      "source": "civil-code-529",
+      "assumption": "a-life-maintenance",
+      "note": "The law sets a ceiling, up to half of net income (source civil-code-529), and the court may set less. No figures on what parents really pay were found, so the middle is placed at about four fifths of the ceiling; high is the ceiling."
+    },
+    {
+      "id": "conceive.under30",
+      "low": 70,
+      "mid": 78,
+      "high": 85,
+      "confidence": "estimate",
+      "source": "leridon-2004",
+      "note": "Women who start trying at 30, 35 and 40: 75%, 66% and 44% conceive within a year a child who is born (source leridon-2004). In a North American study up to 79% were pregnant within 12 cycles (source wesselink-2017), some of them later miscarrying. Under 30 is set just above the value at 30."
+    },
+    {
+      "id": "conceive.30to34",
+      "low": 63,
+      "mid": 71,
+      "high": 78,
+      "confidence": "estimate",
+      "source": "leridon-2004",
+      "note": "Women who start trying at 30, 35 and 40: 75%, 66% and 44% conceive within a year a child who is born (source leridon-2004). Average of the values at 30 and 35: 70.5%."
+    },
+    {
+      "id": "conceive.35to39",
+      "low": 46,
+      "mid": 55,
+      "high": 63,
+      "confidence": "estimate",
+      "source": "leridon-2004",
+      "note": "Women who start trying at 30, 35 and 40: 75%, 66% and 44% conceive within a year a child who is born (source leridon-2004). Average of the values at 35 and 40: 55%."
+    },
+    {
+      "id": "conceive.40to44",
+      "low": 20,
+      "mid": 30,
+      "high": 40,
+      "confidence": "estimate",
+      "source": "leridon-2004",
+      "note": "Women who start trying at 30, 35 and 40: 75%, 66% and 44% conceive within a year a child who is born (source leridon-2004). The fall of 22 points from 35 to 40, carried on, gives 22% at 45 and an average of 33%; the fall speeds up after 40, so 30%."
+    },
+    {
+      "id": "child.hoursWoman",
+      "low": 9,
+      "mid": 14,
+      "high": 20,
+      "confidence": "estimate",
+      "source": "childtime-france-italy-2018",
+      "assumption": "a-life-time",
+      "note": "Italian couples spend 3.2 hours a day on a child of 3 to 5, and fathers do about a third of it (source childtime-france-italy-2018). Mother: 2.1 hours a day, 15 a week; rounded down to 14 because Romanians spend time on child care less often than anyone else in the comparison (source hetus-2010-article). Check: Romanian women of 25-44 do 4 h 42 min a day of home and family work, 33 hours a week (source hotnews-time-change-2025), against 23 for all women with a job."
+    },
+    {
+      "id": "child.hoursMan",
+      "low": 3,
+      "mid": 6,
+      "high": 10,
+      "confidence": "estimate",
+      "source": "childtime-france-italy-2018",
+      "assumption": "a-life-time",
+      "note": "Italian couples spend 3.2 hours a day on a child of 3 to 5, and fathers do about a third of it (source childtime-france-italy-2018). Father: 1.1 hours a day, 7.5 a week; rounded down to 6 for the same reason as for mothers: in Romania 7% of men and 10% of women did any child care on a given day, the lowest shares in the comparison (source hetus-2010-article)."
+    },
+    {
+      "id": "child.olderShare",
+      "low": 25,
+      "mid": 40,
+      "high": 60,
+      "confidence": "estimate",
+      "source": "childtime-france-italy-2018",
+      "note": "Child care falls from 3.2 hours a day for a child of 3 to 5 to 2 hours after age 5 in Italy and 1.3 in France (source childtime-france-italy-2018): 62% and 41%. These include children of 6 to 10; teenagers need less, so the middle is 40%."
+    },
+    {
+      "id": "child.payWoman",
+      "low": -25,
+      "mid": -16,
+      "high": -6,
+      "confidence": "estimate",
+      "source": "elfac-mothers-2025",
+      "assumption": "a-life-child-pay",
+      "note": "In 2025, 75.6% of Romanian women without children had a job and 61.2% of mothers of two (source elfac-mothers-2025): 19% fewer, so about 10% per birth, and more after the first than the second; 12% is used. Mothers who work earn about 4% less per child (source motherhood-meta-2020). 0.88 x 0.96 = 0.84, a fall of 16%."
+    },
+    {
+      "id": "child.payMan",
+      "low": -3,
+      "mid": 0,
+      "high": 3,
+      "confidence": "estimate",
+      "source": "iza-motherhood-2025",
+      "assumption": "a-life-child-pay",
+      "note": "Studies that follow parents for ten years after the first birth find a large fall for mothers and none for fathers (source iza-motherhood-2025). No Romanian figure for fathers was found."
+    },
+    {
+      "id": "time.personal",
+      "low": 77,
+      "mid": 80,
+      "high": 84,
+      "confidence": "estimate",
+      "source": "ins-time-use-2025",
+      "note": "Employees in Romania slept 8 h 32 min a day in 2011-12 (source adevarul-time-use), and all people sleep 11 minutes less now (source hotnews-time-change-2025): 8 h 21 min. Meals and personal care take 2 h 58 min (source ins-time-use-2025). Together 11 h 19 min a day, 79 hours a week; with the older total for employed people, 11 h 37 min, about 80. High: 12 hours a day, everyone included."
+    },
+    {
+      "id": "time.work",
+      "low": 36,
+      "mid": 40,
+      "high": 45,
+      "confidence": "estimate",
+      "source": "eurostat-hours-ro-2025",
+      "note": "Employees in Romania usually work 40.1 hours a week (source eurostat-hours-ro-2025). Actual hours, part-timers included, were 38.8 in 2024 (source eurostat-hours-2024). Low: 5 h 9 min a day over all days, holidays and leave included, for employed women (source hotnews-time-use-2025)."
+    },
+    {
+      "id": "time.houseworkWoman",
+      "low": 16,
+      "mid": 20,
+      "high": 26,
+      "confidence": "estimate",
+      "source": "hotnews-time-use-2025",
+      "assumption": "a-life-time",
+      "note": "Employed women in Romania spend 3 h 20 min a day on home and family, 23 hours a week (source hotnews-time-use-2025); about 3 of them are child care. High: all women from 10 up, 4 h 10 min a day (source hotnews-time-change-2025), 29 hours, less child care."
+    },
+    {
+      "id": "time.houseworkMan",
+      "low": 9,
+      "mid": 12,
+      "high": 15,
+      "confidence": "estimate",
+      "source": "hotnews-time-change-2025",
+      "assumption": "a-life-time",
+      "note": "Men of 25-44 spend 2 hours a day on home and family, 14 hours a week, and all men from 10 up 2 h 12 min, 15 hours (source hotnews-time-change-2025). About 2 hours of the 14 are child care, which leaves 12."
+    },
+    {
+      "id": "ordinary.birthUnder30",
+      "low": 7,
+      "mid": 9.5,
+      "high": 12,
+      "confidence": "estimate",
+      "source": "ins-mother-age-2024",
+      "assumption": "a-life-births",
+      "note": "Bucharest had 1.23 births per woman in 2024 (source informat-tfr-2024), here 1.2 in 2026, and mothers there were 32 on average (source ins-mother-age-2024). Births per 1,000 women that give both: 8 at 15-19, 22 at 20-24, 48 at 25-29, 82 at 30-34, 62 at 35-39 and 17 at 40-44. To 30 that is 0.39 births per woman, 95% to couples, over about 3.9 years lived with a partner: 0.37 / 3.9 = 9.5%. With the other bands: 1.13 births per woman in couples plus 5% of births outside couples, 1.2 in all."
+    },
+    {
+      "id": "ordinary.birth30to34",
+      "low": 10,
+      "mid": 12.6,
+      "high": 16,
+      "confidence": "estimate",
+      "source": "ins-mother-age-2024",
+      "assumption": "a-life-births",
+      "note": "Bucharest had 1.23 births per woman in 2024 (source informat-tfr-2024), here 1.2 in 2026, and mothers there were 32 on average (source ins-mother-age-2024). Births per 1,000 women that give both: 8 at 15-19, 22 at 20-24, 48 at 25-29, 82 at 30-34, 62 at 35-39 and 17 at 40-44. 95% of 82 per 1,000, among the 62% of women who live with a partner: 12.6%. With the other bands: 1.13 births per woman in couples plus 5% of births outside couples, 1.2 in all."
+    },
+    {
+      "id": "ordinary.birth35to39",
+      "low": 6.5,
+      "mid": 8.5,
+      "high": 11,
+      "confidence": "estimate",
+      "source": "ins-mother-age-2024",
+      "assumption": "a-life-births",
+      "note": "Bucharest had 1.23 births per woman in 2024 (source informat-tfr-2024), here 1.2 in 2026, and mothers there were 32 on average (source ins-mother-age-2024). Births per 1,000 women that give both: 8 at 15-19, 22 at 20-24, 48 at 25-29, 82 at 30-34, 62 at 35-39 and 17 at 40-44. 95% of 62 per 1,000, among the 70% of women who live with a partner: 8.5%. With the other bands: 1.13 births per woman in couples plus 5% of births outside couples, 1.2 in all."
+    },
+    {
+      "id": "ordinary.birth40to44",
+      "low": 1.6,
+      "mid": 2.2,
+      "high": 3.2,
+      "confidence": "estimate",
+      "source": "ins-mother-age-2024",
+      "assumption": "a-life-births",
+      "note": "Bucharest had 1.23 births per woman in 2024 (source informat-tfr-2024), here 1.2 in 2026, and mothers there were 32 on average (source ins-mother-age-2024). Births per 1,000 women that give both: 8 at 15-19, 22 at 20-24, 48 at 25-29, 82 at 30-34, 62 at 35-39 and 17 at 40-44. 95% of 17 per 1,000, among the 73% of women who live with a partner: 2.2%. With the other bands: 1.13 births per woman in couples plus 5% of births outside couples, 1.2 in all."
+    },
+    {
+      "id": "ordinary.partnerUnder40",
+      "low": 5,
+      "mid": 8,
+      "high": 11,
+      "confidence": "speculative",
+      "source": "census-bucharest-2021",
+      "assumption": "a-life-partner",
+      "note": "No yearly rate is published. 8% a year from 18, with 1.9% of couples parting, gives 58% living with a partner at 30 and 73% at 40, and 58% over all adults once widowed people are counted. Census: 44.4% of all Bucharest residents were married (source census-bucharest-2021), about 54% of adults, plus roughly 6% in unmarried couples."
+    },
+    {
+      "id": "ordinary.partnerOver40",
+      "low": 1.5,
+      "mid": 2.5,
+      "high": 4,
+      "confidence": "speculative",
+      "source": "repartnering-cee-2015",
+      "assumption": "a-life-partner",
+      "note": "In Hungary 45% of men and 38% of women found a new partner within 10 years of a divorce (source repartnering-cee-2015): about 5.4% a year. Halved, because most single people over 40 are widowed, older or have not lived with a partner for long."
+    },
+    {
+      "id": "act.sport.hours",
+      "low": 1.5,
+      "mid": 2.5,
+      "high": 4,
+      "confidence": "estimate",
+      "source": "portugal-runners-2021",
+      "note": "Recreational runners in Portugal run about 3 times and 3 hours a week, an hour each time (source portugal-runners-2021). Twice a week is 2 hours; half an hour is added for changing and washing. High: with travel to a gym or park."
+    },
+    {
+      "id": "act.sport.keepsUp",
+      "low": 10,
+      "mid": 35,
+      "high": 57,
+      "confidence": "estimate",
+      "source": "fitness-club-2020",
+      "note": "Of 250 new members of a fitness club in Norway, 37% trained at least twice a week all through the first year, and 57% of those who still answered did at 12 months (source fitness-club-2020). In a training app, 10% of beginners were still active after a year (source training-app-2026)."
+    },
+    {
+      "id": "act.sport.illness",
+      "low": -20,
+      "mid": -11,
+      "high": 0,
+      "confidence": "estimate",
+      "source": "life-trial-2014",
+      "assumption": "a-life-sport",
+      "note": "Trials, which correct for who chooses to exercise: new walking disability fell by 18% in people of 70-89 (source life-trial-2014), and in 29 trials of over a year deaths fell by 4%, not statistically certain (source ballin-2021). The middle of 18 and 4 is 11. Studies without a draw find larger effects, partly because healthier people exercise more. No trial covers new illness in younger adults."
+    },
+    {
+      "id": "act.check.cost",
+      "low": 90,
+      "mid": 300,
+      "high": 770,
+      "confidence": "estimate",
+      "source": "piata-prevention-2026",
+      "note": "Yearly check-ups in private clinics cost 1,150 to 2,100 lei for men and 2,100 to 4,110 for women (source piata-prevention-2026), at 5.35 lei per euro (source bnr-rate-dec-2026). Middle: the men's 1,625 lei, 304 euros. High: 4,110 lei. Low: a clinic package of 485 lei (source medlife-packages)."
+    },
+    {
+      "id": "act.check.illness",
+      "low": -3,
+      "mid": 0,
+      "high": 3,
+      "confidence": "estimate",
+      "source": "cochrane-checks-2019",
+      "note": "Trials of general health checks: no change in deaths (1.00 times, range 0.97 to 1.03, 11 trials with 233,298 people), in heart disease (0.98) or in strokes (1.05) (source cochrane-checks-2019). The range is that of deaths, the best measured."
+    }
+  ],
+  "droppedActions": [
+    {
+      "id": "meet",
+      "reason": "No study was found that measures how much more often single people find a partner when they make time for it. The nearest one follows single people for six months and links finding a partner to their reasons for wanting one, not to time or effort, so any number would be a guess."
+    }
+  ],
+  "sources": [
+    {
+      "id": "eurostat-hly-romania-2024",
+      "title": "Healthy life years at birth, Romania: 65 years in 2024 (59.2 in 2023; break in series, estimated)",
+      "publisher": "Eurostat (via Agent Data Hub)",
+      "year": 2026,
+      "url": "https://api.agentdatahub.de/datasets/eurostat.hlth_hlye/ro"
+    },
+    {
+      "id": "pension-years-ro-2026",
+      "title": "How many pension years will you get? (Eurostat healthy life years at 65 by country; Romania 2024: men 6.8, women 7.1)",
+      "publisher": "Marius Comper (using Eurostat)",
+      "year": 2026,
+      "url": "https://mariuscomper.uk/ani-de-pensie/en/"
+    },
+    {
+      "id": "oecd-health-profile-ro-2025",
+      "title": "State of Health in the EU: Romania, Country Health Profile 2025 (about four years free of disability at 65 in 2022)",
+      "publisher": "OECD / European Observatory on Health Systems and Policies",
+      "year": 2025,
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/12/country-health-profile-2025-country-notes_7e72146d/romania_ca47b392/1269b371-en.pdf"
+    },
+    {
+      "id": "elapse-stroke-2021",
+      "title": "Long-term exposure to low-level ambient air pollution and incidence of stroke and coronary heart disease: six European cohorts within ELAPSE",
+      "publisher": "The Lancet Planetary Health",
+      "year": 2021,
+      "url": "https://www.thelancet.com/journals/lanplh/article/PIIS2542-5196(21)00195-9/fulltext"
+    },
+    {
+      "id": "hrs-pm-disability-2024",
+      "title": "Long-term air pollution exposure and incident physical disability in older US adults: a cohort study",
+      "publisher": "The Lancet Healthy Longevity",
+      "year": 2024,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39342952/"
+    },
+    {
+      "id": "china-pm-disability-2020",
+      "title": "Long-term exposure to PM2.5 and incidence of disability in activities of daily living among oldest old",
+      "publisher": "Environmental Pollution",
+      "year": 2020,
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S026974911932576X"
+    },
+    {
+      "id": "ukb-pm-chronic-2026",
+      "title": "Annual average exposure to ambient air pollution, polygenic risk, and incidence of major chronic diseases: a large-scale prospective cohort study",
+      "publisher": "Human Genetics",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42831997/"
+    },
+    {
+      "id": "garcia-gomez-2013",
+      "title": "Long-term and spillover effects of health shocks on employment and income",
+      "publisher": "García-Gómez, van Kippersluis, O'Donnell and van Doorslaer / Journal of Human Resources",
+      "year": 2013,
+      "url": "https://pure.eur.nl/en/publications/long-term-and-spillover-effects-of-health-shocks-on-employment-an/"
+    },
+    {
+      "id": "biro-accident-2023",
+      "title": "Accident-Induced Absence from Work and Wage Ladders (Hungarian administrative data)",
+      "publisher": "Bíró, Bisztray, da Fonseca and Molnár / IZA",
+      "year": 2023,
+      "url": "https://docs.iza.org/dp16312.pdf"
+    },
+    {
+      "id": "share-chronic-exit-2026",
+      "title": "The impact of chronic diseases on labour market exit: a difference-in-differences approach (SHARE, 2004-2020)",
+      "publisher": "BMC Public Health",
+      "year": 2026,
+      "url": "https://link.springer.com/article/10.1186/s12889-026-27541-8"
+    },
+    {
+      "id": "tilda-shocks-2026",
+      "title": "Health shocks and labour market outcomes: evidence from The Irish Longitudinal Study on Ageing (TILDA)",
+      "publisher": "Mao and Normand / Health Economics Review",
+      "year": 2026,
+      "url": "https://link.springer.com/article/10.1186/s13561-026-00742-y"
+    },
+    {
+      "id": "ro-disability-strategy-2022",
+      "title": "National Strategy for the Rights of Persons with Disabilities: An equitable Romania, 2022-2027",
+      "publisher": "National Authority for the Protection of the Rights of Persons with Disabilities, Romania",
+      "year": 2022,
+      "url": "https://anpd.gov.ro/web/wp-content/uploads/2022/12/The-National-Strategy-for-the-Rights-of-Persons-with-Disabilities-An-equitable-Romania-2022-2027.pdf"
+    },
+    {
+      "id": "poppyramid-ro-mortality",
+      "title": "Romania mortality and life expectancy 2026: deaths by age (UN WPP 2024)",
+      "publisher": "PopulationPyramid.net / UN DESA",
+      "year": 2024,
+      "url": "https://www.populationpyramid.net/mortality/romania/"
+    },
+    {
+      "id": "georank-ro-life-table",
+      "title": "Romania: life expectancy and probability of dying by age and sex (UN World Population Prospects life tables)",
+      "publisher": "GeoRank",
+      "year": 2026,
+      "url": "https://georank.org/life-expectancy/romania"
+    },
+    {
+      "id": "ins-deaths-2025-press",
+      "title": "How many Romanians die before their first pension (INS, Demographic events in 2025: 239,691 deaths)",
+      "publisher": "Gândul (reporting INS)",
+      "year": 2026,
+      "url": "https://www.gandul.ro/actualitate/cati-romani-mor-inainte-sa-incaseze-prima-pensie-21084962"
+    },
+    {
+      "id": "ins-deaths-dec-2025",
+      "title": "Vital statistics in December 2025 (deaths by age group, provisional)",
+      "publisher": "INS (National Institute of Statistics, Romania)",
+      "year": 2026,
+      "url": "https://insse.ro/cms/sites/default/files/com_presa/com_pdf/pop12r25.pdf"
+    },
+    {
+      "id": "eurostat-80plus-ro-2025",
+      "title": "Romania: proportion of population aged 80 years and more (Eurostat): 4.5% in 2025",
+      "publisher": "Trading Economics (reporting Eurostat)",
+      "year": 2026,
+      "url": "https://tradingeconomics.com/romania/proportion-of-population-aged-80-years-more-eurostat-data.html"
+    },
+    {
+      "id": "un-childbearing-age-ro",
+      "title": "Mean age of childbearing in Romania 1950-2026 (UN WPP 2024)",
+      "publisher": "Database.earth / UN DESA",
+      "year": 2024,
+      "url": "https://database.earth/population/romania/mean-age-childbearing"
+    },
+    {
+      "id": "georank-birth-ro",
+      "title": "Romania birth and fertility rate decline on charts (mean age of mothers since 1990)",
+      "publisher": "GeoRank",
+      "year": 2026,
+      "url": "https://georank.org/birth-rate/romania"
+    },
+    {
+      "id": "ins-first-marriage-2025",
+      "title": "Marriage among Romanians: rarer, later, fewer (INS data; first marriage at 31.7 for men and 28.4 for women in 2025)",
+      "publisher": "Contributors.ro (using INS data)",
+      "year": 2026,
+      "url": "https://www.contributors.ro/casatoria-la-romani-mai-rar-mai-tarziu-mai-putin-sub-100-000-iar-declinul-abia-incepe/"
+    },
+    {
+      "id": "slovenia-fathers-2014",
+      "title": "Fathers present at 78% of childbirths in Slovenia in 2014 (fathers almost 3 years older than mothers)",
+      "publisher": "Statistical Office of the Republic of Slovenia",
+      "year": 2016,
+      "url": "https://www.stat.si/StatWeb/en/News/Index/6005"
+    },
+    {
+      "id": "ins-divorce-bucharest-2024",
+      "title": "Judicial statistics for Romania by county (INS data; Bucharest: 2,117 divorces in 2024)",
+      "publisher": "Lexeto (using INS data)",
+      "year": 2026,
+      "url": "https://www.lexeto.ro/statistici-juridice-romania/"
+    },
+    {
+      "id": "ins-divorce-age-2025",
+      "title": "INS: 21,479 divorces in 2025 (by age: most at 35-39; average age 43.9 for men and 40.3 for women)",
+      "publisher": "Wikipress (reporting INS)",
+      "year": 2026,
+      "url": "https://wikipress.ro/in-anul-2025-numarul-divorturilor-a-fost-de-21479/"
+    },
+    {
+      "id": "census-bucharest-2021",
+      "title": "2021 Population and Housing Census: Bucharest municipality (44.4% of residents married, 15.4% divorced)",
+      "publisher": "INS, Bucharest regional office",
+      "year": 2023,
+      "url": "https://bucuresti.insse.ro/wp-content/uploads/2023/01/COMUNICAT-DE-PRESA-MUNICIPIUL-BUCURESTI_RPL2021_ian-2023-1.pdf"
+    },
+    {
+      "id": "liefbroer-unions-2006",
+      "title": "Unmarried cohabitation and union stability: testing the role of diffusion using data from 16 European countries",
+      "publisher": "Liefbroer and Dourleijn / Demography",
+      "year": 2006,
+      "url": "https://publ.nidi.nl/output/2006/dem-43-02-liefbroer.pdf"
+    },
+    {
+      "id": "eurostat-ro-unions-2011",
+      "title": "Marriages and births in Romania (census: 4.5% of people aged 20 and over in a consensual union)",
+      "publisher": "Eurostat",
+      "year": 2015,
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?oldid=400404"
+    },
+    {
+      "id": "ins-single-parents-2023",
+      "title": "Fact-check on the number of single mothers (INS Labour Force Survey 2023: 402,701 single-parent families)",
+      "publisher": "Factual.ro (using INS data)",
+      "year": 2024,
+      "url": "https://www.factual.ro/declaratii/fals-gabriela-firea-despre-numarul-de-mame-singure/"
+    },
+    {
+      "id": "civil-code-529",
+      "title": "Romanian Civil Code (Law 287/2009), article 529: amount of maintenance",
+      "publisher": "notari.pro (text of the law)",
+      "year": 2011,
+      "url": "https://notari.pro/noul-cod-civil-legea-287-2009/art-529-cuantumul-intretinerii-stabilirea-si-executarea-obligatiei-de-intretinere"
+    },
+    {
+      "id": "leridon-2004",
+      "title": "Can assisted reproduction technology compensate for the natural decline in fertility with age? A model assessment",
+      "publisher": "Leridon / Human Reproduction",
+      "year": 2004,
+      "url": "https://hal.archives-ouvertes.fr/inserm-00086400"
+    },
+    {
+      "id": "wesselink-2017",
+      "title": "Age and fecundability in a North American preconception cohort study",
+      "publisher": "American Journal of Obstetrics and Gynecology",
+      "year": 2017,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5712257"
+    },
+    {
+      "id": "childtime-france-italy-2018",
+      "title": "The Time Cost of Raising Children in Different Fertility Contexts: Evidence from France and Italy",
+      "publisher": "European Journal of Population",
+      "year": 2018,
+      "url": "https://link.springer.com/article/10.1007/s10680-018-9470-8"
+    },
+    {
+      "id": "hetus-2010-article",
+      "title": "How do women and men use their time: statistics (18 European countries, 2008-2015)",
+      "publisher": "Eurostat",
+      "year": 2019,
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/78191.pdf"
+    },
+    {
+      "id": "elfac-mothers-2025",
+      "title": "Large families: the hidden cost of motherhood for women's careers (Eurostat 2025: 75.6% of childless women and 61.2% of mothers of two employed in Romania)",
+      "publisher": "ELFAC (using Eurostat data)",
+      "year": 2026,
+      "url": "https://www.elfac.org/large-families-the-hidden-cost-of-motherhood-for-womens-careers-why-does-romania-rank-last-in-the-european-union/"
+    },
+    {
+      "id": "motherhood-meta-2020",
+      "title": "The motherhood wage penalty: a meta-analysis (about 3.6-3.8% on average)",
+      "publisher": "Cukrowska-Torzewska and Matysiak / Social Science Research",
+      "year": 2020,
+      "url": "https://www.researchgate.net/publication/340030840_The_Motherhood_Wage_Penalty_a_Meta-Analysis"
+    },
+    {
+      "id": "child-penalty-atlas",
+      "title": "The Child Penalty Atlas (employment after the first child, 134 countries)",
+      "publisher": "Kleven, Landais and Leite-Mariante / Review of Economic Studies",
+      "year": 2025,
+      "url": "https://academic.oup.com/restud/article/92/5/3174/7840285"
+    },
+    {
+      "id": "iza-motherhood-2025",
+      "title": "The Unequal Motherhood Penalty: Maternal Preferences and Education (IZA Discussion Paper 18140)",
+      "publisher": "IZA Institute of Labor Economics",
+      "year": 2025,
+      "url": "https://docs.iza.org/dp18140.pdf"
+    },
+    {
+      "id": "ins-time-use-2025",
+      "title": "Time use in 2025 (press release: home and family care, free time, personal care)",
+      "publisher": "INS (National Institute of Statistics, Romania)",
+      "year": 2026,
+      "url": "https://insse.ro/cms/sites/default/files/com_presa/com_pdf/ut-timp-e.pdf"
+    },
+    {
+      "id": "hotnews-time-use-2025",
+      "title": "How time is split between job, home and personal life (INS time use survey 2024-25: employed women)",
+      "publisher": "HotNews (reporting INS)",
+      "year": 2026,
+      "url": "https://hotnews.ro/pe-ce-ni-se-duce-viata-cum-se-imparte-timpul-intre-serviciu-casa-si-viata-personala-2437847"
+    },
+    {
+      "id": "hotnews-time-change-2025",
+      "title": "How Romanians split their day: more time with friends and on social networks, less work and sleep (INS time use survey 2024-25)",
+      "publisher": "HotNews (reporting INS)",
+      "year": 2026,
+      "url": "https://hotnews.ro/cum-isi-impart-romanii-ziua-mai-mult-timp-cu-prietenii-si-pe-retele-munca-si-somn-mai-putin-2420982"
+    },
+    {
+      "id": "adevarul-time-use",
+      "title": "What Romanians do with their time: they sleep and eat (INS time use survey 2011-12)",
+      "publisher": "Adevărul (reporting INS)",
+      "year": 2014,
+      "url": "https://adevarul.ro/stil-de-viata/un-nou-studiu-arata-ce-fac-romanii-cu-timpul-lor-1510263.html"
+    },
+    {
+      "id": "eurostat-hours-ro-2025",
+      "title": "Romanian employees work 40.1 hours a week against an EU average of 36.6 (Eurostat, usual hours, 2025)",
+      "publisher": "Undelucram.ro (reporting Eurostat)",
+      "year": 2026,
+      "url": "https://www.undelucram.ro/en/cumlucram/romania-employees-40-hours-week-eu-average-eurostat-hr-2486"
+    },
+    {
+      "id": "eurostat-hours-2024",
+      "title": "People in the EU worked on average 36 hours per week (2024; Romania 38.8 actual hours)",
+      "publisher": "Eurostat",
+      "year": 2025,
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20250514-1"
+    },
+    {
+      "id": "informat-tfr-2024",
+      "title": "Suceava and Salaj recorded the highest fertility rates in Romania in 2024 (Eurostat estimates; Bucharest 1.23)",
+      "publisher": "Informat.ro (reporting Eurostat)",
+      "year": 2026,
+      "url": "https://informat.ro/en/eu/suceava-salaj-fertility-rate-romania-eurostat-145667"
+    },
+    {
+      "id": "ins-mother-age-2024",
+      "title": "INS: women are more than half of Romania's population (average age at birth in 2024: Bucharest 32, highest in the country)",
+      "publisher": "Botosani24 (reporting INS)",
+      "year": 2026,
+      "url": "https://botosani24.ro/ins-femeile-reprezinta-peste-jumatate-din-populatia-romaniei-125602.html"
+    },
+    {
+      "id": "repartnering-cee-2015",
+      "title": "Gender and Re-partnering after Divorce in Four Central European and Baltic Countries",
+      "publisher": "Maslauskaitė and Baublytė",
+      "year": 2015,
+      "url": "https://www.researchgate.net/publication/290259607_Gender_and_Re-partnering_after_Divorce_in_Four_Central_European_and_Baltic_Countries"
+    },
+    {
+      "id": "portugal-runners-2021",
+      "title": "Running prevalence in Portugal: Socio-demographic, behavioral and psychosocial characteristics",
+      "publisher": "PLOS ONE",
+      "year": 2021,
+      "url": "https://www.doi.org/10.1371/journal.pone.0245242"
+    },
+    {
+      "id": "fitness-club-2020",
+      "title": "Motives and barriers to initiation and sustained exercise adherence in a fitness club setting: a one-year follow-up study",
+      "publisher": "Scandinavian Journal of Medicine & Science in Sports",
+      "year": 2020,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7497044/"
+    },
+    {
+      "id": "training-app-2026",
+      "title": "Predictors of long-term resistance exercise adherence: evidence from a large cohort of mobile app users of various experience levels",
+      "publisher": "PubMed Central",
+      "year": 2026,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13500638/"
+    },
+    {
+      "id": "life-trial-2014",
+      "title": "Effect of structured physical activity on prevention of major mobility disability in older adults: the LIFE study randomized clinical trial",
+      "publisher": "JAMA",
+      "year": 2014,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24866862/"
+    },
+    {
+      "id": "ballin-2021",
+      "title": "Does exercise prevent major non-communicable diseases and premature mortality? A critical review based on results from randomized controlled trials",
+      "publisher": "Ballin and Nordström / Journal of Internal Medicine",
+      "year": 2021,
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/joim.13353"
+    },
+    {
+      "id": "piata-prevention-2026",
+      "title": "What medical prevention really costs in Romania in 2026",
+      "publisher": "Piața Financiară",
+      "year": 2026,
+      "url": "https://www.piatafinanciara.ro/cat-costa-cu-adevarat-preventia-medicala-in-romania-in-2026/"
+    },
+    {
+      "id": "medlife-packages",
+      "title": "Health check packages (from 485 lei)",
+      "publisher": "MedLife",
+      "year": 2026,
+      "url": "https://www.medlife.ro/shop/pachete-sanatate"
+    },
+    {
+      "id": "bnr-rate-dec-2026",
+      "title": "BNR exchange rate, 14 December 2026 (5.3487 lei per euro)",
+      "publisher": "curs-valutar-bnr.ro (BNR rates)",
+      "year": 2026,
+      "url": "https://www.curs-valutar-bnr.ro/curs-valutar-14-decembrie-2026"
+    },
+    {
+      "id": "cochrane-checks-2019",
+      "title": "General health checks in adults for reducing morbidity and mortality from disease",
+      "publisher": "Krogsbøll, Jørgensen and Gøtzsche / Cochrane",
+      "year": 2019,
+      "url": "https://www.cochrane.org/evidence/CD009009_general-health-checks-reducing-illness-and-mortality"
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "a-life-illness",
+      "theme": "health",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "A long-lasting illness that limits daily life starts each year in about 0.25% of healthy people under 30, 0.4% at 30-44, 1.2% at 45-59 and 5.5% from 60. It does not go away again in these lives, so the rates are net: new cases minus recoveries.",
+      "reasoning": "The measure is the European survey question on being limited by a health problem for at least six months, 'somewhat' or 'severely', so it includes milder cases. No yearly rate of new cases by age was found for Romania. Romania's healthy life years rose from 59.2 in 2023 to 65 in 2024 because the survey changed, not because health did [eurostat-hly-romania-2024], and those at 65 from about 4 [oecd-health-profile-ro-2025] to about 7 [pension-years-ro-2026]. With the life table that means about 15% of people aged 16-64 were limited in the older series and 8% in the newer one, and about 75% and 58% from 65 on. The middle aims between them (about 11.5% and 66%), because nothing found says which survey is nearer the truth. Yearly rates from 16 (2% limited at the start) give 12% and 66%; started at 25 with nobody ill, they give 67% at 75 and 18% as the average over 25 to 75. Recovery: the rates are set to the share of people limited, so recoveries are already taken off and the real number of new cases is higher. Deaths: ill people die earlier, which lowers the real share, and the model gives everyone the same risk of dying; that is also inside the net rates. A life that starts at 60 or later starts without illness, although about 4 in 10 people of 65 already have one."
+    },
+    {
+      "id": "a-life-illness-work",
+      "theme": "health",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "After a long-lasting illness about 7% of people stop working within a year. Those who go on working earn about 4% less for the middle person, nothing less for one in ten, and 20% less or more for one in ten.",
+      "reasoning": "The studies are from other countries and measure sudden hospital stays, accidents or diagnosed disease, not limits in daily life: 7 points less employment and 5% less income in the Netherlands [garcia-gomez-2013], 3 points less employment in Ireland [tilda-shocks-2026], 7 to 15 points more early exit from work in Europeans from 55 up [share-chronic-exit-2026], and 2.5% lower pay after mild accidents in Hungary [biro-accident-2023]. The gap in employment is much larger in Romania (51% against 74% [ro-disability-strategy-2022]), which may mean that people there lose work more often after an illness, or only that they had less work before; no study separates the two. How far people differ in lost pay is a judgement."
+    },
+    {
+      "id": "a-life-separation",
+      "theme": "social-life",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "About 1.9% of couples under 40 and 0.55% of couples over 40 part in a year, married or not.",
+      "reasoning": "Bucharest's divorces (2,117 in 2024 [ins-divorce-bucharest-2024]) are 0.56% of its married couples [census-bucharest-2021]. Divorces are placed by age with the national ages (average 40.3 for women and 43.9 for men, most at 35-39 [ins-divorce-age-2025]): about 45% of them fall under 40, where about 24% of married people are. Both shares are estimates, not published counts. That gives 1.05% and 0.41%. Unmarried couples are rarely counted: the census found 4.5% of Romanians from 20 up in one [eurostat-ro-unions-2011]. In Bucharest they are set at 30% of couples under 40 and 8% over 40, parting three times as often as married ones; the range over 16 countries is 1.5 to 5 times [liefbroer-unions-2006]. So 0.7 x 1.05 + 0.3 x 3.15 = 1.7 and 0.92 x 0.41 + 0.08 x 1.23 = 0.48. About 15% is added for marriages that end without a divorce that year."
+    },
+    {
+      "id": "a-life-partner",
+      "theme": "social-life",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "In a year about 8% of single people under 40 and 2.5% of those over 40 start living with a partner.",
+      "reasoning": "No yearly rate is published for Romania. The rates are set so that, with the separation rates, the share of adults living with a partner matches the census: 44.4% of all Bucharest residents are married [census-bucharest-2021], about 54% of adults, and about 6% more live in unmarried couples. The rates give 42% at 25, 58% at 30, 73% at 40 and 77% at 60 before deaths of partners, and about 58% over all adults with them. The same rate is used from 18 to 39, although real people move in together most often in their late twenties. Over 40, the rate after a divorce in Hungary (45% of men and 38% of women within ten years [repartnering-cee-2015]) is halved, because single people over 40 also include widowed, older and never-partnered people."
+    },
+    {
+      "id": "a-life-births",
+      "theme": "natality",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "In Bucharest about 9.5% of couples have a child in a year when the woman is under 30, 12.6% at 30-34, 8.5% at 35-39 and 2.2% at 40-44.",
+      "reasoning": "Births by age are not published in what was found for the city. The pattern is drawn so that it adds up to 1.2 births per woman and to an average age of 32 [ins-mother-age-2024], and 5% of births are to women who do not live with a partner. Couples are counted with the model's own share of women living with a partner, so births, new couples and separations fit together: 1.13 births in couples, with 5% of births outside them, is about 1.2. All three move together: with fewer women in couples than assumed, the yearly chance per couple would have to be higher."
+    },
+    {
+      "id": "a-life-maintenance",
+      "theme": "social-life",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "A parent living apart pays about 20% of net pay for one child, 27% for two and 40% for three or more, about four fifths of the legal ceiling.",
+      "reasoning": "The Civil Code sets ceilings of a quarter, a third and a half of net income [civil-code-529]. Courts can set less, and some parents pay less or nothing. No statistics on amounts awarded or paid were found. The middle is a judgement, and it can be too high if non-payment is common."
+    },
+    {
+      "id": "a-life-child-pay",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "A birth lowers a mother's pay by about 16% on average over the next ten years and leaves a father's unchanged.",
+      "reasoning": "The number combines time out of work and lower pay, because the model has no other place for a mother's years out of work. Employment: 75.6% of childless women and 61.2% of mothers of two work [elfac-mothers-2025], 19% fewer. This compares different women, but event studies that correct for that also find lasting falls in most countries [child-penalty-atlas]; Romania's own value in that study could not be read with certainty. It is spread over two births, a little more on the first: 12%. Pay per hour: about 4% per child on average, more in Central and Eastern Europe [motherhood-meta-2020]. Bucharest mothers probably lose less, as more of them have degrees and nurseries nearby; paid leave (part of earlier pay for up to two years) is not separated out. Two births count twice."
+    },
+    {
+      "id": "a-life-time",
+      "theme": "way-of-living",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "A week has 168 hours. After 80 for sleep, meals and care, 40 for work, about 6 for the way to work and housework, a woman in a full-time job keeps about 22 free hours and a man about 30. With a child under 7 that is about 8 and 24.",
+      "reasoning": "Check against the 2025 time use survey: over everyone from 10 up, women have 4 h 13 min free on working days and 6 h 23 min on rest days, men 4 h 35 min and 7 h 13 min [ins-time-use-2025], about 34 and 37 hours a week. These count children, retired people and others without a job, holidays and leave; the model has a normal working week, so its numbers are lower. Employed women work 36 hours a week when holidays and leave are counted [hotnews-time-use-2025], so the model takes about 4 hours too many from them. Child care is taken out of home and family time with a judgement (about 3 hours a week for women and 2 for men). The hours for a child come from Italy and are lowered a little for Romania, where fewer people do any child care on a given day [hetus-2010-article]. Mothers of small children in full-time work come out with about an hour a day; many real ones are on leave or cut back on housework and sleep, which the model does not do. The housework of retired people is higher than here."
+    },
+    {
+      "id": "a-life-sport",
+      "theme": "health",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "People who keep up running or similar twice a week have about 11% less risk of a long-lasting illness.",
+      "reasoning": "Trials draw lots, so they are not misled by healthier people choosing to exercise. The two best trial results are far apart: 18% less walking disability in people of 70-89 who already had some limits [life-trial-2014], and 4% fewer deaths, not statistically certain, in 29 trials of more than a year, with no fall in new heart disease [ballin-2021]. The middle is taken. It may be too low for people who really keep it up, because trials also count those who stop, and too high for younger people, for whom no trial measures this. Injuries are not counted separately."
+    }
+  ]
+}
