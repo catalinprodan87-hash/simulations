@@ -22,7 +22,7 @@ Read on 29 December 2026, after version 2 (six neighbourhoods, deaths with an il
 - Actions are compared by savings and home together, less what is owed. By savings alone, selling looked like a gain of €45,900 and a move to Rahova like one of €16,100; together they are a loss of €74,400 and of €14,900.
 - Whoever chooses to sell and rent stays a tenant in the 100 lives. Before, half of them bought again within three years by the yearly chance of `ordinary.buy`, which is meant for people who rent until they buy. Selling now leaves the civil servant of 58 further away in 98 lives of 100. The loss of €74,400 is years of rent, and prices that rise 26% over inflation without them.
 - Whoever buys puts their savings into the home and borrows what is missing. Before, they took the largest loan the bank gives and kept the rest, 82% of the price on average; now it is 68%, against 63% published. The middle loan is still 80%: many of the made-up buyers have little more than the deposit. The loans published probably include people who sold a home or had help from family.
-- With all of these, average savings in 2040 are €1,100 to €1,300 lower than before, because more of the money is in homes.
+- With all of these, average savings in 2040 are €1,100 to €1,300 lower than before, mostly because more of the money is in homes.
 
 **What looks too good, too bad or too tidy**
 
