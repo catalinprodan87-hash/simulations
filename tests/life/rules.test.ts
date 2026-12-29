@@ -430,6 +430,21 @@ describe('smaller rules', () => {
     expect(live({ pay: 260 }, calm({ 'pay.minimum': 520 }), {}, 2030).map((r) => r.view.work.pay)).toEqual(Array(5).fill(260));
   });
 
+  it('nobody starts a small business once retired, for want of figures; one already running goes on', () => {
+    const ctx = calm({ 'act.side.closes': 0, 'act.side.income': [180, 180, 180] });
+    const why = (c: Partial<Character>, choices: Choices = {}, year: Year = 2026) => optionsIn({ character: person(c), seed: 'x' }, ctx, choices, year).find((o) => o.id === 'side')!;
+    const none = 'No figures were found for people who start one after they retire.';
+    for (const age of [58, 70, 90]) expect(why({ age, work: 'retired', pay: 600, savings: 20000 })).toMatchObject({ possible: false, reason: none });
+    for (const c of [{ age: 60 }, { age: 60, work: 'looking', pay: 200 }, { age: 20, work: 'student', pay: 300 }] as Partial<Character>[]) expect(why({ savings: 20000, ...c }).possible).toBe(true);
+
+    const old: Partial<Character> = { age: 62, gender: 'man', savings: 20000 };
+    const years = live(old, ctx, { 2026: 'side' }, 2033);
+    const retired = years.filter((r) => r.view.work.status === 'retired');
+    expect(retired.length).toBeGreaterThan(1);
+    retired.forEach((r) => expect([r.view.work.side, r.view.money.side]).toEqual([true, 180]));
+    expect(why(old, {}, 2033).reason).toBe(none);
+  });
+
   it('someone past retirement age is not told that they reach it', () => {
     const told = texts(live({ age: 70, pay: 1000 }, calm(), {}, 2027));
     expect(told).toEqual(['You are past retirement age, and in this model your working life ends now, with a pension of about €450 a month.']);

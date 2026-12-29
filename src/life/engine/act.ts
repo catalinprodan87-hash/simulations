@@ -156,7 +156,9 @@ function whyNotOwn(run: Run, s: State, id: ActionId): No | string | null {
     case 'save':
       return s.budget ? 'You already keep a budget.' : null;
     case 'side':
-      return s.side ? 'You already run one.' : null;
+      if (s.side) return 'You already run one.';
+      // Hours, income and closures come from surveys and statistics that say nothing about retired people.
+      return s.status === 'retired' ? 'No figures were found for people who start one after they retire.' : null;
     case 'abroad':
       return s.abroad ? 'You already live abroad.' : null;
     case 'back':

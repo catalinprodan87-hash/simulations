@@ -67,6 +67,7 @@ const LEFT_OUT: [string, string[]][] = [
     [
       'Giving up looking for work, so somewhat more people find a job than in real life.',
       'Part-time work, second jobs, work past retirement age and going back to study.',
+      'Starting a small business once you are retired: no figures were found. One that already runs goes on.',
     ],
   ],
   ['Home', ['Other parts of the city: every home is a flat in one example area, Titan.', 'The space, light and street you lose in a smaller or cheaper flat.', 'What living on your own means to you, beyond money.']],

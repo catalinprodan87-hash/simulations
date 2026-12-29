@@ -95,6 +95,7 @@ describe('How a life is calculated', () => {
       'Moving abroad follows age only, not children or a home.',
       'Finding a partner follows age only, not gender or children at home.',
       'Separating is as likely with children as without.',
+      'Starting a small business once you are retired: no figures were found. One that already runs goes on.',
       'What living on your own means to you, beyond money.',
       'How often the 100 lives move out of their parents’ home or buy a home does not follow age.',
       'All private work has the same basic chance of losing the job, apart from how much of it machines may do.',

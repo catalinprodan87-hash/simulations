@@ -54,6 +54,7 @@ Each of these is real. It is left out because no usable number was found, becaus
 
 - Giving up looking for work. Someone out of work keeps looking until they find a job, retire or fall too ill. In the statistics part of the people who leave unemployment stop looking, so the model gives work to somewhat more people than really get it.
 - Part-time work, second jobs and working past retirement age. Every job is full time, or four days a week if you ask for that.
+- Starting a small business once retired. The figures found on hours, income and closures say nothing about retired people. One that already runs goes on after retirement.
 - Going back to full-time studies.
 
 **Home**
@@ -190,7 +191,7 @@ Each action is tried in 2026 by everyone for whom it is possible, over 100 lives
 | Health check | 282 | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 100 / 0 | 0% |
 | Budget | 300 | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 100 / 0 | 9% |
 | Hobby course | 275 | 1 / 99 / 0 | 1 / 99 / 0 | 1 / 99 / 0 | 20% |
-| Side business | 267 | 8 / 76 / 16 | 8 / 76 / 16 | 8 / 76 / 16 | 26% |
+| Side business | 192 | 8 / 78 / 14 | 8 / 78 / 14 | 8 / 78 / 14 | 28% |
 | Evening course | 181 | 3 / 96 / 1 | 2 / 97 / 1 | 3 / 96 / 1 | 38% |
 | Safer kind of work | 189 | 1 / 97 / 2 | 1 / 97 / 2 | 1 / 97 / 2 | 25% |
 | Better-paid job | 191 | 2 / 97 / 1 | 1 / 98 / 1 | 1 / 98 / 1 | 36% |
@@ -205,7 +206,7 @@ Each action is tried in 2026 by everyone for whom it is possible, over 100 lives
 | Buy a flat | 2 | 26 / 71 / 3 | 19 / 78 / 3 | 26 / 71 / 3 | 83% |
 | Come back | 229 | 20 / 63 / 17 | 16 / 62 / 22 | 19 / 63 / 18 | 29% |
 
-For how many of the 300 people does the best action help more lives than it hurts, managed future: by at least 1 in 100 for 88%, by at least 5 in 100 for 67%, by at least 10 in 100 for 47%, by at least 20 in 100 for 38%.
+For how many of the 300 people does the best action help more lives than it hurts, managed future: by at least 1 in 100 for 86%, by at least 5 in 100 for 65%, by at least 10 in 100 for 44%, by at least 20 in 100 for 33%.
 
 What drives it, in the managed future: of 100 lives, how many come closer (+) to each of the nine things and how many end further away (-), whoever picked it. Savings: average difference in 2040.
 
@@ -217,7 +218,7 @@ What drives it, in the managed future: of 100 lives, how many come closer (+) to
 | Health check | nothing in 1 life of 100 | -€30 |
 | Budget | nothing in 1 life of 100 | €90 |
 | Hobby course | learning +2 | -€60 |
-| Side business | free time -55, money +31 -2 | €1,200 |
+| Side business | free time -52, money +30 -1 | €1,200 |
 | Evening course | money +7 -3, free time -1 | €80 |
 | Safer kind of work | money +3 -4 | -€180 |
 | Better-paid job | money +4, free time +1 -2 | €130 |
@@ -242,7 +243,7 @@ By age, managed future:
 | Health check | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 100 / 0 |
 | Budget | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 100 / 0 |
 | Hobby course | 0 / 100 / 0 | 0 / 100 / 0 | 3 / 97 / 0 |
-| Side business | 9 / 77 / 14 | 7 / 79 / 14 | 8 / 70 / 22 |
+| Side business | 9 / 77 / 14 | 7 / 79 / 14 | – |
 | Evening course | 4 / 95 / 1 | 2 / 97 / 1 | – |
 | Safer kind of work | 2 / 96 / 2 | 1 / 98 / 1 | – |
 | Better-paid job | 2 / 97 / 1 | 1 / 98 / 1 | – |
@@ -291,7 +292,7 @@ Their actions in the managed future (helped / little / hurt), where at least 5 l
 | Out of work at 44, owns | Sell and rent 4 / 1 / 95; Try for a child 0 / 73 / 27; Side business 28 / 71 / 1; Move abroad 58 / 33 / 9 |
 | Civil servant of 58, owns | Evening course 5 / 90 / 5; Safer kind of work 1 / 95 / 4; Better-paid job 5 / 94 / 1; Sell and rent 2 / 47 / 51; Side business 3 / 70 / 27; Move abroad 38 / 19 / 43 |
 | Retired couple of 69, own | Evening for family 7 / 92 / 1; Club 9 / 89 / 2 |
-| Widow of 77, owns, one pension | Sell and rent 0 / 3 / 97; Side business 35 / 62 / 3 |
+| Widow of 77, owns, one pension | Sell and rent 0 / 3 / 97 |
 
 ## What the results lean on
 
