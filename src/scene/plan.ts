@@ -169,7 +169,7 @@ export function part(line: Line, from: number, to: number): Line {
  * The street nearest to a point, followed for a while in both directions. Streets come in short pieces, so the next
  * piece is the one that starts where this one ends and turns the least.
  */
-export function street(town: Town, near: P, width: [number, number], metres: number, ok: (p: P, turn: number) => boolean = () => true): { line: Line; at: number; width: number } | null {
+export function street(town: Town, near: P, width: [number, number], metres: number, ok: (p: P, turn: number, width: number) => boolean = () => true): { line: Line; at: number; width: number } | null {
   const pieces = town.place.roads.filter((r) => r.width >= width[0] && r.width <= width[1]);
   let best: { d: number; piece: number; along: number } | null = null;
   pieces.forEach(({ line }, piece) => {
@@ -177,7 +177,7 @@ export function street(town: Town, near: P, width: [number, number], metres: num
     for (let s = 0; s <= l; s += 4) {
       const { at: p, turn } = along(line, s);
       const d = distance(p, near);
-      if ((!best || d < best.d) && ok(p, turn)) best = { d, piece, along: s };
+      if ((!best || d < best.d) && ok(p, turn, pieces[piece].width)) best = { d, piece, along: s };
     }
   });
   if (!best) return null;
@@ -219,19 +219,21 @@ export function street(town: Town, near: P, width: [number, number], metres: num
  * share a place never meet in one future, and if they do, the later one takes the next free place.
  */
 const SPOTS: P[] = [[-40, -30], [42, -34], [-58, 10], [52, 6], [-84, -36], [4, -66], [-46, -72], [84, -40], [-96, 8], [92, 4], [48, -78], [-90, -84]];
-const FIRST: Partial<Record<ThingKind, number>> = { cowork: 0, food: 0, nursery: 0, cooling: 1, robots: 2, club: 2, homes: 3, school: 4, clinic: 7 };
-/** Kinds that show one year's event. */
-const PASSING: ReadonlySet<ThingKind> = new Set(['march', 'flood', 'works']);
+const FIRST: Partial<Record<ThingKind, number>> = { cowork: 0, food: 0, nursery: 0, stock: 0, cooling: 1, cafe: 1, quietcafe: 1, robots: 2, club: 2, homes: 3, school: 4, cellar: 4, hospital: 8, clinic: 7, siren: 9 };
+/** Kinds that show one year's event: they are placed last, so their going moves nothing. */
+const PASSING: ReadonlySet<ThingKind> = new Set(['flood', 'works', 'stock', 'siren', 'potholes']);
 /** Metres of free ground an object needs around it. */
-const ROOM: Partial<Record<ThingKind, number>> = { march: 18, robots: 8 };
+const ROOM: Partial<Record<ThingKind, number>> = { robots: 8, hospital: 16 };
 const ROOM_USUAL = 11;
 
 /** The ground each model covers, in metres around its middle: left, right, back, front (see objects.ts). */
 type Foot = [number, number, number, number];
 const FOOT: Record<ThingKind, Foot> = {
-  cowork: [-10, 10, -6.5, 11], cooling: [-8, 8, -8, 8], robots: [-9, 10, -5, 7], shelter: [-6, 12, -7, 7], march: [-23, 23, -7, 9], food: [-7, 14, -7, 15],
-  bus: [-10, 10, -3, 3], school: [-11, 11, -6, 6], flood: [-22, 22, -9, 9], nursery: [-7.5, 13.5, -5.5, 10], club: [-8, 8, -8, 8], clinic: [-8.5, 8.5, -6, 6],
+  cowork: [-10, 10, -6.5, 11], cooling: [-8, 8, -8, 8], robots: [-9, 10, -5, 7], shelter: [-6, 12, -7, 7], food: [-7, 14, -7, 15],
+  bus: [-10, 10, -3, 3], shuttle: [-7, 7, -3.7, 3.7], school: [-11, 11, -6, 6], flood: [-22, 22, -9, 9], nursery: [-7.5, 13.5, -5.5, 10], club: [-8, 8, -8, 8], clinic: [-8.5, 8.5, -6, 6],
   homes: [-10, 10, -6.5, 7.5], works: [-10, 14.6, -4, 4], cars: [-27, 27, -5, 5], solar: [0, 0, 0, 0], trees: [0, 0, 0, 0],
+  cafe: [-9.5, 9.5, -7, 7.5], quietcafe: [-9.5, 9.5, -7, 7.5], hospital: [-11.5, 13.5, -6.5, 10], playground: [-9, 10, -4, 7.5], bikelane: [-18, 18, -2.6, 2.6],
+  stock: [-7, 11.5, -5, 10], potholes: [-13, 13, -3.5, 4], cellar: [-5.5, 9.5, -4.5, 4], siren: [-9, 9, -3, 3],
 };
 /** The corners of that ground where the model stands. */
 export function footprint(kind: ThingKind, at: P, turn: number): P[] {
@@ -339,22 +341,36 @@ export function layOut(town: Town, spot: HomeSpot, things: CityThing[]): Layout 
   for (const t of [...things].sort((a, b) => passing(a) - passing(b) || a.headline.year - b.headline.year || a.id.localeCompare(b.id))) {
     const nth = count.get(t.kind) ?? 0;
     count.set(t.kind, nth + 1);
-    const onRoad = (near: P, width: [number, number], metres: number): Spot | null => {
-      const free = fits(t.kind);
+    // `edge`: the thing lies along the side of the street, this many metres in from its edge, not in its middle.
+    // `half`: how far the thing reaches to each side along the street; then its ends must be in sight too, not only its middle.
+    const onRoad = (near: P, width: [number, number], metres: number, edge?: number, half = 0): Spot | null => {
+      const fit = fits(t.kind);
+      const lies = (p: P, turn: number, w: number): P => {
+        const out = edge === undefined ? 0 : Math.max(0, w / 2 - edge);
+        return [p[0] + Math.sin(turn) * out, p[1] - Math.cos(turn) * out];
+      };
+      const free = (p: P, turn: number, w: number) => fit(lies(p, turn, w), turn);
       const wider: [number, number] = [4, 20];
+      const seen = (p: P, turn: number, w: number) => {
+        const [x, y] = lies(p, turn, w);
+        return [-half, -half / 2, 0, half / 2, half].every((d) => {
+          const at: P = [x + Math.cos(turn) * d, y + Math.sin(turn) * d];
+          // Also from a little closer to the viewer: a wall right in front would cover a low thing.
+          return front(at) && (!half || front(nearer(at, 3)));
+        });
+      };
       // The street it belongs on, in sight; else a smaller or a larger one; else one behind a building.
-      const s = street(town, near, width, metres, (p, turn) => front(p) && free(p, turn)) ?? street(town, near, wider, metres, (p, turn) => front(p) && free(p, turn)) ?? street(town, near, wider, metres, free);
+      const s = street(town, near, width, metres, (p, turn, w) => seen(p, turn, w) && free(p, turn, w)) ?? street(town, near, wider, metres, (p, turn, w) => seen(p, turn, w) && free(p, turn, w)) ?? street(town, near, wider, metres, free);
       if (!s) return null;
       const { at, turn } = along(s.line, s.at);
-      return { at, turn, way: { line: s.line, stop: s.at, width: s.width } };
+      return { at: lies(at, turn, s.width), turn, way: { line: s.line, stop: s.at, width: s.width } };
     };
     let place: Spot | null = null;
     if (t.kind === 'bus') place = onRoad(shift(home.mid, nth ? -70 : 26, nth ? -10 : -30), [12, 20], 110);
-    else if (t.kind === 'march') {
-      // People walk in the street, seen from the side that faces the first view.
-      place = onRoad(shift(home.mid, -34, -34), [12, 20], 30);
-      if (place && Math.cos(place.turn - FACING) < 0) place.turn += Math.PI;
-    } else if (t.kind === 'flood') place = onRoad(shift(home.mid, 62, -64), [12, 20], 30);
+    else if (t.kind === 'shuttle') place = onRoad(shift(home.mid, -30, -30), [7, 20], 110, undefined, 9);
+    else if (t.kind === 'flood') place = onRoad(shift(home.mid, 62, -64), [12, 20], 30);
+    else if (t.kind === 'bikelane') place = onRoad(shift(home.mid, -20, -45), [12, 20], 30, 2.6, 14);
+    else if (t.kind === 'potholes') place = onRoad(shift(home.mid, 40, -40), [7, 14], 30, undefined, 10);
     else if (t.kind === 'cars') place = onRoad(shift(home.mid, -50, -20), [7, 14], 40);
     else if (t.kind === 'works') place = onRoad(shift(home.mid, 34, 0), [4, 8], 16);
     else if (t.kind === 'trees') {

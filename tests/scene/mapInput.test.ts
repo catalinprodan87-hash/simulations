@@ -54,8 +54,10 @@ describe('objects', () => {
     expect(at('managed', 2031).things.some((t) => t.kind === 'bus')).toBe(false);
   });
   it('an event of one year is gone the next', () => {
-    expect(at('fractured', 2038).things.map((t) => t.kind)).toEqual(expect.arrayContaining(['march', 'flood']));
-    expect(at('fractured', 2039).things.some((t) => t.kind === 'march' || t.kind === 'flood')).toBe(false);
+    expect(at('fractured', 2038).things.map((t) => t.kind)).toContain('flood');
+    expect(at('fractured', 2039).things.some((t) => t.kind === 'flood')).toBe(false);
+    expect(at('fractured', 2030).things.map((t) => t.kind)).toContain('stock');
+    expect(at('fractured', 2031).things.map((t) => t.kind)).not.toContain('stock');
   });
   it('without its news item an object is left out', () => {
     const wrong = [{ ...things[0], headline: 'Nothing like this' }];
