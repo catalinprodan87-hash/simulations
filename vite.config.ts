@@ -6,6 +6,8 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: '/simulations/',
   plugins: [react()],
+  // Only the app's own page: mock-ups, prototypes and side-by-side checkouts also hold .html files.
+  optimizeDeps: { entries: ['index.html'] },
   test: {
     environment: 'jsdom',
     globals: true,
