@@ -6,7 +6,7 @@ import { describe } from '../../life/meters';
 import { ConfidenceChip } from '../ConfidenceChip';
 import { WhereButton } from './Events';
 import type { Opened, ScreenProps } from './Game';
-import { household, monthTable } from './lifeWords';
+import { household, maintenancePaid, monthTable, otherIncome } from './lifeWords';
 import { moneyRefs } from './meterRefs';
 
 type Props = Pick<ScreenProps, 'simId' | 'sim' | 'future' | 'onWhere'> & { opened: Opened; /** Every year from 2026 to the one on show. */ lived: LifeView[]; character: Character; /** Shown in a dialog, which has a title of its own and has the focus already. */ inDialog?: boolean };
@@ -78,9 +78,8 @@ function Home({ lived, character, onWhere }: Omit<Props, 'opened'>) {
           <Row name={m.left < 0 ? 'Short' : 'Left'} value={euros(m.left)} sum />
         </tbody>
       </table>
-      {m.other !== 0 && (
-        <p className="game__small">Other income can be a side business, maintenance for children, help from your parents while you study, or rent from your flat while you live abroad.</p>
-      )}
+      {m.other !== 0 && <p className="game__small">{otherIncome(view)}</p>}
+      {maintenancePaid(view) && <p className="game__small">{maintenancePaid(view)}</p>}
       <p className="game__small">
         In 2026 euros, rounded to €5. {saved}.{(view.money.oneOff ?? 0) >= 5 ? ` One-off costs this year: ${euros(Math.round((view.money.oneOff ?? 0) / 5) * 5)}, not in the table.` : ''}
       </p>

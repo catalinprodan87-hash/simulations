@@ -14,6 +14,8 @@ export type Money = {
   partner: number;
   side: number;
   support: number;
+  /** The part of `support` that other parents pay for children here; the rest is what parents give a student. */
+  maintenance: number;
   /** What the flat here brings in while they live abroad. */
   letting: number;
   income: number;
@@ -125,9 +127,10 @@ export function moneyOf(run: Run, s: State, i: number): Money {
   const living = basics + supportShare(run, s.away.length) * own;
   // Parents must support a child who studies (Civil Code, article 499): what a student who lives with them is short of, they pay.
   const student = s.status === 'student' && withParents && !s.partner;
-  const support = Math.max(supportIn(run, s), student ? home + energy + living - own - side : 0);
+  const maintenance = supportIn(run, s);
+  const support = Math.max(maintenance, student ? home + energy + living - own - side : 0);
   const income = Math.max(0, own + partner + side + support + letting);
-  return { own, partner, side, support, letting, income, home, energy, living, basics, left: income - home - energy - living };
+  return { own, partner, side, support, maintenance, letting, income, home, energy, living, basics, left: income - home - energy - living };
 }
 
 /** Real yearly return or interest from a nominal yearly rate in %. */

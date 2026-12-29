@@ -129,6 +129,15 @@ const PHRASES: Record<ActionId, RegExp[]> = {
     /\bchirie mai (?:mica|ieftina)\b/,
     /\bmut undeva mai ieftin\b/,
   ],
+  moveOut: [
+    word('move out(?: (?:to|into) (?:a|my|our) (?:\\w+ )?', HOME, '| of (?:my |our |the )?(?:parents|family|mothers|fathers|mums|moms|dads)(?: (?:home|house|flat|place|apartment))?)?', END),
+    word('(?:leave|leaving) (?:my |our )?(?:parents|family) (?:home|house|flat|place|apartment)', END),
+    word('rent(?:ing)? ', any('a', 'an', 'my own', 'our own', 'a small', 'my own small'), ' ', HOME, END),
+    word('(?:get|find|have) (?:my|our) own ', HOME, END),
+    word('(?:mut|mutam|plec|plecam) (?:singur |singura )?(?:de la|din casa) ', any('parinti', 'parintii', 'parintilor', 'ai mei', 'mama', 'familie'), END),
+    word('(?:inchiriez|inchiriem) (?:un |o )?', CASA, END),
+    word('(?:mut|mutam|stau|stam) in chirie', END),
+  ],
   insulate: [
     word('insulat(?:e|ing) ', EN, any(HOME, 'building', 'walls', 'windows', 'roof')),
     /\b(?:thermal |better |new |home )insulation\b/,

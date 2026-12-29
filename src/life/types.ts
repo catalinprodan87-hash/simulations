@@ -85,7 +85,17 @@ export type LifeView = {
     share: number;
   };
   /** Euros a month. left = income - home - energy - living. */
-  money: { income: number; home: number; energy: number; living: number; left: number; savings: number; /** One-off costs paid on the way into this year (fees, a course, a move). */ oneOff?: number };
+  money: {
+    income: number; home: number; energy: number; living: number; left: number; savings: number;
+    /** One-off costs paid on the way into this year (fees, a course, a move). */
+    oneOff?: number;
+    /* The parts of `income` besides pay, and the maintenance inside `living`; each is left out when there is none. */
+    side?: number;
+    maintenanceIn?: number;
+    parentsHelp?: number;
+    letting?: number;
+    maintenanceOut?: number;
+  };
   /** Free hours a week. */
   free: number;
   /** The same, with a full-time week counted for someone out of work or too ill to work: those hours are no gain. Left out when equal to `free`. */
@@ -99,7 +109,7 @@ export type LifeView = {
 export type Ref = { number: LifeNumberId } | { indicator: string; level: 'romania' | 'bucharest' };
 
 export const EVENT_KINDS = [
-  'jobLost', 'jobFound', 'stillOut', 'partnerJobLost', 'partnerJobFound', 'partnerRetired', 'pensionFrozen', 'firstJob', 'retired', 'ill', 'stoppedWork', 'separated', 'metPartner', 'movedOut', 'childBorn',
+  'jobLost', 'jobFound', 'stillOut', 'partnerJobLost', 'partnerJobFound', 'partnerRetired', 'pensionFrozen', 'firstJob', 'retired', 'ill', 'stoppedWork', 'separated', 'metPartner', 'childBorn',
   'parentDied', 'partnerDied', 'childGrown', 'loanPaid', 'rentJump', 'sideClosed', 'debt', 'action', 'quiet',
 ] as const;
 export type EventKind = (typeof EVENT_KINDS)[number];

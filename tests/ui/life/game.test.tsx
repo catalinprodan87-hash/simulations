@@ -424,6 +424,14 @@ describe('2040', () => {
 
     act(() => updateSession(ID, { stage: 'end', year: 2040 }));
     press('Start a new life');
+    const ask = screen.getByRole('dialog', { name: 'Start a new life?' });
+    expect(ask).toHaveTextContent('your character, the story of your life up to 2040');
+    fireEvent.click(within(ask).getByRole('button', { name: 'Keep my life as it is' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(getSession(ID).life).toBeDefined();
+
+    press('Start a new life');
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Start a new life' }));
     expect(await screen.findByRole('button', { name: 'Create your character' })).toBeInTheDocument();
     expect(getSession(ID).life).toBeUndefined();
   });

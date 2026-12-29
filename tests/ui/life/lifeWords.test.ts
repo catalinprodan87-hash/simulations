@@ -1,6 +1,6 @@
 import type { Hundred, LifeView, Matter } from '../../../src/life/types';
 import { liveTo } from '../../../src/life/engine';
-import { amongTheHundred, household, inShort, monthTable, placeAmong, sinceStart, whoYouAre, withAndWithout } from '../../../src/ui/life/lifeWords';
+import { amongTheHundred, household, inShort, maintenancePaid, monthTable, otherIncome, placeAmong, sinceStart, whoYouAre, withAndWithout } from '../../../src/ui/life/lifeWords';
 import { moneyRefs } from '../../../src/ui/life/meterRefs';
 import { person, testContext } from '../../life/testNumbers';
 
@@ -18,6 +18,25 @@ describe('where the money of a month comes from', () => {
     const median = { number: 'pay.countryAverage' };
     expect(moneyRefs([view({}, { abroad: true })], person()).refs).toContainEqual(median);
     expect(moneyRefs([view()], person()).refs).not.toContainEqual(median);
+  });
+});
+
+describe('what is in a month besides pay', () => {
+  const with_ = (parts: Partial<LifeView['money']>) => {
+    const v = view();
+    return { ...v, money: { ...v.money, ...parts } };
+  };
+  it('names the parts of "other income" that this person has, and no others', () => {
+    expect(otherIncome(with_({}))).toBeUndefined();
+    expect(otherIncome(with_({ side: 200 }))).toBe('Other income is your side business.');
+    expect(otherIncome(with_({ parentsHelp: 90 }))).toBe('Other income is help from your parents.');
+    expect(otherIncome(with_({ side: 200, maintenanceIn: 100, letting: 300 }))).toBe(
+      'Other income is your side business, maintenance for your children and rent from your flat in Bucharest.',
+    );
+  });
+  it('says when basic costs include maintenance that is paid', () => {
+    expect(maintenancePaid(with_({}))).toBeUndefined();
+    expect(maintenancePaid(with_({ maintenanceOut: 152 }))).toBe('Basic costs include about €150 of maintenance you pay for children who live elsewhere.');
   });
 });
 
@@ -102,4 +121,5 @@ it('the money of a month adds up after rounding, in every year of many lives', (
 it('has a short form of every matter', () => {
   expect(inShort('home', view({ home: 'own' }))).toBe('Owned');
   expect(inShort('money', money(-60))).toBe('€60 short');
+  expect(inShort('money', money(-0.3))).toBe('€0 left');
 });

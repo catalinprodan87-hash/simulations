@@ -196,7 +196,7 @@ describe('all other changes', () => {
     await ready();
     await userEvent.click(button(/All other changes/));
     const list = document.getElementById('changes-others')!;
-    expect(within(list).getAllByRole('heading')).toHaveLength(17);
+    expect(within(list).getAllByRole('heading')).toHaveLength(18);
     expect(words(list)).toContain('Sell your flat and rentNot possible this year: You need to own your home first.');
     expect(client.tryIn).not.toHaveBeenCalled();
     await userEvent.click(within(list).getByRole('button', { name: /^Start a small business on the side Costs: €2,500 and 12 hours a week$/ }));

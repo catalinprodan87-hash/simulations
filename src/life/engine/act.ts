@@ -2,7 +2,7 @@
 import { quantile } from '../luck';
 import type { ActionId, LifeNumberId } from '../numbers';
 import { WORK_KINDS, type WorkKind } from '../types';
-import { about, eur, monthly, numbers, plain } from '../words';
+import { about, eur, isShort, monthly, numbers, plain } from '../words';
 import { luckyKind, payLevel } from './growth';
 import { familySize, freeHours, moneyOf, next, owns, paymentFor, priceIn, usedFree } from './money';
 import { AGAIN_AFTER, REMOTE_KINDS, type Events, type Run, type State } from './state';
@@ -21,7 +21,7 @@ export const KIND_WORDS: Record<WorkKind, string> = {
 /** Money an action costs, paid once. */
 const COSTS: Partial<Record<ActionId, LifeNumberId>> = {
   course: 'act.course.cost', insulate: 'act.insulate.cost', check: 'act.check.cost', side: 'act.side.cost',
-  hobby: 'act.hobby.cost', abroad: 'act.abroad.cost', smaller: 'act.smaller.cost', back: 'act.back.cost',
+  hobby: 'act.hobby.cost', abroad: 'act.abroad.cost', smaller: 'act.smaller.cost', moveOut: 'act.smaller.cost', back: 'act.back.cost',
 };
 /** Hours a week an action takes. A course and a side business make free time less; the others are a use of it. */
 const HOURS: Partial<Record<ActionId, LifeNumberId>> = {
@@ -42,16 +42,18 @@ export function buyPlan(run: Run, s: State): BuyPlan | string {
   const fees = (price * run.n('home.buyFees')) / 100;
   if (s.savings >= price + fees) return { price, deposit: price, fees, loan: 0, payment: 0 };
   const own = (price * run.n('loan.deposit')) / 100 + fees;
-  const saved = s.savings > 5 ? `have ${eur(s.savings)}` : 'have no savings';
-  if (s.savings < own) return `You need about ${eur(own)} of your own for the deposit and fees, and ${saved}.`;
+  /** What is missing, not what they have: both amounts could round to the same one. */
+  const lack = (needed: number) =>
+    s.savings <= 5 ? ', and have no savings' : `, ${needed - s.savings < 2.5 ? 'a little' : eur(needed - s.savings)} more than you have saved`;
+  if (s.savings < own) return `You need about ${eur(own)} of your own for the deposit and fees${lack(own)}.`;
   const years = Math.min(run.n('loan.years'), Math.floor(run.n('loan.maxAge') - s.age));
-  if (years < 1) return `A home loan must be paid back by age ${plain(run.n('loan.maxAge'))}, so you need the full ${eur(price + fees)}, and ${saved}.`;
+  if (years < 1) return `A home loan must be paid back by age ${plain(run.n('loan.maxAge'))}, so you need the full ${eur(price + fees)}${lack(price + fees)}.`;
   const m = moneyOf(run, s, s.i);
   const affordable = ((run.n('loan.maxShare') / 100) * (m.own + m.partner)) / paymentFor(run, 1, years);
   const loan = Math.min(price - (own - fees), affordable);
   const deposit = price - loan;
   if (s.savings < deposit + fees) {
-    return `On your income a bank lends ${about(loan)}, so you need ${eur(deposit + fees)} of your own, and ${saved}.`;
+    return `On your income a bank lends ${about(loan)}, so you need ${eur(deposit + fees)} of your own${lack(deposit + fees)}.`;
   }
   return { price, deposit, fees, loan, payment: paymentFor(run, loan, years) };
 }
@@ -116,6 +118,14 @@ function whyNotOwn(run: Run, s: State, id: ActionId): string | null {
       if (s.abroad) return 'You live abroad now.';
       if (s.tenure !== 'rent') return 'This is for people who rent.';
       return s.cheaper ? 'You already live in a cheaper flat.' : null;
+    case 'moveOut': {
+      if (s.abroad) return 'You live abroad now.';
+      if (s.tenure !== 'parents') return 'This is for people who live with their parents.';
+      const out = { ...s };
+      toRent(out);
+      const { left } = moneyOf(run, out, s.i);
+      return isShort(left) ? `You would be about ${eur(left)} short each month after rent, energy and basic costs.` : null;
+    }
     case 'insulate':
       if (s.abroad) return 'You live abroad now.';
       if (!owns(s)) return 'You need to own your home first.';
@@ -328,6 +338,10 @@ export function act(run: Run, s: State, id: ActionId, ev: Events): Outcome {
       s.cheaper = true;
       s.spot = 'cheaper';
       say(`You move to a cheaper flat nearby, at about ${eur(now().home)} a month.`, 'act.smaller.rent', 'act.smaller.cost', 'rent.titan');
+      return 'worked';
+    case 'moveOut':
+      toRent(s);
+      say(`You move out of your parents' home and rent a flat for ${about(now().home)} a month.`, 'act.smaller.cost', 'rent.titan', 'cost.adult', 'cost.energy');
       return 'worked';
     case 'insulate':
       s.insulated = true;

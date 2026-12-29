@@ -9,12 +9,15 @@ import { ConfidenceChip } from './ConfidenceChip';
 import { CONFIDENCE_LABELS } from './labels';
 import { futureTone } from './tone';
 import { useIsPhone } from './media';
+import { NewLifeSheet } from './NewLifeSheet';
 import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from './LoadError';
 
 /** The way into the life game: the largest thing on the page. With a life in memory it leads back to that one. */
 function LifeEntry({ id, futures }: { id: string; futures: SimulationData['manifest']['futures'] }) {
   const navigate = useNavigate();
-  const life = lifeInProgress(useSession(id));
+  const session = useSession(id);
+  const life = lifeInProgress(session);
+  const [asked, setAsked] = useState(false);
   const startAgain = () => {
     clearSession(id);
     navigate(`/sim/${id}/you`);
@@ -50,10 +53,11 @@ function LifeEntry({ id, futures }: { id: string; futures: SimulationData['manif
         </span>
       </Link>
       {life && (
-        <button type="button" className="entry__again" onClick={startAgain}>
+        <button type="button" className="entry__again" onClick={() => setAsked(true)}>
           Start a new life
         </button>
       )}
+      {asked && <NewLifeSheet session={session} onStart={startAgain} onClose={() => setAsked(false)} />}
     </div>
   );
 }

@@ -144,6 +144,12 @@
   cursor: pointer;
 }
 
+.entry__ask {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+
 .entry__world {
   margin: 48px 0 0;
   padding-top: 16px;

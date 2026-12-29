@@ -161,6 +161,15 @@ describe('rates match the numbers put in', () => {
     expect(chance([])).toBeCloseTo(mid('conceive.30to34') / 100, 9);
   });
 
+  it("the 100 lives move out of their parents' home as often as the number says, when they could pay for a flat; the reader does not", () => {
+    const ctx = flatContext({ 'cost.adult': 400, 'ordinary.partnerUnder40': 0, 'ordinary.buy': 0, 'ordinary.abroadUnder40': 0 });
+    const c = person({ age: 25, home: 'parents', savings: 2000 });
+    const left = (b: State, a: State) => (b.tenure === 'parents' ? a.tenure === 'rent' : null);
+    near(...rate(c, ctx, true, left, 1), mid('ordinary.leaveParents') / 100, 'moving out');
+    expect(rate(c, ctx, false, left, 5, 300)[0]).toBe(0);
+    expect(rate({ ...c, pay: 700 }, ctx, true, left, 1, 1000)[0]).toBe(0);
+  });
+
   it('the 100 lives: births, ordinary moves and deaths', () => {
     const couple = person({ age: 30, partner: true, partnerPay: 900, savings: 0 });
     const anyFamily = flatContext({ 'ordinary.birthFirst': 1, 'ordinary.birthSecond': 1, 'ordinary.birthThird': 1 });
