@@ -97,6 +97,13 @@ test('the amounts in a reason why something is not possible can be traced', asyn
   await page.keyboard.press('Escape');
   await expect(where.first()).toBeFocused();
   await where.first().scrollIntoViewIfNeeded();
+  // In line with the sentence above it, which keeps its focus ring inside the card.
+  const room = await where.first().evaluate((e) => {
+    const [link, card] = [e.getBoundingClientRect(), e.closest('.change--no')!.getBoundingClientRect()];
+    return { left: link.left - card.left, below: card.bottom - link.bottom };
+  });
+  expect(room.left).toBeGreaterThanOrEqual(12);
+  expect(room.below).toBeGreaterThanOrEqual(5);
   await expectTouchTargets(page);
   await expectNoHorizontalScroll(page);
   await expectHeadingsInOrder(page);
