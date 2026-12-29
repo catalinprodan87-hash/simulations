@@ -42,7 +42,8 @@ import {
   type Story,
 } from '../src/data/schema';
 import { levelForZoom } from '../src/sim/level';
-import { checkLife, checkPlace, checkThings } from './validate-life';
+import { PLACE_IDS } from '../src/life/numbers';
+import { checkCity, checkLife, checkPlace, checkThings } from './validate-life';
 import { MOOD_LABELS, POP_AGE_LABELS, POP_JOB_LABELS } from '../src/ui/labels';
 
 export const MAX_UPDATE_CHARS = 280;
@@ -588,7 +589,8 @@ export function inspectSimulation(dir: string, options: ValidateOptions = {}): I
       checkStory(futureFilePath(f, FUTURE_FILES.story.file), stories[f]!, { manifest, indicators: indicators[f], characters: characters[f] }, errors);
 
   // A calculated life is optional for a simulation. Once one of its files is there, the others are listed as not written yet.
-  const hasLife = Object.values(LIFE_FILES).some((f) => fs.existsSync(path.join(dir, f.path)));
+  const lifePaths = [LIFE_FILES.life.path, LIFE_FILES.things.path, LIFE_FILES.city.path, ...PLACE_IDS.map(LIFE_FILES.place.path)];
+  const hasLife = lifePaths.some((p) => fs.existsSync(path.join(dir, p)));
   const optional = <T>(rel: string, l: Loaded<T>) => {
     if (hasLife && l.status === 'absent') pending.push(rel);
     return ok(l);
@@ -597,8 +599,14 @@ export function inspectSimulation(dir: string, options: ValidateOptions = {}): I
   if (life) checkLife(life, refs, errors);
   const things = optional(LIFE_FILES.things.path, readFile(dir, LIFE_FILES.things.path, LIFE_FILES.things.schema, errors));
   if (things) checkThings(things, headlines, errors);
-  const place = optional(LIFE_FILES.place.path, readFile(dir, LIFE_FILES.place.path, LIFE_FILES.place.schema, errors));
-  if (place) checkPlace(place, errors);
+  const places = PLACE_IDS.flatMap((id) => {
+    const file = LIFE_FILES.place.path(id);
+    const place = optional(file, readFile(dir, file, LIFE_FILES.place.schema, errors));
+    if (place) checkPlace(id, place, errors);
+    return place ?? [];
+  });
+  const city = optional(LIFE_FILES.city.path, readFile(dir, LIFE_FILES.city.path, LIFE_FILES.city.schema, errors));
+  if (city) checkCity(city, headlines, places, errors);
 
   if (sources) {
     const cited = citedSourceIds([manifest, baseline, assumptions, life, reality, ...FUTURE_IDS.flatMap((f) => [indicators[f], headlines[f]])], sources.map((x) => x.id));

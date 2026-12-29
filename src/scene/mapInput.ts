@@ -1,5 +1,8 @@
 import type { CityThingDef, FutureId, Headline, Level, SimulationData, Year } from '../data/schema';
-import type { CityThing, LifeView, MapInput } from '../life/types';
+import type { PlaceId } from '../life/numbers';
+import type { CityThing, LifeView } from '../life/types';
+import { placeOf } from './placeNames';
+import type { MapYear } from './props';
 
 /*
  * The mood of the map: what one year's data does to the light, the air and the windows. It is a picture of the
@@ -34,10 +37,10 @@ function cityValue(sim: SimulationData, future: FutureId, indicator: string, yea
 
 const near = (level: Level) => level === 'bucharest' || level === 'romania';
 
-/** The objects that stand on the map in a year, newest first. One without its news item in the data is left out. */
-function thingsIn(headlines: Headline[], defs: CityThingDef[], future: FutureId, year: Year): CityThing[] {
+/** The objects that stand in a neighbourhood in a year, newest first. One without its news item in the data is left out. */
+function thingsIn(headlines: Headline[], defs: CityThingDef[], future: FutureId, year: Year, place: PlaceId): CityThing[] {
   return defs
-    .filter((d) => d.future === future && d.from <= year && year <= (d.to ?? Infinity))
+    .filter((d) => d.future === future && d.from <= year && year <= (d.to ?? Infinity) && (d.places?.includes(place) ?? true))
     .sort((a, b) => b.from - a.from)
     .flatMap((d) => {
       const h = headlines.find((x) => x.level === 'bucharest' && x.year === d.from && x.title === d.headline);
@@ -47,6 +50,13 @@ function thingsIn(headlines: Headline[], defs: CityThingDef[], future: FutureId,
 
 const homeDiffers = (a: LifeView, b: LifeView) => a.abroad !== b.abroad || (!a.abroad && a.home.spot !== b.home.spot);
 
+/** The life without changes, as far as this map can show it; otherwise the neighbourhood it is in. */
+function elsewhere(view: LifeView, without?: LifeView): Pick<MapYear, 'without' | 'withoutPlace'> {
+  if (!without || (view.abroad && without.abroad)) return {};
+  if (!without.abroad && placeOf(without) !== placeOf(view)) return { withoutPlace: placeOf(without) };
+  return homeDiffers(view, without) ? { without } : {};
+}
+
 /** Everything the map draws for one year of one life. */
 export function mapInput({ sim, things, tone, future, view, without }: {
   sim: SimulationData;
@@ -55,7 +65,7 @@ export function mapInput({ sim, things, tone, future, view, without }: {
   future: FutureId;
   view: LifeView;
   without?: LifeView;
-}): MapInput {
+}): MapYear {
   const { year } = view;
   const { headlines } = sim.futures[future];
   const news = headlines.filter((h) => h.year === year && near(h.level));
@@ -64,8 +74,8 @@ export function mapInput({ sim, things, tone, future, view, without }: {
     tone,
     year,
     view,
-    ...(without && homeDiffers(view, without) ? { without } : {}),
-    things: thingsIn(headlines, things, future, year),
+    ...elsewhere(view, without),
+    things: thingsIn(headlines, things, future, year, placeOf(view)),
     mood: {
       haze: hazeFrom(cityValue(sim, future, 'airQualityPm25', year)),
       lit: litFrom(cityValue(sim, future, 'energyPriceIndex', year)),

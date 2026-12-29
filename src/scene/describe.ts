@@ -1,5 +1,7 @@
 import type { Place } from '../data/schema';
 import type { HomeSpot, MapInput } from '../life/types';
+import { PLACE_NAMES } from './placeNames';
+import type { MapYear } from './props';
 
 const SPOT: Record<HomeSpot, string> = { start: 'the flat you started in', cheaper: 'a cheaper flat', bought: 'the flat you bought' };
 
@@ -10,21 +12,24 @@ function household({ partner, children }: MapInput['view']['household']): string
 }
 
 /** Whether the way to work or to classes is drawn, and what it is called. */
-export function commute({ view }: MapInput): string | null {
+export function commute({ view }: MapInput, by: Place['stop']['kind']): string | null {
   if (view.abroad) return null;
-  if (view.work.status === 'student') return 'Metro to classes';
-  return view.work.status === 'working' && !view.work.remote ? 'Metro to work' : null;
+  const name = by === 'metro' ? 'Metro' : 'Tram';
+  if (view.work.status === 'student') return `${name} to classes`;
+  return view.work.status === 'working' && !view.work.remote ? `${name} to work` : null;
 }
 
 /** The map in words, for readers who don't see it: the same things the picture shows, and nothing more. */
-export function describeMap(place: Place, input: MapInput): string {
-  const { view, without, things, mood, year } = input;
+export function describeMap(place: Place, input: MapYear): string {
+  const { view, without, withoutPlace, things, mood, year } = input;
+  const by = place.stop.kind;
   const out = [`A map of ${place.name} in ${year}.`];
   if (view.abroad) out.push('You live abroad. The map shows the home you left, with its windows dark.');
   else out.push(`Your home is yellow: ${SPOT[view.home.spot]}.`, household(view.household));
-  if (commute(input)) out.push(view.work.status === 'student' ? 'A yellow line shows your way to classes, by metro.' : 'A yellow line shows your way to work, by metro.');
+  if (commute(input, by)) out.push(`A yellow line shows your way to ${view.work.status === 'student' ? 'classes' : 'work'}, by ${by}.`);
   else if (!view.abroad && view.work.status === 'working') out.push('You work from home part of the week.');
   if (without) out.push(without.abroad ? 'Without your changes you would live abroad.' : 'A dashed outline shows where you would live without your changes.');
+  if (withoutPlace) out.push(`Without your changes you would live in another neighbourhood, ${PLACE_NAMES[withoutPlace]}. It is not on this map.`);
   const named = things.map((t) => `${t.label} (${t.isNew ? 'new this year' : `since ${t.headline.year}`})`);
   out.push(named.length ? `From the news, at example spots: ${named.join(', ')}.` : 'No news items stand on the map this year.');
   if (mood.heat) out.push('The light is hot: heat is in the news this year.');

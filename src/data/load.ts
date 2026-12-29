@@ -6,6 +6,7 @@ import {
   SIM_FILES,
   describeIssues,
   futureFilePath,
+  type City,
   type FutureData,
   type CityThingDef,
   type FutureId,
@@ -13,6 +14,7 @@ import {
   type Place,
   type SimulationData,
 } from './schema';
+import type { PlaceId } from '../life/numbers';
 
 /** Base URL of a simulation's data folder (served from public/simulations/<id>/). */
 export const simulationBaseUrl = (id: string) => `${import.meta.env.BASE_URL}simulations/${id}/`;
@@ -74,31 +76,42 @@ function cached<T>(cache: Map<string, Promise<T>>, id: string, load: (id: string
 
 const cache = new Map<string, Promise<SimulationData>>();
 const lifeCache = new Map<string, Promise<LifeBundle>>();
+const placeCache = new Map<string, Promise<Place>>();
+const cityCache = new Map<string, Promise<City>>();
 
 /** Forget cached loads (tests). */
 export const clearSimulationCache = () => {
-  cache.clear();
-  lifeCache.clear();
+  for (const c of [cache, lifeCache, placeCache, cityCache]) c.clear();
 };
 
 /** Load a simulation once per id; a failed load is evicted so the next call retries. */
 export const loadSimulation = (id: string): Promise<SimulationData> => cached(cache, id, fetchSimulation);
 
-/** The data of a calculated life. */
-export type LifeBundle = { life: LifeData; things: CityThingDef[]; place: Place };
+/** The data of a calculated life, without the maps: loadPlace and loadCity bring those when they are needed. */
+export type LifeBundle = { life: LifeData; things: CityThingDef[] };
 
 /** Load the life model's files, once per simulation. Rejects when one is missing or invalid. */
-export const loadLife = (id: string): Promise<LifeBundle> => cached(lifeCache, id, fetchLife);
+export const loadLife = (id: string): Promise<LifeBundle> =>
+  cached(lifeCache, id, async () => {
+    const [life, things] = await Promise.all([fetchNeeded(id, LIFE_FILES.life), fetchNeeded(id, LIFE_FILES.things)]);
+    return { life, things };
+  });
 
-async function fetchLife(id: string): Promise<LifeBundle> {
-  const base = simulationBaseUrl(id);
-  const need = async <S extends z.ZodTypeAny>(f: { path: string; schema: S }): Promise<z.infer<S>> => {
-    const data = await fetchJson(base, f.path, f.schema);
-    if (data === undefined) throw new Error(`${f.path} missing for simulation "${id}"`);
-    return data;
-  };
-  const [life, things, place] = await Promise.all([need(LIFE_FILES.life), need(LIFE_FILES.things), need(LIFE_FILES.place)]);
-  return { life, things, place };
+/** One neighbourhood of the 3D map, downloaded once. Rejects when it is missing or invalid; the next call tries again. */
+export const loadPlace = (simId: string, place: PlaceId): Promise<Place> =>
+  cached(placeCache, `${simId}/${place}`, async () => {
+    const found = await fetchNeeded(simId, { path: LIFE_FILES.place.path(place), schema: LIFE_FILES.place.schema });
+    if (found.id !== place) throw new Error(`${LIFE_FILES.place.path(place)} holds "${found.id}"`);
+    return found;
+  });
+
+/** The flat map of the whole city, downloaded once. Rejects when it is missing or invalid; the next call tries again. */
+export const loadCity = (simId: string): Promise<City> => cached(cityCache, simId, () => fetchNeeded(simId, LIFE_FILES.city));
+
+async function fetchNeeded<S extends z.ZodTypeAny>(id: string, f: { path: string; schema: S }): Promise<z.infer<S>> {
+  const data = await fetchJson(simulationBaseUrl(id), f.path, f.schema);
+  if (data === undefined) throw new Error(`${f.path} missing for simulation "${id}"`);
+  return data;
 }
 
 /** The simulation has no manifest: the id in the address is wrong or the simulation does not exist. */

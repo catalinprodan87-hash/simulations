@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { ACTION_IDS, THING_KINDS, type LifeNumberId } from '../life/numbers';
+import { ACTION_IDS, PLACE_IDS, THING_KINDS, type LifeNumberId, type PlaceId } from '../life/numbers';
 import { FIRST_YEAR, FUTURE_IDS, LAST_YEAR, YEARS, type FutureId, type Year } from './years';
 
 /*
@@ -318,14 +318,20 @@ export const CityThingDefSchema = z.object({
   to: z.number().int().min(FIRST_YEAR).max(LAST_YEAR).optional(),
   /** Exact title of the headline; its year is `from`. */
   headline: nonEmpty,
+  /** The neighbourhoods it stands in. Left out: in all of them. */
+  places: z.array(z.enum(PLACE_IDS)).min(1).optional(),
 });
 export type CityThingDef = z.infer<typeof CityThingDefSchema>;
 
 const metres = z.tuple([z.number().finite(), z.number().finite()]);
+const sector = z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5), z.literal(6)]);
+const stopKind = z.enum(['metro', 'tram']);
 /** places/<id>.json: a neighbourhood prepared from OpenStreetMap, in metres from its centre (x east, y north). */
 export const PlaceSchema = z.object({
-  id: nonEmpty,
+  id: z.enum(PLACE_IDS),
   name: nonEmpty,
+  /** The sector of Bucharest it is in. */
+  sector,
   attribution: nonEmpty,
   centre: lngLat,
   buildings: z.array(z.object({ ring: z.array(metres).min(3), height: z.number().positive() })),
@@ -334,15 +340,47 @@ export const PlaceSchema = z.object({
   water: z.array(z.array(metres).min(3)),
   /** Index of the example building for each home spot. */
   homes: z.object({ start: z.number().int().min(0), cheaper: z.number().int().min(0), bought: z.number().int().min(0) }),
-  metro: metres,
+  /** The nearest public transport in the picture. Not every neighbourhood has a metro. */
+  stop: z.object({ kind: stopKind, name: nonEmpty, at: metres }),
 });
 export type Place = z.infer<typeof PlaceSchema>;
+
+/** One metro line, or a section of one that opens later, as drawn on the city view. */
+export const CityLineSchema = z.object({
+  id: nonEmpty,
+  /** What is on the sign: M1, M6. A later section has the name of its line. */
+  name: nonEmpty,
+  colour: z.string().regex(/^#[0-9a-f]{6}$/),
+  /** Track two lines share is the same list of points in both. */
+  paths: z.array(z.array(metres).min(2)).min(1),
+  /** In the order trains stop; a branch comes last. A later section starts at the station it grows from. */
+  stations: z.array(z.object({ name: nonEmpty, at: metres })).min(2),
+  /** Left out for what is running in 2026. Otherwise the futures in which it opens; in any other it never does. */
+  opens: z.array(z.object({ future: futureId, year: z.number().int().min(FIRST_YEAR).max(LAST_YEAR), /** Exact title of a Bucharest headline of that year. */ headline: nonEmpty })).min(1).optional(),
+  /** Drawn by hand from published station lists, because it is not built yet: the way it runs is not exact. */
+  approximate: z.literal(true).optional(),
+});
+/** city.json: Bucharest from above, in metres from `centre` (x east, y north). */
+export const CitySchema = z.object({
+  attribution: nonEmpty,
+  centre: lngLat,
+  /** Lakes and wide water, as shapes; the Dâmbovița, as lines. */
+  water: z.array(z.array(metres).min(3)),
+  river: z.array(z.array(metres).min(2)),
+  lines: z.array(CityLineSchema),
+  /** The six neighbourhoods, as in their own files. */
+  places: z.array(z.object({ id: z.enum(PLACE_IDS), name: nonEmpty, sector, at: metres, stop: z.object({ kind: stopKind, name: nonEmpty }) })),
+});
+export type CityLine = z.infer<typeof CityLineSchema>;
+export type City = z.infer<typeof CitySchema>;
 
 /** Data of a calculated life. Loaded only by the screens that need it. */
 export const LIFE_FILES = {
   life: { path: 'life.json', schema: LifeDataSchema },
   things: { path: 'city-things.json', schema: z.array(CityThingDefSchema) },
-  place: { path: 'places/titan.json', schema: PlaceSchema },
+  city: { path: 'city.json', schema: CitySchema },
+  /** One file for each neighbourhood; only the one on show is downloaded. */
+  place: { path: (id: PlaceId) => `places/${id}.json`, schema: PlaceSchema },
 } as const;
 
 export const futureFilePath = (future: FutureId, file: string) => `futures/${future}/${file}`;

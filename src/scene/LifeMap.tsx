@@ -56,7 +56,7 @@ function SceneMap({ place, input, insets, focus, onThing, onHome, onLost, onFail
   // A screen may hand over a fresh but equal object on every render: the town is only redrawn when the year differs.
   const same = JSON.stringify(input);
   const year = useMemo(() => input, [same]);
-  const items = useMemo(() => labelItems(year), [year]);
+  const items = useMemo(() => labelItems(year, place.stop), [year, place]);
   const aim = JSON.stringify(focus);
 
   const now = useRef({ onThing, onHome, onLost, onFail, things: year.things });
