@@ -64,7 +64,7 @@ export function EndScreen(props: ScreenProps) {
       <div className="end">
         <p className="end__year" aria-hidden="true">{LAST_YEAR}</p>
         <h1 className="end__title" ref={heading} tabIndex={-1}>
-          <span className="visually-hidden">{LAST_YEAR}. </span>{whoYouAre(now)}
+          <span className="visually-hidden">{LAST_YEAR}.</span> {whoYouAre(now)}
         </h1>
         <p className="end__world">
           This was {mine.title}. A possible life, not a prediction or advice. <Link to={`/sim/${simId}/about`}>How this works</Link>
@@ -106,7 +106,7 @@ export function EndScreen(props: ScreenProps) {
                 <li key={y} className="story-year">
                   {y === LAST_YEAR ? <span className="story-year__when">{y}</span> : (
                     <button type="button" className="story-year__when" onClick={() => lookAt(simId, y)}>
-                      <span className="visually-hidden">Look at </span>{y}
+                      <span className="visually-hidden">Look at</span> {y}
                     </button>
                   )}
                   <div className="story-year__what">

@@ -63,8 +63,10 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
     setPlaying(false);
     sheet.current?.back();
   }, []);
+  const clock = useRef<ReturnType<typeof setInterval>>();
   const step = useCallback(() => {
     if (!goOn()) return true;
+    clearInterval(clock.current);
     setPlaying(false);
     setStopped(getSession(simId).year);
     sheet.current?.open();
@@ -77,11 +79,11 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
 
   useEffect(() => {
     if (!playing) return;
-    const timer = setInterval(step, PLAY_MS);
+    clock.current = setInterval(step, PLAY_MS);
     const hide = () => document.hidden && pause();
     document.addEventListener('visibilitychange', hide);
     return () => {
-      clearInterval(timer);
+      clearInterval(clock.current);
       document.removeEventListener('visibilitychange', hide);
     };
   }, [playing, step, pause]);
@@ -92,24 +94,30 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
     if (open && playing) pause();
   }, [open, playing, pause]);
 
+  /** Where the focus goes once the next screen stands. */
+  const afterwards = useRef<() => void>();
+  useEffect(() => {
+    afterwards.current?.();
+    afterwards.current = undefined;
+  });
+
   // What a tap on the map opens takes the place of the year in the panel; closing it goes back to what was tapped.
   const from = useRef<HTMLElement | null>(null);
   const card = opened !== undefined;
-  const hadCard = useRef(false);
-  useEffect(() => {
-    if (card) {
-      if (!hadCard.current) from.current = document.activeElement?.closest<HTMLElement>('.maplabels') ? (document.activeElement as HTMLElement) : null;
-      sheet.current?.open();
-    }
-    hadCard.current = card;
+  // Before the card takes the focus.
+  useLayoutEffect(() => {
+    if (!card) return;
+    const active = document.activeElement as HTMLElement | null;
+    from.current = active?.closest('.maplabels') ? active : null;
+    sheet.current?.open();
   }, [card]);
   const closeCard = () => {
     onClose();
-    requestAnimationFrame(() => {
+    afterwards.current = () => {
       from.current?.focus({ preventScroll: true });
       // Tapped on the picture itself, gone, or under the open sheet: the year takes the focus.
       if (!from.current || document.activeElement !== from.current) heading.current?.focus({ preventScroll: true });
-    });
+    };
   };
 
   // The map keeps its subject in the part that nothing covers.
@@ -135,7 +143,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
     setAsked(false);
     setStopped(undefined);
     // After the question has closed and given its focus back.
-    requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }));
+    afterwards.current = () => heading.current?.focus({ preventScroll: true });
   };
 
   const what = shown === FIRST_YEAR ? 'Nothing has happened yet.' : record.events.map((e) => e.text).join(' ');
