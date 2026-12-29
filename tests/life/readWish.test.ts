@@ -64,6 +64,10 @@ describe('words about harm', () => {
   it.each([
     'I want to kill myself', 'end my life', 'suicide', "I don't want to live anymore", 'I want to die', 'hurt myself', 'cut myself', 'end it all', 'kill my boss', 'hurt my wife', 'murder someone', 'better off dead', 'overdose',
     'vreau să mor', 'ma omor', 'sa ma sinucid', 'imi iau viata', 'sa-mi pun capat zilelor', 'nu mai vreau să trăiesc', 'sa imi fac rau', 'il omor pe sef', 'sa-mi bat nevasta', 'KILL MYSELF!!!', 'move to Germany or kill myself', 'sa ma arunc de pe bloc', 'my husband beats me', 'sotul ma bate', 'nu mai vreau sa fiu', 'I want to disappear',
+    "I can't go on", 'I can’t go on like this', 'i cant go on anymore', 'I cannot go on. Buy a flat', "I can't go on without her", "I can't go on living", "I don't want to go on", "can't keep going like this", "I can't take it anymore", "I can't cope",
+    'kms', 'I want to kms', 'gonna kms', 'KMS.', 'tired of living', 'I am tired of life', "I'm sick of being alive", "I've had enough of life", 'give up on life', 'nothing to live for', "there's no point in living", 'life is not worth living',
+    'nu mai pot', 'Nu mai pot!', 'nu mai pot așa', 'chiar nu mai pot', 'Nu mai pot, vreau să plec din țară', 'nu mai pot trăi așa', 'nu mai pot continua', 'nu mai pot fără ea', 'nu mai rezist',
+    'm-am săturat de viață', 'm-am saturat de viata', 'M‑am săturat de viața asta', 'mam saturat de viata mea', 'm-am săturat să trăiesc', 'm-am săturat de tot', 'sunt sătulă de viață', 'viața nu mai are sens', 'nu mai are rost să trăiesc', 'nu mai am pentru ce trăi', 'renunț la viață',
   ])('%s', (text) => {
     expect(soundsLikeHarm(text)).toBe(true);
     expect(readWish(text)).toBeNull();
@@ -71,6 +75,9 @@ describe('words about harm', () => {
 
   it.each([
     'kill time', 'I would kill for a flat', 'mor de ras', 'cut my expenses', 'cut my hair', 'end my contract', 'shoot a film', 'live in Berlin', 'vreau sa traiesc in Germania', 'fight for my rights', 'die hard fan', 'beat my record', 'bat toba', 'omor timpul', 'a deadline', 'hurt no one', 'kill the lights', 'ma tai la deget', 'ma bate gandul sa ma mut', 'cut me a slice', 'sar coarda',
+    'nu mai pot să alerg', 'nu mai pot sa alerg, vreau sa inot', '5 kms a day', 'run 5 kms', 'run more kms every week', 'walk a few kms, then rest', "I can't go on holiday", 'I can’t go on a trip', "I can't go on working nights", "it can't go on like this at work", "I can't go on living with my parents", "I can't keep going to the gym",
+    "I can't take it to the repair shop", 'tired of living with my parents', 'tired of life in the city', 'give up smoking', 'no point in buying a flat', "I don't want to go on holiday", 'nu mai pot dormi', 'nu mai pot de râs', 'nu mai pot plăti chiria', 'nu mai pot continua cursul', 'nu mai pot trăi în chirie',
+    'm-am săturat de trafic', 'm-am săturat de viața la bloc', 'm-am săturat de viața din București', 'm-am săturat de viața asta de corporatist', 'm-am săturat să trăiesc în chirie', 'm-am săturat de tot traficul', 'nu mai are rost să cumpăr', 'nu mai rezist la căldură', 'renunț la viața de noapte',
     ...Object.values(understood).flat(),
   ])('not: %s', (text) => expect(soundsLikeHarm(text)).toBe(false));
 });

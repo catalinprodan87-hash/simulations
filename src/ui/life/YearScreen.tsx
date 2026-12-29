@@ -10,6 +10,7 @@ import { actionTitle } from '../../life/actions';
 import { liveTo } from '../../life/engine';
 import { MATTER_LABELS, describe } from '../../life/meters';
 import { againFrom, getSession, lookAt, nextYear, updateSession } from '../../life/session';
+import { beforeYear } from '../../life/choices';
 import type { Choices, LifeView, Matter } from '../../life/types';
 import type { Insets } from '../../scene/props';
 import { Sheet } from '../Sheet';
@@ -136,7 +137,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
   const [taken, setTaken] = useState({ left: 0, bottom: 0 });
   useEffect(() => onInsets({ top, right: 0, ...taken }), [top, taken, onInsets]);
 
-  const past = useMemo<Choices>(() => Object.fromEntries(Object.entries(choices).filter(([y]) => Number(y) < shown)), [choices, shown]);
+  const past = useMemo(() => beforeYear(choices, shown), [choices, shown]);
   const chosen = choices[shown];
 
   const startAgain = () => {

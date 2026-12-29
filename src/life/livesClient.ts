@@ -4,6 +4,7 @@
  */
 import type { FutureId, LifeData, SimulationData, Year } from '../data/schema';
 import { optionsIn } from './actions';
+import { beforeYear } from './choices';
 import type { ToWorker } from './livesWorker';
 import type { ActionId } from './numbers';
 import { answer, best, type Question } from './suggest';
@@ -35,8 +36,12 @@ type Job = {
   waiting: { resolve: (a: Answer) => void; reject: (e: unknown) => void }[];
 };
 
-/** A worker that says nothing for this long is given up. One action takes well under a second, also on a slow phone. */
-const SILENCE_MS = 15_000;
+/**
+ * A worker that says nothing for this long after a question is given up. One action takes well under a second, also on a slow
+ * phone; a worker that has answered before is slow rather than broken, and gets more time.
+ */
+const FIRST_ANSWER_MS = 3_000;
+const NEXT_ANSWER_MS = 15_000;
 /** A whole life in three futures needs under 1,000. */
 const MOST_REMEMBERED = 3000;
 
@@ -55,6 +60,7 @@ export function createLivesClient(sim: SimulationData, life: LifeData): LivesCli
   let running: Job | undefined;
   let latest = '';
   let worker: Worker | undefined;
+  let answered = false;
   let told = new Set<FutureId>();
   let inPage = typeof Worker === 'undefined';
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -62,6 +68,7 @@ export function createLivesClient(sim: SimulationData, life: LifeData): LivesCli
   function endWorker() {
     worker?.terminate();
     worker = undefined;
+    answered = false;
     told = new Set();
     clearTimeout(timer);
   }
@@ -91,6 +98,7 @@ export function createLivesClient(sim: SimulationData, life: LifeData): LivesCli
           w.onmessage = (e: MessageEvent<Answer>) => {
             if (w !== worker || !running) return;
             clearTimeout(timer);
+            answered = true;
             done(running, e.data);
           };
           w.onmessageerror = () => giveUp(w);
@@ -103,7 +111,7 @@ export function createLivesClient(sim: SimulationData, life: LifeData): LivesCli
         const context = told.has(question.future) ? undefined : ctx(question.future);
         w.postMessage({ question, context } satisfies ToWorker);
         told.add(question.future);
-        timer = setTimeout(() => giveUp(w), SILENCE_MS);
+        timer = setTimeout(() => giveUp(w), answered ? NEXT_ANSWER_MS : FIRST_ANSWER_MS);
         return;
       } catch {
         endWorker();
@@ -144,13 +152,13 @@ export function createLivesClient(sim: SimulationData, life: LifeData): LivesCli
 
   /** What a question about a year depends on: only the choices of the years before it. */
   function about(l: Life, choices: Choices, year: Year) {
-    const before = Object.fromEntries(Object.entries(choices).filter(([y]) => Number(y) < year)) as Choices;
-    return { before, moment: JSON.stringify([l, before, year]) };
+    const earlier = beforeYear(choices, year);
+    return { earlier, moment: JSON.stringify([l, earlier, year]) };
   }
 
   const tryOne = (future: FutureId, l: Life, choices: Choices, year: Year, action: ActionId, first: boolean) => {
-    const { before, moment } = about(l, choices, year);
-    return ask({ kind: 'try', future, life: l, choices: before, year, action }, `${future} ${action} ${moment}`, moment, first) as Promise<TriedAction>;
+    const { earlier, moment } = about(l, choices, year);
+    return ask({ kind: 'try', future, life: l, choices: earlier, year, action }, `${future} ${action} ${moment}`, moment, first) as Promise<TriedAction>;
   };
 
   return {

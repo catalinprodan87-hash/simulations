@@ -82,9 +82,10 @@ function Changes(props: SuggestionsProps) {
         <button type="button" className="change__link" aria-expanded={how} aria-controls="changes-how" onClick={() => setHow(!how)}>How is this counted?</button>
         <div id="changes-how" className="changes__how" hidden={!how}>
           <p>
-            Every change is tried on 100 lives like yours: the same life and luck with and without it, until 2040, compared by what matters to you. Chance
-            plays a part, so a difference of less than about 10 lives between two changes says little.
+            To test a change, the app takes your life as it is this year and plays 100 ways it can go on, with the change and without it, with the same
+            luck. It compares them by what matters to you. Chance plays a part, so a difference of less than about 10 lives between two changes says little.
           </p>
+          <p>These lives also make ordinary decisions, as often as people do, and can end before 2040.</p>
           <p>
             The result is the average over all the years left to 2040, so something that lasts only a short time counts for less when many years are left.
           </p>

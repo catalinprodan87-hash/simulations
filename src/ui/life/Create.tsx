@@ -4,6 +4,7 @@
  */
 import { useEffect, useRef, type RefObject } from 'react';
 import { Link } from 'react-router-dom';
+import { newSeed } from '../../life/luck';
 import { beginLife, updateSession, useSession } from '../../life/session';
 import type { FutureId, SimulationData } from '../../data/schema';
 import { YEARS } from '../../data/schema';
@@ -18,13 +19,6 @@ export { randomCharacter } from './randomCharacter';
 
 const indexOf = (id: QuestionId) => QUESTIONS.findIndex((q) => q.id === id);
 const firstOpen = (d: Draft): QuestionId => asked(d).find((q) => !answered(d, q.id))?.id ?? 'matters';
-
-function newSeed(): string {
-  if (typeof globalThis.crypto?.getRandomValues === 'function') {
-    return Array.from(globalThis.crypto.getRandomValues(new Uint32Array(3)), (n) => n.toString(36)).join('-');
-  }
-  return `${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
-}
 
 export function Create({ simId, sim }: { simId: string; sim: SimulationData }) {
   const s = useSession(simId);

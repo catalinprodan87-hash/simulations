@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { ACTION_IDS, THING_KINDS, type LifeNumberId } from '../life/numbers';
+import { FIRST_YEAR, FUTURE_IDS, LAST_YEAR, YEARS, type FutureId, type Year } from './years';
 
 /*
  * Data shapes for a simulation in the Simulations shell (spec §8).
@@ -7,11 +8,8 @@ import { ACTION_IDS, THING_KINDS, type LifeNumberId } from '../life/numbers';
  * the validator, not zod, checks that every year is present so its messages stay specific.
  */
 
-export const FIRST_YEAR = 2026;
-export const LAST_YEAR = 2040;
-export const YEARS: readonly number[] = Array.from({ length: LAST_YEAR - FIRST_YEAR + 1 }, (_, i) => FIRST_YEAR + i);
+export { FIRST_YEAR, FUTURE_IDS, LAST_YEAR, YEARS, type FutureId, type Year };
 
-export const FUTURE_IDS = ['ai-boom', 'fractured', 'managed'] as const;
 export const LEVELS = ['world', 'romania', 'bucharest'] as const;
 export const CONFIDENCE = ['projection', 'estimate', 'speculative'] as const;
 
@@ -25,11 +23,8 @@ export const KEY_INDICATORS = [
   'conflictIntensity',
 ] as const;
 
-export type FutureId = (typeof FUTURE_IDS)[number];
 export type Level = (typeof LEVELS)[number];
 export type Confidence = (typeof CONFIDENCE)[number];
-/** A simulated year, 2026–2040. */
-export type Year = number;
 
 const futureId = z.enum(FUTURE_IDS);
 const level = z.enum(LEVELS);

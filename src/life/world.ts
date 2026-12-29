@@ -1,6 +1,7 @@
 /* What the life model needs from one future: its city numbers and the personal numbers. */
 import { getSeries } from '../data/query';
-import { YEARS, type FutureId, type Level, type LifeData, type SimulationData } from '../data/schema';
+import type { FutureId, Level, LifeData, SimulationData } from '../data/schema';
+import { YEARS } from '../data/years';
 import { ACTION_IDS, LIFE_NUMBER_IDS, actionNumberIds, type ActionId } from './numbers';
 import type { CityWorld, LifeContext, LifeNumbers } from './types';
 

@@ -1,6 +1,6 @@
 /* What the reader can choose in a year: whether it is possible, its name, what it costs and why it comes up now. */
-import { FIRST_YEAR, type Year } from '../data/schema';
-import { KIND_WORDS, hoursId, lessFree, whyNot } from './engine/act';
+import { FIRST_YEAR, type Year } from '../data/years';
+import { KIND_WORDS, whyNot } from './engine/act';
 import { conceiveId, illnessId } from './engine/chances';
 import { stateAt } from './engine/run';
 import { describe } from './meters';
@@ -41,12 +41,6 @@ export function actionTitle(id: ActionId, view: LifeView): string {
     case 'back': return 'Move back to Bucharest';
     case 'hobby': return 'Take a hobby course';
   }
-}
-
-/** Hours a week an action asks for, or null. `lessFree`: they make free time less (a course, a side business); otherwise they are a use of it. */
-export function actionHours(id: ActionId, ctx: LifeContext): { hours: number; lessFree: boolean } | null {
-  const hours = hoursId(id);
-  return hours ? { hours: ctx.numbers[hours]?.mid ?? 0, lessFree: lessFree(id) } : null;
 }
 
 type Said = { text: string; refs: Ref[] };

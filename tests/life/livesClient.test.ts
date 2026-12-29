@@ -19,6 +19,8 @@ class FakeWorker {
   static made: FakeWorker[] = [];
   /** 'fails' never starts; 'crashes' stops at the third question; 'silent' never answers. */
   static mode: 'works' | 'refuses' | 'fails' | 'crashes' | 'silent' = 'works';
+  /** How long each answer takes, one after the other; the last one counts for all that follow. */
+  static takes = [0];
   onmessage: ((e: { data: unknown }) => void) | null = null;
   onerror: ((e: unknown) => void) | null = null;
   onmessageerror: (() => void) | null = null;
@@ -38,7 +40,7 @@ class FakeWorker {
       if (this.ended || mode === 'silent') return;
       if (mode === 'fails' || (mode === 'crashes' && this.asked.length === 3)) return this.onerror?.({ preventDefault() {} });
       this.onmessage?.({ data: structuredClone(answer(question, this.contexts.get(question.future)!)) });
-    });
+    }, FakeWorker.takes[Math.min(this.asked.length, FakeWorker.takes.length) - 1]);
   }
   terminate() {
     this.ended = true;
@@ -48,6 +50,7 @@ class FakeWorker {
 beforeEach(() => {
   FakeWorker.made = [];
   FakeWorker.mode = 'works';
+  FakeWorker.takes = [0];
 });
 afterEach(() => void vi.unstubAllGlobals());
 
@@ -145,18 +148,42 @@ describe('asking', () => {
     expect(FakeWorker.made).toHaveLength(2);
   });
 
-  it('goes on in the page when the worker never answers', async () => {
-    FakeWorker.mode = 'silent';
-    vi.useFakeTimers();
-    try {
+  describe('a worker that says nothing', () => {
+    beforeEach(() => void vi.useFakeTimers());
+    afterEach(() => void vi.useRealTimers());
+
+    it('is given up after about 3 seconds when it never answered, and the page goes on', async () => {
+      FakeWorker.mode = 'silent';
       const client = make();
-      const p = client.tryIn('fractured', life, {}, 2027, 'raise');
-      await vi.advanceTimersByTimeAsync(60_000);
-      expect(await p).toEqual(tryAction(life, ctx, {}, 2027, 'raise'));
+      const p = client.suggest('fractured', life, {}, 2027);
+      await vi.advanceTimersByTimeAsync(2_900);
+      expect(FakeWorker.made[0].ended).toBe(false);
+      await vi.advanceTimersByTimeAsync(300);
       expect(FakeWorker.made[0].ended).toBe(true);
-    } finally {
-      vi.useRealTimers();
-    }
+      expect(await p).toEqual(suggest(life, ctx, {}, 2027));
+    });
+
+    it('is kept on a slow phone: many answers that together take long, or one that takes long after others came', async () => {
+      FakeWorker.takes = [2_500, 2_500, 8_000, 2_500];
+      const client = make();
+      const p = client.suggest('fractured', life, {}, 2027);
+      await vi.advanceTimersByTimeAsync(90_000);
+      expect(await p).toEqual(suggest(life, ctx, {}, 2027));
+      expect(FakeWorker.made).toHaveLength(1);
+      expect(FakeWorker.made[0].ended).toBe(false);
+    });
+
+    it('is given up in the end when it stops answering', async () => {
+      const client = make();
+      const first = client.tryIn('fractured', life, {}, 2027, 'raise');
+      await vi.advanceTimersByTimeAsync(10);
+      await first;
+      FakeWorker.mode = 'silent';
+      const p = client.tryIn('fractured', life, {}, 2028, 'raise');
+      await vi.advanceTimersByTimeAsync(16_000);
+      expect(await p).toEqual(tryAction(life, ctx, {}, 2028, 'raise'));
+      expect(FakeWorker.made[0].ended).toBe(true);
+    });
   });
 });
 

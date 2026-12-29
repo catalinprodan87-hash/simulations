@@ -29,7 +29,7 @@ const Key = ({ look }: { look: (typeof PARTS)[number][1] }) => <i className={`ta
 export function Legend() {
   return (
     <p className="changes__legend">
-      Out of 100 lives like yours, by 2040:{' '}
+      Out of 100 lives like yours, on average over the years to 2040:{' '}
       <span><Key look="closer" />closer to what matters to you,</span> <span><Key look="same" />about the same,</span>{' '}
       <span><Key look="further" />further away.</span>
     </p>

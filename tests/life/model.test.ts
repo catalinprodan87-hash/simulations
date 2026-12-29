@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { FUTURE_IDS } from '../../src/data/schema';
-import { actionCosts, actionHours, actionTitle, actionWhy, optionsIn } from '../../src/life/actions';
+import { actionCosts, actionTitle, actionWhy, optionsIn } from '../../src/life/actions';
 import { hundred, liveTo, tryAction } from '../../src/life/engine';
 import { luck } from '../../src/life/luck';
 import { describe as inWords, score } from '../../src/life/meters';
@@ -250,13 +250,10 @@ describe('a working life', () => {
       const years = liveTo({ character: person(), seed: 'a' }, ctx, { 2026: id }, 2028);
       expect(years[1].action!.result).toBe('worked');
       expect(years.map((r) => r.view.free)).toEqual(Array(3).fill(years[0].view.free));
-      expect(actionHours(id, ctx)!.lessFree).toBe(false);
       const busy = { ...ctx, numbers: { ...ctx.numbers, 'time.personal': { ...ctx.numbers['time.personal'], mid: 101 } } };
       const option = optionsIn({ character: person(), seed: 'a' }, busy, {}, 2026).find((o) => o.id === id)!;
       expect(option.reason).toMatch(/^It takes about \d.* hours a week, and you have \d.* free\.$/);
     }
-    expect(actionHours('course', ctx)).toEqual({ hours: 6, lessFree: true });
-    expect(actionHours('raise', ctx)).toBeNull();
   });
 
   it('a club ends, and says so, when no free time is left for it', () => {

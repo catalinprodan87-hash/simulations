@@ -1,6 +1,7 @@
 /* Asks the lives client and hands the answer to a card, never one that belongs to another year or person. */
 import { useEffect, useState } from 'react';
 import type { FutureId, Year } from '../../data/schema';
+import { beforeYear } from '../../life/choices';
 import type { LivesClient, TriedAction } from '../../life/livesClient';
 import type { ActionId } from '../../life/numbers';
 import type { Choices, Life, Suggestion } from '../../life/types';
@@ -14,8 +15,7 @@ export const SETTLE_MS = 450;
 
 /** The same question has the same key: choices of this year and later ones are not part of it. */
 export function questionKey({ life, choices, year }: Omit<Asked, 'client'>, ...more: string[]): string {
-  const before = Object.entries(choices).filter(([y]) => Number(y) < year);
-  return JSON.stringify([life, before, year, ...more]);
+  return JSON.stringify([life, beforeYear(choices, year), year, ...more]);
 }
 
 function useAnswer<T>(key: string | null, client: LivesClient, ask: () => Promise<T>, settle = 0): [Answered<T>, () => void] {
