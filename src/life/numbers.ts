@@ -34,11 +34,12 @@ export const LIFE_NUMBERS = {
   'pay.public': ppl(MONTH, 'Net full-time pay in Bucharest, public administration'),
   'pay.womenGap': avg('%', "How much lower women's average pay is than men's in Romania"),
   'pay.pensionShare': avg('%', 'First state pension as a share of the last net pay'),
+  'pay.pensionGrowthPass': avg('%', 'Share of the growth in real pay that reaches pensions already being paid'),
   'pay.benefit': avg(MONTH, 'Unemployment benefit'),
   'pay.benefitMonths': avg('months', 'How long unemployment benefit is paid'),
   'pay.growthPass': avg('%', 'Share of the growth in GDP per person that reaches real pay'),
-  'pay.aiDrag': avg('%', 'Change in pay when tasks done by machines rise by 10 points, for work fully exposed to them (minus = lower)'),
-  'pay.yearLuck': ppl('%', "How one person's real pay moves in a year, compared with the average for that work"),
+  'pay.aiDrag': avg('%', 'Change in pay when tasks done by machines rise by 10 points, for each 100 points of exposure above the average of all work (below the average: the other way; minus = lower)'),
+  'pay.yearLuck': ppl('%', "How one person's real pay moves in a year, compared with the average for that work (drawn afresh each year)"),
   'exposure.office': avg('%', 'Share of the tasks in office work that AI and machines could take over'),
   'exposure.tech': avg('%', 'The same, IT and engineering'),
   'exposure.trades': avg('%', 'The same, construction, repair and manufacturing'),
@@ -54,7 +55,7 @@ export const LIFE_NUMBERS = {
   'jobLoss.over50': avg('times', 'Risk from 50, compared with the average'),
   'jobLoss.public': avg('times', 'Risk in public administration, education and health, compared with the average'),
   'jobLoss.unemploymentPass': avg('%', 'Rise in the risk when unemployment rises by 10% of its level (3.0 to 3.3)'),
-  'jobLoss.aiPass': avg('%', 'Rise in the risk when tasks done by machines rise by 10 points, for work fully exposed to them'),
+  'jobLoss.aiPass': avg('%', 'Rise in the risk when tasks done by machines rise by 10 points, for each 100 points of exposure above the average of all work (below the average: the other way)'),
   'jobFind.year': avg('%', 'People out of work who find work within a year'),
   'jobFind.over50': avg('times', 'The same from 50, compared with the average'),
   'jobFind.unemploymentPass': avg('%', 'Fall in the chance when unemployment rises by 10% of its level'),
@@ -67,7 +68,8 @@ export const LIFE_NUMBERS = {
   // ---------------------------------------------------------------- costs
   'cost.adult': avg(MONTH, 'Basic living costs of the first adult, without rent, loan and energy'),
   'cost.secondAdult': avg('%', "A second adult's basic costs, as a share of the first's"),
-  'cost.child': avg('%', "A child's basic costs, as a share of the first adult's"),
+  'cost.child': avg('%', "A child's basic costs after the state child allowance, as a share of the first adult's"),
+  'cost.leastShare': avg('%', 'What people live on when they have no money left, as a share of the basic living costs'),
   'cost.energy': avg(MONTH, 'Energy bill of a two-room flat in 2026'),
   'cost.ownHome': avg(MONTH, 'Building costs, repairs, tax and insurance of a flat you own'),
   'cost.withParents': avg(MONTH, 'What an adult living with parents pays towards the home'),
@@ -89,6 +91,8 @@ export const LIFE_NUMBERS = {
   'loan.maxShare': avg('%', 'Largest share of net income the monthly payment may take'),
   'loan.maxAge': avg('years', 'Oldest age at which the loan must be paid back'),
   'loan.leftToday': avg('%', 'Share of the price that people with a home loan today still owe'),
+  'loan.debtRate': avg(YEARLY, 'Interest on a consumer loan in lei'),
+  'loan.debtLimit': avg('months', 'The most that people owe besides a home loan, in months of their net income'),
 
   // ---------------------------------------------------------------- health and death
   'illness.under30': avg(YEARLY, 'New long-lasting illness that limits daily life, under 30'),
@@ -194,8 +198,6 @@ export const LIFE_NUMBERS = {
   'act.smaller.cost': avg('€', 'Cost of moving house in the city'),
   'act.insulate.cost': avg('€', 'Insulating a flat (windows and walls), own share'),
   'act.insulate.energy': ppl('%', 'Change in the energy bill'),
-  'act.meet.times': avg('times', 'Chance of finding a partner in a year when making time for it, compared with not'),
-  'act.meet.hours': avg(HOURS, 'Time it takes'),
   'act.together.hours': avg(HOURS, 'One evening a week for family'),
   'act.together.family': ppl('points', 'Change in closeness to family'),
   'act.club.hours': avg(HOURS, 'Time in a club or as a volunteer'),
@@ -212,8 +214,6 @@ export const LIFE_NUMBERS = {
   'act.side.hours': avg(HOURS, 'Time it takes'),
   'act.side.closes': avg(YEARLY, 'New small businesses in Romania that close'),
   'act.side.income': ppl(MONTH, 'Net income from a small side business while it runs'),
-  'act.ready.cost': avg('€', 'Water, food, light and medicine for a few days'),
-  'act.ready.safety': avg('points', 'Change in feeling safe'),
   'act.hobby.cost': avg('€', 'A year of a hobby course'),
   'act.hobby.hours': avg(HOURS, 'Time it takes'),
   'act.hobby.keepsUp': avg('%', 'People still doing it after a year'),
@@ -233,8 +233,8 @@ export const LIFE_NUMBER_IDS = Object.keys(LIFE_NUMBERS) as LifeNumberId[];
 
 /** What someone can choose. An action the research cannot support is listed in life.json `droppedActions` and never offered. */
 export const ACTION_IDS = [
-  'course', 'switch', 'raise', 'fourday', 'remote', 'buy', 'sell', 'smaller', 'insulate', 'child', 'meet',
-  'together', 'club', 'sport', 'check', 'save', 'side', 'ready', 'abroad', 'back', 'hobby',
+  'course', 'switch', 'raise', 'fourday', 'remote', 'buy', 'sell', 'smaller', 'insulate', 'child',
+  'together', 'club', 'sport', 'check', 'save', 'side', 'abroad', 'back', 'hobby',
 ] as const;
 export type ActionId = (typeof ACTION_IDS)[number];
 
