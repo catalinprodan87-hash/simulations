@@ -346,7 +346,7 @@ ${table(['', ...heads, 'Known'], [
     ['at 45 to 64', ...f('paired45', pct), '64%'],
     ['at 65 and over', ...f('paired65', pct), '46%'],
     ['Own their home in 2040 (2026: ' + pct(results[0].facts.ownStart) + ')', ...f('ownEnd', pct), ''],
-    ['Years in which tenants and people with parents could pay for a home', ...f('couldBuy', pct1), 'about 3.8% where `ordinary.buy` was set'],
+    ['Years in which tenants and people with parents could pay for a home', ...f('couldBuy', pct1), 'not published'],
     ['Tenants and people with parents who buy, a year', ...f('buys', pct1), '2.9% without help from family, 4.2% in all (sales of 2025)'],
     ['Loan as a share of the price, homes bought with one: average', ...f('loanMean', pct), '63% of the value of the home (new loans, 2026)'],
     ['the same: middle', ...f('loanMiddle', pct), 'not published'],
