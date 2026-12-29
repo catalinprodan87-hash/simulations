@@ -131,3 +131,17 @@
   content: '\25BE';
   content: '\25BE' / '';
 }
+
+/* The parts about the life game: short headed groups of one-line statements. */
+.about__group h3 {
+  margin: 16px 0 4px;
+  font-size: var(--step-0);
+}
+
+.about__group p {
+  margin: 0 0 8px;
+}
+
+.about__compared p {
+  margin: 0 0 4px;
+}

@@ -49,12 +49,12 @@ function setup(data = fixture()) {
 }
 
 describe('About', () => {
-  it('has the h1, the way back, and the six headings in order', () => {
+  it('has the h1, the way back, and the eight headings in order', () => {
     setup();
     expect(screen.getByRole('heading', { level: 1, name: 'How this works' })).toHaveAttribute('tabindex', '-1');
     expect(screen.getByRole('link', { name: 'Mini home' })).toHaveAttribute('href', '/sim/mini');
     const h2 = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
-    expect(h2).toEqual(['What you are looking at', 'How a life is calculated', 'How sure is each number?', 'The assumptions', 'Sources', 'Keeping it honest']);
+    expect(h2).toEqual(['What you are looking at', 'How a life is calculated', 'What a life leaves out', 'Compared with real figures', 'How sure is each number?', 'The assumptions', 'Sources', 'Keeping it honest']);
   });
 
   it('reads the title, years, levels and number of futures from the manifest, and says what the starting point is', () => {
