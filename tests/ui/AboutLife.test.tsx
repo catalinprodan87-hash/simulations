@@ -72,6 +72,7 @@ describe('How a life is calculated', () => {
       '“Another gender” uses the average of women and men, because the statistics have no better number.',
       'You do not die in the life you play.',
       'These lives also make ordinary decisions, as often as people do, and can die. The app says how many did.',
+      'How often a couple in them has a child follows the woman’s age and the children the couple already has.',
       'with the change and without it, with the same luck',
       `A change is suggested only when it helps at least ${CLEAR_GAP} more of the 100 lives than it hurts.`,
       'It is a possible life, not advice.',
@@ -86,7 +87,17 @@ describe('How a life is calculated', () => {
     const left = screen.getByRole('heading', { level: 2, name: 'What a life leaves out' }).closest('section')!;
     expect(within(left).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
       'Money', 'Work', 'Home', 'Family and health', 'The city and the future',
+      'Chances that are the same for everyone, though in life they differ',
     ]);
+    for (const line of [
+      'A long-lasting illness does not change the chance of dying.',
+      'Moving abroad follows age only, not children or a home.',
+      'Finding a partner follows age only, not gender or children at home.',
+      'Separating is as likely with children as without.',
+      'Moving out of your parents’ home and buying a home do not follow age.',
+      'All private work has the same basic chance of losing the job, apart from how much of it machines may do.',
+    ])
+      expect(within(left).getByText(line)).toBeVisible();
     expect(within(left).getByText('Help from family to buy a home, gifts and inheritance.')).toBeVisible();
     const more = within(left).getByText('Costs and rents abroad stay as they are in 2026.');
     expect(more).not.toBeVisible();

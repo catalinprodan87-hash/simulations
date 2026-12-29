@@ -71,6 +71,15 @@ Each of these is real. It is left out because no usable number was found, becaus
 - Life abroad is one average for western Europe. Its pay grows slowly, its costs and rents stay as they are in 2026, and the three futures do not change it, apart from the chances of losing and finding work.
 - You cannot die in the life you play. In the 100 lives people do, as often as the statistics say.
 - Two people with the same answers get the same chances. Education, contacts, discrimination and character are not asked and not counted.
+
+**Chances that are the same for everyone, though in life they differ**
+
+- A long-lasting illness does not change the chance of dying.
+- The chance of moving abroad follows age only, not children or a home.
+- Finding a partner follows age only, not gender or children at home.
+- The chance of separating is the same with and without children.
+- Moving out of the parents' home and buying a home do not follow age.
+- All private work has the same basic chance of losing the job, apart from how much of it machines may do.
 <!-- end of left out -->
 
 ## Who was played

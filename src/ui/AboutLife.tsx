@@ -43,6 +43,7 @@ const METHOD: [string, string[]][] = [
     [
       'To show where you stand, the app plays 100 lives with your answers. To test a change, it takes your life as it is that year and plays 100 ways it can go on, with the change and without it, with the same luck.',
       'These lives also make ordinary decisions, as often as people do, and can die. The app says how many did.',
+      'How often a couple in them has a child follows the woman’s age and the children the couple already has.',
       // The same figure as CLEAR_GAP in the suggestions; a test holds the two together.
       'A change is suggested only when it helps at least 5 more of the 100 lives than it hurts. You can still choose any other.',
       'It is a possible life, not advice. Nothing you enter leaves the page.',
@@ -83,6 +84,17 @@ const LEFT_OUT: [string, string[]][] = [
     [
       'City news, such as a flood or a strike, does not strike your own life. Only yearly figures do.',
       'Your education, contacts and character, and discrimination. They are not asked and not counted.',
+    ],
+  ],
+  [
+    'Chances that are the same for everyone, though in life they differ',
+    [
+      'A long-lasting illness does not change the chance of dying.',
+      'Moving abroad follows age only, not children or a home.',
+      'Finding a partner follows age only, not gender or children at home.',
+      'Separating is as likely with children as without.',
+      'Moving out of your parents’ home and buying a home do not follow age.',
+      'All private work has the same basic chance of losing the job, apart from how much of it machines may do.',
     ],
   ],
 ];
