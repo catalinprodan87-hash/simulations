@@ -187,10 +187,19 @@ describe('CityMap', () => {
     expect(lines[5]).toBe('M6 1 Mai to Aeroport Otopeni, 13 stations, open since 2033.');
     expect(screen.getByText(/their course is approximate/)).toBeInTheDocument();
   });
+  it('names the news behind every opening until this year', () => {
+    show({ year: 2037 });
+    const news = within(screen.getByRole('list', { name: 'Opened since 2026, as in the news of this future' })).getAllByRole('listitem').map((l) => l.textContent);
+    expect(news).toEqual([
+      '2033 M6 metro line to Otopeni airport opens',
+      '2036 M5 metro reaches Piața Iancului and M4 reaches Eroii Revoluției',
+      '2037 M2 metro reaches Petricani, and self-driving shuttles start in two districts',
+    ]);
+  });
   it('shows no line before it opens', () => {
     const { container } = show({ year: 2032 });
     expect([...container.querySelectorAll('[data-line]')].map((p) => p.getAttribute('data-line'))).toEqual(today);
-    expect(container.textContent).not.toMatch(/M6|New|approximate/);
+    expect(container.textContent).not.toMatch(/M6|New|approximate|Opened since/);
   });
   it('marks new sections in the picture and in words', () => {
     const { container } = show({ year: 2033 });

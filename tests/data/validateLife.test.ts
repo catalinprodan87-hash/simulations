@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { checkCity, checkLife, checkPlace, checkThings } from '../../scripts/validate-life';
 import { CitySchema, CityThingDefSchema, LifeDataSchema, type City, type CityLine, type CityThingDef, type FutureId, type Headline, type LifeData, type LifeNumber, type Place } from '../../src/data/schema';
-import { LIFE_NUMBER_IDS, PLACE_IDS, PLACE_NAMES, type PlaceId } from '../../src/life/numbers';
+import { LIFE_NUMBER_IDS, PLACE_IDS, PLACE_METRO, PLACE_NAMES, type PlaceId } from '../../src/life/numbers';
 
 const refs = { sources: new Set(['s1']), assumptions: new Set(['a1']) };
 const number = (id: string, over: Partial<LifeNumber> = {}) =>
@@ -123,9 +123,11 @@ describe('checkCity', () => {
   const headline = { year: 2033, level: 'bucharest', theme: 'x', title: 'M6 opens', blurb: '' } as Headline;
   const places = PLACE_IDS.map((id) => aPlace(id));
   const line = (over: Partial<CityLine>): CityLine => ({ id: 'm1', name: 'M1', colour: '#112233', paths: [[[0, 0], [1, 1]]], stations: places.map((p) => ({ name: p.stop.name, at: [0, 0] })), ...over });
+  const serving = (name: string) => line({ id: name.toLowerCase(), name, stations: [{ name: `${name} end`, at: [0, 0] }, ...places.filter((p) => PLACE_METRO[p.id] === name).map((p) => ({ name: p.stop.name, at: [0, 0] as [number, number] }))] });
+  const today = ['M1', 'M2', 'M5'].map(serving);
   const city = (over: Partial<City> = {}): City => ({
     attribution: 'x', centre: [26.1, 44.4], water: [], river: [],
-    lines: [line({}), line({ id: 'm6', name: 'M6', opens: [{ future: 'managed', year: 2033, headline: 'M6 opens' }], approximate: true })],
+    lines: [...today, line({ id: 'm6', name: 'M6', opens: [{ future: 'managed', year: 2033, headline: 'M6 opens' }], approximate: true })],
     places: places.map(({ id, name, sector, stop }) => ({ id, name, sector, at: [0, 0], stop: { kind: stop.kind, name: stop.name } })),
     ...over,
   });
@@ -134,7 +136,7 @@ describe('checkCity', () => {
     checkCity(c, { managed: [headline], 'ai-boom': [], fractured: undefined }, places, errors);
     return errors;
   };
-  const opening = (o: { future: FutureId; year: number; headline: string }[]) => run(city({ lines: [line({}), line({ id: 'm6', opens: o as CityLine['opens'] })] }));
+  const opening = (o: { future: FutureId; year: number; headline: string }[]) => run(city({ lines: [...today, line({ id: 'm6', opens: o as CityLine['opens'] })] }));
 
   it('accepts lines tied to their headline and the six places', () => {
     expect(CitySchema.safeParse(city()).success).toBe(true);
@@ -158,5 +160,11 @@ describe('checkCity', () => {
   });
   it('rejects a metro stop that no line of today serves', () => {
     expect(run(city({ lines: [line({ stations: [{ name: 'titan stop', at: [0, 0] }, { name: 'x', at: [0, 0] }] })] })).join('\n')).toContain("the metro of 'obor'");
+  });
+  it('rejects a neighbourhood whose metro is not the one the app names', () => {
+    const [m1, ...others] = today;
+    expect(run(city({ lines: [{ ...m1, name: 'M3' }, ...others] }))).toEqual([
+      expect.stringContaining("the metro of 'obor' is M3, but the app says M1"), expect.stringContaining("the metro of 'titan' is M3, but the app says M1"),
+    ]);
   });
 });

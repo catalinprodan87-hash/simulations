@@ -1,6 +1,6 @@
 /* Checks on the data of a calculated life: life.json, city-things.json, the city and the neighbourhoods (called by validate-data.ts). */
 import { LIFE_FILES, type City, type CityThingDef, type FutureId, type Headline, type LifeData, type Place } from '../src/data/schema';
-import { ACTION_IDS, LIFE_NUMBERS, LIFE_NUMBER_IDS, PLACE_IDS, PLACE_NAMES, actionNumberIds, type LifeNumberId, type PlaceId } from '../src/life/numbers';
+import { ACTION_IDS, LIFE_NUMBERS, LIFE_NUMBER_IDS, PLACE_IDS, PLACE_METRO, PLACE_NAMES, actionNumberIds, type LifeNumberId, type PlaceId } from '../src/life/numbers';
 
 /** Served by trams and buses only. */
 const NO_METRO: PlaceId[] = ['rahova'];
@@ -83,5 +83,7 @@ export function checkCity(city: City, headlines: Record<FutureId, Headline[] | u
     if (name !== place.name || sector !== place.sector || stop.kind !== place.stop.kind || stop.name !== place.stop.name)
       errors.push(`${file}: '${id}' differs from ${LIFE_FILES.place.path(id)}; run scripts/bake-city.ts again`);
     if (stop.kind === 'metro' && !city.lines.some((l) => !l.opens && l.stations.some((s) => s.name === stop.name))) errors.push(`${file}: no line running today stops at ${stop.name}, the metro of '${id}'`);
+    const today = stop.kind === 'metro' ? city.lines.filter((l) => !l.opens && l.stations.some((s) => s.name === stop.name)).map((l) => l.name) : [];
+    if (today.join() !== (PLACE_METRO[id] ?? '')) errors.push(`${file}: the metro of '${id}' is ${today.join(' and ') || 'none'}, but the app says ${PLACE_METRO[id] ?? 'none'}`);
   }
 }

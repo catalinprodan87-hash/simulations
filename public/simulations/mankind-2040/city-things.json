@@ -31,7 +31,7 @@
   {"id": "solar-roofs", "kind": "solar", "future": "managed", "label": "Solar roofs", "from": 2036, "headline": "Solar panels now cover a third of tower-block roofs"},
   {"id": "cooling", "kind": "cooling", "future": "managed", "label": "Cooling shelter", "from": 2037, "headline": "Heatwave tests new cooling shelters and green corridors"},
   {"id": "green-corridor", "kind": "trees", "future": "managed", "label": "Green corridor", "from": 2037, "headline": "Heatwave tests new cooling shelters and green corridors"},
-  {"id": "shuttle", "kind": "shuttle", "future": "managed", "label": "Self-driving shuttle", "from": 2037, "places": ["aviatiei", "berceni"], "headline": "Self-driving shuttles join the bus network in two districts"},
+  {"id": "shuttle", "kind": "shuttle", "future": "managed", "label": "Self-driving shuttle", "from": 2037, "places": ["aviatiei", "berceni"], "headline": "M2 metro reaches Petricani, and self-driving shuttles start in two districts"},
   {"id": "playground", "kind": "playground", "future": "managed", "label": "Playground", "from": 2037, "headline": "Residents vote online on a quarter of the city budget"},
   {"id": "shared-homes", "kind": "homes", "future": "managed", "label": "Shared homes for older people", "from": 2038, "headline": "Shared housing for older people spreads in the capital"},
   {"id": "bike-lane", "kind": "bikelane", "future": "managed", "label": "Bike lane", "from": 2038, "headline": "More Bucharesters walk and cycle to work"},

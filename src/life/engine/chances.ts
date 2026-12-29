@@ -135,9 +135,11 @@ export function illShare(run: Pick<Run, 'n' | 'ctx'>, g: Gender, age: number): n
   return shares[at];
 }
 
-/** How much more often people with such an illness die, and the published share of people who have one, at this age. */
 const illDeathId = (age: number): LifeNumberId => (age < 65 ? 'death.illUnder65' : 'death.ill65plus');
-export const illDeathIds = (age: number): LifeNumberId[] => [illDeathId(age), age < 45 ? 'illness.now18to44' : age < 65 ? 'illness.now45to64' : 'illness.now65plus'];
+/** What splits the deaths of an age between ill and well: how much more often the ill die, and the yearly rates that add up to the share of ill people. */
+export const illDeathIds = (age: number): LifeNumberId[] => [
+  illDeathId(age), ...new Set(Array.from({ length: Math.max(0, age - FIRST_ILL.age) }, (_, i) => illnessId(FIRST_ILL.age + i))), 'illness.women',
+];
 
 /**
  * The published rate, split between people with a long-lasting illness and people without one. With a share p of ill people who die

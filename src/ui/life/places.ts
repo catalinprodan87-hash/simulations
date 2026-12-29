@@ -1,20 +1,10 @@
 /* The six neighbourhoods as a reader sees them: where each one is, what a flat costs there and how long the trip to work takes. */
 import { FIRST_YEAR, type Year } from '../../data/schema';
 import { tripFrom } from '../../life/actions';
-import { PLACE_IDS, PLACE_NAMES, type LifeNumberId, type PlaceId } from '../../life/numbers';
+import { PLACE_IDS, PLACE_METRO, PLACE_NAMES, type LifeNumberId, type PlaceId } from '../../life/numbers';
 import type { LifeContext, LifeView, Ref } from '../../life/types';
 import { city, eur, numbers, plain } from '../../life/words';
 import type { Option } from './questions';
-
-/** The metro lines that stop in each neighbourhood today. */
-const TRANSPORT: Record<PlaceId, string> = {
-  aviatiei: 'metro M2',
-  obor: 'metro M1',
-  titan: 'metro M1',
-  berceni: 'metro M2',
-  rahova: 'trams, no metro',
-  'drumul-taberei': 'metro M5',
-};
 
 /** What the usual flat of the adverts is, where it is not an ordinary one (assumption `a-life-place-adverts`). */
 const FLAT_NOTES: Partial<Record<PlaceId, string>> = {
@@ -38,7 +28,7 @@ export function placeFacts(ctx: LifeContext, year: Year = FIRST_YEAR): PlaceFact
       id,
       name: PLACE_NAMES[id],
       // The list holds one neighbourhood of each sector, in their order.
-      where: `Sector ${i + 1}, ${TRANSPORT[id]}`,
+      where: `Sector ${i + 1}, ${PLACE_METRO[id] ? `metro ${PLACE_METRO[id]}` : 'trams, no metro'}`,
       rent: `${eur(usualRent(ctx, id, year))} a month`,
       price: eur(usualPrice(ctx, id, year)),
       trip: `${trip} minutes, ${more === 0 ? 'the city average' : `${plain(more)} ${more > 0 ? 'more' : 'less'} than the city average`}`,

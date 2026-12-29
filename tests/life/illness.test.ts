@@ -60,9 +60,12 @@ describe('the split of the published death rate', () => {
     }
   });
 
-  it('names the ratio and the published share of the age', () => {
-    expect([44, 45, 64, 65].map(illDeathIds)).toEqual([
-      ['death.illUnder65', 'illness.now18to44'], ['death.illUnder65', 'illness.now45to64'], ['death.illUnder65', 'illness.now45to64'], ['death.ill65plus', 'illness.now65plus'],
+  it('names the ratio of the age and the yearly rates that were added up until then', () => {
+    expect([30, 31, 64, 65].map(illDeathIds)).toEqual([
+      ['death.illUnder65', 'illness.under30', 'illness.women'],
+      ['death.illUnder65', 'illness.under30', 'illness.30to44', 'illness.women'],
+      ['death.illUnder65', 'illness.under30', 'illness.30to44', 'illness.45to59', 'illness.60plus', 'illness.women'],
+      ['death.ill65plus', 'illness.under30', 'illness.30to44', 'illness.45to59', 'illness.60plus', 'illness.women'],
     ]);
   });
 });

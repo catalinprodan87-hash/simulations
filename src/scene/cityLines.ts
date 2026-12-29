@@ -30,6 +30,15 @@ export const openSections = (city: City, future: FutureId, year: Year): Section[
     return opening && opening.year <= year ? [{ line, isNew: opening.year === year }] : [];
   });
 
+/** The news items behind the sections that opened by this year, in the order of their years. */
+export function openingNews(city: City, future: FutureId, year: Year): { year: Year; headline: string }[] {
+  const all = city.lines.flatMap((l) => l.opens?.filter((o) => o.future === future && o.year <= year) ?? []);
+  return all
+    .filter((o, i) => all.findIndex((x) => x.year === o.year && x.headline === o.headline) === i)
+    .sort((a, b) => a.year - b.year)
+    .map((o) => ({ year: o.year as Year, headline: o.headline }));
+}
+
 const key = (p: P) => p.join();
 
 /** The stations where the track stops: ends of a path that no other path goes on from. */
