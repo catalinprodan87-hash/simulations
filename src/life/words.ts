@@ -2,12 +2,15 @@
 import { LIFE_NUMBERS, type LifeNumberId } from './numbers';
 import type { Ref } from './types';
 
-/** "€1,250": rounded so that it reads as a calculation, not as an exact forecast. */
-export function eur(value: number): string {
+/** Rounded so that it reads as a calculation, not as an exact forecast. Keeps the sign, never -0. */
+export function rounded(value: number): number {
   const v = Math.abs(value);
   const step = v < 200 ? 5 : v < 2000 ? 10 : v < 20000 ? 100 : 1000;
-  return `€${(Math.round(v / step) * step).toLocaleString('en-GB')}`;
+  return Math.sign(value) * Math.round(v / step) * step + 0;
 }
+
+/** "€1,250", without a sign: the sentence around it says "short" or "less". */
+export const eur = (value: number): string => `€${Math.abs(rounded(value)).toLocaleString('en-GB')}`;
 
 /** "about €1,250", or "nothing" when it rounds to zero. */
 export const about = (value: number): string => (Math.abs(value) < 2.5 ? 'nothing' : `about ${eur(value)}`);
