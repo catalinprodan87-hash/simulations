@@ -9,6 +9,7 @@
  * 1. What a year offers is judged by the state the reader saw, before pay moves and before last year's course has ended.
  * 2. The fees of selling and buying a home are paid out of the money of that deal, not out of the part of the year's money that people
  *    would have spent.
+ * 3. Whoever buys a home with a loan puts their savings into it and borrows what is missing, not the most that a bank lends.
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';

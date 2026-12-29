@@ -5,8 +5,8 @@ import { optionsIn } from '../src/life/actions';
 import { pairs } from '../src/life/engine';
 import { deathChance, dyingChance, illnessChance, lossChance, ordinaryBirth, partnerChance, separationChance } from '../src/life/engine/chances';
 import { buyPlan } from '../src/life/engine/act';
-import { ownIncome, owns } from '../src/life/engine/money';
-import { LAST, newRun, type State } from '../src/life/engine/state';
+import { ownIncome, owns, paymentFor, priceIn } from '../src/life/engine/money';
+import { LAST, newRun, type Run, type State } from '../src/life/engine/state';
 import { step } from '../src/life/engine/step';
 import { start, viewOf } from '../src/life/engine/view';
 import { ACTION_IDS, type ActionId } from '../src/life/numbers';
@@ -81,10 +81,20 @@ export type Lived = {
   pay: number[];
   /** For each year: does not own, lives here, and has the deposit, the fees and the income for a loan (or the whole price). */
   couldBuy: boolean[];
+  /** The loan as a share of the price, in %, for each home they bought with one. */
+  loans: number[];
   /** The pension a month earned abroad by the end of the life, by them and by the partner they have then. */
   abroadPension: number;
   partnerAbroadPension: number;
 };
+
+/** For a home bought in the year just lived: the loan as it was taken, worked back from the payment, as a share of the price, in %. */
+function loanShare(run: Run, s: State): number {
+  const { n } = run;
+  const years = Math.min(n('loan.years'), Math.floor(n('loan.maxAge') - (s.age - 1)));
+  const payment = s.payment * (1 + n('cost.inflation') / 100);
+  return (100 * payment) / paymentFor(run, 1, years) / priceIn(run, s.place, s.size, s.i - 1);
+}
 
 /** Every person's life, `lives` times, making ordinary decisions as often as people do. */
 export function liveAll(people: readonly Character[], ctx: LifeContext, lives: number, rates = emptyRates(), deaths = emptyDeaths()): Lived[] {
@@ -97,6 +107,7 @@ export function liveAll(people: readonly Character[], ctx: LifeContext, lives: n
       const pay = [ownIncome(run, s)];
       const could = () => !s.abroad && !owns(s) && typeof buyPlan(run, s) !== 'string';
       const couldBuy = [could()];
+      const loans: number[] = [];
       while (s.alive && s.i < LAST) {
         const chances = {
           jobLoss: lossChance(run, s), illness: illnessChance(run, s), death: dyingChance(run, s),
@@ -109,7 +120,9 @@ export function liveAll(people: readonly Character[], ctx: LifeContext, lives: n
         dies.cases++;
         dies.expected += deathChance(run, character.gender, s.age);
         s.lostJob = s.separated = s.childBorn = false;
+        const owned = owns(s);
         step(run, s, undefined, undefined);
+        if (!owned && s.tenure === 'loan') loans.push(loanShare(run, s));
         countYear(rates, chances, s);
         if (!s.alive) {
           dies.hits++;
@@ -121,7 +134,7 @@ export function liveAll(people: readonly Character[], ctx: LifeContext, lives: n
         pay.push(ownIncome(run, s));
         couldBuy.push(could());
       }
-      return { character, who, views, short, pay, couldBuy, abroadPension: s.pensionThere, partnerAbroadPension: s.partnerPensionThere };
+      return { character, who, views, short, pay, couldBuy, loans, abroadPension: s.pensionThere, partnerAbroadPension: s.partnerPensionThere };
     }),
   );
 }

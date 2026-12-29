@@ -40,6 +40,7 @@ const METHOD: [string, string[]][] = [
       'What differs between them is the usual rent, the price of a flat and the average trip to work. The rent or loan payment you give replaces the usual one.',
       'The air is the city’s in all six, because a whole year of measurements was not found for each. Reputation, schools, noise and safety are not scored.',
       'Over the years all six follow the city’s change in rent, price and travel time: no source was found for differences between them.',
+      'Whoever buys a home puts their savings into it and borrows only what is missing, as far as a bank lends it.',
       'Aviației’s rent and price are those of the usual flat advertised there, mostly a newer one.',
       'The trips to work are calculated from the public timetable and an assumed speed for cars, not taken from a survey. Where the jobs are is the main uncertainty.',
     ],
@@ -81,6 +82,7 @@ const METHOD: [string, string[]][] = [
       // The same figure as CLEAR_GAP in the suggestions; a test holds the two together.
       'A change is suggested only when it helps at least 5 more of the 100 lives than it hurts. At most one of the up to three suggestions is a move to another neighbourhood, and between equal results the change that is larger on average comes first. You can still choose any other.',
       'Next to a result the app says how much more or less you own in 2040 with the change: savings and what the home would sell for, less what is owed on it, on average over the lives that reach 2040. The costs of selling that home are not taken off.',
+      'People save only a small part of what is left each month and spend the rest, but paying off a loan turns money into a home. So with a dearer home on a larger loan you can own more by 2040 and still have less money every month.',
       'It is a possible life, not advice. Nothing you enter leaves the page.',
     ],
   ],

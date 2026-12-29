@@ -77,7 +77,7 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
     case 'buy': {
       const price = flatPrice(view, ctx);
       return said(
-        `A flat costs about ${eur(price)}: at least ${eur((price * n('loan.deposit')) / 100)} of your own, ${eur((price * n('home.buyFees')) / 100)} in fees, and a loan at ${percent(n('loan.rate'))} for up to ${plain(n('loan.years'))} years.`,
+        `A flat costs about ${eur(price)}, and ${eur((price * n('home.buyFees')) / 100)} in fees. Your savings go into it, at least ${eur((price * n('loan.deposit')) / 100)} and the fees, and a loan at ${percent(n('loan.rate'))} for up to ${plain(n('loan.years'))} years covers what they do not.`,
         `price.${place}`, 'loan.deposit', 'home.buyFees', 'loan.rate', 'loan.years', 'loan.maxShare',
       );
     }

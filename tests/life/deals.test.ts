@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { context } from '../../scripts/life-measure';
 import { FUTURE_IDS } from '../../src/data/schema';
 import { liveTo } from '../../src/life/engine';
-import { act, dealFor, whyNot } from '../../src/life/engine/act';
+import { act, buyPlan, dealFor, whyNot } from '../../src/life/engine/act';
 import { owns, priceIn } from '../../src/life/engine/money';
 import { newRun, type Run, type State } from '../../src/life/engine/state';
 import { step } from '../../src/life/engine/step';
@@ -12,8 +12,8 @@ import { start, viewOf } from '../../src/life/engine/view';
 import { luck } from '../../src/life/luck';
 import { score } from '../../src/life/meters';
 import { PLACE_IDS, isMove, moveId, type ActionId } from '../../src/life/numbers';
-import type { Character, LifeContext } from '../../src/life/types';
-import { person, testContext } from './testNumbers';
+import type { Character, LifeContext, LifeEvent } from '../../src/life/types';
+import { CALM, flatContext, person, testContext } from './testNumbers';
 
 const DEALS: ActionId[] = ['buy', 'sell', ...PLACE_IDS.map(moveId)];
 /** Savings, and what the home is worth less what is owed on it. */
@@ -100,5 +100,46 @@ describe('the fees of a home deal', () => {
     expect(moves.view.money.savings).toBeLessThan(stays.view.money.savings);
     // The loan covers what the sale does not, so the €5,000 stay, and the year adds the usual part of what is left.
     expect(moves.view.money.savings).toBeGreaterThan(5000);
+  });
+});
+
+describe('buying a first home', () => {
+  it('puts the savings into it and borrows only what they do not cover, chosen or not', () => {
+    let loans = 0;
+    for (const future of FUTURE_IDS) {
+      for (const { run, s, id } of states(testContext(future), false)) {
+        if (id !== 'buy') continue;
+        const { price, fees, loan, deposit } = dealFor(run, s, id).buy!;
+        const after = { ...s };
+        act(run, after, id, undefined);
+        expect(loan).toBeCloseTo(Math.max(0, price + fees - s.savings), 4);
+        expect(deposit).toBeGreaterThanOrEqual((price * run.n('loan.deposit')) / 100 - 1e-6);
+        // Exactly nothing is left, so a later sentence never speaks of savings that are gone.
+        if (loan > 0) expect(after.savings).toBe(0);
+        loans += +(loan > 0);
+        // The 100 lives buy by the same rule.
+        expect(buyPlan(run, s)).toEqual(dealFor(run, s, id).buy);
+      }
+    }
+    expect(loans).toBeGreaterThan(100);
+  });
+
+  it('leaves nobody short or in debt whose income covers the payment and the costs, and no sentence says that savings are gone', () => {
+    const ctx = flatContext(CALM);
+    let bought = 0;
+    for (const { run, s, id } of states(ctx, false)) {
+      if (id !== 'buy') continue;
+      const [years, after] = [[] as LifeEvent[], { ...s }];
+      act(run, after, id, undefined);
+      if (viewOf(run, after).money.left < 0 || s.partner !== after.partner) continue;
+      bought++;
+      const lived = { ...s };
+      step(run, lived, id, years);
+      if (lived.status !== s.status || lived.partnerRetired !== s.partnerRetired) continue;
+      step(run, lived, undefined, years);
+      expect(years.filter((e) => e.kind === 'debt').map((e) => e.text)).toEqual([]);
+      expect(lived.savings).toBeGreaterThanOrEqual(0);
+    }
+    expect(bought).toBeGreaterThan(30);
   });
 });

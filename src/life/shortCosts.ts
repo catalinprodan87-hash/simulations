@@ -28,7 +28,7 @@ export function shortCosts(id: ActionId, view: LifeView, ctx: LifeContext): stri
       const fees = (price * n('home.buyFees')) / 100;
       return view.money.savings >= price + fees
         ? `about ${eur(price + fees)} of your savings`
-        : `from ${eur((price * n('loan.deposit')) / 100 + fees)} of your own, then a loan`;
+        : `your savings, ${eur((price * n('loan.deposit')) / 100 + fees)} or more, and a loan`;
     }
     case 'sell': return `${percent(n('home.sellFees'))} of the price, then rent every month`;
     case 'smaller': return `${money('act.smaller.cost')} and less space`;

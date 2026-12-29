@@ -35,6 +35,6 @@ it('gives the same amounts as the full sentence', () => {
     const full = amounts(actionCosts(id, viewOf(), ctx).text);
     amounts(shortCosts(id, viewOf(), ctx)).forEach((a) => expect(full, id).toContain(a));
   }
-  expect(shortCosts('buy', viewOf(), ctx)).toBe('from €18,900 of your own, then a loan');
+  expect(shortCosts('buy', viewOf(), ctx)).toBe('your savings, €18,900 or more, and a loan');
   expect(shortCosts('buy', viewOf({ savings: 500_000 }), ctx)).toBe('about €106,000 of your savings');
 });

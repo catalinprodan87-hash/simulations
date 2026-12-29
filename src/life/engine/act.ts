@@ -35,9 +35,9 @@ export type BuyPlan = { price: number; deposit: number; fees: number; loan: numb
 /**
  * Paying for a home: in cash when `have` covers the price, else with a loan (never the deposit, a payment of at most `loan.maxShare`
  * of the household's pay, paid back by `loan.maxAge`), and the rest from `have`. A string says why not; `lack` ends it with what is
- * missing. The loan is the largest the bank gives, or `wanted` when that is less.
+ * missing. The loan is `wanted`, as far as the bank gives it.
  */
-function payFor(run: Run, s: State, price: number, have: number, lack: (needed: number) => string, wanted = Infinity): BuyPlan | string {
+function payFor(run: Run, s: State, price: number, have: number, lack: (needed: number) => string, wanted: number): BuyPlan | string {
   const fees = (price * run.n('home.buyFees')) / 100;
   if (have >= price + fees) return { price, deposit: price, fees, loan: 0, payment: 0 };
   const own = (price * run.n('loan.deposit')) / 100 + fees;
@@ -57,11 +57,15 @@ function payFor(run: Run, s: State, price: number, have: number, lack: (needed: 
 /** What is missing, not what they have: both amounts could round to the same one. */
 const more = (missing: number) => (missing < 2.5 ? 'a little' : eur(missing));
 
-/** Buying where they live, from savings and the largest loan the bank gives. A string says why not. */
-export const buyPlan = (run: Run, s: State): BuyPlan | string =>
-  payFor(run, s, priceIn(run, s.place, familySize(run, s), s.i), s.savings, (needed) =>
-    s.savings <= 5 ? ', and have no savings' : `, ${more(needed - s.savings)} more than you have saved`,
-  );
+/**
+ * Buying where they live: the savings go into it, and a loan covers only what is missing. New loans average 63% of the value of the home;
+ * this rule comes out nearer to that than the largest loan the bank gives (a-life-buyers). A string says why not.
+ */
+export function buyPlan(run: Run, s: State): BuyPlan | string {
+  const price = priceIn(run, s.place, familySize(run, s), s.i);
+  const lack = (needed: number) => (s.savings <= 5 ? ', and have no savings' : `, ${more(needed - s.savings)} more than you have saved`);
+  return payFor(run, s, price, s.savings, lack, price * (1 + run.n('home.buyFees') / 100) - s.savings);
+}
 
 export type MovePlan = { sale: ReturnType<typeof saleOf>; buy: BuyPlan };
 
@@ -100,6 +104,8 @@ export function dealFor(run: Run, s: State, id: ActionId): Deal {
 function settleDeal(s: State, { sale, buy }: Deal) {
   if (sale) s.savings += sale.net;
   if (buy) s.savings -= buy.deposit + buy.fees;
+  // A loan covers what is missing to the cent: nothing is left over but the error of adding up.
+  if (Math.abs(s.savings) < 0.005) s.savings = 0;
   s.dealFees += (sale?.fees ?? 0) + (buy?.fees ?? 0);
 }
 
