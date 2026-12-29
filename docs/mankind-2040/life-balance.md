@@ -14,27 +14,29 @@ Read on 29 December 2026, after version 2 (six neighbourhoods, deaths with an il
 
 - The people played are spread over the six neighbourhoods as people are over the six sectors, and pay their own neighbourhood's rent and price.
 - They start with a long-lasting illness as often as the model reckons for Romania's cities, age by age. Drawn in a mixed order, people of 65 and over came out 8 short of 44.
-- The costs of selling and buying a home are paid out of the money of that deal. Before, they came first out of the part of the year's money that people would have spent, so most owners who moved with a loan had more savings a year later. Average savings in 2040 are €200 to €300 lower for it and for the points below.
+- The costs of selling and buying a home are paid out of the money of that deal. Before, they came first out of the part of the year's money that people would have spent, so most owners who moved with a loan had more savings a year later.
 - What a year offers is possible in that year. Before, 11 of 100 lives of the man out of work at 44 could not pay for the move abroad they were offered, because pay had moved first. The move leaves him more in 69 lives of 100 now, not in 58.
 - Whoever would rather not say if they are ill has the published chance of dying all their life. The typical people do not say, so 1 or 2 more of 100 of the older ones reach 2040. The 300 people do say, and their deaths stay as they were.
 - A flat owned with a partner who died is no longer shared with a later partner. No table shows it.
 - Berceni's rent is 84% of the city's, not 82% (same rule as the other five).
-- Actions are compared by savings and home together, less what is owed. By savings alone, selling looked like a gain of €45,900 and a move to Rahova like one of €16,100; together they are a loss of €21,000 and of €14,900.
+- Actions are compared by savings and home together, less what is owed. By savings alone, selling looked like a gain of €45,900 and a move to Rahova like one of €16,100; together they are a loss of €74,400 and of €14,900.
+- Whoever chooses to sell and rent stays a tenant in the 100 lives. Before, half of them bought again within three years by the yearly chance of `ordinary.buy`, which is meant for people who rent until they buy. Selling now leaves the civil servant of 58 further away in 98 lives of 100. The loss of €74,400 is years of rent, and prices that rise 26% over inflation without them.
+- Whoever buys puts their savings into the home and borrows what is missing. Before, they took the largest loan the bank gives and kept the rest, 82% of the price on average; now it is 68%, against 63% published. The middle loan is still 80%: many of the made-up buyers have little more than the deposit. The loans published probably include people who sold a home or had help from family.
+- With all of these, average savings in 2040 are €1,100 to €1,300 lower than before, because more of the money is in homes.
 
 **What looks too good, too bad or too tidy**
 
 - *The trip to work never counts in a move.* The six differ by at most 11 minutes each way, under 2 hours a week, and `little.time` asks for 2 hours. So "helped" and "hurt" after a move come from money and owning a home only. Free hours do differ, by 1.8 hours a week between Aviației and Rahova.
 - *A few euros decide a move.* The shop worker of 24 is helped in 86 lives of 100 by moving from Titan to Drumul Taberei and in 34 by moving to Rahova, where the usual rent is €12 a month higher. `little.money` is €85, and the two savings, averaged over the years as rents rise, fall on either side of it.
-- *Cheaper neighbourhoods have no drawback here.* Tenants who move to Rahova, Berceni or Drumul Taberei are helped in 10 to 17 lives of 100 and hurt in none. Schools, noise, safety, the new flat's state and the distance from people one knows have no number, so they are not counted.
+- *Cheaper neighbourhoods have no drawback here.* Tenants who move to Rahova, Berceni or Drumul Taberei are helped in 11 to 17 lives of 100 and hurt in none. Schools, noise, safety, the new flat's state and the distance from people one knows have no number, so they are not counted.
 - *Selling in Aviației frees much money.* A flat there counts as €192,000, mostly a newer one, and in Rahova as €94,000. The difference goes into savings in full, though part of it is the age of the building and not the place. All 34 Aviației people who can move get the same result, 21 / 74 / 5, for all five other neighbourhoods. Followed life by life, that is right: all five are cheap enough to pay off the loan and buy without a new one, so it does not matter which. Those with a loan are helped, because the payment ends. The costs of selling and buying, about €9,000, count as money lost; spread over the years left they pass €85 a month only in lives that end early, and those are the hurt ones. The money freed is in savings and home together, and not in the money score.
-- *Moving to the dearest place makes people richest.* Owners who move to Aviației own about €64,000 more by 2040 than if they had stayed, with less money every month; those who move to Rahova own €20,000 less, with more. The cause is `cost.savedShare`: people save only 6% of what is left and spend the rest. The flat in Aviației costs €96,000 more and is paid by a loan, so its payments turn money that would be spent into a home, and by 2040 63% of that loan is gone, paid back or worn down by inflation. If people saved all that is left, both moves would cost them about the same, €14,000 and €15,000: the fees of the two deals and the interest. So the size of this gap rests on one weak number.
-- *Half of the owners who sell buy again within three years*, two in three by 2040, though selling was their choice. `ordinary.buy` is a yearly chance for people without a home who can pay, and whoever has just sold can. Since the costs come out of the sale, few can pay the same flat in full, and a buyer who cannot takes the largest loan the bank gives, also with more than 80% of the price in hand (three in four of those loans). That is why selling hurts the civil servant of 58 in 80 lives of 100 now, not in 50. The rule is the one of version 1.
+- *Moving to the dearest place makes people richest.* Owners who move to Aviației own about €64,000 more by 2040 than if they had stayed, with less money every month; those who move to Rahova own €20,000 less, with more. The cause is `cost.savedShare`: people save only 6% of what is left and spend the rest. The flat in Aviației costs €96,000 more and is paid by a loan, so its payments turn money that would be spent into a home, and by 2040 62% of that loan is gone, paid back or worn down by inflation. If people saved all that is left, both moves would cost them about the same, €14,000 and €15,000: the fees of the two deals and the interest. So the size of this gap rests on one weak number.
 - *Owners pay alike everywhere.* A flat twice as dear costs the same to run (`cost.ownHome`), so who owns outright has the same money in all six. That is why in 2026 the middle of what is left differs by €80 at most, while a tenant's rent differs by €420.
 - *Short of money is exactly alike in five neighbourhoods* (14.3% in 2026). 12 tenants are short in Titan, in Rahova and in Drumul Taberei alike: the difference in rent moves nobody across the line. Aviației has 17.7%.
 - *Pay does not differ by neighbourhood.* Nobody's pay is higher in the dearer ones, so what is left there is probably too low for those who live there, and too high in the cheaper ones.
 - *Long illness in 2040* is 26% at 55 to 64 and 68% at 75 to 84, against 29% and 75% in the middle of the two surveys of cities. The yearly chances were set without ill people dying sooner, the air gets cleaner in the futures, and few of the 300 are that old.
 - *Pensions from abroad.* 9% of lives that reach 2040 have earned one, but only 0.6% are paid one by then: most who go are young. The middle is €330 a month.
-- *Savings.* All together save 4 to 5% of their income in the first year; households in Romania put 4.3% into savings of all kinds. `cost.savedShare` was set to come close to that, so it is not a check, and it is by far the strongest lever: €1,300 saved in 2040 at its low value and €40,200 at its high one.
+- *Savings.* All together save 3 to 4% of their income in the first year; households in Romania put 4.3% into savings of all kinds. `cost.savedShare` was set to come close to that, so it is not a check, and it is by far the strongest lever: €810 saved in 2040 at its low value and €38,300 at its high one.
 - *Births.* 43 to 46 a year per 1,000 women in the first five years, against 44 published. The chances were set to give the published births, so this is not a check.
 - *Homes.* 1.75% of people without a home buy one in a year, against 2.9% who do so without help from their family. In 3.3% of years they could pay. Even if everyone who could pay bought at once, it would be 2.0%. If nobody bought, 10.6% could pay.
 - *Pay.* `pay.growthPass` lifts average pay by 59% in the managed future while output per person rises by 44%. It is the strongest lever on who is short of money.
@@ -44,7 +46,7 @@ Read on 29 December 2026, after version 2 (six neighbourhoods, deaths with an il
 - *Living with parents.* 17% still do so 14 years later: 14% of those then 32 to 39, 9% of those in their forties and 25% of those over 50.
 - *Small changes.* A family evening, a club, exercise, a budget, a hobby and a health check change 0 to 2 lives of 100, because most people give a weekly habit up within a few years.
 - *A child and selling the home* hardly ever help more lives than they hurt. A child adds 1 point of closeness, and a change counts from 6; the money from a sale shows in savings, not in the money left each month.
-- *Moving out of the parents' home* helps no life and hurts 22 of 100. A place of one's own, quiet and freedom are not among the nine things that can matter.
+- *Moving out of the parents' home* helps no life and hurts 23 of 100. A place of one's own, quiet and freedom are not among the nine things that can matter.
 - *The futures* change how much people have, but hardly which changes help.
 <!-- end of findings -->
 
@@ -156,11 +158,13 @@ Against figures the model was not given in this form:
 | Own their home in 2040 (2026: 74%) | 73% | 73% | 74% |  |
 | Years in which tenants and people with parents could pay for a home | 3.1% | 3.1% | 3.3% | about 3.8% where `ordinary.buy` was set |
 | Tenants and people with parents who buy, a year | 1.6% | 1.6% | 1.7% | 2.9% without help from family, 4.2% in all (sales of 2025) |
+| Loan as a share of the price, homes bought with one: average | 68% | 67% | 68% | 63% of the value of the home (new loans, 2026) |
+| the same: middle | 80% | 80% | 80% | not published |
 | Lived with parents in 2026 and still do in 2040 | 17% | 19% | 17% | about 10% live with parents at 35 to 44 |
 | Move abroad a year, not retired | 0.9% | 0.9% | 0.9% | 1.5% under 40, 0.8% at 40 to 59 |
 | Move abroad a year, retired | 0.2% | 0.2% | 0.2% | about 0.2% |
 | Saved in the first year, middle worker, of income | 3% | 3% | 3% | 9% not spent (Romania 2020), money later spent on cars and repairs in it |
-| Saved in the first year, all together, of income | 5% | 4% | 4% | 4.3% put into savings of all kinds, after new loans (Romania, 2019 to 2025) |
+| Saved in the first year, all together, of income | 4% | 3% | 4% | 4.3% put into savings of all kinds, after new loans (Romania, 2019 to 2025) |
 
 ## Deaths of ill and other people
 
@@ -208,7 +212,7 @@ The same 300 people, all of them put in one neighbourhood after another, with th
 |  | Aviației | Obor | Titan | Berceni | Rahova | Drumul Taberei |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | A tenant pays for the flat a month, average | €1,200 | €720 | €760 | €700 | €660 | €650 |
-| Someone with a loan pays a month, average | €680 | €530 | €500 | €470 | €460 | €480 |
+| Someone with a loan pays a month, average | €630 | €480 | €460 | €430 | €420 | €440 |
 | A two-room flat costs | €242,800 | €146,700 | €136,600 | €123,900 | €118,900 | €127,700 |
 | Trip to work each way, minutes | 24 | 25 | 32 | 34 | 35 | 33 |
 | Free hours a week of those who work, average | 26.7 | 26.5 | 25.3 | 25.0 | 24.8 | 25.2 |
@@ -225,11 +229,11 @@ By where they start:
 | Move | From Aviației | From Obor | From Titan | From Berceni | From Rahova | From Drumul Taberei |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Move to Aviației | · | 0 / 58 / 42 (19 of 45) | 0 / 26 / 74 (24 of 57) | 0 / 43 / 57 (12 of 44) | 0 / 31 / 69 (13 of 38) | 0 / 75 / 25 (20 of 52) |
-| Move to Obor | 21 / 74 / 5 (34 of 34) | · | 0 / 56 / 44 (44 of 57) | 0 / 57 / 43 (28 of 44) | 0 / 53 / 47 (25 of 38) | 0 / 68 / 32 (33 of 52) |
-| Move to Berceni | 21 / 74 / 5 (34 of 34) | 2 / 96 / 2 (44 of 45) | 0 / 95 / 5 (55 of 57) | · | 0 / 74 / 26 (30 of 38) | 0 / 98 / 2 (40 of 52) |
-| Move to Rahova | 21 / 74 / 5 (34 of 34) | 2 / 96 / 2 (44 of 45) | 5 / 93 / 2 (55 of 57) | 0 / 96 / 4 (37 of 44) | · | 0 / 96 / 4 (50 of 52) |
+| Move to Obor | 21 / 74 / 5 (34 of 34) | · | 0 / 55 / 45 (44 of 57) | 0 / 57 / 43 (28 of 44) | 0 / 52 / 48 (25 of 38) | 0 / 68 / 32 (33 of 52) |
+| Move to Berceni | 21 / 74 / 5 (34 of 34) | 2 / 96 / 2 (44 of 45) | 0 / 95 / 5 (55 of 57) | · | 0 / 73 / 27 (30 of 38) | 0 / 98 / 2 (40 of 52) |
+| Move to Rahova | 21 / 74 / 5 (34 of 34) | 3 / 95 / 2 (44 of 45) | 5 / 93 / 2 (55 of 57) | 0 / 96 / 4 (37 of 44) | · | 0 / 96 / 4 (50 of 52) |
 | Move to Drumul Taberei | 21 / 74 / 5 (34 of 34) | 2 / 96 / 2 (44 of 45) | 4 / 89 / 7 (55 of 57) | 0 / 78 / 22 (34 of 44) | 0 / 60 / 40 (30 of 38) | · |
-| Move to Titan | 21 / 74 / 5 (34 of 34) | 0 / 98 / 2 (44 of 45) | · | 0 / 59 / 41 (29 of 44) | 0 / 47 / 53 (30 of 38) | 0 / 68 / 32 (36 of 52) |
+| Move to Titan | 21 / 74 / 5 (34 of 34) | 0 / 98 / 2 (44 of 45) | · | 0 / 59 / 41 (29 of 44) | 0 / 45 / 55 (30 of 38) | 0 / 68 / 32 (36 of 52) |
 
 By renting or owning (nobody who lives with their parents can move):
 
@@ -237,10 +241,10 @@ By renting or owning (nobody who lives with their parents can move):
 | --- | ---: | ---: | ---: |
 | Move to Aviației | 0 / 59 / 41 (24 of 44) | 0 / 39 / 61 (52 of 169) | 0 / 59 / 41 (12 of 23) |
 | Move to Obor | 11 / 85 / 4 (32 of 41) | 1 / 55 / 44 (111 of 158) | 14 / 62 / 24 (21 of 26) |
-| Move to Berceni | 10 / 90 / 0 (33 of 38) | 1 / 90 / 9 (148 of 166) | 18 / 73 / 9 (22 of 22) |
+| Move to Berceni | 11 / 89 / 0 (33 of 38) | 1 / 90 / 9 (148 of 166) | 18 / 73 / 9 (22 of 22) |
 | Move to Rahova | 14 / 86 / 0 (38 of 44) | 1 / 95 / 4 (156 of 162) | 18 / 78 / 4 (26 of 26) |
 | Move to Drumul Taberei | 17 / 83 / 0 (33 of 37) | 1 / 84 / 15 (142 of 159) | 17 / 61 / 22 (22 of 22) |
-| Move to Titan | 10 / 81 / 9 (33 of 41) | 1 / 69 / 30 (121 of 151) | 16 / 68 / 16 (19 of 21) |
+| Move to Titan | 10 / 79 / 11 (33 of 41) | 1 / 69 / 30 (121 of 151) | 16 / 68 / 16 (19 of 21) |
 
 ## Money
 
@@ -248,8 +252,8 @@ By renting or owning (nobody who lives with their parents can move):
 | --- | ---: | ---: | ---: | ---: |
 | Income of the household a month, middle | €1,500 | €2,600 | €1,800 | €2,300 |
 | Left each month after basic costs, middle | €650 | €1,500 | €800 | €1,300 |
-| Savings, middle | €800 | €12,800 | €8,300 | €11,800 |
-| Savings, average | €3,900 | €25,500 | €17,600 | €23,200 |
+| Savings, middle | €800 | €12,200 | €7,800 | €11,100 |
+| Savings, average | €3,900 | €24,400 | €16,700 | €22,200 |
 | Owe money (home loans not counted) | 0% | 5% | 9% | 5% |
 | Average pay, change since 2026 |  | +82% | +22% | +59% |
 | Output per person in the city, change |  | +62% | +15% | +44% |
@@ -267,12 +271,12 @@ Known (Eurostat 2025), none of it the same measure: 23% of people in Romania liv
 | Studying | 33% (18) | – | – | – |
 | Retired, alone | 37% (46) | 25% (47) | 44% (47) | 28% (47) |
 | Retired, with a partner | 0% (39) | 2% (32) | 14% (32) | 3% (32) |
-| Rents | 24% (49) | 15% (54) | 23% (54) | 15% (53) |
+| Rents | 24% (49) | 14% (55) | 23% (54) | 15% (53) |
 | Pays a home loan | 11% (28) | 1% (34) | 7% (34) | 2% (36) |
 | Owns without a loan | 15% (193) | 7% (127) | 15% (127) | 8% (127) |
 | With parents | 0% (30) | 1% (5) | 2% (6) | 1% (5) |
 | Alone with children | 58% (12) | 9% (4) | 23% (4) | 9% (5) |
-| Abroad | – | 13% (18) | 16% (18) | 12% (18) |
+| Abroad | – | 12% (18) | 16% (18) | 12% (18) |
 
 Live on less than the basic costs in 2040: AI boom 6%, Fractured 11%, Managed 6%. In at least one year: 20%, 26%, 20%.
 
@@ -291,7 +295,7 @@ Each action is tried in 2026 by everyone for whom it is possible, over 100 lives
 | Side business | 193 | 8 / 78 / 14 | 8 / 78 / 14 | 8 / 78 / 14 | 30% |
 | Evening course | 182 | 3 / 96 / 1 | 2 / 97 / 1 | 3 / 96 / 1 | 38% |
 | Safer kind of work | 189 | 1 / 97 / 2 | 1 / 97 / 2 | 1 / 97 / 2 | 26% |
-| Better-paid job | 191 | 2 / 97 / 1 | 1 / 98 / 1 | 1 / 98 / 1 | 36% |
+| Better-paid job | 191 | 1 / 98 / 1 | 1 / 98 / 1 | 1 / 98 / 1 | 36% |
 | Four-day week | 191 | 9 / 83 / 8 | 9 / 83 / 8 | 9 / 83 / 8 | 28% |
 | Work from home | 83 | 3 / 97 / 0 | 5 / 95 / 0 | 3 / 97 / 0 | 21% |
 | Cheaper flat | 44 | 26 / 74 / 0 | 25 / 75 / 0 | 25 / 75 / 0 | 39% |
@@ -302,11 +306,11 @@ Each action is tried in 2026 by everyone for whom it is possible, over 100 lives
 | Move to Rahova | 220 | 5 / 92 / 3 | 5 / 91 / 4 | 5 / 92 / 3 | 14% |
 | Move to Drumul Taberei | 197 | 5 / 82 / 13 | 5 / 81 / 14 | 5 / 82 / 13 | 12% |
 | Try for a child | 67 | 0 / 84 / 16 | 0 / 84 / 16 | 0 / 84 / 16 | 0% |
-| Move to Titan | 173 | 4 / 72 / 24 | 4 / 72 / 24 | 4 / 72 / 24 | 8% |
-| Sell and rent | 221 | 0 / 43 / 57 | 0 / 43 / 57 | 0 / 43 / 57 | 0% |
+| Move to Titan | 173 | 4 / 71 / 25 | 4 / 71 / 25 | 4 / 71 / 25 | 8% |
+| Sell and rent | 221 | 0 / 42 / 58 | 0 / 42 / 58 | 0 / 42 / 58 | 0% |
 | Insulate the flat | 188 | 0 / 99 / 1 | 0 / 99 / 1 | 0 / 99 / 1 | 0% |
-| Move out of the parents' home | 13 | 0 / 78 / 22 | 0 / 78 / 22 | 0 / 78 / 22 | 0% |
-| Buy a flat | 2 | 26 / 72 / 2 | 17 / 80 / 3 | 21 / 77 / 2 | 83% |
+| Move out of the parents' home | 13 | 0 / 77 / 23 | 0 / 77 / 23 | 0 / 77 / 23 | 0% |
+| Buy a flat | 2 | 38 / 61 / 1 | 24 / 75 / 1 | 34 / 65 / 1 | 100% |
 | Come back | 229 | 19 / 63 / 18 | 15 / 63 / 22 | 18 / 63 / 19 | 30% |
 
 For how many of the 300 people does the best action help more lives than it hurts, managed future: by at least 1 in 100 for 87%, by at least 5 in 100 for 65%, by at least 10 in 100 for 44%, by at least 20 in 100 for 34%.
@@ -327,20 +331,20 @@ What drives it, in the managed future: of 100 lives, how many come closer (+) to
 | Better-paid job | money +4, free time +1 -2 | €170 |
 | Four-day week | free time +36, money -34 | -€2,000 |
 | Work from home | free time +11 | €0 |
-| Cheaper flat | money +80, a home of my own +1 | €2,900 |
-| Move abroad | money +32 -57, work +2 -37, a home of my own -5 | -€8,700 |
-| Move to Aviației | money -99, a home of my own -76 | €42,300 |
-| Move to Obor | money +7 -60, a home of my own +5 -49 | -€3,100 |
+| Cheaper flat | money +81, a home of my own +1 | €2,900 |
+| Move abroad | money +32 -57, work +2 -37, a home of my own -5 | -€8,400 |
+| Move to Aviației | money -99, a home of my own -78 | €43,000 |
+| Move to Obor | money +7 -61, a home of my own +5 -50 | -€3,000 |
 | Move to Berceni | money +7 -17, a home of my own +4 -6 | -€13,300 |
 | Move to Rahova | money +10 -8, a home of my own +5 -3 | -€14,900 |
 | Move to Drumul Taberei | money +10 -24, a home of my own +5 -12 | -€11,800 |
-| Try for a child | money -40, free time -17, a home of my own -1 | -€2,400 |
-| Move to Titan | money +7 -50, a home of my own +5 -29 | -€8,000 |
-| Sell and rent | a home of my own -97, money -96 | -€21,000 |
+| Try for a child | money -40, free time -17, a home of my own -1 | -€2,300 |
+| Move to Titan | money +7 -51, a home of my own +5 -30 | -€8,000 |
+| Sell and rent | a home of my own -98, money -97 | -€74,400 |
 | Insulate the flat | money -3 | -€170 |
-| Move out of the parents' home | money -70, a home of my own -8 | -€6,900 |
-| Buy a flat | a home of my own +32, money +17 -3 | €6,200 |
-| Come back | money +47 -40, work +10 -37, a home of my own +3 | €1,800 |
+| Move out of the parents' home | money -70, a home of my own -9 | -€6,900 |
+| Buy a flat | a home of my own +49 -1, money +23 -2 | €5,400 |
+| Come back | money +47 -40, work +10 -37, a home of my own +3 | €1,700 |
 
 By age, managed future:
 
@@ -363,15 +367,15 @@ By age, managed future:
 | Move to Aviației | 0 / 56 / 44 | 0 / 42 / 58 | 0 / 0 / 100 |
 | Move to Obor | 6 / 69 / 25 | 3 / 55 / 42 | 7 / 81 / 12 |
 | Move to Berceni | 7 / 90 / 3 | 3 / 88 / 9 | 3 / 89 / 8 |
-| Move to Rahova | 8 / 91 / 1 | 4 / 93 / 3 | 2 / 91 / 7 |
+| Move to Rahova | 9 / 90 / 1 | 5 / 92 / 3 | 2 / 91 / 7 |
 | Move to Drumul Taberei | 11 / 84 / 5 | 4 / 77 / 19 | 3 / 87 / 10 |
 | Try for a child | 0 / 83 / 17 | 0 / 86 / 14 | – |
-| Move to Titan | 7 / 78 / 15 | 3 / 67 / 30 | 4 / 76 / 20 |
-| Sell and rent | 1 / 34 / 65 | 0 / 43 / 57 | 0 / 48 / 52 |
+| Move to Titan | 7 / 77 / 16 | 3 / 66 / 31 | 4 / 76 / 20 |
+| Sell and rent | 0 / 34 / 66 | 0 / 42 / 58 | 0 / 48 / 52 |
 | Insulate the flat | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 97 / 3 |
 | Move out of the parents' home | 0 / 68 / 32 | 0 / 99 / 1 | – |
-| Buy a flat | 7 / 90 / 3 | 34 / 66 / 0 | – |
-| Come back | 17 / 53 / 30 | 15 / 65 / 20 | 26 / 74 / 0 |
+| Buy a flat | 26 / 72 / 2 | 41 / 59 / 0 | – |
+| Come back | 17 / 54 / 29 | 15 / 65 / 20 | 26 / 74 / 0 |
 
 ## Typical people
 
@@ -380,14 +384,14 @@ Of 100 lives: how many reach 2040, and what is left each month then (one in ten 
 |  | AI boom | Fractured | Managed |
 | --- | ---: | ---: | ---: |
 | Student of 20, with parents | 100: -€80 / €1,300 / €3,500 | 100: -€350 / €870 / €2,400 | 100: €40 / €1,300 / €3,000 |
-| Shop worker of 24, rents | 99: -€280 / €750 / €2,800 | 99: -€400 / €310 / €1,800 | 99: -€200 / €670 / €2,300 |
+| Shop worker of 24, rents | 99: -€280 / €750 / €2,900 | 99: -€400 / €310 / €1,800 | 99: -€200 / €670 / €2,400 |
 | Office worker of 29, rents alone | 99: -€50 / €1,100 / €3,400 | 99: -€210 / €660 / €2,100 | 99: €70 / €1,000 / €2,900 |
-| IT couple of 33, rents | 98: €1,100 / €4,000 / €5,700 | 98: €560 / €2,300 / €3,400 | 98: €1,100 / €3,400 / €4,800 |
+| IT couple of 33, rents | 98: €1,100 / €4,000 / €5,700 | 98: €570 / €2,300 / €3,400 | 98: €1,100 / €3,400 / €4,800 |
 | Nurse of 38, two children, home loan | 99: €650 / €2,800 / €3,500 | 99: €60 / €1,400 / €2,000 | 99: €530 / €2,300 / €2,900 |
-| Driver of 41, one child, owns | 93: €820 / €2,800 / €3,500 | 93: €310 / €1,600 / €2,200 | 93: €700 / €2,400 / €3,100 |
+| Driver of 41, one child, owns | 93: €830 / €2,800 / €3,500 | 93: €350 / €1,600 / €2,200 | 93: €740 / €2,400 / €3,100 |
 | Lone mother of 36, shop work, rents | 99: -€150 / €610 / €2,700 | 99: -€310 / €220 / €1,700 | 99: €0 / €520 / €2,500 |
-| Teacher of 47, owns | 96: €1,000 / €3,100 / €3,700 | 96: €380 / €1,700 / €2,300 | 96: €850 / €2,600 / €3,200 |
-| Out of work at 44, owns | 89: €690 / €2,400 / €4,100 | 89: €150 / €1,300 / €2,700 | 89: €510 / €2,000 / €3,500 |
+| Teacher of 47, owns | 96: €1,100 / €3,100 / €3,700 | 96: €450 / €1,700 / €2,300 | 96: €910 / €2,600 / €3,200 |
+| Out of work at 44, owns | 89: €710 / €2,400 / €4,100 | 89: €150 / €1,300 / €2,700 | 89: €540 / €2,000 / €3,500 |
 | Civil servant of 58, owns | 71: €120 / €730 / €1,000 | 71: -€200 / €250 / €440 | 71: €10 / €590 / €840 |
 | Retired couple of 69, own | 43: -€200 / €410 / €1,100 | 43: -€290 / €160 / €550 | 43: -€180 / €330 / €870 |
 | Widow of 77, owns, one pension | 32: €150 / €200 / €430 | 32: -€30 / €10 / €100 | 32: €100 / €140 / €320 |
@@ -398,14 +402,14 @@ Their actions in the managed future (helped / little / hurt), where at least 5 l
 | --- | --- |
 | Student of 20, with parents | Club 4 / 94 / 2 |
 | Shop worker of 24, rents | Better-paid job 5 / 94 / 1; Four-day week 0 / 74 / 26; Cheaper flat 89 / 11 / 0; Club 4 / 94 / 2; Move to Rahova 34 / 66 / 0; Move to Drumul Taberei 86 / 14 / 0 |
-| Office worker of 29, rents alone | Evening course 11 / 88 / 1; Better-paid job 6 / 94 / 0; Four-day week 0 / 71 / 29; Cheaper flat 88 / 12 / 0; Side business 25 / 74 / 1; Move abroad 55 / 25 / 20; Move to Rahova 25 / 75 / 0; Move to Drumul Taberei 82 / 18 / 0 |
-| IT couple of 33, rents | Four-day week 30 / 70 / 0; Work from home 12 / 88 / 0; Buy a flat 33 / 63 / 4; Try for a child 0 / 86 / 14; Evening for family 4 / 95 / 1; Side business 1 / 51 / 48; Move abroad 0 / 20 / 80; Move to Aviației 0 / 19 / 81; Move to Obor 1 / 55 / 44; Move to Berceni 12 / 88 / 0; Move to Rahova 15 / 85 / 0; Move to Drumul Taberei 9 / 91 / 0 |
+| Office worker of 29, rents alone | Evening course 11 / 88 / 1; Better-paid job 6 / 94 / 0; Four-day week 0 / 71 / 29; Cheaper flat 89 / 11 / 0; Side business 25 / 74 / 1; Move abroad 55 / 25 / 20; Move to Rahova 27 / 73 / 0; Move to Drumul Taberei 82 / 18 / 0 |
+| IT couple of 33, rents | Four-day week 30 / 70 / 0; Work from home 12 / 88 / 0; Buy a flat 33 / 64 / 3; Try for a child 0 / 84 / 16; Evening for family 4 / 95 / 1; Side business 1 / 51 / 48; Move abroad 0 / 21 / 79; Move to Aviației 0 / 17 / 83; Move to Obor 1 / 53 / 46; Move to Berceni 12 / 88 / 0; Move to Rahova 14 / 86 / 0; Move to Drumul Taberei 9 / 91 / 0 |
 | Nurse of 38, two children, home loan | Four-day week 33 / 67 / 0; Try for a child 0 / 55 / 45; Evening for family 4 / 95 / 1; Side business 0 / 53 / 47 |
-| Driver of 41, one child, owns | Evening course 10 / 88 / 2; Safer kind of work 1 / 95 / 4; Better-paid job 6 / 94 / 0; Four-day week 0 / 69 / 31; Sell and rent 2 / 2 / 96; Try for a child 0 / 73 / 27; Evening for family 4 / 95 / 1; Side business 27 / 72 / 1; Move abroad 47 / 27 / 26; Move to Aviației 0 / 1 / 99; Move to Obor 0 / 4 / 96 |
+| Driver of 41, one child, owns | Evening course 10 / 88 / 2; Safer kind of work 1 / 95 / 4; Better-paid job 6 / 94 / 0; Four-day week 0 / 69 / 31; Sell and rent 0 / 1 / 99; Try for a child 0 / 73 / 27; Evening for family 4 / 95 / 1; Side business 27 / 72 / 1; Move abroad 46 / 26 / 28; Move to Aviației 0 / 1 / 99; Move to Obor 0 / 1 / 99 |
 | Lone mother of 36, shop work, rents | Better-paid job 6 / 94 / 0; Four-day week 0 / 72 / 28; Cheaper flat 93 / 7 / 0; Evening for family 4 / 95 / 1; Move to Rahova 86 / 14 / 0; Move to Drumul Taberei 89 / 11 / 0 |
 | Teacher of 47, owns | Four-day week 32 / 68 / 0; Work from home 16 / 84 / 0; Side business 0 / 52 / 48 |
-| Out of work at 44, owns | Sell and rent 4 / 1 / 95; Try for a child 0 / 73 / 27; Side business 28 / 71 / 1; Move abroad 69 / 20 / 11; Move to Obor 0 / 8 / 92; Move to Berceni 1 / 94 / 5; Move to Rahova 5 / 90 / 5; Move to Drumul Taberei 0 / 95 / 5 |
-| Civil servant of 58, owns | Evening course 5 / 90 / 5; Safer kind of work 1 / 95 / 4; Better-paid job 5 / 94 / 1; Sell and rent 0 / 20 / 80; Side business 3 / 70 / 27; Move abroad 50 / 17 / 33; Move to Obor 0 / 4 / 96; Move to Berceni 1 / 87 / 12; Move to Rahova 1 / 87 / 12; Move to Drumul Taberei 1 / 87 / 12 |
+| Out of work at 44, owns | Sell and rent 0 / 5 / 95; Try for a child 0 / 73 / 27; Side business 28 / 71 / 1; Move abroad 69 / 20 / 11; Move to Obor 0 / 8 / 92; Move to Berceni 1 / 94 / 5; Move to Rahova 6 / 89 / 5; Move to Drumul Taberei 0 / 95 / 5 |
+| Civil servant of 58, owns | Evening course 6 / 89 / 5; Safer kind of work 1 / 95 / 4; Better-paid job 5 / 94 / 1; Sell and rent 0 / 2 / 98; Side business 3 / 70 / 27; Move abroad 50 / 16 / 34; Move to Obor 0 / 3 / 97; Move to Berceni 1 / 87 / 12; Move to Rahova 1 / 87 / 12; Move to Drumul Taberei 1 / 87 / 12 |
 | Retired couple of 69, own | Evening for family 7 / 92 / 1; Club 9 / 89 / 2 |
 | Widow of 77, owns, one pension | Sell and rent 0 / 3 / 97; Move to Berceni 0 / 73 / 27; Move to Rahova 0 / 73 / 27; Move to Drumul Taberei 0 / 73 / 27 |
 
@@ -417,24 +421,24 @@ Short of money in 2040 (8.0% with every number in the middle of its range):
 
 | Number | Low value | High value |
 | --- | ---: | ---: |
-| Share of the growth in GDP per person that reaches real pay (`pay.growthPass`) | 10.3% | 5.2% |
-| Basic living costs of the first adult, without rent, loan and energy (`cost.adult`) | 5.7% | 10.4% |
-| First state pension as a share of the last net pay (`pay.pensionShare`) | 8.9% | 6.4% |
+| Share of the growth in GDP per person that reaches real pay (`pay.growthPass`) | 10.0% | 5.2% |
+| Basic living costs of the first adult, without rent, loan and energy (`cost.adult`) | 5.7% | 10.3% |
+| First state pension as a share of the last net pay (`pay.pensionShare`) | 8.8% | 6.4% |
 | Share of the growth in real pay that reaches pensions already being paid, in a year in which they are raised (`pay.pensionGrowthPass`) | 9.2% | 7.7% |
-| Building costs, repairs, tax and insurance of a flat you own (`cost.ownHome`) | 7.5% | 9.0% |
+| Building costs, repairs, tax and insurance of a flat you own (`cost.ownHome`) | 7.5% | 8.9% |
 | Chance in a year that pensions are not raised, so they lose that year's inflation (`pay.pensionFrozen`) | 7.5% | 8.5% |
 | Real pay growth with experience at 30 to 44, on top of the growth in average pay (minus = slower than the average) (`pay.growth30to44`) | 8.4% | 7.4% |
-| Real pay growth with experience from 45, on top of the growth in average pay (minus = slower than the average) (`pay.growth45plus`) | 8.5% | 7.5% |
+| Real pay growth with experience from 45, on top of the growth in average pay (minus = slower than the average) (`pay.growth45plus`) | 8.4% | 7.4% |
 
-Middle savings in 2040 (€11,900):
+Middle savings in 2040 (€10,900):
 
 | Number | Low value | High value |
 | --- | ---: | ---: |
-| Share of the money left after basic costs that people really save (`cost.savedShare`) | €1,300 | €40,200 |
-| Share of the growth in GDP per person that reaches real pay (`pay.growthPass`) | €10,000 | €14,400 |
-| Basic living costs of the first adult, without rent, loan and energy (`cost.adult`) | €13,200 | €10,000 |
-| Return on savings after inflation (`savings.realReturn`) | €11,000 | €13,400 |
-| Own money needed for a home loan, as a share of the price (`loan.deposit`) | €11,000 | €12,400 |
-| How one person's pay in western Europe differs from the typical pay there, moved by their own pay at home (`act.abroad.paySpread`) | €11,100 | €12,300 |
-| Net full-time pay in Bucharest, public administration (`pay.public`) | €11,200 | €12,000 |
-| A child's basic costs after the state child allowance, as a share of the first adult's (`cost.child`) | €12,400 | €11,700 |
+| Share of the money left after basic costs that people really save (`cost.savedShare`) | €810 | €38,300 |
+| Share of the growth in GDP per person that reaches real pay (`pay.growthPass`) | €9,700 | €13,200 |
+| Basic living costs of the first adult, without rent, loan and energy (`cost.adult`) | €12,000 | €9,500 |
+| Return on savings after inflation (`savings.realReturn`) | €10,200 | €12,200 |
+| Own money needed for a home loan, as a share of the price (`loan.deposit`) | €10,300 | €11,800 |
+| How one person's pay in western Europe differs from the typical pay there, moved by their own pay at home (`act.abroad.paySpread`) | €10,500 | €11,300 |
+| First state pension as a share of the last net pay (`pay.pensionShare`) | €10,800 | €11,500 |
+| Share of the growth in real pay that reaches pensions already being paid, in a year in which they are raised (`pay.pensionGrowthPass`) | €10,500 | €11,100 |
