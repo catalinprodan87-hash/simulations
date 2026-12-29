@@ -4,7 +4,17 @@
  */
 import { MATTERS, WORK_KINDS } from '../../life/types';
 import type { Character, Tenure, Work } from '../../life/types';
-import { MAX_AGE, MAX_CHILD_AGE, MIN_AGE, hasKind } from './questions';
+import { HOME_PAY_RANGES, MAX_AGE, MAX_CHILD_AGE, MIN_AGE, hasKind, paysForHome } from './questions';
+
+/*
+ * How many in a hundred have a long-lasting illness that limits daily life, up to each age: the middle shares for
+ * Romania written in the notes of the `illness.*` numbers in life.json. Under 25 takes the youngest share given.
+ */
+const ILL_BY_AGE: [upTo: number, percent: number][] = [[34, 3.9], [44, 6.7], [54, 15], [64, 32], [74, 59], [MAX_AGE, 77]];
+
+/* Amounts around a two-room flat in Titan (rent) and a usual loan payment today, as life.json's notes give them. */
+const RENTS = [325, 475, 475, 650, 650];
+const LOAN_PAYMENTS = [200, 325, 325, 475, 650];
 
 /** In a made-up family a parent is 18 to 50 years older than a child: narrower than what a reader may enter. */
 const YOUNGEST_PARENT = 18;
@@ -50,6 +60,15 @@ export function randomCharacter(random: () => number = Math.random): Character {
     : age >= 40 ? pick([1, 2, 2] as const)
     : pick([1, 2, 2, 2] as const);
 
+  const partnerPay = partner ? pick([0, 650, 1000, 1500, 2300, 3650]) : 0;
+  // No more rent or loan than comes into the home, apart from the smallest range.
+  const most = Math.max(HOME_PAY_RANGES[0].value, pay + partnerPay);
+  const amount = () => {
+    const fits = (home === 'rent' ? RENTS : LOAN_PAYMENTS).filter((v) => v <= most);
+    return fits.length ? pick(fits) : HOME_PAY_RANGES[0].value;
+  };
+  const ill = chance(ILL_BY_AGE.find(([upTo]) => age <= upTo)![1] / 100);
+
   const left = [...MATTERS];
   const matters = Array.from({ length: whole(2, 4) }, () => left.splice(whole(0, left.length - 1), 1)[0]);
 
@@ -60,10 +79,12 @@ export function randomCharacter(random: () => number = Math.random): Character {
     ...(hasKind(work) ? { lastWork: pick(WORK_KINDS) } : {}),
     pay,
     partner,
-    partnerPay: partner ? pick([0, 650, 1000, 1500, 2300, 3650]) : 0,
+    partnerPay,
     children,
     parentsAlive,
     home,
+    ...(paysForHome(home) ? { homePay: amount() } : {}),
+    ill,
     savings: age < 25 ? pick([0, 0, 1000, 6000]) : pick([0, 1000, 6000, 20000, 55000, 120000]),
     matters,
   };
