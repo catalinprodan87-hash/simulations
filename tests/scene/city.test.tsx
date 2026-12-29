@@ -117,32 +117,37 @@ describe('line colours', () => {
 describe('names and signs on the map', () => {
   const crosses = (a: Rect, b: Rect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
   const f = frameOf(city);
-  const cases = [288, 358, 432].flatMap((width) => PLACE_IDS.flatMap((home) => PLACE_IDS.filter((p) => p !== home).map((without) => [width, home, without] as const)));
-  it('never lie over each other, on any width, whichever home', () => {
-    for (const [width, home, without] of cases) {
-      const scale = width / (f.east - f.west);
-      const px = ([x, y]: P) => ({ x: (x - f.west) * scale, y: (f.north - y) * scale });
-      const area = { left: 2, top: 2, right: width - 2, bottom: (f.north - f.south) * scale - 2 };
-      const size = (id: (typeof PLACE_IDS)[number]) => ({ w: id === without ? 138 : Math.max(id === home ? 76 : 44, PLACE_NAMES[id].length * 8 + 19), h: 44 });
-      for (const future of ['managed', 'fractured'] as const) {
-        const lines = lineFacts(city, future, 2036);
-        const stations = lines.flatMap((l) => l.along.map(px));
-        const names = placeNames(city.places.map((p) => ({ id: p.id, ...px(p.at), ...size(p.id) })), area, stations);
-        const dots = dotsOf(city.places.map((p) => px(p.at)));
-        const signs = placeSigns(lines.flatMap((l) => l.at.map((e, i) => ({ id: `${l.name}-${i}`, line: l.name, w: e.isNew ? 62 : 27, h: 19, at: [e.at, ...l.along].map(px) }))), area, [...names.values(), ...dots], stations);
-        const label = `${width} ${home} ${without} ${future}`;
-        const all = [...names.values(), ...signs.values()];
-        for (const [i, a] of all.entries()) for (const b of all.slice(i + 1)) expect(crosses(a, b), label).toBe(false);
-        for (const r of all) expect(r.left >= 0 && r.right <= width && r.top >= 0, label).toBe(true);
-        for (const l of lines) expect([...signs.keys()].some((k) => k.startsWith(l.name)), `${label}: ${l.name}`).toBe(true);
-        // A name stands beside its own dot, not beside another one.
-        for (const [i, p] of city.places.entries()) {
-          const r = names.get(p.id)!;
-          const gap = (d: Rect) => Math.hypot(Math.max(0, r.left - d.right, d.left - r.right), Math.max(0, r.top - d.bottom, d.top - r.bottom));
-          for (const [j, d] of dots.entries()) if (j !== i) expect(gap(dots[i]), `${label}: ${p.id}`).toBeLessThanOrEqual(gap(d) + 1);
+  // Problems are collected in a list: one check at the end is much quicker than thousands.
+  it.each([288, 358, 432])('never lie over each other on a map %i px wide, whichever home', (width) => {
+    const scale = width / (f.east - f.west);
+    const px = ([x, y]: P) => ({ x: (x - f.west) * scale, y: (f.north - y) * scale });
+    const area = { left: 2, top: 2, right: width - 2, bottom: (f.north - f.south) * scale - 2 };
+    const dots = dotsOf(city.places.map((p) => px(p.at)));
+    const problems: string[] = [];
+    for (const future of ['managed', 'fractured'] as const) {
+      const lines = lineFacts(city, future, 2036);
+      const stations = lines.flatMap((l) => l.along.map(px));
+      for (const home of PLACE_IDS)
+        for (const without of PLACE_IDS.filter((p) => p !== home)) {
+          const wide = (id: (typeof PLACE_IDS)[number]) => (id === without ? 138 : Math.max(id === home ? 76 : 44, PLACE_NAMES[id].length * 8 + 19));
+          const names = placeNames(city.places.map((p) => ({ id: p.id, ...px(p.at), w: wide(p.id), h: 44 })), area, stations);
+          const signs = placeSigns(lines.flatMap((l) => l.at.map((e, i) => ({ id: `${l.name}-${i}`, line: l.name, w: e.isNew ? 62 : 27, h: 19, at: [e.at, ...l.along].map(px) }))), area, [...names.values(), ...dots], stations);
+          const say = (what: string) => problems.push(`${future}, home ${home}, without ${without}: ${what}`);
+          const all = [...names, ...signs];
+          for (const [i, [a, box]] of all.entries()) {
+            for (const [b, other] of all.slice(i + 1)) if (crosses(box, other)) say(`${a} over ${b}`);
+            if (box.left < 0 || box.right > width || box.top < 0 || box.bottom > area.bottom + 2) say(`${a} outside`);
+          }
+          for (const l of lines) if (![...signs.keys()].some((k) => k.startsWith(l.name))) say(`${l.name} has no sign`);
+          // A name stands beside its own dot, not beside another one.
+          for (const [i, p] of city.places.entries()) {
+            const r = names.get(p.id)!;
+            const gap = (d: Rect) => Math.hypot(Math.max(0, r.left - d.right, d.left - r.right), Math.max(0, r.top - d.bottom, d.top - r.bottom));
+            if (dots.some((d, j) => j !== i && gap(dots[i]) > gap(d) + 1)) say(`${p.id} beside another dot`);
+          }
         }
-      }
     }
+    expect(problems).toEqual([]);
   });
 });
 
