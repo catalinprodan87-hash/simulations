@@ -12,7 +12,13 @@ type Drag = { startY: number; startHeight: number; from: Snap; moved: boolean; l
  * The phone's swipe-up panel: a handle, an always-visible bar, and content that scrolls inside.
  * Three snap points (peek, half, full). Only the handle takes touches; the map above keeps its own pan and pinch.
  */
-export function BottomSheet({ bar, children, initial = 'peek' }: { bar: ReactNode; children: ReactNode; initial?: Snap }) {
+export function BottomSheet({ bar, children, initial = 'peek', onCover }: {
+  bar: ReactNode;
+  children: ReactNode;
+  initial?: Snap;
+  /** Fully open, the panel covers what is behind it: true then, false otherwise. */
+  onCover?: (covers: boolean) => void;
+}) {
   const [snap, setSnap] = useState<Snap>(initial);
   const [vh, setVh] = useState(() => window.innerHeight);
   const [dragHeight, setDragHeight] = useState<number>();
@@ -25,6 +31,9 @@ export function BottomSheet({ bar, children, initial = 'peek' }: { bar: ReactNod
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
+
+  const covers = snap === 'full';
+  useEffect(() => onCover?.(covers), [covers, onCover]);
 
   const height = dragHeight ?? snapHeights(vh)[snap];
   const atPeek = snap === 'peek' && dragHeight === undefined;

@@ -233,6 +233,13 @@
     right: 56px;
     max-width: calc(100% - 304px); /* the button, the zoom buttons and the gaps */
   }
+
+  /* The key lies flat there, in rows beside the zoom buttons, to end above the sheet. */
+  .explore--phone .map__key {
+    flex-flow: row wrap;
+    gap: 1px 10px;
+    max-width: calc(100% - 72px);
+  }
 }
 
 /* Story mode: the big year hangs over the map's lower edge, so the licence credit moves up out of its way. */

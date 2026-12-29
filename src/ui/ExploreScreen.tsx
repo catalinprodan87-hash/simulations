@@ -57,6 +57,8 @@ export function ExploreScreen() {
     return () => window.removeEventListener('popstate', onAddress);
   }, [id]);
 
+  /** Phones: the fully open sheet hides the map, so keyboards and screen readers skip it. */
+  const [mapCovered, setMapCovered] = useState(false);
   const onZoomLevel = useCallback((level: Level) => dispatch({ type: 'setLevel', level }), []);
 
   useEffect(() => {
@@ -92,11 +94,12 @@ export function ExploreScreen() {
             onZoomLevel={onZoomLevel}
             onSelectCharacter={setCharacterId}
             onSelectFigure={(f) => setFigure({ ...f, year: state.year })}
+            covered={phone && mapCovered}
           >
             {!phone && <Panel data={data} state={state} characterId={characterId} onCharacterChange={setCharacterId} chartId={chartId} onChartChange={setChartId} />}
           </MapView>
           {phone && (
-            <BottomSheet bar={<Timeline data={data} state={state} dispatch={dispatch} part="bar" />}>
+            <BottomSheet onCover={setMapCovered} bar={<Timeline data={data} state={state} dispatch={dispatch} part="bar" />}>
               <Timeline data={data} state={state} dispatch={dispatch} part="rest" />
               <Panel data={data} state={state} characterId={characterId} onCharacterChange={setCharacterId} chartId={chartId} onChartChange={setChartId} />
             </BottomSheet>

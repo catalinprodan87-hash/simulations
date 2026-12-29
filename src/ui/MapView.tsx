@@ -54,6 +54,8 @@ type Props = {
   highlight?: string[];
   /** Story mode: changes with each scene, so a scene whose camera equals the last one still flies there (the visitor may have moved the map). */
   cameraKey?: number;
+  /** Something lies over the whole map: nothing in it can be reached until it is gone. */
+  covered?: boolean;
   children?: ReactNode;
 };
 
@@ -200,7 +202,7 @@ function coveredParts(section: HTMLElement, canvas: HTMLElement): Box[] {
  * The living map: OpenFreeMap tiles, a drifting crowd built from the population mix, and the named characters.
  * The panel is passed as children, so it keeps working when the map cannot load.
  */
-export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectFigure, camera, highlight, cameraKey, children }: Props) {
+export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelectCharacter, onSelectFigure, camera, highlight, cameraKey, covered, children }: Props) {
   const { future, year, level } = state;
   const box = useRef<HTMLDivElement>(null);
   const section = useRef<HTMLElement>(null);
@@ -491,7 +493,7 @@ export const MapView = memo(function MapView({ data, state, onZoomLevel, onSelec
 
   return (
     <>
-      <section ref={section} className="map" aria-label="Living map">
+      <section ref={section} className="map" aria-label="Living map" {...(covered ? { inert: '' } : {})}>
         {unavailable ? (
           <p className="map__notice" role="status">
             Map unavailable. Everything else on this page still works.

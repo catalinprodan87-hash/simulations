@@ -32,6 +32,19 @@ describe('BottomSheet handle', () => {
     expect(handle).toHaveAttribute('aria-expanded', 'false');
   });
 
+  it('tells its screen when it covers it, and when it no longer does', async () => {
+    const onCover = vi.fn();
+    render(<BottomSheet bar={<p>The bar</p>} onCover={onCover}><p>The content</p></BottomSheet>);
+    const handle = screen.getByRole('button', { name: 'Show more' });
+    expect(onCover).toHaveBeenLastCalledWith(false); // also what a new sheet says after the desktop layout
+    await userEvent.click(handle);
+    expect(onCover).toHaveBeenLastCalledWith(false); // half
+    await userEvent.click(handle);
+    expect(onCover).toHaveBeenLastCalledWith(true); // full
+    await userEvent.click(handle);
+    expect(onCover).toHaveBeenLastCalledWith(false); // peek
+  });
+
   it('cycles with the keyboard (Enter)', async () => {
     const handle = setup('peek');
     handle.focus();

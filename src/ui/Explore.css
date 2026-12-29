@@ -92,6 +92,14 @@
   align-self: center;
 }
 
+/* The lowest phones held sideways: the title sits between the links, so the map's key still ends above the sheet. */
+@media (max-height: 340px) and (min-width: 35rem) {
+  .explore--phone .explore__title {
+    order: 0;
+    width: auto;
+  }
+}
+
 .explore--phone .explore__status {
   margin: 0;
   padding: 16px var(--gutter);

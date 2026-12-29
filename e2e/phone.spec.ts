@@ -122,7 +122,7 @@ test.describe('phone layout', () => {
   });
 
   for (const [width, height] of [[667, 375], [640, 360], [568, 320]] as const) {
-    test(`on a phone held sideways at ${width}x${height} the map credit is in view above the sheet and clear of the rest`, async ({ page }) => {
+    test(`on a phone held sideways at ${width}x${height} the map credit and the whole key are in view above the sheet, clear of the rest`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto('./#/sim/mankind-2040/explore?future=fractured&year=2035&level=bucharest'); // after a death: the longest key
       await mapReady(page);
@@ -131,7 +131,50 @@ test.describe('phone layout', () => {
       const credit = (await page.locator('.maplibregl-ctrl-attrib').boundingBox())!;
       const sheet = (await page.getByTestId('bottom-sheet').boundingBox())!;
       expect(credit.y + credit.height, 'the sheet covers the credit').toBeLessThanOrEqual(sheet.y);
+      const key = (await page.locator('.map__key').boundingBox())!;
+      expect(key.y + key.height, 'the sheet covers the key').toBeLessThanOrEqual(sheet.y);
       await expectApart(page, ['.map__meet', '.map__key', '.maplibregl-ctrl-top-right .maplibregl-ctrl', '.maplibregl-ctrl-attrib']);
+    });
+  }
+
+  for (const width of [390, 740]) {
+    test(`at ${width}px the fully open sheet covers the map's controls, and Tab skips them until it is lowered`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(URL);
+      await mapReady(page);
+      /** Where each Tab lands, from the Compare link to the sheet's handle. */
+      const walk = async () => {
+        await page.getByRole('link', { name: 'Compare futures' }).focus();
+        const stops: string[] = [];
+        for (let i = 0; i < 12; i++) {
+          await page.keyboard.press('Tab');
+          const at = await page.evaluate(() => {
+            const el = document.activeElement!;
+            return el.classList.contains('bsheet__handle') ? 'handle' : el.closest('.map') ? 'map' : `other: ${el.tagName}`;
+          });
+          stops.push(at);
+          if (at === 'handle') break;
+        }
+        return stops;
+      };
+      await openPanel(page, 'half');
+      expect((await walk()).filter((s) => s === 'map').length, 'the map is reachable at half').toBeGreaterThan(3);
+
+      await openPanel(page, 'full');
+      await settledSheet(page);
+      expect(await walk()).toEqual(['handle']);
+      const showing = await page.evaluate(() => {
+        const sheet = document.querySelector('.bsheet')!.getBoundingClientRect();
+        return [...document.querySelectorAll('.map button, .map a')]
+          .map((el) => ({ name: el.getAttribute('aria-label') ?? el.textContent, r: el.getBoundingClientRect() }))
+          .filter(({ r }) => r.width > 0 && (r.top < sheet.top - 2 || r.left < sheet.left || r.right > sheet.right)) // 2px: the meet button's top border
+          .map(({ name }) => name);
+      });
+      expect(showing, 'controls that show beside the sheet but cannot be used').toEqual([]);
+
+      await handle(page).click(); // back to peek
+      await expect(sheet(page)).toHaveAttribute('data-snap', 'peek');
+      expect((await walk()).filter((s) => s === 'map').length, 'the map is back').toBeGreaterThan(3);
     });
   }
 
