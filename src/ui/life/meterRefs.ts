@@ -35,12 +35,12 @@ function housing(lived: LifeView[], c: Character): Traced {
         : `Your loan payment is your own answer: about ${eur(c.homePay!)} a month in 2026. It is fixed in lei, so inflation makes it smaller.`,
     ),
     refs: [
-      ...ids(tenure === 'rent' && !abroad && !own, 'rent.titan', ...when<LifeNumberId>(children.length > 0, 'rent.family')),
+      ...ids(tenure === 'rent' && !abroad && !own, `rent.${view.home.place}`, ...when<LifeNumberId>(children.length > 0, 'rent.family')),
       ...ids(tenure === 'rent' && !abroad && own && spot === 'cheaper', 'act.smaller.rent'),
-      ...ids(tenure === 'loan' && !own, 'home.price', 'loan.rate', ...(today ? (['loan.leftToday', 'loan.yearsLeft'] as const) : (['loan.deposit', 'loan.years'] as const))),
+      ...ids(tenure === 'loan' && !own, `price.${view.home.place}`, 'loan.rate', ...(today ? (['loan.leftToday', 'loan.yearsLeft'] as const) : (['loan.deposit', 'loan.years'] as const))),
       ...ids(tenure === 'loan', 'cost.inflation'),
       ...ids(owner, 'cost.ownHome'),
-      ...ids(abroad, 'act.abroad.rent', ...when<LifeNumberId>(owner, 'act.abroad.letFlat', 'rent.titan')),
+      ...ids(abroad, 'act.abroad.rent', ...when<LifeNumberId>(owner, 'act.abroad.letFlat', `rent.${view.home.place}`)),
       ...ids(true, 'cost.energy'),
       // Rents and energy abroad stay as they are in 2026.
       ...((tenure === 'rent' && !abroad) || (owner && abroad) ? city('avgRentEur') : []),
@@ -141,7 +141,7 @@ export function meterRefs(matter: Matter, lived: LifeView[], c: Character): Trac
       const { refs, lines } = housing(lived, c);
       const loan = view.home.tenure === 'loan';
       // What is left of the loan follows from the payment they gave and the years a loan of today still runs.
-      return plain([...refs, ...ids(loan && ownAnswer(lived, c), 'home.price', 'loan.rate', 'loan.yearsLeft'), ...ids(loan, 'home.priceFollowsRent'), ...(loan && !abroad ? city('avgRentEur') : [])], ...lines);
+      return plain([...refs, ...ids(loan && ownAnswer(lived, c), `price.${view.home.place}`, 'loan.rate', 'loan.yearsLeft'), ...ids(loan, 'home.priceFollowsRent'), ...(loan && !abroad ? city('avgRentEur') : [])], ...lines);
     }
     case 'health':
       if (c.ill) return plain([], 'You told us that you have a long-lasting illness. In this model it stays.');

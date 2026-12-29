@@ -96,7 +96,7 @@ describe('paths', () => {
     expect(s.future).toBe('fractured');
     expect(s.life!.character).toEqual({
       gender: 'woman', age: 40, work: 'office', pay: 1500, partner: false, partnerPay: 0, children: [], parentsAlive: 2,
-      home: 'rent', homePay: 475, savings: 6000, ill: false, matters: ['money', 'health'],
+      place: 'titan', home: 'rent', homePay: 475, savings: 6000, ill: false, matters: ['money', 'health'],
     });
     expect(s.life!.seed).toMatch(/^.{8,}$/);
   });

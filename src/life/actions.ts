@@ -4,7 +4,7 @@ import { KIND_WORDS, whyNot } from './engine/act';
 import { conceiveId, illnessId } from './engine/chances';
 import { stateAt } from './engine/run';
 import { describe } from './meters';
-import { ACTION_IDS, type ActionId, type LifeNumberId } from './numbers';
+import { ACTION_IDS, PLACE_NAMES, isMove, placeOf, type ActionId, type LifeNumberId, type PlaceId } from './numbers';
 import type { Choices, Life, LifeContext, LifeView, Ref } from './types';
 import { city, eur, isShort, numbers, percent, plain } from './words';
 
@@ -20,6 +20,7 @@ export function optionsIn(life: Life, ctx: LifeContext, choices: Choices, year: 
 }
 
 export function actionTitle(id: ActionId, view: LifeView): string {
+  if (isMove(id)) return `Move to ${PLACE_NAMES[placeOf(id)]}`;
   switch (id) {
     case 'course': return 'Take an evening course in digital skills';
     case 'switch': return view.work.status === 'out' ? 'Look for work that machines can do less of' : 'Move to work that machines can do less of';
@@ -51,6 +52,8 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
   const n = (x: LifeNumberId) => ctx.numbers[x]?.mid ?? 0;
   const said = (text: string, ...ids: LifeNumberId[]): Said => ({ text, refs: numbers(...ids) });
   const outOf = (x: LifeNumberId) => `${plain(n(x))} of 100 people`;
+  const { place } = view.home;
+  if (isMove(id)) return moveCosts(placeOf(id), view, ctx);
   switch (id) {
     case 'course':
       return said(`About ${eur(n('act.course.cost'))} and ${plain(n('act.course.hours'))} hours a week for a year; ${outOf('act.course.finish')} finish it.`, 'act.course.cost', 'act.course.hours', 'act.course.finish');
@@ -74,17 +77,17 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
       const price = flatPrice(view, ctx);
       return said(
         `A flat costs about ${eur(price)}: at least ${eur((price * n('loan.deposit')) / 100)} of your own, ${eur((price * n('home.buyFees')) / 100)} in fees, and a loan at ${percent(n('loan.rate'))} for up to ${plain(n('loan.years'))} years.`,
-        'home.price', 'loan.deposit', 'home.buyFees', 'loan.rate', 'loan.years', 'loan.maxShare',
+        `price.${place}`, 'loan.deposit', 'home.buyFees', 'loan.rate', 'loan.years', 'loan.maxShare',
       );
     }
     case 'sell':
-      return said(`Selling costs about ${percent(n('home.sellFees'))} of the price, and you pay rent from then on.`, 'home.sellFees', 'rent.titan');
+      return said(`Selling costs about ${percent(n('home.sellFees'))} of the price, and you pay rent from then on.`, 'home.sellFees', `rent.${place}`);
     case 'smaller':
       return said(`About ${eur(n('act.smaller.cost'))} to move, and less space, which the results do not count.`, 'act.smaller.cost', 'act.smaller.rent');
     case 'moveOut':
       return {
         text: `About ${eur(n('act.smaller.cost'))} to move, then about ${eur(usualRentNow(view, ctx))} a month in rent, and energy and basic costs of your own.`,
-        refs: [...numbers('act.smaller.cost', 'rent.titan', ...(view.household.children.length > 0 ? (['rent.family'] as const) : []), 'cost.energy', 'cost.adult'), ...city('avgRentEur')],
+        refs: [...numbers('act.smaller.cost', `rent.${place}`, ...(view.household.children.length > 0 ? (['rent.family'] as const) : []), 'cost.energy', 'cost.adult'), ...city('avgRentEur')],
       };
     case 'insulate':
       return said(`About ${eur(n('act.insulate.cost'))}, paid once.`, 'act.insulate.cost', 'act.insulate.energy');
@@ -112,10 +115,10 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
       const { status, chance } = view.work;
       const works = status === 'student' || status === 'working' || (status === 'out' && chance !== 0);
       const owner = view.home.tenure === 'own' || view.home.tenure === 'loan';
-      const letting = (ctx.world.rent[view.year - FIRST_YEAR] * n('rent.titan') * n('act.abroad.letFlat')) / 10000;
+      const letting = (ctx.world.rent[view.year - FIRST_YEAR] * n(`rent.${place}`) * n('act.abroad.letFlat')) / 10000;
       return said(
         `About ${eur(n('act.abroad.cost'))} to move${status === 'working' ? ', your job here' : ''}, and distance from family and friends; ${works ? `${outOf('act.abroad.job')} have work there within the first months, ` : ''}basic costs there are about ${plain(n('act.abroad.living'))} times as high, and housing, often shared or smaller, costs about ${plain(n('act.abroad.rent'))} times the average rent here${owner ? `, while letting your flat here brings in about ${eur(letting)} a month on average and its costs go on` : ''}.`,
-        'act.abroad.cost', ...(works ? (['act.abroad.job'] as const) : []), 'act.abroad.living', 'act.abroad.rent', ...(owner ? (['act.abroad.letFlat', 'rent.titan'] as const) : []), 'family.abroad', 'friends.abroad',
+        'act.abroad.cost', ...(works ? (['act.abroad.job'] as const) : []), 'act.abroad.living', 'act.abroad.rent', ...(owner ? (['act.abroad.letFlat', `rent.${place}`] as const) : []), 'family.abroad', 'friends.abroad',
       );
     }
     case 'back':
@@ -125,17 +128,84 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
   }
 }
 
-export function flatPrice(view: LifeView, ctx: LifeContext): number {
+/** Price of a flat for this household in the neighbourhood they live in, or in another one. */
+export function flatPrice(view: LifeView, ctx: LifeContext, place: PlaceId = view.home.place): number {
   const n = (x: LifeNumberId) => ctx.numbers[x].mid;
   const { rent } = ctx.world;
   const family = view.household.children.length > 0 ? 1 + n('home.family') / 100 : 1;
-  return n('home.price') * family * (1 + (n('home.priceFollowsRent') / 100) * (rent[view.year - FIRST_YEAR] / rent[0] - 1));
+  return n(`price.${place}`) * family * (1 + (n('home.priceFollowsRent') / 100) * (rent[view.year - FIRST_YEAR] / rent[0] - 1));
 }
 
-/** Usual rent of a flat in the neighbourhood for this household. */
-export function usualRentNow(view: LifeView, ctx: LifeContext): number {
+/** Usual rent of a flat for this household in the neighbourhood they live in, or in another one. */
+export function usualRentNow(view: LifeView, ctx: LifeContext, place: PlaceId = view.home.place): number {
   const n = (x: LifeNumberId) => ctx.numbers[x].mid;
-  return ((ctx.world.rent[view.year - FIRST_YEAR] * n('rent.titan')) / 100) * (view.household.children.length > 0 ? 1 + n('rent.family') / 100 : 1);
+  return ((ctx.world.rent[view.year - FIRST_YEAR] * n(`rent.${place}`)) / 100) * (view.household.children.length > 0 ? 1 + n('rent.family') / 100 : 1);
+}
+
+/** The average trip to work each way from a neighbourhood, in minutes. */
+export const tripFrom = (place: PlaceId, ctx: LifeContext, year: Year): number =>
+  Math.max(0, ctx.world.commuteMinutes[Math.max(0, Math.min(ctx.world.commuteMinutes.length - 1, year - FIRST_YEAR))] + ctx.numbers[`commute.${place}`].mid);
+
+export type MoveNumbers = {
+  /** 'rent': a month; 'price': what the flat costs. */
+  what: 'rent' | 'price';
+  /** Of the home they have, and of the same kind of home there. */
+  here: number;
+  there: number;
+  /** Minutes to work each way, on average. */
+  tripHere: number;
+  tripThere: number;
+  /** Paid once: the move of a tenant, or the costs of selling and buying of an owner. */
+  oneOff: number;
+};
+
+/** What a move to another neighbourhood changes for this person now, before rounding. Living abroad or with parents: usual rents. */
+export function moveNumbers(to: PlaceId, view: LifeView, ctx: LifeContext): MoveNumbers {
+  const n = (x: LifeNumberId) => ctx.numbers[x].mid;
+  const { place, tenure, worth, cost } = view.home;
+  const trips = { tripHere: tripFrom(place, ctx, view.year), tripThere: tripFrom(to, ctx, view.year) };
+  if (worth !== undefined && !view.abroad) {
+    const there = (worth * n(`price.${to}`)) / n(`price.${place}`);
+    return { what: 'price', here: worth, there, ...trips, oneOff: (worth * n('home.sellFees') + there * n('home.buyFees')) / 100 };
+  }
+  const here = tenure === 'rent' && !view.abroad ? cost : usualRentNow(view, ctx);
+  return { what: 'rent', here, there: (here * n(`rent.${to}`)) / n(`rent.${place}`), ...trips, oneOff: n('act.smaller.cost') };
+}
+
+const moveSources = (what: MoveNumbers['what'], from: PlaceId, to: PlaceId): LifeNumberId[] => (from === to ? [`${what}.${to}`] : [`${what}.${from}`, `${what}.${to}`]);
+
+function moveCosts(to: PlaceId, view: LifeView, ctx: LifeContext): Said {
+  const m = moveNumbers(to, view, ctx);
+  const { place, owned } = view.home;
+  const sources = moveSources(m.what, place, to);
+  if (m.what === 'rent') return { text: `About ${eur(m.oneOff)} to move, then about ${eur(m.there)} a month in rent.`, refs: [...numbers('act.smaller.cost', ...sources), ...city('avgRentEur')] };
+  const owed = m.here * (1 - owned / 100);
+  return {
+    text: `About ${eur(m.oneOff)} in costs to sell your flat and buy one there${owed >= 2.5 ? `, and what you owe on it, about ${eur(owed)}, is paid off first` : ''}; when the sale and your savings do not cover it all, a loan at ${percent(ctx.numbers['loan.rate'].mid)} pays for what the sale does not.`,
+    refs: [...numbers('home.sellFees', 'home.buyFees', ...sources, 'home.priceFollowsRent', 'loan.rate', 'loan.deposit', 'loan.years', 'loan.maxShare', 'loan.maxAge'), ...city('avgRentEur')],
+  };
+}
+
+/** The rent or price there and the trip to work, each compared with today's. */
+function moveWhy(to: PlaceId, view: LifeView, ctx: LifeContext): Said {
+  const m = moveNumbers(to, view, ctx);
+  const { place, tenure } = view.home;
+  const [here, there] = [eur(m.here), eur(m.there)];
+  const home =
+    m.what === 'price' ? (here === there ? `A flat like yours costs about ${there} there too` : `A flat like yours costs about ${there} there, and yours about ${here}`)
+    : tenure !== 'rent' || view.abroad ? `The usual rent there is about ${there} a month${here === there ? ', as' : `, and ${here}`} in ${PLACE_NAMES[place]}`
+    : here === there ? `Your rent would stay at about ${there} a month`
+    : `Your rent would be about ${there} a month, not ${here}`;
+  // The trip means nothing to someone whose working life is over.
+  const { status, chance } = view.work;
+  const travels = status !== 'retired' && !(status === 'out' && chance === 0);
+  const [tripHere, tripThere] = [plain(m.tripHere), plain(m.tripThere)];
+  const trip = !travels ? '' : tripHere === tripThere ? `; the average trip to work takes ${tripThere} minutes each way, as from ${PLACE_NAMES[place]}` : `; the average trip to work takes ${tripThere} minutes each way, not ${tripHere}`;
+  const commutes: LifeNumberId[] = place === to ? [`commute.${to}`] : [`commute.${place}`, `commute.${to}`];
+  return {
+    text: `${home}${trip}.`,
+    refs: [...numbers(...moveSources(m.what, place, to), ...(travels ? commutes : [])), ...city('avgRentEur', ...(travels ? ['commuteMinutes'] : []))],
+  };
 }
 
 /** Why it comes up now: one sentence with a number of this person or the city. */
@@ -144,6 +214,8 @@ export function actionWhy(id: ActionId, view: LifeView, ctx: LifeContext, year: 
   const i = Math.max(0, Math.min(w.rent.length - 1, year - FIRST_YEAR));
   const n = (x: LifeNumberId) => ctx.numbers[x]?.mid ?? 0;
   const said = (text: string, ...refs: Ref[][]): Said => ({ text, refs: refs.flat() });
+  const { place } = view.home;
+  if (isMove(id)) return moveWhy(placeOf(id), view, ctx);
   switch (id) {
     case 'course':
     case 'switch': {
@@ -161,14 +233,14 @@ export function actionWhy(id: ActionId, view: LifeView, ctx: LifeContext, year: 
     case 'remote':
       // The trip to work is Bucharest's; none is known for life abroad.
       if (view.abroad) return said(`People who work from home part of the week do so about ${plain(n('act.remote.days'))} days a week.`, numbers('act.remote.days'));
-      return said(`The average trip to work takes ${plain(w.commuteMinutes[i])} minutes each way.`, city('commuteMinutes'));
+      return said(`The average trip to work from ${PLACE_NAMES[place]} takes ${plain(tripFrom(place, ctx, year))} minutes each way.`, numbers(`commute.${place}`), city('commuteMinutes'));
     case 'buy':
       return view.home.tenure === 'rent'
-        ? said(`You pay about ${eur(view.home.cost)} a month in rent.`, numbers('rent.titan'), city('avgRentEur'))
+        ? said(`You pay about ${eur(view.home.cost)} a month in rent.`, numbers(`rent.${place}`), city('avgRentEur'))
         : said(`The average rent in the city is ${eur(w.rent[i])} a month.`, city('avgRentEur'));
     case 'sell':
     case 'smaller':
-      return said(`${describe('home', view).detail}.`, numbers('rent.titan', 'cost.energy'), city('avgRentEur'));
+      return said(`${describe('home', view).detail}.`, numbers(`rent.${place}`, 'cost.energy'), city('avgRentEur'));
     case 'moveOut': {
       // Without the children's part: those costs go on after a move. A budget lowers both parts alike.
       const adults = n('cost.withParents') * (view.household.partner ? 2 : 1);

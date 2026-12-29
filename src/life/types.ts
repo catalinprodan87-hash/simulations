@@ -1,8 +1,8 @@
 /* The shapes shared by the life model, the screens and the map. The model's own state stays inside src/life/engine. */
 import type { FutureId, LifeNumber, Year } from '../data/schema';
-import type { ActionId, HomeSpot, LifeNumberId, ThingKind } from './numbers';
+import type { ActionId, HomeSpot, LifeNumberId, PlaceId, ThingKind } from './numbers';
 
-export type { ActionId, HomeSpot, LifeNumberId, ThingKind };
+export type { ActionId, HomeSpot, LifeNumberId, PlaceId, ThingKind };
 
 export const GENDERS = ['woman', 'man', 'other'] as const;
 export type Gender = (typeof GENDERS)[number];
@@ -37,6 +37,8 @@ export type Character = {
   children: number[];
   /** Living parents. Left out when the reader prefers not to say: the model then never mentions them. */
   parentsAlive?: 0 | 1 | 2;
+  /** The neighbourhood they live in today, or the one most like it. */
+  place: PlaceId;
   home: Tenure;
   savings: number;
   /** Rent, or the payment of today's home loan, a month. Left out when not answered or when neither applies: the model then uses a typical one. */
@@ -76,7 +78,11 @@ export type LifeView = {
   household: { partner: boolean; partnerPay: number; children: number[] };
   home: {
     tenure: Tenure;
+    /** The neighbourhood they live in; while abroad, the one they left and would come back to. */
+    place: PlaceId;
     spot: HomeSpot;
+    /** What the flat they own would sell for now, before costs; left out for everyone else. */
+    worth?: number;
     /** Share of the home that is theirs, 0 to 100. */
     owned: number;
     /** Rent or loan payment plus running costs a month, without energy. */

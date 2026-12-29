@@ -1,7 +1,7 @@
 /* The start of a life, and what one year of it looks like from outside. */
 import type { LifeView } from '../types';
 import { lossChance, workNextYear } from './chances';
-import { familySize, freeHours, gainedHours, loanToday, moneyOf, ownedShare, priceIn, type Money } from './money';
+import { familySize, freeHours, gainedHours, loanToday, moneyOf, ownedShare, owns, priceIn, type Money } from './money';
 import { luckyKind, payIn } from './growth';
 import { OLDEST_PARENT, isKind, retireAge, yearOf, type Run, type State } from './state';
 
@@ -20,6 +20,8 @@ export function start(run: Run): State {
     alive: true,
     abroad: false,
     yearsAbroad: 0,
+    yearsThere: 0,
+    pensionThere: 0,
     status,
     stopped: false,
     kind,
@@ -46,9 +48,12 @@ export function start(run: Run): State {
     partnerSearch: 'lost',
     partnerBenefit: 0,
     partnerRetired: c.partner && c.age >= retireAge(run, 'other', 0),
+    partnerYearsThere: 0,
+    partnerPensionThere: 0,
     kids: c.children.map((age) => ({ age, ours: c.partner, ex: 0 })),
     away: [],
     children: c.children.length,
+    place: c.place,
     tenure: c.home,
     spot: 'start',
     cheaper: false,
@@ -82,7 +87,7 @@ export function start(run: Run): State {
     childBorn: false,
   };
   if (s.tenure === 'loan' || s.tenure === 'own') s.size = familySize(run, s);
-  if (s.tenure === 'loan') Object.assign(s, loanToday(run, priceIn(run, s.size, 0), s.age, c.homePay));
+  if (s.tenure === 'loan') Object.assign(s, loanToday(run, priceIn(run, s.place, s.size, 0), s.age, c.homePay));
   s.startFree = gainedHours(run, s, 0);
   return s;
 }
@@ -156,7 +161,9 @@ export function viewOf(run: Run, s: State): LifeView {
     household: { partner: s.partner, partnerPay: m.partner, children: s.kids.map((k) => k.age) },
     home: {
       tenure: s.tenure,
+      place: s.place,
       spot: s.spot,
+      ...(owns(s) ? { worth: priceIn(run, s.place, s.size, s.i) } : {}),
       owned: ownedShare(run, s, s.i),
       cost: m.home,
       share: housing <= 0 ? 0 : m.income <= 0 ? MAX_SHARE : Math.min(MAX_SHARE, (100 * housing) / m.income),

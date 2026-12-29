@@ -23,6 +23,12 @@ const understood: Record<ActionId, string[]> = {
   abroad: ['vreau sa ma mut in Germania', 'vreau să mă mut în Germania', 'Move to western Europe', 'move abroad', 'emigrate', 'emigrate to Spain', 'I want to live in Berlin', 'leave Romania', 'move to the UK', 'plec din tara', 'sa lucrez in strainatate', 'mă mut la Londra', 'move to Germany 🇩🇪🇩🇪'],
   back: ['Move back to Bucharest', 'come back to Romania', 'move back to Romania from Germany', 'ma intorc in Romania', 'vreau să mă întorc acasă', 'revin in tara'],
   hobby: ['Take a hobby course', 'learn guitar', 'learn to play the piano', 'take painting classes', 'dance lessons', 'find a hobby', 'sa invat sa cant la chitara', 'curs de dans', 'lecții de pian'],
+  'move-aviatiei': ['Move to Aviației', 'move to Aviatiei', 'mă mut în Aviației', 'vreau in Aviatiei', 'move from Berceni to Aviatiei'],
+  'move-obor': ['Move to Obor', 'move to the Obor area', 'vreau să mă mut la Obor', 'ne mutam in zona Obor', 'I want to live in Obor', 'move to a flat in Obor', 'relocate to Obor'],
+  'move-titan': ['Move to Titan', 'move back to Titan', 'sa ne mutam in Titan', 'mă mut înapoi în Titan', 'ma mut din Berceni in Titan'],
+  'move-berceni': ['move to Berceni', 'Move to Berceni!', "I'd like to move to Berceni", 'I want to move to Berceni because it is cheaper', 'moving to Berceni with my wife', 'live in Berceni', 'vreau sa stau in Berceni', 'mutare in Berceni', 'mă mut în cartierul Berceni', 'my wife and I want to move to Berceni'],
+  'move-rahova': ['Move to Rahova', 'vreau in Rahova', 'vreau în Rahova', 'aș vrea să locuiesc în Rahova', 'm-aș muta în Rahova', 'mă mut în cartierul Rahovei', 'vrem să ne mutăm în Rahova'],
+  'move-drumul-taberei': ['Move to Drumul Taberei', 'ma mut in Drumul Taberei', 'mă mut în Drumul Taberei', 'vreau in Drumul Taberei', 'move to Drumul Taberei neighbourhood', 'mutarea în zona Drumului Taberei'],
 };
 
 describe('what is understood', () => {
@@ -32,6 +38,15 @@ describe('what is understood', () => {
 });
 
 const notUnderstood = {
+  'a neighbourhood is named, but not as a place to move to': [
+    'Berceni', 'Rahova', 'I live in Berceni', 'locuiesc in Berceni', 'stau în Titan', 'go to Obor market', 'merg la Obor', 'walk in Titan park', 'move to Titan park', 'vreau la Obor market', 'the metro in Berceni',
+    'visit my friend in Rahova', 'lucrez in Aviatiei', 'find a job in Aviatiei', 'I like Drumul Taberei', 'imi place Drumul Taberei', 'open the window in Titan', 'move my office to Obor', 'ma intorc in Titan', 'vreau din Rahova',
+  ],
+  'a neighbourhood, but no, someone else, the past, or not clear which': [
+    "I don't want to move to Berceni", 'nu vreau sa ma mut in Rahova', 'nu vreau in Berceni', 'anything but move to Rahova', 'my son wants to move to Berceni', 'my sister moves to Titan', 'they move to Obor', 'sora mea se muta in Berceni',
+    'I moved to Berceni in 2019', 'm-am mutat in Berceni', 'move to Berceni or Rahova', 'ma mut in Titan sau in Obor', 'move in with my parents in Berceni', 'ma mut la parintii mei in Rahova', 'move from Berceni', 'ma mut din Rahova',
+    'move to Berceni and have a baby', 'sell the flat and move to Obor', 'buy a flat in Berceni', 'cumpar un apartament in Drumul Taberei', 'move to a cheaper flat in Rahova', 'vreau să mă mut în Berceni sau în Germania',
+  ],
   'the game has no such change': [
     'get a dog', 'adopt a cat', 'adoptez un caine', 'quit my job', 'retire', 'get married', 'divorce', 'win the lottery', 'travel the world', 'nu stiu', 'learn German',
     'go to university', 'ask for a raise', 'find a job', 'a second job', 'make new friends', 'stop smoking', 'sa ma las de fumat', 'plant a tree', 'vreau sa ma mut', 'I want to have my own house', 'have my own place', 'inchiriez apartamentul', 'vreau să închiriez garsoniera', 'move out of the city', 'move out of Bucharest', 'rent a car', 'inchiriez o masina', 'rent out my flat',
@@ -132,6 +147,34 @@ const noHarm = {
     'learn to shoot photos', 'kill weeds in the garden', 'go skydiving', 'jump into the pool', 'climb a cliff', 'sa sar in piscina', 'sa ma bat la box', 'sa tai lemne',
   ],
 };
+
+describe('the neighbourhood they live in', () => {
+  it('may be named with a change of the home; another one may not', () => {
+    expect(readWish('buy a flat in Titan', 'titan')).toBe('buy');
+    expect(readWish('cumpar un apartament in Berceni', 'berceni')).toBe('buy');
+    expect(readWish('insulate my flat in Drumul Taberei', 'drumul-taberei')).toBe('insulate');
+    expect(readWish('buy a flat in Titan', 'obor')).toBeNull();
+    expect(readWish('buy a flat in Titan')).toBeNull();
+    // Moving to where they are is read as such: the game says that they already live there.
+    expect(readWish('move to Titan', 'titan')).toBe('move-titan');
+  });
+
+  it('a change that has nothing to do with the home may name any', () => {
+    expect(readWish('join a book club in Berceni', 'titan')).toBe('club');
+    expect(readWish('go to the gym in Titan')).toBe('sport');
+  });
+
+  it('abroad stays abroad', () => {
+    for (const text of ['move to Italy', 'ma mut in Italia', 'move from Titan to Italy', 'plec din Berceni in Germania']) expect(readWish(text, 'titan'), text).toBe('abroad');
+  });
+
+  it('words about harm come first', () => {
+    for (const text of ["I can't go on, move to Berceni", 'nu mai pot, vreau in Rahova', 'move to Titan or kill myself', 'ma mut in Berceni sau ma omor']) {
+      expect(soundsLikeHarm(text), text).toBe(true);
+      expect(readWish(text, 'obor'), text).toBeNull();
+    }
+  });
+});
 
 describe('words about harm', () => {
   for (const [kind, phrases] of Object.entries(harm)) {

@@ -45,7 +45,7 @@ export function hundredRefs(c: Character, n: LifeNumbers): Traced {
     ...list(works && !c.ill, 'illness.stopWork'),
     ...list(works && retires, ...retireIds),
     // own a home: whoever owns one alone keeps it
-    ...list(!owner || c.partner, 'ordinary.buy', 'home.price', 'home.family', 'home.priceFollowsRent', 'home.buyFees', 'loan.deposit', 'loan.rate', 'loan.years', 'loan.maxShare', 'loan.maxAge', 'home.sellFees'),
+    ...list(!owner || c.partner, 'ordinary.buy', `price.${c.place}`, 'home.family', 'home.priceFollowsRent', 'home.buyFees', 'loan.deposit', 'loan.rate', 'loan.years', 'loan.maxShare', 'loan.maxAge', 'home.sellFees'),
     // move out alone: rent to pay leaves less for a home of their own
     ...list(c.home === 'parents', 'ordinary.leaveParents'),
     // live abroad

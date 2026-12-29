@@ -82,6 +82,7 @@ export function randomCharacter(random: () => number = Math.random): Character {
     partnerPay,
     children,
     parentsAlive,
+    place: 'titan',
     home,
     ...(paysForHome(home) ? { homePay: amount() } : {}),
     ill,
