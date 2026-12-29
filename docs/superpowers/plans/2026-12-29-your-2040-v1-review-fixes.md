@@ -31,3 +31,14 @@ New or changed numbers keep the rules of section 7a of the simulation-content sk
 - Model: pay of a full-time job never below the net minimum wage (money adds `pay.minimum`, avg, € net a month in 2026; it grows with average pay); someone already past retirement age is not told they reach it; abroad keeps the change in safety that comes from the border; a man of 45 or over cannot try for a child because the partner is taken to be the same age: say that in the reason.
 - Money question hint: "pay, pension or benefit, and maintenance if you get it", so maintenance for a single parent at the start is not added by the model.
 - The balance report (Task H) and rate tests on real numbers.
+
+## Second round: after the balance report
+
+| Finding | Decision | Who |
+|---|---|---|
+| All together save 14% of income, Eurostat has about 0% for Romania | `cost.savedShare` set again so that the middle worker and the whole population both fit what is known; if one share cannot do both, a second number `cost.savedShareTop` (for money left above the middle household's) | money |
+| 3.0% of tenants buy in a year | `ordinary.buy` set again from the measured share who can pay (14 to 15% of tenant-years), counting only sales to people without a home, not all sales | money |
+| 30% still live with their parents after 14 years | new `ordinary.leaveParents` (avg %, adults living with parents who move out to live alone in a year, only when they can pay the rent) | people |
+| Moving abroad hurts money for 75 of 100 | check `act.abroad.typicalPay` at the source; new `act.abroad.payGrowth` (avg % a year, real pay there), instead of the fixed 2026 level | levels |
+| A suggestion can show with 1 life helped against 0 | a change is suggested only when it helps at least 5 more lives of 100 than it hurts; the rest stay under All other changes. When none does: "No change makes a clear difference this year." | suggestions |
+| A child never helps, selling never helps | stays: it follows from the evidence and from what the meters count; the cards say what is not counted | none |
