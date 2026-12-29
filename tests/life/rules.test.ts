@@ -8,7 +8,8 @@ import { finding } from '../../src/life/engine/chances';
 import { benefitFor } from '../../src/life/engine/money';
 import { newRun, type State } from '../../src/life/engine/state';
 import { step } from '../../src/life/engine/step';
-import { start } from '../../src/life/engine/view';
+import { start, viewOf } from '../../src/life/engine/view';
+import { moneyOf } from '../../src/life/engine/money';
 import { score } from '../../src/life/meters';
 import type { Character, Choices, LifeContext, YearRecord } from '../../src/life/types';
 import { CALM, TEST_VALUES, flatContext, person, testContext } from './testNumbers';
@@ -376,5 +377,43 @@ describe('smaller rules', () => {
     const gone = (age: number) => seeds(1500).filter((seed) => texts(live({ age, parentsAlive: 1 }, ctx, {}, 2027, seed)).includes('Your parent dies.')).length;
     expect(gone(59)).toBe(0);
     near(gone(60), 1500, 0.3);
+  });
+});
+
+describe('the parts of a month in the view', () => {
+  const at = (c: Partial<Character>, change: (s: State) => void = () => {}) => {
+    const run = newRun(person(c), calm({ 'act.side.income': 200, 'separation.oneChild': 20 }), 'x', false);
+    const s = start(run);
+    change(s);
+    return { view: viewOf(run, s).money, money: moneyOf(run, s, s.i) };
+  };
+  const sum = (m: ReturnType<typeof at>['view'], pay: number, partner = 0) =>
+    pay + partner + (m.side ?? 0) + (m.maintenanceIn ?? 0) + (m.parentsHelp ?? 0) + (m.letting ?? 0);
+
+  it('leaves out what a person does not have', () => {
+    const { view } = at({ pay: 1000 });
+    for (const key of ['side', 'maintenanceIn', 'parentsHelp', 'letting', 'maintenanceOut']) expect(view).not.toHaveProperty(key);
+  });
+
+  it('splits other income into its parts, which add up to what comes in', () => {
+    const { view, money } = at({ pay: 1000, home: 'own' }, (s) => {
+      s.side = true;
+      s.abroad = true;
+      s.kids = [{ age: 5, ours: false, ex: 1000 }];
+    });
+    expect(view.side).toBe(money.side);
+    expect(view.maintenanceIn).toBeCloseTo(200, 6);
+    expect(view.letting).toBe(money.letting);
+    expect(sum(view, money.own)).toBeCloseTo(view.income, 6);
+  });
+
+  it('calls what a student is given by their parents help, and what is paid for a child elsewhere maintenance', () => {
+    const student = at({ age: 20, work: 'student', lastWork: 'care', home: 'parents', pay: 0 });
+    expect(student.view.parentsHelp).toBeCloseTo(student.view.income, 6);
+    expect(student.view).not.toHaveProperty('maintenanceIn');
+
+    const away = at({ pay: 1000 }, (s) => void (s.away = [5]));
+    expect(away.view.maintenanceOut).toBeCloseTo(200, 6);
+    expect(away.view.living).toBeCloseTo(away.money.basics + 200, 6);
   });
 });

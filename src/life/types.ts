@@ -85,7 +85,17 @@ export type LifeView = {
     share: number;
   };
   /** Euros a month. left = income - home - energy - living. */
-  money: { income: number; home: number; energy: number; living: number; left: number; savings: number; /** One-off costs paid on the way into this year (fees, a course, a move). */ oneOff?: number };
+  money: {
+    income: number; home: number; energy: number; living: number; left: number; savings: number;
+    /** One-off costs paid on the way into this year (fees, a course, a move). */
+    oneOff?: number;
+    /* The parts of `income` besides pay, and the maintenance inside `living`; each is left out when there is none. */
+    side?: number;
+    maintenanceIn?: number;
+    parentsHelp?: number;
+    letting?: number;
+    maintenanceOut?: number;
+  };
   /** Free hours a week. */
   free: number;
   /** The same, with a full-time week counted for someone out of work or too ill to work: those hours are no gain. Left out when equal to `free`. */

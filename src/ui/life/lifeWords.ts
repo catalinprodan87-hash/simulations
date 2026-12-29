@@ -191,5 +191,23 @@ export function monthTable(view: LifeView) {
   return { own, partner, other, income, home, energy, living: income - home - energy - left, left };
 }
 
+const listed = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
+
+/** What "other income" is made of for this person, or nothing when there is none. */
+export function otherIncome({ money }: LifeView): string | undefined {
+  const parts = [
+    money.side && 'your side business',
+    money.maintenanceIn && 'maintenance for your children',
+    money.parentsHelp && 'help from your parents',
+    money.letting && 'rent from your flat in Bucharest',
+  ].filter((p): p is string => !!p);
+  return parts.length ? `Other income is ${listed(parts)}.` : undefined;
+}
+
+export function maintenancePaid({ money }: LifeView): string | undefined {
+  const paid = Math.round((money.maintenanceOut ?? 0) / 5) * 5;
+  return paid > 0 ? `Basic costs include about €${paid.toLocaleString('en-GB')} of maintenance you pay for children who live elsewhere.` : undefined;
+}
+
 export const RESULTS: Record<NonNullable<YearRecord['action']>['result'], string> = { worked: 'It worked', failed: 'It did not work', notPossible: 'Not possible' };
 

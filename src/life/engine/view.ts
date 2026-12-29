@@ -1,7 +1,7 @@
 /* The start of a life, and what one year of it looks like from outside. */
 import type { LifeView } from '../types';
 import { lossChance, workNextYear } from './chances';
-import { familySize, freeHours, gainedHours, loanToday, moneyOf, ownedShare, priceIn } from './money';
+import { familySize, freeHours, gainedHours, loanToday, moneyOf, ownedShare, priceIn, type Money } from './money';
 import { luckyKind, payIn } from './growth';
 import { OLDEST_PARENT, isKind, retireAge, yearOf, type Run, type State } from './state';
 
@@ -118,6 +118,18 @@ function levels(run: Run, s: State, costs: number): LifeView['levels'] {
   };
 }
 
+/** What is in the month besides pay, only where there is some. */
+const parts = (m: Money): Partial<LifeView['money']> =>
+  Object.fromEntries(
+    Object.entries({
+      side: m.side,
+      maintenanceIn: m.maintenance,
+      parentsHelp: m.support - m.maintenance,
+      letting: m.letting,
+      maintenanceOut: m.living - m.basics,
+    }).filter(([, v]) => Math.abs(v) > 1e-9),
+  );
+
 /** The largest housing share shown: someone with no income has no share to speak of. */
 export const MAX_SHARE = 999;
 
@@ -149,7 +161,7 @@ export function viewOf(run: Run, s: State): LifeView {
       cost: m.home,
       share: housing <= 0 ? 0 : m.income <= 0 ? MAX_SHARE : Math.min(MAX_SHARE, (100 * housing) / m.income),
     },
-    money: { income: m.income, home: m.home, energy: m.energy, living: m.living, left: m.left, savings: s.savings, oneOff: s.oneOff },
+    money: { income: m.income, home: m.home, energy: m.energy, living: m.living, left: m.left, savings: s.savings, oneOff: s.oneOff, ...parts(m) },
     free,
     ...(s.status === 'out' ? { freeAsIfWorking: gainedHours(run, s, s.i) } : {}),
     health: { ill: s.ill },

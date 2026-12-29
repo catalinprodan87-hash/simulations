@@ -302,7 +302,7 @@ Short of money in 2040 (8.6% with every number in the middle of its range):
 | Share of the growth in real pay that reaches pensions already being paid, in a year in which they are raised (`pay.pensionGrowthPass`) | 9.5% | 8.0% |
 | A second adult's basic costs, as a share of the first's (`cost.secondAdult`) | 7.9% | 9.2% |
 | Employees in Bucharest or Romania who lose their job (not by choice) (`jobLoss.base`) | 8.1% | 9.3% |
-| The same, 30 to 44 as `pay.growthUnder30` (`pay.growth30to44`) | 8.8% | 7.6% |
+| Real pay growth with experience at 30 to 44, on top of the growth in average pay (minus = slower than the average) (`pay.growth30to44`) | 8.8% | 7.6% |
 
 Middle savings in 2040 (€11,900):
 

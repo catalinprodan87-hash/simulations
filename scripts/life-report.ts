@@ -203,12 +203,7 @@ function write(results: Result[], lean: ReturnType<typeof leansOf>, old: string)
   const managed = results.find((r) => r.future === 'managed')!;
   const ages: [string, (c: Character) => boolean][] = [['18 to 39', (c) => c.age < 40], ['40 to 64', (c) => c.age >= 40 && c.age < 65], ['65 and over', (c) => c.age >= 65]];
   const top = (key: 'short' | 'saved') => [...lean.leans].sort((a, b) => Math.abs(b[key][1] - b[key][0]) - Math.abs(a[key][1] - a[key][0])).slice(0, 8);
-  /** Some labels say "The same, ...": they are read with the last full one before them. */
-  const label = (id: LifeNumberId) => {
-    const { what } = LIFE_NUMBERS[id];
-    const full = LIFE_NUMBER_IDS.slice(0, LIFE_NUMBER_IDS.indexOf(id)).filter((x) => !LIFE_NUMBERS[x].what.startsWith('The same')).at(-1);
-    return `${what.startsWith('The same') ? `${what} as \`${full}\`` : what} (\`${id}\`)`;
-  };
+  const label = (id: LifeNumberId) => `${LIFE_NUMBERS[id].what} (\`${id}\`)`;
 
   return `# Your 2040: what the model gives
 

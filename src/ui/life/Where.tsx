@@ -41,7 +41,7 @@ export function Where({ title, refs, lines = [], sim, numbers, future, year, onC
           <>
             <h4 className="where__sub">Numbers about people</h4>
             <ul className="lifenum__list where__list" role="list">
-              {own.map((n) => <LifeNumberRow key={n.id} data={sim} n={n} alone />)}
+              {own.map((n) => <LifeNumberRow key={n.id} data={sim} n={n} />)}
             </ul>
           </>
         )}

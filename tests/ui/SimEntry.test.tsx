@@ -2,7 +2,7 @@ import { act, cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { vi } from 'vitest';
-import { clearSession, getSession } from '../../src/life/session';
+import { clearSession, updateSession, getSession } from '../../src/life/session';
 import { liveALife } from './aLife';
 import { makeData } from './makeData';
 import { SimEntry } from '../../src/ui/SimEntry';
@@ -189,13 +189,35 @@ describe('SimEntry: the life comes first', () => {
     expect(screen.queryByRole('link', { name: 'Live your 2040' })).toBeNull();
   });
 
-  it('"Start a new life" forgets the one in memory and opens the life screen', async () => {
-    liveALife('mankind-2040');
+  it('"Start a new life" asks first, and says what is lost', async () => {
+    liveALife('mankind-2040', 'fractured', 2031);
+    updateSession('mankind-2040', { choices: { 2027: 'raise', 2029: 'club' }, notes: { 2028: 'adopt a cat' } });
     atEntryWithLife();
-    await userEvent.click(await screen.findByRole('button', { name: 'Start a new life' }));
+    const button = await screen.findByRole('button', { name: 'Start a new life' });
+    await userEvent.click(button);
+    const dialog = screen.getByRole('dialog', { name: 'Start a new life?' });
+    expect(dialog).toHaveTextContent('your character, the years up to 2031, your 2 changes and what you wrote');
+    expect(getSession('mankind-2040').life).toBeDefined();
+
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Keep my life as it is' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(button).toHaveFocus();
+    expect(getSession('mankind-2040').life).toBeDefined();
+
+    await userEvent.click(button);
+    await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Start a new life' }));
     expect(screen.getByText('The life screen')).toBeInTheDocument();
     expect(getSession('mankind-2040').life).toBeUndefined();
     expect(getSession('mankind-2040').stage).toBe('start');
+  });
+
+  it('names only what there is to lose', async () => {
+    liveALife('mankind-2040', 'fractured', 2026);
+    atEntryWithLife();
+    await userEvent.click(await screen.findByRole('button', { name: 'Start a new life' }));
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveTextContent('You will lose this life: your character and the years up to 2026.');
+    expect(dialog).not.toHaveTextContent(/change|wrote/);
   });
 });
 

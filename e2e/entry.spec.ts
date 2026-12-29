@@ -263,6 +263,12 @@ test('with a life in memory the entry page and the screens it links to lead back
   }
 
   await page.getByRole('button', { name: 'Start a new life' }).click();
+  const ask = page.getByRole('dialog', { name: 'Start a new life?' });
+  await expectTouchTargets(page);
+  await ask.getByRole('button', { name: 'Keep my life as it is' }).click();
+  await expect(page.getByRole('button', { name: 'Start a new life' })).toBeFocused();
+  await page.getByRole('button', { name: 'Start a new life' }).click();
+  await ask.getByRole('button', { name: 'Start a new life' }).click();
   await expect(page).toHaveURL(/#\/sim\/mankind-2040\/you$/);
   await page.goBack();
   await expect(page.getByRole('link', { name: 'Live your 2040' })).toBeVisible();
