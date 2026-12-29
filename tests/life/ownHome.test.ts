@@ -21,16 +21,25 @@ it('after a partner has died, a later partner takes no half of the flat', () => 
   const kinds = years.map((r) => r.events.map((e) => e.kind));
   expect(kinds[1]).toContain('partnerDied');
   expect(kinds[2]).toContain('metPartner');
-  expect(kinds[3].filter((k) => k === 'separated')).toHaveLength(1);
+  // Only what was saved in the year together is shared.
+  const said = years[3].events.filter((e) => e.kind === 'separated').map((e) => e.text);
+  expect(said).toHaveLength(2);
+  expect(said[1]).toMatch(/^Your former partner takes half of what you saved together, about €[\d,]+\.$/);
   expect(years[3].view.home).toMatchObject({ tenure: 'own', owned: 100 });
   expect(years[3].view.money.savings).toBeGreaterThanOrEqual(years[2].view.money.savings);
 });
 
-it('a flat bought together with the later partner is shared with that one', () => {
-  // Bought in the year in which they then separate: half of it is paid out of the savings.
-  const years = liveTo({ character: person({ ...couple, home: 'rent', savings: 300_000, pay: 3000 }), seed: 'x' }, flatContext(meets), { 2028: 'buy' }, 2029);
+it('a flat bought while living with the later partner is shared with that one, less the money that was there before', () => {
+  // Bought in the year in which they then separate. The savings from before pay for it whole, so only what the year added is shared.
+  const later = { ...couple, home: 'rent' as const, pay: 3000 };
+  const years = liveTo({ character: person({ ...later, savings: 300_000 }), seed: 'x' }, flatContext(meets), { 2028: 'buy' }, 2029);
   expect(years[3].action).toEqual({ id: 'buy', result: 'worked' });
-  expect(years[3].events.map((e) => e.text)).toContainEqual(expect.stringMatching(/^You keep the flat and pay your former partner half of its worth/));
+  const said = years[3].events.filter((e) => e.kind === 'separated').map((e) => e.text)[1];
+  const paid = Number(/^You keep the flat and pay your former partner half of what you own together, about €([\d,]+), from your savings\.$/.exec(said)?.[1].replaceAll(',', ''));
+  // Each has half of what the year added: as much as the reader now owns beyond the savings of the year before.
+  const added = years[3].view.money.savings + years[3].view.home.worth! - years[2].view.money.savings;
+  expect(added).toBeGreaterThan(5000);
+  expect(Math.abs(paid - added)).toBeLessThan(51);
 });
 
 it('in any life a home is "ours" only while there is a partner', () => {

@@ -89,6 +89,11 @@ export type State = {
   ownRent: number | null;
   /** Bought or owned together with today's partner. */
   homeOurs: boolean;
+  /**
+   * While they live with a partner: how much of what the two have (savings, and the home when it is `homeOurs`, less the loan) was the
+   * reader's before. The rest is common, and a separation halves it. Below zero: debts they brought.
+   */
+  ownMoney: number;
   /** They sold their home to rent, by choice: in the 100 lives they do not buy again, until they own a home once more by a choice of their own. */
   sold: boolean;
   /** Price of the home compared with a two-room flat. */

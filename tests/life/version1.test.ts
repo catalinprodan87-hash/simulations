@@ -10,6 +10,7 @@
  * 2. The fees of selling and buying a home are paid out of the money of that deal, not out of the part of the year's money that people
  *    would have spent.
  * 3. Whoever buys a home with a loan puts their savings into it and borrows what is missing, not the most that a bank lends.
+ * 4. A separation halves what the two saved together, not only the home.
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';

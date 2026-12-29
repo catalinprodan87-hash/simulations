@@ -260,7 +260,7 @@ describe('an owner moves', () => {
 
   it('after a separation the new home is the one that is sold or kept, wherever it is', () => {
     const c: Partial<Character> = { home: 'own', partner: true, partnerPay: 1000, age: 37 };
-    // Separation only from 40 on: after the move. Half of the flat is paid from savings, or the flat is sold.
+    // Separation only from 40 on: after the move. Half of what the two own is paid from savings, or the flat is sold.
     for (const [money, tenure] of [[{ pay: 1400, savings: 25000 }, 'rent'], [{ pay: 2500, savings: 150000 }, 'own']] as const) {
       const years = live({ ...c, ...money }, calm({ 'separation.over40': 100 }), { 2027: 'move-obor' }, 2031);
       const parted = years.find((r) => r.events.some((e) => e.kind === 'separated'))!;
@@ -268,7 +268,11 @@ describe('an owner moves', () => {
       expect(parted.view.year).toBeGreaterThan(2028);
       expect(parted.view.home).toMatchObject({ place: 'obor', tenure });
       if (tenure === 'rent') expect(parted.view.home.cost).toBeCloseTo((cityRent * mid('rent.obor')) / 100, 8);
-      else expect(texts([parted])[1]).toBe('You keep the flat and pay your former partner half of its worth, about €61,000, from your savings.');
+      else {
+        const paid = /^You keep the flat and pay your former partner half of what you own together, about €([\d,]+), from your savings\.$/.exec(texts([parted])[1])![1];
+        // As much as the reader is left with.
+        expect(Math.abs(Number(paid.replace(',', '')) - parted.view.home.worth! - parted.view.money.savings)).toBeLessThan(1000);
+      }
       expect([...named([parted])]).toEqual(['obor']);
     }
   });

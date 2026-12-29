@@ -101,6 +101,11 @@ export function dealFor(run: Run, s: State, id: ActionId): Deal {
 
 /** The money of a deal: the fees are part of it, paid at once in full, whatever else the year brings. */
 function settleDeal(s: State, { sale, buy }: Deal) {
+  // A home from before the partner stays theirs, and so does the money it brings; what a dearer one needs comes from their own first.
+  if (sale && s.partner && !s.homeOurs) {
+    const left = sale.net - (buy ? buy.deposit + buy.fees : 0);
+    s.ownMoney = left >= 0 ? s.ownMoney + left : Math.min(s.ownMoney, Math.max(0, s.ownMoney + left));
+  }
   if (sale) s.savings += sale.net;
   if (buy) s.savings -= buy.deposit + buy.fees;
   // A loan covers what is missing to the cent: nothing is left over but the error of adding up.
