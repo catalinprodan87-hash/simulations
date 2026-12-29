@@ -90,6 +90,9 @@ function freeSpot(town: Town, wish: P, room: number, taken: { at: P; room: numbe
   return hiddenButFree ?? wish;
 }
 
+/** A point this many metres closer to the viewer. */
+export const nearer = (at: P, metres: number): P => [at[0] - AWAY[0] * metres, at[1] - AWAY[1] * metres];
+
 /** A point with a height, and how the first view stretches it: a roof reaches further up the picture than the ground below it. */
 export type Mark = { at: P; height?: number };
 /** The middle of some marks and half their width and depth on the ground, as the first view sees them. */

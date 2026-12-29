@@ -106,6 +106,7 @@ const MORE_LEFT_OUT = [
   'Children stop costing money in the year they turn 19, also when they study.',
   'Mental health is not counted apart.',
   'Costs and rents abroad stay as they are in 2026.',
+  'A pension after years of work abroad is counted as if those years had been worked in Bucharest.',
   'The three futures change little about life abroad, apart from losing and finding work.',
 ];
 

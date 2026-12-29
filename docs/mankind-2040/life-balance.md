@@ -48,6 +48,7 @@ Each of these is real. It is left out because no usable number was found, becaus
 - What happens when costs stay unpaid. People first use their savings, then live on less, then borrow up to a limit. After that bills stay unpaid, and nobody loses their home, their energy or their loan because of it.
 - State help other than unemployment benefit, pensions and the child allowance: no minimum income, no help with heating, no pension from a partner who died.
 - Changes in taxes, pension rules or benefits after 2026. Pensions follow pay as in the past, with some years without a rise.
+- A pension from the countries someone worked in. The first pension is a share of what they would earn in Bucharest, also after years abroad.
 
 **Work**
 

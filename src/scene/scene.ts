@@ -12,7 +12,7 @@ import { building, dashedOutline, drawWindows, ground, laneMarks, ribbons, windo
 import { thingLabelId } from './items';
 import { LABEL_HEIGHT, makePaints, mesh, metroModel, paint, panelMesh, pegGeometry, thingModel, treeMesh } from './objects';
 import { INK, LOOKS, YOU, YOU_WALL, type Look } from './palette';
-import { along, around, distance, inside, layOut, lineLength, parkTrees, part, puddle, readTown, VIEW_TURN, type Layout, type Mark, type P } from './plan';
+import { along, around, distance, inside, layOut, lineLength, nearer, parkTrees, part, puddle, readTown, VIEW_TURN, type Layout, type Mark, type P } from './plan';
 import type { Insets, LifeMapProps } from './props';
 
 export type Anchor = { x: number; y: number; ahead: boolean };
@@ -453,11 +453,14 @@ export function createScene(canvas: HTMLCanvasElement, place: Place, options: { 
     }
     const wide = size.width - insets.left - insets.right >= 640;
     const marks: Mark[] = [home, { at: people }];
+    // With two homes to show, people can stand at the near edge: the picture moves towards them, clear of the map credit.
+    const both = !!without && !without.abroad && without.home.spot !== input.view.home.spot;
     if (without && !without.abroad) marks.push({ at: town.homes[without.home.spot].mid, height: town.homes[without.home.spot].height });
     // The wide view takes in the metro and the shore of the lake.
     if (focus === 'area') marks.push({ at: place.metro }, ...shore);
     const box = around(marks);
-    return viewOf(box.at, { across: Math.max(wide ? 128 : 66, box.across + 30), deep: Math.max(wide ? 76 : 48, box.deep + 12) }, size, insets);
+    const at = both ? nearer(box.at, 12) : box.at;
+    return viewOf(at, { across: Math.max(wide ? 128 : 66, box.across + 30), deep: Math.max(wide ? 76 : 48, box.deep + 12) }, size, insets);
   }
   function goThere(quick: boolean, longest = 2) {
     const [from, to] = [view, wished()];
