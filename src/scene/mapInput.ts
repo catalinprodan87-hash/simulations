@@ -1,7 +1,6 @@
 import type { CityThingDef, FutureId, Headline, Level, SimulationData, Year } from '../data/schema';
 import type { PlaceId } from '../life/numbers';
 import type { CityThing, LifeView } from '../life/types';
-import { placeOf } from './placeNames';
 import type { MapYear } from './props';
 
 /*
@@ -53,7 +52,7 @@ const homeDiffers = (a: LifeView, b: LifeView) => a.abroad !== b.abroad || (!a.a
 /** The life without changes, as far as this map can show it; otherwise the neighbourhood it is in. */
 function elsewhere(view: LifeView, without?: LifeView): Pick<MapYear, 'without' | 'withoutPlace'> {
   if (!without || (view.abroad && without.abroad)) return {};
-  if (!without.abroad && placeOf(without) !== placeOf(view)) return { withoutPlace: placeOf(without) };
+  if (!without.abroad && without.home.place !== view.home.place) return { withoutPlace: without.home.place };
   return homeDiffers(view, without) ? { without } : {};
 }
 
@@ -75,7 +74,7 @@ export function mapInput({ sim, things, tone, future, view, without }: {
     year,
     view,
     ...elsewhere(view, without),
-    things: thingsIn(headlines, things, future, year, placeOf(view)),
+    things: thingsIn(headlines, things, future, year, view.home.place),
     mood: {
       haze: hazeFrom(cityValue(sim, future, 'airQualityPm25', year)),
       lit: litFrom(cityValue(sim, future, 'energyPriceIndex', year)),

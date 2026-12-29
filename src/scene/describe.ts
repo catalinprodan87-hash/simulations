@@ -1,6 +1,6 @@
 import type { Place } from '../data/schema';
+import { PLACE_NAMES } from '../life/numbers';
 import type { HomeSpot, MapInput } from '../life/types';
-import { PLACE_NAMES } from './placeNames';
 import type { MapYear } from './props';
 
 const SPOT: Record<HomeSpot, string> = { start: 'the flat you started in', cheaper: 'a cheaper flat', bought: 'the flat you bought' };

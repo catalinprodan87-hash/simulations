@@ -1,7 +1,6 @@
 /* Checks on the data of a calculated life: life.json, city-things.json, the city and the neighbourhoods (called by validate-data.ts). */
 import { LIFE_FILES, type City, type CityThingDef, type FutureId, type Headline, type LifeData, type Place } from '../src/data/schema';
-import { ACTION_IDS, LIFE_NUMBERS, LIFE_NUMBER_IDS, PLACE_IDS, actionNumberIds, type LifeNumberId, type PlaceId } from '../src/life/numbers';
-import { PLACE_NAMES } from '../src/scene/placeNames';
+import { ACTION_IDS, LIFE_NUMBERS, LIFE_NUMBER_IDS, PLACE_IDS, PLACE_NAMES, actionNumberIds, type LifeNumberId, type PlaceId } from '../src/life/numbers';
 
 /** Served by trams and buses only. */
 const NO_METRO: PlaceId[] = ['rahova'];

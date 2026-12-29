@@ -2,8 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { checkCity, checkLife, checkPlace, checkThings } from '../../scripts/validate-life';
 import { CitySchema, CityThingDefSchema, LifeDataSchema, type City, type CityLine, type CityThingDef, type FutureId, type Headline, type LifeData, type LifeNumber, type Place } from '../../src/data/schema';
-import { LIFE_NUMBER_IDS, PLACE_IDS, type PlaceId } from '../../src/life/numbers';
-import { PLACE_NAMES } from '../../src/scene/placeNames';
+import { LIFE_NUMBER_IDS, PLACE_IDS, PLACE_NAMES, type PlaceId } from '../../src/life/numbers';
 
 const refs = { sources: new Set(['s1']), assumptions: new Set(['a1']) };
 const number = (id: string, over: Partial<LifeNumber> = {}) =>

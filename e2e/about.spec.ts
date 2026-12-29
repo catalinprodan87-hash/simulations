@@ -71,7 +71,7 @@ test('how this works: opens from the entry screen, sections work, links are safe
   await page.route('**/mankind-2040/places/titan.json', (route) =>
     route.fulfill({
       json: {
-        id: 'titan', name: 'Titan', attribution: 'test', centre: [26.16, 44.42], roads: [], parks: [], water: [], metro: [0, 0],
+        id: 'titan', name: 'Titan', attribution: 'test', centre: [26.16, 44.42], roads: [], parks: [], water: [], sector: 3, stop: { kind: 'metro', name: 'Titan', at: [0, 0] },
         buildings: [{ ring: [[0, 0], [1, 0], [1, 1]], height: 3 }], homes: { start: 0, cheaper: 0, bought: 0 },
       },
     }),

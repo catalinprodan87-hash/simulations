@@ -11,7 +11,7 @@ export const thePlace = (id: PlaceId): Place => PlaceSchema.parse(read(`places/$
 export const theCity = (): City => CitySchema.parse(read('city.json'));
 export const titan = () => thePlace('titan');
 /** The home of a life in a neighbourhood. */
-export const homeIn = (place: PlaceId, spot: HomeSpot = 'start') => ({ ...aView().home, spot, place }) as LifeView['home'];
+export const homeIn = (place: PlaceId, spot: HomeSpot = 'start') => ({ ...aView().home, spot, place });
 export const cityThings = () => read('city-things.json') as CityThingDef[];
 export const headlinesOf = (f: FutureId) => read(`futures/${f}/headlines.json`) as Headline[];
 /** The app's own data, only the parts the map reads. */

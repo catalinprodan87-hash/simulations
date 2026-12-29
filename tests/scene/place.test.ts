@@ -1,8 +1,7 @@
 import { FUTURE_IDS, YEARS } from '../../src/data/schema';
-import { HOME_SPOTS, PLACE_IDS } from '../../src/life/numbers';
+import { HOME_SPOTS, PLACE_IDS, PLACE_NAMES } from '../../src/life/numbers';
 import { blocked, distance, footprint, inside, isFree, isSeen, layOut, middle, overlap, parkTrees, peopleGround, readTown, stopGround, toSegment, type P } from '../../src/scene/plan';
 import { mapInput } from '../../src/scene/mapInput';
-import { PLACE_NAMES } from '../../src/scene/placeNames';
 import { checkPlace } from '../../scripts/validate-life';
 import { aView, cityThings, homeIn, placeText, realSim, thePlace } from './helpers';
 
