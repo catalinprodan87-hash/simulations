@@ -4,7 +4,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, vi } from 'vitest';
 import { loadSimulation, SimulationNotFoundError } from '../../src/data/load';
 import type { Archetype } from '../../src/data/schema';
-import { Your2040, Your2040Screen } from '../../src/ui/Your2040';
+import { SampleLives, SampleLivesScreen } from '../../src/ui/SampleLives';
 import { makeData } from './makeData';
 
 vi.mock('../../src/data/load', async (original) => ({
@@ -34,7 +34,7 @@ function setup(archetypes: Archetype[] = [archetype]) {
   data.archetypes = archetypes;
   render(
     <MemoryRouter>
-      <Your2040 id="mini" data={data} />
+      <SampleLives id="mini" data={data} />
     </MemoryRouter>,
   );
   return userEvent.setup();
@@ -51,7 +51,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('Your2040', () => {
+describe('SampleLives', () => {
   it('offers the three questions with an en dash in age bands', () => {
     setup();
     expect(within(screen.getByRole('group', { name: 'Your age today' })).getByRole('radio', { name: '30–44' })).toBeInTheDocument();
@@ -123,7 +123,7 @@ describe('Your2040', () => {
   });
 });
 
-describe('Your2040Screen', () => {
+describe('SampleLivesScreen', () => {
   it('gives each result column its future\'s tone, by position', async () => {
     const user = setup();
     await fill(user, '30–44', 'Office and admin', 'Bucharest');
@@ -136,9 +136,9 @@ describe('Your2040Screen', () => {
     data.archetypes = [archetype];
     load.mockResolvedValue(data);
     render(
-      <MemoryRouter initialEntries={['/sim/mini/you']}>
+      <MemoryRouter initialEntries={['/sim/mini/samples']}>
         <Routes>
-          <Route path="/sim/:id/you" element={<Your2040Screen />} />
+          <Route path="/sim/:id/samples" element={<SampleLivesScreen />} />
         </Routes>
       </MemoryRouter>,
     );
@@ -148,24 +148,33 @@ describe('Your2040Screen', () => {
   it('falls back to coming soon when there are no archetypes', async () => {
     load.mockResolvedValue(makeData());
     render(
-      <MemoryRouter initialEntries={['/sim/mini/you']}>
+      <MemoryRouter initialEntries={['/sim/mini/samples']}>
         <Routes>
-          <Route path="/sim/:id/you" element={<Your2040Screen />} />
+          <Route path="/sim/:id/samples" element={<SampleLivesScreen />} />
         </Routes>
       </MemoryRouter>,
     );
-    expect(await screen.findByText('Your 2040 is coming soon.')).toBeInTheDocument();
+    expect(await screen.findByText('Sample lives are coming soon.')).toBeInTheDocument();
   });
 
   it('shows the not-found alert when the simulation is missing', async () => {
     load.mockRejectedValue(new SimulationNotFoundError('nope'));
     render(
-      <MemoryRouter initialEntries={['/sim/nope/you']}>
+      <MemoryRouter initialEntries={['/sim/nope/samples']}>
         <Routes>
-          <Route path="/sim/:id/you" element={<Your2040Screen />} />
+          <Route path="/sim/:id/samples" element={<SampleLivesScreen />} />
         </Routes>
       </MemoryRouter>,
     );
     expect(await screen.findByRole('alert')).toHaveTextContent(/Check the link/);
+  });
+});
+
+describe('Sample lives: what the page is', () => {
+  it('is titled "Sample lives", says these are written lives and links to the life you live yourself', () => {
+    setup([archetype, { ...archetype, id: 'other' }]);
+    expect(screen.getByRole('heading', { level: 1, name: 'Sample lives' })).toBeInTheDocument();
+    expect(screen.getByText(/These are 2 written lives, also for Romania and the world/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Live your 2040' })).toHaveAttribute('href', '/sim/mini/you');
   });
 });

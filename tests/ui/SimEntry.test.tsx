@@ -1,7 +1,9 @@
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { act, cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { vi } from 'vitest';
+import { clearSession, getSession } from '../../src/life/session';
+import { liveALife } from './aLife';
 import { makeData } from './makeData';
 import { SimEntry } from '../../src/ui/SimEntry';
 import { ComingSoon, NotFound } from '../../src/ui/ComingSoon';
@@ -41,10 +43,11 @@ describe('SimEntry', () => {
   it('shows the heading, the pair and the links with the right routes', async () => {
     renderEntry();
     expect(await screen.findByRole('heading', { level: 1, name: 'Mini' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'Watch a future' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Watch a future' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Watch a future/ })).toBeNull();
     expect(screen.getByRole('link', { name: /Explore freely/ })).toHaveAttribute('href', '/sim/mankind-2040/explore');
-    expect(screen.getByRole('link', { name: /Your 2040/ })).toHaveAttribute('href', '/sim/mankind-2040/you');
+    expect(screen.getByRole('link', { name: 'Live your 2040' })).toHaveAttribute('href', '/sim/mankind-2040/you');
+    expect(screen.getByRole('link', { name: /Sample lives/ })).toHaveAttribute('href', '/sim/mankind-2040/samples');
     expect(screen.getByRole('link', { name: /Compare the futures/ })).toHaveAttribute('href', '/sim/mankind-2040/compare');
     expect(screen.getByRole('link', { name: /Reality check/ })).toHaveAttribute('href', '/sim/mankind-2040/reality');
     expect(screen.getByRole('link', { name: /Back to all simulations/ })).toHaveAttribute('href', '/');
@@ -52,7 +55,7 @@ describe('SimEntry', () => {
 
   it('shows each future as a band link, in manifest order, with likelihood and confidence', async () => {
     renderEntry();
-    await screen.findByRole('heading', { level: 2, name: 'Watch a future' });
+    await screen.findByRole('heading', { level: 3, name: 'Watch a future' });
     const bands = document.querySelectorAll('ul.bands > li.band > a.band__link');
     expect(bands).toHaveLength(3);
     expect([...bands].map((b) => b.getAttribute('data-tone'))).toEqual(['1', '2', '3']);
@@ -74,14 +77,14 @@ describe('SimEntry', () => {
 
   it('has exactly one chip in the "Watch a future" heading row', async () => {
     renderEntry();
-    const h = await screen.findByRole('heading', { level: 2, name: 'Watch a future' });
+    const h = await screen.findByRole('heading', { level: 3, name: 'Watch a future' });
     expect(h.parentElement!.querySelectorAll('.chip')).toHaveLength(1);
     expect(h.parentElement!.querySelector('.chip')).toHaveTextContent('Speculative');
   });
 
   it('leaves out the description line when it is empty, and shows it otherwise', async () => {
     renderEntry();
-    await screen.findByRole('heading', { level: 2, name: 'Watch a future' });
+    await screen.findByRole('heading', { level: 3, name: 'Watch a future' });
     expect(document.querySelector('.entry__lede')).toBeNull();
     cleanup();
     load.mockImplementation(async () => {
@@ -116,7 +119,7 @@ describe('SimEntry', () => {
   it('with distinct assumptions each future has its own toggle and reasoning', async () => {
     load.mockImplementation(async () => distinctData());
     renderEntry();
-    await screen.findByRole('heading', { level: 2, name: 'Watch a future' });
+    await screen.findByRole('heading', { level: 3, name: 'Watch a future' });
     expect(screen.queryByRole('button', { name: /Why these likelihoods\?/ })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'Why Fractured title is 35% likely' }));
     expect(screen.getByText('Fractured own reasoning')).toBeVisible();
@@ -148,6 +151,54 @@ const at = (path: string, route: string, el: React.ReactElement) =>
     </MemoryRouter>,
   );
 
+describe('SimEntry: the life comes first', () => {
+  afterEach(() => act(() => clearSession('mankind-2040')));
+
+  const atEntryWithLife = () =>
+    render(
+      <MemoryRouter initialEntries={['/sim/mankind-2040']}>
+        <Routes>
+          <Route path="/sim/:id" element={<SimEntry />} />
+          <Route path="/sim/:id/you" element={<p>The life screen</p>} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+  it('puts "Live your 2040" first, then "Explore the world" with everything else', async () => {
+    renderEntry();
+    const live = await screen.findByRole('link', { name: 'Live your 2040' });
+    expect(live).toHaveAccessibleDescription(
+      'Create a character, choose a future, and live 2026 to 2040 in Bucharest, year by year. Change things, or just watch.',
+    );
+    const world = screen.getByRole('heading', { level: 2, name: 'Explore the world' });
+    expect(live.compareDocumentPosition(world) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    for (const name of [/Boom title/, /Explore freely/, /Sample lives/, /Compare the futures/, /Reality check/, /How this works: sources/]) {
+      const link = screen.getByRole('link', { name });
+      expect(world.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING, String(name)).toBeTruthy();
+    }
+    expect(screen.queryByRole('button', { name: 'Start a new life' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Back to my life' })).toBeNull();
+  });
+
+  it('offers the way back into a life in memory, saying where it is', async () => {
+    liveALife('mankind-2040', 'fractured', 2031);
+    renderEntry();
+    const back = await screen.findByRole('link', { name: 'Back to my life' });
+    expect(back).toHaveAttribute('href', '/sim/mankind-2040/you');
+    expect(back).toHaveAccessibleDescription('You are in 2031, in Fractured title.');
+    expect(screen.queryByRole('link', { name: 'Live your 2040' })).toBeNull();
+  });
+
+  it('"Start a new life" forgets the one in memory and opens the life screen', async () => {
+    liveALife('mankind-2040');
+    atEntryWithLife();
+    await userEvent.click(await screen.findByRole('button', { name: 'Start a new life' }));
+    expect(screen.getByText('The life screen')).toBeInTheDocument();
+    expect(getSession('mankind-2040').life).toBeUndefined();
+    expect(getSession('mankind-2040').stage).toBe('start');
+  });
+});
+
 describe('ComingSoon and NotFound', () => {
   it('story: honest message, explore link with the future, back link', () => {
     at('/sim/mankind-2040/story/managed', '/sim/:id/story/:future', <ComingSoon kind="story" />);
@@ -161,9 +212,9 @@ describe('ComingSoon and NotFound', () => {
     expect(screen.queryByRole('link', { name: /Explore this future instead/ })).toBeNull();
     expect(screen.getAllByRole('link').every((l) => l.getAttribute('href') === '/sim/mankind-2040')).toBe(true);
   });
-  it('you: honest message and explore link', () => {
-    at('/sim/mankind-2040/you', '/sim/:id/you', <ComingSoon kind="you" />);
-    expect(screen.getByText('Your 2040 is coming soon.')).toBeInTheDocument();
+  it('samples: honest message and explore link', () => {
+    at('/sim/mankind-2040/samples', '/sim/:id/samples', <ComingSoon kind="samples" />);
+    expect(screen.getByText('Sample lives are coming soon.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Explore/ })).toHaveAttribute('href', '/sim/mankind-2040/explore');
   });
   it('not found: message and link to the entry screen', () => {

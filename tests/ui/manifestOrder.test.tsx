@@ -9,7 +9,7 @@ import { RealityCheck } from '../../src/ui/RealityCheck';
 import { SimEntry } from '../../src/ui/SimEntry';
 import { StoryPlayer } from '../../src/ui/StoryPlayer';
 import { Timeline } from '../../src/ui/Timeline';
-import { Your2040 } from '../../src/ui/Your2040';
+import { SampleLives } from '../../src/ui/SampleLives';
 import { makeReversedData } from './makeData';
 
 vi.mock('../../src/data/load', () => ({ loadSimulation: vi.fn() }));
@@ -30,7 +30,7 @@ describe('futures in manifest order', () => {
         </Routes>
       </MemoryRouter>,
     );
-    await screen.findByRole('heading', { level: 2, name: 'Watch a future' });
+    await screen.findByRole('heading', { level: 3, name: 'Watch a future' });
     const bands = [...document.querySelectorAll<HTMLElement>('.band__link')];
     expect(bands.map((b) => b.querySelector('.band__title')!.textContent)).toEqual(TITLES);
     const seen = bands.map((b) => [b.getAttribute('data-tone'), b.style.getPropertyValue('--pct')]);
@@ -75,10 +75,10 @@ describe('futures in manifest order', () => {
     expect(tones(container.querySelectorAll('.story__watch'))).toEqual(['1', '3']);
   });
 
-  it('the Your 2040 columns', () => {
+  it('the Sample lives columns', () => {
     const life = { snapshot: { job: 'Clerk', incomeBand: 'upper-middle' as const, home: 'A flat', family: 'Two', health: 'Good', happiness: 7 }, path: [{ year: 2030, text: 'Step' }] };
     const archetype = { id: 'office-b', ageBand: '30-44' as const, jobFamily: 'office' as const, place: 'bucharest' as const, label: 'Office worker', futures: { 'ai-boom': life, fractured: life, managed: life } };
-    const { container } = render(<Your2040 id="mini" data={{ ...data, archetypes: [archetype] }} />, { wrapper: MemoryRouter });
+    const { container } = render(<SampleLives id="mini" data={{ ...data, archetypes: [archetype] }} />, { wrapper: MemoryRouter });
     for (const name of ['30–44', 'Office and admin', 'Bucharest']) fireEvent.click(screen.getByRole('radio', { name }));
     fireEvent.click(screen.getByRole('button', { name: 'Show my 2040' }));
     const cols = [...container.querySelectorAll('.you__col')];

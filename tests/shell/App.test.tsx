@@ -32,6 +32,27 @@ describe('App routes', () => {
   });
 });
 
+describe('the life and the sample lives', () => {
+  it('/you shows the life screen, loaded on demand behind a "Loading…" status', async () => {
+    window.location.hash = '#/sim/mini/you';
+    render(<App />);
+    expect(screen.getByRole('status')).toHaveTextContent('Loading…');
+    await waitFor(() => expect(screen.queryByRole('status')).toBeNull());
+    expect(screen.getByRole('heading', { level: 1, name: 'Your 2040' })).toBeInTheDocument();
+    expect(document.title).toBe('Your 2040 – Mini');
+  });
+
+  it('/samples shows Sample lives under that title', async () => {
+    const data = makeData();
+    data.archetypes = [];
+    vi.mocked(loadSimulation).mockResolvedValue(data);
+    window.location.hash = '#/sim/mini/samples';
+    render(<App />);
+    expect(document.title).toBe('Sample lives – Mini');
+    expect(await screen.findByText('Sample lives are coming soon.')).toBeInTheDocument();
+  });
+});
+
 describe('route effects', () => {
   it('sets the document title per route and moves focus to the h1 on navigation, not on first load', async () => {
     window.location.hash = '#/sim/mankind-2040/nothing-here';

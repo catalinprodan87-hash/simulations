@@ -1,4 +1,4 @@
-import { Component, useEffect, useRef } from 'react';
+import { Component, Suspense, lazy, useEffect, useRef } from 'react';
 import type { ErrorInfo, ReactNode } from 'react';
 import { HashRouter, Outlet, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { HomePage } from './shell/HomePage';
@@ -9,13 +9,15 @@ import { ExploreScreen } from './ui/ExploreScreen';
 import { RealityCheckScreen } from './ui/RealityCheck';
 import { SimEntry } from './ui/SimEntry';
 import { StoryScreen } from './ui/StoryScreen';
-import { Your2040Screen } from './ui/Your2040';
+import { SampleLivesScreen } from './ui/SampleLives';
+import { BackToSim } from './ui/BackToSim';
 
 const SECTION_TITLES: Record<string, string> = {
   explore: 'Explore',
   compare: 'Compare futures',
   story: 'Story',
   you: 'Your 2040',
+  samples: 'Sample lives',
   reality: 'Reality check',
   about: 'How this works',
 };
@@ -66,6 +68,28 @@ function RouteEffects() {
   return null;
 }
 
+/** The life game is loaded only when someone opens it. */
+const LifeScreen = lazy(() => import('./ui/life/LifeScreen').then((m) => ({ default: m.LifeScreen })));
+
+function LifeRoute() {
+  const { id = '' } = useParams();
+  return (
+    <Suspense
+      fallback={
+        <main className="explore">
+          <header className="explore__head">
+            <BackToSim id={id} />
+            <h1 className="explore__title" tabIndex={-1}>Your 2040</h1>
+          </header>
+          <p className="explore__status" role="status">Loading…</p>
+        </main>
+      }
+    >
+      <LifeScreen />
+    </Suspense>
+  );
+}
+
 /** Another simulation in the address starts its screen afresh: no data, error or open sheet of the last one stays behind. */
 function Simulation() {
   const { id } = useParams();
@@ -114,7 +138,8 @@ export function App() {
             <Route path="explore" element={<ExploreScreen />} />
             <Route path="compare" element={<CompareScreen />} />
             <Route path="story/:future" element={<StoryScreen />} />
-            <Route path="you" element={<Your2040Screen />} />
+            <Route path="you" element={<LifeRoute />} />
+            <Route path="samples" element={<SampleLivesScreen />} />
             <Route path="reality" element={<RealityCheckScreen />} />
             <Route path="about" element={<AboutScreen />} />
             <Route path="*" element={<NotFound />} />
