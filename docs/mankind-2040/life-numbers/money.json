@@ -1,0 +1,1956 @@
+{
+  "numbers": [
+    {
+      "id": "pay.office",
+      "low": 650,
+      "mid": 1240,
+      "high": 2350,
+      "confidence": "estimate",
+      "source": "ins-pay-bucharest-sep-2026",
+      "assumption": "a-life-pay-bucharest",
+      "note": "Bucharest average in September 2026: 7,319 lei net (ins-pay-bucharest-sep-2026). Without the other seven kinds of work, at their pay and share of jobs, 7,610 lei are left for office work, divided by 5.22 lei per euro, the 2026 average (ecb-euro-rates-2026), = 1458 euros on average, x 0.85 = 1240. For comparison, finance pays 9,191 lei nationally (ins-pay-industry-oct-2026). The 10th and 90th person follow from a log spread of 0.50, narrower than the 0.63 of all non-manual workers (eurostat-pay-spread-2022). Read in a search extract, not at the source: (ins-pay-bucharest-sep-2026) (ins-pay-industry-oct-2026)."
+    },
+    {
+      "id": "pay.tech",
+      "low": 1000,
+      "mid": 1890,
+      "high": 3580,
+      "confidence": "estimate",
+      "source": "ins-pay-sectors-oct-2026",
+      "assumption": "a-life-pay-bucharest",
+      "note": "IT programming pays 13,135 lei net nationally, October 2026 (ins-pay-sectors-oct-2026); engineering is taken at about 8,500 (not published separately). Two to one: 11,600 lei, nothing added for Bucharest, divided by 5.22 lei per euro, the 2026 average (ecb-euro-rates-2026), = 2222 euros on average, x 0.85 = 1890. The 10th and 90th person follow from a log spread of 0.50, narrower than the 0.63 of all non-manual workers (eurostat-pay-spread-2022). Read in a search extract, not at the source: (ins-pay-sectors-oct-2026)."
+    },
+    {
+      "id": "pay.trades",
+      "low": 750,
+      "mid": 1120,
+      "high": 2010,
+      "confidence": "estimate",
+      "source": "ins-pay-sectors-oct-2026",
+      "assumption": "a-life-pay-spread",
+      "note": "Net pay, October 2026: construction 5,259 lei (ins-pay-sectors-oct-2026), manufacturing 5,368 (ins-pay-industry-oct-2026). About 5,310 x 1.25 for Bucharest, divided by 5.22 lei per euro, the 2026 average (ecb-euro-rates-2026), = 1272 euros on average. The middle is 0.88 of the average, the 10th and 90th person 0.67 and 1.80 of the middle, as among skilled manual workers (eurostat-pay-spread-2022): 834 / 948, 556 / 834 and 1,497 / 834. Read in a search extract, not at the source: (ins-pay-sectors-oct-2026) (ins-pay-industry-oct-2026)."
+    },
+    {
+      "id": "pay.transport",
+      "low": 790,
+      "mid": 1190,
+      "high": 2130,
+      "confidence": "estimate",
+      "source": "ins-pay-industry-oct-2026",
+      "assumption": "a-life-pay-spread",
+      "note": "Net pay in transport and storage, October 2026: 5,635 lei (ins-pay-industry-oct-2026) x 1.25 for Bucharest, divided by 5.22 lei per euro, the 2026 average (ecb-euro-rates-2026), = 1349 euros on average. The middle is 0.88 of the average, the 10th and 90th person 0.67 and 1.80 of the middle, as among skilled manual workers (eurostat-pay-spread-2022): 834 / 948, 556 / 834 and 1,497 / 834. Read in a search extract, not at the source: (ins-pay-industry-oct-2026)."
+    },
+    {
+      "id": "pay.care",
+      "low": 580,
+      "mid": 1110,
+      "high": 2100,
+      "confidence": "estimate",
+      "source": "ins-pay-sectors-oct-2026",
+      "assumption": "a-life-pay-spread",
+      "note": "Net pay in health, October 2026: 6,478 lei (ins-pay-sectors-oct-2026) x 1.05 for Bucharest, divided by 5.22 lei per euro, the 2026 average (ecb-euro-rates-2026), = 1303 euros on average, x 0.85 = 1110. The 10th and 90th person follow from a log spread of 0.50, narrower than the 0.63 of all non-manual workers (eurostat-pay-spread-2022). Read in a search extract, not at the source: (ins-pay-sectors-oct-2026)."
+    },
+    {
+      "id": "pay.education",
+      "low": 690,
+      "mid": 1070,
+      "high": 1680,
+      "confidence": "estimate",
+      "source": "ins-pay-sectors-oct-2026",
+      "assumption": "a-life-pay-spread",
+      "note": "Net pay in education, October 2026: 5,743 lei (ins-pay-sectors-oct-2026) x 1.05 for Bucharest, divided by 5.22 lei per euro, the 2026 average (ecb-euro-rates-2026), = 1155 euros on average, x 0.93 = 1070. The 10th and 90th person follow from a log spread of 0.35, narrower than the 0.63 of all non-manual workers (eurostat-pay-spread-2022). Read in a search extract, not at the source: (ins-pay-sectors-oct-2026)."
+    },
+    {
+      "id": "pay.services",
+      "low": 560,
+      "mid": 960,
+      "high": 1730,
+      "confidence": "estimate",
+      "source": "ins-pay-trade-aug-2026",
+      "assumption": "a-life-pay-bucharest",
+      "note": "Net pay: trade 5,246 lei (ins-pay-trade-aug-2026), restaurants 3,489 (ins-pay-sectors-oct-2026), other services 2,984. Weighted 70, 20 and 10 = 4,670 x 1.25 for Bucharest, divided by 5.22 lei per euro, the 2026 average (ecb-euro-rates-2026), = 1118 euros on average, x 0.86 = 960. High: 1.80 of the middle, as among manual workers (eurostat-pay-spread-2022). Low: just above the minimum wage, 2,699 lei = 517 euros (ro-minimum-wage-jul-2026). Read in a search extract, not at the source: (ins-pay-trade-aug-2026) (ins-pay-sectors-oct-2026) (ro-minimum-wage-jul-2026)."
+    },
+    {
+      "id": "pay.public",
+      "low": 800,
+      "mid": 1340,
+      "high": 2230,
+      "confidence": "estimate",
+      "source": "ins-pay-sectors-oct-2026",
+      "assumption": "a-life-pay-spread",
+      "note": "Net pay in public administration, October 2026: 6,969 lei (ins-pay-sectors-oct-2026) x 1.10 for Bucharest, divided by 5.22 lei per euro, the 2026 average (ecb-euro-rates-2026), = 1469 euros on average, x 0.91 = 1340. The 10th and 90th person follow from a log spread of 0.40, narrower than the 0.63 of all non-manual workers (eurostat-pay-spread-2022). Read in a search extract, not at the source: (ins-pay-sectors-oct-2026)."
+    },
+    {
+      "id": "pay.womenGap",
+      "low": 3.2,
+      "mid": 4.8,
+      "high": 7.6,
+      "confidence": "estimate",
+      "source": "ins-pay-by-sex-2025",
+      "note": "All employees in 2025: women 8,489 lei gross a month, men 8,921, so 4.8% less (ins-pay-by-sex-2025). Low: 3.2% per hour in 2024, public administration included (eurostat-gender-pay-2024). High: full-time employees in October 2025, 8,630 against 9,337 lei = 7.6% (ins-full-time-pay-oct-2025). None of them corrects for the kind of work. Read in a search extract, not at the source: (ins-pay-by-sex-2025) (ins-full-time-pay-oct-2025)."
+    },
+    {
+      "id": "pay.pensionShare",
+      "low": 45,
+      "mid": 55,
+      "high": 77,
+      "confidence": "estimate",
+      "source": "ins-pensions-q3-2026",
+      "note": "The net old-age pension is 52.6% of the average net wage in the third quarter of 2026 (ins-pensions-q3-2026); new pensions after a full career are somewhat higher, so 55. High: 77%, the OECD figure for a full career on average pay that starts now (oecd-romania-social-2025). Its figure for people retiring in 2024, 86.7% (oecd-pension-replacement-2024), also assumes a career without gaps. Low: careers with gaps; pensions at 65-74 were 47% of earnings at 50-59 in 2025 (eurostat-pension-ratio-2025). Read in a search extract, not at the source: (ins-pensions-q3-2026) (oecd-romania-social-2025) (oecd-pension-replacement-2024)."
+    },
+    {
+      "id": "pay.benefit",
+      "low": 115,
+      "mid": 190,
+      "high": 280,
+      "confidence": "estimate",
+      "source": "ro-unemployment-benefit-2026",
+      "note": "660 lei plus 3, 5, 7 or 10% of past gross pay, minus 10% health contribution (ro-unemployment-benefit-2026). Middle: 660 + 5% of 8,500 lei = 1,085, x 0.9 / 5.22 = 187 euros. Low: 660 lei alone = 114. High: 10% of 9,500 lei = 278. Some guides still print a lower base of 495 lei. Read in a search extract, not at the source: (ro-unemployment-benefit-2026)."
+    },
+    {
+      "id": "pay.benefitMonths",
+      "low": 6,
+      "mid": 9,
+      "high": 12,
+      "confidence": "estimate",
+      "source": "ro-unemployment-benefit-2026",
+      "note": "Paid for 6, 9 or 12 months, depending on the years of contributions; 12 months from 10 years (ro-unemployment-benefit-2026). The middle case is used for everyone. Read in a search extract, not at the source: (ro-unemployment-benefit-2026)."
+    },
+    {
+      "id": "pay.growthPass",
+      "low": 60,
+      "mid": 80,
+      "high": 110,
+      "confidence": "speculative",
+      "source": "oecd-decoupling-2017",
+      "assumption": "a-life-growth-to-pay",
+      "note": "Romania: real pay per employee grew 7% a year over a decade, nearly double productivity (oecd-survey-romania-2026). Rich countries 1995-2013: productivity outgrew median pay in 15 of 24 (oecd-decoupling-2017). 80 is set between them. Read in a search extract, not at the source: (oecd-decoupling-2017) (oecd-survey-romania-2026)."
+    },
+    {
+      "id": "pay.aiDrag",
+      "low": -14,
+      "mid": -7,
+      "high": 0,
+      "confidence": "speculative",
+      "source": "acemoglu-restrepo-2022",
+      "assumption": "a-life-ai-pay",
+      "note": "US 1980-2016: an effect of -1.31 to -1.42, so 10 points of tasks lost = 13 to 14% lower pay (acemoglu-restrepo-2022). Denmark after two years of AI chatbots: under 2%, not different from zero (humlum-vestergaard-2025). Middle: (-14 + 0) / 2 = -7. Read in a search extract, not at the source: (acemoglu-restrepo-2022) (humlum-vestergaard-2025)."
+    },
+    {
+      "id": "pay.yearLuck",
+      "low": -8,
+      "mid": 0,
+      "high": 8,
+      "confidence": "estimate",
+      "source": "bachmann-occupations-2019",
+      "assumption": "a-life-pay-luck",
+      "note": "In a year 25% of European workers fall and 22% rise by at least a tenth of the pay scale, nearly the same as changes above 5% in real pay (bachmann-occupations-2019). A quarter beyond -5% means a spread of 5 / 0.67 = 7.4%. Job changes and errors are in it, so 6% is used: 1.28 x 6 = 7.7, rounded to 8. Romania in 2025: 15% down, 19% up (eurostat-labour-income-moves-2025)."
+    },
+    {
+      "id": "exposure.office",
+      "low": 46,
+      "mid": 65,
+      "high": 87,
+      "confidence": "speculative",
+      "source": "mckinsey-occupations-2023",
+      "assumption": "a-life-ai-exposure",
+      "note": "Office support: 87% of working time could be automated (mckinsey-occupations-2023); 46% of tasks by generative AI alone (gs-genai-gdp-2023). (87 + 46) / 2 = 66.5, rounded down to 65 because managers and specialists are included. Read in a search extract, not at the source: (mckinsey-occupations-2023)."
+    },
+    {
+      "id": "exposure.tech",
+      "low": 30,
+      "mid": 45,
+      "high": 60,
+      "confidence": "speculative",
+      "source": "mckinsey-automation-2017",
+      "assumption": "a-life-ai-exposure",
+      "note": "No confirmed figure for this group alone. Set at the average for all work, 46% (mckinsey-automation-2017), with 15 points on each side. Read in a search extract, not at the source: (mckinsey-automation-2017)."
+    },
+    {
+      "id": "exposure.trades",
+      "low": 10,
+      "mid": 35,
+      "high": 60,
+      "confidence": "speculative",
+      "source": "mckinsey-automation-2017",
+      "assumption": "a-life-ai-exposure",
+      "note": "Manufacturing 60% (mckinsey-automation-2017), construction 6% for generative AI alone (gs-genai-gdp-2023). (60 + 6) / 2 = 33, rounded to 35. Read in a search extract, not at the source: (mckinsey-automation-2017)."
+    },
+    {
+      "id": "exposure.transport",
+      "low": 30,
+      "mid": 50,
+      "high": 60,
+      "confidence": "speculative",
+      "source": "pwc-robots-2018",
+      "assumption": "a-life-ai-exposure",
+      "note": "52% of jobs in transport and storage at high risk (pwc-robots-2018), rounded to 50. The range is a judgement. Read in a search extract, not at the source: (pwc-robots-2018)."
+    },
+    {
+      "id": "exposure.care",
+      "low": 21,
+      "mid": 35,
+      "high": 43,
+      "confidence": "speculative",
+      "source": "mckinsey-automation-2017",
+      "assumption": "a-life-ai-exposure",
+      "note": "Health care 36% of time (mckinsey-automation-2017), 43% with generative AI (mckinsey-occupations-2023), 21% of jobs at high risk (pwc-robots-2018). (36 + 43 + 21) / 3 = 33, rounded to 35. Read in a search extract, not at the source: (mckinsey-automation-2017) (mckinsey-occupations-2023) (pwc-robots-2018)."
+    },
+    {
+      "id": "exposure.education",
+      "low": 8,
+      "mid": 25,
+      "high": 50,
+      "confidence": "speculative",
+      "source": "pwc-robots-2018",
+      "assumption": "a-life-ai-exposure",
+      "note": "8% of jobs at high risk before generative AI (pwc-robots-2018). Generative AI writes and checks texts, so more tasks are open to it now; 25 is a guess with a wide range. Read in a search extract, not at the source: (pwc-robots-2018)."
+    },
+    {
+      "id": "exposure.services",
+      "low": 34,
+      "mid": 50,
+      "high": 75,
+      "confidence": "speculative",
+      "source": "mckinsey-automation-2017",
+      "assumption": "a-life-ai-exposure",
+      "note": "Retail 53%, hotels and food 73% of time (mckinsey-automation-2017); 34% of retail jobs at high risk (pwc-robots-2018). (53 + 73 + 34) / 3 = 53, rounded to 50. Read in a search extract, not at the source: (mckinsey-automation-2017) (pwc-robots-2018)."
+    },
+    {
+      "id": "exposure.public",
+      "low": 35,
+      "mid": 45,
+      "high": 65,
+      "confidence": "speculative",
+      "source": "mckinsey-front-runners-2017",
+      "assumption": "a-life-ai-exposure",
+      "note": "Public administration 37% in nine European countries, before generative AI (mckinsey-front-runners-2017). Much of it is office work (65), so 45. Read in a search extract, not at the source: (mckinsey-front-runners-2017)."
+    },
+    {
+      "id": "jobLoss.base",
+      "low": 0.6,
+      "mid": 1.2,
+      "high": 2.2,
+      "confidence": "estimate",
+      "source": "eurostat-yearly-moves-2025",
+      "assumption": "a-life-job-loss-rate",
+      "note": "0.5 to 0.9% of employed Romanians were unemployed a year later, 2022 to 2025 (eurostat-yearly-moves-2025); people who found work in between are missing. To keep the 3% unemployment of the city steady when 40% find work in a year: 3 x 0.40 / 97 = 1.24%. The survey puts the Bucharest region lower, at 1.8% in 2025 (eurostat-regional-unemployment-2025): 1.8 x 0.40 / 98 = 0.7%, near the low value."
+    },
+    {
+      "id": "jobLoss.under30",
+      "low": 1.3,
+      "mid": 1.7,
+      "high": 2.5,
+      "confidence": "speculative",
+      "source": "eurostat-unemployment-age-2025",
+      "assumption": "a-life-job-loss-age",
+      "note": "Unemployment at 15-29 is 15.4 / 6.1 = 2.5 times the average (eurostat-unemployment-age-2025), but it includes people who never had a job. OECD: rates are highest for the youngest and oldest workers (oecd-displaced-2013). 1.7 is a judgement. Read in a search extract, not at the source: (oecd-displaced-2013)."
+    },
+    {
+      "id": "jobLoss.over50",
+      "low": 0.5,
+      "mid": 0.75,
+      "high": 1.2,
+      "confidence": "speculative",
+      "source": "eurostat-unemployment-age-2025",
+      "assumption": "a-life-job-loss-age",
+      "note": "Unemployment at 55-74 is 3.8 / 6.1 = 0.62 of the average (eurostat-unemployment-age-2025). Older people also find work more slowly (about 0.8), so they lose it 0.62 x 0.8 = 0.5 times as often. The OECD finds more job loss among the oldest employees (oecd-displaced-2013). Between them: 0.75. Read in a search extract, not at the source: (oecd-displaced-2013)."
+    },
+    {
+      "id": "jobLoss.public",
+      "low": 0.35,
+      "mid": 0.45,
+      "high": 0.6,
+      "confidence": "estimate",
+      "source": "iza-public-private-2023",
+      "assumption": "a-life-job-loss-age",
+      "note": "Private jobs end two to three times as often as public ones (iza-public-private-2023), twice in an earlier paper (iza-public-job-loss-2019). With 2.5 times and about 20% public jobs: 1 / (0.8 x 2.5 + 0.2) = 0.45."
+    },
+    {
+      "id": "jobLoss.unemploymentPass",
+      "low": 3,
+      "mid": 5,
+      "high": 8,
+      "confidence": "estimate",
+      "source": "elsby-hobijn-sahin-2013",
+      "note": "In continental Europe about 45% of the swings in unemployment come from people losing work and 55% from finding it more slowly (elsby-hobijn-sahin-2013). For 10% more unemployment that is about 5% more risk. Together with the fall in finding work: 1.05 / 0.96 = 1.09, close to the 10% asked for. Read in a search extract, not at the source: (elsby-hobijn-sahin-2013)."
+    },
+    {
+      "id": "jobLoss.aiPass",
+      "low": 0,
+      "mid": 15,
+      "high": 80,
+      "confidence": "speculative",
+      "source": "gs-ai-workforce-2025",
+      "assumption": "a-life-ai-job-loss",
+      "note": "Goldman Sachs: 6 to 7% of workers displaced, range 3 to 14% (gs-ai-workforce-2025). In AI Boom unemployment averages 4.1%, 37% above today, which adds 1.2% x 0.185 x 14 years = 3 of these 7 points. The other 4 = 1.2% x 14 years x 1.69 (tens of points) x 0.49 exposure x 28%. For 14% displaced: about 80%. Denmark so far: no effect (humlum-vestergaard-2025). Between 0 and 28: about 15. Read in a search extract, not at the source: (humlum-vestergaard-2025)."
+    },
+    {
+      "id": "jobFind.year",
+      "low": 20,
+      "mid": 40,
+      "high": 60,
+      "confidence": "estimate",
+      "source": "eurostat-quarterly-job-finding-2025",
+      "assumption": "a-life-job-finding",
+      "note": "People out of work for less than a year: 12, 8, 15 and 11% found work in a quarter, 2022 to 2025 (eurostat-quarterly-job-finding-2025), 11.5% on average: 1 - 0.885^4 = 39%. Income survey: 35 to 43% have work a year later (eurostat-silc-moves-2025). Low: 11 to 21% in the yearly labour survey (eurostat-yearly-moves-2025). High: 65% leave unemployment within a year if nobody stops looking, because 35.1% are out of work longer (eurostat-long-unemployment-2025)."
+    },
+    {
+      "id": "jobFind.over50",
+      "low": 0.65,
+      "mid": 0.8,
+      "high": 0.9,
+      "confidence": "estimate",
+      "source": "eurostat-quarterly-job-finding-2025",
+      "note": "At 55-74 on average 7% of the unemployed found work in a quarter, 2022 to 2025, against 9.25% at all ages (eurostat-quarterly-job-finding-2025). Over a year: 25% against 32% = 0.78. In the US the gap is 19 points (oecd-back-to-work-us-2016), in Canada 14 (oecd-back-to-work-canada-2015). Read in a search extract, not at the source: (oecd-back-to-work-us-2016) (oecd-back-to-work-canada-2015)."
+    },
+    {
+      "id": "jobFind.unemploymentPass",
+      "low": 2,
+      "mid": 4,
+      "high": 6,
+      "confidence": "estimate",
+      "source": "elsby-hobijn-sahin-2013",
+      "note": "55% of the swings come from slower finding (elsby-hobijn-sahin-2013): the pace falls by about 5.5% when unemployment rises by 10%. Over a year: chance 40 to 38.3%, a fall of 4%. With 5% more job loss: 1.05 / 0.96 = 1.09, close to the 10% asked for. Read in a search extract, not at the source: (elsby-hobijn-sahin-2013)."
+    },
+    {
+      "id": "jobFind.payChange",
+      "low": -30,
+      "mid": -6,
+      "high": 12,
+      "confidence": "speculative",
+      "source": "bertheau-job-loss-2022",
+      "assumption": "a-life-new-job-pay",
+      "note": "Estonia: no average pay loss in the new job (iza-wol-displacement). Western Europe: earnings 10% (north) to almost 30% (south) lower after five years, time without work included (bertheau-job-loss-2022). -6 lies between 0 and -10. Read in a search extract, not at the source: (bertheau-job-loss-2022) (iza-wol-displacement)."
+    },
+    {
+      "id": "student.finishAge",
+      "low": 22,
+      "mid": 24,
+      "high": 26,
+      "confidence": "estimate",
+      "source": "eurograduate-2022-romania",
+      "note": "Typical graduation age in the Romanian report: 24 for a bachelor degree, 26 for a master (eurograduate-2022-romania). 22 is a three-year degree started at 19. Read in a search extract, not at the source: (eurograduate-2022-romania)."
+    },
+    {
+      "id": "retire.ageMan",
+      "low": 65,
+      "mid": 65,
+      "high": 65,
+      "confidence": "estimate",
+      "source": "ro-pension-age-law-360",
+      "note": "The law sets 65 for men, unchanged to 2040 (ro-pension-age-law-360). A later change of the law is possible and not counted. Read in a search extract, not at the source: (ro-pension-age-law-360)."
+    },
+    {
+      "id": "retire.ageWoman2026",
+      "low": 62.3,
+      "mid": 62.5,
+      "high": 62.7,
+      "confidence": "estimate",
+      "source": "ro-pension-age-law-360",
+      "note": "Women born in January 1964 retire in August 2026 at 62 years and 7 months; at the start of the year it was about 62 and 4 months (ro-pension-age-law-360). Middle of the year: about 62.5. Read in a search extract, not at the source: (ro-pension-age-law-360)."
+    },
+    {
+      "id": "retire.ageWoman2035",
+      "low": 65,
+      "mid": 65,
+      "high": 65,
+      "confidence": "estimate",
+      "source": "ro-pension-age-law-360",
+      "note": "The law reaches 65 for women in January 2035: 63 in January 2030, 64 in January 2033 (ro-pension-age-law-360). Read in a search extract, not at the source: (ro-pension-age-law-360)."
+    },
+    {
+      "id": "cost.adult",
+      "low": 305,
+      "mid": 380,
+      "high": 470,
+      "confidence": "estimate",
+      "source": "fes-basket-2026",
+      "assumption": "a-life-basic-costs",
+      "note": "Decent-life basket for one adult, September 2026 (fes-basket-2026), in lei: food 818, equipment 143, hygiene 180, services 332, health 82, and half of clothing 245, education and culture 72 and holidays 192 = 1,810 lei / 5.22 = 347 euros, + 35 for building charges = about 380. Low: food, hygiene, services and health only, 270 + 35. High: everything without housing, utilities and savings, 2,064 lei = 395 x 1.1 + 35 = 470."
+    },
+    {
+      "id": "cost.secondAdult",
+      "low": 50,
+      "mid": 68,
+      "high": 85,
+      "confidence": "estimate",
+      "source": "fes-basket-2026",
+      "note": "The same items for a couple: 3,144 lei against 1,810 for one adult (fes-basket-2026), so the second adult adds 1,334 lei = 256 euros, 67% of 380. Low: 50%, the usual scale for comparing households."
+    },
+    {
+      "id": "cost.child",
+      "low": 30,
+      "mid": 55,
+      "high": 66,
+      "confidence": "estimate",
+      "source": "fes-basket-2026",
+      "note": "The same items (fes-basket-2026): first child 4,335 - 3,144 = 1,191 lei = 228 euros, 60% of 380; second child 5,295 - 4,335 = 960 lei = 184 euros, 48%. Average 54%. Low: 30%, the usual scale for comparing households. High: the first child with a full school year. The state child allowance is not taken off."
+    },
+    {
+      "id": "cost.energy",
+      "low": 60,
+      "mid": 80,
+      "high": 115,
+      "confidence": "estimate",
+      "source": "bucharest-heating-2026",
+      "note": "District heating of a two-room flat: about 2,019 lei for the season = 168 lei a month over the year (bucharest-heating-2026). Electricity 130 kWh x 1.49 lei = 194 (eurostat-electricity-2026). Hot water and cooking gas about 60 (own estimate). 422 lei / 5.22 = 81 euros. Read in a search extract, not at the source: (bucharest-heating-2026)."
+    },
+    {
+      "id": "cost.ownHome",
+      "low": 45,
+      "mid": 75,
+      "high": 130,
+      "confidence": "speculative",
+      "source": "flat-yearly-cost-2026",
+      "assumption": "a-life-own-home-cost",
+      "note": "Repairs 0.5% of 106,000 euros a year = 44 a month; tax about 700 lei a year = 11 (flat-tax-2026); insurance about 400 lei a year = 6; building fund and administration about 70 lei a month = 14. Together 75. High: repairs at 1% of the price (flat-yearly-cost-2026). Low: repairs mostly put off. Read in a search extract, not at the source: (flat-yearly-cost-2026) (flat-tax-2026)."
+    },
+    {
+      "id": "cost.withParents",
+      "low": 0,
+      "mid": 80,
+      "high": 200,
+      "confidence": "speculative",
+      "source": "pew-parents-2024",
+      "assumption": "a-life-parents-share",
+      "note": "A third of energy (80) and flat costs (75) is about 50 euros, plus about 30 for the shared household. In the US 72% of young adults living with a parent pay something (pew-parents-2024); no Romanian amount was found. Read in a search extract, not at the source: (pew-parents-2024)."
+    },
+    {
+      "id": "cost.savedShare",
+      "low": 0,
+      "mid": 20,
+      "high": 60,
+      "confidence": "speculative",
+      "source": "eurostat-median-saving-2020",
+      "assumption": "a-life-saved-share",
+      "note": "The median employee saved 9.1% of income in 2020 (eurostat-median-saving-2020); with half of income left after basic costs that is 18%, rounded to 20. High: the best-off fifth saved 33% (eurostat-median-saving-income-2020), with 55% left: 60. Low: households as a whole saved -0.4% in 2025 (eurostat-saving-rate-2025)."
+    },
+    {
+      "id": "cost.inflation",
+      "low": 2.5,
+      "mid": 2.9,
+      "high": 4,
+      "confidence": "estimate",
+      "source": "bnr-inflation-nov-2026",
+      "note": "2027: 4.1% (imf-weo-oct-2026). 2028: about 3.0 on the way from 3.7% at the end of 2027 to 2.5% in September 2028 (bnr-inflation-nov-2026). 2029 to 2040: the 2.5% target plus 0.3, because prices rose 4.9% a year on average from 2016 to 2025 (eurostat-prices-2025). (4.1 + 3.0 + 12 x 2.8) / 14 = 2.9. Read in a search extract, not at the source: (bnr-inflation-nov-2026)."
+    },
+    {
+      "id": "savings.realReturn",
+      "low": -2,
+      "mid": -0.5,
+      "high": 1.5,
+      "confidence": "speculative",
+      "source": "bnr-bulletin-jul-2026",
+      "assumption": "a-life-savings-return",
+      "note": "July 2026: 47% of household deposits in current accounts at 0.51%, the rest in term deposits at 5.03% (bnr-bulletin-jul-2026). Later, with term deposits at 4.5%: (0.47 x 0.5 + 0.53 x 4.5) x 0.9 after tax = 2.4%, minus 2.9% inflation = -0.5. Low: past years; term deposits paid 4.8 to 7.2% at the end of 2022 to 2025 while prices rose 5.8 to 12% a year (eurostat-prices-2025). High: all in term deposits or state bonds."
+    },
+    {
+      "id": "rent.titan",
+      "low": 85,
+      "mid": 92,
+      "high": 100,
+      "confidence": "estimate",
+      "source": "titan-rent-2-rooms-2026",
+      "note": "Same website, October 2026: two rooms in Titan 549 euros (titan-rent-2-rooms-2026), in Bucharest 600 (bucharest-rent-2-rooms-2026): 91.5%. The city average in the data, 593 euros, is also for two rooms (storia-rent-2026), so Titan is about 545 euros. These are asking rents. Read in a search extract, not at the source: (titan-rent-2-rooms-2026) (bucharest-rent-2-rooms-2026)."
+    },
+    {
+      "id": "rent.family",
+      "low": 9,
+      "mid": 27,
+      "high": 46,
+      "confidence": "estimate",
+      "source": "eurostat-city-rents-2026",
+      "note": "Three rooms against two in Bucharest: 700 / 550 = +27% in adverts (imospot-rents-2026); 1,050 / 720 = +46% in the better areas (eurostat-city-rents-2026). Titan: 600 / 549 = +9%, from only 17 adverts (vdi-titan-2026). The middle one is used. Read in a search extract, not at the source: (imospot-rents-2026) (vdi-titan-2026)."
+    },
+    {
+      "id": "home.price",
+      "low": 98000,
+      "mid": 106000,
+      "high": 118000,
+      "confidence": "estimate",
+      "source": "titan-price-2-rooms-2026",
+      "note": "Median asking price of a two-room flat in Titan, October 2026: 109,900 euros (titan-price-2-rooms-2026), 110,000 on another site (vdi-titan-2026). Flats sell about 3.6% below the last asking price (flat-negotiation-2025): 110,000 x 0.964 = 106,000. Check: 545 x 12 / 106,000 = 6.2% rent a year, the same as the 6.2% published for the city. Read in a search extract, not at the source: (titan-price-2-rooms-2026) (vdi-titan-2026) (flat-negotiation-2025)."
+    },
+    {
+      "id": "home.family",
+      "low": 15,
+      "mid": 23,
+      "high": 30,
+      "confidence": "estimate",
+      "source": "titan-price-3-rooms-2026",
+      "note": "Three rooms against two in Titan: 134,000 / 109,900 = +22% (titan-price-3-rooms-2026) (titan-price-2-rooms-2026), 138,000 / 110,000 = +25% (vdi-titan-2026). Read in a search extract, not at the source: (titan-price-3-rooms-2026) (titan-price-2-rooms-2026) (vdi-titan-2026)."
+    },
+    {
+      "id": "home.priceFollowsRent",
+      "low": 60,
+      "mid": 100,
+      "high": 130,
+      "confidence": "speculative",
+      "source": "eurostat-home-prices-2026",
+      "assumption": "a-life-prices-follow-rents",
+      "note": "Romania 2015 to 2025: home prices +64.8% (eurostat-home-prices-2026), rents +56.5% (eurostat-prices-2025). ln 1.648 / ln 1.565 = 1.12. In 18 OECD countries the two are linked over the long run (rents-prices-oecd-18). Rounded to 100; the range allows for years in which they part. Read in a search extract, not at the source: (rents-prices-oecd-18)."
+    },
+    {
+      "id": "home.buyFees",
+      "low": 1.5,
+      "mid": 3,
+      "high": 4.5,
+      "confidence": "estimate",
+      "source": "flat-buying-costs-2026",
+      "note": "Notary, VAT and land registry about 1.5% (flat-buying-costs-2026). An agent takes about 2% + 21% VAT = 2.4%: together 3.9%. Many sales have no buyer fee, and a loan adds a valuation. Middle: 3. Read in a search extract, not at the source: (flat-buying-costs-2026)."
+    },
+    {
+      "id": "home.sellFees",
+      "low": 1,
+      "mid": 3.2,
+      "high": 5.5,
+      "confidence": "estimate",
+      "source": "flat-selling-tax-2026",
+      "note": "Tax 1% after three years of ownership, 3% before (flat-selling-tax-2026). Agent about 2% + 21% VAT = 2.4%. 1 + 2.4 = 3.4 with an agent, 1 without; most sales use one. High: 3 + 2.4. Read in a search extract, not at the source: (flat-selling-tax-2026)."
+    },
+    {
+      "id": "loan.deposit",
+      "low": 5,
+      "mid": 15,
+      "high": 25,
+      "confidence": "estimate",
+      "source": "ro-mortgage-rules-2026",
+      "note": "At least 15% of the price for a loan in lei; 25% if it is not the first home; 5% under the state scheme for cheap homes (ro-mortgage-rules-2026). People put in more in practice: new loans average 63% of the value of the home (bnr-lending-survey-aug-2026). Read in a search extract, not at the source: (ro-mortgage-rules-2026)."
+    },
+    {
+      "id": "loan.rate",
+      "low": 4.5,
+      "mid": 5.75,
+      "high": 7.5,
+      "confidence": "speculative",
+      "source": "bnr-bulletin-jul-2026",
+      "assumption": "a-life-loan-rate",
+      "note": "New home loans in lei, July 2026: 5.75%, with fees 6.37% (bnr-bulletin-jul-2026). End of 2022: 7.05%; loans already running: 6.29%. Kept as the long-run average because no forecast exists."
+    },
+    {
+      "id": "loan.years",
+      "low": 22,
+      "mid": 30,
+      "high": 30,
+      "confidence": "estimate",
+      "source": "imobiliare-finance-2026",
+      "note": "Average new loan in 2026: 450,824 lei at 5.11% with 2,450 lei a month (imobiliare-finance-2026). That payment fits exactly 30 years (360 payments). Loans already running were given for 22.2 years on average (ro-mortgage-rules-2026). 30 is also the usual maximum. Read in a search extract, not at the source: (imobiliare-finance-2026) (ro-mortgage-rules-2026)."
+    },
+    {
+      "id": "loan.maxShare",
+      "low": 40,
+      "mid": 40,
+      "high": 45,
+      "confidence": "estimate",
+      "source": "ro-mortgage-rules-2026",
+      "note": "The central bank limits payments to 40% of net income for loans in lei, 45% for a first home to live in (ro-mortgage-rules-2026). The general limit is used. New loans took 34% of income on average in the second quarter of 2026 (bnr-lending-survey-aug-2026). Read in a search extract, not at the source: (ro-mortgage-rules-2026)."
+    },
+    {
+      "id": "loan.maxAge",
+      "low": 65,
+      "mid": 70,
+      "high": 75,
+      "confidence": "estimate",
+      "source": "ro-bank-age-limits",
+      "note": "Last payment at 65 (some banks, for employees) to 75 (home loans at others); 70 is the most common limit (ro-bank-age-limits). The sources are a few years old. Read in a search extract, not at the source: (ro-bank-age-limits)."
+    },
+    {
+      "id": "loan.leftToday",
+      "low": 30,
+      "mid": 39,
+      "high": 50,
+      "confidence": "estimate",
+      "source": "bnr-home-loans-oct-2026",
+      "note": "Home loans outstanding in October 2026: 124.5 billion lei (bnr-home-loans-oct-2026), about 550,000 borrowers (542,055 in August 2024 (bnr-mortgage-holders-2024)): 226,000 lei = 42,400 euros at the October rate of 5.34. Against today's price of 110,000 euros: 39%. Borrowers with two loans or a dearer home would change it. Read in a search extract, not at the source: (bnr-home-loans-oct-2026) (bnr-mortgage-holders-2024)."
+    },
+    {
+      "id": "act.course.cost",
+      "low": 900,
+      "mid": 1600,
+      "high": 2500,
+      "confidence": "estimate",
+      "source": "itschool-data-2026",
+      "note": "9 months, 175 hours: 1,575 euros (itschool-data-2026). 7.5 months x 339 = 2,540 euros (wantsome-data-2026). Short course of 40 hours: 880 euros + VAT (datatraining-2026). Read in a search extract, not at the source: (itschool-data-2026) (wantsome-data-2026) (datatraining-2026)."
+    },
+    {
+      "id": "act.course.hours",
+      "low": 4,
+      "mid": 7,
+      "high": 10,
+      "confidence": "estimate",
+      "source": "itschool-data-2026",
+      "note": "175 hours over 39 weeks = 4.5 hours of class a week (itschool-data-2026); 6 hours in another course (wantsome-data-2026). Plus 2 hours of practice at home (own estimate): about 7. Read in a search extract, not at the source: (itschool-data-2026) (wantsome-data-2026)."
+    },
+    {
+      "id": "act.course.finish",
+      "low": 50,
+      "mid": 65,
+      "high": 85,
+      "confidence": "estimate",
+      "source": "bit-adult-students-2017",
+      "note": "England: a quarter of adult learners stop within ten weeks and fewer than 60% pass (bit-adult-students-2017), so between 60 and 75% finish. People who pay for a course while working may do better, long courses worse. Read in a search extract, not at the source: (bit-adult-students-2017)."
+    },
+    {
+      "id": "act.course.pay",
+      "low": -3,
+      "mid": 1,
+      "high": 7,
+      "confidence": "speculative",
+      "source": "schwerdt-vouchers-2012",
+      "assumption": "a-life-course-effect",
+      "note": "Vouchers given by lot in Switzerland: no significant effect on earnings after a year (schwerdt-vouchers-2012). All studies together: 2.6% per course, less in those that correct for who takes part (haelermans-borghans-2012). (0 + 2.6) / 2 = 1.3, rounded to 1. The range between people is a guess. Read in a search extract, not at the source: (haelermans-borghans-2012)."
+    },
+    {
+      "id": "act.course.jobLoss",
+      "low": -8,
+      "mid": -2,
+      "high": 2,
+      "confidence": "estimate",
+      "source": "france-training-2010",
+      "assumption": "a-life-course-effect",
+      "note": "France, people who trained compared with similar people who did not: moves into unemployment 1.8% lower (france-training-2010). The Swiss trial found no effect on having a job (schwerdt-vouchers-2012). Rounded to -2. Read in a search extract, not at the source: (france-training-2010)."
+    },
+    {
+      "id": "act.course.learning",
+      "low": 4,
+      "mid": 8,
+      "high": 15,
+      "confidence": "speculative",
+      "assumption": "a-life-course-learning",
+      "note": "No study measures this on a 0 to 100 scale. 8 points is less than half of one of the five worded levels."
+    },
+    {
+      "id": "act.switch.works",
+      "low": 3,
+      "mid": 8,
+      "high": 18,
+      "confidence": "speculative",
+      "source": "bachmann-occupations-2019",
+      "assumption": "a-life-switch-works",
+      "note": "Share of workers who change occupation in a year: 0.5% in Romania, 3% in Europe (bachmann-occupations-2019). People who search move about six times as often (ecb-job-search-2026): 3% and 18%. Middle on a multiplying scale: the root of 3 x 18 = 7.3, rounded to 8."
+    },
+    {
+      "id": "act.switch.pay",
+      "low": -25,
+      "mid": -2,
+      "high": 20,
+      "confidence": "estimate",
+      "source": "bachmann-occupations-2019",
+      "note": "Of Europeans who change occupation 37% move down at least a tenth of the pay scale, 28% move up and 36% stay; in Romania only 16% stay (bachmann-occupations-2019). More fall than rise, so the middle is just below zero. Moves by choice more often go up. The ends are about two steps of the scale and a judgement."
+    },
+    {
+      "id": "act.raise.works",
+      "low": 8,
+      "mid": 13,
+      "high": 25,
+      "confidence": "speculative",
+      "source": "ecb-job-search-2026",
+      "assumption": "a-life-raise-works",
+      "note": "3 to 4% of employed Romanians change job in a year (eurostat-job-to-job-2025). 13% of Europeans in work search and are six times as likely to move (ecb-job-search-2026): 4 / (0.87 + 0.13 x 6) x 6 = 14.5%, with 3% it is 11%. Middle: 13."
+    },
+    {
+      "id": "act.raise.pay",
+      "low": -3,
+      "mid": 6,
+      "high": 20,
+      "confidence": "estimate",
+      "source": "ireland-job-switchers-2024",
+      "assumption": "a-life-raise-works",
+      "note": "Ireland 2019-2023: people who changed employer gained 5.9% more than those who stayed (ireland-job-switchers-2024). OECD: +7.4% at 45-54 and +3.5% at 55-64 for moves by choice (oecd-career-choices-2024). Middle: 6. Some accept less pay for other reasons, so the low end is below zero; the ends are a judgement. Read in a search extract, not at the source: (ireland-job-switchers-2024) (oecd-career-choices-2024)."
+    },
+    {
+      "id": "act.raise.hours",
+      "low": -3,
+      "mid": 0,
+      "high": 4,
+      "confidence": "speculative",
+      "assumption": "a-life-raise-works",
+      "note": "No published distribution was found. The middle is zero because no average change is known; better-paid jobs with longer hours make the high side slightly wider."
+    },
+    {
+      "id": "act.raise.newJobRisk",
+      "low": 1.5,
+      "mid": 2.5,
+      "high": 3.5,
+      "confidence": "speculative",
+      "source": "bde-job-destruction-2015",
+      "assumption": "a-life-new-job-risk",
+      "note": "Spain: 7.5% of jobs up to two years old end, against 2.2% of older ones: 3.4 times (bde-job-destruction-2015). Fewer fixed-term contracts in Romania, so 2.5. Read in a search extract, not at the source: (bde-job-destruction-2015)."
+    },
+    {
+      "id": "act.fourday.works",
+      "low": 20,
+      "mid": 45,
+      "high": 70,
+      "confidence": "speculative",
+      "source": "flexible-work-rights-eu",
+      "assumption": "a-life-four-days",
+      "note": "Requests granted in the 2000s: Netherlands 60% in full and 11% in part, UK 77%, Germany over 90% (flexible-work-rights-eu). Romanian law only asks the employer to consider it (ro-labour-code-107). Set below all three. Read in a search extract, not at the source: (flexible-work-rights-eu) (ro-labour-code-107)."
+    },
+    {
+      "id": "act.remote.works",
+      "low": 20,
+      "mid": 40,
+      "high": 65,
+      "confidence": "speculative",
+      "source": "colliers-office-2026",
+      "assumption": "a-life-remote",
+      "note": "Of 101 mostly large companies almost half expect 3 to 4 office days and 31% expect 1 to 2 (colliers-office-2026), so about 80% allow some home days. But only 3.6% of employed Romanians ever work from home: 1.3% usually, 2.3% sometimes (eurostat-home-working-2025). Halfway is about 40. Read in a search extract, not at the source: (colliers-office-2026)."
+    },
+    {
+      "id": "act.remote.days",
+      "low": 1,
+      "mid": 2,
+      "high": 3,
+      "confidence": "estimate",
+      "source": "colliers-office-2026",
+      "note": "3 to 4 days in the office leave 1 to 2 at home (almost half of companies); 1 to 2 in the office leave 3 to 4 (31%) (colliers-office-2026). (48 x 1.5 + 31 x 3.5) / 79 = 2.3 days, rounded to 2. Read in a search extract, not at the source: (colliers-office-2026)."
+    },
+    {
+      "id": "act.remote.friends",
+      "low": -5,
+      "mid": -2,
+      "high": 0,
+      "confidence": "speculative",
+      "source": "gallup-remote-loneliness-2024",
+      "assumption": "a-life-remote",
+      "note": "Lonely a lot: 21% with mixed schedules, 16% on site (gallup-remote-loneliness-2024), 5 points apart. People who work at home differ in other ways too, so about half is used. The free time saved on the way to work is counted elsewhere."
+    },
+    {
+      "id": "act.smaller.rent",
+      "low": -37,
+      "mid": -25,
+      "high": -14,
+      "confidence": "estimate",
+      "source": "titan-rent-2-rooms-2026",
+      "note": "From a middle two-room flat in Titan (549 euros) to one at the cheaper quarter, 470 (titan-rent-2-rooms-2026): -14%. To a studio at 346 (vdi-titan-studios-2026): -37%. Halfway: -25. Read in a search extract, not at the source: (titan-rent-2-rooms-2026) (vdi-titan-studios-2026)."
+    },
+    {
+      "id": "act.smaller.cost",
+      "low": 80,
+      "mid": 460,
+      "high": 750,
+      "confidence": "speculative",
+      "source": "bucharest-movers-2026",
+      "assumption": "a-life-moving-cost",
+      "note": "Movers for two rooms: 950 lei on average = 182 euros (bucharest-movers-2026). Agency fee up to one month of rent (renting-costs-2026), about 280 euros on average. Low: 400 lei and no agency. High: 1,800 lei and a full month of 410. Read in a search extract, not at the source: (bucharest-movers-2026) (renting-costs-2026)."
+    },
+    {
+      "id": "act.insulate.cost",
+      "low": 300,
+      "mid": 2400,
+      "high": 4000,
+      "confidence": "speculative",
+      "source": "insulation-price-2026",
+      "assumption": "a-life-insulate",
+      "note": "Walls 30 m² x 250 lei = 7,500 (insulation-price-2026). Windows 7 m² x about 700 lei with fitting = 4,900 (window-price-2026). 12,400 / 5.22 = 2,400 euros, all paid by the owner. Low: a city programme where owners repay 10% (sector1-insulation-2026). Read in a search extract, not at the source: (insulation-price-2026) (window-price-2026) (sector1-insulation-2026)."
+    },
+    {
+      "id": "act.insulate.energy",
+      "low": -16,
+      "mid": -8,
+      "high": -1,
+      "confidence": "estimate",
+      "source": "dutch-insulation-2026",
+      "assumption": "a-life-insulate",
+      "note": "Measured in Dutch homes: 19% less gas after insulation (dutch-insulation-2026). Heating is 168 of 423 lei = 40% of the energy bill (bucharest-heating-2026): 0.19 x 0.40 = 8%. High saving: twice as much. Low: a block that is already insulated. Read in a search extract, not at the source: (dutch-insulation-2026) (bucharest-heating-2026)."
+    },
+    {
+      "id": "act.save.keepsUp",
+      "low": 15,
+      "mid": 30,
+      "high": 50,
+      "confidence": "speculative",
+      "source": "irrational-labs-budgeting",
+      "assumption": "a-life-budget-keeping",
+      "note": "Use of a budget faded in all groups of a test with 9,035 people (irrational-labs-budgeting). No share after a full year was found; 30 is a guess. Read in a search extract, not at the source: (irrational-labs-budgeting)."
+    },
+    {
+      "id": "act.save.cut",
+      "low": -8,
+      "mid": -2,
+      "high": 1,
+      "confidence": "speculative",
+      "source": "irrational-labs-budgeting",
+      "assumption": "a-life-budget-keeping",
+      "note": "9,035 users given a budget or none by lot: no fall in spending, and budgets were overspent by 30 to 40% (irrational-labs-budgeting). For the minority who keep going, 2% is allowed; some spend a little more. Read in a search extract, not at the source: (irrational-labs-budgeting)."
+    },
+    {
+      "id": "act.side.cost",
+      "low": 200,
+      "mid": 1000,
+      "high": 4000,
+      "confidence": "speculative",
+      "assumption": "a-life-side-business",
+      "note": "No published average was found. Registering as self-employed costs little; tools, a website and first materials make up most of it."
+    },
+    {
+      "id": "act.side.hours",
+      "low": 4,
+      "mid": 9,
+      "high": 16,
+      "confidence": "estimate",
+      "source": "uk-side-hours-2025",
+      "assumption": "a-life-side-business",
+      "note": "UK: 43% spend 1 to 5 hours a week on it, 40% 6 to 10 hours (uk-side-hours-2025); two other UK surveys give averages of 9 and 16 hours. Middle: 9. Read in a search extract, not at the source: (uk-side-hours-2025)."
+    },
+    {
+      "id": "act.side.closes",
+      "low": 10,
+      "mid": 15,
+      "high": 35,
+      "confidence": "estimate",
+      "source": "ins-new-firms-2018",
+      "note": "85% of new Romanian firms were still there after one year and about 51% after four (ins-new-firms-2018): 15% close in the first year, then about 0.51^(1/4) = 0.845, again 15% a year. An older INS release gives just over 60% after one year, so up to 35 to 40%. Read in a search extract, not at the source: (ins-new-firms-2018)."
+    },
+    {
+      "id": "act.side.income",
+      "low": -20,
+      "mid": 180,
+      "high": 550,
+      "confidence": "speculative",
+      "source": "self-employed-income-eu",
+      "assumption": "a-life-side-business",
+      "note": "9 of 40 hours x about 1,150 euros = 260 at employee pay; the self-employed in Romania have 48.9% of employees' income (self-employed-income-eu): 130. Between them, nearer to neither: 180 to 195. UK averages are 368 to 470 pounds (uk-side-hours-2025) (monzo-side-2026) at about twice the pay. Costs can exceed income, so the low end is a small loss. Read in a search extract, not at the source: (self-employed-income-eu) (uk-side-hours-2025) (monzo-side-2026)."
+    },
+    {
+      "id": "ordinary.jobChange",
+      "low": 2,
+      "mid": 3,
+      "high": 5,
+      "confidence": "estimate",
+      "source": "eurostat-job-to-job-2025",
+      "note": "About 1% of employed Romanians move straight from one job to another in a quarter, published without decimals (eurostat-job-to-job-2025), so 2 to 6% a year. In the Bucharest region 5.6% in 2024 and 3.6% in 2025 had been in their job for less than a year (eurostat-new-jobs-2025), first jobs and moves after a job loss included. So about 3."
+    },
+    {
+      "id": "ordinary.buy",
+      "low": 2,
+      "mid": 4,
+      "high": 6,
+      "confidence": "speculative",
+      "source": "ancpi-bucharest-2025",
+      "assumption": "a-life-buyers",
+      "note": "30,000 units sold from May to December 2025 (ancpi-bucharest-2025) = 45,000 a year; x 0.75 homes x 0.5 bought by people without one = 17,000; x 1.7 adults = 29,000 of about 530,000 adults who rent or live with parents = 5.4%, less for buyers from outside: 4. Read in a search extract, not at the source: (ancpi-bucharest-2025)."
+    },
+    {
+      "id": "ordinary.course",
+      "low": 1,
+      "mid": 2,
+      "high": 4,
+      "confidence": "speculative",
+      "source": "eurostat-adult-learning-2022",
+      "assumption": "a-life-long-courses",
+      "note": "24.7% of adults took part in courses outside formal education in 12 months, 2022 (eurostat-adult-learning-2022), 40 hours on average (eurostat-learning-hours-2022). About 8% of them longer than 100 hours: 24.7 x 0.08 = 2.0%. With 1.4% in formal education and some who do not finish: about 2."
+    }
+  ],
+  "droppedActions": [],
+  "sources": [
+    {
+      "id": "ins-pay-sectors-oct-2026",
+      "title": "Average pay by activity, October 2026 (INS release 317): economy 5,755 lei net; IT 13,135, health 6,478, education 5,743, public administration 6,969, construction 5,259, restaurants 3,489",
+      "publisher": "SalariuCalculator.ro (reporting INS)",
+      "year": 2026,
+      "url": "https://salariucalculator.ro/salariu-mediu"
+    },
+    {
+      "id": "ins-pay-industry-oct-2026",
+      "title": "INS: average net pay of 5,755 lei in October 2026 (transport and storage 5,635, manufacturing 5,368, finance and insurance 9,191 lei)",
+      "publisher": "New Money (reporting INS)",
+      "year": 2026,
+      "url": "https://newmoney.ro/ins-salariul-mediu-net-a-ajuns-la-5-755-de-lei-in-octombrie-2026-it-ul-si-industria-petroliera-in-topul-celor-mai-bine-platite-domenii/"
+    },
+    {
+      "id": "ins-pay-trade-aug-2026",
+      "title": "Average net pay in Romania month by month and by activity (wholesale and retail trade 5,246 lei, retail alone 4,660 lei in August 2026)",
+      "publisher": "Martia.ro (reporting INS)",
+      "year": 2026,
+      "url": "https://martia.ro/salariul-mediu-in-romania"
+    },
+    {
+      "id": "ins-pay-bucharest-sep-2026",
+      "title": "Pay ranking of counties, September 2026: Bucharest 7,319 lei net, 1,602 lei above the national average",
+      "publisher": "Spotmedia (reporting INS)",
+      "year": 2026,
+      "url": "https://spotmedia.ro/stiri/economie/clasamentul-salariilor-din-romania-in-bucuresti-se-castiga-in-medie-cu-peste-3-000-de-lei-net-mai-mult-decat-la-botosani"
+    },
+    {
+      "id": "ins-full-time-pay-oct-2025",
+      "title": "Gross pay of full-time employees, October 2025: average 9,003 lei; 50.7% earn 7,000 lei or less; men 9,337, women 8,630 lei",
+      "publisher": "Adevărul (reporting INS)",
+      "year": 2026,
+      "url": "https://adevarul.ro/economie/cat-castiga-de-fapt-romanii-jumatate-dintre-2580127.html"
+    },
+    {
+      "id": "ins-pay-by-sex-2025",
+      "title": "Employees in Romania in 2025: average gross monthly pay of women 8,489 lei, of men 8,921 lei (4.8% less)",
+      "publisher": "Profit.ro (reporting INS)",
+      "year": 2026,
+      "url": "https://profit.ro/taxe-si-consultanta/romania-avea-anul-trecut-5-76-milioane-salariati-botosani-si-teleorman-cele-mai-mici-salarii-la-polul-opus-bucuresti-22784743"
+    },
+    {
+      "id": "ro-minimum-wage-jul-2026",
+      "title": "Minimum gross salary rises to 4,325 lei from 1 July 2026 (about 2,699 lei net)",
+      "publisher": "Spotmedia",
+      "year": 2026,
+      "url": "https://spotmedia.ro/en/news/social/minimum-gross-salary-to-rise-to-4325-lei-from-july-1-employees-will-receive-125-lei-more-in-hand"
+    },
+    {
+      "id": "oecd-pension-replacement-2024",
+      "title": "Pension replacement rates (net, mandatory schemes, average earner, 2024: Romania 86.7% men, 89.0% women)",
+      "publisher": "OECD Data Explorer",
+      "year": 2025,
+      "url": "https://data-explorer.oecd.org/vis?df[ag]=OECD.ELS.SPD&df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_PAG%40DF_PRR"
+    },
+    {
+      "id": "oecd-romania-social-2025",
+      "title": "OECD Reviews of Labour Market and Social Policies: Romania 2025, chapter on social support (future net replacement rate 77% for an average earner)",
+      "publisher": "OECD",
+      "year": 2025,
+      "url": "https://www.oecd.org/en/publications/oecd-reviews-of-labour-market-and-social-policies-romania-2025_f0532908-en/full-report/empowering-vulnerable-households-through-social-support_0e647127.html"
+    },
+    {
+      "id": "ins-pensions-q3-2026",
+      "title": "Pensions in the third quarter of 2026: average old-age pension 3,284 lei; net old-age pension 52.6% of the average net wage",
+      "publisher": "Financial Intelligence (reporting INS and CNPP)",
+      "year": 2026,
+      "url": "https://financialintelligence.ro/t3-2026-puterea-de-cumparare-a-pensiilor-scadere-anuala-de-633/"
+    },
+    {
+      "id": "ro-unemployment-benefit-2026",
+      "title": "Unemployment benefit in 2026: 660 lei plus 3 to 10% of past gross pay, for 6, 9 or 12 months",
+      "publisher": "Folositor.ro (guide to Law 76/2002)",
+      "year": 2026,
+      "url": "https://folositor.ro/ghid/indemnizatie-somaj"
+    },
+    {
+      "id": "ro-pension-age-law-360",
+      "title": "Women's pension age under Law 360/2023: month-by-month table to 65 in January 2035",
+      "publisher": "Digi24",
+      "year": 2026,
+      "url": "https://www.digi24.ro/stiri/actualitate/social/varsta-de-pensionare-creste-pentru-femei-din-iulie-2026-cum-se-stabileste-data-exacta-si-cine-este-vizat-anexa-completa-3833243"
+    },
+    {
+      "id": "oecd-survey-romania-2026",
+      "title": "OECD Economic Surveys: Romania 2026, chapter on competitiveness (real pay per employee up 7% a year over a decade, nearly double productivity)",
+      "publisher": "OECD",
+      "year": 2026,
+      "url": "https://www.oecd.org/en/publications/oecd-economic-surveys-romania-2026_4844067e-en/full-report/strengthening-romania-s-competitiveness_a0bfff0f.html"
+    },
+    {
+      "id": "oecd-decoupling-2017",
+      "title": "Decoupling of wages from productivity: macro-level facts (Working Paper ECO/WKP(2017)5: productivity outgrew median pay in 15 of 24 countries, 1995-2013)",
+      "publisher": "OECD (Schwellnus, Kappeler and Pionnier)",
+      "year": 2017,
+      "url": "https://one.oecd.org/document/ECO/WKP(2017)5/en/pdf"
+    },
+    {
+      "id": "acemoglu-restrepo-2022",
+      "title": "Tasks, Automation, and the Rise in U.S. Wage Inequality (Econometrica 90(5): effect of task displacement on real pay between -1.31 and -1.42)",
+      "publisher": "Acemoglu and Restrepo",
+      "year": 2022,
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.3982/ECTA19815"
+    },
+    {
+      "id": "humlum-vestergaard-2025",
+      "title": "Still Waters, Rapid Currents: Early Labor Market Transformation under Generative AI (NBER Working Paper 33777; Danish registers, effects on earnings above 2% ruled out)",
+      "publisher": "Humlum and Vestergaard / NBER",
+      "year": 2025,
+      "url": "https://www.nber.org/papers/w33777"
+    },
+    {
+      "id": "mckinsey-occupations-2023",
+      "title": "US occupation groups by technical automation potential with generative AI (office support 87%, production 82%, food services 78%, health 43%)",
+      "publisher": "McKinsey Global Institute",
+      "year": 2023,
+      "url": "https://www.mckinsey.com/featured-insights/charts/dont-ask-me-ai-just-work-here"
+    },
+    {
+      "id": "mckinsey-automation-2017",
+      "title": "A future that works: automation, employment, and productivity (all work 46%; hotels and food 73%, manufacturing 60%, retail 53%, health 36% of time)",
+      "publisher": "McKinsey Global Institute",
+      "year": 2017,
+      "url": "https://www.mckinsey.com/~/media/mckinsey/featured%20insights/digital%20disruption/harnessing%20automation%20for%20a%20future%20that%20works/mgi-a-future-that-works-full-report-updated.pdf"
+    },
+    {
+      "id": "mckinsey-front-runners-2017",
+      "title": "Shaping the future of work in Europe's nine digital front-runner countries (public administration 37%)",
+      "publisher": "McKinsey",
+      "year": 2017,
+      "url": "https://www.mckinsey.com/~/media/mckinsey/featured%20insights/Europe/Shaping%20the%20future%20of%20work%20in%20Europes%20nine%20digital%20front%20runner%20countries/Shaping-the-future-of-work-in-Europes-digital-front-runners.ashx"
+    },
+    {
+      "id": "pwc-robots-2018",
+      "title": "Will robots really steal our jobs? (jobs at high risk by industry: transport and storage 52%, retail 34%, health 21%, education 8%)",
+      "publisher": "PwC",
+      "year": 2018,
+      "url": "https://www.pwc.com/hu/hu/kiadvanyok/assets/pdf/impact_of_automation_on_jobs.pdf"
+    },
+    {
+      "id": "elsby-hobijn-sahin-2013",
+      "title": "Unemployment Dynamics in the OECD (in continental Europe inflows and outflows share the swings in unemployment about 45:55)",
+      "publisher": "Elsby, Hobijn and Şahin / Tinbergen Institute",
+      "year": 2011,
+      "url": "https://ideas.repec.org/p/tin/wpaper/20110159.html"
+    },
+    {
+      "id": "oecd-displaced-2013",
+      "title": "Back to work: re-employment, earnings and skill use after job displacement (OECD Employment Outlook 2013, chapter 4: rates highest for the youngest and oldest)",
+      "publisher": "OECD",
+      "year": 2013,
+      "url": "https://www.tillvaxtanalys.se/download/18.62dd45451715a00666f1cffa/1586366174085/Back+to+work.pdf"
+    },
+    {
+      "id": "oecd-back-to-work-us-2016",
+      "title": "Back to Work: United States (people of 55-64 are about 19 points less likely to find work again than those of 25-34)",
+      "publisher": "OECD",
+      "year": 2016,
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2016/12/back-to-work-united-states_g1g7302a/9789264266513-en.pdf"
+    },
+    {
+      "id": "oecd-back-to-work-canada-2015",
+      "title": "Back to Work: Canada (the same gap is 14 points)",
+      "publisher": "OECD",
+      "year": 2015,
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2015/07/back-to-work-canada_g1g52e59/9789264233454-en.pdf"
+    },
+    {
+      "id": "iza-public-job-loss-2019",
+      "title": "Labour Market Flows: Accounting for the Public Sector (moving from work to unemployment is more than twice as likely in private jobs in four countries)",
+      "publisher": "Fontaine, Galvez-Iniesta, Gomes and Vila-Martin / IZA",
+      "year": 2019,
+      "url": "https://docs.iza.org/dp12579.pdf"
+    },
+    {
+      "id": "iza-public-private-2023",
+      "title": "Public and private employment (IZA Discussion Paper 16001: job endings two to three times higher in the private sector)",
+      "publisher": "Chassamboulli and Gomes / IZA",
+      "year": 2023,
+      "url": "https://docs.iza.org/dp16001.pdf"
+    },
+    {
+      "id": "iza-wol-displacement",
+      "title": "Worker displacement in transition economies and in China (in Estonia new jobs paid no less on average; nearly two-thirds had work within six months)",
+      "publisher": "IZA World of Labor",
+      "year": 2014,
+      "url": "https://wol.iza.org/articles/worker-displacement-in-transitioneconomies-and-in-china/long"
+    },
+    {
+      "id": "bertheau-job-loss-2022",
+      "title": "The Unequal Consequences of Job Loss across Countries (earnings after five years: about -10% in northern and almost -30% in southern Europe)",
+      "publisher": "Bertheau et al. / NBER",
+      "year": 2022,
+      "url": "https://www.nber.org/papers/w29727"
+    },
+    {
+      "id": "bachmann-occupations-2019",
+      "title": "Occupational Mobility in Europe: Extent, Determinants and Consequences (3% of European workers change occupation in a year, 0.5% in Romania; of those 37% move down and 28% up the pay scale)",
+      "publisher": "Bachmann, Bechara and Vonnahme / IZA",
+      "year": 2019,
+      "url": "https://docs.iza.org/dp12679.pdf"
+    },
+    {
+      "id": "eurograduate-2022-romania",
+      "title": "EUROGRADUATE 2022: national report, Romania (typical age at graduation 24 for a bachelor degree and 26 for a master)",
+      "publisher": "UEFISCDI",
+      "year": 2024,
+      "url": "https://uefiscdi.gov.ro/resource-869003-20240415_Raport-national.pdf"
+    },
+    {
+      "id": "fes-basket-2026",
+      "title": "Minimum basket for a decent life, September 2026 (single adult 4,407 lei, couple 7,150, with one child 9,574, with two 11,668 lei a month)",
+      "publisher": "Friedrich-Ebert-Stiftung Romania and Syndex",
+      "year": 2026,
+      "url": "https://romania.fes.de/fileadmin/user_upload/events_news_2026/Comunicat_Cosul_minim_pentru_un_trai_decent_2026.pdf"
+    },
+    {
+      "id": "bucharest-heating-2026",
+      "title": "What heating a flat costs in the winter of 2026-2027 (two rooms on district heating: about 2,019 lei for the season)",
+      "publisher": "Playtech",
+      "year": 2026,
+      "url": "https://playtech.ro/2026/cat-costa-incalzirea-apartamentului-in-iarna-2026-2027-ce-se-intampla-cu-pretul-gigacaloriei-in-marile-orase/"
+    },
+    {
+      "id": "flat-tax-2026",
+      "title": "Tax on flats 2026-2027 (50 to 55 m² in Bucharest: about 700 to 880 lei a year)",
+      "publisher": "Neofort",
+      "year": 2026,
+      "url": "https://www.neofort.ro/blog/e-proprietatea-2026-noul-sistem-de-impozitare"
+    },
+    {
+      "id": "flat-yearly-cost-2026",
+      "title": "What owning a flat costs in a year, 2026",
+      "publisher": "Proimob",
+      "year": 2026,
+      "url": "https://proimob.ro/blog/despre-imobiliare/cat-te-costa-pe-an-sa-detii-un-apartament-in-2026-ge9w2h"
+    },
+    {
+      "id": "pew-parents-2024",
+      "title": "Financial help and independence in young adulthood (72% of those of 18-34 living with a parent pay towards the home)",
+      "publisher": "Pew Research Center",
+      "year": 2024,
+      "url": "https://www.pewresearch.org/social-trends/2024/01/25/financial-help-and-independence-in-young-adulthood/"
+    },
+    {
+      "id": "kruk-savings-2026",
+      "title": "Debt Barometer 2026 (57.9% save in a usual month; median saver about 1,000 lei, average 2,200 lei)",
+      "publisher": "Mediafax (reporting Kantar for KRUK)",
+      "year": 2026,
+      "url": "https://www.mediafax.ro/stirile-zilei/aproape-6-din-10-romani-economisesc-lunar-dar-3-din-4-nu-fac-fata-unor-cheltuieli-neprevazute-ce-arata-datele-studiului-barometrul-datoriilor-2026-23844524"
+    },
+    {
+      "id": "bnr-inflation-nov-2026",
+      "title": "Inflation Report, November 2026 (7.4% at the end of 2026, 3.7% at the end of 2027, 2.5% in September 2028)",
+      "publisher": "National Bank of Romania",
+      "year": 2026,
+      "url": "https://www.bnr.ro/en/26175-inflation-report-november-2026"
+    },
+    {
+      "id": "bnr-bulletin-jul-2026",
+      "title": "Monthly Bulletin, July 2026 (new home loans in lei 5.75% a year, 6.37% with fees; term deposits 5.03%, current accounts 0.51%)",
+      "publisher": "National Bank of Romania",
+      "year": 2026,
+      "url": "https://www.bnr.ro/uploads/2026-09buletinlunar-iulie_documentpdf_545_1790762977.pdf"
+    },
+    {
+      "id": "titan-rent-2-rooms-2026",
+      "title": "Two-room flats to rent in Titan: median 549 euros, half between 470 and 600 (7 October 2026)",
+      "publisher": "Apartamente.org",
+      "year": 2026,
+      "url": "https://apartamente.org/apartamente-de-inchiriat/bucuresti/titan/2-camere"
+    },
+    {
+      "id": "bucharest-rent-2-rooms-2026",
+      "title": "Two-room flats to rent in Bucharest: median 600 euros (October 2026)",
+      "publisher": "Apartamente.org",
+      "year": 2026,
+      "url": "https://apartamente.org/apartamente-de-inchiriat/bucuresti/2-camere"
+    },
+    {
+      "id": "titan-price-2-rooms-2026",
+      "title": "Two-room flats for sale in Titan: median 109,900 euros (October 2026)",
+      "publisher": "Apartamente.org",
+      "year": 2026,
+      "url": "https://apartamente.org/apartamente-de-vanzare/bucuresti/titan/2-camere"
+    },
+    {
+      "id": "titan-price-3-rooms-2026",
+      "title": "Three-room flats for sale in Titan: median 134,000 euros (7 October 2026)",
+      "publisher": "Apartamente.org",
+      "year": 2026,
+      "url": "https://apartamente.org/apartamente-de-vanzare/bucuresti/titan/3-camere"
+    },
+    {
+      "id": "vdi-titan-2026",
+      "title": "Property index for Titan, October 2026 (two rooms 110,000 euros, three rooms 138,000 euros; three rooms to rent 600 euros)",
+      "publisher": "VDI.ro",
+      "year": 2026,
+      "url": "https://vdi.ro/indici-imobiliari/bucuresti/titan"
+    },
+    {
+      "id": "vdi-titan-studios-2026",
+      "title": "Studios to rent in Titan: median 346 euros (November 2026)",
+      "publisher": "VDI.ro",
+      "year": 2026,
+      "url": "https://vdi.ro/garsoniere-de-inchiriat/bucuresti/titan"
+    },
+    {
+      "id": "imospot-rents-2026",
+      "title": "Bucharest rents 2026: studio 400, two rooms 550, three rooms 700 euros (medians)",
+      "publisher": "Imospot",
+      "year": 2026,
+      "url": "https://www.imospot.ro/ghid/apartamente-bucuresti"
+    },
+    {
+      "id": "flat-negotiation-2025",
+      "title": "Bucharest flats, fourth quarter of 2025: sold about 3.6% below the last asking price",
+      "publisher": "Forbes Romania (reporting Imobiliare.ro)",
+      "year": 2026,
+      "url": "https://www.forbes.ro/?p=487055"
+    },
+    {
+      "id": "rents-prices-oecd-18",
+      "title": "The long and short-run relationships between house prices and rents: evidence from 18 OECD countries",
+      "publisher": "Tinbergen Institute",
+      "year": 2022,
+      "url": "https://tinbergen.nl/event/2022/08/31/11790/the-long-and-short-run-relationships-between-house-prices-and-rents-evidence-from-18-oecd-countries"
+    },
+    {
+      "id": "flat-buying-costs-2026",
+      "title": "Notary fees when buying a home in 2026 (fees, VAT and registration about 1.5% of the price)",
+      "publisher": "Vianto Properties",
+      "year": 2026,
+      "url": "https://viantoproperties.ro/articol/taxe-notariale-cumparare-imobil-2026-ghid-complet/"
+    },
+    {
+      "id": "flat-selling-tax-2026",
+      "title": "Costs of a property sale in 2026 (seller pays 1% tax after three years of ownership, 3% before)",
+      "publisher": "Folositor.ro",
+      "year": 2026,
+      "url": "https://folositor.ro/calculator-costuri-tranzactie-imobiliara"
+    },
+    {
+      "id": "ro-mortgage-rules-2026",
+      "title": "Home loans in 2026: BNR limits (deposit at least 15%, payments up to 40% of net income in lei, 45% for a first home) and average length of loans in force, 22.2 years",
+      "publisher": "DigiGov.ro (reporting BNR Regulation 17/2012)",
+      "year": 2026,
+      "url": "https://digigov.ro/calculatoare/credit-ipotecar"
+    },
+    {
+      "id": "imobiliare-finance-2026",
+      "title": "Average new home loan in 2026: 450,824 lei at 5.11%, with a payment of 2,450 lei a month",
+      "publisher": "Bursa (reporting Imobiliare.ro Finance)",
+      "year": 2026,
+      "url": "https://www.bursa.ro/imobiliarero-finance-creditul-ipotecar-mediu-a-urcat-cu-12-procente-in-2026-la-450824-de-lei-iar-rata-lunara-medie-a-ajuns-la-2450-de-lei-68094168"
+    },
+    {
+      "id": "ro-bank-age-limits",
+      "title": "Oldest age for a loan at the main Romanian banks (65 to 75 at the last payment)",
+      "publisher": "Gândul",
+      "year": 2024,
+      "url": "https://www.gandul.ro/diverse/care-este-varsta-maxima-pana-la-care-esti-eligibil-pentru-un-credit-la-bcr-brd-banca-transilvania-sau-cec-bank-ce-trebuie-sa-stie-pensionari-20494887"
+    },
+    {
+      "id": "bnr-home-loans-oct-2026",
+      "title": "Property at the end of 2026: home loans outstanding 124.5 billion lei in October",
+      "publisher": "Forbes Romania (reporting BNR)",
+      "year": 2026,
+      "url": "https://www.forbes.ro/imobiliarele-la-final-de-2026-creditele-revin-pe-crestere-bucurestiul-accelereaza-iar-clujul-se-apropie-de-stagnare-535869"
+    },
+    {
+      "id": "bnr-mortgage-holders-2024",
+      "title": "How many Romanians have a home loan (542,055 at the end of August 2024)",
+      "publisher": "Ziarul Financiar (reporting BNR)",
+      "year": 2024,
+      "url": "https://www.zf.ro/banci-si-asigurari/cati-romani-au-credite-ipotecare-credite-consum-carduri-credite-22522739"
+    },
+    {
+      "id": "bnr-lending-survey-aug-2026",
+      "title": "Bank lending survey, August 2026 (new home loans: 63% of the value of the home and payments of 34% of income on average)",
+      "publisher": "National Bank of Romania",
+      "year": 2026,
+      "url": "https://www.bnr.ro/uploads/2026-08-25sondajblst2august2026_documentpdf_545_1787649180.pdf"
+    },
+    {
+      "id": "itschool-data-2026",
+      "title": "Online data analysis course: 9 months, 175 hours, 1,575 euros",
+      "publisher": "ITSchool",
+      "year": 2026,
+      "url": "https://itschool.ro/cursuri/curs-data-analysis-online"
+    },
+    {
+      "id": "wantsome-data-2026",
+      "title": "Data analyst and data engineer course: 7.5 months, two evenings of 3 hours a week, 339 euros a month",
+      "publisher": "Wantsome",
+      "year": 2026,
+      "url": "https://wantsome.ro/cursuri/curs-acreditat-de-data-analyst-data-engineer/"
+    },
+    {
+      "id": "datatraining-2026",
+      "title": "Data analyst course of 40 hours: 880 euros plus VAT",
+      "publisher": "Datatraining",
+      "year": 2026,
+      "url": "https://datatraining.ro/lista_cursuri/program-40-h-intensiv-data-analyst/"
+    },
+    {
+      "id": "bit-adult-students-2017",
+      "title": "Texting students: adult learners in England (about a quarter stop within ten weeks; fewer than 60% pass)",
+      "publisher": "Behavioural Insights Team",
+      "year": 2017,
+      "url": "https://www.bi.team/wp-content/uploads/2019/01/Texting-students-ALERT-working-paper-2017.pdf"
+    },
+    {
+      "id": "schwerdt-vouchers-2012",
+      "title": "The impact of an adult education voucher program: evidence from a randomized field experiment (no significant average effect on earnings or employment after a year)",
+      "publisher": "Schwerdt, Messer, Woessmann and Wolter / IZA",
+      "year": 2011,
+      "url": "https://docs.iza.org/dp5431.pdf"
+    },
+    {
+      "id": "haelermans-borghans-2012",
+      "title": "Wage Effects of On-the-Job Training: A Meta-Analysis (2.6% per course after correcting for publication bias; less in studies that correct for who takes part)",
+      "publisher": "Haelermans and Borghans / IZA",
+      "year": 2012,
+      "url": "https://iza.org/publications/dp/6077"
+    },
+    {
+      "id": "france-training-2010",
+      "title": "Returns to firm-provided training in France: evidence on mobility and wages (people who trained move into unemployment less often)",
+      "publisher": "Chéron, Rouland and Wolff / TEPP",
+      "year": 2010,
+      "url": "https://shs.hal.science/halshs-00809753v1/file/10-10.pdf"
+    },
+    {
+      "id": "ecb-job-search-2026",
+      "title": "On-the-job search in Europe and the United States (employees who search are about six times more likely to change employer)",
+      "publisher": "European Central Bank",
+      "year": 2026,
+      "url": "https://www.ecb.europa.eu/press/research-publications/resbull/2026/html/ecb.rb261125~3aea57650f.en.html"
+    },
+    {
+      "id": "ireland-job-switchers-2024",
+      "title": "People moving jobs earn more than those who stay (premium 5.9% on average, 2019-2023)",
+      "publisher": "The Irish Times (reporting the Central Bank of Ireland)",
+      "year": 2024,
+      "url": "https://www.irishtimes.com/business/2024/12/18/people-moving-jobs-earn-more-than-those-who-stay-central-bank/"
+    },
+    {
+      "id": "oecd-career-choices-2024",
+      "title": "Promoting Better Career Choices for Longer Working Lives (voluntary job changers: pay +7.4% at 45-54, +3.5% at 55-64)",
+      "publisher": "OECD",
+      "year": 2024,
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/03/promoting-better-career-choices-for-longer-working-lives_a6eaa77a/1ef9a0d0-en.pdf"
+    },
+    {
+      "id": "bde-job-destruction-2015",
+      "title": "Moving towards a Single Labour Contract (Spain: 7.5% of jobs up to two years old end, against 2.2% of older ones)",
+      "publisher": "Banco de España",
+      "year": 2015,
+      "url": "https://www.bde.es/f/webbde/INF/MenuHorizontal/SobreElBanco/Conferencias/2015/Archivos/Paper_Dolado.pdf"
+    },
+    {
+      "id": "flexible-work-rights-eu",
+      "title": "Employers and European flexible working rights: when the floodgates were opened (requests granted: Germany over 90%, Netherlands 60% in full and 11% in part, UK 77% in full)",
+      "publisher": "Ariane Hegewisch / Center for WorkLife Law",
+      "year": 2005,
+      "url": "https://worklifelaw.org/publications/european_issue_brief_printversion.pdf"
+    },
+    {
+      "id": "ro-labour-code-107",
+      "title": "Labour Code, article 107: the employer considers requests to move to part-time work where possible",
+      "publisher": "codulmuncii.eu",
+      "year": 2026,
+      "url": "https://www.codulmuncii.eu/titlu-2/capitol-8/articol-107.html"
+    },
+    {
+      "id": "colliers-office-2026",
+      "title": "Colliers survey of 101 companies: almost half expect staff in the office 3-4 days a week, 31% expect 1-2 days",
+      "publisher": "AGERPRES (reporting Colliers)",
+      "year": 2026,
+      "url": "https://agerpres.ro/economic/2026/03/22/aproape-jumatate-dintre-companiile-active-in-romania-se-asteapta-ca-angajatii-sa-vina-la-birou-3-4-z--1539872"
+    },
+    {
+      "id": "bucharest-movers-2026",
+      "title": "What moving house costs in Bucharest in 2026 (two rooms: 700 to 1,400 lei, 950 on average)",
+      "publisher": "ofertemutare.ro",
+      "year": 2026,
+      "url": "https://ofertemutare.ro/calculator"
+    },
+    {
+      "id": "renting-costs-2026",
+      "title": "What renting a flat really costs in 2026: deposits and agency fees",
+      "publisher": "Spotmedia",
+      "year": 2026,
+      "url": "https://spotmedia.ro/stiri/casa-si-gradina/cat-costa-de-fapt-sa-inchiriezi-un-apartament-in-2026-taxe-garantii-si-comisioane-ascunse"
+    },
+    {
+      "id": "insulation-price-2026",
+      "title": "What insulating a flat costs in 2026 (outside walls in a block: 200 to 300 lei per m² with polystyrene)",
+      "publisher": "DevizRapid",
+      "year": 2026,
+      "url": "https://devizrapid.ro/blog/cat-costa-izolarea-unui-apartament-2026"
+    },
+    {
+      "id": "window-price-2026",
+      "title": "Double-glazed windows in 2026: price per m² and fitting",
+      "publisher": "DevizRapid",
+      "year": 2026,
+      "url": "https://devizrapid.ro/blog/cat-costa-termopanele-2026"
+    },
+    {
+      "id": "sector1-insulation-2026",
+      "title": "Insulating blocks in Sector 1: owners repay 10% over ten years",
+      "publisher": "Adevărul",
+      "year": 2025,
+      "url": "https://adevarul.ro/stiri-locale/bucuresti/bucurestenii-care-vor-plati-taxa-pentru-2497681.html"
+    },
+    {
+      "id": "dutch-insulation-2026",
+      "title": "The efficacy of energy efficiency: measuring the returns to home insulation (gas use about 19% lower in Dutch homes; elsewhere 30 to 58% of the promised savings)",
+      "publisher": "Energy Economics / Maastricht University",
+      "year": 2026,
+      "url": "https://www.sciencedirect.com/science/article/pii/S0140988326002458"
+    },
+    {
+      "id": "irrational-labs-budgeting",
+      "title": "Budgeting: randomised test with 9,035 users of a money app (no fall in spending; use of the budget faded)",
+      "publisher": "Irrational Labs and Clarity Money",
+      "year": 2020,
+      "url": "https://irrationallabs.com/case-studies/budgeting/"
+    },
+    {
+      "id": "ins-new-firms-2018",
+      "title": "Survival of new firms in Romania: 85% after one year, 51% after four (2018)",
+      "publisher": "Ziarul Financiar (reporting INS)",
+      "year": 2020,
+      "url": "https://www.zf.ro/companii/ins-rata-de-supravietuire-a-firmelor-noi-din-romania-varia-in-2018-19761092"
+    },
+    {
+      "id": "monzo-side-2026",
+      "title": "Side hustle forecast 2026 (average 470 pounds a month; 2,000 UK adults with a side business)",
+      "publisher": "Monzo / Censuswide",
+      "year": 2025,
+      "url": "https://monzo.com/blog/side-hustle-forecast-for-2026"
+    },
+    {
+      "id": "uk-side-hours-2025",
+      "title": "Side hustle statistics UK (43% spend 1 to 5 hours a week on it, 40% 6 to 10; average 368 pounds a month)",
+      "publisher": "Remitly",
+      "year": 2025,
+      "url": "https://www.remitly.com/gb/en/business/state-of-side-hustles-uk-statistics"
+    },
+    {
+      "id": "self-employed-income-eu",
+      "title": "Self-employed against employed: hours and income in Europe (Romania: 48.9% of employees' income)",
+      "publisher": "Timesheet.io (reporting Eurostat)",
+      "year": 2026,
+      "url": "https://timesheet.io/en/blog/self-employed-vs-employed-hours-income"
+    },
+    {
+      "id": "ancpi-bucharest-2025",
+      "title": "Flats sold in 2025 (about 30,000 units in Bucharest from May to December; 7,555 in Sector 3)",
+      "publisher": "Economica.net (reporting ANCPI)",
+      "year": 2026,
+      "url": "https://www.economica.net/apartamente-tranzactii-2025_904622.html"
+    },
+    {
+      "id": "colliers-tenants-2026",
+      "title": "Share of urban Romanians who rent: 15.9% in 2026",
+      "publisher": "Evenimentul de Olt (reporting Colliers)",
+      "year": 2026,
+      "url": "https://evenimentdeolt.ro/2026/04/04/ponderea-romanilor-care-sunt-proprietari-ai-locuintei-pe-care-o-detin-a-scazut-la-705-in-2026-sondaj/"
+    },
+    {
+      "id": "eurostat-pay-spread-2022",
+      "title": "Structure of earnings survey 2022: mean, median and first and ninth decile of monthly pay by occupation, Romania (dataset earn_ses_monthly)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses_monthly/default/table"
+    },
+    {
+      "id": "eurostat-regional-pay-2023",
+      "title": "Pay of employees by region and activity, Romania and București-Ilfov, 2023 (dataset nama_10r_2coe)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_2coe/default/table"
+    },
+    {
+      "id": "eurostat-regional-employees-2023",
+      "title": "Employees by region and activity, Romania and București-Ilfov, 2023 (dataset nama_10r_3empers)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table"
+    },
+    {
+      "id": "eurostat-regional-jobs-2025",
+      "title": "Employed people by activity in București-Ilfov, 2025 (dataset lfst_r_lfe2en2)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2en2/default/table"
+    },
+    {
+      "id": "eurostat-long-unemployment-2025",
+      "title": "Long-term unemployment, Romania, 2025 (dataset une_ltu_a)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/une_ltu_a/default/table"
+    },
+    {
+      "id": "eurostat-unemployment-age-2025",
+      "title": "Unemployment by age, Romania, 2025 (dataset une_rt_a)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_a/default/table"
+    },
+    {
+      "id": "eurostat-regional-unemployment-2025",
+      "title": "Unemployment by region, București-Ilfov, 2025 (dataset lfst_r_lfu3rt)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfu3rt/default/table"
+    },
+    {
+      "id": "eurostat-yearly-moves-2025",
+      "title": "Labour market transitions, annual data, Romania, 2025 (dataset lfsi_long_a)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_long_a/default/table"
+    },
+    {
+      "id": "eurostat-quarterly-job-finding-2025",
+      "title": "Moves from unemployment to employment by time out of work, Romania, 2021-2025 (dataset lfsi_long_e01)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_long_e01/default/table"
+    },
+    {
+      "id": "eurostat-job-to-job-2025",
+      "title": "Job-to-job moves, Romania, 2021-2025 (dataset lfsi_long_e07)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_long_e07/default/table"
+    },
+    {
+      "id": "eurostat-silc-moves-2025",
+      "title": "Labour transitions by employment status, Romania, 2025 (dataset ilc_lvhl30)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvhl30/default/table"
+    },
+    {
+      "id": "eurostat-new-jobs-2025",
+      "title": "Employed people by time in the job and region, București-Ilfov, 2025 (dataset lfst_r_egad)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_egad/default/table"
+    },
+    {
+      "id": "eurostat-saving-rate-2025",
+      "title": "Household saving rate in the national accounts, Romania, 2025 (dataset nasa_10_ki)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/nasa_10_ki/default/table"
+    },
+    {
+      "id": "eurostat-median-saving-2020",
+      "title": "Median saving rate by activity status, Romania, 2020 (dataset icw_sr_15)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/icw_sr_15/default/table"
+    },
+    {
+      "id": "eurostat-median-saving-income-2020",
+      "title": "Median saving rate by income fifth, Romania, 2020 (dataset icw_sr_03)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/icw_sr_03/default/table"
+    },
+    {
+      "id": "eurostat-prices-2025",
+      "title": "Consumer prices and rents, yearly change, Romania, 2015-2025 (dataset prc_hicp_aind)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table"
+    },
+    {
+      "id": "eurostat-prices-monthly-2026",
+      "title": "Consumer prices, yearly change by month, Romania, to November 2026 (dataset prc_hicp_minr)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table"
+    },
+    {
+      "id": "eurostat-home-prices-2026",
+      "title": "House price index, Romania, 2015-2025 (dataset prc_hpi_a)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_a/default/table"
+    },
+    {
+      "id": "eurostat-city-rents-2026",
+      "title": "Average rent in capital cities by type of dwelling, Bucharest, 2026 (dataset prc_colc_rents)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_rents/default/table"
+    },
+    {
+      "id": "eurostat-electricity-2026",
+      "title": "Electricity prices for households with all taxes, Romania, first half of 2026 (dataset nrg_pc_204)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table"
+    },
+    {
+      "id": "eurostat-home-working-2025",
+      "title": "Employed people working from home, Romania, 2025 (dataset lfsa_ehomp)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsa_ehomp/default/table"
+    },
+    {
+      "id": "eurostat-adult-learning-2022",
+      "title": "Adults in education and training over 12 months, Romania, 2022 (dataset trng_aes_100)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/trng_aes_100/default/table"
+    },
+    {
+      "id": "eurostat-learning-hours-2022",
+      "title": "Average hours of instruction per learner, Romania, 2022 (dataset trng_aes_147)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/trng_aes_147/default/table"
+    },
+    {
+      "id": "eurostat-gender-pay-2024",
+      "title": "Gender pay gap by activity, Romania, 2024 (dataset earn_gr_gpgr2)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_gr_gpgr2/default/table"
+    },
+    {
+      "id": "eurostat-pension-ratio-2025",
+      "title": "Pensions at 65-74 compared with earnings at 50-59, Romania, 2025 (dataset ilc_pnp3)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_pnp3/default/table"
+    },
+    {
+      "id": "eurostat-labour-income-moves-2025",
+      "title": "Moves between tenths of the scale of income from work, Romania, 2025 (dataset ilc_lvhl34)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvhl34/default/table"
+    },
+    {
+      "id": "ecb-euro-rates-2026",
+      "title": "Euro reference rates by day: 5.220 lei on average from January to 28 December 2026",
+      "publisher": "European Central Bank",
+      "year": 2026,
+      "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip"
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "a-life-pay-bucharest",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "A job in Bucharest pays more than the same kind of work in the country: about 25% more in trades, transport, shops and services, 10% in public administration, 5% in schools and hospitals, and nothing more in IT. Office work gets what is left of the city average once the other kinds of work are counted.",
+      "reasoning": "Regional accounts for 2023 give pay per employee in the Bucharest region divided by the country [eurostat-regional-pay-2023] [eurostat-regional-employees-2023]: all work 1.64, manufacturing 2.08, construction 1.70, trade, transport and hotels 1.67, IT 0.88, public work, schools and health together 1.22. Those ratios are too high as a level, because the monthly pay survey gives only 1.28 for all work [ins-pay-bucharest-sep-2026] and head offices are counted in the capital. Scaled by 1.28 / 1.64 they are 1.62, 1.33, 1.30, 0.69 and 0.95. The values used lie between the scaled ratios and 1. Shares of jobs, set after the 2025 survey for the region [eurostat-regional-jobs-2025] (industry 10%, construction 8, trade, transport and hotels 34, IT 9, public work, schools and health 19): office 22, IT and engineering 12, trades 15, transport 7, care 6, education 5, services 26, public 7. The split inside its groups is an estimate."
+    },
+    {
+      "id": "a-life-pay-spread",
+      "theme": "wealth-inequality",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "In trades and transport pay is spread as among skilled manual workers in the whole country. In offices, IT and care it is spread widely, in schools and public administration narrowly, because pay there follows a grid.",
+      "reasoning": "Pay survey of 2022, full-time employees [eurostat-pay-spread-2022]. Skilled manual workers: lowest tenth 556, middle 834, highest tenth 1,497, average 948 euros gross. Non-manual workers: 562, 1,196, 2,806 and 1,523. The second group covers shop staff and managers at once, a log spread of about 0.63; inside one kind of work it must be smaller: 0.50 for office, IT and care, 0.40 for public administration and 0.35 for education."
+    },
+    {
+      "id": "a-life-growth-to-pay",
+      "theme": "wealth-inequality",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "About 80% of the growth in output per person reaches pay after inflation.",
+      "reasoning": "In Romania pay grew nearly twice as fast as productivity over the last decade [oecd-survey-romania-2026], a catch-up that cannot go on for good. In richer countries productivity outgrew the pay of the middle worker in 15 of 24 countries [oecd-decoupling-2017]. 80% lies between them, nearer to the second. Low 60%, high 110%."
+    },
+    {
+      "id": "a-life-ai-pay",
+      "theme": "ai",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "When machines take over 10 more points of tasks, pay in fully exposed work ends about 7% lower than it would have been. Pay in work with half the exposure ends half as much lower.",
+      "reasoning": "The two best measurements are far apart. Over 1980-2016 in the US, a group that lost 10 points of its tasks to machines ended with 13 to 14% lower pay [acemoglu-restrepo-2022]. Two years of AI chatbots in Denmark changed earnings by less than 2% [humlum-vestergaard-2025]. 7% is the middle. It also fits the finding that most exposed jobs are changed rather than replaced [ilo-genai-2025]. The range covers both studies."
+    },
+    {
+      "id": "a-life-ai-exposure",
+      "theme": "ai",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "The share of tasks AI and machines could take over is about 65% in office work, 50% in transport and in shops and services, 45% in IT and in public administration, 35% in trades and in care, and 25% in education.",
+      "reasoning": "Published figures measure different things. McKinsey counts working time that could technically be automated: 87% in office support, 43% in health [mckinsey-occupations-2023]; 73% in hotels and food, 60% in manufacturing, 53% in retail [mckinsey-automation-2017]; 37% in public administration [mckinsey-front-runners-2017]. Goldman Sachs counts tasks generative AI alone could do: 46% in office support, 6% in construction [gs-genai-gdp-2023]. PwC counts jobs at high risk: 52% in transport, 34% in retail, 21% in health, 8% in education [pwc-robots-2018]. The middle value lies between them. For IT and education no single figure could be confirmed, so those two are guesses. Weighted by the jobs in the city it comes to about 48%, close to the 46% for all work."
+    },
+    {
+      "id": "a-life-ai-job-loss",
+      "theme": "ai",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "When machines take over 10 more points of tasks, the risk of losing a fully exposed job rises by about 15%, on top of the rise that already comes with higher unemployment in the city.",
+      "reasoning": "If AI is widely used, 6 to 7% of workers would lose their job because of it, 3 to 14% under other assumptions [gs-ai-workforce-2025]. In AI Boom, higher unemployment alone already adds about 3 job losses per 100 people by 2040 in this model. The remaining 4 would ask for about 30%. But that would push unemployment among the lives of this model well above the city figure of 4.2% in 2040, and the first registers show no effect [humlum-vestergaard-2025]. 15% is halfway between zero and 30%. The top of the range matches 14% displaced."
+    },
+    {
+      "id": "a-life-job-loss-age",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "People under 30 lose their job about 1.7 times as often as the average, people from 50 about 0.75 times as often. Public work ends a bit less than half as often.",
+      "reasoning": "Unemployment is 15.4% at 15-29 and 3.8% at 55-74, against 6.1% overall [eurostat-unemployment-age-2025]. The young figure includes people who never had a job, so the ratio of 2.5 is cut to 1.7. For older people a ratio of 0.62, and a chance of finding work of about 0.8 of the average, give 0.5; many of them are farmers who are rarely counted as unemployed, and the OECD finds higher rates among the oldest employees [oecd-displaced-2013], so 0.75. In other countries private jobs end two to three times as often as public ones [iza-public-private-2023]."
+    },
+    {
+      "id": "a-life-job-loss-rate",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "About 1.2 in 100 employees in Bucharest lose their job in a year without choosing to and are out of work after it.",
+      "reasoning": "No count of dismissals exists for the city. The rate follows from two facts: 3% unemployment and about 40% of people out of work finding work within a year. In steps of one year the flows balance at 3 x 0.40 / 97 = 1.2%. It fits the labour force survey, where 0.5 to 0.9% of employed Romanians were unemployed a year later [eurostat-yearly-moves-2025], which misses people who found a new job in between."
+    },
+    {
+      "id": "a-life-new-job-pay",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "After losing a job, half of the people who find a new one earn at least 6% less than before. One in ten loses 30% or more, one in ten gains 12% or more.",
+      "reasoning": "In Estonia, the closest country studied, new jobs paid no less on average [iza-wol-displacement]. In western Europe earnings are 10 to 30% lower five years on, but part of that is time without work [bertheau-job-loss-2022], which the model counts separately. The middle lies between them; the spread is a guess guided by the 37% who move down and 28% who move up when they change occupation [bachmann-occupations-2019]."
+    },
+    {
+      "id": "a-life-basic-costs",
+      "theme": "way-of-living",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Basic costs of one adult are the decent-life basket without housing, utilities and savings, and with half of clothing, education, culture and holidays. Building charges that tenants pay too (water, cleaning, lift, about 35 euros) are added.",
+      "reasoning": "The basket of September 2026 has its own table for one adult [fes-basket-2026]. The other half of clothing, culture and holidays counts as extras, paid from the money left. People on low pay live on less than this, so the low value leaves those three and new equipment out. The high value is the full basket plus 10% for prices in Bucharest, which is a guess. The building charges are an estimate."
+    },
+    {
+      "id": "a-life-own-home-cost",
+      "theme": "cities-housing",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Repairs of a flat cost its owner about 0.5% of its price a year on average.",
+      "reasoning": "The common rule of 1% a year [flat-yearly-cost-2026] is advice, not a measurement. In blocks the outside is shared and partly paid by the city, and many repairs are put off. Half of the rule is used, with the full rule as the high value."
+    },
+    {
+      "id": "a-life-parents-share",
+      "theme": "way-of-living",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "An adult living with parents pays about 80 euros a month towards the home: roughly a third of energy and building costs plus some help with the household.",
+      "reasoning": "No Romanian amount was found. In the US 72% of young adults living with a parent pay something [pew-parents-2024]. A third of about 80 euros of energy and 75 euros of flat costs is about 50 euros; 30 euros are added for shared household costs. Some pay nothing."
+    },
+    {
+      "id": "a-life-saved-share",
+      "theme": "wealth-inequality",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Of the money left after basic costs, half of people save 20% or less. One in ten saves nothing, one in ten 60% or more. The rest goes on extras.",
+      "reasoning": "Romanian households as a whole save almost nothing: the saving rate was -0.4% of income in 2025 and below zero in most years since 2016 [eurostat-saving-rate-2025]. The typical employee does better: 9.1% of income in 2020, a year with fewer chances to spend [eurostat-median-saving-2020]. Surveys give more, a median saver of about 1,000 lei a month among the 58% who save [kruk-savings-2026]. About half of a typical income is left after basic costs, so 9% of income is about 20% of what is left."
+    },
+    {
+      "id": "a-life-savings-return",
+      "theme": "wealth-inequality",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Savings lose about 0.5% of their value a year after inflation and tax, because about half of the money sits in current accounts that pay almost nothing.",
+      "reasoning": "In July 2026 current accounts held 47% of the bank savings of households and paid 0.51% in lei; term deposits paid 5.03% [bnr-bulletin-jul-2026]. Prices rose 8.2% in that month [eurostat-prices-monthly-2026]. The central bank expects inflation near 2.5% in 2028 [bnr-inflation-nov-2026]. With term deposits near 4.5% later, the mix pays about 2.4% after tax against 2.9% inflation. Someone who keeps everything in term deposits gains about 1%."
+    },
+    {
+      "id": "a-life-prices-follow-rents",
+      "theme": "cities-housing",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Over the years to 2040 home prices follow rents one to one.",
+      "reasoning": "From 2015 to 2025 rents in Romania rose 57% [eurostat-prices-2025] and home prices 65% [eurostat-home-prices-2026]: prices moved 1.1 times as much as rents. Across 18 rich countries they also move together over the long run [rents-prices-oecd-18]. In single years they drift apart: prices rose 12% in the year to mid-2026, faster than rents."
+    },
+    {
+      "id": "a-life-loan-rate",
+      "theme": "cities-housing",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "A home loan in lei costs about 5.75% a year on average until 2040, the same as today.",
+      "reasoning": "New loans cost 7.05% at the end of 2022, 6.82% in 2023, 6.01% in 2024, 5.77% in 2025 and 5.75% in July 2026 [bnr-bulletin-jul-2026]. The central bank expects inflation to fall to 2.5% by 2028 [bnr-inflation-nov-2026], which would pull rates down; high public debt and further price shocks would push them up. No forecast to 2040 exists. With 2.9% inflation it means about 2.8% a year after inflation."
+    },
+    {
+      "id": "a-life-course-learning",
+      "theme": "education",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Finishing a year-long course adds about 8 points to learning on a scale of 0 to 100.",
+      "reasoning": "No study uses such a scale. 8 points is set below half of one of the five worded levels (20 points each), because a course fills one year and covers one field."
+    },
+    {
+      "id": "a-life-course-effect",
+      "theme": "education",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "A finished course raises pay by about 1% on average and hardly changes the risk of losing the job.",
+      "reasoning": "A trial that gave Swiss adults course vouchers by lot found no average effect on earnings or jobs after a year [schwerdt-vouchers-2012], although few people used the voucher because of it. Studies that compare people who train with those who do not give 2.6% per course, and less when they correct for who takes part [haelermans-borghans-2012]. The middle is about halfway between zero and 2.6%. The spread between people is a guess: some lose working time and gain nothing, some move to a better job."
+    },
+    {
+      "id": "a-life-switch-works",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Of people who try to move to another kind of work, about 8% manage it within a year.",
+      "reasoning": "In Europe 3% of workers change occupation in a year, but only 0.5% in Romania, the lowest of all countries studied [bachmann-occupations-2019]. People who search are about six times as likely to move as those who do not [ecb-job-search-2026]. That gives 3% with the Romanian rate and 18% with the European one. The Romanian survey probably misses some moves and Bucharest has more kinds of work, so a value between the two is used, nearer to the Romanian one."
+    },
+    {
+      "id": "a-life-raise-works",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Of employees who actively look for a better job for a year, about 13% change employer. The new job pays about 6% more in the middle case, a few percent less for one in ten, and hours stay the same on average.",
+      "reasoning": "About 1% of employed Romanians change job from one quarter to the next [eurostat-job-to-job-2025], 3 to 4% a year. In Europe 13% of employees search, and they are six times as likely to move [ecb-job-search-2026]. That gives 11 to 15% for searchers. Bucharest is not more mobile than the country: 3.6% of its employed people had been in the job for less than a year in 2025, against 4.7% in Romania [eurostat-new-jobs-2025]. Pay rises on moving by choice are published for other countries [ireland-job-switchers-2024] [oecd-career-choices-2024]; the spread and the change in hours are guesses."
+    },
+    {
+      "id": "a-life-new-job-risk",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "In the first year with a new employer the risk of losing the job is about 2.5 times the later risk.",
+      "reasoning": "In Spain jobs up to two years old end 3.4 times as often as older ones [bde-job-destruction-2015], but Spain has many fixed-term contracts and few Romanians do. Trial periods and shorter notice still make new jobs less safe in Romania."
+    },
+    {
+      "id": "a-life-four-days",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "About 45% of people who ask for four days a week with less pay get it.",
+      "reasoning": "Where the law gives a right to ask, 60 to over 90% of requests are granted [flexible-work-rights-eu]. In Romania the employer only has to consider the request where possible [ro-labour-code-107] and part-time office jobs are rare. No Romanian count of requests exists, so the value is set below all three countries."
+    },
+    {
+      "id": "a-life-remote",
+      "theme": "way-of-living",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "About 40% of people in office, IT, public or school work who ask to work from home get it, usually for two days a week. Working at home two days takes about 2 points off closeness to friends.",
+      "reasoning": "Large office companies mostly allow some days at home [colliers-office-2026], but only 3.6% of all employed Romanians ever work from home [eurostat-home-working-2025], and schools and public offices rarely offer it. 40% lies between the two. Fully remote staff report loneliness more often than on-site staff, 25 against 16%, and mixed schedules lie in between at 21% [gallup-remote-loneliness-2024]. People who work at home also differ in other ways, so about half of the 5-point gap is used."
+    },
+    {
+      "id": "a-life-moving-cost",
+      "theme": "cities-housing",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Moving to another rented flat costs about 460 euros: the movers and part of an agency fee.",
+      "reasoning": "Agencies ask up to one month of rent [renting-costs-2026], some ask half and some flats are let without one, so about 280 euros is used for a flat of about 410 euros. The deposit is not counted because it comes back."
+    },
+    {
+      "id": "a-life-insulate",
+      "theme": "energy",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "The outside wall of a two-room flat is about 30 m² and its windows about 7 m². Insulating both cuts heating by about a fifth, the same as in measured homes elsewhere.",
+      "reasoning": "Dutch bills show about 19% less gas after insulation, and measured savings are often a third to a half of the promised ones [dutch-insulation-2026]. Heating is about 40% of the yearly energy bill of a flat here, the rest is electricity and hot water, which insulation does not change. Many blocks in Titan are already insulated, so for some flats the saving is close to nothing."
+    },
+    {
+      "id": "a-life-budget-keeping",
+      "theme": "way-of-living",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "About 30% of people who start a budget still keep it after a year. They spend about 2% less on basic costs.",
+      "reasoning": "In a test with 9,035 users of a money app those who set a budget did not spend less than before, and use faded over the weeks [irrational-labs-budgeting]. The people who go on for a year are a more motivated group, so a small cut is allowed for them. No study followed Romanians."
+    },
+    {
+      "id": "a-life-side-business",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "A small business on the side costs about 1,000 euros to start, takes about 9 hours a week and brings about 180 euros a month after tax in the middle case. One in ten loses a little money each month.",
+      "reasoning": "British surveys report averages of 368 to 470 pounds a month [uk-side-hours-2025] [monzo-side-2026]; surveys of people who already have such a business miss those who stopped, and an average is above the middle person. At Bucharest pay, 9 hours is about a quarter of a working week: 0.225 of about 1,150 euros is 260 euros, but the self-employed in Romania earn only about half as much as employees [self-employed-income-eu], which gives about 130. 180 lies between them."
+    },
+    {
+      "id": "a-life-buyers",
+      "theme": "cities-housing",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Each year about 4 in 100 Bucharest adults who rent or live with parents buy a home.",
+      "reasoning": "About 30,000 units were sold in Bucharest in eight months of 2025 [ancpi-bucharest-2025], about 45,000 in a year, parking spaces included. If a quarter are not homes and half of the rest go to people without a home here, 17,000 homes with 1.7 adults each are 29,000 adults. About 16% of townspeople rent [colliers-tenants-2026] and about as many or more adults live with parents, together about 530,000. That gives 5.4%; buyers from outside the city bring it down to about 4%."
+    },
+    {
+      "id": "a-life-long-courses",
+      "theme": "education",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "About 2 in 100 adults finish a longer job training course in a year.",
+      "reasoning": "25.6% of Romanian adults took part in some learning in twelve months, 1.4% in formal education [eurostat-adult-learning-2022]. Other courses are short, 40 hours on average [eurostat-learning-hours-2022]. If lengths thin out evenly around that average, about 8% of these courses last more than 100 hours."
+    },
+    {
+      "id": "a-life-pay-luck",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Besides the growth everyone shares, one person's pay moves by up to 8% a year either way for eight people in ten.",
+      "reasoning": "Across Europe 25% of workers fall and 22% rise by a tenth of the pay scale in a year; counting changes of more than 5% in real pay instead gives nearly the same shares [bachmann-occupations-2019]. That means a spread of about 7%. The figure includes people who changed job or hours and errors in the answers, so 6% is used for people who stay. In Romania 15% moved down and 19% up in 2025 [eurostat-labour-income-moves-2025]."
+    },
+    {
+      "id": "a-life-job-finding",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "About 40 in 100 people out of work find work within a year.",
+      "reasoning": "Official figures for Romania lie far apart. Of people unemployed in one year, 11 to 21% have work a year later in the labour force survey [eurostat-yearly-moves-2025] and 35 to 43% in the income survey [eurostat-silc-moves-2025]. By quarter, 8 to 15% of those out of work for less than a year find work [eurostat-quarterly-job-finding-2025], about 39% over four quarters. Someone who has just lost a job is best described by the last group. Leaving unemployment is not the same as finding work: about as many people stop looking."
+    }
+  ]
+}
