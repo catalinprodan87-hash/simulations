@@ -101,6 +101,20 @@ describe('loading', () => {
   });
 });
 
+describe('the map', () => {
+  it('is the one of the neighbourhood the home is in', async () => {
+    await live({ place: 'obor' });
+    expect(await screen.findByRole('group', { name: 'Map of Obor' }, { timeout: 5000 })).toBeInTheDocument();
+  });
+  it('stays as it was when the other neighbourhood does not load', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    serveFiles('/places/rahova.json');
+    await live({ place: 'rahova' });
+    await waitFor(() => expect(warn).toHaveBeenCalledWith(expect.objectContaining({ message: expect.stringContaining('rahova.json') })));
+    expect(screen.getByRole('group', { name: 'Map of Titan' })).toBeInTheDocument();
+  });
+});
+
 describe('a year', () => {
   it('2026 says who you are, that nothing has happened, and what you can do', async () => {
     await live();

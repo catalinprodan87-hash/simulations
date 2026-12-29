@@ -2,7 +2,8 @@
  * A life being lived. The map stays the same one from 2026 to 2040, so it is built once: behind the year screen it fills
  * the window, on the 2040 page it takes a part of it.
  */
-import { useCallback, useEffect, useMemo, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { loadPlace } from '../../data/load';
 import { FIRST_YEAR, type FutureId } from '../../data/schema';
 import { createLivesClient, type LivesClient } from '../../life/livesClient';
 import { liveTo } from '../../life/engine';
@@ -75,6 +76,18 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
     () => mapInput({ sim, things: bundle.things, tone, future, view: records[at].view, ...(changed ? { without: without[at].view } : {}) }),
     [sim, bundle.things, tone, future, records, without, changed, at],
   );
+  // After a move to another neighbourhood the map stays as it was until the new one is here.
+  const [place, setPlace] = useState(bundle.place);
+  const wanted = input.view.home.place;
+  useEffect(() => {
+    let live = true;
+    loadPlace(simId, wanted).then((p) => live && setPlace(p), (e: unknown) => console.warn(e));
+    return () => {
+      live = false;
+    };
+  }, [simId, wanted]);
+  const drawn = useRef(input);
+  if (place.id === wanted) drawn.current = input;
   const focus = useMemo(() => (opened && opened !== 'home' ? { thing: opened.thing.id } : ('home' as const)), [opened]);
 
   const screen: ScreenProps = { simId, sim, bundle, contexts, life, future, session, heading, client, records, without, opened, onClose, onWhere: setWhere };
@@ -83,8 +96,8 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
       {end ? <EndScreen {...screen} /> : <YearScreen {...screen} asking={where !== undefined} onInsets={setInsets} onCover={setCovered} />}
       <div className="game__map" key="map" {...(covered && !end ? { inert: '' } : {})}>
         <MapStage
-          place={bundle.place}
-          input={input}
+          place={place}
+          input={drawn.current}
           insets={!end ? insets : beside ? NO_INSETS : UNDER_YEAR}
           focus={focus}
           onThing={(thing) => setOpened({ thing })}

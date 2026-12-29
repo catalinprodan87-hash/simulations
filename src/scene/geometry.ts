@@ -17,8 +17,9 @@ const flatShape = (ring: P[], y: number) => {
   return g;
 };
 
-/** All parks, or all water, as one flat mesh. */
+/** All parks, or all water, as one flat mesh; empty where a neighbourhood has none (Rahova has no water). */
 export function ground(rings: P[][]): THREE.BufferGeometry {
+  if (!rings.length) return new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([], 3));
   return mergeGeometries(rings.map((r) => flatShape(r, 0))) ?? new THREE.BufferGeometry();
 }
 

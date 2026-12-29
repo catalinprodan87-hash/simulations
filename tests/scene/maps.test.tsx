@@ -4,7 +4,8 @@ import { vi } from 'vitest';
 import { describeMap } from '../../src/scene/describe';
 import { FlatMap } from '../../src/scene/FlatMap';
 import LifeMap from '../../src/scene/LifeMap';
-import { aThing, anInput, aView, titan } from './helpers';
+import { PLACE_IDS } from '../../src/life/numbers';
+import { aThing, anInput, aView, homeIn, thePlace, titan } from './helpers';
 
 const place = titan();
 const insets = { top: 0, right: 0, bottom: 0, left: 0 };
@@ -92,5 +93,24 @@ describe('the map in words', () => {
     const work = aView().work;
     expect(describeMap(place, anInput({ view: aView({ work: { ...work, status: 'out' } }) }))).not.toContain('metro');
     expect(describeMap(place, anInput({ view: aView({ work: { ...work, remote: true } }) }))).toContain('You work from home part of the week.');
+  });
+});
+
+describe('another neighbourhood', () => {
+  const rahova = thePlace('rahova');
+  const there = (over: Parameters<typeof anInput>[0] = {}) => anInput({ view: aView({ home: homeIn('rahova') }), ...over });
+  it('Rahova has a tram, and the word metro is nowhere', () => {
+    expect(describeMap(rahova, there())).toContain('A yellow line shows your way to work, by tram.');
+    const { container } = render(<FlatMap {...props()} place={rahova} input={there()} />);
+    expect(screen.getByText('Tram to work')).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/metro/i);
+  });
+  it.each(PLACE_IDS)('%s is named after itself', (id) => {
+    const place = thePlace(id);
+    render(<FlatMap {...props()} place={place} input={anInput({ view: aView({ home: homeIn(id) }) })} />);
+    expect(screen.getByRole('group', { name: `Map of ${place.name}` })).toBeInTheDocument();
+  });
+  it('says in words when the home without changes is in another one', () => {
+    expect(describeMap(rahova, there({ withoutPlace: 'titan' }))).toContain('Without your changes you would live in another neighbourhood, Titan. It is not on this map.');
   });
 });

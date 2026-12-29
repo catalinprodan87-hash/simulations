@@ -1,8 +1,8 @@
 /* The life game at /sim/:id/you: loads what it needs, then the questions, the years, and 2040. Where the reader is lives in the session. */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { loadLife, loadSimulation, type LifeBundle } from '../../data/load';
-import { FUTURE_IDS, type FutureId, type SimulationData } from '../../data/schema';
+import { loadLife, loadPlace, loadSimulation, type LifeBundle } from '../../data/load';
+import { FUTURE_IDS, type FutureId, type Place, type SimulationData } from '../../data/schema';
 import { useSession } from '../../life/session';
 import type { LifeContext } from '../../life/types';
 import { lifeContext } from '../../life/world';
@@ -13,10 +13,11 @@ import { Create } from './Create';
 import { Game } from './Game';
 import { prepareMap } from './MapStage';
 
-export type Loaded = { sim: SimulationData; bundle: LifeBundle; contexts: Record<FutureId, LifeContext> };
+export type Loaded = { sim: SimulationData; bundle: LifeBundle & { place: Place }; contexts: Record<FutureId, LifeContext> };
 
 async function load(id: string): Promise<Loaded> {
-  const life = loadLife(id);
+  // Until the reader can choose a neighbourhood, everyone lives in Titan.
+  const life = Promise.all([loadLife(id), loadPlace(id, 'titan')]).then(([files, place]) => ({ ...files, place }));
   // Reported below, after an unknown simulation, which says more.
   life.catch(() => {});
   const sim = await loadSimulation(id);

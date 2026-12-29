@@ -1,6 +1,7 @@
 import { FUTURE_IDS, type FutureId } from '../../src/data/schema';
 import { hazeFrom, litFrom, mapInput } from '../../src/scene/mapInput';
-import { aView, cityThings, realSim } from './helpers';
+import { PLACE_IDS } from '../../src/life/numbers';
+import { aView, cityThings, homeIn, realSim } from './helpers';
 
 const sim = realSim();
 const things = cityThings();
@@ -71,5 +72,32 @@ describe('the life without changes', () => {
     expect(both({ home: home('bought') }, {})?.home.spot).toBe('start');
     expect(both({ abroad: true }, {})?.abroad).toBe(false);
     expect(both({ abroad: true, home: home('bought') }, { abroad: true })).toBeUndefined();
+  });
+});
+
+describe('the neighbourhood of the home', () => {
+  const both = (view: Partial<ReturnType<typeof aView>>, without: Partial<ReturnType<typeof aView>>) =>
+    mapInput({ sim, things, tone: 1, future: 'managed', view: aView(view), without: aView(without) });
+  it('a home without changes in another neighbourhood is not drawn but named', () => {
+    const there = both({ home: homeIn('obor') }, { home: homeIn('rahova') });
+    expect(there).not.toHaveProperty('without');
+    expect(there.withoutPlace).toBe('rahova');
+    expect(both({ home: homeIn('obor') }, { home: homeIn('obor', 'bought') })).toMatchObject({ without: { home: { spot: 'bought' } } });
+    expect(both({ home: homeIn('obor') }, { home: homeIn('obor') })).not.toHaveProperty('withoutPlace');
+  });
+  it('abroad: the home left behind counts for one side, and nothing is said when both are abroad', () => {
+    expect(both({ abroad: true, home: homeIn('obor') }, { home: homeIn('titan') }).withoutPlace).toBe('titan');
+    const gone = both({ home: homeIn('obor') }, { abroad: true, home: homeIn('titan') });
+    expect(gone.without?.abroad).toBe(true);
+    expect(gone).not.toHaveProperty('withoutPlace');
+    expect(both({ abroad: true, home: homeIn('obor') }, { abroad: true, home: homeIn('titan') })).not.toHaveProperty('withoutPlace');
+  });
+  it('metro shelters stand only where there is a metro', () => {
+    for (const future of FUTURE_IDS)
+      for (const place of PLACE_IDS) {
+        const kinds = Array.from({ length: 15 }, (_, i) => mapInput({ sim, things, tone: 1, future, view: aView({ year: 2026 + i, home: homeIn(place) }) }).things.map((t) => t.kind)).flat();
+        const everywhere = things.some((t) => t.future === future && t.kind === 'shelter');
+        expect(kinds.includes('shelter'), `${future} ${place}`).toBe(everywhere && place !== 'rahova');
+      }
   });
 });
