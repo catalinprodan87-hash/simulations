@@ -241,7 +241,7 @@ export const LIFE_NUMBERS = {
   'act.abroad.payPass': avg('%', "How much of being above or below Bucharest's average pay also shows in pay there"),
   'act.abroad.paySpread': ppl('%', "How one person's pay there differs from what those two give"),
   'act.abroad.living': avg('times', 'Basic living costs in western Europe compared with Bucharest'),
-  'act.abroad.rent': avg('times', 'What Romanians in western Europe pay for housing, often shared or smaller, compared with the rent of a two-room flat in Titan'),
+  'act.abroad.rent': avg('times', 'What Romanians in western Europe pay for housing, often shared or smaller, compared with the average rent of a flat in Bucharest'),
   'act.abroad.letFlat': avg('%', 'What a flat left behind brings in, as a share of the rent of a flat in Titan (those who leave it empty counted)'),
   'act.abroad.returns': avg(YEARLY, 'Romanians abroad who come back'),
   'act.back.cost': avg('€', 'Cost of moving back'),

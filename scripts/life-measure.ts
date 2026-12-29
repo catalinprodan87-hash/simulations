@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 import { optionsIn } from '../src/life/actions';
 import { pairs } from '../src/life/engine';
 import { deathChance, illnessChance, lossChance, ordinaryBirth, partnerChance, separationChance } from '../src/life/engine/chances';
-import { ownIncome } from '../src/life/engine/money';
+import { buyPlan } from '../src/life/engine/act';
+import { ownIncome, owns } from '../src/life/engine/money';
 import { LAST, newRun, type State } from '../src/life/engine/state';
 import { step } from '../src/life/engine/step';
 import { start, viewOf } from '../src/life/engine/view';
@@ -50,6 +51,8 @@ export type Lived = {
   /** For each year: lived on less than the basic costs. */
   short: boolean[];
   pay: number[];
+  /** For each year: does not own, lives here, and has the deposit, the fees and the income for a loan (or the whole price). */
+  couldBuy: boolean[];
 };
 
 /** Every person's life, `lives` times, making ordinary decisions as often as people do. */
@@ -61,6 +64,8 @@ export function liveAll(people: readonly Character[], ctx: LifeContext, lives: n
       const views = [viewOf(run, s)];
       const short = [s.short];
       const pay = [ownIncome(run, s)];
+      const could = () => !s.abroad && !owns(s) && typeof buyPlan(run, s) !== 'string';
+      const couldBuy = [could()];
       while (s.alive && s.i < LAST) {
         const chances = {
           jobLoss: lossChance(run, s), illness: illnessChance(run, s), death: deathChance(run, character.gender, s.age),
@@ -73,8 +78,9 @@ export function liveAll(people: readonly Character[], ctx: LifeContext, lives: n
         views.push(viewOf(run, s));
         short.push(s.short);
         pay.push(ownIncome(run, s));
+        couldBuy.push(could());
       }
-      return { character, who, views, short, pay };
+      return { character, who, views, short, pay, couldBuy };
     }),
   );
 }

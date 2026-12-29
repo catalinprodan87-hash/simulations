@@ -73,12 +73,15 @@ describe('moving abroad', () => {
     expect([low, high]).toEqual([expect.closeTo(1600, 6), expect.closeTo(2600, 6)]);
   });
 
-  it('keeps pace with average pay here', () => {
+  it('pay, energy and housing there stay as they are in 2026, whatever happens here', () => {
     const grown = testContext('managed', { ...CALM, ...there, 'pay.growthPass': 100 });
     const pay = live({ pay: average }, grown, { 2030: 'abroad' }).map((r) => r.view.work.pay);
     const gdp = grown.world.gdpPerPerson;
     expect(pay[4]).toBeCloseTo((average * gdp[4]) / gdp[0], 6);
-    expect(pay[5]).toBeCloseTo((2000 * gdp[5]) / gdp[0], 6);
+    pay.slice(5).forEach((v) => expect(v).toBeCloseTo(2000, 6));
+    const away = live({ pay: average }, grown, { 2030: 'abroad' }).slice(5).map((r) => [r.view.home.cost, r.view.money.energy]);
+    away.forEach((v) => expect(v).toEqual(away[0]));
+    expect(away[0][0]).toBeCloseTo(mid('act.abroad.rent') * grown.world.rent[0], 6);
   });
 
   it('with work found in the first months the whole year is paid, and the sentence says so', () => {
@@ -107,10 +110,10 @@ describe('moving abroad', () => {
     near(years.filter((v) => v.household.partnerPay > 0 && v.work.status === 'working').length, 1500, 0.36);
   });
 
-  it('housing there is the usual rent here times the number, whatever the reader pays today', () => {
+  it('housing there is the average rent in Bucharest times the number, whatever the reader pays today', () => {
     const ctx = calm({ ...there, 'act.abroad.rent': 1.2 });
-    const usual = live({}, ctx)[0].view.home.cost;
-    for (const c of [{}, { homePay: 200 }, { home: 'parents' }] as Partial<Character>[]) expect(live(c, ctx, { 2026: 'abroad' })[1].view.home.cost).toBeCloseTo(1.2 * usual, 6);
+    const [average] = ctx.world.rent;
+    for (const c of [{}, { homePay: 200 }, { home: 'parents' }] as Partial<Character>[]) expect(live(c, ctx, { 2026: 'abroad' })[1].view.home.cost).toBeCloseTo(1.2 * average, 6);
   });
 
   it('an owner lets the flat for part of a usual rent and goes on paying for it', () => {

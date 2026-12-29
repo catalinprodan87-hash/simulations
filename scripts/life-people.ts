@@ -48,6 +48,12 @@ const SAVED: readonly [share: number, months: number][] = [[25, 0], [48, 1], [70
 /** Women's age at a birth: 29 on average today (eurostat-mother-age-ro), men about three years more. Children per person: own estimate, about 1.3. */
 const CHILDREN: readonly [share: number, count: number][] = [[22, 0], [65, 1], [93, 2], [100, 3]];
 
+/**
+ * With a long-lasting illness that limits daily life, %: Romania, between the surveys of 2023 and 2025 (eurostat-limits-ro-2025), as
+ * the model's own chances aim at. Below 25 and from 85 own estimates. Work and illness are mixed as if they had nothing to do with each other.
+ */
+const ILL = [2, 2, 3.9, 3.9, 6.7, 6.7, 15, 15, 32, 32, 59, 59, 77, 77, 87];
+
 const band = (age: number) => Math.min(14, Math.floor((age - 15) / 5));
 const pick = <T,>(u: number, table: readonly (readonly [number, T])[]): T => table.find(([to]) => 100 * u < to)?.[1] ?? table[table.length - 1][1];
 
@@ -84,7 +90,7 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
   );
   const total = cells.reduce((sum, c) => sum + c.weight, 0);
   const leftOut = 1 - total / cells.reduce((sum, c) => sum + c.all, 0);
-  const keys = ['partner', 'work', 'kind', 'pay', 'partnerWork', 'partnerKind', 'partnerPay', 'home', 'loan', 'saved', 'children', 'parents', 'alone', 'matters'] as const;
+  const keys = ['partner', 'work', 'kind', 'pay', 'partnerWork', 'partnerKind', 'partnerPay', 'home', 'loan', 'saved', 'children', 'parents', 'alone', 'ill', 'matters'] as const;
   const traits = Object.fromEntries(keys.map((k) => [k, spread(k, count)])) as Record<(typeof keys)[number], number[]>;
   const kindAt = (u: number): WorkKind => {
     let sum = 0;
@@ -139,7 +145,7 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
     const m = Math.floor(u('matters') * 84);
     return {
       gender: sex, age, work: status === 'working' ? kind : status, ...(status === 'looking' || status === 'student' ? { lastWork: kind } : {}),
-      pay: roundTo(pay, 10), partner, partnerPay: roundTo(partnerPay, 10), children, home, savings: roundTo(savings, 100), matters: threes[m],
+      pay: roundTo(pay, 10), partner, partnerPay: roundTo(partnerPay, 10), children, home, savings: roundTo(savings, 100), ill: 100 * u('ill') < ILL[b], matters: threes[m],
     };
   });
   return { people, leftOut };

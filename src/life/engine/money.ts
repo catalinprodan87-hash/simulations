@@ -1,8 +1,10 @@
 /*
  * What comes in, what goes out, the home and the loan: a month, in 2026 euros.
  *
- * Life abroad is one average for western Europe: a typical pay there, and basic costs and rent as so many times those here. The gaps
- * stay as they are today, so what changes in the city changes there in the same proportion.
+ * Life abroad is one average for western Europe: a typical pay there, and basic costs, energy and rent as so many times those here in
+ * 2026. The futures say nothing about life there, so all of it stays as it is in 2026, after inflation. That is close to the
+ * record: from 2015 to 2025 net pay after inflation moved by -3% in Germany, +3% in Spain and +10% in Italy, and by +92% in Romania
+ * (Eurostat, earn_nt_net and prc_hicp_aind). Losing and finding work there follow the city, for want of a number.
  */
 import { average, quantile } from '../luck';
 import { WORK_KINDS, type LifeNumbers } from '../types';
@@ -43,9 +45,9 @@ export function cityPay(run: Run): number {
 export const fullPay = (run: Run, s: State) => Math.max(s.pay, run.n('pay.minimum') * s.level * s.least);
 const partnerFullPay = (run: Run, s: State) => (s.partnerPay > 0 ? Math.max(s.partnerPay, run.n('pay.minimum') * s.level * s.partnerLeast) : 0);
 
-/** Pay abroad: the typical one, moved by part of how far `pay` is from the average here, and by this person's own difference (%). */
+/** Pay abroad: the typical one, moved by part of how far `pay` is from the average here in the same year, and by this person's own difference (%). */
 const payThere = (run: Run, s: State, pay: number, own: number) =>
-  run.n('act.abroad.typicalPay') * s.level * (pay / (cityPay(run) * s.level)) ** share(run, 'act.abroad.payPass') * Math.max(0, 1 + own / 100);
+  run.n('act.abroad.typicalPay') * (pay / (cityPay(run) * s.level)) ** share(run, 'act.abroad.payPass') * Math.max(0, 1 + own / 100);
 
 /** Net pay of the job: a four-day week and life abroad included. */
 export const jobPay = (run: Run, s: State) =>
@@ -85,8 +87,10 @@ function supportIn(run: Run, s: State): number {
   return sum;
 }
 
-/** Usual rent of a flat in the neighbourhood in year i, for a family or not. */
-export const usualRent = (run: Run, family: boolean, i: number) => run.w.rent[i] * share(run, 'rent.titan') * (family ? 1 + share(run, 'rent.family') : 1);
+/** Average rent of a flat in Bucharest in year i, for a family or not; rents abroad are compared with it. */
+const cityRent = (run: Run, family: boolean, i: number) => run.w.rent[i] * (family ? 1 + share(run, 'rent.family') : 1);
+/** Usual rent of a flat in the neighbourhood. */
+export const usualRent = (run: Run, family: boolean, i: number) => cityRent(run, family, i) * share(run, 'rent.titan');
 
 /** Their rent here: the one they told us, which moves with the city's rents, or the usual one. */
 export const rentIn = (run: Run, s: State, i: number) =>
@@ -112,7 +116,7 @@ export function moneyOf(run: Run, s: State, i: number): Money {
 
   // Abroad they rent; a flat they own in Bucharest stays theirs, still costs what it costs, and brings in part of a usual rent.
   const flat = owns(s) ? s.payment + run.n('cost.ownHome') : 0;
-  const home = flat + (abroad ? usualRent(run, s.kids.length > 0, i) * run.n('act.abroad.rent', 1) : s.tenure === 'rent' ? rentIn(run, s, i) : 0);
+  const home = flat + (abroad ? cityRent(run, s.kids.length > 0, 0) * run.n('act.abroad.rent', 1) : s.tenure === 'rent' ? rentIn(run, s, i) : 0);
   const letting = abroad && owns(s) ? usualRent(run, s.size > 1, i) * share(run, 'act.abroad.letFlat') : 0;
 
   const prices = abroad ? run.n('act.abroad.living', 1) : 1;
@@ -120,7 +124,7 @@ export function moneyOf(run: Run, s: State, i: number): Money {
   const withParents = s.tenure === 'parents';
   const energy = withParents
     ? 0
-    : run.n('cost.energy') * (run.w.energyIndex[i] / run.w.energyIndex[0]) * (s.insulated && !abroad ? Math.max(0, 1 + run.own('act.insulate.energy') / 100) : 1) * prices;
+    : run.n('cost.energy') * (abroad ? 1 : run.w.energyIndex[i] / run.w.energyIndex[0]) * (s.insulated && !abroad ? Math.max(0, 1 + run.own('act.insulate.energy') / 100) : 1) * prices;
   const adults = withParents ? run.n('cost.withParents') * (s.partner ? 2 : 1) : run.n('cost.adult') * (1 + (s.partner ? share(run, 'cost.secondAdult') : 0));
   const children = run.n('cost.adult') * s.kids.length * share(run, 'cost.child');
   const basics = (adults + children) * (s.budget ? Math.max(0, 1 - Math.abs(run.own('act.save.cut')) / 100) : 1) * prices;

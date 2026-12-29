@@ -100,13 +100,13 @@
     },
     {
       "id": "pay.pensionGrowthPass",
-      "low": 40,
-      "mid": 60,
-      "high": 78,
+      "low": 50,
+      "mid": 100,
+      "high": 120,
       "confidence": "speculative",
-      "source": "pension-freeze-2026",
+      "source": "pension-point-history",
       "assumption": "a-life-pension-rise",
-      "note": "For years in which pensions are raised; years without a rise are counted apart. Rule in the law: inflation plus 50% of the real growth of average gross pay (source pension-freeze-2026). Record: from 2009 to 2025 the pension point rose 2.77 times, 732.8 to 2,032 lei (source pension-point-history), prices 1.94 times (source eurostat-prices-2025), net pay 4.62 times (source eurostat-net-pay-history-2025). After inflation pensions got 41% of the growth of pay, and 78% when the years without a rise are left out. Middle: between 50 and 78, nearer to the law now in force. Low: a year with less than the rule gives. Read in a search extract, not at the source: (source pension-freeze-2026) (source pension-point-history)."
+      "note": "Only for years in which pensions are raised. Record 2009 to 2025: pension point 2.77 times (source pension-point-history), prices 1.94 times (source eurostat-prices-2025), net pay 4.62 times (source eurostat-net-pay-history-2025). After inflation, in logs: 0.360 / 0.869 = 41% of the growth of pay, years without a rise included. The model draws those years by chance, one in three, whatever pay does. At the record's yearly growth and inflation it then gives 9% with a pass of 50, 27% with 78 and 41% with 100, so 100. Low: the rule in the law, half of real pay growth (source pension-freeze-2026). In the raised years themselves the share was 78%, because pay grew faster in them. High: a judgement. Read in a search extract, not at the source: (source pension-freeze-2026) (source pension-point-history)."
     },
     {
       "id": "pay.pensionFrozen",
@@ -119,13 +119,22 @@
       "note": "Years without any rise since 2010: 2010, 2011 and 2012 (source pension-point-history), 2021 (source pension-freeze-2021), 2025 and 2026 (source pension-freeze-2026). A rise of 7.3% follows in 2027 (source pension-rise-2027). 6 of the 18 years 2010 to 2027 = 33%. Low: 3 of the 15 years since 2013 = 20%. High: a judgement, because more people over 65 and high public debt weigh on the budget. Read in a search extract, not at the source: (source pension-point-history) (source pension-freeze-2021) (source pension-freeze-2026) (source pension-rise-2027)."
     },
     {
-      "id": "pay.benefit",
-      "low": 115,
-      "mid": 190,
-      "high": 280,
+      "id": "pay.minimum",
+      "low": 493,
+      "mid": 505,
+      "high": 517,
       "confidence": "estimate",
-      "source": "ro-unemployment-benefit-2026",
-      "note": "660 lei plus 3, 5, 7 or 10% of past gross pay, minus 10% health contribution (source ro-unemployment-benefit-2026). Middle: 660 + 5% of 8,500 lei = 1,085, x 0.9 / 5.22 = 187 euros. Low: 660 lei alone = 114. High: 10% of 9,500 lei = 278. Some guides still print a lower base of 495 lei. Read in a search extract, not at the source: (source ro-unemployment-benefit-2026)."
+      "source": "ro-minimum-wage-jul-2026",
+      "note": "Full-time minimum wage after tax: 2,699 lei from July 2026, 125 lei more than before (source ro-minimum-wage-jul-2026), so 2,574 lei from January to June. Average of the year: 2,636.5 lei / 5.22 = 505 euros. Low and high: the first and the second half of the year. Read in a search extract, not at the source: (source ro-minimum-wage-jul-2026)."
+    },
+    {
+      "id": "pay.benefit",
+      "low": 85,
+      "mid": 160,
+      "high": 250,
+      "confidence": "estimate",
+      "source": "ro-unemployment-benefit-base-2026",
+      "note": "75% of the reference value of 660 lei = 495 lei (source ro-unemployment-benefit-base-2026), plus 3, 5, 7 or 10% of past gross pay by years worked, minus 10% health contribution (source ro-unemployment-benefit-2026). Middle: 495 + 5% of 8,500 lei = 920, x 0.9 / 5.22 = 159 euros. Low: 495 lei alone = 85. High: 495 + 10% of 9,500 lei = 249. Read in a search extract, not at the source: (source ro-unemployment-benefit-base-2026) (source ro-unemployment-benefit-2026)."
     },
     {
       "id": "pay.benefitMonths",
@@ -138,13 +147,13 @@
     },
     {
       "id": "pay.growthPass",
-      "low": 60,
-      "mid": 80,
-      "high": 110,
+      "low": 70,
+      "mid": 120,
+      "high": 185,
       "confidence": "speculative",
-      "source": "oecd-decoupling-2017",
+      "source": "eurostat-output-per-person-2025",
       "assumption": "a-life-growth-to-pay",
-      "note": "Romania: real pay per employee grew 7% a year over a decade, nearly double productivity (source oecd-survey-romania-2026). Rich countries 1995-2013: productivity outgrew median pay in 15 of 24 (source oecd-decoupling-2017). 80 is set between them. Read in a search extract, not at the source: (source oecd-decoupling-2017) (source oecd-survey-romania-2026)."
+      "note": "Romania 2015 to 2025: real GDP per person 8,090 to 11,540 euros, 1.43 times (source eurostat-output-per-person-2025); net pay 3.08 times (source eurostat-net-pay-history-2025) and prices 1.60 times (source eurostat-prices-2025), so real pay 1.92 times. In logs 0.653 / 0.355 = 184%, and 181% from 2009: the high value. Pay's share of GDP rose from 32.1 to 38.2% (source eurostat-labour-share-2025); at a steady share the figure is near 100. Half of the way to the 43% of its neighbours adds 0.061 to a growth of 0.33 in logs = 119%. Low: productivity outgrew median pay in 15 of 24 richer countries (source oecd-decoupling-2017). Read in a search extract, not at the source: (source oecd-decoupling-2017)."
     },
     {
       "id": "pay.growthUnder30",
@@ -198,13 +207,13 @@
     },
     {
       "id": "pay.yearLuck",
-      "low": -8,
+      "low": -5,
       "mid": 0,
-      "high": 8,
+      "high": 5,
       "confidence": "estimate",
-      "source": "bachmann-occupations-2019",
+      "source": "eurostat-labour-income-moves-2025",
       "assumption": "a-life-pay-luck",
-      "note": "In a year 25% of European workers fall and 22% rise by at least a tenth of the pay scale, nearly the same as changes above 5% in real pay (source bachmann-occupations-2019). A quarter beyond -5% means a spread of 5 / 0.67 = 7.4%. Job changes and errors are in it, so 6% is used: 1.28 x 6 = 7.7, rounded to 8. Romania in 2025: 15% down, 19% up (source eurostat-labour-income-moves-2025)."
+      "note": "In 2025 15% of Romanians moved down and 19% up by at least a tenth of the pay scale (source eurostat-labour-income-moves-2025), about the same as a change above 5% in real pay (source bachmann-occupations-2019). 17% beyond 5% on each side is a spread of 5 / 0.95 = 5.2%. Job changers, errors in the answers and swings that do not last are in it, and here the changes add up over the years, so 4% is used: 1.28 x 4 = 5. The cut from 5.2 to 4 is a judgement."
     },
     {
       "id": "exposure.office",
@@ -289,12 +298,12 @@
     {
       "id": "jobLoss.base",
       "low": 0.6,
-      "mid": 1.1,
-      "high": 2,
+      "mid": 1.2,
+      "high": 2.4,
       "confidence": "estimate",
       "source": "eurostat-yearly-moves-2025",
       "assumption": "a-life-job-loss-rate",
-      "note": "0.5 to 0.9% of employed Romanians were unemployed a year later, 2022 to 2025 (source eurostat-yearly-moves-2025); people who found work in between are missing. To keep the 3% unemployment of the city steady when 35% find work in a year: 3 x 0.35 / 97 = 1.08%. The survey puts the Bucharest region lower, at 1.8% in 2025 (source eurostat-regional-unemployment-2025): 1.8 x 0.35 / 98 = 0.6%, the low value. High: 3 x 0.55 / 97 = 1.7%, and a little more if some who lose a job stop looking."
+      "note": "Set so that the chances here together give the city's 3% unemployment. A stationary population of 23 to 64, simulated with 88% first jobs, 60% and then 50% finding work and 2.5 times the risk in a new job: 1.2% gives 3.0% out of work, about 45% of them after studies, 40% for 12 months or more and 20% for 24 or more. Low: in Romania 0.5 to 0.9% of the employed were unemployed a year later (source eurostat-yearly-moves-2025); the simulation gives 0.9%, and the survey has unemployment in the region at only 1.8% (source eurostat-regional-unemployment-2025). High: 0.6% a quarter over the last nine quarters, 2.4% a year (source eurostat-quarterly-moves-2026), but in a country with 6% unemployment."
     },
     {
       "id": "jobLoss.under30",
@@ -324,7 +333,17 @@
       "confidence": "estimate",
       "source": "iza-public-private-2023",
       "assumption": "a-life-job-loss-age",
-      "note": "Private jobs end two to three times as often as public ones (source iza-public-private-2023), twice in an earlier paper (source iza-public-job-loss-2019). With 2.5 times and about 20% public jobs: 1 / (0.8 x 2.5 + 0.2) = 0.45."
+      "note": "Private jobs end two to three times as often as public ones (source iza-public-private-2023), twice in an earlier paper (source iza-public-job-loss-2019). With 2.5 times and about 20% public jobs: 1 / (0.8 x 2.5 + 0.2) = 0.45. Private work then has 1.14 times the average, so that all work together gives the average."
+    },
+    {
+      "id": "jobLoss.private",
+      "low": 1.1,
+      "mid": 1.14,
+      "high": 1.16,
+      "confidence": "estimate",
+      "source": "iza-public-private-2023",
+      "assumption": "a-life-job-loss-age",
+      "note": "The other side of the public figure, so that the average of all work stays 1: with 20% public jobs at 0.45, (1 - 0.2 x 0.45) / 0.8 = 1.14. The same with 0.6 and 0.35 gives 1.10 and 1.16. Private jobs end two to three times as often as public ones (source iza-public-private-2023); in the region 19% of jobs are in public work, schools and health (source eurostat-regional-jobs-2025)."
     },
     {
       "id": "jobLoss.unemploymentPass",
@@ -347,13 +366,33 @@
     },
     {
       "id": "jobFind.year",
-      "low": 20,
-      "mid": 35,
+      "low": 39,
+      "mid": 60,
+      "high": 75,
+      "confidence": "estimate",
+      "source": "eurostat-long-unemployment-2025",
+      "assumption": "a-life-job-finding",
+      "note": "First year after losing a job. Average 2022 to 2025, Romania: 36% of the unemployed are out for 12 months or more, 16% for 24 or more (source eurostat-long-unemployment-2025). Chances of 75% in the first year and 55% a year later give exactly that, but they count everyone who leaves unemployment, also those who stop looking: the high value. Low: 11.5% a quarter find work = 39% a year (source eurostat-quarterly-job-finding-2025). In other countries 30 to 90% of people who lost a job are back within a year (source oecd-employment-outlook-2018). 60 with 50 later gives 40% and 20%, between Romania and the region's 52% (source eurostat-regional-long-unemployment-2025). Read in a search extract, not at the source: (source oecd-employment-outlook-2018)."
+    },
+    {
+      "id": "jobFind.later",
+      "low": 19,
+      "mid": 50,
       "high": 55,
       "confidence": "estimate",
-      "source": "eurostat-quarterly-job-finding-2025",
+      "source": "eurostat-long-unemployment-2025",
       "assumption": "a-life-job-finding",
-      "note": "People out of work for less than a year: 12, 8, 15 and 11% found work in a quarter, 2022 to 2025 (source eurostat-quarterly-job-finding-2025), 11.5% on average: 1 - 0.885^4 = 39%, about 40. Check against people unemployed for 12 months or more, average 2022 to 2025: 36% in Romania (source eurostat-long-unemployment-2025), so 64% leave within a year: 40 into work and 24 who stop looking, which fits. Bucharest-Ilfov: 52%, small sample (source eurostat-regional-long-unemployment-2025), so 48% leave: 40 x 48 / 64 = 30. Middle of 40 and 30: 35. Low: 11 to 21% in the yearly labour survey (source eurostat-yearly-moves-2025). High: 35 to 43% in the income survey (source eurostat-silc-moves-2025) plus faster finding right after a job loss."
+      "note": "Of the unemployed 36% are out for 12 months or more and 16% for 24 or more, average 2022 to 2025 (source eurostat-long-unemployment-2025): 16.2 / 36.35 = 45% are still there a year later, so 55% leave in a year. That includes people who stop looking: the high value. Low: only those who find work, 5.25% a quarter = 19% a year (source eurostat-quarterly-job-finding-2025). The middle is near the high value, so that the length of unemployment stays right, and a little lower because it stays longer in Bucharest (source eurostat-regional-long-unemployment-2025)."
+    },
+    {
+      "id": "jobFind.firstJob",
+      "low": 75,
+      "mid": 88,
+      "high": 93,
+      "confidence": "estimate",
+      "source": "eurostat-regional-graduates-work-2025",
+      "assumption": "a-life-job-finding",
+      "note": "Graduates in work one to three years after finishing, average 2022 to 2025: 92% in the Bucharest region (94, 96, 90, 90) (source eurostat-regional-graduates-work-2025) and 86% in Romania (source eurostat-graduates-work-2025). If half of those still looking find work in each later year, 0.54 of the ones who miss the first year are out on average between years one and three. Taking off 2% for jobs lost again: Bucharest 1 - 5.7 / 0.54 = 89%, Romania 1 - 12.2 / 0.54 = 77%. The regional sample is small, so a little under it: 88."
     },
     {
       "id": "jobFind.over50",
@@ -371,7 +410,7 @@
       "high": 6,
       "confidence": "estimate",
       "source": "elsby-hobijn-sahin-2013",
-      "note": "55% of the swings come from slower finding (source elsby-hobijn-sahin-2013): the pace falls by about 5.5% when unemployment rises by 10%. Over a year: chance 35 to 33.4%, a fall of about 4%. With 5% more job loss: 1.05 / 0.96 = 1.09, close to the 10% asked for. Read in a search extract, not at the source: (source elsby-hobijn-sahin-2013)."
+      "note": "55% of the swings come from slower finding (source elsby-hobijn-sahin-2013): the pace falls by about 5.5% when unemployment rises by 10%. Over a year: chance 60 to 57.9% or 50 to 48.1%, a fall of about 4%. With 5% more job loss: 1.05 / 0.96 = 1.09, close to the 10% asked for. Read in a search extract, not at the source: (source elsby-hobijn-sahin-2013)."
     },
     {
       "id": "jobFind.payChange",
@@ -478,13 +517,13 @@
     },
     {
       "id": "cost.withParents",
-      "low": 0,
-      "mid": 80,
-      "high": 200,
+      "low": 160,
+      "mid": 240,
+      "high": 310,
       "confidence": "speculative",
-      "source": "pew-parents-2024",
+      "source": "fes-basket-2026",
       "assumption": "a-life-parents-share",
-      "note": "A third of energy (80) and flat costs (75) is about 50 euros, plus about 30 for the shared household. In the US 72% of young adults living with a parent pay something (source pew-parents-2024); no Romanian amount was found. Read in a search extract, not at the source: (source pew-parents-2024)."
+      "note": "All basic costs of such a person: own spending, food, bills and help at home. From the basket for one adult (source fes-basket-2026), in lei: hygiene 180, services 332, health 82, and half of clothing 245, equipment 143, education and culture 72 and holidays 192 = 920 lei = 176 euros, less about 15 for things shared at home = 160: the low value, when parents pay the rest. High: a full share, 256 euros for a second adult plus about 55 for a third of energy (80) and flat costs (75) = 310. Between them 150; in the US 72% of young adults living with a parent pay something (source pew-parents-2024), most not all of it. About half: 160 + 80 = 240. Read in a search extract, not at the source: (source pew-parents-2024)."
     },
     {
       "id": "cost.savedShare",
@@ -635,6 +674,15 @@
       "note": "Home loans outstanding in October 2026: 124.5 billion lei (source bnr-home-loans-oct-2026), about 550,000 borrowers (542,055 in August 2024 (source bnr-mortgage-holders-2024)): 226,000 lei = 42,400 euros at the October rate of 5.34. Against today's price of 110,000 euros: 39%. Borrowers with two loans or a dearer home would change it. Read in a search extract, not at the source: (source bnr-home-loans-oct-2026) (source bnr-mortgage-holders-2024)."
     },
     {
+      "id": "loan.yearsLeft",
+      "low": 12,
+      "mid": 15,
+      "high": 19,
+      "confidence": "estimate",
+      "source": "bnr-stability-report-2025",
+      "note": "All home loans in March 2025: 111 billion lei in 578,618 loans = 191,800 lei each, 1,720 lei a month at 6.7%, given for 22.2 years on average (source bnr-stability-report-2025). At that payment a debt of 191,800 lei is paid off in 175 months = 14.6 years. Check: 39% of 106,000 euros over 15 years at 5.75% is 343 euros a month = 1,790 lei, close to the 1,720. Low and high: judgements; the high one is further away because new loans now run for 30 years."
+    },
+    {
       "id": "loan.debtRate",
       "low": 8,
       "mid": 10.5,
@@ -715,12 +763,12 @@
     {
       "id": "illness.payLoss",
       "low": 0,
-      "mid": 4,
-      "high": 20,
+      "mid": 3,
+      "high": 8,
       "confidence": "speculative",
       "source": "biro-accident-2023",
       "assumption": "a-life-illness-work",
-      "note": "For people who go on working. After a mild accident with 3 to 12 months off in Hungary, pay is 5% lower on return and 2.5% lower one to two years later, compared with what it would have been (source biro-accident-2023). Average income, people who stop included, is 5% lower two years after a sudden hospital stay in the Netherlands (source garcia-gomez-2013). The middle, 4, is between them. How far people differ is a judgement: about one in ten lose nothing, one in ten lose 20% or more. Read in a search extract, not at the source: (source garcia-gomez-2013)."
+      "note": "For people who go on working. After a mild accident with 3 to 12 months off in Hungary, those back at work earned 5.0% less on return, 2.1% less a year later and 2.8% less two years later than without the accident (source biro-accident-2023). The middle, 3, is near the lasting loss. High: the loss on return of the groups hit hardest, 8.3% at 20 to 30 years and 9.4% with less than a year in the job. Low: no loss. That one person in ten is at each end is a judgement. Studies that count people who stopped working are left out, because stopping is a separate number here."
     },
     {
       "id": "illness.stopWork",
@@ -779,12 +827,21 @@
     },
     {
       "id": "death.man80plus",
-      "low": 108,
-      "mid": 115,
-      "high": 124,
+      "low": 94,
+      "mid": 102,
+      "high": 111,
       "confidence": "estimate",
       "source": "eurostat-life-table-bucharest",
-      "note": "Men, from 80: 124 deaths per 1,000 a year in Bucharest-Ilfov, average of 2023 and 2024 (source eurostat-life-table-bucharest), against 124 in Romania (source eurostat-life-table-ro). Eurostat's projection for Romania has the risk 7% lower in 2033, the middle of these years, than in 2025, and 13% lower in 2040 (source eurostat-mortality-projection-2025). Middle: Bucharest with the 2033 fall. Low: with the 2040 fall. High: the higher of today's two rates. One rate covers everyone from 80, so it is too high at 80 and too low at 90."
+      "note": "Men, 80 to 89: 110.9 deaths per 1,000 a year in Bucharest-Ilfov, average of 2023 and 2024 (source eurostat-life-table-bucharest), against 111.3 in Romania (source eurostat-life-table-ro). Eurostat's projection for Romania has the risk 8% lower in 2033, the middle of these years, than in 2025, and 15% lower in 2040 (source eurostat-mortality-projection-2025). Middle: Bucharest with the 2033 fall. Low: with the 2040 fall. High: the higher of today's two rates."
+    },
+    {
+      "id": "death.man90plus",
+      "low": 204,
+      "mid": 217,
+      "high": 240,
+      "confidence": "estimate",
+      "source": "eurostat-life-table-bucharest",
+      "note": "Men from 90. Men of 90 in Bucharest-Ilfov had 3.8 years left on average in 2023 and 2024 (source eurostat-life-table-bucharest), in Romania 3.9 (source eurostat-life-table-ro). One yearly risk that gives those years is 1 / (years + 0.5): 233 per 1,000 in Bucharest-Ilfov, 227 in Romania. Eurostat's projection for Romania has the risk 7% lower in 2033 than in 2025 and 13% lower in 2040 (source eurostat-mortality-projection-2025). Middle: Bucharest with the 2033 fall. Low: with the 2040 fall. High: the projection's own level for 2033 at 90 to 99."
     },
     {
       "id": "death.woman18to29",
@@ -833,12 +890,21 @@
     },
     {
       "id": "death.woman80plus",
-      "low": 89,
-      "mid": 95,
-      "high": 105,
+      "low": 74,
+      "mid": 80,
+      "high": 90,
       "confidence": "estimate",
       "source": "eurostat-life-table-bucharest",
-      "note": "Women, from 80: 103 deaths per 1,000 a year in Bucharest-Ilfov, average of 2023 and 2024 (source eurostat-life-table-bucharest), against 105 in Romania (source eurostat-life-table-ro). Eurostat's projection for Romania has the risk 7% lower in 2033, the middle of these years, than in 2025, and 13% lower in 2040 (source eurostat-mortality-projection-2025). Middle: Bucharest with the 2033 fall. Low: with the 2040 fall. High: the higher of today's two rates. One rate covers everyone from 80, so it is too high at 80 and too low at 90."
+      "note": "Women, 80 to 89: 87.6 deaths per 1,000 a year in Bucharest-Ilfov, average of 2023 and 2024 (source eurostat-life-table-bucharest), against 90.1 in Romania (source eurostat-life-table-ro). Eurostat's projection for Romania has the risk 9% lower in 2033, the middle of these years, than in 2025, and 16% lower in 2040 (source eurostat-mortality-projection-2025). Middle: Bucharest with the 2033 fall. Low: with the 2040 fall. High: the higher of today's two rates."
+    },
+    {
+      "id": "death.woman90plus",
+      "low": 180,
+      "mid": 192,
+      "high": 213,
+      "confidence": "estimate",
+      "source": "eurostat-life-table-bucharest",
+      "note": "Women from 90. Women of 90 in Bucharest-Ilfov had 4.35 years left on average in 2023 and 2024 (source eurostat-life-table-bucharest), in Romania 4.2 (source eurostat-life-table-ro). One yearly risk that gives those years is 1 / (years + 0.5): 206 per 1,000 in Bucharest-Ilfov, 213 in Romania. Eurostat's projection for Romania has the risk 7% lower in 2033 than in 2025 and 13% lower in 2040 (source eurostat-mortality-projection-2025). Middle: Bucharest with the 2033 fall. Low: with the 2040 fall. High: Romania today."
     },
     {
       "id": "parents.motherOlder",
@@ -1277,13 +1343,32 @@
     },
     {
       "id": "ordinary.partnerOver40",
-      "low": 0.8,
-      "mid": 1.3,
-      "high": 2.6,
+      "low": 1.3,
+      "mid": 2,
+      "high": 3,
       "confidence": "speculative",
       "source": "eurostat-census-family-region-2021",
       "assumption": "a-life-partner",
-      "note": "No yearly rate is published. The share living with a partner in Bucharest-Ilfov stays at 63 to 65% from 40 to 64 (source eurostat-census-family-region-2021); with 0.6% of couples parting, 1.1% of single people a year keep it there. Of never-married people in Romania 3 to 4% married in 2024 at 40-44 and 1.5% at 50-54 (source eurostat-first-marriage-rates-ro), and fewer do later. 1.3% lies between, for all ages from 40."
+      "note": "From 40 to 59. No yearly rate is published. The share living with a partner in Bucharest-Ilfov stays at 63 to 65% over these ages (source eurostat-census-family-region-2021). Each year 0.6% of couples part and about 0.4% lose a partner to death; 2.0% of single people a year keep the share there. Cross-check: of never-married people in Romania 3.1% of men and 3.6% of women married in 2024 at 40-44, 2.3 and 2.5% at 45-49, 1.6 and 1.5% at 50-54, about 1% at 55-59 (source eurostat-first-marriage-rates-ro)."
+    },
+    {
+      "id": "ordinary.partnerOver60",
+      "low": 0.2,
+      "mid": 0.5,
+      "high": 1.2,
+      "confidence": "speculative",
+      "source": "eurostat-census-family-region-2021",
+      "assumption": "a-life-partner",
+      "note": "From 60. No yearly rate is published. In Romania 2,280 widowed people married in 2024 (source eurostat-marriages-previous-status-ro), 0.13% of the 1.8 million widowed, and 1,376 never-married people of 60 or over (source eurostat-first-marriages-ro), 0.4% of them; stocks from the 2021 census (source eurostat-census-marital-ro-2021). Low: marriages only. Middle: about twice that, for couples who do not marry. High: the most that fits the census, where the share living with a partner falls from 63% at 60-64 to 52% at 70-74 (source eurostat-census-family-region-2021)."
+    },
+    {
+      "id": "ordinary.partnerWorks",
+      "low": 77,
+      "mid": 81,
+      "high": 86,
+      "confidence": "estimate",
+      "source": "eurostat-regional-employment-rate-2025",
+      "note": "Employment rate at 20 to 64 in the Bucharest region: 81.1% in 2024 and in 2025 (source eurostat-regional-employment-rate-2025). Low: women, 77.0%. High: men, 85.5% in 2025 and 86.1% in 2024."
     },
     {
       "id": "ordinary.jobChange",
@@ -1296,13 +1381,13 @@
     },
     {
       "id": "ordinary.buy",
-      "low": 2,
-      "mid": 4,
-      "high": 6,
+      "low": 9,
+      "mid": 19,
+      "high": 30,
       "confidence": "speculative",
       "source": "ancpi-bucharest-2025",
       "assumption": "a-life-buyers",
-      "note": "30,000 units sold from May to December 2025 (source ancpi-bucharest-2025) = 45,000 a year; x 0.75 homes x 0.5 bought by people without one = 17,000; x 1.7 adults = 29,000 of about 530,000 adults who rent or live with parents = 5.4%, less for buyers from outside: 4. Read in a search extract, not at the source: (source ancpi-bucharest-2025)."
+      "note": "Tenants who could pay for a home and buy one in a year. Units sold: 30,000 from May to December 2025 (source ancpi-bucharest-2025) = 45,000 a year; x 0.75 homes x 0.5 bought by people without one x 1.7 adults = 29,000 of about 530,000 adults who rent or live with parents = 5.4%, less for buyers from outside: 4%. In the life model 20 to 23% of tenants have the deposit and the income for the loan. 4 / 21.5 = 19%. Low: 2 / 23 = 9%. High: 6 / 20 = 30%. Read in a search extract, not at the source: (source ancpi-bucharest-2025)."
     },
     {
       "id": "ordinary.abroadUnder40",
@@ -1316,13 +1401,23 @@
     },
     {
       "id": "ordinary.abroadOver40",
-      "low": 0.4,
-      "mid": 0.52,
-      "high": 0.65,
+      "low": 0.6,
+      "mid": 0.77,
+      "high": 0.97,
       "confidence": "estimate",
       "source": "storia-bucharest-migration-2025",
       "assumption": "a-life-emigration-bucharest",
-      "note": "As for people under 40: Bucharest had 89,000 of Romania's leavers in 2020 to 2024 (source storia-bucharest-migration-2025), 8.4%. In those years 58,040 Romanian citizens aged 40 or more left the country a year (source eurostat-emigrants-by-age): x 8.4% = 4,870 out of 929,399 people of that age in Bucharest (source eurostat-bucharest-ages) = 0.52%. Low: the 52,249 of 2020 give 0.47%, less because more of Bucharest's leavers may be foreigners. High: the whole country in 2024, 67,845 out of 10.53 million = 0.64%. Between 40 and 64 the rate is higher than the average, after 65 much lower. The Eurostat figures were read at the source; the others were read in a search extract, not at the source."
+      "note": "Ages 40 to 59. Bucharest had 89,000 of the 1,060,425 people who left Romania in 2020 to 2024 (source storia-bucharest-migration-2025), 8.4%. In those years 47,231 Romanian citizens aged 40 to 59 left the country a year (source eurostat-emigrants-by-age): x 8.4% = 3,960 out of 513,819 people of that age in Bucharest (source eurostat-bucharest-ages) = 0.77%. Low: the 43,257 of 2020 give 0.71%, less because more of Bucharest's leavers may be foreigners. High: the whole country in 2024, 54,390 out of 5.63 million = 0.97%. The Eurostat figures were read at the source; the other was read in a search extract, not at the source."
+    },
+    {
+      "id": "ordinary.abroadOver60",
+      "low": 0.15,
+      "mid": 0.22,
+      "high": 0.27,
+      "confidence": "estimate",
+      "source": "storia-bucharest-migration-2025",
+      "assumption": "a-life-emigration-bucharest",
+      "note": "As for ages 40 to 59: Bucharest had 8.4% of Romania's leavers in 2020 to 2024 (source storia-bucharest-migration-2025). In those years 10,809 Romanian citizens aged 60 or more left the country a year (source eurostat-emigrants-by-age): x 8.4% = 907 out of 415,580 people of that age in Bucharest (source eurostat-bucharest-ages) = 0.22%. Low: the 8,929 of 2021 give 0.18%, less because more of Bucharest's leavers may be foreigners. High: the whole country in 2024, 13,455 out of 4.90 million = 0.27%. The Eurostat figures were read at the source; the other was read in a search extract, not at the source."
     },
     {
       "id": "ordinary.course",
@@ -1422,12 +1517,12 @@
     {
       "id": "act.raise.pay",
       "low": -3,
-      "mid": 6,
+      "mid": 3,
       "high": 20,
       "confidence": "estimate",
-      "source": "ireland-job-switchers-2024",
+      "source": "us-job-switchers-2026",
       "assumption": "a-life-raise-works",
-      "note": "Ireland 2019-2023: people who changed employer gained 5.9% more than those who stayed (source ireland-job-switchers-2024). OECD: +7.4% at 45-54 and +3.5% at 55-64 for moves by choice (source oecd-career-choices-2024). Middle: 6. Some accept less pay for other reasons, so the low end is below zero; the ends are a judgement. Read in a search extract, not at the source: (source ireland-job-switchers-2024) (source oecd-career-choices-2024)."
+      "note": "The middle person gains less than the average. Medians, United States 2026: 8% for people who changed employer, 5% for those who stayed (source us-job-switchers-2026) = 3 points. Averages: 2 points in France and Italy (source france-italy-job-moves), 5.9 in Ireland (source ireland-job-switchers-2024), 7.4 at 45-54 and 3.5 at 55-64 in the OECD (source oecd-career-choices-2024). Middle 3 with a long upper end gives an average of about 6. Some accept less pay for other reasons, so the low end is below zero; the ends are a judgement. Read in a search extract, not at the source: (source us-job-switchers-2026) (source france-italy-job-moves) (source ireland-job-switchers-2024) (source oecd-career-choices-2024)."
     },
     {
       "id": "act.raise.hours",
@@ -1537,6 +1632,16 @@
       "note": "Free time on a weekday is 4 h 24 min (source ins-free-time-2025); an evening for family is taken as 3 hours of it. In a trial couples were asked for 1.5 hours a week together (source coulter-malouff-2013). Low: a long dinner. High: the whole evening. These hours are a use of free time, not a loss of it: an evening spent as chosen still counts as free time. Read in a search extract, not at the source."
     },
     {
+      "id": "act.together.keepsUp",
+      "low": 28,
+      "mid": 42,
+      "high": 55,
+      "confidence": "speculative",
+      "source": "oscarsson-resolutions-2020",
+      "assumption": "a-life-habit-keeps",
+      "note": "No count of families keeping a weekly evening was found. In a trial in Sweden 55% said they still kept their New Year's resolution after a year (source oscarsson-resolutions-2020). In an older study 40% did after six months and 19% after two years (source cordis-resolutions); halfway as a ratio, square root of 40 x 19 = 28. Middle: (28 + 55) / 2 = 42. Read in a search extract, not at the source."
+    },
+    {
       "id": "act.together.family",
       "low": -4,
       "mid": 4,
@@ -1544,6 +1649,16 @@
       "confidence": "speculative",
       "assumption": "a-life-together-effect",
       "note": "No trial of family evenings was found. Trials of courses for couples raised relationship quality by 0.244 standard deviations (source hawkins-marriage-education-2008), later and larger ones by 0.114 (source hawkins-acf-2022). Average 0.18 x 20 = 3.6 points. Low and high person: 3.6 - 7.7 = -4 and 3.6 + 7.7 = 11. More time together went with lower satisfaction for some women (source shared-time-couples-2015). Read in a search extract, not at the source."
+    },
+    {
+      "id": "act.habit.keepsLater",
+      "low": 55,
+      "mid": 75,
+      "high": 85,
+      "confidence": "speculative",
+      "source": "cncs-volunteer-retention",
+      "assumption": "a-life-habit-keeps",
+      "note": "About 70% of volunteers in a US panel went on from one year to the next, 79% of those giving 12 weeks or more (source cncs-volunteer-retention). Middle: 75, between the two. Low: 54% of all gym memberships last a year (source hfa-gym-retention-2026), new members included. High: members who have stayed longer leave less often, 85 is a judgement. No figure was found for the second and later years alone, or for family evenings. Read in a search extract, not at the source."
     },
     {
       "id": "act.club.hours",
@@ -1720,31 +1835,51 @@
     {
       "id": "act.abroad.cost",
       "low": 1500,
-      "mid": 4000,
+      "mid": 3500,
       "high": 8000,
       "confidence": "speculative",
       "source": "moving-germany-cost-2026",
       "assumption": "a-life-abroad-move-costs",
-      "note": "Guides put the one-off cost for a single person at 3,000 to 8,000 euros (source moving-germany-cost-2026). Built up: travel and moving things 1,000, a month in a temporary room 900, deposit of two months' rent 2 x 890 = 1,780, together 3,680, rounded to 4,000 with first purchases. Low: a shared room and one car or bus trip. High: the top of the guides. Read in a search extract, not at the source."
+      "note": "Guides put the one-off cost for a single person at 3,000 to 8,000 euros (source moving-germany-cost-2026). Built up: travel and moving things 1,000, a month in a temporary room 900, deposit of two months' rent 2 x 710 = 1,420, together 3,320, about 3,500 with first purchases. Low: a shared room and one car or bus trip. High: the top of the guides. Read in a search extract, not at the source."
     },
     {
       "id": "act.abroad.job",
-      "low": 58,
-      "mid": 72,
-      "high": 80,
+      "low": 45,
+      "mid": 55,
+      "high": 64,
       "confidence": "estimate",
-      "source": "oecd-talent-abroad-2019",
-      "note": "68% of Romanian-born people of working age in OECD countries had a job in 2015/16, 75% of those who had found it before leaving (source oecd-talent-abroad-2019). Middle: (68 + 75) / 2 = 71.5, rounded to 72. Check: 74.5% of citizens of other EU countries aged 20 to 64 worked in 2025, by where Romanians live (Italy 70.1, Germany 80.5, Spain 74.4) (source eurostat-employment-citizenship-2025); they have mostly been there longer. High: Germany, 80. Low: 57.8% of all recent migrants in the EU (source oecd-imo-2025-recent-migrants). No figure for exactly one year was found. The Eurostat figures were read at the source; the others were read in a search extract, not at the source."
+      "source": "eurostat-first-job-2021",
+      "note": "People born in another EU country who have worked or are still looking, 2021: 40% in Italy, 40% in Germany and 46% in Spain had their first paid job in less than 3 months, and 65%, 56% and 62% in less than 6 (source eurostat-first-job-2021). With France, Austria and Belgium, by where Romanians live: 45% and 64%. Middle: halfway, 55. Check: within a year it was 76%, and 68% of Romanian-born people of working age had a job in 2015/16 (source oecd-talent-abroad-2019). People who never worked there are left out, and many in Germany did not answer. The Eurostat figures were read at the source; the other was read in a search extract, not at the source."
     },
     {
-      "id": "act.abroad.pay",
-      "low": 0.95,
-      "mid": 1.45,
-      "high": 2.1,
-      "confidence": "speculative",
+      "id": "act.abroad.typicalPay",
+      "low": 1640,
+      "mid": 1850,
+      "high": 2040,
+      "confidence": "estimate",
       "source": "eurostat-net-earnings-2025",
-      "assumption": "a-life-abroad-average",
-      "note": "Net pay of a single person on the average wage, 2025: Italy 27,788, Germany 36,535, Spain 27,041, France 32,346, Austria 42,347, Belgium 36,414, Netherlands 40,793, Ireland 47,027 euros a year (source eurostat-net-earnings-2025); by where Romanians live 31,832, or 2,653 a month, plus 3% for 2026 = 2,732. Less 25% (immigrants earn 34% less at entry, 21% less after five years (source oecd-imo-2025-earnings-gap)): 2,049. Bucharest: 7,283 lei (source ins-bucharest-pay-aug-2026) = 1,398 euros. 2,049 / 1,398 = 1.47, rounded to 1.45. Low: a graduate on 1.3 times the Bucharest average who works below their level for 1,750, between net pay on 50% and 67% of the average wage there: 1,750 / 1,817 = 0.96. High: a low-paid worker on 950 in Bucharest who earns the net pay on 67% of the average wage there, 2,040: 2.1. The Eurostat figures were read at the source; the others were read in a search extract, not at the source."
+      "assumption": "a-life-abroad-pay",
+      "note": "Net pay of a single person, 2025, by where Romanians live: 19,120 euros a year on 50% of the average wage there and 23,770 on 67% (source eurostat-net-earnings-2025); per month and plus 3% for 2026: 1,640 and 2,040. What Romanians earn before tax: in Germany the median is 2,762 a month (source iw-pay-nationality-2026), 57% of the average wage of 58,008 a year; in Italy permanent employees from outside the EU get 21,711 a year (source italy-foreign-workers-2026), 54%; in Spain workers from other EU countries earn 7.7% less than the average (source ine-pay-nationality-2022) of 29,540 (source ine-pay-2024), 78%, a mean with richer nationalities in it. By where Romanians live about 60%: 1,640 + 10 / 17 x 400 = 1,875, rounded down to 1,850. The figures for Romanians and foreigners were read in a search extract, not at the source."
+    },
+    {
+      "id": "act.abroad.payPass",
+      "low": 16,
+      "mid": 30,
+      "high": 41,
+      "confidence": "speculative",
+      "source": "hirsch-premigration-2013",
+      "assumption": "a-life-abroad-pay",
+      "note": "Men who moved to Germany from Poland, Romania and the former Soviet Union, 2,247 people, 1980 to 2007: 10% more pay before the move went with 3.0% more pay in Germany, and 1.6% more when people with the same education are compared (source hirsch-premigration-2013). Middle: 30, because own pay here includes education. Low: 16. High: those from Romania after 15 years or more, 0.244 + 0.168 = 0.41. They were ethnic Germans, and pay before the move was worked out from their job, not asked."
+    },
+    {
+      "id": "act.abroad.paySpread",
+      "low": -20,
+      "mid": 0,
+      "high": 40,
+      "confidence": "speculative",
+      "source": "eurostat-pay-quantiles-2022",
+      "assumption": "a-life-abroad-pay",
+      "note": "Middle: the typical pay itself. Low: a tenth of all full-time employees there earned less than 49% of the average wage in 2022 (source eurostat-pay-quantiles-2022), which is 1,640 net, 11% below 1,850; migrants are more often in the lowest-paid jobs, so 20% below. High: the net pay on the average wage there, 2,730 euros (source eurostat-net-earnings-2025), is 48% above 1,850; part of that comes from people's own position, which is counted separately, so 40%. No spread for Romanians alone was found."
     },
     {
       "id": "act.abroad.living",
@@ -1758,13 +1893,23 @@
     },
     {
       "id": "act.abroad.rent",
-      "low": 1.2,
-      "mid": 1.5,
-      "high": 1.9,
+      "low": 0.85,
+      "mid": 1.2,
+      "high": 1.5,
       "confidence": "speculative",
       "source": "eurostat-city-rents-2026",
       "assumption": "a-life-abroad-average",
-      "note": "Capitals 2026 (for the Netherlands The Hague), by where Romanians live: one bedroom 1,398 euros against 720 in Bucharest = 1.94, two bedrooms 1,815 against 1,050 = 1.73 (source eurostat-city-rents-2026), average 1.84. Whole countries, asking rent per square metre 2026: Germany 9.00 (source immoscout-rents-q1-2026), Italy 15.09 (source gpg-italy-rents-2026), Spain 15.10 (source idealista-spain-rents-2026), together about 13, against 10.8 in Bucharest (source rentumo-rents-dec-2026): 1.2. Middle: the average of both, 1.5. Low: the countries. High: one bedroom in a capital. The Eurostat figures were read at the source; the others were read in a search extract, not at the source."
+      "note": "Compared with 593 euros for a two-room flat in Bucharest (source storia-rent-2026). A room in a shared flat, 2026: Italy 575 (source italy-room-rents-2026), Germany 510 (source germany-room-rents-2026), Spain 425 (source spain-room-rents-2026), by where Romanians live 517: 0.87. A flat of one's own: capitals 1.84 times Bucharest (source eurostat-city-rents-2026); whole countries, asking rent per square metre, Germany 9.00 (source immoscout-rents-q1-2026), Italy 15.09 (source gpg-italy-rents-2026), Spain 15.10 (source idealista-spain-rents-2026), about 13 against 10.8 (source rentumo-rents-dec-2026), 1.2 times; average 1.5. Middle: half share, half do not, 1.2. The Eurostat figures were read at the source; the others were read in a search extract, not at the source."
+    },
+    {
+      "id": "act.abroad.letFlat",
+      "low": 13,
+      "mid": 29,
+      "high": 63,
+      "confidence": "speculative",
+      "source": "eurostat-home-owners-2021",
+      "assumption": "a-life-let-flat",
+      "note": "Homes in Bucharest-Ilfov where the owner does not live, 2021: 56,853 let to a tenant (source eurostat-home-owners-2021) and 298,184 empty (source eurostat-empty-homes-2021), so 16% of the two are let. A let flat brings about 85% of the rent: tax is 10% of 80% of the rent, 8% (source anaf-rent-tax-2026), and one month in twelve without a tenant takes another 8%. Low: 0.16 x 85 = 13. High: three in four owners let, 0.75 x 85 = 63. Middle: square root of 13.6 x 63 = 29. Building costs are not in it. The Eurostat figures were read at the source; the other was read in a search extract, not at the source."
     },
     {
       "id": "act.abroad.returns",
@@ -1793,7 +1938,7 @@
       "confidence": "speculative",
       "source": "ambrosini-returnees-2012",
       "assumption": "a-life-return-pay",
-      "note": "People who came back to Romania earned 0.084 log points more than those who never left, about 8.8%, with age, education, gender and family held equal, 2003 data (source ambrosini-returnees-2012). In Estonia it was 12% right after the return and 7.1% after three years (source estonia-return-premium-2016). Middle: (8.8 + 7.1) / 2 = 8. No correction for who comes back: it raised the figure in Romania, to 0.16, but cut it elsewhere, from 24% to 16% (source wahba-return-selection-2015). Range between people: 20 points either way, a judgement; 44% of returned graduates work below their level, against 19% of those who stayed (source oecd-romania-return-2019). The figures from the IZA paper were read at the source; the others were read in a search extract, not at the source."
+      "note": "People who came back to Romania earned 0.084 log points more than those who never left, about 8.8%, with age, education, gender and family held equal, 2003 data (source ambrosini-returnees-2012). In Estonia it was 12% right after the return and 7.1% after three years (source estonia-return-premium-2016). Middle: (8.8 + 7.1) / 2 = 8. No correction for who comes back: it raised the figure in Romania, to 0.16, but cut it elsewhere, from 24% to 16% (source wahba-return-selection-2015). It is counted on what the person would earn in Bucharest, not on the pay abroad. Range between people: 20 points either way, a judgement; 44% of returned graduates work below their level, against 19% of those who stayed (source oecd-romania-return-2019). The figures from the IZA paper were read at the source; the others were read in a search extract, not at the source."
     }
   ],
   "droppedActions": []

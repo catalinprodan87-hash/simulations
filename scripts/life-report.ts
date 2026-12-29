@@ -91,6 +91,7 @@ function factsOf(lived: Lived[], ctx: LifeContext): Record<string, number> {
     ill55: ill(55, 65), ill65: ill(65, 75), ill75: ill(75, 85), ill85: ill(85, 200),
     paired35: paired(35, 45), paired45: paired(45, 65), paired65: paired(65, 200),
     ownStart: share(first, owns), ownEnd: share(last.filter((v) => !v.abroad), owns), buys: share(tenants, ([, b]) => !b.abroad && owns(b)),
+    couldBuy: share(lived.flatMap((l) => l.views.slice(0, -1).map((v, i) => [v, l.couldBuy[i]] as const)).filter(([v]) => !v.abroad && !owns(v)), ([, could]) => could),
     stillWithParents: share(parents, (l) => l.views[END].home.tenure === 'parents' && !l.views[END].abroad),
     abroad: share(last, (v) => v.abroad), leaveWorking: movers((v) => v.work.status !== 'retired'), leaveRetired: movers((v) => v.work.status === 'retired'),
     savedStart: middle(first.map((v) => v.money.savings)), savedEnd: middle(last.map((v) => v.money.savings)), savedMean: mean(last.map((v) => v.money.savings)),
@@ -161,7 +162,7 @@ const n0 = (v: number) => (Number.isFinite(v) ? Math.round(v).toLocaleString('en
 const n1 = (v: number) => (Number.isFinite(v) ? v.toFixed(1) : '–');
 const pct = (v: number) => (Number.isFinite(v) ? `${n0(v)}%` : '–');
 const pct1 = (v: number) => (Number.isFinite(v) ? `${v.toFixed(1)}%` : '–');
-const euros = (v: number) => `${v < 0 ? '-' : ''}€${n0(Math.abs(Math.round(v / (Math.abs(v) >= 1000 ? 100 : 10)) * (Math.abs(v) >= 1000 ? 100 : 10)))}`;
+const euros = (v: number) => `${v <= -5 ? '-' : ''}€${n0(Math.abs(Math.round(v / (Math.abs(v) >= 1000 ? 100 : 10)) * (Math.abs(v) >= 1000 ? 100 : 10)))}`;
 /** Columns after the first hold numbers, unless `text` says they hold words. */
 const table = (head: string[], rows: string[][], text = false) => [head, head.map((_, i) => (i === 0 || text ? '---' : '---:')), ...rows].map((r) => `| ${r.join(' | ')} |`).join('\n');
 
@@ -232,7 +233,7 @@ ${table(['Trait', 'Share', 'After'], [
     ['Savings: middle / average', `${euros(results[0].facts.savedStart)} / ${euros(results[0].facts.savedMeanStart)}`, 'survey of 2026, whole country'],
   ], true)}
 
-Left out: about ${n0(100 * leftOut)}% of adults, aged 25 to 54, who neither work, look for work, study nor are retired. The questions of the app have no answer for them. Everyone starts without a long illness, because the app does not ask.
+Left out: about ${n0(100 * leftOut)}% of adults, aged 25 to 54, who neither work, look for work, study nor are retired. The questions of the app have no answer for them. ${some((c) => c.ill === true)} start with a long-lasting illness, by age as in Romania. Nobody told what they pay for their home, so the usual rent and loan count.
 
 ## Does what happens match what goes in?
 
@@ -247,18 +248,19 @@ ${table(['', ...heads, 'Known'], [
     ['Deaths a year per 1,000 adults, first year', ...f('deaths', n1), '13.5 (Eurostat 2024)'],
     ['Out of work, average 2027 to 2040', ...f('out', pct1), `the city's own: ${f('outCity', pct1).join(', ')}`],
     ['The same without today\'s students', ...f('outOld', pct1), 'the same'],
-    ['Students with work one to three years after they finish', ...f('graduates', pct), '73% (Romania 2025; 84% with a degree)'],
-    ['With a long illness in 2040, at 55 to 64', ...f('ill55', pct), '22% (cities 2025)'],
-    ['at 65 to 74', ...f('ill65', pct), '48%'],
-    ['at 75 to 84', ...f('ill75', pct), '64%'],
-    ['at 85 and over', ...f('ill85', pct), '82%'],
+    ['Students with work one to three years after they finish', ...f('graduates', pct), '92% in the region, 86% in Romania (2022 to 2025)'],
+    ['With a long illness in 2040, at 55 to 64', ...f('ill55', pct), '32% (Romania, between 2023 and 2025); cities 2025: 22%'],
+    ['at 65 to 74', ...f('ill65', pct), '59%; 48%'],
+    ['at 75 to 84', ...f('ill75', pct), '77%; 64%'],
+    ['at 85 and over', ...f('ill85', pct), 'cities 82%'],
     ['With a partner in 2040, at 35 to 44', ...f('paired35', pct), '62% (census 2021)'],
     ['at 45 to 64', ...f('paired45', pct), '64%'],
     ['at 65 and over', ...f('paired65', pct), '46%'],
     ['Own their home in 2040 (2026: ' + pct(results[0].facts.ownStart) + ')', ...f('ownEnd', pct), ''],
-    ['Tenants and people with parents who buy, a year', ...f('buys', pct1), `${n0(ctx.numbers['ordinary.buy'].mid)}% (\`ordinary.buy\`)`],
+    ['Years in which tenants and people with parents could pay for a home', ...f('couldBuy', pct1), '20 to 23% is what `ordinary.buy` was set with'],
+    ['Tenants and people with parents who buy, a year', ...f('buys', pct1), 'about 4% (sales of 2025)'],
     ['Lived with parents in 2026 and still do in 2040', ...f('stillWithParents', pct), 'about 10% live with parents at 35 to 44'],
-    ['Move abroad a year, not retired', ...f('leaveWorking', pct1), '1.5% under 40, about 0.7% at 40 to 64'],
+    ['Move abroad a year, not retired', ...f('leaveWorking', pct1), '1.5% under 40, 0.8% at 40 to 59'],
     ['Move abroad a year, retired', ...f('leaveRetired', pct1), 'about 0.2%'],
     ['Saved in the first year, middle worker, of income', ...f('savingWorker', pct), '9% (Romania 2020)'],
     ['Saved in the first year, all together, of income', ...f('savingAll', pct), '-0.4% (Romania 2025)'],
