@@ -3,6 +3,10 @@
  * Someone who lives in Titan and never moves lives the life of version 1, to the last cent and word. version1.json holds the test
  * numbers and city numbers of that day and a fingerprint of 36 lives in each future, made with the code of version 1 (commit 81a27ab).
  * Moves abroad are left out: they now earn a pension there.
+ *
+ * Some of these lives differ from version 1, because a rule of it was wrong. Each has its new fingerprint, and in `changed` the first
+ * year that differs and why. The rules corrected:
+ * 1. What a year offers is judged by the state the reader saw, before pay moves and before last year's course has ended.
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -16,7 +20,7 @@ import { TEST_VALUES } from './testNumbers';
 type Frozen = {
   numbers: Record<string, [number, number, number]>;
   worlds: Record<FutureId, CityWorld>;
-  lives: { character: Omit<Character, 'place'>; seed: string; choices: Choices; lived: Record<FutureId, string> }[];
+  lives: { character: Omit<Character, 'place'>; seed: string; choices: Choices; lived: Record<FutureId, string>; changed?: Partial<Record<FutureId, string>> }[];
 };
 const v1 = JSON.parse(readFileSync('tests/life/version1.json', 'utf8')) as Frozen;
 

@@ -82,6 +82,20 @@ export function movePlan(run: Run, s: State, to: PlaceId): MovePlan | string {
   return typeof plan === 'string' ? plan : { sale, buy: plan };
 }
 
+/** What is sold and what is bought when someone moves, sells or buys. */
+export type Deal = { sale?: ReturnType<typeof saleOf>; buy?: BuyPlan };
+
+/** The home deal an action stands for, for someone who can do it; nothing for every other action. */
+export function dealFor(run: Run, s: State, id: ActionId): Deal {
+  if (id === 'sell') return { sale: saleOf(run, s) };
+  if (id === 'buy') {
+    const buy = buyPlan(run, s);
+    return typeof buy === 'string' ? {} : { buy };
+  }
+  const plan = isMove(id) && owns(s) ? movePlan(run, s, placeOf(id)) : {};
+  return typeof plan === 'string' ? {} : plan;
+}
+
 /** The rent a tenant would pay in year i in another neighbourhood: the same kind of flat, so it changes as the usual rents do. */
 const rentThere = (run: Run, s: State, to: PlaceId, i: number) => (rentIn(run, s, i) * run.n(`rent.${to}`)) / run.n(`rent.${s.place}`);
 
@@ -111,12 +125,11 @@ function whyNotMove(run: Run, s: State, id: MoveId): No | string | null {
 }
 
 /** Moving to another neighbourhood. The flat stays the same kind: as large, and as much dearer or cheaper than usual, as the one before. */
-function moveTo(run: Run, s: State, to: PlaceId, ev: Events) {
+function moveTo(run: Run, s: State, to: PlaceId, { sale, buy: plan }: Deal, ev: Events) {
   const from = s.place;
   const refs = moveRefs(s, to);
   let text: string;
-  if (owns(s)) {
-    const { sale, buy: plan } = movePlan(run, s, to) as MovePlan;
+  if (sale && plan) {
     s.savings += sale.price - s.balance - plan.deposit;
     s.oneOff += sale.fees + plan.fees;
     Object.assign(s, { place: to, spot: 'bought', tenure: plan.loan > 0 ? 'loan' : 'own', balance: plan.loan, payment: plan.payment, insulated: false });
@@ -291,14 +304,11 @@ export function finishCourse(run: Run, s: State) {
   s.gain.course = renew(s.gain.course, run.n('act.course.learning'));
 }
 
-export function buy(run: Run, s: State): BuyPlan | null {
-  const plan = buyPlan(run, s);
-  if (typeof plan === 'string') return null;
+export function buy(run: Run, s: State, plan: BuyPlan): void {
   s.savings -= plan.deposit;
   s.oneOff += plan.fees;
   s.size = familySize(run, s);
   Object.assign(s, { tenure: plan.loan > 0 ? 'loan' : 'own', spot: 'bought', cheaper: false, balance: plan.loan, payment: plan.payment, homeOurs: s.partner });
-  return plan;
 }
 
 /**
@@ -343,8 +353,8 @@ export function startWorkingLife(run: Run, s: State) {
 
 export type Outcome = 'worked' | 'failed';
 
-/** Do it. 'child' and looking for another kind of work while out of work are drawn with the year's luck in step.ts. */
-export function act(run: Run, s: State, id: ActionId, ev: Events): Outcome {
+/** Do it; a home is sold and bought as `deal` says. 'child' and looking for another kind of work while out of work are drawn with the year's luck in step.ts. */
+export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = dealFor(run, s, id)): Outcome {
   const { n } = run;
   const { i } = s;
   /** The amounts told are those the reader sees next year. */
@@ -355,7 +365,7 @@ export function act(run: Run, s: State, id: ActionId, ev: Events): Outcome {
   if (cost && id !== 'abroad' && id !== 'back') s.oneOff += n(cost);
   if (lessFree(id)) s.onceHours += n(HOURS[id]!);
   if (isMove(id)) {
-    moveTo(run, s, placeOf(id), ev);
+    moveTo(run, s, placeOf(id), deal, ev);
     return 'worked';
   }
 
@@ -411,7 +421,8 @@ export function act(run: Run, s: State, id: ActionId, ev: Events): Outcome {
       say(`You work from home about ${plain(n('act.remote.days'))} days a week.`, 'act.remote.works', 'act.remote.days');
       return 'worked';
     case 'buy': {
-      const plan = buy(run, s)!;
+      const plan = deal.buy!;
+      buy(run, s, plan);
       say(
         plan.loan > 0
           ? `You buy a flat for about ${eur(plan.price)}, with ${eur(plan.deposit)} of your own and a loan that costs ${eur(plan.payment)} a month.`
@@ -421,7 +432,7 @@ export function act(run: Run, s: State, id: ActionId, ev: Events): Outcome {
       return 'worked';
     }
     case 'sell': {
-      const sale = saleOf(run, s);
+      const sale = deal.sale!;
       s.savings += sale.price - s.balance;
       s.oneOff += sale.fees;
       toRent(s);

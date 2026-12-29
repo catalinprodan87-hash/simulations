@@ -11,7 +11,7 @@ import { aroundAverage, quantile } from '../luck';
 import type { ActionId } from '../numbers';
 import type { EventKind, Ref, YearRecord } from '../types';
 import { about, city, eur, monthly, numbers, percent } from '../words';
-import { KIND_WORDS, act, buy, changeEmployer, changeKind, comeBack, finishCourse, goAbroad, newJob, startWorkingLife, toRent, whyNot } from './act';
+import { KIND_WORDS, act, buy, buyPlan, changeEmployer, changeKind, comeBack, dealFor, finishCourse, goAbroad, newJob, startWorkingLife, toRent, whyNot } from './act';
 import {
   abroadId, conceiveChance, conceiveId, deathChance, deathIds, dyingChance, findId, finding, illnessChance, illnessId, lossChance, ordinaryBirth, partnerChance, partnerId, partnerLossChance,
   partnerSeeks, separationChance, separationId,
@@ -28,6 +28,9 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
   const { i } = s;
   // Sentences are only written for the reader's own life.
   const say: Say | undefined = ev && ((kind, turning, text, refs) => void ev.push({ kind, turning, text, refs }));
+  // What the reader chose is judged, and a home deal worked out, as they saw it: before pay moves and before last year's course ends.
+  const why = choice ? whyNot(run, s, choice) : null;
+  const deal = choice && !why ? dealFor(run, s, choice) : undefined;
   s.oneOff = 0;
   s.onceHours = 0;
   const keep = 1 - n('level.fade') / 100;
@@ -48,14 +51,13 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
   /** Out of work and looking for another kind: decided by this year's search, below. */
   let another = false;
   if (choice) {
-    const why = whyNot(run, s, choice);
     if (why) {
       action = { id: choice, result: 'notPossible' };
       say?.('action', true, `What you chose in ${yearOf(i)} was not possible: ${why.text.charAt(0).toLowerCase()}${why.text.slice(1)}`, why.refs);
     } else {
       did = choice;
       another = choice === 'switch' && s.status === 'out';
-      action = { id: choice, result: another || choice === 'child' ? 'failed' : act(run, s, choice, ev) };
+      action = { id: choice, result: another || choice === 'child' ? 'failed' : act(run, s, choice, ev, deal) };
     }
   }
   if (run.ordinary) ordinaryYear(run, s, did);
@@ -137,8 +139,11 @@ function ordinaryYear(run: Run, s: State, did: ActionId | undefined) {
     finishCourse(run, s);
   }
   if (free('raise') && did !== 'switch' && s.status === 'working' && d('jobChange', i) < n('ordinary.jobChange') / 100) changeEmployer(run, s);
-  // The rate is that of people who could pay for a home; `buy` does nothing for the others.
-  if (free('buy') && did !== 'sell' && !s.abroad && !owns(s) && d('ordinaryBuy', i) < n('ordinary.buy') / 100) buy(run, s);
+  // The rate is that of people who could pay for a home; the others have no plan.
+  if (free('buy') && did !== 'sell' && !s.abroad && !owns(s) && d('ordinaryBuy', i) < n('ordinary.buy') / 100) {
+    const plan = buyPlan(run, s);
+    if (typeof plan !== 'string') buy(run, s, plan);
+  }
   // The rate is that of adults with their parents who could pay for a rented flat.
   if (free('moveOut') && s.tenure === 'parents' && d('leaveParents', i) < n('ordinary.leaveParents') / 100 && whyNot(run, s, 'moveOut') === null) act(run, s, 'moveOut', undefined);
   if (s.abroad) {
