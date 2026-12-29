@@ -3,7 +3,8 @@ import { PLACE_NAMES } from '../life/numbers';
 import type { HomeSpot, MapInput } from '../life/types';
 import type { MapYear } from './props';
 
-const SPOT: Record<HomeSpot, string> = { start: 'the flat you started in', cheaper: 'a cheaper flat', bought: 'the flat you bought' };
+const SPOT: Record<HomeSpot, string> = { start: 'the flat you started in', cheaper: 'a flat you rent', bought: 'the flat you bought' };
+const homeWords = ({ tenure, spot, cheaper }: MapInput['view']['home']) => (tenure === 'parents' ? "your parents' home" : cheaper ? 'a cheaper flat' : SPOT[spot]);
 
 function household({ partner, children }: MapInput['view']['household']): string {
   const kids = children.length ? `${children.length} ${children.length === 1 ? 'child' : 'children'}` : '';
@@ -25,7 +26,7 @@ export function describeMap(place: Place, input: MapYear): string {
   const by = place.stop.kind;
   const out = [`A map of ${place.name} in ${year}.`];
   if (view.abroad) out.push('You live abroad. The map shows the home you left, with its windows dark.');
-  else out.push(`Your home is yellow: ${SPOT[view.home.spot]}.`, household(view.household));
+  else out.push(`Your home is yellow: ${homeWords(view.home)}.`, household(view.household));
   if (commute(input, by)) out.push(`A yellow line shows your way to ${view.work.status === 'student' ? 'classes' : 'work'}, by ${by}.`);
   else if (!view.abroad && view.work.status === 'working') out.push('You work from home part of the week.');
   if (without) out.push(without.abroad ? 'Without your changes you would live abroad.' : 'A dashed outline shows where you would live without your changes.');

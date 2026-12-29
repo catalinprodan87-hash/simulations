@@ -302,7 +302,7 @@ export const placeOf = (id: MoveId): PlaceId => id.slice('move-'.length) as Plac
 /** The number ids an action needs of its own; they may be missing only when the action is dropped. */
 export const actionNumberIds = (action: string): LifeNumberId[] => LIFE_NUMBER_IDS.filter((id) => id.startsWith(`act.${action}.`));
 
-/** Example spots in each neighbourhood: where you start, a cheaper flat, a flat you buy. 'abroad' keeps the map on the last one. */
+/** Example spots in each neighbourhood: the home you started in ('start', only as long as you live in that one), any flat you rent after it ('cheaper'), a flat you buy ('bought'). Abroad the map stays on the last one. */
 export const HOME_SPOTS = ['start', 'cheaper', 'bought'] as const;
 export type HomeSpot = (typeof HOME_SPOTS)[number];
 

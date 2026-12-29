@@ -145,7 +145,7 @@ function moveTo(run: Run, s: State, to: PlaceId, { sale, buy: plan }: Deal, ev: 
   } else {
     s.oneOff += run.n('act.smaller.cost');
     if (s.ownRent !== null) s.ownRent *= run.n(`rent.${to}`) / run.n(`rent.${from}`);
-    s.place = to;
+    Object.assign(s, { place: to, spot: 'cheaper' });
     text = `You move to ${PLACE_NAMES[to]} and rent a flat there for ${about(rentIn(run, s, next(s.i)))} a month.`;
   }
   ev?.push({ kind: 'action', text, turning: false, refs });
