@@ -78,7 +78,7 @@ const METHOD: [string, string[]][] = [
       'How often a couple in them has a child follows the woman’s age and the children the couple already has.',
       'These lives never move to another neighbourhood on their own: people do move within Bucharest, but where to is not published.',
       // The same figure as CLEAR_GAP in the suggestions; a test holds the two together.
-      'A change is suggested only when it helps at least 5 more of the 100 lives than it hurts. You can still choose any other.',
+      'A change is suggested only when it helps at least 5 more of the 100 lives than it hurts. At most one of the up to three suggestions is a move to another neighbourhood, and between equal results the change that is larger on average comes first. You can still choose any other.',
       'It is a possible life, not advice. Nothing you enter leaves the page.',
     ],
   ],

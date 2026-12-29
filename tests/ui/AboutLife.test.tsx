@@ -89,7 +89,7 @@ describe('How a life is calculated', () => {
       'These lives also make ordinary decisions, as often as people do, and can die. The app says how many did.',
       'How often a couple in them has a child follows the woman’s age and the children the couple already has.',
       'with the change and without it, with the same luck',
-      `A change is suggested only when it helps at least ${CLEAR_GAP} more of the 100 lives than it hurts.`,
+      `A change is suggested only when it helps at least ${CLEAR_GAP} more of the 100 lives than it hurts. At most one of the up to three suggestions is a move to another neighbourhood, and between equal results the change that is larger on average comes first.`,
       'It is a possible life, not advice.',
       'Nothing you enter leaves the page.',
     ])

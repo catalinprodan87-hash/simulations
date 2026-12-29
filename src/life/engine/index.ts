@@ -94,6 +94,11 @@ export type Tried = {
   tally: Tally;
   byMatter: Partial<Record<Matter, Tally>>;
   /**
+   * The average change over the 100 lives and over everything that matters to this person, in units of the smallest change that counts
+   * (LITTLE), so that euros, hours and points can be added up. Above zero = closer. Only `best` uses it, between equal results.
+   */
+  change: number;
+  /**
    * Average difference in savings in 2040 (euros of 2026, rounded for reading; below zero = less saved or more owed), over the lives
    * that reach 2040. It shows the other side of buying and selling: a deposit and the sale of a home move money between savings
    * and the home, so the money score leaves them out.
@@ -105,6 +110,8 @@ export type Tried = {
 export type Pair = {
   /** For each thing that matters: 1 closer, -1 further away, 0 little change, null when it means nothing for this life. */
   changes: Partial<Record<Matter, 1 | 0 | -1 | null>>;
+  /** The size of each change in units of the smallest one that counts; 0 when the thing means nothing for this life. */
+  sizes: Partial<Record<Matter, number>>;
   /** Difference in savings in 2040, for lives that reach it. */
   saved: number | null;
 };
@@ -120,11 +127,14 @@ export function pairs(life: Life, ctx: LifeContext, choices: Choices, year: Year
     const b = can ? ahead(life.character, ctx, `${life.seed}~${k}`, from, action) : a;
     const [endA, endB] = [a.at(-1), b.at(-1)];
     const changes: Pair['changes'] = {};
+    const sizes: Pair['sizes'] = {};
     for (const m of matters) {
-      const change = changeIn(m, a, b, ctx.numbers[LITTLE[m]].mid);
-      changes[m] = change === null ? null : change > 0 ? 1 : change < 0 ? -1 : 0;
+      const little = ctx.numbers[LITTLE[m]].mid;
+      const mean = meanChange(m, a, b);
+      changes[m] = mean === null ? null : Math.abs(mean) < little || mean === 0 ? 0 : mean > 0 ? 1 : -1;
+      sizes[m] = mean === null || little <= 0 ? 0 : mean / little;
     }
-    return { changes, saved: endA?.year === LAST_YEAR && endB?.year === LAST_YEAR ? endB.money.savings - endA.money.savings : null };
+    return { changes, sizes, saved: endA?.year === LAST_YEAR && endB?.year === LAST_YEAR ? endB.money.savings - endA.money.savings : null };
   });
 }
 
@@ -134,19 +144,21 @@ export function tryAction(life: Life, ctx: LifeContext, choices: Choices, year: 
   const byMatter: Partial<Record<Matter, Tally>> = {};
   const tally = none();
   const saved: number[] = [];
+  let sizes = 0;
   const all = pairs(life, ctx, choices, year, action, matters);
   // Work means nothing to someone who is retired in all 100 lives: no result rather than "changed little".
   for (const m of matters) if (all.some((p) => p.changes[m] !== null)) byMatter[m] = none();
   for (const pair of all) {
     if (pair.saved !== null) saved.push(pair.saved);
     count(tally, matters.reduce((sum, m) => sum + (pair.changes[m] ?? 0), 0));
+    sizes += matters.reduce((sum, m) => sum + (pair.sizes[m] ?? 0), 0);
     for (const m of matters) if (byMatter[m]) count(byMatter[m], pair.changes[m] ?? 0);
   }
-  return { tally, byMatter, savings: saved.length > 0 ? rounded(saved.reduce((a, b) => a + b) / saved.length) : 0 };
+  return { tally, byMatter, change: matters.length > 0 ? sizes / all.length / matters.length : 0, savings: saved.length > 0 ? rounded(saved.reduce((a, b) => a + b) / saved.length) : 0 };
 }
 
-/** Average difference in a score over the years in which it applies to both lives; 0 when smaller than `little`, null without such years. */
-function changeIn(m: Matter, without: LifeView[], withIt: LifeView[], little: number): number | null {
+/** Average difference in a score over the years in which it applies to both lives; null without such years. */
+function meanChange(m: Matter, without: LifeView[], withIt: LifeView[]): number | null {
   let sum = 0;
   let years = 0;
   for (let y = 0; y < Math.min(without.length, withIt.length); y++) {
@@ -156,7 +168,5 @@ function changeIn(m: Matter, without: LifeView[], withIt: LifeView[], little: nu
     sum += b - a;
     years++;
   }
-  if (years === 0) return null;
-  const mean = sum / years;
-  return Math.abs(mean) >= little && mean !== 0 ? mean : 0;
+  return years === 0 ? null : sum / years;
 }

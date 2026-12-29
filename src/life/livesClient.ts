@@ -11,7 +11,7 @@ import { answer, best, type Question } from './suggest';
 import type { Character, Choices, Hundred, Life, LifeContext, Suggestion, Tally } from './types';
 import { lifeContext } from './world';
 
-export type TriedAction = { tally: Tally; byMatter: Suggestion['byMatter']; savings: number };
+export type TriedAction = { tally: Tally; byMatter: Suggestion['byMatter']; change: number; savings: number };
 
 /**
  * Results are remembered. When `suggest` moves on to another year (or another life or other earlier choices), questions about the

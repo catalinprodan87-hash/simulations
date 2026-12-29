@@ -23,7 +23,7 @@ const RAISE: Suggestion = { id: 'raise', tally: t(30, 10), byMatter: { money: t(
 function fake(over: Partial<LivesClient> = {}) {
   return {
     suggest: vi.fn(async () => [COURSE, RAISE]),
-    tryIn: vi.fn(async (): Promise<TriedAction> => ({ tally: t(3, 61), byMatter: { money: t(3, 61), work: t(0, 0) }, savings: -4000 })),
+    tryIn: vi.fn(async (): Promise<TriedAction> => ({ tally: t(3, 61), byMatter: { money: t(3, 61), work: t(0, 0) }, change: -1, savings: -4000 })),
     hundred: vi.fn(),
     dispose: vi.fn(),
     ...over,
@@ -88,6 +88,7 @@ describe('the suggestions', () => {
     expect(text).toBeVisible();
     expect(screen.getByText(/These lives also make ordinary decisions, as often as people do, and can end/)).toBeVisible();
     expect(screen.getByText(/average over all the years left to 2040.*lasts only a short time counts for less when many years are left/)).toBeVisible();
+    expect(screen.getByText(/^At most one of the up to three suggestions is a move to another neighbourhood, and between equal results the change that is larger on average comes first\.$/)).toBeVisible();
     // The two numbers come from the data.
     const n = (id: 'act.together.keepsUp' | 'act.habit.keepsLater') => contexts.fractured.numbers[id].mid;
     expect(screen.getByText(new RegExp(`of 100 who start one evening a week for family, about ${n('act.together.keepsUp')} still do after a year.* ${n('act.habit.keepsLater')} of every 100`))).toBeVisible();

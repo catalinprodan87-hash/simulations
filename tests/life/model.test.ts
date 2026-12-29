@@ -6,7 +6,7 @@ import { hundred, liveTo, tryAction } from '../../src/life/engine';
 import { luck } from '../../src/life/luck';
 import { describe as inWords, score } from '../../src/life/meters';
 import { ACTION_IDS, LIFE_NUMBER_IDS, type ActionId } from '../../src/life/numbers';
-import { MATTERS, type Character, type Choices, type LifeContext, type LifeEvent, type LifeView } from '../../src/life/types';
+import { MATTERS, type Character, type Choices, type LifeContext, type LifeEvent, type LifeView, type Matter } from '../../src/life/types';
 import { WORLD_INDICATORS } from '../../src/life/world';
 import { CALM, flatContext, person, testContext } from './testNumbers';
 
@@ -303,6 +303,15 @@ describe('an action over 100 lives', () => {
     }
     const retired = { character: person({ age: 70, work: 'retired', matters: ['work', 'time'] }), seed: 'z' };
     expect(Object.keys(tryAction(retired, contexts.managed, {}, 2028, 'hobby').byMatter)).toEqual(['time']);
+  });
+
+  it('measures the average change in units of the smallest change that counts, over what matters', () => {
+    // Nothing but the arithmetic: a budget takes 10% off basic costs of 400 in every life and is kept by all.
+    const calm = flatContext({ ...CALM, 'act.save.keepsUp': 100, 'act.save.cut': -10, 'cost.adult': 400, 'little.money': 20, 'jobFind.year': 100, 'ordinary.buy': 0, 'ordinary.jobChange': 0, 'ordinary.abroadUnder40': 0, 'ordinary.abroadOver40': 0, 'ordinary.abroadOver60': 0, 'ordinary.course': 0 });
+    const of = (matters: Matter[]) => tryAction({ character: person({ age: 45, matters }), seed: 'z' }, calm, {}, 2026, 'save');
+    expect(of(['money']).change).toBeCloseTo(40 / 20, 8);
+    expect(of(['money', 'learning']).change).toBeCloseTo(40 / 20 / 2, 8);
+    expect(tryAction(life, contexts.managed, {}, 2040, 'raise').change).toBe(0);
   });
 
   it('says how much more or less is saved by 2040, which the money score leaves out', () => {

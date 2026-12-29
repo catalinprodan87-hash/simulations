@@ -110,6 +110,7 @@ function Changes(props: SuggestionsProps) {
           <p>
             The result is the average over all the years left to 2040, so something that lasts only a short time counts for less when many years are left.
           </p>
+          <p>At most one of the up to three suggestions is a move to another neighbourhood, and between equal results the change that is larger on average comes first.</p>
           {keepsUp && keepsLater && (
             <>
               <p>

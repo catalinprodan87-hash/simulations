@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { optionsIn } from '../../src/life/actions';
 import { tryAction } from '../../src/life/engine';
-import { ACTION_IDS, type ActionId } from '../../src/life/numbers';
+import { ACTION_IDS, isMove, type ActionId } from '../../src/life/numbers';
 import { CLEAR_GAP, best, suggest } from '../../src/life/suggest';
 import type { Matter, Suggestion, Tally } from '../../src/life/types';
 import { person, testContext } from './testNumbers';
@@ -38,7 +38,25 @@ describe('best', () => {
     expect(best([without, withIt]).map((x) => x.id)).toEqual(['raise', 'course']);
   });
 
-  it('keeps the given order for ties', () => {
+  it('has at most one move to another neighbourhood, the best one, and fills the other places with the next changes', () => {
+    const all = [
+      s('move-obor', t(60, 0), { money: t(60, 0) }), s('move-rahova', t(80, 0), { money: t(80, 0) }), s('move-berceni', t(70, 0), { money: t(70, 0) }),
+      s('course', t(20, 0), { money: t(20, 0) }), s('club', t(10, 0), { money: t(10, 0) }), s('sport', t(6, 0), { money: t(6, 0) }),
+    ];
+    expect(best(all).map((x) => x.id)).toEqual(['move-rahova', 'course', 'club']);
+    expect(best(all.slice(0, 3)).map((x) => x.id)).toEqual(['move-rahova']);
+    // Between equal moves, the one that changes more.
+    const equal = all.slice(0, 3).map((x, i) => ({ ...x, byMatter: { money: t(80, 0) }, change: [2, 3, 5][i] }));
+    expect(best(equal).map((x) => x.id)).toEqual(['move-berceni']);
+  });
+
+  it('between equal results the larger average change comes first, but never before a better result', () => {
+    const tie = ([['course', 1.5], ['raise', 4], ['save', -1]] as const).map(([id, change]) => ({ ...s(id, t(20, 5), { money: t(20, 5) }), change }));
+    expect(best(tie).map((x) => x.id)).toEqual(['raise', 'course', 'save']);
+    expect(best([...tie, { ...s('club', t(21, 5), { money: t(21, 5) }), change: 0.1 }]).map((x) => x.id)).toEqual(['club', 'raise', 'course']);
+  });
+
+  it('keeps the given order when the average change is equal too', () => {
     const tie = ACTION_IDS.slice(0, 3).map((id) => s(id, t(20, 5), { money: t(20, 5) }));
     expect(best(tie).map((x) => x.id)).toEqual(ACTION_IDS.slice(0, 3));
   });
@@ -63,6 +81,15 @@ describe('suggest', () => {
       expect(got.length).toBeLessThanOrEqual(3);
       expect(typeof (got[0]?.savings ?? 0)).toBe('number');
     }
+  }, 30_000);
+
+  it('a tenant in the dearest neighbourhood gets one move, and it is the one that saves most', () => {
+    const life = { character: person({ age: 45, place: 'aviatiei', pay: 1800, savings: 8000, matters: ['money'] }), seed: 'x' };
+    const moves = optionsIn(life, ctx, {}, 2026).filter((o) => o.possible && isMove(o.id)).map((o) => ({ id: o.id, ...tryAction(life, ctx, {}, 2026, o.id) }));
+    // Four of the five have the same result, so only the size of the change tells them apart: the lowest rent changes most.
+    expect(moves.map((m) => m.tally.helped).filter((n) => n === 100)).toHaveLength(4);
+    expect([...moves].sort((a, b) => b.change - a.change)[0].id).toBe('move-rahova');
+    expect(suggest(life, ctx, {}, 2026).filter((x) => isMove(x.id)).map((x) => x.id)).toEqual(['move-rahova']);
   }, 30_000);
 
   it('gives nothing when no action changes anything', () => {

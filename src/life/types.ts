@@ -176,6 +176,8 @@ export type Suggestion = {
   tally: Tally;
   /** The same count for each thing that matters to this person. */
   byMatter: Partial<Record<Matter, Tally>>;
+  /** The average change in units of the smallest one that counts; decides between equal results. */
+  change?: number;
   /** Average change in savings in 2040, in euros. */
   savings?: number;
 };

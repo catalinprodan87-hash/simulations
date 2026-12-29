@@ -2,7 +2,7 @@
 import type { FutureId, Year } from '../data/schema';
 import { optionsIn } from './actions';
 import { hundred, tryAction } from './engine';
-import type { ActionId } from './numbers';
+import { isMove, type ActionId } from './numbers';
 import type { Character, Choices, Life, LifeContext, Suggestion } from './types';
 
 export const MOST_SUGGESTIONS = 3;
@@ -12,14 +12,17 @@ export const CLEAR_GAP = 5;
 /**
  * Only actions that clearly help more lives than they hurt, ordered by the plain average over the chosen things of (helped - hurt).
  * The number of chosen things is the same for every action of a person, so the sum gives the same order as the average.
- * Nothing else counts; ties keep the order in which the actions came.
+ * Between equal results the larger average change comes first (`Tried.change`); only when that is equal too, the order in which the
+ * actions came. Of the moves to another neighbourhood only the first counts: the five are one kind of change, and a reader who gets
+ * three of them sees no other.
  */
 export function best(tried: Suggestion[]): Suggestion[] {
   const sum = (s: Suggestion) => Object.values(s.byMatter).reduce((all, t) => all + t.helped - t.hurt, 0);
-  return tried
+  const ordered = tried
     .filter((s) => s.tally.helped - s.tally.hurt >= CLEAR_GAP)
-    .sort((a, b) => sum(b) - sum(a))
-    .slice(0, MOST_SUGGESTIONS);
+    .sort((a, b) => sum(b) - sum(a) || (b.change ?? 0) - (a.change ?? 0));
+  const move = ordered.find((s) => isMove(s.id));
+  return ordered.filter((s) => s === move || !isMove(s.id)).slice(0, MOST_SUGGESTIONS);
 }
 
 export function suggest(life: Life, ctx: LifeContext, choices: Choices, year: Year): Suggestion[] {
