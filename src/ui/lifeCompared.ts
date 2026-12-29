@@ -17,15 +17,15 @@ export const COMPARED: Compared[] = [
   },
   {
     what: 'Deaths a year per 1,000 adults, first year',
-    game: ['12.3', '12.3', '12.3'],
+    game: ['12.2', '12.2', '12.2'],
     known: '13.5 (Eurostat 2024)',
     verdict: 'A little lower in the game: the rates are those expected for 2033, used from the first year.',
   },
   {
     what: 'With a long illness in 2040, at 55 to 64',
-    game: ['33%', '33%', '33%'],
-    known: '32% (Romania, between 2023 and 2025); cities 2025: 22%',
-    verdict: 'Close to Romania as a whole, higher than in cities.',
+    game: ['26%', '27%', '26%'],
+    known: "Romania's cities: 36% in 2023, 22% in 2025",
+    verdict: 'Between the two surveys, a little below their middle. Not a separate check: the chances of falling ill were set from them.',
   },
   {
     what: 'Out of work, average 2027 to 2040',
@@ -35,13 +35,13 @@ export const COMPARED: Compared[] = [
   },
   {
     what: 'Tenants and people with parents who buy, a year',
-    game: ['1.7%', '1.8%', '1.9%'],
+    game: ['1.6%', '1.6%', '1.7%'],
     known: '2.9% without help from family, 4.2% in all (sales of 2025)',
-    verdict: 'Does not fit: fewer buy in the game, because fewer can pay. Even if everyone who could pay bought at once, it would be 2.3%. Those who can pay buy and leave the group, and people who move out of their parents’ home have rent to pay and little saved.',
+    verdict: 'Does not fit: fewer buy in the game, because fewer can pay. Even if everyone who could pay bought at once, it would be 2.0%. Those who can pay buy and leave the group, and people who move out of their parents’ home have rent to pay and little saved.',
   },
   {
     what: 'Lived with parents in 2026 and still do in 2040',
-    game: ['17%', '20%', '16%'],
+    game: ['17%', '19%', '17%'],
     known: 'about 10% live with parents at 35 to 44',
     verdict: 'Higher in the game. It is not quite the same group: these people all lived with their parents in 2026.',
   },

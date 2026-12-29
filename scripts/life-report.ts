@@ -9,11 +9,13 @@ import { fork } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { FUTURE_IDS, LAST_YEAR, YEARS, type FutureId } from '../src/data/schema';
-import { LIFE_NUMBERS, LIFE_NUMBER_IDS, type ActionId, type LifeNumberId } from '../src/life/numbers';
+import { LIFE_NUMBERS, LIFE_NUMBER_IDS, PLACE_IDS, PLACE_NAMES, isMove, type ActionId, type LifeNumberId, type PlaceId } from '../src/life/numbers';
+import { newRun } from '../src/life/engine/state';
+import { start, viewOf } from '../src/life/engine/view';
 import { MATTERS, type Character, type LifeContext, type LifeView, type Matter } from '../src/life/types';
 import { MATTER_LABELS } from '../src/life/meters';
-import { TYPICAL, cityPeople } from './life-people';
-import { RATES, context, emptyRates, liveAll, testActions, type Lived, type Rate, type RateId, type Tested } from './life-measure';
+import { SECTOR_PEOPLE, TYPICAL, cityPeople } from './life-people';
+import { AGES, RATES, context, emptyDeaths, emptyRates, liveAll, illRatio, testActions, type AgeId, type Deaths, type Lived, type Rate, type RateId, type Tested } from './life-measure';
 
 const FILE = 'docs/mankind-2040/life-balance.md';
 /** The parts written by a person, with the mark before and after each. */
@@ -44,6 +46,10 @@ type Result = {
   groups: Group[];
   facts: Record<string, number>;
   tested: Tested[];
+  deaths: Deaths;
+  pensions: Pensions;
+  /** In the managed future only: everyone put in each neighbourhood in turn. */
+  places?: Record<PlaceId, { now: AtPlace; then: AtPlace }>;
   typical: { left: number[]; saved: number[]; reached: number; actions: Tested[] }[];
 };
 
@@ -108,14 +114,63 @@ function factsOf(lived: Lived[], ctx: LifeContext): Record<string, number> {
   };
 }
 
+/** How many of the lives that reach 2040 have a pension from abroad, and what it is a month, in the middle. */
+type Pensions = { reached: number; own: number; paid: number; partner: number; middle: number };
+
+function pensionsOf(lived: Lived[]): Pensions {
+  const reached = lived.filter((l) => l.views[END]);
+  const earned = reached.filter((l) => l.abroadPension >= 2.5);
+  const paid = earned.filter((l) => l.views[END].work.status === 'retired');
+  return {
+    reached: reached.length, own: share(reached, (l) => l.abroadPension >= 2.5), paid: share(reached, (l) => l.abroadPension >= 2.5 && l.views[END].work.status === 'retired'),
+    partner: share(reached, (l) => l.partnerAbroadPension >= 2.5), middle: middle(paid.map((l) => l.abroadPension)),
+  };
+}
+
+type AtPlace = { rent: number; loan: number; price: number; trip: number; free: number; leftMiddle: number; leftMean: number; short: number };
+
+/** What the same people pay, travel and have left when all of them live in one neighbourhood. Those abroad are not counted. */
+function atPlace(views: LifeView[], ctx: LifeContext, place: PlaceId, i: number): AtPlace {
+  const here = views.filter((v) => !v.abroad);
+  const of = (test: (v: LifeView) => boolean, value: (v: LifeView) => number) => mean(here.filter(test).map(value));
+  return {
+    rent: of((v) => v.home.tenure === 'rent', (v) => v.money.home),
+    // The payment and what the flat costs its owner besides.
+    loan: of((v) => v.home.tenure === 'loan', (v) => v.money.home),
+    price: ctx.numbers[`price.${place}`].mid * Math.max(0, 1 + (ctx.numbers['home.priceFollowsRent'].mid / 100) * (ctx.world.rent[i] / ctx.world.rent[0] - 1)),
+    trip: ctx.world.commuteMinutes[i] + ctx.numbers[`commute.${place}`].mid,
+    free: of(works, (v) => v.free),
+    leftMiddle: middle(here.map((v) => v.money.left)), leftMean: mean(here.map((v) => v.money.left)), short: share(here, inShort),
+  };
+}
+
+/** Lives per person and neighbourhood for the last year of that table. */
+const PLACE_LIVES = 10;
+
+function placesOf(people: Character[], ctx: LifeContext): NonNullable<Result['places']> {
+  return Object.fromEntries(
+    PLACE_IDS.map((place) => {
+      const there = people.map((c) => ({ ...c, place }));
+      const now = there.map((c, who) => {
+        const run = newRun(c, ctx, `report${who}-0`, true);
+        return viewOf(run, start(run));
+      });
+      const then = liveAll(there, ctx, PLACE_LIVES).flatMap((l) => (l.views[END] ? [l.views[END]] : []));
+      return [place, { now: atPlace(now, ctx, place, 0), then: atPlace(then, ctx, place, END) }];
+    }),
+  ) as NonNullable<Result['places']>;
+}
+
 function resultOf(future: FutureId): Result {
   const ctx = context(future);
   const { people } = cityPeople(ctx.numbers);
   const rates = emptyRates();
-  const lived = liveAll(people, ctx, LIVES, rates);
+  const deaths = emptyDeaths();
+  const lived = liveAll(people, ctx, LIVES, rates, deaths);
   const [first, last] = [0, END].map((i) => lived.filter((l) => l.views[i]).map((l) => l.views[i]));
   return {
-    future, rates, facts: factsOf(lived, ctx),
+    future, rates, deaths, facts: factsOf(lived, ctx), pensions: pensionsOf(lived),
+    ...(future === 'managed' ? { places: placesOf(people, ctx) } : {}),
     groups: GROUPS.map(([name, test]) => {
       const [a, b] = [first.filter(test), last.filter(test)];
       return { name, start: share(a, inShort), end: share(b, inShort), startCount: a.length / LIVES, endCount: b.length / LIVES };
@@ -141,7 +196,7 @@ function leansOf(): { base: { short: number; saved: number }; leans: Lean[] } {
   };
   const base = outcome(ctx.numbers);
   // Left out: numbers that money does not depend on, and those of actions nobody takes unasked.
-  const money = (id: LifeNumberId) => !/^(little|family|friends|learning|safety|level|time|illness\.air|act\.(?!course|raise|abroad|back))/.test(id);
+  const money = (id: LifeNumberId) => !/^(commute|illness\.now|little|family|friends|learning|safety|level|time|illness\.air|act\.(?!course|raise|abroad|back))/.test(id);
   const leans = LIFE_NUMBER_IDS.filter(money).flatMap((id): Lean[] => {
     const number = ctx.numbers[id];
     if (!number || number.low === number.high) return [];
@@ -177,6 +232,11 @@ const three = (t: Tested[]) => {
   return t.length === 0 ? '–' : `${h} / ${100 - h - u} / ${u}`;
 };
 
+/** helped / little / hurt, and how many it is counted over. */
+const counted = (t: Tested[], of?: number) => (t.length === 0 ? (of ? `– (0 of ${of})` : '–') : `${three(t)} (${t.length}${of ? ` of ${of}` : ''})`);
+
+const AGE_NAMES: Record<AgeId, string> = { under45: 'under 45', '45to64': '45 to 64', '65plus': '65 and over' };
+
 /** What moves most often: every thing with at least 1 life in 100 closer or further away. */
 function drivers(t: Tested[]): string {
   const parts = MATTERS.flatMap((m: Matter) => {
@@ -204,6 +264,30 @@ function write(results: Result[], lean: ReturnType<typeof leansOf>, old: string)
   const managed = results.find((r) => r.future === 'managed')!;
   const ages: [string, (c: Character) => boolean][] = [['18 to 39', (c) => c.age < 40], ['40 to 64', (c) => c.age >= 40 && c.age < 65], ['65 and over', (c) => c.age >= 65]];
   const top = (key: 'short' | 'saved') => [...lean.leans].sort((a, b) => Math.abs(b[key][1] - b[key][0]) - Math.abs(a[key][1] - a[key][0])).slice(0, 8);
+  const places = managed.places!;
+  const placeHeads = PLACE_IDS.map((p) => PLACE_NAMES[p]);
+  const placeRows = (when: 'now' | 'then'): string[][] => {
+    const row = (name: string, show: (a: AtPlace) => string) => [name, ...PLACE_IDS.map((p) => show(places[p][when]))];
+    return [
+      row('A tenant pays for the flat a month, average', (a) => euros(a.rent)),
+      row('Someone with a loan pays a month, average', (a) => euros(a.loan)),
+      row('A two-room flat costs', (a) => euros(a.price)),
+      row('Trip to work each way, minutes', (a) => n0(a.trip)),
+      row('Free hours a week of those who work, average', (a) => n1(a.free)),
+      row('Left a month after basic costs, middle', (a) => euros(a.leftMiddle)),
+      row('Left a month after basic costs, average', (a) => euros(a.leftMean)),
+      row('Short of money each month', (a) => pct1(a.short)),
+    ];
+  };
+  const moves = byAction.filter(isMove);
+  const movedTo = (id: ActionId) => PLACE_IDS.find((p) => `move-${p}` === id)!;
+  const TENURES: [string, Character['home']][] = [['Rents', 'rent'], ['Owns without a loan', 'own'], ['Pays a loan', 'loan']];
+  const deathsOf = (health: 'ill' | 'well' | null, ages: readonly AgeId[]) =>
+    results.flatMap((r) => (health ? [r.deaths[health]] : [r.deaths.ill, r.deaths.well])).flatMap((d) => ages.map((a) => d[a]))
+      .reduce((a, b) => ({ cases: a.cases + b.cases, expected: a.expected + b.expected, hits: a.hits + b.hits }), { cases: 0, expected: 0, hits: 0 });
+  const per1000 = (r: Rate, what: 'hits' | 'expected') => n1((1000 * r[what]) / r.cases);
+  const ageOf = (age: number): AgeId => (age < 45 ? 'under45' : age < 65 ? '45to64' : '65plus');
+  const times = (ages: AgeId) => n1(illRatio(results.flatMap((r) => Object.values(r.deaths.cells).filter((c) => ageOf(c.age) === ages))));
   const label = (id: LifeNumberId) => `${LIFE_NUMBERS[id].what} (\`${id}\`)`;
 
   return `# Your 2040: what the model gives
@@ -225,6 +309,7 @@ ${people.length} people who together resemble the adults of Bucharest and Ilfov 
 
 ${table(['Trait', 'Share', 'After'], [
     ['Women', some((c) => c.gender === 'woman'), 'Eurostat, 1 January 2025'],
+    [`Neighbourhood: ${placeHeads.join(' / ')}`, PLACE_IDS.map((p) => some((c) => c.place === p)).join(' / '), `the six sectors, census 2021: ${PLACE_IDS.map((p) => pct((100 * SECTOR_PEOPLE[p]) / PLACE_IDS.reduce((a, q) => a + SECTOR_PEOPLE[q], 0))).join(' / ')}`],
     ['18 to 29 / 30 to 44 / 45 to 59 / 60 and over', [[0, 30], [30, 45], [45, 60], [60, 200]].map(([a, b]) => some((c) => c.age >= a && c.age < b)).join(' / '), 'Eurostat, 1 January 2025'],
     ['With a job / looking / studying / retired', [some((c) => !['looking', 'student', 'retired'].includes(c.work)), some((c) => c.work === 'looking'), some((c) => c.work === 'student'), some((c) => c.work === 'retired')].join(' / '), 'Eurostat labour survey, 2025'],
     ['Living with a partner', some((c) => c.partner), 'Census 2021'],
@@ -235,7 +320,7 @@ ${table(['Trait', 'Share', 'After'], [
     ['Savings: middle / average', `${euros(results[0].facts.savedStart)} / ${euros(results[0].facts.savedMeanStart)}`, 'survey of 2026, whole country'],
   ], true)}
 
-Left out: about ${n0(100 * leftOut)}% of adults, aged 25 to 54, who neither work, look for work, study nor are retired. The questions of the app have no answer for them. ${some((c) => c.ill === true)} start with a long-lasting illness, by age as in Romania. Nobody told what they pay for their home, so the usual rent and loan count.
+Left out: about ${n0(100 * leftOut)}% of adults, aged 25 to 54, who neither work, look for work, study nor are retired. The questions of the app have no answer for them. ${some((c) => c.ill === true)} start with a long-lasting illness, by age and sex as the model reckons it for Romania's cities. Nobody told what they pay for their home, so the usual rent and loan of their neighbourhood count. Pay does not differ by neighbourhood. The typical people all live in Titan.
 
 ## Does what happens match what goes in?
 
@@ -251,10 +336,10 @@ ${table(['', ...heads, 'Known'], [
     ['Out of work, average 2027 to 2040', ...f('out', pct1), `the city's own: ${f('outCity', pct1).join(', ')}`],
     ['The same without today\'s students', ...f('outOld', pct1), 'the same'],
     ['Students with work one to three years after they finish', ...f('graduates', pct), '92% in the region, 86% in Romania (2022 to 2025)'],
-    ['With a long illness in 2040, at 55 to 64', ...f('ill55', pct), '32% (Romania, between 2023 and 2025); cities 2025: 22%'],
-    ['at 65 to 74', ...f('ill65', pct), '59%; 48%'],
-    ['at 75 to 84', ...f('ill75', pct), '77%; 64%'],
-    ['at 85 and over', ...f('ill85', pct), 'cities 82%'],
+    ['With a long illness in 2040, at 55 to 64', ...f('ill55', pct), "Romania's cities: 36% in 2023, 22% in 2025"],
+    ['at 65 to 74', ...f('ill65', pct), '63%; 48%'],
+    ['at 75 to 84', ...f('ill75', pct), '87%; 64%'],
+    ['at 85 and over', ...f('ill85', pct), 'not published apart'],
     ['With a partner in 2040, at 35 to 44', ...f('paired35', pct), '62% (census 2021)'],
     ['at 45 to 64', ...f('paired45', pct), '64%'],
     ['at 65 and over', ...f('paired65', pct), '46%'],
@@ -267,6 +352,53 @@ ${table(['', ...heads, 'Known'], [
     ['Saved in the first year, middle worker, of income', ...f('savingWorker', pct), '9% not spent (Romania 2020), money later spent on cars and repairs in it'],
     ['Saved in the first year, all together, of income', ...f('savingAll', pct), '4.3% put into savings of all kinds, after new loans (Romania, 2019 to 2025)'],
   ])}
+
+## Deaths of ill and other people
+
+All three futures together, a year. "Published" is the rate of the same people and years, which holds ill and others together; the model splits it with \`death.illUnder65\` (${ctx.numbers['death.illUnder65'].mid} times) and \`death.ill65plus\` (${ctx.numbers['death.ill65plus'].mid} times).
+
+${table(['Age', 'Ill: died per 1,000', 'Not ill: died per 1,000', 'All', 'Published for the same years', 'Ill against not ill of the same age and sex', 'Years counted, ill / not ill'], AGES.map((a) => {
+    const [ill, well, all] = [deathsOf('ill', [a]), deathsOf('well', [a]), deathsOf(null, [a])];
+    return [AGE_NAMES[a], per1000(ill, 'hits'), per1000(well, 'hits'), per1000(all, 'hits'), per1000(all, 'expected'), `${times(a)} times`, `${n0(ill.cases)} / ${n0(well.cases)}`];
+  }))}
+
+All ages: ${per1000(deathsOf(null, AGES), 'hits')} died per 1,000 a year, against ${per1000(deathsOf(null, AGES), 'expected')} published for the same years.
+
+## Pensions from abroad
+
+Of the lives that reach 2040.
+
+${table(['', ...heads], [
+    ['Have earned a pension abroad', ...results.map((r) => pct1(r.pensions.own))],
+    ['Are retired and are paid one', ...results.map((r) => pct1(r.pensions.paid))],
+    ['Their partner of 2040 has earned one', ...results.map((r) => pct1(r.pensions.partner))],
+    ['A month from abroad, those paid, middle', ...results.map((r) => euros(r.pensions.middle))],
+    ['Lives that reach 2040', ...results.map((r) => n0(r.pensions.reached))],
+  ])}
+
+## The six neighbourhoods
+
+The same ${people.length} people, all of them put in one neighbourhood after another, with the same luck: what differs comes from the neighbourhood alone. Owners have the flat and the loan of that place whether or not a bank would lend it to them. Managed future; 2040 from ${PLACE_LIVES} lives each, without those abroad then.
+
+**2026**
+
+${table(['', ...placeHeads], placeRows('now'))}
+
+**2040**
+
+${table(['', ...placeHeads], placeRows('then'))}
+
+## Moving to another neighbourhood
+
+Managed future, tried in 2026 as above. Each cell: helped / little / hurt of 100 lives, and in brackets for how many of the people the move is possible.
+
+By where they start:
+
+${table(['Move', ...placeHeads.map((p) => `From ${p}`)], moves.map((id) => [ACTIONS[id], ...PLACE_IDS.map((from) => (from === movedTo(id) ? '·' : counted(managed.tested.filter((t) => t.action === id && people[t.who].place === from), people.filter((c) => c.place === from && c.home !== 'parents').length)))]))}
+
+By renting or owning (nobody who lives with their parents can move):
+
+${table(['Move', ...TENURES.map(([name]) => name)], moves.map((id) => [ACTIONS[id], ...TENURES.map(([, home]) => counted(managed.tested.filter((t) => t.action === id && people[t.who].home === home), people.filter((c) => c.home === home && c.place !== movedTo(id)).length))]))}
 
 ## Money
 

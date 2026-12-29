@@ -3,7 +3,7 @@ import { FUTURE_IDS, type FutureId, type LifeData, type SimulationData, type Yea
 import { readFileSync } from 'node:fs';
 import { optionsIn } from '../src/life/actions';
 import { pairs } from '../src/life/engine';
-import { dyingChance, illnessChance, lossChance, ordinaryBirth, partnerChance, separationChance } from '../src/life/engine/chances';
+import { deathChance, dyingChance, illnessChance, lossChance, ordinaryBirth, partnerChance, separationChance } from '../src/life/engine/chances';
 import { buyPlan } from '../src/life/engine/act';
 import { ownIncome, owns } from '../src/life/engine/money';
 import { LAST, newRun, type State } from '../src/life/engine/state';
@@ -42,6 +42,34 @@ function countYear(rates: Record<RateId, Rate>, chances: Partial<Record<RateId, 
 
 export const emptyRates = () => Object.fromEntries(RATES.map((r) => [r, { cases: 0, expected: 0, hits: 0 }])) as Record<RateId, Rate>;
 
+export const AGES = ['under45', '45to64', '65plus'] as const;
+export type AgeId = (typeof AGES)[number];
+/**
+ * Deaths of people with and without a long-lasting illness. `cases`: years begun; `expected`: the published rate of each of those
+ * years added up, the same for ill and well; `hits`: how many died.
+ */
+export type Deaths = Record<'ill' | 'well', Record<AgeId, Rate>> & { cells: Record<string, Cell> };
+/** The same for one sex and year of age. */
+export type Cell = { age: number; ill: Count; well: Count };
+type Count = { cases: number; hits: number };
+const byAges = () => Object.fromEntries(AGES.map((a) => [a, { cases: 0, expected: 0, hits: 0 }])) as Record<AgeId, Rate>;
+export const emptyDeaths = (): Deaths => ({ ill: byAges(), well: byAges(), cells: {} });
+
+/**
+ * How many times as often ill people died as others of the same sex and age (Mantel-Haenszel). Ages taken together would mislead:
+ * the ill are mostly the older ones.
+ */
+export function illRatio(cells: readonly Cell[]): number {
+  let [ill, well] = [0, 0];
+  for (const c of cells) {
+    const all = c.ill.cases + c.well.cases;
+    if (all === 0) continue;
+    ill += (c.ill.hits * c.well.cases) / all;
+    well += (c.well.hits * c.ill.cases) / all;
+  }
+  return ill / well;
+}
+
 export type Lived = {
   character: Character;
   /** Position of the person in the list. */
@@ -53,10 +81,13 @@ export type Lived = {
   pay: number[];
   /** For each year: does not own, lives here, and has the deposit, the fees and the income for a loan (or the whole price). */
   couldBuy: boolean[];
+  /** The pension a month earned abroad by the end of the life, by them and by the partner they have then. */
+  abroadPension: number;
+  partnerAbroadPension: number;
 };
 
 /** Every person's life, `lives` times, making ordinary decisions as often as people do. */
-export function liveAll(people: readonly Character[], ctx: LifeContext, lives: number, rates = emptyRates()): Lived[] {
+export function liveAll(people: readonly Character[], ctx: LifeContext, lives: number, rates = emptyRates(), deaths = emptyDeaths()): Lived[] {
   return people.flatMap((character, who) =>
     Array.from({ length: lives }, (_, k) => {
       const run = newRun(character, ctx, `report${who}-${k}`, true);
@@ -71,16 +102,26 @@ export function liveAll(people: readonly Character[], ctx: LifeContext, lives: n
           jobLoss: lossChance(run, s), illness: illnessChance(run, s), death: dyingChance(run, s),
           separation: separationChance(run, s), partner: partnerChance(run, s), birth: ordinaryBirth(run, s),
         };
+        const health = s.ill ? 'ill' : 'well';
+        const cell = (deaths.cells[`${character.gender} ${s.age}`] ??= { age: s.age, ill: { cases: 0, hits: 0 }, well: { cases: 0, hits: 0 } });
+        cell[health].cases++;
+        const dies = deaths[health][s.age < 45 ? 'under45' : s.age < 65 ? '45to64' : '65plus'];
+        dies.cases++;
+        dies.expected += deathChance(run, character.gender, s.age);
         s.lostJob = s.separated = s.childBorn = false;
         step(run, s, undefined, undefined);
         countYear(rates, chances, s);
+        if (!s.alive) {
+          dies.hits++;
+          cell[health].hits++;
+        }
         if (!s.alive) break;
         views.push(viewOf(run, s));
         short.push(s.short);
         pay.push(ownIncome(run, s));
         couldBuy.push(could());
       }
-      return { character, who, views, short, pay, couldBuy };
+      return { character, who, views, short, pay, couldBuy, abroadPension: s.pensionThere, partnerAbroadPension: s.partnerPensionThere };
     }),
   );
 }
