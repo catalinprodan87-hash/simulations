@@ -2,7 +2,7 @@
  * Reads the reader's own words, in English or Romanian, by keywords: which change of the game do they mean? A guess that is
  * wrong is worse than none, so anything unclear gives null, and the screen always shows back what was understood.
  */
-import type { ActionId } from './numbers';
+import { PLACE_IDS, moveId, type ActionId, type MoveId, type PlaceId } from './numbers';
 
 export const MAX_WISH = 140;
 
@@ -38,7 +38,7 @@ const RO = `(?:${any('un', 'o', 'mi', 'ne', 'imi', 'propriul', 'propria', 'nou',
 const end = (...more: string[]) => '(?= *$| ' + any(
   ...more,
   'and', 'with', 'now', 'next', 'this', 'soon', 'someday', 'some day', 'one day', 'here', 'together', 'before', 'by', 'when', 'if', 'as soon', 'nearby', 'near', 'please', 'again', 'after', 'at last', 'on credit',
-  'for (?:me|us|myself|ourselves|my family|our family)', 'in (?:bucharest|titan|\\d{4}|the (?:next|coming)|a few years|my own name)', 'of (?:my|our) own',
+  'for (?:me|us|myself|ourselves|my family|our family)', 'in (?:bucharest|\\d{4}|the (?:next|coming)|a few years|my own name)', 'of (?:my|our) own',
   'si', 'cu', 'acum', 'anul', 'la anul', 'cat', 'curand', 'aici', 'impreuna', 'pana', 'cand', 'daca', 'prin', 'pe credit', 'mea', 'meu', 'noastra', 'nostru', 'nou', 'noua', 'pentru (?:mine|noi|familie|familia mea)',
   'in (?:bucuresti|credit|rate|cativa ani|urmatorii)', 'mai tarziu', 'mare', 'mic', 'mica',
 ) + '\\b)';
@@ -72,7 +72,7 @@ const MESERIE = any('asistent medical', 'asistenta medicala', 'electrician', 'in
 
 /* ---------------------------------------------------------------- the changes of the game */
 
-const PHRASES: Record<ActionId, RegExp[]> = {
+const PHRASES: Record<Exclude<ActionId, MoveId>, RegExp[]> = {
   course: [
     word('learn (?:some |more |about )?', CODE),
     word('(?:', CODE, '|digital|computer|it) (?:course|class|classes|training|bootcamp)'),
@@ -265,13 +265,85 @@ const UNCLEAR: RegExp[] = [
   /\b(?:to|in|for|la) (?:the )?(?:usa|us|states|united states|america|canada|australia|new zealand|dubai|japan|japonia|china|poland|polonia|hungary|ungaria|moldova|turkey|turcia|greece|grecia|bulgaria|statele unite|sua|asia|africa)\b/,
 ];
 
-/** The change of the game these words mean, or null: no match, more than one, a "no", someone else's plan, or simply unclear. */
-export function readWish(text: string): ActionId | null {
+/* ---------------------------------------------------------------- moving to another neighbourhood */
+
+/** The names, with the endings Romanian gives them ("Rahovei", "Oborului"). */
+const PLACE_WORDS: Record<PlaceId, string> = {
+  aviatiei: any('aviatiei', 'aviatia'),
+  obor: 'obor(?:ul|ului)?',
+  titan: 'titan(?:ul|ului)?',
+  berceni: 'berceni(?:ul|ului)?',
+  rahova: 'rahov(?:a|ei)',
+  'drumul-taberei': '(?:drumul|drumului|drumu|dr) (?:taberei|taberii|tabara)',
+};
+const ANY_PLACE = any(...Object.values(PLACE_WORDS));
+
+/** What may follow the name. Anything else ("Titan park", "Obor market") is a place to go to, not one to live in. */
+const PLACE_END = end(
+  'bucharest', 'to be', 'to live', 'because', 'since', 'where', 'as', 'instantly', 'immediately', 'permanently', 'for (?!the|an hour)', 'closer', 'from', 'then', 'too', 'also',
+  'bucuresti', 'ca sa', 'pentru ca', 'fiindca', 'unde', 'langa', 'mai aproape', 'aproape de', 'definitiv', 'imediat', 'din', 'cu chirie', 'in chirie', 'de tot',
+);
+const FROM = `(?:from |out of |din |de la |dinspre )(?:the |cartierul |zona )?${ANY_PLACE} `;
+
+const MOVE_TO = [
+  // "Move to Berceni", "move from Titan to Berceni", "move to a flat in Berceni".
+  `(?:move|moving|relocate|relocating|resettle) (?:house |home |back |over |again |us |out )?(?:${FROM})?(?:to|into|in) (?:${any('a', 'an', 'another', 'our own', 'my own')} ${EN}${HOME} in )?`,
+  // Living there: only as a wish. "I live in Berceni" tells something, it asks for nothing.
+  `(?:(?:want|like|love|prefer|hope|wish|plan|rather|choose|going|wanna) (?:to )?|^)(?:live|living|settle|settling) in `,
+  // "Mă mut în Berceni", "să ne mutăm din Titan în Rahova", "m-aș muta la Obor".
+  `(?:mut|mutam|mutat|muta|mutarea|mutare|relochez|relocam) (?:inapoi |definitiv |acasa |iar |din nou |cu totul )?(?:${FROM})?(?:in|la|spre|catre) (?:(?:un|o|alt|alta) ${RO}${CASA} (?:in|din) )?`,
+  `(?:vreau|vrem|as vrea|am vrea|imi doresc|ne dorim|doresc|dorim|as prefera|prefer|mi as dori|mi ar placea|ne ar placea) (?:sa )?(?:stau|stam|locuiesc|locuim|traiesc|traim|locui|sta|trai) (?:in|la) `,
+  // "Vreau în Rahova".
+  '(?:vreau|vrem|as vrea|am vrea|as prefera|prefer) (?:in|la) ',
+];
+const NEIGHBOURHOOD = `(?:the )?(?:${any('cartierul', 'cartier', 'zona', 'neighbou?rhood of', 'area of', 'district of')} )?`;
+const AFTER_NAME = `(?: ${any('neighbou?rhood', 'area', 'district')})?`;
+const MOVES = Object.fromEntries(
+  PLACE_IDS.map((p) => [p, new RegExp(`\\b(?:${MOVE_TO.join('|')})${NEIGHBOURHOOD}${PLACE_WORDS[p]}${AFTER_NAME}\\b${PLACE_END}`)]),
+) as Record<PlaceId, RegExp>;
+
+/** Someone else moves, or it is over, or it is a visit or a move in with somebody. */
+const NOT_THEIR_MOVE: RegExp[] = [
+  /\b(?:he|she|they|people|everyone|everybody|colleagues?|cousins?|uncle|aunt|tenants?|you) (?:\w+ ){0,4}(?:move|moving|relocate|live|living|settle)\b/,
+  /\b(?:colegul|colega|colegii|varul|vara|unchiul|matusa|chiriasul) \w+/,
+  /\b(?:am|ai|a|ne am|m am|s a|s au) (?:\w+ )?mutat\b/,
+  word('(?:with|to|cu|la) (?:my |our )?', any('parents', 'mother', 'father', 'mum', 'mom', 'dad', 'grandparents', 'grandmother', 'grandfather', 'parintii', 'parinti', 'ai mei', 'mama', 'tata', 'bunici', 'bunicii', 'bunica', 'bunicul')),
+  // A cheaper flat is a change of its own.
+  word(any('cheaper', 'smaller', 'less expensive'), ' ', HOME),
+  /\bmai (?:ieftin|ieftina|mic|mica)\b/,
+  // The office moves, not the home.
+  /\b(?:office|shop|business|company|firm|car|biroul|firma|magazinul|masina)\b/,
+];
+
+/** The neighbourhood someone wants to move to, or null. */
+function wantedPlace(words: string): PlaceId | null {
+  const found = PLACE_IDS.filter((p) => MOVES[p].test(words));
+  if (found.length !== 1 || NOT_THEIR_MOVE.some((r) => r.test(words))) return null;
+  // Another neighbourhood in the same words, but for the one they leave: not clear which.
+  const rest = `${words} `.replace(new RegExp(`\\b${FROM}`, 'g'), ' ');
+  return PLACE_IDS.some((p) => p !== found[0] && word(PLACE_WORDS[p]).test(rest)) ? null : found[0];
+}
+
+/** Changes of the home: said with a neighbourhood they do not live in, they are two changes at once. */
+const AT_HOME: readonly ActionId[] = ['buy', 'sell', 'smaller', 'moveOut', 'insulate'];
+const IN_PLACE = (place: string) => new RegExp(`\\b(?:in|din|from) ${NEIGHBOURHOOD}${place}${AFTER_NAME}\\b`, 'g');
+
+/**
+ * The change of the game these words mean, or null: no match, more than one, a "no", someone else's plan, or simply unclear.
+ * `home` is the neighbourhood they live in: "buy a flat in Titan" is a change only for someone who lives there.
+ */
+export function readWish(text: string, home?: PlaceId): ActionId | null {
   if (text.trim().length > MAX_WISH || soundsLikeHarm(text)) return null;
   const words = plainWords(text).replace(MACHINES_CANT, '$1 unable').replace(SA_CANT, 'sa cint');
   if (!words || UNCLEAR.some((r) => r.test(words))) return null;
-  const found = (Object.keys(PHRASES) as ActionId[]).filter((id) => PHRASES[id].some((r) => r.test(words)));
-  return found.length === 1 ? found[0] : null;
+  const to = wantedPlace(words);
+  const here = home ? words.replace(IN_PLACE(PLACE_WORDS[home]), '').replace(/ +/g, ' ').trim() : words;
+  const elsewhere = word(ANY_PLACE).test(here);
+  // "Plec din Berceni în Germania": where they leave from does not matter.
+  const leaving = `${here} `.replace(new RegExp(`\\b${FROM}`, 'g'), '').trim();
+  const found = (Object.keys(PHRASES) as (keyof typeof PHRASES)[]).filter((id) => PHRASES[id].some((r) => r.test(leaving)));
+  if (to) return found.length === 0 ? moveId(to) : null;
+  return found.length === 1 && !(elsewhere && AT_HOME.includes(found[0])) ? found[0] : null;
 }
 
 /* ---------------------------------------------------------------- words about harm */
