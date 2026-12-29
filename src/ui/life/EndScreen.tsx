@@ -11,7 +11,7 @@ import { newSeed } from '../../life/luck';
 import { MATTER_LABELS, describe } from '../../life/meters';
 import { clearSession, lookAt, replayLife, type LifeSession } from '../../life/session';
 import type { Choices, Hundred, LifeContext, LifeView, Matter, YearRecord } from '../../life/types';
-import { numbers } from '../../life/words';
+import { city, eur, numbers } from '../../life/words';
 import { NewLifeSheet } from '../NewLifeSheet';
 import { Sheet } from '../Sheet';
 import { futureTone } from '../tone';
@@ -89,7 +89,7 @@ export function EndScreen(props: ScreenProps) {
               <Thing key={m} matter={m} now={now} start={start} without={changed ? other : undefined} ctx={ctx} waiting={waiting}
                 onWhere={() => onWhere({
                   title: `${MATTER_LABELS[m]}: ${describe(m, now).main}`,
-                  refs: [...meterRefs(m, lived, life.character).refs, ...numbers(LITTLE[m])],
+                  refs: [...meterRefs(m, lived, life.character).refs, ...(m === 'money' ? homeRefs([now, start, ...(changed ? [other] : [])]) : []), ...numbers(LITTLE[m])],
                   lines: [...meterRefs(m, lived, life.character).lines, 'It starts from what you entered for 2026, and these numbers move it. The last one says how small a difference counts as “about the same”.'],
                 })} />
             ))}
@@ -199,18 +199,34 @@ function Story({ records, choices, notes, onYear }: StoryProps) {
   );
 }
 
+/** Where the worth of the homes in the comparison comes from. */
+const homeRefs = (views: LifeView[]) => {
+  const owned = views.filter((v) => v.home.worth !== undefined);
+  const places = [...new Set(owned.map((v) => v.home.place))];
+  return owned.length === 0 ? [] : [...numbers(...places.map((p) => `price.${p}` as const), 'home.priceFollowsRent'), ...city('avgRentEur'), ...(owned.some((v) => v.home.owed) ? numbers('loan.rate') : [])];
+};
+
 type ThingProps = { matter: Matter; now: LifeView; start: LifeView; without?: LifeView; ctx: LifeContext; waiting: Waiting; onWhere: () => void };
+
+/** What of a home is theirs in euros, after the loan: savings alone would make whoever sold a flat look richer than whoever kept it. */
+function inTheHome({ home }: LifeView): string {
+  if (home.worth === undefined) return 'No home of your own';
+  const theirs = home.worth - (home.owed ?? 0);
+  if (theirs < 0) return `Your home is worth ${eur(theirs)} less than its loan`;
+  return `${eur(theirs)} in your home${home.owed ? ', after the loan' : ''}`;
+}
 
 function Thing({ matter, now, start, without, ctx, waiting, onWhere }: ThingProps) {
   const name = MATTER_LABELS[matter];
+  const owners = matter === 'money' && [now, start, without].some((v) => v?.home.worth !== undefined);
   const among = waiting.hundred && amongTheHundred(matter, now, waiting.hundred, ctx);
   return (
     <li className="thing">
       <h3 className="thing__name">{name}</h3>
       <dl className="thing__lives">
-        <Lived when="Now" view={now} matter={matter} you />
-        <Lived when="In 2026" view={start} matter={matter} />
-        {without && <Lived when="Without your changes" view={without} matter={matter} />}
+        <Lived when="Now" view={now} matter={matter} withHome={owners} you />
+        <Lived when="In 2026" view={start} matter={matter} withHome={owners} />
+        {without && <Lived when="Without your changes" view={without} matter={matter} withHome={owners} />}
       </dl>
       <p className="thing__said">
         {without ? withAndWithout(matter, now, without, ctx.numbers[LITTLE[matter]].mid) : `${sinceStart(matter, now, start)}.`}
@@ -224,7 +240,7 @@ function Thing({ matter, now, start, without, ctx, waiting, onWhere }: ThingProp
   );
 }
 
-function Lived({ when, view, matter, you }: { when: string; view: LifeView; matter: Matter; you?: boolean }) {
+function Lived({ when, view, matter, withHome, you }: { when: string; view: LifeView; matter: Matter; withHome: boolean; you?: boolean }) {
   const { main, detail } = describe(matter, view);
   return (
     <div className={you ? 'thing__life thing__life--you' : 'thing__life'}>
@@ -232,6 +248,7 @@ function Lived({ when, view, matter, you }: { when: string; view: LifeView; matt
       <dd>
         <span>{main}</span>
         {detail && <small>{detail}</small>}
+        {withHome && <small>{inTheHome(view)}</small>}
       </dd>
     </div>
   );

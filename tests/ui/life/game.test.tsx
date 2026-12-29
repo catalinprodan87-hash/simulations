@@ -666,6 +666,28 @@ describe('2040', () => {
     expect(screen.getByText('The share of your home that is yours is the same with and without your changes.')).toBeInTheDocument();
   });
 
+  it('counts what is theirs in a home beside the savings, so that whoever sold does not only look richer', async () => {
+    await end({ choices: { 2026: 'sell' } }, { matters: ['money'], home: 'own', savings: 9000 });
+    const money = within(screen.getByRole('region', { name: 'What matters to you' }));
+    const [now, start, without] = ['Now', 'In 2026', 'Without your changes'].map((when) => money.getByText(when).closest('div')!);
+    expect(now).toHaveTextContent('No home of your own');
+    expect(start).toHaveTextContent(/€[\d,]+ in your home$/);
+    expect(without).toHaveTextContent(/€[\d,]+ in your home$/);
+    fireEvent.click(money.getByRole('button', { name: /^Where does this come from/ }));
+    expect(screen.getByRole('dialog', { name: 'Where does this come from?' })).toHaveTextContent(/Titan/);
+  });
+
+  it('counts a home after its loan', async () => {
+    await end({}, { matters: ['money'], home: 'loan' });
+    expect(screen.getAllByText(/in your home(, after the loan)?$/)).toHaveLength(2);
+    expect(screen.getAllByText(/in your home, after the loan$/).length).toBeGreaterThan(0);
+  });
+
+  it('says nothing of homes to a tenant who never owned one', async () => {
+    await end({}, { matters: ['money'], home: 'rent' });
+    expect(screen.queryByText(/in your home|No home of your own/)).toBeNull();
+  });
+
   it('places you among the 100 once they have been lived, and says how many died', async () => {
     await end({}, { matters: ['money', 'health'] });
     expect(await screen.findByText(/^(\d+|None) of \d+ ha(s|ve) less left each month than you, \d+ about the same, and (\d+|none) ha(s|ve) more\.$/)).toBeInTheDocument();
