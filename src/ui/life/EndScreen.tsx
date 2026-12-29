@@ -12,6 +12,7 @@ import { MATTER_LABELS, describe } from '../../life/meters';
 import { clearSession, lookAt, replayLife, type LifeSession } from '../../life/session';
 import type { Choices, Hundred, LifeContext, LifeView, Matter, YearRecord } from '../../life/types';
 import { numbers } from '../../life/words';
+import { NewLifeSheet } from '../NewLifeSheet';
 import { Sheet } from '../Sheet';
 import { futureTone } from '../tone';
 import { Events, WhereButton } from './Events';
@@ -54,6 +55,7 @@ export function EndScreen(props: ScreenProps) {
   const changed = records.some((r) => r.action);
   const matters = life.character.matters;
   const waiting = useHundred(props);
+  const [asked, setAsked] = useState(false);
 
   const elsewhere = useMemo(
     () => futures.map((f) => ({ ...f, records: f.id === future ? records : liveTo(life, contexts[f.id], choices, LAST_YEAR) })),
@@ -111,7 +113,7 @@ export function EndScreen(props: ScreenProps) {
                 Replay in {f.title}
               </button>
             ))}
-            <button type="button" className="game__other" onClick={() => clearSession(simId)}>Start a new life</button>
+            <button type="button" className="game__other" onClick={() => setAsked(true)}>Start a new life</button>
           </div>
           <p className="game__small">A replay starts in {FIRST_YEAR}. Your changes come along, and each one waits for its year. A replay in another future keeps your luck.</p>
           <p className="end__links">
@@ -121,6 +123,8 @@ export function EndScreen(props: ScreenProps) {
           </p>
         </Part>
       </div>
+
+      {asked && <NewLifeSheet session={session} onStart={() => clearSession(simId)} onClose={() => setAsked(false)} />}
 
       {opened && (
         <Sheet title={`On the map in ${LAST_YEAR}`} onClose={onClose}>

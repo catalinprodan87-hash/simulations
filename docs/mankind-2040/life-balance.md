@@ -314,5 +314,5 @@ Middle savings in 2040 (€11,900):
 | Return on savings after inflation (`savings.realReturn`) | €11,000 | €13,700 |
 | Own money needed for a home loan, as a share of the price (`loan.deposit`) | €11,100 | €12,400 |
 | A second adult's basic costs, as a share of the first's (`cost.secondAdult`) | €12,600 | €11,300 |
-| How one person's pay there differs from what those two give (`act.abroad.paySpread`) | €11,500 | €12,300 |
+| How one person's pay in western Europe differs from the typical pay there, moved by their own pay at home (`act.abroad.paySpread`) | €11,500 | €12,300 |
 | Real pay growth with experience under 30, on top of the growth in average pay (minus = slower than the average) (`pay.growthUnder30`) | €11,500 | €12,300 |

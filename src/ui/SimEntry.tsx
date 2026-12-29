@@ -9,7 +9,7 @@ import { ConfidenceChip } from './ConfidenceChip';
 import { CONFIDENCE_LABELS } from './labels';
 import { futureTone } from './tone';
 import { useIsPhone } from './media';
-import { Sheet } from './Sheet';
+import { NewLifeSheet } from './NewLifeSheet';
 import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from './LoadError';
 
 /** The way into the life game: the largest thing on the page. With a life in memory it leads back to that one. */
@@ -18,13 +18,6 @@ function LifeEntry({ id, futures }: { id: string; futures: SimulationData['manif
   const session = useSession(id);
   const life = lifeInProgress(session);
   const [asked, setAsked] = useState(false);
-  const changes = Object.keys(session.choices).length;
-  const lost = [
-    'your character',
-    `the years up to ${session.year}`,
-    ...(changes ? [`your ${changes === 1 ? 'change' : `${changes} changes`}`] : []),
-    ...(Object.keys(session.notes).length ? ['what you wrote'] : []),
-  ];
   const startAgain = () => {
     clearSession(id);
     navigate(`/sim/${id}/you`);
@@ -64,18 +57,7 @@ function LifeEntry({ id, futures }: { id: string; futures: SimulationData['manif
           Start a new life
         </button>
       )}
-      {asked && (
-        <Sheet title="Start a new life?" onClose={() => setAsked(false)}>
-          <p>
-            You will lose this life: {lost.slice(0, -1).join(', ')} and {lost[lost.length - 1]}. It is not saved anywhere, so it
-            cannot be brought back.
-          </p>
-          <div className="entry__ask">
-            <button type="button" className="entry__again" onClick={startAgain}>Start a new life</button>
-            <button type="button" className="entry__again" onClick={() => setAsked(false)}>Keep my life as it is</button>
-          </div>
-        </Sheet>
-      )}
+      {asked && <NewLifeSheet session={session} onStart={startAgain} onClose={() => setAsked(false)} />}
     </div>
   );
 }
