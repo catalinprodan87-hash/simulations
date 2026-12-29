@@ -10,7 +10,7 @@ test('how this works: opens from the entry screen, sections work, links are safe
   await expect(h1).toBeVisible();
   await expect(h1).toBeFocused();
   await expect(page).toHaveTitle('How this works – Mankind 2040');
-  for (const h of ['What you are looking at', 'How sure is each number?', 'The assumptions', 'Sources', 'Keeping it honest']) {
+  for (const h of ['What you are looking at', 'How a life is calculated', 'How sure is each number?', 'The assumptions', 'Sources', 'Keeping it honest']) {
     await expect(page.getByRole('heading', { level: 2, name: h })).toBeVisible();
   }
   await expect(page.getByText(/Mankind 2040 shows three possible futures for 2026 to 2040/)).toBeVisible();
@@ -49,13 +49,41 @@ test('how this works: opens from the entry screen, sections work, links are safe
   await expectNoHorizontalScroll(page);
   await snapshot(page, testInfo, 'about');
 
+  // The numbers behind a life are fetched only on asking. A short list stands in for the file, and a missing file says so.
+  await page.route('**/mankind-2040/life.json', (route) => route.fulfill({ status: 404, body: '' }));
+  const show = page.getByRole('button', { name: 'Show the numbers behind a life' });
+  await show.click();
+  await expect(page.getByText('The numbers are not available right now.')).toBeVisible();
+  await expectNoHorizontalScroll(page);
+  await show.click();
+  await page.unroute('**/mankind-2040/life.json');
+  const number = { low: 700, mid: 1100, high: 1900, confidence: 'estimate', source: 'no-such-source', note: 'n' };
+  await page.route('**/mankind-2040/life.json', (route) => route.fulfill({ json: { numbers: [{ id: 'pay.office', ...number }], droppedActions: [] } }));
+  await page.route('**/mankind-2040/city-things.json', (route) => route.fulfill({ json: [] }));
+  await page.route('**/mankind-2040/places/titan.json', (route) =>
+    route.fulfill({
+      json: {
+        id: 'titan', name: 'Titan', attribution: 'test', centre: [26.16, 44.42], roads: [], parks: [], water: [], metro: [0, 0],
+        buildings: [{ ring: [[0, 0], [1, 0], [1, 1]], height: 3 }], homes: { start: 0, cheaper: 0, bought: 0 },
+      },
+    }),
+  );
+  await show.click();
+  await page.getByText('Pay (1)').click();
+  await expect(page.getByText('1,100 € a month')).toBeVisible();
+  await expect(page.getByText(/Range 700 to 1,900 € a month/)).toBeVisible();
+  await expectTouchTargets(page);
+  await expectNoHorizontalScroll(page);
+  await snapshot(page, testInfo, 'about-life-numbers');
+  await show.click();
+
   await page.getByRole('link', { name: 'Reality check' }).click();
   await expect(page).toHaveURL(/#\/sim\/mankind-2040\/reality$/);
   await page.getByRole('link', { name: 'How this works' }).click();
   await expect(h1).toBeVisible();
   await page.getByRole('link', { name: 'Mankind 2040 home' }).click();
   await expect(page.getByRole('heading', { level: 3, name: 'Watch a future' })).toBeVisible();
-  expect(errors).toEqual([]);
+  expect(errors.filter((e) => !e.includes('status of 404'))).toEqual([]); // the 404 is the missing file asked for above
 });
 
 test('the shared "Why these likelihoods?" reasoning links to How this works', async ({ page }) => {
