@@ -9,6 +9,7 @@ import { parseYearParam, startStateFromParams } from '../sim/timeline';
 import { futureTone } from './tone';
 import { IndicatorChart } from './IndicatorChart';
 import { Sheet } from './Sheet';
+import { BackToLife } from './BackToLife';
 import { BackToSim } from './BackToSim';
 import { LikelihoodOdds } from './LikelihoodOdds';
 import { LEVEL_NAMES, formatValue } from './labels';
@@ -71,6 +72,7 @@ export function CompareView({ id, data, year, level, future, onYearChange, onLev
     <>
       <header className="compare__head">
         <BackToSim id={id} title={data.manifest.title} />
+        <BackToLife simId={id} />
         <h1 className="explore__title" tabIndex={-1}>Compare futures</h1>
         <Link to={`/sim/${id}/explore?${query}`} className="compare__explore">
           Explore this year
@@ -246,6 +248,7 @@ export function CompareScreen() {
         <>
           <header className="compare__head">
             <BackToSim id={id} />
+            <BackToLife simId={id} />
             <h1 className="explore__title" tabIndex={-1}>{error ? loadFailureTitle(error) : 'Compare futures'}</h1>
           </header>
           {error ? <LoadError kind={error} /> : <p className="explore__status">Loading the simulation…</p>}

@@ -5,6 +5,7 @@ import { confidenceCounts, sourceUsage } from '../data/query';
 import type { ConfidenceCounts } from '../data/query';
 import { CONFIDENCE } from '../data/schema';
 import type { Confidence, SimulationData } from '../data/schema';
+import { BackToLife } from './BackToLife';
 import { BackToSim } from './BackToSim';
 import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from './LoadError';
 import { NewTabNote, NoteWithSources, SourceLink } from './SourceLink';
@@ -272,6 +273,7 @@ function Head({ id, title, heading }: { id: string; title?: string; heading: str
   return (
     <header className="explore__head">
       <BackToSim id={id} title={title} />
+      <BackToLife simId={id} />
       <h1 className="explore__title" tabIndex={-1}>{heading}</h1>
     </header>
   );

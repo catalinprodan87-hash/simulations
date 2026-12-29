@@ -10,6 +10,7 @@ import { FigureCard } from './FigureCard';
 import { MapView } from './MapView';
 import { Panel } from './Panel';
 import { Sheet } from './Sheet';
+import { BackToLife } from './BackToLife';
 import { BackToSim } from './BackToSim';
 import { futureTone } from './tone';
 import { Timeline } from './Timeline';
@@ -76,6 +77,7 @@ export function ExploreScreen() {
     <main className={`explore${phone ? ' explore--phone' : ''}`} data-tone={data ? futureTone(data.manifest.futures, future) : undefined}>
       <header className="explore__head">
         <BackToSim id={id} title={data?.manifest.title} />
+        <BackToLife simId={id} />
         <h1 className="explore__title" tabIndex={-1}>{data?.manifest.title ?? (error ? loadFailureTitle(error) : 'Loading')}</h1>
         {data && (
           <Link to={`/sim/${id}/compare?future=${future}&year=${year}&level=${level}`} className="explore__compare">
