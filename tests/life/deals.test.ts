@@ -103,6 +103,37 @@ describe('the fees of a home deal', () => {
   });
 });
 
+describe('someone who owes nearly as much as the flat brings', () => {
+  const owing = (part: number, savings: number) => {
+    const run = newRun(person({ home: 'loan', pay: 4500, age: 35, savings }), testContext('managed'), 'owing', false);
+    const s = start(run);
+    s.balance = part * priceIn(run, s.place, s.size, s.i);
+    return { run, s };
+  };
+
+  it('puts at least the deposit into the next flat from savings: no bank lends all of the price', () => {
+    const { run, s } = owing(0.95, 60_000);
+    const { sale, buy } = dealFor(run, s, 'move-berceni');
+    const least = (buy!.price * run.n('loan.deposit')) / 100;
+    // Without that rule the loan would be all that the sale leaves open.
+    expect(sale!.net).toBeLessThan(least);
+    expect(buy!.deposit).toBeCloseTo(least, 6);
+    expect(buy!.loan).toBeCloseTo(buy!.price - least, 6);
+  });
+
+  it('can sell at a loss as long as savings cover it, and not a euro further', () => {
+    const { run, s } = owing(1, 0);
+    const short = -dealFor(run, s, 'sell').sale!.net;
+    expect(short).toBeGreaterThan(0);
+    expect(whyNot(run, { ...s, savings: short - 1 }, 'sell')?.text).toBe('The sale would not cover what you still owe on the loan.');
+    const enough = { ...s, savings: short + 1 };
+    expect(whyNot(run, enough, 'sell')).toBeNull();
+    act(run, enough, 'sell', undefined);
+    expect(enough).toMatchObject({ tenure: 'rent', balance: 0 });
+    expect(enough.savings).toBeCloseTo(1, 6);
+  });
+});
+
 describe('buying a first home', () => {
   it('puts the savings into it and borrows only what they do not cover, chosen or not', () => {
     let loans = 0;
