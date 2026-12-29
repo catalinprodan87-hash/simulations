@@ -35,6 +35,8 @@ beforeEach(() => {
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
 });
 afterEach(() => {
+  // jsdom runs its frames on the clock of the moment: left waiting on a fake one, no later test would get a frame.
+  if (vi.isFakeTimers()) act(() => void vi.runOnlyPendingTimers());
   vi.useRealTimers();
   vi.unstubAllGlobals();
 });

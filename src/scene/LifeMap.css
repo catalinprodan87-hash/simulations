@@ -208,6 +208,10 @@
   min-height: 44px;
 }
 
+.maplabels__credit > span {
+  flex: none;
+}
+
 .maplabels__credit span {
   min-width: 0;
   padding: 2px 6px 2px 2px;

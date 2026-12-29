@@ -137,6 +137,9 @@ test('the map credit is as large to tap as any other link', async ({ page }) => 
   const link = page.getByRole('link', { name: /OpenStreetMap/ });
   await expect(link).toBeVisible();
   expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
+  // On a narrow map the credit takes two lines, and "Map:" stays whole.
+  await page.setViewportSize({ width: 320, height: 568 });
+  expect((await page.locator('.maplabels__credit > span').boundingBox())!.height).toBeLessThan(24);
 });
 
 for (const scheme of ['light', 'dark'] as const) {

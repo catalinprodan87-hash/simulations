@@ -1,5 +1,5 @@
 /* The neighbourhood behind the game. three.js comes with the 3D map only; when that file does not load, the flat map takes its place. */
-import { Component, Suspense, lazy, type ReactNode } from 'react';
+import { Component, Suspense, lazy, useEffect, useState, type ReactNode } from 'react';
 import { FlatMap } from '../../scene/FlatMap';
 import type { LifeMapProps } from '../../scene/props';
 
@@ -17,10 +17,25 @@ class OrFlat extends Component<{ flat: ReactNode; children: ReactNode }, { faile
   }
 }
 
+const loading = <p className="game__loading">Loading the map…</p>;
+
 export function MapStage(props: LifeMapProps) {
+  // Building the town takes a moment in which nothing can be pressed: the year is painted first.
+  const [painted, setPainted] = useState(false);
+  useEffect(() => {
+    let timer = 0;
+    const frame = requestAnimationFrame(() => {
+      timer = window.setTimeout(() => setPainted(true));
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+    };
+  }, []);
+  if (!painted) return loading;
   return (
     <OrFlat flat={<FlatMap {...props} />}>
-      <Suspense fallback={<p className="game__loading">Loading the map…</p>}>
+      <Suspense fallback={loading}>
         <LifeMap {...props} />
       </Suspense>
     </OrFlat>
