@@ -5,7 +5,7 @@ import { actionCosts, actionTitle, actionWhy, optionsIn } from '../../src/life/a
 import { hundred, liveTo, tryAction } from '../../src/life/engine';
 import { luck } from '../../src/life/luck';
 import { describe as inWords, score } from '../../src/life/meters';
-import { ACTION_IDS, LIFE_NUMBER_IDS, type ActionId } from '../../src/life/numbers';
+import { ACTION_IDS, LIFE_NUMBER_IDS, moveId, type ActionId, type LifeNumberId } from '../../src/life/numbers';
 import { MATTERS, type Character, type Choices, type LifeContext, type LifeEvent, type LifeView, type Matter } from '../../src/life/types';
 import { WORLD_INDICATORS } from '../../src/life/world';
 import { CALM, flatContext, person, testContext } from './testNumbers';
@@ -314,14 +314,26 @@ describe('an action over 100 lives', () => {
     expect(tryAction(life, contexts.managed, {}, 2040, 'raise').change).toBe(0);
   });
 
-  it('says how much more or less is saved by 2040, which the money score leaves out', () => {
-    const owner = { character: person({ home: 'own', pay: 2500, matters: ['money', 'home'] }), seed: 'z' };
-    const sold = tryAction(owner, contexts.managed, {}, 2028, 'sell');
-    expect(sold.savings).toBeGreaterThan(20000);
-    expect(sold.savings % 1000).toBe(0);
-    expect(tryAction({ ...owner, character: { ...owner.character, home: 'rent', savings: 40000 } }, contexts.managed, {}, 2026, 'insulate').savings).toBe(0);
+  it('says how much more or less they own in 2040: savings and the home together, less what is owed on it', () => {
+    // Nothing happens but the change itself, and everything left over is spent, so what they own can be worked out by hand.
+    const still = { ...CALM, 'cost.savedShare': 0, 'jobFind.year': 100, 'ordinary.buy': 0, 'ordinary.jobChange': 0, 'ordinary.abroadUnder40': 0, 'ordinary.abroadOver40': 0, 'ordinary.abroadOver60': 0, 'ordinary.course': 0 };
+    const ctx = flatContext(still);
+    const mid = (id: LifeNumberId) => ctx.numbers[id].mid;
+    const of = (over: Partial<Character>, id: ActionId) => tryAction({ character: person({ age: 45, pay: 2500, savings: 90_000, ...over }), seed: 'z' }, ctx, {}, 2028, id).wealth;
+    const near = (got: number, exact: number) => expect(Math.abs(got - exact), `${got} for ${exact}`).toBeLessThanOrEqual(500);
+    const price = mid('price.titan');
+    // Whoever sells has the money in place of the flat: they are poorer by the fees, not richer by the price.
+    near(of({ home: 'own' }, 'sell'), (-price * mid('home.sellFees')) / 100);
+    // A move swaps one flat for another: poorer by the fees of both, whatever the new one costs.
+    for (const to of ['rahova', 'obor'] as const) near(of({ home: 'own' }, moveId(to)), -(price * mid('home.sellFees') + mid(`price.${to}`) * mid('home.buyFees')) / 100);
+    // Buying at once: the deposit is not lost, and what is paid off since counts as theirs.
+    const [{ view }] = liveTo({ character: person({ age: 45, pay: 2500, savings: 90_000 }), seed: 'z' }, ctx, { 2028: 'buy' }, 2040).slice(-1);
+    expect(view.home.owned).toBeGreaterThan(0);
+    near(of({}, 'buy'), view.money.savings + view.home.worth! - (view.home.owed ?? 0) - 90_000);
+    // Without a home it is savings alone, and nobody gains what they do not have.
+    expect(tryAction({ character: person({ savings: 40_000 }), seed: 'z' }, ctx, {}, 2026, 'insulate').wealth).toBe(0);
     const costly = testContext('managed', { 'act.check.cost': 5000, 'act.check.illness': 0 });
-    expect(tryAction({ character: person({ savings: 20000 }), seed: 'z' }, costly, {}, 2028, 'check').savings).toBeLessThan(0);
+    expect(tryAction({ character: person({ savings: 20000 }), seed: 'z' }, costly, {}, 2028, 'check').wealth).toBeLessThan(0);
   });
 
   it('is the same whether or not another action was tried before it', () => {

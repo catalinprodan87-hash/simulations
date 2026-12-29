@@ -79,7 +79,7 @@ describe('suggest', () => {
       expect(got).toEqual(best(tried));
       got.forEach((g) => expect(g.tally.helped).toBeGreaterThanOrEqual(g.tally.hurt + CLEAR_GAP));
       expect(got.length).toBeLessThanOrEqual(3);
-      expect(typeof (got[0]?.savings ?? 0)).toBe('number');
+      expect(typeof (got[0]?.wealth ?? 0)).toBe('number');
     }
   }, 30_000);
 

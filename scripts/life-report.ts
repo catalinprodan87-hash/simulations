@@ -433,9 +433,9 @@ ${table(['Action', 'People', ...heads, 'More lives helped than hurt for'], byAct
 
 For how many of the ${people.length} people does the best action help more lives than it hurts, managed future: ${[1, 5, 10, 20].map((gap) => `by at least ${gap} in 100 for ${pct(share(people.map((_, who) => Math.max(...managed.tested.filter((t) => t.who === who && t.action !== 'back').map((t) => t.helped - t.hurt))), (best) => best >= gap))}`).join(', ')}.
 
-What drives it, in the managed future: of 100 lives, how many come closer (+) to each of the nine things and how many end further away (-), whoever picked it. Savings: average difference in 2040.
+What drives it, in the managed future: of 100 lives, how many come closer (+) to each of the nine things and how many end further away (-), whoever picked it. Savings and home: average difference in 2040 in savings and what the home is worth together, less what is owed on it.
 
-${table(['Action', 'What moves', 'Savings'], byAction.map((id) => { const of = managed.tested.filter((t) => t.action === id); return [ACTIONS[id], drivers(of), euros(mean(of.map((t) => t.saved)))]; }), true)}
+${table(['Action', 'What moves', 'Savings and home'], byAction.map((id) => { const of = managed.tested.filter((t) => t.action === id); return [ACTIONS[id], drivers(of), euros(mean(of.map((t) => t.wealth)))]; }), true)}
 
 By age, managed future:
 

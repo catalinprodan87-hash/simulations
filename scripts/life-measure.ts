@@ -134,7 +134,8 @@ export type Tested = {
   hurt: number;
   /** Of 100 lives, for each of the nine things; left out when it means nothing for this person. */
   by: Partial<Record<Matter, readonly [helped: number, hurt: number]>>;
-  saved: number;
+  /** Average difference in what they own in 2040, savings and home after loans. */
+  wealth: number;
 };
 
 /** Every action that is possible for these people in a year (2026, before any choice, unless said otherwise), over 100 lives each. */
@@ -151,8 +152,8 @@ export function testActions(people: readonly Character[], ctx: LifeContext, only
           by[m] = [all.filter((p) => p.changes[m] === 1).length, all.filter((p) => p.changes[m] === -1).length];
         }
         const sums = all.map((p) => character.matters.reduce((sum, m) => sum + (p.changes[m] ?? 0), 0));
-        const ends = all.flatMap((p) => (p.saved === null ? [] : [p.saved]));
-        return { action: id, who, helped: sums.filter((v) => v > 0).length, hurt: sums.filter((v) => v < 0).length, by, saved: ends.reduce((a, b) => a + b, 0) / Math.max(1, ends.length) };
+        const ends = all.flatMap((p) => (p.wealth === null ? [] : [p.wealth]));
+        return { action: id, who, helped: sums.filter((v) => v > 0).length, hurt: sums.filter((v) => v < 0).length, by, wealth: ends.reduce((a, b) => a + b, 0) / Math.max(1, ends.length) };
       });
   });
 }

@@ -79,6 +79,7 @@ const METHOD: [string, string[]][] = [
       'These lives never move to another neighbourhood on their own: people do move within Bucharest, but where to is not published.',
       // The same figure as CLEAR_GAP in the suggestions; a test holds the two together.
       'A change is suggested only when it helps at least 5 more of the 100 lives than it hurts. At most one of the up to three suggestions is a move to another neighbourhood, and between equal results the change that is larger on average comes first. You can still choose any other.',
+      'Next to a result the app says how much more or less you own in 2040 with the change: savings and what the home would sell for, less what is owed on it, on average over the lives that reach 2040. The costs of selling that home are not taken off.',
       'It is a possible life, not advice. Nothing you enter leaves the page.',
     ],
   ],

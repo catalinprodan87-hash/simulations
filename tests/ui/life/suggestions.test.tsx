@@ -6,7 +6,7 @@ import { liveTo } from '../../../src/life/engine';
 import { createLivesClient, type LivesClient, type TriedAction } from '../../../src/life/livesClient';
 import { beforeYear } from '../../../src/life/choices';
 import type { Choices, LifeContext, Suggestion, Tally } from '../../../src/life/types';
-import { savingsLine } from '../../../src/ui/life/ChangeCard';
+import { wealthLine } from '../../../src/ui/life/ChangeCard';
 import { Suggestions, type SuggestionsProps } from '../../../src/ui/life/Suggestions';
 import { person, testContext, testLifeData, testSim } from '../../life/testNumbers';
 import { makeData } from '../makeData';
@@ -17,13 +17,13 @@ const life = { character: person({ matters: ['money', 'work'] }), seed: 'x' };
 const titleOf = (f: FutureId) => sim.manifest.futures.find((x) => x.id === f)!.title;
 
 const t = (helped: number, hurt: number): Tally => ({ helped, little: 100 - helped - hurt, hurt });
-const COURSE: Suggestion = { id: 'course', tally: t(58, 17), byMatter: { money: t(40, 20), work: t(50, 5) }, savings: 62_000 };
-const RAISE: Suggestion = { id: 'raise', tally: t(30, 10), byMatter: { money: t(30, 10) }, savings: 900 };
+const COURSE: Suggestion = { id: 'course', tally: t(58, 17), byMatter: { money: t(40, 20), work: t(50, 5) }, wealth: 62_000 };
+const RAISE: Suggestion = { id: 'raise', tally: t(30, 10), byMatter: { money: t(30, 10) }, wealth: 900 };
 
 function fake(over: Partial<LivesClient> = {}) {
   return {
     suggest: vi.fn(async () => [COURSE, RAISE]),
-    tryIn: vi.fn(async (): Promise<TriedAction> => ({ tally: t(3, 61), byMatter: { money: t(3, 61), work: t(0, 0) }, change: -1, savings: -4000 })),
+    tryIn: vi.fn(async (): Promise<TriedAction> => ({ tally: t(3, 61), byMatter: { money: t(3, 61), work: t(0, 0) }, change: -1, wealth: -4000 })),
     hundred: vi.fn(),
     dispose: vi.fn(),
     ...over,
@@ -64,20 +64,20 @@ describe('the suggestions', () => {
     expect(course).toContain('Costs: €900, 6 hours a week for a year');
     expect(course).toContain('58 closer25 same17 further');
     expect(course).toContain('Out of 100 lives like yours: closer to what matters in 58, about the same in 25, further away in 17.');
-    expect(course).not.toMatch(/Machines do|What it costs|saved by 2040/);
+    expect(course).not.toMatch(/Machines do|What it costs|savings and home together/);
     expect(screen.getAllByText(/Out of 100 lives like yours, on average over the years to 2040:/)).toHaveLength(1);
   });
 
-  it('more: why now, the full cost and the savings', async () => {
+  it('more: why now, the full cost and what they own in 2040', async () => {
     render(<Year client={fake()} />);
     await ready();
     await userEvent.click(button(/^More about: Take an evening/));
     const course = words(card('evening course'));
     expect(course).toContain('Machines do');
     expect(course).toContain('What it costs: About €900 and 6 hours a week for a year; 65 of 100 people finish it.');
-    expect(course).toContain('On average about €62,000 more saved by 2040.');
+    expect(course).toContain('On average about €62,000 more by 2040 in savings and home together, after loans.');
     await userEvent.click(button(/^More about: Look for a better/));
-    expect(words(card('better-paid'))).not.toContain('saved by 2040');
+    expect(words(card('better-paid'))).not.toContain('savings and home together');
   });
 
   it('how it is counted is one tap away', async () => {
@@ -211,7 +211,7 @@ describe('all other changes', () => {
     const side = card('small business');
     await waitFor(() => expect(words(side)).toContain('closer to what matters in 3, about the same in 36, further away in 61.'));
     await userEvent.click(within(side).getByRole('button', { name: /^More about/ }));
-    expect(words(side)).toContain('On average about €4,000 less saved by 2040.');
+    expect(words(side)).toContain('On average about €4,000 less by 2040 in savings and home together, after loans.');
     await userEvent.click(within(side).getByRole('button', { name: /^Choose/ }));
     expect(calls.choose).toHaveBeenLastCalledWith('side');
     expect(button(/All other changes/)).toHaveTextContent('Chosen: Start a small business on the side');
@@ -254,7 +254,7 @@ describe('moving to another neighbourhood', () => {
   });
 
   it('is a card like the others when it is suggested, with what is not counted', async () => {
-    const MOVE: Suggestion = { id: 'move-rahova', tally: t(40, 12), byMatter: { money: t(60, 5), work: t(0, 0) }, savings: 4000 };
+    const MOVE: Suggestion = { id: 'move-rahova', tally: t(40, 12), byMatter: { money: t(60, 5), work: t(0, 0) }, wealth: 4000 };
     render(<Year client={fake({ suggest: vi.fn(async () => [COURSE, MOVE]) })} />);
     await ready();
     const move = screen.getByRole('heading', { level: 3, name: 'Move to Rahova' }).closest('li')!;
@@ -297,19 +297,19 @@ describe('moving to another neighbourhood', () => {
     expect(group.getByRole('button', { name: /^Move to Obor/ })).not.toHaveTextContent('Trip to work');
   });
 
-  it('tells an owner what selling and buying does to savings, and what the price in Aviației stands for', async () => {
+  it('tells an owner what the move does to savings and home together, and what the price in Aviației stands for', async () => {
     const owner = (place: 'titan' | 'aviatiei') => ({ character: person({ place, home: 'own', savings: 90_000, matters: ['money', 'work'] }), seed: 'x' });
     const moves: Suggestion[] = [
-      { id: 'move-rahova', tally: t(40, 12), byMatter: { money: t(40, 12) }, savings: 21_000 },
-      { id: 'move-aviatiei', tally: t(20, 12), byMatter: { money: t(20, 12) }, savings: -400 },
+      { id: 'move-rahova', tally: t(40, 12), byMatter: { money: t(40, 12) }, wealth: 21_000 },
+      { id: 'move-aviatiei', tally: t(20, 12), byMatter: { money: t(20, 12) }, wealth: -400 },
     ];
     const { unmount } = render(<Year client={fake({ suggest: vi.fn(async () => moves) })} who={owner('titan')} />);
     const rahova = words((await screen.findByRole('heading', { level: 3, name: 'Move to Rahova' })).closest('li')!);
-    expect(rahova).toContain('Selling and buying cost money and change your savings, which this result leaves out: on average, about €21,000 more saved by 2040, not counting the value of the flat.');
+    expect(rahova).toContain('This result leaves out what you own: on average about €21,000 more by 2040 in savings and home together, after loans and the costs of this deal.');
     expect(rahova).toMatch(/Costs: about €.* to sell and buy/);
     expect(rahova).not.toContain('Aviației');
     const newer = words(screen.getByRole('heading', { level: 3, name: 'Move to Aviației' }).closest('li')!);
-    expect(newer).toContain('by less than €1,000 on average by 2040');
+    expect(newer).toContain('This result leaves out what you own: on average it changes by less than €1,000 by 2040, savings and home together, after loans and the costs of this deal.');
     expect(newer).toContain('mostly a newer one. An older flat there is worth less, so part of the difference is the building.');
     unmount();
     render(<Year client={fake({ suggest: vi.fn(async () => [moves[0]]) })} who={owner('aviatiei')} />);
@@ -317,9 +317,9 @@ describe('moving to another neighbourhood', () => {
   });
 
   it('tells a tenant nothing of selling', async () => {
-    render(<Year client={fake({ suggest: vi.fn(async (): Promise<Suggestion[]> => [{ id: 'move-aviatiei', tally: t(20, 12), byMatter: {}, savings: 21_000 }]) })} />);
+    render(<Year client={fake({ suggest: vi.fn(async (): Promise<Suggestion[]> => [{ id: 'move-aviatiei', tally: t(20, 12), byMatter: {}, wealth: 21_000 }]) })} />);
     const card = (await screen.findByRole('heading', { level: 3, name: 'Move to Aviației' })).closest('li')!;
-    expect(words(card)).not.toMatch(/Selling|building/);
+    expect(words(card)).not.toMatch(/what you own|building/);
   });
 
   it('own words know where they live', async () => {
@@ -426,17 +426,11 @@ describe('own words', () => {
   });
 });
 
-describe('the savings line', () => {
-  it.each([[62_000, 'On average about €62,000 more saved by 2040.'], [-1_000, 'On average about €1,000 less saved by 2040.'], [999, null], [-999, null], [0, null], [undefined, null], [NaN, null]])(
-    '%s', (savings, line) => expect(savingsLine('course', { savings, byMatter: {} })).toBe(line));
-
-  it('says that the flat is not in it, and how many own more or less of a home where that was counted', () => {
-    expect(savingsLine('buy', { savings: -13_000, byMatter: { money: t(1, 1) } })).toBe('On average about €13,000 less saved by 2040, not counting the value of the flat.');
-    expect(savingsLine('buy', { savings: -13_000, byMatter: { home: t(92, 0) } })).toBe('On average about €13,000 less saved by 2040, not counting the value of the flat; 92 of the 100 own a larger share of their home.');
-    expect(savingsLine('sell', { savings: 60_000, byMatter: { home: t(0, 97) } })).toBe('On average about €60,000 more saved by 2040, not counting the value of the flat; 97 of the 100 own a smaller share of their home.');
-    expect(savingsLine('buy', { savings: 200, byMatter: { home: t(92, 0) } })).toBeNull();
-  });
-});
+it.each([
+  [62_000, 'On average about €62,000 more by 2040 in savings and home together, after loans.'],
+  [-1_000, 'On average about €1,000 less by 2040 in savings and home together, after loans.'],
+  [999, null], [-999, null], [0, null], [undefined, null], [NaN, null],
+])('the line on what they own in 2040: %s', (wealth, line) => expect(wealthLine(wealth)).toBe(line));
 
 it('works with the real client and no worker, for a pensioner of 90 without income', async () => {
   const who = { character: person({ age: 90, work: 'retired', pay: 0, savings: 0, matters: ['health', 'friends', 'work'] }), seed: 'y' };

@@ -3,7 +3,6 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { FutureId } from '../../data/schema';
 import { actionCosts, actionTitle, actionWhy, optionsIn } from '../../life/actions';
 import { LITTLE } from '../../life/engine';
-import type { TriedAction } from '../../life/livesClient';
 import { MATTER_LABELS } from '../../life/meters';
 import { isMove, placeOf, type ActionId } from '../../life/numbers';
 import type { Ref, Suggestion, Tally } from '../../life/types';
@@ -55,20 +54,19 @@ export function Result({ tally, of = 'closer to what matters' }: { tally: Tally;
 }
 
 /** Below this the average says nothing worth a line. */
-const LEAST_SAVINGS = 1000;
+const LEAST_WEALTH = 1000;
 
 /** What the results of a move leave out. */
 export const NotCounted = () => (
   <p className="change__small">Not counted: reputation, schools, noise, safety, or leaving friends nearby.</p>
 );
 
-/** Savings leave out the flat itself, so buying and selling say so, and how many own more or less of a home where that was counted. */
-export function savingsLine(id: ActionId, { savings, byMatter }: Pick<TriedAction, 'byMatter'> & { savings?: number }): string | null {
-  if (savings === undefined || !(Math.abs(savings) >= LEAST_SAVINGS)) return null;
-  const line = `On average about ${eur(savings)} ${savings > 0 ? 'more' : 'less'} saved by 2040`;
-  if (id !== 'buy' && id !== 'sell') return `${line}.`;
-  const owners = (id === 'buy' ? byMatter.home?.helped : byMatter.home?.hurt) ?? 0;
-  return `${line}, not counting the value of the flat${owners > 0 ? `; ${owners} of the 100 own a ${id === 'buy' ? 'larger' : 'smaller'} share of their home` : ''}.`;
+const TOGETHER = 'savings and home together, after loans';
+
+/** What they own in 2040 with the change, compared with without it. The home is in it, so buying, selling and moving read like any other. */
+export function wealthLine(wealth?: number): string | null {
+  if (wealth === undefined || !(Math.abs(wealth) >= LEAST_WEALTH)) return null;
+  return `On average about ${eur(wealth)} ${wealth > 0 ? 'more' : 'less'} by 2040 in ${TOGETHER}.`;
 }
 
 /** A result that was asked for is read aloud when it is there; one that was there from the start is only read where it stands. */
@@ -117,16 +115,16 @@ export function Trip({ id, of }: { id: ActionId; of: YearOf }) {
 
 const ownersMove = (id: ActionId, { home, abroad }: YearOf['view']) => isMove(id) && !abroad && (home.tenure === 'own' || home.tenure === 'loan');
 
-/** An owner who moves sells one flat and buys another: what that does to savings, which the result leaves out. */
-export function OwnersMoney({ id, of, savings }: { id: ActionId; of: YearOf; savings?: number }) {
+/** An owner who moves sells one flat and buys another: what that does to what they own, which the result leaves out. */
+export function OwnersMoney({ id, of, wealth }: { id: ActionId; of: YearOf; wealth?: number }) {
   if (!isMove(id) || !ownersMove(id, of.view)) return null;
   const building = partlyTheBuilding(placeOf(id), of.view);
-  const change = savings === undefined ? undefined
-    : Math.abs(savings) < LEAST_SAVINGS ? `by less than ${eur(LEAST_SAVINGS)} on average by 2040`
-    : `on average, about ${eur(savings)} ${savings > 0 ? 'more' : 'less'} saved by 2040`;
+  const change = wealth === undefined ? undefined
+    : Math.abs(wealth) < LEAST_WEALTH ? `on average it changes by less than ${eur(LEAST_WEALTH)} by 2040, ${TOGETHER}`
+    : `on average about ${eur(wealth)} ${wealth > 0 ? 'more' : 'less'} by 2040 in ${TOGETHER}`;
   return (
     <>
-      {change && <p className="change__small">Selling and buying cost money and change your savings, which this result leaves out: {change}, not counting the value of the flat.</p>}
+      {change && <p className="change__small">This result leaves out what you own: {change} and the costs of this deal.</p>}
       {building && <p className="change__small">{building}</p>}
     </>
   );
@@ -177,8 +175,8 @@ function Details({ id, of, result, under }: { id: ActionId; of: YearOf; result: 
   const ctx = contexts[future];
   const why = actionWhy(id, view, ctx, year);
   const costs = actionCosts(id, view, ctx);
-  // On the card of an owner's move the savings stand already.
-  const saved = ownersMove(id, view) ? null : savingsLine(id, result);
+  // On the card of an owner's move it stands already.
+  const owned = ownersMove(id, view) ? null : wealthLine(result.wealth);
   const Sub = LOWER[under];
   const where = () => onWhere(actionTitle(id, view), unique([...why.refs, ...costs.refs, ...matters.flatMap((m) => numbers(LITTLE[m]))]));
   return (
@@ -187,7 +185,7 @@ function Details({ id, of, result, under }: { id: ActionId; of: YearOf; result: 
       <p>
         <strong>What it costs:</strong> {costs.text}
       </p>
-      {saved && <p>{saved}</p>}
+      {owned && <p>{owned}</p>}
       <Sub>For each thing that matters to you</Sub>
       <ul className="change__list">
         {matters.map((m) => {
@@ -236,7 +234,7 @@ function Body({ id, of, under, answer, again }: { id: ActionId; of: YearOf; unde
   return (
     <>
       <ResultOf answer={answer} again={again} />
-      {result && <OwnersMoney id={id} of={of} savings={result.savings} />}
+      {result && <OwnersMoney id={id} of={of} wealth={result.wealth} />}
       <div className="change__buttons">
         <Choose title={title} chosen={chosen} onChoose={() => of.onChoose(chosen ? null : id)} />
         <button type="button" className="change__link" aria-expanded={more && !!result} aria-controls={moreId} disabled={!result} onClick={() => setMore(!more)}>

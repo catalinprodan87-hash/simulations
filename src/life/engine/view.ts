@@ -171,7 +171,7 @@ export function viewOf(run: Run, s: State): LifeView {
       place: s.place,
       spot: s.spot,
       ...(s.cheaper && s.tenure === 'rent' ? { cheaper: true as const } : {}),
-      ...(owns(s) ? { worth: priceIn(run, s.place, s.size, s.i) } : {}),
+      ...(owns(s) ? { worth: priceIn(run, s.place, s.size, s.i), ...(s.balance > 0 ? { owed: s.balance } : {}) } : {}),
       owned: ownedShare(run, s, s.i),
       cost: m.home,
       share: housing <= 0 ? 0 : m.income <= 0 ? MAX_SHARE : Math.min(MAX_SHARE, (100 * housing) / m.income),

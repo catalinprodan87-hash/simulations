@@ -114,7 +114,7 @@ function Understood({ id, of, reason, reasonRefs, onYes, onNo }: { id: ActionId;
           <Trip id={id} of={of} />
           {isMove(id) && <NotCounted />}
           <ResultOf answer={answer} again={again} />
-          {answer && 'value' in answer && <OwnersMoney id={id} of={of} savings={answer.value.savings} />}
+          {answer && 'value' in answer && <OwnersMoney id={id} of={of} wealth={answer.value.wealth} />}
           <WhereOf id={id} of={of} refs={[...actionCosts(id, of.view, ctx).refs, ...(isMove(id) ? actionWhy(id, of.view, ctx, of.year).refs : [])]} />
           <div className="change__buttons">
             <button type="button" className="change__choose" onClick={onYes}>Yes, choose this</button>

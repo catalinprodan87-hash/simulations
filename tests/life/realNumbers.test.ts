@@ -92,7 +92,7 @@ describe('the real numbers', () => {
     const tested = testActions(people, context('managed'));
     expect(new Set(tested.map((t) => t.who)).size).toBe(people.length);
     for (const t of tested) {
-      expect(Number.isFinite(t.saved)).toBe(true);
+      expect(Number.isFinite(t.wealth)).toBe(true);
       expect(t.helped + t.hurt).toBeLessThanOrEqual(100);
     }
   });

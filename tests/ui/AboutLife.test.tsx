@@ -90,6 +90,7 @@ describe('How a life is calculated', () => {
       'How often a couple in them has a child follows the woman’s age and the children the couple already has.',
       'with the change and without it, with the same luck',
       `A change is suggested only when it helps at least ${CLEAR_GAP} more of the 100 lives than it hurts. At most one of the up to three suggestions is a move to another neighbourhood, and between equal results the change that is larger on average comes first.`,
+      'Next to a result the app says how much more or less you own in 2040 with the change: savings and what the home would sell for, less what is owed on it, on average over the lives that reach 2040. The costs of selling that home are not taken off.',
       'It is a possible life, not advice.',
       'Nothing you enter leaves the page.',
     ])

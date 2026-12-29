@@ -111,14 +111,14 @@ test('a move: the name follows it in every year, back in the past and at the end
   expect(errors).toEqual([]);
 });
 
-test('an owner reads what a move does to savings, and what the price in Aviației stands for', async ({ page }) => {
+test('an owner reads what a move does to savings and home together, and what the price in Aviației stands for', async ({ page }) => {
   await live(page, { year: 2027 }, 'abc', { savings: 80_000, home: 'own', place: 'aviatiei' });
   await suggested(page);
   const card = page.locator('.change').filter({ has: page.getByRole('heading', { name: /^Move to Titan/ }) });
   if (!(await card.isVisible())) await button(page, /^All other changes/).click();
   const open = card.locator('.change__open');
   if (await open.count()) await open.click();
-  await expect(card).toContainText('Selling and buying cost money and change your savings', { timeout: 30_000 });
+  await expect(card).toContainText('This result leaves out what you own: on average', { timeout: 30_000 });
   await expect(card).toContainText('part of the difference is the building');
   await expectTouchTargets(page);
   await expectNoTextCutOff(page, '.changes');

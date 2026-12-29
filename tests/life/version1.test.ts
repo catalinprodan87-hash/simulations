@@ -37,7 +37,7 @@ const numbers = Object.fromEntries(
 const round = (_: string, v: unknown) => (typeof v === 'number' ? Number(v.toPrecision(10)) : v);
 function fingerprint(years: YearRecord[]): string {
   const asBefore = years.map((r) => {
-    const { place: _place, worth: _worth, cheaper: _cheaper, ...home } = r.view.home;
+    const { place: _place, worth: _worth, cheaper: _cheaper, owed: _owed, ...home } = r.view.home;
     return { ...r, view: { ...r.view, home } };
   });
   return createHash('sha256').update(JSON.stringify(asBefore, round).replaceAll('"price.titan"', '"home.price"')).digest('hex').slice(0, 16);

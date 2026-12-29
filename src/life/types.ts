@@ -93,6 +93,8 @@ export type LifeView = {
     cheaper?: true;
     /** What the flat they own would sell for now, before costs; left out for everyone else. */
     worth?: number;
+    /** What is still owed on it; left out when nothing is. */
+    owed?: number;
     /** Share of the home that is theirs, 0 to 100. */
     owned: number;
     /** Rent or loan payment plus running costs a month, without energy. */
@@ -178,8 +180,8 @@ export type Suggestion = {
   byMatter: Partial<Record<Matter, Tally>>;
   /** The average change in units of the smallest one that counts; decides between equal results. */
   change?: number;
-  /** Average change in savings in 2040, in euros. */
-  savings?: number;
+  /** Average change in what they own in 2040, savings and home after loans, in euros. */
+  wealth?: number;
 };
 
 /** 100 lives with this person's data, from 2026, making ordinary decisions as often as people do. */
