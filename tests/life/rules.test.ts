@@ -10,7 +10,7 @@ import { newRun, type State } from '../../src/life/engine/state';
 import { step } from '../../src/life/engine/step';
 import { start, viewOf } from '../../src/life/engine/view';
 import { moneyOf } from '../../src/life/engine/money';
-import { score } from '../../src/life/meters';
+import { describe as describeMeter, score } from '../../src/life/meters';
 import type { Character, Choices, LifeContext, YearRecord } from '../../src/life/types';
 import { CALM, TEST_VALUES, flatContext, person, testContext } from './testNumbers';
 
@@ -357,6 +357,39 @@ describe('a new partner', () => {
 });
 
 describe('smaller rules', () => {
+  it('what is missing for a flat is said, also when both amounts round to the same', () => {
+    const ctx = calm();
+    const say = (savings: number) => optionsIn({ character: person({ savings, pay: 3000 }), seed: 'x' }, ctx, {}, 2026).find((o) => o.id === 'buy')!.reason;
+    const own = 1000 * Number(/€(\d+),\d00/.exec(say(0)!)![1]) + Number(/€\d+,(\d00)/.exec(say(0)!)![1]);
+    expect(say(0)).toMatch(/and have no savings\.$/);
+    // The exact amount lies within €50 of the rounded one.
+    const near = Array.from({ length: 101 }, (_, k) => own - 50 + k).map(say).filter((r) => r?.startsWith('You need'));
+    expect(near.length).toBeGreaterThan(0);
+    near.forEach((r) => expect(r).toMatch(/, (€\d+|a little) more than you have saved\.$/));
+    expect(near.join()).not.toContain('€0');
+  });
+
+  it('a choice that was not possible names its year and stops the play', () => {
+    const [, , year] = live({ home: 'rent' }, calm(), { 2027: 'sell' }, 2028);
+    expect(year.events).toEqual([expect.objectContaining({ kind: 'action', turning: true, text: 'What you chose in 2027 was not possible: you need to own your home first.' })]);
+  });
+
+  it('a few cents missing is not "€0 short"', () => {
+    const [{ view }] = live({});
+    const left = (v: number) => ({ ...view, abroad: false, money: { ...view.money, left: v } });
+    expect(describeMeter('money', left(-0.3)).main).toBe('€0 left each month');
+    expect(describeMeter('money', left(-3)).main).toBe('€5 short each month');
+    expect(actionWhy('save', left(-0.3), calm(), 2026).text).toBe('You have about €0 left each month.');
+    expect(actionWhy('back', left(-0.3), calm(), 2026).text).toBe('Abroad you have about €0 left each month.');
+  });
+
+  it('debt is told in one correct sentence', () => {
+    const told = [500, 900].flatMap((homePay) => live({ work: 'services', pay: 500, savings: 0, homePay }, calm(), {}, 2030)).flatMap((r) => r.events.filter((e) => e.kind === 'debt').map((e) => e.text));
+    expect(told).toHaveLength(2);
+    expect(told[0]).toMatch(/^What comes in is not enough: you live on about €[\d,]+ a month less than basic costs, and you owe about €[\d,]+\.$/);
+    expect(told[1]).toMatch(/^What comes in is not enough: nothing is left for basic costs of about €[\d,]+ a month, and you owe about €[\d,]+\.$/);
+  });
+
   it('full-time pay never falls below the minimum wage, which grows with average pay', () => {
     const over = { ...CALM, 'pay.minimum': 520, 'pay.growthPass': 100, 'pay.yearLuck': [-30, 0, 5] as [number, number, number] };
     for (const f of FUTURE_IDS) {

@@ -6,7 +6,7 @@ import { stateAt } from './engine/run';
 import { describe } from './meters';
 import { ACTION_IDS, type ActionId, type LifeNumberId } from './numbers';
 import type { Choices, Life, LifeContext, LifeView, Ref } from './types';
-import { city, eur, numbers, percent, plain } from './words';
+import { city, eur, isShort, numbers, percent, plain } from './words';
 
 export type ActionOption = { id: ActionId; possible: boolean; reason?: string };
 
@@ -193,7 +193,7 @@ export function actionWhy(id: ActionId, view: LifeView, ctx: LifeContext, year: 
     }
     case 'save':
     case 'side':
-      return said(view.money.left >= 0 ? `You have about ${eur(view.money.left)} left each month.` : `You are about ${eur(view.money.left)} short each month.`, numbers('cost.adult'));
+      return said(isShort(view.money.left) ? `You are about ${eur(view.money.left)} short each month.` : `You have about ${eur(view.money.left)} left each month.`, numbers('cost.adult'));
     case 'abroad': {
       const { status, chance, pay } = view.work;
       // Retired, or too ill to work: pay there is not for them, and a pension does not change with the move.
@@ -204,7 +204,7 @@ export function actionWhy(id: ActionId, view: LifeView, ctx: LifeContext, year: 
       return said(`A Romanian who works full time in western Europe typically gets about ${eur(n('act.abroad.typicalPay') * (1 + n('act.abroad.payGrowth') / 100) ** i)} net a month, in euros of 2026.`, numbers('act.abroad.typicalPay', 'act.abroad.payGrowth'));
     }
     case 'back':
-      return said(`Abroad you ${view.money.left >= 0 ? `have about ${eur(view.money.left)} left` : `are about ${eur(view.money.left)} short`} each month.`, numbers('act.abroad.living', 'act.abroad.rent'));
+      return said(`Abroad you ${isShort(view.money.left) ? `are about ${eur(view.money.left)} short` : `have about ${eur(view.money.left)} left`} each month.`, numbers('act.abroad.living', 'act.abroad.rent'));
     case 'hobby':
       return said(`Of 100 people who start such a course, about ${plain(n('act.hobby.keepsUp'))} keep it up for a year.`, numbers('act.hobby.keepsUp'));
   }

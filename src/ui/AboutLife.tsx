@@ -69,7 +69,7 @@ const LEFT_OUT: [string, string[]][] = [
       'Part-time work, second jobs, work past retirement age and going back to study.',
     ],
   ],
-  ['Home', ['Other parts of the city: every home is a flat in one example area, Titan.', 'The space, light and street you lose in a smaller or cheaper flat.']],
+  ['Home', ['Other parts of the city: every home is a flat in one example area, Titan.', 'The space, light and street you lose in a smaller or cheaper flat.', 'What living on your own means to you, beyond money.']],
   [
     'Family and health',
     [

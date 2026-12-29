@@ -1,6 +1,6 @@
 /* What matters to the reader: a score for comparing lives, and words for the screen. */
 import type { LifeView, Matter } from './types';
-import { eur, percent, plain } from './words';
+import { eur, isShort, percent, plain } from './words';
 
 export const MATTER_LABELS: Record<Matter, string> = {
   money: 'Money',
@@ -58,7 +58,7 @@ export function describe(matter: Matter, view: LifeView): { main: string; detail
     case 'money': {
       const { left, savings } = view.money;
       return {
-        main: left >= 0 ? `${eur(left)} left each month` : `${eur(left)} short each month`,
+        main: `${eur(left)} ${isShort(left) ? 'short' : 'left'} each month`,
         detail: savings < 0 ? `You owe ${eur(savings)}` : savings < 2.5 ? 'Nothing saved' : `${eur(savings)} saved`,
       };
     }

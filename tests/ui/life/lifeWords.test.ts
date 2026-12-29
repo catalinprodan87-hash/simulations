@@ -121,4 +121,5 @@ it('the money of a month adds up after rounding, in every year of many lives', (
 it('has a short form of every matter', () => {
   expect(inShort('home', view({ home: 'own' }))).toBe('Owned');
   expect(inShort('money', money(-60))).toBe('€60 short');
+  expect(inShort('money', money(-0.3))).toBe('€0 left');
 });

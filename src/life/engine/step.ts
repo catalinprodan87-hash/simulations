@@ -18,7 +18,7 @@ import {
 } from './chances';
 import { averageGrowth, experience, experienceId, luckyKind, payGrowth, payIn } from './growth';
 import { HABITS, benefitFor, freeHours, moneyOf, ownIncome, owns, partnerIncome, partnerPensionFor, payLoan, pensionFor, priceIn, rentIn, savingsAfter, usedFree } from './money';
-import { CHILD_GROWN, OLDEST, byGender, retireAge, type Events, type Run, type State } from './state';
+import { CHILD_GROWN, OLDEST, byGender, retireAge, yearOf, type Events, type Run, type State } from './state';
 
 type Say = (kind: EventKind, turning: boolean, text: string, refs: Ref[]) => void;
 
@@ -51,7 +51,7 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
     const why = whyNot(run, s, choice);
     if (why) {
       action = { id: choice, result: 'notPossible' };
-      say?.('action', false, `What you chose is not possible this year: ${why.charAt(0).toLowerCase()}${why.slice(1)}`, []);
+      say?.('action', true, `What you chose in ${yearOf(i)} was not possible: ${why.charAt(0).toLowerCase()}${why.slice(1)}`, []);
     } else {
       did = choice;
       another = choice === 'switch' && s.status === 'out';
@@ -257,7 +257,7 @@ function settle(run: Run, s: State, surplus: number, income: number, basics: num
   if (short && !s.short) {
     // When more is missing than the basic costs, bills stay unpaid too: the money left each month shows by how much.
     const less = after.short > basics + 60 ? `nothing is left for basic costs of about ${eur(basics / 12)} a month` : `you live on about ${eur(after.short / 12)} a month less than basic costs`;
-    say?.('debt', true, `${hadSavings ? 'Your savings are gone, and ' : 'What comes in is not enough: '}${less}${owing && !s.owing ? ` and owe about ${eur(s.savings)}` : ''}.`, refs);
+    say?.('debt', true, `${hadSavings ? 'Your savings are gone, and ' : 'What comes in is not enough: '}${less}${owing && !s.owing ? `, and you owe about ${eur(s.savings)}` : ''}.`, refs);
   } else if (owing && !s.owing) {
     say?.('debt', true, `${hadSavings ? 'Your savings are gone, and you' : 'You'} owe about ${eur(s.savings)}.`, refs);
   } else if (!owing && s.owing) {

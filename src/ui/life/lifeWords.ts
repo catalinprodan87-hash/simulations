@@ -2,7 +2,7 @@
 import { LITTLE } from '../../life/engine';
 import { describe, score } from '../../life/meters';
 import type { Hundred, LifeContext, LifeView, Matter, YearRecord } from '../../life/types';
-import { eur, percent, plain } from '../../life/words';
+import { eur, isShort, percent, plain } from '../../life/words';
 import { WORK_PHRASES } from './Summary';
 
 const COUNTS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
@@ -76,7 +76,7 @@ export function sinceStart(matter: Matter, now: LifeView, start: LifeView): stri
 /** A score in a word or two, for a table with a column for each future. */
 export function inShort(matter: Matter, view: LifeView): string {
   switch (matter) {
-    case 'money': return `${eur(view.money.left)} ${view.money.left >= 0 ? 'left' : 'short'}`;
+    case 'money': return `${eur(view.money.left)} ${isShort(view.money.left) ? 'short' : 'left'}`;
     case 'work':
       if (view.work.status === 'student') return 'Studying';
       if (view.work.status === 'retired') return 'Retired';
@@ -133,7 +133,7 @@ export function withAndWithout(matter: Matter, mine: LifeView, without: LifeView
 /** Quiet years in a row, in one line. */
 export function quietYears(views: LifeView[]): string {
   const [first, last] = [views[0], views[views.length - 1]];
-  const left = ({ money }: LifeView) => `${eur(money.left)}${money.left < 0 ? ' short' : ''}`;
+  const left = ({ money }: LifeView) => `${eur(money.left)}${isShort(money.left) ? ' short' : ''}`;
   return `${first.year} ${views.length === 2 ? 'and' : 'to'} ${last.year}, quiet years. Left each month: ${left(first)} in ${first.year}, ${left(last)} in ${last.year}.`;
 }
 

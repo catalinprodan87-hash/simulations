@@ -91,6 +91,6 @@ describe('the map in words', () => {
   it('names no way to work for someone out of work or working from home', () => {
     const work = aView().work;
     expect(describeMap(place, anInput({ view: aView({ work: { ...work, status: 'out' } }) }))).not.toContain('metro');
-    expect(describeMap(place, anInput({ view: aView({ work: { ...work, remote: true } }) }))).toContain('You work from home.');
+    expect(describeMap(place, anInput({ view: aView({ work: { ...work, remote: true } }) }))).toContain('You work from home part of the week.');
   });
 });
