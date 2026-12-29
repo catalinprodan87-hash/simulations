@@ -264,6 +264,30 @@ describe('living with parents, and costs that cannot be paid', () => {
     expect(live({ home: 'parents', age: 25 }, ctx).every((r) => r.view.home.tenure === 'parents')).toBe(true);
   });
 
+  it('moving out is paid from what the rent leaves, not from what living with parents leaves', () => {
+    // Whoever has just enough for the rent has little over in a year, however much was left at their parents' home.
+    let refused = 0;
+    let moved = 0;
+    for (let pay = 700; pay <= 1600; pay += 10) {
+      for (const savings of [0, 200, 450]) {
+        const c: Partial<Character> = { home: 'parents', age: 30, pay, savings };
+        const why = optionsIn({ character: person(c), seed: 'x' }, calm(), {}, 2026).find((o) => o.id === 'moveOut')!.reason;
+        if (why?.startsWith('Moving')) {
+          refused++;
+          expect(why).toMatch(/^Moving out costs about €500, (€\d+|a little) more than your savings and what you would have left in a year after rent\.$/);
+        } else if (why === undefined) {
+          moved++;
+          const [, after] = live(c, calm(), { 2026: 'moveOut' }, 2027);
+          expect(after.action?.result).toBe('worked');
+          expect(after.view.money.savings, `${pay} ${savings}`).toBeGreaterThanOrEqual(-1e-6);
+          expect(after.events.some((e) => e.kind === 'debt'), `${pay} ${savings}`).toBe(false);
+        }
+      }
+    }
+    expect(refused).toBeGreaterThan(5);
+    expect(moved).toBeGreaterThan(50);
+  });
+
   it('someone who can pay for a flat can move out to one: usual rent, own costs, and the price of a move', () => {
     const ctx = calm({ 'cost.adult': 400 });
     const c: Partial<Character> = { home: 'parents', age: 25, savings: 3000 };

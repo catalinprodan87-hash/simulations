@@ -64,7 +64,7 @@ describe('How a life is calculated', () => {
       'Pay follows the city, changes with your age and moves up or down with your own luck each year. It grows most under 30 and hardly at all from 45.',
       'If you are single, you may meet someone and move in together. A new partner is your age and has no children.',
       'If you live with your parents, you pay one amount a month for your share of everything.',
-      'You can move out to a rented flat when what comes in would cover it. Meeting a partner also moves you out.',
+      'You can move out to a rented flat when what comes in would cover it, and your savings with a year of what is left after rent cover the move. Meeting a partner also moves you out.',
       'If you move abroad, your household goes with you. Some adults have a job there from the start; the others look for one.',
       'Life abroad uses one average for western Europe.',
       'You choose one of six neighbourhoods, one in each sector: Aviației, Obor, Titan, Berceni, Rahova or Drumul Taberei. If you live elsewhere, you choose the one most like yours.',

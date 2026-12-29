@@ -178,8 +178,8 @@ export function whyNot(run: Run, s: State, id: ActionId): No | null {
     }
   }
   const cost = COSTS[id];
-  // Going back needs no savings: what is missing becomes debt.
-  if (cost && id !== 'back') {
+  // Going back needs no savings: what is missing becomes debt. Moving out was judged above, with the rent paid.
+  if (cost && id !== 'back' && id !== 'moveOut') {
     const have = s.savings + Math.max(0, 12 * moneyOf(run, s, s.i).left);
     if (have < run.n(cost)) return { text: `It costs about ${eur(run.n(cost))}, more than your savings and what you have left in a year.`, refs: numbers(cost) };
   }
@@ -228,11 +228,13 @@ function whyNotOwn(run: Run, s: State, id: ActionId): No | string | null {
       const out = { ...s };
       toRent(out);
       const { left } = moneyOf(run, out, s.i);
-      if (!isShort(left)) return null;
-      return {
-        text: `You would be about ${eur(left)} short each month after rent, energy and basic costs.`,
-        refs: [...numbers(`rent.${s.place}`, ...only(s.kids.length > 0, 'rent.family'), 'cost.energy', 'cost.adult'), ...city('avgRentEur', 'energyPriceIndex')],
-      };
+      const rent = [...numbers(`rent.${s.place}`, ...only(s.kids.length > 0, 'rent.family'), 'cost.energy', 'cost.adult'), ...city('avgRentEur', 'energyPriceIndex')];
+      if (isShort(left)) return { text: `You would be about ${eur(left)} short each month after rent, energy and basic costs.`, refs: rent };
+      // The move is paid in the year that already has the rent.
+      const cost = run.n('act.smaller.cost');
+      const missing = cost - s.savings - Math.max(0, 12 * left);
+      if (missing <= 0) return null;
+      return { text: `Moving out costs about ${eur(cost)}, ${more(missing)} more than your savings and what you would have left in a year after rent.`, refs: [...numbers('act.smaller.cost'), ...rent] };
     }
     case 'insulate':
       if (s.abroad) return 'You live abroad now.';
