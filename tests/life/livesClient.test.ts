@@ -17,8 +17,10 @@ const settled = (p: Promise<unknown>) => Promise.race([p.then(() => 'answered', 
 /** Stands in for the browser's worker: the same messages, copied the way a browser copies them. */
 class FakeWorker {
   static made: FakeWorker[] = [];
-  /** 'fails' never starts; 'crashes' stops at the third question; 'silent' never answers. */
+  /** 'fails' does not load; 'crashes' stops at the third question; 'silent' loads and never answers. */
   static mode: 'works' | 'refuses' | 'fails' | 'crashes' | 'silent' = 'works';
+  /** How long the download takes. */
+  static loads = 0;
   /** How long each answer takes, one after the other; the last one counts for all that follow. */
   static takes = [0];
   onmessage: ((e: { data: unknown }) => void) | null = null;
@@ -30,6 +32,11 @@ class FakeWorker {
   constructor(readonly url: URL, readonly options: unknown) {
     if (FakeWorker.mode === 'refuses') throw new Error('no workers here');
     FakeWorker.made.push(this);
+    setTimeout(() => {
+      if (this.ended) return;
+      if (FakeWorker.mode === 'fails') this.onerror?.({ preventDefault() {} });
+      else this.onmessage?.({ data: 'ready' });
+    }, FakeWorker.loads);
   }
   postMessage(message: { context?: LifeContext; question: Question }) {
     const { context, question } = structuredClone(message);
@@ -38,7 +45,7 @@ class FakeWorker {
     const { mode } = FakeWorker;
     setTimeout(() => {
       if (this.ended || mode === 'silent') return;
-      if (mode === 'fails' || (mode === 'crashes' && this.asked.length === 3)) return this.onerror?.({ preventDefault() {} });
+      if (mode === 'crashes' && this.asked.length === 3) return this.onerror?.({ preventDefault() {} });
       this.onmessage?.({ data: structuredClone(answer(question, this.contexts.get(question.future)!)) });
     }, FakeWorker.takes[Math.min(this.asked.length, FakeWorker.takes.length) - 1]);
   }
@@ -51,6 +58,7 @@ beforeEach(() => {
   FakeWorker.made = [];
   FakeWorker.mode = 'works';
   FakeWorker.takes = [0];
+  FakeWorker.loads = 0;
 });
 afterEach(() => void vi.unstubAllGlobals());
 
@@ -163,6 +171,38 @@ describe('asking', () => {
       expect(await p).toEqual(suggest(life, ctx, {}, 2027));
     });
 
+    it('is kept when it downloads slowly: the page answers meanwhile, and the worker takes over once it is there', async () => {
+      FakeWorker.loads = 40_000;
+      const client = make();
+      const p = client.suggest('fractured', life, {}, 2027);
+      await vi.advanceTimersByTimeAsync(3_500);
+      expect(await p).toEqual(suggest(life, ctx, {}, 2027));
+      const [w] = FakeWorker.made;
+      expect(w.asked).toHaveLength(0);
+      // The reader has already waited once: the next questions are answered at once.
+      const second = client.tryIn('managed', life, {}, 2027, 'raise');
+      await vi.advanceTimersByTimeAsync(50);
+      expect(await second).toEqual(tryAction(life, testContext('managed'), {}, 2027, 'raise'));
+      await vi.advanceTimersByTimeAsync(40_000);
+      expect(w.ended).toBe(false);
+      const third = client.tryIn('fractured', life, {}, 2028, 'raise');
+      await vi.advanceTimersByTimeAsync(50);
+      expect(await third).toEqual(tryAction(life, ctx, {}, 2028, 'raise'));
+      expect(w.asked).toHaveLength(1);
+      expect(FakeWorker.made).toHaveLength(1);
+    });
+
+    it('gets the open question as soon as it is there, and then has its full time to answer', async () => {
+      FakeWorker.loads = 2_800;
+      FakeWorker.takes = [2_800, 0];
+      const client = make();
+      const p = client.tryIn('fractured', life, {}, 2027, 'raise');
+      await vi.advanceTimersByTimeAsync(5_700);
+      expect(await p).toEqual(tryAction(life, ctx, {}, 2027, 'raise'));
+      expect(FakeWorker.made[0].asked).toHaveLength(1);
+      expect(FakeWorker.made[0].ended).toBe(false);
+    });
+
     it('is kept on a slow phone: many answers that together take long, or one that takes long after others came', async () => {
       FakeWorker.takes = [2_500, 2_500, 8_000, 2_500];
       const client = make();
@@ -205,7 +245,7 @@ describe('in the page itself', () => {
   });
 });
 
-it('the worker file answers a question with the context it was given', async () => {
+it('the worker file says when it is there and answers a question with the context it was given', async () => {
   const sent: unknown[] = [];
   const port = { onmessage: null as null | ((e: { data: unknown }) => void), postMessage: (x: unknown) => void sent.push(x) };
   vi.stubGlobal('self', port);
@@ -213,5 +253,5 @@ it('the worker file answers a question with the context it was given', async () 
   const question: Question = { kind: 'try', future: 'fractured', life, choices: {}, year: 2027, action: 'raise' };
   port.onmessage!({ data: { context: ctx, question } });
   port.onmessage!({ data: { question: { kind: 'hundred', future: 'fractured', character: life.character } } });
-  expect(sent).toEqual([tryAction(life, ctx, {}, 2027, 'raise'), hundred(life.character, ctx)]);
+  expect(sent).toEqual(['ready', tryAction(life, ctx, {}, 2027, 'raise'), hundred(life.character, ctx)]);
 });

@@ -5,7 +5,7 @@
 import type { FutureId, LifeData, SimulationData, Year } from '../data/schema';
 import { optionsIn } from './actions';
 import { beforeYear } from './choices';
-import type { ToWorker } from './livesWorker';
+import type { FromWorker, ToWorker } from './livesWorker';
 import type { ActionId } from './numbers';
 import { answer, best, type Question } from './suggest';
 import type { Character, Choices, Hundred, Life, LifeContext, Suggestion, Tally } from './types';
@@ -42,6 +42,8 @@ type Job = {
  */
 const FIRST_ANSWER_MS = 3_000;
 const NEXT_ANSWER_MS = 15_000;
+/** The reader waits this long for the worker to download. After that the page answers until the worker is there. */
+const DOWNLOAD_MS = 3_000;
 /** A whole life in three futures needs under 1,000. */
 const MOST_REMEMBERED = 3000;
 
@@ -60,6 +62,9 @@ export function createLivesClient(sim: SimulationData, life: LifeData): LivesCli
   let running: Job | undefined;
   let latest = '';
   let worker: Worker | undefined;
+  let ready = false;
+  /** The download takes longer than the reader should wait. */
+  let late = false;
   let answered = false;
   let told = new Set<FutureId>();
   let inPage = typeof Worker === 'undefined';
@@ -68,7 +73,7 @@ export function createLivesClient(sim: SimulationData, life: LifeData): LivesCli
   function endWorker() {
     worker?.terminate();
     worker = undefined;
-    answered = false;
+    ready = late = answered = false;
     told = new Set();
     clearTimeout(timer);
   }
@@ -89,35 +94,57 @@ export function createLivesClient(sim: SimulationData, life: LifeData): LivesCli
     next();
   }
 
-  function start(job: Job) {
-    const { question } = job;
-    if (!inPage) {
-      try {
-        if (!worker) {
-          const w = (worker = new Worker(new URL('./livesWorker.ts', import.meta.url), { type: 'module' }));
-          w.onmessage = (e: MessageEvent<Answer>) => {
-            if (w !== worker || !running) return;
-            clearTimeout(timer);
-            answered = true;
-            done(running, e.data);
-          };
-          w.onmessageerror = () => giveUp(w);
-          w.onerror = (e) => {
-            e.preventDefault();
-            giveUp(w);
-          };
+  function openWorker() {
+    const w = (worker = new Worker(new URL('./livesWorker.ts', import.meta.url), { type: 'module' }));
+    w.onmessage = ({ data }: MessageEvent<FromWorker>) => {
+      if (w !== worker) return;
+      if (data === 'ready') {
+        ready = true;
+        // When it is late, the page is already answering the open question.
+        if (running && !late) {
+          clearTimeout(timer);
+          start(running);
         }
-        const w = worker;
-        const context = told.has(question.future) ? undefined : ctx(question.future);
-        w.postMessage({ question, context } satisfies ToWorker);
-        told.add(question.future);
-        timer = setTimeout(() => giveUp(w), answered ? NEXT_ANSWER_MS : FIRST_ANSWER_MS);
         return;
-      } catch {
-        endWorker();
-        inPage = true;
       }
+      if (!running) return;
+      clearTimeout(timer);
+      answered = true;
+      done(running, data);
+    };
+    w.onmessageerror = () => giveUp(w);
+    w.onerror = (e) => {
+      e.preventDefault();
+      giveUp(w);
+    };
+  }
+
+  function start(job: Job) {
+    if (inPage) return answerInPage(job);
+    try {
+      if (!worker) openWorker();
+      if (ready) return askWorker(worker!, job.question);
+    } catch {
+      endWorker();
+      inPage = true;
+      return answerInPage(job);
     }
+    if (late) return answerInPage(job);
+    timer = setTimeout(() => {
+      late = true;
+      answerInPage(job);
+    }, DOWNLOAD_MS);
+  }
+
+  function askWorker(w: Worker, question: Question) {
+    const context = told.has(question.future) ? undefined : ctx(question.future);
+    w.postMessage({ question, context } satisfies ToWorker);
+    told.add(question.future);
+    timer = setTimeout(() => giveUp(w), answered ? NEXT_ANSWER_MS : FIRST_ANSWER_MS);
+  }
+
+  function answerInPage(job: Job) {
+    const { question } = job;
     timer = setTimeout(() => {
       let value: Answer;
       try {

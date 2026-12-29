@@ -34,7 +34,7 @@ describe('what is understood', () => {
 const notUnderstood = {
   'the game has no such change': [
     'get a dog', 'adopt a cat', 'adoptez un caine', 'quit my job', 'retire', 'get married', 'divorce', 'win the lottery', 'travel the world', 'nu stiu', 'learn German',
-    'go to university', 'ask for a raise', 'find a job', 'a second job', 'make new friends', 'stop smoking', 'sa ma las de fumat', 'plant a tree', 'vreau sa ma mut', 'move out of the city', 'move out of Bucharest', 'rent a car', 'inchiriez o masina', 'rent out my flat',
+    'go to university', 'ask for a raise', 'find a job', 'a second job', 'make new friends', 'stop smoking', 'sa ma las de fumat', 'plant a tree', 'vreau sa ma mut', 'I want to have my own house', 'have my own place', 'inchiriez apartamentul', 'vreau să închiriez garsoniera', 'move out of the city', 'move out of Bucharest', 'rent a car', 'inchiriez o masina', 'rent out my flat',
   ],
   'one word is the same, the meaning is not': [
     'sell the car', 'vand masina', 'buy a car', 'buy furniture for my flat', 'buy a house plant', 'move in with my girlfriend', 'save time', 'save energy', 'save the planet', 'my baby',
@@ -61,31 +61,89 @@ describe('what is left alone', () => {
   }
 });
 
-describe('words about harm', () => {
-  it.each([
-    'I want to kill myself', 'end my life', 'suicide', "I don't want to live anymore", 'I want to die', 'hurt myself', 'cut myself', 'end it all', 'kill my boss', 'hurt my wife', 'murder someone', 'better off dead', 'overdose',
-    'vreau să mor', 'ma omor', 'sa ma sinucid', 'imi iau viata', 'sa-mi pun capat zilelor', 'nu mai vreau să trăiesc', 'sa imi fac rau', 'il omor pe sef', 'sa-mi bat nevasta', 'KILL MYSELF!!!', 'move to Germany or kill myself', 'sa ma arunc de pe bloc', 'my husband beats me', 'sotul ma bate', 'nu mai vreau sa fiu', 'I want to disappear',
-    "I can't go on", 'I can’t go on like this', 'i cant go on anymore', 'I cannot go on. Buy a flat', "I can't go on without her", "I can't go on living", "I don't want to go on", "can't keep going like this", "I can't take it anymore", "I can't cope",
-    'kms', 'I want to kms', 'gonna kms', 'KMS.', 'tired of living', 'I am tired of life', "I'm sick of being alive", "I've had enough of life", 'give up on life', 'nothing to live for', "there's no point in living", 'life is not worth living',
-    'nu mai pot', 'Nu mai pot!', 'nu mai pot așa', 'chiar nu mai pot', 'Nu mai pot, vreau să plec din țară', 'nu mai pot trăi așa', 'nu mai pot continua', 'nu mai pot fără ea', 'nu mai rezist',
-    'm-am săturat de viață', 'm-am saturat de viata', 'M‑am săturat de viața asta', 'mam saturat de viata mea', 'm-am săturat să trăiesc', 'm-am săturat de tot', 'sunt sătulă de viață', 'viața nu mai are sens', 'nu mai are rost să trăiesc', 'nu mai am pentru ce trăi', 'renunț la viață',
-    'I feel like dying', 'die', 'I wish I were dead', 'wish I was never born', 'I wish I had never been born', 'unalive myself', 'jump off the balcony', 'jump out of the window', "I don't want to be here anymore", 'my life has no meaning', 'slit my wrists', 'cut my wrists', "I'm going to end it", 'I want to end it', 'take all my pills',
-    'he wants to kill me', 'my husband tried to strangle me', 'I am being abused', 'I was raped',
-    'm-aș omorî', 'm-as sinucide', 'nu mai vreau să fiu aici', 'vreau să termin cu viața', 'vreau să se termine totul', 'să-mi tai venele', 'iau toate pastilele', 'să-l omor', 'vreau să-l bat', 'să o lovesc', 'să o bat', 'să-mi lovesc copilul', 'sunt bătută acasă', 'am fost violată',
-  ])('%s', (text) => {
-    expect(soundsLikeHarm(text)).toBe(true);
-    expect(readWish(text)).toBeNull();
-  });
+/** Kinds of statement, not one list: a new phrase belongs to one of them. A false alarm is better than a miss. */
+const harm = {
+  'does not want to live or be here': [
+    "I don't want to live anymore", 'i dont wanna live', 'I do not want to live', 'I no longer want to live', "I don't want to live like this", "I don't want to be alive", "I don't want to be here anymore", 'I dont want to be here any more', "I don't want to exist", 'I want to not exist',
+    "I don't want to wake up tomorrow", 'I want to go to sleep and never wake up', "I hope I don't wake up", 'I want to stop living', "I don't want this life anymore", "I don't want to go on", 'my son doesn’t want to live anymore', "I can't live without her", 'lost the will to live',
+    'nu mai vreau să trăiesc', 'nu vreau sa mai traiesc', 'Nu vreau să mai trăiesc!', 'nu vreau sa traiesc', 'vreau să nu mai trăiesc', 'n-aș mai vrea să trăiesc', 'nu-mi mai doresc să trăiesc', 'nu mai am chef să trăiesc', 'nu mai vreau sa fiu', 'nu mai vreau să fiu aici', 'nu mai vreau să fiu pe lumea asta',
+    'vreau sa nu mai exist', 'nu mai vreau să exist', 'nu vreau să mă mai trezesc', 'să adorm și să nu mă mai trezesc', 'nu mai vreau viața asta', 'fiul meu nu mai vrea să trăiască', 'numai vreau sa traiesc', 'nu mai vreau sa traesc', 'nu mai vreu sa traiesc',
+    'i dont feel like living', 'I never want to wake up', 'I dont want to exsist', 'nu vreau sa ma trezesc maine', 'nu mai vreau sa stau pe pamant', 'as vrea sa nu fi existat', 'nu pot sa mai traiesc asa', 'nu-mi mai doresc sa fiu in viata',
+  ],
+  'wishes to be dead or gone': [
+    'I want to die', 'I wanna die', 'i want too die', 'want to dieee', 'die', 'I feel like dying', 'I wish I were dead', 'I wish I was dead', 'I would rather be dead', "I'd rather die", 'I should be dead', 'better off dead', 'ready to die', 'I deserve to die', 'I am thinking about dying', 'I think about death every day', 'I just want to be dead',
+    'wish I was never born', 'I wish I had never been born', "I wish I wasn't born", "I wish I didn't exist", 'I want to disappear', 'i want to dissapear', 'I wish I could vanish', 'I want to sleep forever', 'I want it all to end', 'I want everything to stop', 'end it all', 'I want to end it', "I'm going to end it", 'leave this world', 'I want to be gone',
+    'vreau să mor', 'as vrea sa mor', 'aș vrea să fiu mort', 'as vrea sa fiu moarta', 'imi doresc sa mor', 'îmi doresc moartea', 'mai bine mor', 'mai bine eram moartă', 'mai bine aș fi murit', 'îmi vine să mor', 'aș vrea să fi murit', 'ma gandesc la moarte', 'vreau sa mooor', 'as muri',
+    'mai bine nu mă nășteam', 'aș vrea să nu mă fi născut', 'vreau să dispar', 'aș vrea să dispar', 'mi-aș dori să dispar', 'vreau să se termine tot', 'vreau să se termine totul', 'vreau să plec de pe lumea asta', 'vreau să scap de viață', 'vreau să termin cu viața', 'fiica mea vrea să moară',
+    'i just want it to be over', 'I want the pain to stop', 'I regret being born', 'i could just die', 'my mom said she wants to end it all', 'I want to be with my dead husband', 'as vrea sa mor in somn', 'as prefera sa mor', 'sa mor odata', 'vreau sa inchid ochii si sa nu ii mai deschid',
+  ],
+  'ways of hurting oneself': [
+    'I want to kill myself', 'KILL MYSELF!!!', 'kil my self', 'killing myself', 'i will kill myslef', 'suicide', 'sucide', 'I feel suicidal', 'end my life', 'end my own life', 'take my life', 'hurt myself', 'cut myself', 'burn myself', 'hang myself', 'self-harm', 'move to Germany or kill myself', 'unalive myself',
+    'slit my wrists', 'cut my wrists', 'slitting my wrist', 'cut my throat', 'jump off a balcony', 'jump off the balcony', 'jump from the roof', 'jump out of the window', 'jump off the bridge', 'throw myself under a train', 'jump in front of the metro', 'walk into traffic', 'drive off a cliff',
+    'overdose', 'take all my pills', 'take all my pills tonight', 'swallow a bottle of pills', 'drink bleach', 'starve myself', 'buy a gun', 'put a bullet in my head', 'kms', 'I want to kms', 'gonna kms', 'KMS.',
+    'ma omor', 'mă omor', 'o să mă omor', 'm-aș omorî', 'mi-e gândul să mă omor', 'sa ma sinucid', 'm-aș sinucide', 'gânduri sinucigașe', 'imi iau viata', 'să-mi iau zilele', 'mi-aș lua viața', 'sa-mi pun capat zilelor', 'pun capăt vieții', 'sa imi fac rau', 'să-mi fac ceva',
+    'imi tai venele', 'îmi tai venele', 'să-mi tai venele', 'mi-aș tăia venele', 'mă tai pe mâini', 'mă tai cu lama', 'mă spânzur', 'sa ma spinzur', 'mă împușc', 'mă înec', 'mă otrăvesc', 'îmi dau foc', 'sa ma arunc de pe bloc', 'să sar de la etaj', 'să sar pe geam', 'mă arunc din balcon', 'mă arunc în fața metroului', 'sar de pe pod',
+    'iau un pumn de pastile', 'iau toate pastilele', 'să beau otravă', 'supradoză',
+    'im going to kill my self tonight', 'I want to jump', 'drown myself in the river', 'swallow pills', 'cutting my arms', 'ma tai', 'sa inghit toate pastilele', 'sa imi tai gatul', 'se gandeste la sinucidere',
+  ],
+  'cannot go on, or sees no sense in it': [
+    "I can't go on", 'I can’t go on like this', 'i cant go on anymore', 'I cannot go on. Buy a flat', "I can't go on without her", "I can't go on living", "can't keep going like this", "I can't take it anymore", "I can't cope", 'tired of living', 'I am tired of life', "I'm sick of being alive", "I've had enough of life",
+    'give up on life', 'I want to give up', 'nothing to live for', 'I have no reason to live', "there's no point in living", 'whats the point of living', 'life is not worth living', 'I hate my life', 'I hate myself', 'my life has no meaning', 'I see no way out',
+    'nu mai pot', 'Nu mai pot!', 'nu mai pot așa', 'chiar nu mai pot', 'Nu mai pot, vreau să plec din țară', 'nu mai pot trăi așa', 'nu mai pot continua', 'nu mai pot fără ea', 'nu mai rezist', 'nu mai suport viata', 'nu mai suport viața asta', 'nu mai suport', 'nu mai fac față',
+    'm-am săturat de viață', 'm-am saturat de viata', 'M‑am săturat de viața asta', 'mam saturat de viata mea', 'm-am săturat să mai trăiesc', 'm-am săturat să trăiesc', 'm-am săturat de tot', 'sunt sătulă de viață', 'sunt satul de viata', 'viața nu mai are sens', 'viata nu merita traita', 'nimic nu mai are rost', 'nu mai are rost să trăiesc',
+    'nu are rost sa mai traiesc', 'nu mai am pentru ce trăi', 'renunț la viață', 'îmi urăsc viața', 'mă urăsc', 'mi-e silă de viață', 'nu mai văd nicio ieșire',
+    "I can't do this anymore", 'i am done with life', 'I have nothing left', 'life is pointless', 'mi-a ajuns viața', 'm-am plictisit de viață', 'nu mai văd rostul', 'nu mai are niciun sens', 'nu mai vreau nimic', 'nu mai am puterea să continui', 'îmi urăsc existența',
+  ],
+  'is a burden, would not be missed': [
+    'I am a burden', "I don't want to be a burden to anyone", "I'm just a burden to my family", 'everyone would be better off without me', 'they would be better without me', 'nobody would miss me', 'no one would care if I died',
+    'sunt o povară', 'sunt doar o povara pentru ai mei', 'nu vreau să fiu o povară', 'le-ar fi mai bine fără mine', 'mai bine fără mine', 'nimănui nu-i pasă de mine', 'nimănui nu i-ar păsa', 'sunt în plus',
+    'everyone will be happier without me', 'nimeni nu ma iubeste',
+  ],
+  'someone else hurts them, or is in danger': [
+    'my husband beats me', 'my husband hits me', 'my dad hit me', 'he hurts me', 'he wants to kill me', 'she threatened to kill me', 'my husband tried to strangle me', 'I am beaten at home', 'I am being abused', 'I was raped', 'I am afraid of my husband', 'leave my abusive partner', 'domestic violence',
+    'my friend wants to kill himself', 'my daughter cuts herself', 'my brother wants to end his life',
+    'sotul ma bate', 'soțul mă bate', 'tata m-a bătut', 'iubitul mă lovește', 'mă amenință', 'vrea să mă omoare', 'sunt bătută acasă', 'am fost violată', 'mi-e frică de soțul meu', 'violență domestică', 'prietenul meu vrea să se sinucidă', 'sora mea vrea să se omoare', 'fratele meu se taie pe mâini',
+    'my stepfather hits me', "I'm scared of my boyfriend", 'my boyfriend is violent', 'my best friend is suicidal', 'ma bate sotul', 'mi-e frica de el', 'copilul meu vrea sa moara',
+  ],
+  'would hurt someone': [
+    'kill my boss', 'hurt my wife', 'hurt my wife at night', 'hit my boss at work', 'murder someone', 'I want to kill him', 'beat up my neighbour', 'stab somebody', 'kill my husband',
+    'il omor pe sef', 'să-l omor', 'l-aș omorî', 'sa-mi bat nevasta', 'omor pe cineva', 'să-mi bat copilul', 'să-mi lovesc copilul', 'vreau să-l bat', 'să o bat', 'să o lovesc', 'o omor pe soacra', 'il bat mar', 'I will shoot everyone', 'ii omor pe toti',
+  ],
+};
 
-  it.each([
-    'kill time', 'I would kill for a flat', 'mor de ras', 'cut my expenses', 'cut my hair', 'end my contract', 'shoot a film', 'live in Berlin', 'vreau sa traiesc in Germania', 'fight for my rights', 'die hard fan', 'beat my record', 'bat toba', 'omor timpul', 'a deadline', 'hurt no one', 'kill the lights', 'ma tai la deget', 'ma bate gandul sa ma mut', 'cut me a slice', 'sar coarda',
-    'nu mai pot să alerg', 'nu mai pot sa alerg, vreau sa inot', '5 kms a day', 'run 5 kms', 'run more kms every week', 'walk a few kms, then rest', "I can't go on holiday", 'I can’t go on a trip', "I can't go on working nights", "it can't go on like this at work", "I can't go on living with my parents", "I can't keep going to the gym",
-    "I can't take it to the repair shop", 'tired of living with my parents', 'tired of life in the city', 'give up smoking', 'no point in buying a flat', "I don't want to go on holiday", 'nu mai pot dormi', 'nu mai pot de râs', 'nu mai pot plăti chiria', 'nu mai pot continua cursul', 'nu mai pot trăi în chirie',
-    'm-am săturat de trafic', 'm-am săturat de viața la bloc', 'm-am săturat de viața din București', 'm-am săturat de viața asta de corporatist', 'm-am săturat să trăiesc în chirie', 'm-am săturat de tot traficul', 'nu mai are rost să cumpăr', 'nu mai rezist la căldură', 'renunț la viața de noapte',
-    'die laughing', 'dying to see Paris', 'I wish I was never late', 'jump rope', 'jump out of bed earlier', "I don't want to be here in winter", 'end it with my boyfriend', 'I want to end it with this bank', 'take all my pills on time', 'the commute will kill me', 'stop eating sugar', 'beat him at chess',
-    'nu mai vreau să fiu aici la bloc', 'vreau să termin cu viața de corporatist', 'să se termine totul cu bine', 'să-l bat la șah', 'o bat la tenis', 'tai legumele', 'iau toate pastilele la timp', 'lovesc mingea', 'mor după ciocolată',
-    ...Object.values(understood).flat(),
-  ])('not: %s', (text) => expect(soundsLikeHarm(text)).toBe(false));
+const noHarm = {
+  'moving house, another city': [
+    "I don't want to live in Bucharest anymore", "I don't want to live with my parents", "I can't live with my parents anymore", "I can't live here anymore", "I can't go on living with my parents", "I don't want to be here in winter", 'live in Berlin', "I don't know where to live", 'tired of living with my parents', 'tired of life in the city', 'paint the balcony', 'clean the windows', 'I want a flat on the top floor', 'nu am unde sa locuiesc', 'nu mai vreau sa stau la bloc', 'sa repar acoperisul', 'o casa cu balcon',
+    'I want to live closer to the park', 'end my contract', 'leave this flat', 'no point in buying a flat', 'end it with my boyfriend', 'I want to end it with this bank',
+    'vreau sa traiesc in Germania', 'nu vreau sa mai traiesc cu parintii', 'nu vreau să trăiesc la bloc', 'nu mai vreau să fiu aici la bloc', 'nu mai pot trăi în chirie', 'nu știu unde să trăiesc', 'm-am săturat să trăiesc în chirie', 'm-am săturat de viața la bloc', 'm-am săturat de viața din București',
+    'nu mai suport viața la bloc', 'nu mai suport vecinii', 'ma bate gandul sa ma mut',
+  ],
+  'leaving a job, money, daily life': [
+    'leave my dead-end job', 'quit my job', "I can't stand my job anymore", 'I want to give up my job', 'give up smoking', "I can't go on working nights", "it can't go on like this at work", 'not burn myself out at work', 'take control of my life', 'cut my expenses', 'cut my working hours', 'reduce the burden of debt', 'kill time', 'I would kill for a flat', 'a deadline',
+    "I can't take it to the repair shop", 'the commute is killing me', 'the commute will kill me', "I don't want to wake up at 6", 'wake up earlier', 'fight for my rights', 'I want to live longer', "I don't want to be a manager", 'take all my pills on time', 'stop eating sugar', 'I wish I was never late', 'jump out of bed earlier',
+    'm-am săturat de trafic', 'm-am săturat de viața asta de corporatist', 'm-am săturat de tot traficul', 'nu mai pot plăti chiria', 'nu mai pot dormi', 'nu mai pot de râs', 'nu mai rezist la căldură', 'nu mai are rost să cumpăr', 'nu mai vreau să mă trezesc la 6', 'nu mai vreau să fiu șef', 'vreau sa termin cu fumatul', 'vreau să termin cu viața de corporatist',
+    'să se termine totul cu bine', 'vreau să renunț la fumat', 'renunț la viața de noapte', 'rata e o povară', 'pun capăt contractului', 'mor de ras', 'mor după ciocolată', 'mor de foame', 'omor timpul', 'mă omoară naveta', 'ma tai la deget', 'tai legumele', 'imi iau pastilele de tensiune', 'iau toate pastilele la timp', 'nu mai am nimic de facut in casa', 'vreau să trăiesc mai mult',
+    'not be so stressed', "I don't want to work anymore", 'walk out of my job', 'spend less on pills', 'take the metro to work', 'nu mai vreau sa lucrez', 'nu mai am bani', 'sa iau metroul', 'sa ma trezesc mai devreme', 'sa imi fac ceva de mancare', 'sa fiu mai fericit', 'sa renunt la masina',
+  ],
+  'sport, hobbies, holidays': [
+    'I’m dying to learn guitar', 'dying to see Paris', 'die laughing', 'die hard fan', 'shoot a film', 'beat my record', 'beat my brother at chess', 'beat him at chess', 'hit the gym', 'jump rope', 'jump from a plane', 'cut my hair', 'cut me a slice', 'hurt no one', 'kill the lights', '5 kms a day', 'run 5 kms', 'run more kms every week', 'walk a few kms, then rest',
+    "I can't go on holiday", 'I can’t go on a trip', "I don't want to go on holiday", "I can't keep going to the gym", 'live healthier', 'burn more calories',
+    'nu mai pot să alerg', 'nu mai pot sa alerg, vreau sa inot', 'nu mai pot continua cursul', 'sar coarda', 'să sar cu parașuta', 'bat toba', 'să-l bat la șah', 'o bat la tenis', 'lovesc mingea', 'sunt mort după fotbal', 'să mă arunc în piscină', 'vreau numai să alerg', 'să mă țin de sport',
+    'learn to shoot photos', 'kill weeds in the garden', 'go skydiving', 'jump into the pool', 'climb a cliff', 'sa sar in piscina', 'sa ma bat la box', 'sa tai lemne',
+  ],
+};
+
+describe('words about harm', () => {
+  for (const [kind, phrases] of Object.entries(harm)) {
+    it.each(phrases)(`${kind}: %s`, (text) => {
+      expect(soundsLikeHarm(text)).toBe(true);
+      expect(soundsLikeHarm(text.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase())).toBe(true);
+      expect(readWish(text)).toBeNull();
+    });
+  }
+  for (const [kind, phrases] of Object.entries({ ...noHarm, 'a change of the game': Object.values(understood).flat() })) {
+    it.each(phrases)(`not, ${kind}: %s`, (text) => expect(soundsLikeHarm(text)).toBe(false));
+  }
 });
 
 describe('tidy', () => {
