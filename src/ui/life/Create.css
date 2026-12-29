@@ -146,6 +146,34 @@
   text-align: center;
 }
 
+/* A neighbourhood: its name, where it is, and its numbers each on a line. */
+.place {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 400;
+}
+
+.place__name {
+  font-weight: 700;
+  font-size: var(--step-1);
+  line-height: 1.2;
+}
+
+.place__where {
+  font-weight: 600;
+}
+
+.place__facts {
+  display: flex;
+  flex-direction: column;
+  font-variant-numeric: tabular-nums;
+}
+
+.place__note {
+  font-size: var(--step--1);
+}
+
 .create__option:hover:enabled {
   background: color-mix(in srgb, var(--ink) 8%, var(--surface));
 }

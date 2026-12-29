@@ -1,13 +1,13 @@
 /* The character questions: their order, their answers, which of them a person gets, and when the answers make a Character. */
 import { MATTERS, MAX_MATTERS, WORKS, WORK_KINDS } from '../../life/types';
-import type { Character, Gender, Matter, Tenure, Work, WorkKind } from '../../life/types';
+import type { Character, Gender, Matter, PlaceId, Tenure, Work, WorkKind } from '../../life/types';
 
 /** The answers so far. `surprised`: the person came from "Surprise me" and is new to the reader. */
 export type Draft = Partial<Character> & { surprised?: boolean };
 
 export type Question = { id: QuestionId; title: string };
 export type QuestionId =
-  | 'gender' | 'age' | 'work' | 'pay' | 'household' | 'partnerPay' | 'children' | 'home' | 'savings' | 'health' | 'parents' | 'matters';
+  | 'gender' | 'age' | 'work' | 'pay' | 'household' | 'partnerPay' | 'children' | 'place' | 'home' | 'savings' | 'health' | 'parents' | 'matters';
 
 export const QUESTIONS: readonly Question[] = [
   { id: 'gender', title: 'Who are you?' },
@@ -17,6 +17,7 @@ export const QUESTIONS: readonly Question[] = [
   { id: 'household', title: 'Who do you live with?' },
   { id: 'partnerPay', title: 'What comes in for your partner each month?' },
   { id: 'children', title: 'How old are your children?' },
+  { id: 'place', title: 'Which neighbourhood do you live in?' },
   { id: 'home', title: 'What is your home?' },
   { id: 'savings', title: 'How much have you saved?' },
   { id: 'health', title: 'Do you have a long-lasting illness or health problem?' },
@@ -100,19 +101,6 @@ export const HOME_OPTIONS: Option<Exclude<Tenure, 'parents'>>[] = [
 /** Asked of tenants and of people paying a home loan. */
 export const paysForHome = (home: Tenure | undefined): home is 'rent' | 'loan' => home === 'rent' || home === 'loan';
 
-/*
- * Rent, or a home loan payment, in euros a month for the whole home. The middle of each range is stored; the two open
- * ends are stored as €200 (under €250) and €1,250 (over €1,000).
- */
-export const HOME_PAY_RANGES: Option<number>[] = [
-  { value: 200, label: 'Under €250' },
-  { value: 325, label: '€250 to €400' },
-  { value: 475, label: '€400 to €550' },
-  { value: 650, label: '€550 to €750' },
-  { value: 875, label: '€750 to €1,000' },
-  { value: 1250, label: 'Over €1,000' },
-];
-
 export type IllAnswer = 'yes' | 'no' | 'unsaid';
 export const ILL_OPTIONS: Option<IllAnswer>[] = [
   { value: 'yes', label: 'Yes' },
@@ -165,6 +153,21 @@ export function withHousehold(d: Draft, h: Household): Draft {
   return next;
 }
 
+/**
+ * Another neighbourhood. The ranges for a rent or a loan payment differ from one to the next, so an amount given for the old one does
+ * not carry over when its range is not there: the home is then asked again.
+ */
+export function withPlace(d: Draft, place: PlaceId, ranges: (place: PlaceId) => Option<number>[]): Draft {
+  const next: Draft = { ...d, place };
+  if (d.homePay === undefined || place === d.place) return next;
+  const label = (p: PlaceId | undefined) => p && ranges(p).find((r) => r.value === d.homePay)?.label;
+  if (label(place) === undefined || label(place) !== label(d.place)) {
+    delete next.home;
+    delete next.homePay;
+  }
+  return next;
+}
+
 /** The questions this person gets, as far as the answers so far can tell. */
 export function asked(d: Draft): Question[] {
   const h = householdOf(d);
@@ -199,6 +202,7 @@ export function answered(d: Draft, id: QuestionId): boolean {
       const k = d.children ?? [];
       return validAge(d.age) && k.length > 0 && k.length <= MAX_CHILDREN && k.every((c) => validChildAge(c) && c <= oldestChildAt(d.age!));
     }
+    case 'place': return d.place !== undefined;
     case 'home': return d.home !== undefined;
     case 'savings': return d.savings !== undefined;
     // Like the parents below: "I'd rather not say" leaves no value behind.
@@ -224,8 +228,7 @@ export function toCharacter(d: Draft): Character | null {
     partnerPay: d.partner ? d.partnerPay! : 0,
     children: [...(d.children ?? [])],
     ...(d.parentsAlive === undefined ? {} : { parentsAlive: d.parentsAlive }),
-    // Asked in version 2 of the screens; until then everyone lives in Titan.
-    place: d.place ?? 'titan',
+    place: d.place!,
     home: d.home!,
     savings: d.savings!,
     ...(paysForHome(d.home) && d.homePay !== undefined ? { homePay: d.homePay } : {}),

@@ -5,16 +5,18 @@ import { Create } from '../../../src/ui/life/Create';
 import { drawFuture } from '../../../src/ui/life/FutureChoice';
 import { clearSession, getSession, updateSession } from '../../../src/life/session';
 import { makeData } from '../makeData';
+import { testSim } from '../../life/testNumbers';
+import { realContext } from './realNumbers';
 
 const ID = 'mankind-2040';
-const sim = makeData();
+const sim = { ...makeData(), futures: testSim.futures };
 
 beforeEach(() => clearSession(ID));
 
 const show = () =>
   render(
     <MemoryRouter>
-      <Create simId={ID} sim={sim} />
+      <Create simId={ID} sim={sim} ctx={realContext()} />
     </MemoryRouter>,
   );
 
@@ -43,7 +45,7 @@ describe('welcome', () => {
   it('says what the game is and what it is not', () => {
     show();
     expect(title()).toHaveTextContent('Your 2040');
-    expect(screen.getByText(/Live 2026 to 2040 in Titan, Bucharest/)).toBeInTheDocument();
+    expect(screen.getByText(/Live 2026 to 2040 in Bucharest/)).toBeInTheDocument();
     expect(screen.getByText(/not a prediction or advice/)).toBeInTheDocument();
     expect(screen.getByText(/as often as the data says/)).toBeInTheDocument();
     expect(screen.getByText(/Nothing you enter leaves this page/)).toBeInTheDocument();
@@ -80,16 +82,19 @@ describe('paths', () => {
     const u = user();
     show();
     await toHousehold(u);
-    expect(progress()).toBe('Question 5 of 10');
+    expect(progress()).toBe('Question 5 of 11');
     await press(u, 'On my own');
+    expect(title()).toHaveTextContent('Which neighbourhood do you live in?');
+    expect(progress()).toBe('Question 6 of 11');
+    await press(u, /^Titan/);
     expect(title()).toHaveTextContent('What is your home?');
-    expect(progress()).toBe('Question 6 of 10');
+    expect(progress()).toBe('Question 7 of 11');
     await press(u, 'I rent');
     await press(u, '€400 to €550');
     await press(u, '€2,000 to €10,000');
     await press(u, 'No');
     await press(u, 'Both');
-    expect(progress()).toBe('Question 10 of 10');
+    expect(progress()).toBe('Question 11 of 11');
     await finish(u);
     const s = getSession(ID);
     expect(s.stage).toBe('year');
@@ -107,8 +112,9 @@ describe('paths', () => {
     await toHousehold(u);
     await press(u, 'With a partner');
     expect(title()).toHaveTextContent('What comes in for your partner each month?');
-    expect(progress()).toBe('Question 6 of 11');
+    expect(progress()).toBe('Question 6 of 12');
     await press(u, 'Nothing');
+    await press(u, /^Obor/);
     await press(u, 'I own it with a loan');
     await press(u, 'I’d rather not say');
     await press(u, 'Almost nothing');
@@ -116,7 +122,7 @@ describe('paths', () => {
     await press(u, 'I’d rather not say');
     await finish(u);
     const c = getSession(ID).life!.character;
-    expect(c).toMatchObject({ partner: true, partnerPay: 0, children: [], home: 'loan', savings: 0 });
+    expect(c).toMatchObject({ partner: true, partnerPay: 0, children: [], place: 'obor', home: 'loan', savings: 0 });
     expect('parentsAlive' in c).toBe(false);
     expect('homePay' in c).toBe(false);
     expect('ill' in c).toBe(false);
@@ -129,7 +135,7 @@ describe('paths', () => {
     await press(u, 'Partner and children');
     await press(u, '€800 to €1,200');
     expect(title()).toHaveTextContent('How old are your children?');
-    expect(progress()).toBe('Question 7 of 12');
+    expect(progress()).toBe('Question 7 of 13');
     await u.type(screen.getByLabelText('Child 1, age'), '3');
     expect(screen.queryByRole('button', { name: /Remove child/ })).toBeNull();
     for (let n = 2; n <= 5; n++) {
@@ -140,7 +146,7 @@ describe('paths', () => {
     expect(screen.queryByRole('button', { name: 'Add a child' })).toBeNull();
     await press(u, 'Remove child 2');
     await press(u, 'Continue');
-    expect(title()).toHaveTextContent('What is your home?');
+    expect(title()).toHaveTextContent('Which neighbourhood do you live in?');
     expect(getSession(ID).draft.children).toEqual([3, 6, 7, 8]);
     expect(getSession(ID).draft.partnerPay).toBe(1000);
   });
@@ -151,7 +157,7 @@ describe('paths', () => {
     await toHousehold(u);
     await press(u, 'Children without a partner');
     expect(title()).toHaveTextContent('How old are your children?');
-    expect(progress()).toBe('Question 6 of 11');
+    expect(progress()).toBe('Question 6 of 12');
     await u.type(screen.getByLabelText('Child 1, age'), '12{Enter}');
     expect(getSession(ID).draft).toMatchObject({ partner: false, children: [12] });
   });
@@ -169,15 +175,17 @@ describe('paths', () => {
     expect(screen.getByText(/Help from your parents counts too/)).toBeInTheDocument();
     await press(u, 'Under €500');
     await press(u, 'With my parents');
+    expect(progress()).toBe('Question 6 of 10');
+    await press(u, /^Rahova/);
     expect(title()).toHaveTextContent('How much have you saved?');
-    expect(progress()).toBe('Question 6 of 9');
+    expect(progress()).toBe('Question 7 of 10');
     await press(u, 'Up to €2,000');
     await press(u, 'Yes');
     expect(screen.queryByRole('button', { name: 'Neither' })).toBeNull();
     await press(u, 'One of them');
     expect(screen.getByRole('link', { name: /are a student \(for health and care\)/ })).toBeInTheDocument();
     await finish(u);
-    expect(getSession(ID).life!.character).toMatchObject({ work: 'student', lastWork: 'care', home: 'parents', partner: false, children: [], parentsAlive: 1 });
+    expect(getSession(ID).life!.character).toMatchObject({ work: 'student', lastWork: 'care', place: 'rahova', home: 'parents', partner: false, children: [], parentsAlive: 1 });
   });
 
   it('looking for work: asks the kind of work on the same screen', async () => {
@@ -254,11 +262,11 @@ describe('limits and messages', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('16');
     await u.clear(screen.getByLabelText('Child 1, age'));
     await u.type(screen.getByLabelText('Child 1, age'), '16{Enter}');
-    expect(title()).toHaveTextContent('What is your home?');
+    expect(title()).toHaveTextContent('Which neighbourhood do you live in?');
   });
 
   it('takes one to five things that matter', async () => {
-    updateSession(ID, { stage: 'questions', question: 11, draft: DONE });
+    updateSession(ID, { stage: 'questions', question: 12, draft: DONE });
     const u = user();
     show();
     const next = screen.getByRole('button', { name: 'Choose your future' });
@@ -275,12 +283,57 @@ describe('limits and messages', () => {
 
 const DONE = {
   gender: 'woman' as const, age: 40, work: 'office' as const, pay: 1500, partner: false, partnerPay: 0, children: [],
-  home: 'rent' as const, savings: 1000, parentsAlive: 2 as const,
+  place: 'titan' as const, home: 'rent' as const, savings: 1000, parentsAlive: 2 as const,
 };
+
+describe('the neighbourhood', () => {
+  const at = (draft: object = {}) => updateSession(ID, { stage: 'questions', question: 7, draft: { ...DONE, ...draft } });
+
+  it('offers six, each with its numbers, and says what is not in them', () => {
+    at({ place: undefined });
+    show();
+    expect(title()).toHaveTextContent('Which neighbourhood do you live in?');
+    expect(screen.getByText('If you live somewhere else, choose the one most like yours.')).toBeInTheDocument();
+    const six = within(screen.getByRole('group', { name: 'Which neighbourhood do you live in?' })).getAllByRole('button');
+    expect(six.map((b) => b.querySelector('.place__name')!.textContent)).toEqual(['Aviației', 'Obor', 'Titan', 'Berceni', 'Rahova', 'Drumul Taberei']);
+    expect(six[4]).toHaveAccessibleName(/^Rahova Sector 5, trams, no metro Rent €\d+ a month Price €\d+,000 Trip to work \d+ minutes, \d+ (more|less) than the city average$/);
+    expect(six[0]).toHaveTextContent('mostly a newer one');
+    expect(screen.getByText(/Reputation, schools, noise and safety are not in these numbers/)).toBeInTheDocument();
+  });
+
+  it('opens where the numbers come from', async () => {
+    at();
+    const u = user();
+    show();
+    await press(u, /^Where does this come from\?/);
+    const dialog = screen.getByRole('dialog');
+    expect(within(dialog).getAllByText(/Obor/).length).toBeGreaterThan(1);
+    // No future is chosen yet, so none is named.
+    for (const f of sim.manifest.futures) expect(dialog).not.toHaveTextContent(f.title);
+    expect(getSession(ID).draft.place).toBe('titan');
+  });
+
+  it('asks for the rent again after a change to a place with other rents, and only then', async () => {
+    updateSession(ID, { stage: 'questions', question: 12, draft: { ...DONE, homePay: 475, ill: false, matters: ['money'] } });
+    const u = user();
+    show();
+    await u.click(screen.getByRole('link', { name: 'Titan, change' }));
+    await press(u, /^Titan/);
+    expect(title()).toHaveTextContent('What matters most to you?');
+    await u.click(screen.getByRole('link', { name: 'Titan, change' }));
+    await press(u, /^Aviației/);
+    expect(title()).toHaveTextContent('What is your home?');
+    await press(u, 'I rent');
+    expect(screen.getByRole('button', { name: '€850 to €1,150' })).toBeInTheDocument();
+    await press(u, '€600 to €850');
+    expect(title()).toHaveTextContent('What matters most to you?');
+    expect(screen.getByRole('region', { name: 'This is you' })).toHaveTextContent('in Aviației. You rent your home and pay €600 to €850 a month.');
+  });
+});
 
 describe('rent, loan payment and health', () => {
   const atHome = (draft: object = {}) =>
-    updateSession(ID, { stage: 'questions', question: 7, draft: { ...DONE, home: undefined, ...draft } });
+    updateSession(ID, { stage: 'questions', question: 8, draft: { ...DONE, home: undefined, ...draft } });
 
   it('asks a tenant for the rent and someone with a loan for the payment, on the home screen', async () => {
     atHome();
@@ -330,7 +383,7 @@ describe('rent, loan payment and health', () => {
   });
 
   it('asks about health in neutral words and says what silence means', async () => {
-    updateSession(ID, { stage: 'questions', question: 9, draft: { ...DONE, parentsAlive: undefined } });
+    updateSession(ID, { stage: 'questions', question: 10, draft: { ...DONE, parentsAlive: undefined } });
     const u = user();
     show();
     expect(title()).toHaveTextContent('Do you have a long-lasting illness or health problem?');
@@ -343,7 +396,7 @@ describe('rent, loan payment and health', () => {
   });
 
   it('shows both in the summary, and "Not said" for what was not', async () => {
-    updateSession(ID, { stage: 'questions', question: 11, draft: { ...DONE, matters: ['money'] } });
+    updateSession(ID, { stage: 'questions', question: 12, draft: { ...DONE, matters: ['money'] } });
     const u = user();
     show();
     const you = () => screen.getByRole('region', { name: 'This is you' });
@@ -387,7 +440,7 @@ describe('money', () => {
     expect(screen.getByText(pay)).toBeInTheDocument();
     at(5);
     expect(screen.getByText(pay)).toBeInTheDocument();
-    at(8);
+    at(9);
     expect(screen.getByText('The game uses the middle of your range: €120,000 for over €80,000.')).toBeInTheDocument();
   });
 });
@@ -398,7 +451,7 @@ describe('order on the last question', () => {
     before(screen.getByRole('region', { name: 'This is you' }), screen.getByRole('button', { name: 'Money' }));
 
   it('is matters first for someone who answered, also after changing an answer', async () => {
-    updateSession(ID, { stage: 'questions', question: 10, draft: { ...DONE, ill: false, parentsAlive: undefined } });
+    updateSession(ID, { stage: 'questions', question: 11, draft: { ...DONE, ill: false, parentsAlive: undefined } });
     const u = user();
     show();
     await press(u, 'Both');
@@ -470,7 +523,7 @@ describe('keyboard', () => {
     await u.keyboard('{Enter}');
     expect(title()).toHaveFocus();
     expect(title()).toHaveTextContent('Who are you?');
-    expect(title()).toHaveAccessibleDescription('Question 1 of 10');
+    expect(title()).toHaveAccessibleDescription('Question 1 of 11');
     await u.tab();
     expect(screen.getByRole('button', { name: 'Woman' })).toHaveFocus();
     await u.keyboard(' ');
@@ -495,7 +548,7 @@ describe('surprise me', () => {
   });
 
   it('changes one answer and comes back, asking only what is newly needed', async () => {
-    updateSession(ID, { stage: 'questions', question: 11, draft: { ...DONE, partnerPay: undefined, matters: ['money'] } });
+    updateSession(ID, { stage: 'questions', question: 12, draft: { ...DONE, partnerPay: undefined, matters: ['money'] } });
     const u = user();
     show();
     const you = screen.getByRole('region', { name: 'This is you' });

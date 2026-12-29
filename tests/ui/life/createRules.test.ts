@@ -1,5 +1,9 @@
-import { HOME_PAY_RANGES, PAY_RANGES, QUESTIONS, SAVINGS_RANGES, asked, toCharacter, type Draft } from '../../../src/ui/life/questions';
+import { PAY_RANGES, QUESTIONS, SAVINGS_RANGES, asked, toCharacter, withPlace, type Draft } from '../../../src/ui/life/questions';
+import { realContext } from './realNumbers';
 import { randomCharacter } from '../../../src/ui/life/randomCharacter';
+import { homePayRanges, placeFacts } from '../../../src/ui/life/places';
+import { PLACE_IDS, type PlaceId } from '../../../src/life/numbers';
+import { loanToday } from '../../../src/life/engine/money';
 import { GENDERS, MATTERS, WORKS, WORK_KINDS, type Character } from '../../../src/life/types';
 
 /** A small seeded generator (mulberry32), so a failure can be repeated. */
@@ -13,12 +17,13 @@ function seeded(seed: number) {
   };
 }
 
+const ctx = realContext();
 const ids = (d: Draft) => asked(d).map((q) => q.id);
 
 describe('the list of questions', () => {
   it('is in one fixed order', () => {
     expect(QUESTIONS.map((q) => q.id)).toEqual([
-      'gender', 'age', 'work', 'pay', 'household', 'partnerPay', 'children', 'home', 'savings', 'health', 'parents', 'matters',
+      'gender', 'age', 'work', 'pay', 'household', 'partnerPay', 'children', 'place', 'home', 'savings', 'health', 'parents', 'matters',
     ]);
   });
 
@@ -33,16 +38,74 @@ describe('the list of questions', () => {
   });
 
   it('stores the middle of each range', () => {
-    expect(HOME_PAY_RANGES.map((r) => r.value)).toEqual([200, 325, 475, 650, 875, 1250]);
     expect(PAY_RANGES.map((r) => r.value)).toEqual([0, 400, 650, 1000, 1500, 2300, 3650, 5500]);
     expect(SAVINGS_RANGES.map((r) => r.value)).toEqual([0, 1000, 6000, 20000, 55000, 120000]);
   });
 });
 
 const done: Draft = {
-  gender: 'woman', age: 40, work: 'office', pay: 1500, partner: false, partnerPay: 2300, children: [], home: 'rent', savings: 1000,
+  gender: 'woman', age: 40, work: 'office', pay: 1500, partner: false, partnerPay: 2300, children: [], place: 'titan', home: 'rent', savings: 1000,
   parentsAlive: undefined, matters: ['money'],
 };
+
+describe('the six neighbourhoods', () => {
+  it('stand with their sector, the way there and their own numbers', () => {
+    const facts = placeFacts(ctx);
+    expect(facts.map((f) => `${f.name}: ${f.where}`)).toEqual([
+      'Aviației: Sector 1, metro M2', 'Obor: Sector 2, metro M1', 'Titan: Sector 3, metro M1', 'Berceni: Sector 4, metro M2',
+      'Rahova: Sector 5, trams, no metro', 'Drumul Taberei: Sector 6, metro M5',
+    ]);
+    // From the data: change it there and the words follow.
+    const { numbers, world } = ctx;
+    facts.forEach((f) => {
+      expect(f.price).toBe(`€${(Math.round(numbers[`price.${f.id}`].mid / 1000) * 1000).toLocaleString('en-GB')}`);
+      expect(parseInt(f.trip)).toBe(Math.round(world.commuteMinutes[0] + numbers[`commute.${f.id}`].mid));
+    });
+    const dearer = placeFacts({ ...ctx, numbers: { ...numbers, 'rent.rahova': { ...numbers['rent.rahova'], mid: 200 } } });
+    expect(dearer[4].rent).not.toBe(facts[4].rent);
+  });
+
+  it('are never called good, bad, cheap or posh, and only Aviației has a word about its flats', () => {
+    const facts = placeFacts(ctx);
+    expect(JSON.stringify(facts)).not.toMatch(/good|bad|cheap|posh|expensive|quiet|safe|popular/i);
+    expect(facts.filter((f) => f.note).map((f) => f.id)).toEqual(['aviatiei']);
+  });
+
+  it('say a longer, a shorter and an equal trip against the city', () => {
+    const at = (mid: number) => placeFacts({ ...ctx, numbers: { ...ctx.numbers, 'commute.obor': { ...ctx.numbers['commute.obor'], mid } } })[1].trip;
+    expect([at(-5), at(0), at(4)]).toEqual(['32 minutes, 5 less than the city average', '37 minutes, the city average', '41 minutes, 4 more than the city average']);
+  });
+
+  it('have ranges for a rent around the usual one there', () => {
+    expect(homePayRanges(ctx, 'titan').map((r) => r.label)).toEqual(['Under €250', '€250 to €400', '€400 to €550', '€550 to €750', '€750 to €1,000', 'Over €1,000']);
+    expect(homePayRanges(ctx, 'titan').map((r) => r.value)).toEqual([200, 325, 475, 650, 875, 1250]);
+    for (const p of PLACE_IDS) {
+      const [ranges, usual] = [homePayRanges(ctx, p), (ctx.world.rent[0] * ctx.numbers[`rent.${p}`].mid) / 100];
+      const values = ranges.map((r) => r.value);
+      expect([...values].sort((a, b) => a - b)).toEqual(values);
+      expect(values[1]).toBeLessThan(usual);
+      expect(values[3]).toBeGreaterThan(usual);
+      // Today's usual loan payment is not at either end.
+      const loan = loanToday({ ctx, n: (id: 'loan.rate') => ctx.numbers[id].mid } as never, ctx.numbers[`price.${p}`].mid, 40).payment;
+      expect(loan, p).toBeGreaterThan(Number(ranges[0].label.replace(/\D/g, '')));
+      expect(loan, p).toBeLessThan(Number(ranges[5].label.replace(/\D/g, '')));
+    }
+  });
+
+  it('a change of neighbourhood keeps the home, and an amount only when its range is there too', () => {
+    const ranges = (p: PlaceId) => homePayRanges(ctx, p);
+    const rent: Draft = { ...done, homePay: 475 };
+    expect(withPlace(rent, 'titan', ranges)).toEqual(rent);
+    const moved = withPlace(rent, 'aviatiei', ranges);
+    expect(moved.place).toBe('aviatiei');
+    expect('home' in moved || 'homePay' in moved).toBe(false);
+    expect(asked(moved).map((q) => q.id)).toContain('home');
+    expect(withPlace({ ...done, home: 'parents' }, 'obor', ranges)).toMatchObject({ place: 'obor', home: 'parents' });
+    expect(withPlace(done, 'obor', ranges)).toMatchObject({ place: 'obor', home: 'rent' });
+    const same = () => ranges('titan');
+    expect(withPlace(rent, 'obor', same)).toMatchObject({ place: 'obor', home: 'rent', homePay: 475 });
+  });
+});
 
 describe('toCharacter', () => {
   it('keeps rent and health only when said, and rent only where there is one', () => {
@@ -68,10 +131,12 @@ describe('toCharacter', () => {
     expect(toCharacter({ ...done, age: 20, children: [7] })).toBeNull();
     expect(toCharacter({ ...done, home: 'parents', parentsAlive: 0 })).toBeNull();
     expect(toCharacter({ ...done, home: undefined })).toBeNull();
+    expect(toCharacter({ ...done, place: undefined })).toBeNull();
   });
 });
 
 function check(c: Character) {
+  expect(PLACE_IDS).toContain(c.place);
   expect(GENDERS).toContain(c.gender);
   expect(Number.isInteger(c.age) && c.age >= 18 && c.age <= 90).toBe(true);
   expect(WORKS).toContain(c.work);
@@ -94,9 +159,10 @@ function check(c: Character) {
   expect([0, 1, 2]).toContain(c.parentsAlive);
   expect(typeof c.ill).toBe('boolean');
   if (c.home === 'rent' || c.home === 'loan') {
-    expect(HOME_PAY_RANGES.map((r) => r.value)).toContain(c.homePay);
+    const ranges = homePayRanges(ctx, c.place).map((r) => r.value);
+    expect(ranges).toContain(c.homePay);
     // never more than comes into the home, apart from the smallest range
-    expect(c.homePay!).toBeLessThanOrEqual(Math.max(HOME_PAY_RANGES[0].value, c.pay + c.partnerPay));
+    expect(c.homePay!).toBeLessThanOrEqual(Math.max(ranges[0], c.pay + c.partnerPay));
   } else expect('homePay' in c).toBe(false);
   if (c.age >= 80) expect(c.parentsAlive).toBe(0);
   if (c.home === 'parents') {
@@ -116,7 +182,7 @@ function check(c: Character) {
 describe('randomCharacter', () => {
   it('makes 500 people who satisfy the rules, and different ones', () => {
     const random = seeded(7);
-    const people = Array.from({ length: 500 }, () => randomCharacter(random));
+    const people = Array.from({ length: 500 }, () => randomCharacter(ctx, random));
     people.forEach(check);
     expect(new Set(people.map((p) => p.work)).size).toBe(WORKS.length);
     expect(people.some((p) => p.partner && p.children.length > 0)).toBe(true);
@@ -124,9 +190,19 @@ describe('randomCharacter', () => {
     expect(people.some((p) => p.pay === 0)).toBe(true);
   });
 
+  it('gives each neighbourhood the same chance, with a rent of that place', () => {
+    const random = seeded(3);
+    const people = Array.from({ length: 6000 }, () => randomCharacter(ctx, random));
+    for (const p of PLACE_IDS) {
+      const there = people.filter((c) => c.place === p);
+      expect(there.length / people.length).toBeGreaterThan(0.14);
+      expect(there.length / people.length).toBeLessThan(0.195);
+    }
+  });
+
   it('draws illness by age', () => {
     const random = seeded(11);
-    const people = Array.from({ length: 4000 }, () => randomCharacter(random));
+    const people = Array.from({ length: 4000 }, () => randomCharacter(ctx, random));
     const share = (from: number, to: number) => {
       const group = people.filter((p) => p.age >= from && p.age <= to);
       return group.filter((p) => p.ill).length / group.length;
@@ -138,7 +214,7 @@ describe('randomCharacter', () => {
   });
 
   it('holds at both ends of the random numbers', () => {
-    check(randomCharacter(() => 0));
-    check(randomCharacter(() => 0.999999999));
+    check(randomCharacter(ctx, () => 0));
+    check(randomCharacter(ctx, () => 0.999999999));
   });
 });

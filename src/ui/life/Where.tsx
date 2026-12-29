@@ -19,7 +19,7 @@ export type WhereAsked = {
   everyFuture?: boolean;
 };
 
-type Props = WhereAsked & { sim: SimulationData; numbers: LifeNumbers; future: FutureId; year: Year; onClose: () => void };
+type Props = WhereAsked & { sim: SimulationData; numbers: LifeNumbers; /** Left out before a future is chosen: 2026 is the same in all of them. */ future?: FutureId; year: Year; onClose: () => void };
 
 const keyOf = (r: Ref) => ('number' in r ? r.number : `${r.level}/${r.indicator}`);
 
@@ -27,7 +27,7 @@ export function Where({ title, refs, lines = [], everyFuture, sim, numbers, futu
   const once = refs.filter((r, i) => refs.findIndex((x) => keyOf(x) === keyOf(r)) === i);
   const own = once.flatMap((r) => ('number' in r && numbers[r.number] ? [numbers[r.number]] : []));
   const city = once.flatMap((r) => ('indicator' in r ? [r] : []));
-  const futures = everyFuture ? sim.manifest.futures.map((f) => f.id) : [future];
+  const futures = everyFuture ? sim.manifest.futures.map((f) => f.id) : [future ?? sim.manifest.futures[0].id];
   return (
     <Sheet title="Where does this come from?" onClose={onClose}>
       <div className="where">
@@ -37,7 +37,7 @@ export function Where({ title, refs, lines = [], everyFuture, sim, numbers, futu
           <>
             <h4 className="where__sub">The city in {year}</h4>
             <ul className="lifenum__list where__list" role="list">
-              {city.map((r) => <CityNumber key={keyOf(r)} sim={sim} futures={futures} year={year} {...r} />)}
+              {city.map((r) => <CityNumber key={keyOf(r)} sim={sim} futures={futures} named={everyFuture || future !== undefined} year={year} {...r} />)}
             </ul>
           </>
         )}
@@ -54,10 +54,10 @@ export function Where({ title, refs, lines = [], everyFuture, sim, numbers, futu
   );
 }
 
-type CityProps = { sim: SimulationData; futures: FutureId[]; year: Year; indicator: string; level: 'romania' | 'bucharest' };
+type CityProps = { sim: SimulationData; futures: FutureId[]; /** Say which future it is. */ named: boolean; year: Year; indicator: string; level: 'romania' | 'bucharest' };
 
 /** A city number: this year's value in the reader's future, or in each one, labelled as everywhere else in the app. */
-function CityNumber({ sim, futures, year, indicator, level }: CityProps) {
+function CityNumber({ sim, futures, named, year, indicator, level }: CityProps) {
   const def = sim.manifest.indicators.find((i) => i.id === indicator);
   return (
     <li className="lifenum__row">
@@ -72,7 +72,7 @@ function CityNumber({ sim, futures, year, indicator, level }: CityProps) {
             <p>
               <strong className="lifenum__value">{withUnit(point.value, def?.unit ?? '')}</strong> <ConfidenceChip confidence={point.confidence} />
             </p>
-            <p className="lifenum__meta">{year}, {title}</p>
+            <p className="lifenum__meta">{year}{named && `, ${title}`}</p>
             {point.source && <p className="lifenum__meta">Source: <SourceLink data={sim} id={point.source} /></p>}
             {!point.source && assumption && <p className="lifenum__meta">Assumption: <NoteWithSources data={sim} text={assumption} /></p>}
             {point.note && <p className="lifenum__meta"><NoteWithSources data={sim} text={point.note} /></p>}

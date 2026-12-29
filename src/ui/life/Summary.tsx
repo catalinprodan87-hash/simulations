@@ -1,7 +1,10 @@
 /* Who this is, in plain words, on the last question. Each underlined part opens its question. */
 import { Link } from 'react-router-dom';
+import { PLACE_NAMES } from '../../life/numbers';
+import type { LifeContext } from '../../life/types';
+import { homePayRanges } from './places';
 import {
-  HOME_PAY_RANGES, PAY_RANGES, SAVINGS_RANGES, WORK_KIND_OPTIONS, householdOf, paysForHome,
+  PAY_RANGES, SAVINGS_RANGES, WORK_KIND_OPTIONS, householdOf, paysForHome,
   type Draft, type Household, type Option, type QuestionId,
 } from './questions';
 
@@ -41,7 +44,7 @@ const PARENTS_PHRASES = {
 const list = (items: number[]) =>
   items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
 
-export function Summary({ draft, onChange }: { draft: Draft; onChange: (id: QuestionId) => void }) {
+export function Summary({ ctx, draft, onChange }: { ctx: LifeContext; draft: Draft; onChange: (id: QuestionId) => void }) {
   const part = (id: QuestionId, text: string, name = text) => (
     // A link, so that it wraps with the sentence around it. It stays on this address and opens the question.
     <Link to="" className="create__fact" aria-label={`${name}, change`}
@@ -54,8 +57,8 @@ export function Summary({ draft, onChange }: { draft: Draft; onChange: (id: Ques
   );
   const household = householdOf(draft);
   const kids = draft.children ?? [];
-  const { gender, age, work, pay, savings, home } = draft;
-  if (!gender || age === undefined || !work || pay === undefined || savings === undefined || !household) {
+  const { gender, age, work, pay, savings, place, home } = draft;
+  if (!gender || age === undefined || !work || pay === undefined || savings === undefined || !place || !household) {
     return null;
   }
   return (
@@ -75,7 +78,7 @@ export function Summary({ draft, onChange }: { draft: Draft; onChange: (id: Ques
           <>Each month {part('pay', lower(label(PAY_RANGES, pay)))} comes in for you, after tax.</>
         )}{' '}
         You live{' '}
-        {part('household', HOUSEHOLD_PHRASES[household])}.
+        {part('household', HOUSEHOLD_PHRASES[household])} in {part('place', PLACE_NAMES[place])}.
         {draft.partner && draft.partnerPay !== undefined && (
           <> Your partner brings in {part('partnerPay', lower(label(PAY_RANGES, draft.partnerPay)))}.</>
         )}
@@ -86,7 +89,7 @@ export function Summary({ draft, onChange }: { draft: Draft; onChange: (id: Ques
         {paysForHome(home) && draft.homePay !== undefined && (
           <>
             {' '}You {part('home', home === 'rent' ? 'rent your home' : 'own your home, with a loan')} and pay{' '}
-            {part('home', lower(label(HOME_PAY_RANGES, draft.homePay)))} a month{home === 'loan' && ' on it'}.
+            {part('home', lower(label(homePayRanges(ctx, place), draft.homePay)))} a month{home === 'loan' && ' on it'}.
           </>
         )}
         {paysForHome(home) && draft.homePay === undefined && (

@@ -1,15 +1,23 @@
 /* One question on one screen. Choosing from a list moves on; typed and multiple answers have a button for that. */
 import { useRef, useState, type FormEvent, type MouseEvent, type ReactNode, type RefObject } from 'react';
-import { MAX_MATTERS, type Matter } from '../../life/types';
+import { FIRST_YEAR, type SimulationData } from '../../data/schema';
+import { MAX_MATTERS, type LifeContext, type Matter } from '../../life/types';
+import { eur, plain } from '../../life/words';
+import { WhereButton } from './Events';
+import { PLACE_REFS, homePayRanges, placeFacts } from './places';
 import { Summary } from './Summary';
+import { Where } from './Where';
 import {
-  GENDER_OPTIONS, HOME_OPTIONS, HOME_PAY_RANGES, HOUSEHOLD_OPTIONS, ILL_OPTIONS, MATTER_OPTIONS, MAX_AGE, MAX_CHILDREN, MAX_CHILD_AGE, MIN_AGE,
+  GENDER_OPTIONS, HOME_OPTIONS, HOUSEHOLD_OPTIONS, ILL_OPTIONS, MATTER_OPTIONS, MAX_AGE, MAX_CHILDREN, MAX_CHILD_AGE, MIN_AGE,
   MIN_PARENT_GAP, PARENTS_OPTIONS, PAY_RANGES, SAVINGS_RANGES, WORK_KIND_OPTIONS, WORK_OPTIONS,
-  answered, hasKind, householdOf, oldestChildAt, paysForHome, validAge, validChildAge, withHousehold,
+  answered, hasKind, householdOf, oldestChildAt, paysForHome, validAge, validChildAge, withHousehold, withPlace,
   type Draft, type Option, type Question, type QuestionId,
 } from './questions';
 
 type Props = {
+  sim: SimulationData;
+  /** The numbers of 2026. */
+  ctx: LifeContext;
   question: Question;
   number: number;
   total: number;
@@ -33,6 +41,7 @@ function hintFor(id: QuestionId, draft: Draft): string | undefined {
     case 'age': return `From ${MIN_AGE} to ${MAX_AGE}.`;
     case 'pay':
       return draft.work === 'student' ? `${INCOME_HINT} Help from your parents counts too.` : INCOME_HINT;
+    case 'place': return 'If you live somewhere else, choose the one most like yours.';
     case 'savings': return 'All of it together, in euros.';
     case 'health': return 'Count one that limits your daily life. If you’d rather not say, the game assumes you have none.';
     case 'parents': return 'If you’d rather not say, the game leaves them out.';
@@ -103,6 +112,7 @@ function Answer(props: Props) {
           onPick={(partnerPay) => onAnswer({ ...draft, partnerPay })} />
       );
     case 'children': return <ChildrenAnswer {...props} />;
+    case 'place': return <PlaceAnswer {...props} />;
     case 'home': return <HomeAnswer {...props} />;
     case 'health': {
       const chosen = !answered(draft, 'health') ? undefined : draft.ill === undefined ? 'unsaid' : draft.ill ? 'yes' : 'no';
@@ -197,25 +207,56 @@ function WorkAnswer({ draft, onDraft, onAnswer }: Props) {
   );
 }
 
+/** Six neighbourhoods with their numbers of today. None is called better than another: the reader sees what they cost and how far they are. */
+function PlaceAnswer({ sim, ctx, draft, onAnswer }: Props) {
+  const [asking, setAsking] = useState(false);
+  const { rent, commuteMinutes } = ctx.world;
+  return (
+    <>
+      <p className="create__note">
+        Rent and price are those of the usual two-room flat advertised there. The trip to work is an average, each way. In the whole city the
+        average rent is {eur(rent[0])} a month and the trip takes {plain(commuteMinutes[0])} minutes.
+      </p>
+      <div className="create__options" role="group" aria-labelledby="create-question">
+        {placeFacts(ctx).map((p) => (
+          <button key={p.id} type="button" className="create__option place" aria-pressed={draft.place === p.id}
+            onClick={once(() => onAnswer(withPlace(draft, p.id, (place) => homePayRanges(ctx, place))))}>
+            <span className="place__name">{p.name}</span>{' '}
+            <span className="place__where">{p.where}</span>{' '}
+            <span className="place__facts">
+              <span>Rent {p.rent}</span>{' '}
+              <span>Price {p.price}</span>{' '}
+              <span>Trip to work {p.trip}</span>
+            </span>{' '}
+            {p.note && <span className="place__note">{p.note}</span>}
+          </button>
+        ))}
+      </div>
+      <p className="create__note">Reputation, schools, noise and safety are not in these numbers, and the game does not count them.</p>
+      <WhereButton about="The numbers of the neighbourhoods" onClick={() => setAsking(true)} />
+      {asking && (
+        <Where title="Rent, price and the trip to work in six neighbourhoods" refs={PLACE_REFS} sim={sim} numbers={ctx.numbers} year={FIRST_YEAR}
+          onClose={() => setAsking(false)} />
+      )}
+    </>
+  );
+}
+
 const HOME_PAY = {
-  rent: {
-    title: 'What is your rent each month?',
-    note: 'For the whole home, without bills. The game uses the middle of your range (€200 if under €250, €1,250 if over €1,000), or a typical rent if you’d rather not say.',
-  },
-  loan: {
-    title: 'What do you pay on the loan each month?',
-    note: 'For the whole home, without bills. The game uses the middle of your range (€200 if under €250, €1,250 if over €1,000), or a typical payment if you’d rather not say.',
-  },
+  rent: { title: 'What is your rent each month?', typical: 'a typical rent' },
+  loan: { title: 'What do you pay on the loan each month?', typical: 'a typical payment' },
 };
 
-const HOME_PAY_OPTIONS: Option<number | 'unsaid'>[] = [...HOME_PAY_RANGES, { value: 'unsaid', label: 'I’d rather not say' }];
-
 /** A tenant or someone with a loan is asked the amount on the same screen, and the two are kept together. */
-function HomeAnswer({ draft, onAnswer }: Props) {
+function HomeAnswer({ ctx, draft, onAnswer }: Props) {
   const [home, setHome] = useState(draft.home === 'parents' ? undefined : draft.home);
   const amounts = useRef<HTMLHeadingElement | null>(null);
   const focusAmounts = useRef(false);
   const ask = paysForHome(home) ? HOME_PAY[home] : undefined;
+  // The question before this one is the neighbourhood.
+  const ranges = homePayRanges(ctx, draft.place!);
+  const [lowest, highest] = [ranges[0], ranges[ranges.length - 1]].map(({ value, label }) => `${eur(value)} if ${label.charAt(0).toLowerCase()}${label.slice(1)}`);
+  const options: Option<number | 'unsaid'>[] = [...ranges, { value: 'unsaid', label: 'I’d rather not say' }];
   // An amount belongs to the home it was given for: a rent is not a loan payment.
   const chosen = home !== draft.home || !('homePay' in draft || draft.matters?.length) ? undefined : draft.homePay ?? 'unsaid';
   return (
@@ -250,8 +291,10 @@ function HomeAnswer({ draft, onAnswer }: Props) {
           >
             {ask.title}
           </h2>
-          <p className="create__note">{ask.note}</p>
-          <Choices grid labelledBy="create-amount" options={HOME_PAY_OPTIONS} chosen={chosen}
+          <p className="create__note">
+            For the whole home, without bills. The game uses the middle of your range ({lowest}, {highest}), or {ask.typical} if you’d rather not say.
+          </p>
+          <Choices grid labelledBy="create-amount" options={options} chosen={chosen}
             onPick={(v) => onAnswer({ ...draft, home, homePay: v === 'unsaid' ? undefined : v })} />
         </>
       )}
@@ -387,14 +430,14 @@ function ChildrenAnswer({ draft, onDraft, onAnswer }: Props) {
   );
 }
 
-function MattersAnswer({ draft, onDraft, onDone, onChange }: Props) {
+function MattersAnswer({ ctx, draft, onDraft, onDone, onChange }: Props) {
   const picked: Matter[] = draft.matters ?? [];
   const full = picked.length >= MAX_MATTERS;
   const toggle = (m: Matter) => {
     const next = picked.includes(m) ? picked.filter((x) => x !== m) : [...picked, m];
     onDraft({ ...draft, matters: next });
   };
-  const summary = <Summary draft={draft} onChange={onChange} />;
+  const summary = <Summary ctx={ctx} draft={draft} onChange={onChange} />;
   // A surprise person is new to the reader, so comes first; your own answers are only there to check.
   return (
     <>

@@ -78,6 +78,6 @@ export function LifeScreen() {
       </main>
     );
   }
-  if (part === 'create' || !game) return <Create simId={id} sim={loaded.sim} />;
+  if (part === 'create' || !game) return <Create simId={id} sim={loaded.sim} ctx={loaded.contexts[FUTURE_IDS[0]]} />;
   return <Game simId={id} {...loaded} {...game} session={session} heading={heading} />;
 }

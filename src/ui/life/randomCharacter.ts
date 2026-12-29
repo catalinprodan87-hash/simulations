@@ -3,8 +3,10 @@
  * here is only a way to get a consistent person; it is not a picture of Bucharest and feeds no result.
  */
 import { MATTERS, WORK_KINDS } from '../../life/types';
-import type { Character, Tenure, Work } from '../../life/types';
-import { HOME_PAY_RANGES, MAX_AGE, MAX_CHILD_AGE, MIN_AGE, hasKind, paysForHome } from './questions';
+import { PLACE_IDS } from '../../life/numbers';
+import type { Character, LifeContext, Tenure, Work } from '../../life/types';
+import { homePayRanges } from './places';
+import { MAX_AGE, MAX_CHILD_AGE, MIN_AGE, hasKind, paysForHome } from './questions';
 
 /*
  * How many in a hundred have a long-lasting illness that limits daily life, up to each age: the middle shares for
@@ -12,15 +14,15 @@ import { HOME_PAY_RANGES, MAX_AGE, MAX_CHILD_AGE, MIN_AGE, hasKind, paysForHome 
  */
 const ILL_BY_AGE: [upTo: number, percent: number][] = [[34, 3.9], [44, 6.7], [54, 15], [64, 32], [74, 59], [MAX_AGE, 77]];
 
-/* Amounts around a two-room flat in Titan (rent) and a usual loan payment today, as life.json's notes give them. */
-const RENTS = [325, 475, 475, 650, 650];
-const LOAN_PAYMENTS = [200, 325, 325, 475, 650];
+/* Which of the ranges of the neighbourhood (0 is the lowest): around its usual rent, and around a usual payment of today's loans. */
+const RENTS = [1, 2, 2, 3, 3];
+const LOAN_PAYMENTS = [0, 1, 1, 2, 3];
 
 /** In a made-up family a parent is 18 to 50 years older than a child: narrower than what a reader may enter. */
 const YOUNGEST_PARENT = 18;
 const OLDEST_PARENT = 50;
 
-export function randomCharacter(random: () => number = Math.random): Character {
+export function randomCharacter(ctx: LifeContext, random: () => number = Math.random): Character {
   const whole = (from: number, to: number) => from + Math.floor(random() * (to - from + 1));
   const pick = <T>(list: readonly T[]): T => list[whole(0, list.length - 1)];
   const chance = (p: number) => random() < p;
@@ -60,12 +62,16 @@ export function randomCharacter(random: () => number = Math.random): Character {
     : age >= 40 ? pick([1, 2, 2] as const)
     : pick([1, 2, 2, 2] as const);
 
+  // The census counts people by sector, not by neighbourhood: no source says how many live in each of the six, so each is as likely.
+  const place = pick(PLACE_IDS);
+  const ranges = homePayRanges(ctx, place).map((r) => r.value);
+
   const partnerPay = partner ? pick([0, 650, 1000, 1500, 2300, 3650]) : 0;
   // No more rent or loan than comes into the home, apart from the smallest range.
-  const most = Math.max(HOME_PAY_RANGES[0].value, pay + partnerPay);
+  const most = Math.max(ranges[0], pay + partnerPay);
   const amount = () => {
-    const fits = (home === 'rent' ? RENTS : LOAN_PAYMENTS).filter((v) => v <= most);
-    return fits.length ? pick(fits) : HOME_PAY_RANGES[0].value;
+    const fits = (home === 'rent' ? RENTS : LOAN_PAYMENTS).map((at) => ranges[at]).filter((v) => v <= most);
+    return fits.length ? pick(fits) : ranges[0];
   };
   const ill = chance(ILL_BY_AGE.find(([upTo]) => age <= upTo)![1] / 100);
 
@@ -82,7 +88,7 @@ export function randomCharacter(random: () => number = Math.random): Character {
     partnerPay,
     children,
     parentsAlive,
-    place: 'titan',
+    place,
     home,
     ...(paysForHome(home) ? { homePay: amount() } : {}),
     ill,

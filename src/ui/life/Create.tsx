@@ -6,6 +6,7 @@ import { useEffect, useRef, type RefObject } from 'react';
 import { Link } from 'react-router-dom';
 import { newSeed } from '../../life/luck';
 import { beginLife, updateSession, useSession } from '../../life/session';
+import type { LifeContext } from '../../life/types';
 import type { FutureId, SimulationData } from '../../data/schema';
 import { YEARS } from '../../data/schema';
 import { QuestionScreen } from './QuestionScreen';
@@ -20,7 +21,14 @@ export { randomCharacter } from './randomCharacter';
 const indexOf = (id: QuestionId) => QUESTIONS.findIndex((q) => q.id === id);
 const firstOpen = (d: Draft): QuestionId => asked(d).find((q) => !answered(d, q.id))?.id ?? 'matters';
 
-export function Create({ simId, sim }: { simId: string; sim: SimulationData }) {
+type Props = {
+  simId: string;
+  sim: SimulationData;
+  /** The numbers of 2026, which are the same in all three futures: the context of any of them. */
+  ctx: LifeContext;
+};
+
+export function Create({ simId, sim, ctx }: Props) {
   const s = useSession(simId);
   const heading = useRef<HTMLHeadingElement>(null);
 
@@ -50,7 +58,7 @@ export function Create({ simId, sim }: { simId: string; sim: SimulationData }) {
         heading={heading}
         hasDraft={Object.keys(s.draft).length > 0}
         onCreate={() => goTo('gender', {})}
-        onSurprise={() => goTo('matters', { ...randomCharacter(), surprised: true })}
+        onSurprise={() => goTo('matters', { ...randomCharacter(ctx), surprised: true })}
         onContinue={() => goTo(firstOpen(s.draft))}
       />
     );
@@ -63,6 +71,8 @@ export function Create({ simId, sim }: { simId: string; sim: SimulationData }) {
     return (
       <QuestionScreen
         key={question.id}
+        sim={sim}
+        ctx={ctx}
         question={question}
         number={at + 1}
         total={list.length}
@@ -120,7 +130,7 @@ function Welcome({ sim, simId, heading, hasDraft, onCreate, onSurprise, onContin
         Your 2040
       </h1>
       <p className="create__lead">
-        Live 2026 to 2040 in Titan, Bucharest. The world changes around you. Change your own life too, if you want.
+        Live 2026 to 2040 in Bucharest. The world changes around you. Change your own life too, if you want.
       </p>
       {/* The years ahead, one mark each; you stand at the first. */}
       <div className="create__years" aria-hidden="true">
@@ -150,7 +160,7 @@ function Welcome({ sim, simId, heading, hasDraft, onCreate, onSurprise, onContin
           This is a possible life, not a prediction or advice. Good choices can end badly and bad ones well, as often as the
           data says.
         </p>
-        <p>In this version everyone lives in Titan.</p>
+        <p>You choose where you live from six neighbourhoods, one in each sector.</p>
         <p>Nothing you enter leaves this page, and it is gone when you close or reload the page.</p>
       </div>
     </main>
