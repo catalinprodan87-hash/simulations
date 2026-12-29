@@ -343,8 +343,9 @@ function parentsAge(run: Run, s: State, i: number, age: number, say: Say | undef
   s.parents = next;
 }
 
+/** The partner is gone, by death or separation: what was "ours" is theirs alone now, so no later partner has a share in it. */
 function losePartner(s: State) {
-  Object.assign(s, { partner: false, partnerPay: 0, partnerOut: false, partnerMonthsOut: 0, partnerRetired: false, partnerYearsThere: 0, partnerPensionThere: 0 });
+  Object.assign(s, { partner: false, homeOurs: false, partnerPay: 0, partnerOut: false, partnerMonthsOut: 0, partnerRetired: false, partnerYearsThere: 0, partnerPensionThere: 0 });
 }
 
 function separate(run: Run, s: State, age: number, say: Say | undefined) {
@@ -367,15 +368,15 @@ function separate(run: Run, s: State, age: number, say: Say | undefined) {
       children = `; ${them} mostly with your partner, and you pay towards their costs`;
     }
   }
+  const shareHome = owns(s) && s.homeOurs;
   losePartner(s);
   say?.('separated', true, `You and your partner separate${children}.`, numbers(separationId(age), ...(shared.length > 0 ? (['separation.childrenStayWoman', 'separation.oneChild', 'separation.twoChildren', 'separation.threeChildren'] as const) : [])));
-  if (!owns(s) || !s.homeOurs) return;
+  if (!shareHome) return;
   // Each keeps half of what the home is worth after the loan: paid out of savings, or by selling it.
   const price = priceIn(run, s.place, s.size, s.i);
   const half = Math.max(0, (price - s.balance) / 2);
   if (s.savings >= half) {
     s.savings -= half;
-    s.homeOurs = false;
     say?.('separated', false, `You keep the flat and pay your former partner half of its worth, ${about(half)}, from your savings.`, numbers(`price.${s.place}`));
     return;
   }
