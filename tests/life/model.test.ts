@@ -8,20 +8,12 @@ import { describe as inWords, score } from '../../src/life/meters';
 import { ACTION_IDS, LIFE_NUMBER_IDS, type ActionId } from '../../src/life/numbers';
 import { MATTERS, type Character, type Choices, type LifeContext, type LifeEvent, type LifeView } from '../../src/life/types';
 import { WORLD_INDICATORS } from '../../src/life/world';
-import { flatContext, person, testContext } from './testNumbers';
+import { CALM, flatContext, person, testContext } from './testNumbers';
 
 const contexts = Object.fromEntries(FUTURE_IDS.map((f) => [f, testContext(f)])) as Record<(typeof FUTURE_IDS)[number], LifeContext>;
 const seeds = (n: number, name = 's') => Array.from({ length: n }, (_, k) => `${name}${k}`);
 const last = <T,>(a: T[]) => a[a.length - 1];
 const kinds = (events: LifeEvent[]) => events.map((e) => e.kind);
-/** No chance events at all: what is left is the arithmetic. */
-const CALM = {
-  'jobLoss.base': 0, 'illness.under30': 0, 'illness.30to44': 0, 'illness.45to59': 0, 'illness.60plus': 0, 'separation.under40': 0, 'separation.over40': 0,
-  'ordinary.partnerUnder40': 0, 'ordinary.partnerOver40': 0, 'pay.yearLuck': 0, 'pay.growthUnder30': 0, 'pay.growth30to44': 0, 'pay.growth45plus': 0, 'pay.pensionFrozen': 0, 'pay.growthPass': 0, 'pay.aiDrag': 0, 'cost.savedShare': 50,
-  'death.man18to29': 0, 'death.woman18to29': 0, 'death.man30to44': 0, 'death.woman30to44': 0, 'death.man45to59': 0, 'death.woman45to59': 0,
-  'death.man60to69': 0, 'death.woman60to69': 0, 'death.man70to79': 0, 'death.woman70to79': 0, 'death.man80plus': 0, 'death.woman80plus': 0,
-  'savings.realReturn': 0,
-} as const;
 
 describe('luck and choices', () => {
   const life = { character: person({ age: 27, partner: true, partnerPay: 800, savings: 30000 }), seed: 'one' };
@@ -92,13 +84,31 @@ describe('money and home', () => {
   });
 
   it('a home loan shrinks every year in 2026 euros and ends with the home owned', () => {
-    const years = one({ age: 40, home: 'loan', pay: 2500 }, flatContext({ ...CALM, 'loan.leftToday': 20 }));
+    const years = one({ age: 40, home: 'loan', pay: 2500 }, flatContext({ ...CALM, 'loan.leftToday': 20, 'loan.yearsLeft': 10 }));
     const owned = years.map((r) => r.view.home.owned);
     owned.slice(1).forEach((v, i) => expect(v).toBeGreaterThanOrEqual(owned[i]));
     expect(owned[0]).toBeCloseTo(80, -1);
     expect(last(years).view.home.tenure).toBe('own');
     expect(years.filter((r) => kinds(r.events).includes('loanPaid'))).toHaveLength(1);
     expect(last(years).view.home.cost).toBeCloseTo(flatContext().numbers['cost.ownHome'].mid, 4);
+  });
+
+  it('someone who lives with their parents leaves for a rented flat when a partner comes', () => {
+    const c = { age: 25, home: 'parents', pay: 900 } as const;
+    const years = one(c, flatContext({ ...CALM, 'ordinary.partnerUnder40': 100 }));
+    expect(years[0].view.home.tenure).toBe('parents');
+    expect(years[1].view.home.tenure).toBe('rent');
+    expect(years[1].events.find((e) => e.kind === 'metPartner')?.text).toMatch(/^You meet someone and move in together in a rented flat; /);
+  });
+
+  it('parents pay what a student who lives with them is short of; a student who rents carries the shortage', () => {
+    const c = { age: 20, work: 'student', pay: 100, savings: 0 } as const;
+    const home = one({ ...c, home: 'parents' }, flatContext(CALM)).filter((r) => r.view.work.status === 'student');
+    expect(home.length).toBeGreaterThan(2);
+    home.forEach((r) => expect(r.view.money).toMatchObject({ left: 0, savings: 0 }));
+    expect(one({ ...c, home: 'rent' }, flatContext(CALM))[0].view.money.left).toBeLessThan(0);
+    // What someone earns above the costs stays theirs.
+    expect(one({ ...c, home: 'parents', pay: 900 }, flatContext(CALM))[0].view.money.left).toBeGreaterThan(0);
   });
 
   it('buying needs the deposit, an affordable payment and an age that allows a loan; the reason names the amount', () => {
@@ -196,7 +206,8 @@ describe('a working life', () => {
         must(other[k + 1].view.work.pay === r.view.work.pay, 'same years with a choice', r.view);
       });
     }
-    expect(Math.abs(frozen / 4200 - 0.3)).toBeLessThan(4 * Math.sqrt((0.3 * 0.7) / 4200));
+    // 13 of the 14 years: the rise of 2027 is already law.
+    expect(Math.abs(frozen / 3900 - 0.3)).toBeLessThan(4 * Math.sqrt((0.3 * 0.7) / 3900));
     const working = liveTo({ character: person(), seed: 'a' }, testContext('managed', { 'pay.pensionFrozen': 100 }), {}, 2030);
     expect(working.flatMap((r) => kinds(r.events))).not.toContain('pensionFrozen');
   });
@@ -234,7 +245,7 @@ describe('a working life', () => {
   });
 
   it('a club, sport, a hobby and family evenings use free time and never make it less; without enough of it they are not possible', () => {
-    const ctx = flatContext({ ...CALM, 'act.club.keepsUp': 100, 'act.sport.keepsUp': 100, 'act.hobby.keepsUp': 100 });
+    const ctx = flatContext({ ...CALM, 'act.club.keepsUp': 100, 'act.sport.keepsUp': 100, 'act.hobby.keepsUp': 100, 'act.together.keepsUp': 100 });
     for (const id of ['club', 'sport', 'hobby', 'together'] as const) {
       const years = liveTo({ character: person(), seed: 'a' }, ctx, { 2026: id }, 2028);
       expect(years[1].action!.result).toBe('worked');
@@ -256,14 +267,14 @@ describe('a working life', () => {
   });
 
   it('doing the same again renews its gain and never adds up', () => {
-    const ctx = flatContext({ ...CALM, 'act.together.family': 6 });
-    const all = Object.fromEntries(Array.from({ length: 14 }, (_, i) => [2026 + i, 'together'])) as Choices;
+    const ctx = flatContext({ ...CALM, 'act.hobby.learning': 6, 'act.hobby.keepsUp': 100, 'act.hobby.cost': 0 });
+    const all = Object.fromEntries(Array.from({ length: 14 }, (_, i) => [2026 + i, 'hobby'])) as Choices;
     const years = liveTo({ character: person(), seed: 'a' }, ctx, all, 2040);
-    years.slice(1).forEach((r) => expect(r.view.levels.family).toBeCloseTo(56, 6));
+    years.slice(1).forEach((r) => expect(r.view.levels.learning).toBeCloseTo(46, 6));
   });
 
   it('going abroad and coming back brings pay back to where it was', () => {
-    const ctx = flatContext({ ...CALM, 'act.abroad.job': 99.9, 'jobFind.year': 99.9, 'act.back.pay': 0 });
+    const ctx = flatContext({ ...CALM, 'act.abroad.job': 100, 'jobFind.year': 99.9, 'act.back.pay': 0 });
     const years = liveTo({ character: person({ savings: 20000 }), seed: 'a' }, ctx, { 2026: 'abroad', 2030: 'back' }, 2032);
     expect(years[1].view.abroad).toBe(true);
     expect(years[1].view.work.pay).toBeGreaterThan(1200);

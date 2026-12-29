@@ -2,7 +2,7 @@
 import type { LifeNumberId } from '../numbers';
 import { WORK_KINDS, type Gender, type WorkKind } from '../types';
 import { next, passOn } from './money';
-import { byGender, type Run, type State } from './state';
+import { byGender, type Run, type Search, type State } from './state';
 
 const PUBLIC: readonly WorkKind[] = ['public', 'education', 'care'];
 const clamp = (p: number, max = 0.98) => Math.max(0, Math.min(max, p));
@@ -28,7 +28,7 @@ export function lossChance(run: Run, s: State): number {
   return clamp(
     (run.n('jobLoss.base') / 100) *
       ageRisk(run, s.age) *
-      (PUBLIC.includes(s.kind) ? run.n('jobLoss.public') : 1) *
+      run.n(PUBLIC.includes(s.kind) ? 'jobLoss.public' : 'jobLoss.private') *
       passOn(run.w.unemployment, to, run.n('jobLoss.unemploymentPass')) *
       machines(run, to, s.kind) *
       (s.trained ? Math.max(0, 1 + run.n('act.course.jobLoss') / 100) : 1) *
@@ -46,28 +46,41 @@ export const partnerLossChance = (run: Run, s: State): number =>
           passOn(run.w.unemployment, next(s.i), run.n('jobLoss.unemploymentPass')),
       );
 
-/** Finding work within a year of looking. */
-export function findChance(run: Run, s: State): number {
-  if (s.stopped) return 0;
-  if (s.abroad) return clamp(run.n('act.abroad.job') / 100);
-  return clamp(
-    (run.n('jobFind.year') / 100) *
-      (s.age >= 50 ? run.n('jobFind.over50') : 1) *
-      passOn(run.w.unemployment, next(s.i), -run.n('jobFind.unemploymentPass')),
-  );
-}
+type Seeker = Pick<State, 'i' | 'age' | 'stopped' | 'monthsOut' | 'search'>;
+/** The partner's search, in the same shape. A partner is as old as the reader. */
+export const partnerSeeks = (s: State): Seeker => ({ i: s.i, age: s.age, stopped: false, monthsOut: s.partnerMonthsOut, search: s.partnerSearch });
+
+/** Which number says how likely it is to find work now. */
+export const findId = (s: { monthsOut: number; search: Search }): LifeNumberId =>
+  s.monthsOut >= 12 ? 'jobFind.later' : s.search === 'first' ? 'jobFind.firstJob' : 'jobFind.year';
 
 /**
- * When someone who starts looking finds work, in years, given their luck v. The chance is the same in every week, so that
- * the share who find it within a year is p.
+ * Finding work in the coming year: the chance, and when it happens (in years) given their luck v. The chance is the same in every
+ * week of the first year without work, and another one in every week after it.
  */
-export const searchTime = (p: number, v: number) => (p <= 0 ? Infinity : Math.log(1 - v) / Math.log(1 - p));
+export function finding(run: Run, s: Seeker): { chance: number; wait: (v: number) => number } {
+  if (s.stopped) return { chance: 0, wait: () => Infinity };
+  const effects = (s.age >= 50 ? run.n('jobFind.over50') : 1) * passOn(run.w.unemployment, next(s.i), -run.n('jobFind.unemploymentPass'));
+  const pace = (id: LifeNumberId) => -Math.log(1 - clamp((run.n(id) / 100) * effects));
+  const first = pace(findId(s));
+  const later = pace('jobFind.later');
+  /** The part of the coming year at the first pace. */
+  const part = Math.max(0, Math.min(1, 1 - s.monthsOut / 12));
+  return {
+    chance: 1 - Math.exp(-first * part - later * (1 - part)),
+    wait: (v) => {
+      const needed = -Math.log(1 - v);
+      if (needed <= first * part) return first > 0 ? needed / first : 0;
+      return later > 0 ? part + (needed - first * part) / later : Infinity;
+    },
+  };
+}
 
 /** Chance (%) of having work a year from now. A job can be lost at any moment of the year and a new one found before its end. */
 export function workNextYear(run: Run, s: State): number | null {
   if (s.status === 'student' || s.status === 'retired') return null;
-  const find = findChance(run, s);
-  if (s.status === 'out') return 100 * find;
+  if (s.status === 'out') return 100 * finding(run, s).chance;
+  const find = finding(run, { ...s, monthsOut: 0, search: 'lost' }).chance;
   const again = find > 0 ? 1 + find / Math.log(1 - find) : 0;
   return 100 * (1 - lossChance(run, s) * (1 - again));
 }
@@ -87,9 +100,9 @@ export function illnessChance(run: Run, s: State): number {
   return clamp((run.n(illnessId(s.age)) / 100) * gender * air * habits);
 }
 
-type DeathBand = '18to29' | '30to44' | '45to59' | '60to69' | '70to79' | '80plus';
+type DeathBand = '18to29' | '30to44' | '45to59' | '60to69' | '70to79' | '80plus' | '90plus';
 const deathBand = (age: number): DeathBand =>
-  byAge(age, [[30, '18to29'], [45, '30to44'], [60, '45to59'], [70, '60to69'], [80, '70to79'], [Infinity, '80plus']]);
+  byAge(age, [[30, '18to29'], [45, '30to44'], [60, '45to59'], [70, '60to69'], [80, '70to79'], [90, '80plus'], [Infinity, '90plus']]);
 export const deathIds = (age: number): LifeNumberId[] => [`death.woman${deathBand(age)}`, `death.man${deathBand(age)}`];
 
 /** Dying within a year at this age. */
@@ -113,6 +126,7 @@ const BIRTHS: Record<ReturnType<typeof womanBand>, LifeNumberId> = {
 export const ordinaryBirth = (run: Run, s: State) =>
   s.partner && s.age < 45 ? clamp((run.n(BIRTHS[womanBand(s.age)]) / 100) * (run.w.birthsPerWoman[next(s.i)] / run.w.birthsPerWoman[0])) : 0;
 
-export const partnerId = (age: number): LifeNumberId => (age < 40 ? 'ordinary.partnerUnder40' : 'ordinary.partnerOver40');
+export const partnerId = (age: number): LifeNumberId => (age < 40 ? 'ordinary.partnerUnder40' : age < 60 ? 'ordinary.partnerOver40' : 'ordinary.partnerOver60');
+export const abroadId = (age: number): LifeNumberId => (age < 40 ? 'ordinary.abroadUnder40' : age < 60 ? 'ordinary.abroadOver40' : 'ordinary.abroadOver60');
 /** A single person starting to live with a partner: chance, like separation, for the reader as for the 100 lives. */
 export const partnerChance = (run: Run, s: State) => (s.partner ? 0 : clamp(run.n(partnerId(s.age)) / 100));

@@ -5,7 +5,6 @@ import { FUTURE_IDS, type FutureId, type SimulationData, type Year } from '../..
 import { liveTo } from '../../../src/life/engine';
 import { createLivesClient, type LivesClient, type TriedAction } from '../../../src/life/livesClient';
 import type { Choices, LifeContext, Suggestion, Tally } from '../../../src/life/types';
-import { HELP_WORDS } from '../../../src/ui/life/OwnWords';
 import { savingsLine } from '../../../src/ui/life/ChangeCard';
 import { Suggestions } from '../../../src/ui/life/Suggestions';
 import { person, testContext, testLifeData, testSim } from '../../life/testNumbers';
@@ -57,17 +56,35 @@ const ready = () => screen.findByRole('heading', { name: 'Take an evening course
 const words = (el: Element) => el.textContent!.replace(/\s+/g, ' ');
 
 describe('the suggestions', () => {
-  it('say why now, what it costs and the result in words', async () => {
+  it('are short: name, cost and the result in numbers, with the sentence for all of them said once', async () => {
     render(<Year client={fake()} />);
     await ready();
     const course = words(card('evening course'));
-    expect(course).toContain('Machines do');
-    expect(course).toContain('What it costs: About €900 and 6 hours a week for a year');
+    expect(course).toContain('Costs: €900, 6 hours a week for a year');
+    expect(course).toContain('58 closer25 same17 further');
     expect(course).toContain('Out of 100 lives like yours: closer to what matters in 58, about the same in 25, further away in 17.');
+    expect(course).not.toMatch(/Machines do|What it costs|saved by 2040/);
+    expect(screen.getAllByText(/Out of 100 lives like yours, by 2040:/)).toHaveLength(1);
+  });
+
+  it('more: why now, the full cost and the savings', async () => {
+    render(<Year client={fake()} />);
+    await ready();
+    await userEvent.click(button(/^More about: Take an evening/));
+    const course = words(card('evening course'));
+    expect(course).toContain('Machines do');
+    expect(course).toContain('What it costs: About €900 and 6 hours a week for a year; 65 of 100 people finish it.');
     expect(course).toContain('On average about €62,000 more saved by 2040.');
+    await userEvent.click(button(/^More about: Look for a better/));
     expect(words(card('better-paid'))).not.toContain('saved by 2040');
-    expect(screen.getAllByText(/the same life and luck with and without it, until 2040, compared by what matters to you/)).toHaveLength(1);
-    expect(screen.getByText(/less than about 10 lives between two changes says little/)).toBeInTheDocument();
+  });
+
+  it('how it is counted is one tap away', async () => {
+    render(<Year client={fake()} />);
+    const text = screen.getByText(/the same life and luck with and without it, until 2040, compared by what matters to you.*less than about 10 lives between two changes says little/);
+    expect(text).not.toBeVisible();
+    await userEvent.click(button('How is this counted?'));
+    expect(text).toBeVisible();
   });
 
   it('say so when nothing helps more than it hurts', async () => {
@@ -107,11 +124,11 @@ describe('the suggestions', () => {
     render(<Year client={client} />);
     await ready();
     expect(client.tryIn).not.toHaveBeenCalled();
-    await userEvent.click(button(/^More about this result: Look for a better/));
+    await userEvent.click(button(/^More about: Look for a better/));
     const raise = card('better-paid');
-    expect(words(raise)).toContain('Moneycloser in 30, same in 60, further in 10');
+    expect(words(raise)).toMatch(/Money.*closer in 30, about the same in 60, further away in 10\./);
     expect(words(raise)).toContain('WorkDoes not apply in any of these 100 lives.');
-    await waitFor(() => expect(words(raise)).toContain(`${titleOf('managed')}closer in 3, same in 36, further in 61`));
+    await waitFor(() => expect(words(raise)).toMatch(new RegExp(`${titleOf('managed')}.*in 3, about the same in 36, further away in 61`)));
     expect(client.tryIn.mock.calls.map((c) => [c[0], c[4]]).sort()).toEqual([['ai-boom', 'raise'], ['managed', 'raise']]);
     expect(words(raise)).not.toContain(titleOf('fractured'));
     await userEvent.click(within(raise).getByRole('button', { name: 'Where does this come from?' }));
@@ -173,9 +190,10 @@ describe('all other changes', () => {
     expect(within(list).getAllByRole('heading')).toHaveLength(17);
     expect(words(list)).toContain('Sell your flat and rentNot possible this year: You need to own your home first.');
     expect(client.tryIn).not.toHaveBeenCalled();
-    await userEvent.click(within(list).getByRole('button', { name: 'Start a small business on the side' }));
+    await userEvent.click(within(list).getByRole('button', { name: /^Start a small business on the side Costs: €2,500 and 12 hours a week$/ }));
     const side = card('small business');
     await waitFor(() => expect(words(side)).toContain('closer to what matters in 3, about the same in 36, further away in 61.'));
+    await userEvent.click(within(side).getByRole('button', { name: /^More about/ }));
     expect(words(side)).toContain('On average about €4,000 less saved by 2040.');
     await userEvent.click(within(side).getByRole('button', { name: /^Choose/ }));
     expect(calls.choose).toHaveBeenLastCalledWith('side');
@@ -194,7 +212,7 @@ describe('own words', () => {
     await ready();
   };
 
-  it('are shown back with cost and result, and count only after Yes', async () => {
+  it('are shown back with short cost and result, and count only after Yes', async () => {
     await show();
     await write('vreau să mă mut în Germania');
     expect(screen.getByText(/^Understood as:/)).toHaveTextContent('Understood as: Move to western Europe');
@@ -238,8 +256,9 @@ describe('own words', () => {
   it('about harm are answered with real help, neither calculated nor kept', async () => {
     await show();
     await write('I want to kill myself');
-    expect(screen.getByText(HELP_WORDS)).toBeInTheDocument();
-    expect(HELP_WORDS).toContain('112');
+    expect(screen.getByRole('link', { name: '112' })).toHaveAttribute('href', 'tel:112');
+    expect(screen.getByRole('link', { name: '0374 456 420' })).toHaveAttribute('href', 'tel:+40374456420');
+    expect(words(document.querySelector('.own__reply')!)).toContain('To talk to someone at any hour: depreHUB, 0374 456 420.');
     expect(calls.note).not.toHaveBeenCalled();
     expect(calls.choose).not.toHaveBeenCalled();
     expect(screen.getByLabelText('What would you change in 2027?')).toHaveValue('');
@@ -267,7 +286,14 @@ describe('own words', () => {
 
 describe('the savings line', () => {
   it.each([[62_000, 'On average about €62,000 more saved by 2040.'], [-1_000, 'On average about €1,000 less saved by 2040.'], [999, null], [-999, null], [0, null], [undefined, null], [NaN, null]])(
-    '%s', (savings, line) => expect(savingsLine(savings)).toBe(line));
+    '%s', (savings, line) => expect(savingsLine('course', { savings, byMatter: {} })).toBe(line));
+
+  it('says that the flat is not in it, and how many own more or less of a home where that was counted', () => {
+    expect(savingsLine('buy', { savings: -13_000, byMatter: { money: t(1, 1) } })).toBe('On average about €13,000 less saved by 2040, not counting the value of the flat.');
+    expect(savingsLine('buy', { savings: -13_000, byMatter: { home: t(92, 0) } })).toBe('On average about €13,000 less saved by 2040, not counting the value of the flat; 92 of the 100 own a larger share of their home.');
+    expect(savingsLine('sell', { savings: 60_000, byMatter: { home: t(0, 97) } })).toBe('On average about €60,000 more saved by 2040, not counting the value of the flat; 97 of the 100 own a smaller share of their home.');
+    expect(savingsLine('buy', { savings: 200, byMatter: { home: t(92, 0) } })).toBeNull();
+  });
 });
 
 it('works with the real client and no worker, for a pensioner of 90 without income', async () => {

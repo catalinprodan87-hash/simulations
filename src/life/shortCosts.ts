@@ -1,0 +1,43 @@
+/* What a change costs in a few words, for a closed card. The full sentence, with its sources, is actionCosts. */
+import { flatPrice } from './actions';
+import type { ActionId, LifeNumberId } from './numbers';
+import type { LifeContext, LifeView } from './types';
+import { eur, percent, plain } from './words';
+
+/** Reads on after "Costs:". Built from the numbers actionCosts uses. */
+export function shortCosts(id: ActionId, view: LifeView, ctx: LifeContext): string {
+  const n = (x: LifeNumberId) => ctx.numbers[x]?.mid ?? 0;
+  const money = (x: LifeNumberId) => eur(n(x));
+  const hours = (x: LifeNumberId, free = '') => `${plain(n(x))} ${free}${plain(n(x)) === '1' ? 'hour' : 'hours'} a week`;
+  const job = view.work.status === 'working';
+  switch (id) {
+    case 'course': return `${money('act.course.cost')}, ${hours('act.course.hours')} for a year`;
+    case 'switch': {
+      const pay = n('act.switch.pay');
+      return `${pay < 0 ? `${percent(pay)} less pay, ` : 'a new job, '}less secure the first year`;
+    }
+    case 'raise': return `job loss ${plain(n('act.raise.newJobRisk'))} times as likely at first`;
+    case 'fourday': return `about ${eur(view.work.pay / 5)} of pay a month`;
+    case 'remote': return 'less contact with people at work';
+    case 'buy': {
+      const price = flatPrice(view, ctx);
+      const fees = (price * n('home.buyFees')) / 100;
+      return view.money.savings >= price + fees
+        ? `about ${eur(price + fees)} of your savings`
+        : `from ${eur((price * n('loan.deposit')) / 100 + fees)} of your own, then a loan`;
+    }
+    case 'sell': return `${percent(n('home.sellFees'))} of the price, then rent every month`;
+    case 'smaller': return `${money('act.smaller.cost')} and less space`;
+    case 'insulate': return `${money('act.insulate.cost')}, paid once`;
+    case 'child': return `${eur((n('cost.adult') * n('cost.child')) / 100)} a month, and hours of care`;
+    case 'together': return hours('act.together.hours', 'free ');
+    case 'club': return hours('act.club.hours', 'free ');
+    case 'sport': return hours('act.sport.hours', 'free ');
+    case 'check': return money('act.check.cost');
+    case 'save': return `living on about ${percent(n('act.save.cut'))} less`;
+    case 'side': return `${money('act.side.cost')} and ${hours('act.side.hours')}`;
+    case 'abroad': return `${money('act.abroad.cost')}${job ? ', your job here' : ''}, far from family`;
+    case 'back': return `${money('act.back.cost')}${job ? ' and your job there' : ''}`;
+    case 'hobby': return `${money('act.hobby.cost')} and ${hours('act.hobby.hours', 'free ')}`;
+  }
+}

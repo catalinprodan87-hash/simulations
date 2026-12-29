@@ -3,11 +3,20 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { actionTitle, type ActionOption } from '../../life/actions';
 import type { ActionId } from '../../life/numbers';
 import { MAX_WISH, readWish, soundsLikeHarm, tidy } from '../../life/readWish';
-import { ChangeFacts, type YearOf } from './ChangeCard';
+import { Costs, ResultOf, type YearOf } from './ChangeCard';
 import { useTried } from './changeResults';
 
-/** Only the emergency number: it answers at any hour, in the whole country. */
-export const HELP_WORDS = 'This is only a game and will not calculate this, but if you or someone near you may be in danger, real help exists: in Romania, call 112 at any hour.';
+/** 112 is the emergency number. depreHUB: free, confidential, day and night, as findahelpline.com lists it (seen in a web search, 29 Dec 2026). */
+const Help = () => (
+  <>
+    <p>
+      This is only a game and will not calculate this, but real help exists: if you or someone near you may be in danger, in Romania call <a href="tel:112">112</a>.
+    </p>
+    <p>
+      To talk to someone at any hour: depreHUB, <a href="tel:+40374456420">0374 456 420</a>.
+    </p>
+  </>
+);
 
 type Reply = { kind: 'understood'; id: ActionId; text: string } | { kind: 'chosen'; id: ActionId } | { kind: 'kept'; why: string } | { kind: 'harm' };
 
@@ -56,7 +65,7 @@ export function OwnWords({ of, options, note, onNote }: Props) {
       </form>
 
       <div ref={answer} tabIndex={-1} className="own__reply">
-        {reply?.kind === 'harm' && <p>{HELP_WORDS}</p>}
+        {reply?.kind === 'harm' && <Help />}
         {reply?.kind === 'understood' && (
           <Understood id={reply.id} of={of} reason={options.find((o) => o.id === reply.id)?.reason}
             onYes={() => {
@@ -98,7 +107,8 @@ function Understood({ id, of, reason, onYes, onNo }: { id: ActionId; of: YearOf;
         </>
       ) : (
         <>
-          <ChangeFacts id={id} of={of} answer={answer} again={again} />
+          <p><Costs id={id} of={of} /></p>
+          <ResultOf answer={answer} again={again} />
           <div className="change__buttons">
             <button type="button" className="change__choose" onClick={onYes}>Yes, choose this</button>
             <button type="button" className="change__choose" onClick={() => onNo('The numbers stay the same, because you kept it only in the story.')}>No, only in the story</button>

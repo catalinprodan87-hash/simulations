@@ -39,6 +39,10 @@ export type Character = {
   parentsAlive?: 0 | 1 | 2;
   home: Tenure;
   savings: number;
+  /** Rent, or the payment of today's home loan, a month. Left out when not answered or when neither applies: the model then uses a typical one. */
+  homePay?: number;
+  /** Has a long-lasting illness that limits daily life today. Left out when the reader prefers not to say: none is then assumed. */
+  ill?: boolean;
   /** One to five, in the order picked. */
   matters: Matter[];
 };
@@ -84,6 +88,8 @@ export type LifeView = {
   money: { income: number; home: number; energy: number; living: number; left: number; savings: number; /** One-off costs paid on the way into this year (fees, a course, a move). */ oneOff?: number };
   /** Free hours a week. */
   free: number;
+  /** The same, with a full-time week counted for someone out of work or too ill to work: those hours are no gain. Left out when equal to `free`. */
+  freeAsIfWorking?: number;
   health: { ill: boolean };
   /** 0 to 100, shown to the reader only as words. */
   levels: { family: number; friends: number; learning: number; safety: number };

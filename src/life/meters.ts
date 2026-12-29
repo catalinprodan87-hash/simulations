@@ -25,7 +25,8 @@ export function score(matter: Matter, view: LifeView): number | null {
       return chance ?? (lossRisk === null ? 0 : 100 - lossRisk);
     }
     case 'time':
-      return view.free;
+      // Hours that are free because there is no job are no gain: a full-time week is counted instead.
+      return view.freeAsIfWorking ?? view.free;
     case 'home':
       return view.home.owned;
     case 'health':
@@ -44,7 +45,9 @@ const LEVEL_WORDS: Record<'family' | 'friends' | 'learning' | 'safety', readonly
 };
 
 const housing = (view: LifeView) =>
-  view.money.income <= 0
+  view.home.tenure === 'parents'
+    ? 'What you pay there is part of your basic costs'
+    : view.money.income <= 0
     ? 'Nothing comes in to pay for housing'
     : view.home.share >= 100
       ? 'Housing takes more than all that comes in'

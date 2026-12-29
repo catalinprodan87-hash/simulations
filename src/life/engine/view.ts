@@ -1,7 +1,7 @@
 /* The start of a life, and what one year of it looks like from outside. */
 import type { LifeView } from '../types';
 import { lossChance, workNextYear } from './chances';
-import { familySize, freeHours, loanToday, moneyOf, ownedShare, priceIn, socialHours } from './money';
+import { familySize, freeHours, gainedHours, loanToday, moneyOf, ownedShare, priceIn } from './money';
 import { luckyKind, payIn } from './growth';
 import { OLDEST_PARENT, isKind, retireAge, yearOf, type Run, type State } from './state';
 
@@ -15,6 +15,7 @@ export function start(run: Run): State {
   const s: State = {
     i: 0,
     age: c.age,
+    level: 1,
     alive: true,
     abroad: false,
     yearsAbroad: 0,
@@ -22,8 +23,11 @@ export function start(run: Run): State {
     stopped: false,
     kind,
     // Someone looking for work told us what they get now, not what their work pays: that is drawn from pay in their kind of work.
-    pay: status === 'out' ? payIn(run, kind!, 0, run.d('payPlace', 0), c.gender) : c.pay,
+    pay: status === 'out' ? payIn(run, kind!, 0, run.d('payPlace', 0), c.gender) * (c.ill ? 1 - Math.abs(run.own('illness.payLoss')) / 100 : 1) : c.pay,
+    least: status === 'working' ? leastOf(run, c.pay) : 1,
+    // How long someone has been looking is not asked: the model starts counting today.
     monthsOut: 0,
+    search: 'lost',
     benefit: status === 'out' ? c.pay : 0,
     newJob: false,
     extraHours: 0,
@@ -35,14 +39,18 @@ export function start(run: Run): State {
     lastMove: -99,
     partner: c.partner,
     partnerPay: c.partner ? c.partnerPay : 0,
+    partnerLeast: leastOf(run, c.partnerPay),
     partnerOut: false,
     partnerMonthsOut: 0,
+    partnerSearch: 'lost',
+    partnerBenefit: 0,
     partnerRetired: c.partner && c.age >= retireAge(run, 'other', 0),
     kids: c.children.map((age) => ({ age, ours: c.partner, ex: 0 })),
     away: [],
     tenure: c.home,
     spot: 'start',
     cheaper: false,
+    ownRent: c.home === 'rent' ? (c.homePay ?? null) : null,
     homeOurs: c.partner,
     size: 1,
     balance: 0,
@@ -50,10 +58,11 @@ export function start(run: Run): State {
     savings: c.savings,
     owing: c.savings < 0,
     short: false,
-    ill: false,
+    ill: c.ill === true,
     sport: false,
     checked: false,
     club: false,
+    together: false,
     budget: false,
     insulated: false,
     gain: { together: 0, club: 0, hobby: 0, course: 0 },
@@ -71,10 +80,13 @@ export function start(run: Run): State {
     childBorn: false,
   };
   if (s.tenure === 'loan' || s.tenure === 'own') s.size = familySize(run, s);
-  if (s.tenure === 'loan') Object.assign(s, loanToday(run, priceIn(run, s.size, 0), s.age));
-  s.startFree = socialHours(run, s, 0);
+  if (s.tenure === 'loan') Object.assign(s, loanToday(run, priceIn(run, s.size, 0), s.age, c.homePay));
+  s.startFree = gainedHours(run, s, 0);
   return s;
 }
+
+/** The share of the minimum wage that someone's pay today is, at most all of it: less than a full-time minimum stays less. */
+const leastOf = (run: Run, pay: number) => Math.min(1, pay / Math.max(1, run.n('pay.minimum')));
 
 const level = (v: number) => Math.max(0, Math.min(100, v));
 
@@ -89,17 +101,16 @@ function levels(run: Run, s: State, costs: number): LifeView['levels'] {
     // The loss of the first years abroad fades.
     friends: level(
       n('friends.start') +
-        n('friends.perFreeHour') * (socialHours(run, s, i) - s.startFree) +
+        n('friends.perFreeHour') * (gainedHours(run, s, i) - s.startFree) +
         n('friends.lonelinessPass') * (w.loneliness[i] - w.loneliness[0]) +
         (s.abroad ? n('friends.abroad') * awayFade : 0) +
         (s.remote ? n('act.remote.friends') : 0) +
         s.gain.club,
     ),
     learning: level(n('learning.start') + s.gain.hobby + s.gain.course),
-    // The conflict index is measured near Romania.
     safety: level(
       n('safety.start') +
-        (s.abroad ? 0 : (n('safety.conflictPass') * (w.conflictIndex[i] - w.conflictIndex[0])) / 10) +
+        (n('safety.conflictPass') * (w.conflictIndex[i] - w.conflictIndex[0])) / 10 +
         (s.savings > 0 && s.savings >= 3 * costs ? n('safety.savings') : 0),
     ),
   };
@@ -138,6 +149,7 @@ export function viewOf(run: Run, s: State): LifeView {
     },
     money: { income: m.income, home: m.home, energy: m.energy, living: m.living, left: m.left, savings: s.savings, oneOff: s.oneOff },
     free,
+    ...(s.status === 'out' ? { freeAsIfWorking: gainedHours(run, s, s.i) } : {}),
     health: { ill: s.ill },
     levels: levels(run, s, costs),
   };
