@@ -7889,76 +7889,79 @@
         "value": 79.4,
         "confidence": "estimate",
         "source": "wiki-bucharest-metro",
-        "note": "Metrorex network about 79.4 km, 64 stations, 5 lines; last extension November 2023. The M6 airport line is due in 2027 (source ri-metro-m6-2027), so nothing new opens in 2026."
+        "note": "Metrorex network about 79.4 km, 64 stations, 5 lines; last extension November 2023. Nothing opens in 2026. The M6 airport line (14.2 km) has no official opening year: its structure is due on 23 February 2028 (south) and 30 April 2029 (north), its trains take 44 months and its signalling 40 months from contracts not yet tendered (source economedia-metro-m6-2026), and two associations call 2032 optimistic (source money-metro-m6-2032). The year 2027 named earlier is from a statement of 2 May 2023 (source ri-metro-m6-2027) (source basilica-metro-m6-2023)."
       },
       "2027": {
-        "value": 93.6,
+        "value": 79.4,
         "confidence": "speculative",
         "assumption": "boom-cities",
-        "note": "Steps: M6 airport line (about 14 km) in 2027, first M5 extension section in 2031, first M4 extension section in 2036."
+        "note": "No line opens before 2033. Assumed openings: M6 airport line (14.2 km) 2033, M4 south from Gara de Nord to Eroii Revoluției (about 6 km) 2037, M5 from Eroilor to Piața Iancului (about 5.3 km) 2038. M6: earliest realistic year 2032 (trains 44 months and signalling 40 from contracts not yet signed (source economedia-metro-m6-2026) (source money-metro-m6-2032)), plus one year of delay."
       },
       "2028": {
-        "value": 93.6,
+        "value": 79.4,
         "confidence": "speculative",
         "assumption": "boom-cities"
       },
       "2029": {
-        "value": 93.6,
+        "value": 79.4,
         "confidence": "speculative",
         "assumption": "boom-cities"
       },
       "2030": {
-        "value": 93.6,
+        "value": 79.4,
         "confidence": "speculative",
         "assumption": "boom-cities"
       },
       "2031": {
-        "value": 98.0,
+        "value": 79.4,
         "confidence": "speculative",
         "assumption": "boom-cities"
       },
       "2032": {
-        "value": 98.0,
+        "value": 79.4,
         "confidence": "speculative",
         "assumption": "boom-cities"
       },
       "2033": {
-        "value": 98.0,
+        "value": 93.6,
         "confidence": "speculative",
-        "assumption": "boom-cities"
+        "assumption": "boom-cities",
+        "note": "M6, both sections: 79.4 + 14.2 = 93.6 km."
       },
       "2034": {
-        "value": 98.0,
+        "value": 93.6,
         "confidence": "speculative",
         "assumption": "boom-cities"
       },
       "2035": {
-        "value": 98.0,
+        "value": 93.6,
         "confidence": "speculative",
         "assumption": "boom-cities"
       },
       "2036": {
-        "value": 102.0,
+        "value": 93.6,
         "confidence": "speculative",
         "assumption": "boom-cities"
       },
       "2037": {
-        "value": 102.0,
+        "value": 99.6,
         "confidence": "speculative",
-        "assumption": "boom-cities"
+        "assumption": "boom-cities",
+        "note": "M4 south, first part, Gara de Nord to Eroii Revoluției: 93.6 + 6.0 = 99.6 km. The mayor of Sector 4 names 2033 for the whole M4 extension (source economica-metro-m4-2026); four years later is assumed here."
       },
       "2038": {
-        "value": 102.0,
+        "value": 104.9,
         "confidence": "speculative",
-        "assumption": "boom-cities"
+        "assumption": "boom-cities",
+        "note": "M5 to Piața Iancului: 99.6 + 5.3 = 104.9 km. Works start in 2028 at the earliest (source buletin-metro-m5-2028); ten years to the opening are assumed."
       },
       "2039": {
-        "value": 102.0,
+        "value": 104.9,
         "confidence": "speculative",
         "assumption": "boom-cities"
       },
       "2040": {
-        "value": 102.0,
+        "value": 104.9,
         "confidence": "speculative",
         "assumption": "boom-cities"
       }
