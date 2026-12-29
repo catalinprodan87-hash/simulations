@@ -4,8 +4,11 @@ import { describe, expect, it } from 'vitest';
 import { newRun, type State } from '../../src/life/engine/state';
 import { step } from '../../src/life/engine/step';
 import { start } from '../../src/life/engine/view';
-import type { Character, LifeContext } from '../../src/life/types';
-import { TEST_VALUES, flatContext, person } from './testNumbers';
+import { FUTURE_IDS } from '../../src/data/schema';
+import { lossChance } from '../../src/life/engine/chances';
+import { payGrowth } from '../../src/life/engine/growth';
+import { WORK_KINDS, type Character, type LifeContext } from '../../src/life/types';
+import { TEST_VALUES, flatContext, person, testContext } from './testNumbers';
 
 const LIVES = 3000;
 /** Within 4 standard errors of the expected share. */
@@ -14,6 +17,7 @@ function near(hits: number, cases: number, expected: number, what: string) {
   expect(Math.abs(hits / cases - expected), `${what}: ${(100 * hits) / cases}% of ${cases}, expected ${100 * expected}%`).toBeLessThan(tolerance);
 }
 const mid = (id: keyof typeof TEST_VALUES) => TEST_VALUES[id][1];
+const averageExposure = WORK_KINDS.reduce((sum, k) => sum + mid(`exposure.${k}`), 0) / WORK_KINDS.length;
 
 /** Runs lives year by year; `count` sees the state before and after each year and answers whether it applied and happened. */
 function rate(c: Character, ctx: LifeContext, ordinary: boolean, count: (before: State, after: State) => boolean | null, years = 14, lives = LIVES) {
@@ -49,8 +53,24 @@ describe('rates match the numbers put in', () => {
     const ctx = flatContext();
     ctx.world.unemployment = ctx.world.unemployment.map((v, i) => (i > 0 ? v * 1.1 : v));
     ctx.world.tasksAutomated = ctx.world.tasksAutomated.map((v, i) => (i > 0 ? v + 10 : v));
-    const p = (mid('jobLoss.base') / 100) * (1 + mid('jobLoss.unemploymentPass') / 100) * (1 + (mid('jobLoss.aiPass') / 100) * (mid('exposure.office') / 100));
+    const p = (mid('jobLoss.base') / 100) * (1 + mid('jobLoss.unemploymentPass') / 100) * (1 + (mid('jobLoss.aiPass') / 100) * ((mid('exposure.office') - averageExposure) / 100));
     near(...rate(person({ age: 31 }), ctx, false, (b, a) => (b.status === 'working' && !b.newJob ? a.lostJob : null)), p, 'job loss');
+  });
+
+  it('over all kinds of work, job loss is the rate the city\'s unemployment implies, and pay grows as the city does', () => {
+    for (const f of FUTURE_IDS) {
+      const ctx = testContext(f, { 'jobLoss.public': 1, 'jobLoss.aiPass': 60, 'pay.aiDrag': -20 });
+      const runs = WORK_KINDS.map((work) => newRun(person({ age: 31, work }), ctx, 'x', false));
+      for (let i = 0; i < 14; i++) {
+        const u = ctx.world.unemployment;
+        const implied = (mid('jobLoss.base') / 100) * (1 + mid('jobLoss.unemploymentPass') / 100) ** (Math.log(u[i + 1] / u[0]) / Math.log(1.1));
+        const risks = runs.map((run) => lossChance(run, { ...start(run), i }));
+        expect(risks.reduce((a, b) => a + b) / risks.length).toBeCloseTo(implied, 10);
+        if (i > 0) expect(Math.max(...risks)).toBeGreaterThan(Math.min(...risks));
+        const growth = WORK_KINDS.map((k) => payGrowth(runs[0], k, i));
+        expect(growth.reduce((a, b) => a + b) / growth.length).toBeCloseTo(payGrowth(runs[0], null, i), 10);
+      }
+    }
   });
 
   it('finding work within a year', () => {

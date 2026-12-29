@@ -7,13 +7,19 @@ import { byGender, type Run, type State } from './state';
 const PUBLIC: readonly WorkKind[] = ['public', 'education', 'care'];
 const clamp = (p: number, max = 0.98) => Math.max(0, Math.min(max, p));
 
-/** Rise in the risk from machines doing more tasks than in 2026, for work with this exposure (%). */
-const machines = (run: Run, i: number, exposure: number) =>
-  Math.max(0, 1 + (run.n('jobLoss.aiPass') / 100) * (exposure / 100) * ((run.w.tasksAutomated[i] - run.w.tasksAutomated[0]) / 10));
+/**
+ * How far the exposure of a kind of work is from the average of all kinds, as a share. The city's unemployment and growth already
+ * hold what machines do to the average worker, so only this difference moves one kind of work against another. No number says how
+ * common each kind is, so the average is the plain one.
+ */
+export const extraExposure = (run: Run, kind: WorkKind) =>
+  (run.n(`exposure.${kind}`) - WORK_KINDS.reduce((sum, k) => sum + run.n(`exposure.${k}`), 0) / WORK_KINDS.length) / 100;
+
+/** Change in the risk from machines doing more tasks than in 2026, for this kind of work compared with the average. */
+const machines = (run: Run, i: number, kind: WorkKind) =>
+  Math.max(0.01, 1 + (run.n('jobLoss.aiPass') / 100) * extraExposure(run, kind) * ((run.w.tasksAutomated[i] - run.w.tasksAutomated[0]) / 10));
 
 const ageRisk = (run: Run, age: number) => (age < 30 ? run.n('jobLoss.under30') : age >= 50 ? run.n('jobLoss.over50') : 1);
-
-export const averageExposure = (run: Run) => WORK_KINDS.reduce((sum, k) => sum + run.n(`exposure.${k}`), 0) / WORK_KINDS.length;
 
 /** Losing the job in the coming year. */
 export function lossChance(run: Run, s: State): number {
@@ -24,21 +30,20 @@ export function lossChance(run: Run, s: State): number {
       ageRisk(run, s.age) *
       (PUBLIC.includes(s.kind) ? run.n('jobLoss.public') : 1) *
       passOn(run.w.unemployment, to, run.n('jobLoss.unemploymentPass')) *
-      machines(run, to, run.n(`exposure.${s.kind}`)) *
+      machines(run, to, s.kind) *
       (s.trained ? Math.max(0, 1 + run.n('act.course.jobLoss') / 100) : 1) *
       (s.newJob ? run.n('act.raise.newJobRisk', 1) : 1),
   );
 }
 
-/** The same for a partner, whose kind of work we don't know: average exposure. */
+/** The same for a partner, whose kind of work we don't know: no extra effect of machines. */
 export const partnerLossChance = (run: Run, s: State): number =>
   !s.partner || s.partnerOut || s.partnerRetired || s.partnerPay <= 0
     ? 0
     : clamp(
         (run.n('jobLoss.base') / 100) *
           ageRisk(run, s.age) *
-          passOn(run.w.unemployment, next(s.i), run.n('jobLoss.unemploymentPass')) *
-          machines(run, next(s.i), averageExposure(run)),
+          passOn(run.w.unemployment, next(s.i), run.n('jobLoss.unemploymentPass')),
       );
 
 /** Finding work within a year of looking. */

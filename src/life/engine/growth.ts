@@ -1,17 +1,16 @@
-/* How pay moves with the city: growth in GDP per person, less (or more) what machines change for work like this. */
+/* How pay moves with the city: growth in GDP per person, more or less for work that machines change more than the average. */
 import { quantile } from '../luck';
 import { WORK_KINDS, type Gender, type WorkKind } from '../types';
-import { averageExposure } from './chances';
+import { extraExposure } from './chances';
 import { byGender, type Run } from './state';
 
 /** Real growth in average pay from year i to i + 1, before the effect of machines. */
 export const averageGrowth = (run: Run, i: number) => (run.w.gdpPerPerson[i + 1] / run.w.gdpPerPerson[i] - 1) * (run.n('pay.growthPass') / 100);
 
-/** The same for one kind of work (or, without one, work with average exposure). */
+/** The same for one kind of work (or, when it is not known, for the average). */
 export function payGrowth(run: Run, kind: WorkKind | null, i: number): number {
-  const exposure = kind ? run.n(`exposure.${kind}`) : averageExposure(run);
-  const machines = (run.n('pay.aiDrag') / 100) * (exposure / 100) * ((run.w.tasksAutomated[i + 1] - run.w.tasksAutomated[i]) / 10);
-  return averageGrowth(run, i) + machines;
+  if (!kind) return averageGrowth(run, i);
+  return averageGrowth(run, i) + (run.n('pay.aiDrag') / 100) * extraExposure(run, kind) * ((run.w.tasksAutomated[i + 1] - run.w.tasksAutomated[i]) / 10);
 }
 
 /** Pay in a kind of work in year i for someone whose pay we don't know, at place u (0 to 1) among people who do it. */
