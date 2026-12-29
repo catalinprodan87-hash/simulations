@@ -60,9 +60,6 @@ export function payAtAge(numbers: LifeNumbers, age: number): number {
   );
 }
 
-/** Net pay for the minimum wage, 2,699 lei (ro-minimum-wage-jul-2026): nobody with a full-time job starts below it. */
-const LEAST_PAY = 517;
-
 const roundTo = (v: number, step: number) => Math.round(v / step) * step;
 
 /** Adults without a job who neither look for one, nor study, nor are retired: the questions of the app have no answer for them, so they are left out. */
@@ -95,7 +92,7 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
   };
   const gap = numbers['pay.womenGap'].mid / 100;
   const payOf = (kind: WorkKind, sex: Sex, age: number, u: number) =>
-    Math.max(LEAST_PAY, quantile(numbers[`pay.${kind}`], u) * payAtAge(numbers, age) * (sex === 'woman' ? (2 * (1 - gap)) / (2 - gap) : 2 / (2 - gap)));
+    Math.max(numbers['pay.minimum'].mid, quantile(numbers[`pay.${kind}`], u) * payAtAge(numbers, age) * (sex === 'woman' ? (2 * (1 - gap)) / (2 - gap) : 2 / (2 - gap)));
   const pension = (u: number, sex: Sex) => quantile({ ...numbers['pay.office'], ...PENSION }, u) * (sex === 'woman' ? 0.9 : 1.13);
 
   let cell = 0;

@@ -94,11 +94,11 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
         'cost.adult', 'cost.child', 'child.hoursWoman', 'child.hoursMan', 'child.payWoman', 'child.payMan',
       );
     case 'together':
-      return said(`About ${plain(n('act.together.hours'))} hours a week of your free time, for a year.`, 'act.together.hours', 'act.together.family');
+      return said(`About ${plain(n('act.together.hours'))} hours a week of your free time for as long as you do it; ${outOf('act.together.keepsUp')} still do after a year.`, 'act.together.hours', 'act.together.keepsUp', 'act.habit.keepsLater');
     case 'club':
-      return said(`About ${plain(n('act.club.hours'))} hours a week of your free time for as long as you go; ${outOf('act.club.keepsUp')} still do after a year.`, 'act.club.hours', 'act.club.keepsUp');
+      return said(`About ${plain(n('act.club.hours'))} hours a week of your free time for as long as you go; ${outOf('act.club.keepsUp')} still do after a year.`, 'act.club.hours', 'act.club.keepsUp', 'act.habit.keepsLater');
     case 'sport':
-      return said(`About ${plain(n('act.sport.hours'))} hours a week of your free time for as long as you do it; ${outOf('act.sport.keepsUp')} still do after a year.`, 'act.sport.hours', 'act.sport.keepsUp');
+      return said(`About ${plain(n('act.sport.hours'))} hours a week of your free time for as long as you do it; ${outOf('act.sport.keepsUp')} still do after a year.`, 'act.sport.hours', 'act.sport.keepsUp', 'act.habit.keepsLater');
     case 'check':
       return said(`About ${eur(n('act.check.cost'))}.`, 'act.check.cost', 'act.check.illness');
     case 'save':
@@ -108,11 +108,16 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
         `About ${eur(n('act.side.cost'))} to start and ${plain(n('act.side.hours'))} hours a week; ${plain(n('act.side.closes'))} of 100 such businesses close each year.`,
         'act.side.cost', 'act.side.hours', 'act.side.closes', 'act.side.income',
       );
-    case 'abroad':
+    case 'abroad': {
+      const { status, chance } = view.work;
+      const works = status === 'student' || status === 'working' || (status === 'out' && chance !== 0);
+      const owner = view.home.tenure === 'own' || view.home.tenure === 'loan';
+      const letting = (ctx.world.rent[view.year - FIRST_YEAR] * n('rent.titan') * n('act.abroad.letFlat')) / 10000;
       return said(
-        `About ${eur(n('act.abroad.cost'))} to move${view.work.status === 'working' ? ', your job here' : ''}, and distance from family and friends; basic costs there are about ${plain(n('act.abroad.living'))} times as high and rent ${plain(n('act.abroad.rent'))} times${view.home.tenure === 'own' || view.home.tenure === 'loan' ? ', while your flat here stays empty and still costs money' : ''}.`,
-        'act.abroad.cost', 'act.abroad.living', 'act.abroad.rent', 'act.abroad.job', 'family.abroad', 'friends.abroad',
+        `About ${eur(n('act.abroad.cost'))} to move${status === 'working' ? ', your job here' : ''}, and distance from family and friends; ${works ? `${outOf('act.abroad.job')} have work there within the first months, ` : ''}basic costs there are about ${plain(n('act.abroad.living'))} times as high, and housing, often shared or smaller, costs about ${plain(n('act.abroad.rent'))} times the usual rent here${owner ? `, while letting your flat here brings in about ${eur(letting)} a month on average and its costs go on` : ''}.`,
+        'act.abroad.cost', ...(works ? (['act.abroad.job'] as const) : []), 'act.abroad.living', 'act.abroad.rent', ...(owner ? (['act.abroad.letFlat', 'rent.titan'] as const) : []), 'family.abroad', 'friends.abroad',
       );
+    }
     case 'back':
       return said(`About ${eur(n('act.back.cost'))}${view.work.status === 'working' ? ', and your job there' : ''}.`, 'act.back.cost', 'act.back.pay', 'jobFind.year');
     case 'hobby':
@@ -174,7 +179,7 @@ export function actionWhy(id: ActionId, view: LifeView, ctx: LifeContext, year: 
     case 'side':
       return said(view.money.left >= 0 ? `You have about ${eur(view.money.left)} left each month.` : `You are about ${eur(view.money.left)} short each month.`, numbers('cost.adult'));
     case 'abroad':
-      return said(`For similar work, Romanians in western Europe earn about ${plain(n('act.abroad.pay'))} times as much as in Bucharest.`, numbers('act.abroad.pay'));
+      return said(`A Romanian who works full time in western Europe typically gets about ${eur(n('act.abroad.typicalPay'))} net a month, in euros of 2026.`, numbers('act.abroad.typicalPay'));
     case 'back':
       return said(`Abroad you ${view.money.left >= 0 ? `have about ${eur(view.money.left)} left` : `are about ${eur(view.money.left)} short`} each month.`, numbers('act.abroad.living', 'act.abroad.rent'));
     case 'hobby':

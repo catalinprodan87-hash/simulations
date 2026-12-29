@@ -17,6 +17,8 @@ function near(hits: number, cases: number, expected: number, what: string) {
   expect(Math.abs(hits / cases - expected), `${what}: ${(100 * hits) / cases}% of ${cases}, expected ${100 * expected}%`).toBeLessThan(tolerance);
 }
 const mid = (id: keyof typeof TEST_VALUES) => TEST_VALUES[id][1];
+/** Office work, like most kinds, is not public. */
+const riskOfPrivate = mid('jobLoss.base') * mid('jobLoss.private');
 const averageExposure = WORK_KINDS.reduce((sum, k) => sum + mid(`exposure.${k}`), 0) / WORK_KINDS.length;
 
 /** Runs lives year by year; `count` sees the state before and after each year and answers whether it applied and happened. */
@@ -42,24 +44,24 @@ function rate(c: Character, ctx: LifeContext, ordinary: boolean, count: (before:
 describe('rates match the numbers put in', () => {
   it('job loss: the average, by age, and in public work', () => {
     const lost = (b: State, a: State) => (b.status === 'working' && !b.newJob ? a.lostJob : null);
-    near(...rate(person({ age: 31 }), flatContext(), false, lost), mid('jobLoss.base') / 100, 'base');
-    near(...rate(person({ age: 20 }), flatContext(), false, lost, 9), (mid('jobLoss.base') * mid('jobLoss.under30')) / 100, 'under 30');
-    near(...rate(person({ age: 50 }), flatContext(), false, lost, 10), (mid('jobLoss.base') * mid('jobLoss.over50')) / 100, 'over 50');
+    near(...rate(person({ age: 31 }), flatContext(), false, lost), riskOfPrivate / 100, 'private work');
+    near(...rate(person({ age: 20 }), flatContext(), false, lost, 9), (riskOfPrivate * mid('jobLoss.under30')) / 100, 'under 30');
+    near(...rate(person({ age: 50 }), flatContext(), false, lost, 10), (riskOfPrivate * mid('jobLoss.over50')) / 100, 'over 50');
     near(...rate(person({ work: 'education' }), flatContext(), false, lost), (mid('jobLoss.base') * mid('jobLoss.public')) / 100, 'public');
-    near(...rate(person({ age: 31 }), flatContext(), false, (b, a) => (b.newJob && b.status === 'working' ? a.lostJob : null)), (mid('jobLoss.base') * mid('act.raise.newJobRisk')) / 100, 'new job');
+    near(...rate(person({ age: 31 }), flatContext(), false, (b, a) => (b.newJob && b.status === 'working' ? a.lostJob : null)), (riskOfPrivate * mid('act.raise.newJobRisk')) / 100, 'new job');
   });
 
   it('job loss rises with unemployment and machines as the numbers say', () => {
     const ctx = flatContext();
     ctx.world.unemployment = ctx.world.unemployment.map((v, i) => (i > 0 ? v * 1.1 : v));
     ctx.world.tasksAutomated = ctx.world.tasksAutomated.map((v, i) => (i > 0 ? v + 10 : v));
-    const p = (mid('jobLoss.base') / 100) * (1 + mid('jobLoss.unemploymentPass') / 100) * (1 + (mid('jobLoss.aiPass') / 100) * ((mid('exposure.office') - averageExposure) / 100));
+    const p = (riskOfPrivate / 100) * (1 + mid('jobLoss.unemploymentPass') / 100) * (1 + (mid('jobLoss.aiPass') / 100) * ((mid('exposure.office') - averageExposure) / 100));
     near(...rate(person({ age: 31 }), ctx, false, (b, a) => (b.status === 'working' && !b.newJob ? a.lostJob : null)), p, 'job loss');
   });
 
   it('over all kinds of work, job loss is the rate the city\'s unemployment implies, and pay grows as the city does', () => {
     for (const f of FUTURE_IDS) {
-      const ctx = testContext(f, { 'jobLoss.public': 1, 'jobLoss.aiPass': 60, 'pay.aiDrag': -20 });
+      const ctx = testContext(f, { 'jobLoss.public': 1, 'jobLoss.private': 1, 'jobLoss.aiPass': 60, 'pay.aiDrag': -20 });
       const runs = WORK_KINDS.map((work) => newRun(person({ age: 31, work }), ctx, 'x', false));
       for (let i = 0; i < 14; i++) {
         const u = ctx.world.unemployment;
@@ -80,7 +82,7 @@ describe('rates match the numbers put in', () => {
   });
 
   it('having work next year is the chance shown', () => {
-    const ctx = flatContext({ 'jobLoss.base': 30, 'illness.30to44': 0 });
+    const ctx = flatContext({ 'jobLoss.base': 30, 'jobLoss.private': 1, 'illness.30to44': 0 });
     const [hits, cases] = rate(person({ age: 31 }), ctx, false, (b, a) => (b.status === 'working' && !b.newJob ? a.status === 'working' : null), 10);
     const p = 0.3;
     const find = mid('jobFind.year') / 100;
@@ -103,10 +105,11 @@ describe('rates match the numbers put in', () => {
       near(...rate(couple, flatContext(), ordinary, (b, a) => (b.partner ? a.separated : null)), mid('separation.over40') / 100, 'separation from 40');
       near(...rate({ ...couple, age: 25 }, flatContext(), ordinary, (b, a) => (b.partner ? a.separated : null)), mid('separation.under40') / 100, 'separation under 40');
       near(...rate(person({ age: 24 }), flatContext(), ordinary, (b, a) => (b.partner ? null : a.partner)), mid('ordinary.partnerUnder40') / 100, 'partner under 40');
-      near(...rate(person({ age: 45 }), flatContext(), ordinary, (b, a) => (b.partner ? null : a.partner)), mid('ordinary.partnerOver40') / 100, 'partner from 40');
+      near(...rate(person({ age: 45 }), flatContext(), ordinary, (b, a) => (b.partner ? null : a.partner)), mid('ordinary.partnerOver40') / 100, 'partner 40 to 59');
+      near(...rate(person({ age: 60 }), flatContext(), ordinary, (b, a) => (b.partner ? null : a.partner)), mid('ordinary.partnerOver60') / 100, 'partner from 60');
       const old = person({ age: 80, partner: true, partnerPay: 400, work: 'retired', pay: 500 });
       const dies = (mid('death.man80plus') + mid('death.woman80plus')) / 2000;
-      near(...rate(old, flatContext({ 'separation.over40': 0, 'ordinary.partnerOver40': 0 }), ordinary, (b, a) => (b.partner ? !a.partner : null)), dies, 'partner dying');
+      near(...rate(old, flatContext({ 'separation.over40': 0, 'ordinary.partnerOver60': 0 }), ordinary, (b, a) => (b.partner ? !a.partner : null), 10), dies, 'partner dying');
     }
   });
 

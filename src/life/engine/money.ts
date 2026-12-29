@@ -1,9 +1,11 @@
 /*
  * What comes in, what goes out, the home and the loan: a month, in 2026 euros.
  *
- * Life abroad is Bucharest times one average for western Europe (pay, basic costs, rent). The gaps stay as they are today, so
- * what changes in the city changes there in the same proportion; only the conflict near Romania does not count there.
+ * Life abroad is one average for western Europe: a typical pay there, and basic costs and rent as so many times those here. The gaps
+ * stay as they are today, so what changes in the city changes there in the same proportion.
  */
+import { average, quantile } from '../luck';
+import { WORK_KINDS, type LifeNumbers } from '../types';
 import { FOUR_DAYS, LAST, byGender, type Run, type State } from './state';
 
 export type Money = {
@@ -11,6 +13,8 @@ export type Money = {
   partner: number;
   side: number;
   support: number;
+  /** What the flat here brings in while they live abroad. */
+  letting: number;
   income: number;
   home: number;
   energy: number;
@@ -26,8 +30,34 @@ const share = (run: Run, id: Parameters<Run['n']>[0]) => run.n(id) / 100;
 const supportShare = (run: Run, n: number) =>
   n <= 0 ? 0 : share(run, n === 1 ? 'separation.oneChild' : n === 2 ? 'separation.twoChildren' : 'separation.threeChildren');
 
+const cityPays = new WeakMap<LifeNumbers, number>();
+/** Average net full-time pay in Bucharest in 2026. No number says how common each kind of work is, so it is the plain average of them. */
+export function cityPay(run: Run): number {
+  const { numbers } = run.ctx;
+  let v = cityPays.get(numbers);
+  if (v === undefined) cityPays.set(numbers, (v = WORK_KINDS.reduce((sum, k) => sum + average(numbers[`pay.${k}`]), 0) / WORK_KINDS.length));
+  return v;
+}
+
+/** Pay of a full-time job in Bucharest, never below the minimum wage, which grows with average pay. */
+export const fullPay = (run: Run, s: State) => Math.max(s.pay, run.n('pay.minimum') * s.level * s.least);
+const partnerFullPay = (run: Run, s: State) => (s.partnerPay > 0 ? Math.max(s.partnerPay, run.n('pay.minimum') * s.level * s.partnerLeast) : 0);
+
+/** Pay abroad: the typical one, moved by part of how far `pay` is from the average here, and by this person's own difference (%). */
+const payThere = (run: Run, s: State, pay: number, own: number) =>
+  run.n('act.abroad.typicalPay') * s.level * (pay / (cityPay(run) * s.level)) ** share(run, 'act.abroad.payPass') * Math.max(0, 1 + own / 100);
+
 /** Net pay of the job: a four-day week and life abroad included. */
-export const jobPay = (run: Run, s: State) => s.pay * (s.fourDay ? FOUR_DAYS : 1) * (s.abroad ? run.own('act.abroad.pay') : 1);
+export const jobPay = (run: Run, s: State) =>
+  (s.abroad ? payThere(run, s, fullPay(run, s), run.own('act.abroad.paySpread')) : fullPay(run, s)) * (s.fourDay ? FOUR_DAYS : 1);
+
+/** Unemployment benefit a month, never more than the pay before. Abroad it is higher in the same proportion as pay. */
+export const benefitFor = (run: Run, s: State, before: number) =>
+  Math.min(before, run.n('pay.benefit') * (s.abroad ? run.n('act.abroad.typicalPay') / cityPay(run) : 1));
+
+/** What someone gets as a pension after work. */
+export const pensionFor = (run: Run, s: State) => fullPay(run, s) * (s.fourDay ? FOUR_DAYS : 1) * share(run, 'pay.pensionShare');
+export const partnerPensionFor = (run: Run, s: State) => partnerFullPay(run, s) * share(run, 'pay.pensionShare');
 
 /** What the reader gets a month from work, benefit, studies or pension. */
 export function ownIncome(run: Run, s: State): number {
@@ -38,10 +68,10 @@ export function ownIncome(run: Run, s: State): number {
 
 export function partnerIncome(run: Run, s: State): number {
   if (!s.partner) return 0;
-  const ratio = s.abroad ? run.own('act.abroad.pay') : 1;
   if (s.partnerRetired) return s.partnerPay;
-  if (s.partnerOut) return s.partnerMonthsOut < run.n('pay.benefitMonths') ? Math.min(run.n('pay.benefit') * ratio, s.partnerPay * ratio) : 0;
-  return s.partnerPay * ratio;
+  if (s.partnerOut) return s.partnerMonthsOut < run.n('pay.benefitMonths') ? s.partnerBenefit : 0;
+  const pay = partnerFullPay(run, s);
+  return s.abroad && pay > 0 ? payThere(run, s, pay, quantile(run.ctx.numbers['act.abroad.paySpread'], run.d('partnerAbroadPay', 0))) : pay;
 }
 
 /** What the other parents pay towards children who live here. */
@@ -55,9 +85,12 @@ function supportIn(run: Run, s: State): number {
   return sum;
 }
 
-/** Rent of a flat in the neighbourhood in year i. */
+/** Usual rent of a flat in the neighbourhood in year i, for a family or not. */
+export const usualRent = (run: Run, family: boolean, i: number) => run.w.rent[i] * share(run, 'rent.titan') * (family ? 1 + share(run, 'rent.family') : 1);
+
+/** Their rent here: the one they told us, which moves with the city's rents, or the usual one. */
 export const rentIn = (run: Run, s: State, i: number) =>
-  run.w.rent[i] * share(run, 'rent.titan') * (s.kids.length > 0 ? 1 + share(run, 'rent.family') : 1) * (s.cheaper ? 1 + share(run, 'act.smaller.rent') : 1);
+  (s.ownRent === null ? usualRent(run, s.kids.length > 0, i) : (s.ownRent * run.w.rent[i]) / run.w.rent[0]) * (s.cheaper ? 1 + share(run, 'act.smaller.rent') : 1);
 
 /** Price of a home of this size in year i. */
 export const priceIn = (run: Run, size: number, i: number) =>
@@ -77,32 +110,26 @@ export function moneyOf(run: Run, s: State, i: number): Money {
   const partner = partnerIncome(run, s);
   const side = s.side ? run.own('act.side.income') : 0;
 
-  // Abroad they rent; a flat they own in Bucharest stays theirs, is not let, and still costs what it costs.
+  // Abroad they rent; a flat they own in Bucharest stays theirs, still costs what it costs, and brings in part of a usual rent.
   const flat = owns(s) ? s.payment + run.n('cost.ownHome') : 0;
-  const rent = abroad
-    ? rentIn(run, s, i) * run.n('act.abroad.rent', 1)
-    : s.tenure === 'rent'
-      ? rentIn(run, s, i)
-      : s.tenure === 'parents'
-        ? run.n('cost.withParents') * (s.partner ? 2 : 1)
-        : 0;
-  const home = flat + rent;
+  const home = flat + (abroad ? usualRent(run, s.kids.length > 0, i) * run.n('act.abroad.rent', 1) : s.tenure === 'rent' ? rentIn(run, s, i) : 0);
+  const letting = abroad && owns(s) ? usualRent(run, s.size > 1, i) * share(run, 'act.abroad.letFlat') : 0;
 
   const prices = abroad ? run.n('act.abroad.living', 1) : 1;
-  // With their parents, the energy bill is part of what they pay towards the home.
-  const energy = s.tenure === 'parents' && !abroad
+  // With their parents, one amount for each adult covers the home, the energy and all basic costs.
+  const withParents = s.tenure === 'parents';
+  const energy = withParents
     ? 0
     : run.n('cost.energy') * (run.w.energyIndex[i] / run.w.energyIndex[0]) * (s.insulated && !abroad ? Math.max(0, 1 + run.own('act.insulate.energy') / 100) : 1) * prices;
-  // With their parents, someone is not the first adult of the household but shares its costs, as a second adult does.
-  const first = s.tenure === 'parents' && !abroad ? share(run, 'cost.secondAdult') : 1;
-  const people = first + (s.partner ? share(run, 'cost.secondAdult') : 0) + s.kids.length * share(run, 'cost.child');
-  const basics = run.n('cost.adult') * people * (s.budget ? Math.max(0, 1 - Math.abs(run.own('act.save.cut')) / 100) : 1) * prices;
+  const adults = withParents ? run.n('cost.withParents') * (s.partner ? 2 : 1) : run.n('cost.adult') * (1 + (s.partner ? share(run, 'cost.secondAdult') : 0));
+  const children = run.n('cost.adult') * s.kids.length * share(run, 'cost.child');
+  const basics = (adults + children) * (s.budget ? Math.max(0, 1 - Math.abs(run.own('act.save.cut')) / 100) : 1) * prices;
   const living = basics + supportShare(run, s.away.length) * own;
   // Parents must support a child who studies (Civil Code, article 499): what a student who lives with them is short of, they pay.
-  const student = s.status === 'student' && s.tenure === 'parents' && !s.partner;
+  const student = s.status === 'student' && withParents && !s.partner;
   const support = Math.max(supportIn(run, s), student ? home + energy + living - own - side : 0);
-  const income = Math.max(0, own + partner + side + support);
-  return { own, partner, side, support, income, home, energy, living, basics, left: income - home - energy - living };
+  const income = Math.max(0, own + partner + side + support + letting);
+  return { own, partner, side, support, letting, income, home, energy, living, basics, left: income - home - energy - living };
 }
 
 /** Real yearly return or interest from a nominal yearly rate in %. */
@@ -141,30 +168,25 @@ export function paymentFor(run: Run, amount: number, years: number): number {
 }
 
 /**
- * The loan of someone who has one today: a usual loan (price less the deposit, full term) taken as long ago as it takes to owe no
- * more than `loan.leftToday` of the price, and to be paid back by `loan.maxAge` (at least one year is left). It has been paid the
- * way every loan is paid here, so inflation has made the payment smaller than that of a new one.
+ * The loan of someone who has one today. What is left is what the payment pays off in the years left (`loan.yearsLeft`, fewer close to
+ * `loan.maxAge`), and never more than a bank lends on such a home. Without a payment from the reader it is the one that pays off
+ * `loan.leftToday` of the price in `loan.yearsLeft` years.
  */
-export function loanToday(run: Run, price: number, age: number): { balance: number; payment: number } {
-  const years = Math.round(run.n('loan.years'));
-  const amount = price * (1 - share(run, 'loan.deposit'));
-  const loan = { balance: amount, payment: paymentFor(run, amount, years) };
-  const target = price * share(run, 'loan.leftToday');
-  for (let left = years; left > 1 && (loan.balance > target || left > run.n('loan.maxAge') - age); left--) Object.assign(loan, loanAfterYear(run, loan));
-  return loan;
+export function loanToday(run: Run, price: number, age: number, told?: number): { balance: number; payment: number } {
+  const years = run.n('loan.yearsLeft');
+  const payment = told ? told : paymentFor(run, price * share(run, 'loan.leftToday'), years);
+  const left = Math.min(years, Math.max(1, run.n('loan.maxAge') - age));
+  return { balance: Math.min(price * (1 - share(run, 'loan.deposit')), payment / paymentFor(run, 1, left)), payment };
 }
 
-/** A loan after one year of payments. The payment is fixed in lei, so inflation makes both it and the debt smaller in 2026 euros. */
-function loanAfterYear(run: Run, { balance, payment }: { balance: number; payment: number }) {
+/** One year of payments. The payment is fixed in lei, so inflation makes both it and the debt smaller in 2026 euros. */
+export function payLoan(run: Run, s: State): void {
   const r = run.n('loan.rate') / 1200;
   const inflation = 1 + share(run, 'cost.inflation');
   const grown = (1 + r) ** 12;
-  const paid = r > 0 ? (payment * (grown - 1)) / r : payment * 12;
-  return { balance: (balance * grown - paid) / inflation, payment: payment / inflation };
-}
-
-export function payLoan(run: Run, s: State): void {
-  Object.assign(s, loanAfterYear(run, s));
+  const paid = r > 0 ? (s.payment * (grown - 1)) / r : s.payment * 12;
+  s.balance = (s.balance * grown - paid) / inflation;
+  s.payment /= inflation;
   if (s.balance < s.payment / 2) {
     s.balance = 0;
     s.payment = 0;
@@ -172,8 +194,10 @@ export function payLoan(run: Run, s: State): void {
   }
 }
 
-/** Free hours a week already used by a club or sport they keep up. */
-export const usedFree = (run: Run, s: State) => (s.club ? run.n('act.club.hours') : 0) + (s.sport ? run.n('act.sport.hours') : 0);
+/** Weekly habits that go on for as long as they are kept up. */
+export const HABITS = ['club', 'sport', 'together'] as const;
+/** Free hours a week already used by habits. */
+export const usedFree = (run: Run, s: State) => (s.together ? run.n('act.together.hours') : 0) + (s.club ? run.n('act.club.hours') : 0) + (s.sport ? run.n('act.sport.hours') : 0);
 
 /**
  * Free hours a week: what is left after sleep, work or studies, travel, housework, children, a course and a side business.
@@ -204,9 +228,10 @@ export const passOn = (series: number[], i: number, pass: number) =>
   (series[i] / series[0]) ** (Math.log(Math.max(0.01, 1 + pass / 100)) / Math.log(1.1));
 
 /**
- * Free hours that count for closeness to friends. The studies behind that number are about retirement and shorter work, so the
- * hours that come from being out of work, or from an illness that ended work, are left out: a full-time week is counted instead.
+ * Free hours that count as a gain, for free time and for closeness to friends (the studies behind that number are about retirement and
+ * shorter work). Hours that come from being out of work, or from an illness that ended work, are left out: until retirement age a
+ * full-time week is counted instead.
  */
-export const socialHours = (run: Run, s: State, i: number) => freeHours(run, s, i, s.status === 'out' || s.stopped);
+export const gainedHours = (run: Run, s: State, i: number) => freeHours(run, s, i, s.status === 'out');
 
 export const next = (i: number) => Math.min(LAST, i + 1);

@@ -1,0 +1,305 @@
+// @vitest-environment node
+// Rules of the model that came out of its first independent review, each checked where nothing else happens.
+import { describe, expect, it } from 'vitest';
+import { FUTURE_IDS } from '../../src/data/schema';
+import { actionCosts, optionsIn } from '../../src/life/actions';
+import { liveTo } from '../../src/life/engine';
+import { finding } from '../../src/life/engine/chances';
+import { cityPay } from '../../src/life/engine/money';
+import { newRun, type State } from '../../src/life/engine/state';
+import { step } from '../../src/life/engine/step';
+import { start } from '../../src/life/engine/view';
+import { score } from '../../src/life/meters';
+import type { Character, Choices, LifeContext, YearRecord } from '../../src/life/types';
+import { CALM, TEST_VALUES, flatContext, person, testContext } from './testNumbers';
+
+type Over = Parameters<typeof flatContext>[0];
+const calm = (over: Over = {}) => flatContext({ ...CALM, ...over });
+const live = (c: Partial<Character>, ctx: LifeContext = calm(), choices: Choices = {}, year = 2040, seed = 'x') => liveTo({ character: person(c), seed }, ctx, choices, year);
+const seeds = (n: number) => Array.from({ length: n }, (_, k) => `r${k}`);
+const texts = (years: YearRecord[]) => years.flatMap((r) => r.events.map((e) => e.text));
+const mid = (id: keyof typeof TEST_VALUES) => TEST_VALUES[id][1];
+const near = (hits: number, cases: number, expected: number) => expect(Math.abs(hits / cases - expected), `${hits} of ${cases}, expected ${expected}`).toBeLessThan(4 * Math.sqrt((expected * (1 - expected)) / cases));
+const reason = (c: Partial<Character>, id: string, ctx = calm(), choices: Choices = {}, year = 2026) => optionsIn({ character: person(c), seed: 'x' }, ctx, choices, year).find((o) => o.id === id)!.reason;
+
+describe('finding work', () => {
+  const run = newRun(person(), calm({ 'jobFind.year': 50, 'jobFind.later': 20, 'jobFind.firstJob': 70, 'jobFind.over50': 0.5 }), 'x', false);
+  const s = start(run);
+  it('has one chance after losing a job, one for a first job and one after a year without work', () => {
+    expect(finding(run, { ...s, search: 'lost', monthsOut: 0 }).chance).toBeCloseTo(0.5, 10);
+    expect(finding(run, { ...s, search: 'first', monthsOut: 0 }).chance).toBeCloseTo(0.7, 10);
+    for (const search of ['lost', 'first', 'new'] as const) expect(finding(run, { ...s, search, monthsOut: 12 }).chance).toBeCloseTo(0.2, 10);
+    expect(finding(run, { ...s, age: 50, search: 'first', monthsOut: 0 }).chance).toBeCloseTo(0.35, 10);
+    expect(finding(run, { ...s, stopped: true }).chance).toBe(0);
+  });
+
+  it('changes at twelve months, in the middle of a calendar year too', () => {
+    const half = finding(run, { ...s, search: 'lost', monthsOut: 6 });
+    expect(half.chance).toBeCloseTo(1 - Math.sqrt(0.5) * Math.sqrt(0.8), 10);
+    // The wait fits the chance: luck just below it finds work just before the year ends.
+    expect(half.wait(half.chance)).toBeCloseTo(1, 8);
+    expect(half.wait(1 - Math.sqrt(0.5))).toBeCloseTo(0.5, 8);
+  });
+
+  it('gives the shares of people out for one and two years that the numbers imply', () => {
+    const ctx = calm({ 'jobFind.year': 50, 'jobFind.later': 20 });
+    const out = [1, 2, 3].map((years) => seeds(2000).filter((seed) => live({ work: 'looking', lastWork: 'office', pay: 0 }, ctx, {}, 2026 + years, seed).every((r) => r.view.work.status === 'out')).length);
+    near(out[0], 2000, 0.5);
+    near(out[1], 2000, 0.5 * 0.8);
+    near(out[2], 2000, 0.5 * 0.8 * 0.8);
+  });
+});
+
+describe('pensions', () => {
+  it('the rise of 2027 is law already: no year without a rise before 2028', () => {
+    const years = live({ age: 72, work: 'retired', pay: 500 }, calm({ 'pay.pensionFrozen': 100, 'cost.inflation': 4 }));
+    expect(years[1].view.work.pay).toBeCloseTo(500, 8);
+    expect(years[2].view.work.pay).toBeCloseTo(500 / 1.04, 8);
+    expect(years.map((r) => r.events.some((e) => e.kind === 'pensionFrozen')).indexOf(true)).toBe(2);
+  });
+});
+
+describe('moving abroad', () => {
+  const there = { 'act.abroad.typicalPay': 2000, 'act.abroad.payPass': 50, 'act.abroad.paySpread': 0, 'act.abroad.job': 100 } satisfies Over;
+  const average = cityPay(newRun(person(), calm(), 'x', false));
+
+  it('pay there is the typical pay, moved by part of how far own pay is from the average here', () => {
+    for (const factor of [0.5, 1, 2.25]) {
+      const [, year] = live({ pay: average * factor }, calm(there), { 2026: 'abroad' });
+      expect(year.view.work).toMatchObject({ status: 'working' });
+      expect(year.view.work.pay).toBeCloseTo(2000 * Math.sqrt(factor), 6);
+    }
+    const [low, high] = [-20, 30].map((v) => live({ pay: average }, calm({ ...there, 'act.abroad.paySpread': v }), { 2026: 'abroad' })[1].view.work.pay);
+    expect([low, high]).toEqual([expect.closeTo(1600, 6), expect.closeTo(2600, 6)]);
+  });
+
+  it('keeps pace with average pay here', () => {
+    const grown = testContext('managed', { ...CALM, ...there, 'pay.growthPass': 100 });
+    const pay = live({ pay: average }, grown, { 2030: 'abroad' }).map((r) => r.view.work.pay);
+    const gdp = grown.world.gdpPerPerson;
+    expect(pay[4]).toBeCloseTo((average * gdp[4]) / gdp[0], 6);
+    expect(pay[5]).toBeCloseTo((2000 * gdp[5]) / gdp[0], 6);
+  });
+
+  it('with work found in the first months the whole year is paid, and the sentence says so', () => {
+    const c = { pay: average, savings: 20000 };
+    const [, year] = live(c, calm({ ...there, 'cost.savedShare': 100 }), { 2026: 'abroad' });
+    expect(texts([year])).toEqual([`You move to western Europe, for about €2,800, and start work there for about €2,000 a month.`]);
+    expect(year.view.money.savings).toBeCloseTo(20000 + 12 * year.view.money.left - mid('act.abroad.cost'), 4);
+  });
+
+  it('as many as the number says have work at once; the others, and nobody who studied or was out of work, look like anyone who lost a job', () => {
+    const ctx = calm({ ...there, 'act.abroad.job': 60, 'jobFind.year': 0.0001, 'jobFind.firstJob': 100, 'jobFind.later': 100 });
+    for (const c of [{}, { work: 'student', pay: 200, age: 19 }, { work: 'looking', lastWork: 'office', pay: 0 }] as Partial<Character>[]) {
+      const years = seeds(1500).map((seed) => live({ savings: 9000, ...c }, ctx, { 2026: 'abroad' }, 2027, seed)[1]);
+      near(years.filter((r) => r.view.work.status === 'working').length, 1500, 0.6);
+      const out = years.find((r) => r.view.work.status === 'out')!;
+      expect(texts([out])[0]).toBe('You move to western Europe, for about €2,800, and look for work there.');
+      expect(out.view.work.pay).toBe(0);
+    }
+  });
+
+  it('a partner finds work there with the same chance and has a pay of their own', () => {
+    const years = seeds(1500).map((seed) => live({ partner: true, partnerPay: average, savings: 9000 }, calm({ ...there, 'act.abroad.job': 60, 'jobFind.year': 0.0001 }), { 2026: 'abroad' }, 2027, seed)[1].view);
+    const working = years.filter((v) => v.household.partnerPay > 0);
+    near(working.length, 1500, 0.6);
+    working.forEach((v) => expect(v.household.partnerPay).toBeCloseTo(2000, 6));
+    near(years.filter((v) => v.household.partnerPay > 0 && v.work.status === 'working').length, 1500, 0.36);
+  });
+
+  it('housing there is the usual rent here times the number, whatever the reader pays today', () => {
+    const ctx = calm({ ...there, 'act.abroad.rent': 1.2 });
+    const usual = live({}, ctx)[0].view.home.cost;
+    for (const c of [{}, { homePay: 200 }, { home: 'parents' }] as Partial<Character>[]) expect(live(c, ctx, { 2026: 'abroad' })[1].view.home.cost).toBeCloseTo(1.2 * usual, 6);
+  });
+
+  it('an owner lets the flat for part of a usual rent and goes on paying for it', () => {
+    const ctx = calm({ ...there, 'act.abroad.letFlat': 40, 'act.abroad.rent': 1 });
+    const rent = live({}, ctx)[0].view.home.cost;
+    const [, tenant] = live({ pay: average }, ctx, { 2026: 'abroad' });
+    const [, owner] = live({ pay: average, home: 'own' }, ctx, { 2026: 'abroad' });
+    expect(owner.view.money.income - tenant.view.money.income).toBeCloseTo(0.4 * rent, 6);
+    expect(owner.view.money.home - tenant.view.money.home).toBeCloseTo(mid('cost.ownHome'), 6);
+    // Back home the flat is their own again and brings in nothing.
+    const back = live({ pay: average, home: 'own', savings: 20000 }, ctx, { 2026: 'abroad', 2028: 'back' }, 2029)[3].view;
+    expect(back.money).toMatchObject({ home: mid('cost.ownHome'), income: back.work.pay });
+    const said = (home: Character['home']) => actionCosts('abroad', live({ home }, ctx)[0].view, ctx).text;
+    expect(said('own')).toContain('letting your flat here');
+    expect(said('rent')).not.toContain('letting');
+  });
+
+  it('the change in safety that comes from the border stays the same as here', () => {
+    const ctx = testContext('managed', { ...CALM, 'safety.savings': 0 });
+    const [here, away] = [{}, { 2026: 'abroad' }].map((choices) => live({}, ctx, choices as Choices).map((r) => r.view.levels.safety));
+    expect(away).toEqual(here);
+    expect(new Set(here).size).toBeGreaterThan(1);
+  });
+
+  it('nobody over 60 moves at the rate of the others', () => {
+    const rate = (age: number) => {
+      let moved = 0;
+      for (let k = 0; k < 1500; k++) {
+        const run = newRun(person({ age, work: 'retired', pay: 500, savings: 9000 }), calm({ 'ordinary.abroadOver40': 40, 'ordinary.abroadOver60': 10 }), `a${k}`, true);
+        const s: State = start(run);
+        step(run, s, undefined, undefined);
+        moved += +s.abroad;
+      }
+      return moved;
+    };
+    near(rate(59), 1500, 0.4);
+    near(rate(60), 1500, 0.1);
+  });
+});
+
+describe('what the reader tells about home and health', () => {
+  it('an entered rent follows the rents of the city, without a family extra, until they move', () => {
+    const ctx = testContext('managed', { ...CALM, 'act.smaller.rent': -20 });
+    const { rent } = ctx.world;
+    const c = { homePay: 300, children: [3], pay: 2000, savings: 5000 };
+    live(c, ctx).forEach((r, i) => expect(r.view.home.cost).toBeCloseTo((300 * rent[i]) / rent[0], 6));
+    expect(live(c, ctx, { 2026: 'smaller' })[1].view.home.cost).toBeCloseTo((0.8 * 300 * rent[1]) / rent[0], 6);
+    const usual = live({ ...c, homePay: undefined }, ctx, {}, 2030)[4].view.home.cost;
+    const movedBack = live({ ...c, savings: 20000 }, ctx, { 2026: 'abroad', 2028: 'back' }, 2030)[4].view.home.cost;
+    expect(movedBack).toBeCloseTo(usual, 6);
+  });
+
+  it("today's loan: what is left is what the payment pays off in the years left, and never more than the price allows", () => {
+    const ctx = calm({ 'loan.yearsLeft': 10, 'loan.rate': 6, 'loan.leftToday': 40, 'loan.deposit': 15 });
+    const price = mid('home.price');
+    const owed = (v: YearRecord['view']) => (1 - v.home.owned / 100) * price;
+    const factor = (1 - 1.005 ** -120) / 0.005;
+    const typical = live({ home: 'loan' }, ctx)[0].view;
+    expect(owed(typical)).toBeCloseTo(0.4 * price, 4);
+    expect((typical.home.cost - mid('cost.ownHome')) * factor).toBeCloseTo(0.4 * price, 4);
+    const entered = live({ home: 'loan', homePay: 300 }, ctx);
+    expect(entered[0].view.home.cost).toBeCloseTo(300 + mid('cost.ownHome'), 6);
+    expect(owed(entered[0].view)).toBeCloseTo(300 * factor, 4);
+    expect(entered.findIndex((r) => r.view.home.tenure === 'own')).toBe(10);
+    expect(owed(live({ home: 'loan', homePay: 5000 }, ctx)[0].view)).toBeCloseTo(0.85 * price, 4);
+    // Near the last age a bank allows, fewer years are left: the payment stays and less is owed.
+    const old = live({ home: 'loan', age: 67, pay: 2000 }, ctx)[0].view;
+    expect(old.home.cost).toBeCloseTo(typical.home.cost, 6);
+    expect(owed(old)).toBeLessThan(0.2 * price);
+  });
+
+  it('someone who is ill today is ill from the start; without an answer nobody is', () => {
+    const ctx = flatContext({ ...CALM, 'illness.30to44': 100 });
+    const ill = live({ ill: true }, ctx);
+    expect(ill.every((r) => r.view.health.ill)).toBe(true);
+    expect(ill.flatMap((r) => r.events).some((e) => e.kind === 'ill')).toBe(false);
+    // The pay they told us is the pay they have.
+    expect(ill[1].view.work.pay).toBeCloseTo(1200, 6);
+    for (const c of [{}, { ill: undefined }, { ill: false }]) expect(live(c, ctx)[0].view.health.ill).toBe(false);
+  });
+});
+
+describe('living with parents, and costs that cannot be paid', () => {
+  it('an adult with their parents pays one amount for everything', () => {
+    const ctx = calm({ 'cost.withParents': 210, 'cost.adult': 400, 'cost.child': 40 });
+    const { money, home } = live({ home: 'parents', age: 24 }, ctx)[0].view;
+    expect(money).toMatchObject({ home: 0, energy: 0, living: 210, left: 990 });
+    expect(home.cost).toBe(0);
+    expect(live({ home: 'parents', partner: true, partnerPay: 800, children: [2] }, ctx)[0].view.money.living).toBeCloseTo(2 * 210 + 160, 6);
+  });
+
+  it('the sentence never says that more is missing than the basic costs, and the shortage stays visible', () => {
+    const years = live({ pay: 0, work: 'looking', homePay: 1500, savings: 0 }, calm({ 'jobFind.year': 0, 'jobFind.later': 0, 'cost.adult': 380 }));
+    const told = texts(years).filter((t) => t.includes('basic costs'));
+    expect(told[0]).toBe('What comes in is not enough: nothing is left for basic costs of about €380 a month.');
+    years.forEach((r) => expect(r.view.money.left).toBeLessThan(-1800));
+    const less = texts(live({ pay: 1000, savings: 0, homePay: 700 }, calm({ 'loan.debtLimit': 0, 'cost.adult': 380, 'cost.energy': 100 }))).filter((t) => t.includes('basic costs'));
+    expect(less).toEqual(['What comes in is not enough: you live on about €180 a month less than basic costs.']);
+  });
+});
+
+describe('free time and habits', () => {
+  it('hours free from being out of work or too ill to work are no gain; those of retirement are', () => {
+    const free = (c: Partial<Character>, over: Over) => live(c, calm(over), {}, 2027).map((r) => [r.view.free, score('time', r.view)!]);
+    const [[a, scoreA], [b, scoreB]] = free({ age: 40 }, { 'jobLoss.base': 98, 'jobFind.year': 0 });
+    expect(b).toBeGreaterThan(a + 30);
+    expect(scoreB).toBeCloseTo(scoreA, 6);
+    const ill = free({ age: 40 }, { 'illness.30to44': 98, 'illness.stopWork': 100 });
+    expect(ill[1][1]).toBeCloseTo(ill[0][1], 6);
+    const retired = free({ age: 64, gender: 'man' }, {});
+    expect(retired[1][1]).toBeGreaterThan(retired[0][1] + 30);
+  });
+
+  it('family evenings, a club and exercise go on for as long as people keep them up', () => {
+    const over = { 'act.together.keepsUp': 60, 'act.club.keepsUp': 60, 'act.sport.keepsUp': 60, 'act.habit.keepsLater': 80 };
+    for (const [id, stop] of [['together', 'keeping'], ['club', 'going to'], ['sport', 'running']] as const) {
+      const lives = seeds(1500).map((seed) => live({}, calm(over), { 2026: id }, 2029, seed));
+      const kept = lives.filter((l) => l[1].action!.result === 'worked');
+      near(kept.length, 1500, 0.6);
+      const stopsIn = (y: number) => kept.filter((l) => l[y].events.some((e) => e.text.startsWith(`You stop ${stop}`)));
+      expect(stopsIn(1)).toEqual([]);
+      near(stopsIn(2).length, kept.length, 0.2);
+      near(stopsIn(3).length, kept.length - stopsIn(2).length, 0.2);
+    }
+  });
+
+  it('a family evening keeps its closeness while it goes on, and it fades after', () => {
+    const over = { 'act.together.keepsUp': 100, 'act.together.family': 8, 'level.fade': 50 };
+    const family = (keepsLater: number) => live({}, calm({ ...over, 'act.habit.keepsLater': keepsLater }), { 2026: 'together' }, 2031).map((r) => r.view.levels.family - mid('family.start'));
+    expect(family(100)).toEqual([0, 8, 8, 8, 8, 8]);
+    expect(family(0)).toEqual([0, 8, 8, 4, 2, 1]);
+    expect(reason({}, 'together', calm({ ...over, 'act.habit.keepsLater': 100 }), { 2026: 'together' }, 2028)).toBe('You already do this.');
+  });
+});
+
+describe('a new partner', () => {
+  it('has work as often as adults do, with pay spread over a kind of work', () => {
+    const ctx = calm({ 'ordinary.partnerUnder40': 100, 'ordinary.partnerWorks': 70, 'pay.womenGap': 0 });
+    const met = seeds(2000).map((seed) => live({}, ctx, {}, 2027, seed)[1]);
+    const working = met.filter((r) => r.view.household.partnerPay > 0);
+    near(working.length, 2000, 0.7);
+    expect(met.find((r) => r.view.household.partnerPay === 0)!.events[0].text).toBe('You meet someone and move in together; they have no paid work today.');
+    // More different amounts than the eight middle ones, and as many above the highest as the numbers say.
+    expect(new Set(working.map((r) => Math.round(r.view.household.partnerPay))).size).toBeGreaterThan(300);
+    // Only IT reaches such pay, for one in ten of those who do it.
+    near(working.filter((r) => r.view.household.partnerPay > TEST_VALUES['pay.tech'][2]).length, working.length, 0.1 / 8);
+  });
+
+  it('comes at other rates from 40 and from 60', () => {
+    const ctx = calm({ 'ordinary.partnerUnder40': 60, 'ordinary.partnerOver40': 40, 'ordinary.partnerOver60': 10 });
+    for (const [age, share] of [[39, 0.6], [40, 0.4], [59, 0.4], [60, 0.1]] as const) near(seeds(1500).filter((seed) => live({ age }, ctx, {}, 2027, seed)[1].view.household.partner).length, 1500, share);
+  });
+});
+
+describe('smaller rules', () => {
+  it('full-time pay never falls below the minimum wage, which grows with average pay', () => {
+    const over = { ...CALM, 'pay.minimum': 520, 'pay.growthPass': 100, 'pay.yearLuck': [-30, 0, 5] as [number, number, number] };
+    for (const f of FUTURE_IDS) {
+      const ctx = testContext(f, over);
+      const gdp = ctx.world.gdpPerPerson;
+      const floor = (i: number) => (520 * gdp[i]) / gdp[0];
+      const lives = seeds(100).map((seed) => live({ pay: 530, work: 'services', savings: 20000, partner: true, partnerPay: 540 }, ctx, {}, 2040, seed));
+      lives.flat().forEach((r) => {
+        const i = r.view.year - 2026;
+        expect(r.view.work.pay).toBeGreaterThanOrEqual(floor(i) - 1e-6);
+        expect(r.view.household.partnerPay).toBeGreaterThanOrEqual(floor(i) - 1e-6);
+      });
+      expect(lives.some((l) => Math.abs(l[5].view.work.pay - floor(5)) < 1e-6)).toBe(true);
+    }
+    // Someone who earns less than a full-time minimum today works fewer hours or is paid otherwise: that stays as they told us.
+    expect(live({ pay: 260 }, calm({ 'pay.minimum': 520 }), {}, 2030).map((r) => r.view.work.pay)).toEqual(Array(5).fill(260));
+  });
+
+  it('someone past retirement age is not told that they reach it', () => {
+    const told = texts(live({ age: 70, pay: 1000 }, calm(), {}, 2027));
+    expect(told).toEqual(['You are past retirement age, and in this model your working life ends now, with a pension of about €450 a month.']);
+    expect(texts(live({ age: 64, gender: 'man', pay: 1000 }, calm(), {}, 2027))).toEqual(['You reach retirement age, and your pension is about €450 a month.']);
+  });
+
+  it('the reason why a man of 45 cannot try for a child names the rule about his partner', () => {
+    const c = { partner: true, partnerPay: 800, age: 45 };
+    expect(reason({ ...c, gender: 'man' }, 'child')).toBe('In this model your partner is as old as you, and a child needs a mother under 45.');
+    expect(reason(c, 'child')).toBe('In this model it needs an age under 45.');
+  });
+
+  it('parents of 90 and over die at their own rate', () => {
+    const ctx = calm({ 'parents.motherOlder': 30, 'parents.fatherOlder': 30, 'death.woman90plus': 300, 'death.man90plus': 300 });
+    const gone = (age: number) => seeds(1500).filter((seed) => texts(live({ age, parentsAlive: 1 }, ctx, {}, 2027, seed)).includes('Your parent dies.')).length;
+    expect(gone(59)).toBe(0);
+    near(gone(60), 1500, 0.3);
+  });
+});

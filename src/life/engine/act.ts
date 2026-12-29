@@ -122,7 +122,8 @@ function whyNotOwn(run: Run, s: State, id: ActionId): string | null {
       return s.insulated ? 'Your flat is already insulated.' : null;
     case 'child':
       if (!s.partner) return 'In this model it needs a partner.';
-      return s.age >= 45 ? 'In this model it needs an age under 45.' : null;
+      if (s.age < 45) return null;
+      return run.c.gender === 'woman' ? 'In this model it needs an age under 45.' : 'In this model your partner is as old as you, and a child needs a mother under 45.';
     case 'club':
       return s.club ? 'You already take part in one.' : null;
     case 'sport':
@@ -138,6 +139,7 @@ function whyNotOwn(run: Run, s: State, id: ActionId): string | null {
     case 'back':
       return s.abroad ? null : 'You already live in Bucharest.';
     case 'together':
+      return s.together ? 'You already do this.' : null;
     case 'hobby':
       return null;
   }
@@ -152,7 +154,7 @@ export function saleOf(run: Run, s: State) {
 
 /** The home is gone: from now on they rent another flat nearby at the usual rent. */
 export function toRent(s: State) {
-  Object.assign(s, { tenure: 'rent', spot: 'cheaper', cheaper: false, balance: 0, payment: 0, size: 1, insulated: false, homeOurs: false });
+  Object.assign(s, { tenure: 'rent', spot: 'cheaper', cheaper: false, ownRent: null, balance: 0, payment: 0, size: 1, insulated: false, homeOurs: false });
 }
 
 /** Doing something again renews its gain instead of adding to it. */
@@ -160,7 +162,7 @@ const renew = (now: number, gain: number) => (Math.abs(gain) > Math.abs(now) ? g
 
 /** A new full-time job, on site, for the coming year with the higher risk of a new employer. */
 export function newJob(s: State, kind: WorkKind | null, pay: number, extraHours = 0) {
-  Object.assign(s, { status: 'working', kind, pay, extraHours, fourDay: false, remote: false, newJob: true, monthsOut: 0, benefit: 0 });
+  Object.assign(s, { status: 'working', kind, pay, extraHours, fourDay: false, remote: false, newJob: true, monthsOut: 0, search: 'lost', benefit: 0 });
 }
 
 export function changeEmployer(run: Run, s: State) {
@@ -177,6 +179,7 @@ export function changeKind(run: Run, s: State) {
   const { low, high } = run.ctx.numbers[`pay.${kind}`];
   newJob(s, kind, Math.min(high * level, Math.max(low * level, pay)));
   s.trained = false;
+  s.least = 1;
   s.lastMove = s.i;
 }
 
@@ -198,13 +201,19 @@ export function buy(run: Run, s: State): BuyPlan | null {
   return plan;
 }
 
-/** The whole household moves. Work, the side business and the club stay behind; both adults look for work there. */
+/**
+ * The whole household moves. Work, the side business and the club stay behind. Each adult who works or looks for work has a job there
+ * with the chance `act.abroad.job`, paid from arrival; the others look for one like people who lost theirs.
+ */
 export function goAbroad(run: Run, s: State) {
   s.oneOff += run.n('act.abroad.cost');
   s.abroad = true;
   s.yearsAbroad = 0;
-  if (!owns(s)) s.tenure = 'rent';
+  if (!owns(s)) Object.assign(s, { tenure: 'rent', cheaper: false, ownRent: null });
   lookAgain(run, s);
+  const found = (key: string) => run.d(key, s.i) < run.n('act.abroad.job') / 100;
+  if (s.status === 'out' && !s.stopped && found('abroadJob')) newJob(s, s.kind, s.pay);
+  if (s.partnerOut && found('partnerAbroadJob')) s.partnerOut = false;
 }
 
 export function comeBack(run: Run, s: State) {
@@ -219,9 +228,9 @@ export function comeBack(run: Run, s: State) {
 function lookAgain(run: Run, s: State) {
   Object.assign(s, { fourDay: false, remote: false, side: false, club: false, extraHours: 0, newJob: false });
   if (s.status === 'student') startWorkingLife(run, s);
-  // No benefit is paid after leaving a job to move.
-  if (s.status === 'working') Object.assign(s, { status: 'out', monthsOut: 99, benefit: 0 });
-  if (s.partner && !s.partnerRetired && s.partnerPay > 0) Object.assign(s, { partnerOut: true, partnerMonthsOut: 99 });
+  // No benefit is paid after a move, and the search starts anew.
+  if (s.status === 'working' || (s.status === 'out' && !s.stopped)) Object.assign(s, { status: 'out', monthsOut: 0, search: 'new', benefit: 0 });
+  if (s.partner && !s.partnerRetired && s.partnerPay > 0) Object.assign(s, { partnerOut: true, partnerMonthsOut: 0, partnerSearch: 'new', partnerBenefit: 0 });
 }
 
 /** Studies end: a kind of work (the one they named, or any with equal chances) and starting pay at their own place in it. */
@@ -229,7 +238,7 @@ export function startWorkingLife(run: Run, s: State) {
   s.kind ??= luckyKind(run, 'kind', 0);
   const level = payLevel(run, s.kind, s.i, run.c.gender) * Math.max(0, 1 + run.n('pay.starter') / 100);
   s.pay = quantile(run.ctx.numbers[`pay.${s.kind}`], run.d('payPlace', 0)) * level * (s.ill ? 1 - Math.abs(run.own('illness.payLoss')) / 100 : 1);
-  Object.assign(s, { status: 'out', monthsOut: 99, benefit: 0 });
+  Object.assign(s, { status: 'out', least: 1, monthsOut: 0, search: 'first', benefit: 0 });
 }
 
 export type Outcome = 'worked' | 'failed';
@@ -325,20 +334,17 @@ export function act(run: Run, s: State, id: ActionId, ev: Events): Outcome {
       say(`You insulate your flat for about ${eur(n('act.insulate.cost'))}, and the energy bill is now about ${eur(now().energy)} a month.`, 'act.insulate.cost', 'act.insulate.energy');
       return 'worked';
     case 'together':
-      s.gain.together = renew(s.gain.together, run.own('act.together.family'));
-      say('You keep one evening a week for family this year.', 'act.together.hours', 'act.together.family');
-      return 'worked';
     case 'club':
     case 'sport': {
-      const club = id === 'club';
-      const what = club ? 'You join a neighbourhood club' : 'You start to run or exercise twice a week';
-      if (!lucky(id, club ? 'act.club.keepsUp' : 'act.sport.keepsUp')) {
-        say(`${what} and stop within the year.`, club ? 'act.club.keepsUp' : 'act.sport.keepsUp');
+      const what = { together: s.abroad ? 'You start to call family one evening a week' : 'You start to keep one evening a week for family', club: 'You join a neighbourhood club', sport: 'You start to run or exercise twice a week' }[id];
+      if (!lucky(id, `act.${id}.keepsUp`)) {
+        say(`${what} and stop within the year.`, `act.${id}.keepsUp`);
         return 'failed';
       }
       s[id] = true;
-      if (club) s.gain.club = renew(s.gain.club, run.own('act.club.friends'));
-      say(`${what} and still do it a year later.`, ...(club ? (['act.club.keepsUp', 'act.club.friends'] as const) : (['act.sport.keepsUp', 'act.sport.illness'] as const)));
+      if (id === 'club') s.gain.club = renew(s.gain.club, run.own('act.club.friends'));
+      if (id === 'together') s.gain.together = renew(s.gain.together, run.own('act.together.family'));
+      say(`${what} and still do it a year later.`, `act.${id}.keepsUp`, id === 'club' ? 'act.club.friends' : id === 'together' ? 'act.together.family' : 'act.sport.illness');
       return 'worked';
     }
     case 'check':
@@ -376,7 +382,10 @@ export function act(run: Run, s: State, id: ActionId, ev: Events): Outcome {
       return 'worked';
     case 'abroad':
       goAbroad(run, s);
-      say(`You move to western Europe, for about ${eur(n('act.abroad.cost'))}.`, 'act.abroad.cost', 'act.abroad.job', 'act.abroad.pay', 'act.abroad.living', 'act.abroad.rent');
+      say(
+        `You move to western Europe, for about ${eur(n('act.abroad.cost'))}${s.status === 'working' ? `, and start work there${monthly(' for', now().own)}` : s.status === 'out' && !s.stopped ? ', and look for work there' : ''}.`,
+        'act.abroad.cost', 'act.abroad.job', 'act.abroad.typicalPay', 'act.abroad.payPass', 'act.abroad.paySpread', 'act.abroad.living', 'act.abroad.rent', ...(owns(s) ? (['act.abroad.letFlat'] as const) : []),
+      );
       return 'worked';
     case 'back':
       comeBack(run, s);

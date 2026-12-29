@@ -27,8 +27,8 @@ describe('the real numbers', () => {
       const run = newRun(person(over), today, 'x', true);
       return [run, start(run)] as const;
     };
-    expect(100 * lossChance(...at({ age: 40 }))).toBeCloseTo(mid('jobLoss.base'), 10);
-    expect(100 * lossChance(...at({ age: 25 }))).toBeCloseTo(mid('jobLoss.base') * mid('jobLoss.under30'), 10);
+    expect(100 * lossChance(...at({ age: 40 }))).toBeCloseTo(mid('jobLoss.base') * mid('jobLoss.private'), 10);
+    expect(100 * lossChance(...at({ age: 25 }))).toBeCloseTo(mid('jobLoss.base') * mid('jobLoss.private') * mid('jobLoss.under30'), 10);
     expect(100 * lossChance(...at({ age: 55, work: 'public' }))).toBeCloseTo(mid('jobLoss.base') * mid('jobLoss.over50') * mid('jobLoss.public'), 10);
     for (const [age, id] of [[25, 'illness.under30'], [40, 'illness.30to44'], [50, 'illness.45to59'], [70, 'illness.60plus']] as const) {
       const both = (['woman', 'man'] as const).map((gender) => 100 * illnessChance(...at({ age, gender })));
@@ -54,10 +54,10 @@ describe('the real numbers', () => {
     }
   });
 
-  it('pensions are not raised as often as the number says', () => {
+  it('pensions are not raised as often as the number says, from 2028 on', () => {
     let frozen = 0;
-    for (let k = 0; k < 1000; k++) for (let i = 0; i < LAST; i++) frozen += +(newRun(person(), today, `frozen${k}`, true).d('pensionFrozen', i) < mid('pay.pensionFrozen') / 100);
-    near(frozen, 1000 * LAST, mid('pay.pensionFrozen') / 100, 'years without a rise');
+    for (let k = 0; k < 1000; k++) for (let i = 1; i < LAST; i++) frozen += +(newRun(person(), today, `frozen${k}`, true).d('pensionFrozen', i) < mid('pay.pensionFrozen') / 100);
+    near(frozen, 1000 * (LAST - 1), mid('pay.pensionFrozen') / 100, 'years without a rise');
   });
 
   it('numbers that differ between people are spread as they say: one in ten below low, half below the middle, nine in ten below high', () => {

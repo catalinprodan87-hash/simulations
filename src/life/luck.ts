@@ -65,12 +65,13 @@ export function quantile(n: LifeNumber, u: number): number {
   return v;
 }
 
+/** The average of all people, which lies above the middle when the high side is wider. */
+export const average = (n: LifeNumber): number => n.mid + ((n.high - n.mid - (n.mid - n.low)) / Z90) * 0.3989422804;
+
 /** The same spread with its average moved to zero: for numbers defined as a difference from the average. */
 export function aroundAverage(n: LifeNumber, u: number): number {
   const z = Math.max(-Z99, Math.min(Z99, normal(u)));
-  const below = (n.mid - n.low) / Z90;
-  const above = (n.high - n.mid) / Z90;
-  return z * (z < 0 ? below : above) - (above - below) * 0.3989422804;
+  return n.mid + (z * (z < 0 ? n.mid - n.low : n.high - n.mid)) / Z90 - average(n);
 }
 
 /** This life's own value: drawn for numbers that differ between people, the middle for averages. */

@@ -30,7 +30,7 @@ export function shortCosts(id: ActionId, view: LifeView, ctx: LifeContext): stri
     case 'smaller': return `${money('act.smaller.cost')} and less space`;
     case 'insulate': return `${money('act.insulate.cost')}, paid once`;
     case 'child': return `${eur((n('cost.adult') * n('cost.child')) / 100)} a month, and hours of care`;
-    case 'together': return `${hours('act.together.hours', 'free ')} for a year`;
+    case 'together': return hours('act.together.hours', 'free ');
     case 'club': return hours('act.club.hours', 'free ');
     case 'sport': return hours('act.sport.hours', 'free ');
     case 'check': return money('act.check.cost');
