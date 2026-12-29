@@ -1,0 +1,79 @@
+/* "Where does this come from?": every number behind a sentence, a meter or a suggestion, with its label and its source or assumption. */
+import { assumptionText, getIndicator } from '../../data/query';
+import type { FutureId, SimulationData, Year } from '../../data/schema';
+import type { LifeNumbers, Ref } from '../../life/types';
+import { ConfidenceChip } from '../ConfidenceChip';
+import { LifeNumberRow } from '../LifeNumberRow';
+import { Sheet } from '../Sheet';
+import { NoteWithSources, SourceLink } from '../SourceLink';
+import { LEVEL_NAMES, withUnit } from '../labels';
+
+export type WhereAsked = {
+  /** The sentence, meter or suggestion asked about. */
+  title: string;
+  refs: Ref[];
+  /** What else to know about it, in plain sentences. */
+  lines?: string[];
+};
+
+type Props = WhereAsked & { sim: SimulationData; numbers: LifeNumbers; future: FutureId; year: Year; onClose: () => void };
+
+const keyOf = (r: Ref) => ('number' in r ? r.number : `${r.level}/${r.indicator}`);
+
+export function Where({ title, refs, lines = [], sim, numbers, future, year, onClose }: Props) {
+  const once = refs.filter((r, i) => refs.findIndex((x) => keyOf(x) === keyOf(r)) === i);
+  const own = once.flatMap((r) => ('number' in r && numbers[r.number] ? [numbers[r.number]] : []));
+  const city = once.flatMap((r) => ('indicator' in r ? [r] : []));
+  return (
+    <Sheet title="Where does this come from?" onClose={onClose}>
+      <div className="where">
+        <p className="where__what">{title}</p>
+        {lines.map((l) => <p key={l}>{l}</p>)}
+        {city.length > 0 && (
+          <>
+            <h4 className="where__sub">The city in {year}</h4>
+            <ul className="lifenum__list where__list" role="list">
+              {city.map((r) => <CityNumber key={keyOf(r)} sim={sim} future={future} year={year} {...r} />)}
+            </ul>
+          </>
+        )}
+        {own.length > 0 && (
+          <>
+            <h4 className="where__sub">Numbers about people</h4>
+            <ul className="lifenum__list where__list" role="list">
+              {own.map((n) => <LifeNumberRow key={n.id} data={sim} n={n} alone />)}
+            </ul>
+          </>
+        )}
+      </div>
+    </Sheet>
+  );
+}
+
+type CityProps = { sim: SimulationData; future: FutureId; year: Year; indicator: string; level: 'romania' | 'bucharest' };
+
+/** A city number: this year's value in the reader's future, labelled as everywhere else in the app. */
+function CityNumber({ sim, future, year, indicator, level }: CityProps) {
+  const def = sim.manifest.indicators.find((i) => i.id === indicator);
+  const point = getIndicator(sim, future, level, indicator, year);
+  const title = sim.manifest.futures.find((f) => f.id === future)?.title ?? future;
+  const assumption = assumptionText(sim, point?.assumption);
+  return (
+    <li className="lifenum__row">
+      <p className="lifenum__what">{def?.label ?? indicator}, {LEVEL_NAMES[level]}</p>
+      {point ? (
+        <>
+          <p>
+            <strong className="lifenum__value">{withUnit(point.value, def?.unit ?? '')}</strong> <ConfidenceChip confidence={point.confidence} />
+          </p>
+          <p className="lifenum__meta">{year}, {title}</p>
+          {point.source && <p className="lifenum__meta">Source: <SourceLink data={sim} id={point.source} /></p>}
+          {!point.source && assumption && <p className="lifenum__meta">Assumption: <NoteWithSources data={sim} text={assumption} /></p>}
+          {point.note && <p className="lifenum__meta"><NoteWithSources data={sim} text={point.note} /></p>}
+        </>
+      ) : (
+        <p className="lifenum__meta">No data for {year}.</p>
+      )}
+    </li>
+  );
+}

@@ -1,14 +1,14 @@
 /* Who this is, in plain words, on the last question. Each underlined part opens its question. */
 import { Link } from 'react-router-dom';
 import {
-  PAY_RANGES, SAVINGS_RANGES, WORK_KIND_OPTIONS, householdOf,
+  HOME_PAY_RANGES, PAY_RANGES, SAVINGS_RANGES, WORK_KIND_OPTIONS, householdOf, paysForHome,
   type Draft, type Household, type Option, type QuestionId,
 } from './questions';
 
 const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 const label = <T,>(options: Option<T>[], value: T) => options.find((o) => o.value === value)?.label ?? '';
 
-const WORK_PHRASES = {
+export const WORK_PHRASES = {
   office: 'work in an office',
   tech: 'work in tech and IT',
   trades: 'work in the trades',
@@ -42,9 +42,9 @@ const list = (items: number[]) =>
   items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
 
 export function Summary({ draft, onChange }: { draft: Draft; onChange: (id: QuestionId) => void }) {
-  const part = (id: QuestionId, text: string) => (
+  const part = (id: QuestionId, text: string, name = text) => (
     // A link, so that it wraps with the sentence around it. It stays on this address and opens the question.
-    <Link to="" className="create__fact" aria-label={`${text}, change`}
+    <Link to="" className="create__fact" aria-label={`${name}, change`}
       onClick={(e) => {
         e.preventDefault();
         onChange(id);
@@ -67,7 +67,7 @@ export function Summary({ draft, onChange }: { draft: Draft; onChange: (id: Ques
         You are {part('gender', GENDER_PHRASES[gender])}, aged {part('age', String(age))}. You{' '}
         {work === 'looking'
           ? part('work', `are looking for work (${lower(label(WORK_KIND_OPTIONS, draft.lastWork!))})`)
-          : part('work', WORK_PHRASES[work])}
+          : part('work', `${WORK_PHRASES[work]}${work === 'student' ? ` (for ${lower(label(WORK_KIND_OPTIONS, draft.lastWork!))})` : ''}`)}
         .{' '}
         {pay === 0 ? (
           <>{part('pay', 'Nothing')} comes in for you each month.</>
@@ -82,11 +82,27 @@ export function Summary({ draft, onChange }: { draft: Draft; onChange: (id: Ques
         {kids.length > 0 && (
           <> Your {kids.length === 1 ? 'child is' : 'children are'} {part('children', list(kids))}.</>
         )}
-        {home && home !== 'parents' && (
-          <> You {part('home', home === 'rent' ? 'rent your home' : home === 'loan' ? 'own your home, with a loan' : 'own your home, without a loan')}.</>
+        {home === 'own' && <> You {part('home', 'own your home, without a loan')}.</>}
+        {paysForHome(home) && draft.homePay !== undefined && (
+          <>
+            {' '}You {part('home', home === 'rent' ? 'rent your home' : 'own your home, with a loan')} and pay{' '}
+            {part('home', lower(label(HOME_PAY_RANGES, draft.homePay)))} a month{home === 'loan' && ' on it'}.
+          </>
+        )}
+        {paysForHome(home) && draft.homePay === undefined && (
+          <>
+            {' '}You {part('home', home === 'rent' ? 'rent your home' : 'own your home, with a loan')}.{' '}
+            {home === 'rent' ? 'Rent' : 'Loan payment'}:{' '}
+            {part('home', 'Not said', home === 'rent' ? 'Rent not said' : 'Loan payment not said')}.
+          </>
         )}{' '}
         You have saved {part('savings', lower(label(SAVINGS_RANGES, savings)))}.{' '}
-        {part('parents', PARENTS_PHRASES[draft.parentsAlive ?? 'unsaid'])}.
+        {part('parents', PARENTS_PHRASES[draft.parentsAlive ?? 'unsaid'])}.{' '}
+        {draft.ill === undefined ? (
+          <>Long-lasting illness: {part('health', 'Not said', 'Long-lasting illness not said')}.</>
+        ) : (
+          <>You have {part('health', draft.ill ? 'a long-lasting illness' : 'no long-lasting illness')}.</>
+        )}
       </p>
       <p className="create__note">Tap an underlined part to change it.</p>
     </section>

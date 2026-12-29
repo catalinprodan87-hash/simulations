@@ -311,13 +311,13 @@
     },
     {
       "id": "act.abroad.typicalPay",
-      "low": 1640,
-      "mid": 1850,
-      "high": 2040,
+      "low": 1770,
+      "mid": 2000,
+      "high": 2300,
       "confidence": "estimate",
       "source": "eurostat-net-earnings-2025",
       "assumption": "a-life-abroad-pay",
-      "note": "Net pay of a single person, 2025, by where Romanians live: 19,120 euros a year on 50% of the average wage there and 23,770 on 67% (source eurostat-net-earnings-2025); per month and plus 3% for 2026: 1,640 and 2,040. What Romanians earn before tax: in Germany the median is 2,762 a month (source iw-pay-nationality-2026), 57% of the average wage of 58,008 a year; in Italy permanent employees from outside the EU get 21,711 a year (source italy-foreign-workers-2026), 54%; in Spain workers from other EU countries earn 7.7% less than the average (source ine-pay-nationality-2022) of 29,540 (source ine-pay-2024), 78%, a mean with richer nationalities in it. By where Romanians live about 60%: 1,640 + 10 / 17 x 400 = 1,875, rounded down to 1,850. The figures for Romanians and foreigners were read in a search extract, not at the source."
+      "note": "Full-time median pay before tax as a share of the mean, 2022: Germany 3,469 (source eurostat-pay-quantiles-2022) of 3,652 (source eurostat-mean-pay-2022), Italy 2,259 of 2,583, Spain 2,000 of 2,247. Times median income of citizens of other EU countries against nationals, 2025: 0.80, 0.71 and 0.83 (source eurostat-income-citizenship-2025). That gives 76%, 62% and 74% of the average wage. For Germany the median of Romanians is used instead, 2,762 a month in 2024 (source iw-pay-nationality-2026), 60% with 4.4% growth to 2025 (source eurostat-full-time-pay-2025). After tax (source eurostat-net-earnings-2025) and with the rise in wages of 2026, 2% to 4% (source eurostat-wage-index-2026): Germany 2,050, Italy 1,750, Spain 1,800, France 2,130, Austria 2,780, Belgium 2,690, Netherlands 3,340, Ireland 3,340; by where Romanians live 2,010, rounded to 2,000. Low: Romanians trail other EU citizens everywhere as in Germany, 0.60 / 0.76, 1,770. High: no such gap, weighted by where Romanians moved in 2023 and 2024 (source eurostat-romanians-moving-2024), 2,300. Income is per household member, so it stands in for pay. The German median was read in a search extract, not at the source."
     },
     {
       "id": "act.abroad.payPass",
@@ -333,11 +333,21 @@
       "id": "act.abroad.paySpread",
       "low": -20,
       "mid": 0,
-      "high": 40,
+      "high": 30,
       "confidence": "speculative",
       "source": "eurostat-pay-quantiles-2022",
       "assumption": "a-life-abroad-pay",
-      "note": "Middle: the typical pay itself. Low: a tenth of all full-time employees there earned less than 49% of the average wage in 2022 (source eurostat-pay-quantiles-2022), which is 1,640 net, 11% below 1,850; migrants are more often in the lowest-paid jobs, so 20% below. High: the net pay on the average wage there, 2,730 euros (source eurostat-net-earnings-2025), is 48% above 1,850; part of that comes from people's own position, which is counted separately, so 40%. No spread for Romanians alone was found."
+      "note": "Middle: the typical pay itself. Low: a tenth of all full-time employees there earned less than 49% of the average wage in 2022 (source eurostat-pay-quantiles-2022), which is 1,640 net, 18% below 2,000; migrants are more often in the lowest-paid jobs, so 20% below. High: the net pay on the average wage there, 2,730 euros (source eurostat-net-earnings-2025), is 37% above 2,000; part of that comes from people's own position, which is counted separately, so 30%. No spread for Romanians alone was found."
+    },
+    {
+      "id": "act.abroad.payGrowth",
+      "low": 0,
+      "mid": 0.2,
+      "high": 0.6,
+      "confidence": "estimate",
+      "source": "eurostat-net-pay-west-2025",
+      "assumption": "a-life-abroad-pay",
+      "note": "Net pay of a single person on 67% of the average wage, 2015 to 2025 (source eurostat-net-pay-west-2025), after consumer prices (source eurostat-prices-west-2025), % a year: Germany 0.9, Italy -0.1, Spain -0.4, France -0.1, Austria 0.6, Belgium 0.4, Netherlands 0.8, Ireland 2.1; by where Romanians live 0.22, and 0.24 on the average wage. The series starts anew in 2024, so the step from 2023 to 2024 is taken from average full-time pay (source eurostat-full-time-pay-2025), for the Netherlands from prices. Check: full-time pay before tax rose 0.1 a year. Low and high: that pay before tax over every ten years from 1996-2006 to 2015-2025, without the Netherlands (no figures), gave 0.0 to 0.6. That pay there goes on like this to 2040 is assumed."
     },
     {
       "id": "act.abroad.living",
@@ -948,13 +958,6 @@
       "url": "https://www.ine.es/metodologia/t22/ees_prinre22.pdf"
     },
     {
-      "id": "ine-pay-2024",
-      "title": "Annual Structure of Earnings Survey 2024 (average pay 29,540 euros a year)",
-      "publisher": "INE (Spain)",
-      "year": 2026,
-      "url": "https://ine.es/dyngs/Prensa/en/EAES2024.htm"
-    },
-    {
       "id": "italy-foreign-workers-2026",
       "title": "Foreigners in the labour market in Italy, 16th yearly report (permanent employees from outside the EU: 21,711 euros a year in 2025)",
       "publisher": "Ministry of Labour (Italy)",
@@ -1002,6 +1005,55 @@
       "publisher": "CORDIS, European Commission",
       "year": 2023,
       "url": "https://cordis.europa.eu/article/id/442773-trending-science-what-does-science-say-about-all-the-failed-new-year-s-resolutions"
+    },
+    {
+      "id": "eurostat-mean-pay-2022",
+      "title": "Mean monthly earnings by sex, age and occupation, 2022 (earn_ses22_21)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses22_21/default/table"
+    },
+    {
+      "id": "eurostat-income-citizenship-2025",
+      "title": "Mean and median income by group of citizenship, ages 20 to 64, 2025 (ilc_di15)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di15/default/table"
+    },
+    {
+      "id": "eurostat-full-time-pay-2025",
+      "title": "Average full-time adjusted salary per employee, western Europe, 1996 to 2025 (nama_10_fte)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table"
+    },
+    {
+      "id": "eurostat-wage-index-2026",
+      "title": "Labour cost index: wages and salaries, yearly change, first three quarters of 2026 (lc_lci_r2_q)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lc_lci_r2_q/default/table"
+    },
+    {
+      "id": "eurostat-romanians-moving-2024",
+      "title": "Immigration by citizenship: Romanian citizens who moved to western Europe, 2023 and 2024 (migr_imm1ctz)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/migr_imm1ctz/default/table"
+    },
+    {
+      "id": "eurostat-net-pay-west-2025",
+      "title": "Annual net earnings of a single person without children, western Europe, 2015 to 2025 (earn_nt_net)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table"
+    },
+    {
+      "id": "eurostat-prices-west-2025",
+      "title": "Consumer prices (HICP), yearly average index, western Europe, 1996 to 2025 (prc_hicp_aind)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table"
     }
   ],
   "assumptions": [
@@ -1156,8 +1208,8 @@
         "fractured",
         "managed"
       ],
-      "text": "A Romanian with average pay in Bucharest who works full time in western Europe earns about 1,850 euros net a month. About 30% of being above or below Bucharest's average pay goes along: someone on 750 euros gets about 1,540, on 1,250 about 1,790, on 1,900 about 2,030 and on 3,000 about 2,330. One in ten gets at least 20% less than that and one in ten at least 40% more.",
-      "reasoning": "Pay of Romanians and other foreigners is well below the average there [iw-pay-nationality-2026] [italy-foreign-workers-2026] [ine-pay-nationality-2022]. Part of the position goes along [hirsch-premigration-2013], and degrees often do not: 38% of graduates from other EU countries work below their level [eurostat-overqualification-2025]. So people on low pay gain and people on high pay often lose. Check for one person who rents, before savings, with housing of 593 euros in Bucharest and 710 abroad, and basic costs with energy of 460 and 640: on 750 euros, 300 short in Bucharest and 180 left abroad; on 1,250, 200 and 430; on 1,900, 850 and 670; on 3,000, 1,950 and 970. The study covers men, most of whom came before 2000, and today's movers may keep more of their position."
+      "text": "A Romanian with average pay in Bucharest who works full time in western Europe earns about 2,000 euros net a month. About 30% of being above or below Bucharest's average pay goes along: someone on 750 euros gets about 1,660, on 1,250 about 1,940, on 1,900 about 2,200 and on 3,000 about 2,520. One in ten gets at least 20% less than that and one in ten at least 30% more. After inflation, pay there rises by 0.2% a year to 2040, as it did from 2015 to 2025.",
+      "reasoning": "Citizens of other EU countries have less income there than nationals [eurostat-income-citizenship-2025], and pay of Romanians and other foreigners is well below the average [iw-pay-nationality-2026] [italy-foreign-workers-2026] [ine-pay-nationality-2022]. Part of the position goes along [hirsch-premigration-2013], and degrees often do not: 38% of graduates from other EU countries work below their level [eurostat-overqualification-2025]. So people on low pay gain and people on high pay often lose. Outside Germany no pay of Romanians alone could be read, so other EU citizens stand in for them. Check for one person who rents, before savings, with housing of 593 euros in Bucharest and 710 abroad, and basic costs with energy of 460 and 640: on 750 euros, 300 short in Bucharest and 310 left abroad; on 1,250, 200 and 580; on 1,900, 850 and 840; on 3,000, 1,950 and 1,160. The study covers men, most of whom came before 2000, and today's movers may keep more of their position."
     },
     {
       "id": "a-life-let-flat",

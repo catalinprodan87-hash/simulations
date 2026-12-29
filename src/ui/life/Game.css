@@ -1,0 +1,904 @@
+/*
+ * The life being lived. The town fills the window; the year stands over it like the block of a tear-off calendar.
+ * Yellow is always "you": this year on the line of years, your levels, your share of a strip.
+ */
+.game {
+  --you: #ffb21a;
+  --on-you: #1a1844;
+  /* The panel beside the map. */
+  --panel: min(clamp(17.5rem, 33vw, 26rem), 50vw);
+}
+
+.game:not(.game--end) {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+:where(.game) p,
+:where(.game) h2,
+:where(.game) h3 {
+  margin: 0;
+}
+
+:where(.game) button {
+  font: inherit;
+  color: inherit;
+}
+
+.game ul[role='list'],
+.game ol[role='list'] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.game__map {
+  position: absolute;
+  inset: 0;
+  background: var(--tone-lit);
+}
+
+.game__loading {
+  position: absolute;
+  top: 45%;
+  width: 100%;
+  text-align: center;
+  font-weight: 600;
+}
+
+.game__h2 {
+  font-family: var(--display);
+  font-size: 1.625rem;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.game__h2:focus {
+  outline: none;
+}
+
+.game__small {
+  color: var(--mute);
+  font-size: var(--step--1);
+}
+
+.game__link {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: var(--step--1);
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.game__go,
+.game__other {
+  min-height: 48px;
+  padding: 6px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.game .game__go {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.game__other {
+  background: var(--surface);
+}
+
+@media (hover: hover) {
+  .game__other:hover {
+    background: color-mix(in srgb, var(--ink) 8%, var(--surface));
+  }
+}
+
+/* ---- the bar over the map ---- */
+.hud {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  left: 0;
+  max-height: 58%;
+  overflow: hidden auto;
+  padding-top: env(safe-area-inset-top);
+  background: var(--surface);
+}
+
+.hud__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  min-height: 64px;
+}
+
+.hud__step {
+  flex: none;
+  min-width: 44px;
+  border: 0;
+  background: none;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.game .hud__step[aria-disabled='true'] {
+  color: var(--soft);
+  cursor: default;
+}
+
+.hud__year {
+  flex: none;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0 10px 0.04em;
+  background: var(--tone-year);
+  color: #fff;
+  font-size: min(4.25rem, 17.4vw);
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud__where {
+  flex: 1 1 5.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 4px 4px 4px 10px;
+  line-height: 1.2;
+}
+
+.hud__where strong {
+  font-family: var(--display);
+  font-size: min(1.375rem, 5.7vw);
+  font-weight: 800;
+  line-height: 1.05;
+  overflow-wrap: break-word;
+}
+
+.hud__leave {
+  flex: none;
+  justify-content: center;
+  margin-left: auto;
+  padding: 0 12px 0 8px;
+}
+
+/* The years from 2026 to 2040: lived, now, to come. */
+.hud__ticks {
+  display: flex;
+  gap: 2px;
+}
+
+.hud__ticks i {
+  flex: 1;
+  height: 6px;
+  background: var(--soft);
+}
+
+.hud__ticks i.is-lived {
+  background: var(--ink);
+}
+
+.hud__ticks i.is-you {
+  background: var(--you);
+}
+
+.game .meters {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 2px solid var(--ink);
+}
+
+.meter {
+  flex: 1 1 0;
+  display: flex;
+  min-width: min(9.5rem, 60vw);
+}
+
+.meter + .meter {
+  border-left: 1px solid var(--soft);
+}
+
+.meter button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-height: 44px;
+  padding: 7px 10px 8px 12px;
+  border: 0;
+  background: none;
+  text-align: left;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.meter button:focus-visible {
+  outline-offset: -4px;
+}
+
+.meter__name {
+  font-size: 0.8125rem;
+  color: var(--mute);
+}
+
+.meter__main {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.meter__more {
+  font-size: 0.8125rem;
+}
+
+.meter__level {
+  display: flex;
+  gap: 2px;
+  width: 5.5rem;
+  margin: 3px 0 2px;
+}
+
+.meter__level i {
+  flex: 1;
+  height: 7px;
+  background: var(--soft);
+}
+
+.meter__level i.is-on {
+  background: var(--you);
+}
+
+/* ---- the panel ---- */
+.lsheet {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  height: var(--lsheet-h);
+  background: var(--surface);
+  border-top: 2px solid var(--ink);
+  border-radius: 14px 14px 0 0;
+  transition: height 0.25s ease;
+  overflow: hidden;
+}
+
+.lsheet--dragging {
+  transition: none;
+}
+
+.lsheet__handle {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 44px;
+  margin-bottom: -18px;
+  padding: 10px 0 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+.lsheet__handle:focus-visible {
+  outline-offset: -4px;
+}
+
+.lsheet__grip {
+  width: 44px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--mute);
+}
+
+.lsheet__body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: 2px var(--gutter) 20px;
+}
+
+.lsheet__body > section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lsheet__foot {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--soft);
+}
+
+.lsheet__foot button {
+  flex: 1 1 40%;
+}
+
+.lsheet--side {
+  top: 0;
+  right: auto;
+  width: var(--panel);
+  height: auto;
+  padding-top: env(safe-area-inset-top);
+  padding-left: env(safe-area-inset-left);
+  border-top: 0;
+  border-right: 2px solid var(--ink);
+  border-radius: 0;
+  transition: none;
+}
+
+.lsheet--side .lsheet__body {
+  padding-top: 20px;
+}
+
+.hud--side {
+  left: var(--panel);
+}
+
+.year__who {
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* ---- what happened ---- */
+.events {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.events__did {
+  padding: 8px 12px;
+  background: var(--tone-lit);
+  border-radius: 4px;
+}
+
+.event {
+  line-height: 1.4;
+}
+
+.event + .event {
+  margin-top: 8px;
+}
+
+.event p {
+  font-size: 1.125rem;
+}
+
+.event--turning p {
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.news + .news {
+  margin-top: 12px;
+}
+
+.news__where {
+  margin-bottom: 6px;
+  font-size: var(--step-0);
+}
+
+.game .news ul {
+  display: grid;
+  gap: 10px;
+}
+
+.news li {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+}
+
+.news li span {
+  color: var(--mute);
+  font-size: var(--step--1);
+}
+
+/* ---- a thing on the map ---- */
+.mapcard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.mapcard p {
+  margin: 0;
+}
+
+.mapcard__news {
+  font-size: 1.125rem;
+}
+
+.mapcard__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.month {
+  width: 100%;
+  max-width: 24rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.month caption {
+  padding-bottom: 4px;
+  text-align: left;
+  font-weight: 700;
+}
+
+.month th,
+.month td {
+  padding: 6px 0;
+  border-top: 1px solid var(--soft);
+  font-weight: 400;
+  text-align: left;
+}
+
+.month td {
+  padding-left: 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.month__sum th,
+.month__sum td {
+  border-top: 2px solid var(--ink);
+  font-weight: 700;
+}
+
+.month tr:first-child th,
+.month tr:first-child td {
+  border-top: 0;
+}
+
+/* ---- the questions in between ---- */
+.where p {
+  margin: 0 0 6px;
+}
+
+.where__what {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.where__sub {
+  margin: 20px 0 6px;
+  font-size: var(--step-0);
+}
+
+.lifenum__list.where__list {
+  padding: 0;
+}
+
+.again__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.again__buttons button {
+  flex: 1 1 12rem;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--ink);
+}
+
+.again__buttons .game__go {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---- 2040 ---- */
+.game--end {
+  display: grid;
+  grid-template: 'map' min(46vh, 26rem) 'page' auto / minmax(0, 1fr);
+}
+
+.game--end .game__map {
+  grid-area: map;
+  position: relative;
+  inset: auto;
+  border-bottom: 2px solid var(--ink);
+}
+
+.end {
+  grid-area: page;
+  position: relative;
+  max-width: 44rem;
+  padding: 0 var(--gutter) 48px;
+}
+
+.game .end__year {
+  position: relative;
+  z-index: 2;
+  width: fit-content;
+  margin-top: -52px;
+  padding: 0 12px 0.03em;
+  background: var(--tone-year);
+  color: #fff;
+  font-family: var(--display);
+  font-size: min(6.5rem, 30vw);
+  font-weight: 900;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+.end__title {
+  margin: 16px 0 12px;
+  font-size: min(2.25rem, 11vw);
+  font-weight: 800;
+  line-height: 1.05;
+  text-wrap: pretty;
+}
+
+.end__world {
+  color: var(--mute);
+}
+
+.end__part {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.end__part > .game__h2 {
+  font-size: 2rem;
+}
+
+.game .end__things {
+  display: grid;
+  gap: 28px;
+}
+
+.thing {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 2px solid var(--ink);
+}
+
+.thing__name {
+  font-size: var(--step-1);
+}
+
+.thing__lives {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 10px 16px;
+  width: 100%;
+  margin: 0;
+}
+
+.thing__lives dt {
+  color: var(--mute);
+  font-size: var(--step--1);
+}
+
+.thing__lives dd {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.thing__lives small {
+  font-size: var(--step--1);
+  font-weight: 400;
+}
+
+.thing__life--you dt {
+  width: fit-content;
+  padding: 0 6px;
+  background: var(--you);
+  color: var(--on-you);
+  font-weight: 700;
+}
+
+.thing__life--you dd {
+  font-weight: 800;
+}
+
+.thing__said {
+  font-weight: 600;
+}
+
+/* The strip and its sentence come later: their place is kept. */
+.thing__among {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-height: 4.75rem;
+}
+
+.strip {
+  display: flex;
+  gap: 2px;
+  height: 18px;
+}
+
+.strip i {
+  flex: var(--n) 1 0;
+  min-width: 3px;
+  background: var(--tone-lit);
+}
+
+.strip .strip__you {
+  min-width: 8px;
+  background: var(--you);
+}
+
+.lives__waiting {
+  min-height: 18rem;
+}
+
+.lives__of {
+  font-weight: 700;
+}
+
+.game .lives {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: 14px 16px;
+}
+
+.lives li {
+  line-height: 1.25;
+}
+
+.lives strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.elsewhere {
+  overflow-x: auto;
+}
+
+.elsewhere table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.elsewhere th,
+.elsewhere td {
+  padding: 8px 10px 8px 0;
+  border-bottom: 1px solid var(--soft);
+  text-align: left;
+  vertical-align: top;
+}
+
+.elsewhere thead th {
+  border-bottom: 4px solid var(--tone);
+}
+
+.elsewhere thead small {
+  font-weight: 400;
+}
+
+.elsewhere__skipped {
+  display: grid;
+  gap: 6px;
+  font-size: var(--step--1);
+}
+
+.story-year {
+  display: grid;
+  grid-template-columns: min(4.5rem, 28vw) minmax(0, 1fr);
+  gap: 0 12px;
+  padding: 6px 0;
+  border-top: 1px solid var(--soft);
+}
+
+.game .story-year__when {
+  align-self: start;
+  display: flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+button.story-year__when {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.story-year__what {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 10px;
+}
+
+.story-year__quiet {
+  color: var(--mute);
+}
+
+.story-year__mine {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  width: fit-content;
+  padding: 1px 8px;
+  background: var(--you);
+  color: var(--on-you);
+  font-weight: 600;
+}
+
+.end__next {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 8px;
+}
+
+.game .end__replay {
+  min-height: 48px;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--tone-fill);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.end__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+@media (min-width: 768px) {
+  .hud__row {
+    min-height: 84px;
+  }
+
+  .hud__year {
+    font-size: 5.5rem;
+  }
+
+  .hud__where strong {
+    font-size: 1.75rem;
+  }
+
+  .meter {
+    max-width: 18rem;
+  }
+
+  /* The story of the life on the left, the town beside it for as long as you read. */
+  .game--end {
+    grid-template: 'page map' auto / minmax(0, 11fr) minmax(0, 9fr);
+  }
+
+  .game--end .game__map {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    border-bottom: 0;
+    border-left: 2px solid var(--ink);
+  }
+
+  .end {
+    padding: 0 32px 64px;
+  }
+
+  .game .end__year {
+    margin-top: 0;
+    font-size: 8rem;
+  }
+}
+
+/* A phone on its side: every line of the bar counts. */
+@media (max-height: 480px) {
+  .hud__row {
+    min-height: 48px;
+  }
+
+  .hud__year {
+    font-size: min(3rem, 16vw);
+  }
+
+  .hud__where strong {
+    font-size: 1.125rem;
+  }
+
+  .lsheet__foot {
+    padding-block: 6px;
+  }
+
+  .lsheet__foot button {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lsheet {
+    transition: none;
+  }
+}
+
+/* Forced colours drop the fills. */
+@media (forced-colors: active) {
+  .hud__year,
+  .end__year {
+    border: 2px solid CanvasText;
+  }
+
+  .hud__ticks i,
+  .meter__level i,
+  .strip i {
+    border: 1px solid CanvasText;
+  }
+
+  .hud__ticks i.is-you,
+  .meter__level i.is-on,
+  .strip .strip__you {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+
+  .lsheet__grip {
+    background: ButtonText;
+  }
+}
+
+/* Now on its own line, the two it is compared with side by side below it. */
+@media (max-width: 559px) {
+  .thing__life--you {
+    grid-column: 1 / -1;
+  }
+}

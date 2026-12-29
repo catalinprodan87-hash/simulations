@@ -477,6 +477,16 @@
       "note": "From 60. No yearly rate is published. In Romania 2,280 widowed people married in 2024 (source eurostat-marriages-previous-status-ro), 0.13% of the 1.8 million widowed, and 1,376 never-married people of 60 or over (source eurostat-first-marriages-ro), 0.4% of them; stocks from the 2021 census (source eurostat-census-marital-ro-2021). Low: marriages only. Middle: about twice that, for couples who do not marry. High: the most that fits the census, where the share living with a partner falls from 63% at 60-64 to 52% at 70-74 (source eurostat-census-family-region-2021)."
     },
     {
+      "id": "ordinary.leaveParents",
+      "low": 5,
+      "mid": 12,
+      "high": 25,
+      "confidence": "speculative",
+      "source": "eurostat-parents-home-ro",
+      "assumption": "a-life-leave-parents",
+      "note": "Only for those who could pay the usual rent; moving in with a partner is separate. No yearly rate is published. Living with parents in Romania, average of 2022 to 2025: 74% at 20-24 and 47% at 25-29, 37% at 25-34 (source eurostat-parents-home-ro), so about 27% at 30-34; in the 2021 census 12% at 35-39 and 9% at 40-44 (source eurostat-census-family-region-2021). In a small simulation from 18, with 6.5% a year finding a partner, 11% fits the survey ages best and 14 to 17% the fall from 22 to 40. At 12% it gives 73, 45, 26, 16 and 10%. Low and high: fits to other ages and tables, which reach from 4% to over 40%."
+    },
+    {
       "id": "act.sport.hours",
       "low": 1.5,
       "mid": 2.5,
@@ -942,6 +952,20 @@
       "publisher": "Eurostat",
       "year": 2026,
       "url": "https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_04/default/table"
+    },
+    {
+      "id": "eurostat-parents-home-ro",
+      "title": "Young adults living with their parents by age and sex: Romania 2022-2025 (ilc_lvps08)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvps08/default/table"
+    },
+    {
+      "id": "eurostat-parents-home-work-ro",
+      "title": "Young adults living with their parents by economic status: Romania 2022-2025 (ilc_lvps09)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvps09/default/table"
     }
   ],
   "assumptions": [
@@ -1043,6 +1067,17 @@
       ],
       "text": "People who keep up running or similar twice a week have about 11% less risk of a long-lasting illness.",
       "reasoning": "Trials draw lots, so they are not misled by healthier people choosing to exercise. The two best trial results are far apart: 18% less walking disability in people of 70-89 who already had some limits [life-trial-2014], and 4% fewer deaths, not statistically certain, in 29 trials of more than a year, with no fall in new heart disease [ballin-2021]. The middle is taken. It may be too low for people who really keep it up, because trials also count those who stop, and too high for younger people, for whom no trial measures this. Injuries are not counted separately."
+    },
+    {
+      "id": "a-life-leave-parents",
+      "theme": "way-of-living",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Of adults who live with their parents and could pay the usual rent, about 12% a year move out to live alone.",
+      "reasoning": "The rate is set with a simulation, not measured. People start at 18 with their parents, find a partner at 6.5% a year, and can pay when they work and earn at least about 1,000 euros a month: usual rent of 545 plus 460 for basic costs and energy. At any age from 25 about 3 in 10 of those still at home can. In Romania 72 to 80% of people of 25-34 living with their parents work full time [eurostat-parents-home-work-ro], but many earn less than that. The survey and the census do not agree: 47% against 33% live with their parents at 25-29 [eurostat-parents-home-ro] [eurostat-census-family-region-2021]. In Bucharest-Ilfov the census has 22% at 25-29 and 7% at 40-44, partly because many people move there without their parents, so the national shares are used. The result depends little on the rate above 15%, because those who stay are then mostly people who cannot pay. People who move back to their parents are not counted, so the rate is net of them. Each table shows people of different ages in one year, not the same people getting older."
     }
   ]
 }
