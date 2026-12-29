@@ -40,8 +40,13 @@ export function Create({ simId, sim }: { simId: string; sim: SimulationData }) {
     heading.current?.focus({ preventScroll: true });
   }, [screen]);
 
+  // A list of what matters, even an empty one, records that the last question has been seen.
   const goTo = (id: QuestionId, draft: Draft = s.draft) =>
-    updateSession(simId, { stage: 'questions', question: indexOf(id), draft });
+    updateSession(simId, {
+      stage: 'questions',
+      question: indexOf(id),
+      draft: id === 'matters' ? { ...draft, matters: draft.matters ?? [] } : draft,
+    });
 
   if (s.stage === 'start') {
     return (
@@ -51,7 +56,7 @@ export function Create({ simId, sim }: { simId: string; sim: SimulationData }) {
         heading={heading}
         hasDraft={Object.keys(s.draft).length > 0}
         onCreate={() => goTo('gender', {})}
-        onSurprise={() => goTo('matters', randomCharacter())}
+        onSurprise={() => goTo('matters', { ...randomCharacter(), surprised: true })}
         onContinue={() => goTo(firstOpen(s.draft))}
       />
     );
@@ -73,7 +78,7 @@ export function Create({ simId, sim }: { simId: string; sim: SimulationData }) {
         onAnswer={(draft) => {
           // Someone who has been to the last question is changing one answer: go back there, unless more is now needed.
           const after = asked(draft);
-          const next = draft.matters?.length ? firstOpen(draft) : after[after.findIndex((q) => q.id === question.id) + 1].id;
+          const next = draft.matters ? firstOpen(draft) : after[after.findIndex((q) => q.id === question.id) + 1].id;
           goTo(next, draft);
         }}
         onChange={(id) => goTo(id)}

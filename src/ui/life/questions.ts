@@ -2,7 +2,8 @@
 import { MATTERS, MAX_MATTERS, WORKS, WORK_KINDS } from '../../life/types';
 import type { Character, Gender, Matter, Tenure, Work, WorkKind } from '../../life/types';
 
-export type Draft = Partial<Character>;
+/** The answers so far. `surprised`: the person came from "Surprise me" and is new to the reader. */
+export type Draft = Partial<Character> & { surprised?: boolean };
 
 export type Question = { id: QuestionId; title: string };
 export type QuestionId =
@@ -57,6 +58,7 @@ export const WORK_KIND_OPTIONS: Option<WorkKind>[] = WORK_KINDS.map((w) => ({ va
  * and €5,500 (over €4,500).
  */
 export const PAY_RANGES: Option<number>[] = [
+  { value: 0, label: 'Nothing' },
   { value: 400, label: 'Under €500' },
   { value: 650, label: '€500 to €800' },
   { value: 1000, label: '€800 to €1,200' },
@@ -65,7 +67,6 @@ export const PAY_RANGES: Option<number>[] = [
   { value: 3650, label: '€2,800 to €4,500' },
   { value: 5500, label: 'Over €4,500' },
 ];
-export const PARTNER_PAY_RANGES: Option<number>[] = [{ value: 0, label: 'Nothing' }, ...PAY_RANGES];
 
 /*
  * Euros. The middle of each range is stored; the ends are stored as €0 (almost nothing) and €120,000 (over €80,000).

@@ -34,8 +34,8 @@ export function randomCharacter(random: () => number = Math.random): Character {
   }
 
   const pay =
-    work === 'student' ? pick([400, 400, 650])
-    : work === 'looking' ? pick([400, 650])
+    work === 'student' ? pick([0, 400, 400, 650])
+    : work === 'looking' ? pick([0, 400, 650])
     : work === 'retired' ? pick([400, 650, 650, 1000, 1500])
     : pick([650, 1000, 1000, 1500, 1500, 2300, 2300, 3650, 5500]);
 

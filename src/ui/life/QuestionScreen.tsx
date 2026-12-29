@@ -4,7 +4,7 @@ import { MAX_MATTERS, type Matter } from '../../life/types';
 import { Summary } from './Summary';
 import {
   GENDER_OPTIONS, HOME_OPTIONS, HOUSEHOLD_OPTIONS, MATTER_OPTIONS, MAX_AGE, MAX_CHILDREN, MAX_CHILD_AGE, MIN_AGE,
-  MIN_PARENT_GAP, PARENTS_OPTIONS, PARTNER_PAY_RANGES, PAY_RANGES, SAVINGS_RANGES, WORK_KIND_OPTIONS, WORK_OPTIONS,
+  MIN_PARENT_GAP, PARENTS_OPTIONS, PAY_RANGES, SAVINGS_RANGES, WORK_KIND_OPTIONS, WORK_OPTIONS,
   answered, householdOf, oldestChildAt, validAge, validChildAge, withHousehold,
   type Draft, type Option, type Question, type QuestionId,
 } from './questions';
@@ -41,6 +41,14 @@ function hintFor(id: QuestionId, draft: Draft): string | undefined {
   }
 }
 
+/* Every number the life uses can be traced, so say what is taken from a range, and from the open ends. */
+const PAY_NOTE = 'The game uses the middle of your range: €400 for under €500, €5,500 for over €4,500.';
+const RANGE_NOTES: Partial<Record<QuestionId, string>> = {
+  pay: PAY_NOTE,
+  partnerPay: PAY_NOTE,
+  savings: 'The game uses the middle of your range: €120,000 for over €80,000.',
+};
+
 export function QuestionScreen(props: Props) {
   const { question, number, total, draft, heading, onBack } = props;
   const hint = hintFor(question.id, draft);
@@ -63,6 +71,7 @@ export function QuestionScreen(props: Props) {
         {question.title}
       </h1>
       {hint && <p className="create__hint">{hint}</p>}
+      {RANGE_NOTES[question.id] && <p className="create__note">{RANGE_NOTES[question.id]}</p>}
       <Answer {...props} />
     </main>
   );
@@ -90,7 +99,7 @@ function Answer(props: Props) {
       );
     case 'partnerPay':
       return (
-        <Choices options={PARTNER_PAY_RANGES} chosen={draft.partnerPay}
+        <Choices options={PAY_RANGES} chosen={draft.partnerPay}
           onPick={(partnerPay) => onAnswer({ ...draft, partnerPay })} />
       );
     case 'children': return <ChildrenAnswer {...props} />;
@@ -321,9 +330,11 @@ function MattersAnswer({ draft, onDraft, onDone, onChange }: Props) {
     const next = picked.includes(m) ? picked.filter((x) => x !== m) : [...picked, m];
     onDraft({ ...draft, matters: next });
   };
+  const summary = <Summary draft={draft} onChange={onChange} />;
+  // A surprise person is new to the reader, so comes first; your own answers are only there to check.
   return (
     <>
-      <Summary draft={draft} onChange={onChange} />
+      {draft.surprised && summary}
       <div className="create__options create__options--grid" role="group" aria-labelledby="create-question">
         {MATTER_OPTIONS.map((o) => {
           const on = picked.includes(o.value);
@@ -341,6 +352,7 @@ function MattersAnswer({ draft, onDraft, onDone, onChange }: Props) {
       <button type="button" className="create__go" disabled={!picked.length} onClick={once(onDone)}>
         Choose your future
       </button>
+      {!draft.surprised && summary}
     </>
   );
 }

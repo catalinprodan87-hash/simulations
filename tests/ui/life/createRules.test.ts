@@ -33,7 +33,7 @@ describe('the list of questions', () => {
   });
 
   it('stores the middle of each range', () => {
-    expect(PAY_RANGES.map((r) => r.value)).toEqual([400, 650, 1000, 1500, 2300, 3650, 5500]);
+    expect(PAY_RANGES.map((r) => r.value)).toEqual([0, 400, 650, 1000, 1500, 2300, 3650, 5500]);
     expect(SAVINGS_RANGES.map((r) => r.value)).toEqual([0, 1000, 6000, 20000, 55000, 120000]);
   });
 });
@@ -73,7 +73,8 @@ function check(c: Character) {
   if (c.work === 'retired') expect(c.age).toBeGreaterThanOrEqual(60);
   if (c.age >= 70) expect(c.work).toBe('retired');
   expect(PAY_RANGES.map((r) => r.value)).toContain(c.pay);
-  if (c.partner) expect([0, ...PAY_RANGES.map((r) => r.value)]).toContain(c.partnerPay);
+  if (c.pay === 0) expect(['looking', 'student']).toContain(c.work);
+  if (c.partner) expect(PAY_RANGES.map((r) => r.value)).toContain(c.partnerPay);
   else expect(c.partnerPay).toBe(0);
   expect(c.children.length).toBeLessThanOrEqual(5);
   for (const k of c.children) {
@@ -106,6 +107,7 @@ describe('randomCharacter', () => {
     expect(new Set(people.map((p) => p.work)).size).toBe(WORKS.length);
     expect(people.some((p) => p.partner && p.children.length > 0)).toBe(true);
     expect(people.some((p) => p.home === 'parents')).toBe(true);
+    expect(people.some((p) => p.pay === 0)).toBe(true);
   });
 
   it('holds at both ends of the random numbers', () => {

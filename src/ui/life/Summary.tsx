@@ -1,7 +1,7 @@
 /* Who this is, in plain words, on the last question. Each underlined part opens its question. */
 import { Link } from 'react-router-dom';
 import {
-  PARTNER_PAY_RANGES, PAY_RANGES, SAVINGS_RANGES, WORK_KIND_OPTIONS, householdOf,
+  PAY_RANGES, SAVINGS_RANGES, WORK_KIND_OPTIONS, householdOf,
   type Draft, type Household, type Option, type QuestionId,
 } from './questions';
 
@@ -68,10 +68,16 @@ export function Summary({ draft, onChange }: { draft: Draft; onChange: (id: Ques
         {work === 'looking'
           ? part('work', `are looking for work (${lower(label(WORK_KIND_OPTIONS, draft.lastWork!))})`)
           : part('work', WORK_PHRASES[work])}
-        . Each month {part('pay', lower(label(PAY_RANGES, pay)))} comes in for you, after tax. You live{' '}
+        .{' '}
+        {pay === 0 ? (
+          <>{part('pay', 'Nothing')} comes in for you each month.</>
+        ) : (
+          <>Each month {part('pay', lower(label(PAY_RANGES, pay)))} comes in for you, after tax.</>
+        )}{' '}
+        You live{' '}
         {part('household', HOUSEHOLD_PHRASES[household])}.
         {draft.partner && draft.partnerPay !== undefined && (
-          <> Your partner brings in {part('partnerPay', lower(label(PARTNER_PAY_RANGES, draft.partnerPay)))}.</>
+          <> Your partner brings in {part('partnerPay', lower(label(PAY_RANGES, draft.partnerPay)))}.</>
         )}
         {kids.length > 0 && (
           <> Your {kids.length === 1 ? 'child is' : 'children are'} {part('children', list(kids))}.</>

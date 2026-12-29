@@ -251,6 +251,73 @@ const DONE = {
   home: 'rent' as const, savings: 1000, parentsAlive: 2 as const,
 };
 
+describe('money', () => {
+  it('takes "Nothing" as own pay and says it in plain words', async () => {
+    updateSession(ID, { stage: 'questions', question: 3, draft: { ...DONE, matters: ['money'] } });
+    const u = user();
+    show();
+    await press(u, 'Nothing');
+    expect(getSession(ID).draft.pay).toBe(0);
+    expect(screen.getByRole('region', { name: 'This is you' })).toHaveTextContent('Nothing comes in for you each month.');
+  });
+
+  it('says which number the game takes from a range', () => {
+    const at = (question: number) => {
+      act(() => updateSession(ID, { stage: 'questions', question, draft: { ...DONE, partner: true } }));
+    };
+    at(3);
+    show();
+    const pay = 'The game uses the middle of your range: €400 for under €500, €5,500 for over €4,500.';
+    expect(screen.getByText(pay)).toBeInTheDocument();
+    at(5);
+    expect(screen.getByText(pay)).toBeInTheDocument();
+    at(8);
+    expect(screen.getByText('The game uses the middle of your range: €120,000 for over €80,000.')).toBeInTheDocument();
+  });
+});
+
+describe('order on the last question', () => {
+  const before = (a: Element, b: Element) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+  const summaryFirst = () =>
+    before(screen.getByRole('region', { name: 'This is you' }), screen.getByRole('button', { name: 'Money' }));
+
+  it('is matters first for someone who answered, also after changing an answer', async () => {
+    updateSession(ID, { stage: 'questions', question: 9, draft: { ...DONE, parentsAlive: undefined } });
+    const u = user();
+    show();
+    await press(u, 'Both');
+    expect(summaryFirst()).toBe(false);
+    expect(
+      before(screen.getByRole('button', { name: 'Choose your future' }), screen.getByRole('region', { name: 'This is you' })),
+    ).toBe(true);
+    await u.click(screen.getByRole('link', { name: '40, change' }));
+    await u.type(screen.getByRole('spinbutton'), '{Enter}');
+    expect(summaryFirst()).toBe(false);
+  });
+
+  it('is the summary first after "Surprise me", also after leaving, coming back and changing an answer', async () => {
+    const u = user();
+    const first = show();
+    await press(u, 'Surprise me with a character');
+    expect(summaryFirst()).toBe(true);
+    first.unmount();
+    show();
+    expect(summaryFirst()).toBe(true);
+    await u.click(screen.getByRole('link', { name: /^a (wo)?man, change|^of another gender, change/ }));
+    await press(u, 'Man');
+    expect(summaryFirst()).toBe(true);
+  });
+
+  it('lets "Surprise me" leave nothing extra in the character', async () => {
+    const u = user();
+    show();
+    await press(u, 'Surprise me with a character');
+    await press(u, 'Choose your future');
+    await press(u, /Fractured/);
+    expect('surprised' in getSession(ID).life!.character).toBe(false);
+  });
+});
+
 describe('back', () => {
   it('keeps the answers, and leaves the questions for the welcome page', async () => {
     const u = user();
