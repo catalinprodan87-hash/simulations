@@ -528,12 +528,12 @@
     {
       "id": "cost.savedShare",
       "low": 0,
-      "mid": 20,
-      "high": 60,
+      "mid": 7,
+      "high": 28,
       "confidence": "speculative",
-      "source": "eurostat-median-saving-2020",
+      "source": "eurostat-household-placements-2025",
       "assumption": "a-life-saved-share",
-      "note": "The median employee saved 9.1% of income in 2020 (source eurostat-median-saving-2020); with half of income left after basic costs that is 18%, rounded to 20. High: the best-off fifth saved 33% (source eurostat-median-saving-income-2020), with 55% left: 60. Low: households as a whole saved -0.4% in 2025 (source eurostat-saving-rate-2025)."
+      "note": "Money that stays saved. Households added cash, deposits, securities, listed shares, funds and life insurance worth 5.2% of their income a year on average, 2019 to 2025, between 2.5 and 7.8% (source eurostat-household-placements-2025) (source eurostat-household-accounts-2025). In the life model 7, with 28 for one person in ten and 0 for another, gives 5.3% for all together and 3% for the middle worker; 20 and 60 gave 14% and 9%. The 9% of income that the median employee did not spend in 2020 (source eurostat-median-saving-2020) also pays for cars, big repairs and weddings, which the model does not have. The saving rate of -0.4% (source eurostat-saving-rate-2025) is not used: in the same accounts households borrow 125 billion lei net in 2025 and add 104 billion net, a gap of 21% of income."
     },
     {
       "id": "cost.inflation",
@@ -1381,13 +1381,23 @@
     },
     {
       "id": "ordinary.buy",
-      "low": 9,
-      "mid": 19,
-      "high": 30,
+      "low": 20,
+      "mid": 30,
+      "high": 45,
       "confidence": "speculative",
-      "source": "ancpi-bucharest-2025",
+      "source": "ancpi-bucharest-year-2025",
       "assumption": "a-life-buyers",
-      "note": "Tenants who could pay for a home and buy one in a year. Units sold: 30,000 from May to December 2025 (source ancpi-bucharest-2025) = 45,000 a year; x 0.75 homes x 0.5 bought by people without one x 1.7 adults = 29,000 of about 530,000 adults who rent or live with parents = 5.4%, less for buyers from outside: 4%. In the life model 20 to 23% of tenants have the deposit and the income for the loan. 4 / 21.5 = 19%. Low: 2 / 23 = 9%. High: 6 / 20 = 30%. Read in a search extract, not at the source: (source ancpi-bucharest-2025)."
+      "note": "People without a home who could pay for one and buy it in a year. 46,321 units sold in Bucharest in 2025 (source ancpi-bucharest-year-2025) x 0.75 homes x 0.5 bought by people without one x 1.7 adults = 29,500; a quarter less for buyers from outside = 22,100 of about 530,000 adults who rent or live with parents = 4.2%. About 31% of first-time buyers in England had help from family (source english-housing-survey-2025), which the model does not have: 4.2 x 0.69 = 2.9% buy on their own. In the life model 9.1% of these people can pay in a year, with the lower savings used now: 2.9 / 9.1 = 32%, rounded to 30. Low: 14.5% could pay with the higher savings used before, 2.9 / 14.5 = 20%. High: 2.9 / 6.5 = 45%, because buyers leave the group. Read in a search extract, not at the source: (source ancpi-bucharest-year-2025) (source english-housing-survey-2025)."
+    },
+    {
+      "id": "ordinary.leaveParents",
+      "low": 5,
+      "mid": 12,
+      "high": 25,
+      "confidence": "speculative",
+      "source": "eurostat-parents-home-ro",
+      "assumption": "a-life-leave-parents",
+      "note": "Only for those who could pay the usual rent; moving in with a partner is separate. No yearly rate is published. Living with parents in Romania, average of 2022 to 2025: 74% at 20-24 and 47% at 25-29, 37% at 25-34 (source eurostat-parents-home-ro), so about 27% at 30-34; in the 2021 census 12% at 35-39 and 9% at 40-44 (source eurostat-census-family-region-2021). In a small simulation from 18, with 6.5% a year finding a partner, 11% fits the survey ages best and 14 to 17% the fall from 22 to 40. At 12% it gives 73, 45, 26, 16 and 10%. Low and high: fits to other ages and tables, which reach from 4% to over 40%."
     },
     {
       "id": "ordinary.abroadUnder40",
@@ -1853,13 +1863,23 @@
     },
     {
       "id": "act.abroad.typicalPay",
-      "low": 1640,
-      "mid": 1850,
-      "high": 2040,
+      "low": 1770,
+      "mid": 2000,
+      "high": 2300,
       "confidence": "estimate",
       "source": "eurostat-net-earnings-2025",
       "assumption": "a-life-abroad-pay",
-      "note": "Net pay of a single person, 2025, by where Romanians live: 19,120 euros a year on 50% of the average wage there and 23,770 on 67% (source eurostat-net-earnings-2025); per month and plus 3% for 2026: 1,640 and 2,040. What Romanians earn before tax: in Germany the median is 2,762 a month (source iw-pay-nationality-2026), 57% of the average wage of 58,008 a year; in Italy permanent employees from outside the EU get 21,711 a year (source italy-foreign-workers-2026), 54%; in Spain workers from other EU countries earn 7.7% less than the average (source ine-pay-nationality-2022) of 29,540 (source ine-pay-2024), 78%, a mean with richer nationalities in it. By where Romanians live about 60%: 1,640 + 10 / 17 x 400 = 1,875, rounded down to 1,850. The figures for Romanians and foreigners were read in a search extract, not at the source."
+      "note": "Full-time median pay before tax as a share of the mean, 2022: Germany 3,469 (source eurostat-pay-quantiles-2022) of 3,652 (source eurostat-mean-pay-2022), Italy 2,259 of 2,583, Spain 2,000 of 2,247. Times median income of citizens of other EU countries against nationals, 2025: 0.80, 0.71 and 0.83 (source eurostat-income-citizenship-2025). That gives 76%, 62% and 74% of the average wage. For Germany the median of Romanians is used instead, 2,762 a month in 2024 (source iw-pay-nationality-2026), 60% with 4.4% growth to 2025 (source eurostat-full-time-pay-2025). After tax (source eurostat-net-earnings-2025) and with the rise in wages of 2026, 2% to 4% (source eurostat-wage-index-2026): Germany 2,050, Italy 1,750, Spain 1,800, France 2,130, Austria 2,780, Belgium 2,690, Netherlands 3,340, Ireland 3,340; by where Romanians live 2,010, rounded to 2,000. Low: Romanians trail other EU citizens everywhere as in Germany, 0.60 / 0.76, 1,770. High: no such gap, weighted by where Romanians moved in 2023 and 2024 (source eurostat-romanians-moving-2024), 2,300. Income is per household member, so it stands in for pay. The German median was read in a search extract, not at the source."
+    },
+    {
+      "id": "act.abroad.payGrowth",
+      "low": 0,
+      "mid": 0.2,
+      "high": 0.6,
+      "confidence": "estimate",
+      "source": "eurostat-net-pay-west-2025",
+      "assumption": "a-life-abroad-pay",
+      "note": "Net pay of a single person on 67% of the average wage, 2015 to 2025 (source eurostat-net-pay-west-2025), after consumer prices (source eurostat-prices-west-2025), % a year: Germany 0.9, Italy -0.1, Spain -0.4, France -0.1, Austria 0.6, Belgium 0.4, Netherlands 0.8, Ireland 2.1; by where Romanians live 0.22, and 0.24 on the average wage. The series starts anew in 2024, so the step from 2023 to 2024 is taken from average full-time pay (source eurostat-full-time-pay-2025), for the Netherlands from prices. Check: full-time pay before tax rose 0.1 a year. Low and high: that pay before tax over every ten years from 1996-2006 to 2015-2025, without the Netherlands (no figures), gave 0.0 to 0.6. That pay there goes on like this to 2040 is assumed."
     },
     {
       "id": "act.abroad.payPass",
@@ -1875,11 +1895,11 @@
       "id": "act.abroad.paySpread",
       "low": -20,
       "mid": 0,
-      "high": 40,
+      "high": 30,
       "confidence": "speculative",
       "source": "eurostat-pay-quantiles-2022",
       "assumption": "a-life-abroad-pay",
-      "note": "Middle: the typical pay itself. Low: a tenth of all full-time employees there earned less than 49% of the average wage in 2022 (source eurostat-pay-quantiles-2022), which is 1,640 net, 11% below 1,850; migrants are more often in the lowest-paid jobs, so 20% below. High: the net pay on the average wage there, 2,730 euros (source eurostat-net-earnings-2025), is 48% above 1,850; part of that comes from people's own position, which is counted separately, so 40%. No spread for Romanians alone was found."
+      "note": "Middle: the typical pay itself. Low: a tenth of all full-time employees there earned less than 49% of the average wage in 2022 (source eurostat-pay-quantiles-2022), which is 1,640 net, 18% below 2,000; migrants are more often in the lowest-paid jobs, so 20% below. High: the net pay on the average wage there, 2,730 euros (source eurostat-net-earnings-2025), is 37% above 2,000; part of that comes from people's own position, which is counted separately, so 30%. No spread for Romanians alone was found."
     },
     {
       "id": "act.abroad.living",

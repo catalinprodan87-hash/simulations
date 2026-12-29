@@ -4,6 +4,7 @@ import { actionTitle, optionsIn } from '../../life/actions';
 import type { LivesClient } from '../../life/livesClient';
 import type { ActionId } from '../../life/numbers';
 import type { Choices, Life, LifeContext, LifeView, Ref } from '../../life/types';
+import { numbers, plain } from '../../life/words';
 import { Choose, Legend, OtherChange, SuggestedChange } from './ChangeCard';
 import { questionKey, useSuggestions } from './changeResults';
 import { OwnWords } from './OwnWords';
@@ -38,9 +39,10 @@ export function Suggestions(props: SuggestionsProps) {
 }
 
 function Changes(props: SuggestionsProps) {
-  const { life, contexts, future, choices, year, view, chosen, note, onChoose, onNote } = props;
+  const { life, contexts, future, choices, year, view, chosen, note, onChoose, onNote, onWhere } = props;
   const [answer, again] = useSuggestions(props, future);
   const [how, setHow] = useState(false);
+  const { 'act.together.keepsUp': keepsUp, 'act.habit.keepsLater': keepsLater } = contexts[future].numbers;
   const [open, setOpen] = useState<'own' | 'others' | null>(null);
   const key = questionKey(props, future);
   const options = useMemo(() => optionsIn(life, contexts[future], choices, year), [key, contexts]);
@@ -78,10 +80,27 @@ function Changes(props: SuggestionsProps) {
       <div className="changes__key">
         <Legend />
         <button type="button" className="change__link" aria-expanded={how} aria-controls="changes-how" onClick={() => setHow(!how)}>How is this counted?</button>
-        <p id="changes-how" hidden={!how}>
-          Every change is tried on 100 lives like yours: the same life and luck with and without it, until 2040, compared by what matters to you. Chance plays
-          a part, so a difference of less than about 10 lives between two changes says little.
-        </p>
+        <div id="changes-how" className="changes__how" hidden={!how}>
+          <p>
+            Every change is tried on 100 lives like yours: the same life and luck with and without it, until 2040, compared by what matters to you. Chance
+            plays a part, so a difference of less than about 10 lives between two changes says little.
+          </p>
+          <p>
+            The result is the average over all the years left to 2040, so something that lasts only a short time counts for less when many years are left.
+          </p>
+          {keepsUp && keepsLater && (
+            <>
+              <p>
+                Weekly habits also end: of 100 who start one evening a week for family, about {plain(keepsUp.mid)} still do after a year. After that, about{' '}
+                {plain(keepsLater.mid)} of every 100 go on for each further year; the same goes for a club or exercise.
+              </p>
+              <button type="button" className="change__link"
+                onClick={() => onWhere('How is this counted?', numbers('act.together.keepsUp', 'act.habit.keepsLater'))}>
+                Where do these numbers come from?
+              </button>
+            </>
+          )}
+        </div>
       </div>
 
       <div ref={place} className="changes__place" aria-busy={!answer} style={answer ? undefined : { minHeight: height }}>
@@ -97,7 +116,7 @@ function Changes(props: SuggestionsProps) {
             <button type="button" className="change__link" onClick={again}>Try again</button>
           </p>
         ) : suggested.length === 0 ? (
-          <p>For what matters to you, no change helps more lives than it hurts this year.</p>
+          <p>No change clearly helps more lives than it hurts this year.</p>
         ) : (
           <ul className="changes__list">
             {suggested.map((s) => <SuggestedChange key={`${key} ${s.id}`} suggestion={s} of={props} />)}

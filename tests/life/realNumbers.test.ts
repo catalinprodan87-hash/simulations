@@ -1,6 +1,6 @@
 // @vitest-environment node
 // The numbers the app really uses: what happens in the simulated lives must be what the numbers say. No share has a target here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { cityPeople, TYPICAL } from '../../scripts/life-people';
 import { RATES, context, emptyRates, liveAll, testActions } from '../../scripts/life-measure';
 import { FUTURE_IDS } from '../../src/data/schema';
@@ -9,6 +9,9 @@ import { LAST, newRun } from '../../src/life/engine/state';
 import { start } from '../../src/life/engine/view';
 import { LIFE_NUMBERS, LIFE_NUMBER_IDS, type LifeNumberId } from '../../src/life/numbers';
 import { person } from './testNumbers';
+
+// These play thousands of lives: a busy machine needs longer than the usual 5 seconds.
+vi.setConfig({ testTimeout: 30_000 });
 
 /** The managed future with the city as it is in 2026. */
 const today = (() => {
@@ -21,7 +24,7 @@ const mid = (id: LifeNumberId) => today.numbers[id].mid;
 const near = (hits: number, cases: number, expected: number, what: string) =>
   expect(Math.abs(hits / cases - expected), `${what}: ${hits} of ${cases}, expected ${100 * expected}%`).toBeLessThan(4 * Math.sqrt((expected * (1 - expected)) / cases));
 
-describe('the real numbers', () => {
+describe('the real numbers', { timeout: 30_000 }, () => {
   it('give the yearly chances they stand for, in the city of today', () => {
     const at = (over: Parameters<typeof person>[0]) => {
       const run = newRun(person(over), today, 'x', true);

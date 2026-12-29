@@ -36,7 +36,7 @@ export function shortCosts(id: ActionId, view: LifeView, ctx: LifeContext): stri
     case 'check': return money('act.check.cost');
     case 'save': return `living on about ${percent(n('act.save.cut'))} less`;
     case 'side': return `${money('act.side.cost')} and ${hours('act.side.hours')}`;
-    case 'abroad': return `${money('act.abroad.cost')}${job ? ', your job here' : ''}, far from family`;
+    case 'abroad': return `${money('act.abroad.cost')}${job ? ', your job here' : ''}, ${view.home.tenure === 'parents' ? 'rent to pay' : 'higher costs'} there`;
     case 'back': return `${money('act.back.cost')}${job ? ' and your job there' : ''}`;
     case 'hobby': return `${money('act.hobby.cost')} and ${hours('act.hobby.hours', 'free ')}`;
   }

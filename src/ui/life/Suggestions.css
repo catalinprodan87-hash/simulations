@@ -50,6 +50,12 @@
   flex-direction: column;
 }
 
+.changes__how:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 /* The outlines of three cards, as high as real ones on a phone until the height of those is known. */
 .changes__wait {
   flex: 1;

@@ -16,6 +16,7 @@ export function start(run: Run): State {
     i: 0,
     age: c.age,
     level: 1,
+    levelAbroad: 1,
     alive: true,
     abroad: false,
     yearsAbroad: 0,

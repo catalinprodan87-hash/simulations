@@ -118,6 +118,7 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
   if (diesAt) s.alive = false;
 
   retire(run, s, say);
+  leaveParents(run, s, i, say);
 
   endHabits(run, s, i, did, say);
 
@@ -296,6 +297,20 @@ function meetPartner(run: Run, s: State, i: number, age: number, say: Say | unde
   say?.('metPartner', true, `You meet someone and move in together${leaves ? ' in a rented flat' : ''}; ${money}.`, [...numbers(partnerId(age), 'ordinary.partnerWorks', `pay.${kind}`, ...(leaves ? (['rent.titan'] as const) : []))]);
 }
 
+/**
+ * Someone who still lives with their parents moves out to a rented flat, when what comes in would cover the usual rent, energy and basic
+ * costs there. Like meeting a partner it is chance, for the reader too: no choice in the app stands for it.
+ */
+function leaveParents(run: Run, s: State, i: number, say: Say | undefined) {
+  if (s.tenure !== 'parents' || run.d('leaveParents', i) >= run.n('ordinary.leaveParents') / 100) return;
+  const out = { ...s };
+  toRent(out);
+  const month = moneyOf(run, out, s.i);
+  if (month.left < 0) return;
+  toRent(s);
+  say?.('movedOut', true, `You move out of your parents' home and rent a flat for ${about(month.home)} a month.`, [...numbers('ordinary.leaveParents', 'rent.titan', 'cost.adult'), ...city('avgRentEur')]);
+}
+
 /** The change in pay after a birth counts for each birth. */
 function haveChild(run: Run, s: State) {
   const { n } = run;
@@ -400,6 +415,7 @@ function fallIll(run: Run, s: State, i: number, age: number, say: Say | undefine
 function movePay(run: Run, s: State, i: number, say: Say | undefined) {
   const { n, d, ctx } = run;
   s.level *= 1 + averageGrowth(run, i);
+  s.levelAbroad *= 1 + n('act.abroad.payGrowth') / 100;
   const frozen = i > 0 && d('pensionFrozen', i) < n('pay.pensionFrozen') / 100;
   const pension = frozen ? 1 / (1 + n('cost.inflation') / 100) : 1 + Math.max(0, averageGrowth(run, i)) * (n('pay.pensionGrowthPass') / 100);
   if (frozen && (s.status === 'retired' || s.stopped)) say?.('pensionFrozen', false, 'Pensions are not raised this year.', numbers('pay.pensionFrozen', 'cost.inflation'));

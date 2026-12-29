@@ -3,7 +3,7 @@
  *   npm run life:report      (one to two minutes)
  * It plays a fixed set of people through the three futures and writes down what happens to them, next to the numbers put in and to
  * figures known from outside. No share has a target: a person reads the tables and looks for the cause of what seems wrong.
- * What that person found stands between the two marks in the file; the script keeps it as it is.
+ * What that person found, and the list of what the model leaves out, stand between marks in the file; the script keeps them.
  */
 import { fork } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -16,7 +16,10 @@ import { TYPICAL, cityPeople } from './life-people';
 import { RATES, context, emptyRates, liveAll, testActions, type Lived, type Rate, type RateId, type Tested } from './life-measure';
 
 const FILE = 'docs/mankind-2040/life-balance.md';
-const [FROM, TO] = ['<!-- findings: written by a person, kept by the script -->', '<!-- end of findings -->'];
+/** The parts written by a person, with the mark before and after each. */
+const FINDINGS = ['<!-- findings: written by a person, kept by the script -->', '<!-- end of findings -->'] as const;
+const LEFT_OUT = ['<!-- left out: written by a person, kept by the script -->', '<!-- end of left out -->'] as const;
+const keptFrom = (old: string, [from, to]: readonly [string, string]) => `${from}\n${old.includes(from) && old.includes(to) ? old.slice(old.indexOf(from) + from.length, old.indexOf(to)).trim() : 'Not written yet.'}\n${to}`;
 /** Lives per person for what simply happens; actions are always tried over 100. */
 const LIVES = 30;
 const END = YEARS.length - 1;
@@ -189,7 +192,7 @@ const EVENTS: Record<RateId, string> = {
   partner: 'Starts living with a partner (single people)', birth: 'Has a child (couples under 45)',
 };
 
-function write(results: Result[], lean: ReturnType<typeof leansOf>, findings: string): string {
+function write(results: Result[], lean: ReturnType<typeof leansOf>, old: string): string {
   const ctx = context('managed');
   const { people, leftOut } = cityPeople(ctx.numbers);
   const f = (key: string, show: (v: number) => string) => results.map((r) => show(r.facts[key]));
@@ -214,9 +217,11 @@ Nothing here is a target. A share that looks odd is a reason to look at a number
 
 ## Findings
 
-${FROM}
-${findings.trim()}
-${TO}
+${keptFrom(old, FINDINGS)}
+
+## What the model leaves out
+
+${keptFrom(old, LEFT_OUT)}
 
 ## Who was played
 
@@ -257,13 +262,13 @@ ${table(['', ...heads, 'Known'], [
     ['at 45 to 64', ...f('paired45', pct), '64%'],
     ['at 65 and over', ...f('paired65', pct), '46%'],
     ['Own their home in 2040 (2026: ' + pct(results[0].facts.ownStart) + ')', ...f('ownEnd', pct), ''],
-    ['Years in which tenants and people with parents could pay for a home', ...f('couldBuy', pct1), '20 to 23% is what `ordinary.buy` was set with'],
-    ['Tenants and people with parents who buy, a year', ...f('buys', pct1), 'about 4% (sales of 2025)'],
+    ['Years in which tenants and people with parents could pay for a home', ...f('couldBuy', pct1), '9.1% is what `ordinary.buy` was set with'],
+    ['Tenants and people with parents who buy, a year', ...f('buys', pct1), '2.9% without help from family, 4.2% in all (sales of 2025)'],
     ['Lived with parents in 2026 and still do in 2040', ...f('stillWithParents', pct), 'about 10% live with parents at 35 to 44'],
     ['Move abroad a year, not retired', ...f('leaveWorking', pct1), '1.5% under 40, 0.8% at 40 to 59'],
     ['Move abroad a year, retired', ...f('leaveRetired', pct1), 'about 0.2%'],
-    ['Saved in the first year, middle worker, of income', ...f('savingWorker', pct), '9% (Romania 2020)'],
-    ['Saved in the first year, all together, of income', ...f('savingAll', pct), '-0.4% (Romania 2025)'],
+    ['Saved in the first year, middle worker, of income', ...f('savingWorker', pct), '9% not spent (Romania 2020), money later spent on cars and repairs in it'],
+    ['Saved in the first year, all together, of income', ...f('savingAll', pct), '5.2% put into savings of all kinds (Romania, 2019 to 2025)'],
   ])}
 
 ## Money
@@ -346,8 +351,7 @@ if (part) {
   void Promise.all([...FUTURE_IDS.map((id) => ask<Result>(id)), ask<ReturnType<typeof leansOf>>('leans')] as const).then((all) => {
     const lean = all.at(-1) as ReturnType<typeof leansOf>;
     const old = existsSync(FILE) ? readFileSync(FILE, 'utf8') : '';
-    const kept = old.includes(FROM) && old.includes(TO) ? old.slice(old.indexOf(FROM) + FROM.length, old.indexOf(TO)) : 'Not read yet.';
-    writeFileSync(FILE, write(all.slice(0, -1) as Result[], lean, kept));
+    writeFileSync(FILE, write(all.slice(0, -1) as Result[], lean, old));
     console.log(`${FILE} written in ${Math.round((Date.now() - began) / 1000)} seconds, up to ${LAST_YEAR}`);
   });
 }

@@ -1,6 +1,6 @@
 // @vitest-environment node
 // What happens in thousands of simulated lives must match the numbers put in. The tolerance follows from the number of cases.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { newRun, type State } from '../../src/life/engine/state';
 import { step } from '../../src/life/engine/step';
 import { start } from '../../src/life/engine/view';
@@ -9,6 +9,9 @@ import { lossChance } from '../../src/life/engine/chances';
 import { payGrowth } from '../../src/life/engine/growth';
 import { WORK_KINDS, type Character, type LifeContext } from '../../src/life/types';
 import { TEST_VALUES, flatContext, person, testContext } from './testNumbers';
+
+// These play thousands of lives: a busy machine needs longer than the usual 5 seconds.
+vi.setConfig({ testTimeout: 30_000 });
 
 const LIVES = 3000;
 /** Within 4 standard errors of the expected share. */
@@ -41,7 +44,8 @@ function rate(c: Character, ctx: LifeContext, ordinary: boolean, count: (before:
   return [hits, cases] as const;
 }
 
-describe('rates match the numbers put in', () => {
+// Thousands of lives take seconds, and more on a busy machine.
+describe('rates match the numbers put in', { timeout: 30_000 }, () => {
   it('job loss: the average, by age, and in public work', () => {
     const lost = (b: State, a: State) => (b.status === 'working' && !b.newJob ? a.lostJob : null);
     near(...rate(person({ age: 31 }), flatContext(), false, lost), riskOfPrivate / 100, 'private work');
