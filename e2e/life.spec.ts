@@ -113,8 +113,13 @@ test('a life with changes: the end compares, a year can be lived again, Back and
   await expect(dialog.getByRole('listitem')).toHaveText(['2030: Join a neighbourhood club']);
   await dialog.getByRole('button', { name: 'Start again from 2030' }).click();
   await expect(year(page)).toBeFocused();
+  // Choose the first change on offer.
+  const choose = page.locator('.changes__list').getByRole('button', { name: /^Choose/ }).first();
+  await expect(choose).toBeVisible({ timeout: 30_000 });
+  await choose.click();
   await page.getByRole('button', { name: 'Next year' }).click();
   await expect(year(page)).toHaveText('2031, Fractured World');
+  await expect(page.locator('.events__did')).toContainText('Your change in 2030:');
 
   // Leaving and coming back finds the life; the browser's Back button leaves the game.
   await page.goBack();
