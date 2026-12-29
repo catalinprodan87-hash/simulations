@@ -2,22 +2,55 @@
  * What moves each thing that matters, for "Where does this come from?": the numbers of the model, and in plain words what the
  * reader answered themselves. `lived` holds every year from 2026 to the one on show.
  */
-import type { LifeNumberId } from '../../life/numbers';
+import { PLACE_NAMES, type LifeNumberId, type PlaceId } from '../../life/numbers';
 import type { Character, LifeView, Matter, Ref } from '../../life/types';
 import { illnessId } from '../../life/engine/chances';
 import { city, eur, numbers } from '../../life/words';
+import { pensionsFromAbroad } from './lifeWords';
 
 export type Traced = { refs: Ref[]; lines: string[] };
 
 const when = <T>(yes: boolean, ...items: T[]): T[] => (yes ? items : []);
 const ids = (yes: boolean, ...list: LifeNumberId[]) => numbers(...when(yes, ...list));
 
-/** The rent or loan payment they told us still counts: they have not moved since 2026. */
-function ownAnswer(lived: LifeView[], { homePay, home }: Character): boolean {
-  if (homePay === undefined) return false;
-  if (home === 'rent') return lived.every((v) => v.home.tenure === 'rent' && !v.abroad);
-  return home === 'loan' && lived.every((v) => v.home.tenure === 'loan');
+/** They still pay off the loan of 2026: a flat bought since then has a loan of its own. */
+const firstLoan = (lived: LifeView[], c: Character) => c.home === 'loan' && lived.every((v) => v.home.tenure === 'loan' && v.home.spot === 'start');
+
+/** The rent or loan payment they told us still counts. A tenant's goes along to another neighbourhood, in proportion to its rents. */
+function ownAnswer(lived: LifeView[], c: Character): boolean {
+  if (c.homePay === undefined) return false;
+  if (c.home === 'rent') return lived.every((v) => v.home.tenure === 'rent' && !v.abroad);
+  return firstLoan(lived, c);
 }
+
+/** What became of the rent or loan payment they told us, as far as it still says something about today's. */
+function answerWords(lived: LifeView[], c: Character): string[] {
+  if (c.homePay === undefined) return [];
+  const { abroad, home: { tenure, spot, place } } = lived[lived.length - 1];
+  const told = `about ${eur(c.homePay)} a month in 2026`;
+  if (!ownAnswer(lived, c)) {
+    return when(tenure === 'loan' && c.home === 'loan', `The payment you told us, ${told}, was for your loan of that time. This is a new one, from when you bought your flat in ${PLACE_NAMES[place]}.`);
+  }
+  if (tenure === 'loan') return [`Your loan payment is your own answer: ${told}. It is fixed in lei, so inflation makes it smaller.`];
+  if (abroad) return [];
+  const cheaper = spot === 'cheaper' ? ', and the move to a cheaper flat lowered it' : '';
+  if (place === c.place) return [`Your rent is your own answer: ${told}. It moves with rents in the city${cheaper}.`];
+  const [first, now] = [PLACE_NAMES[c.place], PLACE_NAMES[place]];
+  return [`Your rent starts from your own answer: ${told}, in ${first}. For ${now} it is changed in proportion to the usual rents in ${first} and ${now}. It moves with rents in the city${cheaper}.`];
+}
+
+/** The neighbourhoods in which they owned a flat that was sold to pay for the one of today, in order. */
+function soldIn(lived: LifeView[]): PlaceId[] {
+  const { place, tenure } = lived[lived.length - 1].home;
+  if (tenure !== 'loan') return [];
+  let from = lived.length - 1;
+  while (from > 0 && (lived[from - 1].home.tenure === 'loan' || lived[from - 1].home.tenure === 'own')) from--;
+  return [...new Set(lived.slice(from).map((v) => v.home.place))].filter((p) => p !== place);
+}
+
+/** A tenant who took a cheaper flat: the move from the flat of 2026 shows it. After selling or moving out, a rented flat starts at the usual rent. */
+const tookCheaper = (lived: LifeView[]) =>
+  lived.every((v) => v.home.tenure === 'rent' && !v.abroad) && lived[0].home.spot === 'start' && lived[lived.length - 1].home.spot === 'cheaper';
 
 /** What housing and energy cost a month. */
 function housing(lived: LifeView[], c: Character): Traced {
@@ -26,18 +59,15 @@ function housing(lived: LifeView[], c: Character): Traced {
   if (tenure === 'parents' && !abroad) return { refs: numbers('cost.withParents'), lines: [] };
   const own = ownAnswer(lived, c);
   const owner = tenure === 'own' || tenure === 'loan';
-  const today = c.home === 'loan' && lived.every((v) => v.home.tenure === 'loan');
+  const today = firstLoan(lived, c);
+  const sold = soldIn(lived);
   return {
-    lines: when(
-      own,
-      tenure === 'rent'
-        ? `Your rent is your own answer: about ${eur(c.homePay!)} a month in 2026. It moves with rents in the city${spot === 'cheaper' ? ', and the move to a cheaper flat lowered it' : ''}.`
-        : `Your loan payment is your own answer: about ${eur(c.homePay!)} a month in 2026. It is fixed in lei, so inflation makes it smaller.`,
-    ),
+    lines: answerWords(lived, c),
     refs: [
       ...ids(tenure === 'rent' && !abroad && !own, `rent.${view.home.place}`, ...when<LifeNumberId>(children.length > 0, 'rent.family')),
-      ...ids(tenure === 'rent' && !abroad && own && spot === 'cheaper', 'act.smaller.rent'),
-      ...ids(tenure === 'loan' && !own, `price.${view.home.place}`, 'loan.rate', ...(today ? (['loan.leftToday', 'loan.yearsLeft'] as const) : (['loan.deposit', 'loan.years'] as const))),
+      ...ids(tenure === 'rent' && !abroad && own && view.home.place !== c.place, `rent.${c.place}`, `rent.${view.home.place}`),
+      ...ids(tenure === 'rent' && !abroad && spot === 'cheaper' && (own || tookCheaper(lived)), 'act.smaller.rent'),
+      ...ids(tenure === 'loan' && !own, `price.${view.home.place}`, 'loan.rate', ...(today ? (['loan.leftToday', 'loan.yearsLeft'] as const) : (['loan.deposit', 'loan.years', ...sold.map((p) => `price.${p}` as const), ...when<LifeNumberId>(sold.length > 0, 'home.sellFees', 'home.buyFees')] as const))),
       ...ids(tenure === 'loan', 'cost.inflation'),
       ...ids(owner, 'cost.ownHome'),
       ...ids(abroad, 'act.abroad.rent', ...when<LifeNumberId>(owner, 'act.abroad.letFlat', `rent.${view.home.place}`)),
@@ -54,19 +84,29 @@ const growthId = (age: number): LifeNumberId => (age < 30 ? 'pay.growthUnder30' 
 /** The money of a month: what comes in, housing, energy and basic costs. */
 export function moneyRefs(lived: LifeView[], c: Character): Traced {
   const view = lived[lived.length - 1];
-  const { status, side, kind } = view.work;
-  const { partner, children } = view.household;
+  const { status, side, kind, chance, pensionThere } = view.work;
+  const { partner, children, partnerPensionThere } = view.household;
   const { abroad } = view;
   const here = status === 'working' && !abroad;
   const withParents = view.home.tenure === 'parents' && !abroad;
   const home = housing(lived, c);
+  // Stopped by an illness: a pension before its time, with the years here only. What was earned abroad waits for retirement age.
+  const stopped = status === 'out' && chance === 0;
+  const workedThere = lived.some((v) => v.abroad && v.work.status === 'working');
+  const fromAbroad = pensionsFromAbroad(view);
   return {
-    lines: home.lines,
+    lines: [
+      ...home.lines,
+      ...when(stopped && workedThere, 'You also worked abroad. That part of your pension is paid from retirement age on, so it is not in this money yet.'),
+      ...fromAbroad,
+    ],
     refs: [
       ...ids(here, 'pay.growthPass', growthId(view.age), 'pay.yearLuck', 'pay.aiDrag', ...when<LifeNumberId>(!!kind, `exposure.${kind!}`)),
       ...ids(status === 'working' && abroad, 'act.abroad.typicalPay', 'act.abroad.payGrowth', 'act.abroad.payPass', 'pay.countryAverage', 'act.abroad.paySpread'),
-      ...ids(status === 'out', 'pay.benefit', 'pay.benefitMonths'),
-      ...ids(status === 'retired', 'pay.pensionShare', 'pay.pensionGrowthPass'),
+      ...ids(status === 'out' && !stopped, 'pay.benefit', 'pay.benefitMonths'),
+      ...ids(status === 'retired' || stopped, 'pay.pensionShare', 'pay.pensionGrowthPass'),
+      ...ids(((status === 'retired' || stopped) && workedThere) || !!partnerPensionThere, 'pay.pensionYears'),
+      ...ids(!!pensionThere || !!partnerPensionThere, 'pay.pensionYearAbroad', 'act.abroad.typicalPay'),
       ...ids(side, 'act.side.income'),
       ...home.refs,
       ...ids(!withParents || children.length > 0, 'cost.adult'),
@@ -134,6 +174,8 @@ export function meterRefs(matter: Matter, lived: LifeView[], c: Character): Trac
         ...ids(cared && woman, 'child.hoursWoman'),
         ...ids(cared && man, 'child.hoursMan'),
         ...ids(cared && !children.some((k) => k < 7), 'child.olderShare'),
+        // Abroad the average of Bucharest stands in for the trip.
+        ...ids(busy && !abroad, `commute.${view.home.place}`),
         ...(busy ? city('commuteMinutes') : []),
       ]);
     }

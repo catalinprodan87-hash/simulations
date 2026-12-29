@@ -392,7 +392,7 @@ describe('the map', () => {
     await live({ partner: true, partnerPay: 800 });
     button(/^Home/).focus();
     press(/^Home/);
-    expect(screen.getByRole('heading', { name: 'Your home' })).toHaveFocus();
+    expect(screen.getByRole('heading', { name: 'Your home in Titan' })).toHaveFocus();
     const rows = within(screen.getByRole('table', { name: 'Money in a month of 2026' })).getAllByRole('row');
     const amount = Object.fromEntries(rows.map((r) => {
       const [name, value] = [within(r).getByRole('rowheader').textContent!, within(r).getByRole('cell').textContent!];
@@ -400,7 +400,7 @@ describe('the map', () => {
     }));
     expect(amount['Your own income'] + amount['Your partner’s income']).toBe(amount['Comes in']);
     expect(amount['Comes in'] + amount.Housing + amount.Energy + amount['Basic costs']).toBe('Left' in amount ? amount.Left : -amount.Short);
-    fireEvent.keyDown(screen.getByRole('heading', { name: 'Your home' }), { key: 'Escape' });
+    fireEvent.keyDown(screen.getByRole('heading', { name: 'Your home in Titan' }), { key: 'Escape' });
     expect(screen.queryByRole('table')).toBeNull();
     await waitFor(() => expect(button(/^Home/)).toHaveFocus());
   });
@@ -414,6 +414,57 @@ describe('the map', () => {
     expect(screen.getByText('Speculative')).toBeInTheDocument();
     press('Back to 2036');
     expect(screen.getByRole('heading', { name: 'What happened' })).toBeInTheDocument();
+  });
+});
+
+describe('the neighbourhood', () => {
+  const where = () => document.querySelector('.hud__where')!;
+  const rich = { savings: 90_000, homePay: 325 };
+
+  it('stands beside the year, in every year the one of that time', async () => {
+    beginLife(ID, { character: person(rich), seed: 'abc' }, FUTURE);
+    updateSession(ID, { year: 2030, choices: { 2027: 'move-obor' } });
+    show();
+    await screen.findByRole('button', { name: 'Next year' });
+    expect(where()).toHaveTextContent(/You are 39 in Obor$/);
+    press('Look at 2029');
+    press('Look at 2028');
+    expect(where()).toHaveTextContent('in Obor');
+    press('Look at 2027');
+    expect(where()).toHaveTextContent('in Titan');
+  });
+
+  it('without a map the life goes on, and home still opens', async () => {
+    beginLife(ID, { character: person({ ...rich, place: 'rahova' }), seed: 'abc' }, FUTURE);
+    show();
+    expect(await screen.findByText('There is no map of Rahova to show.')).toBeInTheDocument();
+    press('Your home and money');
+    expect(screen.getByRole('heading', { name: 'Your home in Rahova' })).toHaveFocus();
+    press('Back to 2026');
+    press('Next year');
+    expect(year()).toBe(2027);
+  });
+
+  it('is named at the end: now, in 2026, without your changes, in each future and in the story', async () => {
+    beginLife(ID, { character: person({ ...rich, matters: ['home', 'time'] }), seed: 'abc' }, FUTURE);
+    updateSession(ID, { year: 2040, stage: 'end', choices: { 2026: 'move-obor' } });
+    show();
+    expect(await screen.findByRole('heading', { level: 1, name: /You are 49.* in Obor/ })).toBeInTheDocument();
+    expect(screen.getByText('Without your changes you would live in Titan.')).toBeInTheDocument();
+    const row = within(screen.getByRole('region', { name: 'Your 2040 in each future' })).getByRole('row', { name: /^Where you live/ });
+    expect(within(row).getAllByRole('cell').map((c) => c.textContent)).toEqual(['Obor', 'Obor', 'Obor']);
+    const story = screen.getByRole('region', { name: 'Your story' });
+    expect(story).toHaveTextContent('rent a flat in Titan');
+    expect(story).toHaveTextContent('You chose: Move to Obor.');
+  });
+
+  it('a replay where the move cannot be paid stays in the first neighbourhood and says so', async () => {
+    beginLife(ID, { character: person({ savings: 0, pay: 650, homePay: 325 }), seed: 'abc' }, FUTURE);
+    updateSession(ID, { year: 2027, choices: { 2026: 'move-aviatiei' } });
+    show();
+    expect(await screen.findByRole('heading', { name: 'What happened' })).toBeInTheDocument();
+    expect(where()).toHaveTextContent('in Titan');
+    expect(screen.getByRole('region', { name: 'What happened' })).toHaveTextContent(/not possible/i);
   });
 });
 

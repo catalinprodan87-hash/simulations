@@ -9,6 +9,7 @@ import { getHeadlines } from '../../data/query';
 import { actionTitle } from '../../life/actions';
 import { liveTo } from '../../life/engine';
 import { MATTER_LABELS, describe } from '../../life/meters';
+import { PLACE_NAMES } from '../../life/numbers';
 import { againFrom, getSession, lookAt, nextYear, updateSession } from '../../life/session';
 import { beforeYear } from '../../life/choices';
 import type { Choices, LifeView, Matter } from '../../life/types';
@@ -199,7 +200,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
           )}
           <p className="hud__where">
             <strong>{world.title}</strong>
-            <span>You are {view.age}</span>
+            <span className="hud__you"><span>You are {view.age}</span>{' '}<span>in {view.abroad ? 'western Europe' : PLACE_NAMES[view.home.place]}</span></span>
           </p>
           <Link className="game__link hud__leave" to={`/sim/${simId}`}>Leave</Link>
         </div>

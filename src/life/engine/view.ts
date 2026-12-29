@@ -154,11 +154,17 @@ export function viewOf(run: Run, s: State): LifeView {
       pay: m.own,
       lossRisk: s.status === 'working' ? 100 * lossChance(run, s) : null,
       chance: workNextYear(run, s),
+      ...(s.status === 'retired' && s.pensionThere > 0 ? { pensionThere: s.pensionThere } : {}),
       fourDay: s.fourDay,
       remote: s.remote,
       side: s.side,
     },
-    household: { partner: s.partner, partnerPay: m.partner, children: s.kids.map((k) => k.age) },
+    household: {
+      partner: s.partner,
+      partnerPay: m.partner,
+      children: s.kids.map((k) => k.age),
+      ...(s.partnerRetired && s.partnerPensionThere > 0 ? { partnerPensionThere: s.partnerPensionThere } : {}),
+    },
     home: {
       tenure: s.tenure,
       place: s.place,

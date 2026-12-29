@@ -1,13 +1,15 @@
 /* The sentences of the year and 2040 screens: who you are, how a thing changed, and how two lives compare. They state, and never judge. */
 import { LITTLE } from '../../life/engine';
 import { describe, score } from '../../life/meters';
+import { PLACE_NAMES } from '../../life/numbers';
 import type { Hundred, LifeContext, LifeView, Matter, YearRecord } from '../../life/types';
 import { eur, isShort, percent, plain } from '../../life/words';
 import { WORK_PHRASES } from './Summary';
+import { livesIn } from './places';
 
 const COUNTS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 const childrenWords = (n: number) => (n === 1 ? 'a child' : `${COUNTS[n] ?? n} children`);
-const and = (parts: string[]) => (parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`);
+export const and = (parts: string[]) => (parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`);
 
 /** Who shares the home: "with your partner and two children", "on your own". */
 export function household({ household: { partner, children } }: LifeView): string {
@@ -15,16 +17,19 @@ export function household({ household: { partner, children } }: LifeView): strin
   return people.length ? `with ${and(people)}` : 'on your own';
 }
 
+const ownsHome = ({ home }: LifeView) => home.tenure === 'own' || home.tenure === 'loan';
+
 function homeWords(view: LifeView): string {
-  const own = view.home.tenure === 'own' || view.home.tenure === 'loan';
-  if (view.abroad) return `live in western Europe ${household(view)}${own ? ', with a flat of your own in Titan' : ''}`;
+  const own = ownsHome(view);
+  const place = PLACE_NAMES[view.home.place];
+  if (view.abroad) return `live in western Europe ${household(view)}${own ? `, with a flat of your own in ${place}` : ''}`;
   switch (view.home.tenure) {
-    case 'rent': return `rent a flat in Titan, where you live ${household(view)}`;
-    case 'loan': return `live in Titan ${household(view)}, in a flat you are paying off`;
-    case 'own': return `live in Titan ${household(view)}, in a flat you own`;
+    case 'rent': return `rent a flat in ${place}, where you live ${household(view)}`;
+    case 'loan': return `live in ${place} ${household(view)}, in a flat you are paying off`;
+    case 'own': return `live in ${place} ${household(view)}, in a flat you own`;
     case 'parents': {
       const { partner, children } = view.household;
-      return `live with ${and(['your parents', ...(partner ? ['your partner'] : []), ...(children.length ? [childrenWords(children.length)] : [])])} in Titan`;
+      return `live with ${and(['your parents', ...(partner ? ['your partner'] : []), ...(children.length ? [childrenWords(children.length)] : [])])} in ${place}`;
     }
   }
 }
@@ -44,6 +49,9 @@ const STATUS: Record<LifeView['work']['status'], string> = { working: 'you worke
 const TENURE: Record<LifeView['home']['tenure'], string> = { rent: 'you rented', loan: 'you were paying off a flat', own: 'you owned your home', parents: 'you lived with your parents' };
 const SAME = 'As in 2026';
 
+/** The neighbourhood of the home their "own home" is about: someone abroad may still own one here. */
+const homeIn = (view: LifeView) => (view.abroad && !ownsHome(view) ? livesIn(view) : PLACE_NAMES[view.home.place]);
+
 /** How a thing that matters changed since 2026, in a few words. Differences that would round to nothing read as no change. */
 export function sinceStart(matter: Matter, now: LifeView, start: LifeView): string {
   const moved = (a: number, b: number, unit: (v: number) => string) => (unit(a) === unit(b) ? SAME : `${a > b ? 'Up' : 'Down'} from ${unit(b)} in 2026`);
@@ -61,9 +69,13 @@ export function sinceStart(matter: Matter, now: LifeView, start: LifeView): stri
       const d = Math.round(now.free) - Math.round(start.free);
       return d === 0 ? SAME : `${Math.abs(d)} ${Math.abs(d) === 1 ? 'hour' : 'hours'} ${d > 0 ? 'more' : 'fewer'} than in 2026`;
     }
-    case 'home':
-      if (now.home.tenure !== start.home.tenure) return `In 2026 ${TENURE[start.home.tenure]}`;
-      return now.home.tenure === 'loan' ? moved(now.home.owned, start.home.owned, percent) : SAME;
+    case 'home': {
+      // Someone who rents as before, but elsewhere, does not live as in 2026.
+      const there = homeIn(now) === homeIn(start) ? '' : ` in ${homeIn(start)}`;
+      if (now.home.tenure !== start.home.tenure) return `In 2026 ${TENURE[start.home.tenure]}${there}`;
+      const owned = now.home.tenure === 'loan' ? moved(now.home.owned, start.home.owned, percent) : SAME;
+      return !there ? owned : owned === SAME ? `In 2026${there}` : `${owned},${there}`;
+    }
     case 'health':
       return now.health.ill === start.health.ill ? SAME : 'None in 2026';
     default: {
@@ -130,6 +142,11 @@ export function withAndWithout(matter: Matter, mine: LifeView, without: LifeView
   return `With your changes: ${much}${word}.`;
 }
 
+/** Where the same life without your changes ends up, when that is somewhere else. */
+export function homeWithout(mine: LifeView, without: LifeView): string | undefined {
+  return livesIn(mine) === livesIn(without) ? undefined : `Without your changes you would live in ${livesIn(without)}.`;
+}
+
 /** Quiet years in a row, in one line. */
 export function quietYears(views: LifeView[]): string {
   const [first, last] = [views[0], views[views.length - 1]];
@@ -191,17 +208,21 @@ export function monthTable(view: LifeView) {
   return { own, partner, other, income, home, energy, living: income - home - energy - left, left };
 }
 
-const listed = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
-
 /** What "other income" is made of for this person, or nothing when there is none. */
-export function otherIncome({ money }: LifeView): string | undefined {
+export function otherIncome({ money, home }: LifeView): string | undefined {
   const parts = [
     money.side && 'your side business',
     money.maintenanceIn && 'maintenance for your children',
     money.parentsHelp && 'help from your parents',
-    money.letting && 'rent from your flat in Bucharest',
+    money.letting && `rent from your flat in ${PLACE_NAMES[home.place]}`,
   ].filter((p): p is string => !!p);
-  return parts.length ? `Other income is ${listed(parts)}.` : undefined;
+  return parts.length ? `Other income is ${and(parts)}.` : undefined;
+}
+
+/** The part of a pension that comes from work abroad, the reader's and their partner's. */
+export function pensionsFromAbroad({ work, household: h }: LifeView): string[] {
+  const line = (whose: string, part = 0) => (part < 2.5 ? [] : [`About ${eur(part)} a month of ${whose} pension comes from work abroad. That part is paid from retirement age on and stays the same in 2026 euros.`]);
+  return [...line('your', work.pensionThere), ...line('your partner’s', h.partnerPensionThere)];
 }
 
 export function maintenancePaid({ money }: LifeView): string | undefined {

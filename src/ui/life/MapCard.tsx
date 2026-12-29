@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import type { Character, CityThing, LifeView } from '../../life/types';
 import { describe } from '../../life/meters';
+import { PLACE_NAMES } from '../../life/numbers';
 import { ConfidenceChip } from '../ConfidenceChip';
 import { WhereButton } from './Events';
 import type { Opened, ScreenProps } from './Game';
@@ -19,7 +20,7 @@ export function MapCard({ opened, lived, character, inDialog, ...rest }: Props) 
     if (!inDialog) title.current?.focus({ preventScroll: true });
   }, [id, inDialog]);
   const Title = inDialog ? 'h4' : 'h2';
-  const name = opened === 'home' ? (view.abroad ? 'The home you left' : 'Your home') : opened.thing.label;
+  const name = opened === 'home' ? `${view.abroad ? 'The home you left' : 'Your home'} in ${PLACE_NAMES[view.home.place]}` : opened.thing.label;
   return (
     <div className="mapcard">
       <Title className="game__h2" tabIndex={-1} ref={title}>{name}</Title>

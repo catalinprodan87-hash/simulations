@@ -29,7 +29,7 @@ export function actionTitle(id: ActionId, view: LifeView): string {
     case 'remote': return 'Ask to work from home';
     case 'buy': return 'Buy a flat';
     case 'sell': return 'Sell your flat and rent';
-    case 'smaller': return 'Move to a cheaper flat nearby';
+    case 'smaller': return `Move to a cheaper flat in ${PLACE_NAMES[view.home.place]}`;
     case 'moveOut': return 'Move out to a rented flat';
     case 'insulate': return 'Insulate your flat';
     case 'child': return 'Try for a child';

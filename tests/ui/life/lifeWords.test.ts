@@ -1,8 +1,11 @@
-import type { Hundred, LifeView, Matter } from '../../../src/life/types';
+import type { Character, Choices, Hundred, LifeView, Matter } from '../../../src/life/types';
 import { liveTo } from '../../../src/life/engine';
-import { amongTheHundred, household, inShort, maintenancePaid, monthTable, otherIncome, placeAmong, sinceStart, whoYouAre, withAndWithout } from '../../../src/ui/life/lifeWords';
+import { FIRST_YEAR } from '../../../src/data/schema';
+import { PLACE_IDS, PLACE_NAMES } from '../../../src/life/numbers';
+import { livesIn } from '../../../src/ui/life/places';
+import { amongTheHundred, homeWithout, household, inShort, maintenancePaid, monthTable, otherIncome, pensionsFromAbroad, placeAmong, sinceStart, whoYouAre, withAndWithout } from '../../../src/ui/life/lifeWords';
 import { moneyRefs } from '../../../src/ui/life/meterRefs';
-import { person, testContext } from '../../life/testNumbers';
+import { CALM, person, testContext } from '../../life/testNumbers';
 
 const ctx = testContext('fractured');
 const view = (over: Parameters<typeof person>[0] = {}, change: Partial<LifeView> = {}): LifeView => ({
@@ -31,7 +34,7 @@ describe('what is in a month besides pay', () => {
     expect(otherIncome(with_({ side: 200 }))).toBe('Other income is your side business.');
     expect(otherIncome(with_({ parentsHelp: 90 }))).toBe('Other income is help from your parents.');
     expect(otherIncome(with_({ side: 200, maintenanceIn: 100, letting: 300 }))).toBe(
-      'Other income is your side business, maintenance for your children and rent from your flat in Bucharest.',
+      'Other income is your side business, maintenance for your children and rent from your flat in Titan.',
     );
   });
   it('says when basic costs include maintenance that is paid', () => {
@@ -58,6 +61,68 @@ describe('since 2026', () => {
     expect(sinceStart('money', money(200), money(300))).toBe('€100 less than in 2026');
     expect(sinceStart('money', money(302), money(300))).toBe('As in 2026');
   });
+});
+
+describe('where you live', () => {
+  const calm = testContext('managed', CALM);
+  const live = (over: Partial<Character>, choices: Choices, until = 2032) =>
+    liveTo({ character: person({ savings: 90_000, matters: ['home'], ...over }), seed: 'p' }, calm, choices, until).map((r) => r.view);
+  const at = (views: LifeView[], y: number) => views[y - FIRST_YEAR];
+  /** The neighbourhoods named in a sentence. */
+  const named = (text: string) => PLACE_IDS.filter((p) => text.includes(PLACE_NAMES[p]));
+
+  it('is the neighbourhood of each year, also after moving away and back', () => {
+    const v = live({ homePay: 400 }, { 2026: 'move-obor', 2030: 'move-titan' });
+    expect(whoYouAre(at(v, 2026))).toContain('rent a flat in Titan');
+    expect(whoYouAre(at(v, 2028))).toContain('rent a flat in Obor');
+    expect(whoYouAre(at(v, 2031))).toContain('rent a flat in Titan');
+    expect(sinceStart('home', at(v, 2028), v[0])).toBe('In 2026 in Titan');
+    expect(sinceStart('home', at(v, 2031), v[0])).toBe('As in 2026');
+  });
+
+  it('is western Europe abroad, with the flat they own named by its neighbourhood', () => {
+    const owner = at(live({ home: 'own', place: 'obor' }, { 2026: 'abroad' }), 2028);
+    expect(owner.abroad).toBe(true);
+    expect(livesIn(owner)).toBe('western Europe');
+    expect(whoYouAre(owner)).toContain('live in western Europe on your own, with a flat of your own in Obor');
+    expect(otherIncome(owner)).toBe('Other income is rent from your flat in Obor.');
+    const v = live({ place: 'obor' }, { 2026: 'abroad' });
+    expect(named(whoYouAre(at(v, 2028)))).toEqual([]);
+    expect(sinceStart('home', at(v, 2028), v[0])).toBe('In 2026 in Obor');
+  });
+
+  it('follows a flat bought after a move', () => {
+    const v = live({ pay: 3000, savings: 200_000 }, { 2026: 'move-berceni', 2028: 'buy' });
+    const last = at(v, 2030);
+    expect(['own', 'loan']).toContain(last.home.tenure);
+    expect(named(whoYouAre(last))).toEqual(['berceni']);
+    expect(sinceStart('home', last, v[0])).toBe('In 2026 you rented in Titan');
+  });
+
+  it('follows a flat sold after a separation, in the neighbourhood moved to', () => {
+    const split = testContext('managed', { ...CALM, 'separation.under40': 100, 'separation.over40': 100 });
+    const v = liveTo({ character: person({ partner: true, partnerPay: 1500, home: 'own', savings: 3000 }), seed: 'p' }, split, { 2026: 'move-rahova' }, 2029).map((r) => r.view);
+    expect(v[1].household.partner).toBe(false);
+    for (const x of v.slice(1)) expect(named(whoYouAre(x))).toEqual([x.home.place]);
+    expect(PLACE_IDS).toContain(v[3].home.place);
+  });
+
+  it('says where the life without your changes went on, only when that is elsewhere', () => {
+    const [mine, without] = [live({}, { 2026: 'move-obor' }), live({}, {})].map((v) => at(v, 2030));
+    expect(homeWithout(mine, without)).toBe('Without your changes you would live in Titan.');
+    expect(homeWithout(without, without)).toBeUndefined();
+    expect(homeWithout(without, at(live({}, { 2026: 'abroad' }), 2030))).toBe('Without your changes you would live in western Europe.');
+  });
+});
+
+it('says which part of a pension comes from abroad, for both partners', () => {
+  const v = view({ age: 70, work: 'retired', partner: true });
+  expect(pensionsFromAbroad(v)).toEqual([]);
+  const both = { ...v, work: { ...v.work, pensionThere: 210 }, household: { ...v.household, partnerPensionThere: 90 } };
+  expect(pensionsFromAbroad(both)).toEqual([
+    'About €210 a month of your pension comes from work abroad. That part is paid from retirement age on and stays the same in 2026 euros.',
+    'About €90 a month of your partner’s pension comes from work abroad. That part is paid from retirement age on and stays the same in 2026 euros.',
+  ]);
 });
 
 describe('with and without your changes', () => {

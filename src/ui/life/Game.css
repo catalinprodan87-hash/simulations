@@ -49,6 +49,25 @@
   font-weight: 600;
 }
 
+/* A neighbourhood without a map: the words stand in the part that nothing covers. */
+.game__nomap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.game__nomap > * {
+  flex: none;
+  max-width: calc(100% - 2 * var(--gutter));
+  margin: 0;
+}
+
 .game__h2 {
   font-family: var(--display);
   font-size: 1.625rem;
@@ -170,6 +189,16 @@
 
 .hud__where span {
   white-space: nowrap;
+}
+
+/* The age stays together; the neighbourhood may take a line of its own, so "Leave" keeps its place. */
+.hud__where .hud__you,
+.hud__you span + span {
+  white-space: normal;
+}
+
+.hud__you {
+  font-size: var(--step--1);
 }
 
 .hud__where strong {
@@ -869,6 +898,10 @@ button.story-year__when {
     font-size: 1.75rem;
   }
 
+  .hud__you {
+    font-size: var(--step-0);
+  }
+
   .meter {
     max-width: 18rem;
   }
@@ -960,6 +993,19 @@ button.story-year__when {
 }
 
 /* Large text on a narrow screen: the longer words take the wider button. */
+/* A computer screen at 400% zoom: every line of the bar is taken from the map. */
+@container game (max-height: 20rem) {
+  .hud__where {
+    padding-block: 1px;
+    line-height: 1.1;
+  }
+
+  .hud__where strong {
+    font-size: min(1rem, 5.7vw);
+    line-height: 1;
+  }
+}
+
 @container game (max-width: 16rem) {
   .lsheet__foot button {
     flex: 1 1 auto;

@@ -19,8 +19,9 @@ import { Events, WhereButton } from './Events';
 import { futuresRefs, hundredRefs } from './endRefs';
 import type { ScreenProps } from './Game';
 import { MapCard } from './MapCard';
-import { RESULTS, amongTheHundred, inShort, quietYears, sinceStart, whoYouAre, withAndWithout, type Place } from './lifeWords';
+import { RESULTS, amongTheHundred, homeWithout, inShort, quietYears, sinceStart, whoYouAre, withAndWithout, type Place } from './lifeWords';
 import { meterRefs } from './meterRefs';
+import { livesIn } from './places';
 
 type Waiting = { hundred?: Hundred; failed: boolean };
 
@@ -81,6 +82,7 @@ export function EndScreen(props: ScreenProps) {
 
         <Part id="end-matters" title="What matters to you">
           {!changed && <p>You changed nothing in this life, so there is no other version of it to compare with.</p>}
+          {changed && homeWithout(now, other) && <p>{homeWithout(now, other)}</p>}
           <ul className="end__things" role="list">
             {matters.map((m) => (
               <Thing key={m} matter={m} now={now} start={start} without={changed ? other : undefined} ctx={ctx} waiting={waiting}
@@ -277,6 +279,8 @@ function Lives({ hundred, failed }: Waiting) {
   );
 }
 
+const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
 type There = { id: FutureId; title: string; shortTitle: string; records: ScreenProps['records'] };
 
 function Elsewhere({ elsewhere, future, matters }: { elsewhere: There[]; future: FutureId; matters: Matter[] }) {
@@ -304,6 +308,10 @@ function Elsewhere({ elsewhere, future, matters }: { elsewhere: There[]; future:
             </tr>
           </thead>
           <tbody>
+            <tr>
+              <th scope="row">Where you live</th>
+              {elsewhere.map((f) => <td key={f.id}>{capital(livesIn(f.records[f.records.length - 1].view))}</td>)}
+            </tr>
             {matters.map((m) => (
               <tr key={m}>
                 <th scope="row">{MATTER_LABELS[m]}</th>

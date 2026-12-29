@@ -71,11 +71,19 @@ export type LifeView = {
     lossRisk: number | null;
     /** Chance (%) of having work next year; null for a student or a retired person. */
     chance?: number | null;
+    /** The part of `pay` that is a pension from the countries where they worked abroad; left out when there is none. */
+    pensionThere?: number;
     fourDay: boolean;
     remote: boolean;
     side: boolean;
   };
-  household: { partner: boolean; partnerPay: number; children: number[] };
+  household: {
+    partner: boolean;
+    partnerPay: number;
+    children: number[];
+    /** The part of `partnerPay` that is a pension from abroad; left out when there is none. */
+    partnerPensionThere?: number;
+  };
   home: {
     tenure: Tenure;
     /** The neighbourhood they live in; while abroad, the one they left and would come back to. */

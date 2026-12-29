@@ -1,7 +1,7 @@
 import { liveTo } from '../../../src/life/engine';
 import { MATTERS, type Character, type Choices, type LifeView, type Ref } from '../../../src/life/types';
 import { meterRefs, moneyRefs } from '../../../src/ui/life/meterRefs';
-import { person, testContext } from '../../life/testNumbers';
+import { CALM, person, testContext } from '../../life/testNumbers';
 
 const ctx = testContext('managed');
 const live = (character: Character, year = 2026, choices: Choices = {}, seed = 'r') => liveTo({ character, seed }, ctx, choices, year).map((r) => r.view);
@@ -38,6 +38,79 @@ describe('housing', () => {
     const { refs, lines } = moneyRefs(lived, told);
     expect(lines).toEqual([]);
     expect(ids(refs)).toContain('act.abroad.rent');
+  });
+});
+
+describe('housing after a move', () => {
+  const calm = testContext('managed', CALM);
+  const moved = (character: Character, choices: Choices, year = 2032) => liveTo({ character, seed: 'r' }, calm, choices, year).map((r) => r.view);
+
+  it('a rent they told us moved along in proportion, and says so with both numbers', () => {
+    const told = person({ homePay: 450, savings: 60_000 });
+    const { refs, lines } = moneyRefs(moved(told, { 2026: 'move-obor' }), told);
+    expect(lines).toEqual([
+      'Your rent starts from your own answer: about €450 a month in 2026, in Titan. For Obor it is changed in proportion to the usual rents in Titan and Obor. It moves with rents in the city.',
+    ]);
+    expect(ids(refs)).toEqual(expect.arrayContaining(['rent.titan', 'rent.obor', 'avgRentEur']));
+  });
+
+  it('moved back, it is their own answer again', () => {
+    const told = person({ homePay: 450, savings: 60_000 });
+    const { refs, lines } = moneyRefs(moved(told, { 2026: 'move-obor', 2029: 'move-titan' }), told);
+    expect(lines).toEqual(['Your rent is your own answer: about €450 a month in 2026. It moves with rents in the city.']);
+    expect(ids(refs)).not.toContain('rent.obor');
+  });
+
+  it('an unsaid rent is the usual one of the new place', () => {
+    const c = person({ savings: 60_000 });
+    const { refs, lines } = moneyRefs(moved(c, { 2026: 'move-obor' }), c);
+    expect(lines).toEqual([]);
+    expect(ids(refs)).toContain('rent.obor');
+    expect(ids(refs)).not.toContain('rent.titan');
+  });
+
+  it('an owner who moves has a new loan, not the one they told us about', () => {
+    const told = person({ home: 'loan', homePay: 300, pay: 3000, savings: 60_000 });
+    const lived = moved(told, { 2026: 'move-aviatiei' }, 2028);
+    expect(lived[2].home).toMatchObject({ tenure: 'loan', place: 'aviatiei' });
+    const { refs, lines } = moneyRefs(lived, told);
+    expect(lines).toEqual(['The payment you told us, about €300 a month in 2026, was for your loan of that time. This is a new one, from when you bought your flat in Aviației.']);
+    expect(ids(refs)).toEqual(expect.arrayContaining(['price.aviatiei', 'price.titan', 'home.sellFees', 'loan.deposit', 'loan.years', 'loan.rate']));
+    expect(ids(refs)).not.toContain('loan.yearsLeft');
+  });
+
+  it('the trip to work is that of the neighbourhood, and nobody has one abroad', () => {
+    const c = person({ savings: 60_000 });
+    expect(ids(meterRefs('time', moved(c, { 2026: 'move-obor' }), c).refs)).toContain('commute.obor');
+    expect(ids(meterRefs('time', moved(c, {}), c).refs)).toContain('commute.titan');
+    expect(ids(meterRefs('time', moved(c, { 2026: 'abroad' }), c).refs).filter((r) => r.startsWith('commute.'))).toEqual([]);
+  });
+});
+
+describe('pensions from abroad', () => {
+  const old = person({ age: 60, savings: 50_000 });
+  // Everyone finds work there, so there are years that count.
+  const works = testContext('managed', { ...CALM, 'act.abroad.job': 100 });
+  const lived = liveTo({ character: old, seed: 'r' }, works, { 2026: 'abroad' }, 2040).map((r) => r.view);
+
+  it('name their numbers once they are paid, and not before', () => {
+    const before = lived.filter((v) => v.work.status !== 'retired');
+    expect(before.at(-1)!.abroad).toBe(true);
+    expect(ids(moneyRefs(before, old).refs)).not.toContain('pay.pensionYearAbroad');
+    const { refs, lines } = moneyRefs(lived, old);
+    expect(lived.at(-1)!.work.status).toBe('retired');
+    expect(ids(refs)).toEqual(expect.arrayContaining(['pay.pensionShare', 'pay.pensionYears', 'pay.pensionYearAbroad']));
+    expect(lines.join(' ')).toMatch(/a month of your pension comes from work abroad\. That part is paid from retirement age on/);
+  });
+
+  it('someone stopped by an illness has a pension, and waits for the part from abroad', () => {
+    const at = lived.findIndex((v) => v.work.status === 'retired');
+    const last = lived[at - 1];
+    const stopped: LifeView = { ...last, work: { ...last.work, status: 'out', lossRisk: null, chance: 0 } };
+    const { refs, lines } = moneyRefs([...lived.slice(0, at - 1), stopped], old);
+    expect(ids(refs)).toEqual(expect.arrayContaining(['pay.pensionShare', 'pay.pensionYears']));
+    expect(ids(refs)).not.toContain('pay.benefit');
+    expect(lines).toContain('You also worked abroad. That part of your pension is paid from retirement age on, so it is not in this money yet.');
   });
 });
 

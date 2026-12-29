@@ -70,6 +70,8 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
   useEffect(() => setOpened(undefined), [shown, life, future]);
 
   const at = shown - FIRST_YEAR;
+  /** The neighbourhood they live in that year; abroad, the one they left. The map is that one's. */
+  const home = records[at].view.home.place;
   const tone = futureTone(sim.manifest.futures, future);
   const input = useMemo(
     () => mapInput({ sim, things: bundle.things, tone, future, view: records[at].view, ...(changed ? { without: without[at].view } : {}) }),
@@ -83,7 +85,8 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
       {end ? <EndScreen {...screen} /> : <YearScreen {...screen} asking={where !== undefined} onInsets={setInsets} onCover={setCovered} />}
       <div className="game__map" key="map" {...(covered && !end ? { inert: '' } : {})}>
         <MapStage
-          place={bundle.place}
+          home={home}
+          place={bundle.place.id === home ? bundle.place : undefined}
           input={input}
           insets={!end ? insets : beside ? NO_INSETS : UNDER_YEAR}
           focus={focus}
