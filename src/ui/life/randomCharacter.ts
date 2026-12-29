@@ -4,7 +4,7 @@
  */
 import { MATTERS, WORK_KINDS } from '../../life/types';
 import type { Character, Tenure, Work } from '../../life/types';
-import { MAX_AGE, MAX_CHILD_AGE, MIN_AGE } from './questions';
+import { MAX_AGE, MAX_CHILD_AGE, MIN_AGE, hasKind } from './questions';
 
 /** In a made-up family a parent is 18 to 50 years older than a child: narrower than what a reader may enter. */
 const YOUNGEST_PARENT = 18;
@@ -57,7 +57,7 @@ export function randomCharacter(random: () => number = Math.random): Character {
     gender,
     age,
     work,
-    ...(work === 'looking' ? { lastWork: pick(WORK_KINDS) } : {}),
+    ...(hasKind(work) ? { lastWork: pick(WORK_KINDS) } : {}),
     pay,
     partner,
     partnerPay: partner ? pick([0, 650, 1000, 1500, 2300, 3650]) : 0,

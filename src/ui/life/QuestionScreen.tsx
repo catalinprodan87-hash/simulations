@@ -5,7 +5,7 @@ import { Summary } from './Summary';
 import {
   GENDER_OPTIONS, HOME_OPTIONS, HOUSEHOLD_OPTIONS, MATTER_OPTIONS, MAX_AGE, MAX_CHILDREN, MAX_CHILD_AGE, MIN_AGE,
   MIN_PARENT_GAP, PARENTS_OPTIONS, PAY_RANGES, SAVINGS_RANGES, WORK_KIND_OPTIONS, WORK_OPTIONS,
-  answered, householdOf, oldestChildAt, validAge, validChildAge, withHousehold,
+  answered, hasKind, householdOf, oldestChildAt, validAge, validChildAge, withHousehold,
   type Draft, type Option, type Question, type QuestionId,
 } from './questions';
 
@@ -31,7 +31,7 @@ function hintFor(id: QuestionId, draft: Draft): string | undefined {
     case 'age': return `From ${MIN_AGE} to ${MAX_AGE}.`;
     case 'pay':
       if (draft.work === 'retired') return 'Your pension, and anything else that comes in.';
-      if (draft.work === 'student') return 'From a job, a scholarship or help from home.';
+      if (draft.work === 'student') return 'From a job or a scholarship. Help from your parents counts too.';
       if (draft.work === 'looking') return 'Your benefit, and anything else that comes in.';
       return 'Your pay, and anything else that comes in.';
     case 'savings': return 'All of it together, in euros.';
@@ -151,7 +151,8 @@ function Choices<T extends string | number>({ options, chosen, onPick, grid, lab
 
 function WorkAnswer({ draft, onDraft, onAnswer }: Props) {
   const kinds = useRef<HTMLHeadingElement | null>(null);
-  const looking = draft.work === 'looking';
+  const open = hasKind(draft.work);
+  const kindTitle = draft.work === 'student' ? 'What are you studying for?' : 'What kind of work did you have, or want?';
   const focusKinds = useRef(false);
   return (
     <>
@@ -161,17 +162,15 @@ function WorkAnswer({ draft, onDraft, onAnswer }: Props) {
         chosen={draft.work}
         onPick={(work) => {
           const next: Draft = { ...draft, work };
-          if (work !== 'looking') {
-            delete next.lastWork;
-            onAnswer(next);
-            return;
-          }
+          // The kind of work means something else for each of these.
+          if (work !== draft.work) delete next.lastWork;
+          if (!hasKind(work)) return onAnswer(next);
           onDraft(next);
-          if (looking) kinds.current?.focus();
+          if (open) kinds.current?.focus();
           else focusKinds.current = true;
         }}
       />
-      {looking && (
+      {open && (
         <>
           <h2
             className="create__sub"
@@ -185,7 +184,7 @@ function WorkAnswer({ draft, onDraft, onAnswer }: Props) {
               }
             }}
           >
-            What kind of work did you have, or want?
+            {kindTitle}
           </h2>
           <Choices grid labelledBy="create-kinds" options={WORK_KIND_OPTIONS} chosen={draft.lastWork}
             onPick={(lastWork) => onAnswer({ ...draft, lastWork })} />

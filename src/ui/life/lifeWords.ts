@@ -1,0 +1,187 @@
+/* The sentences of the year and 2040 screens: who you are, how a thing changed, and how two lives compare. They state, and never judge. */
+import { LITTLE } from '../../life/engine';
+import { describe, score } from '../../life/meters';
+import type { Hundred, LifeContext, LifeView, Matter, YearRecord } from '../../life/types';
+import { eur, percent, plain } from '../../life/words';
+import { WORK_PHRASES } from './Summary';
+
+const COUNTS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+const childrenWords = (n: number) => (n === 1 ? 'a child' : `${COUNTS[n] ?? n} children`);
+const and = (parts: string[]) => (parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`);
+
+/** Who shares the home: "with your partner and two children", "on your own". */
+export function household({ household: { partner, children } }: LifeView): string {
+  const people = [...(partner ? ['your partner'] : []), ...(children.length ? [childrenWords(children.length)] : [])];
+  return people.length ? `with ${and(people)}` : 'on your own';
+}
+
+function homeWords(view: LifeView): string {
+  const own = view.home.tenure === 'own' || view.home.tenure === 'loan';
+  if (view.abroad) return `live in western Europe ${household(view)}${own ? ', with a flat of your own in Titan' : ''}`;
+  switch (view.home.tenure) {
+    case 'rent': return `rent a flat in Titan, where you live ${household(view)}`;
+    case 'loan': return `live in Titan ${household(view)}, in a flat you are paying off`;
+    case 'own': return `live in Titan ${household(view)}, in a flat you own`;
+    case 'parents': {
+      const { partner, children } = view.household;
+      return `live with ${and(['your parents', ...(partner ? ['your partner'] : []), ...(children.length ? [childrenWords(children.length)] : [])])} in Titan`;
+    }
+  }
+}
+
+function workWords({ work }: LifeView): string {
+  if (work.status === 'student') return 'studying';
+  if (work.status === 'retired') return 'retired';
+  if (work.status === 'out') return work.chance ? 'out of work' : 'not working because of an illness';
+  return `${WORK_PHRASES[work.kind ?? 'office']}${work.side ? ', with a small business on the side' : ''}`;
+}
+
+/** "You are 49, work in an office, and rent a flat in Titan, where you live on your own." */
+export const whoYouAre = (view: LifeView): string => `You are ${view.age}, ${workWords(view)}, and ${homeWords(view)}.`;
+
+const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+const STATUS: Record<LifeView['work']['status'], string> = { working: 'you worked', out: 'you were out of work', student: 'you were studying', retired: 'you were retired' };
+const TENURE: Record<LifeView['home']['tenure'], string> = { rent: 'you rented', loan: 'you were paying off a flat', own: 'you owned your home', parents: 'you lived with your parents' };
+const SAME = 'As in 2026';
+
+/** How a thing that matters changed since 2026, in a few words. Differences that would round to nothing read as no change. */
+export function sinceStart(matter: Matter, now: LifeView, start: LifeView): string {
+  const moved = (a: number, b: number, unit: (v: number) => string) => (unit(a) === unit(b) ? SAME : `${a > b ? 'Up' : 'Down'} from ${unit(b)} in 2026`);
+  switch (matter) {
+    case 'money': {
+      const d = now.money.left - start.money.left;
+      return Math.abs(d) < 5 ? SAME : `${eur(d)} ${d > 0 ? 'more' : 'less'} than in 2026`;
+    }
+    case 'work':
+      if (now.work.status !== start.work.status) return `In 2026 ${STATUS[start.work.status]}`;
+      if (now.work.status === 'working') return moved(now.work.lossRisk ?? 0, start.work.lossRisk ?? 0, percent);
+      if (now.work.status === 'out') return moved(now.work.chance ?? 0, start.work.chance ?? 0, percent);
+      return SAME;
+    case 'time': {
+      const d = Math.round(now.free) - Math.round(start.free);
+      return d === 0 ? SAME : `${Math.abs(d)} ${Math.abs(d) === 1 ? 'hour' : 'hours'} ${d > 0 ? 'more' : 'fewer'} than in 2026`;
+    }
+    case 'home':
+      if (now.home.tenure !== start.home.tenure) return `In 2026 ${TENURE[start.home.tenure]}`;
+      return now.home.tenure === 'loan' ? moved(now.home.owned, start.home.owned, percent) : SAME;
+    case 'health':
+      return now.health.ill === start.health.ill ? SAME : 'None in 2026';
+    default: {
+      const [a, b] = [describe(matter, now), describe(matter, start)];
+      return a.level === b.level ? SAME : `In 2026: ${lower(b.main)}`;
+    }
+  }
+}
+
+/** A score in a word or two, for a table with a column for each future. */
+export function inShort(matter: Matter, view: LifeView): string {
+  switch (matter) {
+    case 'money': return `${eur(view.money.left)} ${view.money.left >= 0 ? 'left' : 'short'}`;
+    case 'work':
+      if (view.work.status === 'student') return 'Studying';
+      if (view.work.status === 'retired') return 'Retired';
+      return view.work.status === 'out' ? 'Out of work' : `Working, ${percent(view.work.lossRisk ?? 0)} risk`;
+    case 'time': return `${plain(view.free)} hours`;
+    case 'home': return { rent: 'Rented', own: 'Owned', loan: `${percent(view.home.owned)} yours`, parents: 'With parents' }[view.home.tenure];
+    case 'health': return view.health.ill ? 'Long illness' : 'No long illness';
+    default: return describe(matter, view).main;
+  }
+}
+
+const MORE_LESS: Record<Exclude<Matter, 'health'>, [more: string, less: string]> = {
+  money: ['more left each month', 'less left each month'],
+  work: ['a higher chance of having work next year', 'a lower chance of having work next year'],
+  time: ['more free hours a week', 'fewer free hours a week'],
+  home: ['a larger share of your home that is yours', 'a smaller share of your home that is yours'],
+  family: ['closer to family', 'less close to family'],
+  friends: ['closer to friends', 'less close to friends'],
+  learning: ['more learning', 'less learning'],
+  safety: ['feeling safer', 'feeling less safe'],
+};
+
+const SUBJECT: Record<Matter, string> = {
+  money: 'What is left each month',
+  work: 'The chance of having work next year',
+  time: 'Free time',
+  home: 'The share of your home that is yours',
+  health: 'Health',
+  family: 'Closeness to family',
+  friends: 'Closeness to friends',
+  learning: 'Learning',
+  safety: 'Feeling safe',
+};
+
+/** Your 2040 beside the same life without your changes, better or worse, in one sentence. */
+export function withAndWithout(matter: Matter, mine: LifeView, without: LifeView, little: number): string {
+  const alike = (how: string) => `${SUBJECT[matter]} is ${how} with and without your changes.`;
+  if (matter === 'health') {
+    if (mine.health.ill === without.health.ill) return alike('the same');
+    return mine.health.ill ? 'With your changes you are ill; without them you are not.' : 'With your changes you are not ill; without them you are.';
+  }
+  const [a, b] = [score(matter, mine), score(matter, without)];
+  if (a === null || b === null) return a === b ? alike('the same') : 'Your changes led to a different working life, so the two do not compare.';
+  const d = a - b;
+  // Exactly the same and nearly the same are two different things to say.
+  if (Math.abs(d) < 1e-6) return alike('the same');
+  if (Math.abs(d) < little) return alike('about the same');
+  const word = MORE_LESS[matter][d > 0 ? 0 : 1];
+  const much = matter === 'money' ? `${eur(d)} ` : matter === 'time' ? `${plain(d)} ` : '';
+  return `With your changes: ${much}${word}.`;
+}
+
+export type Place = { below: number; same: number; above: number; of: number };
+
+/** Where a score falls among the others; closer than `little` counts as the same. */
+export function placeAmong(mine: number, others: number[], little: number): Place {
+  const near = Math.max(little, 1e-6);
+  const below = others.filter((v) => mine - v >= near).length;
+  const above = others.filter((v) => v - mine >= near).length;
+  return { below, above, same: others.length - below - above, of: others.length };
+}
+
+const THEY: Record<Exclude<Matter, 'health'>, (n: number) => [less: string, more: string]> = {
+  money: (n) => [`${have(n)} less left each month than you`, `${have(n)} more`],
+  work: (n) => [`${have(n)} a lower chance of work next year than you`, `${have(n)} a higher one`],
+  time: (n) => [`${have(n)} fewer free hours than you`, `${have(n)} more`],
+  home: (n) => [`${n === 1 ? 'owns' : 'own'} less of their home than you`, `${n === 1 ? 'owns' : 'own'} more`],
+  family: (n) => [`${n === 1 ? 'is' : 'are'} less close to family than you`, `${n === 1 ? 'is' : 'are'} closer`],
+  friends: (n) => [`${n === 1 ? 'is' : 'are'} less close to friends than you`, `${n === 1 ? 'is' : 'are'} closer`],
+  learning: (n) => [`${n === 1 ? 'learns' : 'learn'} less than you`, `${n === 1 ? 'learns' : 'learn'} more`],
+  safety: (n) => [`${n === 1 ? 'feels' : 'feel'} less safe than you`, `${n === 1 ? 'feels' : 'feel'} safer`],
+};
+const have = (n: number) => (n === 1 ? 'has' : 'have');
+
+/** You among the lives like yours that reached 2040, for one thing. `place` is left out when there is no order to show. */
+export function amongTheHundred(matter: Matter, view: LifeView, hundred: Hundred, ctx: LifeContext): { text: string; place?: Place } {
+  const living = 100 - hundred.died;
+  if (matter === 'health') {
+    const { ill } = hundred.counts;
+    const place = view.health.ill ? { below: 0, same: ill, above: living - ill, of: living } : { below: ill, same: living - ill, above: 0, of: living };
+    return { text: `${ill || 'None'} of ${living} ${have(ill)} a long-lasting illness.`, place };
+  }
+  const others = hundred.scores[matter];
+  const mine = score(matter, view);
+  if (others.length === 0) return { text: 'This applies to none of the 100 in 2040.' };
+  if (mine === null) return { text: `You are ${view.work.status === 'retired' ? 'retired' : 'studying'}, so there is no number of yours to place among them.` };
+  const place = placeAmong(mine, others, ctx.numbers[LITTLE[matter]].mid);
+  const who = matter === 'work' && others.length < living ? ` of working age` : '';
+  return { text: `${place.below || 'None'} of ${place.of}${who} ${THEY[matter](place.below)[0]}, ${place.same} about the same, and ${place.above || 'none'} ${THEY[matter](place.above)[1]}.`, place };
+}
+
+/** Rounded amounts that still add up: income less housing, energy and basic costs is what is left. */
+export function monthTable(view: LifeView) {
+  const near = (v: number) => Math.round(v / 5) * 5 + 0;
+  const { money, household: h, work } = view;
+  const own = near(work.pay);
+  const partner = near(h.partnerPay);
+  const other = near(money.income - work.pay - h.partnerPay);
+  const income = own + partner + other;
+  const home = near(money.home);
+  const energy = near(money.energy);
+  const left = near(money.left);
+  // Basic costs are an average, so they take what the rounding leaves over.
+  return { own, partner, other, income, home, energy, living: income - home - energy - left, left };
+}
+
+export const RESULTS: Record<NonNullable<YearRecord['action']>['result'], string> = { worked: 'It worked', failed: 'It did not work', notPossible: 'Not possible' };
+

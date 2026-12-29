@@ -1,0 +1,88 @@
+/* What a tap on the map opens: a news item, or the home with the money of a month. */
+import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import type { CityThing, LifeView } from '../../life/types';
+import { describe } from '../../life/meters';
+import { ConfidenceChip } from '../ConfidenceChip';
+import { WhereButton } from './Events';
+import type { Opened, ScreenProps } from './Game';
+import { household, monthTable } from './lifeWords';
+import { moneyRefs } from './meterRefs';
+
+type Props = Pick<ScreenProps, 'simId' | 'sim' | 'future' | 'onWhere'> & { opened: Opened; view: LifeView };
+
+export function MapCard({ opened, view, ...rest }: Props) {
+  const title = useRef<HTMLHeadingElement>(null);
+  const id = opened === 'home' ? 'home' : opened.thing.id;
+  useEffect(() => title.current?.focus({ preventScroll: true }), [id]);
+  const name = opened === 'home' ? (view.abroad ? 'The home you left' : 'Your home') : opened.thing.label;
+  return (
+    <div className="mapcard">
+      <h2 className="game__h2" tabIndex={-1} ref={title}>{name}</h2>
+      {opened === 'home' ? <Home view={view} {...rest} /> : <Thing thing={opened.thing} {...rest} />}
+    </div>
+  );
+}
+
+function Thing({ thing, simId, sim, future }: Omit<Props, 'opened' | 'view'> & { thing: CityThing }) {
+  const { headline } = thing;
+  const world = sim.manifest.futures.find((f) => f.id === future)?.title ?? future;
+  return (
+    <>
+      <p className="mapcard__news"><strong>{headline.title}</strong></p>
+      <p>{headline.blurb}</p>
+      <p className="mapcard__meta">
+        <span>{headline.year}, Bucharest</span> {headline.year > sim.manifest.firstYear && <ConfidenceChip confidence="speculative" />}
+      </p>
+      <p className="game__small">A news item of {world}, written to fit that future’s numbers. It stands at an example spot on the map.</p>
+      <Link className="game__link" to={`/sim/${simId}/explore?future=${future}&year=${headline.year}&level=bucharest`}>
+        Explore Bucharest in {headline.year}
+      </Link>
+    </>
+  );
+}
+
+const euros = (v: number) => `€${Math.abs(v).toLocaleString('en-GB')}`;
+
+function Home({ view, onWhere }: Omit<Props, 'opened'>) {
+  const m = monthTable(view);
+  const { main, detail } = describe('home', view);
+  const saved = describe('money', view).detail;
+  const parts = [m.own, m.partner, m.other].filter((v) => v !== 0).length;
+  return (
+    <>
+      <p>
+        {view.abroad ? `You live abroad ${household(view)}. The money below is of your life there. ` : ''}
+        {main}. {detail}.{view.abroad || view.home.tenure === 'parents' ? '' : ` You live there ${household(view)}.`}
+      </p>
+      <table className="month">
+        <caption>Money in a month of {view.year}</caption>
+        <tbody>
+          {parts > 1 && (
+            <>
+              <Row name="Your own income" value={euros(m.own)} />
+              {m.partner !== 0 && <Row name="Your partner’s income" value={euros(m.partner)} />}
+              {m.other !== 0 && <Row name="Side business and child support" value={`${m.other < 0 ? '−' : ''}${euros(m.other)}`} />}
+            </>
+          )}
+          <Row name="Comes in" value={euros(m.income)} sum />
+          <Row name="Housing" value={`−${euros(m.home)}`} />
+          <Row name="Energy" value={`−${euros(m.energy)}`} />
+          <Row name="Basic costs" value={`−${euros(m.living)}`} />
+          <Row name={m.left < 0 ? 'Short' : 'Left'} value={euros(m.left)} sum />
+        </tbody>
+      </table>
+      <p className="game__small">
+        In 2026 euros, rounded to €5. {saved}.{(view.money.oneOff ?? 0) >= 5 ? ` One-off costs this year: ${euros(Math.round((view.money.oneOff ?? 0) / 5) * 5)}, not in the table.` : ''}
+      </p>
+      <WhereButton about="Money in a month" onClick={() => onWhere({ title: `Money in a month of ${view.year}`, refs: moneyRefs(view), lines: ['What came in during 2026 is what you entered. The numbers below move it from there and set the costs.'] })} />
+    </>
+  );
+}
+
+const Row = ({ name, value, sum }: { name: string; value: string; sum?: boolean }) => (
+  <tr className={sum ? 'month__sum' : undefined}>
+    <th scope="row">{name}</th>
+    <td>{value}</td>
+  </tr>
+);

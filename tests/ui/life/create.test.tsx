@@ -153,15 +153,24 @@ describe('paths', () => {
   it('with parents: no partner, children or home question, and parents cannot both be gone', async () => {
     const u = user();
     show();
-    await toHousehold(u, { age: '22', work: 'Student' });
+    await press(u, 'Create your character');
+    await press(u, 'Woman');
+    await u.type(screen.getByRole('spinbutton'), '22{Enter}');
+    await press(u, 'Student');
+    expect(title()).toHaveTextContent('What do you do?');
+    expect(screen.getByRole('heading', { level: 2, name: 'What are you studying for?' })).toHaveFocus();
+    await u.click(within(screen.getByRole('group', { name: 'What are you studying for?' })).getByRole('button', { name: 'Health and care' }));
+    expect(screen.getByText(/Help from your parents counts too/)).toBeInTheDocument();
+    await press(u, 'Under €500');
     await press(u, 'With my parents');
     expect(title()).toHaveTextContent('How much have you saved?');
     expect(progress()).toBe('Question 6 of 8');
     await press(u, 'Up to €2,000');
     expect(screen.queryByRole('button', { name: 'Neither' })).toBeNull();
     await press(u, 'One of them');
+    expect(screen.getByRole('link', { name: /are a student \(for health and care\)/ })).toBeInTheDocument();
     await finish(u);
-    expect(getSession(ID).life!.character).toMatchObject({ home: 'parents', partner: false, children: [], parentsAlive: 1 });
+    expect(getSession(ID).life!.character).toMatchObject({ work: 'student', lastWork: 'care', home: 'parents', partner: false, children: [], parentsAlive: 1 });
   });
 
   it('looking for work: asks the kind of work on the same screen', async () => {
@@ -187,6 +196,17 @@ describe('paths', () => {
     await press(u, 'Retired');
     expect(screen.getByText(/pension/i)).toBeInTheDocument();
     expect('lastWork' in getSession(ID).draft).toBe(false);
+  });
+});
+
+describe('the kind of work', () => {
+  it('is asked anew when a student turns out to be looking for work', async () => {
+    updateSession(ID, { stage: 'questions', question: 2, draft: { gender: 'man', age: 24, work: 'student', lastWork: 'tech' } });
+    const u = user();
+    show();
+    await press(u, 'Looking for work');
+    expect('lastWork' in getSession(ID).draft).toBe(false);
+    expect(screen.getByRole('heading', { level: 2, name: 'What kind of work did you have, or want?' })).toHaveFocus();
   });
 });
 

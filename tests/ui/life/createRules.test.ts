@@ -57,6 +57,7 @@ describe('toCharacter', () => {
   it('gives nothing while an answer is missing or no longer fits', () => {
     expect(toCharacter({ ...done, matters: [] })).toBeNull();
     expect(toCharacter({ ...done, work: 'looking' })).toBeNull();
+    expect(toCharacter({ ...done, work: 'student' })).toBeNull();
     expect(toCharacter({ ...done, age: 20, children: [7] })).toBeNull();
     expect(toCharacter({ ...done, home: 'parents', parentsAlive: 0 })).toBeNull();
     expect(toCharacter({ ...done, home: undefined })).toBeNull();
@@ -67,7 +68,7 @@ function check(c: Character) {
   expect(GENDERS).toContain(c.gender);
   expect(Number.isInteger(c.age) && c.age >= 18 && c.age <= 90).toBe(true);
   expect(WORKS).toContain(c.work);
-  if (c.work === 'looking') expect(WORK_KINDS).toContain(c.lastWork);
+  if (c.work === 'looking' || c.work === 'student') expect(WORK_KINDS).toContain(c.lastWork);
   else expect('lastWork' in c).toBe(false);
   if (c.work === 'student') expect(c.age).toBeLessThanOrEqual(27);
   if (c.work === 'retired') expect(c.age).toBeGreaterThanOrEqual(60);

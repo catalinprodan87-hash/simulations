@@ -1,0 +1,280 @@
+/*
+ * 2040: who you are now, each thing that matters beside 2026 and beside the same life without your changes, your place among
+ * 100 lives like yours, the same choices in the other futures, and your story. Each thing on its own: there is no total.
+ */
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import { FIRST_YEAR, LAST_YEAR, type FutureId } from '../../data/schema';
+import { actionTitle } from '../../life/actions';
+import { LITTLE, liveTo } from '../../life/engine';
+import { newSeed } from '../../life/luck';
+import { MATTER_LABELS, describe } from '../../life/meters';
+import { clearSession, lookAt, replayLife } from '../../life/session';
+import type { Hundred, LifeContext, LifeView, Matter } from '../../life/types';
+import { numbers } from '../../life/words';
+import { Sheet } from '../Sheet';
+import { futureTone } from '../tone';
+import { Events, WhereButton } from './Events';
+import type { ScreenProps } from './Game';
+import { MapCard } from './MapCard';
+import { RESULTS, amongTheHundred, inShort, sinceStart, whoYouAre, withAndWithout, type Place } from './lifeWords';
+import { meterRefs } from './meterRefs';
+
+type Waiting = { hundred?: Hundred; failed: boolean };
+
+function useHundred({ client, future, life }: Pick<ScreenProps, 'client' | 'future' | 'life'>): Waiting {
+  const [state, setState] = useState<Waiting>({ failed: false });
+  useEffect(() => {
+    let live = true;
+    setState({ failed: false });
+    client?.hundred(future, life.character).then(
+      (hundred) => live && setState({ hundred, failed: false }),
+      (e: unknown) => {
+        console.warn(e);
+        if (live) setState({ failed: true });
+      },
+    );
+    return () => {
+      live = false;
+    };
+  }, [client, future, life.character]);
+  return state;
+}
+
+export function EndScreen(props: ScreenProps) {
+  const { simId, sim, contexts, life, future, session, heading, records, without, opened, onClose, onWhere } = props;
+  const { choices, notes } = session;
+  const ctx = contexts[future];
+  const { futures } = sim.manifest;
+  const mine = futures.find((f) => f.id === future)!;
+  const now = records[records.length - 1].view;
+  const start = records[0].view;
+  const other = without[without.length - 1].view;
+  const changed = records.some((r) => r.action);
+  const matters = life.character.matters;
+  const waiting = useHundred(props);
+
+  const elsewhere = useMemo(
+    () => futures.map((f) => ({ ...f, records: f.id === future ? records : liveTo(life, contexts[f.id], choices, LAST_YEAR) })),
+    [futures, future, records, life, contexts, choices],
+  );
+
+  return (
+    <>
+      <div className="end">
+        <p className="end__year" aria-hidden="true">{LAST_YEAR}</p>
+        <h1 className="end__title" ref={heading} tabIndex={-1}>
+          <span className="visually-hidden">{LAST_YEAR}. </span>{whoYouAre(now)}
+        </h1>
+        <p className="end__world">
+          This was {mine.title}. A possible life, not a prediction or advice. <Link to={`/sim/${simId}/about`}>How this works</Link>
+        </p>
+
+        <Part id="end-last" title={`What happened in ${LAST_YEAR}`}>
+          <Events record={records[records.length - 1]} before={records[records.length - 2]} note={notes[LAST_YEAR - 1]} onWhere={onWhere} />
+        </Part>
+
+        <Part id="end-matters" title="What matters to you">
+          {!changed && <p>You changed nothing in this life, so there is no other version of it to compare with.</p>}
+          <ul className="end__things" role="list">
+            {matters.map((m) => (
+              <Thing key={m} matter={m} now={now} start={start} without={changed ? other : undefined} ctx={ctx} waiting={waiting}
+                onWhere={() => onWhere({
+                  title: `${MATTER_LABELS[m]}: ${describe(m, now).main}`,
+                  refs: [...meterRefs(m, now, life.character), ...numbers(LITTLE[m])],
+                  lines: ['It starts from what you entered for 2026, and these numbers move it. The last one says how small a difference counts as “about the same”.'],
+                })} />
+            ))}
+          </ul>
+        </Part>
+
+        <Part id="end-hundred" title="100 lives like yours">
+          <Lives {...waiting} />
+        </Part>
+
+        <Part id="end-futures" title={changed ? 'The same choices in each future' : 'The same life in each future'}>
+          <Elsewhere elsewhere={elsewhere} future={future} matters={matters} />
+        </Part>
+
+        <Part id="end-story" title="Your story">
+          <ol className="story-years" role="list">
+            {records.map((r, i) => {
+              const y = r.view.year;
+              const [chose, wrote] = [choices[y], notes[y]];
+              const became = records[i + 1]?.action?.result;
+              return (
+                <li key={y} className="story-year">
+                  {y === LAST_YEAR ? <span className="story-year__when">{y}</span> : (
+                    <button type="button" className="story-year__when" onClick={() => lookAt(simId, y)}>
+                      <span className="visually-hidden">Look at </span>{y}
+                    </button>
+                  )}
+                  <div className="story-year__what">
+                    {y === FIRST_YEAR ? <p>{whoYouAre(r.view)}</p> : r.events.map((e, k) => <p key={k} className={e.kind === 'quiet' ? 'story-year__quiet' : undefined}>{e.text}</p>)}
+                    {chose && y < LAST_YEAR && <p className="story-year__mine">You chose: {actionTitle(chose, r.view)}. {became ? `${RESULTS[became]}.` : ''}</p>}
+                    {wrote && <p className="story-year__mine">You wrote: <q>{wrote}</q></p>}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </Part>
+
+        <Part id="end-next" title="What next?">
+          <div className="end__next">
+            <button type="button" className="game__go" onClick={() => replayLife(simId, { ...life, seed: newSeed() }, future)}>
+              {changed ? 'Same choices, new luck' : 'Same life, new luck'}
+            </button>
+            {futures.filter((f) => f.id !== future).map((f) => (
+              <button key={f.id} type="button" className="end__replay" data-tone={futureTone(futures, f.id)} onClick={() => replayLife(simId, life, f.id)}>
+                Replay in {f.title}
+              </button>
+            ))}
+            <button type="button" className="game__other" onClick={() => clearSession(simId)}>Start a new life</button>
+          </div>
+          <p className="game__small">A replay starts in {FIRST_YEAR}. Your changes come along, and each one waits for its year. A replay in another future keeps your luck.</p>
+          <p className="end__links">
+            <Link className="game__link" to={`/sim/${simId}/explore?future=${future}&year=${LAST_YEAR}&level=bucharest`}>Explore {LAST_YEAR} in this future</Link>
+            <Link className="game__link" to={`/sim/${simId}/compare?future=${future}&year=${LAST_YEAR}&level=bucharest`}>Compare the futures</Link>
+            <Link className="game__link" to={`/sim/${simId}`}>{sim.manifest.title} home</Link>
+          </p>
+        </Part>
+      </div>
+
+      {opened && (
+        <Sheet title={`On the map in ${LAST_YEAR}`} onClose={onClose}>
+          <MapCard opened={opened} view={now} simId={simId} sim={sim} future={future} onWhere={onWhere} />
+        </Sheet>
+      )}
+    </>
+  );
+}
+
+const Part = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => (
+  <section className="end__part" aria-labelledby={id}>
+    <h2 className="game__h2" id={id}>{title}</h2>
+    {children}
+  </section>
+);
+
+type ThingProps = { matter: Matter; now: LifeView; start: LifeView; without?: LifeView; ctx: LifeContext; waiting: Waiting; onWhere: () => void };
+
+function Thing({ matter, now, start, without, ctx, waiting, onWhere }: ThingProps) {
+  const name = MATTER_LABELS[matter];
+  const among = waiting.hundred && amongTheHundred(matter, now, waiting.hundred, ctx);
+  return (
+    <li className="thing">
+      <h3 className="thing__name">{name}</h3>
+      <dl className="thing__lives">
+        <Lived when="Now" view={now} matter={matter} you />
+        <Lived when="In 2026" view={start} matter={matter} />
+        {without && <Lived when="Without your changes" view={without} matter={matter} />}
+      </dl>
+      <p className="thing__said">
+        {without ? withAndWithout(matter, now, without, ctx.numbers[LITTLE[matter]].mid) : `${sinceStart(matter, now, start)}.`}
+      </p>
+      <div className="thing__among">
+        {among?.place && <Strip {...among.place} />}
+        {among ? <p>{among.text}</p> : <p className="game__small">{waiting.failed ? 'The 100 lives could not be calculated.' : 'Living 100 lives like yours…'}</p>}
+      </div>
+      <WhereButton about={name} onClick={onWhere} />
+    </li>
+  );
+}
+
+function Lived({ when, view, matter, you }: { when: string; view: LifeView; matter: Matter; you?: boolean }) {
+  const { main, detail } = describe(matter, view);
+  return (
+    <div className={you ? 'thing__life thing__life--you' : 'thing__life'}>
+      <dt>{when}</dt>
+      <dd>
+        <span>{main}</span>
+        {detail && <small>{detail}</small>}
+      </dd>
+    </div>
+  );
+}
+
+/** The others in order, low to high, and where you stand; the sentence below says the same. */
+const Strip = ({ below, same, above, of }: Place) => (
+  <div className="strip" aria-hidden="true">
+    {below > 0 && <i style={{ '--n': below / of } as CSSProperties} />}
+    <i className="strip__you" style={{ '--n': same / of } as CSSProperties} />
+    {above > 0 && <i style={{ '--n': above / of } as CSSProperties} />}
+  </div>
+);
+
+function Lives({ hundred, failed }: Waiting) {
+  if (failed) return <p>The 100 lives could not be calculated. The rest of this page does not need them.</p>;
+  if (!hundred) return <p className="lives__waiting" role="status">Living 100 lives like yours…</p>;
+  const { died, counts } = hundred;
+  const living = 100 - died;
+  const list: [number, string][] = [
+    [counts.working, 'have work'],
+    [counts.lostJobOnce, 'lost a job at least once'],
+    [counts.ownHome, 'own a home, with or without a loan'],
+    [counts.abroad, 'live abroad'],
+    [counts.withPartner, 'live with a partner'],
+    [counts.separatedOnce, 'separated at least once'],
+    [counts.childBorn, 'had a child'],
+    [counts.ill, 'have a long-lasting illness'],
+  ];
+  const singular = (text: string) => text.replace(/^have /, 'has ').replace(/^own /, 'owns ').replace(/^live /, 'lives ');
+  return (
+    <>
+      <p>
+        They start as you did, with luck of their own, and make ordinary decisions as often as people do.{' '}
+        {died === 0 ? 'All 100 are still living in 2040.' : `${died} of the 100 died before the end of 2040. The numbers here are of the other ${living}.`}
+      </p>
+      {living > 0 && (
+        <>
+          <p className="lives__of">Of these {living} lives:</p>
+          <ul className="lives" role="list">
+            {list.map(([n, text]) => <li key={text}><strong>{n}</strong> {n === 1 ? singular(text) : text}</li>)}
+          </ul>
+        </>
+      )}
+    </>
+  );
+}
+
+type There = { id: FutureId; title: string; shortTitle: string; records: ScreenProps['records'] };
+
+function Elsewhere({ elsewhere, future, matters }: { elsewhere: There[]; future: FutureId; matters: Matter[] }) {
+  // One line for each choice that some of the futures do not allow.
+  const skipped = elsewhere[0].records.flatMap((r, i) => {
+    const where = elsewhere.filter((f) => f.records[i].action?.result === 'notPossible');
+    if (!where.length) return [];
+    const title = actionTitle(where[0].records[i].action!.id, where[0].records[i - 1].view);
+    const places = where.length === elsewhere.length ? 'any of the three futures' : where.map((f) => f.title).join(' and ');
+    return [`In ${r.view.year - 1} “${title}” was not possible in ${places}, so it changed nothing there.`];
+  });
+  return (
+    <>
+      <p>Same person, same luck. Only the world around you differs.</p>
+      <div className="elsewhere" role="region" aria-label="Your 2040 in each future" tabIndex={0}>
+        <table>
+          <thead>
+            <tr>
+              <td />
+              {elsewhere.map((f) => (
+                <th key={f.id} scope="col" data-tone={futureTone(elsewhere, f.id)}>
+                  {f.shortTitle}{f.id === future && <small> (this life)</small>}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {matters.map((m) => (
+              <tr key={m}>
+                <th scope="row">{MATTER_LABELS[m]}</th>
+                {elsewhere.map((f) => <td key={f.id}>{inShort(m, f.records[f.records.length - 1].view)}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {skipped.length > 0 && <ul className="elsewhere__skipped" role="list">{skipped.map((s) => <li key={s}>{s}</li>)}</ul>}
+    </>
+  );
+}

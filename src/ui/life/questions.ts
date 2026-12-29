@@ -150,6 +150,9 @@ export function asked(d: Draft): Question[] {
   });
 }
 
+/** Out of work or studying: what kind of work is behind it or ahead of it. */
+export const hasKind = (work: Work | undefined): boolean => work === 'looking' || work === 'student';
+
 export const validAge = (age: number | undefined): age is number =>
   age !== undefined && Number.isInteger(age) && age >= MIN_AGE && age <= MAX_AGE;
 
@@ -162,7 +165,7 @@ export function answered(d: Draft, id: QuestionId): boolean {
   switch (id) {
     case 'gender': return d.gender !== undefined;
     case 'age': return validAge(d.age);
-    case 'work': return d.work !== undefined && (d.work !== 'looking' || d.lastWork !== undefined);
+    case 'work': return d.work !== undefined && (!hasKind(d.work) || d.lastWork !== undefined);
     case 'pay': return d.pay !== undefined;
     case 'household': return householdOf(d) !== undefined;
     case 'partnerPay': return d.partnerPay !== undefined;
@@ -187,7 +190,7 @@ export function toCharacter(d: Draft): Character | null {
     gender: d.gender!,
     age: d.age!,
     work: d.work!,
-    ...(d.work === 'looking' ? { lastWork: d.lastWork! } : {}),
+    ...(hasKind(d.work) ? { lastWork: d.lastWork! } : {}),
     pay: d.pay!,
     partner: d.partner ?? false,
     partnerPay: d.partner ? d.partnerPay! : 0,

@@ -8,7 +8,7 @@ import {
 const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 const label = <T,>(options: Option<T>[], value: T) => options.find((o) => o.value === value)?.label ?? '';
 
-const WORK_PHRASES = {
+export const WORK_PHRASES = {
   office: 'work in an office',
   tech: 'work in tech and IT',
   trades: 'work in the trades',
@@ -67,7 +67,7 @@ export function Summary({ draft, onChange }: { draft: Draft; onChange: (id: Ques
         You are {part('gender', GENDER_PHRASES[gender])}, aged {part('age', String(age))}. You{' '}
         {work === 'looking'
           ? part('work', `are looking for work (${lower(label(WORK_KIND_OPTIONS, draft.lastWork!))})`)
-          : part('work', WORK_PHRASES[work])}
+          : part('work', `${WORK_PHRASES[work]}${work === 'student' ? ` (for ${lower(label(WORK_KIND_OPTIONS, draft.lastWork!))})` : ''}`)}
         .{' '}
         {pay === 0 ? (
           <>{part('pay', 'Nothing')} comes in for you each month.</>
