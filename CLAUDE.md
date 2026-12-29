@@ -2,6 +2,12 @@
 
 This is a **personal project**, completely separate from Coral Travel (work).
 
+## Core principle (always apply)
+In the user's words: "the outcome it's not positive and not negative, it's based on actual data and the best assumptions. The life it's not fair, it's just life."
+- Never tilt an outcome, a text, a number or a suggestion towards hope or towards gloom. It follows from real data and the best stated assumptions, and nothing else.
+- Good choices can end badly and bad ones can end well, as often as the data says. No reward for "right" choices, no lessons, no happy or tragic endings by design.
+- If a result looks too good, too bad or too tidy, check the data and the assumption behind it. Never adjust the result itself.
+
 ## Isolation rules (always apply)
 - Work only inside this repository folder. Never read, write, move or delete files outside it.
 - Never touch anything related to Coral Travel: no Coral files or folders, no Coral data, no Coral agents or skills (coral-*), no Coral plugins.
@@ -10,6 +16,7 @@ This is a **personal project**, completely separate from Coral Travel (work).
 - If a task would need anything outside these rules, stop and ask.
 
 ## Project
+- Goal since 29 Dec 2026: **Your 2040 is the main feature**, a game-like life you live year by year in 3D Bucharest. Story mode, Explore, Compare, Reality check and How this works stay. Design (where it differs from the older ones, this one counts): docs/superpowers/specs/2026-12-29-your-2040-game-design.md
 - Design: docs/superpowers/specs/2026-12-01-mankind-2040-design.md
 - Plan: docs/superpowers/plans/2026-12-01-mankind-2040-plan.md
 - Look of the app (Almanac restyle; where it differs from the first design, this one counts): docs/superpowers/specs/2026-12-08-almanac-restyle-design.md and docs/superpowers/plans/2026-12-26-almanac-restyle-plan.md
