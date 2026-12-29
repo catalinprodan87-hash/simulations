@@ -63,6 +63,8 @@ export type LifeView = {
     pay: number;
     /** Chance (%) of losing the job in the coming year; null when not working. */
     lossRisk: number | null;
+    /** Chance (%) of having work next year; null for a student or a retired person. */
+    chance?: number | null;
     fourDay: boolean;
     remote: boolean;
     side: boolean;
@@ -79,7 +81,7 @@ export type LifeView = {
     share: number;
   };
   /** Euros a month. left = income - home - energy - living. */
-  money: { income: number; home: number; energy: number; living: number; left: number; savings: number };
+  money: { income: number; home: number; energy: number; living: number; left: number; savings: number; /** One-off costs paid on the way into this year (fees, a course, a move). */ oneOff?: number };
   /** Free hours a week. */
   free: number;
   health: { ill: boolean };
@@ -91,7 +93,7 @@ export type LifeView = {
 export type Ref = { number: LifeNumberId } | { indicator: string; level: 'romania' | 'bucharest' };
 
 export const EVENT_KINDS = [
-  'jobLost', 'jobFound', 'stillOut', 'firstJob', 'retired', 'ill', 'stoppedWork', 'separated', 'metPartner', 'childBorn',
+  'jobLost', 'jobFound', 'stillOut', 'partnerJobLost', 'partnerJobFound', 'partnerRetired', 'firstJob', 'retired', 'ill', 'stoppedWork', 'separated', 'metPartner', 'childBorn',
   'parentDied', 'partnerDied', 'childGrown', 'loanPaid', 'rentJump', 'sideClosed', 'debt', 'action', 'quiet',
 ] as const;
 export type EventKind = (typeof EVENT_KINDS)[number];

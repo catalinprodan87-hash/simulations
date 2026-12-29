@@ -34,6 +34,7 @@ export const LIFE_NUMBERS = {
   'pay.public': ppl(MONTH, 'Net full-time pay in Bucharest, public administration'),
   'pay.womenGap': avg('%', "How much lower women's average pay is than men's in Romania"),
   'pay.pensionShare': avg('%', 'First state pension as a share of the last net pay'),
+  'pay.pensionGrowthPass': avg('%', 'Share of the growth in real pay that reaches pensions already being paid'),
   'pay.benefit': avg(MONTH, 'Unemployment benefit'),
   'pay.benefitMonths': avg('months', 'How long unemployment benefit is paid'),
   'pay.growthPass': avg('%', 'Share of the growth in GDP per person that reaches real pay'),
@@ -89,6 +90,8 @@ export const LIFE_NUMBERS = {
   'loan.maxShare': avg('%', 'Largest share of net income the monthly payment may take'),
   'loan.maxAge': avg('years', 'Oldest age at which the loan must be paid back'),
   'loan.leftToday': avg('%', 'Share of the price that people with a home loan today still owe'),
+  'loan.debtRate': avg(YEARLY, 'Interest on a consumer loan in lei'),
+  'loan.debtYears': avg('years', 'Longest term of a consumer loan; with loan.maxShare it sets how much people can owe'),
 
   // ---------------------------------------------------------------- health and death
   'illness.under30': avg(YEARLY, 'New long-lasting illness that limits daily life, under 30'),
