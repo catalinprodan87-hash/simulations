@@ -1,0 +1,88 @@
+/* Who this is, in plain words, on the last question. Each underlined part opens its question. */
+import { Link } from 'react-router-dom';
+import {
+  PARTNER_PAY_RANGES, PAY_RANGES, SAVINGS_RANGES, WORK_KIND_OPTIONS, householdOf,
+  type Draft, type Household, type Option, type QuestionId,
+} from './questions';
+
+const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+const label = <T,>(options: Option<T>[], value: T) => options.find((o) => o.value === value)?.label ?? '';
+
+const WORK_PHRASES = {
+  office: 'work in an office',
+  tech: 'work in tech and IT',
+  trades: 'work in the trades',
+  transport: 'work in transport',
+  care: 'work in health and care',
+  education: 'work in education',
+  services: 'work in shops and services',
+  public: 'work in the public sector',
+  student: 'are a student',
+  retired: 'are retired',
+};
+
+const HOUSEHOLD_PHRASES: Record<Household, string> = {
+  alone: 'on your own',
+  partner: 'with a partner',
+  partnerChildren: 'with a partner and children',
+  children: 'with your children, without a partner',
+  parents: 'with your parents',
+};
+
+const GENDER_PHRASES = { woman: 'a woman', man: 'a man', other: 'of another gender' };
+
+const PARENTS_PHRASES = {
+  2: 'Both your parents are living',
+  1: 'One of your parents is living',
+  0: 'Neither of your parents is living',
+  unsaid: 'You’d rather not say whether your parents are living',
+};
+
+const list = (items: number[]) =>
+  items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+
+export function Summary({ draft, onChange }: { draft: Draft; onChange: (id: QuestionId) => void }) {
+  const part = (id: QuestionId, text: string) => (
+    // A link, so that it wraps with the sentence around it. It stays on this address and opens the question.
+    <Link to="" className="create__fact" aria-label={`${text}, change`}
+      onClick={(e) => {
+        e.preventDefault();
+        onChange(id);
+      }}>
+      {text}
+    </Link>
+  );
+  const household = householdOf(draft);
+  const kids = draft.children ?? [];
+  const { gender, age, work, pay, savings, home } = draft;
+  if (!gender || age === undefined || !work || pay === undefined || savings === undefined || !household) {
+    return null;
+  }
+  return (
+    <section className="create__summary" aria-labelledby="create-you">
+      <h2 className="create__you-title" id="create-you">
+        This is you
+      </h2>
+      <p>
+        You are {part('gender', GENDER_PHRASES[gender])}, aged {part('age', String(age))}. You{' '}
+        {work === 'looking'
+          ? part('work', `are looking for work (${lower(label(WORK_KIND_OPTIONS, draft.lastWork!))})`)
+          : part('work', WORK_PHRASES[work])}
+        . Each month {part('pay', lower(label(PAY_RANGES, pay)))} comes in for you, after tax. You live{' '}
+        {part('household', HOUSEHOLD_PHRASES[household])}.
+        {draft.partner && draft.partnerPay !== undefined && (
+          <> Your partner brings in {part('partnerPay', lower(label(PARTNER_PAY_RANGES, draft.partnerPay)))}.</>
+        )}
+        {kids.length > 0 && (
+          <> Your {kids.length === 1 ? 'child is' : 'children are'} {part('children', list(kids))}.</>
+        )}
+        {home && home !== 'parents' && (
+          <> You {part('home', home === 'rent' ? 'rent your home' : home === 'loan' ? 'own your home, with a loan' : 'own your home, without a loan')}.</>
+        )}{' '}
+        You have saved {part('savings', lower(label(SAVINGS_RANGES, savings)))}.{' '}
+        {part('parents', PARENTS_PHRASES[draft.parentsAlive ?? 'unsaid'])}.
+      </p>
+      <p className="create__note">Tap an underlined part to change it.</p>
+    </section>
+  );
+}
