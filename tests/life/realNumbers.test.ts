@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { cityPeople, TYPICAL } from '../../scripts/life-people';
 import { RATES, context, emptyRates, liveAll, testActions } from '../../scripts/life-measure';
 import { FUTURE_IDS } from '../../src/data/schema';
-import { deathChance, illnessChance, lossChance, separationChance } from '../../src/life/engine/chances';
+import { deathChance, illShare, illnessChance, lossChance, separationChance } from '../../src/life/engine/chances';
 import { LAST, newRun } from '../../src/life/engine/state';
 import { start } from '../../src/life/engine/view';
 import { LIFE_NUMBERS, LIFE_NUMBER_IDS, type LifeNumberId } from '../../src/life/numbers';
@@ -41,6 +41,17 @@ describe('the real numbers', () => {
     expect(1000 * deathChance(at({})[0], 'woman', 75)).toBeCloseTo(mid('death.woman70to79'), 10);
     expect(1000 * deathChance(at({})[0], 'man', 50)).toBeCloseTo(mid('death.man45to59'), 10);
     expect(100 * separationChance(...at({ partner: true, age: 35 }))).toBeCloseTo(mid('separation.under40'), 10);
+  });
+
+  it('add up to the published shares of ill people, over the ages of the city', () => {
+    const { people } = cityPeople(today.numbers);
+    const run = newRun(person(), today, 'x', true);
+    for (const [id, from, to] of [['illness.now18to44', 18, 44], ['illness.now45to64', 45, 64], ['illness.now65plus', 65, 120]] as const) {
+      const ages = people.filter((c) => c.age >= from && c.age <= to).map((c) => c.age);
+      const share = ages.reduce((sum, age) => sum + 50 * (illShare(run, 'woman', age) + illShare(run, 'man', age)), 0) / ages.length;
+      expect(share, id).toBeGreaterThan(today.numbers[id].low);
+      expect(share, id).toBeLessThan(today.numbers[id].high);
+    }
   });
 
   it('happen in lives as often as the chances say, in every future', () => {
