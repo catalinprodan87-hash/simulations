@@ -197,8 +197,6 @@ export const LIFE_NUMBERS = {
   'act.smaller.cost': avg('€', 'Cost of moving house in the city'),
   'act.insulate.cost': avg('€', 'Insulating a flat (windows and walls), own share'),
   'act.insulate.energy': ppl('%', 'Change in the energy bill'),
-  'act.meet.times': avg('times', 'Chance of finding a partner in a year when making time for it, compared with not'),
-  'act.meet.hours': avg(HOURS, 'Time it takes'),
   'act.together.hours': avg(HOURS, 'One evening a week for family'),
   'act.together.family': ppl('points', 'Change in closeness to family'),
   'act.club.hours': avg(HOURS, 'Time in a club or as a volunteer'),
@@ -215,8 +213,6 @@ export const LIFE_NUMBERS = {
   'act.side.hours': avg(HOURS, 'Time it takes'),
   'act.side.closes': avg(YEARLY, 'New small businesses in Romania that close'),
   'act.side.income': ppl(MONTH, 'Net income from a small side business while it runs'),
-  'act.ready.cost': avg('€', 'Water, food, light and medicine for a few days'),
-  'act.ready.safety': avg('points', 'Change in feeling safe'),
   'act.hobby.cost': avg('€', 'A year of a hobby course'),
   'act.hobby.hours': avg(HOURS, 'Time it takes'),
   'act.hobby.keepsUp': avg('%', 'People still doing it after a year'),
@@ -236,8 +232,8 @@ export const LIFE_NUMBER_IDS = Object.keys(LIFE_NUMBERS) as LifeNumberId[];
 
 /** What someone can choose. An action the research cannot support is listed in life.json `droppedActions` and never offered. */
 export const ACTION_IDS = [
-  'course', 'switch', 'raise', 'fourday', 'remote', 'buy', 'sell', 'smaller', 'insulate', 'child', 'meet',
-  'together', 'club', 'sport', 'check', 'save', 'side', 'ready', 'abroad', 'back', 'hobby',
+  'course', 'switch', 'raise', 'fourday', 'remote', 'buy', 'sell', 'smaller', 'insulate', 'child',
+  'together', 'club', 'sport', 'check', 'save', 'side', 'abroad', 'back', 'hobby',
 ] as const;
 export type ActionId = (typeof ACTION_IDS)[number];
 

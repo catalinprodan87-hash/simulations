@@ -32,9 +32,9 @@ export const TEST_VALUES: Record<LifeNumberId, [number, number, number]> = {
   'act.course.cost': [400, 900, 1800], 'act.course.hours': [4, 6, 9], 'act.course.finish': [45, 65, 80], 'act.course.pay': [-2, 3, 9], 'act.course.jobLoss': [-15, -6, 0], 'act.course.learning': [4, 8, 14],
   'act.switch.works': [20, 35, 50], 'act.switch.pay': [-30, -8, 12], 'act.raise.works': [30, 45, 60], 'act.raise.pay': [-5, 8, 22], 'act.raise.hours': [-3, 0.5, 5], 'act.raise.newJobRisk': [1.5, 2, 2.8], 'act.fourday.works': [15, 30, 50],
   'act.remote.works': [35, 50, 65], 'act.remote.days': [1.5, 2.5, 3.5], 'act.remote.friends': [-3, -1, 0], 'act.smaller.rent': [-25, -18, -10], 'act.smaller.cost': [300, 500, 900], 'act.insulate.cost': [2000, 3500, 6000], 'act.insulate.energy': [-35, -20, -8],
-  'act.meet.times': [1.1, 1.4, 2], 'act.meet.hours': [2, 3, 5], 'act.together.hours': [2.5, 3, 4], 'act.together.family': [0, 4, 9], 'act.club.hours': [1.5, 2.5, 4], 'act.club.keepsUp': [45, 60, 75], 'act.club.friends': [0, 5, 11],
+  'act.together.hours': [2.5, 3, 4], 'act.together.family': [0, 4, 9], 'act.club.hours': [1.5, 2.5, 4], 'act.club.keepsUp': [45, 60, 75], 'act.club.friends': [0, 5, 11],
   'act.sport.hours': [2, 3, 4], 'act.sport.keepsUp': [35, 50, 60], 'act.sport.illness': [-25, -14, -5], 'act.check.cost': [150, 300, 600], 'act.check.illness': [-3, 0, 3], 'act.save.keepsUp': [25, 40, 55], 'act.save.cut': [-10, -5, -1],
-  'act.side.cost': [1000, 2500, 6000], 'act.side.hours': [8, 12, 18], 'act.side.closes': [10, 15, 22], 'act.side.income': [-40, 120, 500], 'act.ready.cost': [80, 150, 250], 'act.ready.safety': [1, 3, 6],
+  'act.side.cost': [1000, 2500, 6000], 'act.side.hours': [8, 12, 18], 'act.side.closes': [10, 15, 22], 'act.side.income': [-40, 120, 500],
   'act.hobby.cost': [250, 450, 800], 'act.hobby.hours': [2, 3, 5], 'act.hobby.keepsUp': [40, 55, 70], 'act.hobby.learning': [2, 6, 11],
   'act.abroad.cost': [1500, 2800, 5000], 'act.abroad.job': [60, 72, 82], 'act.abroad.pay': [1.2, 1.7, 2.4], 'act.abroad.living': [1.3, 1.5, 1.7], 'act.abroad.rent': [1.4, 1.8, 2.4], 'act.abroad.returns': [3, 6, 10], 'act.back.cost': [600, 1500, 3000], 'act.back.pay': [-8, 4, 16],
 };

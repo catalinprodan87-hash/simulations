@@ -1,0 +1,142 @@
+/*
+ * The inner state of one life. Money is a month in 2026 euros unless said otherwise; every index i counts years from 2026.
+ *
+ * `pay` is what a full-time job in Bucharest pays this person. A four-day week, life abroad, benefits and pensions are worked
+ * out from it (see money.ts), so leaving any of them brings back the right amount.
+ */
+import { FIRST_YEAR, YEARS, type Year } from '../../data/schema';
+import { luckOf, quantile } from '../luck';
+import { LIFE_NUMBERS, type HomeSpot, type LifeNumberId } from '../numbers';
+import { WORK_KINDS, type Character, type CityWorld, type Gender, type LifeContext, type LifeEvent, type Tenure, type WorkKind } from '../types';
+
+export const LAST = YEARS.length - 1;
+export const yearOf = (i: number): Year => FIRST_YEAR + i;
+
+/** Rule: a child leaves the household's costs and care in the year they turn 19, when most have finished school. */
+export const CHILD_GROWN = 19;
+/** Rule: someone who took a course, or changed jobs or kind of work, can choose the same again after three years. */
+export const AGAIN_AFTER = 3;
+/** Rule: parents who would be over 105 today are not counted; nobody in the model lives past 110. */
+export const OLDEST_PARENT = 105;
+export const OLDEST = 110;
+/** A four-day week is four fifths of the hours, the pay and the commutes. */
+export const FOUR_DAYS = 0.8;
+/** Of the kinds of work, the ones that can be done from home. */
+export const REMOTE_KINDS: readonly WorkKind[] = ['office', 'tech', 'public', 'education'];
+
+/** `ex`: pay of the other parent when they live apart and pay towards this child, else 0. `ours`: shared with today's partner. */
+export type Kid = { age: number; ours: boolean; ex: number };
+
+export type State = {
+  i: number;
+  age: number;
+  alive: boolean;
+  abroad: boolean;
+  yearsAbroad: number;
+  status: 'working' | 'out' | 'student' | 'retired';
+  /** An illness ended their working life before retirement age. */
+  stopped: boolean;
+  kind: WorkKind | null;
+  pay: number;
+  monthsOut: number;
+  /** What they get a month while out of work, as long as it lasts. */
+  benefit: number;
+  /** First year with a new employer. */
+  newJob: boolean;
+  extraHours: number;
+  fourDay: boolean;
+  remote: boolean;
+  side: boolean;
+  /** A finished course whose effect on pay and risk already counts. */
+  trained: boolean;
+  lastCourse: number;
+  lastMove: number;
+  partner: boolean;
+  partnerPay: number;
+  partnerOut: boolean;
+  partnerMonthsOut: number;
+  partnerRetired: boolean;
+  kids: readonly Kid[];
+  /** Ages of children who live with their other parent and are paid for. */
+  away: readonly number[];
+  tenure: Tenure;
+  spot: HomeSpot;
+  cheaper: boolean;
+  /** Bought or owned together with today's partner. */
+  homeOurs: boolean;
+  /** Price of the home compared with a two-room flat. */
+  size: number;
+  /** Still owed, and the monthly payment, both in 2026 euros. */
+  balance: number;
+  payment: number;
+  /** Below zero is debt. */
+  savings: number;
+  owing: boolean;
+  short: boolean;
+  ill: boolean;
+  sport: boolean;
+  checked: boolean;
+  club: boolean;
+  budget: boolean;
+  insulated: boolean;
+  /** Gains in closeness and learning that fade. */
+  gain: { together: number; club: number; hobby: number; course: number };
+  onceHours: number;
+  oneOff: number;
+  /** Living parents the reader told us about. `one`: only one lives, and we don't know which. */
+  parents: { mother: boolean; father: boolean; one: boolean };
+  startFree: number;
+  lostJob: boolean;
+  separated: boolean;
+  childBorn: boolean;
+};
+
+/** One life being run: the person, the future and the luck. `ordinary`: makes ordinary decisions and can die (the 100 lives). */
+export type Run = {
+  c: Character;
+  ctx: LifeContext;
+  w: CityWorld;
+  ordinary: boolean;
+  /** Luck, 0 to 1, of one event in year i. */
+  d: (key: string, i: number) => number;
+  /** This life's own value of a number. */
+  own: (id: LifeNumberId) => number;
+  /** The average; `neutral` stands in for a number that left with a dropped action. */
+  n: (id: LifeNumberId, neutral?: number) => number;
+};
+
+export function newRun(c: Character, ctx: LifeContext, seed: string, ordinary: boolean): Run {
+  const lucky = luckOf(seed);
+  const values = new Map<LifeNumberId, number>();
+  return {
+    c,
+    ctx,
+    w: ctx.world,
+    ordinary,
+    d: (key, i) => lucky(key, FIRST_YEAR + i),
+    n: (id, neutral = 0) => ctx.numbers[id]?.mid ?? neutral,
+    own: (id) => {
+      let v = values.get(id);
+      if (v === undefined) {
+        const n = ctx.numbers[id];
+        v = LIFE_NUMBERS[id].spread === 'people' ? quantile(n, lucky(id, 0)) : n.mid;
+        values.set(id, v);
+      }
+      return v;
+    },
+  };
+}
+
+/** The value for a woman, a man, or the average of the two for another gender. */
+export const byGender = (g: Gender, woman: number, man: number) => (g === 'woman' ? woman : g === 'man' ? man : (woman + man) / 2);
+
+/** Legal retirement age in year i. Women's rises in equal steps from 2026 to 2035. */
+export function retireAge(run: Run, g: Gender, i: number): number {
+  const from = run.n('retire.ageWoman2026');
+  const woman = from + (run.n('retire.ageWoman2035') - from) * Math.min(1, i / 9);
+  return byGender(g, woman, run.n('retire.ageMan'));
+}
+
+export const isKind = (work: string | undefined): work is WorkKind => (WORK_KINDS as readonly string[]).includes(work ?? '');
+
+export type Events = LifeEvent[] | undefined;

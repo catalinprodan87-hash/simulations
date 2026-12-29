@@ -1,0 +1,142 @@
+/* The start of a life, and what one year of it looks like from outside. */
+import type { LifeView } from '../types';
+import { lossChance, workNextYear } from './chances';
+import { familySize, freeHours, loanToday, moneyOf, ownedShare, priceIn } from './money';
+import { luckyKind, payIn } from './growth';
+import { OLDEST_PARENT, isKind, retireAge, yearOf, type Run, type State } from './state';
+
+export function start(run: Run): State {
+  const { c, n } = run;
+  const status = c.work === 'looking' ? 'out' : c.work === 'student' || c.work === 'retired' ? c.work : 'working';
+  const kind = isKind(c.work) ? c.work : status === 'out' ? (c.lastWork ?? luckyKind(run, 'kind', 0)) : status === 'student' ? (c.lastWork ?? null) : null;
+  const mother = c.age + n('parents.motherOlder');
+  const father = c.age + n('parents.fatherOlder');
+  const living = c.parentsAlive ?? 0;
+  const s: State = {
+    i: 0,
+    age: c.age,
+    alive: true,
+    abroad: false,
+    yearsAbroad: 0,
+    status,
+    stopped: false,
+    kind,
+    // Someone looking for work told us what they get now, not what their work pays: that is drawn from pay in their kind of work.
+    pay: status === 'out' ? payIn(run, kind!, 0, run.d('payPlace', 0), c.gender) : c.pay,
+    monthsOut: 0,
+    benefit: status === 'out' ? c.pay : 0,
+    newJob: false,
+    extraHours: 0,
+    fourDay: false,
+    remote: false,
+    side: false,
+    trained: false,
+    lastCourse: -99,
+    lastMove: -99,
+    partner: c.partner,
+    partnerPay: c.partner ? c.partnerPay : 0,
+    partnerOut: false,
+    partnerMonthsOut: 0,
+    partnerRetired: c.partner && c.age >= retireAge(run, 'other', 0),
+    kids: c.children.map((age) => ({ age, ours: c.partner, ex: 0 })),
+    away: [],
+    tenure: c.home,
+    spot: 'start',
+    cheaper: false,
+    homeOurs: c.partner,
+    size: 1,
+    balance: 0,
+    payment: 0,
+    savings: c.savings,
+    owing: c.savings < 0,
+    short: false,
+    ill: false,
+    sport: false,
+    checked: false,
+    club: false,
+    budget: false,
+    insulated: false,
+    gain: { together: 0, club: 0, hobby: 0, course: 0 },
+    onceHours: 0,
+    oneOff: 0,
+    parents: {
+      mother: living === 2 && mother <= OLDEST_PARENT,
+      father: living === 2 && father <= OLDEST_PARENT,
+      one: living === 1 && mother <= OLDEST_PARENT,
+    },
+    startFree: 0,
+    lostJob: false,
+    separated: false,
+    childBorn: false,
+  };
+  if (s.tenure === 'loan' || s.tenure === 'own') s.size = familySize(run, s);
+  if (s.tenure === 'loan') Object.assign(s, loanToday(run, priceIn(run, s.size, 0), s.age));
+  s.startFree = freeHours(run, s, 0);
+  return s;
+}
+
+const level = (v: number) => Math.max(0, Math.min(100, v));
+
+function levels(run: Run, s: State, free: number, costs: number): LifeView['levels'] {
+  const { n, w } = run;
+  const i = s.i;
+  const awayFade = (1 - n('level.fade') / 100) ** Math.max(0, s.yearsAbroad - 1);
+  return {
+    family: level(
+      n('family.start') + (s.partner ? n('family.partner') : 0) + Math.min(2, s.kids.length) * n('family.child') + (s.abroad ? n('family.abroad') : 0) + s.gain.together,
+    ),
+    // Loneliness in Bucharest does not count for someone living abroad; the loss of the first years abroad fades.
+    friends: level(
+      n('friends.start') +
+        n('friends.perFreeHour') * (free - s.startFree) +
+        (s.abroad ? n('friends.abroad') * awayFade : n('friends.lonelinessPass') * (w.loneliness[i] - w.loneliness[0])) +
+        (s.remote ? n('act.remote.friends') : 0) +
+        s.gain.club,
+    ),
+    learning: level(n('learning.start') + s.gain.hobby + s.gain.course),
+    // The conflict index is measured near Romania.
+    safety: level(
+      n('safety.start') +
+        (s.abroad ? 0 : (n('safety.conflictPass') * (w.conflictIndex[i] - w.conflictIndex[0])) / 10) +
+        (s.savings > 0 && s.savings >= 3 * costs ? n('safety.savings') : 0),
+    ),
+  };
+}
+
+/** The largest housing share shown: someone with no income has no share to speak of. */
+export const MAX_SHARE = 999;
+
+export function viewOf(run: Run, s: State): LifeView {
+  const m = moneyOf(run, s, s.i);
+  const free = freeHours(run, s, s.i);
+  const costs = m.home + m.energy + m.living;
+  const housing = m.home + m.energy;
+  return {
+    year: yearOf(s.i),
+    age: s.age,
+    alive: s.alive,
+    abroad: s.abroad,
+    work: {
+      status: s.status,
+      kind: s.status === 'working' || s.status === 'out' ? s.kind : null,
+      pay: m.own,
+      lossRisk: s.status === 'working' ? 100 * lossChance(run, s) : null,
+      chance: workNextYear(run, s),
+      fourDay: s.fourDay,
+      remote: s.remote,
+      side: s.side,
+    },
+    household: { partner: s.partner, partnerPay: m.partner, children: s.kids.map((k) => k.age) },
+    home: {
+      tenure: s.tenure,
+      spot: s.spot,
+      owned: ownedShare(run, s, s.i),
+      cost: m.home,
+      share: housing <= 0 ? 0 : m.income <= 0 ? MAX_SHARE : Math.min(MAX_SHARE, (100 * housing) / m.income),
+    },
+    money: { income: m.income, home: m.home, energy: m.energy, living: m.living, left: m.left, savings: s.savings, oneOff: s.oneOff },
+    free,
+    health: { ill: s.ill },
+    levels: levels(run, s, free, costs),
+  };
+}

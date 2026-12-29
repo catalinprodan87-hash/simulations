@@ -1,0 +1,395 @@
+/* What someone can choose: when it is possible, what it costs and what comes of it. */
+import { quantile } from '../luck';
+import type { ActionId, LifeNumberId } from '../numbers';
+import { WORK_KINDS, type WorkKind } from '../types';
+import { eur, numbers, plain } from '../words';
+import { luckyKind, payLevel } from './growth';
+import { familySize, freeHours, moneyOf, owns, paymentFor, priceIn } from './money';
+import { AGAIN_AFTER, REMOTE_KINDS, type Events, type Run, type State } from './state';
+
+export const KIND_WORDS: Record<WorkKind, string> = {
+  office: 'office work',
+  tech: 'IT and engineering',
+  trades: 'construction and repair',
+  transport: 'transport',
+  care: 'health and care',
+  education: 'education',
+  services: 'shops and services',
+  public: 'public administration',
+};
+
+/** Money an action costs, paid once. */
+const COSTS: Partial<Record<ActionId, LifeNumberId>> = {
+  course: 'act.course.cost', insulate: 'act.insulate.cost', check: 'act.check.cost', side: 'act.side.cost',
+  hobby: 'act.hobby.cost', abroad: 'act.abroad.cost', smaller: 'act.smaller.cost', back: 'act.back.cost',
+};
+/** Hours a week an action takes. */
+const HOURS: Partial<Record<ActionId, LifeNumberId>> = {
+  course: 'act.course.hours', together: 'act.together.hours', club: 'act.club.hours', sport: 'act.sport.hours',
+  side: 'act.side.hours', hobby: 'act.hobby.hours',
+};
+export const costId = (id: ActionId) => COSTS[id];
+export const hoursId = (id: ActionId) => HOURS[id];
+
+export type BuyPlan = { price: number; deposit: number; fees: number; loan: number; payment: number };
+
+/**
+ * Buying: in cash when savings cover the price, else with the largest loan the bank gives (all but the deposit, a payment of at
+ * most `loan.maxShare` of the household's pay, paid back by `loan.maxAge`), and the rest from savings. A string says why not.
+ */
+export function buyPlan(run: Run, s: State): BuyPlan | string {
+  const price = priceIn(run, familySize(run, s), s.i);
+  const fees = (price * run.n('home.buyFees')) / 100;
+  if (s.savings >= price + fees) return { price, deposit: price, fees, loan: 0, payment: 0 };
+  const own = (price * run.n('loan.deposit')) / 100 + fees;
+  const saved = s.savings > 0 ? `have ${eur(s.savings)}` : 'have no savings';
+  if (s.savings < own) return `You need about ${eur(own)} of your own for the deposit and fees, and ${saved}.`;
+  const years = Math.min(run.n('loan.years'), Math.floor(run.n('loan.maxAge') - s.age));
+  if (years < 1) return `A home loan must be paid back by age ${plain(run.n('loan.maxAge'))}, so you need the full ${eur(price + fees)}, and ${saved}.`;
+  const m = moneyOf(run, s, s.i);
+  const affordable = ((run.n('loan.maxShare') / 100) * (m.own + m.partner)) / paymentFor(run, 1, years);
+  const loan = Math.min(price - (own - fees), affordable);
+  const deposit = price - loan;
+  if (s.savings < deposit + fees) {
+    return `On your income a bank lends about ${eur(loan)}, so you need ${eur(deposit + fees)} of your own, and ${saved}.`;
+  }
+  return { price, deposit, fees, loan, payment: paymentFor(run, loan, years) };
+}
+
+/** Kinds of work with fewer tasks for machines than this one. */
+export const saferKinds = (run: Run, s: State): WorkKind[] =>
+  WORK_KINDS.filter((k) => s.kind && run.n(`exposure.${k}`) < run.n(`exposure.${s.kind}`));
+
+const NEEDS_JOB = 'You need a job first.';
+const wait = (since: number, s: State) => s.i - since < AGAIN_AFTER;
+
+/** Why this action is not possible for this person now, in one sentence, or null when it is. */
+export function whyNot(run: Run, s: State, id: ActionId): string | null {
+  if (run.ctx.dropped.has(id)) return 'There is no usable data for this choice, so it is not calculated.';
+  const own = whyNotOwn(run, s, id);
+  if (own) return own;
+  const hours = HOURS[id];
+  if (hours) {
+    const free = freeHours(run, s, s.i);
+    if (free < run.n(hours)) return `It takes about ${plain(run.n(hours))} hours a week, and you have ${plain(free)} free.`;
+  }
+  const cost = COSTS[id];
+  // Going back needs no savings: what is missing becomes debt.
+  if (cost && id !== 'back') {
+    const have = s.savings + Math.max(0, 12 * moneyOf(run, s, s.i).left);
+    if (have < run.n(cost)) return `It costs about ${eur(run.n(cost))}, more than your savings and what you have left in a year.`;
+  }
+  return null;
+}
+
+function whyNotOwn(run: Run, s: State, id: ActionId): string | null {
+  switch (id) {
+    case 'course':
+      if (s.status === 'student') return 'You are already studying.';
+      if (s.status === 'retired' || s.stopped) return 'It is training for paid work, and your working life is over.';
+      return wait(s.lastCourse, s) ? 'You finished a course less than three years ago.' : null;
+    case 'switch':
+      if (s.status === 'student' || s.status === 'retired' || s.stopped) return 'It needs a working life to change.';
+      if (wait(s.lastMove, s)) return 'You changed jobs less than three years ago.';
+      return saferKinds(run, s).length === 0 ? 'Your kind of work already has the fewest tasks that machines can do.' : null;
+    case 'raise':
+      if (s.status !== 'working') return NEEDS_JOB;
+      return wait(s.lastMove, s) ? 'You changed jobs less than three years ago.' : null;
+    case 'fourday':
+      if (s.status !== 'working') return NEEDS_JOB;
+      return s.fourDay ? 'You already work four days a week.' : null;
+    case 'remote':
+      if (s.status !== 'working') return NEEDS_JOB;
+      if (s.remote) return 'You already work from home part of the week.';
+      return s.kind && REMOTE_KINDS.includes(s.kind) ? null : 'Your kind of work cannot be done from home.';
+    case 'buy': {
+      if (s.abroad) return 'You live abroad now.';
+      if (owns(s)) return 'You already own your home.';
+      const plan = buyPlan(run, s);
+      return typeof plan === 'string' ? plan : null;
+    }
+    case 'sell':
+      if (s.abroad) return 'You live abroad now.';
+      if (!owns(s)) return 'You need to own your home first.';
+      return s.savings + saleOf(run, s).net < 0 ? 'The sale would not cover what you still owe on the loan.' : null;
+    case 'smaller':
+      if (s.abroad) return 'You live abroad now.';
+      if (s.tenure !== 'rent') return 'This is for people who rent.';
+      return s.cheaper ? 'You already live in a cheaper flat.' : null;
+    case 'insulate':
+      if (s.abroad) return 'You live abroad now.';
+      if (!owns(s)) return 'You need to own your home first.';
+      return s.insulated ? 'Your flat is already insulated.' : null;
+    case 'child':
+      if (!s.partner) return 'In this model it needs a partner.';
+      return s.age >= 45 ? 'In this model it needs an age under 45.' : null;
+    case 'club':
+      return s.club ? 'You already take part in one.' : null;
+    case 'sport':
+      return s.sport ? 'You already do this.' : null;
+    case 'check':
+      return s.checked ? 'You have already had one, and a second one does not change the numbers.' : null;
+    case 'save':
+      return s.budget ? 'You already keep a budget.' : null;
+    case 'side':
+      return s.side ? 'You already run one.' : null;
+    case 'abroad':
+      return s.abroad ? 'You already live abroad.' : null;
+    case 'back':
+      return s.abroad ? null : 'You already live in Bucharest.';
+    case 'together':
+    case 'hobby':
+      return null;
+  }
+}
+
+/** Selling: the price, less the loan and the costs of selling. */
+export function saleOf(run: Run, s: State) {
+  const price = priceIn(run, s.size, s.i);
+  const fees = (price * run.n('home.sellFees')) / 100;
+  return { price, fees, net: price - fees - s.balance };
+}
+
+/** The home is gone: from now on they rent another flat nearby at the usual rent. */
+export function toRent(s: State) {
+  Object.assign(s, { tenure: 'rent', spot: 'cheaper', cheaper: false, balance: 0, payment: 0, size: 1, insulated: false, homeOurs: false });
+}
+
+/** Doing something again renews its gain instead of adding to it. */
+const renew = (now: number, gain: number) => (Math.abs(gain) > Math.abs(now) ? gain : now);
+
+/** A new full-time job, on site, for the coming year with the higher risk of a new employer. */
+export function newJob(s: State, kind: WorkKind | null, pay: number, extraHours = 0) {
+  Object.assign(s, { status: 'working', kind, pay, extraHours, fourDay: false, remote: false, newJob: true, monthsOut: 0, benefit: 0 });
+}
+
+export function changeEmployer(run: Run, s: State) {
+  const pay = s.pay * Math.max(0, 1 + quantile(run.ctx.numbers['act.raise.pay'], run.d('raisePay', s.i)) / 100);
+  newJob(s, s.kind, pay, quantile(run.ctx.numbers['act.raise.hours'], run.d('raiseHours', s.i)));
+  s.lastMove = s.i;
+}
+
+/** Pay after moving to another kind of work: the usual change, kept between what 10 and 90 of 100 people there earn. */
+export function changeKind(run: Run, s: State) {
+  const kind = luckyKind(run, 'switchTo', s.i, saferKinds(run, s));
+  const pay = s.pay * Math.max(0, 1 + quantile(run.ctx.numbers['act.switch.pay'], run.d('switchPay', s.i)) / 100);
+  const level = payLevel(run, kind, s.i, run.c.gender);
+  const { low, high } = run.ctx.numbers[`pay.${kind}`];
+  newJob(s, kind, Math.min(high * level, Math.max(low * level, pay)));
+  s.trained = false;
+  s.lastMove = s.i;
+}
+
+export function finishCourse(run: Run, s: State) {
+  // A second course teaches something, but its effect on pay and risk is counted once for each kind of work.
+  if (!s.trained) s.pay *= 1 + run.own('act.course.pay') / 100;
+  s.trained = true;
+  s.lastCourse = s.i;
+  s.gain.course = renew(s.gain.course, run.n('act.course.learning'));
+}
+
+export function buy(run: Run, s: State): BuyPlan | null {
+  const plan = buyPlan(run, s);
+  if (typeof plan === 'string') return null;
+  s.savings -= plan.deposit;
+  s.oneOff += plan.fees;
+  s.size = familySize(run, s);
+  Object.assign(s, { tenure: plan.loan > 0 ? 'loan' : 'own', spot: 'bought', cheaper: false, balance: plan.loan, payment: plan.payment, homeOurs: s.partner });
+  return plan;
+}
+
+/** The whole household moves. Work, the side business and the club stay behind; both adults look for work there. */
+export function goAbroad(run: Run, s: State) {
+  s.oneOff += run.n('act.abroad.cost');
+  s.abroad = true;
+  s.yearsAbroad = 0;
+  if (!owns(s)) s.tenure = 'rent';
+  lookAgain(run, s);
+}
+
+export function comeBack(run: Run, s: State) {
+  s.oneOff += run.n('act.back.cost');
+  s.abroad = false;
+  s.yearsAbroad = 0;
+  if (!owns(s)) toRent(s);
+  if (s.status === 'working' || s.status === 'out') s.pay *= Math.max(0, 1 + quantile(run.ctx.numbers['act.back.pay'], run.d('backPay', s.i)) / 100);
+  lookAgain(run, s);
+}
+
+function lookAgain(run: Run, s: State) {
+  Object.assign(s, { fourDay: false, remote: false, side: false, club: false, extraHours: 0, newJob: false });
+  if (s.status === 'student') startWorkingLife(run, s);
+  // No benefit is paid after leaving a job to move.
+  if (s.status === 'working') Object.assign(s, { status: 'out', monthsOut: 99, benefit: 0 });
+  if (s.partner && !s.partnerRetired && s.partnerPay > 0) Object.assign(s, { partnerOut: true, partnerMonthsOut: 99 });
+}
+
+/** Studies end: a kind of work (the one they named, or any with equal chances) and pay at their own place in it. */
+export function startWorkingLife(run: Run, s: State) {
+  s.kind ??= luckyKind(run, 'kind', 0);
+  const level = payLevel(run, s.kind, s.i, run.c.gender);
+  s.pay = quantile(run.ctx.numbers[`pay.${s.kind}`], run.d('payPlace', 0)) * level * (s.ill ? 1 - Math.abs(run.own('illness.payLoss')) / 100 : 1);
+  Object.assign(s, { status: 'out', monthsOut: 99, benefit: 0 });
+}
+
+export type Outcome = 'worked' | 'failed';
+
+/** Do it. 'child' and looking for another kind of work while out of work are drawn with the year's luck in step.ts. */
+export function act(run: Run, s: State, id: ActionId, ev: Events): Outcome {
+  const { n } = run;
+  const { i } = s;
+  const lucky = (key: string, chance: LifeNumberId) => run.d(key, i) < n(chance) / 100;
+  const say = (text: string, ...refs: LifeNumberId[]) => ev?.push({ kind: 'action', text, turning: false, refs: numbers(...refs) });
+  const cost = COSTS[id];
+  if (cost && id !== 'abroad' && id !== 'back') s.oneOff += n(cost);
+  const hours = HOURS[id];
+  if (hours) s.onceHours += n(hours);
+
+  switch (id) {
+    case 'course': {
+      if (!lucky('courseFinish', 'act.course.finish')) {
+        say(`You start an evening course for about ${eur(n('act.course.cost'))} and stop before the end.`, 'act.course.finish', 'act.course.cost');
+        return 'failed';
+      }
+      const before = s.pay;
+      finishCourse(run, s);
+      const change = s.pay - before;
+      say(
+        Math.abs(change) < 3 || s.status !== 'working'
+          ? 'You finish an evening course in digital skills.'
+          : `You finish an evening course in digital skills, and your pay goes ${change > 0 ? 'up' : 'down'} by about ${eur(change)} a month.`,
+        'act.course.finish', 'act.course.pay', 'act.course.jobLoss',
+      );
+      return 'worked';
+    }
+    case 'switch': {
+      if (!lucky('switchWorks', 'act.switch.works')) {
+        say('You look for another kind of work and do not find a place this year.', 'act.switch.works');
+        return 'failed';
+      }
+      const before = moneyOf(run, s, i).own;
+      changeKind(run, s);
+      say(`You move to work in ${KIND_WORDS[s.kind!]}, ${payWords(before, moneyOf(run, s, i).own)}.`, 'act.switch.works', 'act.switch.pay', `pay.${s.kind!}`, `exposure.${s.kind!}`);
+      return 'worked';
+    }
+    case 'raise': {
+      if (!lucky('jobChange', 'act.raise.works')) {
+        say('You look for a better-paid job and do not get one this year.', 'act.raise.works');
+        return 'failed';
+      }
+      const before = moneyOf(run, s, i).own;
+      changeEmployer(run, s);
+      say(`You move to a new employer, ${payWords(before, moneyOf(run, s, i).own)}.`, 'act.raise.works', 'act.raise.pay', 'act.raise.hours', 'act.raise.newJobRisk');
+      return 'worked';
+    }
+    case 'fourday':
+      if (!lucky('fourday', 'act.fourday.works')) {
+        say('You ask for a four-day week and your employer says no.', 'act.fourday.works');
+        return 'failed';
+      }
+      s.fourDay = true;
+      say(`You work four days a week for four fifths of the pay, about ${eur(moneyOf(run, s, i).own)} a month.`, 'act.fourday.works', 'time.work');
+      return 'worked';
+    case 'remote':
+      if (!lucky('remote', 'act.remote.works')) {
+        say('You ask to work from home and your employer says no.', 'act.remote.works');
+        return 'failed';
+      }
+      s.remote = true;
+      say(`You work from home about ${plain(n('act.remote.days'))} days a week.`, 'act.remote.works', 'act.remote.days');
+      return 'worked';
+    case 'buy': {
+      const plan = buy(run, s)!;
+      say(
+        plan.loan > 0
+          ? `You buy a flat for about ${eur(plan.price)}, with ${eur(plan.deposit)} of your own and a loan that costs ${eur(plan.payment)} a month.`
+          : `You buy a flat for about ${eur(plan.price)} from your savings.`,
+        'home.price', 'loan.deposit', 'loan.rate', 'loan.years', 'home.buyFees',
+      );
+      return 'worked';
+    }
+    case 'sell': {
+      const sale = saleOf(run, s);
+      s.savings += sale.price - s.balance;
+      s.oneOff += sale.fees;
+      toRent(s);
+      say(`You sell your flat, keep about ${eur(Math.max(0, sale.net))} after the loan and costs, and rent another one nearby.`, 'home.price', 'home.sellFees', 'rent.titan');
+      return 'worked';
+    }
+    case 'smaller':
+      s.cheaper = true;
+      s.spot = 'cheaper';
+      say(`You move to a cheaper flat nearby, at about ${eur(moneyOf(run, s, i).home)} a month.`, 'act.smaller.rent', 'act.smaller.cost', 'rent.titan');
+      return 'worked';
+    case 'insulate':
+      s.insulated = true;
+      say(`You insulate your flat for about ${eur(n('act.insulate.cost'))}, and the energy bill is now about ${eur(moneyOf(run, s, i).energy)} a month.`, 'act.insulate.cost', 'act.insulate.energy');
+      return 'worked';
+    case 'together':
+      s.gain.together = renew(s.gain.together, run.own('act.together.family'));
+      say('You keep one evening a week for family this year.', 'act.together.hours', 'act.together.family');
+      return 'worked';
+    case 'club':
+    case 'sport': {
+      const club = id === 'club';
+      const what = club ? 'You join a neighbourhood club' : 'You start to run or exercise twice a week';
+      if (!lucky(id, club ? 'act.club.keepsUp' : 'act.sport.keepsUp')) {
+        say(`${what} and stop within the year.`, club ? 'act.club.keepsUp' : 'act.sport.keepsUp');
+        return 'failed';
+      }
+      // From now on the hours count every year, so they are not counted once more here.
+      s.onceHours -= n(hours!);
+      s[id] = true;
+      if (club) s.gain.club = renew(s.gain.club, run.own('act.club.friends'));
+      say(`${what} and still do it a year later.`, ...(club ? (['act.club.keepsUp', 'act.club.friends'] as const) : (['act.sport.keepsUp', 'act.sport.illness'] as const)));
+      return 'worked';
+    }
+    case 'check':
+      s.checked = true;
+      say(`You have a full health check for about ${eur(n('act.check.cost'))}.`, 'act.check.cost', 'act.check.illness');
+      return 'worked';
+    case 'save':
+      if (!lucky('budget', 'act.save.keepsUp')) {
+        say('You start a budget and stop within the year.', 'act.save.keepsUp');
+        return 'failed';
+      }
+      s.budget = true;
+      say(`You keep a budget, and basic costs are about ${plain(Math.abs(run.own('act.save.cut')))}% lower.`, 'act.save.keepsUp', 'act.save.cut');
+      return 'worked';
+    case 'side':
+      if (lucky('sideCloses', 'act.side.closes')) {
+        say(`You put about ${eur(n('act.side.cost'))} into a small business, and it closes within the year.`, 'act.side.cost', 'act.side.closes');
+        return 'failed';
+      }
+      s.onceHours -= n('act.side.hours');
+      s.side = true;
+      say(
+        `You start a small business on the side, and it ${run.own('act.side.income') < 0 ? 'costs' : 'brings in'} about ${eur(run.own('act.side.income'))} a month.`,
+        'act.side.cost', 'act.side.income', 'act.side.closes',
+      );
+      return 'worked';
+    case 'hobby':
+      if (!lucky('hobby', 'act.hobby.keepsUp')) {
+        say('You start a hobby course and stop within the year.', 'act.hobby.keepsUp', 'act.hobby.cost');
+        return 'failed';
+      }
+      s.gain.hobby = renew(s.gain.hobby, run.own('act.hobby.learning'));
+      say('You take a hobby course for a year.', 'act.hobby.keepsUp', 'act.hobby.learning', 'act.hobby.cost');
+      return 'worked';
+    case 'abroad':
+      goAbroad(run, s);
+      say(`You move to western Europe, for about ${eur(n('act.abroad.cost'))}.`, 'act.abroad.cost', 'act.abroad.job', 'act.abroad.pay', 'act.abroad.living', 'act.abroad.rent');
+      return 'worked';
+    case 'back':
+      comeBack(run, s);
+      say(`You move back to Bucharest, for about ${eur(n('act.back.cost'))}.`, 'act.back.cost', 'act.back.pay');
+      return 'worked';
+    case 'child':
+      return 'failed';
+  }
+}
+
+const payWords = (before: number, after: number) =>
+  Math.abs(after - before) < 5
+    ? `at about the same pay, ${eur(after)} a month`
+    : `for about ${eur(after)} a month, ${eur(after - before)} ${after > before ? 'more' : 'less'} than before`;

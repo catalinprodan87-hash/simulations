@@ -1,0 +1,113 @@
+/* How likely the things nobody chooses are, for this person in the year from i to i + 1. All are shares from 0 to 1. */
+import type { LifeNumberId } from '../numbers';
+import { WORK_KINDS, type Gender, type WorkKind } from '../types';
+import { next, passOn } from './money';
+import { byGender, type Run, type State } from './state';
+
+const PUBLIC: readonly WorkKind[] = ['public', 'education', 'care'];
+const clamp = (p: number, max = 0.98) => Math.max(0, Math.min(max, p));
+
+/** Rise in the risk from machines doing more tasks than in 2026, for work with this exposure (%). */
+const machines = (run: Run, i: number, exposure: number) =>
+  Math.max(0, 1 + (run.n('jobLoss.aiPass') / 100) * (exposure / 100) * ((run.w.tasksAutomated[i] - run.w.tasksAutomated[0]) / 10));
+
+const ageRisk = (run: Run, age: number) => (age < 30 ? run.n('jobLoss.under30') : age >= 50 ? run.n('jobLoss.over50') : 1);
+
+export const averageExposure = (run: Run) => WORK_KINDS.reduce((sum, k) => sum + run.n(`exposure.${k}`), 0) / WORK_KINDS.length;
+
+/** Losing the job in the coming year. Abroad the city's unemployment does not count. */
+export function lossChance(run: Run, s: State): number {
+  if (s.status !== 'working' || !s.kind) return 0;
+  const to = next(s.i);
+  return clamp(
+    (run.n('jobLoss.base') / 100) *
+      ageRisk(run, s.age) *
+      (PUBLIC.includes(s.kind) ? run.n('jobLoss.public') : 1) *
+      (s.abroad ? 1 : passOn(run.w.unemployment, to, run.n('jobLoss.unemploymentPass'))) *
+      machines(run, to, run.n(`exposure.${s.kind}`)) *
+      (s.trained ? Math.max(0, 1 + run.n('act.course.jobLoss') / 100) : 1) *
+      (s.newJob ? run.n('act.raise.newJobRisk', 1) : 1),
+  );
+}
+
+/** The same for a partner, whose kind of work we don't know: average exposure. */
+export const partnerLossChance = (run: Run, s: State): number =>
+  !s.partner || s.partnerOut || s.partnerRetired || s.partnerPay <= 0
+    ? 0
+    : clamp(
+        (run.n('jobLoss.base') / 100) *
+          ageRisk(run, s.age) *
+          (s.abroad ? 1 : passOn(run.w.unemployment, next(s.i), run.n('jobLoss.unemploymentPass'))) *
+          machines(run, next(s.i), averageExposure(run)),
+      );
+
+/** Finding work within a year of looking. */
+export function findChance(run: Run, s: State): number {
+  if (s.stopped) return 0;
+  if (s.abroad) return clamp(run.n('act.abroad.job') / 100);
+  return clamp(
+    (run.n('jobFind.year') / 100) *
+      (s.age >= 50 ? run.n('jobFind.over50') : 1) *
+      passOn(run.w.unemployment, next(s.i), -run.n('jobFind.unemploymentPass')),
+  );
+}
+
+/**
+ * When someone who starts looking finds work, in years, given their luck v. The chance is the same in every week, so that
+ * the share who find it within a year is p.
+ */
+export const searchTime = (p: number, v: number) => (p <= 0 ? Infinity : Math.log(1 - v) / Math.log(1 - p));
+
+/** Chance (%) of having work a year from now. A job can be lost at any moment of the year and a new one found before its end. */
+export function workNextYear(run: Run, s: State): number | null {
+  if (s.status === 'student' || s.status === 'retired') return null;
+  const find = findChance(run, s);
+  if (s.status === 'out') return 100 * find;
+  const again = find > 0 ? 1 + find / Math.log(1 - find) : 0;
+  return 100 * (1 - lossChance(run, s) * (1 - again));
+}
+
+const byAge = <T extends string>(age: number, bands: readonly [number, T][]): T => bands.find(([below]) => age < below)![1];
+
+export const illnessId = (age: number): LifeNumberId =>
+  byAge(age, [[30, 'illness.under30'], [45, 'illness.30to44'], [60, 'illness.45to59'], [Infinity, 'illness.60plus']]);
+
+export function illnessChance(run: Run, s: State): number {
+  if (s.ill) return 0;
+  const women = run.n('illness.women');
+  // The number compares women with the average, so men are as far on the other side of it.
+  const gender = byGender(run.c.gender, women, 2 - women);
+  const air = s.abroad ? 1 : (1 + run.n('illness.airPass') / 100) ** ((run.w.pm25[next(s.i)] - run.w.pm25[0]) / 5);
+  const habits = (s.sport ? Math.max(0, 1 + run.n('act.sport.illness') / 100) : 1) * (s.checked ? Math.max(0, 1 + run.n('act.check.illness') / 100) : 1);
+  return clamp((run.n(illnessId(s.age)) / 100) * gender * air * habits);
+}
+
+type DeathBand = '18to29' | '30to44' | '45to59' | '60to69' | '70to79' | '80plus';
+const deathBand = (age: number): DeathBand =>
+  byAge(age, [[30, '18to29'], [45, '30to44'], [60, '45to59'], [70, '60to69'], [80, '70to79'], [Infinity, '80plus']]);
+export const deathIds = (age: number): LifeNumberId[] => [`death.woman${deathBand(age)}`, `death.man${deathBand(age)}`];
+
+/** Dying within a year at this age. */
+export const deathChance = (run: Run, g: Gender, age: number): number => {
+  const [woman, man] = deathIds(age);
+  return clamp(byGender(g, run.n(woman), run.n(man)) / 1000, 1);
+};
+
+export const separationId = (age: number): LifeNumberId => (age < 40 ? 'separation.under40' : 'separation.over40');
+export const separationChance = (run: Run, s: State) => (s.partner ? clamp(run.n(separationId(s.age)) / 100) : 0);
+
+const womanBand = (age: number) => (age < 30 ? 'under30' : age < 35 ? '30to34' : age < 40 ? '35to39' : '40to44');
+export const conceiveId = (age: number): LifeNumberId => `conceive.${womanBand(age)}`;
+/** Having a child within a year when a couple tries. The partner is taken to be the same age. */
+export const conceiveChance = (run: Run, s: State) => (s.partner && s.age < 45 ? clamp(run.n(conceiveId(s.age)) / 100) : 0);
+
+const BIRTHS: Record<ReturnType<typeof womanBand>, LifeNumberId> = {
+  under30: 'ordinary.birthUnder30', '30to34': 'ordinary.birth30to34', '35to39': 'ordinary.birth35to39', '40to44': 'ordinary.birth40to44',
+};
+/** Having a child in an ordinary year: today's rate, moving with the city's births per woman. */
+export const ordinaryBirth = (run: Run, s: State) =>
+  s.partner && s.age < 45 ? clamp((run.n(BIRTHS[womanBand(s.age)]) / 100) * (run.w.birthsPerWoman[next(s.i)] / run.w.birthsPerWoman[0])) : 0;
+
+export const partnerId = (age: number): LifeNumberId => (age < 40 ? 'ordinary.partnerUnder40' : 'ordinary.partnerOver40');
+/** A single person starting to live with a partner: chance, like separation, for the reader as for the 100 lives. */
+export const partnerChance = (run: Run, s: State) => (s.partner ? 0 : clamp(run.n(partnerId(s.age)) / 100));
