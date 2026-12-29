@@ -1,0 +1,441 @@
+/* The choice of a year. Yellow marks what the reader chose, always behind dark ink. The three patterns of a result
+   (full, empty, striped) use ink only: they tell the parts apart without saying which one is good. */
+.changes {
+  --you: #ffb21a;
+  --on-you: #1a1844;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.changes p,
+.changes h2,
+.changes h3,
+.changes h4,
+.changes ul {
+  margin: 0;
+}
+
+.changes ul {
+  padding: 0;
+  list-style: none;
+}
+
+.changes :where(button, input) {
+  font: inherit;
+}
+
+.changes h2 {
+  font-family: var(--display);
+  font-size: var(--step-2);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.change__small {
+  color: var(--mute);
+  font-size: var(--step--1);
+}
+
+.changes__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.changes__place {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The outlines of three cards, about as high as real ones on a phone until the height of those is known. */
+.changes__wait {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--mute);
+}
+
+.changes__wait > * {
+  flex: 1;
+  padding: 10px 12px;
+  border: 2px dashed var(--soft);
+  border-radius: 6px;
+}
+
+.changes__place[aria-busy='true']:not([style*='height']) {
+  min-height: 62rem;
+}
+
+/* ---------------------------------------------------------------- one change */
+
+.change {
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.changes .change__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 10px 12px;
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.change__when {
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.change[data-chosen='true'] {
+  border-color: var(--you);
+}
+
+.change[data-chosen='true'] > .change__title {
+  background: var(--you);
+  color: var(--on-you);
+}
+
+.change__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+
+.change[data-chosen] > .change__title + * {
+  padding-top: 6px;
+}
+
+.change--nothing .change__body {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.change--nothing .change__body p {
+  flex: 1 1 10rem;
+}
+
+.change--no {
+  border-color: var(--soft);
+  background: none;
+}
+
+.change--no p {
+  padding: 0 12px 10px;
+}
+
+.change__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.change__choose {
+  min-width: 7rem;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.change__choose:hover {
+  background: color-mix(in srgb, var(--ink) 8%, var(--surface));
+}
+
+.change__choose[aria-pressed='true'],
+.change__choose[aria-pressed='true']:hover {
+  background: var(--you);
+  border-color: var(--you);
+  color: var(--on-you);
+}
+
+.change__link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.change__link:disabled {
+  color: var(--mute);
+  text-decoration: none;
+  cursor: default;
+}
+
+/* ---------------------------------------------------------------- the result out of 100 */
+
+.change__result {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Room for the sentence and the bar that are on their way. */
+.change__result--wait {
+  min-height: 7rem;
+  color: var(--mute);
+}
+
+.change__pending {
+  color: var(--mute);
+}
+
+.tally {
+  display: flex;
+  height: 16px;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+}
+
+.tally__part {
+  flex: 0 1 0;
+}
+
+.tally__part + .tally__part {
+  border-left: 2px solid var(--ink);
+}
+
+.tally__start {
+  white-space: nowrap;
+}
+
+.tally__key {
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-right: 0.3em;
+  border: 2px solid var(--ink);
+}
+
+.is-closer {
+  background: var(--ink);
+}
+
+.is-same {
+  background: var(--surface);
+}
+
+.is-further {
+  background: repeating-linear-gradient(135deg, var(--ink) 0 2px, var(--surface) 2px 5px);
+}
+
+/* ---------------------------------------------------------------- more about a result */
+
+.change__more:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 2px solid var(--soft);
+}
+
+.changes .change__more h4 {
+  font-size: var(--step-0);
+  line-height: 1.25;
+}
+
+.change__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: var(--step--1);
+}
+
+.change__list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.change__list + h4 {
+  margin-top: 8px;
+}
+
+.change__list .tally {
+  height: 12px;
+}
+
+.change__of {
+  font-weight: 700;
+}
+
+.change__of[data-tone] {
+  color: var(--tone);
+}
+
+/* ---------------------------------------------------------------- what opens */
+
+.changes__fold > h3 {
+  font-size: var(--step-0);
+}
+
+.changes__fold > h3 > button,
+.change__open {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 40px 8px 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+}
+
+.changes__fold > h3 > button {
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.changes .change__title:has(> .change__open) {
+  padding: 0;
+}
+
+/* An arrow that turns when open. */
+.changes__fold > h3 > button::after,
+.change__open::after {
+  content: '';
+  position: absolute;
+  right: 16px;
+  top: calc(50% - 8px);
+  width: 9px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+.changes__fold > h3 > button[aria-expanded='true']::after,
+.change__open[aria-expanded='true']::after {
+  top: calc(50% - 2px);
+  transform: rotate(225deg);
+}
+
+.changes__fold .change__when {
+  padding: 1px 6px;
+  background: var(--you);
+  color: var(--on-you);
+}
+
+.changes__fold .change[data-chosen] .change__when {
+  padding: 0;
+}
+
+.changes__fold > div:not([hidden]) {
+  padding-top: 12px;
+}
+
+.changes :focus-visible {
+  outline-offset: 2px;
+}
+
+/* Cards clip their corners, so the ring of a full-width button is drawn inside. */
+.change__open:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -4px;
+}
+
+/* ---------------------------------------------------------------- own words */
+
+.own,
+.own__form,
+.own__reply,
+.own__note {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.own__form label {
+  font-weight: 700;
+}
+
+.own__form input {
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.own__form .change__choose,
+.own__reply > .change__choose {
+  align-self: flex-start;
+}
+
+.own__reply:focus {
+  outline: none;
+}
+
+.own__note {
+  gap: 2px;
+  padding-left: 12px;
+  border-left: 6px solid var(--you);
+}
+
+/* Forced colours drop fills: the patterns and the choice take system colours. */
+@media (forced-colors: active) {
+  .change[data-chosen='true'] > .change__title,
+  .change__choose[aria-pressed='true'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .is-closer,
+  .is-same,
+  .is-further {
+    forced-color-adjust: none;
+  }
+
+  .is-closer {
+    background: CanvasText;
+  }
+
+  .is-same {
+    background: Canvas;
+  }
+
+  .is-further {
+    background: repeating-linear-gradient(135deg, CanvasText 0 2px, Canvas 2px 5px);
+  }
+}

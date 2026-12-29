@@ -1,7 +1,13 @@
-import type { FutureId, SimulationData, Year } from '../../data/schema';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { LAST_YEAR, type FutureId, type SimulationData, type Year } from '../../data/schema';
+import { actionTitle, optionsIn } from '../../life/actions';
 import type { LivesClient } from '../../life/livesClient';
 import type { ActionId } from '../../life/numbers';
 import type { Choices, Life, LifeContext, LifeView, Ref } from '../../life/types';
+import { Choose, OtherChange, SuggestedChange } from './ChangeCard';
+import { questionKey, useSuggestions } from './changeResults';
+import { OwnWords } from './OwnWords';
+import './Suggestions.css';
 
 export type SuggestionsProps = {
   sim: SimulationData;
@@ -26,7 +32,111 @@ export type SuggestionsProps = {
   onWhere: (title: string, refs: Ref[]) => void;
 };
 
-/** The choice of a year: up to three suggestions, change nothing, own words, all other changes. */
+/** The choice of a year: change nothing, up to three suggestions, own words, all other changes. A choice made in 2040 would start after the end. */
 export function Suggestions(props: SuggestionsProps) {
-  return <section aria-label={`Changes in ${props.year}`} />;
+  return props.year < LAST_YEAR ? <Changes {...props} /> : null;
+}
+
+function Changes(props: SuggestionsProps) {
+  const { life, contexts, future, choices, year, view, chosen, note, onChoose, onNote } = props;
+  const [answer, again] = useSuggestions(props, future);
+  const [open, setOpen] = useState<'own' | 'others' | null>(null);
+  const key = questionKey(props, future);
+  const options = useMemo(() => optionsIn(life, contexts[future], choices, year), [key, contexts]);
+  const suggested = answer && 'value' in answer ? answer.value : [];
+  const others = options.filter((o) => !suggested.some((s) => s.id === o.id));
+  const chosenOther = others.some((o) => o.id === chosen) ? chosen : undefined;
+
+  // While a new year is being tried, its place keeps the height that the last results had.
+  const place = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState<number>();
+  useLayoutEffect(() => {
+    if (answer) setHeight(place.current?.offsetHeight || undefined);
+  }, [answer]);
+
+  // Said once for a screen reader when the choice changes, not when the year does.
+  const [said, setSaid] = useState('');
+  const before = useRef({ key, chosen });
+  useEffect(() => {
+    const last = before.current;
+    before.current = { key, chosen };
+    if (last.key !== key) setSaid('');
+    else if (last.chosen !== chosen) setSaid(chosen ? `${actionTitle(chosen, view)}: starts next year.` : 'Nothing changes this year.');
+  }, [key, chosen, view]);
+
+  return (
+    <section className="changes" aria-labelledby="changes-title">
+      <h2 id="changes-title">Change something?</h2>
+      <p className="visually-hidden" role="status">{said}</p>
+
+      <div className="change change--nothing" data-chosen={!chosen}>
+        <h3 className="change__title"><span>Change nothing</span></h3>
+        <div className="change__body">
+          <p>Life goes on without a change from you.</p>
+          <Choose title="Change nothing" chosen={!chosen} onChoose={() => onChoose(null)} />
+        </div>
+      </div>
+
+      <p className="change__small">
+        Every change is tried on 100 lives like yours: the same life and luck with and without it, until 2040, compared by what matters to you. Chance plays a
+        part, so a difference of less than about 10 lives between two changes says little.
+      </p>
+
+      <div ref={place} className="changes__place" aria-busy={!answer} style={answer ? undefined : { minHeight: height }}>
+        {!answer ? (
+          <div className="changes__wait">
+            <p>Trying every change on 100 lives like yours…</p>
+            <div />
+            <div />
+          </div>
+        ) : 'failed' in answer ? (
+          <p>
+            The 100 lives could not be calculated.{' '}
+            <button type="button" className="change__link" onClick={again}>Try again</button>
+          </p>
+        ) : suggested.length === 0 ? (
+          <p>For what matters to you, no change helps more lives than it hurts this year.</p>
+        ) : (
+          <ul className="changes__list">
+            {suggested.map((s) => <SuggestedChange key={`${key} ${s.id}`} suggestion={s} of={props} />)}
+          </ul>
+        )}
+      </div>
+
+      <div className="changes__fold">
+        <h3>
+          <button type="button" aria-expanded={open === 'own'} aria-controls="changes-own" onClick={() => setOpen(open === 'own' ? null : 'own')}>
+            <span>Write my own</span>
+          </button>
+        </h3>
+        <div id="changes-own" hidden={open !== 'own'}>
+          <OwnWords key={key} of={props} options={options} note={note} onNote={onNote} />
+        </div>
+      </div>
+
+      <div className="changes__fold">
+        <h3>
+          <button type="button" aria-expanded={open === 'others'} aria-controls="changes-others" onClick={() => setOpen(open === 'others' ? null : 'others')}>
+            <span>All other changes</span> {chosenOther && <span className="change__when">Chosen: {actionTitle(chosenOther, view)}</span>}
+          </button>
+        </h3>
+        <div id="changes-others" hidden={open !== 'others'}>
+          {open === 'others' && (
+            <ul className="changes__list">
+              {others.map((o) =>
+                o.possible ? (
+                  <OtherChange key={`${key} ${o.id}`} id={o.id} of={props} />
+                ) : (
+                  <li key={o.id} className="change change--no">
+                    <h4 className="change__title"><span>{actionTitle(o.id, view)}</span></h4>
+                    <p>Not possible this year: {o.reason}</p>
+                  </li>
+                ),
+              )}
+            </ul>
+          )}
+        </div>
+      </div>
+    </section>
+  );
 }
