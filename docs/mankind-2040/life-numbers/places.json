@@ -1,0 +1,398 @@
+{
+  "numbers": [
+    {
+      "id": "rent.aviatiei",
+      "low": 118,
+      "mid": 142,
+      "high": 165,
+      "confidence": "estimate",
+      "source": "aviatiei-rent-2-rooms-2026",
+      "assumption": "a-life-place-adverts",
+      "note": "Median asking rent of two rooms in Aviației, 13 October 2026: 849 euros, from 439 flats, half between 700 and 1,000; in Bucharest 600 (source bucharest-rent-2-rooms-2026): 141.5%. The city average in the data, 593 euros, is also for two rooms, so about 840 euros. Check, another site: 760 (source vdi-aviatiei-2026) against 520 to 540 in the city (source vdi-bucharest-2026): 141 to 146%. Most adverts here are for newer flats. Low, an older block: asking prices per square metre are 3,000 euros in blocks from before 2000 and 3,602 in newer ones (source vdi-aviatiei-2026); 849 x 3,000 / 3,602 = 707 = 118%. High: a guide with 975 euros (source fluximobiliar-rents-2026) against 600 = 163%. Read in a search extract, not at the source: (source aviatiei-rent-2-rooms-2026) (source bucharest-rent-2-rooms-2026) (source vdi-aviatiei-2026) (source vdi-bucharest-2026) (source fluximobiliar-rents-2026)."
+    },
+    {
+      "id": "rent.obor",
+      "low": 80,
+      "mid": 87,
+      "high": 94,
+      "confidence": "estimate",
+      "source": "obor-rent-2026",
+      "note": "Same website, October 2026: two rooms in Obor 519 euros, in Bucharest 600 (source bucharest-rent-2-rooms-2026): 86.5%. Only 58 flats, so less sure than the others. Checks: 490 on a second site, from 81 adverts (source vdi-obor-2026), against 520 to 540 in the city (source vdi-bucharest-2026) = 91 to 94%, the high value; 515 on a third, from 78 adverts (source oferteimobiliare-obor-2026). Low: as far below the middle as the high is above. Read in a search extract, not at the source: (source obor-rent-2026) (source bucharest-rent-2-rooms-2026) (source vdi-obor-2026) (source vdi-bucharest-2026) (source oferteimobiliare-obor-2026)."
+    },
+    {
+      "id": "rent.titan",
+      "low": 85,
+      "mid": 92,
+      "high": 100,
+      "confidence": "estimate",
+      "source": "titan-rent-2-rooms-2026",
+      "note": "Same website, 7 October 2026: two rooms in Titan 549 euros, from 496 flats, half between 470 and 600; in Bucharest 600 (source bucharest-rent-2-rooms-2026): 91.5%. The city average in the data, 593 euros, is also for two rooms (source storia-rent-2026), so Titan is about 545 euros. Check, another site: 500 (source vdi-titan-2026) against 520 to 540 in the city (source vdi-bucharest-2026) = 93 to 96%. These are asking rents. Read in a search extract, not at the source: (source titan-rent-2-rooms-2026) (source bucharest-rent-2-rooms-2026) (source vdi-titan-2026) (source vdi-bucharest-2026)."
+    },
+    {
+      "id": "rent.berceni",
+      "low": 76,
+      "mid": 82,
+      "high": 91,
+      "confidence": "estimate",
+      "source": "berceni-rent-2-rooms-2026",
+      "note": "Same website, October 2026: two rooms in Berceni 490 euros, from 603 flats, half between 430 and 550; in Bucharest 600 (source bucharest-rent-2-rooms-2026): 81.7%. High: 475 on a second site, from 207 adverts (source vdi-berceni-2026), against 520 to 540 in the city (source vdi-bucharest-2026) = 88 to 91%. Low: no site gives less; set 6 points down, as wide as the gap for Titan. Read in a search extract, not at the source: (source berceni-rent-2-rooms-2026) (source bucharest-rent-2-rooms-2026) (source vdi-berceni-2026) (source vdi-bucharest-2026)."
+    },
+    {
+      "id": "rent.rahova",
+      "low": 74,
+      "mid": 83,
+      "high": 90,
+      "confidence": "estimate",
+      "source": "rahova-rent-2026",
+      "note": "Same website, October 2026: two rooms in Rahova 499 euros, from 490 adverts; in Bucharest 600 (source bucharest-rent-2-rooms-2026): 83.2%. The sites disagree most here. Low: 400 on a second site, from only 17 adverts (source vdi-rahova-2026), against 520 to 540 in the city (source vdi-bucharest-2026) = 74 to 77%. A third site has 470, from 92 adverts (source oferteimobiliare-rahova-2026), 9% less than the 515 it has for Obor (source oferteimobiliare-obor-2026). High: 7 points up, as for the others. Read in a search extract, not at the source: (source rahova-rent-2026) (source bucharest-rent-2-rooms-2026) (source vdi-rahova-2026) (source vdi-bucharest-2026) (source oferteimobiliare-rahova-2026) (source oferteimobiliare-obor-2026)."
+    },
+    {
+      "id": "rent.drumul-taberei",
+      "low": 71,
+      "mid": 78,
+      "high": 87,
+      "confidence": "estimate",
+      "source": "drumul-taberei-rent-2-rooms-2026",
+      "note": "Same website, 13 October 2026: two rooms in Drumul Taberei 470 euros, from 331 flats, half between 416 and 550; in Bucharest 600 (source bucharest-rent-2-rooms-2026): 78.3%. High: 450 on a second site, from 88 adverts (source vdi-drumul-taberei-2026), against 520 to 540 in the city (source vdi-bucharest-2026) = 83 to 87%. Low: 410 for flats of all sizes on a third site, against 575 in the city (source imospot-rents-by-area-2026) = 71%. Read in a search extract, not at the source: (source drumul-taberei-rent-2-rooms-2026) (source bucharest-rent-2-rooms-2026) (source vdi-drumul-taberei-2026) (source vdi-bucharest-2026) (source imospot-rents-by-area-2026)."
+    },
+    {
+      "id": "price.aviatiei",
+      "low": 155000,
+      "mid": 191000,
+      "high": 210000,
+      "confidence": "estimate",
+      "source": "aviatiei-price-2026",
+      "assumption": "a-life-place-adverts",
+      "note": "Median asking price of a two-room flat in Aviației, 7 October 2026: 198,440 euros, 3,694 per square metre, from 362 flats. Flats sell about 3.6% below the last asking price (source flat-negotiation-2025): 198,440 x 0.964 = 191,300. Check, another site: 185,000 from 55 adverts (source vdi-aviatiei-2026) x 0.964 = 178,300. Most adverts here are for newer flats. Low, an older block: 3,000 euros per square metre (source vdi-aviatiei-2026) x 53.7 m2 (198,440 / 3,694) x 0.964 = 155,300. High: 10% above the middle, as for Titan. Read in a search extract, not at the source: (source aviatiei-price-2026) (source vdi-aviatiei-2026) (source flat-negotiation-2025)."
+    },
+    {
+      "id": "price.obor",
+      "low": 96000,
+      "mid": 108000,
+      "high": 120000,
+      "confidence": "estimate",
+      "source": "oferteimobiliare-obor-2026",
+      "assumption": "a-life-place-adverts",
+      "note": "The site used for the other five gave no figure for Obor. Median asking price of a two-room flat: 110,000 euros from 59 offers, November 2026 (source oferteimobiliare-obor-2026), and 120,000 from 17 adverts, October (source vdi-obor-2026). Weighted by adverts: (59 x 110,000 + 17 x 120,000) / 76 = 112,200; 3.6% less after bargaining (source flat-negotiation-2025) = 108,200. Low: average for the wider area of Colentina and Obor, June 2026, 99,900 (source economica-prices-by-area-2026) x 0.964 = 96,300. High: 120,000 with nothing off. Read in a search extract, not at the source: (source oferteimobiliare-obor-2026) (source vdi-obor-2026) (source economica-prices-by-area-2026) (source flat-negotiation-2025)."
+    },
+    {
+      "id": "price.titan",
+      "low": 98000,
+      "mid": 106000,
+      "high": 118000,
+      "confidence": "estimate",
+      "source": "titan-price-2-rooms-2026",
+      "note": "Median asking price of a two-room flat in Titan, 7 October 2026: 109,900 euros, from 709 flats, half between 90,495 and 127,999 (source titan-price-2-rooms-2026); 110,000 on another site (source vdi-titan-2026). Flats sell about 3.6% below the last asking price (source flat-negotiation-2025): 110,000 x 0.964 = 106,000. Check: 545 x 12 / 106,000 = 6.2% rent a year, the same as the 6.2% published for the city. Read in a search extract, not at the source: (source titan-price-2-rooms-2026) (source vdi-titan-2026) (source flat-negotiation-2025)."
+    },
+    {
+      "id": "price.berceni",
+      "low": 79000,
+      "mid": 86000,
+      "high": 95000,
+      "confidence": "estimate",
+      "source": "berceni-price-2-rooms-2026",
+      "note": "Median asking price of a two-room flat in Berceni, 5 October 2026: 88,900 euros, from 894 flats, half between 75,000 and 116,000. After bargaining (source flat-negotiation-2025): 88,900 x 0.964 = 85,700. Checks: 85,000 from 84 adverts (source vdi-berceni-2026) x 0.964 = 81,900; the average for Berceni and Giurgiului, June 2026, 90,000 (source economica-prices-by-area-2026) x 0.964 = 86,800. Low and high: 8% down and 10% up, as for Titan. Rent for a year is 6.8% of the price (82% x 593 x 12 / 86,000). Read in a search extract, not at the source: (source berceni-price-2-rooms-2026) (source vdi-berceni-2026) (source economica-prices-by-area-2026) (source flat-negotiation-2025)."
+    },
+    {
+      "id": "price.rahova",
+      "low": 74000,
+      "mid": 90000,
+      "high": 99000,
+      "confidence": "estimate",
+      "source": "rahova-price-2-rooms-2026",
+      "note": "Median asking price of a two-room flat in Rahova, 8 October 2026: 93,000 euros, from 491 flats, half between 81,900 and 108,900. After bargaining (source flat-negotiation-2025): 93,000 x 0.964 = 89,700. Checks: 92,900 from 131 adverts in November (source vdi-rahova-price-2026); the average for Rahova and Sebastian, June 2026, 99,700 (source economica-prices-by-area-2026) x 0.964 = 96,100. Low: a third site has only 77,000, from 81 offers (source oferteimobiliare-rahova-2026), x 0.964 = 74,200. High: 10% up, as for Titan. Read in a search extract, not at the source: (source rahova-price-2-rooms-2026) (source vdi-rahova-price-2026) (source economica-prices-by-area-2026) (source oferteimobiliare-rahova-2026) (source flat-negotiation-2025)."
+    },
+    {
+      "id": "price.drumul-taberei",
+      "low": 92000,
+      "mid": 100000,
+      "high": 110000,
+      "confidence": "estimate",
+      "source": "drumul-taberei-price-2-rooms-2026",
+      "note": "Median asking price of a two-room flat in Drumul Taberei, 8 November 2026, a month later than the others: 103,900 euros, from 447 flats, half between 89,171 and 119,000. After bargaining (source flat-negotiation-2025): 103,900 x 0.964 = 100,200. Check, another site: 99,900 from 107 adverts in October (source vdi-drumul-taberei-2026) x 0.964 = 96,300. Low and high: 8% down and 10% up, as for Titan. Read in a search extract, not at the source: (source drumul-taberei-price-2-rooms-2026) (source vdi-drumul-taberei-2026) (source flat-negotiation-2025)."
+    },
+    {
+      "id": "commute.aviatiei",
+      "low": -13,
+      "mid": -6,
+      "high": 1,
+      "confidence": "estimate",
+      "source": "tpbi-timetable-2026",
+      "assumption": "a-life-place-commute",
+      "note": "Calculated, no survey by neighbourhood was found. From home to the jobs people there would reach: 33.0 minutes by public transport or on foot and 28.5 by car; for the whole city 38.4 and 34.9. With 60% of trips by the first and 40% by car (source wiki-modal-share-2026): 0.6 x 33.0 + 0.4 x 28.5 = 31.2, against 37.0 for the city: -5.8. The office districts of Floreasca and Pipera are next to it. Of the six it depends most on the kind of job: an office worker gains far more than someone in a school or a shop. Depending on where the jobs are taken to be, it is -4.8 (staff by sector where the firm is registered), -12.1 (only the large office districts) or +1.0 (shops, schools, clinics and offices on the map)."
+    },
+    {
+      "id": "commute.obor",
+      "low": -9,
+      "mid": -5,
+      "high": -3,
+      "confidence": "estimate",
+      "source": "tpbi-timetable-2026",
+      "assumption": "a-life-place-commute",
+      "note": "Calculated, no survey by neighbourhood was found. From home to the jobs people there would reach: 34.1 minutes by public transport or on foot and 28.4 by car; for the whole city 38.4 and 34.9. With 60% of trips by the first and 40% by car (source wiki-modal-share-2026): 0.6 x 34.1 + 0.4 x 28.4 = 31.8, against 37.0 for the city: -5.2. It is close to the centre, with metro and many trams, so the result hardly depends on where the jobs are. Depending on where the jobs are taken to be, it is -5.0 (staff by sector where the firm is registered), -4.9 (only the large office districts) or -5.5 (shops, schools, clinics and offices on the map)."
+    },
+    {
+      "id": "commute.titan",
+      "low": -1,
+      "mid": 2,
+      "high": 6,
+      "confidence": "estimate",
+      "source": "tpbi-timetable-2026",
+      "assumption": "a-life-place-commute",
+      "note": "Calculated, no survey by neighbourhood was found. From home to the jobs people there would reach: 39.4 minutes by public transport or on foot and 37.7 by car; for the whole city 38.4 and 34.9. With 60% of trips by the first and 40% by car (source wiki-modal-share-2026): 0.6 x 39.4 + 0.4 x 37.7 = 38.7, against 37.0 for the city: +1.7. The jobs are 5.7 km away in a straight line on average, against 5.2 for the city. Depending on where the jobs are taken to be, it is +0.3 (staff by sector where the firm is registered), +5.6 (only the large office districts) or -0.1 (shops, schools, clinics and offices on the map)."
+    },
+    {
+      "id": "commute.berceni",
+      "low": 1,
+      "mid": 4,
+      "high": 8,
+      "confidence": "estimate",
+      "source": "tpbi-timetable-2026",
+      "assumption": "a-life-place-commute",
+      "note": "Calculated, no survey by neighbourhood was found. From home to the jobs people there would reach: 38.9 minutes by public transport or on foot and 43.1 by car; for the whole city 38.4 and 34.9. With 60% of trips by the first and 40% by car (source wiki-modal-share-2026): 0.6 x 38.9 + 0.4 x 43.1 = 40.6, against 37.0 for the city: +3.6. By public transport it is near the average, because of metro line M2; by car it is the longest of the six. Depending on where the jobs are taken to be, it is +3.3 (staff by sector where the firm is registered), +6.2 (only the large office districts) or +1.7 (shops, schools, clinics and offices on the map)."
+    },
+    {
+      "id": "commute.rahova",
+      "low": 1,
+      "mid": 5,
+      "high": 8,
+      "confidence": "estimate",
+      "source": "tpbi-timetable-2026",
+      "assumption": "a-life-place-commute",
+      "note": "Calculated, no survey by neighbourhood was found. From home to the jobs people there would reach: 46.6 minutes by public transport or on foot and 34.1 by car; for the whole city 38.4 and 34.9. With 60% of trips by the first and 40% by car (source wiki-modal-share-2026): 0.6 x 46.6 + 0.4 x 34.1 = 41.6, against 37.0 for the city: +4.6. There is no metro. Tram 32 takes 21 to 23 minutes to Piata Unirii in the timetable (source tpbi-timetable-2026), where the metro starts, so going further means changing. By car it is a little shorter than the city average. Depending on where the jobs are taken to be, it is +3.8 (staff by sector where the firm is registered), +6.4 (only the large office districts) or +3.5 (shops, schools, clinics and offices on the map)."
+    },
+    {
+      "id": "commute.drumul-taberei",
+      "low": 1,
+      "mid": 3,
+      "high": 6,
+      "confidence": "estimate",
+      "source": "tpbi-timetable-2026",
+      "assumption": "a-life-place-commute",
+      "note": "Calculated, no survey by neighbourhood was found. From home to the jobs people there would reach: 41.4 minutes by public transport or on foot and 37.9 by car; for the whole city 38.4 and 34.9. With 60% of trips by the first and 40% by car (source wiki-modal-share-2026): 0.6 x 41.4 + 0.4 x 37.9 = 40.0, against 37.0 for the city: +3.0. Metro line M5 takes 13 minutes from Raul Doamnei to Eroilor in the timetable (source tpbi-timetable-2026). The line ends there, so going further means changing. Depending on where the jobs are taken to be, it is +2.3 (staff by sector where the firm is registered), +3.6 (only the large office districts) or +2.9 (shops, schools, clinics and offices on the map)."
+    }
+  ],
+  "droppedActions": [],
+  "sources": [
+    {
+      "id": "aviatiei-rent-2-rooms-2026",
+      "title": "Two-room flats to rent in Aviației: median 849 euros, half between 700 and 1,000 (13 October 2026)",
+      "publisher": "Apartamente.org",
+      "year": 2026,
+      "url": "https://apartamente.org/apartamente-de-inchiriat/bucuresti/aviatiei/2-camere"
+    },
+    {
+      "id": "obor-rent-2026",
+      "title": "Flats to rent in Obor: two rooms, median 519 euros (October 2026)",
+      "publisher": "Apartamente.org",
+      "year": 2026,
+      "url": "https://apartamente.org/apartamente-de-inchiriat/bucuresti/obor"
+    },
+    {
+      "id": "berceni-rent-2-rooms-2026",
+      "title": "Two-room flats to rent in Berceni: median 490 euros, half between 430 and 550 (October 2026)",
+      "publisher": "Apartamente.org",
+      "year": 2026,
+      "url": "https://apartamente.org/apartamente-de-inchiriat/bucuresti/berceni/2-camere"
+    },
+    {
+      "id": "rahova-rent-2026",
+      "title": "Flats to rent in Rahova: two rooms, median 499 euros (October 2026)",
+      "publisher": "Apartamente.org",
+      "year": 2026,
+      "url": "https://apartamente.org/apartamente-de-inchiriat/bucuresti/rahova"
+    },
+    {
+      "id": "drumul-taberei-rent-2-rooms-2026",
+      "title": "Two-room flats to rent in Drumul Taberei: median 470 euros, half between 416 and 550 (13 October 2026)",
+      "publisher": "Apartamente.org",
+      "year": 2026,
+      "url": "https://apartamente.org/apartamente-de-inchiriat/bucuresti/drumul-taberei/2-camere"
+    },
+    {
+      "id": "aviatiei-price-2026",
+      "title": "Flats for sale in Aviației: two rooms, median 198,440 euros (7 October 2026)",
+      "publisher": "Apartamente.org",
+      "year": 2026,
+      "url": "https://apartamente.org/apartamente-de-vanzare/bucuresti/aviatiei"
+    },
+    {
+      "id": "berceni-price-2-rooms-2026",
+      "title": "Two-room flats for sale in Berceni: median 88,900 euros, half between 75,000 and 116,000 (5 October 2026)",
+      "publisher": "Apartamente.org",
+      "year": 2026,
+      "url": "https://apartamente.org/apartamente-de-vanzare/bucuresti/berceni/2-camere"
+    },
+    {
+      "id": "rahova-price-2-rooms-2026",
+      "title": "Two-room flats for sale in Rahova: median 93,000 euros, half between 81,900 and 108,900 (8 October 2026)",
+      "publisher": "Apartamente.org",
+      "year": 2026,
+      "url": "https://apartamente.org/apartamente-de-vanzare/bucuresti/rahova/2-camere"
+    },
+    {
+      "id": "drumul-taberei-price-2-rooms-2026",
+      "title": "Two-room flats for sale in Drumul Taberei: median 103,900 euros, half between 89,171 and 119,000 (8 November 2026)",
+      "publisher": "Apartamente.org",
+      "year": 2026,
+      "url": "https://apartamente.org/apartamente-de-vanzare/bucuresti/drumul-taberei/2-camere"
+    },
+    {
+      "id": "vdi-aviatiei-2026",
+      "title": "Property index for Aviației, October 2026 (two rooms 185,000 euros, to rent 760 euros; 3,602 euros per square metre in blocks after 2000, 3,000 in older ones)",
+      "publisher": "VDI.ro",
+      "year": 2026,
+      "url": "https://vdi.ro/indici-imobiliari/bucuresti/aviatiei"
+    },
+    {
+      "id": "vdi-obor-2026",
+      "title": "Property index for Obor, October 2026 (two rooms 120,000 euros, to rent 490 euros)",
+      "publisher": "VDI.ro",
+      "year": 2026,
+      "url": "https://vdi.ro/indici-imobiliari/bucuresti/obor"
+    },
+    {
+      "id": "vdi-berceni-2026",
+      "title": "Property index for Berceni, October 2026 (two rooms 85,000 euros, to rent 475 euros)",
+      "publisher": "VDI.ro",
+      "year": 2026,
+      "url": "https://vdi.ro/indici-imobiliari/bucuresti/berceni"
+    },
+    {
+      "id": "vdi-rahova-price-2026",
+      "title": "Property index for Rahova, 11 November 2026 (two rooms 92,900 euros)",
+      "publisher": "VDI.ro",
+      "year": 2026,
+      "url": "https://vdi.ro/indici-imobiliari/bucuresti/rahova"
+    },
+    {
+      "id": "vdi-rahova-2026",
+      "title": "Two-room flats to rent in Rahova: median 400 euros, from 17 adverts (October 2026)",
+      "publisher": "VDI.ro",
+      "year": 2026,
+      "url": "https://vdi.ro/apartamente-2-camere-de-inchiriat/bucuresti/rahova"
+    },
+    {
+      "id": "vdi-drumul-taberei-2026",
+      "title": "Property index for Drumul Taberei, 31 October 2026 (two rooms 99,900 euros, to rent 450 euros)",
+      "publisher": "VDI.ro",
+      "year": 2026,
+      "url": "https://vdi.ro/indici-imobiliari/bucuresti/drumul-taberei"
+    },
+    {
+      "id": "vdi-bucharest-2026",
+      "title": "Two-room flats to rent in Bucharest: median 520 euros (October 2026), 540 euros (December 2026)",
+      "publisher": "VDI.ro",
+      "year": 2026,
+      "url": "https://vdi.ro/apartamente-2-camere-de-inchiriat/bucuresti"
+    },
+    {
+      "id": "oferteimobiliare-obor-2026",
+      "title": "Property prices in Obor, November 2026 (two rooms 110,000 euros, to rent 515 euros)",
+      "publisher": "OferteImobiliare.ro",
+      "year": 2026,
+      "url": "https://www.oferteimobiliare.ro/indici-imobiliare/bucuresti/obor"
+    },
+    {
+      "id": "oferteimobiliare-rahova-2026",
+      "title": "Property prices in Rahova, November 2026 (two rooms 77,000 euros, to rent 470 euros)",
+      "publisher": "OferteImobiliare.ro",
+      "year": 2026,
+      "url": "https://www.oferteimobiliare.ro/indici-imobiliare/bucuresti/rahova"
+    },
+    {
+      "id": "imospot-rents-by-area-2026",
+      "title": "Bucharest rents by neighbourhood 2026: median 575 euros in the city, 410 in Drumul Taberei (flats of all sizes)",
+      "publisher": "Imospot",
+      "year": 2026,
+      "url": "https://www.imospot.ro/ghid/inchirieri-bucuresti"
+    },
+    {
+      "id": "fluximobiliar-rents-2026",
+      "title": "Rent in Bucharest, neighbourhood by neighbourhood (two rooms: 975 euros in Aviației, about 600 in the city, September 2026)",
+      "publisher": "Flux Imobiliar",
+      "year": 2026,
+      "url": "https://www.fluximobiliar.ro/cat-costa-chiria-in-bucuresti-cartier-cu-cartier/"
+    },
+    {
+      "id": "economica-prices-by-area-2026",
+      "title": "Average price of a two-room flat by area, June 2026: Berceni and Giurgiului 90,000 euros, Colentina and Obor 99,900, Rahova and Sebastian 99,700",
+      "publisher": "Economica.net (using Anunțul.ro)",
+      "year": 2026,
+      "url": "https://www.economica.net/unde-mai-gasesti-apartamente-cu-doua-camere-sub-100-000-de-euro-in-bucuresti-in-alte-cartiere-au-depasit-pragul-intr-un-singur-an_958344.html"
+    },
+    {
+      "id": "tpbi-timetable-2026",
+      "title": "Timetable of all public transport in Bucharest and Ilfov, metro included (open data, valid 17 May to 15 August 2026)",
+      "publisher": "TPBI (Bucharest-Ilfov public transport association)",
+      "year": 2026,
+      "url": "https://gtfs.tpbi.ro/regional/BUCHAREST-REGION.zip"
+    },
+    {
+      "id": "openfreemap-bucharest-2026",
+      "title": "Map of Bucharest: buildings, shops, schools, clinics, offices and sector borders (OpenStreetMap data)",
+      "publisher": "OpenFreeMap, OpenStreetMap contributors",
+      "year": 2026,
+      "url": "https://openfreemap.org"
+    },
+    {
+      "id": "firmeo-bucharest-2025",
+      "title": "Firms in Bucharest by sector, accounts for 2025 (employees: 314,743 in Sector 1, 225,425 in Sector 2, 130,143 in Sector 3, 87,435 in Sector 4, 76,349 in Sector 5, 147,036 in Sector 6)",
+      "publisher": "Firmeo.ro (using the Ministry of Finance)",
+      "year": 2026,
+      "url": "https://firmeo.ro/lista-firme-bucuresti"
+    },
+    {
+      "id": "knight-frank-offices-2025",
+      "title": "Office market overview, first half of 2025: Bucharest 3.44 million square metres (Center-West 638,000, Floreasca and Barbu Văcărescu 589,000, Center 452,000)",
+      "publisher": "Knight Frank",
+      "year": 2025,
+      "url": "https://content.knightfrank.com/research/3043/documents/en/csee-office-market-overview-h12025-12407.pdf"
+    },
+    {
+      "id": "bucharest-sectors-census-2021",
+      "title": "Population of Bucharest by sector, census of 2021",
+      "publisher": "Bucurestiul.info (using INS)",
+      "year": 2021,
+      "url": "https://bucurestiul.info/populatia-bucurestiului/"
+    },
+    {
+      "id": "bucharest-bus-speed-2026",
+      "title": "Measured speed of buses, trams and trolleybuses in Bucharest, 26 October 2026: 12.3 km/h between 17:00 and 18:00",
+      "publisher": "Marius Comper (using TPBI live data)",
+      "year": 2026,
+      "url": "https://mariuscomper.uk/viteza-reala-autobuze/"
+    },
+    {
+      "id": "wiki-modal-share-2026",
+      "title": "Modal share: journeys to work in Bucharest, 2015 (on foot 31%, bicycle 2%, public transport 27%, car 36%, taxi 4%)",
+      "publisher": "Wikipedia",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Modal_share"
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "a-life-place-adverts",
+      "theme": "cities-housing",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "The usual flat in a neighbourhood is the middle one among the flats advertised there, new blocks included, measured the same way in all six. In Aviației that is mostly a newer flat; an older one there costs about 17% less.",
+      "reasoning": "Nobody publishes what tenants really pay or buyers really paid by neighbourhood, so adverts are the only measure that exists for all six. Someone who moves in finds what is advertised, not what the neighbours have. In Aviației the middle flat costs 3,583 euros per square metre, almost the same as in blocks from after 2000 (3,602) and well above older ones (3,000) [vdi-aviatiei-2026], so most adverts there are for newer flats. The middle values keep the advertised flat, because taking the new blocks out in one neighbourhood only would make the six impossible to compare; the low values are for an older block. The share of new flats in the other five was not found. Flats are assumed to sell the same 3.6% below the asking price everywhere [flat-negotiation-2025]. For the price in Obor two other sites had to be used, with 76 adverts together [oferteimobiliare-obor-2026] [vdi-obor-2026]."
+    },
+    {
+      "id": "a-life-place-commute",
+      "theme": "cities-housing",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "The trip to work of someone in a neighbourhood differs from the city average as much as the calculated trip from there to the city's jobs does. Nearer jobs are taken more often than distant ones, and 40% of the trips are by car.",
+      "reasoning": "Homes: flats and houses on the map [openfreemap-bucharest-2026], scaled to the people in each sector [bucharest-sectors-census-2021]; for each of the six, the homes within 1.2 km of its middle (Berceni is long, so of two points). Jobs, the average of three views: staff of firms by sector [firmeo-bucharest-2025], which puts too many in Sectors 1 and 2 because head offices are registered there; large office districts [knight-frank-offices-2025], with the space outside the three published ones split evenly over five others, a guess; and shops, schools, clinics and offices on the map. Public transport: leaving home between 7:30 and 8:30 with the published timetable [tpbi-timetable-2026], read from the copy kept by Mobility Database, with walking, waiting and changes, or on foot where that is quicker. Rides on the street take 20% longer than in the timetable, because measured speed at rush hour is 12.3 km/h [bucharest-bus-speed-2026]. Car: 10 km in 43 minutes at rush hour [tomtom-bucharest-2025], roads 1.35 times as long as the straight line and 5 minutes to park, both guesses. How strongly people prefer near jobs is set so that the city comes to the 37 minutes of the survey [sdworx-commute-2026]. If every job were equally likely, the city would take 43.6 minutes and the differences would be -5.5, -6.8, +2.5, +4.4, +5.0 and +4.0. The ranges hold the middle 80% of 72 versions with other jobs, speeds and shares of cars, widened by up to two minutes. The six average +0.5, not zero, and need not be zero: they are six places of many, and the city average also counts the centre and everywhere else. The shares of trips are from 2015, and one speed for cars everywhere is too simple."
+    }
+  ]
+}
