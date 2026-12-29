@@ -15,7 +15,7 @@ const ageRisk = (run: Run, age: number) => (age < 30 ? run.n('jobLoss.under30') 
 
 export const averageExposure = (run: Run) => WORK_KINDS.reduce((sum, k) => sum + run.n(`exposure.${k}`), 0) / WORK_KINDS.length;
 
-/** Losing the job in the coming year. Abroad the city's unemployment does not count. */
+/** Losing the job in the coming year. */
 export function lossChance(run: Run, s: State): number {
   if (s.status !== 'working' || !s.kind) return 0;
   const to = next(s.i);
@@ -23,7 +23,7 @@ export function lossChance(run: Run, s: State): number {
     (run.n('jobLoss.base') / 100) *
       ageRisk(run, s.age) *
       (PUBLIC.includes(s.kind) ? run.n('jobLoss.public') : 1) *
-      (s.abroad ? 1 : passOn(run.w.unemployment, to, run.n('jobLoss.unemploymentPass'))) *
+      passOn(run.w.unemployment, to, run.n('jobLoss.unemploymentPass')) *
       machines(run, to, run.n(`exposure.${s.kind}`)) *
       (s.trained ? Math.max(0, 1 + run.n('act.course.jobLoss') / 100) : 1) *
       (s.newJob ? run.n('act.raise.newJobRisk', 1) : 1),
@@ -37,7 +37,7 @@ export const partnerLossChance = (run: Run, s: State): number =>
     : clamp(
         (run.n('jobLoss.base') / 100) *
           ageRisk(run, s.age) *
-          (s.abroad ? 1 : passOn(run.w.unemployment, next(s.i), run.n('jobLoss.unemploymentPass'))) *
+          passOn(run.w.unemployment, next(s.i), run.n('jobLoss.unemploymentPass')) *
           machines(run, next(s.i), averageExposure(run)),
       );
 
@@ -77,7 +77,7 @@ export function illnessChance(run: Run, s: State): number {
   const women = run.n('illness.women');
   // The number compares women with the average, so men are as far on the other side of it.
   const gender = byGender(run.c.gender, women, 2 - women);
-  const air = s.abroad ? 1 : (1 + run.n('illness.airPass') / 100) ** ((run.w.pm25[next(s.i)] - run.w.pm25[0]) / 5);
+  const air = (1 + run.n('illness.airPass') / 100) ** ((run.w.pm25[next(s.i)] - run.w.pm25[0]) / 5);
   const habits = (s.sport ? Math.max(0, 1 + run.n('act.sport.illness') / 100) : 1) * (s.checked ? Math.max(0, 1 + run.n('act.check.illness') / 100) : 1);
   return clamp((run.n(illnessId(s.age)) / 100) * gender * air * habits);
 }

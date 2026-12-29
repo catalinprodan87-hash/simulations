@@ -65,6 +65,7 @@ export function start(run: Run): State {
       one: living === 1 && mother <= OLDEST_PARENT,
     },
     startFree: 0,
+    shown: 0,
     lostJob: false,
     separated: false,
     childBorn: false,
@@ -85,11 +86,12 @@ function levels(run: Run, s: State, free: number, costs: number): LifeView['leve
     family: level(
       n('family.start') + (s.partner ? n('family.partner') : 0) + Math.min(2, s.kids.length) * n('family.child') + (s.abroad ? n('family.abroad') : 0) + s.gain.together,
     ),
-    // Loneliness in Bucharest does not count for someone living abroad; the loss of the first years abroad fades.
+    // The loss of the first years abroad fades.
     friends: level(
       n('friends.start') +
         n('friends.perFreeHour') * (free - s.startFree) +
-        (s.abroad ? n('friends.abroad') * awayFade : n('friends.lonelinessPass') * (w.loneliness[i] - w.loneliness[0])) +
+        n('friends.lonelinessPass') * (w.loneliness[i] - w.loneliness[0]) +
+        (s.abroad ? n('friends.abroad') * awayFade : 0) +
         (s.remote ? n('act.remote.friends') : 0) +
         s.gain.club,
     ),

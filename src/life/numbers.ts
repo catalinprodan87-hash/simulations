@@ -69,6 +69,7 @@ export const LIFE_NUMBERS = {
   'cost.adult': avg(MONTH, 'Basic living costs of the first adult, without rent, loan and energy'),
   'cost.secondAdult': avg('%', "A second adult's basic costs, as a share of the first's"),
   'cost.child': avg('%', "A child's basic costs, as a share of the first adult's"),
+  'cost.leastShare': avg('%', 'What people live on when they have no money left, as a share of the basic living costs'),
   'cost.energy': avg(MONTH, 'Energy bill of a two-room flat in 2026'),
   'cost.ownHome': avg(MONTH, 'Building costs, repairs, tax and insurance of a flat you own'),
   'cost.withParents': avg(MONTH, 'What an adult living with parents pays towards the home'),
@@ -91,7 +92,7 @@ export const LIFE_NUMBERS = {
   'loan.maxAge': avg('years', 'Oldest age at which the loan must be paid back'),
   'loan.leftToday': avg('%', 'Share of the price that people with a home loan today still owe'),
   'loan.debtRate': avg(YEARLY, 'Interest on a consumer loan in lei'),
-  'loan.debtYears': avg('years', 'Longest term of a consumer loan; with loan.maxShare it sets how much people can owe'),
+  'loan.debtLimit': avg('months', 'The most that people owe besides a home loan, in months of their net income'),
 
   // ---------------------------------------------------------------- health and death
   'illness.under30': avg(YEARLY, 'New long-lasting illness that limits daily life, under 30'),

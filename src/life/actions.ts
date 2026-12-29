@@ -1,6 +1,6 @@
 /* What the reader can choose in a year: whether it is possible, its name, what it costs and why it comes up now. */
 import { FIRST_YEAR, type Year } from '../data/schema';
-import { KIND_WORDS, whyNot } from './engine/act';
+import { KIND_WORDS, hoursId, lessFree, whyNot } from './engine/act';
 import { conceiveId, illnessId } from './engine/chances';
 import { stateAt } from './engine/run';
 import { describe } from './meters';
@@ -41,6 +41,12 @@ export function actionTitle(id: ActionId, view: LifeView): string {
     case 'back': return 'Move back to Bucharest';
     case 'hobby': return 'Take a hobby course';
   }
+}
+
+/** Hours a week an action asks for, or null. `lessFree`: they make free time less (a course, a side business); otherwise they are a use of it. */
+export function actionHours(id: ActionId, ctx: LifeContext): { hours: number; lessFree: boolean } | null {
+  const hours = hoursId(id);
+  return hours ? { hours: ctx.numbers[hours]?.mid ?? 0, lessFree: lessFree(id) } : null;
 }
 
 type Said = { text: string; refs: Ref[] };
@@ -88,11 +94,11 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
         'cost.adult', 'cost.child', 'child.hoursWoman', 'child.hoursMan', 'child.payWoman', 'child.payMan',
       );
     case 'together':
-      return said(`About ${plain(n('act.together.hours'))} hours a week for a year.`, 'act.together.hours', 'act.together.family');
+      return said(`About ${plain(n('act.together.hours'))} hours a week of your free time, for a year.`, 'act.together.hours', 'act.together.family');
     case 'club':
-      return said(`About ${plain(n('act.club.hours'))} hours a week for as long as you go; ${outOf('act.club.keepsUp')} still do after a year.`, 'act.club.hours', 'act.club.keepsUp');
+      return said(`About ${plain(n('act.club.hours'))} hours a week of your free time for as long as you go; ${outOf('act.club.keepsUp')} still do after a year.`, 'act.club.hours', 'act.club.keepsUp');
     case 'sport':
-      return said(`About ${plain(n('act.sport.hours'))} hours a week for as long as you do it; ${outOf('act.sport.keepsUp')} still do after a year.`, 'act.sport.hours', 'act.sport.keepsUp');
+      return said(`About ${plain(n('act.sport.hours'))} hours a week of your free time for as long as you do it; ${outOf('act.sport.keepsUp')} still do after a year.`, 'act.sport.hours', 'act.sport.keepsUp');
     case 'check':
       return said(`About ${eur(n('act.check.cost'))}.`, 'act.check.cost', 'act.check.illness');
     case 'save':
@@ -110,7 +116,7 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
     case 'back':
       return said(`About ${eur(n('act.back.cost'))}${view.work.status === 'working' ? ', and your job there' : ''}.`, 'act.back.cost', 'act.back.pay', 'jobFind.year');
     case 'hobby':
-      return said(`About ${eur(n('act.hobby.cost'))} and ${plain(n('act.hobby.hours'))} hours a week for a year; ${outOf('act.hobby.keepsUp')} keep it up.`, 'act.hobby.cost', 'act.hobby.hours', 'act.hobby.keepsUp');
+      return said(`About ${eur(n('act.hobby.cost'))} and ${plain(n('act.hobby.hours'))} hours a week of your free time for a year; ${outOf('act.hobby.keepsUp')} keep it up.`, 'act.hobby.cost', 'act.hobby.hours', 'act.hobby.keepsUp');
   }
 }
 

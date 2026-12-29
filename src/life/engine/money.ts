@@ -1,4 +1,9 @@
-/* What comes in, what goes out, the home and the loan: a month, in 2026 euros. */
+/*
+ * What comes in, what goes out, the home and the loan: a month, in 2026 euros.
+ *
+ * Life abroad is Bucharest times one average for western Europe (pay, basic costs, rent). The gaps stay as they are today, so
+ * what changes in the city changes there in the same proportion; only the conflict near Romania does not count there.
+ */
 import { FOUR_DAYS, LAST, byGender, type Run, type State } from './state';
 
 export type Money = {
@@ -10,6 +15,8 @@ export type Money = {
   home: number;
   energy: number;
   living: number;
+  /** Basic living costs: `living` without what is paid for children living elsewhere. */
+  basics: number;
   left: number;
 };
 
@@ -91,27 +98,35 @@ export function moneyOf(run: Run, s: State, i: number): Money {
   const people = 1 + (s.partner ? share(run, 'cost.secondAdult') : 0) + s.kids.length * share(run, 'cost.child');
   const basics = run.n('cost.adult') * people * (s.budget ? Math.max(0, 1 - Math.abs(run.own('act.save.cut')) / 100) : 1) * prices;
   const living = basics + supportShare(run, s.away.length) * own;
-  return { own, partner, side, support, income, home, energy, living, left: income - home - energy - living };
+  return { own, partner, side, support, income, home, energy, living, basics, left: income - home - energy - living };
 }
 
 /** Real yearly return or interest from a nominal yearly rate in %. */
 const real = (run: Run, rate: number) => (1 + rate / 100) / (1 + share(run, 'cost.inflation')) - 1;
 
-/** The most people can owe besides a home loan: what `loan.maxShare` of their income pays back within `loan.debtYears`. */
-export const debtLimit = (run: Run, income: number) => share(run, 'loan.maxShare') * income * 12 * run.n('loan.debtYears');
-
 /**
  * Savings after a year in which `surplus` was left (or missing) after basic costs, and `oneOff` was paid.
  * - One-off costs come out of what is left that year, then out of savings.
- * - Only `cost.savedShare` of the rest is really saved or used to pay back debt; people spend the remainder.
- * - A shortfall comes out of savings in full, then is borrowed up to the debt limit; past it, they go without.
+ * - Debt is paid back first, with up to `loan.maxShare` of the year's income.
+ * - Only `cost.savedShare` of the rest is really saved; people spend the remainder.
+ * - A shortfall comes out of savings in full. When they are gone, people live on less, down to `cost.leastShare` of basic costs
+ *   (`cut` is the most this saves in a year); only what is still missing is borrowed, up to `loan.debtLimit` months
+ *   of income. Past it, they go without.
+ * `short`: how much less than basic costs they lived on this year.
  */
-export function savingsAfter(run: Run, savings: number, surplus: number, oneOff: number, limit: number): { savings: number; short: boolean } {
+export function savingsAfter(run: Run, savings: number, surplus: number, oneOff: number, cut: number, income: number): { savings: number; short: number } {
   const start = savings * (1 + (savings >= 0 ? share(run, 'savings.realReturn') : real(run, run.n('loan.debtRate'))));
   const net = surplus - oneOff;
-  const after = start + (net > 0 ? (net * run.own('cost.savedShare')) / 100 : net);
-  const floor = Math.min(savings, 0 - limit);
-  return after < 0 && after < floor ? { savings: floor, short: net < 0 } : { savings: after, short: false };
+  const floor = Math.min(savings, 0 - (income / 12) * run.n('loan.debtLimit'));
+  if (net >= 0) {
+    const back = Math.min(Math.max(0, -start), net, income * share(run, 'loan.maxShare'));
+    return { savings: Math.max(start < 0 ? floor : 0, start + back + (net - back) * Math.min(1, run.own('cost.savedShare') / 100)), short: 0 };
+  }
+  const missing = Math.max(0, -net - Math.max(0, start));
+  const spared = Math.min(missing, cut);
+  const borrowed = missing - spared;
+  const after = missing > 0 ? Math.min(0, start) - borrowed : start + net;
+  return after < floor ? { savings: floor, short: spared + floor - after } : { savings: after, short: spared };
 }
 
 /** Monthly payment that pays back `amount` in `years`. */
@@ -156,7 +171,13 @@ export function payLoan(run: Run, s: State): void {
   }
 }
 
-/** Free hours a week: what is left after sleep, work or studies, travel, housework, children and what they chose to do. */
+/** Free hours a week already used by a club or sport they keep up. */
+export const usedFree = (run: Run, s: State) => (s.club ? run.n('act.club.hours') : 0) + (s.sport ? run.n('act.sport.hours') : 0);
+
+/**
+ * Free hours a week: what is left after sleep, work or studies, travel, housework, children, a course and a side business.
+ * A club, sport, a hobby and evenings with family are a use of free time, as in time-use surveys: they do not make it less.
+ */
 export function freeHours(run: Run, s: State, i: number): number {
   const { n } = run;
   const g = run.c.gender;
@@ -166,11 +187,9 @@ export function freeHours(run: Run, s: State, i: number): number {
     const days = 5 * (s.fourDay ? FOUR_DAYS : 1);
     const travelDays = Math.max(0, days - (s.remote ? n('act.remote.days') : 0));
     busy += n('time.work') * (s.fourDay ? FOUR_DAYS : 1) + (s.status === 'working' ? s.extraHours : 0);
-    busy += (travelDays * 2 * run.w.commuteMinutes[s.abroad ? 0 : i]) / 60;
+    busy += (travelDays * 2 * run.w.commuteMinutes[i]) / 60;
   }
   if (s.side) busy += n('act.side.hours');
-  if (s.club) busy += n('act.club.hours');
-  if (s.sport) busy += n('act.sport.hours');
   if (s.kids.length > 0) {
     const care = byGender(g, n('child.hoursWoman'), n('child.hoursMan'));
     if (s.kids.some((k) => k.age < 7)) busy += care;

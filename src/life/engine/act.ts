@@ -2,9 +2,9 @@
 import { quantile } from '../luck';
 import type { ActionId, LifeNumberId } from '../numbers';
 import { WORK_KINDS, type WorkKind } from '../types';
-import { eur, numbers, plain } from '../words';
+import { about, eur, monthly, numbers, plain } from '../words';
 import { luckyKind, payLevel } from './growth';
-import { familySize, freeHours, moneyOf, owns, paymentFor, priceIn } from './money';
+import { familySize, freeHours, moneyOf, next, owns, paymentFor, priceIn, usedFree } from './money';
 import { AGAIN_AFTER, REMOTE_KINDS, type Events, type Run, type State } from './state';
 
 export const KIND_WORDS: Record<WorkKind, string> = {
@@ -23,13 +23,13 @@ const COSTS: Partial<Record<ActionId, LifeNumberId>> = {
   course: 'act.course.cost', insulate: 'act.insulate.cost', check: 'act.check.cost', side: 'act.side.cost',
   hobby: 'act.hobby.cost', abroad: 'act.abroad.cost', smaller: 'act.smaller.cost', back: 'act.back.cost',
 };
-/** Hours a week an action takes. */
+/** Hours a week an action takes. A course and a side business make free time less; the others are a use of it. */
 const HOURS: Partial<Record<ActionId, LifeNumberId>> = {
   course: 'act.course.hours', together: 'act.together.hours', club: 'act.club.hours', sport: 'act.sport.hours',
   side: 'act.side.hours', hobby: 'act.hobby.hours',
 };
-export const costId = (id: ActionId) => COSTS[id];
 export const hoursId = (id: ActionId) => HOURS[id];
+export const lessFree = (id: ActionId) => id === 'course' || id === 'side';
 
 export type BuyPlan = { price: number; deposit: number; fees: number; loan: number; payment: number };
 
@@ -42,7 +42,7 @@ export function buyPlan(run: Run, s: State): BuyPlan | string {
   const fees = (price * run.n('home.buyFees')) / 100;
   if (s.savings >= price + fees) return { price, deposit: price, fees, loan: 0, payment: 0 };
   const own = (price * run.n('loan.deposit')) / 100 + fees;
-  const saved = s.savings > 0 ? `have ${eur(s.savings)}` : 'have no savings';
+  const saved = s.savings > 5 ? `have ${eur(s.savings)}` : 'have no savings';
   if (s.savings < own) return `You need about ${eur(own)} of your own for the deposit and fees, and ${saved}.`;
   const years = Math.min(run.n('loan.years'), Math.floor(run.n('loan.maxAge') - s.age));
   if (years < 1) return `A home loan must be paid back by age ${plain(run.n('loan.maxAge'))}, so you need the full ${eur(price + fees)}, and ${saved}.`;
@@ -51,7 +51,7 @@ export function buyPlan(run: Run, s: State): BuyPlan | string {
   const loan = Math.min(price - (own - fees), affordable);
   const deposit = price - loan;
   if (s.savings < deposit + fees) {
-    return `On your income a bank lends about ${eur(loan)}, so you need ${eur(deposit + fees)} of your own, and ${saved}.`;
+    return `On your income a bank lends ${about(loan)}, so you need ${eur(deposit + fees)} of your own, and ${saved}.`;
   }
   return { price, deposit, fees, loan, payment: paymentFor(run, loan, years) };
 }
@@ -70,8 +70,8 @@ export function whyNot(run: Run, s: State, id: ActionId): string | null {
   if (own) return own;
   const hours = HOURS[id];
   if (hours) {
-    const free = freeHours(run, s, s.i);
-    if (free < run.n(hours)) return `It takes about ${plain(run.n(hours))} hours a week, and you have ${plain(free)} free.`;
+    const free = Math.max(0, freeHours(run, s, s.i) - usedFree(run, s));
+    if (free < run.n(hours)) return `It takes about ${plain(run.n(hours))} hours a week, and you have ${plain(free)} free${usedFree(run, s) > 0 ? ' besides what you already do' : ''}.`;
   }
   const cost = COSTS[id];
   // Going back needs no savings: what is missing becomes debt.
@@ -173,7 +173,7 @@ export function changeEmployer(run: Run, s: State) {
 export function changeKind(run: Run, s: State) {
   const kind = luckyKind(run, 'switchTo', s.i, saferKinds(run, s));
   const pay = s.pay * Math.max(0, 1 + quantile(run.ctx.numbers['act.switch.pay'], run.d('switchPay', s.i)) / 100);
-  const level = payLevel(run, kind, s.i, run.c.gender);
+  const level = payLevel(run, kind, next(s.i), run.c.gender);
   const { low, high } = run.ctx.numbers[`pay.${kind}`];
   newJob(s, kind, Math.min(high * level, Math.max(low * level, pay)));
   s.trained = false;
@@ -238,12 +238,13 @@ export type Outcome = 'worked' | 'failed';
 export function act(run: Run, s: State, id: ActionId, ev: Events): Outcome {
   const { n } = run;
   const { i } = s;
+  /** The amounts told are those the reader sees next year. */
+  const now = () => moneyOf(run, s, next(i));
   const lucky = (key: string, chance: LifeNumberId) => run.d(key, i) < n(chance) / 100;
   const say = (text: string, ...refs: LifeNumberId[]) => ev?.push({ kind: 'action', text, turning: false, refs: numbers(...refs) });
   const cost = COSTS[id];
   if (cost && id !== 'abroad' && id !== 'back') s.oneOff += n(cost);
-  const hours = HOURS[id];
-  if (hours) s.onceHours += n(hours);
+  if (lessFree(id)) s.onceHours += n(HOURS[id]!);
 
   switch (id) {
     case 'course': {
@@ -267,9 +268,8 @@ export function act(run: Run, s: State, id: ActionId, ev: Events): Outcome {
         say('You look for another kind of work and do not find a place this year.', 'act.switch.works');
         return 'failed';
       }
-      const before = moneyOf(run, s, i).own;
       changeKind(run, s);
-      say(`You move to work in ${KIND_WORDS[s.kind!]}, ${payWords(before, moneyOf(run, s, i).own)}.`, 'act.switch.works', 'act.switch.pay', `pay.${s.kind!}`, `exposure.${s.kind!}`);
+      say(`You move to work in ${KIND_WORDS[s.kind!]}, ${payWords(s.shown, now().own)}.`, 'act.switch.works', 'act.switch.pay', `pay.${s.kind!}`, `exposure.${s.kind!}`);
       return 'worked';
     }
     case 'raise': {
@@ -277,9 +277,8 @@ export function act(run: Run, s: State, id: ActionId, ev: Events): Outcome {
         say('You look for a better-paid job and do not get one this year.', 'act.raise.works');
         return 'failed';
       }
-      const before = moneyOf(run, s, i).own;
       changeEmployer(run, s);
-      say(`You move to a new employer, ${payWords(before, moneyOf(run, s, i).own)}.`, 'act.raise.works', 'act.raise.pay', 'act.raise.hours', 'act.raise.newJobRisk');
+      say(`You move to a new employer, ${payWords(s.shown, now().own)}.`, 'act.raise.works', 'act.raise.pay', 'act.raise.hours', 'act.raise.newJobRisk');
       return 'worked';
     }
     case 'fourday':
@@ -288,7 +287,7 @@ export function act(run: Run, s: State, id: ActionId, ev: Events): Outcome {
         return 'failed';
       }
       s.fourDay = true;
-      say(`You work four days a week for four fifths of the pay, about ${eur(moneyOf(run, s, i).own)} a month.`, 'act.fourday.works', 'time.work');
+      say(`You work four days a week for four fifths of the pay${monthly(',', now().own)}.`, 'act.fourday.works', 'time.work');
       return 'worked';
     case 'remote':
       if (!lucky('remote', 'act.remote.works')) {
@@ -313,17 +312,17 @@ export function act(run: Run, s: State, id: ActionId, ev: Events): Outcome {
       s.savings += sale.price - s.balance;
       s.oneOff += sale.fees;
       toRent(s);
-      say(`You sell your flat, keep about ${eur(Math.max(0, sale.net))} after the loan and costs, and rent another one nearby.`, 'home.price', 'home.sellFees', 'rent.titan');
+      say(`You sell your flat, keep ${about(Math.max(0, sale.net))} after the loan and costs, and rent another one nearby.`, 'home.price', 'home.sellFees', 'rent.titan');
       return 'worked';
     }
     case 'smaller':
       s.cheaper = true;
       s.spot = 'cheaper';
-      say(`You move to a cheaper flat nearby, at about ${eur(moneyOf(run, s, i).home)} a month.`, 'act.smaller.rent', 'act.smaller.cost', 'rent.titan');
+      say(`You move to a cheaper flat nearby, at about ${eur(now().home)} a month.`, 'act.smaller.rent', 'act.smaller.cost', 'rent.titan');
       return 'worked';
     case 'insulate':
       s.insulated = true;
-      say(`You insulate your flat for about ${eur(n('act.insulate.cost'))}, and the energy bill is now about ${eur(moneyOf(run, s, i).energy)} a month.`, 'act.insulate.cost', 'act.insulate.energy');
+      say(`You insulate your flat for about ${eur(n('act.insulate.cost'))}, and the energy bill is now about ${eur(now().energy)} a month.`, 'act.insulate.cost', 'act.insulate.energy');
       return 'worked';
     case 'together':
       s.gain.together = renew(s.gain.together, run.own('act.together.family'));
@@ -337,8 +336,6 @@ export function act(run: Run, s: State, id: ActionId, ev: Events): Outcome {
         say(`${what} and stop within the year.`, club ? 'act.club.keepsUp' : 'act.sport.keepsUp');
         return 'failed';
       }
-      // From now on the hours count every year, so they are not counted once more here.
-      s.onceHours -= n(hours!);
       s[id] = true;
       if (club) s.gain.club = renew(s.gain.club, run.own('act.club.friends'));
       say(`${what} and still do it a year later.`, ...(club ? (['act.club.keepsUp', 'act.club.friends'] as const) : (['act.sport.keepsUp', 'act.sport.illness'] as const)));
@@ -361,10 +358,11 @@ export function act(run: Run, s: State, id: ActionId, ev: Events): Outcome {
         say(`You put about ${eur(n('act.side.cost'))} into a small business, and it closes within the year.`, 'act.side.cost', 'act.side.closes');
         return 'failed';
       }
+      // From now on the hours count every year, so they are not counted once more here.
       s.onceHours -= n('act.side.hours');
       s.side = true;
       say(
-        `You start a small business on the side, and it ${run.own('act.side.income') < 0 ? 'costs' : 'brings in'} about ${eur(run.own('act.side.income'))} a month.`,
+        `You start a small business on the side, and it ${run.own('act.side.income') < -2.5 ? 'costs' : 'brings in'} ${about(run.own('act.side.income'))} a month.`,
         'act.side.cost', 'act.side.income', 'act.side.closes',
       );
       return 'worked';
@@ -391,5 +389,5 @@ export function act(run: Run, s: State, id: ActionId, ev: Events): Outcome {
 
 const payWords = (before: number, after: number) =>
   Math.abs(after - before) < 5
-    ? `at about the same pay, ${eur(after)} a month`
-    : `for about ${eur(after)} a month, ${eur(after - before)} ${after > before ? 'more' : 'less'} than before`;
+    ? 'at about the same pay'
+    : `for ${about(after)} a month, ${eur(after - before)} ${after > before ? 'more' : 'less'} than before`;

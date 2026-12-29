@@ -72,6 +72,7 @@ export type State = {
   /** Below zero is debt. */
   savings: number;
   owing: boolean;
+  /** No money left: living on less than the basic costs. */
   short: boolean;
   ill: boolean;
   sport: boolean;
@@ -81,11 +82,14 @@ export type State = {
   insulated: boolean;
   /** Gains in closeness and learning that fade. */
   gain: { together: number; club: number; hobby: number; course: number };
+  /** Hours a week that only this year took. */
   onceHours: number;
   oneOff: number;
   /** Living parents the reader told us about. `one`: only one lives, and we don't know which. */
   parents: { mother: boolean; father: boolean; one: boolean };
   startFree: number;
+  /** Own income a month shown at the start of the year, for "more than before". */
+  shown: number;
   lostJob: boolean;
   separated: boolean;
   childBorn: boolean;
