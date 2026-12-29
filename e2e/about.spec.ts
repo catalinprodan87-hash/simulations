@@ -49,6 +49,9 @@ test('how this works: opens from the entry screen, sections work, links are safe
   await expectNoHorizontalScroll(page);
   await snapshot(page, testInfo, 'about');
 
+  for (const h of ['Where you live', 'Moving to another neighbourhood', 'Pensions after work abroad'])
+    await expect(page.getByRole('heading', { level: 3, name: h })).toBeVisible();
+
   await page.getByText('More that is left out').click();
   await expect(page.getByText('Costs and rents abroad stay as they are in 2026.')).toBeVisible();
   await expectTouchTargets(page);

@@ -53,9 +53,9 @@ describe('How a life is calculated', () => {
     setup();
     const text = section().textContent!;
     for (const said of [
-      'You make the decisions: moving out of your parents’ home, changing job, buying or selling a home, having a child, moving abroad and the other changes.',
+      'You make the decisions: moving out of your parents’ home, changing job, buying or selling a home, moving to another neighbourhood, having a child, moving abroad and the other changes.',
       'Chance does the rest: losing a job and finding one, a long-lasting illness, meeting a partner, separating, and deaths around you.',
-      'Rents, energy prices and the job market come from the city numbers of the future you choose.',
+      'Rents, home prices, energy prices, the job market and travel times come from the city numbers of the future you choose.',
       'The same choices can end differently.',
       'When studies end you look for your first job.',
       'The chance of finding work is different for a first job, in the first year after losing a job, and after a year without one.',
@@ -67,9 +67,23 @@ describe('How a life is calculated', () => {
       'You can move out to a rented flat when what comes in would cover it. Meeting a partner also moves you out.',
       'If you move abroad, your household goes with you. Some adults have a job there from the start; the others look for one.',
       'Life abroad uses one average for western Europe.',
-      'You start in Titan, with the rent or loan payment you give, or a usual one.',
+      'You choose one of six neighbourhoods, one in each sector: Aviației, Obor, Titan, Berceni, Rahova or Drumul Taberei. If you live elsewhere, you choose the one most like yours.',
+      'What differs between them is the usual rent, the price of a flat and the average trip to work. The rent or loan payment you give replaces the usual one.',
+      'The air is the city’s in all six, because a whole year of measurements was not found for each. Reputation, schools, noise and safety are not scored.',
+      'Over the years all six follow the city’s change in rent, price and travel time: no source was found for differences between them.',
+      'Aviației’s rent and price are those of the usual flat advertised there, mostly a newer one.',
+      'The trips to work are calculated from the public timetable and an assumed speed for cars, not taken from a survey. Where the jobs are is the main uncertainty.',
+      'You can move to another of the six, unless you live abroad or with your parents.',
+      'A tenant pays for the move, and the rent goes up or down in proportion to the usual rents of the two neighbourhoods. The move is not possible when your savings and a year of the money you have left do not cover it, or when a higher rent would leave you short.',
+      'An owner sells the flat, pays off what is owed on it and buys one of the same size there, with the costs of selling and of buying. What the sale leaves goes into the new flat, a loan by the usual bank rules covers what is missing, and savings cover what no bank lends. When that is not enough, the move is not possible.',
+      'These lives never move to another neighbourhood on their own: people do move within Bucharest, but where to is not published.',
+      'Years worked abroad do not count as worked in Romania. Each country pays for the years worked there.',
+      'The pension from Romania is the usual share of what your work pays here, and each year worked abroad takes off one year’s worth of the working years behind the average Romanian pension. Each year worked in western Europe adds a pension that is a set share of the pay there. A partner’s is worked out the same way.',
+      'The pension from abroad is counted before tax and at today’s rules, and from Romania’s retirement age, although some countries pay later. The shares are in the numbers below.',
+      'The figures on long-lasting illness are those of Romania’s cities, because Bucharest is not published alone. Under 45 they rest on few answers.',
+      'In the 100 lives an illness raises the chance of dying, by the factors in the numbers below, under Deaths. The deaths at each age stay as published, so people without an illness die less often than the average. The factors come from studies in other countries; no Romanian study was found.',
       'If you study and live with your parents, they pay what you are short of each month.',
-      'If you say you have a long-lasting illness, you start with it. If you would rather not say, the game assumes you have none.',
+      'If you say you have a long-lasting illness, you start with it. If you would rather not say, you start without one, and until one starts your chance of dying in the 100 lives is the published average.',
       '“Another gender” uses the average of women and men, because the statistics have no better number.',
       'You do not die in the life you play.',
       'These lives also make ordinary decisions, as often as people do, and can die. The app says how many did.',
@@ -81,6 +95,7 @@ describe('How a life is calculated', () => {
     ])
       expect(text).toContain(said);
     expect(text).not.toContain('Everyone starts without');
+    expect(text).not.toContain('You start in Titan');
   });
 
   it('says what a life leaves out, grouped, with the longer list behind a disclosure', async () => {
@@ -91,7 +106,9 @@ describe('How a life is calculated', () => {
       'Chances that are the same for everyone, though in life they differ',
     ]);
     for (const line of [
-      'A long-lasting illness does not change the chance of dying.',
+      'Other neighbourhoods: there are six, and a home anywhere else is counted as in the one you choose.',
+      'Where you work: the trip is the average from your neighbourhood.',
+      'All long-lasting illnesses count alike, mild or severe.',
       'Moving abroad follows age only, not children or a home.',
       'Finding a partner follows age only, not gender or children at home.',
       'Separating is as likely with children as without.',
@@ -101,6 +118,11 @@ describe('How a life is calculated', () => {
       'All private work has the same basic chance of losing the job, apart from how much of it machines may do.',
     ])
       expect(within(left).getByText(line)).toBeVisible();
+    // Both were true before version 2 and are not now.
+    expect(left).not.toHaveTextContent('A long-lasting illness does not change the chance of dying');
+    expect(left).not.toHaveTextContent('as if those years had been worked in Bucharest');
+    expect(left).not.toHaveTextContent('every home is a flat in one example area');
+    expect(within(left).getByText('Tax on a pension from abroad, and most workplace pensions there.')).toBeInTheDocument();
     expect(within(left).getByText('Help from family to buy a home, gifts and inheritance.')).toBeVisible();
     const more = within(left).getByText('Costs and rents abroad stay as they are in 2026.');
     expect(more).not.toBeVisible();
@@ -157,6 +179,20 @@ describe('How a life is calculated', () => {
     expect(loss).toHaveTextContent('3.5% a year');
     expect(loss).toHaveTextContent('Assumption: Job losses stay at the old rate');
     expect(within(loss).getByText(/No newer figure/)).toBeInTheDocument();
+  });
+
+  it('puts the numbers of the neighbourhoods under readable headings', async () => {
+    const number = (id: string): LifeNumber => ({ id: id as LifeNumber['id'], low: 1, mid: 2, high: 3, confidence: 'estimate', source: 's-life', note: 'n' });
+    load.mockResolvedValue({ life: { numbers: ['pay.office', 'price.obor', 'commute.obor', 'rent.obor'].map(number), droppedActions: [] } } as unknown as LifeBundle);
+    const user = setup();
+    await user.click(open());
+    await within(section()).findByText('Pay (1)');
+    expect([...section().querySelectorAll('.lifenum__group > summary')].map((s) => s.textContent)).toEqual([
+      'Pay (1)',
+      'Rent (1)',
+      'Price of a flat (1)',
+      'Trip to work (1)',
+    ]);
   });
 
   it('says plainly when the numbers cannot be loaded, and tries again when asked again', async () => {
