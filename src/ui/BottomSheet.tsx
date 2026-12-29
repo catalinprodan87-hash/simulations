@@ -1,4 +1,4 @@
-import { useEffect, useId, type CSSProperties, type ReactNode } from 'react';
+import { useLayoutEffect, useId, type CSSProperties, type ReactNode } from 'react';
 import { snapHeights, type Snap } from '../sim/sheet';
 import { useSnapSheet } from './useSnapSheet';
 import './BottomSheet.css';
@@ -18,7 +18,8 @@ export function BottomSheet({ bar, children, initial = 'peek', onCover }: {
   const bodyId = useId();
 
   const covers = snap === 'full';
-  useEffect(() => onCover?.(covers), [covers, onCover]);
+  // Before the screen is drawn, so the map is never still closed to the keyboard once the sheet is lowered.
+  useLayoutEffect(() => onCover?.(covers), [covers, onCover]);
 
   const atPeek = snap === 'peek' && !dragging;
 
