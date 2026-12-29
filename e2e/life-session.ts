@@ -28,16 +28,21 @@ export const without3d = (page: Page) =>
 export async function live(page: Page, session: object = {}, seed = 'abc', who: object = {}) {
   await page.goto('./#/sim/mankind-2040/you');
   await expect(page.getByRole('button', { name: 'Create your character' })).toBeVisible();
+  await begin(page, session, seed, who);
+}
+
+/** Another life in place of the one on the page, without loading the page again. */
+export async function begin(page: Page, session: object = {}, seed = 'abc', who: object = {}, future = 'fractured') {
   await page.evaluate(
-    async ({ session, seed, who }) => {
+    async ({ session, seed, who, future }) => {
       const s = await import(/* @vite-ignore */ '/simulations/src/life/session.ts' as string);
       const character = {
         gender: 'woman', age: 34, work: 'office', pay: 1500, partner: true, partnerPay: 1000, children: [4, 7], parentsAlive: 2,
         place: 'titan', home: 'rent', savings: 6000, matters: ['money', 'work', 'family', 'health'], ...who,
       };
-      s.beginLife('mankind-2040', { character, seed }, 'fractured');
+      s.beginLife('mankind-2040', { character, seed }, future);
       s.updateSession('mankind-2040', session);
     },
-    { session, seed, who },
+    { session, seed, who, future },
   );
 }

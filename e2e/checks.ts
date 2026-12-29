@@ -237,3 +237,13 @@ export async function expectApart(page: Page, selectors: string[]) {
   }, selectors);
   expect(over, 'parts that overlap').toEqual([]);
 }
+
+/** Tab until the focus is on something with this name. */
+export async function tabTo(page: Page, name: RegExp) {
+  for (let i = 0; i < 80; i++) {
+    await page.keyboard.press('Tab');
+    const at = await page.evaluate(() => (document.activeElement?.getAttribute('aria-label') || document.activeElement?.textContent) ?? '');
+    if (name.test(at.trim())) return;
+  }
+  throw new Error(`Tab never reached ${name}`);
+}

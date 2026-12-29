@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
-import { doubleText, expectContrast, expectHeadingsInOrder, expectNoHorizontalScroll, expectNoTextCutOff, expectTouchTargets, watchErrors } from './checks';
-import { live, without3d } from './life-session';
+import { doubleText, expectApart, expectContrast, expectHeadingsInOrder, expectNoHorizontalScroll, expectNoTextCutOff, expectNothingCovered, expectTouchTargets, tabTo, watchErrors } from './checks';
+import { begin, live, without3d } from './life-session';
 import { useRealFonts } from './realFonts';
 
 /* The map of the neighbourhood lived in, and the map of the whole city, on the real numbers. */
@@ -39,7 +39,21 @@ test('a map that does not load is said in words, and can be tried again', async 
   await expect(page.getByText('The map of Obor did not load.')).toBeVisible();
   await expect(map(page, 'Titan')).toHaveCount(0);
   await expectTouchTargets(page);
-  await expectContrast(page);
+  const size = page.viewportSize()!;
+  for (const [width, height, colorScheme] of [[320, 568, 'dark'], [667, 375, 'dark'], [size.width, size.height, 'light']] as const) {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ colorScheme });
+    // Nothing of the map before it shows through, and the words are not under the bar or the sheet.
+    await expect(page.locator('.maplabel').filter({ visible: true })).toHaveCount(0);
+    // The sheet moves to its height for the new size first.
+    await expect(async () => {
+      await expectApart(page, ['.game__nomap > p', '.hud', '.lsheet']);
+      await expectApart(page, ['.game__nomap button', '.hud', '.lsheet']);
+      await expectNothingCovered(page);
+    }).toPass({ timeout: 5000 });
+    await expectNoTextCutOff(page, '.game__nomap');
+    await expectContrast(page);
+  }
   // The game goes on.
   await button(page, 'Next year').click();
   await expect(page.locator('.hud__year')).toHaveText(/^2029/);
@@ -49,28 +63,53 @@ test('a map that does not load is said in words, and can be tried again', async 
   await expect(page.getByText('The map of Obor did not load.')).toHaveCount(0);
 });
 
-test('the city: from the keyboard to the card of a move, and nothing is chosen on the way', async ({ page }) => {
+test('with the keyboard only: the question, the map of the city, a move and the year after it', async ({ page }) => {
   test.setTimeout(60_000);
   const errors = watchErrors(page);
-  await live(page, { year: 2028 }, 'abc', rich);
+  await live(page);
+  await page.evaluate(async () => {
+    const s = await import(/* @vite-ignore */ '/simulations/src/life/session.ts' as string);
+    s.updateSession('mankind-2040', { stage: 'questions', question: 7, draft: { gender: 'woman', age: 36, work: 'office', pay: 1500, partner: false, children: [] } });
+  });
+  await expect(page.getByRole('heading', { level: 1, name: 'Which neighbourhood do you live in?' })).toBeVisible();
+  await tabTo(page, /^Rahova/);
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { level: 1, name: 'What is your home?' })).toBeFocused();
+
+  await begin(page, { year: 2028 }, 'abc', rich);
+  await expect(map(page, 'Titan')).toBeVisible();
   const way = button(page, 'See the map of Bucharest');
-  await way.press('Enter');
+  await tabTo(page, /^See the map of Bucharest/);
+  await page.keyboard.press('Enter');
   await expect(city(page)).toBeFocused();
   await expect(city(page).getByRole('group', { name: 'Map of Bucharest in 2028' })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(city(page)).toHaveCount(0);
   await expect(way).toBeFocused();
 
-  await way.click();
-  await tap(page, /Obor/);
+  await page.keyboard.press('Enter');
+  await expect(city(page).getByRole('group', { name: 'Map of Bucharest in 2028' })).toBeVisible();
+  await tabTo(page, /^Obor/);
+  await page.keyboard.press('Enter');
   await expect(city(page).getByRole('heading', { name: 'Obor' })).toBeFocused();
   await expect(city(page)).toContainText(/Usual rent.*€[\d,]+.*Usual price.*€[\d,]+.*Trip to work.*minutes/);
-  await city(page).getByRole('button', { name: 'See the move to Obor' }).click();
+  await tabTo(page, /^See the move to Obor/);
+  await page.keyboard.press('Enter');
   await expect(city(page)).toHaveCount(0);
   const card = page.locator('[data-change="move-obor"]');
   await expect.poll(() => card.evaluate((c) => c.contains(document.activeElement)), { timeout: 30_000 }).toBe(true);
   await expect(card).toBeInViewport();
-  await expect(card.getByRole('button', { name: /^Choose/ })).toHaveAttribute('aria-pressed', 'false');
+  // Nothing was chosen on the way.
+  const choose = card.getByRole('button', { name: /^Choose/ });
+  await expect(choose).toHaveAttribute('aria-pressed', 'false');
+  await tabTo(page, /^Choose/);
+  await expect(choose).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(card.locator('[aria-pressed=true]')).toBeFocused();
+  await tabTo(page, /^Next year/);
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.hud__where')).toContainText('in Obor');
+  await expect(map(page, 'Obor')).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -105,9 +144,11 @@ test('where the life without changes went on is said in the year and at the end'
 for (const [name, size, big] of [
   ['320 px', { width: 320, height: 568 }, false],
   ['320 px with 200% text', { width: 320, height: 568 }, true],
+  ['a phone on its side', { width: 667, height: 375 }, false],
   ['1280 px', { width: 1280, height: 800 }, false],
 ] as const) {
-  test(`${name}: the city and a neighbourhood in it fit, in light and dark`, async ({ page }) => {
+  test(`${name}: the city and a neighbourhood in it fit, in light and dark`, async ({ page }, info) => {
+    test.skip(size.width === 667 && info.project.name === 'desktop', 'phone sizes');
     await page.setViewportSize(size);
     await live(page, { year: 2030, choices: { 2027: 'move-obor' } }, 'abc', rich);
     if (big) await doubleText(page);

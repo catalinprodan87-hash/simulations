@@ -83,7 +83,8 @@ export const MapLabels = forwardRef<LabelsHandle, Props>(function MapLabels({ it
         el.style.visibility = 'hidden';
         continue;
       }
-      el.style.visibility = 'visible';
+      // Not 'visible': that would show it on a map that is itself hidden.
+      el.style.visibility = 'inherit';
       el.style.transform = `translate(${Math.round(at.left)}px, ${Math.round(at.top)}px)`;
       // A thin line down to the object when the label sits higher than its usual place.
       const over = at.towards === undefined && b.x > at.left + 8 && b.x < at.left + b.w - 8 && b.y >= at.top + b.h - 2;
