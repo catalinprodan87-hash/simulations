@@ -14,7 +14,7 @@ Replaces section 12.2 (Your 2040) of the first design, and its non-goals "a 3D, 
 
 **Non-goals:** financial, medical or legal advice; live AI; accounts; changing world events.
 
-**Anti-goals:** a score, or winning and losing; suggestions that nearly always work; the three futures feeling the same; decorative "future" objects with no data behind them; slow or confusing on a phone.
+**Anti-goals:** a score, or winning and losing; tilting any result to look hopeful, gloomy or varied; decorative "future" objects with no data behind them; slow or confusing on a phone.
 
 ## 2. The app around it
 - **Mankind 2040 entry:** "Live your 2040" is the first and largest button. Below it, "Explore the world": Story mode, Explore, Compare, Reality check, How this works. None of these lose anything.
@@ -29,22 +29,28 @@ Measured over 240 random people with the prototype's placeholder numbers:
 | Following the suggestions made life better for 97% of people | +22 points on average, against -2 without changes | Actions can fail or backfire, at researched rates |
 | Two thirds of the suggestions had no downside | 67% | Every action has a cost in money, time, risk or closeness |
 | "Helps in all 3 futures" said nothing | 98% of suggestions | Show results out of 100 lives, per future |
-| The same person ended almost the same in each future | 4.6 points apart | Each future reaches the person through jobs, prices, rent, health and migration, with researched strengths |
+| The same person ended almost the same in each future | 4.6 points apart | Each future reaches the person through jobs, prices, rent, care and migration, with researched strengths. Illness and separation rates stay the same in each future unless a published source says otherwise |
+
+These are reasons to recheck data and assumptions, not targets. If researched numbers still show a suggestion helping most people, or two futures treating someone alike, the app shows that.
 
 ## 4. The life model
-- **Input:** gender, age, work, who you live with, home, income at home, savings, neighbourhood, and up to five things that matter.
+- **Input:** gender, exact age (18 or over), work, own pay, who you live with, partner's pay, children's ages, home, savings, and up to five things that matter. Pay and savings are picked as ranges. In version 1 everyone lives in Titan, so there is no neighbourhood question.
+- **Decisions stay yours.** Having a child, buying, changing job or moving away happen only if you choose them. Only chance happens unasked: job loss, illness, separation, deaths around you, prices.
+- **What matters, in real units where they exist:** money (euros left a month, savings), work (chance of losing the job, pay), free time (hours a week), home (rented, being paid off, owned; share of income it takes), health (chronic illness, healthy years). Family, friends, learning and feeling safe use worded levels, each with a stated assumption. Any that research can't support is dropped.
 - **One step a year.** City numbers come from the app's data for that future. Personal numbers (pay by job, age and gender; living costs; home prices and loans; chances of job loss, illness, separation, birth; what each action changes) live in one new data file. Each has a low, middle and high value, a confidence label, and a source or an assumption. The data check covers it.
 - **Luck is real.** Each life draws its own luck, so the same choices can end differently. A replay of the same life in another future keeps the same luck, so the difference comes from the future.
-- **100 lives like yours.** The model runs 100 lives with your data in the background. This gives sentences such as "61 of 100 people like you kept their job", and shows at the end where your life falls among them.
-- **Hard things happen** at their real rates: job loss, illness, separation, debt, the death of a parent. One exception, stated openly in How this works: the player does not die.
+- **100 lives like yours.** The model runs 100 lives with your data in the background, making ordinary decisions as often as real people do. These lives can end: the app says how many of the 100 died before 2040, and counts the rest. This gives sentences such as "61 of 100 people like you kept their job", and shows at the end where your life falls among them.
+- **Hard things happen** at their real rates: job loss, illness, separation, debt, the death of a parent or partner. One exception, stated openly in How this works: the player does not die.
 - **Gender** changes pay and health only where data shows it. "Another gender" uses the average of women and men, and says so, because the statistics have no better number.
-- **Meters** exist only for what you chose. There is no total.
+- **Meters** exist only for what you chose. There is no total on screen, and your place among the 100 is shown separately for each.
 
 **Checking the principle:** automatic tests compare thousands of simulated lives with the source data (job loss, births, separation, illness, home ownership, income spread). They check that the rates match. No test asks for a share of happy or unhappy endings. A short balance report lists how often each action helped, did nothing or hurt, for a person to read.
 
 ## 5. Suggestions and choices
 - Up to three a year, ordered by how often they bring people like you closer to what you chose.
 - Each says what it costs and its result out of 100 lives: "helped 58, changed little 25, hurt 17", with the other futures one tap away.
+- **How "helped" is counted:** the same life with the same luck, with and without the action, compared over the years left to 2040, for each thing you chose. Their plain average is used only to order the list. Only actions that help more often than they hurt are suggested; you can still choose any other.
+- **Moving abroad** uses one sourced average for western Europe, labelled Estimate. The map stays on the home you left, with a card for your life abroad. Country by country comes in version 4.
 - If nothing helps, the app says so.
 - **Write your own:** matched by keywords, always shown back before it counts. If it can't be calculated, it goes into the story and the numbers stay the same. No live AI.
 - **Rhythm:** every year can be changed. In Play, quiet years pass by themselves and the game pauses only at turning points (job lost, child born, rent jump, illness), so 14 years don't feel like 14 forms.
@@ -81,11 +87,14 @@ Each version is complete, goes live only after the full test, and is followed by
 ## 9. How version 1 is built
 | Wave | At the same time | Then |
 |---|---|---|
-| 1. Foundation | (a) research the personal numbers; (b) life model with luck, on test numbers; (c) 3D neighbourhood | independent check of the research |
-| 2. Game | (d) character, future and year screens; (e) suggestions, 100 lives, own words; (f) entry page and links | real numbers go in |
-| 3. Truth | (g) balance report and rate tests; (h) phone, keyboard and screen-reader checks | whole review, fixes, full test, `main` |
+| 1. Foundation | (a) research the personal numbers; (b) life model with luck, on test numbers; (c) 3D neighbourhood; (d) new section in the content rules for calculated lives | independent check of the research |
+| 2. Game | (e) character, future and year screens; (f) suggestions, 100 lives, own words; (g) entry page and links | real numbers go in |
+| 3. Truth | (h) balance report and rate tests; (i) phone, keyboard and screen-reader checks | whole review, fixes, full test, `main` |
 
 Each part has its own files, so several agents can work side by side without touching each other's work. The current app stays live until version 1 passes.
 
-## 10. Left to the builder
+## 10. My calls, for the user to check
+Filled in by Claude, not decided by the user: decisions never happen unasked; the player cannot die, but the 100 lives can; Play pauses only at turning points; results out of 100 lives instead of "helps in 3 futures"; one average for life abroad until version 4; the 40 written lives stay as "Sample lives".
+
+## 11. Left to the builder
 File names, the exact list of actions (start from the prototype's 21, drop those with no usable data), drawing details, and text within the content rules.
