@@ -1,0 +1,38 @@
+.ask p,
+.ask ul {
+  margin: 0 0 12px;
+}
+
+.ask ul {
+  padding-left: 1.25rem;
+}
+
+.ask li {
+  overflow-wrap: anywhere;
+}
+
+.ask__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.ask__buttons button {
+  flex: 1 1 12rem;
+  min-height: 48px;
+  padding: 6px 16px;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ask__buttons .ask__go {
+  color: var(--paper);
+  background: var(--ink);
+}

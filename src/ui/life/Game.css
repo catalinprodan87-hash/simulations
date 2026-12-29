@@ -548,25 +548,6 @@
   padding: 0;
 }
 
-.again__buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 20px;
-}
-
-.again__buttons button {
-  flex: 1 1 12rem;
-  font-family: inherit;
-  font-size: inherit;
-  color: var(--ink);
-}
-
-.again__buttons .game__go {
-  background: var(--ink);
-  color: var(--paper);
-}
-
 /* ---- 2040 ---- */
 .game--end {
   display: grid;

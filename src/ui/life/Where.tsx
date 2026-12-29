@@ -1,4 +1,5 @@
 /* "Where does this come from?": every number behind a sentence, a meter or a suggestion, with its label and its source or assumption. */
+import { Fragment } from 'react';
 import { assumptionText, getIndicator } from '../../data/query';
 import type { FutureId, SimulationData, Year } from '../../data/schema';
 import type { LifeNumbers, Ref } from '../../life/types';
@@ -14,16 +15,19 @@ export type WhereAsked = {
   refs: Ref[];
   /** What else to know about it, in plain sentences. */
   lines?: string[];
+  /** It speaks of all three futures: show the city's numbers in each. */
+  everyFuture?: boolean;
 };
 
 type Props = WhereAsked & { sim: SimulationData; numbers: LifeNumbers; future: FutureId; year: Year; onClose: () => void };
 
 const keyOf = (r: Ref) => ('number' in r ? r.number : `${r.level}/${r.indicator}`);
 
-export function Where({ title, refs, lines = [], sim, numbers, future, year, onClose }: Props) {
+export function Where({ title, refs, lines = [], everyFuture, sim, numbers, future, year, onClose }: Props) {
   const once = refs.filter((r, i) => refs.findIndex((x) => keyOf(x) === keyOf(r)) === i);
   const own = once.flatMap((r) => ('number' in r && numbers[r.number] ? [numbers[r.number]] : []));
   const city = once.flatMap((r) => ('indicator' in r ? [r] : []));
+  const futures = everyFuture ? sim.manifest.futures.map((f) => f.id) : [future];
   return (
     <Sheet title="Where does this come from?" onClose={onClose}>
       <div className="where">
@@ -33,7 +37,7 @@ export function Where({ title, refs, lines = [], sim, numbers, future, year, onC
           <>
             <h4 className="where__sub">The city in {year}</h4>
             <ul className="lifenum__list where__list" role="list">
-              {city.map((r) => <CityNumber key={keyOf(r)} sim={sim} future={future} year={year} {...r} />)}
+              {city.map((r) => <CityNumber key={keyOf(r)} sim={sim} futures={futures} year={year} {...r} />)}
             </ul>
           </>
         )}
@@ -50,30 +54,31 @@ export function Where({ title, refs, lines = [], sim, numbers, future, year, onC
   );
 }
 
-type CityProps = { sim: SimulationData; future: FutureId; year: Year; indicator: string; level: 'romania' | 'bucharest' };
+type CityProps = { sim: SimulationData; futures: FutureId[]; year: Year; indicator: string; level: 'romania' | 'bucharest' };
 
-/** A city number: this year's value in the reader's future, labelled as everywhere else in the app. */
-function CityNumber({ sim, future, year, indicator, level }: CityProps) {
+/** A city number: this year's value in the reader's future, or in each one, labelled as everywhere else in the app. */
+function CityNumber({ sim, futures, year, indicator, level }: CityProps) {
   const def = sim.manifest.indicators.find((i) => i.id === indicator);
-  const point = getIndicator(sim, future, level, indicator, year);
-  const title = sim.manifest.futures.find((f) => f.id === future)?.title ?? future;
-  const assumption = assumptionText(sim, point?.assumption);
   return (
     <li className="lifenum__row">
       <p className="lifenum__what">{def?.label ?? indicator}, {LEVEL_NAMES[level]}</p>
-      {point ? (
-        <>
-          <p>
-            <strong className="lifenum__value">{withUnit(point.value, def?.unit ?? '')}</strong> <ConfidenceChip confidence={point.confidence} />
-          </p>
-          <p className="lifenum__meta">{year}, {title}</p>
-          {point.source && <p className="lifenum__meta">Source: <SourceLink data={sim} id={point.source} /></p>}
-          {!point.source && assumption && <p className="lifenum__meta">Assumption: <NoteWithSources data={sim} text={assumption} /></p>}
-          {point.note && <p className="lifenum__meta"><NoteWithSources data={sim} text={point.note} /></p>}
-        </>
-      ) : (
-        <p className="lifenum__meta">No data for {year}.</p>
-      )}
+      {futures.map((future) => {
+        const point = getIndicator(sim, future, level, indicator, year);
+        const title = sim.manifest.futures.find((f) => f.id === future)?.title ?? future;
+        const assumption = assumptionText(sim, point?.assumption);
+        if (!point) return <p key={future} className="lifenum__meta">No data for {year}{futures.length > 1 && `, ${title}`}.</p>;
+        return (
+          <Fragment key={future}>
+            <p>
+              <strong className="lifenum__value">{withUnit(point.value, def?.unit ?? '')}</strong> <ConfidenceChip confidence={point.confidence} />
+            </p>
+            <p className="lifenum__meta">{year}, {title}</p>
+            {point.source && <p className="lifenum__meta">Source: <SourceLink data={sim} id={point.source} /></p>}
+            {!point.source && assumption && <p className="lifenum__meta">Assumption: <NoteWithSources data={sim} text={assumption} /></p>}
+            {point.note && <p className="lifenum__meta"><NoteWithSources data={sim} text={point.note} /></p>}
+          </Fragment>
+        );
+      })}
     </li>
   );
 }

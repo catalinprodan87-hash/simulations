@@ -16,6 +16,7 @@ import { NewLifeSheet } from '../NewLifeSheet';
 import { Sheet } from '../Sheet';
 import { futureTone } from '../tone';
 import { Events, WhereButton } from './Events';
+import { futuresRefs, hundredRefs } from './endRefs';
 import type { ScreenProps } from './Game';
 import { MapCard } from './MapCard';
 import { RESULTS, amongTheHundred, inShort, quietYears, sinceStart, whoYouAre, withAndWithout, type Place } from './lifeWords';
@@ -94,10 +95,15 @@ export function EndScreen(props: ScreenProps) {
 
         <Part id="end-hundred" title="100 lives like yours">
           <Lives {...waiting} />
+          {waiting.hundred && (
+            <WhereButton about="100 lives like yours" onClick={() => onWhere({ title: '100 lives like yours', ...hundredRefs(life.character, ctx.numbers) })} />
+          )}
         </Part>
 
         <Part id="end-futures" title={changed ? 'The same choices in each future' : 'The same life in each future'}>
           <Elsewhere elsewhere={elsewhere} future={future} matters={matters} />
+          <WhereButton about="Your 2040 in each future"
+            onClick={() => onWhere({ title: 'Your 2040 in each future', everyFuture: true, ...futuresRefs(elsewhere, life.character, changed) })} />
         </Part>
 
         <Part id="end-story" title="Your story">

@@ -1,4 +1,5 @@
-import { Component, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fallback } from '../ui/Fallback';
 import { describeMap } from './describe';
 import { FlatMap } from './FlatMap';
 import { labelItems, thingLabelId } from './items';
@@ -16,15 +17,6 @@ const PATIENCE = 2500;
 /** A touch that moved less than this many pixels is a tap. */
 const TAP = 7;
 const NEAR = 32;
-
-/** Anything that goes wrong while the 3D map is shown ends at the flat map, not at an empty screen. */
-class Safe extends Component<{ instead: ReactNode; children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
-  static getDerivedStateFromError = () => ({ failed: true });
-  render() {
-    return this.state.failed ? this.props.instead : this.props.children;
-  }
-}
 
 /**
  * The neighbourhood in 3D with this year of this life on it. Load it with React.lazy: three.js comes only with this
@@ -45,10 +37,11 @@ export default function LifeMap(props: LifeMapProps) {
   }, []);
   const instead = <FlatMap {...props} />;
   if (flat) return instead;
+  // Anything that goes wrong while the 3D map is shown ends at the flat map, not at an empty screen.
   return (
-    <Safe instead={instead}>
+    <Fallback instead={instead}>
       <SceneMap key={round} {...props} onLost={again} onFail={giveUp} />
-    </Safe>
+    </Fallback>
   );
 }
 

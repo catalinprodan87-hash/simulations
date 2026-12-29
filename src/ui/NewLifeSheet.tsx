@@ -1,7 +1,6 @@
-/* The question before a life is thrown away: what is lost, and two ways on. */
+/* The question before a whole life is lost. */
 import type { LifeSession } from '../life/session';
-import { Sheet } from './Sheet';
-import './SimEntry.css';
+import { AskSheet, NOT_SAVED } from './AskSheet';
 
 export function NewLifeSheet({ session, onStart, onClose }: { session: LifeSession; onStart: () => void; onClose: () => void }) {
   const changes = Object.keys(session.choices).length;
@@ -12,15 +11,8 @@ export function NewLifeSheet({ session, onStart, onClose }: { session: LifeSessi
     ...(Object.keys(session.notes).length ? ['what you wrote'] : []),
   ];
   return (
-    <Sheet title="Start a new life?" onClose={onClose}>
-      <p>
-        You will lose this life: {lost.slice(0, -1).join(', ')} and {lost[lost.length - 1]}. It is not saved anywhere, so it cannot
-        be brought back.
-      </p>
-      <div className="entry__ask">
-        <button type="button" className="entry__again" onClick={onStart}>Start a new life</button>
-        <button type="button" className="entry__again" onClick={onClose}>Keep my life as it is</button>
-      </div>
-    </Sheet>
+    <AskSheet what="Start a new life" onGo={onStart} onClose={onClose}>
+      <p>You will lose this life: {lost.slice(0, -1).join(', ')} and {lost[lost.length - 1]}. {NOT_SAVED}</p>
+    </AskSheet>
   );
 }
