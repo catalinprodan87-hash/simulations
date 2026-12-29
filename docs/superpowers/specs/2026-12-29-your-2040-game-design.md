@@ -35,8 +35,8 @@ These are reasons to recheck data and assumptions, not targets. If researched nu
 
 ## 4. The life model
 - **Input:** gender, exact age (18 or over), work, own pay, who you live with, partner's pay, children's ages, home, savings, and up to five things that matter. Pay and savings are picked as ranges. In version 1 everyone lives in Titan, so there is no neighbourhood question.
-- **Decisions stay yours.** Having a child, buying, changing job or moving away happen only if you choose them. Only chance happens unasked: job loss, illness, separation, deaths around you, prices.
-- **What matters, in real units where they exist:** money (euros left a month, savings), work (chance of losing the job, pay), free time (hours a week), home (rented, being paid off, owned; share of income it takes), health (chronic illness, healthy years). Family, friends, learning and feeling safe use worded levels, each with a stated assumption. Any that research can't support is dropped.
+- **Decisions stay yours.** Having a child, buying, changing job or moving away happen only if you choose them. Only chance happens unasked: job loss, illness, meeting a partner and moving in together, separation, deaths around you, prices. (Changed while building: no study was found on what looking for a partner changes, so meeting one is chance.)
+- **What matters, in real units where they exist:** money (euros left a month, savings), work (chance of losing the job, pay), free time (hours a week), home (rented, being paid off, owned; share of income it takes), health (a long-lasting illness or not; healthy years were planned, but no sound number for one person was found). Family, friends, learning and feeling safe use worded levels, each with a stated assumption. Any that research can't support is dropped.
 - **One step a year.** City numbers come from the app's data for that future. Personal numbers (pay by job, age and gender; living costs; home prices and loans; chances of job loss, illness, separation, birth; what each action changes) live in one new data file. Each has a low, middle and high value, a confidence label, and a source or an assumption. The data check covers it.
 - **Luck is real.** Each life draws its own luck, so the same choices can end differently. A replay of the same life in another future keeps the same luck, so the difference comes from the future.
 - **100 lives like yours.** The model runs 100 lives with your data in the background, making ordinary decisions as often as real people do. These lives can end: the app says how many of the 100 died before 2040, and counts the rest. This gives sentences such as "61 of 100 people like you kept their job", and shows at the end where your life falls among them.
@@ -94,7 +94,7 @@ Each version is complete, is fully reviewed and tested by Claude so the user doe
 Each part has its own files, so several agents can work side by side without touching each other's work. The current app stays live until version 1 passes.
 
 ## 10. My calls, for the user to check
-Filled in by Claude, not decided by the user: decisions never happen unasked; the player cannot die, but the 100 lives can; Play pauses only at turning points; results out of 100 lives instead of "helps in 3 futures"; one average for life abroad until version 4; the 40 written lives stay as "Sample lives".
+Filled in by Claude, not decided by the user: decisions never happen unasked (meeting a partner counts as chance); the player cannot die, but the 100 lives can; Play pauses only at turning points; results out of 100 lives instead of "helps in 3 futures"; one average for life abroad until version 4; the 40 written lives stay as "Sample lives".
 
 ## 11. Left to the builder
 File names, the exact list of actions (start from the prototype's 21, drop those with no usable data), drawing details, and text within the content rules.

@@ -62,3 +62,14 @@ New or changed numbers keep the rules of section 7a of the simulation-content sk
 | Abroad: 82% have work within a year, the note says 76% | make the two agree | levels |
 | Parents always cover what a student lacks; deaths lower without a cause given | said on How this works | texts |
 | "I'd rather not say" about illness counts as none | stays, because nothing is known then; the question says so, and How this works too | texts |
+
+## Fifth round: independent review of the whole version (no critical findings)
+
+| Finding | Decision | Who |
+|---|---|---|
+| Start again drops waiting changes without naming them | the question lists every change and note from that year on | screens |
+| Some decisions happen to the reader unasked | meeting a partner (and what follows from it, moving in together) stays chance for the reader, as told to the owner; moving out of the parents' home alone becomes the reader's choice: new change `moveOut`, "Move out to a rented flat"; the 100 lives do it by `ordinary.leaveParents`. Spec 4 and 10 and rule 7a say so | model, controller |
+| "How is this counted?" does not say what the code does | says it: your life up to this year, then 100 new lucks with and without the change, ordinary decisions included, averaged over the years to 2040 | suggestions |
+| "Where does this come from?" missing on the 100-lives counts and the futures table | added | screens |
+| Health is only ill or not, the spec says healthy years | the spec follows: no sound number for healthy years of one person; the 100 lives show how many are ill | controller |
+| All minor points | fixed | by area |
