@@ -15,6 +15,9 @@ const surface = ['rgb(255, 255, 255)', 'rgb(30, 29, 64)'] as const;
 const inkEdge = (selector: string): Style[] => [[selector, 'borderLeftWidth', '2px', '2px'], [selector, 'borderLeftColor', ...ink]];
 const danger = ['rgb(163, 38, 27)', 'rgb(255, 138, 125)'] as const;
 const WHITE = 'rgb(255, 255, 255)';
+/** The yellow for "you" and the dark text on it are the same in both modes. */
+const you = ['rgb(255, 178, 26)', 'rgb(255, 178, 26)'] as const;
+const onYou = ['rgb(26, 24, 68)', 'rgb(26, 24, 68)'] as const;
 /** The dot key keeps its light panel in dark mode, like the map: its dots are drawn for a light ground. */
 const keyPanel = ['rgba(247, 247, 251, 0.92)', 'rgba(247, 247, 251, 0.92)'] as const;
 /** The fills of futures 1 to 3 are the same in both modes. */
@@ -35,7 +38,7 @@ const SCREENS: Screen[] = [
       expect((await card.boundingBox())!.width).toBeGreaterThan(list.width * (phone ? 0.99 : 0.6));
     },
   },
-  { name: 'entry', url: SIM, h1: 'Mankind 2040', styles: [[".band__link[data-tone='1']", 'backgroundColor', ...fill(1)], ['.entry__lede', 'color', ...mute]], ready: (page) => expect(page.locator('.band__link')).toHaveCount(3) },
+  { name: 'entry', url: SIM, h1: 'Mankind 2040', styles: [[".band__link[data-tone='1']", 'backgroundColor', ...fill(1)], ['.entry__lede', 'color', ...mute], ['.entry__live', 'backgroundColor', ...you], ['.entry__live', 'color', ...onYou]], ready: (page) => expect(page.locator('.band__link')).toHaveCount(3) },
   {
     name: 'story',
     url: `${SIM}/story/ai-boom`,
@@ -61,9 +64,9 @@ const SCREENS: Screen[] = [
   { name: 'compare', url: `${SIM}/compare`, h1: 'Compare futures', styles: [['.scrub__year', 'backgroundColor', ...ink], ['.scrub__year', 'color', 'rgb(247, 247, 251)', 'rgb(20, 19, 46)'], ['.compare__col', 'backgroundColor', ...surface], ...inkEdge('.compare__col'), [".compare__col[data-tone='3']", 'borderTopColor', ...fill(3)]], ready: (page) => expect(page.getByRole('region')).toHaveCount(3) },
   { name: 'reality', url: `${SIM}/reality`, h1: 'Reality check', styles: [['.reality__row', 'backgroundColor', ...surface], ...inkEdge('.reality__row'), [".reality__future[data-tone='2']", 'borderTopColor', ...fill(2)]], ready: (page) => expect(page.getByRole('listitem').first()).toBeVisible() },
   {
-    name: 'you',
-    url: `${SIM}/you`,
-    h1: 'Your 2040',
+    name: 'samples',
+    url: `${SIM}/samples`,
+    h1: 'Sample lives',
     styles: [['.you__col', 'backgroundColor', ...surface], ...inkEdge('.you__col'), [".you__col[data-tone='3']", 'borderTopColor', ...fill(3)]],
     ready: async (page) => {
       for (const [group, choice] of [['Your age today', '30–44'], ['Your work', 'Office and admin'], ['Where you live', 'Bucharest']]) {
@@ -76,7 +79,7 @@ const SCREENS: Screen[] = [
   { name: 'about', url: `${SIM}/about`, h1: 'How this works', styles: [['.about__theme', 'backgroundColor', ...surface], ...inkEdge('.about__theme'), ['.about__count', 'color', ...mute]], ready: (page) => expect(page.getByRole('list', { name: 'Sources used' })).toBeVisible() },
   { name: 'not-found', url: `${SIM}/nothing-here`, h1: 'Page not found', pageTitle: true, styles: [['.entry__lede', 'color', ...mute]] },
   // Every screen that loads a simulation shows the same load error.
-  ...['', '/explore', '/story/ai-boom', '/compare', '/reality', '/you', '/about'].map(
+  ...['', '/explore', '/story/ai-boom', '/compare', '/reality', '/samples', '/about'].map(
     (path): Screen => ({
       name: `load-error-${path.split('/')[1] || 'entry'}`,
       url: SIM + path,

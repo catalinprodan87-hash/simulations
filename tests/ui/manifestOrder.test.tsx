@@ -30,7 +30,7 @@ describe('futures in manifest order', () => {
         </Routes>
       </MemoryRouter>,
     );
-    await screen.findByRole('heading', { level: 2, name: 'Watch a future' });
+    await screen.findByRole('heading', { level: 3, name: 'Watch a future' });
     const bands = [...document.querySelectorAll<HTMLElement>('.band__link')];
     expect(bands.map((b) => b.querySelector('.band__title')!.textContent)).toEqual(TITLES);
     const seen = bands.map((b) => [b.getAttribute('data-tone'), b.style.getPropertyValue('--pct')]);

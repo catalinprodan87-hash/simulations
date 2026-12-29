@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { expectNoHorizontalScroll, expectTouchTargets, snapshot, watchErrors } from './checks';
 
-/* Your 2040 with the real archetypes: an exact match, then a choice with no exact match. */
+/* Sample lives with the real archetypes: an exact match, then a choice with no exact match. */
 
 async function choose(page: import('@playwright/test').Page, age: string, work: string, place: string) {
   await page.getByRole('group', { name: 'Your age today' }).getByText(age, { exact: true }).click();
@@ -10,12 +10,14 @@ async function choose(page: import('@playwright/test').Page, age: string, work: 
   await page.getByRole('button', { name: 'Show my 2040' }).click();
 }
 
-test('Your 2040 shows someone like you in all three futures, and stores nothing', async ({ page }, testInfo) => {
+test('Sample lives show someone like you in all three futures, and stores nothing', async ({ page }, testInfo) => {
   const errors = watchErrors(page);
-  await page.goto('./#/sim/mankind-2040/you');
-  await expect(page.getByRole('heading', { level: 1, name: 'Your 2040' })).toBeVisible();
+  await page.goto('./#/sim/mankind-2040/samples');
+  await expect(page.getByRole('heading', { level: 1, name: 'Sample lives' })).toBeVisible();
+  await expect(page.getByText(/These are 40 written lives, also for Romania and the world/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Live your 2040' })).toBeVisible();
   await expectNoHorizontalScroll(page);
-  await snapshot(page, testInfo, 'you-form');
+  await snapshot(page, testInfo, 'samples-form');
 
   const requests: string[] = [];
   page.on('request', (r) => requests.push(r.url()));
@@ -28,7 +30,7 @@ test('Your 2040 shows someone like you in all three futures, and stores nothing'
   await expect(page.getByText(/so this is the closest/)).toHaveCount(0);
   await expectNoHorizontalScroll(page);
   await expectTouchTargets(page);
-  await snapshot(page, testInfo, 'you-results');
+  await snapshot(page, testInfo, 'samples-results');
 
   // A choice with no exact archetype says what differs. This depends on the content: the only world farming
   // archetype is 60+, so an 18–29 farmer elsewhere in the world gets it, with a note about age.
@@ -37,6 +39,6 @@ test('Your 2040 shows someone like you in all three futures, and stores nothing'
 
   expect(requests.filter((u) => !u.startsWith('data:'))).toEqual([]);
   expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0]);
-  expect(page.url()).toMatch(/#\/sim\/mankind-2040\/you$/);
+  expect(page.url()).toMatch(/#\/sim\/mankind-2040\/samples$/);
   expect(errors).toEqual([]);
 });

@@ -54,7 +54,7 @@ test('how this works: opens from the entry screen, sections work, links are safe
   await page.getByRole('link', { name: 'How this works' }).click();
   await expect(h1).toBeVisible();
   await page.getByRole('link', { name: 'Mankind 2040 home' }).click();
-  await expect(page.getByRole('heading', { level: 2, name: 'Watch a future' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 3, name: 'Watch a future' })).toBeVisible();
   expect(errors).toEqual([]);
 });
 

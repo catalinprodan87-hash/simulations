@@ -4,7 +4,7 @@ import { openPanel, watchErrors } from './checks';
 /* Moving between screens: where focus lands, and what happens when the reader edits the address or opens a link in this tab. */
 
 const SIM = '#/sim/mankind-2040';
-const H1 = { '/explore': 'Mankind 2040', '/story/ai-boom': 'AI Boom, Uneven Gains', '/compare': 'Compare futures', '/you': 'Your 2040', '/reality': 'Reality check', '/about': 'How this works' };
+const H1 = { '/explore': 'Mankind 2040', '/story/ai-boom': 'AI Boom, Uneven Gains', '/compare': 'Compare futures', '/samples': 'Sample lives', '/reality': 'Reality check', '/about': 'How this works' };
 
 /** Change the address the way the address bar does for another "#" part: no page load. */
 const typeAddress = (page: Page, hash: string) => page.evaluate((h) => { window.location.hash = h; }, hash);

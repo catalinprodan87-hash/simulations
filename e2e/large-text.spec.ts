@@ -12,8 +12,8 @@ const SCREENS: { name: string; url: string; open?: (page: Page) => Promise<void>
   { name: 'entry', url: SIM, open: why },
   { name: 'compare', url: `${SIM}/compare?year=2036&level=bucharest`, open: why },
   {
-    name: 'you',
-    url: `${SIM}/you`,
+    name: 'samples',
+    url: `${SIM}/samples`,
     open: async (page) => {
       for (const [group, choice] of [['Your age today', '60+'], ['Your work', 'Skilled trades and factory'], ['Where you live', 'Romania, outside Bucharest']]) {
         await page.getByRole('group', { name: group }).getByText(choice, { exact: true }).click();

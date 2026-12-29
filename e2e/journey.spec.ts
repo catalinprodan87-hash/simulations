@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { expectNoHorizontalScroll, expectTouchTargets, openPanel, watchErrors } from './checks';
 
-test('the whole journey: home, entry, story pick, explore, Bucharest, a person, Compare, Your 2040, Reality check', async ({ page }) => {
+test('the whole journey: home, entry, story pick, explore, Bucharest, a person, Compare, Sample lives, Reality check', async ({ page }) => {
   const errors = watchErrors(page);
 
   // Home -> the live tile -> entry.
@@ -50,9 +50,9 @@ test('the whole journey: home, entry, story pick, explore, Bucharest, a person, 
   await openPanel(page); // a fresh Explore starts at peek on a phone
   await expect(page.getByRole('heading', { level: 2, name: /: Bucharest$/ })).toBeVisible();
 
-  // Your 2040, then the Reality check, through the entry screen.
+  // Sample lives, then the Reality check, through the entry screen.
   await page.getByRole('link', { name: 'Mankind 2040 home' }).click();
-  await page.getByRole('link', { name: /Your 2040/ }).click();
+  await page.getByRole('link', { name: /Sample lives/ }).click();
   await page.getByRole('group', { name: 'Your age today' }).getByText('30–44').click();
   await page.getByRole('group', { name: 'Your work' }).getByText('Office and admin').click();
   await page.getByRole('group', { name: 'Where you live' }).getByText('Bucharest', { exact: true }).click();

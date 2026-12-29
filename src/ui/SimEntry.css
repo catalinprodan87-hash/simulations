@@ -37,7 +37,121 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px 12px;
-  margin-top: 28px;
+  margin-top: 16px;
+}
+
+/* On the entry page the page title stands back: "Live your 2040" is the largest thing. */
+.entry--home .entry__title {
+  font-size: min(clamp(2.75rem, 12vw, 4rem), 18vw);
+}
+
+.entry__life {
+  container-type: inline-size; /* the big words are sized from this column, so they fit it at every width */
+  margin-top: 24px;
+}
+
+/* "You" is yellow: a fill behind dark text, the same in light and dark. */
+.entry__live {
+  --you: #ffb21a;
+  --on-you: #1a1844;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 20px 16px;
+  color: var(--on-you);
+  background: var(--you);
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.entry__live:focus-visible {
+  outline-offset: 4px;
+}
+
+.entry__live-title {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: min(clamp(3rem, 13vw, 4.5rem), 15cqi);
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.entry__live-year {
+  display: block;
+  margin-top: 0.06em; /* clears the tail of the "y" above */
+  font-size: min(12rem, 32cqi); /* 32cqi: "2040" still fits when the web font does not load */
+  line-height: 0.82;
+}
+
+.entry__live-title--back {
+  font-size: min(clamp(3.5rem, 18vw, 7rem), 19cqi);
+  line-height: 0.88;
+}
+
+.entry__live-text {
+  max-width: 30rem;
+  margin-top: 14px;
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.entry__live:hover .entry__live-title,
+.entry__live:focus-visible .entry__live-title {
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 6px;
+}
+
+.entry__years {
+  display: block;
+  margin-top: 20px;
+}
+
+.entry__marks {
+  display: flex;
+  gap: 4px;
+}
+
+.entry__mark {
+  flex: 1;
+  height: 16px;
+  border-bottom: 4px solid var(--on-you);
+}
+
+.entry__mark--lived {
+  background: var(--on-you);
+}
+
+.entry__ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+
+.entry__again {
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.entry__world {
+  margin: 48px 0 0;
+  padding-top: 16px;
+  border-top: 2px solid var(--ink);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: var(--step-2);
+  line-height: 1.05;
 }
 
 .entry__h2 {
@@ -134,7 +248,7 @@
 
 .entry__pair {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr)); /* large text: one under the other */
   gap: 8px;
   margin-top: 16px;
 }
@@ -212,7 +326,16 @@
 
 /* Forced colours drop the fill, so an edge draws the band. */
 @media (forced-colors: active) {
-  .band__link {
+  .band__link,
+  .entry__live {
     border: 2px solid LinkText;
+  }
+
+  .entry__mark {
+    border-bottom-color: LinkText;
+  }
+
+  .entry__mark--lived {
+    background: LinkText;
   }
 }

@@ -1,20 +1,23 @@
 import { expect, test } from '@playwright/test';
-import { expectNoHorizontalScroll, openPanel, snapshot, watchErrors } from './checks';
+import { expectNoHorizontalScroll, expectTouchTargets, openPanel, snapshot, watchErrors } from './checks';
 import { useRealFonts } from './realFonts';
+import { liveALife } from './life-session';
 
-test('entry screen: three bands, pair with likelihoods, explore opens', async ({ page }, testInfo) => {
+test('entry screen: the life, three bands with likelihoods, explore opens', async ({ page }, testInfo) => {
   const errors = watchErrors(page);
   await page.goto('./#/sim/mankind-2040');
 
   await expect(page.getByRole('heading', { level: 1, name: 'Mankind 2040' })).toBeVisible();
   await expect(page.getByRole('link', { name: /Explore freely/ })).toBeVisible();
-  await expect(page.getByRole('link', { name: /Your 2040/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Live your 2040' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Sample lives/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Explore the world' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Compare the futures' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Reality check' })).toBeVisible();
   await expectNoHorizontalScroll(page);
   await snapshot(page, testInfo, 'entry');
 
-  await expect(page.getByRole('heading', { level: 2, name: 'Watch a future' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 3, name: 'Watch a future' })).toBeVisible();
   const choices = page.locator('.band');
   await expect(choices).toHaveCount(3);
   for (let i = 0; i < 3; i++) {
@@ -51,10 +54,14 @@ test('a band starts its future\'s story, and Jump into Explore here selects its 
   expect(errors).toEqual([]);
 });
 
-test('Your 2040, Compare, Reality check and unknown pages do not crash', async ({ page }) => {
+test('Live your 2040, Sample lives, Compare, Reality check and unknown pages do not crash', async ({ page }) => {
   const errors = watchErrors(page);
-  await page.goto('./#/sim/mankind-2040/you');
+  await page.goto('./#/sim/mankind-2040');
+  await page.getByRole('link', { name: 'Live your 2040' }).click();
+  await expect(page).toHaveURL(/#\/sim\/mankind-2040\/you$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Your 2040' })).toBeVisible();
+  await page.goto('./#/sim/mankind-2040/samples');
+  await expect(page.getByRole('heading', { level: 1, name: 'Sample lives' })).toBeVisible();
   await page.goto('./#/sim/mankind-2040/compare');
   await expect(page.getByRole('heading', { level: 1, name: 'Compare futures' })).toBeVisible();
   await page.goto('./#/sim/mankind-2040/reality');
@@ -62,7 +69,7 @@ test('Your 2040, Compare, Reality check and unknown pages do not crash', async (
   await page.goto('./#/sim/mankind-2040/nothing-here');
   await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
   await page.getByRole('link', { name: 'Simulation home' }).click();
-  await expect(page.getByRole('heading', { level: 2, name: 'Watch a future' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 3, name: 'Watch a future' })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -84,10 +91,10 @@ test('coming-soon and not-found screens fit the screen and lead somewhere real',
   await openPanel(page); // phone: the panel starts at peek
   await expect(page.getByRole('button', { name: /AI Boom/ })).toHaveAttribute('aria-pressed', 'true');
 
-  await page.goto('./#/sim/mankind-2040/you');
-  await expect(page.getByText('Your 2040 is coming soon.')).toBeVisible();
+  await page.goto('./#/sim/mankind-2040/samples');
+  await expect(page.getByText('Sample lives are coming soon.')).toBeVisible();
   await expectNoHorizontalScroll(page);
-  await snapshot(page, testInfo, 'you');
+  await snapshot(page, testInfo, 'samples');
   await page.getByRole('link', { name: 'Explore the futures instead' }).click();
   await expect(page).toHaveURL(/#\/sim\/mankind-2040\/explore\?future=ai-boom&year=2026&level=world$/);
   await openPanel(page); // phone: the panel starts at peek
@@ -104,7 +111,7 @@ test('coming-soon and not-found screens fit the screen and lead somewhere real',
   await expectNoHorizontalScroll(page);
   await snapshot(page, testInfo, 'story-unknown-future');
   await page.getByRole('link', { name: 'Simulation home' }).click();
-  await expect(page.getByRole('heading', { level: 2, name: 'Watch a future' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 3, name: 'Watch a future' })).toBeVisible();
 
   // An unknown address outside any simulation must not be a blank page.
   await page.goto('./#/nothing-here');
@@ -199,4 +206,65 @@ test('uneven likelihoods keep every band 100px or more, text inside, no sideways
     }
   }
   await expectNoHorizontalScroll(page);
+});
+
+test('"Live your 2040" is first and clearly the largest thing, at every width, light and dark', async ({ page }, testInfo) => {
+  await useRealFonts(page);
+  const phone = testInfo.project.name === 'phone';
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    for (const width of phone ? [320, 390] : [1280]) {
+      await page.setViewportSize({ width, height: phone ? 844 : 800 });
+      await page.goto('./#/sim/mankind-2040');
+      await expect(page.locator('.band__link')).toHaveCount(3);
+      await page.evaluate(() => document.fonts.ready);
+      const size = (q: string) => page.locator(q).first().evaluate((el) => ({ font: parseFloat(getComputedStyle(el).fontSize), ...el.getBoundingClientRect().toJSON() }));
+      const live = await size('.entry__live');
+      const year = await size('.entry__live-year');
+      const title = await size('.entry__title');
+      const band = await size('.band__link');
+      expect(year.font).toBeGreaterThan(title.font * 1.5);
+      expect(live.height).toBeGreaterThan(band.height * 1.4);
+      expect(live.top, 'on the first screen').toBeLessThan(phone ? 400 : 420);
+      await expectNoHorizontalScroll(page);
+      await expectTouchTargets(page);
+      await page.screenshot({ path: testInfo.outputPath(`entry-${width}-${scheme}.png`), fullPage: true });
+    }
+  }
+});
+
+test('with a life in memory the entry page and the screens it links to lead back to it', async ({ page }, testInfo) => {
+  const errors = watchErrors(page);
+  await useRealFonts(page);
+  await page.goto('./#/sim/mankind-2040');
+  await expect(page.locator('.band__link')).toHaveCount(3);
+  await liveALife(page);
+  const back = page.getByRole('link', { name: 'Back to my life' });
+  await expect(back).toHaveAccessibleDescription('You are in 2031, in Fractured World.');
+  await expectNoHorizontalScroll(page);
+  await expectTouchTargets(page);
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.screenshot({ path: testInfo.outputPath(`entry-life-${scheme}.png`), fullPage: true });
+  }
+
+  for (const [link, h1, shot] of [
+    [/Explore freely/, 'Mankind 2040', 'explore'],
+    [/Compare the futures/, 'Compare futures', 'compare'],
+    [/How this works: sources/, 'How this works', 'about'],
+  ] as const) {
+    await page.getByRole('link', { name: link }).click();
+    await expect(page.getByRole('heading', { level: 1, name: h1 })).toBeVisible();
+    await expect(back).toBeVisible();
+    await expectNoHorizontalScroll(page);
+    await expectTouchTargets(page);
+    await page.screenshot({ path: testInfo.outputPath(`life-${shot}.png`) });
+    await page.getByRole('link', { name: 'Mankind 2040 home' }).click();
+  }
+
+  await page.getByRole('button', { name: 'Start a new life' }).click();
+  await expect(page).toHaveURL(/#\/sim\/mankind-2040\/you$/);
+  await page.goBack();
+  await expect(page.getByRole('link', { name: 'Live your 2040' })).toBeVisible();
+  expect(errors).toEqual([]);
 });

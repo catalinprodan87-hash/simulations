@@ -22,7 +22,7 @@ test('the live tile opens the simulation', async ({ page }) => {
   await page.getByRole('link', { name: /Mankind 2040/ }).click();
   await expect(page).toHaveURL(/#\/sim\/mankind-2040$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Mankind 2040' })).toBeVisible();
-  await expect(page.getByRole('heading', { level: 2, name: 'Watch a future' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 3, name: 'Watch a future' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Back to all simulations' })).toBeVisible();
 });
 
