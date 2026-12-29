@@ -2,7 +2,7 @@
 import { quantile } from '../luck';
 import type { ActionId, LifeNumberId } from '../numbers';
 import { WORK_KINDS, type WorkKind } from '../types';
-import { about, eur, isShort, monthly, numbers, plain } from '../words';
+import { about, city, eur, isShort, monthly, numbers, plain } from '../words';
 import { luckyKind, payLevel } from './growth';
 import { familySize, freeHours, moneyOf, next, owns, paymentFor, priceIn, usedFree } from './money';
 import { AGAIN_AFTER, REMOTE_KINDS, type Events, type Run, type State } from './state';
@@ -28,8 +28,7 @@ const HOURS: Partial<Record<ActionId, LifeNumberId>> = {
   course: 'act.course.hours', together: 'act.together.hours', club: 'act.club.hours', sport: 'act.sport.hours',
   side: 'act.side.hours', hobby: 'act.hobby.hours',
 };
-export const hoursId = (id: ActionId) => HOURS[id];
-export const lessFree = (id: ActionId) => id === 'course' || id === 'side';
+const lessFree = (id: ActionId) => id === 'course' || id === 'side';
 
 export type BuyPlan = { price: number; deposit: number; fees: number; loan: number; payment: number };
 
@@ -341,7 +340,10 @@ export function act(run: Run, s: State, id: ActionId, ev: Events): Outcome {
       return 'worked';
     case 'moveOut':
       toRent(s);
-      say(`You move out of your parents' home and rent a flat for ${about(now().home)} a month.`, 'act.smaller.cost', 'rent.titan', 'cost.adult', 'cost.energy');
+      ev?.push({
+        kind: 'action', turning: false, text: `You move out of your parents' home and rent a flat for ${about(now().home)} a month.`,
+        refs: [...numbers('act.smaller.cost', 'rent.titan', ...(s.kids.length > 0 ? (['rent.family'] as const) : []), 'cost.adult', 'cost.energy'), ...city('avgRentEur')],
+      });
       return 'worked';
     case 'insulate':
       s.insulated = true;

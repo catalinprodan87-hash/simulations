@@ -82,10 +82,10 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
     case 'smaller':
       return said(`About ${eur(n('act.smaller.cost'))} to move, and less space, which the results do not count.`, 'act.smaller.cost', 'act.smaller.rent');
     case 'moveOut':
-      return said(
-        `About ${eur(n('act.smaller.cost'))} to move, then about ${eur(usualRentNow(view, ctx))} a month in rent, and energy and basic costs of your own.`,
-        'act.smaller.cost', 'rent.titan', ...(view.household.children.length > 0 ? (['rent.family'] as const) : []), 'cost.energy', 'cost.adult',
-      );
+      return {
+        text: `About ${eur(n('act.smaller.cost'))} to move, then about ${eur(usualRentNow(view, ctx))} a month in rent, and energy and basic costs of your own.`,
+        refs: [...numbers('act.smaller.cost', 'rent.titan', ...(view.household.children.length > 0 ? (['rent.family'] as const) : []), 'cost.energy', 'cost.adult'), ...city('avgRentEur')],
+      };
     case 'insulate':
       return said(`About ${eur(n('act.insulate.cost'))}, paid once.`, 'act.insulate.cost', 'act.insulate.energy');
     case 'child':
@@ -169,8 +169,13 @@ export function actionWhy(id: ActionId, view: LifeView, ctx: LifeContext, year: 
     case 'sell':
     case 'smaller':
       return said(`${describe('home', view).detail}.`, numbers('rent.titan', 'cost.energy'), city('avgRentEur'));
-    case 'moveOut':
-      return said(`Living with your parents costs you about ${eur(view.money.living - (view.money.maintenanceOut ?? 0))} a month.`, numbers('cost.withParents'));
+    case 'moveOut': {
+      // Without the children's part: those costs go on after a move. A budget lowers both parts alike.
+      const adults = n('cost.withParents') * (view.household.partner ? 2 : 1);
+      const children = (n('cost.adult') * n('cost.child') * view.household.children.length) / 100;
+      const cost = ((view.money.living - (view.money.maintenanceOut ?? 0)) * adults) / (adults + children);
+      return said(`Living with your parents costs you about ${eur(cost)} a month.`, numbers('cost.withParents'));
+    }
     case 'insulate':
       return said(`Your energy bill is about ${eur(view.money.energy)} a month.`, numbers('cost.energy'), city('energyPriceIndex'));
     case 'child': {

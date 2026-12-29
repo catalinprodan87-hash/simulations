@@ -278,6 +278,28 @@ describe('living with parents, and costs that cannot be paid', () => {
     expect(actionWhy('moveOut', before.view, ctx, 2026).text).toBe(`Living with your parents costs you about €${mid('cost.withParents')} a month.`);
   });
 
+  it('what living with parents costs is said without the children, whose costs go on after a move', () => {
+    const own = mid('cost.withParents');
+    const why = (c: Partial<Character>, choices: Choices = {}, year: Year = 2026) => {
+      const { view } = live({ home: 'parents', age: 30, savings: 3000, ...c }, calm({ 'act.save.keepsUp': 100, 'act.save.cut': [-10, -10, -10] }), choices, year).at(-1)!;
+      return actionWhy('moveOut', view, calm(), year).text;
+    };
+    expect(why({ children: [4, 7] })).toBe(`Living with your parents costs you about €${own} a month.`);
+    expect(why({ children: [4], partner: true, partnerPay: 800 })).toBe(`Living with your parents costs you about €${2 * own} a month.`);
+    expect(why({ children: [4] }, { 2026: 'save' }, 2027)).toBe(why({}, { 2026: 'save' }, 2027));
+  });
+
+  it('moving out names the city rent among its sources, and the rent for a family when there is one', () => {
+    const rent = { indicator: 'avgRentEur', level: 'bucharest' };
+    for (const children of [[], [4]]) {
+      const [before, after] = live({ home: 'parents', age: 30, savings: 3000, pay: 2000, children }, calm(), { 2026: 'moveOut' }, 2027);
+      for (const refs of [after.events[0].refs, actionCosts('moveOut', before.view, calm()).refs]) {
+        expect(refs).toContainEqual(rent);
+        expect(refs.some((r) => 'number' in r && r.number === 'rent.family')).toBe(children.length > 0);
+      }
+    }
+  });
+
   it('says plainly why moving out is not possible', () => {
     const ctx = calm({ 'cost.adult': 400 });
     // Pay that covers the costs with their parents, but not a flat of their own.

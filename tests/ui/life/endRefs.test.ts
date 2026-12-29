@@ -38,6 +38,13 @@ describe('the counts of the 100 lives', () => {
     expect(refsOf(person({ home: 'own', partner: true, partnerPay: 800 }))).toEqual(expect.arrayContaining(['ordinary.buy', 'home.sellFees']));
   });
 
+  it('names moving out alone only for someone who lives with their parents', () => {
+    const c = person({ age: 25, home: 'parents', pay: 1500, savings: 0 });
+    expect(refsOf(c)).toContain('ordinary.leaveParents');
+    expect(movedBy(c, 'ordinary.leaveParents')).toBe(true);
+    for (const home of ['rent', 'own', 'loan'] as const) expect(refsOf(person({ home }))).not.toContain('ordinary.leaveParents');
+  });
+
   it('every number it names for a change in the counts is one the model uses for them', () => {
     const c = person({ age: 35 });
     for (const id of ['jobLoss.base', 'ordinary.partnerUnder40', 'separation.under40', 'ordinary.birth35to39', 'illness.45to59', 'ordinary.abroadUnder40'] as const) {
