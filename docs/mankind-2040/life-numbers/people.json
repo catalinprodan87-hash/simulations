@@ -8,7 +8,7 @@
       "confidence": "estimate",
       "source": "eurostat-limits-ro-2025",
       "assumption": "a-life-illness",
-      "note": "Net new cases, set so that yearly rates run from 16 to old age give Romania's real share of people limited by health (source eurostat-limits-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 6.3, 8.5, 17.3, 39.3, 66.8 and 85.6% in 2023; 1.5, 3.2, 8.0, 24.3, 50.2 and 69.9% in 2025, after the survey changed in 2024. The middle aims between the two and gives 3.9, 6.7, 15, 32, 59 and 77%. Low fits 2025, high fits 2023."
+      "note": "Net new cases, set so that yearly rates run from 16 to old age, deaths left aside, give Romania's real share of people limited by health (source eurostat-limits-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 6.3, 8.5, 17.3, 39.3, 66.8 and 85.6% in 2023; 1.5, 3.2, 8.0, 24.3, 50.2 and 69.9% in 2025, after the survey changed in 2024. The middle aims between the two and gives 3.9, 6.7, 15, 32, 59 and 77%. Low fits 2025, high fits 2023."
     },
     {
       "id": "illness.30to44",
@@ -18,7 +18,7 @@
       "confidence": "estimate",
       "source": "eurostat-limits-ro-2025",
       "assumption": "a-life-illness",
-      "note": "Net new cases, set so that yearly rates run from 16 to old age give Romania's real share of people limited by health (source eurostat-limits-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 6.3, 8.5, 17.3, 39.3, 66.8 and 85.6% in 2023; 1.5, 3.2, 8.0, 24.3, 50.2 and 69.9% in 2025, after the survey changed in 2024. The middle aims between the two and gives 3.9, 6.7, 15, 32, 59 and 77%. Low fits 2025, high fits 2023."
+      "note": "Net new cases, set so that yearly rates run from 16 to old age, deaths left aside, give Romania's real share of people limited by health (source eurostat-limits-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 6.3, 8.5, 17.3, 39.3, 66.8 and 85.6% in 2023; 1.5, 3.2, 8.0, 24.3, 50.2 and 69.9% in 2025, after the survey changed in 2024. The middle aims between the two and gives 3.9, 6.7, 15, 32, 59 and 77%. Low fits 2025, high fits 2023."
     },
     {
       "id": "illness.45to59",
@@ -28,7 +28,7 @@
       "confidence": "estimate",
       "source": "eurostat-limits-ro-2025",
       "assumption": "a-life-illness",
-      "note": "Net new cases, set so that yearly rates run from 16 to old age give Romania's real share of people limited by health (source eurostat-limits-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 6.3, 8.5, 17.3, 39.3, 66.8 and 85.6% in 2023; 1.5, 3.2, 8.0, 24.3, 50.2 and 69.9% in 2025, after the survey changed in 2024. The middle aims between the two and gives 3.9, 6.7, 15, 32, 59 and 77%. Low fits 2025, high fits 2023."
+      "note": "Net new cases, set so that yearly rates run from 16 to old age, deaths left aside, give Romania's real share of people limited by health (source eurostat-limits-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 6.3, 8.5, 17.3, 39.3, 66.8 and 85.6% in 2023; 1.5, 3.2, 8.0, 24.3, 50.2 and 69.9% in 2025, after the survey changed in 2024. The middle aims between the two and gives 3.9, 6.7, 15, 32, 59 and 77%. Low fits 2025, high fits 2023."
     },
     {
       "id": "illness.60plus",
@@ -38,7 +38,7 @@
       "confidence": "estimate",
       "source": "eurostat-limits-ro-2025",
       "assumption": "a-life-illness",
-      "note": "Net new cases, set so that yearly rates run from 16 to old age give Romania's real share of people limited by health (source eurostat-limits-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 6.3, 8.5, 17.3, 39.3, 66.8 and 85.6% in 2023; 1.5, 3.2, 8.0, 24.3, 50.2 and 69.9% in 2025, after the survey changed in 2024. The middle aims between the two and gives 3.9, 6.7, 15, 32, 59 and 77%. Low fits 2025, high fits 2023."
+      "note": "Net new cases, set so that yearly rates run from 16 to old age, deaths left aside, give Romania's real share of people limited by health (source eurostat-limits-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 6.3, 8.5, 17.3, 39.3, 66.8 and 85.6% in 2023; 1.5, 3.2, 8.0, 24.3, 50.2 and 69.9% in 2025, after the survey changed in 2024. The middle aims between the two and gives 3.9, 6.7, 15, 32, 59 and 77%. Low fits 2025, high fits 2023."
     },
     {
       "id": "illness.women",
@@ -1029,7 +1029,7 @@
         "managed"
       ],
       "text": "A long-lasting illness that limits daily life starts each year in about 0.25% of healthy people under 30, 0.3% at 30-44, 1.8% at 45-59 and 5.7% from 60. It does not go away again in these lives, so the rates are net: new cases minus recoveries.",
-      "reasoning": "The measure is the European survey question on being limited by a health problem for at least six months, 'somewhat' or 'severely', so it includes milder cases; severe limits alone are 1.2% of people of 16-64 and 8.9% from 65 in 2025 [eurostat-limits-ro-2025]. No yearly rate of new cases by age was found for Romania. The share limited fell from 15.7% to 6.9% at 16-64 and from 74.8% to 56.8% from 65 between 2023 and 2024 because the survey changed, not because health did; healthy life years rose from 59.2 to 65.0 in the same step [eurostat-healthy-years-ro]. The middle aims between the two surveys, because nothing found says which is nearer the truth. Yearly rates from 16 (0.6% limited at the start) then give 12% of people of 16-64. Started at 25 with nobody ill, they give 6% at 45, 28% at 60, 70% at 75 and 22% as the average over 25 to 75. Recovery: the rates are set to the share of people limited, so recoveries are already taken off and the real number of new cases is higher. Deaths: ill people die earlier, which lowers the real share, and the model gives everyone the same risk of dying; that is also inside the net rates. A life that starts at 60 or later starts without illness, although a third to a half of people of that age already have one."
+      "reasoning": "The measure is the European survey question on being limited by a health problem for at least six months, 'somewhat' or 'severely', so it includes milder cases; severe limits alone are 1.2% of people of 16-64 and 8.9% from 65 in 2025 [eurostat-limits-ro-2025]. No yearly rate of new cases by age was found for Romania. The share limited fell from 15.7% to 6.9% at 16-64 and from 74.8% to 56.8% from 65 between 2023 and 2024 because the survey changed, not because health did; healthy life years rose from 59.2 to 65.0 in the same step [eurostat-healthy-years-ro]. The middle aims between the two surveys, because nothing found says which is nearer the truth. Yearly rates from 16 (0.6% limited at the start) then give 12% of people of 16-64. Started at 25 with nobody ill, they give 6% at 45, 28% at 60, 70% at 75 and 22% as the average over 25 to 75. Recovery: the rates are set to the share of people limited, so recoveries are already taken off and the real number of new cases is higher. Deaths: ill people die earlier, which lowers the real share. In the model they do too, with the ratios of a-life-illness-death, but these rates were set without that. The share ill among the living therefore comes out lower than with the rates alone: after 14 years about 1 point from 46, 3 from 60 and 4 from 66. The reader says whether they have such an illness today. \"I'd rather not say\" counts as none, although by these rates about 30% of people of 60 and 61% of those of 70 have one."
     },
     {
       "id": "a-life-illness-work",
