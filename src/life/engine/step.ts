@@ -140,8 +140,9 @@ function ordinaryYear(run: Run, s: State, did: ActionId | undefined) {
     finishCourse(run, s);
   }
   if (free('raise') && did !== 'switch' && s.status === 'working' && d('jobChange', i) < n('ordinary.jobChange') / 100) changeEmployer(run, s);
-  // The rate is that of people who could pay for a home; the others have no plan.
-  if (free('buy') && did !== 'sell' && !s.abroad && !owns(s) && d('ordinaryBuy', i) < n('ordinary.buy') / 100) {
+  // The rate is that of people who could pay for a home; the others have no plan. Whoever chose to sell and rent has none either:
+  // of the renters, 49% rent until they buy, and the others do not plan to (a-life-buyers).
+  if (free('buy') && !s.sold && !s.abroad && !owns(s) && d('ordinaryBuy', i) < n('ordinary.buy') / 100) {
     const plan = buyPlan(run, s);
     if (typeof plan !== 'string') buy(run, s, plan);
   }

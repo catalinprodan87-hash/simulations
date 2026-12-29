@@ -59,6 +59,7 @@ export function start(run: Run): State {
     cheaper: false,
     ownRent: c.home === 'rent' ? (c.homePay ?? null) : null,
     homeOurs: c.partner,
+    sold: false,
     size: 1,
     balance: 0,
     payment: 0,

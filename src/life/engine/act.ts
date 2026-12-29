@@ -316,7 +316,7 @@ export function finishCourse(run: Run, s: State) {
 export function buy(run: Run, s: State, plan: BuyPlan): void {
   settleDeal(s, { buy: plan });
   s.size = familySize(run, s);
-  Object.assign(s, { tenure: plan.loan > 0 ? 'loan' : 'own', spot: 'bought', cheaper: false, balance: plan.loan, payment: plan.payment, homeOurs: s.partner });
+  Object.assign(s, { tenure: plan.loan > 0 ? 'loan' : 'own', spot: 'bought', cheaper: false, balance: plan.loan, payment: plan.payment, homeOurs: s.partner, sold: false });
 }
 
 /**
@@ -443,6 +443,7 @@ export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = d
       const sale = deal.sale!;
       settleDeal(s, { sale });
       toRent(s);
+      s.sold = true;
       say(`You sell your flat, keep ${about(Math.max(0, sale.net))} after the loan and costs, and rent another one nearby.`, `price.${s.place}`, 'home.sellFees', `rent.${s.place}`);
       return 'worked';
     }
