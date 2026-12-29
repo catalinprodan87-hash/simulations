@@ -1,6 +1,5 @@
 /* The life model: one life year by year, 100 lives like it, and what an action changes over 100 lives. */
-import type { Year } from '../../data/schema';
-import { FIRST_YEAR, LAST_YEAR } from '../../data/schema';
+import { FIRST_YEAR, LAST_YEAR, type Year } from '../../data/years';
 import { score } from '../meters';
 import type { ActionId, LifeNumberId } from '../numbers';
 import { MATTERS, type Character, type Choices, type Hundred, type Life, type LifeContext, type LifeEvent, type LifeView, type Matter, type Tally, type YearRecord } from '../types';

@@ -4,7 +4,7 @@
  * `pay` is what a full-time job in Bucharest pays this person. A four-day week, life abroad, benefits and pensions are worked
  * out from it (see money.ts), so leaving any of them brings back the right amount.
  */
-import { FIRST_YEAR, YEARS, type Year } from '../../data/schema';
+import { FIRST_YEAR, YEARS, type Year } from '../../data/years';
 import { luckOf, quantile } from '../luck';
 import { LIFE_NUMBERS, type HomeSpot, type LifeNumberId } from '../numbers';
 import { WORK_KINDS, type Character, type CityWorld, type Gender, type LifeContext, type LifeEvent, type Tenure, type WorkKind } from '../types';

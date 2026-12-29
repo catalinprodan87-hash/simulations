@@ -1,4 +1,4 @@
-import { FIRST_YEAR, type Year } from '../../data/schema';
+import { FIRST_YEAR, type Year } from '../../data/years';
 import type { Choices, Life, LifeContext } from '../types';
 import { LAST, newRun, yearOf, type Run, type State } from './state';
 import { step } from './step';
