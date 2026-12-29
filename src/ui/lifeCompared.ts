@@ -11,9 +11,9 @@ export type Compared = { what: string; game: [string, string, string]; known: st
 export const COMPARED: Compared[] = [
   {
     what: 'Births a year per 1,000 women of 20 to 44, first five years',
-    game: ['43', '40', '44'],
+    game: ['39', '38', '40'],
     known: '44 (Eurostat 2024)',
-    verdict: 'Close, and a little lower in the fractured future.',
+    verdict: 'About a tenth lower in the game. Births follow age and the children a couple already has, and how many children couples of each age have in Bucharest is an estimate.',
   },
   {
     what: 'Deaths a year per 1,000 adults, first year',
@@ -35,7 +35,7 @@ export const COMPARED: Compared[] = [
   },
   {
     what: 'Tenants and people with parents who buy, a year',
-    game: ['1.9%', '1.8%', '2.0%'],
+    game: ['1.8%', '1.8%', '1.9%'],
     known: '2.9% without help from family, 4.2% in all (sales of 2025)',
     verdict: 'Does not fit: fewer buy in the game. Those who can pay buy and leave the group, and people who move out of their parents’ home have rent to pay and little saved.',
   },

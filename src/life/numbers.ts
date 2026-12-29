@@ -177,7 +177,7 @@ export const LIFE_NUMBERS = {
   'little.level': avg('points', 'Smallest difference in a worded level that counts'),
 
   // ---------------------------------------------------------------- what people ordinarily do in a year (for the 100 lives)
-  'ordinary.birthUnder30': avg(YEARLY, 'Couples living together who have a child, woman under 30, Bucharest'),
+  'ordinary.birthUnder30': avg(YEARLY, 'Couples living together who have a child, woman under 30, Bucharest, before the children already there are counted'),
   'ordinary.birth30to34': avg(YEARLY, 'The same, woman 30 to 34'),
   'ordinary.birth35to39': avg(YEARLY, 'The same, woman 35 to 39'),
   'ordinary.birth40to44': avg(YEARLY, 'The same, woman 40 to 44'),
