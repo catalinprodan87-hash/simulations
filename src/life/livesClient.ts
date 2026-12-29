@@ -6,7 +6,7 @@ import type { ActionId } from './numbers';
 import type { Character, Choices, Hundred, Life, LifeContext, Suggestion, Tally } from './types';
 import { lifeContext } from './world';
 
-export type TriedAction = { tally: Tally; byMatter: Suggestion['byMatter'] };
+export type TriedAction = { tally: Tally; byMatter: Suggestion['byMatter']; savings: number };
 
 export interface LivesClient {
   /** The best actions for what matters to this person in this year, at most three; empty when none helps more lives than it hurts. */
