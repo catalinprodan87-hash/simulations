@@ -845,13 +845,23 @@
     },
     {
       "id": "pay.pensionGrowthPass",
-      "low": 0,
-      "mid": 40,
-      "high": 50,
+      "low": 40,
+      "mid": 60,
+      "high": 78,
       "confidence": "speculative",
       "source": "pension-freeze-2026",
       "assumption": "a-life-pension-rise",
-      "note": "Rule: inflation plus 50% of the real growth of average gross pay. Applied: no rise in 2025 and 2026 (source pension-freeze-2026), 7.3% in January 2027, inflation of 2025 only (source pension-rise-2027). Middle: 50% x 4 years out of 5 = 40. Low: as in 2025 to 2027, none of the growth. High: the rule every year. Prices are not covered in skipped years, which the number leaves out. Read in a search extract, not at the source: (source pension-freeze-2026) (source pension-rise-2027)."
+      "note": "For years in which pensions are raised; years without a rise are counted apart. Rule in the law: inflation plus 50% of the real growth of average gross pay (source pension-freeze-2026). Record: from 2009 to 2025 the pension point rose 2.77 times, 732.8 to 2,032 lei (source pension-point-history), prices 1.94 times (source eurostat-prices-2025), net pay 4.62 times (source eurostat-net-pay-history-2025). After inflation pensions got 41% of the growth of pay, and 78% when the years without a rise are left out. Middle: between 50 and 78, nearer to the law now in force. Low: a year with less than the rule gives. Read in a search extract, not at the source: (source pension-freeze-2026) (source pension-point-history)."
+    },
+    {
+      "id": "pay.pensionFrozen",
+      "low": 20,
+      "mid": 33,
+      "high": 45,
+      "confidence": "estimate",
+      "source": "pension-point-history",
+      "assumption": "a-life-pension-rise",
+      "note": "Years without any rise since 2010: 2010, 2011 and 2012 (source pension-point-history), 2021 (source pension-freeze-2021), 2025 and 2026 (source pension-freeze-2026). A rise of 7.3% follows in 2027 (source pension-rise-2027). 6 of the 18 years 2010 to 2027 = 33%. Low: 3 of the 15 years since 2013 = 20%. High: a judgement, because more people over 65 and high public debt weigh on the budget. Read in a search extract, not at the source: (source pension-point-history) (source pension-freeze-2021) (source pension-freeze-2026) (source pension-rise-2027)."
     },
     {
       "id": "cost.leastShare",
@@ -1786,6 +1796,27 @@
       "publisher": "Chernina and Gimpelson / IZA",
       "year": 2022,
       "url": "https://docs.iza.org/dp15068.pdf"
+    },
+    {
+      "id": "pension-point-history",
+      "title": "The pension point year by year (732.8 lei from October 2009 to the end of 2012, 1,442 lei in 2021, 2,032 lei in 2024)",
+      "publisher": "Folositor.ro",
+      "year": 2026,
+      "url": "https://folositor.ro/ghid/istoric-punct-pensie"
+    },
+    {
+      "id": "pension-freeze-2021",
+      "title": "The pension point is frozen at 1,442 lei in 2021",
+      "publisher": "Economica.net",
+      "year": 2021,
+      "url": "https://www.economica.net/pensii-cu-cat-cresc-2021-punct-de-pensie-2021-cum-va-creste-in-2022-proiect-de-oug_197096.html"
+    },
+    {
+      "id": "eurostat-net-pay-history-2025",
+      "title": "Annual net earnings of a single worker on average pay, Romania, 2009-2025 (dataset earn_nt_net)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table"
     }
   ],
   "assumptions": [
@@ -2138,8 +2169,8 @@
         "fractured",
         "managed"
       ],
-      "text": "About 40% of the real growth of pay reaches pensions already being paid: the 50% in the law, applied in about four years out of five.",
-      "reasoning": "The law raises pensions by inflation plus half of the real growth of pay. It was not applied in 2025 and 2026 [pension-freeze-2026]; the rise of January 2027 is 7.3%, the inflation of 2025 only, because real pay did not grow that year [pension-rise-2027]. More people over 65 and high public debt make further skipped years likely; extra rises outside the rule have also happened. Inflation lost in a skipped year is not counted here."
+      "text": "In one year out of three pensions are not raised at all and lose that year's inflation. In the other years they are raised by inflation plus about 60% of the real growth of pay.",
+      "reasoning": "The record since 2010 has six years without a rise in eighteen [pension-point-history] [pension-freeze-2021] [pension-freeze-2026]. The law gives inflation plus half of the real growth of pay, but over 2009-2025 the other years brought more, about 78% of that growth [eurostat-net-pay-history-2025] [eurostat-prices-2025], partly to make up for the frozen years. 60% lies between the law and the record. Using 50% together with the freezes would leave out those larger rises. The rise of January 2027 is 7.3%, the inflation of 2025 [pension-rise-2027]."
     },
     {
       "id": "a-life-least-spending",
