@@ -1,0 +1,111 @@
+/* What the balance report counts in the simulated lives. Nothing here judges a result: it only counts. */
+import { FUTURE_IDS, type FutureId, type LifeData, type SimulationData, type Year } from '../src/data/schema';
+import { readFileSync } from 'node:fs';
+import { optionsIn } from '../src/life/actions';
+import { pairs } from '../src/life/engine';
+import { deathChance, illnessChance, lossChance, ordinaryBirth, partnerChance, separationChance } from '../src/life/engine/chances';
+import { ownIncome } from '../src/life/engine/money';
+import { LAST, newRun, type State } from '../src/life/engine/state';
+import { step } from '../src/life/engine/step';
+import { start, viewOf } from '../src/life/engine/view';
+import { ACTION_IDS, type ActionId } from '../src/life/numbers';
+import { MATTERS, type Character, type Choices, type LifeContext, type LifeView, type Matter } from '../src/life/types';
+import { lifeContext } from '../src/life/world';
+
+const SIM = 'public/simulations/mankind-2040';
+const read = (file: string) => JSON.parse(readFileSync(`${SIM}/${file}`, 'utf8'));
+export const lifeData = read('life.json') as LifeData;
+/** The three futures with only what the life model reads. */
+export const sim = { futures: Object.fromEntries(FUTURE_IDS.map((f) => [f, { indicators: read(`futures/${f}/indicators.json`) }])) } as unknown as SimulationData;
+export const context = (future: FutureId): LifeContext => lifeContext(sim, lifeData, future);
+
+export const RATES = ['jobLoss', 'illness', 'death', 'separation', 'partner', 'birth'] as const;
+export type RateId = (typeof RATES)[number];
+/** `cases`: years lived in which it could happen; `expected`: the chances of those years added up; `hits`: how often it did. */
+export type Rate = { cases: number; expected: number; hits: number };
+
+/** Adds one year of one life: the chances beforehand, and what then happened. */
+function countYear(rates: Record<RateId, Rate>, chances: Partial<Record<RateId, number>>, after: State) {
+  const happened: Record<RateId, boolean> = {
+    jobLoss: after.lostJob, illness: after.ill, death: !after.alive,
+    separation: after.separated, partner: after.partner, birth: after.childBorn,
+  };
+  for (const id of RATES) {
+    const p = chances[id];
+    if (!p) continue;
+    rates[id].cases++;
+    rates[id].expected += p;
+    if (happened[id]) rates[id].hits++;
+  }
+}
+
+export const emptyRates = () => Object.fromEntries(RATES.map((r) => [r, { cases: 0, expected: 0, hits: 0 }])) as Record<RateId, Rate>;
+
+export type Lived = {
+  character: Character;
+  /** Position of the person in the list. */
+  who: number;
+  /** One view a year, for as long as the life lasts. */
+  views: LifeView[];
+  /** For each year: lived on less than the basic costs. */
+  short: boolean[];
+  pay: number[];
+};
+
+/** Every person's life, `lives` times, making ordinary decisions as often as people do. */
+export function liveAll(people: readonly Character[], ctx: LifeContext, lives: number, rates = emptyRates()): Lived[] {
+  return people.flatMap((character, who) =>
+    Array.from({ length: lives }, (_, k) => {
+      const run = newRun(character, ctx, `report${who}-${k}`, true);
+      const s = start(run);
+      const views = [viewOf(run, s)];
+      const short = [s.short];
+      const pay = [ownIncome(run, s)];
+      while (s.alive && s.i < LAST) {
+        const chances = {
+          jobLoss: lossChance(run, s), illness: illnessChance(run, s), death: deathChance(run, character.gender, s.age),
+          separation: separationChance(run, s), partner: partnerChance(run, s), birth: ordinaryBirth(run, s),
+        };
+        s.lostJob = s.separated = s.childBorn = false;
+        step(run, s, undefined, undefined);
+        countYear(rates, chances, s);
+        if (!s.alive) break;
+        views.push(viewOf(run, s));
+        short.push(s.short);
+        pay.push(ownIncome(run, s));
+      }
+      return { character, who, views, short, pay };
+    }),
+  );
+}
+
+export type Tested = {
+  action: ActionId;
+  who: number;
+  /** Of 100 lives, over the three things this person picked. */
+  helped: number;
+  hurt: number;
+  /** Of 100 lives, for each of the nine things; left out when it means nothing for this person. */
+  by: Partial<Record<Matter, readonly [helped: number, hurt: number]>>;
+  saved: number;
+};
+
+/** Every action that is possible for these people in a year (2026, before any choice, unless said otherwise), over 100 lives each. */
+export function testActions(people: readonly Character[], ctx: LifeContext, only: readonly ActionId[] = ACTION_IDS, choices: Choices = {}, year: Year = 2026): Tested[] {
+  return people.flatMap((character, who) => {
+    const life = { character, seed: `report${who}` };
+    return optionsIn(life, ctx, choices, year)
+      .filter((o) => o.possible && only.includes(o.id))
+      .map(({ id }) => {
+        const all = pairs(life, ctx, choices, year, id, MATTERS);
+        const by: Tested['by'] = {};
+        for (const m of MATTERS) {
+          if (all.every((p) => p.changes[m] === null)) continue;
+          by[m] = [all.filter((p) => p.changes[m] === 1).length, all.filter((p) => p.changes[m] === -1).length];
+        }
+        const sums = all.map((p) => character.matters.reduce((sum, m) => sum + (p.changes[m] ?? 0), 0));
+        const ends = all.flatMap((p) => (p.saved === null ? [] : [p.saved]));
+        return { action: id, who, helped: sums.filter((v) => v > 0).length, hurt: sums.filter((v) => v < 0).length, by, saved: ends.reduce((a, b) => a + b, 0) / Math.max(1, ends.length) };
+      });
+  });
+}

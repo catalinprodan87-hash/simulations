@@ -289,8 +289,11 @@ function meetPartner(run: Run, s: State, i: number, age: number, say: Say | unde
   const pay = n(`pay.${kind}`) * payLevel(run, kind, s.i) * (retired ? n('pay.pensionShare') / 100 : 1);
   // How long they have been out of work is not known: no benefit is counted.
   Object.assign(s, { partner: true, partnerPay: pay, partnerRetired: retired, partnerOut: out, partnerMonthsOut: out ? 99 : 0 });
+  // Few couples share a home with parents: a couple that starts rents a flat of its own.
+  const leaves = s.tenure === 'parents' && !s.abroad;
+  if (leaves) toRent(s);
   const money = out ? 'they are out of work today' : `they bring in ${about(partnerIncome(run, s))} a month`;
-  say?.('metPartner', true, `You meet someone and move in together; ${money}.`, [...numbers(partnerId(age), `pay.${kind}`), ...(out ? city('unemployment') : [])]);
+  say?.('metPartner', true, `You meet someone and move in together${leaves ? ' in a rented flat' : ''}; ${money}.`, [...numbers(partnerId(age), `pay.${kind}`, ...(leaves ? (['rent.titan'] as const) : [])), ...(out ? city('unemployment') : [])]);
 }
 
 /** The change in pay after a birth counts for each birth. */

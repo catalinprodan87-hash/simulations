@@ -76,8 +76,6 @@ export function moneyOf(run: Run, s: State, i: number): Money {
   const own = ownIncome(run, s);
   const partner = partnerIncome(run, s);
   const side = s.side ? run.own('act.side.income') : 0;
-  const support = supportIn(run, s);
-  const income = Math.max(0, own + partner + side + support);
 
   // Abroad they rent; a flat they own in Bucharest stays theirs, is not let, and still costs what it costs.
   const flat = owns(s) ? s.payment + run.n('cost.ownHome') : 0;
@@ -95,9 +93,15 @@ export function moneyOf(run: Run, s: State, i: number): Money {
   const energy = s.tenure === 'parents' && !abroad
     ? 0
     : run.n('cost.energy') * (run.w.energyIndex[i] / run.w.energyIndex[0]) * (s.insulated && !abroad ? Math.max(0, 1 + run.own('act.insulate.energy') / 100) : 1) * prices;
-  const people = 1 + (s.partner ? share(run, 'cost.secondAdult') : 0) + s.kids.length * share(run, 'cost.child');
+  // With their parents, someone is not the first adult of the household but shares its costs, as a second adult does.
+  const first = s.tenure === 'parents' && !abroad ? share(run, 'cost.secondAdult') : 1;
+  const people = first + (s.partner ? share(run, 'cost.secondAdult') : 0) + s.kids.length * share(run, 'cost.child');
   const basics = run.n('cost.adult') * people * (s.budget ? Math.max(0, 1 - Math.abs(run.own('act.save.cut')) / 100) : 1) * prices;
   const living = basics + supportShare(run, s.away.length) * own;
+  // Parents must support a child who studies (Civil Code, article 499): what a student who lives with them is short of, they pay.
+  const student = s.status === 'student' && s.tenure === 'parents' && !s.partner;
+  const support = Math.max(supportIn(run, s), student ? home + energy + living - own - side : 0);
+  const income = Math.max(0, own + partner + side + support);
   return { own, partner, side, support, income, home, energy, living, basics, left: income - home - energy - living };
 }
 
@@ -136,34 +140,31 @@ export function paymentFor(run: Run, amount: number, years: number): number {
   return r > 0 ? (amount * r) / (1 - (1 + r) ** -months) : amount / months;
 }
 
-/** What is still owed when `years` of payments are left. */
-function owedWith(run: Run, payment: number, years: number): number {
-  const r = run.n('loan.rate') / 1200;
-  return r > 0 ? (payment * (1 - (1 + r) ** (-years * 12))) / r : payment * years * 12;
-}
-
 /**
- * The loan of someone who has one today: the payment of a usual loan (price less the deposit, full term), and as many years left
- * as it takes to owe `loan.leftToday` of the price, but never past `loan.maxAge` (at least one year is left).
+ * The loan of someone who has one today: a usual loan (price less the deposit, full term) taken as long ago as it takes to owe no
+ * more than `loan.leftToday` of the price, and to be paid back by `loan.maxAge` (at least one year is left). It has been paid the
+ * way every loan is paid here, so inflation has made the payment smaller than that of a new one.
  */
 export function loanToday(run: Run, price: number, age: number): { balance: number; payment: number } {
+  const years = Math.round(run.n('loan.years'));
   const amount = price * (1 - share(run, 'loan.deposit'));
-  const payment = paymentFor(run, amount, run.n('loan.years'));
-  const owed = Math.min(amount, price * share(run, 'loan.leftToday'));
-  let years = 1;
-  while (years < run.n('loan.years') && owedWith(run, payment, years) < owed) years++;
-  years = Math.max(1, Math.min(years, Math.round(run.n('loan.maxAge') - age)));
-  return { balance: owedWith(run, payment, years), payment };
+  const loan = { balance: amount, payment: paymentFor(run, amount, years) };
+  const target = price * share(run, 'loan.leftToday');
+  for (let left = years; left > 1 && (loan.balance > target || left > run.n('loan.maxAge') - age); left--) Object.assign(loan, loanAfterYear(run, loan));
+  return loan;
 }
 
-/** One year of payments. The payment is fixed in lei, so inflation makes both it and the debt smaller in 2026 euros. */
-export function payLoan(run: Run, s: State): void {
+/** A loan after one year of payments. The payment is fixed in lei, so inflation makes both it and the debt smaller in 2026 euros. */
+function loanAfterYear(run: Run, { balance, payment }: { balance: number; payment: number }) {
   const r = run.n('loan.rate') / 1200;
   const inflation = 1 + share(run, 'cost.inflation');
   const grown = (1 + r) ** 12;
-  const paid = r > 0 ? (s.payment * (grown - 1)) / r : s.payment * 12;
-  s.balance = (s.balance * grown - paid) / inflation;
-  s.payment /= inflation;
+  const paid = r > 0 ? (payment * (grown - 1)) / r : payment * 12;
+  return { balance: (balance * grown - paid) / inflation, payment: payment / inflation };
+}
+
+export function payLoan(run: Run, s: State): void {
+  Object.assign(s, loanAfterYear(run, s));
   if (s.balance < s.payment / 2) {
     s.balance = 0;
     s.payment = 0;

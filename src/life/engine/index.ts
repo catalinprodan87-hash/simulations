@@ -101,40 +101,48 @@ export type Tried = {
   savings: number;
 };
 
+/** One of the 100 ways a life can go on, with an action compared with the same life without it. */
+export type Pair = {
+  /** For each thing that matters: 1 closer, -1 further away, 0 little change, null when it means nothing for this life. */
+  changes: Partial<Record<Matter, 1 | 0 | -1 | null>>;
+  /** Difference in savings in 2040, for lives that reach it. */
+  saved: number | null;
+};
+
 /**
  * The reader's life up to `year`, then 100 ways it can go on, each with and without the action and with the same luck.
  * For every chosen thing the average over the years left is compared; see LITTLE for what counts as a change.
  */
-export function tryAction(life: Life, ctx: LifeContext, choices: Choices, year: Year, action: ActionId): Tried {
+export function pairs(life: Life, ctx: LifeContext, choices: Choices, year: Year, action: ActionId, matters: readonly Matter[]): Pair[] {
   const { from, possible, without } = withoutAction(life, ctx, choices, year);
-  const matters = life.character.matters;
-  const byMatter: Partial<Record<Matter, Tally>> = Object.fromEntries(matters.map((m) => [m, none()]));
-  const tally = none();
-  let saved = 0;
-  let reached = 0;
   const can = possible(action);
-  const applies = new Set<Matter>();
-  for (let k = 0; k < LIVES; k++) {
-    const a = without[k];
+  return without.map((a, k) => {
     const b = can ? ahead(life.character, ctx, `${life.seed}~${k}`, from, action) : a;
     const [endA, endB] = [a.at(-1), b.at(-1)];
-    if (endA?.year === LAST_YEAR && endB?.year === LAST_YEAR) {
-      saved += endB.money.savings - endA.money.savings;
-      reached++;
-    }
-    let sum = 0;
+    const changes: Pair['changes'] = {};
     for (const m of matters) {
       const change = changeIn(m, a, b, ctx.numbers[LITTLE[m]].mid);
-      if (change !== null) applies.add(m);
-      const better = Math.sign(change ?? 0);
-      count(byMatter[m]!, better);
-      sum += better;
+      changes[m] = change === null ? null : change > 0 ? 1 : change < 0 ? -1 : 0;
     }
-    count(tally, sum);
-  }
+    return { changes, saved: endA?.year === LAST_YEAR && endB?.year === LAST_YEAR ? endB.money.savings - endA.money.savings : null };
+  });
+}
+
+/** `pairs`, counted for everything this person chose. */
+export function tryAction(life: Life, ctx: LifeContext, choices: Choices, year: Year, action: ActionId): Tried {
+  const matters = life.character.matters;
+  const byMatter: Partial<Record<Matter, Tally>> = {};
+  const tally = none();
+  const saved: number[] = [];
+  const all = pairs(life, ctx, choices, year, action, matters);
   // Work means nothing to someone who is retired in all 100 lives: no result rather than "changed little".
-  for (const m of matters) if (!applies.has(m)) delete byMatter[m];
-  return { tally, byMatter, savings: reached > 0 ? rounded(saved / reached) : 0 };
+  for (const m of matters) if (all.some((p) => p.changes[m] !== null)) byMatter[m] = none();
+  for (const pair of all) {
+    if (pair.saved !== null) saved.push(pair.saved);
+    count(tally, matters.reduce((sum, m) => sum + (pair.changes[m] ?? 0), 0));
+    for (const m of matters) if (byMatter[m]) count(byMatter[m], pair.changes[m] ?? 0);
+  }
+  return { tally, byMatter, savings: saved.length > 0 ? rounded(saved.reduce((a, b) => a + b) / saved.length) : 0 };
 }
 
 /** Average difference in a score over the years in which it applies to both lives; 0 when smaller than `little`, null without such years. */

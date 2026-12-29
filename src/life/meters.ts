@@ -25,7 +25,8 @@ export function score(matter: Matter, view: LifeView): number | null {
       return chance ?? (lossRisk === null ? 0 : 100 - lossRisk);
     }
     case 'time':
-      return view.free;
+      // Hours that are free because there is no job count neither for nor against: losing work is not more time to live.
+      return view.work.status === 'out' ? null : view.free;
     case 'home':
       return view.home.owned;
     case 'health':

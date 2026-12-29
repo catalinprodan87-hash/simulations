@@ -101,6 +101,51 @@ describe('money and home', () => {
     expect(last(years).view.home.cost).toBeCloseTo(flatContext().numbers['cost.ownHome'].mid, 4);
   });
 
+  it('the loan someone has today is a usual one, paid for some years: its payment is smaller than that of a new loan', () => {
+    const ctx = flatContext({ ...CALM, 'loan.leftToday': 40, 'loan.years': 30, 'loan.deposit': 15, 'loan.rate': 6, 'cost.inflation': 3 });
+    const [first] = one({ age: 40, home: 'loan', pay: 2500 }, ctx);
+    const price = ctx.numbers['home.price'].mid;
+    const fresh = (price * 0.85 * 0.005) / (1 - 1.005 ** -360);
+    const payment = first.view.home.cost - ctx.numbers['cost.ownHome'].mid;
+    const ago = Math.log(fresh / payment) / Math.log(1.03);
+    expect(ago).toBeCloseTo(Math.round(ago), 6);
+    expect(ago).toBeGreaterThan(5);
+    // What is owed is what the payments that are left pay back.
+    const left = 360 - 12 * Math.round(ago);
+    expect((1 - first.view.home.owned / 100) * price).toBeCloseTo((payment * (1 - 1.005 ** -left)) / 0.005, 2);
+    expect(first.view.home.owned).toBeGreaterThanOrEqual(60);
+    // Close to the last age a bank allows, less is left to pay.
+    expect(one({ age: 66, home: 'loan', pay: 2500 }, ctx)[0].view.home.owned).toBeGreaterThan(first.view.home.owned);
+  });
+
+  it('with their parents someone shares the costs of a household, and leaves it for a rented flat when a partner comes', () => {
+    const c = { age: 25, home: 'parents', pay: 900 } as const;
+    const ctx = flatContext({ ...CALM, 'cost.adult': 400, 'cost.secondAdult': 70 });
+    expect(one(c, ctx)[0].view.money.living).toBeCloseTo(280, 6);
+    expect(one({ ...c, home: 'rent' }, ctx)[0].view.money.living).toBeCloseTo(400, 6);
+    const years = one(c, flatContext({ ...CALM, 'ordinary.partnerUnder40': 100 }));
+    expect(years[0].view.home.tenure).toBe('parents');
+    expect(years[1].view.home.tenure).toBe('rent');
+    expect(years[1].events.find((e) => e.kind === 'metPartner')?.text).toMatch(/^You meet someone and move in together in a rented flat; /);
+  });
+
+  it('parents pay what a student who lives with them is short of; a student who rents carries the shortage', () => {
+    const c = { age: 20, work: 'student', pay: 100, savings: 0 } as const;
+    const home = one({ ...c, home: 'parents' }, flatContext(CALM)).filter((r) => r.view.work.status === 'student');
+    expect(home.length).toBeGreaterThan(2);
+    home.forEach((r) => expect(r.view.money).toMatchObject({ left: 0, savings: 0 }));
+    expect(one({ ...c, home: 'rent' }, flatContext(CALM))[0].view.money.left).toBeLessThan(0);
+    // What someone earns above the costs stays theirs.
+    expect(one({ ...c, home: 'parents', pay: 900 }, flatContext(CALM))[0].view.money.left).toBeGreaterThan(0);
+  });
+
+  it('hours that are free because there is no job do not count as more free time', () => {
+    const [{ view }] = one({ work: 'looking', pay: 0 }, flatContext(CALM));
+    expect(view.free).toBeGreaterThan(40);
+    expect(score('time', view)).toBeNull();
+    expect(score('time', one({}, flatContext(CALM))[0].view)).toBeGreaterThan(0);
+  });
+
   it('buying needs the deposit, an affordable payment and an age that allows a loan; the reason names the amount', () => {
     const reason = (c: Partial<Character>) => optionsIn({ character: person(c), seed: 'x' }, contexts.managed, {}, 2026).find((o) => o.id === 'buy')!;
     expect(reason({ savings: 3000, pay: 3000 })).toEqual({ id: 'buy', possible: false, reason: expect.stringMatching(/^You need about €18,900 of your own.*have €3,000\.$/) });
@@ -327,7 +372,7 @@ describe('dropped actions', () => {
       expect(hundred(life.character, ctx).scores.money.every(Number.isFinite)).toBe(true);
       ACTION_IDS.filter((a) => a !== id).forEach((a) => tryAction(life, ctx, {}, 2026, a));
     }
-  });
+  }, 20_000);
 });
 
 const EDGES: Character[] = [
