@@ -52,8 +52,8 @@
   "year": 2026,
   "level": "bucharest",
   "theme": "cities-housing",
-  "title": "Metro to the airport due next year",
-  "blurb": "The network stays at about 79 km and 64 stations in 2026. The M6 line to Otopeni airport is due to open in 2027."
+  "title": "Airport metro: 3.77 billion lei signed, trains not yet ordered",
+  "blurb": "The money is for the southern section of M6 and 12 trains. The structure is due in 2028 and 2029; the network stays at about 79 km and 64 stations."
  },
  {
   "year": 2026,
@@ -654,8 +654,8 @@
   "year": 2027,
   "level": "bucharest",
   "theme": "cities-housing",
-  "title": "Metro line to the airport delayed again",
-  "blurb": "The M6 line promised for 2027 slips as costs rise and funds move to defence. The network stays at 79.4 km."
+  "title": "Tender for the airport metro's trains is put off",
+  "blurb": "The M6 line has no train order as costs rise and funds move to defence. The metro network stays at 79.4 km."
  },
  {
   "year": 2027,
@@ -724,8 +724,8 @@
   "year": 2030,
   "level": "bucharest",
   "theme": "cities-housing",
-  "title": "First section of M6 metro opens, three years late",
-  "blurb": "Trains run from 1 Mai to Tokyo station in the north, taking the network to 86.0 km. The airport section is unfinished."
+  "title": "Average rent reaches €628 a month",
+  "blurb": "Housing takes 30.2% of household income, up from 28% in 2026 (rent in 2026 prices)."
  },
  {
   "year": 2030,
@@ -807,9 +807,9 @@
  {
   "year": 2034,
   "level": "bucharest",
-  "theme": "health",
-  "title": "Heat and dirty air strain hospitals",
-  "blurb": "Fine-dust pollution stays at 14.6 µg/m³, nearly three times the WHO guideline, as old cars and wood stoves remain."
+  "theme": "cities-housing",
+  "title": "First section of M6 metro opens from 1 Mai to Tokyo",
+  "blurb": "The 6.6 km in the north of the city take the network to 86.0 km. The section to Otopeni airport is still being built."
  },
  {
   "year": 2034,
@@ -842,9 +842,9 @@
  {
   "year": 2036,
   "level": "bucharest",
-  "theme": "cities-housing",
-  "title": "Metro finally reaches the airport",
-  "blurb": "The M6 airport section opens nine years late, bringing the network to 93.6 km. Other planned lines remain on hold."
+  "theme": "way-of-living",
+  "title": "Average commute is 39 minutes one way",
+  "blurb": "It was 37 minutes in 2026. The metro network is 86.0 km long, and 6.2% of workers mainly work from home."
  },
  {
   "year": 2036,
@@ -870,9 +870,9 @@
  {
   "year": 2037,
   "level": "bucharest",
-  "theme": "health",
-  "title": "Life expectancy in Bucharest reaches 79.7 years",
-  "blurb": "Residents still outlive the national average by about two years, but gains have slowed."
+  "theme": "cities-housing",
+  "title": "Airport section of M6 metro opens from Tokyo to Otopeni airport",
+  "blurb": "The 7.6 km section takes the network to 93.6 km. The planned extensions of M2, M4 and M5 remain on hold."
  },
  {
   "year": 2037,

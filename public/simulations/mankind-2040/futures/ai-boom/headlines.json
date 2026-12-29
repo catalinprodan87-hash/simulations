@@ -52,8 +52,8 @@
     "year": 2026,
     "level": "bucharest",
     "theme": "cities-housing",
-    "title": "Metro to the airport due next year",
-    "blurb": "The network stays at about 79 km and 64 stations in 2026. The M6 line to Otopeni airport is due to open in 2027."
+    "title": "Airport metro: 3.77 billion lei signed, trains not yet ordered",
+    "blurb": "The money is for the southern section of M6 and 12 trains. The structure is due in 2028 and 2029; the network stays at about 79 km and 64 stations."
   },
   {
     "year": 2026,
@@ -108,8 +108,8 @@
     "year": 2027,
     "level": "bucharest",
     "theme": "cities-housing",
-    "title": "M6 metro line to the airport opens",
-    "blurb": "The network grows to 93.6 km, linking the city centre with Otopeni airport."
+    "title": "Metrorex opens the tender for the airport metro's 12 trains",
+    "blurb": "The contract runs for 44 months once signed. The metro network stays at 79.4 km."
   },
   {
     "year": 2027,
@@ -361,7 +361,7 @@
     "level": "bucharest",
     "theme": "conflict",
     "title": "Metro stations upgraded as shelters after Black Sea incidents",
-    "blurb": "City hall speeds up shelter works as security pressure on Romania rises to 74 (2026 = 100). A new M5 section opens."
+    "blurb": "City hall speeds up shelter works as security pressure on Romania rises to 74 (2026 = 100)."
   },
   {
     "year": 2031,
@@ -485,9 +485,9 @@
   {
     "year": 2033,
     "level": "bucharest",
-    "theme": "jobs",
-    "title": "Unemployment in the capital hits 4.7%, up from 3%",
-    "blurb": "The capital, home to most outsourcing jobs, is the part of Romania hit hardest by AI. Youth unemployment reaches 20.6%."
+    "theme": "cities-housing",
+    "title": "M6 metro line to Otopeni airport opens",
+    "blurb": "The 14.2 km line runs from 1 Mai to Otopeni airport and takes the network from 79.4 to 93.6 km."
   },
   {
     "year": 2033,
@@ -501,7 +501,7 @@
     "level": "bucharest",
     "theme": "politics",
     "title": "Thousands march for retraining and support for laid-off workers",
-    "blurb": "Protesters gather in Victoriei Square; the government promises funds for retraining courses."
+    "blurb": "Unemployment in the capital is 4.7% and youth unemployment 20.6%. Protesters gather in Victoriei Square; the government promises funds for retraining courses."
   },
   {
     "year": 2034,
@@ -674,9 +674,9 @@
   {
     "year": 2036,
     "level": "bucharest",
-    "theme": "cities-housing",
-    "title": "M4 metro extension opens its first new section",
-    "blurb": "The network reaches 102.0 km, up from 79 km in 2026."
+    "theme": "way-of-living",
+    "title": "Commute falls to 33.6 minutes one way",
+    "blurb": "14% of people now work mainly from home, up from 4% in 2026, which eases rush hour."
   },
   {
     "year": 2036,
@@ -737,9 +737,9 @@
   {
     "year": 2037,
     "level": "bucharest",
-    "theme": "way-of-living",
-    "title": "Commute falls to 33.4 minutes one way",
-    "blurb": "New metro lines and 14.6% of people working mainly from home ease rush hour."
+    "theme": "cities-housing",
+    "title": "M4 metro extension opens from Gara de Nord to Eroii Revoluției",
+    "blurb": "The first part of the southern extension takes the network to 99.6 km."
   },
   {
     "year": 2037,
@@ -807,9 +807,9 @@
   {
     "year": 2038,
     "level": "bucharest",
-    "theme": "natality",
-    "title": "Births per woman stay at 1.14",
-    "blurb": "Among the lowest of any EU capital; the city grows only because people move in."
+    "theme": "cities-housing",
+    "title": "M5 metro extension opens from Eroilor to Piața Iancului",
+    "blurb": "The section of about 5.3 km runs under the city centre and takes the network to 104.9 km."
   },
   {
     "year": 2038,
