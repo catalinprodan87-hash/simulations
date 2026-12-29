@@ -146,7 +146,7 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
 
     const parents = !partner && wanted === 0 && u('parents') < WITH_PARENTS[sex][b] / (100 - PARTNER[sex][b] - LONE_PARENTS[sex][b]);
     // Nobody pays off a loan that takes more of the income than a bank allows.
-    const canPay = (numbers['loan.maxShare'].mid / 100) * (pay + partnerPay) > 0.0033 * numbers['home.price'].mid;
+    const canPay = (numbers['loan.maxShare'].mid / 100) * (pay + partnerPay) > 0.0033 * numbers['price.titan'].mid;
     const home: Tenure = parents ? 'parents' : 100 * u('home') < RENTS[b] ? 'rent' : canPay && 100 * u('loan') < LOANS[b] ? 'loan' : 'own';
 
     // Between two points of the survey, months of basic costs are spread evenly.
@@ -158,7 +158,7 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
 
     const m = Math.floor(u('matters') * 84);
     return {
-      gender: sex, age, work: status === 'working' ? kind : status, ...(status === 'looking' || status === 'student' ? { lastWork: kind } : {}),
+      place: 'titan', gender: sex, age, work: status === 'working' ? kind : status, ...(status === 'looking' || status === 'student' ? { lastWork: kind } : {}),
       pay: roundTo(pay, 10), partner, partnerPay: roundTo(partnerPay, 10), children, home, savings: roundTo(savings, 100), ill: 100 * u('ill') < ILL[b], matters: threes[m],
     };
   });
@@ -170,7 +170,7 @@ const threes: Matter[][] = MATTERS.flatMap((a, i) => MATTERS.slice(i + 1).flatMa
 
 const one = (name: string, gender: Gender, age: number, work: Character['work'], pay: number, home: Tenure, savings: number, matters: Matter[], more: Partial<Character> = {}) => ({
   name,
-  character: { gender, age, work, pay, partner: false, partnerPay: 0, children: [], home, savings, matters, ...more } satisfies Character,
+  character: { place: 'titan', gender, age, work, pay, partner: false, partnerPay: 0, children: [], home, savings, matters, ...more } satisfies Character,
 });
 
 /** Twelve lives a reader might enter. Pay is near the middle for the work and age. */

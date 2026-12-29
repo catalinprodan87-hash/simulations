@@ -129,6 +129,26 @@
       "note": "Years without any rise since 2010: 2010, 2011 and 2012 (source pension-point-history), 2021 (source pension-freeze-2021), 2025 and 2026 (source pension-freeze-2026). A rise of 7.3% follows in 2027 (source pension-rise-2027). 6 of the 18 years 2010 to 2027 = 33%. Low: 3 of the 15 years since 2013 = 20%. High: a judgement, because more people over 65 and high public debt weigh on the budget. Read in a search extract, not at the source: (source pension-point-history) (source pension-freeze-2021) (source pension-freeze-2026) (source pension-rise-2027)."
     },
     {
+      "id": "pay.pensionYears",
+      "low": 33,
+      "mid": 35,
+      "high": 39,
+      "confidence": "estimate",
+      "source": "oecd-romania-social-2025",
+      "assumption": "a-life-pension-years",
+      "note": "New pensioners had 35 years of contributions on average in 2022, rising to 39 by 2040 (source oecd-romania-social-2025); that report cites the national projection. It belongs to pay.pensionShare, 55%: that lies between all old-age pensions, 52.6% of the average net wage (source ins-pensions-q3-2026), and those with a full career, 57.9% in early 2026 (source ins-pensions-q1-2026); a full career is 35 years for men. So one year brings 55 / 35 = 1.57% of pay. Low: a working life at today's rates, 32.7 years in 2025, 36.0 for men and 29.1 for women, some of it without contributions (source eurostat-working-life-ro-2025). High: the projection for 2040. The Eurostat figures were read at the source; the others were read in a search extract, not at the source."
+    },
+    {
+      "id": "pay.pensionYearAbroad",
+      "low": 1.7,
+      "mid": 2.2,
+      "high": 2.5,
+      "confidence": "estimate",
+      "source": "eurostat-net-earnings-2025",
+      "assumption": "a-life-pension-abroad",
+      "note": "State pension for one year of work, % of pay before tax. Italy 33% paid in (source inps-pension-formula) x 5.514% a year at 67 (source italy-pension-coefficient-2027) = 1.82. Germany 42.52 euros a month (source german-pension-value-2026) x 12 / 51,944 (source german-average-pay-2026) = 0.98. Spain 100% for 37 years = 2.70 (source spain-pension-rules-2027). France 50% / 43 (source french-pension-formula) + 6.20% / 20.1877 x 1.4587 (source french-pension-points-2026) = 1.61. Austria 1.78 (source austria-pension-account-2026). Belgium 60% / 45 = 1.33 (source belgium-pension-formula). Pay before tax is 1.22, 1.45, 1.24, 1.29, 1.38 and 1.53 times net at the pay in act.abroad.typicalPay (source eurostat-net-earnings-2025), so 2.21, 1.42, 3.36, 2.07, 2.46 and 2.04% of net pay. Flat pensions: Netherlands 2% (source dutch-pension-years) of 1,767 euros (source dutch-pension-amount-2026) / 3,340 = 1.06; Ireland 299.30 a week / 40 (source irish-pension-2026) = 0.97. Weighted as typicalPay, by where Romanians live (source eurostat-romanians-abroad-2025): 2.19. This is before tax on the pension and at the rules of 2026 and 2027, so if anything slightly high. Low: by where they moved in 2023 and 2024 (source eurostat-romanians-moving-2024) 2.09, less a fifth for tax and lower pensions later; Germany's 53.3% after 45 years (source oecd-germany-pension-2025) is a quarter below today's rule. High: a short career, where Spain gives 50% for 15 years, 2.35, and workplace pensions, which are left out. The Eurostat figures were read at the source; the others were read in search extracts, not at the source."
+    },
+    {
       "id": "pay.minimum",
       "low": 493,
       "mid": 505,
@@ -565,13 +585,59 @@
       "note": "July 2026: 47% of household deposits in current accounts at 0.51%, the rest in term deposits at 5.03% (source bnr-bulletin-jul-2026). Later, with term deposits at 4.5%: (0.47 x 0.5 + 0.53 x 4.5) x 0.9 after tax = 2.4%, minus 2.9% inflation = -0.5. Low: past years; term deposits paid 4.8 to 7.2% at the end of 2022 to 2025 while prices rose 5.8 to 12% a year (source eurostat-prices-2025). High: all in term deposits or state bonds."
     },
     {
+      "id": "rent.aviatiei",
+      "low": 118,
+      "mid": 142,
+      "high": 165,
+      "confidence": "estimate",
+      "source": "aviatiei-rent-2-rooms-2026",
+      "assumption": "a-life-place-adverts",
+      "note": "Median asking rent of two rooms in Aviației, 13 October 2026: 849 euros, from 439 flats, half between 700 and 1,000; in Bucharest 600 (source bucharest-rent-2-rooms-2026): 141.5%. The city average in the data, 593 euros, is also for two rooms, so about 840 euros. Check, another site: 760 (source vdi-aviatiei-2026) against 520 to 540 in the city (source vdi-bucharest-2026): 141 to 146%. This is the usual flat advertised there, mostly a newer one. Low, an older block, about 118%: asking prices per square metre are 3,000 euros in blocks from before 2000 and 3,602 in newer ones (source vdi-aviatiei-2026); 849 x 3,000 / 3,602 = 707, and 707 / 600 = 118%. High: a guide with 975 euros (source fluximobiliar-rents-2026) against 600 = 163%. Read in a search extract, not at the source: (source aviatiei-rent-2-rooms-2026) (source bucharest-rent-2-rooms-2026) (source vdi-aviatiei-2026) (source vdi-bucharest-2026) (source fluximobiliar-rents-2026)."
+    },
+    {
+      "id": "rent.obor",
+      "low": 80,
+      "mid": 87,
+      "high": 94,
+      "confidence": "estimate",
+      "source": "obor-rent-2026",
+      "note": "Same website, October 2026: two rooms in Obor 519 euros, in Bucharest 600 (source bucharest-rent-2-rooms-2026): 86.5%. Only 58 flats, so less sure than the others. Checks: 490 on a second site, from 81 adverts (source vdi-obor-2026), against 520 to 540 in the city (source vdi-bucharest-2026) = 91 to 94%, the high value; 515 on a third, from 78 adverts (source oferteimobiliare-obor-2026). Low: as far below the middle as the high is above. Read in a search extract, not at the source: (source obor-rent-2026) (source bucharest-rent-2-rooms-2026) (source vdi-obor-2026) (source vdi-bucharest-2026) (source oferteimobiliare-obor-2026)."
+    },
+    {
       "id": "rent.titan",
       "low": 85,
       "mid": 92,
       "high": 100,
       "confidence": "estimate",
       "source": "titan-rent-2-rooms-2026",
-      "note": "Same website, October 2026: two rooms in Titan 549 euros (source titan-rent-2-rooms-2026), in Bucharest 600 (source bucharest-rent-2-rooms-2026): 91.5%. The city average in the data, 593 euros, is also for two rooms (source storia-rent-2026), so Titan is about 545 euros. These are asking rents. Read in a search extract, not at the source: (source titan-rent-2-rooms-2026) (source bucharest-rent-2-rooms-2026)."
+      "note": "Same website, 7 October 2026: two rooms in Titan 549 euros, from 496 flats, half between 470 and 600; in Bucharest 600 (source bucharest-rent-2-rooms-2026): 91.5%. The city average in the data, 593 euros, is also for two rooms (source storia-rent-2026), so Titan is about 545 euros. Check, another site: 500 (source vdi-titan-2026) against 520 to 540 in the city (source vdi-bucharest-2026) = 93 to 96%. These are asking rents. Read in a search extract, not at the source: (source titan-rent-2-rooms-2026) (source bucharest-rent-2-rooms-2026) (source vdi-titan-2026) (source vdi-bucharest-2026)."
+    },
+    {
+      "id": "rent.berceni",
+      "low": 76,
+      "mid": 82,
+      "high": 91,
+      "confidence": "estimate",
+      "source": "berceni-rent-2-rooms-2026",
+      "note": "Same website, October 2026: two rooms in Berceni 490 euros, from 603 flats, half between 430 and 550; in Bucharest 600 (source bucharest-rent-2-rooms-2026): 81.7%. High: 475 on a second site, from 207 adverts (source vdi-berceni-2026), against 520 to 540 in the city (source vdi-bucharest-2026) = 88 to 91%. Low: no site gives less; set 6 points down, as wide as the gap for Titan. Read in a search extract, not at the source: (source berceni-rent-2-rooms-2026) (source bucharest-rent-2-rooms-2026) (source vdi-berceni-2026) (source vdi-bucharest-2026)."
+    },
+    {
+      "id": "rent.rahova",
+      "low": 72,
+      "mid": 80,
+      "high": 86,
+      "confidence": "estimate",
+      "source": "rahova-rent-2026",
+      "note": "Two rooms, rent there against the city, on four sites. Apartamente.org, October 2026, from 490 adverts: 499 / 600 (source bucharest-rent-2-rooms-2026) = 83%. VDI.ro, October, from only 17 adverts: 400 (source vdi-rahova-2026) / 520 to 540 (source vdi-bucharest-2026) = 74 to 77%. OferteImobiliare.ro, November, from 92 adverts: 470 (source oferteimobiliare-rahova-2026) / 630 (source oferteimobiliare-bucharest-2026) = 75%; its city figure is an average, not a median, so this is a little too low. Imospot, October, flats of all sizes, from 25 adverts: 430 / 575 (source imospot-rents-by-area-2026) = 75%. The first site is the measure for the other five; here the other three all lie clearly below it. Their average with it is 77%, and the middle value is halfway between 77 and 83. Low and high reach a few points past the four. Read in a search extract, not at the source: (source rahova-rent-2026) (source bucharest-rent-2-rooms-2026) (source vdi-rahova-2026) (source vdi-bucharest-2026) (source oferteimobiliare-rahova-2026) (source oferteimobiliare-bucharest-2026) (source imospot-rents-by-area-2026)."
+    },
+    {
+      "id": "rent.drumul-taberei",
+      "low": 71,
+      "mid": 78,
+      "high": 87,
+      "confidence": "estimate",
+      "source": "drumul-taberei-rent-2-rooms-2026",
+      "note": "Same website, 13 October 2026: two rooms in Drumul Taberei 470 euros, from 331 flats, half between 416 and 550; in Bucharest 600 (source bucharest-rent-2-rooms-2026): 78.3%. High: 450 on a second site, from 88 adverts (source vdi-drumul-taberei-2026), against 520 to 540 in the city (source vdi-bucharest-2026) = 83 to 87%. Low: 410 for flats of all sizes on a third site, against 575 in the city (source imospot-rents-by-area-2026) = 71%. Read in a search extract, not at the source: (source drumul-taberei-rent-2-rooms-2026) (source bucharest-rent-2-rooms-2026) (source vdi-drumul-taberei-2026) (source vdi-bucharest-2026) (source imospot-rents-by-area-2026)."
     },
     {
       "id": "rent.family",
@@ -583,13 +649,59 @@
       "note": "Three rooms against two in Bucharest: 700 / 550 = +27% in adverts (source imospot-rents-2026); 1,050 / 720 = +46% in the better areas (source eurostat-city-rents-2026). Titan: 600 / 549 = +9%, from only 17 adverts (source vdi-titan-2026). The middle one is used. Read in a search extract, not at the source: (source imospot-rents-2026) (source vdi-titan-2026)."
     },
     {
-      "id": "home.price",
+      "id": "price.aviatiei",
+      "low": 160000,
+      "mid": 192000,
+      "high": 210000,
+      "confidence": "estimate",
+      "source": "apartamente-areas-dec-2026",
+      "assumption": "a-life-place-adverts",
+      "note": "Median asking price of a two-room flat in Aviației, 28 December 2026: 199,650 euros, from 257 flats (source apartamente-areas-dec-2026). Flats sell about 3.6% below the last asking price (source flat-negotiation-2025): 199,650 x 0.964 = 192,500. This is the usual flat advertised there, mostly a newer one. Low, an older block: prices per square metre are 3,000 euros in blocks from before 2000 and 3,602 in newer ones (source vdi-aviatiei-2026); 192,500 x 3,000 / 3,602 = 160,300. Checks: 198,440 on the same site in October (source aviatiei-price-2026) x 0.964 = 191,300; 185,000 on another site, from 55 adverts (source vdi-aviatiei-2026), x 0.964 = 178,300. High: 9% up. Read in a search extract, not at the source: (source apartamente-areas-dec-2026) (source aviatiei-price-2026) (source vdi-aviatiei-2026) (source flat-negotiation-2025)."
+    },
+    {
+      "id": "price.obor",
+      "low": 96000,
+      "mid": 116000,
+      "high": 127000,
+      "confidence": "estimate",
+      "source": "apartamente-areas-dec-2026",
+      "note": "Median asking price of a two-room flat in Obor, 28 December 2026: 119,900 euros, from only 83 flats (source apartamente-areas-dec-2026). After bargaining (source flat-negotiation-2025): 119,900 x 0.964 = 115,600. Checks: 120,000 from 17 adverts in October (source vdi-obor-2026) x 0.964 = 115,700; 110,000 from 59 offers in November (source oferteimobiliare-obor-2026) x 0.964 = 106,000. Low: the average for the wider area of Colentina and Obor, June 2026, 99,900 (source economica-prices-by-area-2026) x 0.964 = 96,300. High: 10% up. Read in a search extract, not at the source: (source apartamente-areas-dec-2026) (source vdi-obor-2026) (source oferteimobiliare-obor-2026) (source economica-prices-by-area-2026) (source flat-negotiation-2025)."
+    },
+    {
+      "id": "price.titan",
       "low": 98000,
-      "mid": 106000,
+      "mid": 108000,
       "high": 118000,
       "confidence": "estimate",
-      "source": "titan-price-2-rooms-2026",
-      "note": "Median asking price of a two-room flat in Titan, October 2026: 109,900 euros (source titan-price-2-rooms-2026), 110,000 on another site (source vdi-titan-2026). Flats sell about 3.6% below the last asking price (source flat-negotiation-2025): 110,000 x 0.964 = 106,000. Check: 545 x 12 / 106,000 = 6.2% rent a year, the same as the 6.2% published for the city. Read in a search extract, not at the source: (source titan-price-2-rooms-2026) (source vdi-titan-2026) (source flat-negotiation-2025)."
+      "source": "apartamente-areas-dec-2026",
+      "note": "Median asking price of a two-room flat in Titan, 28 December 2026: 111,900 euros, from 401 flats (source apartamente-areas-dec-2026). After bargaining (source flat-negotiation-2025): 111,900 x 0.964 = 107,900. Checks: 109,900 on the same site in October, from 709 flats (source titan-price-2-rooms-2026), x 0.964 = 105,900; 110,000 on another site (source vdi-titan-2026) x 0.964 = 106,000. Rent for a year is 6.1% of the price (545 x 12 / 108,000), close to the 6.2% published for the city. Low and high: 9% down and up. Read in a search extract, not at the source: (source apartamente-areas-dec-2026) (source titan-price-2-rooms-2026) (source vdi-titan-2026) (source flat-negotiation-2025)."
+    },
+    {
+      "id": "price.berceni",
+      "low": 82000,
+      "mid": 98000,
+      "high": 108000,
+      "confidence": "estimate",
+      "source": "apartamente-areas-dec-2026",
+      "note": "Median asking price of a two-room flat in Berceni, 28 December 2026: 101,519 euros, from 553 flats (source apartamente-areas-dec-2026). After bargaining (source flat-negotiation-2025): 101,519 x 0.964 = 97,900. Less sure than the others: on 5 October the same site had 88,900, from 894 flats (source berceni-price-2-rooms-2026), x 0.964 = 85,700. That is 14% in under three months, against 2% in Titan and 4% in the city (115,434 to 120,000) (source bucharest-price-2-rooms-2026), with far fewer flats, so probably other flats are on sale rather than the same ones at a higher price. Low: 85,000 on another site, from 84 adverts in October (source vdi-berceni-2026), x 0.964 = 81,900. High: 10% up. Read in a search extract, not at the source: (source apartamente-areas-dec-2026) (source berceni-price-2-rooms-2026) (source vdi-berceni-2026) (source bucharest-price-2-rooms-2026) (source flat-negotiation-2025)."
+    },
+    {
+      "id": "price.rahova",
+      "low": 74000,
+      "mid": 94000,
+      "high": 104000,
+      "confidence": "estimate",
+      "source": "apartamente-areas-dec-2026",
+      "note": "Median asking price of a two-room flat in Rahova, 28 December 2026: 98,000 euros, from 272 flats (source apartamente-areas-dec-2026). After bargaining (source flat-negotiation-2025): 98,000 x 0.964 = 94,500. Checks: 93,000 on the same site in October, from 491 flats (source rahova-price-2-rooms-2026), x 0.964 = 89,700; 92,900 on another site, from 131 adverts in November (source vdi-rahova-price-2026), x 0.964 = 89,600; the average for Rahova and Sebastian, June 2026, 99,700 (source economica-prices-by-area-2026) x 0.964 = 96,100. Low: 77,000 on one more site, from 81 offers (source oferteimobiliare-rahova-2026), x 0.964 = 74,200. High: 10% up. Read in a search extract, not at the source: (source apartamente-areas-dec-2026) (source rahova-price-2-rooms-2026) (source vdi-rahova-price-2026) (source economica-prices-by-area-2026) (source oferteimobiliare-rahova-2026) (source flat-negotiation-2025)."
+    },
+    {
+      "id": "price.drumul-taberei",
+      "low": 92000,
+      "mid": 101000,
+      "high": 111000,
+      "confidence": "estimate",
+      "source": "apartamente-areas-dec-2026",
+      "note": "Median asking price of a two-room flat in Drumul Taberei, 28 December 2026: 105,000 euros, from 362 flats (source apartamente-areas-dec-2026). After bargaining (source flat-negotiation-2025): 105,000 x 0.964 = 101,200. Checks: 103,900 on the same site on 8 November, from 447 flats (source drumul-taberei-price-2-rooms-2026), x 0.964 = 100,200; 99,900 on another site, from 107 adverts in October (source vdi-drumul-taberei-2026), x 0.964 = 96,300. Low and high: 9% down and 10% up. Read in a search extract, not at the source: (source apartamente-areas-dec-2026) (source drumul-taberei-price-2-rooms-2026) (source vdi-drumul-taberei-2026) (source flat-negotiation-2025)."
     },
     {
       "id": "home.family",
@@ -713,44 +825,134 @@
       "note": "Payments up to 40% of net income (source bnr-loan-limits-2019) for five years (source bnr-consumer-loan-years) at 10.59% a year (source bnr-bulletin-jul-2026): 0.40 x 46.4 = 18.6 months of net income, rounded to 18. Usual size: 16,500 euros in Romania in 2026 (source consumer-loan-size-2026) / 1,102 of average net pay = 15 months; Bucharest 18,600 / 1,402 = 13. Low: what a careful bank lends. High: several loans, or limits exceeded, which banks may do for up to 15% of new loans. Read in a search extract, not at the source: (source bnr-loan-limits-2019) (source bnr-consumer-loan-years) (source consumer-loan-size-2026)."
     },
     {
-      "id": "illness.under30",
-      "low": 0.1,
-      "mid": 0.25,
-      "high": 0.45,
+      "id": "commute.aviatiei",
+      "low": -13,
+      "mid": -6,
+      "high": 1,
       "confidence": "estimate",
-      "source": "eurostat-limits-ro-2025",
+      "source": "tpbi-timetable-2026",
+      "assumption": "a-life-place-commute",
+      "note": "Calculated, no survey by neighbourhood was found. From home to the jobs people there would reach: 33.0 minutes by public transport or on foot and 28.5 by car; for the whole city 38.4 and 34.9. With 60% of trips by the first and 40% by car (source wiki-modal-share-2026): 0.6 x 33.0 + 0.4 x 28.5 = 31.2, against 37.0 for the city: -5.8. That is -5.4 by public transport or on foot and -6.4 by car. The office districts of Floreasca and Pipera are next to it. Of the six it depends most on the kind of job: an office worker gains far more than someone in a school or a shop. Depending on where the jobs are taken to be, it is -4.8 (staff by sector where the firm is registered), -12.1 (only the large office districts) or +1.0 (shops, schools, clinics and offices on the map). The 37 minutes come from a survey of Bucharest and Ilfov together (source sdworx-commute-2026)."
+    },
+    {
+      "id": "commute.obor",
+      "low": -9,
+      "mid": -5,
+      "high": -3,
+      "confidence": "estimate",
+      "source": "tpbi-timetable-2026",
+      "assumption": "a-life-place-commute",
+      "note": "Calculated, no survey by neighbourhood was found. From home to the jobs people there would reach: 34.1 minutes by public transport or on foot and 28.4 by car; for the whole city 38.4 and 34.9. With 60% of trips by the first and 40% by car (source wiki-modal-share-2026): 0.6 x 34.1 + 0.4 x 28.4 = 31.8, against 37.0 for the city: -5.2. That is -4.3 by public transport or on foot and -6.5 by car. It is close to the centre, with metro and many trams, so the result hardly depends on where the jobs are. Depending on where the jobs are taken to be, it is -5.0 (staff by sector where the firm is registered), -4.9 (only the large office districts) or -5.5 (shops, schools, clinics and offices on the map). The 37 minutes come from a survey of Bucharest and Ilfov together (source sdworx-commute-2026)."
+    },
+    {
+      "id": "commute.titan",
+      "low": -1,
+      "mid": 2,
+      "high": 6,
+      "confidence": "estimate",
+      "source": "tpbi-timetable-2026",
+      "assumption": "a-life-place-commute",
+      "note": "Calculated, no survey by neighbourhood was found. From home to the jobs people there would reach: 39.4 minutes by public transport or on foot and 37.7 by car; for the whole city 38.4 and 34.9. With 60% of trips by the first and 40% by car (source wiki-modal-share-2026): 0.6 x 39.4 + 0.4 x 37.7 = 38.7, against 37.0 for the city: +1.7. That is +1.0 by public transport or on foot and +2.8 by car. The jobs are 5.7 km away in a straight line on average, against 5.2 for the city. Depending on where the jobs are taken to be, it is +0.3 (staff by sector where the firm is registered), +5.6 (only the large office districts) or -0.1 (shops, schools, clinics and offices on the map). The 37 minutes come from a survey of Bucharest and Ilfov together (source sdworx-commute-2026)."
+    },
+    {
+      "id": "commute.berceni",
+      "low": 1,
+      "mid": 4,
+      "high": 8,
+      "confidence": "estimate",
+      "source": "tpbi-timetable-2026",
+      "assumption": "a-life-place-commute",
+      "note": "Calculated, no survey by neighbourhood was found. From home to the jobs people there would reach: 38.9 minutes by public transport or on foot and 43.1 by car; for the whole city 38.4 and 34.9. With 60% of trips by the first and 40% by car (source wiki-modal-share-2026): 0.6 x 38.9 + 0.4 x 43.1 = 40.6, against 37.0 for the city: +3.6. That is +0.5 by public transport or on foot and +8.2 by car. By public transport it is near the average, because of metro line M2; by car it is the longest of the six. Depending on where the jobs are taken to be, it is +3.3 (staff by sector where the firm is registered), +6.2 (only the large office districts) or +1.7 (shops, schools, clinics and offices on the map). The 37 minutes come from a survey of Bucharest and Ilfov together (source sdworx-commute-2026)."
+    },
+    {
+      "id": "commute.rahova",
+      "low": 1,
+      "mid": 5,
+      "high": 8,
+      "confidence": "estimate",
+      "source": "tpbi-timetable-2026",
+      "assumption": "a-life-place-commute",
+      "note": "Calculated, no survey by neighbourhood was found. From home to the jobs people there would reach: 46.6 minutes by public transport or on foot and 34.1 by car; for the whole city 38.4 and 34.9. With 60% of trips by the first and 40% by car (source wiki-modal-share-2026): 0.6 x 46.6 + 0.4 x 34.1 = 41.6, against 37.0 for the city: +4.6. That is +8.2 by public transport or on foot and -0.8 by car. There is no metro. Tram 32 takes 21 to 23 minutes to Piata Unirii in the timetable (source tpbi-timetable-2026); going further by metro means changing there. By car it is a little shorter than the city average. Depending on where the jobs are taken to be, it is +3.8 (staff by sector where the firm is registered), +6.4 (only the large office districts) or +3.5 (shops, schools, clinics and offices on the map). The 37 minutes come from a survey of Bucharest and Ilfov together (source sdworx-commute-2026)."
+    },
+    {
+      "id": "commute.drumul-taberei",
+      "low": 1,
+      "mid": 3,
+      "high": 6,
+      "confidence": "estimate",
+      "source": "tpbi-timetable-2026",
+      "assumption": "a-life-place-commute",
+      "note": "Calculated, no survey by neighbourhood was found. From home to the jobs people there would reach: 41.4 minutes by public transport or on foot and 37.9 by car; for the whole city 38.4 and 34.9. With 60% of trips by the first and 40% by car (source wiki-modal-share-2026): 0.6 x 41.4 + 0.4 x 37.9 = 40.0, against 37.0 for the city: +3.0. That is +3.0 by public transport or on foot and +3.0 by car. Metro line M5 takes 13 minutes from Raul Doamnei to Eroilor in the timetable (source tpbi-timetable-2026). The line ends there, so going further means changing. Depending on where the jobs are taken to be, it is +2.3 (staff by sector where the firm is registered), +3.6 (only the large office districts) or +2.9 (shops, schools, clinics and offices on the map). The 37 minutes come from a survey of Bucharest and Ilfov together (source sdworx-commute-2026)."
+    },
+    {
+      "id": "illness.under30",
+      "low": 0.02,
+      "mid": 0.08,
+      "high": 0.35,
+      "confidence": "estimate",
+      "source": "eurostat-limits-cities-ro-2025",
       "assumption": "a-life-illness",
-      "note": "Net new cases, set so that yearly rates run from 16 to old age give Romania's real share of people limited by health (source eurostat-limits-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 6.3, 8.5, 17.3, 39.3, 66.8 and 85.6% in 2023; 1.5, 3.2, 8.0, 24.3, 50.2 and 69.9% in 2025, after the survey changed in 2024. The middle aims between the two and gives 3.9, 6.7, 15, 32, 59 and 77%. Low fits 2025, high fits 2023."
+      "note": "Net new cases, set so that yearly rates run from 16 to old age, deaths left aside, give the real share of people limited by health in Romania's cities (source eurostat-limits-cities-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 3.6, 5.3, 13.4, 35.7, 63.4 and 86.8% in 2023; 0.7, 1.8, 5.8, 22.0, 47.6 and 63.6% in 2025, after the survey changed in 2024. The middle aims halfway and gives 2.2, 3.5, 11, 27, 55 and 72%, starting with 1.0% at 16, set from the halfway 1.35% at 16-24. Over the ages of Bucharest-Ilfov (source eurostat-population-bucharest-2025) that is 2.7, 17.7 and 63.0% at 18-44, 45-64 and 65 and over. Low fits the cities in 2025, starting with 0.5%. High fits the whole country in 2023 (source eurostat-limits-ro-2025)."
     },
     {
       "id": "illness.30to44",
-      "low": 0.15,
-      "mid": 0.3,
-      "high": 0.45,
+      "low": 0.1,
+      "mid": 0.15,
+      "high": 0.25,
       "confidence": "estimate",
-      "source": "eurostat-limits-ro-2025",
+      "source": "eurostat-limits-cities-ro-2025",
       "assumption": "a-life-illness",
-      "note": "Net new cases, set so that yearly rates run from 16 to old age give Romania's real share of people limited by health (source eurostat-limits-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 6.3, 8.5, 17.3, 39.3, 66.8 and 85.6% in 2023; 1.5, 3.2, 8.0, 24.3, 50.2 and 69.9% in 2025, after the survey changed in 2024. The middle aims between the two and gives 3.9, 6.7, 15, 32, 59 and 77%. Low fits 2025, high fits 2023."
+      "note": "Net new cases, set so that yearly rates run from 16 to old age, deaths left aside, give the real share of people limited by health in Romania's cities (source eurostat-limits-cities-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 3.6, 5.3, 13.4, 35.7, 63.4 and 86.8% in 2023; 0.7, 1.8, 5.8, 22.0, 47.6 and 63.6% in 2025, after the survey changed in 2024. The middle aims halfway and gives 2.2, 3.5, 11, 27, 55 and 72%, starting with 1.0% at 16, set from the halfway 1.35% at 16-24. Over the ages of Bucharest-Ilfov (source eurostat-population-bucharest-2025) that is 2.7, 17.7 and 63.0% at 18-44, 45-64 and 65 and over. Low fits the cities in 2025, starting with 0.5%. High fits the whole country in 2023 (source eurostat-limits-ro-2025)."
     },
     {
       "id": "illness.45to59",
-      "low": 1.35,
-      "mid": 1.8,
-      "high": 2.3,
+      "low": 1.25,
+      "mid": 1.75,
+      "high": 2.6,
       "confidence": "estimate",
-      "source": "eurostat-limits-ro-2025",
+      "source": "eurostat-limits-cities-ro-2025",
       "assumption": "a-life-illness",
-      "note": "Net new cases, set so that yearly rates run from 16 to old age give Romania's real share of people limited by health (source eurostat-limits-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 6.3, 8.5, 17.3, 39.3, 66.8 and 85.6% in 2023; 1.5, 3.2, 8.0, 24.3, 50.2 and 69.9% in 2025, after the survey changed in 2024. The middle aims between the two and gives 3.9, 6.7, 15, 32, 59 and 77%. Low fits 2025, high fits 2023."
+      "note": "Net new cases, set so that yearly rates run from 16 to old age, deaths left aside, give the real share of people limited by health in Romania's cities (source eurostat-limits-cities-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 3.6, 5.3, 13.4, 35.7, 63.4 and 86.8% in 2023; 0.7, 1.8, 5.8, 22.0, 47.6 and 63.6% in 2025, after the survey changed in 2024. The middle aims halfway and gives 2.2, 3.5, 11, 27, 55 and 72%, starting with 1.0% at 16, set from the halfway 1.35% at 16-24. Over the ages of Bucharest-Ilfov (source eurostat-population-bucharest-2025) that is 2.7, 17.7 and 63.0% at 18-44, 45-64 and 65 and over. Low fits the cities in 2025, starting with 0.5%. High fits the whole country in 2023 (source eurostat-limits-ro-2025)."
     },
     {
       "id": "illness.60plus",
-      "low": 4.8,
-      "mid": 5.7,
-      "high": 7.1,
+      "low": 4.25,
+      "mid": 5.2,
+      "high": 6.9,
       "confidence": "estimate",
-      "source": "eurostat-limits-ro-2025",
+      "source": "eurostat-limits-cities-ro-2025",
       "assumption": "a-life-illness",
-      "note": "Net new cases, set so that yearly rates run from 16 to old age give Romania's real share of people limited by health (source eurostat-limits-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 6.3, 8.5, 17.3, 39.3, 66.8 and 85.6% in 2023; 1.5, 3.2, 8.0, 24.3, 50.2 and 69.9% in 2025, after the survey changed in 2024. The middle aims between the two and gives 3.9, 6.7, 15, 32, 59 and 77%. Low fits 2025, high fits 2023."
+      "note": "Net new cases, set so that yearly rates run from 16 to old age, deaths left aside, give the real share of people limited by health in Romania's cities (source eurostat-limits-cities-ro-2025). That share, at 25-34, 35-44, 45-54, 55-64, 65-74 and 75-84: 3.6, 5.3, 13.4, 35.7, 63.4 and 86.8% in 2023; 0.7, 1.8, 5.8, 22.0, 47.6 and 63.6% in 2025, after the survey changed in 2024. The middle aims halfway and gives 2.2, 3.5, 11, 27, 55 and 72%, starting with 1.0% at 16, set from the halfway 1.35% at 16-24. Over the ages of Bucharest-Ilfov (source eurostat-population-bucharest-2025) that is 2.7, 17.7 and 63.0% at 18-44, 45-64 and 65 and over. Low fits the cities in 2025, starting with 0.5%. High fits the whole country in 2023 (source eurostat-limits-ro-2025)."
+    },
+    {
+      "id": "illness.now18to44",
+      "low": 1,
+      "mid": 2.5,
+      "high": 6,
+      "confidence": "estimate",
+      "source": "eurostat-limits-cities-ro-2025",
+      "assumption": "a-life-illness-now",
+      "note": "Same question as the yearly rates: limited for at least six months by a health problem, somewhat or severely. Bucharest is not published alone, so Romania's cities stand in (source eurostat-limits-cities-ro-2025). Cities, 16-44: 3.9% in 2023, 1.1% in 2025, after the survey changed in 2024; halfway 2.5. The whole country: 6.1% and 2.1% (source eurostat-limits-ro-2025), halfway 4.1. Low: cities in 2025. High: the country in 2023. Check: the yearly rates added up from 16, over the ages of Bucharest-Ilfov (source eurostat-population-bucharest-2025), give 2.7% (1.2% with the low rates, 6.2% with the high ones). No figure for 18-44 is published. So few people are limited at this age that the figure rests on a small number of answers."
+    },
+    {
+      "id": "illness.now45to64",
+      "low": 12.5,
+      "mid": 17.8,
+      "high": 27,
+      "confidence": "estimate",
+      "source": "eurostat-limits-cities-ro-2025",
+      "assumption": "a-life-illness-now",
+      "note": "Same question as the yearly rates: limited for at least six months by a health problem, somewhat or severely. Bucharest is not published alone, so Romania's cities stand in (source eurostat-limits-cities-ro-2025). Cities, 45-64: 23.0% in 2023, 12.6% in 2025, after the survey changed in 2024; halfway 17.8. The whole country: 27.2% and 15.5% (source eurostat-limits-ro-2025), halfway 21.4. Low: cities in 2025. High: the country in 2023. Check: the yearly rates added up from 16, over the ages of Bucharest-Ilfov (source eurostat-population-bucharest-2025), give 17.7% (12.5% with the low rates, 27.0% with the high ones). Inside the group it runs from about 4% at 45 to 41% at 64."
+    },
+    {
+      "id": "illness.now65plus",
+      "low": 54,
+      "mid": 63,
+      "high": 75,
+      "confidence": "estimate",
+      "source": "eurostat-limits-cities-ro-2025",
+      "assumption": "a-life-illness-now",
+      "note": "Same question as the yearly rates: limited for at least six months by a health problem, somewhat or severely. Bucharest is not published alone, so Romania's cities stand in (source eurostat-limits-cities-ro-2025). Cities, 65 and over: 71.8% in 2023, 54.1% in 2025, after the survey changed in 2024; halfway 63.0. The whole country: 74.8% and 59.2% (source eurostat-limits-ro-2025), halfway 67.0. Low: cities in 2025. High: the country in 2023. Check: the yearly rates added up from 16, over the ages of Bucharest-Ilfov (source eurostat-population-bucharest-2025), give 63.0% (54.0% with the low rates, 75.0% with the high ones). Only 10.4% and 5.3% are severely limited. People in care homes are not asked. Inside the group it runs from about 44% at 65 to 81% at 85."
     },
     {
       "id": "illness.women",
@@ -789,6 +991,26 @@
       "source": "garcia-gomez-2013",
       "assumption": "a-life-illness-work",
       "note": "Fewer people have a job after a sudden hospital stay in the Netherlands: 7 points, with no recovery later (source garcia-gomez-2013). Low: 3 points by the next interview after a new long-term disease in Ireland, people over 50 (source tilda-shocks-2026). High: 15 points more early exit from work with severe disease, Europeans from 55 up (source share-chronic-exit-2026). In Romania 51% of people with some limits work, 74% of those without (source ro-disability-strategy-2022), but part of that gap was there before the illness. Read in a search extract, not at the source: all figures here."
+    },
+    {
+      "id": "death.illUnder65",
+      "low": 1.9,
+      "mid": 2.5,
+      "high": 3.5,
+      "confidence": "estimate",
+      "source": "gali-review-2018",
+      "assumption": "a-life-illness-death",
+      "note": "Three routes. One, the same question as our illness, Belgium, ten years: 1.8 times the deaths when somewhat limited and 3.0 when severely, age, sex and social position taken into account (source gali-review-2018); at Romania's mix, 85% to 15% (source eurostat-limits-ro-2025), 1.98 at all ages. That study found no clear pattern by age and no significant effect at 15 to 49 (source gali-mortality-belgium-2015). Two, Dutch men of 55: 1.87 with a mild disability, 5.21 when it limits moving about, 7.85 for washing and dressing (source disability-mortality-netherlands-2011); 88% mild gives 2.3 to 2.6. Three, Spain: 2.22 under 65 and 1.49 from 65, so 1.22 / 0.49 = 2.5 times the extra risk (source gali-mortality-spain-2024), but for severe limits only. With 18% of deaths from 15 up under 65 in Belgium then (source eurostat-deaths-belgium-2008): 0.98 / (0.82 + 0.18 x 2.5) = 0.77 extra from 65 and 1.93 under 65, so 2.9. Middle: 2.5, inside the second route. Low: Dutch mild cases only. High: half mild, half limited in moving, 3.5. The Dutch disability is stricter than ours, which raises the ratio; the Spanish figures also take out other health measures, which lowers it. The age results of the Belgian study were read at the source by a second reader; the rest, except Eurostat, was read in search extracts, not at the source."
+    },
+    {
+      "id": "death.ill65plus",
+      "low": 1.4,
+      "mid": 1.8,
+      "high": 2.2,
+      "confidence": "estimate",
+      "source": "gali-review-2018",
+      "assumption": "a-life-illness-death",
+      "note": "Same question as our illness, Belgium, ten years: 1.8 times the deaths when somewhat limited and 3.0 when severely, age, sex and social position taken into account (source gali-review-2018). At Romania's mix from 65, 85% to 15% (source eurostat-limits-ro-2025), 1.98 at all ages. In Spain the extra risk under 65 is 2.5 times that from 65, for severe limits only (source gali-mortality-spain-2024); if that holds for all, 0.77 is left from 65: 1.8. Compare: 1.7 for disabled Americans of 85 and over (source disability-mortality-us-2024). Low: Spain at all ages, 1.27 and 2.04, 0.85 x 1.27 + 0.15 x 2.04 = 1.39; other health measures are taken out there, so this is too low for us. High: no fall with age and England's 'more than twice' at 30 to 100, compared at the same ages (source health-foundation-disability-deaths), 2.2. People in care homes are mostly missing, which lowers the ratio. Read in search extracts, not at the source: all but the Eurostat figures."
     },
     {
       "id": "death.man18to29",
