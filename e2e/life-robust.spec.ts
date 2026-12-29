@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { expectNoHorizontalScroll, watchErrors } from './checks';
+import { expectHeadingsInOrder, expectNoHorizontalScroll, expectTouchTargets, watchErrors } from './checks';
 import { useTestLife } from './life-data';
 import { live, without3d } from './life-session';
 
@@ -81,6 +81,26 @@ test('nothing entered is stored or sent, and what an older or broken save left b
   await page.reload();
   await expect(button(page, 'Create your character')).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test('the amounts in a reason why something is not possible can be traced', async ({ page }, info) => {
+  await without3d(page);
+  await live(page, { year: 2026 });
+  await suggested(page);
+  await button(page, /^All other changes/).click();
+  const where = page.locator('.change--no').getByRole('button', { name: /^Where does this come from\? / });
+  await expect(where.first()).toBeVisible();
+  await where.first().press('Enter');
+  const dialog = page.getByRole('dialog', { name: 'Where does this come from?' });
+  await expect(dialog.getByRole('heading', { name: 'Numbers about people' })).toBeVisible();
+  await expect(dialog.locator('.lifenum__row').first()).toContainText(/Source:|Assumption:/);
+  await page.keyboard.press('Escape');
+  await expect(where.first()).toBeFocused();
+  await where.first().scrollIntoViewIfNeeded();
+  await expectTouchTargets(page);
+  await expectNoHorizontalScroll(page);
+  await expectHeadingsInOrder(page);
+  await page.screenshot({ path: info.outputPath(`reasons-${info.project.name}.png`) });
 });
 
 /** Answers in the order of the questions; a number is an age, a list is the children's ages. */

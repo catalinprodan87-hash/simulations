@@ -253,6 +253,65 @@ describe('play', () => {
   });
 });
 
+describe('a replay', () => {
+  const choices = { 2026: 'sell', 2029: 'raise', 2031: 'raise' } as const;
+  const replayed = async () => {
+    // A tenant cannot sell: that choice comes along and is told as not possible.
+    const life = await live({ home: 'rent' }, 'abc', { year: 2040, stage: 'end', choices, notes: { 2030: 'adopt a cat' } });
+    press('Replay in Managed Transition');
+    return { life, managed: testContext('managed') };
+  };
+
+  it('shows a choice as chosen only when its year comes, and lets it be changed or kept', async () => {
+    const { life, managed } = await replayed();
+    expect(getSession(ID)).toMatchObject({ year: 2026, future: 'managed', life, choices });
+    expect(screen.getByText(/Your changes from before come along/)).toBeInTheDocument();
+    press('Next year');
+    expect(screen.getByText('Sell your flat and rent').closest('p')).toHaveTextContent('Your change in 2026: Sell your flat and rent. Not possible.');
+    expect(screen.queryByText(/Your changes from before come along/)).toBeNull();
+    for (const y of [2027, 2028]) {
+      expect(year()).toBe(y);
+      expect(button('Better job')).toHaveAttribute('aria-pressed', 'false');
+      press('Next year');
+    }
+    expect(button('Better job')).toHaveAttribute('aria-pressed', 'true');
+    press('Next year');
+    expect(screen.getByText('Look for a better-paid job').closest('p')).toHaveTextContent('Your change in 2029: Look for a better-paid job.');
+    press('Next year');
+    expect(screen.getByText('adopt a cat').closest('p')).toHaveTextContent('In 2030 you wrote: adopt a cat.');
+    // The next one still waits; taken back now, it never happens, and the earlier ones stay.
+    expect(button('Better job')).toHaveAttribute('aria-pressed', 'true');
+    press('Nothing');
+    press('Next year');
+    expect(screen.queryByText('Look for a better-paid job')).toBeNull();
+    expect(getSession(ID).choices).toEqual({ 2026: 'sell', 2029: 'raise' });
+    const [here] = liveTo(life, managed, { 2026: 'sell', 2029: 'raise' }, 2032).slice(-1);
+    for (const e of here.events) expect(screen.getAllByText(e.text).length).toBeGreaterThan(0);
+  });
+
+  it('Play brings the waiting choices in their years', async () => {
+    const { life, managed } = await replayed();
+    vi.useFakeTimers();
+    while (getSession(ID).stage === 'year') {
+      press('Play');
+      act(() => vi.advanceTimersByTime(PLAY_MS * 20));
+    }
+    expect(getSession(ID)).toMatchObject({ year: 2040, stage: 'end', choices, notes: { 2030: 'adopt a cat' } });
+    const became = liveTo(life, managed, choices, 2040).filter((r) => r.action).map((r) => [r.view.year - 1, r.action!.id]);
+    expect(became).toEqual([[2026, 'sell'], [2029, 'raise'], [2031, 'raise']]);
+    expect(screen.getAllByText(/^You chose: /)).toHaveLength(3);
+  });
+
+  it('looking back during a replay does not start or lose what waits', async () => {
+    await replayed();
+    press('Next year');
+    press('Look at 2026');
+    expect(within(screen.getByRole('region', { name: 'What you changed in 2026' })).getByText(/Sell your flat and rent/)).toBeInTheDocument();
+    press('Back to 2027');
+    expect(getSession(ID)).toMatchObject({ year: 2027, looking: undefined, choices });
+  });
+});
+
 describe('looking back', () => {
   it('shows an earlier year without letting it change, and comes back', async () => {
     await live({}, 'abc', { year: 2030, choices: { 2029: 'raise' }, notes: { 2029: 'adopt a cat' } });
