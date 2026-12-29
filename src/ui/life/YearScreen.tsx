@@ -17,7 +17,7 @@ import { LEVEL_NAMES } from '../labels';
 import { useMedia } from '../media';
 import { Events } from './Events';
 import type { ScreenProps } from './Game';
-import { LifeSheet, type SheetControl } from './LifeSheet';
+import { LifeSheet, rem, type SheetControl } from './LifeSheet';
 import { MapCard } from './MapCard';
 import { Suggestions } from './Suggestions';
 import { sinceStart, whoYouAre } from './lifeWords';
@@ -27,6 +27,8 @@ import { meterRefs } from './meterRefs';
 export const PLAY_MS = 2500;
 /** Beside the map there is a panel; on a phone held upright it is a sheet from below. */
 export const SIDE_QUERY = '(min-width: 768px), (min-width: 560px) and (max-height: 480px)';
+/** On a screen of fewer lines of text than this (large text, or zoomed in), the meters stand in the panel: over the map they would hide it. */
+const FEW_LINES = 22;
 
 type Props = ScreenProps & {
   /** "Where does this come from?" is open. */
@@ -124,14 +126,22 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
   // The map keeps its subject in the part that nothing covers.
   const hud = useRef<HTMLElement>(null);
   const [top, setTop] = useState(0);
+  const [low, setLow] = useState(false);
   useLayoutEffect(() => {
     const el = hud.current!;
-    const read = () => setTop(Math.round(el.getBoundingClientRect().height));
+    const read = () => {
+      setTop(Math.round(el.getBoundingClientRect().height));
+      setLow(window.innerHeight / rem() < FEW_LINES);
+    };
     read();
-    if (typeof ResizeObserver === 'undefined') return;
-    const watch = new ResizeObserver(read);
-    watch.observe(el);
-    return () => watch.disconnect();
+    window.addEventListener('resize', read);
+    // The bar also grows with the text.
+    const watch = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(read);
+    watch?.observe(el);
+    return () => {
+      window.removeEventListener('resize', read);
+      watch?.disconnect();
+    };
   }, []);
   const [taken, setTaken] = useState({ left: 0, bottom: 0 });
   useEffect(() => onInsets({ top, right: 0, ...taken }), [top, taken, onInsets]);
@@ -147,11 +157,29 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
     afterwards.current = () => heading.current?.focus({ preventScroll: true });
   };
 
+  /** One year further while looking back. At the year being lived the button goes away, so the year takes the focus. */
+  const further = () => {
+    if (shown + 1 === year) afterwards.current = () => heading.current?.focus({ preventScroll: true });
+    lookAt(simId, shown + 1);
+  };
+
+  const meters = (
+    <ul className="meters" aria-label="What matters to you" role="list">
+      {life.character.matters.map((m) => (
+        <Meter key={m} matter={m} view={view} start={records[0].view}
+          onOpen={(title, said) => {
+            const { refs, lines } = meterRefs(m, lived, life.character);
+            onWhere({ title, lines: [...said, ...lines], refs });
+          }} />
+      ))}
+    </ul>
+  );
+
   const what = shown === FIRST_YEAR ? 'Nothing has happened yet.' : record.events.map((e) => e.text).join(' ');
   return (
     <>
       <header className={`hud${side ? ' hud--side' : ''}`} ref={hud}>
-        <div className="hud__row">
+        <div className="hud__row" data-looking={looking !== undefined || undefined}>
           <button type="button" className="hud__step" aria-label={`Look at ${shown - 1}`} aria-disabled={shown === FIRST_YEAR}
             onClick={() => {
               if (shown === FIRST_YEAR) return;
@@ -164,7 +192,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
             {shown}<span className="visually-hidden">, {world.title}</span>
           </h1>
           {looking !== undefined && (
-            <button type="button" className="hud__step" aria-label={`Look at ${shown + 1}`} onClick={() => lookAt(simId, shown + 1)}>
+            <button type="button" className="hud__step" aria-label={`Look at ${shown + 1}`} onClick={further}>
               ›
             </button>
           )}
@@ -177,15 +205,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
         <div className="hud__ticks" aria-hidden="true">
           {YEARS.map((y) => <i key={y} className={y === shown ? 'is-you' : y <= year ? 'is-lived' : undefined} />)}
         </div>
-        <ul className="meters" aria-label="What matters to you" role="list" data-many={life.character.matters.length > 2 || undefined}>
-          {life.character.matters.map((m) => (
-            <Meter key={m} matter={m} view={view} start={records[0].view}
-              onOpen={(title, said) => {
-                const { refs, lines } = meterRefs(m, lived, life.character);
-                onWhere({ title, lines: [...said, ...lines], refs });
-              }} />
-          ))}
-        </ul>
+        {!low && meters}
       </header>
       {/* Said once when the year changes; the words themselves stand in the panel. */}
       <p className="visually-hidden" role="status">{looking !== undefined ? 'Looking back. ' : ''}{shown}. {what}</p>
@@ -241,6 +261,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
               )}
               {stopped === shown && looking === undefined && <p className="game__small">Play stopped here. Press Play to go on.</p>}
             </section>
+            {low && meters}
 
             {looking !== undefined ? (
               <section aria-labelledby="year-chose">

@@ -38,6 +38,8 @@ export function Suggestions(props: SuggestionsProps) {
   return props.year < LAST_YEAR ? <Changes {...props} /> : null;
 }
 
+const NONE = 'No change clearly helps more lives than it hurts this year.';
+
 function Changes(props: SuggestionsProps) {
   const { life, contexts, future, choices, year, view, chosen, note, onChoose, onNote, onWhere } = props;
   const [answer, again] = useSuggestions(props, future);
@@ -57,15 +59,16 @@ function Changes(props: SuggestionsProps) {
     if (answer) setHeight(place.current?.offsetHeight || undefined);
   }, [answer]);
 
-  // Said once for a screen reader when the choice changes, not when the year does.
+  // Said once for a screen reader: how many suggestions a year has when they are there, and a choice when it changes.
   const [said, setSaid] = useState('');
-  const before = useRef({ key, chosen });
+  const before = useRef({ key, chosen, answer: undefined as typeof answer });
   useEffect(() => {
     const last = before.current;
-    before.current = { key, chosen };
-    if (last.key !== key) setSaid('');
-    else if (last.chosen !== chosen) setSaid(chosen ? `${actionTitle(chosen, view)}: starts next year.` : 'Nothing changes this year.');
-  }, [key, chosen, view]);
+    before.current = { key, chosen, answer };
+    if (last.key === key && last.chosen !== chosen) setSaid(chosen ? `${actionTitle(chosen, view)}: starts next year.` : 'Nothing changes this year.');
+    else if (answer && last.answer !== answer) setSaid('failed' in answer ? 'The 100 lives could not be calculated.' : answer.value.length ? `Suggestions for ${year}: ${answer.value.length}.` : NONE);
+    else if (last.key !== key) setSaid('');
+  }, [key, chosen, view, answer, year]);
 
   return (
     <section className="changes" aria-labelledby="changes-title">
@@ -103,7 +106,7 @@ function Changes(props: SuggestionsProps) {
         </div>
       </div>
 
-      <div ref={place} className="changes__place" aria-busy={!answer} style={answer ? undefined : { minHeight: height }}>
+      <div ref={place} className="changes__place" tabIndex={-1} aria-busy={!answer} style={answer ? undefined : { minHeight: height }}>
         {!answer ? (
           <div className="changes__wait">
             <p>Trying every change on 100 lives like yours…</p>
@@ -113,10 +116,16 @@ function Changes(props: SuggestionsProps) {
         ) : 'failed' in answer ? (
           <p>
             The 100 lives could not be calculated.{' '}
-            <button type="button" className="change__link" onClick={again}>Try again</button>
+            <button type="button" className="change__link" onClick={() => {
+              // The button goes away with the message.
+              place.current?.focus();
+              again();
+            }}>
+              Try again
+            </button>
           </p>
         ) : suggested.length === 0 ? (
-          <p>No change clearly helps more lives than it hurts this year.</p>
+          <p>{NONE}</p>
         ) : (
           <ul className="changes__list">
             {suggested.map((s) => <SuggestedChange key={`${key} ${s.id}`} suggestion={s} of={props} />)}

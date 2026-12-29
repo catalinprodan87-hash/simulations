@@ -64,6 +64,8 @@ export function useSnapSheet({ initial, heights: heightsFor }: { initial: Snap; 
     /** Now, also while dragging. */
     height: dragHeight ?? heights[snap],
     heights,
+    /** Nothing larger is left. */
+    largest: heights[snap] === heights.full,
     dragging: dragHeight !== undefined,
     /** Everything the handle needs; it must be a button. */
     handle: {
@@ -74,7 +76,8 @@ export function useSnapSheet({ initial, heights: heightsFor }: { initial: Snap; 
       onLostPointerCapture: (e: Press) => finish(e, true),
       onClick: () => {
         if (performance.now() - dragEndedAt.current < CLICK_AFTER_DRAG_MS) return;
-        setSnap((s) => nextSnap(s));
+        // On a very low screen two sizes can be the same height: a press always changes something.
+        setSnap((s) => (heights[nextSnap(s)] === heights[s] ? nextSnap(nextSnap(s)) : nextSnap(s)));
       },
     },
   };

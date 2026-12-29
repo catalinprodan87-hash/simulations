@@ -148,6 +148,83 @@ export async function expectNoTextCutOff(page: Page, root = 'main') {
   expect(cut, 'text cut off').toEqual([]);
 }
 
+/** Every button and link that is in view can be pressed in its middle: nothing lies over it. */
+export async function expectNothingCovered(page: Page) {
+  const covered = await page.evaluate(() => {
+    const out: string[] = [];
+    for (const el of document.querySelectorAll<HTMLElement>('button, a[href], input, summary')) {
+      if (!el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) || el.closest('[inert]') || (el as HTMLButtonElement).disabled) continue;
+      const r = el.getBoundingClientRect();
+      const [x, y] = [r.left + r.width / 2, r.top + r.height / 2];
+      // Scrolled away inside its own box is not covered.
+      let away = !r.width || x < 0 || y < 0 || x >= innerWidth || y >= innerHeight;
+      for (let up = el.parentElement; up && !away; up = up.parentElement) {
+        const s = getComputedStyle(up);
+        if (s.overflowX === 'visible' && s.overflowY === 'visible') continue;
+        const b = up.getBoundingClientRect();
+        away = x < b.left || x > b.right || y < b.top || y > b.bottom;
+      }
+      if (away) continue;
+      const top = document.elementFromPoint(x, y);
+      if (top && !el.contains(top) && !top.contains(el)) out.push(`"${(el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 40)}" under ${top.tagName} ${top.className}`);
+    }
+    return out;
+  });
+  expect(covered, 'controls that something lies over').toEqual([]);
+}
+
+/** One h1, and no heading more than one level below the one before it. */
+export async function expectHeadingsInOrder(page: Page, root = 'body') {
+  const levels = await page.locator(root).evaluate((el) =>
+    [...el.querySelectorAll<HTMLElement>('h1, h2, h3, h4, h5, h6')].filter((h) => h.checkVisibility({ visibilityProperty: true })).map((h) => ({ level: Number(h.tagName[1]), text: h.textContent!.trim().slice(0, 40) })),
+  );
+  if (root === 'body') expect(levels.filter((h) => h.level === 1).length, 'h1 on the page').toBe(1);
+  expect(levels.filter((h, i) => i > 0 && h.level > levels[i - 1].level + 1), 'headings that skip a level').toEqual([]);
+}
+
+/** Text against what is painted behind it: 4.5 to 1, or 3 to 1 for large text (WCAG AA). Text over a picture is left out. */
+export async function expectContrast(page: Page) {
+  const poor = await page.evaluate(() => {
+    const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+    const read = (colour: string) => {
+      pen.clearRect(0, 0, 1, 1);
+      pen.fillStyle = colour;
+      pen.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = pen.getImageData(0, 0, 1, 1).data;
+      return { rgb: [r, g, b], a: a / 255 };
+    };
+    const light = (rgb: number[]) => {
+      const [r, g, b] = rgb.map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const over = (top: { rgb: number[]; a: number }, below: number[]) => below.map((v, i) => top.rgb[i] * top.a + v * (1 - top.a));
+    const out = new Set<string>();
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+      const el = node.parentElement!;
+      if (!node.textContent!.trim() || !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+      if (el.closest('.visually-hidden, :disabled, [aria-disabled="true"], script, style')) continue;
+      const fills = [];
+      let solid = false;
+      for (let up: HTMLElement | null = el; up && !solid; up = up.parentElement) {
+        const fill = read(getComputedStyle(up).backgroundColor);
+        if (fill.a > 0) fills.push(fill);
+        solid = fill.a === 1;
+      }
+      if (!solid) continue;
+      const behind = fills.reduceRight((below, fill) => over(fill, below), [255, 255, 255]);
+      const style = getComputedStyle(el);
+      const [hi, lo] = [light(over(read(style.color), behind)), light(behind)].sort((a, b) => b - a);
+      const ratio = (hi + 0.05) / (lo + 0.05);
+      const size = parseFloat(style.fontSize);
+      const large = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700);
+      if (ratio < (large ? 3 : 4.5)) out.add(`${ratio.toFixed(2)} "${node.textContent!.trim().slice(0, 40)}"`);
+    }
+    return [...out];
+  });
+  expect(poor, 'text with too little contrast').toEqual([]);
+}
+
 /** None of these parts lies over another one. */
 export async function expectApart(page: Page, selectors: string[]) {
   const over = await page.evaluate((all) => {

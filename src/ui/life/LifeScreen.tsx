@@ -11,6 +11,7 @@ import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from '../L
 import '../Explore.css';
 import { Create } from './Create';
 import { Game } from './Game';
+import { prepareMap } from './MapStage';
 
 export type Loaded = { sim: SimulationData; bundle: LifeBundle; contexts: Record<FutureId, LifeContext> };
 
@@ -56,6 +57,11 @@ export function LifeScreen() {
     if (part !== 'create') heading.current?.focus({ preventScroll: true });
     else document.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
   }, [part]);
+
+  // While the reader answers the questions there is time to fetch the map.
+  useEffect(() => {
+    if (loaded) prepareMap();
+  }, [loaded]);
 
   const life = session.life;
   const future = session.future;

@@ -157,6 +157,25 @@
   color: var(--on-you);
 }
 
+/* The fill alone is hard to tell from white for some eyes: a tick in dark ink says it too. Its room is always kept,
+   so choosing never moves the words. */
+.create__options .create__option {
+  position: relative;
+  padding-right: 32px;
+}
+
+.create__option[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 9px);
+  right: 12px;
+  width: 7px;
+  height: 13px;
+  border: solid currentColor;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
 .create__option:disabled {
   border-color: var(--soft);
   color: var(--mute);
@@ -373,6 +392,16 @@
     background: Highlight;
     color: HighlightText;
     border-color: Highlight;
+  }
+
+  .create__option[aria-pressed='true']:hover {
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+
+  .create__band {
+    border: 2px solid ButtonText;
   }
 
   .create__progress i,

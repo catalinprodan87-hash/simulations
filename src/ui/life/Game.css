@@ -13,6 +13,8 @@
   position: fixed;
   inset: 0;
   overflow: hidden;
+  /* Its height is counted in lines of text below, so that a small phone and large text get the same short bar. */
+  container: game / size;
 }
 
 :where(.game) p,
@@ -112,7 +114,8 @@
   top: 0;
   right: 0;
   left: 0;
-  max-height: 58%;
+  /* The sheet takes the other 60% at most: the two never overlap. */
+  max-height: 40%;
   overflow: hidden auto;
   padding-top: env(safe-area-inset-top);
   background: var(--surface);
@@ -155,13 +158,18 @@
 }
 
 .hud__where {
-  flex: 1 1 5.25rem;
+  flex: 1 1 min(5.25rem, 20vw);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-width: 0;
+  /* A name breaks between its words, never inside one. */
+  min-width: min-content;
   padding: 4px 4px 4px 10px;
   line-height: 1.2;
+}
+
+.hud__where span {
+  white-space: nowrap;
 }
 
 .hud__where strong {
@@ -170,6 +178,12 @@
   font-weight: 800;
   line-height: 1.05;
   overflow-wrap: break-word;
+}
+
+/* Two arrows leave less room for the year. */
+.hud__row[data-looking] .hud__year {
+  padding-inline: 8px;
+  font-size: min(4.25rem, 13vw);
 }
 
 .hud__leave {
@@ -204,12 +218,21 @@
   overflow-x: auto;
   scrollbar-width: none;
   border-bottom: 2px solid var(--ink);
+  /* A shadow on the side where more of them are. The plain pieces scroll along and cover it at the end of the row. */
+  background:
+    linear-gradient(to right, var(--surface) 40%, transparent) left / 36px 100% local,
+    linear-gradient(to left, var(--surface) 40%, transparent) right / 36px 100% local,
+    linear-gradient(to right, color-mix(in srgb, var(--ink) 38%, transparent), transparent) left / 12px 100% scroll,
+    linear-gradient(to left, color-mix(in srgb, var(--ink) 38%, transparent), transparent) right / 12px 100% scroll,
+    var(--surface);
+  background-repeat: no-repeat;
 }
 
+/* A little over two fit on a phone, so that the third one is seen to go on. */
 .meter {
   flex: 1 1 0;
   display: flex;
-  min-width: min(9.5rem, 60vw);
+  min-width: clamp(8rem, 40vw, 9.5rem);
 }
 
 .meter + .meter {
@@ -362,6 +385,25 @@
 
 .hud--side {
   left: var(--panel);
+  max-height: 58%;
+}
+
+/* In the panel, on a screen too low for them above the map: one under the other, nothing to scroll sideways. */
+.lsheet__body > .meters {
+  flex: none;
+  flex-direction: column;
+  border-bottom: 0;
+  background: none;
+}
+
+.lsheet__body > .meters .meter {
+  max-width: none;
+  border-top: 1px solid var(--soft);
+  border-left: 0;
+}
+
+.lsheet__body > .meters button {
+  padding-inline: 0;
 }
 
 .year__who {
@@ -528,7 +570,7 @@
 /* ---- 2040 ---- */
 .game--end {
   display: grid;
-  grid-template: 'map' min(46vh, 26rem) 'page' auto / minmax(0, 1fr);
+  grid-template: 'map' clamp(176px, 46vh, 26rem) 'page' auto / minmax(0, 1fr);
 }
 
 .game--end .game__map {
@@ -539,6 +581,7 @@
 }
 
 .end {
+  container: end / inline-size;
   grid-area: page;
   position: relative;
   max-width: 44rem;
@@ -773,6 +816,13 @@ button.story-year__when {
   padding-top: 10px;
 }
 
+/* With large text the words go under their year. */
+@container end (max-width: 14rem) {
+  .story-year {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .story-run {
   border-top: 1px solid var(--soft);
 }
@@ -811,7 +861,7 @@ button.story-year__when {
 .game .end__replay {
   min-height: 48px;
   padding: 6px 16px;
-  border: 0;
+  border: 2px solid transparent;
   border-radius: 6px;
   background: var(--tone-fill);
   color: #fff;
@@ -865,12 +915,13 @@ button.story-year__when {
 
   .game .end__year {
     margin-top: 0;
-    font-size: 8rem;
+    font-size: min(8rem, 21vw);
   }
 }
 
-/* A phone on its side: every line of the bar counts. */
-@media (max-height: 480px) {
+/* A small phone, a phone on its side, or large text: every line of the bar counts. How a thing changed since 2026 is
+   then one tap away, and still read aloud. */
+@container game (max-height: 42rem) {
   .hud__row {
     min-height: 48px;
   }
@@ -879,16 +930,58 @@ button.story-year__when {
     font-size: min(3rem, 16vw);
   }
 
+  .hud__where {
+    padding: 4px 0 4px 6px;
+    font-size: var(--step--1);
+  }
+
   .hud__where strong {
-    font-size: 1.125rem;
+    font-size: min(1.125rem, 5.7vw);
+  }
+
+  .hud__leave {
+    padding: 0 6px 0 4px;
+  }
+
+  .hud .meter {
+    flex: 1 0 auto;
+    min-width: 0;
+    max-width: min(16rem, 78cqw);
+  }
+
+  .hud .meter button {
+    padding-block: 4px 5px;
+  }
+
+  .hud .meter__level {
+    display: none;
+  }
+
+  .hud .meter__more {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   .lsheet__foot {
     padding-block: 6px;
   }
 
+  .lsheet__body {
+    padding-bottom: 8px;
+  }
+
   .lsheet__foot button {
     min-height: 44px;
+  }
+}
+
+/* Large text on a narrow screen: the longer words take the wider button. */
+@container game (max-width: 16rem) {
+  .lsheet__foot button {
+    flex: 1 1 auto;
   }
 }
 
@@ -903,6 +996,11 @@ button.story-year__when {
   .hud__year,
   .end__year {
     border: 2px solid CanvasText;
+  }
+
+  .game .game__go,
+  .game .end__replay {
+    border-color: ButtonText;
   }
 
   .hud__ticks i,

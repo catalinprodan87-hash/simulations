@@ -192,7 +192,8 @@ export const MapLabels = forwardRef<LabelsHandle, Props>(function MapLabels({ it
             <span className="maplabel__pill">+{Math.max(1, listed.length)} more</span>
           </button>
           <p className="maplabels__credit" ref={credit}>
-            Map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">{attribution}</a>
+            <span>Map:</span>{' '}
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer"><span>{attribution}</span></a>
           </p>
         </div>
         {showing && (

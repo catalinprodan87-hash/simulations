@@ -14,6 +14,7 @@
 .changes h2,
 .changes h3,
 .changes h4,
+.changes h5,
 .changes ul {
   margin: 0;
 }
@@ -219,6 +220,11 @@
   color: var(--mute);
 }
 
+.change__result:focus,
+.changes__place:focus {
+  outline: none;
+}
+
 .tally {
   display: flex;
   flex-direction: column;
@@ -289,7 +295,7 @@
   border-top: 2px solid var(--soft);
 }
 
-.changes .change__more h4 {
+.changes .change__more :is(h4, h5) {
   font-size: var(--step-0);
   line-height: 1.25;
 }
@@ -307,7 +313,7 @@
   gap: 4px;
 }
 
-.change__list + h4 {
+.change__list + :is(h4, h5) {
   margin-top: 8px;
 }
 
@@ -456,7 +462,8 @@
 /* Forced colours drop fills: the patterns and the choice take system colours. */
 @media (forced-colors: active) {
   .change[data-chosen='true'] > .change__title,
-  .change__choose[aria-pressed='true'] {
+  .change__choose[aria-pressed='true'],
+  .change__choose[aria-pressed='true']:hover {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;

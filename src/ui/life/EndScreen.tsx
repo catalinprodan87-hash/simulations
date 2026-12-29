@@ -63,6 +63,7 @@ export function EndScreen(props: ScreenProps) {
   return (
     <>
       <div className="end">
+        <p className="visually-hidden" role="status">{waiting.hundred ? 'The 100 lives like yours are ready.' : waiting.failed ? 'The 100 lives could not be calculated.' : ''}</p>
         <p className="end__year" aria-hidden="true">{LAST_YEAR}</p>
         <h1 className="end__title" ref={heading} tabIndex={-1}>
           <span className="visually-hidden">{LAST_YEAR}.</span> {whoYouAre(now)}
@@ -124,7 +125,7 @@ export function EndScreen(props: ScreenProps) {
 
       {opened && (
         <Sheet title={`On the map in ${LAST_YEAR}`} onClose={onClose}>
-          <MapCard opened={opened} lived={lived} character={life.character} simId={simId} sim={sim} future={future} onWhere={onWhere} />
+          <MapCard inDialog opened={opened} lived={lived} character={life.character} simId={simId} sim={sim} future={future} onWhere={onWhere} />
         </Sheet>
       )}
     </>
@@ -234,7 +235,7 @@ const Strip = ({ below, same, above, of }: Place) => (
 
 function Lives({ hundred, failed }: Waiting) {
   if (failed) return <p>The 100 lives could not be calculated. The rest of this page does not need them.</p>;
-  if (!hundred) return <p className="lives__waiting" role="status">Living 100 lives like yours…</p>;
+  if (!hundred) return <p className="lives__waiting">Living 100 lives like yours…</p>;
   const { died, counts } = hundred;
   const living = 100 - died;
   const list: [number, string][] = [

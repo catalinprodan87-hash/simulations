@@ -25,19 +25,29 @@ type Props = {
   children: ReactNode;
 };
 
-const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+/** The height of a line of ordinary text: it follows the reader's own text size. */
+export const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+/** A strip of the map lower than this has no room for its labels and buttons, so it counts as covered. */
+const LEAST_MAP = 80;
+/** Half open, this much of the map stays in view where the screen allows it. */
+const ENOUGH_MAP = 120;
+
+/** The three heights of the sheet under a bar of `top` pixels, which it never covers. */
+export function sheetHeights(vh: number, top: number, line: number): Record<Snap, number> {
+  const full = Math.max(Math.round(vh * 0.6), vh - top);
+  const peek = Math.min(full, Math.round(vh * 0.4), Math.round(14 * line));
+  const half = Math.min(full, Math.round(vh * 0.52), vh - top - ENOUGH_MAP);
+  // Too low a screen for the map and a readable half at once: then it is the one or the other.
+  return { peek, half: half < peek ? full : half, full };
+}
 
 export const LifeSheet = forwardRef<SheetControl, Props>(function LifeSheet({ side, top, page, onTaken, onCover, onEscape, foot, children }, ref) {
   const box = useRef<HTMLElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const bodyId = useId();
-  const { snap, setSnap, height, heights, dragging, handle } = useSnapSheet({
+  const { snap, setSnap, height, heights, largest, dragging, handle } = useSnapSheet({
     initial: 'half',
-    heights: (vh) => {
-      const full = Math.max(Math.round(vh * 0.6), vh - top);
-      const half = Math.min(full, Math.round(vh * 0.52));
-      return { peek: Math.min(half, Math.round(vh * 0.4), Math.round(14 * rem())), half, full };
-    },
+    heights: (vh) => sheetHeights(vh, top, rem()),
   });
   const size = useRef(snap);
   size.current = snap;
@@ -63,10 +73,10 @@ export const LifeSheet = forwardRef<SheetControl, Props>(function LifeSheet({ si
     if (body.current) body.current.scrollTop = 0;
   }, [page]);
 
-  const covers = !side && snap === 'full';
+  const covers = !side && window.innerHeight - top - heights[snap] < LEAST_MAP;
   useEffect(() => onCover(covers), [covers, onCover]);
   // Fully open nothing of the map is seen, so its picture stays where it was.
-  const bottom = side ? 0 : heights[covers ? 'half' : snap];
+  const bottom = side ? 0 : heights[!covers ? snap : heights.half < heights.full ? 'half' : 'peek'];
   useEffect(() => {
     if (!side) return onTaken({ left: 0, bottom });
     const el = box.current!;
@@ -93,7 +103,7 @@ export const LifeSheet = forwardRef<SheetControl, Props>(function LifeSheet({ si
       }}
     >
       {!side && (
-        <button type="button" className="lsheet__handle" aria-expanded={snap !== 'peek'} aria-controls={bodyId} aria-label={snap === 'full' ? 'Show less' : 'Show more'} {...handle}>
+        <button type="button" className="lsheet__handle" aria-expanded={snap !== 'peek'} aria-controls={bodyId} aria-label={largest ? 'Show less' : 'Show more'} {...handle}>
           <span className="lsheet__grip" aria-hidden="true" />
         </button>
       )}

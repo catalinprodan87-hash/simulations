@@ -9,17 +9,20 @@ import type { Opened, ScreenProps } from './Game';
 import { household, monthTable } from './lifeWords';
 import { moneyRefs } from './meterRefs';
 
-type Props = Pick<ScreenProps, 'simId' | 'sim' | 'future' | 'onWhere'> & { opened: Opened; /** Every year from 2026 to the one on show. */ lived: LifeView[]; character: Character };
+type Props = Pick<ScreenProps, 'simId' | 'sim' | 'future' | 'onWhere'> & { opened: Opened; /** Every year from 2026 to the one on show. */ lived: LifeView[]; character: Character; /** Shown in a dialog, which has a title of its own and has the focus already. */ inDialog?: boolean };
 
-export function MapCard({ opened, lived, character, ...rest }: Props) {
+export function MapCard({ opened, lived, character, inDialog, ...rest }: Props) {
   const view = lived[lived.length - 1];
   const title = useRef<HTMLHeadingElement>(null);
   const id = opened === 'home' ? 'home' : opened.thing.id;
-  useEffect(() => title.current?.focus({ preventScroll: true }), [id]);
+  useEffect(() => {
+    if (!inDialog) title.current?.focus({ preventScroll: true });
+  }, [id, inDialog]);
+  const Title = inDialog ? 'h4' : 'h2';
   const name = opened === 'home' ? (view.abroad ? 'The home you left' : 'Your home') : opened.thing.label;
   return (
     <div className="mapcard">
-      <h2 className="game__h2" tabIndex={-1} ref={title}>{name}</h2>
+      <Title className="game__h2" tabIndex={-1} ref={title}>{name}</Title>
       {opened === 'home' ? <Home lived={lived} character={character} {...rest} /> : <Thing thing={opened.thing} {...rest} />}
     </div>
   );

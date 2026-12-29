@@ -1,5 +1,5 @@
 /* One change the reader can make: what it costs and how 100 lives went with and without it, and more on demand. */
-import { useId, useMemo, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import type { FutureId } from '../../data/schema';
 import { actionCosts, actionTitle, actionWhy, optionsIn } from '../../life/actions';
 import { LITTLE } from '../../life/engine';
@@ -65,17 +65,32 @@ export function savingsLine(id: ActionId, { savings, byMatter }: Pick<TriedActio
   return `${line}, not counting the value of the flat${owners > 0 ? `; ${owners} of the 100 own a ${id === 'buy' ? 'larger' : 'smaller'} share of their home` : ''}.`;
 }
 
+/** A result that was asked for is read aloud when it is there; one that was there from the start is only read where it stands. */
 export function ResultOf({ answer, again }: { answer: Answered<TallyOf>; again?: () => void }) {
-  if (!answer) return <p className="change__wait">Trying it on 100 lives…</p>;
-  if ('failed' in answer) {
-    return (
-      <p>
-        The 100 lives could not be calculated.{' '}
-        {again && <button type="button" className="change__link" onClick={again}>Try again</button>}
-      </p>
-    );
-  }
-  return <Result tally={answer.value.tally} />;
+  const asked = useRef(!answer).current;
+  const place = useRef<HTMLDivElement>(null);
+  return (
+    <div className="change__result" ref={place} tabIndex={-1} role={asked ? 'status' : undefined}>
+      {!answer ? (
+        <p className="change__wait">Trying it on 100 lives…</p>
+      ) : 'failed' in answer ? (
+        <p>
+          The 100 lives could not be calculated.{' '}
+          {again && (
+            <button type="button" className="change__link" onClick={() => {
+              // The button goes away with the message.
+              place.current?.focus();
+              again();
+            }}>
+              Try again
+            </button>
+          )}
+        </p>
+      ) : (
+        <Result tally={answer.value.tally} />
+      )}
+    </div>
+  );
 }
 
 export const Costs = ({ id, of }: { id: ActionId; of: YearOf }) => (
@@ -109,15 +124,19 @@ function InFuture({ id, of, future }: { id: ActionId; of: YearOf; future: Future
   );
 }
 
+/** The heading that names a card: the headings under More are one level lower. */
+type Title = 'h3' | 'h4';
+
 const unique = (refs: Ref[]) => [...new Map(refs.map((r) => [JSON.stringify(r), r])).values()];
 
-function Details({ id, of, result }: { id: ActionId; of: YearOf; result: TallyOf }) {
+function Details({ id, of, result, under }: { id: ActionId; of: YearOf; result: TallyOf; under: Title }) {
   const { life, contexts, future, view, year, sim, onWhere } = of;
   const { matters } = life.character;
   const ctx = contexts[future];
   const why = actionWhy(id, view, ctx, year);
   const costs = actionCosts(id, view, ctx);
   const saved = savingsLine(id, result);
+  const Sub = under === 'h3' ? 'h4' : 'h5';
   const where = () => onWhere(actionTitle(id, view), unique([...why.refs, ...costs.refs, ...matters.flatMap((m) => numbers(LITTLE[m]))]));
   return (
     <>
@@ -126,7 +145,7 @@ function Details({ id, of, result }: { id: ActionId; of: YearOf; result: TallyOf
         <strong>What it costs:</strong> {costs.text}
       </p>
       {saved && <p>{saved}</p>}
-      <h4>For each thing that matters to you</h4>
+      <Sub>For each thing that matters to you</Sub>
       <ul className="change__list">
         {matters.map((m) => {
           const tally = result.byMatter[m];
@@ -142,7 +161,7 @@ function Details({ id, of, result }: { id: ActionId; of: YearOf; result: TallyOf
           );
         })}
       </ul>
-      <h4>In the other futures</h4>
+      <Sub>In the other futures</Sub>
       <ul className="change__list">
         {sim.manifest.futures.filter((f) => f.id !== future).map((f) => <InFuture key={f.id} id={id} of={of} future={f.id} />)}
       </ul>
@@ -165,7 +184,7 @@ export function Choose({ title, chosen, onChoose }: { title: string; chosen: boo
 
 const When = () => <span className="change__when">Starts next year</span>;
 
-function Body({ id, of, answer, again }: { id: ActionId; of: YearOf; answer: Answered<TallyOf>; again?: () => void }) {
+function Body({ id, of, under, answer, again }: { id: ActionId; of: YearOf; under: Title; answer: Answered<TallyOf>; again?: () => void }) {
   const [more, setMore] = useState(false);
   const moreId = useId();
   const chosen = of.chosen === id;
@@ -182,7 +201,7 @@ function Body({ id, of, answer, again }: { id: ActionId; of: YearOf; answer: Ans
         {chosen && <When />}
       </div>
       <div id={moreId} className="change__more" hidden={!more || !result}>
-        {more && result && <Details id={id} of={of} result={result} />}
+        {more && result && <Details id={id} of={of} result={result} under={under} />}
       </div>
     </>
   );
@@ -196,7 +215,7 @@ export function SuggestedChange({ suggestion, of }: { suggestion: Suggestion; of
       <h3 className="change__title">{actionTitle(id, of.view)}</h3>
       <div className="change__body">
         <p><Costs id={id} of={of} /></p>
-        <Body id={id} of={of} answer={{ value: suggestion }} />
+        <Body id={id} of={of} under="h3" answer={{ value: suggestion }} />
       </div>
     </li>
   );
@@ -216,7 +235,7 @@ export function OtherChange({ id, of }: { id: ActionId; of: YearOf }) {
         </button>
       </h4>
       <div id={bodyId} className="change__body" hidden={!open}>
-        {open && <Body id={id} of={of} answer={answer} again={again} />}
+        {open && <Body id={id} of={of} under="h4" answer={answer} again={again} />}
       </div>
     </li>
   );

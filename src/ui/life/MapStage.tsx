@@ -3,7 +3,11 @@ import { Component, Suspense, lazy, type ReactNode } from 'react';
 import { FlatMap } from '../../scene/FlatMap';
 import type { LifeMapProps } from '../../scene/props';
 
-const LifeMap = lazy(() => import('../../scene/LifeMap'));
+const loadMap = () => import('../../scene/LifeMap');
+const LifeMap = lazy(loadMap);
+
+/** Fetch the 3D map ahead of time. If it does not load, that is dealt with where the map is shown. */
+export const prepareMap = () => void loadMap().catch(() => {});
 
 class OrFlat extends Component<{ flat: ReactNode; children: ReactNode }, { failed: boolean }> {
   state = { failed: false };

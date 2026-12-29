@@ -1,32 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 import { doubleText, expectNoHorizontalScroll, expectNoTextCutOff, expectTouchTargets, snapshot, watchErrors } from './checks';
 import { useTestLife } from './life-data';
+import { live, without3d } from './life-session';
 import { useRealFonts } from './realFonts';
 
 const isPhone = (page: Page) => (page.viewportSize()?.width ?? 0) < 768;
 const year = (page: Page) => page.locator('.hud__year');
-
-/** Without 3D the flat map stands in, which is quick everywhere. The first test below uses the 3D one. */
-const without3d = (page: Page) =>
-  page.addInitScript(() => void delete (window as { WebGL2RenderingContext?: unknown }).WebGL2RenderingContext);
-
-/** A life under way, put in memory through the module the page itself uses. */
-async function live(page: Page, session: object = {}, seed = 'abc') {
-  await page.goto('./#/sim/mankind-2040/you');
-  await expect(page.getByRole('button', { name: 'Create your character' })).toBeVisible();
-  await page.evaluate(
-    async ({ session, seed }) => {
-      const s = await import(/* @vite-ignore */ '/simulations/src/life/session.ts' as string);
-      const character = {
-        gender: 'woman', age: 34, work: 'office', pay: 1500, partner: true, partnerPay: 1000, children: [4, 7], parentsAlive: 2,
-        home: 'rent', savings: 6000, matters: ['money', 'work', 'family', 'health'],
-      };
-      s.beginLife('mankind-2040', { character, seed }, 'fractured');
-      s.updateSession('mankind-2040', session);
-    },
-    { session, seed },
-  );
-}
 
 /** Tab until the focus is on something with this name. */
 async function tabTo(page: Page, name: RegExp) {
