@@ -1,0 +1,117 @@
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import type { Place } from '../data/schema';
+import { freeArea, type Size } from './camera';
+import { commute, describeMap } from './describe';
+import { labelItems, thingLabelId } from './items';
+import { MapLabels, type LabelsHandle } from './MapLabels';
+import { LOOKS, YOU } from './palette';
+import { layOut, readTown, type P } from './plan';
+import type { LifeMapProps } from './props';
+import { useDark } from './media';
+import './LifeMap.css';
+
+const path = (ring: P[]) => `M${ring.map(([x, y]) => `${x} ${-y}`).join('L')}`;
+
+/** The town as a few long paths: they never change, only their colours do. */
+function townPaths(place: Place) {
+  const widths = [...new Set(place.roads.map((r) => r.width))];
+  const homes = new Set<number>(Object.values(place.homes));
+  const rest = place.buildings.filter((_, i) => !homes.has(i));
+  const closed = (rings: P[][]) => rings.map((r) => `${path(r)}Z`).join('');
+  return {
+    parks: closed(place.parks),
+    water: closed(place.water),
+    roads: widths.map((width) => ({ width, d: place.roads.filter((r) => r.width === width).map((r) => path(r.line)).join('') })),
+    low: closed(rest.filter((b) => b.height < 15).map((b) => b.ring)),
+    tall: closed(rest.filter((b) => b.height >= 15).map((b) => b.ring)),
+  };
+}
+
+/** The neighbourhood from above, for devices without 3D: the same place, the same objects, the same buttons. */
+export function FlatMap({ place, input, insets, focus, onThing, onHome }: LifeMapProps) {
+  const host = useRef<HTMLDivElement>(null);
+  const labels = useRef<LabelsHandle>(null);
+  const [size, setSize] = useState<Size>({ width: 390, height: 600 });
+  const dark = useDark();
+  const town = useMemo(() => readTown(place), [place]);
+  const paths = useMemo(() => townPaths(place), [place]);
+  const items = useMemo(() => labelItems(input), [input]);
+  const { view, without, mood } = input;
+  const layout = useMemo(() => layOut(town, view.home.spot, input.things), [town, view.home.spot, input.things]);
+  const look = LOOKS[input.tone][dark || mood.blackout ? 'night' : 'day'];
+
+  useEffect(() => {
+    const el = host.current;
+    if (!el) return;
+    const read = () => el.clientWidth && el.clientHeight && setSize({ width: el.clientWidth, height: el.clientHeight });
+    read();
+    if (typeof ResizeObserver === 'undefined') return;
+    const watch = new ResizeObserver(read);
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, []);
+
+  // The middle and the scale: as much of the place as the 3D map shows, in the part nothing covers.
+  const free = freeArea(size, insets);
+  const spot = typeof focus === 'object' ? layout.things.get(focus.thing) : undefined;
+  const at: P = spot ? spot.at : [(layout.home.at[0] + layout.people[0]) / 2, (layout.home.at[1] + layout.people[1]) / 2];
+  const across = focus === 'area' ? 520 : spot ? 90 : 110;
+  const scale = Math.min(free.right - free.left, free.bottom - free.top) / (2 * across);
+  const mid = [(free.left + free.right) / 2, (free.top + free.bottom) / 2];
+  const toPixels = ([x, y]: P) => ({ x: mid[0] + (x - at[0]) * scale, y: mid[1] - (y - at[1]) * scale });
+  const box = `${at[0] - mid[0] / scale} ${-at[1] - mid[1] / scale} ${size.width / scale} ${size.height / scale}`;
+
+  const people = 1 + (view.household.partner ? 1 : 0) + view.household.children.length;
+  useLayoutEffect(() => {
+    const anchors = new Map([['home', toPixels(layout.home.at)], ['you', toPixels([layout.people[0], layout.people[1] + 8])], ['work', toPixels(place.metro)], ['abroad', toPixels([layout.home.at[0] + 60, layout.home.at[1] + 60])]]);
+    if (without && !without.abroad) anchors.set('without', toPixels(town.homes[without.home.spot].mid));
+    for (const [id, t] of layout.things) anchors.set(thingLabelId(id), toPixels([t.at[0], t.at[1] + 6]));
+    const [half, high] = [((people - 1) * 2.5 + 3) * scale, 3 * scale];
+    const mine = toPixels(layout.people);
+    const crowd = view.abroad ? null : { left: mine.x - half, right: mine.x + half, top: mine.y - high, bottom: mine.y + high };
+    labels.current?.place({ size, insets, anchors: new Map([...anchors].map(([id, p]) => [id, { ...p, ahead: true }])), people: crowd });
+  });
+
+  const home = `${path(layout.home.ring)}Z`;
+  return (
+    <div className="lifemap lifemap--flat" ref={host} role="group" aria-label={`Map of ${place.name}`} data-tone={input.tone}>
+      <p className="visually-hidden">{describeMap(place, input)}</p>
+      <div className="lifemap__picture" aria-hidden="true">
+        <svg viewBox={box} preserveAspectRatio="none" focusable="false">
+          <rect x="-4000" y="-4000" width="8000" height="8000" fill={look.ground} />
+          <path d={paths.parks} fill={look.green} />
+          <path d={paths.water} fill={look.water} />
+          {paths.roads.map((r) => <path key={r.width} d={r.d} fill="none" stroke={look.road} strokeWidth={r.width} strokeLinecap="round" strokeLinejoin="round" />)}
+          <path d={paths.low} fill={look.wall} stroke={look.pane} strokeWidth="0.8" />
+          <path d={paths.tall} fill={look.roof} stroke={look.pane} strokeWidth="0.8" />
+          {Object.entries(place.homes).filter(([k]) => k !== view.home.spot).map(([k, i]) => <path key={k} d={`${path(place.buildings[i].ring)}Z`} fill={look.roof} stroke={look.pane} strokeWidth="0.8" />)}
+          {input.things.flatMap((t) => layout.things.get(t.id)?.buildings ?? []).map((i) => <path key={`sun-${i}`} d={`${path(place.buildings[i].ring)}Z`} fill={look.outline} fillOpacity="0.55" />)}
+          {input.things.flatMap((t) => layout.things.get(t.id)?.many ?? []).map(([x, y], i) => <circle key={`tree-${i}`} cx={x} cy={-y} r="4.5" fill={look.tree} />)}
+          <rect x="-4000" y="-4000" width="8000" height="8000" fill={look.sky} fillOpacity={mood.haze * 0.5} />
+          {commute(input) && <line x1={layout.home.at[0]} y1={-layout.home.at[1]} x2={place.metro[0]} y2={-place.metro[1]} stroke={YOU} strokeWidth="3" />}
+          <path d={home} fill={YOU} fillOpacity={view.abroad ? 0.35 : 1} stroke={look.outline} strokeWidth="1.4" />
+          {without && !without.abroad && <path d={`${path(town.homes[without.home.spot].ring)}Z`} fill="none" stroke={look.outline} strokeWidth="2.4" strokeDasharray="6 4" />}
+          {!view.abroad && (
+            <g>
+              <circle cx={layout.people[0]} cy={-layout.people[1]} r={6 + people * 1.6} fill="none" stroke={YOU} strokeWidth="1.8" />
+              {Array.from({ length: people }, (_, i) => (
+                <circle key={i} cx={layout.people[0] + (i - (people - 1) / 2) * 5} cy={-layout.people[1]} r={i > 0 && i >= people - view.household.children.length ? 1.6 : 2.2} fill={i ? look.figure : YOU} stroke={look.outline} strokeWidth="0.6" />
+              ))}
+            </g>
+          )}
+          <g transform={`translate(${place.metro[0]} ${-place.metro[1]})`}>
+            <rect x="-6" y="-6" width="12" height="12" rx="2" fill={look.strong} />
+            <path d="M-3 3.2V-3.2L0 0.6L3 -3.2V3.2" fill="none" stroke="#fff" strokeWidth="1.5" />
+          </g>
+          {input.things.map((t) => {
+            const p = layout.things.get(t.id);
+            return p && !p.buildings ? <circle key={t.id} cx={p.at[0]} cy={-p.at[1]} r="5" fill={look.strong} stroke="#fff" strokeWidth="1.6" /> : null;
+          })}
+        </svg>
+      </div>
+      <MapLabels ref={labels} items={items} attribution={place.attribution} onThing={onThing} onHome={onHome} />
+    </div>
+  );
+}
+
+export default FlatMap;

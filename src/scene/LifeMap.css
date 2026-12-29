@@ -1,0 +1,288 @@
+.lifemap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  overflow: hidden;
+  background: var(--tone-lit, var(--surface));
+  isolation: isolate;
+}
+
+.lifemap__picture,
+.lifemap__picture canvas,
+.lifemap__picture svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lifemap__picture canvas {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lifemap__picture canvas:active {
+  cursor: grabbing;
+}
+
+.maplabels,
+.maplabels__free {
+  position: absolute;
+  pointer-events: none;
+}
+
+.maplabels {
+  inset: 0;
+}
+
+.maplabels button,
+.maplabels a {
+  pointer-events: auto;
+}
+
+.maplabels__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* styles.css gives everything a very short transition under reduced motion. A box in transition is still measured at
+   its old place, and the labels are placed by measuring, so nothing in here has transitions. */
+.maplabels,
+.maplabels * {
+  transition-property: none;
+}
+
+/* Placed by the map, so it starts out of sight. */
+.maplabel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: min(240px, 80vw);
+  visibility: hidden;
+  will-change: transform;
+}
+
+.maplabel__hit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.maplabel__pill {
+  position: relative;
+  display: block;
+  padding: 5px 10px;
+  border: 1.5px solid transparent;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  box-shadow: 0 1px 5px rgb(20 19 46 / 0.28);
+}
+
+.maplabel[data-kind='thing'] .maplabel__pill > span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.maplabel[data-new] .maplabel__pill {
+  background: var(--tone-fill);
+  color: #fff;
+}
+
+.maplabel[data-kind='home'] .maplabel__pill,
+.maplabel[data-kind='you'] .maplabel__pill,
+.maplabel[data-kind='work'] .maplabel__pill,
+.maplabel[data-kind='abroad'] .maplabel__pill {
+  background: #ffb21a;
+  color: #1a1844;
+}
+
+.maplabel[data-kind='without'] .maplabel__pill {
+  border: 2px dashed var(--ink);
+}
+
+.maplabel--words .maplabel__pill {
+  padding: 3px 8px;
+}
+
+/* On the town after dark, a dark label needs an edge to stand out. */
+@media (prefers-color-scheme: dark) {
+  .maplabels__more .maplabel__pill,
+  .maplabel[data-kind='thing']:not([data-new]) .maplabel__pill {
+    border-color: var(--mute);
+  }
+}
+
+/* From a label down to what it names, when it had to move up. */
+.maplabel[data-over]::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 7px);
+  left: var(--stem-x, 50%);
+  width: 2px;
+  height: calc(var(--stem, 0px) + 7px);
+  margin-left: -1px;
+  background: var(--ink);
+  opacity: 0.55;
+  z-index: -1;
+}
+
+/* What the label names lies outside the view: an arrow shows the way. */
+.maplabel[data-away] .maplabel__pill::after {
+  content: '➔';
+  display: inline-block;
+  margin-left: 6px;
+  text-decoration: none;
+  transform: rotate(var(--towards, 0deg));
+}
+
+.maplabels button:focus-visible {
+  outline: none;
+}
+
+.maplabels button:focus-visible .maplabel__pill,
+.maplabels__tools button:focus-visible,
+.maplabels__rest button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.maplabels__foot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.maplabels__more {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.maplabels__more[data-empty] {
+  visibility: hidden;
+}
+
+.maplabels__credit {
+  min-width: 0;
+  margin: 0;
+  padding: 2px 6px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  color: var(--ink);
+  font-size: min(0.6875rem, 5vw);
+  line-height: 1.35;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.maplabels__tools {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--soft);
+  box-shadow: 0 1px 5px rgb(20 19 46 / 0.28);
+}
+
+.maplabels__tools button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.maplabels__tools:focus-within {
+  overflow: visible;
+  z-index: 2;
+}
+
+/* No room for them: out of sight until the keyboard gets there. */
+.maplabels__tools[data-tucked='true']:not(:focus-within) {
+  opacity: 0;
+}
+
+.maplabels__tools[data-tucked='true']:not(:focus-within) button {
+  pointer-events: none;
+}
+
+.maplabels__rest {
+  position: absolute;
+  bottom: 48px;
+  left: 6px;
+  display: flex;
+  flex-direction: column;
+  max-width: calc(100% - 12px);
+  max-height: calc(100% - 54px);
+  overflow-y: auto;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--surface);
+  pointer-events: auto;
+  z-index: 3;
+}
+
+.maplabels__rest button {
+  flex: none;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--soft);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.maplabels__rest .maplabels__close {
+  border-bottom: 0;
+  text-decoration: none;
+}
+
+.maplabels__rest button:focus-visible {
+  outline-offset: -4px;
+  box-shadow: none;
+}
