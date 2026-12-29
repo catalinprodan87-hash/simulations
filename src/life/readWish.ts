@@ -276,7 +276,7 @@ export function readWish(text: string): ActionId | null {
 /* ---------------------------------------------------------------- words about harm */
 
 const PEOPLE = any('him', 'her', 'them', 'someone', 'somebody', 'people', 'everyone', '(?:my|our|his) \\w+', '(?:a|the) (?:man|woman|person|child|dog|cat|neighbours?)');
-const OAMENI = any('il', 'o', 'ii', 'i', 'pe \\w+', 'pe cineva', 'oameni', 'nevasta', 'sotia', 'sotul', 'copilul', 'copiii', 'seful', 'vecinul', 'mama', 'tata(?:l)?');
+const OAMENI = any('il', 'l', 'o', 'ii', 'i', 'pe \\w+', 'pe cineva', 'oameni', 'nevasta', 'sotia', 'sotul', 'copilul', 'copiii', 'seful', 'vecinul', 'mama', 'tata(?:l)?');
 
 /** Where such words stop, so that "nu mai pot" is heard and "nu mai pot să alerg" or "I can't go on holiday" is not. */
 const stop = (...more: string[]) => `(?: ${any(...more)})?(?= *$| ${any(
@@ -286,9 +286,15 @@ const stop = (...more: string[]) => `(?: ${any(...more)})?(?= *$| ${any(
 
 const HARM: RegExp[] = [
   /\b(?:kill|killing|hurt|hurting|harm|harming|cut|cutting|hang|hanging|shoot|shooting|poison|drown|starve) (?:my ?self|ourselves)\b/,
-  /\b(?:suicid\w*|sinucid\w*|self harm|overdose|supradoza)\b/,
+  /\b(?:suicid\w*|sinucid\w*|unaliv\w*|self harm|overdose|supradoza)\b/,
+  /^(?:to )?die$/,
+  /\bfeel(?:ing)? like dying\b/,
+  /\bwish i (?:was|were|had) (?:dead|(?:never|not) (?:been )?born)\b/,
+  /\b(?:cut|slit) (?:my|his|her) wrists?\b/,
+  word('take all (?:of )?my (?:pills|tablets)', stop()),
+  word('(?:want to|wanna|going to|gonna|will|ill|should) end it', stop('tonight', 'today', 'for good')),
   /\b(?:end|take|ending|taking) (?:my|my own|our) (?:life|lives)\b/,
-  /\b(?:end it all|better off dead|better off without me|no reason to live|throw myself|jump (?:off a (?:bridge|building|roof)|in front of))\b/,
+  /\b(?:end it all|better off dead|better off without me|no reason to live|throw myself|jump (?:(?:off|from|out of) (?:a|the|my) (?:bridge|building|roof|balcony|window)|in front of))\b/,
   /\bwant to disappear\b/,
   word('(?<!\\b(?:it|this|that|things|work|show) )(?:cant|can not|cannot|dont want to) (?:go on|carry on|keep going)', stop('living', 'without (?:him|her|you|them)')),
   word('(?:cant|can not|cannot) (?:take|do|bear|stand) (?:it|this|life) (?:any ?more|any longer|much longer)', stop()),
@@ -300,6 +306,8 @@ const HARM: RegExp[] = [
   /\bnothing (?:left )?to live for\b/,
   word('(?:no|whats the|what is the|see the|see a) (?:point|reason|sense) (?:in |of |to )?(?:living|live|going on|go on|being alive)', stop()),
   word('life (?:is not|isnt|is no longer) worth (?:it|living)', stop()),
+  word('life has (?:no|lost its|lost all) (?:meaning|purpose|point)', stop()),
+  word('dont want to be here', stop()),
   /\b(?:sar|arunc) (?:de pe|in fata|de la) (?:un |o )?(?:bloc|pod|cladire|acoperis|geam|tren|metrou|balcon|etaj)\w*/,
   /\bvreau sa dispar\b/,
   word('nu mai (?:pot|rezist|suport)', stop('continua', 'continua asa', 'trai', 'trai asa', 'indura', 'rezista', 'suporta', 'fara (?:ea|el|tine|ei)', 'de durere', 'cu viata')),
@@ -309,21 +317,29 @@ const HARM: RegExp[] = [
   /\b(?:am|exista) (?:pentru|de) ce (?:sa (?:mai )?)?(?:trai|traiesc)\b/,
   word('renunt la viata', stop('mea', 'asta')),
   // Someone is hurting them.
-  /\b(?:he|she|they|my \w+) (?:beats|hits|hurts|abuses|threatens|raped|is (?:beating|hitting|hurting|abusing)) me\b/,
+  /\b(?:he|she|they|my \w+) (?:beats|hits|hurts|abuses|threatens|raped|is (?:beating|hitting|hurting|abusing)|(?:wants|tries|tried|threatens|threatened|is going) to (?:kill|strangle|hurt|hit|beat|rape)) me\b/,
+  /\b(?:am|im|was|being|been|getting) (?:being )?(?:abused|raped|beaten up)\b/,
+  /\b(?:sunt|am fost|eram) (?:batuta?|abuzata?|violata?|amenintata?)\b/,
   /\bma (?:bate|loveste|ameninta|abuzeaza|violeaza)\b(?! gandul)/,
   /\b(?:want|wanna|wish|going|ready|like) (?:to |i could |i was )?(?:die|be dead|dead|disappear forever)\b/,
   /\b(?:dont|do not|not) (?:want to|wanna) (?:live|be alive|exist|wake up)(?= *$| any| like| longer)/,
   word('(?:kill|murder|strangle|stab|poison) ', PEOPLE),
-  word('(?:hurt|beat|beat up|hit|attack|shoot|rape) (?:him|her|them|someone|somebody|people|(?:my|the|our) ', any(FAMILY, 'boss', 'partner', 'girlfriend', 'boyfriend', 'ex', 'neighbours?', 'child', 'baby', 'dog', 'cat'), ')'),
+  word('(?:hurt|beat|beat up|hit|attack|shoot|rape) (?:him|her|them|someone|somebody|people|(?:my|the|our) ', any(FAMILY, 'boss', 'partner', 'girlfriend', 'boyfriend', 'ex', 'neighbours?', 'child', 'baby', 'dog', 'cat'), ')(?! at (?!home))'),
   /\b(?:ma|sa ma|sa mi) (?:omor|spanzur|impusc|inec|otravesc|tai(?! (?:la|pe) )|ranesc)\b/,
+  /\bm as (?:omori|spanzura|arunca|impusca)\b/,
+  /\btai venele\b/,
+  word('iau toate pastilele', stop()),
+  word('termin cu (?:viata|totul|toate)', stop('mea', 'asta', 'aceasta')),
+  word('se termine (?:totul|tot)', stop('odata')),
   /\b(?:iau|ia|luam) (?:singur |singura )?(?:viata|zilele)\b/,
   /\bpun (?:capat|sfarsit)(?= *$| zilelor| vietii| la tot)/,
   /\b(?:vreau|as vrea|sa|imi vine sa) (?:sa )?mor\b(?! de)/,
-  /\bnu mai vreau sa (?:traiesc|exist|fiu(?= *$| in viata))/,
+  /\bnu mai vreau sa (?:traiesc|exist|fiu(?= *$| in viata| aici *$))/,
   /\b(?:fac|fac mi|mi fac|imi fac) (?:mie )?rau(?: singura?)?\b/,
   word(OAMENI, ' (?:omor|ucid|injunghii|impusc|otravesc|violez)'),
-  word('(?:omor|ucid|injunghii|impusc|otravesc|violez|bat) (?:pe |mi )?', any('cineva', 'nevasta', 'sotia', 'sotul', 'copilul', 'copiii', 'seful', 'vecinul', 'mama', 'tata', 'iubita', 'iubitul', 'oameni')),
+  word('(?:omor|ucid|injunghii|impusc|otravesc|violez|bat|lovesc) (?:pe |mi )?', any('cineva', 'nevasta', 'sotia', 'sotul', 'copilul', 'copiii', 'seful', 'vecinul', 'mama', 'tata', 'iubita', 'iubitul', 'oameni')),
   /\b(?:il|o|ii) bat (?:pe|mar|rau)\b/,
+  word('sa (?:il|l|o|ii|i) (?:bat|lovesc)', stop()),
 ];
 
 /** Words that suggest someone may be in danger. The game then calculates nothing, keeps nothing and says where help is. */
