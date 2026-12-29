@@ -35,6 +35,7 @@ export const LIFE_NUMBERS = {
   'pay.womenGap': avg('%', "How much lower women's average pay is than men's in Romania"),
   'pay.pensionShare': avg('%', 'First state pension as a share of the last net pay'),
   'pay.pensionGrowthPass': avg('%', 'Share of the growth in real pay that reaches pensions already being paid'),
+  'pay.pensionFrozen': avg('%', "Chance in a year that pensions are not raised, so they lose that year's inflation"),
   'pay.benefit': avg(MONTH, 'Unemployment benefit'),
   'pay.benefitMonths': avg('months', 'How long unemployment benefit is paid'),
   'pay.growthPass': avg('%', 'Share of the growth in GDP per person that reaches real pay'),

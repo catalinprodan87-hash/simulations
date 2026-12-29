@@ -40,7 +40,7 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
   const risk = lossChance(run, s);
   s.newJob = false;
 
-  movePay(run, s, i);
+  movePay(run, s, i, say);
 
   // 2. Choices
   let action: YearRecord['action'];
@@ -390,11 +390,14 @@ function fallIll(run: Run, s: State, i: number, age: number, say: Say | undefine
 
 /**
  * Pay follows the city, a year more of experience and one's own luck, new each year; the changes add up. Out of work it only
- * follows the city. Pensions follow part of the city's growth and never fall below prices.
+ * follows the city. Pensions follow part of the city's growth, except in years when they are not raised and lose that
+ * year's inflation: one draw for the whole country, so the reader's and the partner's pension always share it.
  */
-function movePay(run: Run, s: State, i: number) {
+function movePay(run: Run, s: State, i: number, say: Say | undefined) {
   const { n, d, ctx } = run;
-  const pension = 1 + Math.max(0, averageGrowth(run, i)) * (n('pay.pensionGrowthPass') / 100);
+  const frozen = d('pensionFrozen', i) < n('pay.pensionFrozen') / 100;
+  const pension = frozen ? 1 / (1 + n('cost.inflation') / 100) : 1 + Math.max(0, averageGrowth(run, i)) * (n('pay.pensionGrowthPass') / 100);
+  if (frozen && (s.status === 'retired' || s.stopped)) say?.('pensionFrozen', false, 'Pensions are not raised this year.', numbers('pay.pensionFrozen', 'cost.inflation'));
   const mine = (key: string) => aroundAverage(ctx.numbers['pay.yearLuck'], d(key, i)) / 100;
   if (s.status === 'retired' || s.stopped) s.pay *= pension;
   else if (s.status === 'working') s.pay *= Math.max(0, 1 + payGrowth(run, s.kind, i) + experience(run, s.age) + mine('payLuck'));

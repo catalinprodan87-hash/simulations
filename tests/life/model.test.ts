@@ -17,7 +17,7 @@ const kinds = (events: LifeEvent[]) => events.map((e) => e.kind);
 /** No chance events at all: what is left is the arithmetic. */
 const CALM = {
   'jobLoss.base': 0, 'illness.under30': 0, 'illness.30to44': 0, 'illness.45to59': 0, 'illness.60plus': 0, 'separation.under40': 0, 'separation.over40': 0,
-  'ordinary.partnerUnder40': 0, 'ordinary.partnerOver40': 0, 'pay.yearLuck': 0, 'pay.growthUnder30': 0, 'pay.growth30to44': 0, 'pay.growth45plus': 0, 'pay.growthPass': 0, 'pay.aiDrag': 0, 'cost.savedShare': 50,
+  'ordinary.partnerUnder40': 0, 'ordinary.partnerOver40': 0, 'pay.yearLuck': 0, 'pay.growthUnder30': 0, 'pay.growth30to44': 0, 'pay.growth45plus': 0, 'pay.pensionFrozen': 0, 'pay.growthPass': 0, 'pay.aiDrag': 0, 'cost.savedShare': 50,
   'death.man18to29': 0, 'death.woman18to29': 0, 'death.man30to44': 0, 'death.woman30to44': 0, 'death.man45to59': 0, 'death.woman45to59': 0,
   'death.man60to69': 0, 'death.woman60to69': 0, 'death.man70to79': 0, 'death.woman70to79': 0, 'death.man80plus': 0, 'death.woman80plus': 0,
   'savings.realReturn': 0,
@@ -176,6 +176,29 @@ describe('a working life', () => {
     const couple = liveTo({ character: person({ age: 50, partner: true, partnerPay: 1000 }), seed: 'a' }, ctx, {}, 2027);
     expect(couple[1].view.work.pay).toBeCloseTo(1200 * 0.99, 6);
     expect(couple[1].view.household.partnerPay).toBeCloseTo(990, 6);
+  });
+
+  it('in a year without a raise, the pensions of both partners lose the inflation, whatever the reader chose', () => {
+    const c = person({ age: 72, work: 'retired', pay: 500, partner: true, partnerPay: 400, savings: 20000 });
+    const ctx = testContext('managed', { ...CALM, 'pay.growthPass': 60, 'pay.pensionGrowthPass': 50, 'pay.pensionFrozen': 30, 'cost.inflation': 4 });
+    let frozen = 0;
+    for (const seed of seeds(300)) {
+      const years = liveTo({ character: c, seed }, ctx, {}, 2040);
+      const other = liveTo({ character: c, seed }, ctx, { 2026: 'check', 2028: 'hobby' }, 2040);
+      years.slice(1).forEach((r, k) => {
+        const before = years[k].view;
+        const event = r.events.find((e) => e.kind === 'pensionFrozen');
+        if (event) frozen++;
+        const ratio = r.view.work.pay / before.work.pay;
+        if (event) must(Math.abs(ratio - 1 / 1.04) < 1e-9 && !event.turning, 'frozen', r.view);
+        else must(ratio >= 1, 'raised', r.view);
+        must(Math.abs(r.view.household.partnerPay / before.household.partnerPay - ratio) < 1e-9, 'partner', r.view);
+        must(other[k + 1].view.work.pay === r.view.work.pay, 'same years with a choice', r.view);
+      });
+    }
+    expect(Math.abs(frozen / 4200 - 0.3)).toBeLessThan(4 * Math.sqrt((0.3 * 0.7) / 4200));
+    const working = liveTo({ character: person(), seed: 'a' }, testContext('managed', { 'pay.pensionFrozen': 100 }), {}, 2030);
+    expect(working.flatMap((r) => kinds(r.events))).not.toContain('pensionFrozen');
   });
 
   it('hours free from losing work do not bring friends closer, hours free from retiring do', () => {

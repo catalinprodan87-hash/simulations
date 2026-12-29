@@ -93,7 +93,7 @@ export type LifeView = {
 export type Ref = { number: LifeNumberId } | { indicator: string; level: 'romania' | 'bucharest' };
 
 export const EVENT_KINDS = [
-  'jobLost', 'jobFound', 'stillOut', 'partnerJobLost', 'partnerJobFound', 'partnerRetired', 'firstJob', 'retired', 'ill', 'stoppedWork', 'separated', 'metPartner', 'childBorn',
+  'jobLost', 'jobFound', 'stillOut', 'partnerJobLost', 'partnerJobFound', 'partnerRetired', 'pensionFrozen', 'firstJob', 'retired', 'ill', 'stoppedWork', 'separated', 'metPartner', 'childBorn',
   'parentDied', 'partnerDied', 'childGrown', 'loanPaid', 'rentJump', 'sideClosed', 'debt', 'action', 'quiet',
 ] as const;
 export type EventKind = (typeof EVENT_KINDS)[number];
