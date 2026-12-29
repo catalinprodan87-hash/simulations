@@ -1,6 +1,6 @@
 /* How likely the things nobody chooses are, for this person in the year from i to i + 1. All are shares from 0 to 1. */
 import type { LifeNumberId } from '../numbers';
-import { WORK_KINDS, type Gender, type WorkKind } from '../types';
+import { WORK_KINDS, type Gender, type LifeContext, type WorkKind } from '../types';
 import { next, passOn } from './money';
 import { byGender, type Run, type Search, type State } from './state';
 
@@ -90,14 +90,18 @@ const byAge = <T extends string>(age: number, bands: readonly [number, T][]): T 
 export const illnessId = (age: number): LifeNumberId =>
   byAge(age, [[30, 'illness.under30'], [45, 'illness.30to44'], [60, 'illness.45to59'], [Infinity, 'illness.60plus']]);
 
-export function illnessChance(run: Run, s: State): number {
-  if (s.ill) return 0;
+/** Falling ill within a year at this age, in the air of 2026 and without the effect of habits. */
+function illnessRate(run: Run, g: Gender, age: number): number {
   const women = run.n('illness.women');
   // The number compares women with the average, so men are as far on the other side of it.
-  const gender = byGender(run.c.gender, women, 2 - women);
+  return (run.n(illnessId(age)) / 100) * byGender(g, women, 2 - women);
+}
+
+export function illnessChance(run: Run, s: State): number {
+  if (s.ill) return 0;
   const air = (1 + run.n('illness.airPass') / 100) ** ((run.w.pm25[next(s.i)] - run.w.pm25[0]) / 5);
   const habits = (s.sport ? Math.max(0, 1 + run.n('act.sport.illness') / 100) : 1) * (s.checked ? Math.max(0, 1 + run.n('act.check.illness') / 100) : 1);
-  return clamp((run.n(illnessId(s.age)) / 100) * gender * air * habits);
+  return clamp(illnessRate(run, run.c.gender, s.age) * air * habits);
 }
 
 type DeathBand = '18to29' | '30to44' | '45to59' | '60to69' | '70to79' | '80plus' | '90plus';
@@ -105,11 +109,54 @@ const deathBand = (age: number): DeathBand =>
   byAge(age, [[30, '18to29'], [45, '30to44'], [60, '45to59'], [70, '60to69'], [80, '70to79'], [90, '80plus'], [Infinity, '90plus']]);
 export const deathIds = (age: number): LifeNumberId[] => [`death.woman${deathBand(age)}`, `death.man${deathBand(age)}`];
 
-/** Dying within a year at this age. */
+/** Dying within a year at this age, with and without an illness together: the published rate. Used for parents and partners, whose health is not known. */
 export const deathChance = (run: Run, g: Gender, age: number): number => {
   const [woman, man] = deathIds(age);
   return clamp(byGender(g, run.n(woman), run.n(man)) / 1000, 1);
 };
+
+/** Rule: at 16, where the yearly illness rates start to be added up, 1% are ill (assumption a-life-illness-now). */
+const FIRST_ILL = { age: 16, share: 0.01 };
+const illShares = new WeakMap<LifeContext['numbers'], Partial<Record<Gender, number[]>>>();
+/**
+ * Share of people of this age who have a long-lasting illness today: the model's own yearly rates added up from 16. The published
+ * shares (`illness.now…`) cover wide age groups, in which the share rises about tenfold from 45 to 64; the added-up shares fit them.
+ */
+export function illShare(run: Run, g: Gender, age: number): number {
+  const { numbers } = run.ctx;
+  let kept = illShares.get(numbers);
+  if (!kept) illShares.set(numbers, (kept = {}));
+  const shares = (kept[g] ??= [FIRST_ILL.share]);
+  const at = Math.max(0, age - FIRST_ILL.age);
+  while (shares.length <= at) {
+    const p = shares[shares.length - 1];
+    shares.push(p + (1 - p) * illnessRate(run, g, FIRST_ILL.age + shares.length - 1));
+  }
+  return shares[at];
+}
+
+/** How much more often people with such an illness die, and the published share of people who have one, at this age. */
+const illDeathId = (age: number): LifeNumberId => (age < 65 ? 'death.illUnder65' : 'death.ill65plus');
+export const illDeathIds = (age: number): LifeNumberId[] => [illDeathId(age), age < 45 ? 'illness.now18to44' : age < 65 ? 'illness.now45to64' : 'illness.now65plus'];
+
+/**
+ * The published rate, split between people with a long-lasting illness and people without one. With a share p of ill people who die
+ * k times as often, the risk without an illness is rate / (1 + p (k - 1)), so both groups together give the published rate.
+ */
+export function deathRisks(run: Run, g: Gender, age: number): { all: number; well: number; ill: number } {
+  const all = deathChance(run, g, age);
+  const p = illShare(run, g, age);
+  const k = run.n(illDeathId(age), 1);
+  const well = all / (1 + p * (k - 1));
+  // Nobody dies more than surely: the others then carry the rest of the rate.
+  return k * well <= 1 ? { all, well, ill: k * well } : { all, well: Math.max(0, (all - p) / (1 - p)), ill: 1 };
+}
+
+/** The risk of this life. Someone who did not say whether they are ill has the published one, which stands for both groups, until they fall ill. */
+export function dyingChance(run: Run, s: State): number {
+  const risks = deathRisks(run, run.c.gender, s.age);
+  return s.ill ? risks.ill : run.c.ill === undefined ? risks.all : risks.well;
+}
 
 export const separationId = (age: number): LifeNumberId => (age < 40 ? 'separation.under40' : 'separation.over40');
 export const separationChance = (run: Run, s: State) => (s.partner ? clamp(run.n(separationId(s.age)) / 100) : 0);

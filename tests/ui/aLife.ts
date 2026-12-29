@@ -4,7 +4,7 @@ import type { FutureId, Year } from '../../src/data/schema';
 
 const character: Character = {
   gender: 'woman', age: 34, work: 'office', pay: 1100, partner: false, partnerPay: 0,
-  children: [], home: 'rent', savings: 3000, matters: ['money'],
+  children: [], place: 'titan', home: 'rent', savings: 3000, matters: ['money'],
 };
 
 /** A life in memory, reached the way the screens reach it. */

@@ -1,6 +1,6 @@
 /* What a change costs in a few words, for a closed card. The full sentence, with its sources, is actionCosts. */
-import { flatPrice, usualRentNow } from './actions';
-import type { ActionId, LifeNumberId } from './numbers';
+import { flatPrice, moveNumbers, usualRentNow } from './actions';
+import { isMove, placeOf, type ActionId, type LifeNumberId } from './numbers';
 import type { LifeContext, LifeView } from './types';
 import { eur, percent, plain } from './words';
 
@@ -10,6 +10,10 @@ export function shortCosts(id: ActionId, view: LifeView, ctx: LifeContext): stri
   const money = (x: LifeNumberId) => eur(n(x));
   const hours = (x: LifeNumberId, free = '') => `${plain(n(x))} ${free}${plain(n(x)) === '1' ? 'hour' : 'hours'} a week`;
   const job = view.work.status === 'working';
+  if (isMove(id)) {
+    const m = moveNumbers(placeOf(id), view, ctx);
+    return m.what === 'rent' ? `${eur(m.oneOff)}, then ${eur(m.there)} a month in rent` : `about ${eur(m.oneOff)} to sell and buy`;
+  }
   switch (id) {
     case 'course': return `${money('act.course.cost')}, ${hours('act.course.hours')} for a year`;
     case 'switch': {

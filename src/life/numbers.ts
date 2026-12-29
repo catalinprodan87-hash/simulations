@@ -14,6 +14,13 @@
 export type Spread = 'people' | 'average';
 export type NumberSpec = { unit: string; spread: Spread; what: string };
 
+/** The neighbourhoods of Bucharest someone can live in, one in each sector (1 to 6, in this order). */
+export const PLACE_IDS = ['aviatiei', 'obor', 'titan', 'berceni', 'rahova', 'drumul-taberei'] as const;
+export type PlaceId = (typeof PLACE_IDS)[number];
+export const PLACE_NAMES: Record<PlaceId, string> = {
+  aviatiei: 'Aviației', obor: 'Obor', titan: 'Titan', berceni: 'Berceni', rahova: 'Rahova', 'drumul-taberei': 'Drumul Taberei',
+};
+
 const avg = (unit: string, what: string): NumberSpec => ({ unit, spread: 'average', what });
 const ppl = (unit: string, what: string): NumberSpec => ({ unit, spread: 'people', what });
 
@@ -21,6 +28,10 @@ const MONTH = '€ a month';
 const YEARLY = '% a year';
 const HOURS = 'hours a week';
 const POINTS = 'points, 0 to 100';
+
+/** The same number for each neighbourhood: 'rent.titan', 'rent.obor' and so on. */
+const each = <K extends string>(kind: K, unit: string, what: (name: string) => string) =>
+  Object.fromEntries(PLACE_IDS.map((p) => [`${kind}.${p}`, avg(unit, what(PLACE_NAMES[p]))])) as Record<`${K}.${PlaceId}`, NumberSpec>;
 
 export const LIFE_NUMBERS = {
   // ---------------------------------------------------------------- pay
@@ -37,6 +48,8 @@ export const LIFE_NUMBERS = {
   'pay.pensionShare': avg('%', 'First state pension as a share of the last net pay'),
   'pay.pensionGrowthPass': avg('%', 'Share of the growth in real pay that reaches pensions already being paid, in a year in which they are raised'),
   'pay.pensionFrozen': avg('%', "Chance in a year that pensions are not raised, so they lose that year's inflation"),
+  'pay.pensionYears': avg('years', 'Years of work behind the average first state pension in Romania'),
+  'pay.pensionYearAbroad': avg('%', 'Pension earned for each year worked in western Europe, as a share of the net pay there'),
   'pay.minimum': avg(MONTH, 'Net minimum wage of a full-time job in 2026'),
   'pay.benefit': avg(MONTH, 'Unemployment benefit'),
   'pay.benefitMonths': avg('months', 'How long unemployment benefit is paid'),
@@ -88,9 +101,9 @@ export const LIFE_NUMBERS = {
   'savings.realReturn': avg(YEARLY, 'Return on savings after inflation'),
 
   // ---------------------------------------------------------------- home
-  'rent.titan': avg('%', 'Rent of a two-room flat in Titan, as a share of the city average rent in the data'),
+  ...each('rent', '%', (name) => `Rent of a two-room flat in ${name}, as a share of the city average rent in the data`),
   'rent.family': avg('%', 'How much more a flat costs to rent with children at home'),
-  'home.price': avg('€', 'Price of a two-room flat in Titan in 2026'),
+  ...each('price', '€', (name) => `Price of a two-room flat in ${name} in 2026`),
   'home.family': avg('%', 'How much more a flat for a family with children costs to buy'),
   'home.priceFollowsRent': avg('%', 'Share of a change in rents that also shows in home prices'),
   'home.buyFees': avg('%', 'Notary, bank and agent costs when buying, as a share of the price'),
@@ -105,15 +118,23 @@ export const LIFE_NUMBERS = {
   'loan.debtRate': avg(YEARLY, 'Interest on a consumer loan in lei'),
   'loan.debtLimit': avg('months', 'The most that people owe besides a home loan, in months of their net income'),
 
+  // ---------------------------------------------------------------- the trip to work
+  ...each('commute', 'minutes', (name) => `Trip to work each way for someone who lives in ${name}, compared with the city average (minus = shorter)`),
+
   // ---------------------------------------------------------------- health and death
   'illness.under30': avg(YEARLY, 'New long-lasting illness that limits daily life, under 30'),
   'illness.30to44': avg(YEARLY, 'New long-lasting illness that limits daily life, aged 30 to 44'),
   'illness.45to59': avg(YEARLY, 'New long-lasting illness that limits daily life, aged 45 to 59'),
   'illness.60plus': avg(YEARLY, 'New long-lasting illness that limits daily life, aged 60 and over'),
+  'illness.now18to44': avg('%', 'People aged 18 to 44 who have a long-lasting illness that limits daily life'),
+  'illness.now45to64': avg('%', 'People aged 45 to 64 who have a long-lasting illness that limits daily life'),
+  'illness.now65plus': avg('%', 'People aged 65 and over who have a long-lasting illness that limits daily life'),
   'illness.women': avg('times', "Women's risk of a new long-lasting illness compared with the average of women and men"),
   'illness.airPass': avg('%', 'Rise in the risk of a new long-lasting illness when fine dust (PM2.5) is 5 µg/m³ higher'),
   'illness.payLoss': ppl('%', 'Pay lost after a long-lasting illness, for those who go on working'),
   'illness.stopWork': avg('%', 'People who stop working within a year of a long-lasting illness'),
+  'death.illUnder65': avg('times', 'Risk of dying with a long-lasting illness that limits daily life, under 65, compared with people of that age without one'),
+  'death.ill65plus': avg('times', 'Risk of dying with a long-lasting illness that limits daily life, from 65, compared with people of that age without one'),
   'death.man18to29': avg('per 1,000 a year', 'Deaths, men 18 to 29, Romania'),
   'death.man30to44': avg('per 1,000 a year', 'Deaths, men 30 to 44'),
   'death.man45to59': avg('per 1,000 a year', 'Deaths, men 45 to 59'),
@@ -248,7 +269,7 @@ export const LIFE_NUMBERS = {
   'act.abroad.paySpread': ppl('%', "How one person's pay in western Europe differs from the typical pay there, moved by their own pay at home"),
   'act.abroad.living': avg('times', 'Basic living costs in western Europe compared with Bucharest'),
   'act.abroad.rent': avg('times', 'What Romanians in western Europe pay for housing, often shared or smaller, compared with the average rent of a flat in Bucharest'),
-  'act.abroad.letFlat': avg('%', 'What a flat left behind when moving abroad brings in, as a share of the rent of a flat in Titan (those who leave it empty counted)'),
+  'act.abroad.letFlat': avg('%', 'What a flat left behind when moving abroad brings in, as a share of the usual rent in its neighbourhood (those who leave it empty counted)'),
   'act.abroad.returns': avg(YEARLY, 'Romanians abroad who come back'),
   'act.back.cost': avg('€', 'Cost of moving back from abroad'),
   'act.back.pay': ppl('%', 'Pay after coming back from abroad, compared with people who never left'),
@@ -257,21 +278,26 @@ export const LIFE_NUMBERS = {
 export type LifeNumberId = keyof typeof LIFE_NUMBERS;
 export const LIFE_NUMBER_IDS = Object.keys(LIFE_NUMBERS) as LifeNumberId[];
 
+/** Moving to another neighbourhood: one action for each. */
+export type MoveId = `move-${PlaceId}`;
+export const moveId = (place: PlaceId): MoveId => `move-${place}`;
+const MOVE_IDS = PLACE_IDS.map(moveId);
+
 /** What someone can choose. An action the research cannot support is listed in life.json `droppedActions` and never offered. */
 export const ACTION_IDS = [
   'course', 'switch', 'raise', 'fourday', 'remote', 'buy', 'sell', 'smaller', 'moveOut', 'insulate', 'child',
-  'together', 'club', 'sport', 'check', 'save', 'side', 'abroad', 'back', 'hobby',
+  'together', 'club', 'sport', 'check', 'save', 'side', 'abroad', 'back', 'hobby', ...MOVE_IDS,
 ] as const;
 export type ActionId = (typeof ACTION_IDS)[number];
+
+export const isMove = (id: ActionId): id is MoveId => id.startsWith('move-');
+/** Where a move goes. */
+export const placeOf = (id: MoveId): PlaceId => id.slice('move-'.length) as PlaceId;
 
 /** The number ids an action needs of its own; they may be missing only when the action is dropped. */
 export const actionNumberIds = (action: string): LifeNumberId[] => LIFE_NUMBER_IDS.filter((id) => id.startsWith(`act.${action}.`));
 
-/** The neighbourhoods of Bucharest someone can live in, one in each sector (1 to 6, in this order). */
-export const PLACE_IDS = ['aviatiei', 'obor', 'titan', 'berceni', 'rahova', 'drumul-taberei'] as const;
-export type PlaceId = (typeof PLACE_IDS)[number];
-
-/** Example spots in the neighbourhood: where you start, a cheaper flat, a flat you buy. 'abroad' keeps the map on the last one. */
+/** Example spots in each neighbourhood: where you start, a cheaper flat, a flat you buy. 'abroad' keeps the map on the last one. */
 export const HOME_SPOTS = ['start', 'cheaper', 'bought'] as const;
 export type HomeSpot = (typeof HOME_SPOTS)[number];
 

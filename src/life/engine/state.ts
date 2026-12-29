@@ -6,7 +6,7 @@
  */
 import { FIRST_YEAR, YEARS, type Year } from '../../data/years';
 import { luckOf, quantile } from '../luck';
-import { LIFE_NUMBERS, type HomeSpot, type LifeNumberId } from '../numbers';
+import { LIFE_NUMBERS, type HomeSpot, type LifeNumberId, type PlaceId } from '../numbers';
 import { WORK_KINDS, type Character, type CityWorld, type Gender, type LifeContext, type LifeEvent, type Tenure, type WorkKind } from '../types';
 
 export const LAST = YEARS.length - 1;
@@ -40,6 +40,9 @@ export type State = {
   alive: boolean;
   abroad: boolean;
   yearsAbroad: number;
+  /** Years worked abroad since 2026, and the pension a month they have earned there, in 2026 euros. */
+  yearsThere: number;
+  pensionThere: number;
   status: 'working' | 'out' | 'student' | 'retired';
   /** An illness ended their working life before retirement age; stays true after it. */
   stopped: boolean;
@@ -69,15 +72,20 @@ export type State = {
   partnerSearch: Search;
   partnerBenefit: number;
   partnerRetired: boolean;
+  /** The same for today's partner. */
+  partnerYearsThere: number;
+  partnerPensionThere: number;
   kids: readonly Kid[];
   /** Ages of children who live with their other parent and are paid for. */
   away: readonly number[];
   /** Children they have had, wherever they live now, grown up or not. */
   children: number;
+  /** The neighbourhood of the home; while abroad, the one they left. */
+  place: PlaceId;
   tenure: Tenure;
   spot: HomeSpot;
   cheaper: boolean;
-  /** The rent they told us, at the level of 2026; null when it is a usual one. */
+  /** The rent they told us, at the level of 2026 and of the neighbourhood they live in now; null when it is a usual one. */
   ownRent: number | null;
   /** Bought or owned together with today's partner. */
   homeOurs: boolean;
