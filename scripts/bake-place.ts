@@ -21,7 +21,8 @@
  * - Homes: three ordinary blocks of flats, chosen by hand and named below by a point inside them. The script stops
  *   when one is not there, is lower than 10 m, or has a school, clinic, church, shop or other place in it.
  * - The stop: the metro station or tram stop named below, where OpenStreetMap has it. Rahova has no metro. A tram stop
- *   has a platform for each direction; the one nearest to the centre is used.
+ *   has a platform for each direction; the one nearest to the centre is used. A metro station lies underground: where
+ *   its point is under a building or water, the entrance is drawn on the nearest free ground, and the script says so.
  *
  * Attribution (required, and shown on the map): © OpenStreetMap contributors, OpenFreeMap.
  */
@@ -31,6 +32,7 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { LIFE_FILES, PlaceSchema, describeIssues, type Place } from '../src/data/schema';
 import { PLACE_IDS, type PlaceId } from '../src/life/numbers';
+import { blocked, isFree, readTown, stopGround } from '../src/scene/plan';
 import { ATTRIBUTION, clipLine, clipRing, grid, inside, joinHoles, len, middle, readTiles, round, shapes, signedArea, simplify, simplifyRing, tidy, toRing, type Feature, type P } from './tiles';
 import { checkPlace } from './validate-life';
 
@@ -122,6 +124,15 @@ async function bake(id: PlaceId, list: boolean) {
   ) as Place['homes'];
 
   const place: Place = { id, ...rest, attribution: ATTRIBUTION, buildings, roads, parks, water, homes, stop };
+  const town = readTown(place);
+  for (let d = 2; blocked(town, stopGround(place)) && d < 80; d += 2)
+    for (let turn = 0; turn < 24; turn++) {
+      const at = round(0.5)([stop.at[0] + d * Math.cos((turn * Math.PI) / 12), stop.at[1] + d * Math.sin((turn * Math.PI) / 12)]);
+      if (!isFree(town, at, 8) || blocked(town, stopGround({ ...place, stop: { ...stop, at } }))) continue;
+      place.stop = { ...stop, at };
+      console.log(`  ${stop.name} is under a building: drawn ${d} m away`);
+      break;
+    }
   const parsed = PlaceSchema.safeParse(place);
   const errors = parsed.success ? [] : describeIssues(LIFE_FILES.place.path(id), parsed.error);
   if (parsed.success) checkPlace(id, parsed.data, errors);
@@ -132,7 +143,7 @@ async function bake(id: PlaceId, list: boolean) {
   writeFileSync(outOf(id), text);
   const unmeasured = buildings.filter((b) => b.height === 5).length;
   console.log(`${id}: ${buildings.length} buildings (${unmeasured} at 5 m, the tiles' value when nobody has mapped a height), ${roads.length} streets and paths, ${parks.length} parks, ${water.length} waters`);
-  console.log(`  ${wanted.kind} ${stop.name} at ${stop.at.join(', ')}; ${Math.round(text.length / 1024)} KB, ${Math.round(gzipSync(text).length / 1024)} KB gzipped`);
+  console.log(`  ${wanted.kind} ${stop.name} at ${place.stop.at.join(', ')}; ${Math.round(text.length / 1024)} KB, ${Math.round(gzipSync(text).length / 1024)} KB gzipped`);
 }
 
 const args = process.argv.slice(2);

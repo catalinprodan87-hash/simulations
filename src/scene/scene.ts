@@ -12,7 +12,7 @@ import { building, dashedOutline, drawWindows, ground, laneMarks, ribbons, windo
 import { thingLabelId } from './items';
 import { LABEL_HEIGHT, makePaints, mesh, paint, panelMesh, pegGeometry, stopModel, thingModel, treeMesh } from './objects';
 import { INK, LOOKS, YOU, YOU_WALL, type Look } from './palette';
-import { along, around, distance, further, inside, layOut, lineLength, nearer, parkTrees, part, puddle, readTown, VIEW_TURN, type Layout, type Mark, type P } from './plan';
+import { along, around, distance, inside, layOut, lineLength, nearer, parkTrees, part, puddle, readTown, VIEW_TURN, type Layout, type Mark, type P } from './plan';
 import type { Insets, LifeMapProps } from './props';
 
 export type Anchor = { x: number; y: number; ahead: boolean };
@@ -463,8 +463,8 @@ export function createScene(canvas: HTMLCanvasElement, place: Place, options: { 
     // The wide view takes in the stop and the shore of a lake near it.
     if (focus === 'area') marks.push({ at: place.stop.at }, ...shore);
     const box = around(marks);
-    // Near things look larger: in a deep picture people at its near edge need more room in front.
-    const front = focus === 'area' && further(people, box.at) < 8 - box.deep ? box.deep * 0.2 : 0;
+    // Near things look larger: in a deep picture what stands at its near edge needs more room in front. A shore gives that room.
+    const front = focus === 'area' && !shore.length ? box.deep * 0.2 : 0;
     const at = both || front ? nearer(box.at, (both ? 12 : 0) + front) : box.at;
     return viewOf(at, { across: Math.max(wide ? 128 : 66, box.across + 30), deep: Math.max(wide ? 76 : 48, box.deep + 12 + front) }, size, insets);
   }

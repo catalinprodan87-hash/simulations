@@ -32,6 +32,7 @@ describe.each(PLACE_IDS)('%s', (id) => {
   it('has its stop near the homes: a metro station, and in Rahova a tram stop', () => {
     expect(place.stop.kind).toBe(id === 'rahova' ? 'tram' : 'metro');
     for (const h of Object.values(town.homes)) expect(distance(h.mid, place.stop.at)).toBeLessThan(400);
+    expect(blocked(town, stopGround(place))).toBe(false);
   });
   it('plants trees only on free ground, the same ones every time', () => {
     const trees = parkTrees(town, 400);
