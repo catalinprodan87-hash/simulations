@@ -2,9 +2,9 @@
  * What comes in, what goes out, the home and the loan: a month, in 2026 euros.
  *
  * Life abroad is one average for western Europe: a typical pay there, and basic costs, energy and rent as so many times those here in
- * 2026. The futures say nothing about life there, so all of it stays as it is in 2026, after inflation. That is close to the
- * record: from 2015 to 2025 net pay after inflation moved by -3% in Germany, +3% in Spain and +10% in Italy, and by +92% in Romania
- * (Eurostat, earn_nt_net and prc_hicp_aind). Losing and finding work there follow the city, for want of a number.
+ * 2026. The futures say nothing about life there. Pay grows by its own number (`act.abroad.payGrowth`), after inflation; costs, energy
+ * and rent stay as they are in 2026, because no number says how they move. Losing and finding work there follow the city, for the
+ * same reason.
  */
 import { average, quantile } from '../luck';
 import { WORK_KINDS, type LifeNumbers } from '../types';
@@ -47,7 +47,7 @@ const partnerFullPay = (run: Run, s: State) => (s.partnerPay > 0 ? Math.max(s.pa
 
 /** Pay abroad: the typical one, moved by part of how far `pay` is from the average here in the same year, and by this person's own difference (%). */
 const payThere = (run: Run, s: State, pay: number, own: number) =>
-  run.n('act.abroad.typicalPay') * (pay / (cityPay(run) * s.level)) ** share(run, 'act.abroad.payPass') * Math.max(0, 1 + own / 100);
+  run.n('act.abroad.typicalPay') * s.levelAbroad * (pay / (cityPay(run) * s.level)) ** share(run, 'act.abroad.payPass') * Math.max(0, 1 + own / 100);
 
 /** Net pay of the job: a four-day week and life abroad included. */
 export const jobPay = (run: Run, s: State) =>

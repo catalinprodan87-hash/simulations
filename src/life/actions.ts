@@ -153,6 +153,8 @@ export function actionWhy(id: ActionId, view: LifeView, ctx: LifeContext, year: 
     case 'together':
       return said(`You have ${plain(view.free)} free hours a week.`, numbers('time.personal', 'time.work'));
     case 'remote':
+      // The trip to work is Bucharest's; none is known for life abroad.
+      if (view.abroad) return said(`People who work from home part of the week do so about ${plain(n('act.remote.days'))} days a week.`, numbers('act.remote.days'));
       return said(`The average trip to work takes ${plain(w.commuteMinutes[i])} minutes each way.`, city('commuteMinutes'));
     case 'buy':
       return view.home.tenure === 'rent'
@@ -178,8 +180,15 @@ export function actionWhy(id: ActionId, view: LifeView, ctx: LifeContext, year: 
     case 'save':
     case 'side':
       return said(view.money.left >= 0 ? `You have about ${eur(view.money.left)} left each month.` : `You are about ${eur(view.money.left)} short each month.`, numbers('cost.adult'));
-    case 'abroad':
-      return said(`A Romanian who works full time in western Europe typically gets about ${eur(n('act.abroad.typicalPay'))} net a month, in euros of 2026.`, numbers('act.abroad.typicalPay'));
+    case 'abroad': {
+      const { status, chance, pay } = view.work;
+      // Retired, or too ill to work: pay there is not for them, and a pension does not change with the move.
+      if (status === 'retired' || (status === 'out' && chance === 0)) {
+        const living = plain(n('act.abroad.living'));
+        return said(pay < 2.5 ? `Basic costs in western Europe are about ${living} times as high as here.` : `Your ${eur(pay)} a month would stay the same in western Europe, where basic costs are about ${living} times as high.`, numbers('act.abroad.living'));
+      }
+      return said(`A Romanian who works full time in western Europe typically gets about ${eur(n('act.abroad.typicalPay') * (1 + n('act.abroad.payGrowth') / 100) ** i)} net a month, in euros of 2026.`, numbers('act.abroad.typicalPay', 'act.abroad.payGrowth'));
+    }
     case 'back':
       return said(`Abroad you ${view.money.left >= 0 ? `have about ${eur(view.money.left)} left` : `are about ${eur(view.money.left)} short`} each month.`, numbers('act.abroad.living', 'act.abroad.rent'));
     case 'hobby':

@@ -44,7 +44,8 @@ function rate(c: Character, ctx: LifeContext, ordinary: boolean, count: (before:
   return [hits, cases] as const;
 }
 
-describe('rates match the numbers put in', () => {
+// Thousands of lives take seconds, and more on a busy machine.
+describe('rates match the numbers put in', { timeout: 30_000 }, () => {
   it('job loss: the average, by age, and in public work', () => {
     const lost = (b: State, a: State) => (b.status === 'working' && !b.newJob ? a.lostJob : null);
     near(...rate(person({ age: 31 }), flatContext(), false, lost), riskOfPrivate / 100, 'private work');

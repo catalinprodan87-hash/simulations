@@ -2,7 +2,7 @@
 // Rules of the model that came out of its first independent review, each checked where nothing else happens.
 import { describe, expect, it } from 'vitest';
 import { FUTURE_IDS } from '../../src/data/schema';
-import { actionCosts, optionsIn } from '../../src/life/actions';
+import { actionCosts, actionWhy, optionsIn } from '../../src/life/actions';
 import { liveTo } from '../../src/life/engine';
 import { finding } from '../../src/life/engine/chances';
 import { cityPay } from '../../src/life/engine/money';
@@ -84,6 +84,15 @@ describe('moving abroad', () => {
     expect(away[0][0]).toBeCloseTo(mid('act.abroad.rent') * grown.world.rent[0], 6);
   });
 
+  it('pay there grows by its own number, for the reader and a partner, also in the years before the move', () => {
+    const ctx = testContext('managed', { ...CALM, ...there, 'act.abroad.payGrowth': 2, 'pay.growthPass': 100, 'jobLoss.base': 0 });
+    const years = live({ pay: average, partner: true, partnerPay: average }, ctx, { 2030: 'abroad' });
+    years.slice(5).forEach((r, k) => {
+      expect(r.view.work.pay).toBeCloseTo(2000 * 1.02 ** (k + 5), 6);
+      expect(r.view.household.partnerPay).toBeCloseTo(2000 * 1.02 ** (k + 5), 6);
+    });
+  });
+
   it('with work found in the first months the whole year is paid, and the sentence says so', () => {
     const c = { pay: average, savings: 20000 };
     const [, year] = live(c, calm({ ...there, 'cost.savedShare': 100 }), { 2026: 'abroad' });
@@ -154,6 +163,35 @@ describe('moving abroad', () => {
   });
 });
 
+describe('why a change comes up now', () => {
+  const why = (id: 'abroad' | 'remote', c: Partial<Character>, ctx = calm(), choices: Choices = {}, year = 2026) => {
+    const { view } = live(c, ctx, choices).find((r) => r.view.year === year)!;
+    return { ...actionWhy(id, view, ctx, year as 2026), view };
+  };
+  it('quotes pay in western Europe only to people who can work', () => {
+    for (const c of [{}, { work: 'student', pay: 200 }, { work: 'looking', pay: 0 }] as Partial<Character>[])
+      expect(why('abroad', c).text).toBe('A Romanian who works full time in western Europe typically gets about €2,100 net a month, in euros of 2026.');
+    const retired = why('abroad', { age: 72, work: 'retired', pay: 500 });
+    expect(retired.text).toBe('Your €500 a month would stay the same in western Europe, where basic costs are about 1.5 times as high.');
+    expect(retired.refs).toEqual([{ number: 'act.abroad.living' }]);
+    expect(why('abroad', { age: 72, work: 'retired', pay: 0 }).text).toBe('Basic costs in western Europe are about 1.5 times as high as here.');
+    const ill = why('abroad', {}, calm({ 'illness.30to44': 100, 'illness.stopWork': 100 }), {}, 2028);
+    expect(ill.view.work).toMatchObject({ status: 'out', chance: 0 });
+    expect(ill.text).toMatch(/^Your €540 a month would stay the same/);
+    // And so it is: the pension does not change with the move.
+    const [before, after] = live({ age: 72, work: 'retired', pay: 500, savings: 9000 }, calm(), { 2026: 'abroad' });
+    expect([after.view.abroad, after.view.work.pay]).toEqual([true, before.view.work.pay]);
+  });
+
+  it('quotes the trip to work in Bucharest only to people who live there', () => {
+    expect(why('remote', {}).text).toMatch(/^The average trip to work takes \d+ minutes each way\.$/);
+    const away = why('remote', { savings: 9000 }, calm({ 'act.abroad.job': 100 }), { 2026: 'abroad' }, 2027);
+    expect(away.view).toMatchObject({ abroad: true, work: { status: 'working' } });
+    expect(away.text).toBe('People who work from home part of the week do so about 2.5 days a week.');
+    expect(away.refs).toEqual([{ number: 'act.remote.days' }]);
+  });
+});
+
 describe('what the reader tells about home and health', () => {
   it('an entered rent follows the rents of the city, without a family extra, until they move', () => {
     const ctx = testContext('managed', { ...CALM, 'act.smaller.rent': -20 });
@@ -203,6 +241,27 @@ describe('living with parents, and costs that cannot be paid', () => {
     expect(money).toMatchObject({ home: 0, energy: 0, living: 210, left: 990 });
     expect(home.cost).toBe(0);
     expect(live({ home: 'parents', partner: true, partnerPay: 800, children: [2] }, ctx)[0].view.money.living).toBeCloseTo(2 * 210 + 160, 6);
+  });
+
+  it('an adult with their parents moves out as often as the number says, when they could pay for it', () => {
+    const ctx = calm({ 'ordinary.leaveParents': 30, 'cost.adult': 400, 'jobFind.year': 0 });
+    const tenure = (c: Partial<Character>, seed: string) => live({ home: 'parents', age: 25, ...c }, ctx, {}, 2027, seed)[1];
+    const moved = seeds(1500).map((seed) => tenure({}, seed)).filter((r) => r.view.home.tenure === 'rent');
+    near(moved.length, 1500, 0.3);
+    const usual = live({}, ctx)[0].view;
+    expect(moved[0].view.money).toMatchObject({ home: usual.money.home, energy: usual.money.energy, living: usual.money.living });
+    expect(texts([moved[0]])).toEqual(["You move out of your parents' home and rent a flat for about €490 a month."]);
+    // Pay that covers the costs with their parents, but not a flat of their own.
+    for (const c of [{ pay: 900 }, { work: 'student', pay: 200, age: 19 }, { work: 'looking', pay: 200 }] as Partial<Character>[])
+      expect(seeds(200).some((seed) => tenure(c, seed).view.home.tenure !== 'parents')).toBe(false);
+    // Nobody who does not live with their parents is concerned.
+    expect(live({}, calm({ 'ordinary.leaveParents': 100 })).some((r) => texts([r]).join().includes('move out'))).toBe(false);
+  });
+
+  it('in a year with a new partner the move is told once', () => {
+    const [, year] = live({ home: 'parents', age: 25 }, calm({ 'ordinary.leaveParents': 100, 'ordinary.partnerUnder40': 100 }));
+    expect(texts([year])).toHaveLength(1);
+    expect(texts([year])[0]).toMatch(/^You meet someone and move in together in a rented flat/);
   });
 
   it('the sentence never says that more is missing than the basic costs, and the shortage stays visible', () => {
