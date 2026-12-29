@@ -4,7 +4,9 @@ import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, vi } from 'vitest';
 import { loadLife, type LifeBundle } from '../../src/data/load';
 import type { LifeNumber } from '../../src/data/schema';
+import { CLEAR_GAP } from '../../src/life/suggest';
 import { About } from '../../src/ui/About';
+import { COMPARED, PLAYED, REPORT_DATE } from '../../src/ui/lifeCompared';
 import { makeData } from './makeData';
 
 vi.mock('../../src/data/load', async (original) => ({
@@ -47,22 +49,75 @@ beforeEach(() => {
 });
 
 describe('How a life is calculated', () => {
-  it('says in plain words what is chosen, what is chance and what is left out', () => {
+  it('says in plain words what is chosen, what is chance and how the lives are counted, as the model does it now', () => {
     setup();
     const text = section().textContent!;
     for (const said of [
-      'Decisions happen only when you make them.',
-      'Chance does the rest: losing a job, illness, separation, deaths around you and prices, at the rates real people meet them.',
+      'You make the decisions: changing job, buying or selling a home, having a child, moving abroad and the other changes.',
+      'Chance does the rest: losing a job and finding one, a long-lasting illness, meeting a partner, separating, moving out of your parents’ home, and deaths around you.',
+      'Rents, energy prices and the job market come from the city numbers of the future you choose.',
       'The same choices can end differently.',
-      'You do not die in the game. The 100 lives like yours can, and the app says how many did.',
-      'Everyone starts without a long-lasting illness and in Titan.',
-      '“Another gender” uses the average of women and men, because the statistics have no better number.',
+      'When studies end you look for your first job.',
+      'The chance of finding work is different for a first job, in the first year after losing a job, and after a year without one.',
+      'At the legal retirement age work ends. The first pension is a share of your last pay.',
+      'in some years it is not raised',
+      'Pay follows the city, changes with your age and moves up or down with your own luck each year. It grows most under 30 and hardly at all from 45.',
+      'If you are single, you may meet someone and move in together. A new partner is your age and has no children.',
+      'If you live with your parents, you pay one amount a month for your share of everything.',
+      'you may move out to a rented flat when what comes in would cover it. Meeting a partner also moves you out.',
+      'If you move abroad, your household goes with you. Some adults have a job there from the start; the others look for one.',
       'Life abroad uses one average for western Europe.',
-      'The result of a change is counted over 100 lives like yours with the same luck, with it and without it.',
+      'You start in Titan, with the rent or loan payment you give, or a usual one.',
+      'If you say you have a long-lasting illness, you start with it. If you would rather not say, the game assumes you have none.',
+      '“Another gender” uses the average of women and men, because the statistics have no better number.',
+      'You do not die in the life you play.',
+      'These lives also make ordinary decisions, as often as people do, and can die. The app says how many did.',
+      'How often a couple in them has a child follows the woman’s age and the children the couple already has.',
+      'with the change and without it, with the same luck',
+      `A change is suggested only when it helps at least ${CLEAR_GAP} more of the 100 lives than it hurts.`,
       'It is a possible life, not advice.',
       'Nothing you enter leaves the page.',
     ])
       expect(text).toContain(said);
+    expect(text).not.toContain('Everyone starts without');
+  });
+
+  it('says what a life leaves out, grouped, with the longer list behind a disclosure', async () => {
+    const user = setup();
+    const left = screen.getByRole('heading', { level: 2, name: 'What a life leaves out' }).closest('section')!;
+    expect(within(left).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
+      'Money', 'Work', 'Home', 'Family and health', 'The city and the future',
+      'Chances that are the same for everyone, though in life they differ',
+    ]);
+    for (const line of [
+      'A long-lasting illness does not change the chance of dying.',
+      'Moving abroad follows age only, not children or a home.',
+      'Finding a partner follows age only, not gender or children at home.',
+      'Separating is as likely with children as without.',
+      'Moving out of your parents’ home and buying a home do not follow age.',
+      'All private work has the same basic chance of losing the job, apart from how much of it machines may do.',
+    ])
+      expect(within(left).getByText(line)).toBeVisible();
+    expect(within(left).getByText('Help from family to buy a home, gifts and inheritance.')).toBeVisible();
+    const more = within(left).getByText('Costs and rents abroad stay as they are in 2026.');
+    expect(more).not.toBeVisible();
+    await user.click(within(left).getByText('More that is left out'));
+    expect(more).toBeVisible();
+  });
+
+  it('compares the played people with published figures, also where they do not fit', () => {
+    setup();
+    const compared = screen.getByRole('heading', { level: 2, name: 'Compared with real figures' }).closest('section')!;
+    expect(compared).toHaveTextContent(`${PLAYED} people who together resemble the adults of Bucharest and Ilfov`);
+    expect(compared).toHaveTextContent(`Counted on ${REPORT_DATE}`);
+    const rows = within(compared).getAllByRole('listitem');
+    expect(rows).toHaveLength(COMPARED.length);
+    COMPARED.forEach((c, i) => {
+      expect(rows[i]).toHaveTextContent(c.what);
+      expect(rows[i]).toHaveTextContent(`In the game: Boom ${c.game[0]}, Fractured ${c.game[1]}, Managed ${c.game[2]}`);
+      expect(rows[i]).toHaveTextContent(`Known: ${c.known}`);
+      expect(rows[i]).toHaveTextContent(c.verdict);
+    });
   });
 
   it('loads the numbers only when the reader asks for them', async () => {

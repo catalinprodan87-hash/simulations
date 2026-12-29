@@ -9,7 +9,7 @@ import { BackToLife } from './BackToLife';
 import { BackToSim } from './BackToSim';
 import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from './LoadError';
 import { NewTabNote, NoteWithSources, SourceLink } from './SourceLink';
-import { LifeNumbers } from './LifeNumbers';
+import { AboutLife } from './AboutLife';
 import { LEVEL_NAMES, themeLabel } from './labels';
 import { ConfidenceChip } from './ConfidenceChip';
 import './Explore.css';
@@ -50,39 +50,6 @@ function What({ data }: { data: SimulationData }) {
         Reality will most likely mix all {numberWord(m.futures.length)}. The likelihood next to each future is a rough
         chance that reality ends up closest to that one, and it is itself a guess.
       </p>
-    </section>
-  );
-}
-
-/** What the life game does, in plain sentences; the numbers it uses are behind the button. */
-function LifeMethod({ id, data }: { id: string; data: SimulationData }) {
-  return (
-    <section className="about__section" aria-labelledby="about-life">
-      <h2 id="about-life">How a life is calculated</h2>
-      <p>
-        In <Link to={`/sim/${id}/you`}>Live your 2040</Link>, your life is worked out one year at a time, from researched
-        numbers, the city numbers of the future you choose, and luck.
-      </p>
-      <ul className="about__plain" role="list">
-        <li>
-          <p>
-            Decisions happen only when you make them. Chance does the rest: losing a job, illness, separation, deaths
-            around you and prices, at the rates real people meet them. The same choices can end differently.
-          </p>
-        </li>
-        <li>
-          <p>
-            You do not die in the game. The 100 lives like yours can, and the app says how many did. Those lives also
-            make ordinary decisions, such as changing job or having a child, as often as real people do.
-          </p>
-        </li>
-        <li><p>Everyone starts without a long-lasting illness and in Titan.</p></li>
-        <li><p>“Another gender” uses the average of women and men, because the statistics have no better number.</p></li>
-        <li><p>Life abroad uses one average for western Europe.</p></li>
-        <li><p>The result of a change is counted over 100 lives like yours with the same luck, with it and without it.</p></li>
-        <li><p>It is a possible life, not advice. Nothing you enter leaves the page.</p></li>
-      </ul>
-      <LifeNumbers id={id} data={data} />
     </section>
   );
 }
@@ -317,7 +284,7 @@ function Body({ id, data }: { id: string; data: SimulationData }) {
   return (
     <>
       <What data={data} />
-      <LifeMethod id={id} data={data} />
+      <AboutLife id={id} data={data} />
       <Confidence data={data} />
       <Assumptions data={data} />
       <Sources data={data} />
