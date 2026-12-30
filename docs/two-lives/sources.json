@@ -1,0 +1,282 @@
+[
+ {
+  "id": "eurostat-life-satisfaction-place",
+  "title": "Overall life satisfaction, 0 to 10, by income and degree of urbanisation, Romania 2021 to 2025 (ilc_pw02)",
+  "publisher": "Eurostat",
+  "year": 2026,
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_pw02/default/table"
+ },
+ {
+  "id": "eurostat-life-satisfaction-levels",
+  "title": "Share of people with low, medium and high life satisfaction, Romania 2022 (ilc_pw05)",
+  "publisher": "Eurostat",
+  "year": 2026,
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_pw05/default/table"
+ },
+ {
+  "id": "eurostat-happy-weeks",
+  "title": "Persons being happy in the last 4 weeks, by income and degree of urbanisation, Romania 2022 (ilc_pw09)",
+  "publisher": "Eurostat",
+  "year": 2026,
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_pw09/default/table"
+ },
+ {
+  "id": "eurostat-left-out",
+  "title": "Persons feeling left out from society, by income and degree of urbanisation, Romania 2022 (ilc_pw11)",
+  "publisher": "Eurostat",
+  "year": 2026,
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_pw11/default/table"
+ },
+ {
+  "id": "eurostat-rely-on",
+  "title": "Persons having someone to rely on in case of need, by income and degree of urbanisation, Romania 2022 (ilc_pw07)",
+  "publisher": "Eurostat",
+  "year": 2026,
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_pw07/default/table"
+ },
+ {
+  "id": "eurostat-relationships-place",
+  "title": "Satisfaction with personal relationships, 0 to 10, by income and degree of urbanisation, Romania 2022 (ilc_pw02b)",
+  "publisher": "Eurostat",
+  "year": 2026,
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_pw02b/default/table"
+ },
+ {
+  "id": "eurostat-getting-together",
+  "title": "Persons getting together with family or friends, by income and degree of urbanisation, Romania 2022 (ilc_scp10)",
+  "publisher": "Eurostat",
+  "year": 2026,
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_scp10/default/table"
+ },
+ {
+  "id": "eurostat-depressive-symptoms",
+  "title": "Current depressive symptoms by degree of urbanisation, Romania 2019 (hlth_ehis_mh1u)",
+  "publisher": "Eurostat",
+  "year": 2024,
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_ehis_mh1u/default/table"
+ },
+ {
+  "id": "eurostat-crime-area",
+  "title": "Crime, violence or vandalism in the area, by degree of urbanisation, Romania 2023 (ilc_mddw06)",
+  "publisher": "Eurostat",
+  "year": 2026,
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_mddw06/default/table"
+ },
+ {
+  "id": "neighbourhood-cohesion-2026",
+  "title": "Longitudinal studies of neighbourhood social cohesion and mental health: a systematic review with meta-analysis (Health & Place)",
+  "publisher": "Blair and others",
+  "year": 2026,
+  "url": "https://pubmed.ncbi.nlm.nih.gov/42378952/"
+ },
+ {
+  "id": "norman-half-sd-2003",
+  "title": "Interpretation of changes in health-related quality of life: the remarkable universality of half a standard deviation (Medical Care)",
+  "publisher": "Norman, Sloan and Wyrwich",
+  "year": 2003,
+  "url": "https://pubmed.ncbi.nlm.nih.gov/12719681/"
+ },
+ {
+  "id": "jokela-london-2015",
+  "title": "Geographically varying associations between personality and life satisfaction in the London metropolitan area (PNAS)",
+  "publisher": "Jokela and others",
+  "year": 2015,
+  "url": "https://pubmed.ncbi.nlm.nih.gov/25583480/"
+ },
+ {
+  "id": "kim-extraversion-2018",
+  "title": "Extraversion and life satisfaction: a cross-cultural examination of student and nationally representative samples (Journal of Personality)",
+  "publisher": "Kim and others",
+  "year": 2018,
+  "url": "https://pubmed.ncbi.nlm.nih.gov/28833128/"
+ },
+ {
+  "id": "loneliness-personality-2019",
+  "title": "Associations between loneliness and personality are mostly driven by a genetic association with Neuroticism (Journal of Personality)",
+  "publisher": "Abdellaoui and others",
+  "year": 2019,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6231981/"
+ },
+ {
+  "id": "solitude-balance-2023",
+  "title": "Balance between solitude and socializing: everyday solitude time both benefits and harms well-being (Scientific Reports)",
+  "publisher": "Weinstein and others",
+  "year": 2023,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10698034/"
+ },
+ {
+  "id": "outdoor-play-2026",
+  "title": "Early outdoor play predicts trajectories of child mental health in a population-based cohort (Journal of Child Psychology and Psychiatry)",
+  "publisher": "Dodd and others",
+  "year": 2026,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647091/"
+ },
+ {
+  "id": "reading-pleasure-2024",
+  "title": "Early-initiated childhood reading for pleasure: associations with better cognitive performance, mental well-being and brain structure (Psychological Medicine)",
+  "publisher": "Sun and others",
+  "year": 2024,
+  "url": "https://pubmed.ncbi.nlm.nih.gov/37376848/"
+ },
+ {
+  "id": "suppression-four-years-2012",
+  "title": "Emotion regulation and peer-rated social functioning: a four-year longitudinal study (Journal of Research in Personality)",
+  "publisher": "English and others",
+  "year": 2012,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3587109/"
+ },
+ {
+  "id": "suppression-college-2009",
+  "title": "The social costs of emotional suppression: a prospective study of the transition to college (Journal of Personality and Social Psychology)",
+  "publisher": "Srivastava and others",
+  "year": 2009,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4141473/"
+ },
+ {
+  "id": "suppression-positive-affect-2021",
+  "title": "A systematic review and meta-analysis of the association between expressive suppression and positive affect (Clinical Psychology Review)",
+  "publisher": "Fernandes and others",
+  "year": 2021,
+  "url": "https://pubmed.ncbi.nlm.nih.gov/34325115/"
+ },
+ {
+  "id": "suppression-support-2018",
+  "title": "Emotion regulation and the experience of future negative mood: the importance of assessing social support (Frontiers in Psychology)",
+  "publisher": "d'Arbeloff and others",
+  "year": 2018,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6255934/"
+ },
+ {
+  "id": "overtime-depression-2016",
+  "title": "Working hours and the onset of depressive disorder: a systematic review and meta-analysis (Occupational and Environmental Medicine)",
+  "publisher": "Watanabe and others",
+  "year": 2016,
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27852890/"
+ },
+ {
+  "id": "german-hours-2022",
+  "title": "Exploring the promoting effect of working time reduction on life satisfaction using Germany as a case study (Humanities & Social Sciences Communications)",
+  "publisher": "Shao",
+  "year": 2022,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9759043/"
+ },
+ {
+  "id": "sws-love-friend-2023",
+  "title": "Half of Filipinos who confessed love for a friend were not loved back, survey of the fourth quarter of 2022",
+  "publisher": "Philstar.com (reporting Social Weather Stations)",
+  "year": 2023,
+  "url": "https://www.philstar.com/headlines/2023/02/11/2244237/basted-50-pinoys-who-confessed-love-friend-left-unrequited-according-sws"
+ },
+ {
+  "id": "breaking-up-2011",
+  "title": "Breaking up is hard to do: the impact of unmarried relationship dissolution on mental health and life satisfaction (Journal of Family Psychology)",
+  "publisher": "Rhoades and others",
+  "year": 2011,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3115386/"
+ },
+ {
+  "id": "bhps-life-events-2012",
+  "title": "Does personality moderate reaction and adaptation to major life events? Evidence from the British Household Panel Survey (Journal of Research in Personality)",
+  "publisher": "Yap and others",
+  "year": 2012,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3462459/"
+ },
+ {
+  "id": "luhmann-life-events-2012",
+  "title": "Subjective well-being and adaptation to life events: a meta-analysis (Journal of Personality and Social Psychology)",
+  "publisher": "Luhmann and others",
+  "year": 2012,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3289759/"
+ },
+ {
+  "id": "buecker-life-events-2021",
+  "title": "A propensity-score matched study of changes in loneliness surrounding major life events (Journal of Personality and Social Psychology)",
+  "publisher": "Buecker and others",
+  "year": 2021,
+  "url": "https://pubmed.ncbi.nlm.nih.gov/33119390/"
+ },
+ {
+  "id": "grandparent-support-2023",
+  "title": "Grandparental support and maternal postpartum mental health: a review and meta-analysis (Human Nature)",
+  "publisher": "Riem and others",
+  "year": 2023,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9905757/"
+ },
+ {
+  "id": "chest-pain-causes-2015",
+  "title": "Causes of chest pain in primary care: a systematic review and meta-analysis (Croatian Medical Journal)",
+  "publisher": "Haasenritter and others",
+  "year": 2015,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4655927/"
+ },
+ {
+  "id": "heart-event-wellbeing-2022",
+  "title": "Mental and psychosocial health and health related quality of life before and after cardiac rehabilitation: a prospective cohort study with comparison to specific population norms (Health and Quality of Life Outcomes)",
+  "publisher": "Angst and others",
+  "year": 2022,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9171950/"
+ },
+ {
+  "id": "heart-attack-delay-2024",
+  "title": "Time from distress call to percutaneous coronary intervention and outcomes in myocardial infarction (JACC Advances)",
+  "publisher": "Mills and others",
+  "year": 2024,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11312358/"
+ },
+ {
+  "id": "romania-heart-delay-2024",
+  "title": "Critical appraisal of medical system performance for STEMI management: a comprehensive analysis of time efficiency (Journal of Cardiovascular Emergencies)",
+  "publisher": "Dumitraşcu and others",
+  "year": 2024,
+  "url": "https://reference-global.com/article/10.2478/jce-2024-0008"
+ },
+ {
+  "id": "affection-health-2020",
+  "title": "Affectionate communication and health: a meta-analysis",
+  "publisher": "Hesse, Floyd and others",
+  "year": 2020,
+  "url": "https://repository.arizona.edu/handle/10150/643317"
+ },
+ {
+  "id": "gratitude-letters-2018",
+  "title": "Undervaluing gratitude: expressers misunderstand the consequences of showing appreciation (Psychological Science)",
+  "publisher": "Kumar and Epley",
+  "year": 2018,
+  "url": "https://pubmed.ncbi.nlm.nih.gov/29949445/"
+ },
+ {
+  "id": "confronting-2024",
+  "title": "Surprisingly good talk: misunderstanding others creates a barrier to constructive confrontation (Journal of Experimental Psychology: General)",
+  "publisher": "Dungan and Epley",
+  "year": 2024,
+  "url": "https://pubmed.ncbi.nlm.nih.gov/38227457/"
+ },
+ {
+  "id": "resilience-spousal-loss-2017",
+  "title": "The multidimensional nature of resilience to spousal loss (Journal of Personality and Social Psychology)",
+  "publisher": "Infurna and Luthar",
+  "year": 2017,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5226923/"
+ },
+ {
+  "id": "widowhood-loneliness-2022",
+  "title": "Social isolation, social support, and loneliness profiles before and after spousal death (Journals of Gerontology: Series B)",
+  "publisher": "Freak-Poli and others",
+  "year": 2022,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9071412/"
+ },
+ {
+  "id": "weekly-contact-2021",
+  "title": "Social contact and inequalities in depressive symptoms and loneliness among older adults (SSM - Population Health)",
+  "publisher": "Green and others",
+  "year": 2021,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7820553/"
+ },
+ {
+  "id": "widowhood-buffer-2014",
+  "title": "Do social relationships buffer the effects of widowhood? A prospective study of adaptation to the loss of a spouse",
+  "publisher": "DIW Berlin (Anusic and Lucas)",
+  "year": 2014,
+  "url": "https://www.diw.de/de/diw_01.c.762762.de/s_8982.html"
+ }
+]

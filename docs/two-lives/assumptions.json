@@ -1,0 +1,142 @@
+[
+ {
+  "id": "a-scale",
+  "text": "50 is the average adult in Romania, and 10 points is the usual distance between one person and that average (one standard deviation).",
+  "reasoning": "Study results are reported in this unit, so they convert directly and nothing is scaled up for drama. An odds ratio becomes its logarithm × 5.5. Values are rounded to half a point. Most studies come from other countries, and we assume the effects are of similar size in Romania."
+ },
+ {
+  "id": "a-link-half",
+  "text": "Where a study shows only that two things go together, we count half of the size it reports.",
+  "reasoning": "Part of such a link is cause, part is cause the other way round and part is something else behind both. Nobody knows the shares for these studies. Half is a plain middle, used everywhere, so it cannot favour one answer or one place."
+ },
+ {
+  "id": "a-spread",
+  "text": "Where a study does not say how results differ between people, the good and the bad outcome lie 10 points apart, around the average.",
+  "reasoning": "With equal chances that puts each half a standard deviation from the average, about the smallest change people notice in their own lives. With unequal chances the rarer outcome lies further away. Where the two outcomes are themselves what was measured (love returned or not, the heart or not), their distance is the measured one."
+ },
+ {
+  "id": "a-fade",
+  "text": "Unless a study says otherwise, a fifth of an effect stays for the rest of the life.",
+  "reasoning": "In a British study that followed people for years, about half of the first change was still there after losing a partner and a third after losing a job, and none after a wedding or a first child, each against the person's own earlier level. The average is about 21%. Against people without the event the shares differ, but their average is the same."
+ },
+ {
+  "id": "a-village",
+  "text": "The village is invented: about 1,000 people within reach of a city, who use money, visit and move away, and whose neighbours are close.",
+  "reasoning": "No such village has been studied. Its effects come from rural Romania and from studies of close and distant neighbours. Studies of cohousing point the same way, but they are small and their members chose that life, so they set no number. Its shorter workdays appear in the texts only: we found no figure to give them."
+ },
+ {
+  "id": "a-cities-as-bucharest",
+  "text": "Bucharest is taken to be like the average large city in Romania.",
+  "reasoning": "Eurostat gives these figures for cities, towns and countryside, not for Bucharest alone."
+ },
+ {
+  "id": "a-same-income",
+  "text": "You have the same place on the income ladder in both lives.",
+  "reasoning": "It is one person living twice, so the places are compared at equal income. As measured, without that step, Romanian cities are happier than the countryside by about 2 points; at equal income almost nothing of that is left. Earning the same in a village may be harder than this assumes."
+ },
+ {
+  "id": "a-close-neighbours",
+  "text": "The village has closer neighbours than Bucharest, by one standard deviation.",
+  "reasoning": "No source says that Romanian villages do. This is what the village is invented to be. Studies that follow people for years find that this much closeness goes with half a point less depression."
+ },
+ {
+  "id": "a-same-luck",
+  "text": "The same luck runs through both places and through the life you wished for.",
+  "reasoning": "For each answer at each moment one random number is drawn from the seed of the life. It is the same in both places, and an answer you keep keeps its number in the replay. The other answer has a number of its own: whoever would be lucky telling the truth is not always the one who would be lucky staying silent. So the wished life can turn out better or worse."
+ },
+ {
+  "id": "a-place-same",
+  "text": "Where we found no evidence that the two places differ, both get the same numbers.",
+  "reasoning": "A difference we cannot support would be a guess dressed as a fact. The texts still differ, because daily life does."
+ },
+ {
+  "id": "a-lives-on",
+  "text": "In every life your father is alive when you are 47, you have a partner by 33 who lives until you are 68, and you live to 80.",
+  "reasoning": "The same eleven moments must be possible for everyone. It hides the largest cost of a late heart attack, which is death."
+ },
+ {
+  "id": "a-habit",
+  "text": "An answer stands for what you usually do in such moments.",
+  "reasoning": "The studies compare people who usually act one way with people who usually act the other way. Two halves of a population split at the middle lie on average 0.8 standard deviations above and below it, so each answer gets 0.8 of the reported effect, one up and one down. A habit that shows at 16, 29 and 47 is counted at each of them, and fades each time like a single act."
+ },
+ {
+  "id": "a-extraversion-size",
+  "text": "Loving company is counted as extraversion, with half of its North American link to life satisfaction.",
+  "reasoning": "That link is about 0.22 in Canada and the United States and weaker or absent in the United Kingdom, Germany and Japan. No Romanian figure was found, so we take the middle, 0.11."
+ },
+ {
+  "id": "a-time-alone",
+  "text": "Loving company makes you a little calmer, by the average of two findings that point in opposite directions.",
+  "reasoning": "People who love company worry less, which gives +2.0 points of calm. People who are usually alone more report less stress, which takes away 0.9; that study gives no spread, so we assume that one standard deviation is a fifth of the day for time alone and 1 point of 6 for stress."
+ },
+ {
+  "id": "a-play-or-read",
+  "text": "An afternoon out stands for more days of outdoor play each week, and an afternoon with a book for more reading.",
+  "reasoning": "The play study followed children from age 2 and the reading study asked about the early years, both younger than 7. We assume the same holds at 7."
+ },
+ {
+  "id": "a-ten-hours",
+  "text": "Working more means about ten hours a week on top of forty, with pay to match.",
+  "reasoning": "We take the pay to be one income step in the German study, and one standard deviation of its five-step scale to be about 0.85. The extra pay and the lost hours then nearly cancel out for happiness."
+ },
+ {
+  "id": "a-love-size",
+  "text": "Love returned lifts you as much as a break-up lowers you, and love not returned lowers you by the same, on all three measures.",
+  "reasoning": "No study was found that measured either directly. A break-up is the nearest event with a figure: about a quarter of a standard deviation for life satisfaction and for distress. Belonging was not measured there; we give it the same size."
+ },
+ {
+  "id": "a-love-chance",
+  "text": "The chance that love is returned is one half, whether you say it or wait.",
+  "reasoning": "The only figure found is from adults in the Philippines who confessed love to a friend. For waiting nothing was found, so we use the same chance. It may well be lower."
+ },
+ {
+  "id": "a-help-comes",
+  "text": "The chance that help comes after the birth is the share of parents who see family at least once a week.",
+  "reasoning": "Among households with children, at equal income, it is about 65% in the countryside and 52% in the cities. Seeing family is not the same as getting help from them. It moves the average, and too little to give the outcomes chances of their own."
+ },
+ {
+  "id": "a-parent-lonely",
+  "text": "Having a child changes belonging by 0 on average.",
+  "reasoning": "A Dutch study found that loneliness rises after the birth and stays higher, but the part we could read gives no size. The true number is probably below 0."
+ },
+ {
+  "id": "a-heart-chance",
+  "text": "The chance that the chest pain comes from the heart is 12%, and every heart cause is counted like an acute one.",
+  "reasoning": "12% is the middle of the range for any heart disease in primary care, about 10 to 15%. An acute event is behind only 2 to 4%, but we found figures on wellbeing only for that. At 42 the chance is usually lower; for pain that comes on the stairs it is usually higher."
+ },
+ {
+  "id": "a-heart-delay",
+  "text": "A long delay before heart treatment costs half a point of belonging, once, whether it comes from waiting or from the road.",
+  "reasoning": "In Copenhagen the risk of dying, of another heart attack or of heart failure within a year rose from 11% when treated an hour after the call to 20% after two hours, and not further after that. Nine more in a hundred, times the size of the loss, is about half a point. The study counts from the call, not from the first pain. Bucharest is not fast either: in one large heart institute 35% were treated within two hours. We assume the road from the village is longer still."
+ },
+ {
+  "id": "a-heart-recovery",
+  "text": "After a heart event, life is back to its earlier level within the following years.",
+  "reasoning": "In the Swiss study the limits on social life were gone after three to four weeks in a rehabilitation clinic. Such care is not common in Romania, so the true recovery may be slower."
+ },
+ {
+  "id": "a-false-alarm",
+  "text": "If the pain is not the heart, nothing changes on average.",
+  "reasoning": "We found no figure for the relief of being told so, or for the worry of not knowing."
+ },
+ {
+  "id": "a-father-hears",
+  "text": "Telling your father goes well or badly with equal chance around a better average.",
+  "reasoning": "People who wrote letters of thanks expected them to be more awkward, and less welcome, than they were. That says the average is good; it does not say how often it goes wrong."
+ },
+ {
+  "id": "a-sad-mood",
+  "text": "Telling someone that you are sad, or not, does not change happiness on average.",
+  "reasoning": "The studies point both ways. People who hide their feelings report less good mood overall, but in the studies that asked about hiding bad feelings the link runs the other way."
+ },
+ {
+  "id": "a-friend-unknown",
+  "text": "Whether you raise the lie or not makes no difference on average.",
+  "reasoning": "Nothing was found that compares the two after a lie by a friend. People expect a confrontation to go worse than it does, but the part we could read gives no size. A zero here means not known, not proven equal."
+ },
+ {
+  "id": "a-contact-after-loss",
+  "text": "Letting people in stands for seeing others at least once a week.",
+  "reasoning": "Weekly contact goes with somewhat less loneliness at 65 and over, and not with less depression. The study is not about widowed people, and other studies find that friends and family do not soften the loss itself."
+ }
+]

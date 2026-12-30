@@ -1,0 +1,2940 @@
+{
+ "start": {
+  "village": {
+   "levels": [
+    50,
+    50.5,
+    50
+   ],
+   "note": "Countryside minus cities, at equal income. Happiness: +0.35 and −1.14, average −0.4. Belonging: +0.8, +0.65, −0.25, +2.9 and +0.8, average +1.0. Calm, not available at equal income: −2.3 for depression and +1.9 for crime nearby, average −0.2. Half of each gap for a link, half of that to each place: all under 0.25, so 50. Closer neighbours, by one standard deviation: 1 × 0.054 × 10 = 0.5 more calm.",
+   "confidence": "speculative",
+   "sources": [
+    "eurostat-life-satisfaction-place",
+    "eurostat-life-satisfaction-levels",
+    "eurostat-happy-weeks",
+    "eurostat-left-out",
+    "eurostat-rely-on",
+    "eurostat-relationships-place",
+    "eurostat-getting-together",
+    "eurostat-depressive-symptoms",
+    "eurostat-crime-area",
+    "neighbourhood-cohesion-2026"
+   ],
+   "assumptions": [
+    "a-scale",
+    "a-same-income",
+    "a-cities-as-bucharest",
+    "a-link-half",
+    "a-same-luck",
+    "a-village",
+    "a-close-neighbours"
+   ]
+  },
+  "bucharest": {
+   "levels": [
+    50,
+    50,
+    50
+   ],
+   "note": "Countryside minus cities, at equal income. Happiness: +0.35 and −1.14, average −0.4. Belonging: +0.8, +0.65, −0.25, +2.9 and +0.8, average +1.0. Calm, not available at equal income: −2.3 for depression and +1.9 for crime nearby, average −0.2. Half of each gap for a link, half of that to each place: all under 0.25, so 50.",
+   "confidence": "estimate",
+   "sources": [
+    "eurostat-life-satisfaction-place",
+    "eurostat-life-satisfaction-levels",
+    "eurostat-happy-weeks",
+    "eurostat-left-out",
+    "eurostat-rely-on",
+    "eurostat-relationships-place",
+    "eurostat-getting-together",
+    "eurostat-depressive-symptoms",
+    "eurostat-crime-area"
+   ],
+   "assumptions": [
+    "a-scale",
+    "a-same-income",
+    "a-cities-as-bucharest",
+    "a-link-half",
+    "a-same-luck"
+   ]
+  }
+ },
+ "moments": [
+  {
+   "id": "born",
+   "age": 0,
+   "kind": "setting",
+   "title": "You are born",
+   "situation": "Do you love having people around, or need your own space?",
+   "options": [
+    {
+     "label": "I love having people around",
+     "village": {
+      "average": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect; points are tenths of a standard deviation. Happiness: 0.8 × 0.11 × 10 = 0.9, half for a link = 0.4. Calm: less worry 0.8 × 0.49 × 10 = 3.9, half = 2.0; more stress with less time alone 0.8 × 1.11 × 0.2 × 10 = 1.8, half = 0.9; the average of +2.0 and −0.9 is 0.5. Belonging: 0.8 × 0.09 × 10 = 0.7, half = 0.4. All round to 0.5, up for people who love company. In London the link between loving company and life satisfaction did not depend on the neighbourhood, so both places get the same.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -4.5,
+         -4.5,
+         -4.5
+        ],
+        "stays": 1,
+        "text": "Until 40, there are many people and still fewer than you want.",
+        "confidence": "speculative",
+        "sources": [
+         "kim-extraversion-2018",
+         "loneliness-personality-2019",
+         "solitude-balance-2023",
+         "jokela-london-2015",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-extraversion-size",
+         "a-time-alone",
+         "a-spread",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         5.5,
+         5.5,
+         5.5
+        ],
+        "stays": 1,
+        "text": "Until 40, there is nearly always someone, and you like it.",
+        "confidence": "speculative",
+        "sources": [
+         "kim-extraversion-2018",
+         "loneliness-personality-2019",
+         "solitude-balance-2023",
+         "jokela-london-2015",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-extraversion-size",
+         "a-time-alone",
+         "a-spread",
+         "a-place-same"
+        ]
+       }
+      ]
+     },
+     "bucharest": {
+      "average": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect; points are tenths of a standard deviation. Happiness: 0.8 × 0.11 × 10 = 0.9, half for a link = 0.4. Calm: less worry 0.8 × 0.49 × 10 = 3.9, half = 2.0; more stress with less time alone 0.8 × 1.11 × 0.2 × 10 = 1.8, half = 0.9; the average of +2.0 and −0.9 is 0.5. Belonging: 0.8 × 0.09 × 10 = 0.7, half = 0.4. All round to 0.5, up for people who love company. In London the link between loving company and life satisfaction did not depend on the neighbourhood, so both places get the same.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -4.5,
+         -4.5,
+         -4.5
+        ],
+        "stays": 1,
+        "text": "Until 40, there are many people and still fewer than you want.",
+        "confidence": "speculative",
+        "sources": [
+         "kim-extraversion-2018",
+         "loneliness-personality-2019",
+         "solitude-balance-2023",
+         "jokela-london-2015",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-extraversion-size",
+         "a-time-alone",
+         "a-spread",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         5.5,
+         5.5,
+         5.5
+        ],
+        "stays": 1,
+        "text": "Until 40, there is nearly always someone, and you like it.",
+        "confidence": "speculative",
+        "sources": [
+         "kim-extraversion-2018",
+         "loneliness-personality-2019",
+         "solitude-balance-2023",
+         "jokela-london-2015",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-extraversion-size",
+         "a-time-alone",
+         "a-spread",
+         "a-place-same"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "label": "I need my own space",
+     "village": {
+      "average": [
+       -0.5,
+       -0.5,
+       -0.5
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect; points are tenths of a standard deviation. Happiness: 0.8 × 0.11 × 10 = 0.9, half for a link = 0.4. Calm: less worry 0.8 × 0.49 × 10 = 3.9, half = 2.0; more stress with less time alone 0.8 × 1.11 × 0.2 × 10 = 1.8, half = 0.9; the average of +2.0 and −0.9 is 0.5. Belonging: 0.8 × 0.09 × 10 = 0.7, half = 0.4. All round to 0.5, down for people who need space. In London the link between loving company and life satisfaction did not depend on the neighbourhood, so both places get the same.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -5.5,
+         -5.5,
+         -5.5
+        ],
+        "stays": 1,
+        "text": "Until 40, you never quite get the time alone you need.",
+        "confidence": "speculative",
+        "sources": [
+         "kim-extraversion-2018",
+         "loneliness-personality-2019",
+         "solitude-balance-2023",
+         "jokela-london-2015",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-extraversion-size",
+         "a-time-alone",
+         "a-spread",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         4.5,
+         4.5,
+         4.5
+        ],
+        "stays": 1,
+        "text": "Until 40, you get your hours alone, and they do you good.",
+        "confidence": "speculative",
+        "sources": [
+         "kim-extraversion-2018",
+         "loneliness-personality-2019",
+         "solitude-balance-2023",
+         "jokela-london-2015",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-extraversion-size",
+         "a-time-alone",
+         "a-spread",
+         "a-place-same"
+        ]
+       }
+      ]
+     },
+     "bucharest": {
+      "average": [
+       -0.5,
+       -0.5,
+       -0.5
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect; points are tenths of a standard deviation. Happiness: 0.8 × 0.11 × 10 = 0.9, half for a link = 0.4. Calm: less worry 0.8 × 0.49 × 10 = 3.9, half = 2.0; more stress with less time alone 0.8 × 1.11 × 0.2 × 10 = 1.8, half = 0.9; the average of +2.0 and −0.9 is 0.5. Belonging: 0.8 × 0.09 × 10 = 0.7, half = 0.4. All round to 0.5, down for people who need space. In London the link between loving company and life satisfaction did not depend on the neighbourhood, so both places get the same.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -5.5,
+         -5.5,
+         -5.5
+        ],
+        "stays": 1,
+        "text": "Until 40, you never quite get the time alone you need.",
+        "confidence": "speculative",
+        "sources": [
+         "kim-extraversion-2018",
+         "loneliness-personality-2019",
+         "solitude-balance-2023",
+         "jokela-london-2015",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-extraversion-size",
+         "a-time-alone",
+         "a-spread",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         4.5,
+         4.5,
+         4.5
+        ],
+        "stays": 1,
+        "text": "Until 40, you get your hours alone, and they do you good.",
+        "confidence": "speculative",
+        "sources": [
+         "kim-extraversion-2018",
+         "loneliness-personality-2019",
+         "solitude-balance-2023",
+         "jokela-london-2015",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-extraversion-size",
+         "a-time-alone",
+         "a-spread",
+         "a-place-same"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "afternoon",
+   "age": 7,
+   "kind": "choice",
+   "title": "Three free hours",
+   "situation": "School is over and you have three hours until dinner.",
+   "options": [
+    {
+     "label": "Go out and play",
+     "village": {
+      "average": [
+       0,
+       0,
+       0
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect. Calm: each extra day of outdoor play a week has odds of 0.88 and 0.93 for the two worse paths of anxiety and low mood, on average 0.55 points a day; 0.8 × 2.35 days (the usual spread) × 0.55 = 1.0, half = 0.5, because nobody measured how the children were before. Reading: 0.8 × 0.07 × 10 = 0.6, half for a link = 0.3. Playing: +0.5 for more play, −0.3 for less reading = 0.2, rounded to 0. Nothing measured for happiness or belonging: 0.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -5,
+         -5,
+         -5
+        ],
+        "stays": 0.2,
+        "text": "You go out and nobody else is there.",
+        "confidence": "estimate",
+        "sources": [
+         "outdoor-play-2026",
+         "reading-pleasure-2024",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-play-or-read",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         5,
+         5,
+         5
+        ],
+        "stays": 0.2,
+        "text": "You play until it is dark.",
+        "confidence": "estimate",
+        "sources": [
+         "outdoor-play-2026",
+         "reading-pleasure-2024",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-play-or-read",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     },
+     "bucharest": {
+      "average": [
+       0,
+       0,
+       0
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect. Calm: each extra day of outdoor play a week has odds of 0.88 and 0.93 for the two worse paths of anxiety and low mood, on average 0.55 points a day; 0.8 × 2.35 days (the usual spread) × 0.55 = 1.0, half = 0.5, because nobody measured how the children were before. Reading: 0.8 × 0.07 × 10 = 0.6, half for a link = 0.3. Playing: +0.5 for more play, −0.3 for less reading = 0.2, rounded to 0. Nothing measured for happiness or belonging: 0.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -5,
+         -5,
+         -5
+        ],
+        "stays": 0.2,
+        "text": "You go out and nobody else is there.",
+        "confidence": "estimate",
+        "sources": [
+         "outdoor-play-2026",
+         "reading-pleasure-2024",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-play-or-read",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         5,
+         5,
+         5
+        ],
+        "stays": 0.2,
+        "text": "You play until it is dark.",
+        "confidence": "estimate",
+        "sources": [
+         "outdoor-play-2026",
+         "reading-pleasure-2024",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-play-or-read",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "label": "Stay in with a book",
+     "village": {
+      "average": [
+       0,
+       0,
+       0
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect. Calm: each extra day of outdoor play a week has odds of 0.88 and 0.93 for the two worse paths of anxiety and low mood, on average 0.55 points a day; 0.8 × 2.35 days (the usual spread) × 0.55 = 1.0, half = 0.5, because nobody measured how the children were before. Reading: 0.8 × 0.07 × 10 = 0.6, half for a link = 0.3. Staying in: −0.5 for less play, +0.3 for more reading = −0.2, rounded to 0. Nothing measured for happiness or belonging: 0.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -5,
+         -5,
+         -5
+        ],
+        "stays": 0.2,
+        "text": "You read, and hear the others outside.",
+        "confidence": "estimate",
+        "sources": [
+         "outdoor-play-2026",
+         "reading-pleasure-2024",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-play-or-read",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         5,
+         5,
+         5
+        ],
+        "stays": 0.2,
+        "text": "You read to the last page.",
+        "confidence": "estimate",
+        "sources": [
+         "outdoor-play-2026",
+         "reading-pleasure-2024",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-play-or-read",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     },
+     "bucharest": {
+      "average": [
+       0,
+       0,
+       0
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect. Calm: each extra day of outdoor play a week has odds of 0.88 and 0.93 for the two worse paths of anxiety and low mood, on average 0.55 points a day; 0.8 × 2.35 days (the usual spread) × 0.55 = 1.0, half = 0.5, because nobody measured how the children were before. Reading: 0.8 × 0.07 × 10 = 0.6, half for a link = 0.3. Staying in: −0.5 for less play, +0.3 for more reading = −0.2, rounded to 0. Nothing measured for happiness or belonging: 0.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -5,
+         -5,
+         -5
+        ],
+        "stays": 0.2,
+        "text": "You read, and hear the others outside.",
+        "confidence": "estimate",
+        "sources": [
+         "outdoor-play-2026",
+         "reading-pleasure-2024",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-play-or-read",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         5,
+         5,
+         5
+        ],
+        "stays": 0.2,
+        "text": "You read to the last page.",
+        "confidence": "estimate",
+        "sources": [
+         "outdoor-play-2026",
+         "reading-pleasure-2024",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-play-or-read",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sad",
+   "age": 16,
+   "kind": "unsaid",
+   "title": "Sad for weeks",
+   "situation": "You have been sad for weeks and don't know why.",
+   "says": 0,
+   "options": [
+    {
+     "label": "Tell someone",
+     "village": {
+      "average": [
+       0,
+       0.5,
+       1.5
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect. Happiness: the studies on hiding bad feelings point both ways, 0. Calm: people who hide feelings have less support (0.40) and less support means more distress (0.21), plus 0.03 directly; 0.8 × (0.40 × 0.21 + 0.03) × 10 = 0.9, half for a link = 0.5. Belonging: closeness four years later, 0.8 × 0.20 × 10 = 1.6, in full, because the start was measured. Rounded: 0, 0.5 and 1.5, up for people who say what they feel. How often someone listens was not found, so the two outcomes are equally likely.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -5,
+         -4.5,
+         -3.5
+        ],
+        "stays": 0.2,
+        "text": "You tell someone, and they change the subject.",
+        "confidence": "estimate",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-sad-mood",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         5,
+         5.5,
+         6.5
+        ],
+        "stays": 0.2,
+        "text": "You tell someone, and they listen.",
+        "confidence": "estimate",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-sad-mood",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     },
+     "bucharest": {
+      "average": [
+       0,
+       0.5,
+       1.5
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect. Happiness: the studies on hiding bad feelings point both ways, 0. Calm: people who hide feelings have less support (0.40) and less support means more distress (0.21), plus 0.03 directly; 0.8 × (0.40 × 0.21 + 0.03) × 10 = 0.9, half for a link = 0.5. Belonging: closeness four years later, 0.8 × 0.20 × 10 = 1.6, in full, because the start was measured. Rounded: 0, 0.5 and 1.5, up for people who say what they feel. How often someone listens was not found, so the two outcomes are equally likely.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -5,
+         -4.5,
+         -3.5
+        ],
+        "stays": 0.2,
+        "text": "You tell someone, and they change the subject.",
+        "confidence": "estimate",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-sad-mood",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         5,
+         5.5,
+         6.5
+        ],
+        "stays": 0.2,
+        "text": "You tell someone, and they listen.",
+        "confidence": "estimate",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-sad-mood",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "label": "Keep it to yourself",
+     "village": {
+      "average": [
+       0,
+       -0.5,
+       -1.5
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect. Happiness: the studies on hiding bad feelings point both ways, 0. Calm: people who hide feelings have less support (0.40) and less support means more distress (0.21), plus 0.03 directly; 0.8 × (0.40 × 0.21 + 0.03) × 10 = 0.9, half for a link = 0.5. Belonging: closeness four years later, 0.8 × 0.20 × 10 = 1.6, in full, because the start was measured. Rounded: 0, 0.5 and 1.5, down for people who keep it in. How often it passes was not found, so the two outcomes are equally likely.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -5,
+         -5.5,
+         -6.5
+        ],
+        "stays": 0.2,
+        "text": "You say you are tired. It goes on into spring.",
+        "confidence": "estimate",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-sad-mood",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         5,
+         4.5,
+         3.5
+        ],
+        "stays": 0.2,
+        "text": "You say nothing. After some weeks it lifts.",
+        "confidence": "estimate",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-sad-mood",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     },
+     "bucharest": {
+      "average": [
+       0,
+       -0.5,
+       -1.5
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect. Happiness: the studies on hiding bad feelings point both ways, 0. Calm: people who hide feelings have less support (0.40) and less support means more distress (0.21), plus 0.03 directly; 0.8 × (0.40 × 0.21 + 0.03) × 10 = 0.9, half for a link = 0.5. Belonging: closeness four years later, 0.8 × 0.20 × 10 = 1.6, in full, because the start was measured. Rounded: 0, 0.5 and 1.5, down for people who keep it in. How often it passes was not found, so the two outcomes are equally likely.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -5,
+         -5.5,
+         -6.5
+        ],
+        "stays": 0.2,
+        "text": "You say you are tired. It goes on into spring.",
+        "confidence": "estimate",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-sad-mood",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         5,
+         4.5,
+         3.5
+        ],
+        "stays": 0.2,
+        "text": "You say nothing. After some weeks it lifts.",
+        "confidence": "estimate",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-sad-mood",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "work",
+   "age": 26,
+   "kind": "choice",
+   "title": "You could work more",
+   "situation": "You could work more hours for more pay.",
+   "options": [
+    {
+     "label": "Work more",
+     "village": {
+      "average": [
+       0,
+       -1,
+       0
+      ],
+      "note": "Happiness: ten more hours take away 10 × 0.00155 ÷ 0.85 × 10 = 0.2 and one step more pay adds 0.05 ÷ 0.85 × 10 = 0.6; together 0.4, half for a link = 0.2, rounded to 0. Calm: 50 hours or more has a risk of depression 1.24 times as high, so −1.2, rounded to −1; the range also includes no effect. Belonging: nothing found, 0.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -5,
+         -6,
+         -5
+        ],
+        "stays": 0.2,
+        "text": "The money comes, and the evenings go.",
+        "confidence": "speculative",
+        "sources": [
+         "german-hours-2022",
+         "overtime-depression-2016",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-ten-hours",
+         "a-link-half",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         5,
+         4,
+         5
+        ],
+        "stays": 0.2,
+        "text": "The money comes, and the work suits you.",
+        "confidence": "speculative",
+        "sources": [
+         "german-hours-2022",
+         "overtime-depression-2016",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-ten-hours",
+         "a-link-half",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     },
+     "bucharest": {
+      "average": [
+       0,
+       -1,
+       0
+      ],
+      "note": "Happiness: ten more hours take away 10 × 0.00155 ÷ 0.85 × 10 = 0.2 and one step more pay adds 0.05 ÷ 0.85 × 10 = 0.6; together 0.4, half for a link = 0.2, rounded to 0. Calm: 50 hours or more has a risk of depression 1.24 times as high, so −1.2, rounded to −1; the range also includes no effect. Belonging: nothing found, 0.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -5,
+         -6,
+         -5
+        ],
+        "stays": 0.2,
+        "text": "The money comes, and the evenings go.",
+        "confidence": "speculative",
+        "sources": [
+         "german-hours-2022",
+         "overtime-depression-2016",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-ten-hours",
+         "a-link-half",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         5,
+         4,
+         5
+        ],
+        "stays": 0.2,
+        "text": "The money comes, and the work suits you.",
+        "confidence": "speculative",
+        "sources": [
+         "german-hours-2022",
+         "overtime-depression-2016",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-ten-hours",
+         "a-link-half",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "label": "Keep your evenings",
+     "village": {
+      "average": [
+       0,
+       0,
+       0
+      ],
+      "note": "Ordinary hours are the starting point, so the average change is 0 on all three.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -5,
+         -5,
+         -5
+        ],
+        "stays": 0.2,
+        "text": "You are home by six and count what is left before payday.",
+        "confidence": "speculative",
+        "sources": [
+         "german-hours-2022",
+         "overtime-depression-2016",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-ten-hours",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         5,
+         5,
+         5
+        ],
+        "stays": 0.2,
+        "text": "You are home by six, and the evening is yours.",
+        "confidence": "speculative",
+        "sources": [
+         "german-hours-2022",
+         "overtime-depression-2016",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-ten-hours",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     },
+     "bucharest": {
+      "average": [
+       0,
+       0,
+       0
+      ],
+      "note": "Ordinary hours are the starting point, so the average change is 0 on all three.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -5,
+         -5,
+         -5
+        ],
+        "stays": 0.2,
+        "text": "You are home by six and count what is left before payday.",
+        "confidence": "speculative",
+        "sources": [
+         "german-hours-2022",
+         "overtime-depression-2016",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-ten-hours",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         5,
+         5,
+         5
+        ],
+        "stays": 0.2,
+        "text": "You are home by six, and the evening is yours.",
+        "confidence": "speculative",
+        "sources": [
+         "german-hours-2022",
+         "overtime-depression-2016",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-ten-hours",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "love",
+   "age": 29,
+   "kind": "unsaid",
+   "title": "You fall in love",
+   "situation": "You fall in love and are not sure they feel the same.",
+   "says": 0,
+   "options": [
+    {
+     "label": "Say it",
+     "village": {
+      "average": [
+       0.5,
+       0.5,
+       1.5
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect. Happiness: hiding good feelings, 0.8 × 0.12 × 10 = 1.0, half for a link = 0.5. Calm: people who hide feelings have less support (0.40) and less support means more distress (0.21), plus 0.03 directly; 0.8 × (0.40 × 0.21 + 0.03) × 10 = 0.9, half for a link = 0.5. Belonging: closeness four years later, 0.8 × 0.20 × 10 = 1.6, in full, because the start was measured. Rounded: 0.5, 0.5 and 1.5, up for people who say what they feel. Love returned adds 2.4 and love not returned takes away 2.4, rounded to 2.5; half of those who told a friend were loved back.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -2,
+         -2,
+         -1
+        ],
+        "stays": 0.2,
+        "text": "You say it. They do not feel the same.",
+        "confidence": "speculative",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "sws-love-friend-2023",
+         "breaking-up-2011",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-love-size",
+         "a-love-chance",
+         "a-lives-on",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         3,
+         3,
+         4
+        ],
+        "stays": 0.2,
+        "text": "You say it. They feel the same.",
+        "confidence": "speculative",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "sws-love-friend-2023",
+         "breaking-up-2011",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-love-size",
+         "a-love-chance",
+         "a-lives-on",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     },
+     "bucharest": {
+      "average": [
+       0.5,
+       0.5,
+       1.5
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect. Happiness: hiding good feelings, 0.8 × 0.12 × 10 = 1.0, half for a link = 0.5. Calm: people who hide feelings have less support (0.40) and less support means more distress (0.21), plus 0.03 directly; 0.8 × (0.40 × 0.21 + 0.03) × 10 = 0.9, half for a link = 0.5. Belonging: closeness four years later, 0.8 × 0.20 × 10 = 1.6, in full, because the start was measured. Rounded: 0.5, 0.5 and 1.5, up for people who say what they feel. Love returned adds 2.4 and love not returned takes away 2.4, rounded to 2.5; half of those who told a friend were loved back.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -2,
+         -2,
+         -1
+        ],
+        "stays": 0.2,
+        "text": "You say it. They do not feel the same.",
+        "confidence": "speculative",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "sws-love-friend-2023",
+         "breaking-up-2011",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-love-size",
+         "a-love-chance",
+         "a-lives-on",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         3,
+         3,
+         4
+        ],
+        "stays": 0.2,
+        "text": "You say it. They feel the same.",
+        "confidence": "speculative",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "sws-love-friend-2023",
+         "breaking-up-2011",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-love-size",
+         "a-love-chance",
+         "a-lives-on",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "label": "Wait",
+     "village": {
+      "average": [
+       -0.5,
+       -0.5,
+       -1.5
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect. Happiness: hiding good feelings, 0.8 × 0.12 × 10 = 1.0, half for a link = 0.5. Calm: people who hide feelings have less support (0.40) and less support means more distress (0.21), plus 0.03 directly; 0.8 × (0.40 × 0.21 + 0.03) × 10 = 0.9, half for a link = 0.5. Belonging: closeness four years later, 0.8 × 0.20 × 10 = 1.6, in full, because the start was measured. Rounded: 0.5, 0.5 and 1.5, down for people who keep it in. The chance and the size of love returned are the same as for saying it, because nothing was found on waiting.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -3,
+         -3,
+         -4
+        ],
+        "stays": 0.2,
+        "text": "You wait, and they start seeing someone else.",
+        "confidence": "speculative",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "sws-love-friend-2023",
+         "breaking-up-2011",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-love-size",
+         "a-love-chance",
+         "a-lives-on",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         2,
+         2,
+         1
+        ],
+        "stays": 0.2,
+        "text": "You wait, and one evening they say it first.",
+        "confidence": "speculative",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "sws-love-friend-2023",
+         "breaking-up-2011",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-love-size",
+         "a-love-chance",
+         "a-lives-on",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     },
+     "bucharest": {
+      "average": [
+       -0.5,
+       -0.5,
+       -1.5
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect. Happiness: hiding good feelings, 0.8 × 0.12 × 10 = 1.0, half for a link = 0.5. Calm: people who hide feelings have less support (0.40) and less support means more distress (0.21), plus 0.03 directly; 0.8 × (0.40 × 0.21 + 0.03) × 10 = 0.9, half for a link = 0.5. Belonging: closeness four years later, 0.8 × 0.20 × 10 = 1.6, in full, because the start was measured. Rounded: 0.5, 0.5 and 1.5, down for people who keep it in. The chance and the size of love returned are the same as for saying it, because nothing was found on waiting.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -3,
+         -3,
+         -4
+        ],
+        "stays": 0.2,
+        "text": "You wait, and they start seeing someone else.",
+        "confidence": "speculative",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "sws-love-friend-2023",
+         "breaking-up-2011",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-love-size",
+         "a-love-chance",
+         "a-lives-on",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         2,
+         2,
+         1
+        ],
+        "stays": 0.2,
+        "text": "You wait, and one evening they say it first.",
+        "confidence": "speculative",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "sws-love-friend-2023",
+         "breaking-up-2011",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-love-size",
+         "a-love-chance",
+         "a-lives-on",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "child",
+   "age": 33,
+   "kind": "choice",
+   "title": "Your first child",
+   "situation": "Your first child is born.",
+   "options": [
+    {
+     "label": "Ask for help",
+     "village": {
+      "average": [
+       4,
+       1,
+       0
+      ],
+      "note": "A first child, for everyone: happiness +3.4 in one study and +5.0 across many, 4.2, rounded to 4. Calm: mood rises 0.43 less than life satisfaction, 0.50 − 0.43 = 0.07, or 0.7. Belonging: size unknown, 0. Help, an answer standing for a habit: 0.8 × 0.16 × 10 = 1.3, half for a link = 0.6 calm, up with help and down without. Help comes for 65 of 100 parents in the countryside, so on average it adds 0.6 × (65 − 35) ÷ 100 = 0.2: calm 0.9, rounded to 1. Nothing of a first child is left years later, so nothing stays.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -1,
+         -4,
+         -5
+        ],
+        "stays": 0,
+        "text": "You ask, and everyone is busy that month.",
+        "confidence": "speculative",
+        "sources": [
+         "bhps-life-events-2012",
+         "luhmann-life-events-2012",
+         "buecker-life-events-2021",
+         "grandparent-support-2023",
+         "eurostat-getting-together",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-parent-lonely",
+         "a-link-half",
+         "a-habit",
+         "a-help-comes",
+         "a-same-income",
+         "a-spread"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         9,
+         6,
+         5
+        ],
+        "stays": 0,
+        "text": "You ask, and someone comes and stays.",
+        "confidence": "speculative",
+        "sources": [
+         "bhps-life-events-2012",
+         "luhmann-life-events-2012",
+         "buecker-life-events-2021",
+         "grandparent-support-2023",
+         "eurostat-getting-together",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-parent-lonely",
+         "a-link-half",
+         "a-habit",
+         "a-help-comes",
+         "a-same-income",
+         "a-spread"
+        ]
+       }
+      ]
+     },
+     "bucharest": {
+      "average": [
+       4,
+       0.5,
+       0
+      ],
+      "note": "A first child, for everyone: happiness +3.4 in one study and +5.0 across many, 4.2, rounded to 4. Calm: mood rises 0.43 less than life satisfaction, 0.50 − 0.43 = 0.07, or 0.7. Belonging: size unknown, 0. Help, an answer standing for a habit: 0.8 × 0.16 × 10 = 1.3, half for a link = 0.6 calm, up with help and down without. Help comes for 52 of 100 parents in the cities, so on average it adds 0.6 × (52 − 48) ÷ 100 = 0.0: calm 0.7, rounded to 0.5. Nothing of a first child is left years later, so nothing stays.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -1,
+         -4.5,
+         -5
+        ],
+        "stays": 0,
+        "text": "You ask, and everyone is busy that month.",
+        "confidence": "speculative",
+        "sources": [
+         "bhps-life-events-2012",
+         "luhmann-life-events-2012",
+         "buecker-life-events-2021",
+         "grandparent-support-2023",
+         "eurostat-getting-together",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-parent-lonely",
+         "a-link-half",
+         "a-habit",
+         "a-help-comes",
+         "a-same-income",
+         "a-spread"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         9,
+         5.5,
+         5
+        ],
+        "stays": 0,
+        "text": "You ask, and someone comes and stays.",
+        "confidence": "speculative",
+        "sources": [
+         "bhps-life-events-2012",
+         "luhmann-life-events-2012",
+         "buecker-life-events-2021",
+         "grandparent-support-2023",
+         "eurostat-getting-together",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-parent-lonely",
+         "a-link-half",
+         "a-habit",
+         "a-help-comes",
+         "a-same-income",
+         "a-spread"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "label": "Manage alone",
+     "village": {
+      "average": [
+       4,
+       0,
+       0
+      ],
+      "note": "A first child, for everyone: happiness +3.4 in one study and +5.0 across many, 4.2, rounded to 4. Calm: mood rises 0.43 less than life satisfaction, 0.50 − 0.43 = 0.07, or 0.7. Belonging: size unknown, 0. Help, an answer standing for a habit: 0.8 × 0.16 × 10 = 1.3, half for a link = 0.6 calm, up with help and down without. Without help calm is 0.7 − 0.6 = 0.1, rounded to 0. Nothing of a first child is left years later, so nothing stays.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -1,
+         -5,
+         -5
+        ],
+        "stays": 0,
+        "text": "You manage, on four hours of sleep.",
+        "confidence": "speculative",
+        "sources": [
+         "bhps-life-events-2012",
+         "luhmann-life-events-2012",
+         "buecker-life-events-2021",
+         "grandparent-support-2023",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-parent-lonely",
+         "a-link-half",
+         "a-habit",
+         "a-spread",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         9,
+         5,
+         5
+        ],
+        "stays": 0,
+        "text": "You manage, and find your own way of doing it.",
+        "confidence": "speculative",
+        "sources": [
+         "bhps-life-events-2012",
+         "luhmann-life-events-2012",
+         "buecker-life-events-2021",
+         "grandparent-support-2023",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-parent-lonely",
+         "a-link-half",
+         "a-habit",
+         "a-spread",
+         "a-place-same"
+        ]
+       }
+      ]
+     },
+     "bucharest": {
+      "average": [
+       4,
+       0,
+       0
+      ],
+      "note": "A first child, for everyone: happiness +3.4 in one study and +5.0 across many, 4.2, rounded to 4. Calm: mood rises 0.43 less than life satisfaction, 0.50 − 0.43 = 0.07, or 0.7. Belonging: size unknown, 0. Help, an answer standing for a habit: 0.8 × 0.16 × 10 = 1.3, half for a link = 0.6 calm, up with help and down without. Without help calm is 0.7 − 0.6 = 0.1, rounded to 0. Nothing of a first child is left years later, so nothing stays.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -1,
+         -5,
+         -5
+        ],
+        "stays": 0,
+        "text": "You manage, on four hours of sleep.",
+        "confidence": "speculative",
+        "sources": [
+         "bhps-life-events-2012",
+         "luhmann-life-events-2012",
+         "buecker-life-events-2021",
+         "grandparent-support-2023",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-parent-lonely",
+         "a-link-half",
+         "a-habit",
+         "a-spread",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         9,
+         5,
+         5
+        ],
+        "stays": 0,
+        "text": "You manage, and find your own way of doing it.",
+        "confidence": "speculative",
+        "sources": [
+         "bhps-life-events-2012",
+         "luhmann-life-events-2012",
+         "buecker-life-events-2021",
+         "grandparent-support-2023",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-parent-lonely",
+         "a-link-half",
+         "a-habit",
+         "a-spread",
+         "a-place-same"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "now",
+   "age": 40,
+   "kind": "setting",
+   "title": "Who are you now?",
+   "situation": "More people, or more space?",
+   "options": [
+    {
+     "label": "More people",
+     "village": {
+      "average": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect; points are tenths of a standard deviation. Happiness: 0.8 × 0.11 × 10 = 0.9, half for a link = 0.4. Calm: less worry 0.8 × 0.49 × 10 = 3.9, half = 2.0; more stress with less time alone 0.8 × 1.11 × 0.2 × 10 = 1.8, half = 0.9; the average of +2.0 and −0.9 is 0.5. Belonging: 0.8 × 0.09 × 10 = 0.7, half = 0.4. All round to 0.5, up for people who love company. In London the link between loving company and life satisfaction did not depend on the neighbourhood, so both places get the same.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -4.5,
+         -4.5,
+         -4.5
+        ],
+        "stays": 1,
+        "text": "From 40 on, there are many people and still fewer than you want.",
+        "confidence": "speculative",
+        "sources": [
+         "kim-extraversion-2018",
+         "loneliness-personality-2019",
+         "solitude-balance-2023",
+         "jokela-london-2015",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-extraversion-size",
+         "a-time-alone",
+         "a-spread",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         5.5,
+         5.5,
+         5.5
+        ],
+        "stays": 1,
+        "text": "From 40 on, there is nearly always someone, and you like it.",
+        "confidence": "speculative",
+        "sources": [
+         "kim-extraversion-2018",
+         "loneliness-personality-2019",
+         "solitude-balance-2023",
+         "jokela-london-2015",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-extraversion-size",
+         "a-time-alone",
+         "a-spread",
+         "a-place-same"
+        ]
+       }
+      ]
+     },
+     "bucharest": {
+      "average": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect; points are tenths of a standard deviation. Happiness: 0.8 × 0.11 × 10 = 0.9, half for a link = 0.4. Calm: less worry 0.8 × 0.49 × 10 = 3.9, half = 2.0; more stress with less time alone 0.8 × 1.11 × 0.2 × 10 = 1.8, half = 0.9; the average of +2.0 and −0.9 is 0.5. Belonging: 0.8 × 0.09 × 10 = 0.7, half = 0.4. All round to 0.5, up for people who love company. In London the link between loving company and life satisfaction did not depend on the neighbourhood, so both places get the same.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -4.5,
+         -4.5,
+         -4.5
+        ],
+        "stays": 1,
+        "text": "From 40 on, there are many people and still fewer than you want.",
+        "confidence": "speculative",
+        "sources": [
+         "kim-extraversion-2018",
+         "loneliness-personality-2019",
+         "solitude-balance-2023",
+         "jokela-london-2015",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-extraversion-size",
+         "a-time-alone",
+         "a-spread",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         5.5,
+         5.5,
+         5.5
+        ],
+        "stays": 1,
+        "text": "From 40 on, there is nearly always someone, and you like it.",
+        "confidence": "speculative",
+        "sources": [
+         "kim-extraversion-2018",
+         "loneliness-personality-2019",
+         "solitude-balance-2023",
+         "jokela-london-2015",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-extraversion-size",
+         "a-time-alone",
+         "a-spread",
+         "a-place-same"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "label": "More space",
+     "village": {
+      "average": [
+       -0.5,
+       -0.5,
+       -0.5
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect; points are tenths of a standard deviation. Happiness: 0.8 × 0.11 × 10 = 0.9, half for a link = 0.4. Calm: less worry 0.8 × 0.49 × 10 = 3.9, half = 2.0; more stress with less time alone 0.8 × 1.11 × 0.2 × 10 = 1.8, half = 0.9; the average of +2.0 and −0.9 is 0.5. Belonging: 0.8 × 0.09 × 10 = 0.7, half = 0.4. All round to 0.5, down for people who need space. In London the link between loving company and life satisfaction did not depend on the neighbourhood, so both places get the same.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -5.5,
+         -5.5,
+         -5.5
+        ],
+        "stays": 1,
+        "text": "From 40 on, you never quite get the time alone you need.",
+        "confidence": "speculative",
+        "sources": [
+         "kim-extraversion-2018",
+         "loneliness-personality-2019",
+         "solitude-balance-2023",
+         "jokela-london-2015",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-extraversion-size",
+         "a-time-alone",
+         "a-spread",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         4.5,
+         4.5,
+         4.5
+        ],
+        "stays": 1,
+        "text": "From 40 on, you get your hours alone, and they do you good.",
+        "confidence": "speculative",
+        "sources": [
+         "kim-extraversion-2018",
+         "loneliness-personality-2019",
+         "solitude-balance-2023",
+         "jokela-london-2015",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-extraversion-size",
+         "a-time-alone",
+         "a-spread",
+         "a-place-same"
+        ]
+       }
+      ]
+     },
+     "bucharest": {
+      "average": [
+       -0.5,
+       -0.5,
+       -0.5
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect; points are tenths of a standard deviation. Happiness: 0.8 × 0.11 × 10 = 0.9, half for a link = 0.4. Calm: less worry 0.8 × 0.49 × 10 = 3.9, half = 2.0; more stress with less time alone 0.8 × 1.11 × 0.2 × 10 = 1.8, half = 0.9; the average of +2.0 and −0.9 is 0.5. Belonging: 0.8 × 0.09 × 10 = 0.7, half = 0.4. All round to 0.5, down for people who need space. In London the link between loving company and life satisfaction did not depend on the neighbourhood, so both places get the same.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -5.5,
+         -5.5,
+         -5.5
+        ],
+        "stays": 1,
+        "text": "From 40 on, you never quite get the time alone you need.",
+        "confidence": "speculative",
+        "sources": [
+         "kim-extraversion-2018",
+         "loneliness-personality-2019",
+         "solitude-balance-2023",
+         "jokela-london-2015",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-extraversion-size",
+         "a-time-alone",
+         "a-spread",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         4.5,
+         4.5,
+         4.5
+        ],
+        "stays": 1,
+        "text": "From 40 on, you get your hours alone, and they do you good.",
+        "confidence": "speculative",
+        "sources": [
+         "kim-extraversion-2018",
+         "loneliness-personality-2019",
+         "solitude-balance-2023",
+         "jokela-london-2015",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-extraversion-size",
+         "a-time-alone",
+         "a-spread",
+         "a-place-same"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "chest",
+   "age": 42,
+   "kind": "choice",
+   "title": "Your chest hurts",
+   "situation": "Your chest hurts on the stairs.",
+   "options": [
+    {
+     "label": "See a doctor today",
+     "village": {
+      "average": [
+       0,
+       0,
+       -0.5
+      ],
+      "note": "In 12 of 100 cases it is the heart. Against comparable people: happiness 0, because general mood was no worse; calm −1.2 for anxiety and −2.0 for low mood, −1.6, rounded to −1.5; belonging −4.4 for social life, rounded to −4.5. A long delay: 0.09 × 4.5 = 0.4 more, rounded to 0.5. Here it is the road from the village. Otherwise 0. Over all cases calm changes by 0.12 × −1.5 = −0.2, rounded to 0, and belonging by 0.12 × −5 = −0.6, rounded to −0.5.",
+      "outcomes": [
+       {
+        "chance": 12,
+        "effects": [
+         0,
+         -1.5,
+         -5
+        ],
+        "stays": 0,
+        "text": "It is your heart. You are treated late.",
+        "confidence": "estimate",
+        "sources": [
+         "chest-pain-causes-2015",
+         "heart-event-wellbeing-2022",
+         "heart-attack-delay-2024",
+         "romania-heart-delay-2024"
+        ],
+        "assumptions": [
+         "a-heart-chance",
+         "a-heart-delay",
+         "a-heart-recovery",
+         "a-false-alarm",
+         "a-lives-on"
+        ]
+       },
+       {
+        "chance": 88,
+        "effects": [
+         0,
+         0,
+         0
+        ],
+        "stays": 0,
+        "text": "It is not your heart.",
+        "confidence": "estimate",
+        "sources": [
+         "chest-pain-causes-2015",
+         "heart-event-wellbeing-2022",
+         "heart-attack-delay-2024",
+         "romania-heart-delay-2024"
+        ],
+        "assumptions": [
+         "a-heart-chance",
+         "a-heart-delay",
+         "a-heart-recovery",
+         "a-false-alarm",
+         "a-lives-on"
+        ]
+       }
+      ]
+     },
+     "bucharest": {
+      "average": [
+       0,
+       0,
+       -0.5
+      ],
+      "note": "In 12 of 100 cases it is the heart. Against comparable people: happiness 0, because general mood was no worse; calm −1.2 for anxiety and −2.0 for low mood, −1.6, rounded to −1.5; belonging −4.4 for social life, rounded to −4.5. No long delay. Otherwise 0. Over all cases calm changes by 0.12 × −1.5 = −0.2, rounded to 0, and belonging by 0.12 × −4.5 = −0.5, rounded to −0.5.",
+      "outcomes": [
+       {
+        "chance": 12,
+        "effects": [
+         0,
+         -1.5,
+         -4.5
+        ],
+        "stays": 0,
+        "text": "It is your heart. You are treated that evening.",
+        "confidence": "estimate",
+        "sources": [
+         "chest-pain-causes-2015",
+         "heart-event-wellbeing-2022",
+         "heart-attack-delay-2024",
+         "romania-heart-delay-2024"
+        ],
+        "assumptions": [
+         "a-heart-chance",
+         "a-heart-delay",
+         "a-heart-recovery",
+         "a-false-alarm",
+         "a-lives-on"
+        ]
+       },
+       {
+        "chance": 88,
+        "effects": [
+         0,
+         0,
+         0
+        ],
+        "stays": 0,
+        "text": "It is not your heart.",
+        "confidence": "estimate",
+        "sources": [
+         "chest-pain-causes-2015",
+         "heart-event-wellbeing-2022",
+         "heart-attack-delay-2024",
+         "romania-heart-delay-2024"
+        ],
+        "assumptions": [
+         "a-heart-chance",
+         "a-heart-delay",
+         "a-heart-recovery",
+         "a-false-alarm",
+         "a-lives-on"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "label": "Wait a while",
+     "village": {
+      "average": [
+       0,
+       0,
+       -0.5
+      ],
+      "note": "In 12 of 100 cases it is the heart. Against comparable people: happiness 0, because general mood was no worse; calm −1.2 for anxiety and −2.0 for low mood, −1.6, rounded to −1.5; belonging −4.4 for social life, rounded to −4.5. A long delay: 0.09 × 4.5 = 0.4 more, rounded to 0.5. Here it is the waiting; the road adds nothing measurable on top. Otherwise 0. Over all cases calm changes by 0.12 × −1.5 = −0.2, rounded to 0, and belonging by 0.12 × −5 = −0.6, rounded to −0.5.",
+      "outcomes": [
+       {
+        "chance": 12,
+        "effects": [
+         0,
+         -1.5,
+         -5
+        ],
+        "stays": 0,
+        "text": "It is your heart. You are treated late.",
+        "confidence": "estimate",
+        "sources": [
+         "chest-pain-causes-2015",
+         "heart-event-wellbeing-2022",
+         "heart-attack-delay-2024",
+         "romania-heart-delay-2024"
+        ],
+        "assumptions": [
+         "a-heart-chance",
+         "a-heart-delay",
+         "a-heart-recovery",
+         "a-false-alarm",
+         "a-lives-on"
+        ]
+       },
+       {
+        "chance": 88,
+        "effects": [
+         0,
+         0,
+         0
+        ],
+        "stays": 0,
+        "text": "It is not your heart.",
+        "confidence": "estimate",
+        "sources": [
+         "chest-pain-causes-2015",
+         "heart-event-wellbeing-2022",
+         "heart-attack-delay-2024",
+         "romania-heart-delay-2024"
+        ],
+        "assumptions": [
+         "a-heart-chance",
+         "a-heart-delay",
+         "a-heart-recovery",
+         "a-false-alarm",
+         "a-lives-on"
+        ]
+       }
+      ]
+     },
+     "bucharest": {
+      "average": [
+       0,
+       0,
+       -0.5
+      ],
+      "note": "In 12 of 100 cases it is the heart. Against comparable people: happiness 0, because general mood was no worse; calm −1.2 for anxiety and −2.0 for low mood, −1.6, rounded to −1.5; belonging −4.4 for social life, rounded to −4.5. A long delay: 0.09 × 4.5 = 0.4 more, rounded to 0.5. Here it is the waiting. Otherwise 0. Over all cases calm changes by 0.12 × −1.5 = −0.2, rounded to 0, and belonging by 0.12 × −5 = −0.6, rounded to −0.5.",
+      "outcomes": [
+       {
+        "chance": 12,
+        "effects": [
+         0,
+         -1.5,
+         -5
+        ],
+        "stays": 0,
+        "text": "It is your heart. You are treated late.",
+        "confidence": "estimate",
+        "sources": [
+         "chest-pain-causes-2015",
+         "heart-event-wellbeing-2022",
+         "heart-attack-delay-2024",
+         "romania-heart-delay-2024"
+        ],
+        "assumptions": [
+         "a-heart-chance",
+         "a-heart-delay",
+         "a-heart-recovery",
+         "a-false-alarm",
+         "a-lives-on"
+        ]
+       },
+       {
+        "chance": 88,
+        "effects": [
+         0,
+         0,
+         0
+        ],
+        "stays": 0,
+        "text": "It is not your heart.",
+        "confidence": "estimate",
+        "sources": [
+         "chest-pain-causes-2015",
+         "heart-event-wellbeing-2022",
+         "heart-attack-delay-2024",
+         "romania-heart-delay-2024"
+        ],
+        "assumptions": [
+         "a-heart-chance",
+         "a-heart-delay",
+         "a-heart-recovery",
+         "a-false-alarm",
+         "a-lives-on"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "father",
+   "age": 47,
+   "kind": "unsaid",
+   "title": "Your father is getting old",
+   "situation": "Your father is getting old, and you have never told him what he means to you.",
+   "says": 0,
+   "options": [
+    {
+     "label": "Tell him",
+     "village": {
+      "average": [
+       0.5,
+       0.5,
+       1.5
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect. Two kinds of evidence, averaged. Saying what you feel: 0.5, 0.5 and 1.6. Showing affection: 0.8 × 0.23 × 10 = 1.8, half for a link = 0.9 on all three. Together 0.7, 0.7 and 1.3, rounded to 0.5, 0.5 and 1.5, up for telling him.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -4.5,
+         -4.5,
+         -3.5
+        ],
+        "stays": 0.2,
+        "text": "You tell him, and he asks if you are ill.",
+        "confidence": "estimate",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "affection-health-2020",
+         "gratitude-letters-2018",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-father-hears",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         5.5,
+         5.5,
+         6.5
+        ],
+        "stays": 0.2,
+        "text": "You tell him. He nods, and holds on to your arm.",
+        "confidence": "estimate",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "affection-health-2020",
+         "gratitude-letters-2018",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-father-hears",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     },
+     "bucharest": {
+      "average": [
+       0.5,
+       0.5,
+       1.5
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect. Two kinds of evidence, averaged. Saying what you feel: 0.5, 0.5 and 1.6. Showing affection: 0.8 × 0.23 × 10 = 1.8, half for a link = 0.9 on all three. Together 0.7, 0.7 and 1.3, rounded to 0.5, 0.5 and 1.5, up for telling him.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -4.5,
+         -4.5,
+         -3.5
+        ],
+        "stays": 0.2,
+        "text": "You tell him, and he asks if you are ill.",
+        "confidence": "estimate",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "affection-health-2020",
+         "gratitude-letters-2018",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-father-hears",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         5.5,
+         5.5,
+         6.5
+        ],
+        "stays": 0.2,
+        "text": "You tell him. He nods, and holds on to your arm.",
+        "confidence": "estimate",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "affection-health-2020",
+         "gratitude-letters-2018",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-father-hears",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "label": "Leave it unsaid",
+     "village": {
+      "average": [
+       -0.5,
+       -0.5,
+       -1.5
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect. Two kinds of evidence, averaged. Saying what you feel: 0.5, 0.5 and 1.6. Showing affection: 0.8 × 0.23 × 10 = 1.8, half for a link = 0.9 on all three. Together 0.7, 0.7 and 1.3, rounded to 0.5, 0.5 and 1.5, down for leaving it.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -5.5,
+         -5.5,
+         -6.5
+        ],
+        "stays": 0.2,
+        "text": "You leave it, and it is there at every visit.",
+        "confidence": "estimate",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "affection-health-2020",
+         "gratitude-letters-2018",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-father-hears",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         4.5,
+         4.5,
+         3.5
+        ],
+        "stays": 0.2,
+        "text": "You leave it, and repair his fence together.",
+        "confidence": "estimate",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "affection-health-2020",
+         "gratitude-letters-2018",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-father-hears",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     },
+     "bucharest": {
+      "average": [
+       -0.5,
+       -0.5,
+       -1.5
+      ],
+      "note": "Each answer stands for a habit, so it gets 0.8 of a study's effect. Two kinds of evidence, averaged. Saying what you feel: 0.5, 0.5 and 1.6. Showing affection: 0.8 × 0.23 × 10 = 1.8, half for a link = 0.9 on all three. Together 0.7, 0.7 and 1.3, rounded to 0.5, 0.5 and 1.5, down for leaving it.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -5.5,
+         -5.5,
+         -6.5
+        ],
+        "stays": 0.2,
+        "text": "You leave it, and it is there at every visit.",
+        "confidence": "estimate",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "affection-health-2020",
+         "gratitude-letters-2018",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-father-hears",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         4.5,
+         4.5,
+         3.5
+        ],
+        "stays": 0.2,
+        "text": "You leave it, and repair his fence together.",
+        "confidence": "estimate",
+        "sources": [
+         "suppression-four-years-2012",
+         "suppression-college-2009",
+         "suppression-positive-affect-2021",
+         "suppression-support-2018",
+         "affection-health-2020",
+         "gratitude-letters-2018",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-habit",
+         "a-link-half",
+         "a-father-hears",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "friend",
+   "age": 51,
+   "kind": "unsaid",
+   "title": "A lie",
+   "situation": "A close friend lies to you.",
+   "says": 0,
+   "options": [
+    {
+     "label": "Tell them you know",
+     "village": {
+      "average": [
+       0,
+       0,
+       0
+      ],
+      "note": "Nothing found that measures this, so the average is 0 on all three, with 5 points to each side.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -5,
+         -5,
+         -5
+        ],
+        "stays": 0.2,
+        "text": "You tell them. They call less after that.",
+        "confidence": "speculative",
+        "sources": [
+         "confronting-2024",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-friend-unknown",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         5,
+         5,
+         5
+        ],
+        "stays": 0.2,
+        "text": "You tell them. It is an awkward evening, and then it is over.",
+        "confidence": "speculative",
+        "sources": [
+         "confronting-2024",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-friend-unknown",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     },
+     "bucharest": {
+      "average": [
+       0,
+       0,
+       0
+      ],
+      "note": "Nothing found that measures this, so the average is 0 on all three, with 5 points to each side.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -5,
+         -5,
+         -5
+        ],
+        "stays": 0.2,
+        "text": "You tell them. They call less after that.",
+        "confidence": "speculative",
+        "sources": [
+         "confronting-2024",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-friend-unknown",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         5,
+         5,
+         5
+        ],
+        "stays": 0.2,
+        "text": "You tell them. It is an awkward evening, and then it is over.",
+        "confidence": "speculative",
+        "sources": [
+         "confronting-2024",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-friend-unknown",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "label": "Say nothing",
+     "village": {
+      "average": [
+       0,
+       0,
+       0
+      ],
+      "note": "Nothing found that measures this, so the average is 0 on all three, with 5 points to each side.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -5,
+         -5,
+         -5
+        ],
+        "stays": 0.2,
+        "text": "You say nothing, and check what they tell you from then on.",
+        "confidence": "speculative",
+        "sources": [
+         "confronting-2024",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-friend-unknown",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         5,
+         5,
+         5
+        ],
+        "stays": 0.2,
+        "text": "You say nothing, and by summer you hardly think of it.",
+        "confidence": "speculative",
+        "sources": [
+         "confronting-2024",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-friend-unknown",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     },
+     "bucharest": {
+      "average": [
+       0,
+       0,
+       0
+      ],
+      "note": "Nothing found that measures this, so the average is 0 on all three, with 5 points to each side.",
+      "outcomes": [
+       {
+        "chance": 50,
+        "effects": [
+         -5,
+         -5,
+         -5
+        ],
+        "stays": 0.2,
+        "text": "You say nothing, and check what they tell you from then on.",
+        "confidence": "speculative",
+        "sources": [
+         "confronting-2024",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-friend-unknown",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 50,
+        "effects": [
+         5,
+         5,
+         5
+        ],
+        "stays": 0.2,
+        "text": "You say nothing, and by summer you hardly think of it.",
+        "confidence": "speculative",
+        "sources": [
+         "confronting-2024",
+         "norman-half-sd-2003",
+         "bhps-life-events-2012"
+        ],
+        "assumptions": [
+         "a-friend-unknown",
+         "a-spread",
+         "a-fade",
+         "a-place-same"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "partner",
+   "age": 68,
+   "kind": "choice",
+   "title": "Your partner dies",
+   "situation": "Your partner dies.",
+   "options": [
+    {
+     "label": "Let people in",
+     "village": {
+      "average": [
+       -7.5,
+       -4,
+       -6.5
+      ],
+      "note": "Losing a partner, for everyone: happiness −7.3 in one study and −7.4 across many (−0.48, and −0.02 for each of 13 years above the average age), rounded to −7.5. Calm: −0.38, so −3.8, rounded to −4. Belonging: loneliness rises from 17 to 36% in women and from 14 to 45% in men, on average −7.2. Weekly contact lowers the odds of loneliness by 1.5 points in all, so +0.7: −6.5. 66 of 100 keep their footing and are back where they were after about four years; for them nothing stays. Overall about half stays: 0.4 of the fall in happiness, 0.6 of the loneliness, and nothing measured for calm. So for the other 34 about 0.7 stays.",
+      "outcomes": [
+       {
+        "chance": 34,
+        "effects": [
+         -14,
+         -10.5,
+         -13
+        ],
+        "stays": 0.7,
+        "text": "People come by, and the evenings stay long.",
+        "confidence": "estimate",
+        "sources": [
+         "bhps-life-events-2012",
+         "luhmann-life-events-2012",
+         "widowhood-loneliness-2022",
+         "resilience-spousal-loss-2017",
+         "weekly-contact-2021",
+         "widowhood-buffer-2014",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-contact-after-loss",
+         "a-lives-on",
+         "a-spread",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 66,
+        "effects": [
+         -4,
+         -0.5,
+         -3
+        ],
+        "stays": 0,
+        "text": "People come by, and some evenings you forget to look at the clock.",
+        "confidence": "estimate",
+        "sources": [
+         "bhps-life-events-2012",
+         "luhmann-life-events-2012",
+         "widowhood-loneliness-2022",
+         "resilience-spousal-loss-2017",
+         "weekly-contact-2021",
+         "widowhood-buffer-2014",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-contact-after-loss",
+         "a-lives-on",
+         "a-spread",
+         "a-place-same"
+        ]
+       }
+      ]
+     },
+     "bucharest": {
+      "average": [
+       -7.5,
+       -4,
+       -6.5
+      ],
+      "note": "Losing a partner, for everyone: happiness −7.3 in one study and −7.4 across many (−0.48, and −0.02 for each of 13 years above the average age), rounded to −7.5. Calm: −0.38, so −3.8, rounded to −4. Belonging: loneliness rises from 17 to 36% in women and from 14 to 45% in men, on average −7.2. Weekly contact lowers the odds of loneliness by 1.5 points in all, so +0.7: −6.5. 66 of 100 keep their footing and are back where they were after about four years; for them nothing stays. Overall about half stays: 0.4 of the fall in happiness, 0.6 of the loneliness, and nothing measured for calm. So for the other 34 about 0.7 stays.",
+      "outcomes": [
+       {
+        "chance": 34,
+        "effects": [
+         -14,
+         -10.5,
+         -13
+        ],
+        "stays": 0.7,
+        "text": "People come by, and the evenings stay long.",
+        "confidence": "estimate",
+        "sources": [
+         "bhps-life-events-2012",
+         "luhmann-life-events-2012",
+         "widowhood-loneliness-2022",
+         "resilience-spousal-loss-2017",
+         "weekly-contact-2021",
+         "widowhood-buffer-2014",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-contact-after-loss",
+         "a-lives-on",
+         "a-spread",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 66,
+        "effects": [
+         -4,
+         -0.5,
+         -3
+        ],
+        "stays": 0,
+        "text": "People come by, and some evenings you forget to look at the clock.",
+        "confidence": "estimate",
+        "sources": [
+         "bhps-life-events-2012",
+         "luhmann-life-events-2012",
+         "widowhood-loneliness-2022",
+         "resilience-spousal-loss-2017",
+         "weekly-contact-2021",
+         "widowhood-buffer-2014",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-contact-after-loss",
+         "a-lives-on",
+         "a-spread",
+         "a-place-same"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "label": "Be alone for a while",
+     "village": {
+      "average": [
+       -7.5,
+       -4,
+       -8
+      ],
+      "note": "Losing a partner, for everyone: happiness −7.3 in one study and −7.4 across many (−0.48, and −0.02 for each of 13 years above the average age), rounded to −7.5. Calm: −0.38, so −3.8, rounded to −4. Belonging: loneliness rises from 17 to 36% in women and from 14 to 45% in men, on average −7.2. Without weekly contact −0.7: −7.9, rounded to −8. 66 of 100 keep their footing and are back where they were after about four years; for them nothing stays. Overall about half stays: 0.4 of the fall in happiness, 0.6 of the loneliness, and nothing measured for calm. So for the other 34 about 0.7 stays.",
+      "outcomes": [
+       {
+        "chance": 34,
+        "effects": [
+         -14,
+         -10.5,
+         -14.5
+        ],
+        "stays": 0.7,
+        "text": "You keep the door closed, and winter is long.",
+        "confidence": "estimate",
+        "sources": [
+         "bhps-life-events-2012",
+         "luhmann-life-events-2012",
+         "widowhood-loneliness-2022",
+         "resilience-spousal-loss-2017",
+         "weekly-contact-2021",
+         "widowhood-buffer-2014",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-contact-after-loss",
+         "a-lives-on",
+         "a-spread",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 66,
+        "effects": [
+         -4,
+         -0.5,
+         -4.5
+        ],
+        "stays": 0,
+        "text": "You keep the door closed until you are ready to open it.",
+        "confidence": "estimate",
+        "sources": [
+         "bhps-life-events-2012",
+         "luhmann-life-events-2012",
+         "widowhood-loneliness-2022",
+         "resilience-spousal-loss-2017",
+         "weekly-contact-2021",
+         "widowhood-buffer-2014",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-contact-after-loss",
+         "a-lives-on",
+         "a-spread",
+         "a-place-same"
+        ]
+       }
+      ]
+     },
+     "bucharest": {
+      "average": [
+       -7.5,
+       -4,
+       -8
+      ],
+      "note": "Losing a partner, for everyone: happiness −7.3 in one study and −7.4 across many (−0.48, and −0.02 for each of 13 years above the average age), rounded to −7.5. Calm: −0.38, so −3.8, rounded to −4. Belonging: loneliness rises from 17 to 36% in women and from 14 to 45% in men, on average −7.2. Without weekly contact −0.7: −7.9, rounded to −8. 66 of 100 keep their footing and are back where they were after about four years; for them nothing stays. Overall about half stays: 0.4 of the fall in happiness, 0.6 of the loneliness, and nothing measured for calm. So for the other 34 about 0.7 stays.",
+      "outcomes": [
+       {
+        "chance": 34,
+        "effects": [
+         -14,
+         -10.5,
+         -14.5
+        ],
+        "stays": 0.7,
+        "text": "You keep the door closed, and winter is long.",
+        "confidence": "estimate",
+        "sources": [
+         "bhps-life-events-2012",
+         "luhmann-life-events-2012",
+         "widowhood-loneliness-2022",
+         "resilience-spousal-loss-2017",
+         "weekly-contact-2021",
+         "widowhood-buffer-2014",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-contact-after-loss",
+         "a-lives-on",
+         "a-spread",
+         "a-place-same"
+        ]
+       },
+       {
+        "chance": 66,
+        "effects": [
+         -4,
+         -0.5,
+         -4.5
+        ],
+        "stays": 0,
+        "text": "You keep the door closed until you are ready to open it.",
+        "confidence": "estimate",
+        "sources": [
+         "bhps-life-events-2012",
+         "luhmann-life-events-2012",
+         "widowhood-loneliness-2022",
+         "resilience-spousal-loss-2017",
+         "weekly-contact-2021",
+         "widowhood-buffer-2014",
+         "norman-half-sd-2003"
+        ],
+        "assumptions": [
+         "a-contact-after-loss",
+         "a-lives-on",
+         "a-spread",
+         "a-place-same"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
