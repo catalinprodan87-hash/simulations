@@ -81,6 +81,8 @@ export type Person = {
   ill?: true;
   /** A parent who needs daily help, and who gives it. */
   needsHelp?: 'you' | 'paid' | 'none';
+  /** What a month of their daily help costs the reader's family, once that bill has been shown. */
+  helpCost?: number;
   /** Entered the life after 2026. */
   since?: Year;
   /**

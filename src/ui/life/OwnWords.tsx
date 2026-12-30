@@ -4,7 +4,7 @@ import { actionCosts, actionTitle, actionWhy, type ActionOption } from '../../li
 import { isMove, type ActionId } from '../../life/numbers';
 import type { Ref } from '../../life/types';
 import { MAX_WISH, readIf, readWish, soundsLikeHarm, tidy } from '../../life/readWish';
-import { Costs, NotCounted, OwnersMoney, ResultOf, Trip, WhereOf, type YearOf } from './ChangeCard';
+import { Costs, NotCounted, Notes, OwnersMoney, ResultOf, Trip, WhereOf, type YearOf } from './ChangeCard';
 import { useTried } from './changeResults';
 
 /** 112 is the emergency number. depreHUB: free, confidential, day and night, as findahelpline.com lists it (seen in a web search, 29 Dec 2026). */
@@ -120,6 +120,7 @@ function Understood({ id, of, reason, reasonRefs, onYes, onNo }: { id: ActionId;
           <p><Costs id={id} of={of} /></p>
           <Trip id={id} of={of} />
           {isMove(id) && <NotCounted />}
+          <Notes id={id} of={of} />
           <ResultOf answer={answer} again={again} />
           {answer && 'value' in answer && <OwnersMoney id={id} of={of} wealth={answer.value.wealth} />}
           <WhereOf id={id} of={of} refs={[...actionCosts(id, of.view, ctx).refs, ...(isMove(id) ? actionWhy(id, of.view, ctx, of.year).refs : [])]} />

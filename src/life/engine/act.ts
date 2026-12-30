@@ -6,8 +6,8 @@ import { about, city, eur, isShort, monthly, numbers, plain } from '../words';
 import { LAST_BIRTH } from './chances';
 import { luckyKind, payLevel } from './growth';
 import { careCost, careHours, careHoursId, familySize, freeHours, moneyOf, next, owns, paymentFor, priceIn, rentIn, usedFree } from './money';
-import { canPayFor, giveCare, payForCare, stopCaring } from './people';
-import { AGAIN_AFTER, PARENTS, REMOTE_KINDS, childrenAtHome, helped, motherAge, toHelp, type Events, type Run, type State } from './state';
+import { canPayFor, giveCare, payForCare, stopCaring, whomToHelp } from './people';
+import { AGAIN_AFTER, PARENTS, REMOTE_KINDS, billShown, childrenAtHome, helped, motherAge, type Events, type Run, type State } from './state';
 
 export const KIND_WORDS: Record<WorkKind, string> = {
   office: 'office work',
@@ -195,7 +195,9 @@ export function whyNot(run: Run, s: State, id: ActionId): No | null {
     }
   }
   if (id === 'payCare') {
-    const cost = run.n('act.payCare.cost') * s.level;
+    // The bill in the middle, until their own has been shown.
+    const who = whomToHelp(run, s, id)!;
+    const cost = billShown(run, who) ? careCost(run, s, who) : run.n('act.payCare.cost') * s.level;
     if (!canPayFor(s, moneyOf(run, s, s.i).left, cost)) return { text: `It costs about ${eur(cost)} a month, more than your savings and what you have left in a year.`, refs: [...numbers('act.payCare.cost'), ...city('gdpPerPerson')] };
   }
   const cost = COSTS[id];
@@ -292,7 +294,7 @@ function whyNotOwn(run: Run, s: State, id: ActionId): No | string | null {
       return null;
     case 'care':
     case 'payCare': {
-      if (toHelp(s, id)) return id === 'care' && s.abroad ? 'You live abroad now.' : null;
+      if (whomToHelp(run, s, id)) return id === 'care' && s.abroad ? 'You live abroad now.' : null;
       const already = PARENTS.filter((who) => s.parents[who]?.needs).map((who) => `your ${who}`).join(' and ');
       if (already) return `You already ${id === 'care' ? 'help' : 'pay for help for'} ${already}.`;
       return 'This is for people with a living parent who needs help every day.';
@@ -565,12 +567,18 @@ export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = d
       return 'failed';
     case 'care':
     case 'payCare': {
-      const who = toHelp(s, id)!;
+      const who = whomToHelp(run, s, id)!;
+      const cost = id === 'payCare' ? careCost(run, s, who) : 0;
+      // What it costs this family shows only now. More than they could pay for a year: nothing is paid and nothing changes.
+      if (id === 'payCare' && !canPayFor(s, now().left, cost)) {
+        const text = `Daily help for your ${who} would cost about ${eur(cost)} a month, more than your savings and what you have left in a year, so it does not begin.`;
+        ev?.push({ kind: 'action', turning: false, text, refs: numbers('act.payCare.cost'), who: [who] });
+        return 'failed';
+      }
       const until = s.parents[who]!.given;
       const works = s.status === 'working';
       const stops = id === 'care' && giveCare(run, s, who);
       if (id === 'payCare') payForCare(s, who);
-      const cost = careCost(run, s, who);
       const hours = `about ${wholeHours(careHours(run, works && !stops))}`;
       const text =
         id === 'care' ? helped(s, 'you') > 1 ? `You help both your mother and your father every week, ${hours} in all${until === 'paid' ? ', and no longer pay for it' : ''}.` : `You help your ${who} every week, ${hours}${until === 'paid' ? ', and no longer pay for it' : ''}.`

@@ -350,6 +350,28 @@ describe('moving to another neighbourhood', () => {
   });
 });
 
+describe('the cards about daily help for a parent, and the move abroad', () => {
+  const NOT = 'Not counted: what the help means to your parent and to you. The numbers hold only its';
+  const inNeed = Array.from({ length: 200 }, (_, k) => ({ character: person({ age: 58, savings: 90_000, matters: ['money', 'work'], parents: { mother: 88 } }), seed: `n${k}` }))
+    .find((who) => liveTo(who, contexts.fractured, {}, 2027).at(-1)!.view.people[0]?.needsHelp === 'none')!;
+
+  it('say what is not counted and how far the bill can lie from the middle, wherever they stand', async () => {
+    const suggested: Suggestion[] = [{ id: 'care', tally: t(20, 10), byMatter: {}, wealth: 0 }];
+    render(<Year client={fake({ suggest: vi.fn(async () => suggested) })} who={inNeed} />);
+    const care = (await screen.findByRole('heading', { level: 3, name: 'Help your mother yourself' })).closest('li')!;
+    expect(words(care)).toContain(`${NOT} hours, its cost and, for a few, the job.`);
+    await userEvent.click(button(/All other changes/));
+    await userEvent.click(button(/^Pay for daily help for your mother/));
+    const paid = words(card('Pay for daily help'));
+    expect(paid).toContain(`${NOT} cost and your time.`);
+    expect(paid).toMatch(/About one in ten families pay nothing and one in ten €[\d,]+ or more a month; your own bill shows once it begins\./);
+    await userEvent.click(button('Write my own'));
+    await userEvent.type(screen.getByLabelText('What would you change in 2027?'), 'pay for help for my mother{Enter}');
+    expect(screen.getByText(/^Understood as:/)).toHaveTextContent('Understood as: Pay for daily help for your mother');
+    expect(words(document.querySelector('.own__reply')!)).toContain(`${NOT} cost and your time.`);
+  });
+});
+
 describe('own words', () => {
   const write = async (text: string) => {
     await userEvent.click(button('Write my own'));

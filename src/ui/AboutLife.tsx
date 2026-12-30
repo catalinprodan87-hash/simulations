@@ -91,10 +91,10 @@ const METHOD: [string, string[]][] = [
       'Your parents get older with you, and their chance of dying follows their age. They may come to need help every day with eating, getting up, dressing, using the toilet or washing. Once that begins it stays, and they then die about 3 times as often as others of their age.',
       'What you do then is only for you to decide: help them yourself every week, or pay for daily help. If you choose neither, the app says so once and changes no number, because no figure was found for what follows.',
       'Helping takes free time: half of the people with a job give less than 9 hours a week, and half of those without one less than 19. Which place you have among them is luck, and shows once you begin. The hours are counted once, also when you help both parents. About 3 of 100 people with a job stop working when the care starts, and look for work again only when it ends.',
-      'Paying costs about €450 a month in the middle for one parent in 2026, after the parent’s own pension and money from the state. One in ten families pays nothing, and one in ten €1,000 or more. All of it is counted as your bill, and it follows pay in the city.',
+      'Paying costs about €450 a month in the middle for one parent in 2026, after the parent’s own pension and money from the state. One in ten families pays nothing, and one in ten €1,000 or more. All of it is counted as your bill, and it follows pay in the city. What it costs you shows once it begins; if your savings and a year of what is left each month do not cover a year of it, it does not begin and nothing is paid.',
       'Either one goes on for as long as that parent lives, and you can change from one to the other in any year. Moving abroad ends the help you give yourself. Paid help ends when your savings and a year of what is left each month no longer cover another year of it.',
       'Care means more than its hours and its money, to your parent and to you, and that is not something the app can count. In the numbers it changes neither how long your parent lives, nor your health, nor how close you are.',
-      'In the 100 lives, about 40 of 100 people whose parent comes to need help give it themselves; this share is an assumption. None of them pays for it, because no figure says how often people do. A parent who is without help when they begin stays without it, unless you change that.',
+      'In the 100 lives, about 40 of 100 people whose parent comes to need help give it themselves; this share is an assumption. None of them pays for it, because no figure says how often people do. In the 100 ways your own life can go on from a year, a parent who is without help that year stays without it, unless you change that. In the 100 lives from 2026 that show where you stand in 2040, the share of 40 counts for a parent who needs help in 2026 too.',
     ],
   ],
   [
@@ -109,7 +109,7 @@ const METHOD: [string, string[]][] = [
   [
     'And if?',
     [
-      'You pick one thing that chance can bring, and a year. The app takes 100 lives that go on from the year you are in, makes it happen on the way into the year you picked, and compares each life with the same life without it.',
+      'You pick one thing that chance can bring, and a year. On a year’s page the app takes 100 lives that go on from that year; on the page of 2040 it takes 100 lives that start as you were in 2026, without the changes you made since. It makes it happen on the way into the year you picked, and compares each life with the same life without it.',
       'Only that one draw is changed. All other luck stays the same, so what differs afterwards follows from it.',
       // The same figure as FEW_LIVES on that page.
       'Only the lives in which it can happen are counted, without those in which it happens that year anyway. The app says how many they are and why the others are left out. With fewer than 20 it does not say how many are better or worse.',
@@ -139,7 +139,7 @@ const METHOD: [string, string[]][] = [
       'A change is suggested only when it helps at least 5 more of the 100 lives than it hurts. At most one of the up to three suggestions is a move to another neighbourhood, and between equal results the change that is larger on average comes first. You can still choose any other.',
       'Next to a result the app says how much more or less you own in 2040 with the change: savings and what the home would sell for, less what is owed on it, on average over the lives that reach 2040. The costs of selling that home are not taken off.',
       'People save only a small part of what is left each month and spend the rest, but paying off a loan turns money into a home. So with a dearer home on a larger loan you can own more by 2040 and still have less money every month.',
-      'It is a possible life, not advice. Nothing you enter is sent anywhere, unless you pick a voice that works online to read your life aloud.',
+      'It is a possible life, not advice. Nothing you enter is sent anywhere, unless you pick a voice that works online to read your life aloud. The names and words you typed are left out even then.',
     ],
   ],
 ];

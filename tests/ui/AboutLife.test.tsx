@@ -146,7 +146,11 @@ describe('How a life is calculated', () => {
     expect(care).toHaveTextContent('Care means more than its hours and its money, to your parent and to you, and that is not something the app can count.');
     expect(n('help.given').confidence).toBe('speculative');
     expect(care).toHaveTextContent(`about ${mid('help.given')} of 100 people whose parent comes to need help give it themselves; this share is an assumption.`);
-    expect(care).toHaveTextContent('A parent who is without help when they begin stays without it, unless you change that.');
+    expect(care).toHaveTextContent('In the 100 ways your own life can go on from a year, a parent who is without help that year stays without it, unless you change that.');
+    expect(care).toHaveTextContent(`In the 100 lives from 2026 that show where you stand in 2040, the share of ${mid('help.given')} counts for a parent who needs help in 2026 too.`);
+    expect(care).toHaveTextContent('if your savings and a year of what is left each month do not cover a year of it, it does not begin and nothing is paid.');
+    expect(section()).toHaveTextContent('On a year’s page the app takes 100 lives that go on from that year; on the page of 2040 it takes 100 lives that start as you were in 2026, without the changes you made since.');
+    expect(section()).toHaveTextContent('The names and words you typed are left out even then.');
 
     const filled = group('What the app fills in about your people');
     expect(filled).toHaveTextContent(`the man about ${mid('partner.olderMan')} years older. With “another gender” it is the same age as yours.`);

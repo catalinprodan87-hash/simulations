@@ -1,15 +1,17 @@
 // @vitest-environment node
 // Daily help for a parent: who gives it, for how long, what it does to work, time and money, and what is said about it.
 import { describe, expect, it, vi } from 'vitest';
-import { actionCosts, actionTitle, optionsIn } from '../../src/life/actions';
+import { actionCosts, actionTitle, cardNotes, optionsIn } from '../../src/life/actions';
 import { ahead, aheadOf, liveTo, tryAction, withoutAction } from '../../src/life/engine';
 import { whyNot } from '../../src/life/engine/act';
+import { canPayFor } from '../../src/life/engine/people';
 import { careCost, careHours, freeHours, moneyOf, partnerIncome, usedFree } from '../../src/life/engine/money';
 import { newRun } from '../../src/life/engine/state';
 import { step } from '../../src/life/engine/step';
 import { start, viewOf } from '../../src/life/engine/view';
 import { describe as inWords, score } from '../../src/life/meters';
 import { shortCosts } from '../../src/life/shortCosts';
+import { eur } from '../../src/life/words';
 import type { Character, Choices, LifeContext, LifeEvent, YearRecord } from '../../src/life/types';
 import { plain } from '../../src/life/words';
 import { CALM, flatContext, person, testContext } from './testNumbers';
@@ -262,6 +264,107 @@ describe('what is paid', () => {
     expect(m.help).toBeCloseTo(300, 6);
     expect(m.support).toBeCloseTo(before.support, 6);
     expect(before.left - m.left).toBeCloseTo(300, 6);
+  });
+});
+
+describe('paying for help on their own bill', () => {
+  const ctx = calm({ 'act.payCare.cost': [0, 450, 1000] });
+  /** Enough for a year of the bill in the middle, not of a high one: about €460 a month is left. */
+  const some = { ...mother70, savings: 3000 } as const;
+  const bill = (c: Partial<Character>, seed: string, who: 'mother' | 'father' = 'mother') => { const { run, s } = at(c, ctx, seed); return { run, s, cost: careCost(run, s, who), left: moneyOf(run, s, 0).left }; };
+  /** A chance of 100 is not quite certain: only those whose parents do need help. */
+  const inNeed = (s: ReturnType<typeof bill>['s']) => (['mother', 'father'] as const).every((p) => s.parents[p]?.needs !== false);
+  const seedWhere = (c: Partial<Character>, fits: (b: ReturnType<typeof bill>, seed: string) => boolean) =>
+    Array.from({ length: 400 }, (_, k) => `o${k}`).find((seed) => { const b = bill(c, seed); return inNeed(b.s) && fits(b, seed); })!;
+  const tooHigh = seedWhere(some, ({ s, cost, left }) => !canPayFor(s, left, cost) && cost > 850);
+  const enough = seedWhere(some, ({ s, cost, left }) => canPayFor(s, left, cost) && cost > 100);
+  const option = (c: Partial<Character>, choices: Choices, year: number, seed: string) => optionsIn({ character: person(c), seed }, ctx, choices, year).find((o) => o.id === 'payCare')!;
+
+  it('one they cannot pay for a year: it does not begin, nothing is paid and nothing changes, and one sentence says it', () => {
+    const cost = eur(bill(some, tooHigh).cost);
+    expect(option(some, {}, 2026, tooHigh)).toMatchObject({ possible: true });
+    const [tried, without] = [live(some, ctx, { 2026: 'payCare' }, 2030, tooHigh), live(some, ctx, {}, 2030, tooHigh)];
+    expect(tried[1].action).toEqual({ id: 'payCare', result: 'failed' });
+    expect(tried[1].events.filter((e) => e.kind === 'action')).toMatchObject([
+      { text: `Daily help for your mother would cost about ${cost} a month, more than your savings and what you have left in a year, so it does not begin.`, turning: false, who: ['mother'] },
+    ]);
+    expect(texts(tried[1]).join()).not.toMatch(/You pay for|no longer pay/);
+    const numbers = (r: YearRecord) => ({ ...r.view, people: r.view.people.map(({ helpCost: _, ...p }) => p) });
+    expect(tried.map(numbers)).toEqual(without.map(numbers));
+  });
+
+  it('once it has been shown, the check and the card go by that bill; before, by the one in the middle', () => {
+    const [first, , later] = live(some, ctx, { 2026: 'payCare' }, 2028, tooHigh);
+    const cost = eur(bill(some, tooHigh).cost);
+    expect(first.view.people[0].helpCost).toBeUndefined();
+    expect(actionCosts('payCare', first.view, ctx).text).toMatch(/^About €450 a month in the middle and €1,000 or more for one in ten, after your mother's own pension/);
+    expect(shortCosts('payCare', first.view, ctx)).toBe('€450 a month; 1 in 10 pays €1,000 or more');
+    expect(actionCosts('payCare', later.view, ctx).text.startsWith(`About ${cost} a month, `)).toBe(true);
+    expect(shortCosts('payCare', later.view, ctx)).toBe(`about ${cost} a month`);
+    expect(option(some, { 2026: 'payCare' }, 2027, tooHigh)).toMatchObject({ possible: false, reason: `It costs about ${cost} a month, more than your savings and what you have left in a year.` });
+  });
+
+  it('of two parents, the one whose bill has not been shown is next', () => {
+    const c = { ...both, savings: 3000 };
+    const seed = seedWhere(c, ({ s, cost, left }, k) => !canPayFor(s, left, cost) && canPayFor(s, left, bill(c, k, 'father').cost));
+    const years = live(c, ctx, { 2026: 'payCare', 2027: 'payCare' }, 2028, seed);
+    expect(years[1].action!.result).toBe('failed');
+    expect(actionTitle('payCare', years[1].view)).toContain('your father');
+    expect(years[2].events.find((e) => e.kind === 'action')!.text).toMatch(/daily help for your father/);
+    expect(years[2].action!.result).toBe('worked');
+  });
+
+  it('where it begins, a year of it is paid for: it leaves no debt, and says so when it ends after that year', () => {
+    const rich = live(some, ctx, { 2026: 'payCare' }, 2027, enough)[1];
+    expect(rich.action!.result).toBe('worked');
+    let began = 0;
+    let ended = 0;
+    for (let k = 0; k < 300; k++) {
+      const [, next] = live(some, ctx, { 2026: 'payCare' }, 2027, `d${k}`);
+      if (next.action!.result !== 'worked') continue;
+      began++;
+      expect(next.view.money.savings).toBeGreaterThan(-1);
+      const end = texts(next).find((t) => t.includes('no longer pay'));
+      if (end) { ended++; expect(end).toBe('After a year of it you can no longer pay for the daily help for your mother, and it ends.'); }
+    }
+    expect(began).toBeGreaterThan(100);
+    expect(ended).toBeGreaterThan(0);
+  });
+
+  it('the 100 lives go by the same rule', () => {
+    const results = Array.from({ length: 60 }, (_, k) => k).filter((k) => inNeed(bill(some, `h${k}`).s)).map((k) => {
+      const { s: known, cost, left } = bill(some, `h${k}`);
+      const { run, s } = at(some, ctx, `h${k}`);
+      const { result } = step(run, s, 'payCare', undefined)!;
+      expect(result).toBe(canPayFor(known, left, cost) ? 'worked' : 'failed');
+      if (result === 'failed') expect(s.parents.mother!.given).toBe('none');
+      return result;
+    });
+    expect(new Set(results).size).toBe(2);
+  });
+
+  it('the card says how far the bill can lie from the middle, from the numbers, until their own is known', () => {
+    const [first, next] = live(some, ctx, { 2026: 'payCare' }, 2027, tooHigh);
+    const spread = 'About one in ten families pay nothing and one in ten €1,000 or more a month; your own bill shows once it begins.';
+    expect(cardNotes('payCare', first.view, ctx)[0]).toBe(spread);
+    expect(cardNotes('payCare', first.view, calm({ 'act.payCare.cost': [200, 450, 900] }))[0]).toMatch(/pay €200 or less and one in ten €900 or more/);
+    expect(cardNotes('payCare', next.view, ctx)).toHaveLength(1);
+  });
+});
+
+describe('what a card says is not counted, or ends', () => {
+  const view = (c: Partial<Character>, choices: Choices = {}, year = 2026) => live(c, calm(), choices, year).at(-1)!.view;
+
+  it('both care cards: what the help means to the two of them', () => {
+    expect(cardNotes('care', view(mother70), calm())).toEqual(['Not counted: what the help means to your parent and to you. The numbers hold only its hours, its cost and, for a few, the job.']);
+    expect(cardNotes('payCare', view(mother70), calm()).at(-1)).toBe('Not counted: what the help means to your parent and to you. The numbers hold only its cost and your time.');
+  });
+
+  it('moving abroad: the help they give a parent themselves, and only then', () => {
+    expect(cardNotes('abroad', view(mother70), calm())).toEqual([]);
+    expect(cardNotes('abroad', view({ ...mother70, savings: 90_000 }, { 2026: 'payCare' }, 2027), calm())).toEqual([]);
+    expect(cardNotes('abroad', view(mother70, { 2026: 'care' }, 2027), calm())).toEqual(['The help you give your mother yourself ends when you move.']);
+    expect(cardNotes('abroad', view(both, { 2026: 'care', 2027: 'care' }, 2028), calm())).toEqual(['The help you give your mother and your father yourself ends when you move.']);
   });
 });
 

@@ -311,8 +311,16 @@ export function childrenAtHome(s: State): number {
 export const helped = (s: State, given: Parent['given']): number => PARENTS.reduce((sum, p) => sum + +(s.parents[p]?.needs === true && s.parents[p].given === given), 0);
 /** Out of work to help a parent: no work comes by chance as long as they help one. */
 export const waitsForCare = (s: State): boolean => s.leftForCare && s.status === 'out' && helped(s, 'you') > 0;
-/** Whom this action is for: the parent who needs help and has none, or else one who is helped the other way until now; the mother first. */
-export function toHelp(s: State, id: 'care' | 'payCare'): Which | undefined {
-  const who = (given: Parent['given']) => PARENTS.find((p) => s.parents[p]?.needs && s.parents[p].given === given);
+/** Their own bill for this parent's daily help has been shown: it is known from then on. */
+export const billShown = (run: Run, who: Which): boolean => run.seen.has(`${who}HelpCost`);
+/**
+ * Whom this action is for: the parent who needs help and has none, or else one who is helped the other way until now; the mother first.
+ * Paying is first for the one of two whose bill has not been shown: a bill that is too high for one keeps nobody from the other. `help` tells of a parent who needs it, from the state or from a view.
+ */
+export function toHelp(id: 'care' | 'payCare', help: (who: Which) => { given: Parent['given']; billShown: boolean } | undefined): Which | undefined {
+  const who = (given: Parent['given']) => {
+    const all = PARENTS.filter((p) => help(p)?.given === given);
+    return (id === 'payCare' && all.find((p) => !help(p)!.billShown)) || all[0];
+  };
   return who('none') ?? who(id === 'care' ? 'paid' : 'you');
 }

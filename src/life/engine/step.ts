@@ -19,7 +19,7 @@ import {
 import { averageGrowth, experience, experienceId, luckyKind, payGrowth, payIn } from './growth';
 import { HABITS, benefitFor, freeHours, moneyOf, ownIncome, owns, partnerIncome, partnerPensionFor, payLoan, pensionFor, priceIn, rentIn, savingsAfter, usedFree, worked } from './money';
 import { decideCare, endUnpaidCare, growUp, parentsAge } from './people';
-import { OLDEST, byGender, childrenAtHome, coupleAge, helped, luckFor, motherAge, paidFor, retireAge, usualPartnerAge, waitsForCare, yearOf, type Events, type Grown, type Kid, type Run, type Say, type State } from './state';
+import { OLDEST, PARENTS, byGender, childrenAtHome, coupleAge, helped, luckFor, motherAge, paidFor, retireAge, usualPartnerAge, waitsForCare, yearOf, type Events, type Grown, type Kid, type Run, type Say, type State } from './state';
 
 const partnerOf = (s: State): PersonId => `partner${s.partnerN}`;
 
@@ -41,6 +41,7 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
   s.shown = shown.own;
   const partnerAtStart = s.partner;
   const hadSide = s.side;
+  const paidAtStart = PARENTS.filter((who) => s.parents[who]?.given === 'paid');
   // The loss of a job is drawn at the risk shown at the start of the year; a job that starts this year counts from the next one.
   const risk = lossChance(run, s);
   s.newJob = false;
@@ -133,7 +134,7 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
   if (diesAt) s.alive = false;
 
   retire(run, s, say);
-  endUnpaidCare(run, s, say);
+  endUnpaidCare(run, s, (who) => !paidAtStart.includes(who), say);
   if (s.leftForCare && helped(s, 'you') === 0) {
     Object.assign(s, { leftForCare: false, monthsOut: 0, search: 'new' });
     if (s.status === 'out') say?.('stillOut', false, 'You begin to look for work.', numbers('act.care.stopsWork', 'jobFind.year'));

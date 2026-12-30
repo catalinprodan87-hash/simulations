@@ -8,7 +8,7 @@ import { quantile } from '../luck';
 import { eur, numbers } from '../words';
 import { abroadId, deathIds, helpNowId, needChance, parentRisks } from './chances';
 import { moneyOf } from './money';
-import { CHILD_GROWN, OLDEST, PARENTS, STAGES, STUDY_PAID_UNTIL, childrenAtHome, ownAbroad, paidFor, studiesAway, type Grown, type Kid, type Parent, type Parents, type Run, type Say, type State, type Which } from './state';
+import { CHILD_GROWN, OLDEST, PARENTS, STAGES, STUDY_PAID_UNTIL, billShown, childrenAtHome, ownAbroad, paidFor, studiesAway, toHelp, type Grown, type Kid, type Parent, type Parents, type Run, type Say, type State, type Which } from './state';
 
 /* ---------------------------------------------------------------- children */
 
@@ -162,17 +162,21 @@ export function giveCare(run: Run, s: State, who: Which): boolean {
 /** From now on the family pays for it. */
 export const payForCare = (s: State, who: Which) => put(s, who, { given: 'paid' });
 
-/** Whether savings and a year's money left, before this help, are enough for a year of it: asked when it begins and each year after. */
+/** Whom helping, or paying for help, would be for now. */
+export const whomToHelp = (run: Run, s: State, id: 'care' | 'payCare'): Which | undefined =>
+  toHelp(id, (who) => (s.parents[who]?.needs ? { given: s.parents[who].given, billShown: billShown(run, who) } : undefined));
+
+/** Whether savings and a year's money left, before this help, are enough for a year of it: asked of their own bill when it begins and each year after. */
 export const canPayFor = (s: State, monthLeft: number, monthCost: number) => s.savings + Math.max(0, 12 * monthLeft) >= 12 * monthCost;
 
-/** Paid help ends when it can no longer be paid for; for two parents, the father's first. The parent then stays without it until the reader chooses again. */
-export function endUnpaidCare(run: Run, s: State, say: Say | undefined) {
+/** Paid help ends when it can no longer be paid for; for two parents, the father's first. The parent then stays without it until the reader chooses again. `began`: for whom it began this year, and was paid for a year. */
+export function endUnpaidCare(run: Run, s: State, began: (who: Which) => boolean, say: Say | undefined) {
   for (const who of [...PARENTS].reverse()) {
     if (!s.parents[who]?.needs || s.parents[who].given !== 'paid') continue;
     const { left, help } = moneyOf(run, s, s.i);
     if (canPayFor(s, left + help, help)) return;
     put(s, who, { given: 'none', decided: true, told: true });
-    say?.('parentNeedsHelp', true, `You can no longer pay for the daily help for your ${who}, and it ends.`, numbers('act.payCare.cost'), [who]);
+    say?.('parentNeedsHelp', true, `${began(who) ? 'After a year of it you' : 'You'} can no longer pay for the daily help for your ${who}, and it ends.`, numbers('act.payCare.cost'), [who]);
   }
 }
 

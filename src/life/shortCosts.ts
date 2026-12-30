@@ -1,7 +1,5 @@
 /* What a change costs in a few words, for a closed card. The full sentence, with its sources, is actionCosts. */
-import { FIRST_YEAR } from '../data/years';
-import { flatPrice, moveNumbers, usualRentNow } from './actions';
-import { levelIn } from './engine/growth';
+import { flatPrice, helpBill, moveNumbers, usualRentNow } from './actions';
 import { careHoursId } from './engine/money';
 import { isMove, placeOf, type ActionId, type LifeNumberId } from './numbers';
 import type { LifeContext, LifeView } from './types';
@@ -52,6 +50,9 @@ export function shortCosts(id: ActionId, view: LifeView, ctx: LifeContext): stri
       const id = careHoursId(job);
       return view.free < n(id) ? `${hours(id)}, with ${plain(view.free)} free now` : hours(id, 'free ');
     }
-    case 'payCare': return `about ${eur(n('act.payCare.cost') * levelIn(ctx, view.year - FIRST_YEAR))} a month`;
+    case 'payCare': {
+      const { own, mid, high } = helpBill(view, ctx);
+      return own === undefined ? `${eur(mid)} a month; 1 in 10 pays ${eur(high)} or more` : `about ${eur(own)} a month`;
+    }
   }
 }

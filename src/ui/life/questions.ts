@@ -1,6 +1,6 @@
 /* The character questions: their order, their answers, which of them a person gets, and when the answers make a Character. */
 import { MATTERS, MAX_MATTERS, WORKS, WORK_KINDS } from '../../life/types';
-import { OLDEST_PARENT, PARTNER_AGES } from '../../life/engine/state';
+import { OLDEST_PARENT, PARENTS, PARTNER_AGES, type Which } from '../../life/engine/state';
 import type { Character, Gender, Matter, PlaceId, Tenure, Work, WorkKind } from '../../life/types';
 
 /**
@@ -37,11 +37,10 @@ export const MAX_AGE = 90;
 export const MAX_CHILDREN = 5;
 export const MAX_CHILD_AGE = 25;
 export const MIN_PARENT_GAP = 14;
-export { OLDEST_PARENT };
+export { OLDEST_PARENT, PARENTS };
 export const [MIN_PARTNER_AGE, MAX_PARTNER_AGE] = PARTNER_AGES;
 
-export const PARENTS = ['mother', 'father'] as const;
-export type Parent = (typeof PARENTS)[number];
+export type Parent = Which;
 
 export const GENDER_OPTIONS: Option<Gender>[] = [
   { value: 'woman', label: 'Woman' },

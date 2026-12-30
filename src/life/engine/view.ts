@@ -1,10 +1,10 @@
 /* The start of a life, and what one year of it looks like from outside. */
 import type { LifeView, Person } from '../types';
 import { helpShare, lossChance, workNextYear } from './chances';
-import { familySize, freeHours, gainedHours, loanToday, moneyOf, ownedShare, owns, priceIn, type Money } from './money';
+import { careCost, familySize, freeHours, gainedHours, loanToday, moneyOf, ownedShare, owns, priceIn, type Money } from './money';
 import { luckyKind, payIn } from './growth';
 import {
-  CHILD_GROWN, OLDEST_PARENT, PARENTS, STAGES, childrenAtHome, isKind, motherAge, retireAge, usualPartnerAge, yearOf, type Grown, type Kid, type Parents, type Run, type State, type Which,
+  CHILD_GROWN, OLDEST_PARENT, PARENTS, STAGES, billShown, childrenAtHome, isKind, motherAge, retireAge, usualPartnerAge, yearOf, type Grown, type Kid, type Parents, type Run, type State, type Which,
 } from './state';
 import { grownUp } from './people';
 
@@ -203,7 +203,7 @@ const parentOf = (run: Run, s: State, who: Which, p: NonNullable<Parents[Which]>
   id: who, role: who, age: p.age,
   lives: s.tenure === 'parents' && !s.abroad ? 'withYou' : 'own',
   ...(p.age >= retireAge(run, who === 'mother' ? 'woman' : 'man', s.i) ? { does: 'retired' as const } : {}),
-  ...(p.needs ? { needsHelp: p.given } : {}),
+  ...(p.needs ? { needsHelp: p.given, ...(billShown(run, who) ? { helpCost: careCost(run, s, who) } : {}) } : {}),
   ...assumed(run.c.parents?.[who] === 'unknown', p.before),
 });
 

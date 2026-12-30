@@ -5,6 +5,7 @@ import { conceiveId, illnessId } from './engine/chances';
 import { levelIn } from './engine/growth';
 import { careHoursId } from './engine/money';
 import { stateAt } from './engine/run';
+import { PARENTS, toHelp } from './engine/state';
 import { homeSize, usualPrice, usualRent } from './homes';
 import { describe } from './meters';
 import { ACTION_IDS, PLACE_NAMES, isMove, placeOf, type ActionId, type LifeNumberId, type PlaceId } from './numbers';
@@ -22,12 +23,41 @@ export function optionsIn(life: Life, ctx: LifeContext, choices: Choices, year: 
   });
 }
 
-/** The parent it would be for: the one who needs daily help and has none; with neither, a parent in general. */
-const toHelp = (view: LifeView, id: 'care' | 'payCare') => {
-  const who = (given: Person['needsHelp']) => view.people.find((p) => p.needsHelp === given);
-  return who('none') ?? who(id === 'care' ? 'paid' : 'you');
+/** The parent it would be for; nobody when none needs help, or not in this way. */
+const parentFor = (view: LifeView, id: 'care' | 'payCare'): Person | undefined => {
+  const of = (who: string) => view.people.find((p) => p.id === who);
+  const who = toHelp(id, (w) => {
+    const p = of(w);
+    return p?.needsHelp && { given: p.needsHelp, billShown: p.helpCost !== undefined };
+  });
+  return who && of(who);
 };
-const needsHelp = (view: LifeView, id: 'care' | 'payCare'): string => toHelp(view, id)?.role ?? 'parent';
+const needsHelp = (view: LifeView, id: 'care' | 'payCare'): string => parentFor(view, id)?.role ?? 'parent';
+/** A month of paid help: their own bill once it has been shown, until then the one in the middle. */
+export function helpBill(view: LifeView, ctx: LifeContext): { own?: number; low: number; mid: number; high: number } {
+  const own = parentFor(view, 'payCare')?.helpCost;
+  const { low, mid, high } = ctx.numbers['act.payCare.cost'];
+  const now = levelIn(ctx, view.year - FIRST_YEAR);
+  return { ...(own === undefined ? {} : { own }), low: low * now, mid: mid * now, high: high * now };
+}
+
+/** What the card says for good besides its cost: what a choice ends, how far the cost can lie from the middle, what is not counted. */
+export function cardNotes(id: ActionId, view: LifeView, ctx: LifeContext): string[] {
+  const not = 'Not counted: what the help means to your parent and to you. The numbers hold only its';
+  switch (id) {
+    case 'abroad': {
+      const until = PARENTS.filter((who) => view.people.some((p) => p.id === who && p.needsHelp === 'you'));
+      return until.length > 0 ? [`The help you give your ${until.join(' and your ')} yourself ends when you move.`] : [];
+    }
+    case 'care': return [`${not} hours, its cost and, for a few, the job.`];
+    case 'payCare': {
+      const { own, low, high } = helpBill(view, ctx);
+      const pays = low < 2.5 ? 'pay nothing' : `pay ${eur(low)} or less`;
+      return [...(own !== undefined ? [] : [`About one in ten families ${pays} and one in ten ${eur(high)} or more a month; your own bill shows once it begins.`]), `${not} cost and your time.`];
+    }
+    default: return [];
+  }
+}
 
 export function actionTitle(id: ActionId, view: LifeView): string {
   if (isMove(id)) return `Move to ${PLACE_NAMES[placeOf(id)]}`;
@@ -147,8 +177,8 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
       return said(`${takes}${works ? ` ${outOf('act.care.stopsWork')} with a job stop working because of it, and look for no work while they help.` : ''}`, hours, ...(already ? [] : (['time.personal'] as const)), ...(works ? (['act.care.stopsWork'] as const) : []));
     }
     case 'payCare': {
-      const now = n('act.payCare.cost') * levelIn(ctx, view.year - FIRST_YEAR);
-      return { text: `About ${eur(now)} a month in the middle, after your ${needsHelp(view, id)}'s own pension, for as long as they live and you can pay for it; it follows pay in the city.`, refs: [...numbers('act.payCare.cost'), ...city('gdpPerPerson')] };
+      const { own, mid, high } = helpBill(view, ctx);
+      return { text: `About ${own === undefined ? `${eur(mid)} a month in the middle and ${eur(high)} or more for one in ten` : `${eur(own)} a month`}, after your ${needsHelp(view, id)}'s own pension, for as long as they live and you can pay for it; it follows pay in the city.`, refs: [...numbers('act.payCare.cost'), ...city('gdpPerPerson')] };
     }
   }
 }
@@ -299,7 +329,7 @@ export function actionWhy(id: ActionId, view: LifeView, ctx: LifeContext, year: 
       return said(`Of 100 people who start such a course, about ${plain(n('act.hobby.keepsUp'))} keep it up for a year.`, numbers('act.hobby.keepsUp'));
     case 'care':
     case 'payCare': {
-      const p = toHelp(view, id);
+      const p = parentFor(view, id);
       return said(p ? `Your ${p.role}, ${p.age}, needs help every day, and ${p.needsHelp === 'none' ? 'in this model nobody is counted as giving it' : p.needsHelp === 'you' ? 'you give it yourself now' : 'you pay for it now'}.` : 'It is for a parent who needs help every day.', numbers('help.given'));
     }
   }
