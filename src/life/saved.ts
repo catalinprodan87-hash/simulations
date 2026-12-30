@@ -1,0 +1,152 @@
+/*
+ * A life saved in this browser, only when the reader asks for it (session.ts writes it, then each change). One for each
+ * simulation, in localStorage; it is sent nowhere. What is read back is checked in full: anything that does not fit is
+ * 'broken', never half a life. Nothing here throws when storage is blocked or full.
+ */
+import { z } from 'zod';
+import { FIRST_YEAR, FUTURE_IDS, LAST_YEAR, type FutureId } from '../data/years';
+import { ACTION_IDS, PLACE_IDS } from './numbers';
+import { MAX_WISH } from './readWish';
+import type { LifeSession } from './session';
+import { GENDERS, MATTERS, MAX_MATTERS, TENURES, WORKS, WORK_KINDS, type LifeContext } from './types';
+
+const key = (simId: string) => `simulations.life.${simId}`;
+
+const money = z.number().nonnegative();
+const parentAge = z.union([z.number().int().min(0).max(130), z.literal('unknown')]);
+const character = z.strictObject({
+  gender: z.enum(GENDERS),
+  age: z.number().int().min(18).max(90),
+  work: z.enum(WORKS),
+  lastWork: z.enum(WORK_KINDS).optional(),
+  pay: money,
+  partner: z.boolean(),
+  partnerPay: money,
+  partnerAge: z.number().int().min(18).max(100).optional(),
+  children: z.array(z.number().int().min(0).max(25)).max(5),
+  // Both shapes of "are your parents living?": the count, and the two with their ages.
+  parentsAlive: z.union([z.literal(0), z.literal(1), z.literal(2)]).optional(),
+  parents: z.strictObject({ mother: parentAge.optional(), father: parentAge.optional() }).optional(),
+  place: z.enum(PLACE_IDS),
+  home: z.enum(TENURES),
+  savings: money,
+  homePay: money.optional(),
+  ill: z.boolean().optional(),
+  matters: z.array(z.enum(MATTERS)).min(1).max(MAX_MATTERS),
+});
+
+/** 2026 to 2039: the years in which something can be chosen or written. */
+const yearKey = z.string().regex(/^20(2[6-9]|3\d)$/);
+const SavedSchema = z
+  .strictObject({
+    v: z.literal(1),
+    savedAt: z.string(),
+    /** The fingerprint of the numbers the life was calculated from. */
+    numbers: z.string(),
+    life: z.strictObject({ seed: z.string().min(1).max(100), character }),
+    future: z.enum(FUTURE_IDS),
+    year: z.number().int().min(FIRST_YEAR).max(LAST_YEAR),
+    stage: z.enum(['year', 'end']),
+    choices: z.record(yearKey, z.enum(ACTION_IDS)),
+    notes: z.record(yearKey, z.string().max(MAX_WISH)),
+    names: z.record(z.string().regex(/^(mother|father|(partner|child)[1-9]\d?)$/), z.string().max(24)),
+  })
+  .refine((s) => (s.stage === 'end') === (s.year === LAST_YEAR));
+
+export type Saved = z.infer<typeof SavedSchema>;
+
+/** The lives this page is writing: the reader asked for it, and has not forgotten them or started another. */
+const saving = new Set<string>();
+export const isSaving = (simId: string): boolean => saving.has(simId);
+/** From now on each change of the life in memory is written. */
+export const keepSaving = (simId: string): void => void saving.add(simId);
+export const stopSaving = (simId: string): void => void saving.delete(simId);
+
+/** The fingerprint of each future's numbers, told by the screen that has loaded them. */
+const printed = new Map<string, string>();
+export function rememberNumbers(simId: string, contexts: Record<FutureId, LifeContext>): void {
+  for (const f of FUTURE_IDS) printed.set(`${simId}/${f}`, fingerprint(contexts[f]));
+}
+export const numbersOf = (simId: string, future: FutureId): string | undefined => printed.get(`${simId}/${future}`);
+
+/** Short, and the same for the same numbers: the values the model reads, not the words about them. */
+export function fingerprint({ numbers, dropped, world }: LifeContext): string {
+  const text = JSON.stringify([
+    Object.entries(numbers).map(([id, n]) => `${id} ${n.low} ${n.mid} ${n.high}`).sort(),
+    [...dropped].sort(),
+    world,
+  ]);
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
+  return (h >>> 0).toString(16).padStart(8, '0');
+}
+
+/** Writes the life and goes on writing it from now on. False when there is no life, or the browser does not take it. */
+export function saveLife(simId: string, s: LifeSession): boolean {
+  if (!s.life || !s.future) return false;
+  const saved = SavedSchema.safeParse({
+    v: 1,
+    savedAt: new Date().toISOString(),
+    numbers: numbersOf(simId, s.future) ?? s.from ?? '',
+    life: s.life,
+    future: s.future,
+    year: s.year,
+    stage: s.year === LAST_YEAR ? 'end' : 'year',
+    choices: s.choices,
+    notes: s.notes,
+    names: s.names,
+  });
+  // Never written in a shape that could not be read back.
+  if (!saved.success) return false;
+  try {
+    localStorage.setItem(key(simId), JSON.stringify(saved.data));
+  } catch {
+    return false;
+  }
+  keepSaving(simId);
+  return true;
+}
+
+/** What is stored, as it stands; null when nothing is, or when storage cannot be read. */
+function stored(simId: string): string | null {
+  try {
+    return localStorage.getItem(key(simId));
+  } catch {
+    return null;
+  }
+}
+
+export const hasSaved = (simId: string): boolean => stored(simId) !== null;
+
+/** True only when the storage can be read and holds nothing: the life was forgotten, here or elsewhere. */
+export function isGone(simId: string): boolean {
+  try {
+    return localStorage.getItem(key(simId)) === null;
+  } catch {
+    return false;
+  }
+}
+
+export function readSaved(simId: string): Saved | 'broken' | null {
+  const text = stored(simId);
+  if (text === null) return null;
+  try {
+    const saved = SavedSchema.safeParse(JSON.parse(text));
+    return saved.success ? saved.data : 'broken';
+  } catch {
+    return 'broken';
+  }
+}
+
+export function forgetSaved(simId: string): void {
+  stopSaving(simId);
+  try {
+    localStorage.removeItem(key(simId));
+  } catch {
+    // Storage that cannot be written to holds nothing this app could read.
+  }
+}
+
+/** The simulation a storage key belongs to. */
+export const savedSimOf = (storageKey: string): string | undefined =>
+  storageKey.startsWith(key('')) ? storageKey.slice(key('').length) : undefined;

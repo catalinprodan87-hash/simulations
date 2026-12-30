@@ -1,0 +1,168 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { fingerprint, forgetSaved, hasSaved, isSaving, readSaved, rememberNumbers, saveLife, type Saved } from '../../src/life/saved';
+import { beginLife, clearSession, getSession, updateSession } from '../../src/life/session';
+import type { Character, Life } from '../../src/life/types';
+import { testContext } from './testNumbers';
+
+const KEY = 'simulations.life.mini';
+const character: Character = {
+  gender: 'woman', age: 34, work: 'looking', lastWork: 'office', pay: 1000, partner: true, partnerPay: 800, children: [4, 7],
+  parentsAlive: 2, place: 'titan', home: 'rent', savings: 6000, homePay: 300, ill: true, matters: ['money', 'family'],
+};
+const life: Life = { seed: 'x', character };
+const contexts = { 'ai-boom': testContext('ai-boom'), fractured: testContext('fractured'), managed: testContext('managed') };
+
+/** A life under way, as the screens would have it. */
+function lived() {
+  beginLife('mini', life, 'fractured');
+  updateSession('mini', { year: 2031, choices: { 2027: 'raise', 2035: 'club' }, notes: { 2028: 'adopt a cat' }, names: { partner1: 'Ana', mother: 'Mama' } });
+  return getSession('mini');
+}
+const stored = () => JSON.parse(localStorage.getItem(KEY)!) as Saved;
+/** What is read back after a change to what is stored. */
+function read(change: (s: any) => void) {
+  saveLife('mini', lived());
+  const s = stored();
+  change(s);
+  localStorage.setItem(KEY, JSON.stringify(s));
+  return readSaved('mini');
+}
+
+beforeEach(() => {
+  localStorage.clear();
+  clearSession('mini');
+  rememberNumbers('mini', contexts);
+});
+
+describe('a saved life', () => {
+  it('is nothing until it is saved', () => {
+    lived();
+    expect(localStorage.length).toBe(0);
+    expect(readSaved('mini')).toBeNull();
+    expect(hasSaved('mini')).toBe(false);
+    expect(isSaving('mini')).toBe(false);
+  });
+
+  it('comes back as it was saved', () => {
+    expect(saveLife('mini', lived())).toBe(true);
+    expect(isSaving('mini')).toBe(true);
+    expect(hasSaved('mini')).toBe(true);
+    expect(readSaved('mini')).toEqual({
+      v: 1, savedAt: expect.any(String), numbers: fingerprint(contexts.fractured), life, future: 'fractured', year: 2031, stage: 'year',
+      choices: { 2027: 'raise', 2035: 'club' }, notes: { 2028: 'adopt a cat' }, names: { partner1: 'Ana', mother: 'Mama' },
+    });
+  });
+
+  it('is kept for each simulation on its own', () => {
+    saveLife('mini', lived());
+    expect(readSaved('other')).toBeNull();
+  });
+
+  it('at 2040 is at the end, also while an earlier year is looked at', () => {
+    lived();
+    updateSession('mini', { year: 2040, stage: 'year', looking: 2030 });
+    saveLife('mini', getSession('mini'));
+    expect(stored()).toMatchObject({ year: 2040, stage: 'end' });
+  });
+
+  it('holds the parents and the partner’s age of the next shape too', () => {
+    expect(read((s) => {
+      delete s.life.character.parentsAlive;
+      s.life.character.partnerAge = 36;
+      s.life.character.parents = { mother: 61, father: 'unknown' };
+    })).toMatchObject({ life: { character: { partnerAge: 36, parents: { mother: 61, father: 'unknown' } } } });
+    expect(read((s) => (s.life.character.parents = {}))).toMatchObject({ life: { character: { parents: {} } } });
+  });
+
+  it('can do without what was not answered', () => {
+    expect(read((s) => {
+      for (const k of ['parentsAlive', 'ill', 'homePay', 'lastWork']) delete s.life.character[k];
+    })).not.toBe('broken');
+  });
+
+  it.each<[string, (s: any) => void]>([
+    ['an older version', (s) => (s.v = 0)],
+    ['no version', (s) => delete s.v],
+    ['a field it does not know', (s) => (s.health = 'good')],
+    ['a field of the character it does not know', (s) => (s.life.character.pet = 'cat')],
+    ['a missing part of the character', (s) => delete s.life.character.pay],
+    ['no life', (s) => delete s.life],
+    ['an age below 18', (s) => (s.life.character.age = 7)],
+    ['a pay that is no number', (s) => (s.life.character.pay = '1000')],
+    ['an unknown neighbourhood', (s) => (s.life.character.place = 'pipera')],
+    ['an unknown action', (s) => (s.choices[2027] = 'fly')],
+    ['a choice before 2026', (s) => (s.choices[2025] = 'raise')],
+    ['a choice in 2040', (s) => (s.choices[2040] = 'raise')],
+    ['a year after 2040', (s) => (s.year = 2041)],
+    ['a year before 2026', (s) => (s.year = 2025)],
+    ['an end before 2040', (s) => (s.stage = 'end')],
+    ['the questions', (s) => (s.stage = 'questions')],
+    ['an unknown future', (s) => (s.future = 'utopia')],
+    ['a name of 25 characters', (s) => (s.names.mother = 'a'.repeat(25))],
+    ['a name for nobody', (s) => (s.names.cat = 'Tom')],
+    ['a note longer than the field allows', (s) => (s.notes[2028] = 'a'.repeat(141))],
+    ['no names', (s) => delete s.names],
+  ])('is broken with %s', (_n, change) => {
+    expect(read(change)).toBe('broken');
+  });
+
+  it.each(['', '{"v":1', 'null', '[]', '"a life"', '7'])('is broken when the text is %j', (text) => {
+    localStorage.setItem(KEY, text);
+    expect(readSaved('mini')).toBe('broken');
+    expect(hasSaved('mini')).toBe(true);
+  });
+
+  it('is never written in a shape that could not be read back', () => {
+    lived();
+    updateSession('mini', { names: { mother: 'a'.repeat(25) } });
+    expect(saveLife('mini', getSession('mini'))).toBe(false);
+    expect(localStorage.length).toBe(0);
+  });
+
+  it('is not written without a life', () => {
+    expect(saveLife('mini', getSession('mini'))).toBe(false);
+    expect(localStorage.length).toBe(0);
+  });
+
+  it('is forgotten on request', () => {
+    saveLife('mini', lived());
+    forgetSaved('mini');
+    expect(localStorage.length).toBe(0);
+    expect(readSaved('mini')).toBeNull();
+    expect(isSaving('mini')).toBe(false);
+  });
+
+  it('says it is not saved when storage is full, and throws nothing', () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('full', 'QuotaExceededError');
+    });
+    expect(saveLife('mini', lived())).toBe(false);
+    expect(isSaving('mini')).toBe(false);
+  });
+
+  it('throws nothing when storage is blocked', () => {
+    lived();
+    const session = getSession('mini');
+    vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+      throw new DOMException('blocked', 'SecurityError');
+    });
+    expect(saveLife('mini', session)).toBe(false);
+    expect(readSaved('mini')).toBeNull();
+    expect(hasSaved('mini')).toBe(false);
+    expect(() => forgetSaved('mini')).not.toThrow();
+  });
+});
+
+describe('the fingerprint of the numbers', () => {
+  const ctx = contexts.fractured;
+  it('is the same for the same numbers, whatever their order or their notes', () => {
+    const numbers = Object.fromEntries(Object.entries(ctx.numbers).reverse().map(([k, n]) => [k, { ...n, note: 'other words' }]));
+    expect(fingerprint({ ...ctx, numbers: numbers as typeof ctx.numbers })).toBe(fingerprint(ctx));
+  });
+  it('changes with a number, a dropped action or a city number', () => {
+    const one = ctx.numbers['cost.adult'];
+    expect(fingerprint({ ...ctx, numbers: { ...ctx.numbers, 'cost.adult': { ...one, mid: one.mid + 1 } } })).not.toBe(fingerprint(ctx));
+    expect(fingerprint({ ...ctx, dropped: new Set(['club']) })).not.toBe(fingerprint(ctx));
+    expect(fingerprint({ ...ctx, world: { ...ctx.world, rent: ctx.world.rent.map((v) => v + 1) } })).not.toBe(fingerprint(ctx));
+  });
+});
