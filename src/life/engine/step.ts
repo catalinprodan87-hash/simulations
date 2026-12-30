@@ -611,6 +611,8 @@ function cityNews(run: Run, s: State, i: number, ev: NonNullable<Events>, say: S
   const left = (now = '') => (eur(m.left) === '€0' ? `what comes in and what goes out are ${now}about equal` : m.left > 0 ? `you ${now}have about ${eur(m.left)} left each month` : `you are ${now}about ${eur(m.left)} short each month`);
   /** The month has gone from money left to short, or back: told in the year in which it shows. */
   const turned = isShort(m.left) !== isShort(before.left);
+  /** A step of a few euros over the line is told, but it does not stop the years from playing on. */
+  const big = turned && Math.abs(m.left - before.left) >= run.n('little.money');
   const change = (word: string, by: number, refs: Ref[]) => ({ word, by, refs });
   const { gender } = run.c;
   const born = ev.some((e) => e.kind === 'childBorn');
@@ -624,7 +626,7 @@ function cityNews(run: Run, s: State, i: number, ev: NonNullable<Events>, say: S
   ];
   const monthTurned = () => {
     const text = left('now ');
-    say('balance', true, `${text.charAt(0).toUpperCase()}${text.slice(1)}.`, numbers('cost.adult'));
+    say('balance', big, `${text.charAt(0).toUpperCase()}${text.slice(1)}.`, numbers('cost.adult'));
   };
   const told = (c: (typeof incomes)[number]) => `${c.word} ${c.by > 0 ? 'goes up' : 'goes down'} by about ${eur(c.by)} a month`;
   if (ev.length > 0) {
@@ -649,6 +651,6 @@ function cityNews(run: Run, s: State, i: number, ev: NonNullable<Events>, say: S
   ].sort((a, b) => Math.abs(b.by) - Math.abs(a.by));
   const [top] = changes;
   const kind = turned ? 'balance' : 'quiet';
-  if (Math.abs(top.by) < 5) say(kind, turned, `Little changes this year, and ${left()}.`, numbers('cost.adult'));
-  else say(kind, turned, `${told(top)}, and ${left()}.`, [...top.refs, ...numbers('cost.adult')]);
+  if (Math.abs(top.by) < 5) say(kind, big, `Little changes this year, and ${left()}.`, numbers('cost.adult'));
+  else say(kind, big, `${told(top)}, and ${left()}.`, [...top.refs, ...numbers('cost.adult')]);
 }
