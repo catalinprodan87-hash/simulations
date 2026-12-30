@@ -61,11 +61,13 @@ function besideGroup(l: LabelBox, g: Rect, all: LabelBox[]): [number, number][] 
   const sides = onLeft(l) ? [left, right] : [right, left];
   return [...sides.flatMap((dx) => ROWS.map((k): [number, number] => [dx, down(k)])), [mid - l.x, g.bottom - l.y + l.h + 6]];
 }
+
 /** Where the line from a label to its point begins: at the nearest place on the edge of its words, which are less high than the button. */
 export function lineStart(b: Rect, x: number, y: number): { x: number; y: number } {
   const slack = Math.max(0, b.bottom - b.top - 28) / 2;
   return { x: clamp(x, b.left, b.right), y: clamp(y, b.top + slack, b.bottom - slack) };
 }
+/** Points along that line at which it may not cross another label. */
 const DOTS = 10;
 
 type Around = {
