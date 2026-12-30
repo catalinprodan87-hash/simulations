@@ -11,6 +11,7 @@
     "test": "vitest run",
     "validate:data": "tsx scripts/validate-data.ts",
     "life:report": "tsx scripts/life-report.ts",
+    "two-lives:report": "tsx scripts/two-lives-report.ts",
     "typecheck": "tsc -b --noEmit",
     "test:e2e": "PLAYWRIGHT_BROWSERS_PATH=0 playwright test",
     "e2e:install": "PLAYWRIGHT_BROWSERS_PATH=0 playwright install chromium",

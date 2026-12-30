@@ -139,3 +139,13 @@ Only in three places. The start: closer neighbours give the village +0.5 calm; t
 | Luck | one draw for each moment | one draw for each answer | With one draw, speaking up won every single time at 29 and 47 |
 
 After the evidence report a number changes only because a source or the arithmetic was wrong; the old value, the new one and the reason go here.
+
+## Looked at again after the first report
+
+The report ([report.md](report.md)) flags every side that does better in more than 70% of lives. Each was checked against its sources and arithmetic; none was wrong, so nothing was changed.
+
+- **The village does better in 100% of lives, by 0.17 points on average.** That is a sixtieth of the usual distance between two people, and always under one point. It comes from three small numbers: +0.5 calm at the start for closer neighbours, +0.5 calm after the first child, 0.5 belonging in some heart cases. The first lasts all life, so it settles every comparison. It rests on what the village was invented to be. **With the starting levels as measured in Romania, not at equal income, Bucharest does better in 100% of lives, by the same 0.17 points.** So the evidence does not say that one place gives a better life than the other. The game must not say so either.
+- **Six answers do better than the other in about 75% of lives** (company, telling someone, evenings, saying it, asking for help, telling your father). In a quarter of lives one answer goes well and the other badly, in a quarter the reverse, and in the other half both go the same way and a difference of a third of a point to 1.7 points decides. Counting only differences people would notice (5 points), it is about 25 against 25 in 100.
+- **Letting people in at 68: 77.6%.** The same, with the chances of 34 and 66. The difference behind it is half a point.
+- **Saying it goes badly in about 50% of cases and silence goes well in about 50%.** For most of these moments the 50 is an assumption, because no study counts how often it goes well.
+- **Waiting at 29 never does clearly better,** because love returned or not moves life by 2.5 points each way, less than what counts as clear here. Saying it does in 25%.
