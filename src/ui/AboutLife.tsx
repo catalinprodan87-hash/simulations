@@ -12,8 +12,8 @@ const METHOD: [string, string[]][] = [
   [
     'Choices and chance',
     [
-      'You make the decisions: moving out of your parents’ home, changing job, buying or selling a home, moving to another neighbourhood, having a child, moving abroad and the other changes.',
-      'Chance does the rest: losing a job and finding one, a long-lasting illness, meeting a partner, separating, and deaths around you. How often follows published figures and stated assumptions. The same choices can end differently.',
+      'You make the decisions: moving out of your parents’ home, changing job, buying or selling a home, moving to another neighbourhood, having a child, helping a parent, moving abroad and the other changes.',
+      'Chance does the rest: losing a job and finding one, a long-lasting illness, meeting a partner, separating, what grown children do, a parent who comes to need help, and deaths around you. How often follows published figures and stated assumptions. The same choices can end differently.',
       'Rents, home prices, energy prices, the job market and travel times come from the city numbers of the future you choose.',
     ],
   ],
@@ -56,10 +56,64 @@ const METHOD: [string, string[]][] = [
   [
     'Who you live with',
     [
-      'If you are single, you may meet someone and move in together. A new partner is your age and has no children.',
+      'If you are single, you may meet someone and move in together. A new partner has the usual age for a partner of someone your age, and no children.',
       'When a couple separates, what they gained while living together is halved: savings, debts and what a shared home is worth after the loan. What each had before stays theirs.',
-      'If you live with your parents, you pay one amount a month for your share of everything. If you study and live with your parents, they pay what you are short of each month. You can move out to a rented flat when what comes in would cover it, and your savings with a year of what is left after rent cover the move. Meeting a partner also moves you out.',
+      'If you live with your parents, you pay one amount a month for your share of everything. If you study and live with your parents, they pay what you are short of each month, but not what you pay for a parent’s daily help. You can move out to a rented flat when what comes in would cover it, and your savings with a year of what is left after rent cover the move. Meeting a partner also moves you out.',
       'If you move abroad, your household goes with you. Some adults have a job there from the start; the others look for one. Life abroad uses one average for western Europe.',
+    ],
+  ],
+  [
+    'Your partner',
+    [
+      'The app follows your partner’s age, work, pay, pension and health. Losing a job, finding one, a long-lasting illness and death come by chance, and how often follows their age.',
+      'Their gender is not asked, so these rates are the average of women and men. Their health today is not asked either: they start without a long-lasting illness. One that starts later can lower their pay or end their work. It does not change their chance of dying, which is the published average.',
+    ],
+  ],
+  [
+    'Your children',
+    [
+      'A child under 19 adds a share of an adult’s basic costs, after the state child allowance, and takes hours of care until 18. The app says when a child reaches the age of kindergarten, school and high school, and nothing about how they do there.',
+      'From 19, chance decides whether they study and for how long, whether they have work, and when they move into a home of their own, go abroad or come back. You are not asked to decide any of it.',
+      'A child who studies costs you about two thirds of an adult’s basic costs at home, and about one and a quarter after moving into a home of their own here. That is what is left after scholarships and their own pay.',
+      'A child who works and lives with you pays a part of the costs. With some, the household still pays a little more; with others it has more money than without them. A child at home who neither studies nor works costs as much as a second adult. One with a home of their own who does not study costs nothing.',
+    ],
+  ],
+  [
+    'After a separation',
+    [
+      'In about 80 of 100 separations the children live mostly with their mother. A student who has already moved out is counted with one of the parents in the same way.',
+      'Maintenance is paid after about 20 of 100 separations, because most single parents in Romania say they get none. It is a share of the pay of the parent who lives apart, for children under 19 and for those who study, until they turn 26 at the latest.',
+    ],
+  ],
+  [
+    'Your parents, and care',
+    [
+      'Your parents get older with you, and their chance of dying follows their age. They may come to need help every day with eating, getting up, dressing, using the toilet or washing. Once that begins it stays, and they then die about 3 times as often as others of their age.',
+      'What you do then is only for you to decide: help them yourself every week, or pay for daily help. If you choose neither, the app says so once and changes no number, because no figure was found for what follows.',
+      'Helping takes free time: half of the people with a job give less than 9 hours a week, and half of those without one less than 19. Which place you have among them is luck, and shows once you begin. The hours are counted once, also when you help both parents. About 3 of 100 people with a job stop working when the care starts, and look for work again only when it ends.',
+      'Paying costs about €450 a month in the middle for one parent in 2026, after the parent’s own pension and money from the state. One in ten families pays nothing, and one in ten €1,000 or more. All of it is counted as your bill, and it follows pay in the city.',
+      'Either one goes on for as long as that parent lives, and you cannot change it for the other. Only moving abroad ends the help you give yourself.',
+      'Care means more than its hours and its money, to your parent and to you, and that is not something the app can count. In the numbers it changes neither how long your parent lives, nor your health, nor how close you are.',
+      'In the 100 lives, about 40 of 100 people whose parent comes to need help give it themselves; this share is an assumption. None of them pays for it, because no figure says how often people do. A parent who is without help when they begin stays without it, unless you change that.',
+    ],
+  ],
+  [
+    'What the app fills in about your people',
+    [
+      'If you don’t know your partner’s age, the usual difference is used: the man about 3 years older. With “another gender” it is the same age as yours.',
+      'If you don’t know the age of a parent, your mother is taken to be 26 years older than you and your father 29. If you would rather not say whether your parents are living, the app leaves them out.',
+      'Two things are not asked and are drawn by luck: whether a parent already needs help every day in 2026, and whether a child of 19 or over who lives with you studies or works.',
+      'The questions never ask for a name. You can add names under “Your people”. They change no number, and are gone when you close the page, unless you save this life on your device.',
+    ],
+  ],
+  [
+    'And if?',
+    [
+      'You pick one thing that chance can bring, and a year. The app takes 100 lives that go on from the year you are in, makes it happen on the way into the year you picked, and compares each life with the same life without it.',
+      'Only that one draw is changed. All other luck stays the same, so what differs afterwards follows from it.',
+      // The same figure as FEW_LIVES on that page.
+      'Only the lives in which it can happen are counted, without those in which it happens that year anyway. The app says how many they are and why the others are left out. With fewer than 20 it does not say how many are better or worse.',
+      'During a life it never shows what is coming in yours. On the 2040 page it can also show your own life with it. It never changes your life.',
     ],
   ],
   [
@@ -121,8 +175,13 @@ const LEFT_OUT: [string, string[]][] = [
   [
     'Family and health',
     [
-      'A partner’s own age, children and health.',
-      'Care for ageing parents.',
+      'A child’s death. It is rare, and it does not happen here.',
+      'What happens to a parent whom nobody helps, and what brothers, sisters or your other parent do.',
+      'What care costs you beyond free time and, for a few, the job: shorter hours, lower pay and your health.',
+      'Money from the state for a relative who gives the care, such as the pay of a personal assistant.',
+      'Money for a child who studies abroad.',
+      'Your partner’s parents, children a new partner may have, and grandchildren.',
+      'Your parents’ own money and home, and your partner’s money beyond pay and a pension.',
       'Getting better: a long-lasting illness stays. Its treatment costs nothing here.',
       'What a child means to you, beyond money, hours and a small change in closeness.',
     ],
@@ -138,9 +197,11 @@ const LEFT_OUT: [string, string[]][] = [
     'Chances that are the same for everyone, though in life they differ',
     [
       'All long-lasting illnesses count alike, mild or severe.',
-      'Moving abroad follows age only, not children or a home.',
+      'Moving abroad follows age only, not children, a home or a parent who needs help.',
       'Finding a partner follows age only, not gender or children at home.',
       'Separating is as likely with children as without.',
+      'Children study, work and leave home as often in every family, whatever the parents earn.',
+      'Mothers and fathers of the same age need help equally often, and daughters and sons give it equally often.',
       'How often the 100 lives move out of their parents’ home or buy a home does not follow age.',
       'All private work has the same basic chance of losing the job, apart from how much of it machines may do.',
     ],
@@ -151,7 +212,12 @@ const MORE_LEFT_OUT = [
   'Changes in taxes, pension rules or benefits decided after 2026.',
   'Money left over is spent or saved, never kept for one large purchase.',
   'Money from selling a home shows in savings, not in the money left each month.',
-  'Children stop costing money in the year they turn 19, also when they study.',
+  'A child who studies costs the same whatever you earn, also when you are short of money.',
+  'Studies begin at 19 or not at all.',
+  'Money you give a grown child who has a home of their own and does not study.',
+  'Maintenance you get today counts as part of your income, so it does not end when the child grows up. Children who live with their other parent today, and maintenance you pay for them, are not asked about.',
+  'A pension from a partner or a parent who died.',
+  'Care ends a job as often when it takes one hour a week as when it takes thirty.',
   'Mental health is not counted apart.',
   'Costs and rents abroad stay as they are in 2026.',
   'Tax on a pension from abroad, and most workplace pensions there.',

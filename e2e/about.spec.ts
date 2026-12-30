@@ -49,7 +49,7 @@ test('how this works: opens from the entry screen, sections work, links are safe
   await expectNoHorizontalScroll(page);
   await snapshot(page, testInfo, 'about');
 
-  for (const h of ['Where you live', 'Moving to another neighbourhood', 'Pensions after work abroad'])
+  for (const h of ['Where you live', 'Moving to another neighbourhood', 'Pensions after work abroad', 'Your partner', 'Your children', 'After a separation', 'Your parents, and care', 'What the app fills in about your people', 'And if?'])
     await expect(page.getByRole('heading', { level: 3, name: h })).toBeVisible();
 
   await page.getByText('More that is left out').click();
