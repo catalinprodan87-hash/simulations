@@ -10,7 +10,7 @@ import { FIRST_YEAR } from '../../data/years';
 import { cityRent, homeSize, usualPrice, usualRent } from '../homes';
 import { quantile } from '../luck';
 import type { PlaceId } from '../numbers';
-import { FOUR_DAYS, LAST, PARENTS, byGender, childrenAtHome, helped, ownAbroad, studiesAway, yearOf, type Kid, type Run, type State, type Which } from './state';
+import { FOUR_DAYS, LAST, PARENTS, byGender, childrenAtHome, helped, homeWasParents, ownAbroad, studiesAway, yearOf, type Kid, type Run, type State, type Which } from './state';
 
 export type Money = {
   own: number;
@@ -169,13 +169,15 @@ export function moneyOf(run: Run, s: State, i: number): Money {
   const side = s.side ? run.own('act.side.income') : 0;
 
   // Abroad they rent; a flat they own in Bucharest stays theirs, still costs what it costs, and brings in part of a usual rent.
-  const flat = owns(s) ? s.payment + run.n('cost.ownHome') : 0;
+  // The home that was their parents' costs what a home of one's own costs to run.
+  const wasParents = homeWasParents(run, s);
+  const flat = owns(s) ? s.payment + run.n('cost.ownHome') : wasParents ? run.n('cost.ownHome') : 0;
   const home = flat + (abroad ? cityRent(run.ctx, FIRST_YEAR, childrenAtHome(s) > 0) * run.n('act.abroad.rent', 1) : s.tenure === 'rent' ? rentIn(run, s, i) : 0);
   const letting = abroad && owns(s) ? usualRent(run.ctx, s.place, yearOf(i), s.size > 1) * share(run, 'act.abroad.letFlat') : 0;
 
   const prices = abroad ? run.n('act.abroad.living', 1) : 1;
   // With their parents, one amount for each adult covers the home, the energy and all basic costs.
-  const withParents = s.tenure === 'parents';
+  const withParents = s.tenure === 'parents' && !wasParents;
   const energy = withParents
     ? 0
     : run.n('cost.energy') * (abroad ? 1 : run.w.energyIndex[i] / run.w.energyIndex[0]) * (s.insulated && !abroad ? Math.max(0, 1 + run.own('act.insulate.energy') / 100) : 1) * prices;
@@ -191,10 +193,12 @@ export function moneyOf(run: Run, s: State, i: number): Money {
   const owed = s.away.length + s.grown.length > 0 ? s.away.filter((k) => k.owed).length + s.grown.filter((g) => g.owed && !ownAbroad(g)).length : 0;
   const living = basics + supportShare(run, owed) * own + study + help;
   // Parents must support a child who studies (Civil Code, article 499): what a student who lives with them is short of, they pay. The bill
-  // for a parent's daily help is no cost of the student's own living, so it stays with whoever chose to pay it.
-  const student = s.status === 'student' && withParents && !s.partner;
+  // for a parent's daily help is no cost of the student's own living, so it stays with whoever chose to pay it, and neither are the costs
+  // of a partner who lives there too.
+  const student = s.status === 'student' && withParents;
+  const partners = s.partner ? run.n('cost.withParents') * saved : 0;
   const maintenance = supportIn(run, s);
-  const support = Math.max(maintenance, student ? home + energy + living - help - own - side : 0);
+  const support = Math.max(maintenance, student ? home + energy + living - help - partners - own - side : 0);
   const income = Math.max(0, own + partner + side + support + letting);
   return { own, partner, side, support, maintenance, letting, income, home, energy, living, basics, children: children * saved - paidIn, study, help, left: income - home - energy - living };
 }
@@ -210,9 +214,11 @@ const real = (run: Run, rate: number) => (1 + rate / 100) / (1 + share(run, 'cos
  * - A shortfall comes out of savings in full. When they are gone, people live on less, down to `cost.leastShare` of basic costs
  *   (`cut` is the most this saves in a year); only what is still missing is borrowed, up to `loan.debtLimit` months
  *   of income. Past it, they go without.
+ * `income`: below zero when a side business costs money and nothing else comes in. Nobody lends on that, and it is no saving either.
  * `short`: how much less than basic costs they lived on this year.
  */
-export function savingsAfter(run: Run, savings: number, surplus: number, oneOff: number, cut: number, income: number): { savings: number; short: number } {
+export function savingsAfter(run: Run, savings: number, surplus: number, oneOff: number, cut: number, yearIncome: number): { savings: number; short: number } {
+  const income = Math.max(0, yearIncome);
   const start = savings * (1 + (savings >= 0 ? share(run, 'savings.realReturn') : real(run, run.n('loan.debtRate'))));
   const net = surplus - oneOff;
   const floor = Math.min(savings, 0 - (income / 12) * run.n('loan.debtLimit'));

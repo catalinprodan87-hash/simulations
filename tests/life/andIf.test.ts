@@ -260,6 +260,16 @@ describe('over 100 lives', () => {
     expect(andIf(old, flatContext({ ...CALM, ...rare }), {}, 2026, { event: 'partnerDies', year: 2027 }).owned.parted).toBe(0);
   });
 
+  it('someone who lives with their parents: how often the home is theirs to pay for in 2040, with it and without it', () => {
+    const l = life({ ...partnerless, home: 'parents', parents: { mother: 80, father: 78 } });
+    const paying = (o: Partial<Character>) => andIf({ ...l, character: { ...l.character, ...o } }, ctx, {}, 2026, { event: 'parentNeedsHelp', year: 2028 }).after.find((a) => a.text.startsWith('In 2040 no parent of yours lives'));
+    const got = paying({})!;
+    expect(got.text).toBe('In 2040 no parent of yours lives, and you pay all the costs of the home that was theirs.');
+    expect(got.count).toBeGreaterThan(got.without!);
+    expect(got.count).toBeLessThanOrEqual(got.of!);
+    expect(paying({ home: 'rent' })).toBeUndefined();
+  });
+
   it('dying is told only for someone who said whether they are ill', () => {
     const told = (ill: boolean | undefined) => andIf(life({ ill }), ctx, {}, NOW, { event: 'ill', year: 2032 }).after.some((a) => a.text === 'The life ends before 2040.');
     expect(told(false)).toBe(true);

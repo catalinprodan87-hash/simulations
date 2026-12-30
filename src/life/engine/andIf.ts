@@ -217,6 +217,9 @@ function afterOf({ event, year }: AndIf, lives: Two[], healthKnown: boolean): If
       fact('You give the help yourself.', ['help.given'], (l) => l.at.people.find((p) => p.id === l.force.who)?.needsHelp === 'you');
       if (lives.some((l) => l.before.work.status === 'working')) fact('You stop working because of the care.', ['help.given', 'act.care.stopsWork'], (l) => l.before.work.status === 'working' && l.at.work.status === 'out' && l.without[0].work.status === 'working');
       if (year < LAST_YEAR) fact(`The parent who needs the help dies before ${LAST_YEAR}, while the life goes on.`, ['help.dies'], (l) => !lived(l.with, l.force.who), (l) => !lived(l.without, l.force.who));
+      // Whoever lives with their parents pays for the whole home once none of them lives: that moves the money more than the help does.
+      const alone = (views: LifeView[]) => last(views)!.home.wasParents === true;
+      if (year < LAST_YEAR && lives.some((l) => l.before.home.tenure === 'parents')) atEnd(`In ${LAST_YEAR} no parent of yours lives, and you pay all the costs of the home that was theirs.`, ['help.dies', 'cost.withParents', 'cost.ownHome'], (l) => alone(l.with), (l) => alone(l.without));
       break;
     }
     case 'separate': {

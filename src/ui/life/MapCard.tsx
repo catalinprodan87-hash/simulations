@@ -66,7 +66,7 @@ function Home({ lived, character, onWhere }: Omit<Props, 'opened' | 'names' | 'r
     <>
       <p>
         {view.abroad ? `You live abroad ${household(view)}. The money below is of your life there. ` : ''}
-        {main}. {detail}.{view.abroad || view.home.tenure === 'parents' ? '' : ` You live there ${household(view)}.`}
+        {main}. {detail}.{view.abroad || (view.home.tenure === 'parents' && !view.home.wasParents) ? '' : ` You live there ${household(view)}.`}
       </p>
       <table className="month">
         <caption>Money in a month of {view.year}</caption>

@@ -4,7 +4,7 @@ import { helpShare, lossChance, workNextYear } from './chances';
 import { careCost, familySize, freeHours, gainedHours, loanToday, moneyOf, ownedShare, owns, paidBack, priceIn, savedPart, type Money } from './money';
 import { luckyKind, payIn } from './growth';
 import {
-  CHILD_GROWN, OLDEST_PARENT, PARENTS, STAGES, billShown, childrenAtHome, isKind, motherAge, retireAge, usualPartnerAge, yearOf, type Grown, type Kid, type Parents, type Run, type State, type Which,
+  CHILD_GROWN, OLDEST_PARENT, PARENTS, STAGES, billShown, childrenAtHome, homeWasParents, isKind, motherAge, retireAge, usualPartnerAge, yearOf, type Grown, type Kid, type Parents, type Run, type State, type Which,
 } from './state';
 import { grownUp } from './people';
 
@@ -242,6 +242,7 @@ export function viewOf(run: Run, s: State): LifeView {
       tenure: s.tenure,
       place: s.place,
       spot: s.spot,
+      ...(homeWasParents(run, s) ? { wasParents: true as const } : {}),
       ...(s.cheaper && s.tenure === 'rent' ? { cheaper: true as const } : {}),
       ...(owns(s) ? { worth: priceIn(run, s.place, s.size, s.i), ...(s.balance > 0 ? { owed: s.balance } : {}) } : {}),
       owned: ownedShare(run, s, s.i),

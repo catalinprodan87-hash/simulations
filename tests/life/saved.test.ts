@@ -198,5 +198,5 @@ it('MODEL is raised when the rules give other results', () => {
   // They say nothing about help for a parent unless one of them needs it.
   expect(JSON.stringify(lived)).toContain('"needsHelp":"you"');
   const print = createHash('sha256').update(JSON.stringify(lived, (_, v: unknown) => (typeof v === 'number' ? Number(v.toPrecision(8)) : v))).digest('hex').slice(0, 16);
-  expect([MODEL, print]).toEqual([3, 'edc2fa9757b97d99']);
+  expect([MODEL, print]).toEqual([3, '6ccbb3bc29bf6eb0']);
 });

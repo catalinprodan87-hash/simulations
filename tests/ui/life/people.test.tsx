@@ -102,6 +102,19 @@ describe('the card of one of them', () => {
     expect(container).not.toHaveTextContent('Lives with you');
   });
 
+  it('of a grown child without work and with a home of their own says that nothing is counted for them', () => {
+    const line = 'No figure says who pays for them, so it is not counted here.';
+    const shown = (over: Partial<Person>) => {
+      const { container, unmount } = render(<PersonCard simId={ID} id="child1" records={[year(2026, [{ ...child, age: 24, ...over }])]} names={{}} />);
+      const text = container.textContent!;
+      unmount();
+      return text;
+    };
+    expect(shown({ lives: 'own', does: 'out' })).toContain(line);
+    expect(shown({ lives: 'abroad', does: 'out' })).toContain(line);
+    for (const over of [{ lives: 'withYou', does: 'out' }, { lives: 'own', does: 'working' }, { lives: 'own', does: 'student' }] as const) expect(shown(over)).not.toContain(line);
+  });
+
   it('takes a name of at most 24 characters, kept in the session, and says where it stays', () => {
     card('child1');
     const field = screen.getByLabelText('Name');

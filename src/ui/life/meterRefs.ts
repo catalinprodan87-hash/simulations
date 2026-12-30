@@ -53,8 +53,8 @@ function soldIn(lived: LifeView[]): PlaceId[] {
 /** What housing and energy cost a month. */
 function housing(lived: LifeView[], c: Character): Traced {
   const view = lived[lived.length - 1];
-  const { abroad, home: { tenure, cheaper }, household: { children } } = view;
-  if (tenure === 'parents' && !abroad) return { refs: numbers('cost.withParents'), lines: [] };
+  const { abroad, home: { tenure, cheaper, wasParents }, household: { children } } = view;
+  if (tenure === 'parents' && !wasParents && !abroad) return { refs: numbers('cost.withParents'), lines: [] };
   const own = ownAnswer(lived, c);
   const owner = tenure === 'own' || tenure === 'loan';
   const today = firstLoan(lived, c);
@@ -67,7 +67,7 @@ function housing(lived: LifeView[], c: Character): Traced {
       ...ids(tenure === 'rent' && !abroad && cheaper === true, 'act.smaller.rent'),
       ...ids(tenure === 'loan' && !own, `price.${view.home.place}`, 'loan.rate', ...(today ? (['loan.leftToday', 'loan.yearsLeft'] as const) : (['loan.deposit', 'loan.years', ...sold.map((p) => `price.${p}` as const), ...when<LifeNumberId>(sold.length > 0, 'home.sellFees', 'home.buyFees')] as const))),
       ...ids(tenure === 'loan', 'cost.inflation'),
-      ...ids(owner, 'cost.ownHome'),
+      ...ids(owner || wasParents === true, 'cost.ownHome'),
       ...ids(abroad, 'act.abroad.rent', ...when<LifeNumberId>(owner, 'act.abroad.letFlat', `rent.${view.home.place}`)),
       ...ids(true, 'cost.energy'),
       // Rents and energy abroad stay as they are in 2026.
@@ -86,7 +86,7 @@ export function moneyRefs(lived: LifeView[], c: Character): Traced {
   const { partner, children, partnerPensionThere } = view.household;
   const { abroad } = view;
   const here = status === 'working' && !abroad;
-  const withParents = view.home.tenure === 'parents' && !abroad;
+  const withParents = view.home.tenure === 'parents' && !view.home.wasParents && !abroad;
   const home = housing(lived, c);
   // Stopped by an illness: a pension before its time, with the years here only. What was earned abroad waits for retirement age.
   const stopped = status === 'out' && chance === 0;

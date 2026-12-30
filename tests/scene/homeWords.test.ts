@@ -22,6 +22,11 @@ it('names a tenant’s new flat, a cheaper one, a bought one and the parents’ 
   expect(years({ home: 'parents' }, { 2026: 'moveOut' }).slice(0, 2)).toEqual(["your parents' home", 'a flat you rent']);
 });
 
+it('says that the home was the parents’ when neither of them lives', () => {
+  const [{ view }] = liveTo({ character: person({ home: 'parents', parents: {} }), seed: 'x' }, testContext('managed'), {}, 2026);
+  expect(said(view)).toBe("the home that was your parents'");
+});
+
 it('over whole lives: "started in" only until the first change of home, and never where it would hide one', () => {
   const heard = new Set<string>();
   for (const future of FUTURE_IDS) {

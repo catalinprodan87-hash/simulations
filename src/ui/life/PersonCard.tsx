@@ -41,6 +41,7 @@ export function PersonCard({ simId, id, records, names }: Props) {
     <div className="closeup">
       {facts.filter(Boolean).map((f) => <p key={f}>{f}.</p>)}
       {filled && <p className="game__small">{filled}</p>}
+      {person?.role === 'child' && person.does === 'out' && (person.lives === 'own' || person.lives === 'abroad') && <p className="game__small">No figure says who pays for them, so it is not counted here.</p>}
       {happened.length === 0 ? (
         records.length > 1 && <p>Nothing has happened to them since 2026.</p>
       ) : (

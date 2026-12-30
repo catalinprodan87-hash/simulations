@@ -1,5 +1,5 @@
 /* What a change costs in a few words, for a closed card. The full sentence, with its sources, is actionCosts. */
-import { flatPrice, helpBill, moveNumbers, usualRentNow } from './actions';
+import { flatPrice, helpBill, moveNumbers, partnerWorks, usualRentNow } from './actions';
 import { careHoursId } from './engine/money';
 import { isMove, placeOf, type ActionId, type LifeNumberId } from './numbers';
 import type { LifeContext, LifeView } from './types';
@@ -11,6 +11,7 @@ export function shortCosts(id: ActionId, view: LifeView, ctx: LifeContext): stri
   const money = (x: LifeNumberId) => eur(n(x));
   const hours = (x: LifeNumberId, free = '') => `${plain(n(x))} ${free}${plain(n(x)) === '1' ? 'hour' : 'hours'} a week`;
   const job = view.work.status === 'working';
+  const jobs = (where: 'here' | 'there') => (job ? `your job ${where}${partnerWorks(view) ? " and your partner's" : ''}` : partnerWorks(view) ? `your partner's job ${where}` : '');
   if (isMove(id)) {
     const m = moveNumbers(placeOf(id), view, ctx);
     return m.what === 'rent' ? `${eur(m.oneOff)}, then ${eur(m.there)} a month in rent` : `about ${eur(m.oneOff)} to sell and buy`;
@@ -42,8 +43,8 @@ export function shortCosts(id: ActionId, view: LifeView, ctx: LifeContext): stri
     case 'check': return money('act.check.cost');
     case 'save': return `living on about ${percent(n('act.save.cut'))} less`;
     case 'side': return `${money('act.side.cost')} and ${hours('act.side.hours')}`;
-    case 'abroad': return `${money('act.abroad.cost')}${job ? ', your job here' : ''}, ${view.home.tenure === 'parents' ? 'rent to pay' : 'higher costs'} there`;
-    case 'back': return `${money('act.back.cost')}${job ? ' and your job there' : ''}`;
+    case 'abroad': return `${money('act.abroad.cost')}${jobs('here') && `, ${jobs('here')}`}, ${view.home.tenure === 'parents' ? 'rent to pay' : 'higher costs'} there`;
+    case 'back': return `${money('act.back.cost')}${jobs('there') && `${partnerWorks(view) && job ? ',' : ' and'} ${jobs('there')}`}`;
     case 'hobby': return `${money('act.hobby.cost')} and ${hours('act.hobby.hours', 'free ')}`;
     case 'care': {
       if (view.people.some((p) => p.needsHelp === 'you')) return 'no more hours';
