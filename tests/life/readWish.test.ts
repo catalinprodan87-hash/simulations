@@ -23,8 +23,8 @@ const understood: Record<ActionId, string[]> = {
   abroad: ['vreau sa ma mut in Germania', 'vreau să mă mut în Germania', 'Move to western Europe', 'move abroad', 'emigrate', 'emigrate to Spain', 'I want to live in Berlin', 'leave Romania', 'move to the UK', 'plec din tara', 'sa lucrez in strainatate', 'mă mut la Londra', 'move to Germany 🇩🇪🇩🇪'],
   back: ['Move back to Bucharest', 'come back to Romania', 'move back to Romania from Germany', 'ma intorc in Romania', 'vreau să mă întorc acasă', 'revin in tara'],
   hobby: ['Take a hobby course', 'learn guitar', 'learn to play the piano', 'take painting classes', 'dance lessons', 'find a hobby', 'sa invat sa cant la chitara', 'curs de dans', 'lecții de pian'],
-  care: ['Help your mother every day yourself', 'take care of my mother', 'look after my parents', 'care for my dad', 'să am grijă de mama', 'îngrijesc pe tata'],
-  payCare: ['Pay for daily help for your father', 'hire a carer for my mother', 'pay for care for my dad', 'plătesc pe cineva pentru mama', 'angajez o îngrijitoare pentru tata'],
+  care: ['Help your mother every day yourself', 'take care of my mother', 'look after my parents', 'care for my dad', 'să am grijă de mama', 'îngrijesc pe tata', 'help my mother', 'I want to help my dad', 'help my parents every day', 'o ajut pe mama', 'vreau să o ajut pe mama', 'să-l ajut pe tata', 'o ajut pe mama în fiecare zi', 'ajut pe părinții mei'],
+  payCare: ['Pay for daily help for your father', 'hire a carer for my mother', 'pay for care for my dad', 'plătesc pe cineva pentru mama', 'plătesc pe cineva pentru tata', 'angajez o îngrijitoare pentru tata', 'pay someone to help my mother', 'hire someone to look after my dad', 'plătesc pe cineva să o ajute pe mama'],
   'move-aviatiei': ['Move to Aviației', 'move to Aviatiei', 'mă mut în Aviației', 'vreau in Aviatiei', 'move from Berceni to Aviatiei'],
   'move-obor': ['Move to Obor', 'move to the Obor area', 'vreau să mă mut la Obor', 'ne mutam in zona Obor', 'I want to live in Obor', 'move to a flat in Obor', 'relocate to Obor'],
   'move-titan': ['Move to Titan', 'move back to Titan', 'sa ne mutam in Titan', 'mă mut înapoi în Titan', 'ma mut din Berceni in Titan'],
@@ -67,6 +67,11 @@ const notUnderstood = {
   'it is about someone else, or in the past': [
     'my son wants to move to Germany', 'my sister will have a baby', 'help my parents sell their flat', 'convince my husband to buy a flat', 'fiul meu vrea sa plece in Germania', 'sora mea face un copil',
     'I bought a flat last year', 'I moved to Germany in 2019',
+  ],
+  'a parent, but not their daily help, or someone else’s parent': [
+    "don't help my mother", 'I do not want to look after my parents', 'nu o ajut pe mama', 'nu vreau să plătesc pe cineva pentru tata', 'fără să o ajut pe mama',
+    'help his mother', 'help her father', "help my wife's mother", "help my friend's parents", 'take care of my mother in law', "care for my parents' dog", 'help my mother move to Berceni', 'help my mother with her garden',
+    'o ajut pe mama lui Andrei', 'o ajut pe mama prietenei mele', 'îngrijesc pe tatăl ei', 'plătesc pe cineva pentru mama soției', 'my friend helps my mother', 'my sister should look after my mother', 'sora mea o ajută pe mama',
   ],
   'two different changes at once': ['sell the flat and move to Germany', 'have a baby or buy a flat', 'vand apartamentul si plec din tara', 'buy a smaller flat', 'save money and start a business'],
   'odd input': ['', '   ', '🙂', '!!!', '<script>alert(1)</script>', 'asdfgh', '12345', 'buy', 'move', 'flat', 'a'.repeat(300), `buy a flat ${'x '.repeat(200)}`],
