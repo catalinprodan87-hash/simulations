@@ -8,7 +8,7 @@ import { PLACE_NAMES } from '../../life/numbers';
 import { ConfidenceChip } from '../ConfidenceChip';
 import { WhereButton } from './Events';
 import type { Opened, ScreenProps } from './Game';
-import { household, maintenancePaid, monthTable, otherIncome } from './lifeWords';
+import { household, monthTable, otherIncome } from './lifeWords';
 import { moneyRefs } from './meterRefs';
 import { PersonCard } from './PersonCard';
 
@@ -58,6 +58,8 @@ function Home({ lived, character, onWhere }: Omit<Props, 'opened' | 'names' | 'r
   const { main, detail } = describe('home', view);
   const saved = describe('money', view).detail;
   const parts = [m.own, m.partner, m.other].filter((v) => v !== 0).length;
+  const { children, study, help, maintenance } = m.inside;
+  const split = [children, study, help, maintenance].some((v) => v !== 0);
   return (
     <>
       <p>
@@ -77,12 +79,15 @@ function Home({ lived, character, onWhere }: Omit<Props, 'opened' | 'names' | 'r
           <Row name="Comes in" value={euros(m.income)} sum />
           <Row name="Housing" value={`−${euros(m.home)}`} />
           <Row name="Energy" value={`−${euros(m.energy)}`} />
-          <Row name="Basic costs" value={`−${euros(m.living)}`} />
+          <Row name={split ? 'Other basic costs' : 'Basic costs'} value={out(split ? m.rest : m.living)} />
+          {children !== 0 && <Row name={children < 0 ? 'Grown children pay in' : 'Children at home'} value={out(children)} />}
+          {study !== 0 && <Row name="Children who study elsewhere" value={out(study)} />}
+          {help !== 0 && <Row name="A parent’s daily help" value={out(help)} />}
+          {maintenance !== 0 && <Row name="Maintenance you pay" value={out(maintenance)} />}
           <Row name={m.left < 0 ? 'Short' : 'Left'} value={euros(m.left)} sum />
         </tbody>
       </table>
       {m.other !== 0 && <p className="game__small">{otherIncome(view)}</p>}
-      {maintenancePaid(view) && <p className="game__small">{maintenancePaid(view)}</p>}
       <p className="game__small">
         In 2026 euros, rounded to €5. {saved}.{(view.money.oneOff ?? 0) >= 5 ? ` One-off costs this year: ${euros(Math.round((view.money.oneOff ?? 0) / 5) * 5)}, not in the table.` : ''}
       </p>
@@ -90,6 +95,9 @@ function Home({ lived, character, onWhere }: Omit<Props, 'opened' | 'names' | 'r
     </>
   );
 }
+
+/** A cost as it leaves the month; one below zero comes in. */
+const out = (v: number) => `${v < 0 ? '+' : '−'}${euros(v)}`;
 
 const Row = ({ name, value, sum }: { name: string; value: string; sum?: boolean }) => (
   <tr className={sum ? 'month__sum' : undefined}>

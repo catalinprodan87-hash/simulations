@@ -205,7 +205,11 @@ export function monthTable(view: LifeView) {
   const energy = near(money.energy);
   const left = near(money.left);
   // Basic costs are an average, so they take what the rounding leaves over.
-  return { own, partner, other, income, home, energy, living: income - home - energy - left, left };
+  const living = income - home - energy - left;
+  // The parts of them that are not the household's own, each shown once; `rest` is what is left of basic costs without them.
+  const inside = { children: near(money.childrenCost ?? 0), study: near(money.studyCost ?? 0), help: near(money.helpPaid ?? 0), maintenance: near(money.maintenanceOut ?? 0) };
+  const rest = living - inside.children - inside.study - inside.help - inside.maintenance;
+  return { own, partner, other, income, home, energy, living, inside, rest, left };
 }
 
 /** What "other income" is made of for this person, or nothing when there is none. */
@@ -223,18 +227,6 @@ export function otherIncome({ money, home }: LifeView): string | undefined {
 export function pensionsFromAbroad({ work, household: h }: LifeView): string[] {
   const line = (whose: string, part = 0) => (part < 2.5 ? [] : [`About ${eur(part)} a month of ${whose} pension comes from work abroad. That part is paid from retirement age on and stays the same in 2026 euros.`]);
   return [...line('your', work.pensionThere), ...line('your partner’s', h.partnerPensionThere)];
-}
-
-/** What is inside the basic costs that is not for the household itself. */
-export function maintenancePaid({ money }: LifeView): string | undefined {
-  const inFives = (v = 0) => Math.round(v / 5) * 5;
-  const [paid, study, help] = [inFives(money.maintenanceOut), inFives(money.studyCost), inFives(money.helpPaid)];
-  const parts = [
-    paid > 0 && `about €${paid.toLocaleString('en-GB')} of maintenance you pay for children who live elsewhere`,
-    study > 0 && `about €${study.toLocaleString('en-GB')} for children who study and have a home of their own`,
-    help > 0 && `about €${help.toLocaleString('en-GB')} for a parent’s daily help`,
-  ].filter((p): p is string => !!p);
-  return parts.length ? `Basic costs include ${and(parts)}.` : undefined;
 }
 
 export const RESULTS: Record<NonNullable<YearRecord['action']>['result'], string> = { worked: 'It worked', failed: 'It did not work', notPossible: 'Not possible' };
