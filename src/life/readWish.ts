@@ -383,9 +383,9 @@ export function readWish(text: string, home?: PlaceId): ActionId | null {
 
 /* ---------------------------------------------------------------- "what if" */
 
-/** Only words that open like this ask what follows; everything else is a wish or a statement, read by `readWish`. */
+/** Only words that open like this ask what follows, a plain "if" too, because the whole rest must be one of the events; everything else is a wish or a statement, read by `readWish`. */
 const IF_OPENS = new RegExp(
-  `^(?:${any('(?:and|but|so) what if', 'what if', '(?:and )?what (?:happens|would happen) if', 'and if', 'ce ar fi daca', '(?:si )?ce se (?:intimpla|intampla) daca', 'ce s ar (?:intimpla|intampla) daca', '(?:si |dar )?ce daca', 'si daca', 'dar daca')}) `,
+  `^(?:${any('(?:and|but|so) what if', 'what if', '(?:and )?what (?:happens|would happen) if', 'and if', 'ce ar fi daca', '(?:si )?ce se (?:intimpla|intampla) daca', 'ce s ar (?:intimpla|intampla) daca', '(?:si |dar )?ce daca', 'si daca', 'dar daca', 'if', 'daca')}) `,
 );
 /** "Dacă ..., ce ar fi?" */
 const IF_CLOSES = /^daca (.+) ce ar fi$/;
@@ -401,6 +401,17 @@ const FALLS = `${any('falls?', 'gets?', 'becomes?', 'is', 'am')} (?:(?:seriously
 const PARENT = `(?:my )?(?:(?:old|elderly) )?${any('mother', 'mum', 'mom', 'father', 'dad', 'parents?')}`;
 const NEEDS = `(?:${any('needs?', 'will need', 'starts? needing', 'starts? to need')}) (?:(?:daily|constant) )?${any('help', 'care')}(?: every day| daily)?`;
 const TOGETHER = '(?: and (?:we )?move in(?: together)?)?';
+
+/** Names of illnesses that last: the model has one kind, a long one that limits daily life. */
+const DISEASE = any(
+  '(?:\\w+ )?cancer', 'leuka?emia', 'diabetes', 'multiple sclerosis', 'parkinsons?(?: disease)?', 'epilepsy', 'arthritis', '(?:a )?(?:heart|kidney|lung|liver) disease', 'a (?:stroke|heart attack|tumou?r)',
+  '(?:a |an )?(?:serious |severe |bad )?(?:chronic|long term|long lasting|serious|severe) (?:illness|disease)',
+);
+const BOALA = any(
+  '(?:un )?cancer(?: \\w+)?', 'leucemie', '(?:un )?diabet(?: zaharat)?', 'scleroza multipla', 'parkinson', 'epilepsie', 'artrita', '(?:un )?(?:avc|infarct|accident vascular(?: cerebral)?)', '(?:o )?tumoare',
+  '(?:o )?boala (?:cronica|grava|lunga|de lunga durata|de (?:inima|rinichi|plamani|ficat))',
+);
+const GETS = '(?:gets?|got|has|have|develops?|(?:(?:is|am|gets?|got) )?diagnosed with|falls? ill with)';
 
 /** The whole of what follows "what if" must be one of these: a word more, and it is another question. */
 const IFS: Record<IfEvent, string[]> = {
@@ -418,8 +429,9 @@ const IFS: Record<IfEvent, string[]> = {
     `${PARTENER} (?:isi|si) (?:pierde|pierd) (?:${SLUJBA})`,
     `${PARTENER} (?:ramane|este|e) (?:fara (?:job|serviciu|slujba)|concediata?|data? afara)`,
   ],
-  ill: [`${I}(?:(?:fall|get|become|am) )(?:(?:seriously|very|really|long term) )?(?:ill|sick)${LONG}`, `ma imbolnavesc(?: grav| rau| pe termen lung)?`],
-  partnerIll: [`${PARTNER} ${FALLS}`, `${PARTENER} se imbolnaveste(?: grav| rau)?`, `se imbolnaveste ${PARTENER}`],
+  ill: [`${I}(?:(?:fall|get|become|am) )(?:(?:seriously|very|really|long term) )?(?:ill|sick)${LONG}`, `ma imbolnavesc(?: grav| rau| pe termen lung| de ${BOALA})?`, `${I}${GETS} ${DISEASE}`, `(?:fac|am|capat) ${BOALA}`, `sunt diagnosticata? cu ${BOALA}`],
+  partnerIll: [`${PARTNER} ${FALLS}`, `${PARTENER} se imbolnaveste(?: grav| rau| de ${BOALA})?`, `se imbolnaveste ${PARTENER}`,
+    `${PARTNER} ${GETS} ${DISEASE}`, `${PARTENER} (?:face|are|capata) ${BOALA}`, `${PARTENER} (?:este|e) diagnosticata? cu ${BOALA}`],
   parentNeedsHelp: [
     `${PARENT} ${NEEDS}`,
     `(?:mama|tata|parintii)(?: (?:mea|meu|mei))? (?:are|au|va avea|vor avea) nevoie de (?:ajutor|ingrijire)(?: zilnica?| in fiecare zi)?`,
@@ -450,7 +462,7 @@ export function readIf(text: string, now: number): { event: IfEvent; year?: numb
   const when = [...all.matchAll(WHEN)];
   if (when.length > 1) return null;
   const words = all.replace(WHEN, ' ').replace(/ +/g, ' ').trim();
-  const rest = IF_OPENS.test(words) ? words.replace(IF_OPENS, '') : IF_CLOSES.exec(words)?.[1];
+  const rest = IF_CLOSES.exec(words)?.[1] ?? (IF_OPENS.test(words) ? words.replace(IF_OPENS, '') : undefined);
   if (!rest) return null;
   const found = IF_PATTERNS.filter(([, pattern]) => pattern.test(rest));
   if (found.length !== 1) return null;

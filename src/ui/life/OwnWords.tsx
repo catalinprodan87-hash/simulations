@@ -19,7 +19,7 @@ const Help = () => (
   </>
 );
 
-type Reply = { kind: 'understood'; id: ActionId; text: string } | { kind: 'chosen'; id: ActionId } | { kind: 'kept'; why: string } | { kind: 'harm' };
+type Reply = { kind: 'understood'; id: ActionId; text: string } | { kind: 'chosen'; id: ActionId } | { kind: 'kept'; why: string } | { kind: 'replace'; text: string; why: string } | { kind: 'harm' };
 
 type Props = { of: YearOf; options: ActionOption[]; note?: string; onNote: (text: string | null) => void };
 
@@ -32,7 +32,9 @@ export function OwnWords({ of, options, note, onNote }: Props) {
     if (reply) answer.current?.focus();
   }, [reply]);
 
-  const keep = (words: string, why: string) => {
+  const keep = (words: string, why: string, sure = false) => {
+    // There is one note a year: the one that stands there is not taken away without a word.
+    if (note && note !== words && !sure) return setReply({ kind: 'replace', text: words, why });
     onNote(words);
     setText('');
     setReply({ kind: 'kept', why });
@@ -54,9 +56,9 @@ export function OwnWords({ of, options, note, onNote }: Props) {
       return of.onAndIf(asked);
     }
     const id = readWish(words, of.view.home.place);
-    // A change the research could not support is not among the options: there is no data for it either.
+    // A change the research could not support is not among the options: for that one there is no data.
     if (id && options.some((o) => o.id === id)) return setReply({ kind: 'understood', id, text: words });
-    keep(words, 'The numbers stay the same, because the game has no data to calculate this.');
+    keep(words, id ? 'The numbers stay the same, because the game has no data to calculate this.' : 'The numbers stay the same: the game did not recognise this as something it can calculate.');
   }
 
   return (
@@ -84,7 +86,19 @@ export function OwnWords({ of, options, note, onNote }: Props) {
             onNo={(why) => keep(reply.text, why)} />
         )}
         {reply?.kind === 'chosen' && of.chosen === reply.id && <p><strong>{actionTitle(reply.id, of.view)}</strong>: chosen, starts next year.</p>}
-        {note && (
+        {reply?.kind === 'replace' && (
+          <>
+            <p>There is one note a year. For {of.year} you wrote: “{note}”. The new one would take its place: “{reply.text}”.</p>
+            <div className="change__buttons">
+              <button type="button" className="change__choose" onClick={() => keep(reply.text, reply.why, true)}>Replace it</button>
+              <button type="button" className="change__choose" onClick={() => {
+                setReply(undefined);
+                input.current?.focus();
+              }}>Keep the old one</button>
+            </div>
+          </>
+        )}
+        {note && reply?.kind !== 'replace' && (
           <div className="own__note">
             <p>In your story for {of.year}: “{note}”</p>
             <p>{reply?.kind === 'kept' ? reply.why : 'The numbers stay the same.'}</p>

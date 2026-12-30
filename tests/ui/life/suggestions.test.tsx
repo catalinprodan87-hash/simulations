@@ -410,10 +410,36 @@ describe('own words', () => {
     await write('  get   a dog 🐶 ');
     expect(calls.note).toHaveBeenLastCalledWith('get a dog 🐶');
     expect(screen.getByText('In your story for 2027: “get a dog 🐶”')).toBeInTheDocument();
-    expect(screen.getByText('The numbers stay the same, because the game has no data to calculate this.')).toBeInTheDocument();
+    expect(screen.getByText('The numbers stay the same: the game did not recognise this as something it can calculate.')).toBeInTheDocument();
     await userEvent.click(button('Take it out of the story'));
     expect(calls.note).toHaveBeenLastCalledWith(null);
     expect(screen.queryByText(/In your story/)).toBeNull();
+  });
+
+  it('do not take the place of what was written before without saying so', async () => {
+    await show();
+    await write('get a dog');
+    const input = screen.getByLabelText('What would you change in 2027?');
+    await userEvent.type(input, 'learn to juggle{Enter}');
+    expect(calls.note).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('There is one note a year. For 2027 you wrote: “get a dog”. The new one would take its place: “learn to juggle”.')).toBeInTheDocument();
+    await userEvent.click(button('Keep the old one'));
+    expect(calls.note).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('In your story for 2027: “get a dog”')).toBeInTheDocument();
+    // The new words are still in the field.
+    expect(input).toHaveValue('learn to juggle');
+    await userEvent.type(input, '{Enter}');
+    await userEvent.click(button('Replace it'));
+    expect(calls.note).toHaveBeenLastCalledWith('learn to juggle');
+    expect(screen.getByText('In your story for 2027: “learn to juggle”')).toBeInTheDocument();
+    expect(input).toHaveValue('');
+    // The same words again, or a change kept in the story, go the same way.
+    await userEvent.type(input, 'learn to juggle{Enter}');
+    expect(screen.queryByRole('button', { name: 'Replace it' })).toBeNull();
+    await userEvent.type(input, 'learn guitar{Enter}');
+    await userEvent.click(button('No, only in the story'));
+    expect(button('Replace it')).toBeInTheDocument();
+    expect(calls.note).toHaveBeenLastCalledWith('learn to juggle');
   });
 
   it('say why when the change is not possible this year', async () => {
