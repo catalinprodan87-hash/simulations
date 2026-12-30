@@ -47,7 +47,7 @@ export function shortCosts(id: ActionId, view: LifeView, ctx: LifeContext): stri
     case 'abroad': return `${money('act.abroad.cost')}${job ? ', your job here' : ''}, ${view.home.tenure === 'parents' ? 'rent to pay' : 'higher costs'} there`;
     case 'back': return `${money('act.back.cost')}${job ? ' and your job there' : ''}`;
     case 'hobby': return `${money('act.hobby.cost')} and ${hours('act.hobby.hours', 'free ')}`;
-    case 'care': return hours(careHoursId(job), 'free ');
+    case 'care': return view.people.some((p) => p.needsHelp === 'you') ? 'no more hours' : hours(careHoursId(job), 'free ');
     case 'payCare': return `about ${eur(n('act.payCare.cost') * levelIn(ctx, view.year - FIRST_YEAR))} a month`;
   }
 }

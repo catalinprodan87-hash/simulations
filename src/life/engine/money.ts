@@ -10,7 +10,7 @@ import { FIRST_YEAR } from '../../data/years';
 import { cityRent, homeSize, usualPrice, usualRent } from '../homes';
 import { quantile } from '../luck';
 import type { PlaceId } from '../numbers';
-import { FOUR_DAYS, LAST, byGender, childrenAtHome, helped, ownAbroad, studiesAway, yearOf, type Kid, type Run, type State } from './state';
+import { FOUR_DAYS, LAST, PARENTS, byGender, childrenAtHome, helped, ownAbroad, studiesAway, yearOf, type Kid, type Run, type State, type Which } from './state';
 
 export type Money = {
   own: number;
@@ -102,7 +102,7 @@ export function partnerIncome(run: Run, s: State): number {
   if (s.partnerStopped) return s.partnerPay;
   if (s.partnerOut) return s.partnerMonthsOut < run.n('pay.benefitMonths') ? s.partnerBenefit : 0;
   const pay = partnerFullPay(run, s);
-  return s.abroad && pay > 0 ? payThere(run, s, pay, quantile(run.ctx.numbers['act.abroad.paySpread'], run.once('partnerAbroadPay'))) : pay;
+  return s.abroad && pay > 0 ? payThere(run, s, pay, quantile(run.ctx.numbers['act.abroad.paySpread'], run.once(`partner${s.partnerN}AbroadPay`))) : pay;
 }
 
 /** What the other parents pay towards children who live here. */
@@ -152,13 +152,15 @@ const studyAway = (run: Run, s: State) => s.grown.reduce((sum, g) => sum + (stud
 
 export const careHoursId = (works: boolean) => (works ? 'act.care.hoursJob' : 'act.care.hoursNoJob');
 /**
- * Hours a week that helping one parent takes from this person, the only place where they are drawn. Their place among other people stays
- * the same when a job begins or ends.
+ * Hours a week that helping their parents takes from this person, the only place where they are drawn. The survey asked people for their
+ * hours of care for everyone together, so one parent or two take the same. Their place among other people stays the same when a job
+ * begins or ends.
  */
 export const careHours = (run: Run, works: boolean) => quantile(run.ctx.numbers[careHoursId(works)], run.once('careHours'));
 
-/** What daily help for a parent costs a month: mostly wages, so it follows average pay in the city, for whoever pays from abroad too. */
-export const careCost = (run: Run, s: State) => run.own('act.payCare.cost') * s.level;
+/** What daily help for this parent costs a month: mostly wages, so it follows average pay in the city, for whoever pays from abroad too. */
+export const careCost = (run: Run, s: State, who: Which) => quantile(run.ctx.numbers['act.payCare.cost'], run.once(`${who}HelpCost`)) * s.level;
+const helpPaid = (run: Run, s: State) => PARENTS.reduce((sum, who) => sum + (s.parents[who]?.needs && s.parents[who].given === 'paid' ? careCost(run, s, who) : 0), 0);
 
 export function moneyOf(run: Run, s: State, i: number): Money {
   const abroad = s.abroad;
@@ -184,14 +186,15 @@ export function moneyOf(run: Run, s: State, i: number): Money {
   // Living on less, or abroad, changes what children cost, not the money that those who work pay in.
   const paidIn = run.n('cost.adult') * grown.paidIn;
   const basics = Math.max(0, (adults + children) * saved - paidIn);
-  const help = helped(s, 'paid') === 0 ? 0 : helped(s, 'paid') * careCost(run, s);
+  const help = helpPaid(run, s);
   const study = s.grown.length > 0 ? studyAway(run, s) : 0;
   const owed = s.away.length + s.grown.length > 0 ? s.away.filter((k) => k.owed).length + s.grown.filter((g) => g.owed && !ownAbroad(g)).length : 0;
   const living = basics + supportShare(run, owed) * own + study + help;
-  // Parents must support a child who studies (Civil Code, article 499): what a student who lives with them is short of, they pay.
+  // Parents must support a child who studies (Civil Code, article 499): what a student who lives with them is short of, they pay. The bill
+  // for a parent's daily help is no cost of the student's own living, so it stays with whoever chose to pay it.
   const student = s.status === 'student' && withParents && !s.partner;
   const maintenance = supportIn(run, s);
-  const support = Math.max(maintenance, student ? home + energy + living - own - side : 0);
+  const support = Math.max(maintenance, student ? home + energy + living - help - own - side : 0);
   const income = Math.max(0, own + partner + side + support + letting);
   return { own, partner, side, support, maintenance, letting, income, home, energy, living, basics, children: children * saved - paidIn, study, help, left: income - home - energy - living };
 }
@@ -285,7 +288,7 @@ export function freeHours(run: Run, s: State, i: number, asIfWorking = false): n
     busy += (travelDays * 2 * tripIn(run, s, i)) / 60;
   }
   if (s.side) busy += n('act.side.hours');
-  if (helped(s, 'you') > 0) busy += helped(s, 'you') * careHours(run, s.status === 'working' || asIfWorking);
+  if (helped(s, 'you') > 0) busy += careHours(run, s.status === 'working' || asIfWorking);
   if (s.kids.length > 0) {
     const care = byGender(g, n('child.hoursWoman'), n('child.hoursMan'));
     if (s.kids.some((k) => k.age < 7)) busy += care;

@@ -36,6 +36,7 @@ export function start(run: Run): State {
     monthsOut: 0,
     search: 'lost',
     benefit: status === 'out' ? c.pay : 0,
+    leftForCare: false,
     newJob: false,
     extraHours: 0,
     fourDay: false,

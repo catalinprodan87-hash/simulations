@@ -48,7 +48,7 @@ export function actionTitle(id: ActionId, view: LifeView): string {
     case 'abroad': return 'Move to western Europe';
     case 'back': return 'Move back to Bucharest';
     case 'hobby': return 'Take a hobby course';
-    case 'care': return `Help your ${needsHelp(view)} every day yourself`;
+    case 'care': return `Help your ${needsHelp(view)} yourself`;
     case 'payCare': return `Pay for daily help for your ${needsHelp(view)}`;
   }
 }
@@ -136,7 +136,10 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
     case 'care': {
       const works = view.work.status === 'working';
       const hours = careHoursId(works);
-      return said(`About ${plain(n(hours))} hours a week in the middle, for as long as your ${needsHelp(view)} lives and you live here; one in ten people give ${plain(ctx.numbers[hours].high)} or more.${works ? ` ${outOf('act.care.stopsWork')} with a job stop working because of it.` : ''}`, hours, ...(works ? (['act.care.stopsWork'] as const) : []));
+      const takes = view.people.some((p) => p.needsHelp === 'you')
+        ? 'No more hours in this model: people were asked for all their hours of care together.'
+        : `About ${plain(n(hours))} hours a week in the middle, for as long as your ${needsHelp(view)} lives and you live here; one in ten people give ${plain(ctx.numbers[hours].high)} or more.`;
+      return said(`${takes}${works ? ` ${outOf('act.care.stopsWork')} with a job stop working because of it, and look for no work while they help.` : ''}`, hours, ...(works ? (['act.care.stopsWork'] as const) : []));
     }
     case 'payCare': {
       const now = n('act.payCare.cost') * levelIn(ctx, view.year - FIRST_YEAR);

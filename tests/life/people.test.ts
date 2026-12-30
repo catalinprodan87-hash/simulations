@@ -295,7 +295,7 @@ describe('a parent who needs daily help', () => {
   it('nothing chosen: one plain sentence, once, and no number changes', () => {
     const years = live(start70, calm(NEED));
     const without = live(start70, calm());
-    expect(texts(years, 'parentNeedsHelp').slice(1)).toEqual(['2027 Your mother still needs help every day, which you neither give nor pay for; no figure was found for what follows from that.']);
+    expect(texts(years, 'parentNeedsHelp').slice(1)).toEqual(['2027 Your mother still needs help every day; none is given or paid for in this life, and no figure was found for what follows from that.']);
     const numbers = (r: YearRecord) => { const { people: _, ...rest } = r.view; return rest; };
     expect(years.map(numbers)).toEqual(without.map(numbers));
   });
@@ -306,7 +306,7 @@ describe('a parent who needs daily help', () => {
     expect(care(years)).toEqual(['none', 'none', 'you', 'you', 'you', 'you']);
     expect(years.map((r, k) => Math.round(without[k].view.free - r.view.free))).toEqual([0, 0, 10, 10, 10, 10]);
     expect(years.map((r) => r.view.levels.family)).toEqual(without.map((r) => r.view.levels.family));
-    expect(texts(years, 'action')).toEqual(['2028 You help your mother every day, about 10 hours a week.']);
+    expect(texts(years, 'action')).toEqual(['2028 You help your mother every week, about 10 hours.']);
 
     const { run, s } = at(start70, ctx);
     step(run, s, 'care', undefined);
@@ -315,12 +315,11 @@ describe('a parent who needs daily help', () => {
     expect(freeHours(run, s, s.i) - busy).toBeCloseTo(10, 6);
   });
 
-  it('who has a job may stop working because of it, once, and then looks for work like others', () => {
+  it('who has a job may stop working because of it, once', () => {
     const ctx = calm({ ...NEED, 'act.care.stopsWork': 100, 'jobFind.year': 0.1, 'jobFind.later': 0.1 });
     const years = live(start70, ctx, { 2026: 'care' }, 2028);
-    expect(texts([years[1]]).slice(0, 2)).toEqual(['2027 You help your mother every day, about 30 hours a week.', '2027 You stop working because of the care for your mother.']);
-    expect(years[1].view.work).toMatchObject({ status: 'out', pay: 0 });
-    expect(years[1].view.work.chance).toBeGreaterThan(0);
+    expect(texts([years[1]]).slice(0, 2)).toEqual(['2027 You help your mother every week, about 30 hours.', '2027 You stop working because of the care for your mother, and look for no work while you give it.']);
+    expect(years[1].view.work).toMatchObject({ status: 'out', pay: 0, chance: null });
     expect(texts(years, 'stoppedWork')).toHaveLength(1);
     expect(texts(live({ ...start70, work: 'retired', age: 66, parents: { mother: 90 } }, ctx, { 2026: 'care' }, 2028), 'stoppedWork')).toEqual([]);
   });
@@ -362,7 +361,7 @@ describe('a parent who needs daily help', () => {
   it('helping ends with a move abroad, and is told', () => {
     const years = live({ ...start70, pay: 3000, savings: 20_000 }, calm({ ...NEED, 'act.abroad.job': 100 }), { 2026: 'care', 2028: 'abroad' }, 2030);
     expect(care(years)).toEqual(['none', 'you', 'you', 'none', 'none']);
-    expect(texts([years[3]], 'parentNeedsHelp')).toEqual(['2029 You no longer help your mother every day, because you live abroad.']);
+    expect(texts([years[3]], 'parentNeedsHelp')).toEqual(['2029 You no longer help your mother, because you live abroad.']);
     expect(texts([years[4]], 'parentNeedsHelp')).toEqual([]);
   });
 

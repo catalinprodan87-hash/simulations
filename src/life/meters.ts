@@ -67,7 +67,7 @@ export function describe(matter: Matter, view: LifeView): { main: string; detail
       if (status === 'student') return { main: 'Studying', detail: `${eur(pay)} a month` };
       if (status === 'retired') return { main: 'Retired', detail: `${eur(pay)} a month` };
       if (status === 'out') {
-        return { main: 'Out of work', detail: chance ? `${percent(chance)} chance of work within a year` : 'Not looking, because of illness' };
+        return { main: 'Out of work', detail: chance ? `${percent(chance)} chance of work within a year` : `Not looking, because of ${chance === null ? 'the care for a parent' : 'illness'}` };
       }
       return { main: `${percent(lossRisk ?? 0)} chance of losing the job in a year`, detail: `${eur(pay)} a month` };
     }

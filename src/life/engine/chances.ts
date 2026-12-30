@@ -2,7 +2,7 @@
 import type { LifeNumberId } from '../numbers';
 import { WORK_KINDS, type Gender, type LifeContext, type WorkKind } from '../types';
 import { next, passOn } from './money';
-import { byGender, coupleAge, motherAge, type Run, type Search, type State } from './state';
+import { byGender, coupleAge, motherAge, waitsForCare, type Run, type Search, type State } from './state';
 
 const PUBLIC: readonly WorkKind[] = ['public', 'education', 'care'];
 const clamp = (p: number, max = 0.98) => Math.max(0, Math.min(max, p));
@@ -85,9 +85,9 @@ export function finding(run: Run, s: Seeker): { chance: number; wait: (v: number
   };
 }
 
-/** Chance (%) of having work a year from now. A job can be lost at any moment of the year and a new one found before its end. */
+/** Chance (%) of having work a year from now; none for someone who looks for none while they help a parent. A job can be lost at any moment of the year and a new one found before its end. */
 export function workNextYear(run: Run, s: State): number | null {
-  if (s.status === 'student' || s.status === 'retired') return null;
+  if (s.status === 'student' || s.status === 'retired' || waitsForCare(s)) return null;
   if (s.status === 'out') return 100 * finding(run, s).chance;
   const find = finding(run, { ...s, monthsOut: 0, search: 'lost' }).chance;
   const again = find > 0 ? 1 + find / Math.log(1 - find) : 0;

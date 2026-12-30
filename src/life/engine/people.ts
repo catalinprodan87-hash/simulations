@@ -149,13 +149,13 @@ const put = (s: State, who: Which, change: Partial<Parent>) => void (s.parents =
 
 /**
  * The reader gives the help themselves from now on, for as long as this parent lives and they live here. Some of those with a job stop
- * working because of it, in the year it begins: true for them. They left themselves, so there is no benefit; from then on they look for
- * work like anyone without it.
+ * working because of it, in the year it begins: true for them. They left themselves, so there is no benefit, and they look for no work
+ * while they help; once that has ended they look for it like anyone without it (see step.ts).
  */
 export function giveCare(run: Run, s: State, who: Which): boolean {
   put(s, who, { given: 'you' });
   if (s.status !== 'working' || run.d(`${who}CareStopsWork`, s.i) >= run.n('act.care.stopsWork') / 100) return false;
-  Object.assign(s, { status: 'out', newJob: false, fourDay: false, remote: false, extraHours: 0, monthsOut: 0, search: 'new', benefit: 0 });
+  Object.assign(s, { status: 'out', leftForCare: true, newJob: false, fourDay: false, remote: false, extraHours: 0, monthsOut: 0, search: 'new', benefit: 0 });
   return true;
 }
 
@@ -171,6 +171,7 @@ export function stopCaring(s: State): Which[] {
 
 /**
  * The 100 lives: whether they give the help is settled once for each parent, as often as people do. Someone abroad settles it when back.
+ * For a parent who already had none in the reader's own life, it is settled before these lives begin (`oneOf`).
  * They never pay for it by themselves: no number says how often people do.
  */
 export function decideCare(run: Run, s: State, i: number) {
@@ -229,6 +230,6 @@ export function parentsAge(run: Run, s: State, i: number, choice: ActionId | und
     const p = s.parents[who];
     if (!p || !before[who]?.needs || p.given !== 'none' || p.told || choice === 'care' || choice === 'payCare') continue;
     put(s, who, { told: true });
-    say?.('parentNeedsHelp', false, `Your ${who} still needs help every day, which you neither give nor pay for; no figure was found for what follows from that.`, [], [who]);
+    say?.('parentNeedsHelp', false, `Your ${who} still needs help every day; none is given or paid for in this life, and no figure was found for what follows from that.`, [], [who]);
   }
 }

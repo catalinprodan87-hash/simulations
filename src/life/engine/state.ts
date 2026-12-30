@@ -57,7 +57,8 @@ export type Grown = Kid & {
 export const paidFor = (g: Pick<Grown, 'age' | 'does'>) => g.does === 'student' && g.age < STUDY_PAID_UNTIL;
 
 /**
- * A living parent. `decided`: one of the 100 lives has settled whether they give the daily help. `told`: the reader has been told that
+ * A living parent. `decided`: whether one of the 100 lives gives the daily help is settled; it is from the start for a parent whom the
+ * reader has left without help before these lives begin. `told`: the reader has been told that
  * nothing was chosen. `before`: they needed it in 2026 already; nobody was asked, so it is drawn.
  */
 export type Parent = { age: number; needs: boolean; before: boolean; given: 'you' | 'paid' | 'none'; decided: boolean; told: boolean };
@@ -92,6 +93,8 @@ export type State = {
   search: Search;
   /** What they get a month while out of work, as long as it lasts. */
   benefit: number;
+  /** They left their job to help a parent, and look for no other while they do. */
+  leftForCare: boolean;
   /** First year with a new employer. */
   newJob: boolean;
   extraHours: number;
@@ -224,10 +227,11 @@ export function luckFor(run: Run, key: string, i: number, p: number): number {
 export const below = (u: number, p: number) => (u < p ? u : Math.min(p * (1 - 1e-12), (p * (u - p)) / (1 - p)));
 
 /**
- * `payPlace`: where their first pay lies among people in that work. `partnerAbroadPay`: where a partner's pay lies in western Europe.
- * `careHours`: where the time they give a parent lies among people with a job, or among people without one.
+ * `payPlace`: where their first pay lies among people in that work. `partner…AbroadPay`: where the pay of that partner lies in western
+ * Europe. `careHours`: where the time they give their parents lies among people with a job, or among people without one.
+ * `…HelpCost`: where the bill for that parent's daily help lies among families.
  */
-export type OnceKey = 'payPlace' | 'partnerAbroadPay' | 'careHours';
+export type OnceKey = 'payPlace' | `partner${number}AbroadPay` | 'careHours' | `${Which}HelpCost`;
 
 /** The middle of every number by its name, which is looked up faster than in the object: a year of suggestions asks millions of times. */
 const allMiddles = new WeakMap<LifeContext['numbers'], Map<string, number>>();
@@ -304,5 +308,7 @@ export function childrenAtHome(s: State): number {
 
 /** The parents who get daily help in this way. */
 export const helped = (s: State, given: Parent['given']): number => PARENTS.reduce((sum, p) => sum + +(s.parents[p]?.needs === true && s.parents[p].given === given), 0);
+/** Out of work to help a parent: no work comes by chance as long as they help one. */
+export const waitsForCare = (s: State): boolean => s.leftForCare && s.status === 'out' && helped(s, 'you') > 0;
 /** Whom the reader could start to help now: the parent who needs it and has no help; when both do, the mother first. */
 export const toHelp = (s: State): Which | undefined => PARENTS.find((p) => s.parents[p]?.needs && s.parents[p].given === 'none');

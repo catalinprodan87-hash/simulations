@@ -19,7 +19,7 @@ import {
 import { averageGrowth, experience, experienceId, luckyKind, payGrowth, payIn } from './growth';
 import { HABITS, benefitFor, freeHours, moneyOf, ownIncome, owns, partnerIncome, partnerPensionFor, payLoan, pensionFor, priceIn, rentIn, savingsAfter, usedFree, worked } from './money';
 import { decideCare, growUp, parentsAge } from './people';
-import { OLDEST, byGender, childrenAtHome, coupleAge, luckFor, motherAge, paidFor, retireAge, usualPartnerAge, yearOf, type Events, type Grown, type Kid, type Run, type Say, type State } from './state';
+import { OLDEST, byGender, childrenAtHome, coupleAge, helped, luckFor, motherAge, paidFor, retireAge, usualPartnerAge, waitsForCare, yearOf, type Events, type Grown, type Kid, type Run, type Say, type State } from './state';
 
 const partnerOf = (s: State): PersonId => `partner${s.partnerN}`;
 
@@ -72,7 +72,7 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
     const u = luckFor(run, 'jobLoss', i, risk);
     if (u < risk) ownYear = loseJob(run, s, u / risk, say);
     else worked(run, s, false, month.own, 1);
-  } else if (s.status === 'out' && !s.stopped) {
+  } else if (s.status === 'out' && !s.stopped && (another || !waitsForCare(s))) {
     ownYear = keepLooking(run, s, another && d('switchWorks', i) < n('act.switch.works') / 100, say);
     if (another && s.status === 'out') say?.('action', false, 'You look for another kind of work and do not find a place this year.', numbers('act.switch.works'));
     else if (another && action && s.lastMove === i) action.result = 'worked';
@@ -133,6 +133,10 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
   if (diesAt) s.alive = false;
 
   retire(run, s, say);
+  if (s.leftForCare && helped(s, 'you') === 0) {
+    Object.assign(s, { leftForCare: false, monthsOut: 0, search: 'new' });
+    if (s.status === 'out') say?.('stillOut', false, 'You begin to look for work.', numbers('act.care.stopsWork', 'jobFind.year'));
+  }
 
   endHabits(run, s, i, did, say);
 
@@ -145,8 +149,8 @@ function ordinaryYear(run: Run, s: State, did: ActionId | undefined) {
   const { n, d } = run;
   const { i } = s;
   const free = (id: ActionId) => did !== id && !run.ctx.dropped.has(id);
-  // A parent who already needed help when these lives began to differ from the reader's.
-  if (did !== 'care' && did !== 'payCare') decideCare(run, s, i);
+  // A parent who needed help in 2026 already, or whom they helped before they lived abroad.
+  decideCare(run, s, i);
   if (free('course') && d('ordinaryCourse', i) < n('ordinary.course') / 100 && whyNot(run, s, 'course') === null) {
     s.oneOff += n('act.course.cost');
     s.onceHours += n('act.course.hours');

@@ -109,7 +109,7 @@ export type LifeView = {
     pay: number;
     /** Chance (%) of losing the job in the coming year; null when not working. */
     lossRisk: number | null;
-    /** Chance (%) of having work next year; null for a student or a retired person. */
+    /** Chance (%) of having work next year; null for a student or a retired person, and for someone out of work who looks for none while they help a parent. */
     chance?: number | null;
     /** The part of `pay` that is a pension from the countries where they worked abroad; left out when there is none. */
     pensionThere?: number;
