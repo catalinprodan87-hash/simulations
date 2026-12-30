@@ -7,7 +7,7 @@ import { useSyncExternalStore } from 'react';
 import { FIRST_YEAR, LAST_YEAR, type FutureId, type Year } from '../data/schema';
 import { beforeYear } from './choices';
 import { changedElsewhere, forgetSaved, isSaving, keepSaving, saveLife, savedSimOf, stopSaving, type Saved } from './saved';
-import type { Character, Choices, Life, Names } from './types';
+import type { Character, Choices, Life, LifeView, Names, PersonId } from './types';
 
 /** Where the reader is: the welcome page, the questions, the choice of a future, a year of the life, or 2040. */
 export type Stage = 'start' | 'questions' | 'futures' | 'year' | 'end';
@@ -109,9 +109,19 @@ export function beginLife(simId: string, life: Life, future: FutureId): void {
   updateSession(simId, { stage: 'year', life, future, draft: life.character, year: FIRST_YEAR, looking: undefined, choices: {}, notes: {}, names: {}, saveFailed: undefined, from: undefined });
 }
 
+/** A number is given again to whoever comes next, so a name goes with those who come later once the years are lived again. */
+const namesFor = (names: Names, there: Iterable<PersonId>): Names => {
+  const ids = new Set<string>(there);
+  return Object.fromEntries(Object.entries(names).filter(([id]) => ids.has(id)));
+};
+/** Who is there in 2026, whatever the luck: a partner, the children they have, the living parents. */
+const from2026 = ({ partner, children, parents }: Character): PersonId[] => [
+  ...(partner ? ['partner1' as const] : []), ...children.map((_, k): PersonId => `child${k + 1}`), ...(['mother', 'father'] as const).filter((who) => parents?.[who] !== undefined),
+];
+
 /** Live again from 2026 with the same choices and own words, in another future or with other luck. Each choice counts when its year comes. */
 export function replayLife(simId: string, life: Life, future: FutureId): void {
-  updateSession(simId, { stage: 'year', life, future, year: FIRST_YEAR, looking: undefined, from: undefined });
+  updateSession(simId, { names: namesFor(getSession(simId).names, from2026(life.character)), stage: 'year', life, future, year: FIRST_YEAR, looking: undefined, from: undefined });
 }
 
 /** One year on. 2040 is the last page. */
@@ -127,10 +137,13 @@ export function lookAt(simId: string, year: Year): void {
   updateSession(simId, { looking: back ? year : undefined, stage: !back && s.year === LAST_YEAR ? 'end' : 'year' });
 }
 
-/** Live on from an earlier year: what was chosen or written from that year on is forgotten, the luck stays. */
-export function againFrom(simId: string, year: Year): void {
+/**
+ * Live on from an earlier year: what was chosen or written from that year on is forgotten, the luck stays. `lived`: the years up to that
+ * one. Whoever was part of the life by then keeps their name, also when they have died or left since: those years do not change.
+ */
+export function againFrom(simId: string, year: Year, lived: readonly LifeView[]): void {
   const s = getSession(simId);
-  updateSession(simId, { stage: 'year', year, looking: undefined, choices: beforeYear(s.choices, year), notes: beforeYear(s.notes, year), from: undefined });
+  updateSession(simId, { stage: 'year', year, looking: undefined, choices: beforeYear(s.choices, year), notes: beforeYear(s.notes, year), names: namesFor(s.names, lived.flatMap((v) => v.people.map((p) => p.id))), from: undefined });
 }
 
 const subscribe = (l: () => void) => {

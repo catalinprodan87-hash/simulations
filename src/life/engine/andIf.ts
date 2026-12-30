@@ -1,5 +1,5 @@
 /*
- * "And if?": what follows from one chance event in one year, over the lives in which it could happen. Nothing but the draw of that event
+ * "And if?": what follows from one chance event in one year, over the lives in which it could happen and would not have by itself. Nothing but the draw of that event
  * in that year is changed (`luckFor`, and `parentsAge` for the parents); all other luck stays.
  */
 import { FIRST_YEAR, LAST_YEAR, YEARS, type Year } from '../../data/years';
@@ -16,7 +16,7 @@ const RESULT_LIVES = 100;
 
 /**
  * Why it cannot be asked for this life, or null. For the coming year that is exact; for a later one only what is certain in every life
- * counts, and the lives in which it could not happen are left out of the result.
+ * counts, and the lives in which it could not happen, or happens anyway, are left out of the result.
  */
 export function whyNotIf(life: Life, ctx: LifeContext, choices: Choices, now: Year, { event, year }: AndIf): string | null {
   if (now >= LAST_YEAR) return `${LAST_YEAR} is the last year of this life.`;
@@ -79,6 +79,9 @@ export function andIf(life: Life, ctx: LifeContext, choices: Choices, now: Year,
     const before = at === 0 ? today : a[at - 1];
     if (!force.done) out(b.length <= at && a.length <= at ? 'you have died by then' : whyNotThen(q, before));
     else if (b.length <= at || a.length <= at) out('you have died by then');
+    // With it and without it are the same life: there is nothing to compare. Its other luck does not depend on this draw, so leaving it out
+    // favours neither side.
+    else if (force.anyway) out('it happens that year anyway');
     else lives.push({ before, at: b[at], with: b.slice(at), without: a.slice(at), force });
   }
 
@@ -160,9 +163,16 @@ function afterOf({ event, year }: AndIf, lives: Two[], healthKnown: boolean): If
     case 'loseJob':
     case 'partnerLosesJob': {
       const works = (v: LifeView | undefined) => (event === 'loseJob' ? v?.work.status === 'working' : partnerIs(v, 'working'));
-      const who = event === 'loseJob' ? 'You have' : 'Your partner has';
-      fact(`${who} work again at the start of ${year}.`, ['jobFind.year'], (l) => works(l.with[0]));
-      if (nextYear <= LAST_YEAR) fact(`${who} work at the start of ${nextYear}.`, ['jobFind.year', 'jobFind.later'], (l) => works(l.with[1]), (l) => works(l.without[1]));
+      const [who, they] = event === 'loseJob' ? ['You have', 'you'] : ['Your partner has', 'they'];
+      const retired = (v: LifeView | undefined) => (event === 'loseJob' ? v?.work.status === 'retired' : partnerIs(v, 'retired'));
+      /** Work means nothing to whoever has retired by then: their number is said beside it, and nothing at all when everyone has. */
+      const work = (k: 0 | 1, text: string, ids: LifeNumberId[], also?: (l: Two) => boolean) => {
+        const over = lives.filter((l) => retired(l.with[k])).length;
+        if (over === lives.filter((l) => l.with[k]).length) return;
+        fact(`${text}${over > 0 ? `; in ${over} other ${over === 1 ? 'life' : 'lives'} ${they} have retired by then` : ''}.`, ids, (l) => works(l.with[k]), also);
+      };
+      work(0, `${who} work again at the start of ${year}`, ['jobFind.year']);
+      if (nextYear <= LAST_YEAR) work(1, `${who} work at the start of ${nextYear}`, ['jobFind.year', 'jobFind.later'], (l) => works(l.without[1]));
       break;
     }
     case 'ill': {
@@ -176,10 +186,11 @@ function afterOf({ event, year }: AndIf, lives: Two[], healthKnown: boolean): If
       if (lives.some((l) => partnerIs(l.before, 'working'))) fact('Your partner stops working because of the illness.', ['illness.stopWork'], (l) => partnerIs(l.before, 'working') && partnerIs(l.at, 'out') && !partnerIs(l.without[0], 'out'));
       break;
     case 'parentNeedsHelp': {
+      // The list of people ends with the reader's own life: what becomes of a parent after it is not known.
       const lived = (views: LifeView[], id: PersonId | undefined) => views.at(-1)!.people.some((p) => p.id === id);
       fact('You give the help yourself.', ['help.given'], (l) => l.at.people.find((p) => p.id === l.force.who)?.needsHelp === 'you');
       if (lives.some((l) => l.before.work.status === 'working')) fact('You stop working because of the care.', ['help.given', 'act.care.stopsWork'], (l) => l.before.work.status === 'working' && l.at.work.status === 'out' && l.without[0].work.status === 'working');
-      if (year < LAST_YEAR) fact(`The parent who needs the help dies before ${LAST_YEAR}.`, ['help.dies'], (l) => !lived(l.with, l.force.who), (l) => !lived(l.without, l.force.who));
+      if (year < LAST_YEAR) fact(`The parent who needs the help dies before ${LAST_YEAR}, while you are living.`, ['help.dies'], (l) => !lived(l.with, l.force.who), (l) => !lived(l.without, l.force.who));
       break;
     }
     case 'separate': {

@@ -6,7 +6,7 @@ import type { ActionId, LifeNumberId } from '../numbers';
 import { MATTERS, type AndIf, type Character, type Choices, type Hundred, type Life, type LifeContext, type LifeEvent, type LifeView, type Matter, type Tally, type YearRecord } from '../types';
 import { numbers, rounded } from '../words';
 import { helpNowId } from './chances';
-import { LAST, PARENTS, newRun, yearOf, type Force, type Run, type State } from './state';
+import { LAST, PARENTS, newRun, yearOf, type Force, type Parents, type Run, type State } from './state';
 import { stateAt } from './run';
 import { step } from './step';
 import { start, viewOf } from './view';
@@ -80,8 +80,13 @@ const count = (t: Tally, better: number) => void (better > 0 ? t.helped++ : bett
 
 export type From = { life: Life; ctx: LifeContext; run: Run; state: State };
 
-/** One of the 100 ways the reader's life can go on: their state, all that has already shown itself in their life, and luck of its own. */
-const oneOf = ({ life, ctx, run, state }: From, k: number) => ({ run: newRun(life.character, ctx, `${life.seed}~${k}`, true, run.seen), state: { ...state } });
+/**
+ * One of the 100 ways the reader's life can go on: their state, all that has already shown itself in their life, and luck of its own.
+ * A parent who already needs help stays in the situation the reader has chosen, with a change and without it; the draw of how often people
+ * give it (`decideCare`) is for parents who start to need it later.
+ */
+const oneOf = ({ life, ctx, run, state }: From, k: number) => ({ run: newRun(life.character, ctx, `${life.seed}~${k}`, true, run.seen), state: { ...state, parents: settled(state.parents) } });
+const settled = ({ mother, father }: Parents): Parents => ({ ...(mother ? { mother: { ...mother, decided: mother.needs } } : {}), ...(father ? { father: { ...father, decided: father.needs } } : {}) });
 /** The same from the life itself, for checks. */
 export const aheadOf = (life: Life, ctx: LifeContext, choices: Choices, year: Year, k: number) => oneOf({ life, ctx, ...stateAt(life, ctx, choices, year) }, k);
 

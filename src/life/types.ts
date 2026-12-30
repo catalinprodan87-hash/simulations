@@ -104,7 +104,7 @@ export type LifeView = {
     pay: number;
     /** Chance (%) of losing the job in the coming year; null when not working. */
     lossRisk: number | null;
-    /** Chance (%) of having work next year; null for a student or a retired person. */
+    /** Chance (%) of having work next year; null for a student or a retired person, and for someone out of work who looks for none while they help a parent. */
     chance?: number | null;
     /** The part of `pay` that is a pension from the countries where they worked abroad; left out when there is none. */
     pensionThere?: number;
@@ -192,7 +192,7 @@ export type LifeEvent = {
 /** One lived year: how it starts, and what happened on the way into it. */
 export type YearRecord = {
   view: LifeView;
-  /** Never empty from 2027 on: a year without news has one 'quiet' event; 'income' stands only beside other news. Empty in 2026. */
+  /** Never empty from 2027 on: a year without news has one 'quiet' event; 'income' stands only beside other news. In 2026 only a parent who already needs help is told. */
   events: LifeEvent[];
   /** What became of the action chosen the year before. */
   action?: { id: ActionId; result: 'worked' | 'failed' | 'notPossible' };
@@ -292,9 +292,12 @@ export type IfEvent = (typeof IF_EVENTS)[number];
 export type AndIf = { event: IfEvent; year: Year };
 
 export type IfResult = {
-  /** Of 100 lives going on from now, those in which it could happen in that year and that went on into it. Only these are counted below. */
+  /**
+   * Of 100 lives going on from now, those in which it could happen in that year, would not have happened by itself, and that went on into
+   * it. Only these are counted below, so each of them is a life with it beside the same life without it.
+   */
   lives: number;
-  /** What stood in the way in the others; left out when there are none. */
+  /** Why the others are not counted: what stood in the way, or that it happens that year anyway. Left out when there are none. */
   why?: string;
   /** For each matter, the middle life with it and without it, each year from the year asked to 2040, of the lives that still go on in both; null where it means nothing. */
   middle: Partial<Record<Matter, { year: Year; with: number | null; without: number | null }[]>>;

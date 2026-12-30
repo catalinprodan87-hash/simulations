@@ -68,8 +68,8 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
     }
   }
 
-  /** One step in the life of one child, with what it does to the reader's costs. */
-  const tell = (kind: Parameters<Say>[0], child: Kid, does: string, refs: () => LifeNumberId[], change: () => void) => {
+  /** One step in the life of one child, with what it does to the reader's costs. `ending`: said only where no amount says it. */
+  const tell = (kind: Parameters<Say>[0], child: Kid, does: string, refs: () => LifeNumberId[], change: () => void, ending = '') => {
     if (!say) return change();
     const month = () => {
       const m = moneyOf(run, s, s.i);
@@ -82,10 +82,10 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
     const ends = before.maintenance - now.maintenance;
     const parts = [
       Math.abs(by) < 5 ? '' : `your costs go ${by > 0 ? 'up' : 'down'} by about ${eur(by)} a month`,
-      ends < 5 ? '' : `the ${eur(ends)} a month that their other parent paid towards their costs ends`,
+      ends >= 5 ? `the ${eur(ends)} a month that their other parent paid towards their costs ends` : ends <= -5 ? `their other parent pays about ${eur(ends)} a month towards their costs` : '',
     ].filter(Boolean);
     const money = parts.length === 0 ? '' : `, ${parts.length === 1 ? 'and ' : ''}${parts.join(', and ')}`;
-    say(kind, false, `Your child${all === 1 ? '' : ` of ${child.age}`} ${does}${money}.`, numbers(...refs()), [`child${child.n}`]);
+    say(kind, false, `Your child${all === 1 ? '' : ` of ${child.age}`} ${does}${ends < 5 ? ending : ''}${money}.`, numbers(...refs()), [`child${child.n}`]);
   };
   const swap = (g: Grown) => void (s.grown = s.grown.map((x) => (x.n === g.n ? g : x)));
   const costIds = (g: Grown): LifeNumberId[] => (studiesAway(g) ? ['grown.studyCostAway'] : g.lives === 'withYou' ? [COST_IDS[g.does], ...(s.tenure === 'rent' && childrenAtHome(s) === 1 ? (['rent.family'] as const) : [])] : []);
@@ -100,7 +100,7 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
     } else if (g.does === 'student' && !paidFor(g) && (g.owed || g.ex > 0)) {
       const next: Grown = { ...g, ex: 0, owed: false };
       if (ownAbroad(g)) swap(next);
-      else tell('childStudies', g, `still studies at ${STUDY_PAID_UNTIL}, and maintenance for them ends`, () => MAINTENANCE, () => swap(next));
+      else tell('childStudies', g, all === 1 ? `still studies at ${STUDY_PAID_UNTIL}` : 'still studies', () => MAINTENANCE, () => swap(next), ', and maintenance for them ends');
       g = next;
     } else if (g.does !== 'student' && workOrNot(run, g.age, g.studied, g.luck) !== g.does) {
       // The share who have work is another one from 25 on.
@@ -108,8 +108,8 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
       tell(next.does === 'working' ? 'childWorks' : 'childGrown', g, next.does === 'working' ? 'finds work' : 'no longer has paid work', () => [workId(g.age, g.studied), ...costIds(g), ...costIds(next)], () => swap(next));
       g = next;
     }
-    // Whoever lives in the reader's home is where the reader is. What a child who studies costs, and maintenance for them, goes on wherever
-    // they live, until their studies end.
+    // Whoever lives in the reader's home is where the reader is. A child who studies goes on costing, and maintenance for them goes on, in
+    // any home in Romania until their studies end; while they live abroad on their own no money goes either way (see `ownAbroad`).
     const there = g.lives === 'withYou' ? s.abroad : g.there;
     const goesId = age < 30 ? 'grown.abroad' : abroadId(age);
     const goes = there ? 0 : run.n(goesId) / 100;
@@ -149,13 +149,13 @@ const put = (s: State, who: Which, change: Partial<Parent>) => void (s.parents =
 
 /**
  * The reader gives the help themselves from now on, for as long as this parent lives and they live here. Some of those with a job stop
- * working because of it, in the year it begins: true for them. They left themselves, so there is no benefit; from then on they look for
- * work like anyone without it.
+ * working because of it, in the year it begins: true for them. They left themselves, so there is no benefit, and they look for no work
+ * while they help; once that has ended they look for it like anyone without it (see step.ts).
  */
 export function giveCare(run: Run, s: State, who: Which): boolean {
   put(s, who, { given: 'you' });
   if (s.status !== 'working' || run.d(`${who}CareStopsWork`, s.i) >= run.n('act.care.stopsWork') / 100) return false;
-  Object.assign(s, { status: 'out', newJob: false, fourDay: false, remote: false, extraHours: 0, monthsOut: 0, search: 'new', benefit: 0 });
+  Object.assign(s, { status: 'out', leftForCare: true, newJob: false, fourDay: false, remote: false, extraHours: 0, monthsOut: 0, search: 'new', benefit: 0 });
   return true;
 }
 
@@ -171,6 +171,7 @@ export function stopCaring(s: State): Which[] {
 
 /**
  * The 100 lives: whether they give the help is settled once for each parent, as often as people do. Someone abroad settles it when back.
+ * For a parent who already had none in the reader's own life, it is settled before these lives begin (`oneOf`).
  * They never pay for it by themselves: no number says how often people do.
  */
 export function decideCare(run: Run, s: State, i: number) {
@@ -206,6 +207,7 @@ export function parentsAge(run: Run, s: State, i: number, choice: ActionId | und
   if (force?.event === 'parentNeedsHelp' && force.i === i) {
     const all = could.reduce((sum, c) => sum + c.chance, 0);
     force.done = all > 0;
+    if (starts.length > 0) force.anyway = true;
     // Made to happen: to one of the two, as likely each as it would have been by itself.
     if (all > 0 && starts.length === 0) starts.push(run.d('whichParent', i) * all < could[0].chance ? could[0].who : could[1].who);
     force.who = starts[0];
@@ -229,6 +231,6 @@ export function parentsAge(run: Run, s: State, i: number, choice: ActionId | und
     const p = s.parents[who];
     if (!p || !before[who]?.needs || p.given !== 'none' || p.told || choice === 'care' || choice === 'payCare') continue;
     put(s, who, { told: true });
-    say?.('parentNeedsHelp', false, `Your ${who} still needs help every day, which you neither give nor pay for; no figure was found for what follows from that.`, [], [who]);
+    say?.('parentNeedsHelp', false, `Your ${who} still needs help every day; none is given or paid for in this life, and no figure was found for what follows from that.`, [], [who]);
   }
 }

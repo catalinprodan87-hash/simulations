@@ -2,7 +2,9 @@ import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { isSaving, readSaved, type Saved } from '../../src/life/saved';
 import { againFrom, beginLife, clearSession, forgetLife, getSession, keepLife, lifeInProgress, lookAt, nextYear, openSaved, replayLife, updateSession, useSession } from '../../src/life/session';
-import type { Life } from '../../src/life/types';
+import { liveTo } from '../../src/life/engine';
+import type { Choices, Life, LifeView, PersonId } from '../../src/life/types';
+import { person, testContext } from './testNumbers';
 
 const life: Life = {
   seed: 'x',
@@ -64,7 +66,7 @@ describe('the life in memory', () => {
   it('starts again from a year without the choices and words from that year on', () => {
     beginLife('mini', life, 'managed');
     updateSession('mini', { year: 2033, looking: 2029, choices: { 2027: 'course', 2029: 'club', 2031: 'buy' }, notes: { 2028: 'a cat', 2030: 'a dog' } });
-    againFrom('mini', 2029);
+    againFrom('mini', 2029, []);
     expect(getSession('mini')).toMatchObject({ stage: 'year', year: 2029, looking: undefined, life });
     expect(getSession('mini').choices).toEqual({ 2027: 'course' });
     expect(getSession('mini').notes).toEqual({ 2028: 'a cat' });
@@ -89,12 +91,54 @@ const elsewhere = (value: string | null, key: string | null = KEY) => {
 };
 
 describe('names', () => {
-  it('are kept on a replay and go with the life', () => {
+  const family: Life = { seed: 'x', character: { ...life.character, partner: true, partnerPay: 900, children: [12, 7], parents: { mother: 70 } } };
+  const all = { partner1: 'Dan', partner2: 'Radu', child1: 'Ana', child2: 'Ion', child3: 'Eva', mother: 'Mama' } as const;
+  const lived = (...years: PersonId[][]) => years.map((ids) => ({ people: ids.map((id) => ({ id })) })) as unknown as LifeView[];
+
+  it('on a replay only those of 2026 keep theirs, and a new life has none', () => {
+    beginLife('mini', family, 'managed');
+    updateSession('mini', { names: all });
+    replayLife('mini', { ...family, seed: 'y' }, 'fractured');
+    expect(getSession('mini').names).toEqual({ partner1: 'Dan', child1: 'Ana', child2: 'Ion', mother: 'Mama' });
     beginLife('mini', life, 'managed');
-    updateSession('mini', { names: { mother: 'Mama' } });
-    replayLife('mini', { ...life, seed: 'y' }, 'fractured');
-    againFrom('mini', 2026);
-    expect(getSession('mini').names).toEqual({ mother: 'Mama' });
+    updateSession('mini', { names: all });
+    replayLife('mini', life, 'managed');
+    expect(getSession('mini').names).toEqual({});
+  });
+
+  it('from an earlier year on, those who came later lose theirs; those who had died or left by then keep it', () => {
+    beginLife('mini', family, 'managed');
+    updateSession('mini', { names: all, year: 2036 });
+    keepLife('mini');
+    againFrom('mini', 2030, lived(['partner1', 'child1', 'child2', 'mother'], ['child1', 'child2', 'child3']));
+    const left = { partner1: 'Dan', child1: 'Ana', child2: 'Ion', child3: 'Eva', mother: 'Mama' };
+    expect(getSession('mini').names).toEqual(left);
+    // The saved life has the same, also when it is opened and lived again after that.
+    expect(saved().names).toEqual(left);
+    clearSession('mini');
+    openSaved('mini', saved());
+    againFrom('mini', 2026, lived(['partner1', 'child1', 'child2', 'mother']));
+    expect(saved().names).toEqual({ partner1: 'Dan', child1: 'Ana', child2: 'Ion', mother: 'Mama' });
+    openSaved('mini', saved());
+    updateSession('mini', { names: all });
+    replayLife('mini', family, 'fractured');
+    expect(saved().names).toEqual({ partner1: 'Dan', child1: 'Ana', child2: 'Ion', mother: 'Mama' });
+  });
+
+  it('in a real life: a child born later the second time has no name yet', () => {
+    const ctx = testContext('managed', { 'conceive.under30': 100, 'conceive.30to34': 100, 'separation.under40': 0, 'separation.over40': 0 });
+    const one: Life = { seed: 'n', character: person({ age: 30, partner: true, partnerPay: 900 }) };
+    const years = (choices: Choices, to: number) => liveTo(one, ctx, choices, to).map((r) => r.view);
+    expect(years({ 2027: 'child' }, 2035).at(-1)!.people.find((p) => p.id === 'child1')!.since).toBe(2028);
+    beginLife('mini', one, 'managed');
+    updateSession('mini', { year: 2035, choices: { 2027: 'child' }, names: { child1: 'Ana', partner1: 'Dan' } });
+    againFrom('mini', 2027, years({ 2027: 'child' }, 2027));
+    expect(getSession('mini').names).toEqual({ partner1: 'Dan' });
+  });
+
+  it('go with the life', () => {
+    beginLife('mini', family, 'managed');
+    updateSession('mini', { names: all });
     beginLife('mini', life, 'managed');
     expect(getSession('mini').names).toEqual({});
   });
@@ -120,7 +164,7 @@ describe('saving a life', () => {
     expect(saved().notes).toEqual({ 2027: 'a cat' });
     updateSession('mini', { names: { mother: 'Mama' } });
     expect(saved().names).toEqual({ mother: 'Mama' });
-    againFrom('mini', 2026);
+    againFrom('mini', 2026, []);
     expect(saved()).toMatchObject({ year: 2026, choices: {} });
     replayLife('mini', { ...life, seed: 'y' }, 'fractured');
     expect(saved()).toMatchObject({ future: 'fractured', life: { seed: 'y' } });
