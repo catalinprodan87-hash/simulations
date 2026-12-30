@@ -28,6 +28,9 @@ export function happenedLines({ record, before, note }: Pick<Props, 'record' | '
   ];
 }
 
+/** Marked only while it is read: a sentence fades between its colours, which must not happen when the theme changes. */
+const mark = (i: number, speaking?: number) => (speaking === undefined ? undefined : sentenceClass(i, speaking));
+
 export function Events({ record, before, note, onWhere, speaking }: Props) {
   const { action, events } = record;
   /** The place of each part's first sentence among all that is read. */
@@ -43,14 +46,14 @@ export function Events({ record, before, note, onWhere, speaking }: Props) {
     <div className="events">
       {action && before && (
         <p className="events__did">
-          <span className={sentenceClass(0, did)}>Your change in {before.view.year}: <strong>{actionTitle(action.id, before.view)}</strong>.</span>{' '}
-          <span className={sentenceClass(1, did)}>{RESULTS[action.result]}.</span>
+          <span className={mark(0, did)}>Your change in {before.view.year}: <strong>{actionTitle(action.id, before.view)}</strong>.</span>{' '}
+          <span className={mark(1, did)}>{RESULTS[action.result]}.</span>
         </p>
       )}
       {note && (
         <p className="events__did">
-          <span className={sentenceClass(0, wrote)}>In {record.view.year - 1} you wrote: <q>{note}</q>.</span>{' '}
-          <span className={sentenceClass(1, wrote)}>The numbers stay as they are.</span>
+          <span className={mark(0, wrote)}>In {record.view.year - 1} you wrote: <q>{note}</q>.</span>{' '}
+          <span className={mark(1, wrote)}>The numbers stay as they are.</span>
         </p>
       )}
       <ul className="events__list" role="list">
