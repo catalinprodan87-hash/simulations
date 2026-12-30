@@ -127,6 +127,11 @@ export type LifeView = {
     /** The neighbourhood they live in; while abroad, the one they left and would come back to. */
     place: PlaceId;
     spot: HomeSpot;
+    /**
+     * With tenure 'parents': none of their parents lives any more, and they go on living in the home that was theirs. They pay what running
+     * it costs; it is not counted as theirs, because inheritance is not in the model.
+     */
+    wasParents?: true;
     /** They rent a flat they chose because it is cheaper than the one before. */
     cheaper?: true;
     /** What the flat they own would sell for now, before costs; left out for everyone else. */
@@ -173,8 +178,8 @@ export type LifeView = {
 export type Ref = { number: LifeNumberId } | { indicator: string; level: 'romania' | 'bucharest' };
 
 export const EVENT_KINDS = [
-  'jobLost', 'jobFound', 'stillOut', 'partnerJobLost', 'partnerJobFound', 'partnerRetired', 'pensionFrozen', 'firstJob', 'retired', 'ill', 'stoppedWork', 'separated', 'metPartner', 'childBorn',
-  'parentDied', 'partnerDied', 'childGrown', 'partnerIll', 'schoolStage', 'childStudies', 'childWorks', 'childLeaves', 'childAbroad', 'parentNeedsHelp', 'loanPaid', 'rentJump', 'sideClosed', 'debt', 'action', 'income', 'quiet',
+  'jobLost', 'jobFound', 'stillOut', 'partnerJobLost', 'partnerJobFound', 'partnerStillOut', 'partnerRetired', 'pensionFrozen', 'firstJob', 'retired', 'ill', 'stoppedWork', 'separated', 'metPartner', 'childBorn',
+  'parentDied', 'parentsHome', 'partnerDied', 'childGrown', 'partnerIll', 'schoolStage', 'childStudies', 'childWorks', 'childLeaves', 'childAbroad', 'parentNeedsHelp', 'loanPaid', 'rentJump', 'sideClosed', 'debt', 'balance', 'action', 'income', 'quiet',
 ] as const;
 export type EventKind = (typeof EVENT_KINDS)[number];
 

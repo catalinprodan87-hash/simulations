@@ -309,6 +309,11 @@ export function childrenAtHome(s: State): number {
 
 /** The parents who get daily help in this way. */
 export const helped = (s: State, given: Parent['given']): number => PARENTS.reduce((sum, p) => sum + +(s.parents[p]?.needs === true && s.parents[p].given === given), 0);
+/**
+ * They live in the home that was their parents', none of whom lives any more, as the reader told us or this life showed. Someone who did
+ * not say whether their parents live goes on living with them as before.
+ */
+export const homeWasParents = (run: Run, s: State): boolean => s.tenure === 'parents' && run.c.parents !== undefined && !s.parents.mother && !s.parents.father;
 /** Out of work to help a parent: no work comes by chance as long as they help one. */
 export const waitsForCare = (s: State): boolean => s.leftForCare && s.status === 'out' && helped(s, 'you') > 0;
 /** Whom this action is for: the parent who needs help and has none, or else one who is helped the other way until now; the mother first. */

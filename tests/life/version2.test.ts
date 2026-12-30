@@ -7,6 +7,7 @@ import { hundred, liveTo, tryAction } from '../../src/life/engine';
 import type { LifeNumber } from '../../src/data/schema';
 import type { ActionId, LifeNumberId } from '../../src/life/numbers';
 import type { Character, Choices, CityWorld, LifeContext, YearRecord } from '../../src/life/types';
+import { oldWords } from './oldWords';
 import { TEST_VALUES } from './testNumbers';
 
 type Three = [number, number, number];
@@ -31,13 +32,17 @@ const contextOf = (f: FutureId, over: Partial<Record<LifeNumberId, Three>> = {})
   dropped: new Set(),
   world: worlds[f],
 });
-const today = ({ parentsAlive, ...c }: Old): Character => ({ ...c, ...(parentsAlive === undefined ? {} : { parents: parentsAlive === 0 ? {} : { mother: 'unknown', father: 'unknown' } }) });
+/**
+ * Whoever lived in the parents' home with neither of them living, which the questions do not allow, lived there as with parents in
+ * version 2. Today that holds for someone who did not say; whoever says so pays what the home costs (played.test.ts).
+ */
+const today = ({ parentsAlive, ...c }: Old): Character => ({ ...c, ...(parentsAlive === undefined || (parentsAlive === 0 && c.home === 'parents') ? {} : { parents: parentsAlive === 0 ? {} : { mother: 'unknown', father: 'unknown' } }) });
 
 const round = (_: string, v: unknown) => (typeof v === 'number' ? Number(v.toPrecision(10)) : v);
 const print = (x: unknown) => createHash('sha256').update(JSON.stringify(x, round)).digest('hex').slice(0, 16);
 /** What version 2 could show: the list of people is new, and empty for someone who has nobody. */
 function asBefore(years: YearRecord[]) {
-  return years.map(({ view: { people, ...view }, ...rest }) => {
+  return oldWords(years, (made.numbers['little.money'] ?? TEST_VALUES['little.money'])[1]).map(({ view: { people, ...view }, ...rest }) => {
     expect(people).toEqual([]);
     expect(view.money.helpPaid ?? 0).toBe(0);
     expect(view.money.childrenCost ?? 0).toBe(0);

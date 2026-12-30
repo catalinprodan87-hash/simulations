@@ -45,7 +45,7 @@ export const LEVEL_WORDS: Record<'family' | 'friends' | 'learning' | 'safety', r
 };
 
 const housing = (view: LifeView) =>
-  view.home.tenure === 'parents'
+  view.home.tenure === 'parents' && !view.home.wasParents
     ? 'What you pay there is part of your basic costs'
     : view.money.income <= 0
     ? 'Nothing comes in to pay for housing'
@@ -74,7 +74,7 @@ export function describe(matter: Matter, view: LifeView): { main: string; detail
     case 'time':
       return { main: `${plain(view.free)} free hours a week` };
     case 'home': {
-      const main = view.home.tenure === 'own' ? 'You own your home' : view.home.tenure === 'loan' ? `${percent(view.home.owned)} of your home is yours` : view.home.tenure === 'parents' ? "You live in your parents' home" : 'You rent';
+      const main = view.home.tenure === 'own' ? 'You own your home' : view.home.tenure === 'loan' ? `${percent(view.home.owned)} of your home is yours` : view.home.wasParents ? "You live in the home that was your parents'" : view.home.tenure === 'parents' ? "You live in your parents' home" : 'You rent';
       return { main, detail: housing(view) };
     }
     case 'health':

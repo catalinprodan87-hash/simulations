@@ -342,10 +342,10 @@ describe('living with parents, and costs that cannot be paid', () => {
   it('the sentence never says that more is missing than the basic costs, and the shortage stays visible', () => {
     const years = live({ pay: 0, work: 'looking', homePay: 1500, savings: 0 }, calm({ 'jobFind.year': 0, 'jobFind.later': 0, 'cost.adult': 380 }));
     const told = texts(years).filter((t) => t.includes('basic costs'));
-    expect(told[0]).toBe('What comes in is not enough: nothing is left for basic costs of about €380 a month.');
+    expect(told[0]).toBe('Over the last year what came in was not enough: nothing was left for basic costs of about €380 a month.');
     years.forEach((r) => expect(r.view.money.left).toBeLessThan(-1800));
     const less = texts(live({ pay: 1000, savings: 0, homePay: 700 }, calm({ 'loan.debtLimit': 0, 'cost.adult': 380, 'cost.energy': 100 }))).filter((t) => t.includes('basic costs'));
-    expect(less).toEqual(['What comes in is not enough: you live on about €180 a month less than basic costs.']);
+    expect(less).toEqual(['Over the last year what came in was not enough: you lived on about €180 a month less than basic costs.']);
   });
 });
 
@@ -432,8 +432,8 @@ describe('smaller rules', () => {
   it('debt is told in one correct sentence', () => {
     const told = [500, 900].flatMap((homePay) => live({ work: 'services', pay: 500, savings: 0, homePay }, calm(), {}, 2030)).flatMap((r) => r.events.filter((e) => e.kind === 'debt').map((e) => e.text));
     expect(told).toHaveLength(2);
-    expect(told[0]).toMatch(/^What comes in is not enough: you live on about €[\d,]+ a month less than basic costs, and you owe about €[\d,]+\.$/);
-    expect(told[1]).toMatch(/^What comes in is not enough: nothing is left for basic costs of about €[\d,]+ a month, and you owe about €[\d,]+\.$/);
+    expect(told[0]).toMatch(/^Over the last year what came in was not enough: you lived on about €[\d,]+ a month less than basic costs, and you now owe about €[\d,]+\.$/);
+    expect(told[1]).toMatch(/^Over the last year what came in was not enough: nothing was left for basic costs of about €[\d,]+ a month, and you now owe about €[\d,]+\.$/);
   });
 
   it('full-time pay never falls below the minimum wage, which grows with average pay', () => {
@@ -470,9 +470,9 @@ describe('smaller rules', () => {
   });
 
   it('someone past retirement age is not told that they reach it', () => {
-    const told = texts(live({ age: 70, pay: 1000 }, calm(), {}, 2027));
-    expect(told).toEqual(['You are past retirement age, and in this model your working life ends now, with a pension of about €450 a month.']);
-    expect(texts(live({ age: 64, gender: 'man', pay: 1000 }, calm(), {}, 2027))).toEqual(['You reach retirement age, and your pension is about €450 a month.']);
+    const told = texts(live({ age: 70, pay: 2400 }, calm(), {}, 2027));
+    expect(told).toEqual(['You are past retirement age, and in this model your working life ends now, with a pension of about €1,080 a month.']);
+    expect(texts(live({ age: 64, gender: 'man', pay: 2400 }, calm(), {}, 2027))).toEqual(['You reach retirement age, and your pension is about €1,080 a month.']);
   });
 
   it('the reason why a man of 45 cannot try for a child names the rule about his partner', () => {

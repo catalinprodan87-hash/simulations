@@ -28,6 +28,7 @@ function homeWords(view: LifeView): string {
     case 'loan': return `live in ${place} ${household(view)}, in a flat you are paying off`;
     case 'own': return `live in ${place} ${household(view)}, in a flat you own`;
     case 'parents': {
+      if (view.home.wasParents) return `live in ${place} ${household(view)}, in the home that was your parents'`;
       const { partner, children } = view.household;
       return `live with ${and(['your parents', ...(partner ? ['your partner'] : []), ...(children.length ? [childrenWords(children.length)] : [])])} in ${place}`;
     }
@@ -47,6 +48,7 @@ export const whoYouAre = (view: LifeView): string => `You are ${view.age}, ${wor
 const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 const STATUS: Record<LifeView['work']['status'], string> = { working: 'you worked', out: 'you were out of work', student: 'you were studying', retired: 'you were retired' };
 const TENURE: Record<LifeView['home']['tenure'], string> = { rent: 'you rented', loan: 'you were paying off a flat', own: 'you owned your home', parents: 'you lived with your parents' };
+const tenureWords = ({ home }: LifeView) => (home.wasParents ? "you lived in the home that was your parents'" : TENURE[home.tenure]);
 const SAME = 'As in 2026';
 
 /** The neighbourhood of the home their "own home" is about: someone abroad may still own one here. */
@@ -72,7 +74,7 @@ export function sinceStart(matter: Matter, now: LifeView, start: LifeView): stri
     case 'home': {
       // Someone who rents as before, but elsewhere, does not live as in 2026.
       const there = homeIn(now) === homeIn(start) ? '' : ` in ${homeIn(start)}`;
-      if (now.home.tenure !== start.home.tenure) return `In 2026 ${TENURE[start.home.tenure]}${there}`;
+      if (tenureWords(now) !== tenureWords(start)) return `In 2026 ${tenureWords(start)}${there}`;
       const owned = now.home.tenure === 'loan' ? moved(now.home.owned, start.home.owned, percent) : SAME;
       return !there ? owned : owned === SAME ? `In 2026${there}` : `${owned},${there}`;
     }
@@ -94,7 +96,7 @@ export function inShort(matter: Matter, view: LifeView): string {
       if (view.work.status === 'retired') return 'Retired';
       return view.work.status === 'out' ? 'Out of work' : `Working, ${percent(view.work.lossRisk ?? 0)} risk`;
     case 'time': return `${plain(view.free)} hours`;
-    case 'home': return { rent: 'Rented', own: 'Owned', loan: `${percent(view.home.owned)} yours`, parents: 'With parents' }[view.home.tenure];
+    case 'home': return { rent: 'Rented', own: 'Owned', loan: `${percent(view.home.owned)} yours`, parents: view.home.wasParents ? "Home that was your parents'" : 'With parents' }[view.home.tenure];
     case 'health': return view.health.ill ? 'Long illness' : 'No long illness';
     default: return describe(matter, view).main;
   }

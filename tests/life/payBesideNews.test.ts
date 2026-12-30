@@ -48,7 +48,7 @@ describe('an income that changes in a year with other news', () => {
     }
     // A partner who loses the job and finds another: the pay stands in that sentence.
     const lost = liveTo({ character: person({ age: 60, work: 'retired', pay: 900, partner: true, partnerPay: 3000, savings: 20_000 }), seed: 'x' }, flatContext({ ...CALM, 'jobLoss.base': 100, 'jobFind.year': 0, 'jobFind.later': 0, 'little.money': 85 }), {}, 2027)[1].events.map((e) => e.text);
-    expect(lost).toEqual(['Your partner loses their job.']);
+    expect(lost).toEqual(['Your partner loses their job.', expect.stringMatching(/^You are now about €\d+ short each month\.$/)]);
     // Finding work, and retiring: that sentence says the new income.
     const later = (kind: string, who: Partial<Character>, over: Parameters<typeof flatContext>[0]) => {
       const years = liveTo({ character: person({ partner: true, partnerPay: 3000, savings: 20_000, ...who }), seed: 'x' }, flatContext({ ...CALM, 'little.money': 85, ...over }), {}, 2032);

@@ -14,6 +14,8 @@
  * 5. Words only: an illness is told by what it takes off the pay, a quiet year names every source of an income that changed, and a sale
  *    names a loan only where there was one.
  *
+ * What played lives of version 3 corrected in the words of a debt, a month that goes short and a pension is put back by oldWords.ts.
+ *
  * Since version 3 partners, children and parents have lives of their own, so only the lives in which there was never anybody
  * are compared: three of the 36. version2.test.ts does the same for 48 more people.
  */
@@ -24,6 +26,7 @@ import { FUTURE_IDS, type FutureId, type LifeNumber } from '../../src/data/schem
 import { liveTo } from '../../src/life/engine';
 import { LIFE_NUMBER_IDS } from '../../src/life/numbers';
 import type { Character, Choices, CityWorld, LifeContext, YearRecord } from '../../src/life/types';
+import { oldWords } from './oldWords';
 import { TEST_VALUES } from './testNumbers';
 
 type Frozen = {
@@ -43,7 +46,7 @@ const numbers = Object.fromEntries(
 
 const round = (_: string, v: unknown) => (typeof v === 'number' ? Number(v.toPrecision(10)) : v);
 function fingerprint(years: YearRecord[]): string {
-  const asBefore = years.map(({ view: { people: _people, ...view }, ...rest }) => ({ view, ...rest })).map((r) => {
+  const asBefore = oldWords(years, Infinity).map(({ view: { people: _people, ...view }, ...rest }) => ({ view, ...rest })).map((r) => {
     const { place: _place, worth: _worth, cheaper: _cheaper, owed: _owed, ...home } = r.view.home;
     // The sentence about an income that changes beside other news is new; it changes nothing in the life.
     return { ...r, events: r.events.filter((e) => e.kind !== 'income'), view: { ...r.view, home } };

@@ -111,7 +111,7 @@ describe('a partner', () => {
 describe('children', () => {
   it('reach the ages of kindergarten, school and high school, and nobody is said to go there', () => {
     const years = live({ children: [1] }, calm());
-    expect(texts(years, 'schoolStage')).toEqual(['2028 Your child reaches the age of kindergarten.', '2031 Your child reaches the age of school.', '2040 Your child reaches the age of high school.']);
+    expect(texts(years, 'schoolStage')).toEqual(['2028 Your child reaches the age of kindergarten.', '2031 Your child reaches the age of school.', '2032 Your child turns 7, and you have about 16 more free hours a week, because children take less care from that age on.', '2040 Your child reaches the age of high school.']);
     expect(years.map((r) => r.view.people[0].does)).toEqual(['small', 'small', ...Array(3).fill('kindergarten'), ...Array(10).fill('school')]);
     expect(texts(live({ children: [5, 14] }, calm(), {}, 2027), 'schoolStage')).toEqual(['2027 One of your children reaches the age of school.', '2027 One of your children reaches the age of high school.']);
     expect(texts(live({ children: [2, 2] }, calm(), {}, 2027), 'schoolStage')).toEqual(['2027 Your children reach the age of kindergarten.']);
@@ -132,6 +132,7 @@ describe('children', () => {
     expect(years.map((r) => r.view.people[0].does)).toEqual(['school', 'school', 'student', 'student', 'working', 'working']);
     expect(years.map((r) => Math.round(r.view.money.childrenCost ?? 0))).toEqual([120, 120, 320, 320, -80, -80]);
     expect(texts(years).filter((t) => /child/.test(t))).toEqual([
+      '2027 Your child turns 18, and you have about 9 more free hours a week, because no hours of care are counted from that age on.',
       '2028 Your child goes on to study, and your costs go up by about €200 a month.', '2030 Your child ends their studies and starts work, and your costs go down by about €400 a month.',
     ]);
     const out = live({ children: [18] }, calm({ 'grown.study': 0, 'grown.work19to24': 0, 'cost.adult': 400, 'cost.child': 30, 'cost.secondAdult': 60 }), {}, 2027);

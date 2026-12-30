@@ -57,6 +57,15 @@ export function actionTitle(id: ActionId, view: LifeView): string {
   }
 }
 
+/** A partner whose work a move ends. */
+export const partnerWorks = (view: LifeView): boolean => view.people.some((p) => p.role === 'partner' && p.does === 'working');
+/** ", your job and your partner's here": the work that a move abroad or back leaves behind. */
+function jobsLeft(view: LifeView, where: 'here' | 'there'): string {
+  const mine = view.work.status === 'working';
+  const theirs = partnerWorks(view);
+  return mine && theirs ? `, your job and your partner's ${where}` : mine ? `, your job ${where}` : theirs ? `, your partner's job ${where}` : '';
+}
+
 type Said = { text: string; refs: Ref[] };
 
 /** What it costs in money, time, risk or closeness. */
@@ -125,16 +134,16 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
       );
     case 'abroad': {
       const { status, chance } = view.work;
-      const works = status === 'student' || status === 'working' || (status === 'out' && chance !== 0);
+      const works = status === 'student' || status === 'working' || (status === 'out' && chance !== 0) || partnerWorks(view);
       const owner = view.home.tenure === 'own' || view.home.tenure === 'loan';
       const letting = (usualRent(ctx, place, view.year) * n('act.abroad.letFlat')) / 100;
       return said(
-        `About ${eur(n('act.abroad.cost'))} to move${status === 'working' ? ', your job here' : ''}, and distance from family and friends; ${works ? `${outOf('act.abroad.job')} have work there within the first months, ` : ''}basic costs there are about ${plain(n('act.abroad.living'))} times as high, and housing, often shared or smaller, costs about ${plain(n('act.abroad.rent'))} times the average rent here${owner ? `, while letting your flat here brings in about ${eur(letting)} a month on average and its costs go on` : ''}.`,
+        `About ${eur(n('act.abroad.cost'))} to move${jobsLeft(view, 'here')}, and distance from family and friends; ${works ? `${outOf('act.abroad.job')} have work there within the first months, ` : ''}basic costs there are about ${plain(n('act.abroad.living'))} times as high, and housing, often shared or smaller, costs about ${plain(n('act.abroad.rent'))} times the average rent here${owner ? `, while letting your flat here brings in about ${eur(letting)} a month on average and its costs go on` : ''}.`,
         'act.abroad.cost', ...(works ? (['act.abroad.job'] as const) : []), 'act.abroad.living', 'act.abroad.rent', ...(owner ? (['act.abroad.letFlat', `rent.${place}`] as const) : []), 'family.abroad', 'friends.abroad',
       );
     }
     case 'back':
-      return said(`About ${eur(n('act.back.cost'))}${view.work.status === 'working' ? ', and your job there' : ''}.`, 'act.back.cost', 'act.back.pay', 'jobFind.year');
+      return said(`About ${eur(n('act.back.cost'))}${jobsLeft(view, 'there').replace(', ', ', and ')}.`, 'act.back.cost', 'act.back.pay', 'jobFind.year');
     case 'hobby':
       return said(`About ${eur(n('act.hobby.cost'))} and ${plain(n('act.hobby.hours'))} hours a week of your free time for a year; ${outOf('act.hobby.keepsUp')} keep it up.`, 'act.hobby.cost', 'act.hobby.hours', 'act.hobby.keepsUp');
     case 'care': {
@@ -264,6 +273,7 @@ export function actionWhy(id: ActionId, view: LifeView, ctx: LifeContext, year: 
       // Without the children's part: those costs go on after a move. A budget lowers both parts alike.
       const { living, maintenanceOut = 0, helpPaid = 0, childrenCost = 0, studyCost = 0 } = view.money;
       const cost = living - maintenanceOut - helpPaid - childrenCost - studyCost;
+      if (view.home.wasParents) return said(`Living in the home that was your parents' costs you about ${eur(cost + view.money.home + view.money.energy)} a month.`, numbers('cost.ownHome', 'cost.energy', 'cost.adult'));
       return said(`Living with your parents costs you about ${eur(cost)} a month.`, numbers('cost.withParents'));
     }
     case 'insulate':

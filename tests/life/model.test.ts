@@ -229,7 +229,8 @@ describe('a working life', () => {
   it('an illness can end it, and it does not come back', () => {
     const ctx = flatContext({ ...CALM, 'illness.30to44': 100, 'illness.stopWork': 100 });
     const years = liveTo({ character: person(), seed: 'a' }, ctx, {}, 2040);
-    expect(kinds(years[1].events)).toEqual(['ill', 'stoppedWork']);
+    // The month goes short with it.
+    expect(kinds(years[1].events)).toEqual(['ill', 'stoppedWork', 'balance']);
     years.slice(1).forEach((r) => expect([r.view.work.status, score('work', r.view)]).toEqual(['out', 0]));
   });
 
