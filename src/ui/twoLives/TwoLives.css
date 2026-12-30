@@ -37,6 +37,8 @@
   max-width: 54rem;
   margin: 0 auto;
   padding: 14px var(--gutter) 32px;
+  /* On its side, a phone's camera sits in the edge of the screen. */
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
   overflow-wrap: anywhere;
 }
 
@@ -154,7 +156,7 @@
 
 .two__result {
   outline: none;
-  scroll-margin-block: 8px 9rem;
+  scroll-margin-block: 8px calc(10rem + env(safe-area-inset-bottom)); /* clear of the row that stays at the bottom */
 }
 
 .two__outcomes {
@@ -247,16 +249,6 @@
   background: var(--ink);
 }
 
-.two__foot--stays {
-  position: sticky;
-  bottom: 0;
-}
-
-/* Three wishes under each other would hide the text they are about, so then they wait at its end. */
-.two__foot--stays:has(.two__wish) {
-  position: static;
-}
-
 .two__foot {
   display: flex;
   flex-wrap: wrap;
@@ -265,6 +257,13 @@
   gap: 4px 12px;
   padding: 8px 0;
   background: var(--paper);
+}
+
+/* Three wishes under each other would hide the text they are about, so they stay only where they fit beside each other (below). */
+.two__foot--always {
+  position: sticky;
+  bottom: 0;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom));
 }
 
 .two__wish {
@@ -363,14 +362,19 @@
   cursor: pointer;
 }
 
+.two__numbers {
+  overflow-x: auto;
+}
+
 .two__numbers table {
+  overflow-wrap: normal; /* numbers stay whole */
   border-collapse: collapse;
   font-size: var(--step--1);
   font-variant-numeric: tabular-nums;
 }
 
 .two__numbers :is(th, td) {
-  padding: 4px 20px 4px 0;
+  padding: 4px 12px 4px 0;
   border-bottom: 1px solid var(--soft);
   text-align: right;
 }
@@ -407,6 +411,7 @@
 }
 
 .two .two__restart {
+  max-width: none;
   display: block;
   width: 100%;
   margin: 32px 0 8px;
@@ -418,8 +423,10 @@
 
 /* In rem of the reader's own text size: three short buttons fit beside each other only when the text is not enlarged. */
 @container (min-width: 19rem) {
-  .two__foot--stays:has(.two__wish) {
+  .two__foot--wish {
     position: sticky;
+    bottom: 0;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
   }
 
   .two__wish {
@@ -433,6 +440,7 @@
   .two .two__wish button {
     padding-inline: 2px;
     text-align: center;
+    white-space: nowrap; /* the longest one takes more of the width, not a second line */
   }
 }
 
@@ -457,6 +465,37 @@
   .two__bars {
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
+  }
+}
+
+/* The browser drops fills here: edges and system colours draw the bars, the marks and the pressed buttons. */
+@media (forced-colors: active) {
+  .two__track,
+  .two__progress i {
+    border: 1px solid ButtonText;
+  }
+
+  .two__track i,
+  .two__track::after,
+  .two__progress i[data-on='true'] {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+
+  .two__track::after {
+    background: ButtonText;
+  }
+
+  .two__outcome {
+    border: 1px solid CanvasText;
+  }
+
+  .two button[aria-pressed='true'],
+  .two button[aria-pressed='true']:hover {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
   }
 }
 

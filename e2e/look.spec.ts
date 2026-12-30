@@ -32,10 +32,12 @@ const SCREENS: Screen[] = [
     h1: 'Simulations',
     styles: [['.home__card--live', 'backgroundColor', ...surface], ...inkEdge('.home__card--live')],
     ready: async (page) => {
-      const card = page.locator('.home__card--live');
+      const cards = page.locator('.home__card--live');
+      await expect(cards).toHaveCount(2);
       const list = (await page.locator('.home__cards').boundingBox())!;
       const phone = (page.viewportSize()?.width ?? 0) < 768;
-      expect((await card.boundingBox())!.width).toBeGreaterThan(list.width * (phone ? 0.99 : 0.6));
+      // Under each other on a phone; side by side and equally wide on a computer.
+      for (const card of await cards.all()) expect((await card.boundingBox())!.width).toBeGreaterThan(list.width * (phone ? 0.99 : 0.48));
     },
   },
   { name: 'entry', url: SIM, h1: 'Mankind 2040', styles: [[".band__link[data-tone='1']", 'backgroundColor', ...fill(1)], ['.entry__lede', 'color', ...mute], ['.entry__live', 'backgroundColor', ...you], ['.entry__live', 'color', ...onYou]], ready: (page) => expect(page.locator('.band__link')).toHaveCount(3) },

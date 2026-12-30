@@ -6,7 +6,7 @@ import { LAST_AGE, type PlaceKey } from '../../twoLives/schema';
 import { Gap } from './Gap';
 import { LifeChart } from './LifeChart';
 import { Scenes } from './Scenes';
-import { Links, both, once, PLACE_NAMES } from './shared';
+import { Links, both, PLACE_NAMES } from './shared';
 import { useGame } from './TwoLives';
 
 const CHOICES: [Chosen, string][] = [['village', 'The village'], ['bucharest', 'Bucharest'], ['between', 'Something in between']];
@@ -68,7 +68,7 @@ export function End() {
                 </div>
               ))}
             </section>
-            <button type="button" className="two__go two__restart" onClick={once(() => act({ do: 'restart', seed: newSeed() }))}>Live again</button>
+            <button type="button" className="two__go two__restart" onClick={() => act({ do: 'restart', seed: newSeed() })}>Live again</button>
           </>
         )}
         <Links />

@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { playLife, type Answer } from '../../twoLives/life';
 import { changedMoments, wishedAnswers } from '../../twoLives/play';
 import { Scenes } from './Scenes';
-import { Foot, Links, Outcomes, asYou, both, once, titleOf } from './shared';
+import { Foot, Links, Outcomes, asYou, both, titleOf } from './shared';
 import { useGame } from './TwoLives';
 
 /** One moment you wished you had answered differently: what happened, and what would have. */
@@ -28,8 +28,8 @@ export function Again() {
             <Outcomes heading="h3" texts={both((p) => life[p][at].outcome.text)} />
           </section>
         ))}
-        <Foot stays>
-          <button type="button" className="two__go" onClick={once(() => act({ do: 'next' }))}>
+        <Foot stays="always">
+          <button type="button" className="two__go" onClick={() => act({ do: 'next' })}>
             {play.at === changed.length - 1 ? 'See the life you wished for' : 'Next'}
           </button>
         </Foot>

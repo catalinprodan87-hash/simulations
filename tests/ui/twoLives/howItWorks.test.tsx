@@ -23,6 +23,16 @@ describe('How this works, with the real data', () => {
     expect(screen.getByText(/No line is a forecast of your life\./)).toBeInTheDocument();
   });
 
+  it('does not present what we invented or assumed as found by a study', async () => {
+    await openGame(real, '/about');
+    expect(screen.getByText(/because we invented it with closer neighbours/)).toBeInTheDocument();
+    expect(screen.getByText(/How far a good and a bad outcome lie apart, and most of the chances, are assumed/)).toBeInTheDocument();
+    expect(screen.queryByText(/size of every effect/)).toBeNull();
+    // and it is so
+    const chances = real.moments.flatMap((m) => m.options.flatMap((o) => [o.village, o.bucharest])).map((cell) => cell.outcomes.some((o) => o.assumptions.includes('a-spread')));
+    expect(chances.filter(Boolean).length).toBeGreaterThan(chances.length / 2);
+  });
+
   it('lists every source as a link and every assumption with its reasoning', async () => {
     await openGame(real, '/about');
     const sources = within(screen.getByRole('region', { name: 'What is sourced' }));
@@ -40,7 +50,7 @@ describe('How this works, with the real data', () => {
     const report = fs.readFileSync(path.join(root, 'docs/two-lives/report.md'), 'utf8');
     const averages = (start: string) => report.split('\n').find((l) => l.startsWith(`| ${start} |`))!.split('|').slice(-3, -1).map((c) => c.trim());
     const rows = within(screen.getByRole('table', { name: /average level/i })).getAllByRole('row').slice(1);
-    expect(rows.map((r) => within(r).getAllByRole('cell').map((c) => c.textContent))).toEqual([averages('As in the game'), averages('As measured, without equal income')]);
+    expect(rows.map((r) => within(r).getAllByRole('cell').map((c) => c.textContent))).toEqual([averages('As in the game'), averages('Without closer neighbours in the village'), averages('As measured, without equal income')]);
   });
 
   it('opens every moment with all its outcomes, their chances, notes and sources', async () => {

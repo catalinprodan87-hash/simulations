@@ -2,11 +2,26 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { lifeAverage, lifeLine, playLife, type Answer } from '../../src/twoLives/life';
 import { LifeFileSchema, PLACES } from '../../src/twoLives/schema';
 
-const { moments } = LifeFileSchema.parse(JSON.parse(fs.readFileSync(path.join(__dirname, '../../public/simulations/two-lives/life.json'), 'utf8')));
+const file = LifeFileSchema.parse(JSON.parse(fs.readFileSync(path.join(__dirname, '../../public/simulations/two-lives/life.json'), 'utf8')));
+const { moments } = file;
 const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
 const longest = (texts: string[]) => Math.max(...texts.map(words));
+
+describe('what the screens say about every life', () => {
+  it('the two places lie almost on top of each other, and at equal income the village is a little ahead', () => {
+    const data = { ...file, sources: [], assumptions: [] };
+    for (let answers = 0; answers < 2 ** moments.length; answers++) {
+      const life = playLife(data, moments.map((_, i) => ((answers >> i) & 1) as Answer), `seed ${answers}`);
+      const [village, bucharest] = PLACES.map((p) => lifeLine(data, life, p));
+      for (const [i, { value }] of village.entries()) expect(Math.abs(value - bucharest[i].value)).toBeLessThan(1);
+      const ahead = lifeAverage(village) - lifeAverage(bucharest);
+      expect(ahead).toBeGreaterThan(0);
+    }
+  });
+});
 
 describe('the texts of the eleven moments', () => {
   it('can be read in about four minutes, whatever you answer', () => {

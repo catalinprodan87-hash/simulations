@@ -9,7 +9,7 @@ import { Again } from './Again';
 import { End } from './End';
 import { HowItWorks } from './HowItWorks';
 import { Moment } from './Moment';
-import { useFocusOn } from './shared';
+import { useFocusOn, useOneTapAScreen } from './shared';
 import { Waiting } from './Waiting';
 import './TwoLives.css';
 
@@ -29,11 +29,15 @@ const SCREENS: Record<Play['stage'], ComponentType> = { life: Moment, end: End, 
 function GameScreens({ data }: { data: TwoLivesData }) {
   const [play, act] = useReducer((p: Play, a: Action) => reducePlay(data, p, a), undefined, () => newPlay(newSeed()));
   const reading = useMatch('/sim/two-lives/about');
-  useFocusOn(`${play.stage} ${play.at} ${play.shown}`);
+  const at = `${play.stage} ${play.at} ${play.shown}`;
+  useFocusOn(at);
+  const onlyOneTap = useOneTapAScreen(`${at} ${!!reading}`);
   const Screen = reading ? HowItWorks : SCREENS[play.stage];
   return (
     <GameContext.Provider value={{ data, play, act }}>
-      <Screen />
+      <div className="two__game" onClickCapture={onlyOneTap}>
+        <Screen />
+      </div>
     </GameContext.Provider>
   );
 }

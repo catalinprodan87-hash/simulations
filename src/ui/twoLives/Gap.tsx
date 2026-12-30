@@ -1,6 +1,5 @@
 import { countWishes } from '../../twoLives/play';
 import { MOMENTS } from '../../twoLives/schema';
-import { once } from './shared';
 import { useGame } from './TwoLives';
 
 const ASKED = MOMENTS.filter(([, , kind]) => kind === 'unsaid').length;
@@ -21,7 +20,7 @@ export function Gap() {
       <h2>What you would do, and what you wish</h2>
       <p>{gapText(other, unsure)}</p>
       {other > 0 && (
-        <button type="button" className="two__wished" onClick={once(() => act({ do: 'liveWished' }))}>Live the life you wished for</button>
+        <button type="button" className="two__wished" onClick={() => act({ do: 'liveWished' })}>Live the life you wished for</button>
       )}
     </section>
   );

@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, createEvent, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { vi } from 'vitest';
 import { App } from '../../../src/App';
 import { clearTwoLivesCache } from '../../../src/twoLives/load';
@@ -77,27 +77,54 @@ describe('the moments', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveFocus();
   });
 
-  it('the second click of a double click does nothing', async () => {
-    await openGame();
-    playTo('sad');
-    fireEvent.click(screen.getByRole('button', { name: 'sad answer 1' }), { detail: 1 });
-    fireEvent.click(screen.getByRole('button', { name: 'The other one' }), { detail: 2 });
-    expect(title()).toBe('At 16, sad title');
-    expect(screen.getByText('You chose: sad answer 1.')).toBeInTheDocument();
-  });
-
-  it('two quick but separate taps in the same place both count', async () => {
-    await openGame();
-    const clock = vi.spyOn(performance, 'now');
-    const tap = (name: string, detail: number, at: number) => {
-      clock.mockReturnValue(at);
-      fireEvent.click(screen.getByRole('button', { name }), { detail });
+  describe('a double tap', () => {
+    /** One tap by hand: where and when (in milliseconds) it lands. Safari on a phone counts every tap as the first (detail 1). */
+    const tap = (target: HTMLElement, at: number, { x = 100, y = 600, detail = 1 } = {}) => {
+      const event = createEvent.click(target, { detail, clientX: x, clientY: y });
+      Object.defineProperty(event, 'timeStamp', { value: at });
+      fireEvent(target, event);
+      return event;
     };
-    tap('born answer 1', 1, 1000);
-    tap('Next', 2, 1200); // too soon: the second half of a double tap
-    expect(title()).toBe('born title');
-    tap('Next', 2, 1400);
-    expect(title()).toBe('At 7, afternoon title');
+    const button = (name: string) => screen.getByRole('button', { name });
+
+    it.each([1, 2])('does not press what appears under the finger (the browser counts it as tap %i)', async (detail) => {
+      await openGame();
+      playTo('sad');
+      tap(button('sad answer 1'), 1000);
+      tap(button('The other one'), 1120, { x: 104, y: 596, detail });
+      expect(title()).toBe('At 16, sad title');
+      expect(screen.getByText('You chose: sad answer 1.')).toBeInTheDocument();
+    });
+
+    it('does not leave the game by a link that appears there', async () => {
+      await openGame();
+      press('born answer 1');
+      tap(button('Next'), 1000);
+      expect(tap(screen.getByRole('link', { name: 'Back to all simulations' }), 1060).defaultPrevented).toBe(true);
+      expect(title()).toBe('At 7, afternoon title');
+    });
+
+    it('does not choose a life at the end', async () => {
+      await openGame();
+      playTo('partner');
+      press('partner answer 1');
+      tap(button('See both lives'), 1000);
+      tap(button('Bucharest'), 1060);
+      expect(button('Bucharest')).toHaveAttribute('aria-pressed', 'false');
+    });
+
+    it('is not what two separate taps are: later, elsewhere, or by keyboard', async () => {
+      await openGame();
+      tap(button('born answer 1'), 1000);
+      tap(button('Next'), 1400);
+      expect(title()).toBe('At 7, afternoon title');
+      tap(button('afternoon answer 1'), 2000, { y: 300 });
+      tap(button('Next'), 2100, { y: 600 });
+      expect(title()).toBe('At 16, sad title');
+      tap(button('sad answer 1'), 3000, { x: 0, y: 0, detail: 0 });
+      tap(button('The same'), 3100, { x: 0, y: 0, detail: 0 });
+      expect(title()).toBe('At 26, work title');
+    });
   });
 
   it('shows what to do in real life under every outcome of the moment that has it, and nowhere else', async () => {

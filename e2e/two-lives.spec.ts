@@ -37,14 +37,19 @@ const LIFE: [title: RegExp, answer: string, wish?: string][] = [
   [/^At 68,/, 'Let people in'],
 ];
 
-/** Plays from birth to the moment that starts so; without one, to the end. */
-async function playTo(page: Page, stop?: RegExp) {
-  for (const [name, answer, wish] of LIFE) {
+/** Plays the moments from one index to another; without the second, to the end. */
+async function playFrom(page: Page, from: number, to = LIFE.length) {
+  for (const [name, answer, wish] of LIFE.slice(from, to)) {
     await expect(title(page)).toHaveText(name);
-    if (stop && String(stop) === String(name)) return;
     await press(page, answer);
     await press(page, wish ?? /^(Next|See both lives)$/);
   }
+}
+
+/** Plays from birth to the moment that starts so; without one, to the end. */
+async function playTo(page: Page, stop?: RegExp) {
+  await playFrom(page, 0, stop && LIFE.findIndex(([name]) => String(name) === String(stop)));
+  if (stop) await expect(title(page)).toHaveText(stop);
 }
 
 async function expectGoodScreen(page: Page) {
@@ -200,15 +205,70 @@ for (const [name, size, large] of [['a small phone', { width: 375, height: 667 }
   });
 }
 
-test('a double tap on an answer gives one answer and no wish', async ({ page }) => {
+/** Two taps by hand on this button, 60 ms apart; says what lies under the finger after the first. */
+async function doubleTap(page: Page, name: string) {
+  const target = button(page, name);
+  await target.scrollIntoViewIfNeeded();
+  const box = (await target.boundingBox())!;
+  const spot = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  await page.waitForTimeout(350); // not the second tap of what was pressed before
+  await page.touchscreen.tap(spot.x, spot.y);
+  const under = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('a, button')?.textContent, spot);
+  await page.waitForTimeout(60);
+  await page.touchscreen.tap(spot.x, spot.y);
+  return under;
+}
+
+test('a double tap presses one button, not the one that appears under the finger', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'desktop', 'taps need a touch screen');
   await open(page);
-  await playTo(page, /^At 16,/);
-  const box = (await button(page, 'Keep it to yourself').boundingBox())!;
-  await page.mouse.dblclick(box.x + 40, box.y + box.height / 2);
-  await expect(title(page)).toHaveText(/^At 16,/);
-  await expect(page.getByText('You chose: keep it to yourself.')).toBeVisible();
-  await press(page, 'Go back one step');
-  await expect(button(page, 'Tell someone')).toBeVisible();
+  await press(page, 'I need my own space');
+  expect(await doubleTap(page, 'Next')).toBe('Back to all simulations');
+  await expect(title(page)).toHaveText(/^At 7,/);
+
+  await playFrom(page, 1, 8);
+  await page.setViewportSize({ width: 375, height: 553 });
+  expect(await doubleTap(page, 'Leave it unsaid')).toBe('The other one');
+  await expect(title(page)).toHaveText(/^At 47,/);
+  await expect(page.getByText('You chose: leave it unsaid.')).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 812 });
+  await press(page, 'The same');
+  await playFrom(page, 9, 10);
+  await press(page, 'Let people in');
+  expect(await doubleTap(page, 'See both lives')).toBe('The village');
+  await expect(title(page)).toHaveText('You lived to 80. Twice.');
+  await expect(page.locator('[aria-pressed="true"]')).toHaveCount(0);
+});
+
+for (const width of [360, 375]) {
+  test(`on a phone ${width} px wide, the row at the bottom leaves every last line readable`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'desktop', 'a phone case');
+    await page.setViewportSize({ width, height: 640 });
+    await open(page);
+    for (const [name, answer, wish] of LIFE) {
+      await expect(title(page)).toHaveText(name);
+      await press(page, answer);
+      const room = await page.evaluate(() => {
+        const text = [...document.querySelectorAll('.two__outcome p, .two__care')].at(-1)!.getBoundingClientRect().bottom;
+        return document.querySelector('.two__foot')!.getBoundingClientRect().top - text;
+      });
+      expect(room, `after "${answer}"`).toBeGreaterThanOrEqual(0);
+      await press(page, wish ?? /^(Next|See both lives)$/);
+    }
+  });
+}
+
+test('with forced colours, the bars and what you chose can still be seen', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await open(page);
+  await press(page, 'I need my own space');
+  const colour = (selector: string) => page.locator(selector).first().evaluate((el) => getComputedStyle(el).backgroundColor);
+  expect(await colour('.two__track i')).not.toBe(await colour('.two__track'));
+  await press(page, 'Next');
+  await playFrom(page, 1);
+  await press(page, 'Bucharest');
+  expect(await colour('.two__choice [aria-pressed="true"]')).not.toBe(await colour('.two__choice [aria-pressed="false"]'));
 });
 
 test('another page and back keeps the life; a reload starts a new one', async ({ page }) => {

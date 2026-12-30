@@ -4,7 +4,7 @@ import type { Wish } from '../../twoLives/play';
 import type { Levels, PlaceKey } from '../../twoLives/schema';
 import { Bars } from './Bars';
 import { Scenes } from './Scenes';
-import { Foot, Links, Outcomes, RESULT, asYou, both, once, titleOf } from './shared';
+import { Foot, Links, Outcomes, RESULT, asYou, both, titleOf } from './shared';
 import { useGame } from './TwoLives';
 
 const WISHES: [Wish, string][] = [['same', 'The same'], ['other', 'The other one'], ['unsure', 'Not sure']];
@@ -50,7 +50,7 @@ export function Moment() {
             {moment.kind !== 'setting' && <p className="two__ask">What would you really do?</p>}
             <div className="two__answers">
               {moment.options.map((option, i) => (
-                <button key={option.label} type="button" onClick={once(() => act({ do: 'answer', answer: i as Answer }))}>
+                <button key={option.label} type="button" onClick={() => act({ do: 'answer', answer: i as Answer })}>
                   {option.label}
                 </button>
               ))}
@@ -60,18 +60,18 @@ export function Moment() {
         )}
 
         {play.answers.length > 0 && (
-          <Foot stays={play.shown}>
+          <Foot stays={!play.shown ? undefined : moment.kind === 'unsaid' ? 'wish' : 'always'}>
             {play.shown && moment.kind === 'unsaid' && (
               <div className="two__wish" role="group" aria-labelledby="two-wish">
                 <p id="two-wish">And what do you wish you would do?</p>
                 {WISHES.map(([wish, label]) => (
-                  <button key={wish} type="button" onClick={once(() => act({ do: 'wish', wish }))}>{label}</button>
+                  <button key={wish} type="button" onClick={() => act({ do: 'wish', wish })}>{label}</button>
                 ))}
               </div>
             )}
-            <button type="button" className="two__quiet" onClick={once(() => act({ do: 'back' }))}>Go back one step</button>
+            <button type="button" className="two__quiet" onClick={() => act({ do: 'back' })}>Go back one step</button>
             {play.shown && moment.kind !== 'unsaid' && (
-              <button type="button" className="two__go" onClick={once(() => act({ do: 'next' }))}>{last ? 'See both lives' : 'Next'}</button>
+              <button type="button" className="two__go" onClick={() => act({ do: 'next' })}>{last ? 'See both lives' : 'Next'}</button>
             )}
           </Foot>
         )}

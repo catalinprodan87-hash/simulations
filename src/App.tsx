@@ -162,8 +162,8 @@ export function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/sim/two-lives" element={<TwoLivesRoute />}>
-            <Route index />
-            <Route path="about" />
+            <Route index element={null} />
+            <Route path="about" element={null} />
           </Route>
           <Route path="/sim/:id" element={<Simulation />}>
             <Route index element={<SimEntry />} />

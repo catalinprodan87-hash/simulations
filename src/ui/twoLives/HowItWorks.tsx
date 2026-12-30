@@ -12,8 +12,9 @@ import { useGame } from './TwoLives';
 
 /** The average level of a whole life over all combinations of answers, from docs/two-lives/report.md. A test compares them. */
 const AVERAGES = [
-  { start: 'With the same income in both places, as in the game', village: '49.68', bucharest: '49.51' },
-  { start: 'With incomes as they are in Romania', village: '49.54', bucharest: '49.71' },
+  { start: 'The same income in both places, as in the game', village: '49.68', bucharest: '49.51' },
+  { start: 'The same income, but no closer neighbours in the village', village: '49.54', bucharest: '49.54' },
+  { start: 'Incomes as they are in Romania', village: '49.54', bucharest: '49.71' },
 ];
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -66,7 +67,7 @@ export function HowItWorks() {
       <Section id="how-counted" title="How a life is counted">
         <ul className="two__rules">
           <li>50 is the average adult in Romania. 10 points is the usual distance between one person and that average. The bars run from {SCALE.min} to {SCALE.max}.</li>
-          <li>Every answer can turn out worse or better, each with its own chance. The studies set the average; the luck of your life decides which one happens.</li>
+          <li>Every answer can turn out worse or better, each with its own chance. The studies, or an assumption where there are none, set the average; the luck of your life decides which one happens.</li>
           <li>The luck is the same in both places. An answer you keep keeps its luck in the life you wished for. The other answer has luck of its own.</li>
           <li>An effect is whole at its moment and then fades. Most of them leave a fifth behind.</li>
           <li>People or space is different: your answer at birth holds until 40, and your answer at 40 holds from then on.</li>
@@ -76,11 +77,11 @@ export function HowItWorks() {
       </Section>
 
       <Section id="how-places" title="Which place is better">
-        <p>The evidence does not say. The game gives both places the same income, so that it compares places and not money. Then the village comes out slightly ahead. With incomes as they are, Bucharest does. Either way the difference is less than a fifth of a point.</p>
+        <p>The evidence does not say. The game gives both places the same income, so that it compares places and not money. Then the village comes out slightly ahead in every life, because we invented it with closer neighbours. Without them the two averages are the same. With incomes as they are, Bucharest comes out slightly ahead. In each case the averages differ by less than a fifth of a point.</p>
         <table className="two__compared">
           <caption>The average level over a whole life, for all possible answers</caption>
           <thead>
-            <tr><th scope="col">Income</th><th scope="col">Village</th><th scope="col">Bucharest</th></tr>
+            <tr><th scope="col">Both lives start with</th><th scope="col">Village</th><th scope="col">Bucharest</th></tr>
           </thead>
           <tbody>
             {AVERAGES.map((row) => (
@@ -138,7 +139,7 @@ export function HowItWorks() {
       </Section>
 
       <Section id="how-sourced" title="What is sourced">
-        <p>The size of every effect comes from these studies and statistics. Many studies were made in other countries, and most of them show what goes together, not what causes what.</p>
+        <p>The averages come from these studies and statistics, where we found any. How far a good and a bad outcome lie apart, and most of the chances, are assumed: see “What is assumed”. Many studies were made in other countries, and most of them show what goes together, not what causes what.</p>
         <ul className="about__list">
           {data.sources.map((s) => (
             <li key={s.id} className="about__source">

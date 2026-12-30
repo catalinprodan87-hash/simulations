@@ -75,11 +75,48 @@ describe('the chart of both lives', () => {
   });
 
   it('says so when the two lines lie over each other', () => {
-    const same = 'The two lines lie almost on top of each other: in this life, the place made little difference.';
+    const same = 'The two lines lie almost on top of each other. That is so in every life here: the studies we found show little difference between the two places.';
     const { rerender } = render(<LifeChart lines={{ village: flat(50.5), bucharest: flat(50) }} />);
     expect(screen.getByText(same)).toBeInTheDocument();
     rerender(<LifeChart lines={{ village: flat(52), bucharest: flat(50) }} />);
     expect(screen.queryByText(same)).toBeNull();
+  });
+
+  it('beside the life you lived first, gives the numbers of both', () => {
+    render(<LifeChart lines={{ village: flat(51.6), bucharest: flat(48) }} first={{ village: flat(49), bucharest: flat(47) }} />);
+    expect(screen.getByRole('img')).toHaveAccessibleName(
+      'Line chart from birth to 80. At 80 the village stands at 51.5 and Bucharest at 48. In the life you lived first, the village stood at 49 and Bucharest at 47. 50 is the average adult in Romania.',
+    );
+    expect([...document.querySelectorAll('thead th')].map((h) => h.textContent)).toEqual(['Age', 'Village', 'Bucharest', 'Village, first life', 'Bucharest, first life']);
+    expect([...document.querySelectorAll('tbody tr:first-child > *')].map((c) => c.textContent)).toEqual(['0', '51.5', '48', '49', '47']);
+    expect(screen.getByText(/Dashed: the life you lived first\./)).toBeInTheDocument();
+  });
+
+  it.each([[50, 'This life gives the same line as the first one.'], [50.1, 'This life gives almost the same line as the first one.']])(
+    'promises no dashed line where none can be seen (first life at %d)',
+    (first, says) => {
+      const { container } = render(<LifeChart lines={{ village: flat(50), bucharest: flat(50) }} first={{ village: flat(first), bucharest: flat(first) }} />);
+      expect(screen.getByText(new RegExp(says))).toBeInTheDocument();
+      expect(screen.queryByText(/Dashed/)).toBeNull();
+      expect(container.querySelector('.two__line--first')).toBeNull();
+    },
+  );
+
+  it('shows its scale, so that you can see how large a change is', () => {
+    const { container, rerender } = render(<LifeChart lines={{ village: flat(52), bucharest: flat(50) }} />);
+    const scale = () => [...container.querySelectorAll('[data-level]')].map((t) => t.textContent);
+    expect(scale()).toEqual(['50', '55']);
+    rerender(<LifeChart lines={{ village: flat(31), bucharest: flat(62) }} />);
+    expect(scale()).toEqual(['30', '40', '50', '60']);
+  });
+
+  it.each([['16px', ['0', '20', '40', '60', '80']], ['24px', ['0', '40', '80']], ['32px', ['0', '80']]])('writes the ages that fit beside each other when the text is %s', (size, ages) => {
+    document.documentElement.style.fontSize = size;
+    const width = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(343);
+    const { container } = render(<LifeChart lines={{ village: flat(52), bucharest: flat(50) }} />);
+    expect([...container.querySelectorAll('[data-age]')].map((t) => t.textContent)).toEqual(ages);
+    width.mockRestore();
+    document.documentElement.style.fontSize = '';
   });
 
   it('the names at the ends of the lines never overlap', () => {

@@ -16,17 +16,28 @@ export const titleOf = ({ age, title }: Moment) => (age ? `At ${age}, ${title}` 
 /** An answer as it reads after a colon: "tell someone", but "I need my own space". */
 export const asYou = (label: string) => (label.startsWith('I ') ? label : label.charAt(0).toLowerCase() + label.slice(1));
 
-/** A double tap is over in this time, in milliseconds; two taps meant one by one take longer. */
-const DOUBLE_TAP = 300;
-let lastPress = -Infinity;
+/** A double tap is over in this time, in milliseconds, and stays within this many pixels. */
+const DOUBLE_TAP = { time: 300, reach: 40 };
 
-/** For a button that leads to other buttons: the second click of a double click must not press what has just appeared there. */
-export const once = (action: () => void) => (event: MouseEvent) => {
-  const now = performance.now();
-  if (event.detail > 1 && now - lastPress < DOUBLE_TAP) return;
-  lastPress = now;
-  action();
-};
+/**
+ * For the box around all screens: the second click of a double tap must not press what has just appeared under the finger, a link
+ * included. Whether it is the second is told from its time and place, because Safari on a phone counts every tap as the first.
+ * Presses by keyboard (detail 0) always count.
+ */
+export function useOneTapAScreen(screen: string) {
+  const last = useRef({ screen, at: -Infinity, x: 0, y: 0 });
+  return (event: MouseEvent) => {
+    if (event.detail === 0) return;
+    const { timeStamp: at, clientX: x, clientY: y } = event;
+    const before = last.current;
+    if (before.screen !== screen && at - before.at < DOUBLE_TAP.time && Math.hypot(x - before.x, y - before.y) < DOUBLE_TAP.reach) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    last.current = { screen, at, x, y };
+  };
+}
 
 /** What happens in each place, side by side. */
 export function Outcomes({ texts, heading: Heading = 'h2' }: { texts: Record<PlaceKey, string>; heading?: 'h2' | 'h3' }) {
@@ -42,9 +53,10 @@ export function Outcomes({ texts, heading: Heading = 'h2' }: { texts: Record<Pla
   );
 }
 
-/** The row of buttons under a moment. With the way on in it (`stays`), it stays at the bottom of the screen while the text scrolls. */
-export const Foot = ({ stays, children }: { stays: boolean; children: ReactNode }) => (
-  <div className={`two__foot${stays ? ' two__foot--stays' : ''}`}>{children}</div>
+/** The row of buttons under a moment. With the way on in it, it stays at the bottom of the screen while the text scrolls; `wish`: only
+ * where the three wishes fit beside each other. */
+export const Foot = ({ stays, children }: { stays?: 'always' | 'wish'; children: ReactNode }) => (
+  <div className={`two__foot${stays ? ` two__foot--${stays}` : ''}`}>{children}</div>
 );
 
 export const Links = () => (
