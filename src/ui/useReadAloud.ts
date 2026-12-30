@@ -85,7 +85,8 @@ export function useReadAloud(options: ReadAloudOptions) {
 
   // Speech runs only while it is wanted and the tab is showing; every other case ends the effect, and its cleanup cancels the
   // speech. `live` ignores events from an utterance we cancelled ourselves (Chrome reports those as errors).
-  const speakNow = active && supported && !tabHidden;
+  const voice = latest.current.pick(ranked, chosen, failed);
+  const speakNow = active && supported && !tabHidden && (!needsVoice || !!voice);
   // Turning it on is a user gesture, and iOS only speaks inside one: that first speak is synchronous. Every other run waits
   // one task, so the cancel of the previous text settles before the new queue starts. If it is turned on while nothing may
   // be spoken the flag waits: the next run (Play, Watch again, closing a sheet) then speaks synchronously, which is fine
@@ -112,7 +113,6 @@ export function useReadAloud(options: ReadAloudOptions) {
         setSpeaking(undefined);
         latest.current.onDone();
       };
-      if (needsVoice && !voice) return done();
       /** Every sign of life from the engine gives it the time the rest should take. */
       const wait = (from: number) => {
         if (!stallCap) return;
@@ -146,6 +146,7 @@ export function useReadAloud(options: ReadAloudOptions) {
             setFailed(true);
             synth.cancel();
             const local = voiceFor(chosenRef.current);
+            if (needsVoice && !local) return; // nothing left that may be used
             timers.push(setTimeout(() => live && run(local, false), 0));
             return;
           }
@@ -183,7 +184,7 @@ export function useReadAloud(options: ReadAloudOptions) {
     voices: ranked,
     chosen,
     /** The voice a run would use now. */
-    voice: latest.current.pick(ranked, chosen, failed),
+    voice,
     failed,
     speakingChunk: speaking?.key === runKey ? speaking.chunk : undefined,
     choose(uri: string | undefined) {
