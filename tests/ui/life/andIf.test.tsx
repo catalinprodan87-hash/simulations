@@ -331,6 +331,18 @@ describe('on the 2040 page', () => {
     expect(health.textContent).toContain('As it wasNo long-lasting illness');
   });
 
+  it('under money says what of the home is theirs in both, when they own one, and nothing about it when they rent', async () => {
+    const money = async () => within(await screen.findByRole('region', { name: 'Your own life with it' })).getByRole('listitem', { name: 'Money' }).textContent!;
+    const own = { ...life, character: { ...who, home: 'own' as const } };
+    const { unmount } = show(fake(async () => result({}, 2030)), { now: 2026, life: own, own: liveTo(own, contexts.fractured, {}, 2040) });
+    await ask('You fall ill for a long time', 2030);
+    expect((await money()).match(/ in your home/g)).toHaveLength(2);
+    unmount();
+    show(fake(async () => result({}, 2030)), { now: 2026, own: records });
+    await ask('You fall ill for a long time', 2030);
+    expect(await money()).not.toContain('home');
+  });
+
   it('says that the changes made are not in the 100 lives, and only when there are any', async () => {
     const SAYS = 'These 100 lives start as you were in 2026. The changes you made are not in them; they are in your own life, shown after them.';
     const { unmount } = show(fake(), { now: 2026, own: records });

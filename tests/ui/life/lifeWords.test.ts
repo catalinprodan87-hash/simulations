@@ -137,6 +137,13 @@ describe('since 2026', () => {
     expect(sinceStart('money', money(302), money(300))).toBe('As in 2026');
   });
 
+  it('the difference in free hours is the one between the two numbers shown, with halves below ten', () => {
+    const free = (h: number) => ({ ...money(0), free: h });
+    expect(sinceStart('time', free(8.5), free(12.2))).toBe('3.5 hours fewer than in 2026');
+    expect(sinceStart('time', free(13), free(12.2))).toBe('1 hour more than in 2026');
+    expect(sinceStart('time', free(12.4), free(12.2))).toBe('As in 2026');
+  });
+
   it('the difference in money is the one between the two amounts shown', () => {
     expect([describeMatter('money', money(2341)).main, describeMatter('money', money(1322)).main]).toEqual(['€2,300 left each month', '€1,320 left each month']);
     expect(sinceStart('money', money(2341), money(1322))).toBe('€980 more than in 2026');

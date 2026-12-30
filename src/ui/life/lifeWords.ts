@@ -3,7 +3,7 @@ import { LITTLE } from '../../life/engine';
 import { describe, score } from '../../life/meters';
 import { PLACE_NAMES, type ActionId } from '../../life/numbers';
 import type { Hundred, LifeContext, LifeView, Matter, YearRecord } from '../../life/types';
-import { eur, isShort, percent, plain, rounded } from '../../life/words';
+import { eur, isShort, percent, plain, rounded, theirParents } from '../../life/words';
 import { WORK_PHRASES } from './Summary';
 import { livesIn } from './places';
 
@@ -30,7 +30,7 @@ function homeWords(view: LifeView): string {
     case 'parents': {
       if (view.home.wasParents) return `live in ${place} ${household(view)}, in the home that was your parents'`;
       const { partner, children } = view.household;
-      return `live with ${and(['your parents', ...(partner ? ['your partner'] : []), ...(children.length ? [childrenWords(children.length)] : [])])} in ${place}`;
+      return `live with ${and([theirParents(view), ...(partner ? ['your partner'] : []), ...(children.length ? [childrenWords(children.length)] : [])])} in ${place}`;
     }
   }
 }
@@ -47,12 +47,16 @@ export const whoYouAre = (view: LifeView): string => `You are ${view.age}, ${wor
 
 const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 const STATUS: Record<LifeView['work']['status'], string> = { working: 'you worked', out: 'you were out of work', student: 'you were studying', retired: 'you were retired' };
-const TENURE: Record<LifeView['home']['tenure'], string> = { rent: 'you rented', loan: 'you were paying off a flat', own: 'you owned your home', parents: 'you lived with your parents' };
-const tenureWords = ({ home }: LifeView) => (home.wasParents ? "you lived in the home that was your parents'" : TENURE[home.tenure]);
+const TENURE: Record<Exclude<LifeView['home']['tenure'], 'parents'>, string> = { rent: 'you rented', loan: 'you were paying off a flat', own: 'you owned your home' };
+const tenureWords = (view: LifeView) =>
+  view.home.wasParents ? "you lived in the home that was your parents'" : view.home.tenure === 'parents' ? `you lived with ${theirParents(view)}` : TENURE[view.home.tenure];
 const SAME = 'As in 2026';
 
 /** The neighbourhood of the home their "own home" is about: someone abroad may still own one here. */
 const homeIn = (view: LifeView) => (view.abroad && !ownsHome(view) ? livesIn(view) : PLACE_NAMES[view.home.place]);
+
+/** Between two numbers of hours as they are shown (whole ones from ten up), so that the three agree. */
+const shownApart = (a: number, b: number) => Math.round((Number(plain(a)) - Number(plain(b))) * 10) / 10;
 
 /** How a thing that matters changed since 2026, in a few words. Differences that would round to nothing read as no change. */
 export function sinceStart(matter: Matter, now: LifeView, start: LifeView): string {
@@ -69,8 +73,8 @@ export function sinceStart(matter: Matter, now: LifeView, start: LifeView): stri
       if (now.work.status === 'out') return moved(now.work.chance ?? 0, start.work.chance ?? 0, percent);
       return SAME;
     case 'time': {
-      const d = Math.round(now.free) - Math.round(start.free);
-      return d === 0 ? SAME : `${Math.abs(d)} ${Math.abs(d) === 1 ? 'hour' : 'hours'} ${d > 0 ? 'more' : 'fewer'} than in 2026`;
+      const d = shownApart(now.free, start.free);
+      return d === 0 ? SAME : `${plain(d)} ${plain(d) === '1' ? 'hour' : 'hours'} ${d > 0 ? 'more' : 'fewer'} than in 2026`;
     }
     case 'home': {
       // Someone who rents as before, but elsewhere, does not live as in 2026.
@@ -97,7 +101,7 @@ export function inShort(matter: Matter, view: LifeView): string {
       if (view.work.status === 'retired') return 'Retired';
       return view.work.status === 'out' ? 'Out of work' : `Working, ${percent(view.work.lossRisk ?? 0)} risk`;
     case 'time': return `${plain(view.free)} hours`;
-    case 'home': return { rent: 'Rented', own: 'Owned', loan: `${percent(view.home.owned)} yours`, parents: view.home.wasParents ? "Home that was your parents'" : 'With parents' }[view.home.tenure];
+    case 'home': return { rent: 'Rented', own: 'Owned', loan: `${percent(view.home.owned)} yours`, parents: view.home.wasParents ? "Home that was your parents'" : `With ${theirParents(view).replace('your parents', 'parents')}` }[view.home.tenure];
     case 'health': return view.health.ill ? 'Long illness' : 'No long illness';
     default: return describe(matter, view).main;
   }
@@ -141,7 +145,7 @@ export function withAndWithout(matter: Matter, mine: LifeView, without: LifeView
   if (Math.abs(d) < 1e-6) return alike('the same');
   if (Math.abs(d) < little) return alike('about the same');
   const word = MORE_LESS[matter][d > 0 ? 0 : 1];
-  const much = matter === 'money' ? `${eur(d)} ` : matter === 'time' ? `${plain(d)} ` : '';
+  const much = matter === 'money' ? `€${Math.abs(rounded(a) - rounded(b)).toLocaleString('en-GB')} ` : matter === 'time' ? `${plain(shownApart(a, b))} ` : '';
   return `With your changes: ${much}${word}.`;
 }
 

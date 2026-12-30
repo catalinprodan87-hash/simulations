@@ -16,6 +16,7 @@ import { Sheet } from '../Sheet';
 import { MiddleChart, MiddleKey } from './MiddleChart';
 import type { WhereAsked } from './Where';
 import { wealthLine } from './ChangeCard';
+import { inTheHome } from './lifeWords';
 import { meterRefs } from './meterRefs';
 import './AndIf.css';
 
@@ -364,12 +365,15 @@ function OwnLife({ life, contexts, future, choices, q, own }: AndIfProps & { q: 
 
 function Beside({ matter, withIt, was }: { matter: Matter; withIt: LifeView; was: LifeView }) {
   const id = useId();
+  // Savings alone would make a life that kept its flat look poorer than one that sold it.
+  const withHome = matter === 'money' && (withIt.home.worth !== undefined || was.home.worth !== undefined);
   const said = (v: LifeView) => {
     const { main, detail } = describe(matter, v);
     return (
       <>
         <span>{main}</span>
         {detail && <small>{detail}</small>}
+        {withHome && <small>{inTheHome(v)}</small>}
       </>
     );
   };

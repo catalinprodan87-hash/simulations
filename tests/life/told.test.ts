@@ -77,7 +77,7 @@ function wrongs(c: Character, before: YearRecord, year: YearRecord, stopped: Set
     }
   };
   if (!has('childBorn', 'ill', 'stoppedWork', 'retired', 'action')) income(/You find work in [^€]* for about (€[\d,]+) a month/, b.work.pay, 'pay of a new job');
-  if (!has('childBorn', 'partnerIll', 'partnerRetired', 'partnerDied', 'separated')) income(/Your partner (?:finds work|loses their job and finds another within the year), for about (€[\d,]+) a month/, b.household.partnerPay, "pay of a partner's new job");
+  if (!has('childBorn', 'partnerIll', 'partnerRetired', 'partnerDied', 'separated')) income(/Your partner (?:finds work(?: after about (?:a month|\d+ months))?|loses their job and finds another within the year), for about (€[\d,]+) a month/, b.household.partnerPay, "pay of a partner's new job");
   if (a.work.status !== b.work.status) must(has('jobLost', 'jobFound', 'firstJob', 'stoppedWork', 'retired', 'action'), 'own work changes, untold');
 
   // The partner's work.

@@ -24,15 +24,21 @@ export const WORK_PHRASES = {
   retired: 'are retired',
 };
 
-const HOUSEHOLD_PHRASES: Record<Household, string> = {
+const HOUSEHOLD_PHRASES: Record<Exclude<Household, 'parents'>, string> = {
   alone: 'on your own',
   partner: 'with a partner',
   partnerChildren: 'with a partner and children',
   children: 'with your children, without a partner',
-  parents: 'with your parents',
 };
 
 const GENDER_PHRASES = { woman: 'a woman', man: 'a man', other: 'of another gender' };
+
+/** Whom they live with; of their parents, the one who lives when they told about them. */
+function householdPhrase({ household, parents }: Pick<Draft, 'parents'> & { household: Household }): string {
+  if (household !== 'parents') return HOUSEHOLD_PHRASES[household];
+  const living = parents ? PARENTS.filter((p) => parents[p] !== undefined) : [];
+  return `with your ${living.length === 1 ? living[0] : 'parents'}`;
+}
 
 /** What was said of the parents, a sentence for each of them. */
 function parentsPhrase(parents: Draft['parents']): string {
@@ -81,7 +87,7 @@ export function Summary({ ctx, draft, onChange }: { ctx: LifeContext; draft: Dra
           <>Each month {part('pay', lower(label(PAY_RANGES, pay)))} comes in for you, after tax.</>
         )}{' '}
         You live{' '}
-        {part('household', HOUSEHOLD_PHRASES[household])} in {part('place', PLACE_NAMES[place])}.
+        {part('household', householdPhrase({ household, parents: draft.parents }))} in {part('place', PLACE_NAMES[place])}.
         {draft.partner && draft.partnerPay !== undefined && (
           <> Your partner brings in {part('partnerPay', lower(label(PAY_RANGES, draft.partnerPay)))}.</>
         )}

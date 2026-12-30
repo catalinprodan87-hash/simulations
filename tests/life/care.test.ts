@@ -91,7 +91,7 @@ describe('leaving work to give the help', () => {
     s.parents = { mother: { ...s.parents.mother!, age: 109 } };
     const said: YearRecord['events'] = [];
     step(run, s, undefined, said);
-    expect(said.map((e) => e.text)).toEqual(['Your mother dies.', 'You begin to look for work.']);
+    expect(said.map((e) => e.text)).toEqual(['Your mother dies.', expect.stringMatching(/^You no longer give daily help, and you have about \d+ more free hours a week\.$/), 'You begin to look for work.']);
     expect(s.status).toBe('out');
     expect(viewOf(run, s).work.chance).toBeGreaterThan(90);
     step(run, s, undefined, undefined);

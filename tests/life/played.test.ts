@@ -45,10 +45,10 @@ describe("the parents' home after both have died", () => {
   it('no words say that they live with their parents', () => {
     const { view } = year;
     expect(whoYouAre(view)).toBe("You are 54, work in an office, and live in Titan on your own, in the home that was your parents'.");
-    expect(whoYouAre(before.view)).toBe('You are 53, work in an office, and live with your parents in Titan.');
+    expect(whoYouAre(before.view)).toBe('You are 53, work in an office, and live with your mother in Titan.');
     expect(inWords('home', view)).toEqual({ main: "You live in the home that was your parents'", detail: 'Housing takes 10% of what comes in' });
     expect(inShort('home', view)).toBe("Home that was your parents'");
-    expect(sinceStart('home', view, years[0].view)).toBe('In 2026 you lived with your parents');
+    expect(sinceStart('home', view, years[0].view)).toBe('In 2026 you lived with your mother');
     expect(sinceStart('home', years.at(-1)!.view, view)).toBe('As in 2026');
     const refs = meterRefs('home', years.slice(0, dies + 1).map((r) => r.view), person({ ...old, age: 50 })).refs;
     expect(refs).toEqual(expect.arrayContaining([{ number: 'cost.ownHome' }, { number: 'cost.energy' }]));
@@ -107,7 +107,7 @@ describe('a partner who moves in', () => {
     expect(r.view.money.living).toBe(400);
     expect(texts(r)[0]).toBe("You meet someone, and they move in with you in your parents' home; they have no paid work today.");
     expect(r.view.people.map((p) => `${p.id} ${p.lives}`)).toEqual(['partner1 withYou', 'mother withYou']);
-    expect(whoYouAre(r.view)).toContain('live with your parents and your partner in Titan');
+    expect(whoYouAre(r.view)).toContain('live with your mother and your partner in Titan');
   });
 
   it("stays in the home that was the parents' when nobody else lives there", () => {
@@ -259,5 +259,54 @@ describe('a year in which pensions are not raised', () => {
   it('says nothing when it touches neither of them', () => {
     expect(told({ ...retired, pay: 0 }).join()).not.toMatch(/Pensions/);
     expect(told({ pay: 1000 }).join()).not.toMatch(/Pensions/);
+  });
+});
+
+describe('the daily help ends with the parent who had it', () => {
+  /** Needs help from the start, and dies in the third year. */
+  const needy = { ...CALM, ...COSTS, 'help.now85plus': 100, 'act.payCare.cost': 540, 'act.care.hoursNoJob': 9, 'act.care.hoursJob': 9, 'act.care.stopsWork': 0 } satisfies Over;
+  const died = (c: Partial<Character>, choice: 'care' | 'payCare') => {
+    const years = live({ age: 50, pay: 1500, savings: 60_000, parents: { mother: 106 }, ...c }, flatContext(needy), { 2026: choice });
+    return years.find((r) => r.events.some((e) => e.kind === 'parentDied'))!;
+  };
+
+  it('paid for: the bill that ends is told, beside any home', () => {
+    const year = died({}, 'payCare');
+    expect(texts(year).slice(0, 2)).toEqual(['Your mother dies.', 'The daily help you paid for, about €540 a month, ends.']);
+    expect(year.events[1].who).toEqual(['mother']);
+  });
+
+  it("in the parents' home the bill is not taken for a cost of the home, which goes up", () => {
+    expect(texts(died({ home: 'parents' }, 'payCare')).slice(0, 3)).toEqual([
+      'Your mother dies.',
+      'The daily help you paid for, about €540 a month, ends.',
+      "You go on living in the home that was your parents', and your costs go up by about €350 a month.",
+    ]);
+  });
+
+  it('given: the hours that come free are told', () => {
+    expect(texts(died({}, 'care')).slice(0, 2)).toEqual(['Your mother dies.', 'You no longer give daily help, and you have about 9 more free hours a week.']);
+  });
+});
+
+describe('living with one parent', () => {
+  it('they are told they live with that one, and with their parents when both live or nothing was said', () => {
+    const who = (parents: Character['parents']) => {
+      const [{ view }] = live({ age: 50, home: 'parents', parents }, calm(COSTS), {}, 2026);
+      return [whoYouAre(view), inShort('home', view), actionWhy('moveOut', view, calm(COSTS), 2026).text].join(' ');
+    };
+    expect(who({ mother: 78 })).toBe('You are 50, work in an office, and live with your mother in Titan. With your mother Living with your mother costs you about €200 a month.');
+    expect(who({ father: 'unknown' })).toContain('live with your father in Titan. With your father');
+    for (const parents of [{ mother: 78, father: 80 }, undefined]) expect(who(parents)).toBe('You are 50, work in an office, and live with your parents in Titan. With parents Living with your parents costs you about €200 a month.');
+  });
+});
+
+describe('the search for work after a move', () => {
+  it('how long it took is told, for them and for their partner', () => {
+    const slow = calm({ 'act.abroad.job': 0, 'jobFind.year': 90 });
+    const back = ['s1', 's2', 's3', 's4', 's5', 's6'].flatMap((seed) => live({ age: 40, partner: true, partnerPay: 1000, savings: 90_000 }, slow, { 2027: 'abroad', 2030: 'back' }, 2031, seed).filter((r) => r.view.year === 2031));
+    const said = back.flatMap(texts);
+    expect(said.some((t) => /^You find work in .* after about (a month|\d+ months), for about /.test(t))).toBe(true);
+    expect(said.some((t) => /^Your partner finds work after about (a month|\d+ months), for about /.test(t))).toBe(true);
   });
 });
