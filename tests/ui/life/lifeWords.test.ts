@@ -101,15 +101,20 @@ describe('what becomes of the money left', () => {
   });
   it('is what the savings of the next year grow by', () => {
     const flat = flatContext({ ...CALM, 'savings.realReturn': 0 });
+    flat.numbers['cost.savedShare'] = { ...flat.numbers['cost.savedShare'], low: 0, mid: 6, high: 22 };
+    const shares = new Set<number>();
     for (const seed of ['a', 'b', 'c', 'd']) {
       const years = liveTo({ character: person({ pay: 2500, savings: 1000 }), seed }, flat, {}, 2030);
       expect(years[0].view.money.saves.known).toBe(false);
       years.slice(1).forEach(({ view: v }, k) => {
         const { left, savings, saves } = v.money;
         expect(saves.known).toBe(true);
+        shares.add(saves.share);
         expect(savings - years[k].view.money.savings).toBeCloseTo((12 * left * saves.share) / 100, 0);
       });
     }
+    // Each life has its own.
+    expect(shares.size).toBe(4);
   });
 });
 
