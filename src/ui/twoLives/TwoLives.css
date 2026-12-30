@@ -116,8 +116,11 @@
   touch-action: manipulation;
 }
 
-.two button:hover {
-  background: var(--soft);
+/* On a touch screen the last button pressed would stay "hovered". */
+@media (hover: hover) {
+  .two button:not([aria-pressed='true']):hover {
+    background: var(--soft);
+  }
 }
 
 .two .two__go {
@@ -130,7 +133,7 @@
   text-align: center;
 }
 
-.two .two__go:hover {
+.two button.two__go.two__go:hover {
   border-color: #ffc552;
   background: #ffc552;
 }
@@ -143,6 +146,10 @@
   color: var(--mute);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.two button.two__quiet.two__quiet:hover {
+  background: none;
 }
 
 .two__result {
@@ -240,9 +247,17 @@
   background: var(--ink);
 }
 
-.two__foot {
+.two__foot--stays {
   position: sticky;
   bottom: 0;
+}
+
+/* Three wishes under each other would hide the text they are about, so then they wait at its end. */
+.two__foot--stays:has(.two__wish) {
+  position: static;
+}
+
+.two__foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -402,7 +417,11 @@
 }
 
 /* In rem of the reader's own text size: three short buttons fit beside each other only when the text is not enlarged. */
-@container (min-width: 21rem) {
+@container (min-width: 19rem) {
+  .two__foot--stays:has(.two__wish) {
+    position: sticky;
+  }
+
   .two__wish {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -439,4 +458,46 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
   }
+}
+
+/* How this works */
+.two__cell {
+  padding: 4px 12px 8px;
+  border-top: 1px solid var(--soft);
+}
+
+.two__cell h3 {
+  margin: 8px 0 4px;
+  font-size: var(--step-0);
+}
+
+.two__cell p,
+.two__cell ul {
+  margin: 0 0 8px;
+}
+
+.two__cell ul,
+.two__rules {
+  padding-left: 1.2rem;
+}
+
+.two__compared {
+  width: 100%;
+  overflow-wrap: normal; /* names and numbers stay whole; the first column gives way */
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.two__compared caption {
+  padding: 8px 0;
+  font-weight: 700;
+  text-align: left;
+}
+
+.two__compared :is(th, td) {
+  padding: 8px 12px 8px 0;
+  border-top: 1px solid var(--soft);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
 }

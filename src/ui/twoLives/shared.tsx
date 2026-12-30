@@ -16,9 +16,16 @@ export const titleOf = ({ age, title }: Moment) => (age ? `At ${age}, ${title}` 
 /** An answer as it reads after a colon: "tell someone", but "I need my own space". */
 export const asYou = (label: string) => (label.startsWith('I ') ? label : label.charAt(0).toLowerCase() + label.slice(1));
 
+/** A double tap is over in this time, in milliseconds; two taps meant one by one take longer. */
+const DOUBLE_TAP = 300;
+let lastPress = -Infinity;
+
 /** For a button that leads to other buttons: the second click of a double click must not press what has just appeared there. */
 export const once = (action: () => void) => (event: MouseEvent) => {
-  if (event.detail <= 1) action();
+  const now = performance.now();
+  if (event.detail > 1 && now - lastPress < DOUBLE_TAP) return;
+  lastPress = now;
+  action();
 };
 
 /** What happens in each place, side by side. */
@@ -35,8 +42,10 @@ export function Outcomes({ texts, heading: Heading = 'h2' }: { texts: Record<Pla
   );
 }
 
-/** The row of buttons that stays at the bottom of the screen while the text above it scrolls. */
-export const Foot = ({ children }: { children: ReactNode }) => <div className="two__foot">{children}</div>;
+/** The row of buttons under a moment. With the way on in it (`stays`), it stays at the bottom of the screen while the text scrolls. */
+export const Foot = ({ stays, children }: { stays: boolean; children: ReactNode }) => (
+  <div className={`two__foot${stays ? ' two__foot--stays' : ''}`}>{children}</div>
+);
 
 export const Links = () => (
   <nav className="two__links" aria-label="Two lives">

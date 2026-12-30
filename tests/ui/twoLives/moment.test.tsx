@@ -86,6 +86,20 @@ describe('the moments', () => {
     expect(screen.getByText('You chose: sad answer 1.')).toBeInTheDocument();
   });
 
+  it('two quick but separate taps in the same place both count', async () => {
+    await openGame();
+    const clock = vi.spyOn(performance, 'now');
+    const tap = (name: string, detail: number, at: number) => {
+      clock.mockReturnValue(at);
+      fireEvent.click(screen.getByRole('button', { name }), { detail });
+    };
+    tap('born answer 1', 1, 1000);
+    tap('Next', 2, 1200); // too soon: the second half of a double tap
+    expect(title()).toBe('born title');
+    tap('Next', 2, 1400);
+    expect(title()).toBe('At 7, afternoon title');
+  });
+
   it('shows what to do in real life under every outcome of the moment that has it, and nowhere else', async () => {
     await openGame();
     playTo('chest');

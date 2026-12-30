@@ -60,7 +60,7 @@ export function Moment() {
         )}
 
         {play.answers.length > 0 && (
-          <Foot>
+          <Foot stays={play.shown}>
             {play.shown && moment.kind === 'unsaid' && (
               <div className="two__wish" role="group" aria-labelledby="two-wish">
                 <p id="two-wish">And what do you wish you would do?</p>

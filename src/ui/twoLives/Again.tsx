@@ -28,7 +28,7 @@ export function Again() {
             <Outcomes heading="h3" texts={both((p) => life[p][at].outcome.text)} />
           </section>
         ))}
-        <Foot>
+        <Foot stays>
           <button type="button" className="two__go" onClick={once(() => act({ do: 'next' }))}>
             {play.at === changed.length - 1 ? 'See the life you wished for' : 'Next'}
           </button>
