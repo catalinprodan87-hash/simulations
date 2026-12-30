@@ -1,24 +1,19 @@
-import { useMemo, useRef } from 'react';
+import { useMemo } from 'react';
 import { levelsNow, playLife, type Answer } from '../../twoLives/life';
 import type { Wish } from '../../twoLives/play';
-import { PLACES, type Levels, type PlaceKey } from '../../twoLives/schema';
+import type { Levels, PlaceKey } from '../../twoLives/schema';
 import { Bars } from './Bars';
 import { Scenes } from './Scenes';
-import { Foot, Links, Outcomes, once, titleOf, useFocusOn } from './shared';
+import { Foot, Links, Outcomes, RESULT, asYou, both, once, titleOf } from './shared';
 import { useGame } from './TwoLives';
 
 const WISHES: [Wish, string][] = [['same', 'The same'], ['other', 'The other one'], ['unsure', 'Not sure']];
-
-const both = <T,>(of: (place: PlaceKey) => T) => Object.fromEntries(PLACES.map((p) => [p, of(p)])) as Record<PlaceKey, T>;
-const lower = (label: string) => (label.startsWith('I ') ? label : label.charAt(0).toLowerCase() + label.slice(1));
 
 /** One moment of the life: first the question, then what happened in both places. */
 export function Moment() {
   const { data, play, act } = useGame();
   const moment = data.moments[play.at];
   const life = useMemo(() => playLife(data, play.answers, play.seed), [data, play.answers, play.seed]);
-  const outcome = useRef<HTMLDivElement>(null);
-  useFocusOn(`${play.at} ${play.shown}`, play.shown ? outcome : undefined);
 
   const step = (place: PlaceKey) => life[place][play.at];
   const levels = both((p) => (play.shown ? step(p).after : levelsNow(data, life, p)));
@@ -42,8 +37,8 @@ export function Moment() {
 
         {play.shown ? (
           <>
-            <div ref={outcome} className="two__result" tabIndex={-1}>
-              <p className="two__situation">You chose: {lower(moment.options[play.answers[play.at]].label)}.</p>
+            <div id={RESULT} className="two__result" tabIndex={-1}>
+              <p className="two__situation">You chose: {asYou(moment.options[play.answers[play.at]].label)}.</p>
               <Outcomes texts={both((p) => step(p).outcome.text)} />
               {moment.care && <p className="two__care">{moment.care}</p>}
             </div>

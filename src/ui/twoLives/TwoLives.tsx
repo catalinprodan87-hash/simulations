@@ -1,12 +1,15 @@
 import { createContext, useContext, useEffect, useReducer, useState } from 'react';
-import type { Dispatch } from 'react';
+import type { ComponentType, Dispatch } from 'react';
 import { useMatch } from 'react-router-dom';
 import { newSeed } from '../../life/luck';
 import { loadTwoLives } from '../../twoLives/load';
 import { newPlay, reducePlay, type Action, type Play } from '../../twoLives/play';
 import type { TwoLivesData } from '../../twoLives/schema';
+import { Again } from './Again';
+import { End } from './End';
 import { HowItWorks } from './HowItWorks';
 import { Moment } from './Moment';
+import { useFocusOn } from './shared';
 import { Waiting } from './Waiting';
 import './TwoLives.css';
 
@@ -20,11 +23,19 @@ export function useGame(): Game {
   return game;
 }
 
+const SCREENS: Record<Play['stage'], ComponentType> = { life: Moment, end: End, again: Again, endAgain: End };
+
 /** Holds the life being played, and shows its screen or "How this works". The life lasts until the game is left or reloaded. */
 function GameScreens({ data }: { data: TwoLivesData }) {
   const [play, act] = useReducer((p: Play, a: Action) => reducePlay(data, p, a), undefined, () => newPlay(newSeed()));
   const reading = useMatch('/sim/two-lives/about');
-  return <GameContext.Provider value={{ data, play, act }}>{reading ? <HowItWorks /> : <Moment />}</GameContext.Provider>;
+  useFocusOn(`${play.stage} ${play.at} ${play.shown}`);
+  const Screen = reading ? HowItWorks : SCREENS[play.stage];
+  return (
+    <GameContext.Provider value={{ data, play, act }}>
+      <Screen />
+    </GameContext.Provider>
+  );
 }
 
 export function TwoLives() {
