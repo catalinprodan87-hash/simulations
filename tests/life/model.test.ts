@@ -372,7 +372,7 @@ const EDGES: Character[] = [
   person({ age: 70, work: 'student', pay: 300, home: 'rent' }),
   person({ age: 25, partner: true, partnerPay: 5000, pay: 9000, savings: 500000, home: 'own' }),
 ];
-const BANNED = /unfortunately|luckily|sadly|happily|finally|at last|sorry|congrat|hope|should|!|NaN|undefined|null|Infinity|€-|-€| {2}|€0\b/i;
+const BANNED = /unfortunately|luckily|sadly|happily|finally|at last|sorry|congrat|hope|should|!|\bNaN\b|undefined|null|Infinity|€-|-€| {2}|€0\b/i;
 const REFS = new Set<string>(LIFE_NUMBER_IDS);
 const INDICATORS = new Set(Object.values(WORLD_INDICATORS).map(([id, level]) => `${id} ${level}`));
 
@@ -414,7 +414,8 @@ function checkEvents(events: LifeEvent[], before: LifeView, after: LifeView, c: 
   must(!has('metPartner') || !before.household.partner, 'met a partner', before);
   must(!has('separated') || !has('partnerDied'), 'separated and widowed', k);
   must(!has('jobLost') || before.work.status === 'working', 'lost a job', before);
-  must(!has('stillOut') || before.work.status === 'out' || before.abroad !== after.abroad, 'still out', before);
+  // Who stops working because of the care looks for work from the start of that year.
+  must(!has('stillOut') || before.work.status === 'out' || before.abroad !== after.abroad || has('stoppedWork'), 'still out', before);
   must(!has('rentJump') || after.home.tenure === 'rent', 'rent', after);
   must(!has('childBorn') || before.household.motherAge! < 45, 'birth', before);
   must(!has('parentDied') || Object.keys(c.parents ?? {}).length > 0, 'parent', c);
