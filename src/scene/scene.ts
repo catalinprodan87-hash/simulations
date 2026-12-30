@@ -31,6 +31,8 @@ export type LifeScene = {
   moveBy(dx: number, dy: number): void;
   zoomBy(factor: number, smooth?: boolean): void;
   turnAround(): void;
+  /** Whether this point of the picture, in pixels, shows the building the reader lives in. */
+  homeAt(x: number, y: number): boolean;
   dispose(): void;
 };
 
@@ -113,8 +115,10 @@ export function createScene(canvas: HTMLCanvasElement, place: Place, options: { 
   layer(ribbons(place.roads), mat.roads, -2);
   layer(laneMarks(place.roads), mat.marks, -1);
 
+  const buildings: THREE.Mesh[] = [];
   const solid = (g: THREE.BufferGeometry, m: THREE.Material) => {
     const q = mesh(g, m);
+    buildings.push(q);
     scene.add(q);
     return q;
   };
@@ -588,6 +592,15 @@ export function createScene(canvas: HTMLCanvasElement, place: Place, options: { 
       if (!still) return move('camera', 0.6, (t) => void (view = between(from, to, t)));
       view = to;
       ask();
+    },
+    homeAt(x, y) {
+      const h = input && homes[input.view.home.spot];
+      if (!h) return false;
+      const ray = new THREE.Raycaster();
+      ray.setFromCamera(new THREE.Vector2((2 * x) / size.width - 1, 1 - (2 * y) / size.height), camera);
+      // The nearest building at that point: another one can stand in front.
+      const [first] = ray.intersectObjects(buildings, false);
+      return first?.object === h.walls || first?.object === h.roof;
     },
     dispose() {
       over = true;

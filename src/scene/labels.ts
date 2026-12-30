@@ -17,6 +17,8 @@ export type LabelBox = {
   keep?: boolean;
   /** False when the point is behind the camera. */
   ahead?: boolean;
+  /** Moves a little to clear the ring around the people at home; for a label that no other one makes room for. */
+  yields?: boolean;
   /** The group its point stands in: the label goes beside or below it, level with its point, and a line leads there. */
   group?: Rect;
 };
@@ -31,6 +33,9 @@ export type PlacedLabel = {
 export type Placement = { shown: Map<string, PlacedLabel>; hidden: string[] };
 
 const GAP = 3;
+/** How far a label stays from the people at home when a small shift is enough: the ring around them is a little wider than they are. */
+const RING = 5;
+const SHIFT = 32;
 const hits = (a: Rect, b: Rect, gap = GAP) => a.left < b.right + gap && a.right > b.left - gap && a.top < b.bottom + gap && a.bottom > b.top - gap;
 const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(Math.max(min, max), v));
 
@@ -112,6 +117,18 @@ export function placeLabels(labels: LabelBox[], area: Rect, { taken = [], avoid 
     if (before && before.towards === undefined && tries[before.slot]) tries.unshift(tries[before.slot]);
     const free = (b: Rect, all: boolean, line = stem(b)) => ![b, ...line].some((r) => used.some((u) => hits(r, u, r === b ? GAP : 0))) && !(all && avoid.some((u) => hits(b, u, 0)));
 
+    /** A label that touches the ring around the people: the smallest shift that clears it, if there is room for it. */
+    const beside = (b: Rect, line?: Rect[]): Rect | undefined => {
+      const ring = l.yields && avoid.find((u) => hits(b, u, RING));
+      if (!ring) return undefined;
+      const shifts = [[ring.left - RING - b.right, 0], [ring.right + RING - b.left, 0], [0, ring.top - RING - b.bottom], [0, ring.bottom + RING - b.top]];
+      return shifts
+        .sort((p, q) => Math.abs(p[0] + p[1]) - Math.abs(q[0] + q[1]))
+        .filter(([dx, dy]) => Math.abs(dx + dy) <= SHIFT)
+        .map(([dx, dy]) => ({ left: b.left + dx, right: b.right + dx, top: b.top + dy, bottom: b.bottom + dy }))
+        .find((r) => r.left >= area.left && r.right <= area.right && r.top >= area.top && r.bottom <= area.bottom && free(r, true, line));
+    };
+
     let pick = inView ? tries.find((t) => t.ok && free(t.box, true)) ?? tries.find((t) => t.ok && free(t.box, false)) : undefined;
     if (!pick && l.keep) {
       // At the edge nearest to its point; then along the edges until there is room.
@@ -124,8 +141,9 @@ export function placeLabels(labels: LabelBox[], area: Rect, { taken = [], avoid 
         const top = clamp(edge.top + dy, area.top, area.bottom - l.h);
         return { left, top, right: left + l.w, bottom: top + l.h };
       });
-      const box = boxes.find((b) => free(b, true, [])) ?? boxes.find((b) => free(b, false, []));
-      if (box) {
+      const found = boxes.find((b) => free(b, true, [])) ?? boxes.find((b) => free(b, false, []));
+      if (found) {
+        const box = beside(found, []) ?? found;
         used.push(box);
         const [cx, cy] = [(box.left + box.right) / 2, (box.top + box.bottom) / 2];
         const towards = (Math.atan2((l.y - cy) * flip, (l.x - cx) * flip) * 180) / Math.PI;
@@ -137,8 +155,9 @@ export function placeLabels(labels: LabelBox[], area: Rect, { taken = [], avoid 
       hidden.push(l.id);
       continue;
     }
-    used.push(pick.box, ...stem(pick.box));
-    shown.set(l.id, { left: pick.box.left, top: pick.box.top, slot: pick.slot });
+    const box = beside(pick.box) ?? pick.box;
+    used.push(box, ...stem(box));
+    shown.set(l.id, { left: box.left, top: box.top, slot: pick.slot });
   }
   return { shown, hidden };
 }

@@ -196,3 +196,38 @@ test('flat: after a move abroad nobody stands beside the home that was left', as
   await expect(page.locator('.lifemap--flat')).toContainText('You live abroad.');
   await expect(page.locator('[data-figure], .maplabel[data-kind=person]')).toHaveCount(0);
 });
+
+test('flat: the list of what had no room shows a family of five whole, without scrolling', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'A wide map has room for the labels.');
+  await without3d(page);
+  await live(page, { year: 2026 }, 'abc', FAMILY);
+  await page.locator('.maplabels__more:not([data-empty])').click();
+  const list = page.getByRole('group', { name: 'More on the map' });
+  expect(await list.getByRole('button').count()).toBeGreaterThanOrEqual(4);
+  const box = (await list.boundingBox())!;
+  for (const b of await list.getByRole('button').all()) {
+    const at = (await b.boundingBox())!;
+    expect(at.height).toBeGreaterThanOrEqual(44);
+    expect(at.y).toBeGreaterThanOrEqual(box.y);
+    expect(at.y + at.height).toBeLessThanOrEqual(box.y + box.height);
+  }
+  expect(await list.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
+});
+
+test('3D: a click anywhere on the building of the home opens it, and one on another building does not', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'On a phone the labels cover most of the building.');
+  await live(page, { year: 2026 }, 'abc', FAMILY);
+  await drawn(page, 'titan', 'fractured', 1);
+  const label = (await page.locator('.maplabel[data-kind=home]').boundingBox())!;
+  const [x, foot] = [label.x + label.width / 2, label.y + label.height];
+  const heading = page.locator('.mapcard').getByRole('heading', { name: 'Your home in Titan' });
+  for (const [dx, dy] of [[0, 60], [0, 95], [-35, 100], [35, 90]]) {
+    await page.mouse.click(x + dx, foot + dy);
+    await expect(heading, `${dx}, ${dy} from the label`).toBeVisible();
+    await page.getByRole('button', { name: 'Back to 2026' }).last().click();
+    await expect(heading).toHaveCount(0);
+  }
+  // The block to the left of it.
+  await page.mouse.click(x - 140, foot + 60);
+  await expect(page.locator('.mapcard')).toHaveCount(0);
+});

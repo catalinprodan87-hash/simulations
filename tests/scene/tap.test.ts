@@ -24,6 +24,15 @@ describe('a tap on the picture', () => {
   it('a finger beside someone small still finds them', () => {
     expect(at(124, 195)).toBe('person-child1');
   });
+  it('anywhere on the home is the home, unless it is right on something else', () => {
+    const home = (x: number, y: number) => tapped({ x, y }, { anchors, figures, onHome: true })!;
+    expect(at(220, 60)).toBeNull();
+    expect(home(220, 60)).toBe('home');
+    expect(at(70, 160)).toBe('you');
+    expect(home(70, 160)).toBe('home');
+    expect(home(88, 172)).toBe('you');
+    expect(home(302, 104)).toBe('thing-a');
+  });
   it('does not find what lies behind the viewer', () => {
     expect(tapped({ x: 10, y: 10 }, { anchors: new Map([['home', { x: 10, y: 10, ahead: false }]]), figures: [] })).toBeNull();
   });

@@ -115,7 +115,7 @@ function SceneMap({ place, input, insets, focus, onThing, onHome, onPerson, onLo
     const stopGestures = gestures(canvas, s, (x, y) => {
       // A tap on an object or a person works like a tap on the label.
       if (!frame.current) return;
-      const id = tapped({ x, y }, frame.current);
+      const id = tapped({ x, y }, { ...frame.current, onHome: s.homeAt(x, y) });
       const item = now.current.items.find((i) => i.id === id);
       if (item) press(item, now.current);
     });

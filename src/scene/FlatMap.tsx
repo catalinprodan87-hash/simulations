@@ -6,7 +6,7 @@ import { figures } from './household';
 import { labelItems, press, thingLabelId } from './items';
 import { MapLabels, type LabelsHandle } from './MapLabels';
 import { LOOKS, YOU } from './palette';
-import { distance, layOut, readTown, type P } from './plan';
+import { distance, inside, layOut, readTown, type P } from './plan';
 import type { LifeMapProps } from './props';
 import { tapped } from './tap';
 import { useDark } from './media';
@@ -77,7 +77,7 @@ export function FlatMap({ place, input, insets, focus, onThing, onHome, onPerson
   // A tap on the picture works like a tap on the label; the keyboard has the labels.
   const onTap = (e: MouseEvent) => {
     const { left, top } = e.currentTarget.getBoundingClientRect();
-    const id = tapped({ x: e.clientX - left, y: e.clientY - top }, { anchors, figures: folk.map((f) => ({ id: f.id, foot: toPixels(f.at), head: toPixels(f.at), half: f.r * scale })) });
+    const id = tapped({ x: e.clientX - left, y: e.clientY - top }, { anchors, figures: folk.map((f) => ({ id: f.id, foot: toPixels(f.at), head: toPixels(f.at), half: f.r * scale })), onHome: inside([e.clientX - left, e.clientY - top], layout.home.ring.map((p): P => [toPixels(p).x, toPixels(p).y])) });
     const item = items.find((i) => i.id === id);
     if (item) press(item, { onThing, onHome, onPerson });
   };

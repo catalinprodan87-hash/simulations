@@ -43,6 +43,10 @@
   pointer-events: auto;
 }
 
+.maplabels__free {
+  container: map / size;
+}
+
 .maplabels__list {
   margin: 0;
   padding: 0;
@@ -292,9 +296,27 @@
   overflow-y: auto;
   border: 2px solid var(--ink);
   border-radius: 6px;
-  background: var(--surface);
+  /* A shade at the edge behind which the list goes on; at its end the surface that scrolls along covers it. */
+  background:
+    linear-gradient(var(--surface) 40%, transparent) top / 100% 36px no-repeat local,
+    linear-gradient(transparent, var(--surface) 60%) bottom / 100% 36px no-repeat local,
+    linear-gradient(color-mix(in srgb, var(--ink) 38%, transparent), transparent) top / 100% 14px no-repeat scroll,
+    linear-gradient(transparent, color-mix(in srgb, var(--ink) 38%, transparent)) bottom / 100% 14px no-repeat scroll,
+    var(--surface);
   pointer-events: auto;
   z-index: 3;
+}
+
+/* A low map, such as the one above the sheet on a phone: two columns, so that a family fits without scrolling. */
+@container map (max-height: 330px) {
+  .maplabels__rest {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, auto));
+  }
+
+  .maplabels__rest button:nth-child(odd):not(:last-child) {
+    border-right: 1px solid var(--soft);
+  }
 }
 
 .maplabels__rest button {

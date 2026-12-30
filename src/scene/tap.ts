@@ -5,6 +5,8 @@ export type Standing = { id: string; foot: Point; head: Point; /** Half its widt
 
 /** A finger this many pixels away still means the thing. */
 const NEAR = 32;
+/** Within the home, only what is this near counts before the home itself. */
+const CLOSE = 12;
 /** Half the width of a peg, as a part of its height. */
 const SLIM = 0.17;
 
@@ -14,8 +16,9 @@ function toLine({ x, y }: Point, { foot: a, head: b }: Standing): number {
   return Math.hypot(x - a.x - t * (b.x - a.x), y - a.y - t * (b.y - a.y));
 }
 
-/** The label of what was tapped. On a body it is that person, the one in front where two overlap; else whatever is nearest. */
-export function tapped(at: Point, { anchors, figures }: { anchors: ReadonlyMap<string, Point & { ahead?: boolean }>; figures: readonly Standing[] }): string | null {
+/** The label of what was tapped. On a body it is that person, the one in front where two overlap; else whatever is nearest.
+ * `onHome`: the tap is on the building the reader lives in, however far from its label. */
+export function tapped(at: Point, { anchors, figures, onHome }: { anchors: ReadonlyMap<string, Point & { ahead?: boolean }>; figures: readonly Standing[]; onHome?: boolean }): string | null {
   const hit = figures
     .filter((f) => toLine(at, f) <= (f.half ?? SLIM * Math.hypot(f.head.x - f.foot.x, f.head.y - f.foot.y)))
     .sort((a, b) => b.foot.y - a.foot.y)[0];
@@ -24,6 +27,7 @@ export function tapped(at: Point, { anchors, figures }: { anchors: ReadonlyMap<s
   const consider = (id: string, d: number) => {
     if (d < NEAR && (!best || d < best.d)) best = { d, id };
   };
+  if (onHome) consider('home', CLOSE);
   for (const [id, a] of anchors) if (a.ahead !== false) consider(id, Math.hypot(a.x - at.x, a.y - at.y));
   for (const f of figures) consider(f.id, toLine(at, f));
   return (best as { id: string } | null)?.id ?? null;

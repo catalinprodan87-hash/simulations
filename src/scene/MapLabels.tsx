@@ -73,7 +73,7 @@ export const MapLabels = forwardRef<LabelsHandle, Props>(function MapLabels({ it
       }
       // The label that has the keyboard focus stays where it can be seen.
       const focused = el.contains(document.activeElement);
-      boxes.push({ id: item.id, x: at.x, y: at.y, ahead: at.ahead, ...size, rank: focused ? 99 : item.rank, keep: item.keep || focused, ...(item.kind === 'person' && next.people ? { group: next.people } : {}) });
+      boxes.push({ id: item.id, x: at.x, y: at.y, ahead: at.ahead, ...size, rank: focused ? 99 : item.rank, keep: item.keep || focused, yields: item.kind === 'work', ...(item.kind === 'person' && next.people ? { group: next.people } : {}) });
     }
     const taken = [credit.current, more.current, toolbox.current?.dataset.tucked === 'true' ? null : toolbox.current].flatMap((el) => rectOf(el, origin) ?? []);
     const inner = { left: area.left + 6, top: area.top + 6, right: area.right - 6, bottom: area.bottom - 6 };

@@ -53,6 +53,18 @@ describe('placeLabels', () => {
     expect(cross(rect(l, placeLabels([l], area, { avoid }).shown.get('a')!), avoid[0])).toBe(false);
   });
 
+  it('shifts a little to clear the ring around the people, and stays when that takes more', () => {
+    // Wide, so that every place around its point touches or covers them.
+    const l = label('a', 200, 700, { keep: true, yields: true });
+    const at = (x: number, w = 20) => placeLabels([l], area, { avoid: [{ left: x, top: 370, right: x + w, bottom: 420 }] }).shown.get('a')!;
+    expect(at(0, 10).left).toBe(140);
+    // 118 to 138 is two pixels from the label: it moves three more.
+    expect(at(118)).toMatchObject({ left: 143, top: 376 });
+    expect(at(262)).toMatchObject({ left: 137, top: 376 });
+    // Every other label stays where it was.
+    expect(placeLabels([{ ...l, yields: false }], area, { avoid: [{ left: 118, top: 370, right: 138, bottom: 420 }] }).shown.get('a')!.left).toBe(140);
+  });
+
   it('stays in the place it had, so labels do not jump while the map moves', () => {
     const l = label('a', 200, 300);
     const last = new Map([['a', { left: 0, top: 0, slot: 3 }]]);
