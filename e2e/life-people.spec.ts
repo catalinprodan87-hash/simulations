@@ -187,7 +187,7 @@ test('a parent who needs help: the two changes of care, with what they cost, and
   await button(page, /^Write my own/).click();
   await page.getByLabel('What would you change in 2026?').fill('o ajut pe mama');
   await button(page, 'Continue').click();
-  await expect(page.getByText('Understood as: Help your mother every day yourself')).toBeVisible();
+  await expect(page.getByText('Understood as: Help your mother yourself')).toBeVisible();
   await expectTouchTargets(page);
   await expectNoHorizontalScroll(page);
   expect(errors).toEqual([]);
