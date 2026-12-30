@@ -14,18 +14,23 @@ import { againFrom, getSession, lookAt, nextYear, updateSession } from '../../li
 import { beforeYear } from '../../life/choices';
 import type { Choices, LifeView, Matter } from '../../life/types';
 import type { Insets } from '../../scene/props';
-import { AskSheet, NOT_SAVED } from '../AskSheet';
+import { AskSheet } from '../AskSheet';
 import { LEVEL_NAMES } from '../labels';
 import { useMedia } from '../media';
-import { Events } from './Events';
+import { splitSentences } from '../narration';
+import { Events, happenedLines } from './Events';
+import { ReadAloud, Told, useLifeReading } from './ReadAloud';
 import { CityWay } from './CityView';
 import type { ScreenProps, Shown } from './Game';
 import { LifeSheet, rem, type SheetControl } from './LifeSheet';
 import { MapCard } from './MapCard';
+import { GoneForGood, NumbersChanged, SaveLife } from './SaveLife';
 import { Suggestions } from './Suggestions';
 import { sinceStart, whoYouAre } from './lifeWords';
 import { meterRefs } from './meterRefs';
 
+/** What the panel says of 2026, before anything has happened. */
+const NOTHING_YET = 'Nothing has happened yet. Each year you can change something, or just press Play.';
 /** How long a quiet year stays on the screen while the game plays. */
 export const PLAY_MS = 2500;
 /** Beside the map there is a panel; on a phone held upright it is a sheet from below. */
@@ -42,7 +47,7 @@ type Props = ScreenProps & {
   onCover: (covered: boolean) => void;
 };
 
-export function YearScreen({ simId, sim, contexts, life, future, session, heading, client, records, without, opened, asking, show, onClose, onWhere, onCity, onInsets, onCover }: Props) {
+export function YearScreen({ simId, sim, contexts, life, future, session, heading, client, records, without, opened, asking, show, aloud, onClose, onWhere, onCity, onInsets, onCover }: Props) {
   const ctx = contexts[future];
   const { year, looking, choices, notes } = session;
   const shown = looking ?? year;
@@ -59,6 +64,19 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
   const [stopped, setStopped] = useState<Year>();
   const [asked, setAsked] = useState(false);
 
+  const who = shown === FIRST_YEAR ? whoYouAre(view) : '';
+  const reading = useLifeReading(
+    [
+      `${looking !== undefined ? 'Looking back. ' : ''}${shown}.`,
+      ...(shown === FIRST_YEAR ? [...splitSentences(who), ...splitSentences(NOTHING_YET)] : happenedLines({ record, before, note: notes[shown - 1] })),
+    ],
+    aloud,
+    opened !== undefined,
+  );
+  const whoRead = reading.speaking;
+  const nothingRead = whoRead === undefined ? undefined : whoRead - splitSentences(who).length;
+  const stillReading = reading.busy;
+
   /** One year on, with this year's choice. Says whether something in the new year turns the life. */
   const goOn = useCallback(() => {
     const now = getSession(simId);
@@ -73,15 +91,19 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
   }, []);
   const clock = useRef<ReturnType<typeof setInterval>>();
   const step = useCallback(() => {
+    // Read aloud: the year on show is heard to its end first.
+    if (stillReading.current) return true;
     if (!goOn()) return true;
     clearInterval(clock.current);
     setPlaying(false);
     setStopped(getSession(simId).year);
     sheet.current?.open();
     return false;
-  }, [goOn, simId]);
+  }, [goOn, simId, stillReading]);
   const play = () => {
     sheet.current?.small();
+    // While the year is still being read Play waits, so the line that it stopped here goes now.
+    setStopped(undefined);
     if (step()) setPlaying(true);
   };
 
@@ -218,7 +240,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
         {!low && meters}
       </header>
       {/* Said once when the year changes; the words themselves stand in the panel. */}
-      <p className="visually-hidden" role="status">{looking !== undefined ? 'Looking back. ' : ''}{shown}. {what}</p>
+      <p className="visually-hidden" role="status" aria-live={reading.on ? 'off' : undefined}>{looking !== undefined ? 'Looking back. ' : ''}{shown}. {what}</p>
 
       <LifeSheet
         ref={sheet}
@@ -258,16 +280,18 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
           <>
             <section aria-labelledby="year-what">
               <h2 className="game__h2" id="year-what">{shown === FIRST_YEAR ? 'This is you' : 'What happened'}</h2>
+              <NumbersChanged simId={simId} />
+              <ReadAloud reading={reading} />
               {shown === FIRST_YEAR ? (
                 <>
-                  <p className="year__who">{whoYouAre(view)}</p>
-                  <p>Nothing has happened yet. Each year you can change something, or just press Play.</p>
+                  <p className="year__who"><Told text={who} speaking={whoRead} /></p>
+                  <p><Told text={NOTHING_YET} speaking={nothingRead} /></p>
                   {year === FIRST_YEAR && Object.keys(choices).length + Object.keys(notes).length > 0 && (
                     <p>Your changes from before come along. Each one waits for its year, and you can still change it then.</p>
                   )}
                 </>
               ) : (
-                <Events record={record} before={before} note={notes[shown - 1]} onWhere={onWhere} />
+                <Events record={record} before={before} note={notes[shown - 1]} onWhere={onWhere} speaking={reading.speaking} />
               )}
               {stopped === shown && looking === undefined && <p className="game__small">Play stopped here. Press Play to go on.</p>}
               <CityWay view={view} without={without[shown - FIRST_YEAR].view} onCity={onCity} />
@@ -301,6 +325,8 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
               )
             )}
 
+            <SaveLife simId={simId} />
+
             <CityNews sim={sim} simId={simId} future={future} year={shown} />
             <p className="game__small year__foot">
               A possible life, not a prediction or advice. <Link to={`/sim/${simId}/about`}>How this works</Link>
@@ -311,7 +337,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
 
       {asked && (
         <AskSheet what={`Start again from ${shown}`} onGo={startAgain} onClose={() => setAsked(false)}>
-          <Again year={shown} until={year} choices={choices} notes={notes} views={(y) => records[Math.min(y, year) - FIRST_YEAR].view} />
+          <Again simId={simId} year={shown} until={year} choices={choices} notes={notes} views={(y) => records[Math.min(y, year) - FIRST_YEAR].view} />
         </AskSheet>
       )}
     </>
@@ -375,6 +401,7 @@ function CityNews({ sim, simId, future, year }: { sim: SimulationData; simId: st
 }
 
 type AgainProps = {
+  simId: string;
   year: Year;
   /** The year being lived. After a replay, choices and notes of later years still wait for theirs. */
   until: Year;
@@ -385,7 +412,7 @@ type AgainProps = {
 };
 
 /** What is lost by starting again: all that was chosen or written from that year on. */
-function Again({ year, until, choices, notes, views }: AgainProps) {
+function Again({ simId, year, until, choices, notes, views }: AgainProps) {
   const lost = YEARS.filter((y) => y >= year && (choices[y] || notes[y]));
   return (
     <>
@@ -403,7 +430,7 @@ function Again({ year, until, choices, notes, views }: AgainProps) {
               </li>
             ))}
           </ul>
-          <p>{NOT_SAVED}</p>
+          <GoneForGood simId={simId} />
         </>
       )}
     </>

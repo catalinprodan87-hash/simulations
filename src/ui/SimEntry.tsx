@@ -10,6 +10,7 @@ import { CONFIDENCE_LABELS } from './labels';
 import { futureTone } from './tone';
 import { useIsPhone } from './media';
 import { NewLifeSheet } from './NewLifeSheet';
+import { SavedLife } from './SavedLife';
 import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from './LoadError';
 
 /** The way into the life game: the largest thing on the page. With a life in memory it leads back to that one. */
@@ -57,7 +58,8 @@ function LifeEntry({ id, futures }: { id: string; futures: SimulationData['manif
           Start a new life
         </button>
       )}
-      {asked && <NewLifeSheet session={session} onStart={startAgain} onClose={() => setAsked(false)} />}
+      <SavedLife simId={id} futures={futures} onOpened={() => navigate(`/sim/${id}/you`)} />
+      {asked && <NewLifeSheet simId={id} session={session} onStart={startAgain} onClose={() => setAsked(false)} />}
     </div>
   );
 }

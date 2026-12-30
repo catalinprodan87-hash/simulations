@@ -16,13 +16,15 @@ import { NewLifeSheet } from '../NewLifeSheet';
 import { Sheet } from '../Sheet';
 import { futureTone } from '../tone';
 import { CityWay } from './CityView';
-import { Events, WhereButton } from './Events';
+import { Events, WhereButton, happenedLines } from './Events';
 import { futuresRefs, homeRefs, hundredRefs } from './endRefs';
 import type { ScreenProps } from './Game';
 import { MapCard } from './MapCard';
+import { ReadAloud, useLifeReading } from './ReadAloud';
 import { RESULTS, amongTheHundred, inShort, inTheHome, quietYears, sinceStart, whoYouAre, withAndWithout, type Place } from './lifeWords';
 import { meterRefs } from './meterRefs';
 import { livesIn } from './places';
+import { NumbersChanged, SaveLife } from './SaveLife';
 
 type Waiting = { hundred?: Hundred; failed: boolean };
 
@@ -48,6 +50,8 @@ function useHundred({ client, future, life }: Pick<ScreenProps, 'client' | 'futu
 export function EndScreen(props: ScreenProps) {
   const { simId, sim, contexts, life, future, session, heading, records, without, opened, onClose, onWhere, onCity } = props;
   const { choices, notes } = session;
+  const last = { record: records[records.length - 1], before: records[records.length - 2], note: notes[LAST_YEAR - 1] };
+  const reading = useLifeReading([`${LAST_YEAR}.`, ...happenedLines(last)], props.aloud);
   const ctx = contexts[future];
   const { futures } = sim.manifest;
   const mine = futures.find((f) => f.id === future)!;
@@ -68,7 +72,7 @@ export function EndScreen(props: ScreenProps) {
   return (
     <>
       <div className="end">
-        <p className="visually-hidden" role="status">{waiting.hundred ? 'The 100 lives like yours are ready.' : waiting.failed ? 'The 100 lives could not be calculated.' : ''}</p>
+        <p className="visually-hidden" role="status" aria-live={reading.busy.current ? 'off' : undefined}>{waiting.hundred ? 'The 100 lives like yours are ready.' : waiting.failed ? 'The 100 lives could not be calculated.' : ''}</p>
         <p className="end__year" aria-hidden="true">{LAST_YEAR}</p>
         <h1 className="end__title" ref={heading} tabIndex={-1}>
           <span className="visually-hidden">{LAST_YEAR}.</span> {whoYouAre(now)}
@@ -76,10 +80,12 @@ export function EndScreen(props: ScreenProps) {
         <p className="end__world">
           This was {mine.title}. A possible life, not a prediction or advice. <Link to={`/sim/${simId}/about`}>How this works</Link>
         </p>
+        <NumbersChanged simId={simId} />
         <CityWay view={now} without={other} onCity={onCity} />
 
         <Part id="end-last" title={`What happened in ${LAST_YEAR}`}>
-          <Events record={records[records.length - 1]} before={records[records.length - 2]} note={notes[LAST_YEAR - 1]} onWhere={onWhere} />
+          <ReadAloud reading={reading} />
+          <Events {...last} onWhere={onWhere} speaking={reading.speaking} />
         </Part>
 
         <Part id="end-matters" title="What matters to you">
@@ -113,6 +119,8 @@ export function EndScreen(props: ScreenProps) {
           <Story records={records} choices={choices} notes={notes} onYear={(y) => lookAt(simId, y)} />
         </Part>
 
+        <SaveLife simId={simId} className="end__part" />
+
         <Part id="end-next" title="What next?">
           <div className="end__next">
             <button type="button" className="game__go" onClick={() => replayLife(simId, { ...life, seed: newSeed() }, future)}>
@@ -134,7 +142,7 @@ export function EndScreen(props: ScreenProps) {
         </Part>
       </div>
 
-      {asked && <NewLifeSheet session={session} onStart={() => clearSession(simId)} onClose={() => setAsked(false)} />}
+      {asked && <NewLifeSheet simId={simId} session={session} onStart={() => clearSession(simId)} onClose={() => setAsked(false)} />}
 
       {opened && (
         <Sheet title={`On the map in ${LAST_YEAR}`} onClose={onClose}>

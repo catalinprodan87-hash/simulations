@@ -68,6 +68,9 @@ export type Choices = Partial<Record<Year, ActionId>>;
 /** Numbered in the order in which they enter the life, from 1 (children of 2026 from the oldest to the youngest). A number is never given twice. */
 export type PersonId = `partner${number}` | `child${number}` | 'mother' | 'father';
 
+/** Names the reader gave, at most 24 characters each. They never change a number. */
+export type Names = Partial<Record<PersonId, string>>;
+
 /** Someone close to the reader, as they are this year. */
 export type Person = {
   id: PersonId;

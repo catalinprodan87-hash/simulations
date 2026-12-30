@@ -61,7 +61,7 @@ export function OwnWords({ of, options, note, onNote }: Props) {
             setText(e.target.value);
             if (reply) setReply(undefined);
           }} />
-        <p id="own-hint" className="change__small">In English or Romanian, up to {MAX_WISH} characters. It stays on this page.</p>
+        <p id="own-hint" className="change__small">In English or Romanian, up to {MAX_WISH} characters. It is not sent anywhere.</p>
         <button type="submit" className="change__choose">Continue</button>
       </form>
 

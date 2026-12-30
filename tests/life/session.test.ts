@@ -1,6 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
-import { beforeEach, describe, expect, it } from 'vitest';
-import { againFrom, beginLife, clearSession, getSession, lifeInProgress, lookAt, nextYear, replayLife, updateSession, useSession } from '../../src/life/session';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { isSaving, readSaved, type Saved } from '../../src/life/saved';
+import { againFrom, beginLife, clearSession, forgetLife, getSession, keepLife, lifeInProgress, lookAt, nextYear, openSaved, replayLife, updateSession, useSession } from '../../src/life/session';
 import type { Life } from '../../src/life/types';
 
 const life: Life = {
@@ -8,7 +9,10 @@ const life: Life = {
   character: { gender: 'woman', age: 34, work: 'office', pay: 1000, partner: false, partnerPay: 0, children: [], place: 'titan', home: 'rent', savings: 0, matters: ['money'] },
 };
 
-beforeEach(() => clearSession('mini'));
+beforeEach(() => {
+  localStorage.clear();
+  clearSession('mini');
+});
 
 describe('the life in memory', () => {
   it('starts empty, separately for each simulation', () => {
@@ -71,5 +75,191 @@ describe('the life in memory', () => {
     updateSession('mini', { year: 2040, stage: 'end', choices: { 2027: 'course' }, notes: { 2028: 'a cat' } });
     replayLife('mini', { ...life, seed: 'y' }, 'fractured');
     expect(getSession('mini')).toMatchObject({ stage: 'year', year: 2026, future: 'fractured', life: { seed: 'y' }, choices: { 2027: 'course' }, notes: { 2028: 'a cat' } });
+  });
+});
+
+const KEY = 'simulations.life.mini';
+const saved = () => readSaved('mini') as Saved;
+/** What another tab does to the storage, and how this one hears of it. */
+const elsewhere = (value: string | null, key: string | null = KEY) => {
+  if (key === null) localStorage.clear();
+  else if (value === null) localStorage.removeItem(key);
+  else localStorage.setItem(key, value);
+  window.dispatchEvent(new StorageEvent('storage', { key, newValue: value }));
+};
+
+describe('names', () => {
+  it('are kept on a replay and go with the life', () => {
+    beginLife('mini', life, 'managed');
+    updateSession('mini', { names: { mother: 'Mama' } });
+    replayLife('mini', { ...life, seed: 'y' }, 'fractured');
+    againFrom('mini', 2026);
+    expect(getSession('mini').names).toEqual({ mother: 'Mama' });
+    beginLife('mini', life, 'managed');
+    expect(getSession('mini').names).toEqual({});
+  });
+});
+
+describe('saving a life', () => {
+  it('writes nothing until the reader asks', () => {
+    beginLife('mini', life, 'managed');
+    nextYear('mini');
+    updateSession('mini', { choices: { 2027: 'course' }, names: { mother: 'Mama' } });
+    expect(localStorage.length).toBe(0);
+  });
+
+  it('then writes every change by itself', () => {
+    beginLife('mini', life, 'managed');
+    keepLife('mini');
+    expect(getSession('mini').saveFailed).toBe(false);
+    nextYear('mini');
+    expect(saved().year).toBe(2027);
+    updateSession('mini', { choices: { 2027: 'course' } });
+    expect(saved().choices).toEqual({ 2027: 'course' });
+    updateSession('mini', { notes: { 2027: 'a cat' } });
+    expect(saved().notes).toEqual({ 2027: 'a cat' });
+    updateSession('mini', { names: { mother: 'Mama' } });
+    expect(saved().names).toEqual({ mother: 'Mama' });
+    againFrom('mini', 2026);
+    expect(saved()).toMatchObject({ year: 2026, choices: {} });
+    replayLife('mini', { ...life, seed: 'y' }, 'fractured');
+    expect(saved()).toMatchObject({ future: 'fractured', life: { seed: 'y' } });
+  });
+
+  it('writes nothing for looking back', () => {
+    beginLife('mini', life, 'managed');
+    updateSession('mini', { year: 2030 });
+    keepLife('mini');
+    const set = vi.spyOn(Storage.prototype, 'setItem');
+    lookAt('mini', 2028);
+    expect(set).not.toHaveBeenCalled();
+  });
+
+  it('a new life leaves the saved one as it is, until the reader saves again', () => {
+    beginLife('mini', life, 'managed');
+    keepLife('mini');
+    nextYear('mini');
+    clearSession('mini');
+    expect(isSaving('mini')).toBe(false);
+    beginLife('mini', { ...life, seed: 'new' }, 'fractured');
+    nextYear('mini');
+    expect(saved()).toMatchObject({ year: 2027, life: { seed: 'x' } });
+    keepLife('mini');
+    expect(saved().life.seed).toBe('new');
+  });
+
+  it('also when the new life begins without the old one having been cleared', () => {
+    beginLife('mini', life, 'managed');
+    keepLife('mini');
+    beginLife('mini', { ...life, seed: 'new' }, 'fractured');
+    expect(saved().life.seed).toBe('x');
+    expect(isSaving('mini')).toBe(false);
+  });
+
+  it('says when a write fails, goes on, and tries again at the next change', () => {
+    beginLife('mini', life, 'managed');
+    keepLife('mini');
+    const full = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('full', 'QuotaExceededError');
+    });
+    nextYear('mini');
+    expect(getSession('mini')).toMatchObject({ year: 2027, saveFailed: true });
+    full.mockRestore();
+    nextYear('mini');
+    expect(getSession('mini').saveFailed).toBe(false);
+    expect(saved().year).toBe(2028);
+  });
+
+  it('says when the first save fails, and saves nothing later by itself', () => {
+    const full = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('full', 'QuotaExceededError');
+    });
+    beginLife('mini', life, 'managed');
+    keepLife('mini');
+    expect(getSession('mini').saveFailed).toBe(true);
+    full.mockRestore();
+    nextYear('mini');
+    expect(localStorage.length).toBe(0);
+  });
+
+  it('forgets, and writes no more', () => {
+    beginLife('mini', life, 'managed');
+    keepLife('mini');
+    forgetLife('mini');
+    nextYear('mini');
+    expect(localStorage.length).toBe(0);
+    expect(getSession('mini')).toMatchObject({ year: 2027 });
+  });
+
+  it('opens the saved life where it was, and goes on saving it', () => {
+    beginLife('mini', life, 'managed');
+    updateSession('mini', { year: 2031, choices: { 2027: 'course' }, names: { mother: 'Mama' } });
+    keepLife('mini');
+    const kept = saved();
+    clearSession('mini');
+    openSaved('mini', kept);
+    expect(getSession('mini')).toMatchObject({ stage: 'year', year: 2031, future: 'managed', life, choices: { 2027: 'course' }, names: { mother: 'Mama' }, draft: life.character, from: kept.numbers });
+    expect(isSaving('mini')).toBe(true);
+    nextYear('mini');
+    expect(saved().year).toBe(2032);
+    expect(getSession('mini').from).toBeUndefined();
+  });
+
+  it('a life forgotten in another tab is not written back', () => {
+    beginLife('mini', life, 'managed');
+    keepLife('mini');
+    elsewhere(null);
+    expect(isSaving('mini')).toBe(false);
+    nextYear('mini');
+    expect(localStorage.length).toBe(0);
+  });
+
+  it('nor when all storage was cleared, or the word of it has not arrived yet', () => {
+    beginLife('mini', life, 'managed');
+    keepLife('mini');
+    elsewhere(null, null);
+    expect(isSaving('mini')).toBe(false);
+    keepLife('mini');
+    localStorage.clear();
+    nextYear('mini');
+    expect(localStorage.length).toBe(0);
+    expect(isSaving('mini')).toBe(false);
+  });
+
+  it('nor is a life written over that another tab has saved since, until the reader saves again', () => {
+    beginLife('mini', life, 'managed');
+    keepLife('mini');
+    elsewhere(JSON.stringify({ ...saved(), year: 2035 }));
+    expect(isSaving('mini')).toBe(false);
+    nextYear('mini');
+    expect(saved().year).toBe(2035);
+    keepLife('mini');
+    nextYear('mini');
+    expect(saved().year).toBe(2028);
+  });
+
+  it('also when the word of that write has not arrived yet', () => {
+    beginLife('mini', life, 'managed');
+    keepLife('mini');
+    localStorage.setItem(KEY, JSON.stringify({ ...saved(), year: 2035 }));
+    nextYear('mini');
+    expect(saved().year).toBe(2035);
+    expect(isSaving('mini')).toBe(false);
+    expect(getSession('mini').saveFailed).toBeFalsy();
+  });
+
+  it('goes on saving when the storage tells of something else', () => {
+    beginLife('mini', life, 'managed');
+    keepLife('mini');
+    elsewhere('x', 'simulations.life.other');
+    elsewhere('x', 'something');
+    expect(isSaving('mini')).toBe(true);
+  });
+
+  it('tells screens when another tab changes what is saved', () => {
+    const { result } = renderHook(() => useSession('mini'));
+    const before = result.current;
+    act(() => elsewhere('{}'));
+    expect(result.current).not.toBe(before);
   });
 });

@@ -48,7 +48,7 @@ describe('welcome', () => {
     expect(screen.getByText(/Live 2026 to 2040 in Bucharest/)).toBeInTheDocument();
     expect(screen.getByText(/not a prediction or advice/)).toBeInTheDocument();
     expect(screen.getByText(/as often as the data says/)).toBeInTheDocument();
-    expect(screen.getByText(/Nothing you enter leaves this page/)).toBeInTheDocument();
+    expect(screen.getByText(/Nothing you enter is sent anywhere/)).toBeInTheDocument();
     expect(screen.getByText(/close or reload/)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Continue where you were' })).toBeNull();
     expect(screen.getByRole('link', { name: /Back to/ })).toHaveAttribute('href', '/sim/mankind-2040');

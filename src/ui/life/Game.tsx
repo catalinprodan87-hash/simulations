@@ -18,6 +18,7 @@ import { CityView } from './CityView';
 import { EndScreen } from './EndScreen';
 import type { Loaded } from './LifeScreen';
 import { MapStage } from './MapStage';
+import type { Aloud } from './ReadAloud';
 import { Where, type WhereAsked } from './Where';
 import { YearScreen } from './YearScreen';
 import './Game.css';
@@ -41,6 +42,7 @@ export type ScreenProps = Loaded & {
   onWhere: (asked: WhereAsked) => void;
   /** Opens the map of the whole city. */
   onCity: () => void;
+  aloud: Aloud;
 };
 
 /** A move picked on the map of the city: its card is shown among the changes of that year. */
@@ -95,6 +97,8 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
   const [covered, setCovered] = useState(false);
   const beside = useMedia('(min-width: 768px)');
   const onClose = useCallback(() => setOpened(undefined), []);
+  // Read aloud stays on from year to year and on 2040, until the reader leaves the life.
+  const aloud = useState(false);
   // Another year has other things on its map.
   useEffect(() => setOpened(undefined), [shown, life, future]);
 
@@ -122,7 +126,7 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
   useEffect(() => setSent(undefined), [opened, shown, life, future]);
   const focus = useMemo(() => (opened && opened !== 'home' ? { thing: opened.thing.id } : ('home' as const)), [opened]);
 
-  const screen: ScreenProps = { simId, sim, bundle, contexts, life, future, session, heading, client, records, without, opened, onClose, onWhere: setWhere, onCity: () => setCity(true) };
+  const screen: ScreenProps = { simId, sim, bundle, contexts, life, future, session, heading, client, records, without, opened, onClose, onWhere: setWhere, onCity: () => setCity(true), aloud };
   return (
     <main className={`game${end ? ' game--end' : ''}`} data-tone={tone}>
       {end ? <EndScreen {...screen} /> : <YearScreen {...screen} asking={where !== undefined || city} show={sent} onInsets={setInsets} onCover={setCovered} />}

@@ -1186,6 +1186,16 @@
       "note": "Single parents living with a child in Bucharest in 2021: 93,622 women and 24,634 men, 79% women; at 30 to 49 years 77% (source eurostat-census-family-2021). In Romania in 2025, 83% of adults of 25 to 49 living alone with children were women (source eurostat-households-ro-2025). Both also count widowed parents. No court statistics were found."
     },
     {
+      "id": "separation.pays",
+      "low": 8,
+      "mid": 25,
+      "high": 50,
+      "confidence": "speculative",
+      "source": "oecd-child-maintenance",
+      "assumption": "a-life-maintenance",
+      "note": "Of parents who separate and live apart from their child, those who pay maintenance. In 2018, 26.4% of single parents in the OECD countries with data said they got any; Romania was in the lowest group, 5 to 10%, and its table gives 8.5, 11.8 and 17.6% for three years, whose order could not be seen (source oecd-child-maintenance). Another count of lone mothers in 2017-18 is higher for the same countries: 16% in Luxembourg, also in that lowest group, and at least half in 16 of 21 countries (source hakovirta-maintenance-2022). Low: the lowest Romanian year. Middle: Romania's 8.5 to 17.6 about doubled, as Luxembourg's is in the other count: 17 to 35, about 25. High: the half that most countries of the other count reach. No count of parents who pay was found for Romania, only of parents who get it. Read in a search extract, not at the source: all figures here."
+    },
+    {
       "id": "separation.oneChild",
       "low": 12,
       "mid": 20,
@@ -1300,6 +1310,166 @@
       "source": "iza-motherhood-2025",
       "assumption": "a-life-child-pay",
       "note": "In Finland mothers, but not fathers, have a large fall in earnings and jobs after the first child, up to ten years on; fathers keep the path they had before (source iza-motherhood-2025). In Romania men of 25-54 with children have a job more often than those without: 91.0% with one child, 86.0% with none (source eurostat-mothers-work-2025), which partly shows who becomes a father."
+    },
+    {
+      "id": "partner.olderMan",
+      "low": 2.6,
+      "mid": 3,
+      "high": 3.7,
+      "confidence": "estimate",
+      "source": "eurostat-marriage-ro",
+      "assumption": "a-life-partner-age",
+      "note": "At a first marriage in Romania men were on average 3.4 years older than women in 1995, 3.6 in 2000, 3.7 in 2005, 3.4 in 2010, 3.5 in 2015, 3.3 in 2020, 3.2 in 2022 and 2023 and 3.1 in 2024 (source eurostat-marriage-ro), 3.4 on average. That compares all men and all women who marry. Measured inside couples the gap is smaller: 2.0 years in Czechia, 2.1 in Slovakia and 2.2 in Estonia (source pew-age-gap-2020), where the first marriages of 1990 to 2015 give 2.8, 2.8 and 2.6 (source eurostat-marriage-neighbours): about three quarters. 3.4 x 0.76 = 2.6: the low value. Middle: halfway, 3. High: the highest year. No figure measured inside couples was found for Romania. Read in a search extract, not at the source: (source pew-age-gap-2020)."
+    },
+    {
+      "id": "grown.study",
+      "low": 57,
+      "mid": 65,
+      "high": 72,
+      "confidence": "estimate",
+      "source": "eurostat-entrants-ro-2024",
+      "assumption": "a-life-grown-study",
+      "note": "Studies after school: university or a post-secondary school. No figure for Bucharest was found. Romania in 2024: the share of people of each age who started that year (source eurostat-entrants-ro-2024) (source eurostat-population-ages-ro-2025), added up from 18 to 21, is 44.7% for university and 5.4% for a post-secondary school. In Bucharest-Ilfov 46.0% of those of 19 to 22 were in education in the 2021 census, 35.4% in Romania (source eurostat-census-activity-2021): 1.30 times. At 18-24, 78.4% in cities and 56.2% in Romania in 2023 to 2025 (source eurostat-learning-young-cities-2025): 1.40 times. 44.7 x 1.35 = 60, plus 5 = 65. Low: here 1.10 times as many finish high school (source eurostat-education-bucharest-2025) and 1.06 times as many who sit the baccalaureate pass it, 79.6% against 74.8% in 2026 (source bac-bucharest-2026) (source bac-romania-2026): 44.7 x 1.17 + 5 = 57. High: of those of 25-29 living with parents, 47.7% have a degree here and 31.1% in Romania (source eurostat-census-family-region-2021), 1.5 times: 44.7 x 1.5 + 5 = 72. Read in a search extract, not at the source: (source bac-bucharest-2026), (source bac-romania-2026)."
+    },
+    {
+      "id": "grown.studyYears",
+      "low": 1,
+      "mid": 4,
+      "high": 6,
+      "confidence": "estimate",
+      "source": "eurostat-students-age-ro-2024",
+      "assumption": "a-life-grown-study",
+      "note": "How people differ: about the 10th, 50th and 90th of 100 who start. Average: students of each age in Romania in 2024 (source eurostat-students-age-ro-2024) over people of that age (source eurostat-population-ages-ro-2025) add up to 1.99 years of university per person at 18 to 25 and 2.19 at 18 to 29. The share of each age who started that year (source eurostat-entrants-ro-2024), added up from 18 to 25, is 49.5%, so 4.0 to 4.4 years for each one who starts. The lives drawn from this range average 3.7, a little less. Low: 19.5% leave after the first year, and 42.7% of those who started a bachelor degree in 2017-18 had not finished it (source uefiscdi-transition-2026). Middle: a bachelor degree takes three or four years. High: medicine takes six, a bachelor and a master five or six. Started at 19, the middle ends at 23; student.finishAge, 24, is about people who finish. Read in a search extract, not at the source: (source uefiscdi-transition-2026)."
+    },
+    {
+      "id": "grown.studyCost",
+      "low": 50,
+      "mid": 65,
+      "high": 90,
+      "confidence": "estimate",
+      "source": "fes-basket-2026",
+      "assumption": "a-life-grown-costs",
+      "note": "What a student costs the parents, after money from the state and the student's own pay, as a share of 380 euros (cost.adult). A second adult adds 256 euros in the basket, and a third person 139 lei = 27 euros to energy and building charges (source fes-basket-2026): 283. Fees: about 405,000 people studied for a bachelor degree in 2022, and 223,980 were in places paid by the state the year before (source cnfis-students-2022), so about 45% pay. In 2026-27 the University of Bucharest set 8,000 lei a year but asks for 5,500 at most faculties (source unibuc-fees-2026), and the Academy of Economic Studies up to 10,000 (source ase-fees-2026); at 7,000, a judgement: 0.45 x 7,000 / 12 / 5.22 = 50 euros. In all 333 = 88%. The state gives about 10% of students' income, parents 57% (source anosr-income-2025). Without the state's part 79%, the parents' part alone 50%; middle: halfway, 65. Low 50. High: a fee of 8,000 lei and nobody else pays, 90. Read in a search extract, not at the source: (source cnfis-students-2022), (source unibuc-fees-2026), (source ase-fees-2026), (source anosr-income-2025)."
+    },
+    {
+      "id": "grown.homeCost",
+      "low": -45,
+      "mid": 11,
+      "high": 32,
+      "confidence": "speculative",
+      "source": "fes-basket-2026",
+      "assumption": "a-life-grown-costs",
+      "note": "A negative value means the household has more money. How people differ: about the 10th, 50th and 90th of 100. Share of 380 euros (cost.adult). They add 283 euros: a second adult's 256 and 27 for energy and building charges (source fes-basket-2026). What they pay is cost.withParents, as for a reader who lives with parents: 240 in the middle, so 43 = 11%. High: only their own spending, 160, so 123 = 32%. In Romania in 2010, 44% of people of 18 to 34 living with parents put in at least half of their income (source medgyesi-nagy-2019). Net pay was then 930 lei at two thirds of the average wage and 1,359 at the average (source eurostat-net-pay-history-2025), and prices have doubled since (source eurostat-prices-romania-2026): 283 euros are 735 lei of 2010, and half a pay was 63 to 92% of that, a net cost of 6 to 27% for the 44th of 100. Low: a judgement, half of a net pay of 900 euros today, 283 - 450 = -167. How far the low side really goes is unknown. The average of this range is about 0. Read in a search extract, not at the source: (source medgyesi-nagy-2019)."
+    },
+    {
+      "id": "grown.work19to24",
+      "low": 69,
+      "mid": 80,
+      "high": 88,
+      "confidence": "estimate",
+      "source": "eurostat-census-activity-2021",
+      "assumption": "a-life-grown-work",
+      "note": "People not studying. Two counts that do not agree. Census 2021, Bucharest-Ilfov, 19 to 24: 63,381 in work out of 72,084 not in education = 87.9% (source eurostat-census-activity-2021); it counts working students as in work: the high value. Labour force survey, Bucharest-Ilfov, 15 to 24, average 2022 to 2025: 21.4% in work (source eurostat-regional-employment-age-2025) and 8.1% neither in work nor in education or training (source eurostat-neet-bucharest-2025): 21.4 / 29.5 = 72.5%. Students who work are inside the 21.4; without them, at the country's 18% of young workers (source eurostat-young-learning-work-2025), it would be about 4 points lower. Middle: halfway, 80. Low: the survey of 2025 alone, 21.1 / 30.7 = 69%."
+    },
+    {
+      "id": "grown.work25to29",
+      "low": 84,
+      "mid": 90,
+      "high": 92,
+      "confidence": "estimate",
+      "source": "eurostat-census-activity-2021",
+      "assumption": "a-life-grown-work",
+      "note": "People not studying; holds from 30 too, and for anyone from the end of their studies. Census 2021, Bucharest-Ilfov, 25 to 29: 105,084 in work out of 114,418 not in education = 91.8% (source eurostat-census-activity-2021): the high value. Labour force survey, average 2022 to 2025: 83.1% in work, from Romania's cities (source eurostat-employment-cities-age-2025), and 11.6% neither in work nor in education or training in Bucharest-Ilfov, worked out from the groups 15-24 and 15-29 (source eurostat-neet-bucharest-2025) and the people of each age (source eurostat-population-bucharest-2025): 83.1 / 94.7 = 87.8%. Middle: halfway, 90. Low: 2025 alone, 83.0 / 98.8 = 84%. From 30: in Romania's cities at 30-34, 91.1% in work and 8.4% neither (source eurostat-neet-cities-2025): 91.6%, inside this range."
+    },
+    {
+      "id": "grown.abroad",
+      "low": 1.6,
+      "mid": 2,
+      "high": 2.4,
+      "confidence": "estimate",
+      "source": "storia-bucharest-migration-2025",
+      "assumption": "a-life-grown-abroad",
+      "note": "Grown children from 19 to 29. From 30 the numbers for all adults hold, a little too high at 30 to 39: 1.5% against the 1.1% found here. The same sum as ordinary.abroadUnder40, for ages 20 to 29. 2020 to 2024: 89,000 people left Bucharest for a year or more (source storia-bucharest-migration-2025), 8.4% of the 1,060,425 who left Romania. In those years 39,879 Romanian citizens of 20 to 29 left the country a year (source eurostat-emigrants-by-age): x 8.4% = 3,350 out of 167,560 people of that age in Bucharest in 2024 (source eurostat-bucharest-ages) = 2.0%; about 2.3% at 20-24 and 1.75% at 25-29, against 1.1% at 30-39. Low: the 33,111 of 2024 give 1.6%. High: the whole country in 2022, 45,090 out of 1.91 million = 2.4%. The Eurostat figures were read at the source; the other was read in a search extract, not at the source."
+    },
+    {
+      "id": "grown.leave19to24",
+      "low": 5.5,
+      "mid": 9,
+      "high": 12,
+      "confidence": "estimate",
+      "source": "eurostat-parents-home-ro",
+      "assumption": "a-life-grown-leave",
+      "note": "Whatever the reason: a partner, a job, a room of their own, another country. No yearly rate is published. Survey, Romania, average 2022 to 2025: 95.7% live with parents at 16-19 and 74.2% at 20-24 (source eurostat-parents-home-ro). 74.2 / 95.7 over 4.5 years is 5.5% a year, over 3 years, if nobody leaves before 19, 8.1%. Children of Bucharest-Ilfov followed over ten years, 2011 census (source eurostat-census-family-region-2011) to 2021 (source eurostat-census-family-region-2021): 76,112 lived with parents at 10-14 and 47,441 at 20-24, 62%; from 5-9 to 15-19 it was 92%. 62.3 / 92.0 = 67.7% from about 17 to 22: 7.5% a year over five years, 12.2% over three. Middle: near the average of these four and what brings a child who is at home at 19 to 75% at 22. Net of those who come back."
+    },
+    {
+      "id": "grown.leave25to29",
+      "low": 8.5,
+      "mid": 11,
+      "high": 14,
+      "confidence": "estimate",
+      "source": "eurostat-parents-home-ro",
+      "assumption": "a-life-grown-leave",
+      "note": "Whatever the reason: a partner, a job, a room of their own, another country. No yearly rate is published. Survey, Romania, average 2022 to 2025 (source eurostat-parents-home-ro): 74.2% live with parents at 20-24, 47.5% at 25-29 and, from the 36.6% at 25-34, about 27% at 30-34: 8.5% a year from 22 to 27, 10.6% from 27 to 32. Children of Bucharest-Ilfov followed over ten years, 2011 census (source eurostat-census-family-region-2011) to 2021 (source eurostat-census-family-region-2021): 72,088 at 15-19 became 26,716 at 25-29, 37%, and 89,154 at 20-24 became 23,298 at 30-34, 26%. Divided by the 67.7% still at home from 17 to 22, 37.1% leaves 54.7% from 22 to 27, 11.3% a year; 26.1% divided by that 54.7% leaves 47.7% from 27 to 32, 13.8% a year. Middle: the average of the four, 11.05. Women leave much earlier: 36% of them and 59% of men lived with parents at 25-29. Net of those who come back."
+    },
+    {
+      "id": "grown.leave30plus",
+      "low": 5,
+      "mid": 8,
+      "high": 12,
+      "confidence": "estimate",
+      "source": "eurostat-census-family-region-2021",
+      "assumption": "a-life-grown-leave",
+      "note": "Whatever the reason: a partner, a job, a room of their own, another country, and also a parent's death. No yearly rate is published. People of Bucharest-Ilfov who lived with their parents, followed over ten years from the 2011 census (source eurostat-census-family-region-2011) to 2021 (source eurostat-census-family-region-2021): 59,849 at 25-29 became 16,795 at 35-39: 11.9% a year; 33,577 at 30-34 became 13,782 at 40-44: 8.5%; 16,895 at 35-39 became 10,006 at 45-49: 5.1%. Middle: a little under the middle group, because a parent's death ends some of these homes and is counted apart in a life. Low and high: the older and the younger group. Net of those who come back."
+    },
+    {
+      "id": "help.now65to74",
+      "low": 1.6,
+      "mid": 2.1,
+      "high": 3.3,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-personal-care",
+      "assumption": "a-life-help-need",
+      "note": "People who have severe difficulty doing without help at least one of: eating, getting out of bed or a chair, dressing, using the toilet, washing. Bucharest is not published alone, so Romania's cities stand in (source eurostat-ehis-personal-care). Cities, 65-74: 1.6% in 2014 and 2.6% in 2019, the two latest surveys; halfway 2.1. Two surveys are averaged because each rests on few answers in the cities and they move a lot: from 75 up the whole country rose from 10.6 to 17.3% in the same years while Hungary fell from 16.9 to 9.5%. Low: cities in 2014. High: the whole country in 2019, 3.3 (2.2 in 2014, 3.1 in 2008) (source eurostat-ehis-personal-care-2008). People in care homes are not asked. In 2019 men (3.3) had more than women (2.1) at this age in the cities, in the country it was 3.4 and 3.2; one share is used for both. Read at the source."
+    },
+    {
+      "id": "help.now75to84",
+      "low": 7,
+      "mid": 8.2,
+      "high": 12.9,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-personal-care",
+      "assumption": "a-life-help-need",
+      "note": "Same question as help.now65to74. Romania's cities, 75 and over: 9.4% in 2014, 12.5% in 2019 (source eurostat-ehis-personal-care), halfway 10.95. The newer surveys do not split the group. In 2008 they did: Romania 9.5% at 75-84 and 21.1% from 85, 2.22 times as many (source eurostat-ehis-personal-care-2008). In Bucharest-Ilfov 27.8% of people of 75 and over are 85 or older (source eurostat-population-bucharest-2025). So 10.95 / (0.722 + 0.278 x 2.22) = 8.2. Low: cities in 2014, 9.4, split the same way = 7.0. High: the whole country in 2019, 17.3, = 12.9. Other ratios: 1.4 to 2.0 in Bulgaria, Hungary, Poland, Slovakia and Czechia in 2008, and 2.6 to 3.4 for severe limits of any kind in Romania's cities in 2019 to 2025 (source eurostat-limits-cities-ro-2025); they would give 6.6 to 9.9. Women of 75 and over have more than men: 1.2 to 1.3 times in the country, 1.1 times in cities in 2019. With one share for both, a mother's is a little too low and a father's a little too high. Read at the source."
+    },
+    {
+      "id": "help.now85plus",
+      "low": 15.6,
+      "mid": 18.2,
+      "high": 28.7,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-personal-care",
+      "assumption": "a-life-help-need",
+      "note": "Same question and same steps as help.now75to84: 8.2 x 2.22 = 18.2 (source eurostat-ehis-personal-care-2008). Low: cities in 2014, 7.0 x 2.22 = 15.6. High: the whole country in 2019, 12.9 x 2.22 = 28.7. The group is measured only as part of everyone of 75 and over, so this is the weakest of the three shares. With the other ratios named there it would be 14 to 22. People in care homes are not asked, and most of them are this old: Romania has 45,306 beds in such homes, some of them for younger disabled adults (source eurostat-care-home-beds), for 3.8 million people of 65 and over (source esn-romania-2025), about 1%. Read at the source, except the last figure."
+    },
+    {
+      "id": "help.dies",
+      "low": 2,
+      "mid": 3.2,
+      "high": 5,
+      "confidence": "estimate",
+      "source": "us-adl-dependency-deaths-2014",
+      "assumption": "a-life-help-deaths",
+      "note": "Yearly risk of dying of people who need daily help, divided by that of people of the same age and sex who do not. Middle: 3.21 (range 2.80 to 3.67) over four years for Americans of 65 and over who need help with washing, dressing, eating, walking, the toilet or getting up, with only age, sex and ethnic group taken into account (source us-adl-dependency-deaths-2014). It is the closest to our definition. Others: Japan, needing help with dressing 4.16 for men and 2.46 for women (source japan-adl-deaths-2012); Belgium, severe limits of any kind 3.0 (source gali-review-2018); Americans of 70 and over, half of them still alive after 10.6 years without difficulties and after 5.1 with moderate ones, which is a yearly risk about 2.8 times as high if it doubles every seven years of age (source us-adl-stages-2012). Low: five large surveys with SHARE, 1.84 with two or more such difficulties once illnesses are taken out (source five-surveys-adl-deaths-2025), rounded up to 2 because the illness belongs to the need for help. High: 5.6 within one year for the most severe stage (source us-adl-stages-2012) and 5.21 for Dutch men of 55 who cannot move about well (source disability-mortality-netherlands-2011). No study from Romania or its neighbours was found. All read in search extracts, not at the source."
+    },
+    {
+      "id": "help.given",
+      "low": 25,
+      "mid": 40,
+      "high": 60,
+      "confidence": "speculative",
+      "source": "share-care-gaps-2026",
+      "assumption": "a-life-help-given",
+      "note": "People with a parent who needs daily help who care for that parent themselves at least once a week. No survey gives this share for Romania, so three routes. One: in southern, eastern and Baltic Europe more than 60% of older people who need care get help daily or weekly from their children (source share-care-gaps-2026); this was in one search extract and could not be found again, so it is unconfirmed. In families of two, the other child is 30.9 points more likely to help if one does (source siblings-care-share-2026). With both, 62% of parents helped means 45% of children in families of two: 1 - (1 - 0.45) x (1 - 0.45 + 0.309 x 0.45) = 0.62. With the same link, 62% of only children and 34 to 37% in larger families; weighted by the family sizes there, 41% of all children. Two: 3.6 to 4.1% of children in families of two help a parent at least weekly, 4.1 to 4.7% in 2021-2022, and 10% of parents have a difficulty with personal care (source siblings-care-share-2026): 36 to 47%. Neither a floor nor a ceiling: some help goes to parents who need less, and the 10% counts any difficulty, not only a severe one. Three: in Romania's cities 7.3% of people of 45 to 64 care for a relative at least weekly (source eurostat-informal-care-ro-2019). With this file's shares, about 7.5% of that age have a parent who needs daily help. If half to two thirds of the care for relatives goes to parents (our assumption): 49 to 65%, too high as far as some of those parents need less. Low: the second route with a third of the help going to parents who need less. High: inside the third. Except the first figure, read at the source."
     },
     {
       "id": "time.personal",
@@ -2221,6 +2391,46 @@
       "source": "ambrosini-returnees-2012",
       "assumption": "a-life-return-pay",
       "note": "People who came back to Romania earned 0.084 log points more than those who never left, about 8.8%, with age, education, gender and family held equal, 2003 data (source ambrosini-returnees-2012). In Estonia it was 12% right after the return and 7.1% after three years (source estonia-return-premium-2016). Middle: (8.8 + 7.1) / 2 = 8. No correction for who comes back: it raised the figure in Romania, to 0.16, but cut it elsewhere, from 24% to 16% (source wahba-return-selection-2015). It is counted on what the person would earn in Bucharest, not on the pay abroad. Range between people: 20 points either way, a judgement; 44% of returned graduates work below their level, against 19% of those who stayed (source oecd-romania-return-2019). The figures from the IZA paper were read at the source; the others were read in a search extract, not at the source."
+    },
+    {
+      "id": "act.care.hoursJob",
+      "low": 2,
+      "mid": 9,
+      "high": 25,
+      "confidence": "estimate",
+      "source": "eurostat-care-hours-2016",
+      "assumption": "a-life-care-hours",
+      "note": "Hours a week of carers with a job in Romania, for someone ill, disabled or old, 2016 (source eurostat-care-hours-2016). Under 10, 10 to 19, 20 or more hours: in cities, all ages, 56.8, 28.1 and 15.1%; in the whole country at 45 to 54, 50.3, 37.1 and 12.7%. The three cells for 45 to 54 rest on few answers (marked unreliable by Eurostat); those for cities do not. No figure is published for 55 to 64 with a job. The 10th of 100: 10 / 56.8 x 10 = 1.8 and 10 / 50.3 x 10 = 2.0, so 2. The 50th: 50 / 56.8 x 10 = 8.8 and 50 / 50.3 x 10 = 9.9, so 9. The 90th lies in the open group; if carers above 20 hours give 15 more on average (our assumption, no table splits them), with fewer and fewer people at higher hours, it is 20 + ln(15.1 / 10) x 15 = 26 and 20 + ln(12.7 / 10) x 15 = 24, so 25. The survey covers care for anyone, not only parents, and not only daily needs, which makes the figure rather low for us. Read at the source."
+    },
+    {
+      "id": "act.care.hoursNoJob",
+      "low": 4,
+      "mid": 19,
+      "high": 44,
+      "confidence": "estimate",
+      "source": "eurostat-care-hours-2016",
+      "assumption": "a-life-care-hours",
+      "note": "Hours a week of carers without a job in Romania, 2016, same table and same steps as act.care.hoursJob (source eurostat-care-hours-2016). Whole country, 55 to 64: under 10 hours 28.1%, 10 to 19 23.5%, 20 or more 48.4%. These three cells are not marked as resting on few answers. The 10th of 100: 10 / 28.1 x 10 = 3.6, so 4. The 50th: 10 + (50 - 28.1) / 23.5 x 10 = 19. The 90th, with 15 hours more on average above 20 (our assumption): 20 + ln(48.4 / 10) x 15 = 44. The shares for people without a job in cities are published for all ages together only: 44.1, 24.9 and 31.0%, which gives 2, 12 and 37, so in Bucharest the hours may be lower. The age group is used because it is the one whose parents need help. Compare averages of 28 hours in Hungary, 36 in Poland and 29 in Slovenia for carers with and without a job (source hungary-poland-slovenia-carers-2019), 9.4 in Austria in 2009 (source austria-parent-stroke-2020). The Eurostat and Austrian figures were read at the source, the others in a search extract."
+    },
+    {
+      "id": "act.care.stopsWork",
+      "low": 0,
+      "mid": 3,
+      "high": 8,
+      "confidence": "speculative",
+      "source": "austria-parent-stroke-2020",
+      "assumption": "a-life-care-work",
+      "note": "Of 100 carers with a job, how many stop working because of the care, once, in the year it starts. Middle: in southern Europe caring lowered the share with a job by about 2 points (source care-work-review-2015); in Austria a parent's stroke did so by 1.9 points on average, for all children, carers or not (source austria-parent-stroke-2020). With 72% of those children in work before, 2 / 0.72 = 2.8, so 3. High: Austrian children whose parent then got a care allowance, 6.3 points with 77% in work: 6.3 / 0.77 = 8. That figure is uncertain (standard error 4.0). Low: no effect in the Netherlands (source netherlands-parent-hospital-2020), none in Austria after 2007, when care workers from abroad had become common (2.0 points more, standard error 2.6), and about 1 point in Norway, for all children of a last parent who is dying (source norway-parents-work-2026). The Austrian figures are for one region and children born from 1974, about 30 years old. No figure for Romania. Read at the source, except the Dutch study."
+    },
+    {
+      "id": "act.payCare.cost",
+      "low": 0,
+      "mid": 450,
+      "high": 1000,
+      "confidence": "speculative",
+      "source": "home-care-prices-2026",
+      "assumption": "a-life-care-cost",
+      "note": "The whole bill a family has left after the parent's own pension and, for half of them, the state's money for severe disability. At 5.22 lei per euro (source ecb-euro-rates-2026). Four prices in Bucharest, middle of each range, in lei a month: help at home 4 hours on 22 days, 2,200 to 3,960 = 3,080 (source home-care-prices-2026); 8 hours on weekdays, 4,500 to 6,500 = 5,500 (source home-care-split-2026); someone living in, 4,000 to 6,500 = 5,250 (source live-in-care-bucharest-2026) plus 818 for food (source fes-basket-2026); a private care home, 4,000 to 7,700 = 5,850 (source care-home-prices-bucharest-2026). In euros 590, 1,054, 1,163 and 1,121. The parent's pension: 3,582 lei on average in Bucharest before deductions (source bucharest-pension-q3-2026); in the country 2,700 of 2,821 lei are left after them (source ins-pension-net-q3-2026), so 3,428 lei = 657 euros. At home the parent needs 535 of it (cost.adult 380, cost.energy 80, cost.ownHome 75), so 122 is left; in a care home all but 50 goes to the home. Left to pay: 468, 932, 1,041 and 514. With severe disability: 2,574 lei until June (source ro-severe-disability-allowance-h1-2026) and 2,699 from July (source ro-severe-disability-allowance-2026) plus 728 whatever the income (source ro-severe-disability-benefit-2026), on average 3,365 lei = 645 euros: 0, 287, 396 and 0. Eight cases, each counted once because nobody publishes how often each occurs: the middle is 432, or 491 if the money stops in a care home; so 450. The ends are 0 and about 1,000. All prices and benefits were read in search extracts, not at the source; they are asking prices, not what families were found to pay."
     }
   ],
   "droppedActions": []
