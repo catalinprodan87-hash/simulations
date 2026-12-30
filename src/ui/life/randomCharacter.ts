@@ -51,11 +51,15 @@ export function randomCharacter(ctx: LifeContext, random: () => number = Math.ra
     : age < 60 ? pick(['rent', 'loan', 'own'] as const)
     : pick(['rent', 'own', 'own', 'loan'] as const);
 
-  const parentsAlive = age >= 80 ? 0
+  const living = age >= 80 ? 0
     : age >= 70 ? pick([0, 0, 0, 0, 1] as const)
     : age >= 55 ? pick([0, 0, 1, 1, 2] as const)
     : age >= 40 ? pick([1, 2, 2] as const)
     : pick([1, 2, 2, 2] as const);
+
+  // Someone made up can have either; their age is the usual one.
+  const one = pick(['mother', 'father'] as const);
+  const parents: Character['parents'] = living === 2 ? { mother: 'unknown', father: 'unknown' } : living === 1 ? { [one]: 'unknown' } : {};
 
   // As likely as people live in its sector: how many live in the neighbourhoods themselves is not published.
   let at = random() * PLACE_IDS.reduce((sum, p) => sum + SECTOR_PEOPLE[p], 0);
@@ -83,7 +87,7 @@ export function randomCharacter(ctx: LifeContext, random: () => number = Math.ra
     partner,
     partnerPay,
     children,
-    parentsAlive,
+    parents,
     place,
     home,
     ...(paysForHome(home) ? { homePay: amount() } : {}),

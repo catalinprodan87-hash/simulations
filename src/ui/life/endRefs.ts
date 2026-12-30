@@ -5,7 +5,8 @@
 import type { LifeNumberId } from '../../life/numbers';
 import { WORK_KINDS, type Character, type LifeContext, type LifeNumbers, type LifeView, type Ref } from '../../life/types';
 import { usualPrice } from '../../life/homes';
-import { abroadId, birthId, deathIds, illDeathIds, illnessId, partnerId, separationId } from '../../life/engine/chances';
+import { abroadId, birthId, deathIds, helpNowId, illDeathIds, illnessId, partnerId, separationId } from '../../life/engine/chances';
+import { usualPartnerAge } from '../../life/engine/state';
 import { city, numbers } from '../../life/words';
 import { meterRefs, type Traced } from './meterRefs';
 
@@ -21,6 +22,14 @@ export function hundredRefs(c: Character, n: LifeNumbers): Traced {
   const ages = Array.from({ length: DRAWS }, (_, i) => c.age + i);
   const [young, over50, fertile] = [ages.some((a) => a < 30), ages.some((a) => a >= 50), ages.filter((a) => a < 45)];
   const works = c.work !== 'retired';
+  const usual = (age: number) => usualPartnerAge({ c, n: (id, neutral = 0) => n[id]?.mid ?? neutral }, age);
+  // Today's partner has their own age; one they meet later has the usual one.
+  const partners = [...ages.map(usual), ...(c.partner ? ages.map((_, i) => (c.partnerAge ?? usual(c.age)) + i) : [])];
+  const couples = partners.map((p, k) => (p + ages[k % DRAWS]) / 2);
+  const parents = (['mother', 'father'] as const).flatMap((who) => {
+    const told = c.parents?.[who];
+    return told === undefined ? [] : [told === 'unknown' ? c.age + n[who === 'mother' ? 'parents.motherOlder' : 'parents.fatherOlder'].mid : told];
+  });
   const known = isOf(c.work) ?? isOf(c.lastWork);
   const kinds = known ? [known] : WORK_KINDS;
   const retireIds: LifeNumberId[] = [
@@ -45,6 +54,7 @@ export function hundredRefs(c: Character, n: LifeNumbers): Traced {
     ...list(works, 'jobFind.unemploymentPass', 'act.abroad.job'),
     ...list(works && !c.ill, 'illness.stopWork'),
     ...list(works && retires, ...retireIds),
+    ...list(works && parents.length > 0, 'help.given', 'act.care.stopsWork', ...parents.flatMap((p) => ages.map((_, i) => helpNowId(p + i))), 'help.dies'),
     // own a home: whoever owns one alone keeps it
     ...list(!owner || c.partner, 'ordinary.buy', `price.${c.place}`, 'home.family', 'home.priceFollowsRent', 'home.buyFees', 'loan.deposit', 'loan.rate', 'loan.years', 'loan.maxShare', 'loan.maxAge', 'home.sellFees'),
     // move out alone: rent to pay leaves less for a home of their own
@@ -52,7 +62,8 @@ export function hundredRefs(c: Character, n: LifeNumbers): Traced {
     // live abroad
     ...list(true, ...ages.map(abroadId), 'act.abroad.returns'),
     // live with a partner, separated
-    ...list(true, ...ages.map(partnerId), ...ages.map(separationId)),
+    ...list(true, ...ages.map(partnerId), ...couples.map(separationId)),
+    ...list(c.gender !== 'other', 'partner.olderMan'),
     // had a child
     ...list(fertile.length > 0, ...fertile.map(birthId)),
     ...list(fertile.length > 0 && c.children.length === 0, 'ordinary.birthFirst'),
@@ -61,7 +72,7 @@ export function hundredRefs(c: Character, n: LifeNumbers): Traced {
     // have an illness
     ...list(!c.ill, ...ages.map(illnessId), 'illness.women', 'illness.airPass'),
     // died, or lost their partner
-    ...list(true, ...ages.flatMap(deathIds)),
+    ...list(true, ...[...ages, ...partners].flatMap(deathIds)),
     // who said whether they are ill has the risk of the ill or of the others
     ...list(c.ill !== undefined, ...ages.flatMap(illDeathIds)),
     ...(works ? city('unemployment', 'tasksAutomatedShare') : []),

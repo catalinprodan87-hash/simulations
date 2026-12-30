@@ -166,6 +166,7 @@ export const LIFE_NUMBERS = {
   'separation.under40': avg(YEARLY, 'Couples living together who separate, under 40'),
   'separation.over40': avg(YEARLY, 'Couples living together who separate, from 40'),
   'separation.childrenStayWoman': avg('%', 'After a separation, children who live mostly with their mother'),
+  'separation.pays': avg('%', 'After a separation, parents living apart who pay maintenance for their children'),
   'separation.oneChild': avg('%', 'Share of net pay a parent living apart pays for one child'),
   'separation.twoChildren': avg('%', 'Share of net pay a parent living apart pays for two children'),
   'separation.threeChildren': avg('%', 'Share of net pay a parent living apart pays for three or more children'),
@@ -178,6 +179,27 @@ export const LIFE_NUMBERS = {
   'child.olderShare': avg('%', 'Care for a child of 7 to 17, as a share of the care for a child under 7'),
   'child.payWoman': avg('%', "Change in a mother's pay after a birth, average over the next ten years"),
   'child.payMan': avg('%', "Change in a father's pay after a birth, average over the next ten years"),
+  'partner.olderMan': avg('years', 'How much older the man is than the woman in a couple, on average'),
+
+  // ---------------------------------------------------------------- grown children
+  'grown.study': avg('%', 'People of 19 in Bucharest who go on to study after school'),
+  'grown.studyYears': ppl('years', 'How long studies after school last'),
+  'grown.studyCost': avg('%', "What a grown child who studies and lives at home costs, as a share of the first adult's basic costs"),
+  'grown.studyCostAway': avg('%', "What a grown child who studies and has moved out costs their parents, as a share of the first adult's basic costs"),
+  'grown.homeCost': ppl('%', "What a grown child who works and lives at home adds to the household's costs, after what they pay in, as a share of the first adult's basic costs"),
+  'grown.work19to24': avg('%', 'People aged 19 to 24 in Bucharest who do not study: how many have work'),
+  'grown.work25to29': avg('%', 'People aged 25 to 29 in Bucharest who do not study, and those who have ended their studies: how many have work'),
+  'grown.abroad': avg(YEARLY, 'People aged 19 to 29 who move abroad'),
+  'grown.leave19to24': avg(YEARLY, 'People aged 19 to 24 who live with their parents one year and no longer the next'),
+  'grown.leave25to29': avg(YEARLY, 'People aged 25 to 29 who live with their parents one year and no longer the next'),
+  'grown.leave30plus': avg(YEARLY, 'People aged 30 and over who live with their parents one year and no longer the next'),
+
+  // ---------------------------------------------------------------- parents who need daily help
+  'help.now65to74': avg('%', 'People aged 65 to 74 who need help every day'),
+  'help.now75to84': avg('%', 'People aged 75 to 84 who need help every day'),
+  'help.now85plus': avg('%', 'People aged 85 and over who need help every day'),
+  'help.dies': avg('times', 'Risk of dying for someone who needs help every day, compared with others of that age'),
+  'help.given': avg('%', 'People with a parent who needs daily help who give regular care themselves'),
 
   // ---------------------------------------------------------------- time
   'time.personal': avg(HOURS, 'Time spent on sleep, meals and personal care'),
@@ -283,6 +305,10 @@ export const LIFE_NUMBERS = {
   'act.abroad.returns': avg(YEARLY, 'Romanians abroad who come back'),
   'act.back.cost': avg('€', 'Cost of moving back from abroad'),
   'act.back.pay': ppl('%', 'Pay after coming back from abroad, compared with people who never left'),
+  'act.care.hoursJob': ppl(HOURS, 'Time that helping a parent every day takes from someone with a job'),
+  'act.care.hoursNoJob': ppl(HOURS, 'Time that helping a parent every day takes from someone without a job'),
+  'act.care.stopsWork': avg('%', 'People with a job who stop working when they start to help a parent every day'),
+  'act.payCare.cost': ppl(MONTH, "What a family in Bucharest pays towards a parent's daily help"),
 } as const satisfies Record<string, NumberSpec>;
 
 export type LifeNumberId = keyof typeof LIFE_NUMBERS;
@@ -296,7 +322,7 @@ const MOVE_IDS = PLACE_IDS.map(moveId);
 /** What someone can choose. An action the research cannot support is listed in life.json `droppedActions` and never offered. */
 export const ACTION_IDS = [
   'course', 'switch', 'raise', 'fourday', 'remote', 'buy', 'sell', 'smaller', 'moveOut', 'insulate', 'child',
-  'together', 'club', 'sport', 'check', 'save', 'side', 'abroad', 'back', 'hobby', ...MOVE_IDS,
+  'together', 'club', 'sport', 'check', 'save', 'side', 'abroad', 'back', 'hobby', 'care', 'payCare', ...MOVE_IDS,
 ] as const;
 export type ActionId = (typeof ACTION_IDS)[number];
 

@@ -23,6 +23,8 @@ const understood: Record<ActionId, string[]> = {
   abroad: ['vreau sa ma mut in Germania', 'vreau să mă mut în Germania', 'Move to western Europe', 'move abroad', 'emigrate', 'emigrate to Spain', 'I want to live in Berlin', 'leave Romania', 'move to the UK', 'plec din tara', 'sa lucrez in strainatate', 'mă mut la Londra', 'move to Germany 🇩🇪🇩🇪'],
   back: ['Move back to Bucharest', 'come back to Romania', 'move back to Romania from Germany', 'ma intorc in Romania', 'vreau să mă întorc acasă', 'revin in tara'],
   hobby: ['Take a hobby course', 'learn guitar', 'learn to play the piano', 'take painting classes', 'dance lessons', 'find a hobby', 'sa invat sa cant la chitara', 'curs de dans', 'lecții de pian'],
+  care: ['Help your mother every day yourself', 'take care of my mother', 'look after my parents', 'care for my dad', 'să am grijă de mama', 'îngrijesc pe tata'],
+  payCare: ['Pay for daily help for your father', 'hire a carer for my mother', 'pay for care for my dad', 'plătesc pe cineva pentru mama', 'angajez o îngrijitoare pentru tata'],
   'move-aviatiei': ['Move to Aviației', 'move to Aviatiei', 'mă mut în Aviației', 'vreau in Aviatiei', 'move from Berceni to Aviatiei'],
   'move-obor': ['Move to Obor', 'move to the Obor area', 'vreau să mă mut la Obor', 'ne mutam in zona Obor', 'I want to live in Obor', 'move to a flat in Obor', 'relocate to Obor'],
   'move-titan': ['Move to Titan', 'move back to Titan', 'sa ne mutam in Titan', 'mă mut înapoi în Titan', 'ma mut din Berceni in Titan'],

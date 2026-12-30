@@ -48,7 +48,7 @@ describe('luck and choices', () => {
   });
 
   it('another future keeps the luck: what does not depend on the city happens in the same year', () => {
-    const c = person({ age: 45, partner: true, partnerPay: 800, parentsAlive: 2 });
+    const c = person({ age: 45, partner: true, partnerPay: 800, parents: { mother: 'unknown', father: 'unknown' } });
     const fate = (f: (typeof FUTURE_IDS)[number], seed: string) =>
       liveTo({ character: c, seed }, contexts[f], {}, 2040).flatMap((r) => r.events.filter((e) => ['separated', 'metPartner', 'parentDied', 'partnerDied'].includes(e.kind)).map((e) => `${r.view.year} ${e.kind}`));
     seeds(60).forEach((seed) => {
@@ -360,19 +360,19 @@ describe('dropped actions', () => {
 });
 
 const EDGES: Character[] = [
-  person({ age: 18, work: 'student', pay: 0, savings: 0, home: 'parents', parentsAlive: 2 }),
-  person({ age: 90, work: 'retired', pay: 400, partner: true, partnerPay: 350, home: 'loan', parentsAlive: 2, savings: 0 }),
+  person({ age: 18, work: 'student', pay: 0, savings: 0, home: 'parents', parents: { mother: 'unknown', father: 'unknown' } }),
+  person({ age: 90, work: 'retired', pay: 400, partner: true, partnerPay: 350, home: 'loan', parents: { mother: 'unknown', father: 'unknown' }, savings: 0 }),
   person({ age: 90, work: 'looking', pay: 0, savings: 0, gender: 'man' }),
   person({ age: 68, work: 'retired', pay: 450, home: 'loan', savings: 500 }),
   person({ age: 36, partner: true, partnerPay: 700, children: [0, 2, 4, 7, 11], home: 'rent' }),
   person({ age: 48, gender: 'other', children: [25, 19, 18, 17, 0], home: 'own', partner: true }),
   person({ age: 30, pay: 0, savings: 0, partner: true, partnerPay: 0, children: [1], home: 'rent' }),
   person({ age: 44, work: 'looking', lastWork: 'tech', pay: 0, savings: 0, home: 'loan', children: [3] }),
-  person({ age: 75, work: 'tech', pay: 4000, savings: 300000, home: 'parents', parentsAlive: 1 }),
+  person({ age: 75, work: 'tech', pay: 4000, savings: 300000, home: 'parents', parents: { mother: 'unknown' } }),
   person({ age: 70, work: 'student', pay: 300, home: 'rent' }),
   person({ age: 25, partner: true, partnerPay: 5000, pay: 9000, savings: 500000, home: 'own' }),
 ];
-const BANNED = /unfortunately|luckily|sadly|happily|finally|at last|sorry|congrat|hope|should|!|NaN|undefined|null|Infinity|€-|-€| {2}|€0\b/i;
+const BANNED = /unfortunately|luckily|sadly|happily|finally|at last|sorry|congrat|hope|should|!|\bNaN\b|undefined|null|Infinity|€-|-€| {2}|€0\b/i;
 const REFS = new Set<string>(LIFE_NUMBER_IDS);
 const INDICATORS = new Set(Object.values(WORLD_INDICATORS).map(([id, level]) => `${id} ${level}`));
 
@@ -388,7 +388,7 @@ function checkView(v: LifeView) {
   must(v.home.owned >= 0 && v.home.owned <= 100 && v.home.share >= 0, 'home', v);
   must(v.money.income >= 0 && v.money.home >= 0 && v.money.energy >= 0 && v.money.living >= 0, 'money', v);
   must(Object.values(v.levels).every((l) => l >= 0 && l <= 100), 'levels', v);
-  must(v.year === 2026 || v.household.children.every((a) => a < 19), 'children', v);
+  must(JSON.stringify(v.household.children.slice().sort()) === JSON.stringify(v.people.filter((p) => p.role === 'child' && p.lives === 'withYou').map((p) => p.age).sort()), 'children', v);
   must(v.household.partner || v.household.partnerPay === 0, 'partner', v);
   must((v.work.lossRisk === null) === (v.work.status !== 'working'), 'risk', v);
   for (const m of MATTERS) {
@@ -414,10 +414,11 @@ function checkEvents(events: LifeEvent[], before: LifeView, after: LifeView, c: 
   must(!has('metPartner') || !before.household.partner, 'met a partner', before);
   must(!has('separated') || !has('partnerDied'), 'separated and widowed', k);
   must(!has('jobLost') || before.work.status === 'working', 'lost a job', before);
-  must(!has('stillOut') || before.work.status === 'out' || before.abroad !== after.abroad, 'still out', before);
+  // Who stops working because of the care looks for work from the start of that year.
+  must(!has('stillOut') || before.work.status === 'out' || before.abroad !== after.abroad || has('stoppedWork'), 'still out', before);
   must(!has('rentJump') || after.home.tenure === 'rent', 'rent', after);
-  must(!has('childBorn') || before.age < 45, 'birth', before);
-  must(!has('parentDied') || (c.parentsAlive ?? 0) > 0, 'parent', c);
+  must(!has('childBorn') || before.household.motherAge! < 45, 'birth', before);
+  must(!has('parentDied') || Object.keys(c.parents ?? {}).length > 0, 'parent', c);
 }
 
 describe('people at the edges', () => {
@@ -437,7 +438,7 @@ describe('people at the edges', () => {
             if (i > 0) checkEvents(r.events, years[i - 1].view, r.view, c);
           });
           const parents = years.flatMap((r) => kinds(r.events)).filter((k) => k === 'parentDied').length;
-          expect(parents).toBeLessThanOrEqual(c.parentsAlive ?? 0);
+          expect(parents).toBeLessThanOrEqual(Object.keys(c.parents ?? {}).length);
         }
       }
     }

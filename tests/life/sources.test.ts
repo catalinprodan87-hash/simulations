@@ -34,11 +34,11 @@ function untold(refs: Ref[], future: FutureId, year: Year): string[] {
 }
 
 const PEOPLE: Record<string, Character> = {
-  'a student of 18': person({ age: 18, work: 'student', lastWork: 'tech', pay: 0, savings: 0, home: 'parents', parentsAlive: 2 }),
+  'a student of 18': person({ age: 18, work: 'student', lastWork: 'tech', pay: 0, savings: 0, home: 'parents', parents: { mother: 'unknown', father: 'unknown' } }),
   'five children, no income': person({ age: 38, work: 'looking', lastWork: 'care', pay: 0, savings: 0, children: [17, 12, 7, 3, 0], homePay: 1250 }),
-  'a couple with a loan': person({ gender: 'man', partner: true, partnerPay: 1500, home: 'loan', homePay: 475, children: [4], savings: 55_000, parentsAlive: 2 }),
-  'someone of 60 with savings': person({ gender: 'other', age: 60, work: 'tech', pay: 5500, savings: 120_000, parentsAlive: 1 }),
-  '75, ill, no income': person({ age: 75, work: 'retired', pay: 0, savings: 0, home: 'own', ill: true, parentsAlive: 0 }),
+  'a couple with a loan': person({ gender: 'man', partner: true, partnerPay: 1500, home: 'loan', homePay: 475, children: [4], savings: 55_000, parents: { mother: 'unknown', father: 'unknown' } }),
+  'someone of 60 with savings': person({ gender: 'other', age: 60, work: 'tech', pay: 5500, savings: 120_000, parents: { mother: 'unknown' } }),
+  '75, ill, no income': person({ age: 75, work: 'retired', pay: 0, savings: 0, home: 'own', ill: true, parents: {} }),
   '90 with a partner and a loan': person({ gender: 'man', age: 90, work: 'retired', pay: 400, partner: true, partnerPay: 0, home: 'loan', homePay: 1250, savings: 1000 }),
 };
 const SEEDS = Array.from({ length: 12 }, (_, k) => `s${k}`);

@@ -3,8 +3,10 @@
  * reader answered themselves. `lived` holds every year from 2026 to the one on show.
  */
 import { PLACE_NAMES, type LifeNumberId, type PlaceId } from '../../life/numbers';
-import type { Character, LifeView, Matter, Ref } from '../../life/types';
+import type { Character, LifeView, Matter, Person, Ref } from '../../life/types';
 import { illnessId } from '../../life/engine/chances';
+import { careHoursId } from '../../life/engine/money';
+import { CHILD_GROWN } from '../../life/engine/state';
 import { city, eur, numbers } from '../../life/words';
 import { pensionsFromAbroad } from './lifeWords';
 
@@ -90,6 +92,7 @@ export function moneyRefs(lived: LifeView[], c: Character): Traced {
   const stopped = status === 'out' && chance === 0;
   const workedThere = lived.some((v) => v.abroad && v.work.status === 'working');
   const fromAbroad = pensionsFromAbroad(view);
+  const grown = (does: Person['does']) => view.people.some((p) => p.role === 'child' && p.age >= CHILD_GROWN && p.lives === 'withYou' && p.does === does);
   return {
     lines: [
       ...home.lines,
@@ -105,9 +108,13 @@ export function moneyRefs(lived: LifeView[], c: Character): Traced {
       ...ids(!!pensionThere || !!partnerPensionThere, 'pay.pensionYearAbroad', 'act.abroad.typicalPay'),
       ...ids(side, 'act.side.income'),
       ...home.refs,
-      ...ids(!withParents || children.length > 0, 'cost.adult'),
-      ...ids(partner && !withParents, 'cost.secondAdult'),
-      ...ids(children.length > 0, 'cost.child'),
+      ...ids(!withParents || children.length > 0 || !!view.money.studyCost, 'cost.adult'),
+      ...ids((partner && !withParents) || grown('out'), 'cost.secondAdult'),
+      ...ids(children.some((k) => k < CHILD_GROWN), 'cost.child'),
+      ...ids(grown('student'), 'grown.studyCost'),
+      ...ids(!!view.money.studyCost, 'grown.studyCostAway'),
+      ...ids(grown('working'), 'grown.homeCost'),
+      ...ids(!!view.money.helpPaid, 'act.payCare.cost'),
       ...ids(abroad, 'act.abroad.living'),
       ...(here ? city('gdpPerPerson', 'tasksAutomatedShare') : []),
     ],
@@ -167,6 +174,7 @@ export function meterRefs(matter: Matter, lived: LifeView[], c: Character): Trac
         ...ids(busy, 'time.work'),
         ...ids(view.work.remote, 'act.remote.days'),
         ...ids(view.work.side, 'act.side.hours'),
+        ...ids(view.people.some((p) => p.needsHelp === 'you'), careHoursId(view.work.status === 'working')),
         ...ids(cared && woman, 'child.hoursWoman'),
         ...ids(cared && man, 'child.hoursMan'),
         ...ids(cared && !children.some((k) => k < 7), 'child.olderShare'),

@@ -2,7 +2,7 @@
 import type { LifeNumberId } from '../numbers';
 import { WORK_KINDS, type Gender, type LifeContext, type WorkKind } from '../types';
 import { next, passOn } from './money';
-import { byGender, type Run, type Search, type State } from './state';
+import { byGender, coupleAge, motherAge, type Run, type Search, type State } from './state';
 
 const PUBLIC: readonly WorkKind[] = ['public', 'education', 'care'];
 const clamp = (p: number, max = 0.98) => Math.max(0, Math.min(max, p));
@@ -12,8 +12,17 @@ const clamp = (p: number, max = 0.98) => Math.max(0, Math.min(max, p));
  * hold what machines do to the average worker, so only this difference moves one kind of work against another. No number says how
  * common each kind is, so the average is the plain one.
  */
-export const extraExposure = (run: Run, kind: WorkKind) =>
-  (run.n(`exposure.${kind}`) - WORK_KINDS.reduce((sum, k) => sum + run.n(`exposure.${k}`), 0) / WORK_KINDS.length) / 100;
+export function extraExposure(run: Run, kind: WorkKind): number {
+  let extra = exposures.get(run.ctx.numbers);
+  if (!extra) {
+    const average = WORK_KINDS.reduce((sum, k) => sum + run.n(`exposure.${k}`), 0) / WORK_KINDS.length;
+    extra = Object.fromEntries(WORK_KINDS.map((k) => [k, (run.n(`exposure.${k}`) - average) / 100])) as Record<WorkKind, number>;
+    exposures.set(run.ctx.numbers, extra);
+  }
+  return extra[kind];
+}
+/** Calculated once for a set of numbers: a year of suggestions asks for it hundreds of thousands of times. */
+const exposures = new WeakMap<LifeContext['numbers'], Record<WorkKind, number>>();
 
 /** Change in the risk from machines doing more tasks than in 2026, for this kind of work compared with the average. */
 const machines = (run: Run, i: number, kind: WorkKind) =>
@@ -38,17 +47,17 @@ export function lossChance(run: Run, s: State): number {
 
 /** The same for a partner, whose kind of work we don't know: no extra effect of machines. */
 export const partnerLossChance = (run: Run, s: State): number =>
-  !s.partner || s.partnerOut || s.partnerRetired || s.partnerPay <= 0
+  !s.partner || s.partnerOut || s.partnerRetired || s.partnerStopped || s.partnerPay <= 0
     ? 0
     : clamp(
         (run.n('jobLoss.base') / 100) *
-          ageRisk(run, s.age) *
+          ageRisk(run, s.partnerAge) *
           passOn(run.w.unemployment, next(s.i), run.n('jobLoss.unemploymentPass')),
       );
 
 type Seeker = Pick<State, 'i' | 'age' | 'stopped' | 'monthsOut' | 'search'>;
-/** The partner's search, in the same shape. A partner is as old as the reader. */
-export const partnerSeeks = (s: State): Seeker => ({ i: s.i, age: s.age, stopped: false, monthsOut: s.partnerMonthsOut, search: s.partnerSearch });
+/** The partner's search, in the same shape. */
+export const partnerSeeks = (s: State): Seeker => ({ i: s.i, age: s.partnerAge, stopped: false, monthsOut: s.partnerMonthsOut, search: s.partnerSearch });
 
 /** Which number says how likely it is to find work now. */
 export const findId = (s: { monthsOut: number; search: Search }): LifeNumberId =>
@@ -97,23 +106,38 @@ function illnessRate(run: Pick<Run, 'n'>, g: Gender, age: number): number {
   return (run.n(illnessId(age)) / 100) * byGender(g, women, 2 - women);
 }
 
+const airRisk = (run: Run, i: number) => (1 + run.n('illness.airPass') / 100) ** ((run.w.pm25[next(i)] - run.w.pm25[0]) / 5);
+
 export function illnessChance(run: Run, s: State): number {
   if (s.ill) return 0;
-  const air = (1 + run.n('illness.airPass') / 100) ** ((run.w.pm25[next(s.i)] - run.w.pm25[0]) / 5);
+  const air = airRisk(run, s.i);
   const habits = (s.sport ? Math.max(0, 1 + run.n('act.sport.illness') / 100) : 1) * (s.checked ? Math.max(0, 1 + run.n('act.check.illness') / 100) : 1);
   return clamp(illnessRate(run, run.c.gender, s.age) * air * habits);
 }
+
+/** The same for the partner, whose gender and habits are not known. */
+export const partnerIllnessChance = (run: Run, s: State): number => (s.partner && !s.partnerIll ? clamp(illnessRate(run, 'other', s.partnerAge) * airRisk(run, s.i)) : 0);
 
 type DeathBand = '18to29' | '30to44' | '45to59' | '60to69' | '70to79' | '80plus' | '90plus';
 const deathBand = (age: number): DeathBand =>
   byAge(age, [[30, '18to29'], [45, '30to44'], [60, '45to59'], [70, '60to69'], [80, '70to79'], [90, '80plus'], [Infinity, '90plus']]);
 export const deathIds = (age: number): LifeNumberId[] => [`death.woman${deathBand(age)}`, `death.man${deathBand(age)}`];
 
+/** Asked hundreds of thousands of times with the same few answers: each gender and age is calculated once for a set of numbers. */
+function byGenderAndAge<T>(calculate: (run: Run, g: Gender, age: number) => T): (run: Run, g: Gender, age: number) => T {
+  const tables = new WeakMap<LifeContext['numbers'], Record<Gender, T[]>>();
+  return (run, g, age) => {
+    let table = tables.get(run.ctx.numbers);
+    if (!table) tables.set(run.ctx.numbers, (table = { woman: [], man: [], other: [] }));
+    return (table[g][age] ??= calculate(run, g, age));
+  };
+}
+
 /** Dying within a year at this age, with and without an illness together: the published rate. Used for parents and partners, whose health is not known. */
-export const deathChance = (run: Run, g: Gender, age: number): number => {
+export const deathChance = byGenderAndAge((run, g, age): number => {
   const [woman, man] = deathIds(age);
   return clamp(byGender(g, run.n(woman), run.n(man)) / 1000, 1);
-};
+});
 
 /** Rule: at 16, where the yearly illness rates start to be added up, 1% are ill (assumption a-life-illness-now). */
 const FIRST_ILL = { age: 16, share: 0.01 };
@@ -147,11 +171,15 @@ export const illDeathIds = (age: number): LifeNumberId[] => [
  */
 export function deathRisks(run: Run, g: Gender, age: number): { all: number; well: number; ill: number } {
   const all = deathChance(run, g, age);
-  const p = illShare(run, g, age);
-  const k = run.n(illDeathId(age), 1);
-  const well = all / (1 + p * (k - 1));
+  const [well, ill] = split(all, illShare(run, g, age), run.n(illDeathId(age), 1));
+  return { all, well, ill };
+}
+
+/** A rate split over two groups, of which the second, a share p of all, has k times the risk of the first. */
+function split(all: number, p: number, k: number): [first: number, second: number] {
+  const first = all / (1 + p * (k - 1));
   // Nobody dies more than surely: the others then carry the rest of the rate.
-  return k * well <= 1 ? { all, well, ill: k * well } : { all, well: Math.max(0, (all - p) / (1 - p)), ill: 1 };
+  return k * first <= 1 ? [first, k * first] : [Math.max(0, (all - p) / (1 - p)), 1];
 }
 
 /**
@@ -163,13 +191,66 @@ export function dyingChance(run: Run, s: State): number {
   return run.c.ill === undefined ? risks.all : s.ill ? risks.ill : risks.well;
 }
 
+/** The three published shares of people who need daily help, each at the average age of the people it is about. */
+const HELP_POINTS = [
+  { id: 'help.now65to74', age: 70 },
+  { id: 'help.now75to84', age: 79 },
+  { id: 'help.now85plus', age: 89 },
+] as const satisfies readonly { id: LifeNumberId; age: number }[];
+/** Nothing is published below this age: the share stays as it is here. */
+const HELP_FROM = 65;
+export const helpNowId = (age: number): LifeNumberId => byAge(age, [[75, 'help.now65to74'], [85, 'help.now75to84'], [Infinity, 'help.now85plus']]);
+const helpShares = new WeakMap<LifeContext['numbers'], number[]>();
+
+/**
+ * Share of living people of this age who need help every day. Published for three wide age groups only: between them the odds rise by the
+ * same factor with each year of age, and past them they go on in the same way (a-life-help-need).
+ */
+export function helpShare(run: Pick<Run, 'n' | 'ctx'>, age: number): number {
+  const { numbers } = run.ctx;
+  let shares = helpShares.get(numbers);
+  if (!shares) helpShares.set(numbers, (shares = Array.from({ length: 121 }, (_, a) => shareAt(run, a))));
+  return shares[Math.min(shares.length - 1, Math.max(0, Math.round(age)))];
+}
+
+function shareAt(run: Pick<Run, 'n'>, age: number): number {
+  const at = Math.max(HELP_FROM, age);
+  const [a, b] = at < HELP_POINTS[1].age ? [HELP_POINTS[0], HELP_POINTS[1]] : [HELP_POINTS[1], HELP_POINTS[2]];
+  const [p, q] = [clamp(run.n(a.id) / 100), clamp(run.n(b.id) / 100)];
+  if (p <= 0 || q <= 0 || p >= 1 || q >= 1) return at < (a.age + b.age) / 2 ? p : q;
+  const odds = (x: number) => Math.log(x / (1 - x));
+  return 1 / (1 + Math.exp(-(odds(p) + ((odds(q) - odds(p)) * (at - a.age)) / (b.age - a.age))));
+}
+
+/** A parent's year: the published risk of dying at this age, split between those who need daily help and the others. No illness is counted beside it. */
+export const parentRisks = byGenderAndAge((run, g, age): { all: number; others: number; needs: number } => {
+  const all = deathChance(run, g, age);
+  const [others, needs] = split(all, helpShare(run, age), run.n('help.dies', 1));
+  return { all, others, needs };
+});
+
+/**
+ * Starting to need daily help within a year, for someone who did not need it and lives on. No yearly rate is published. This is the one
+ * that turns the share at this age into the share a year older, after more of those who need help than of the others have died. It is a
+ * net chance: people who get better are already taken off it, so a need that has begun stays.
+ */
+export const needChance = byGenderAndAge((run, g, age): number => {
+  const [now, then] = [helpShare(run, age), helpShare(run, age + 1)];
+  const { all, others, needs } = parentRisks(run, g, age);
+  const left = (1 - now) * (1 - others);
+  return left <= 0 ? 0 : clamp((then * (1 - all) - now * (1 - needs)) / left);
+});
+
 export const separationId = (age: number): LifeNumberId => (age < 40 ? 'separation.under40' : 'separation.over40');
-export const separationChance = (run: Run, s: State) => (s.partner ? clamp(run.n(separationId(s.age)) / 100) : 0);
+/** The number is per couple, with divorces placed by the ages of women and men together: the couple's average age counts. */
+export const separationChance = (run: Run, s: State) => (s.partner ? clamp(run.n(separationId(coupleAge(s))) / 100) : 0);
 
 const womanBand = (age: number) => (age < 30 ? 'under30' : age < 35 ? '30to34' : age < 40 ? '35to39' : '40to44');
 export const conceiveId = (age: number): LifeNumberId => `conceive.${womanBand(age)}`;
-/** Having a child within a year when a couple tries. The partner is taken to be the same age. */
-export const conceiveChance = (run: Run, s: State) => (s.partner && s.age < 45 ? clamp(run.n(conceiveId(s.age)) / 100) : 0);
+/** Rule: no births from this age of the mother on; the numbers end there. */
+export const LAST_BIRTH = 45;
+/** Having a child within a year when a couple tries, by the age of the mother. */
+export const conceiveChance = (run: Run, s: State) => (s.partner && motherAge(run, s) < LAST_BIRTH ? clamp(run.n(conceiveId(motherAge(run, s))) / 100) : 0);
 
 const BIRTHS: Record<ReturnType<typeof womanBand>, LifeNumberId> = {
   under30: 'ordinary.birthUnder30', '30to34': 'ordinary.birth30to34', '35to39': 'ordinary.birth35to39', '40to44': 'ordinary.birth40to44',
@@ -180,8 +261,8 @@ export const birthId = (age: number): LifeNumberId => BIRTHS[womanBand(age)];
  * woman. Trying for a child (`conceiveChance`) goes by age alone: it is about how fast a pregnancy comes, not about wanting one.
  */
 export const ordinaryBirth = (run: Run, s: State) =>
-  s.partner && s.age < 45
-    ? clamp((run.n(birthId(s.age)) / 100) * run.n(s.children === 0 ? 'ordinary.birthFirst' : s.children === 1 ? 'ordinary.birthSecond' : 'ordinary.birthThird', 1) * (run.w.birthsPerWoman[next(s.i)] / run.w.birthsPerWoman[0]))
+  s.partner && motherAge(run, s) < LAST_BIRTH
+    ? clamp((run.n(birthId(motherAge(run, s))) / 100) * run.n(s.children === 0 ? 'ordinary.birthFirst' : s.children === 1 ? 'ordinary.birthSecond' : 'ordinary.birthThird', 1) * (run.w.birthsPerWoman[next(s.i)] / run.w.birthsPerWoman[0]))
     : 0;
 
 export const partnerId = (age: number): LifeNumberId => (age < 40 ? 'ordinary.partnerUnder40' : age < 60 ? 'ordinary.partnerOver40' : 'ordinary.partnerOver60');

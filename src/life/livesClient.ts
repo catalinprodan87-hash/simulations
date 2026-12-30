@@ -8,7 +8,7 @@ import { beforeYear } from './choices';
 import type { FromWorker, ToWorker } from './livesWorker';
 import type { ActionId } from './numbers';
 import { answer, best, type Question } from './suggest';
-import type { Character, Choices, Hundred, Life, LifeContext, Suggestion, Tally } from './types';
+import type { AndIf, Character, Choices, Hundred, IfResult, Life, LifeContext, Suggestion, Tally } from './types';
 import { lifeContext } from './world';
 
 export type TriedAction = { tally: Tally; byMatter: Suggestion['byMatter']; change: number; wealth: number };
@@ -22,12 +22,14 @@ export interface LivesClient {
   suggest(future: FutureId, life: Life, choices: Choices, year: Year): Promise<Suggestion[]>;
   /** One action over 100 lives, also for another future. */
   tryIn(future: FutureId, life: Life, choices: Choices, year: Year, action: ActionId): Promise<TriedAction>;
+  /** What follows if this happens, over 100 lives going on from `now`. A question about another moment does not drop it; `suggest` does. */
+  andIf(future: FutureId, life: Life, choices: Choices, now: Year, q: AndIf): Promise<IfResult>;
   hundred(future: FutureId, character: Character): Promise<Hundred>;
   /** Ends the worker and drops what was asked. Asking again starts a new one. */
   dispose(): void;
 }
 
-type Answer = TriedAction | Hundred;
+type Answer = TriedAction | Hundred | IfResult;
 type Job = {
   key: string;
   /** The life, earlier choices and year it is about; none for the 100 lives, which are never dropped. */
@@ -200,6 +202,11 @@ export function createLivesClient(sim: SimulationData, life: LifeData): LivesCli
     tryIn: async (future, l, choices, year, action) => {
       ctx(future);
       return tryOne(future, l, choices, year, action, true);
+    },
+    andIf: async (future, l, choices, now, q) => {
+      ctx(future);
+      const { earlier, moment } = about(l, choices, now);
+      return ask({ kind: 'andIf', future, life: l, choices: earlier, now, q }, `${future} if ${q.event} ${q.year} ${moment}`, moment, true) as Promise<IfResult>;
     },
     hundred: async (future, character) => {
       ctx(future);

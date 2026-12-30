@@ -3,9 +3,10 @@ import { FIRST_YEAR, LAST_YEAR, type Year } from '../../data/years';
 import { beforeYear } from '../choices';
 import { score } from '../meters';
 import type { ActionId, LifeNumberId } from '../numbers';
-import { MATTERS, type Character, type Choices, type Hundred, type Life, type LifeContext, type LifeEvent, type LifeView, type Matter, type Tally, type YearRecord } from '../types';
-import { rounded } from '../words';
-import { LAST, newRun, yearOf, type Run, type State } from './state';
+import { MATTERS, type AndIf, type Character, type Choices, type Hundred, type Life, type LifeContext, type LifeEvent, type LifeView, type Matter, type Tally, type YearRecord } from '../types';
+import { numbers, rounded } from '../words';
+import { helpNowId } from './chances';
+import { LAST, PARENTS, newRun, yearOf, type Force, type Run, type State } from './state';
 import { stateAt } from './run';
 import { step } from './step';
 import { start, viewOf } from './view';
@@ -13,11 +14,22 @@ import { whyNot } from './act';
 
 const LIVES = 100;
 
-/** The reader's life from 2026 to `year`. A choice for a year shows from the next one on. */
-export function liveTo(life: Life, ctx: LifeContext, choices: Choices, year: Year): YearRecord[] {
+/** What makes it happen: on the way out of the year before. */
+export const forceOf = ({ event, year }: AndIf): Force => ({ event, i: year - FIRST_YEAR - 1, done: false });
+
+/**
+ * The reader's life from 2026 to `year`. A choice for a year shows from the next one on. `q`: the same life if this happened, with all
+ * its other luck; where the event had no place in it, it is the life itself.
+ */
+export function liveTo(life: Life, ctx: LifeContext, choices: Choices, year: Year, q?: AndIf): YearRecord[] {
   const run = newRun(life.character, ctx, life.seed, false);
+  if (q) run.force = forceOf(q);
   const s = start(run);
-  const out: YearRecord[] = [{ view: viewOf(run, s), events: [] }];
+  // How things are in 2026, not news: a need that nobody was asked about.
+  const today = PARENTS.filter((who) => s.parents[who]?.before).map((who): LifeEvent => ({
+    kind: 'parentNeedsHelp', turning: false, text: `In this life your ${who} already needs help every day.`, refs: numbers(helpNowId(s.parents[who]!.age)), who: [who],
+  }));
+  const out: YearRecord[] = [{ view: viewOf(run, s), events: today }];
   while (s.i < Math.min(LAST, year - FIRST_YEAR)) {
     const events: LifeEvent[] = [];
     const action = step(run, s, choices[yearOf(s.i)], events);
@@ -66,7 +78,7 @@ export const LITTLE: Record<Matter, LifeNumberId> = {
 const none = (): Tally => ({ helped: 0, little: 0, hurt: 0 });
 const count = (t: Tally, better: number) => void (better > 0 ? t.helped++ : better < 0 ? t.hurt++ : t.little++);
 
-type From = { life: Life; ctx: LifeContext; run: Run; state: State };
+export type From = { life: Life; ctx: LifeContext; run: Run; state: State };
 
 /** One of the 100 ways the reader's life can go on: their state, all that has already shown itself in their life, and luck of its own. */
 const oneOf = ({ life, ctx, run, state }: From, k: number) => ({ run: newRun(life.character, ctx, `${life.seed}~${k}`, true, run.seen), state: { ...state } });
@@ -74,8 +86,9 @@ const oneOf = ({ life, ctx, run, state }: From, k: number) => ({ run: newRun(lif
 export const aheadOf = (life: Life, ctx: LifeContext, choices: Choices, year: Year, k: number) => oneOf({ life, ctx, ...stateAt(life, ctx, choices, year) }, k);
 
 /** That life to 2040, one view a year for as long as it lasts. */
-function ahead(from: From, k: number, action: ActionId | undefined): LifeView[] {
+export function ahead(from: From, k: number, action: ActionId | undefined, force?: Force): LifeView[] {
   const { run, state: s } = oneOf(from, k);
+  run.force = force;
   const first = s.i;
   const views: LifeView[] = [];
   while (s.alive && s.i < LAST) {
@@ -88,7 +101,7 @@ function ahead(from: From, k: number, action: ActionId | undefined): LifeView[] 
 /** The same 100 pasts and futures without the action; kept for the next action of the same person and year. */
 let kept: { key: string; ctx: LifeContext; from: From; possible: (id: ActionId) => boolean; without: LifeView[][] } | undefined;
 
-function withoutAction(life: Life, ctx: LifeContext, choices: Choices, year: Year) {
+export function withoutAction(life: Life, ctx: LifeContext, choices: Choices, year: Year) {
   const key = JSON.stringify([life, beforeYear(choices, year), year]);
   if (kept?.key === key && kept.ctx === ctx) return kept;
   const from: From = { life, ctx, ...stateAt(life, ctx, choices, year) };
@@ -126,6 +139,20 @@ export type Pair = {
   wealth: number | null;
 };
 
+/** One life with something, `b`, beside the same life without it, `a`. */
+export function compare(ctx: LifeContext, a: LifeView[], b: LifeView[], matters: readonly Matter[]): Pair {
+  const [endA, endB] = [a.at(-1), b.at(-1)];
+  const changes: Pair['changes'] = {};
+  const sizes: Pair['sizes'] = {};
+  for (const m of matters) {
+    const little = ctx.numbers[LITTLE[m]].mid;
+    const mean = meanChange(m, a, b);
+    changes[m] = mean === null ? null : Math.abs(mean) < little || mean === 0 ? 0 : mean > 0 ? 1 : -1;
+    sizes[m] = mean === null || little <= 0 ? 0 : mean / little;
+  }
+  return { changes, sizes, wealth: endA?.year === LAST_YEAR && endB?.year === LAST_YEAR ? wealthOf(endB) - wealthOf(endA) : null };
+}
+
 /**
  * The reader's life up to `year`, then 100 ways it can go on, each with and without the action and with the same luck. They are the same
  * person: what the reader's life has already shown of them stays, and what has not happened yet differs from life to life.
@@ -134,29 +161,21 @@ export type Pair = {
 export function pairs(life: Life, ctx: LifeContext, choices: Choices, year: Year, action: ActionId, matters: readonly Matter[]): Pair[] {
   const { from, possible, without } = withoutAction(life, ctx, choices, year);
   const can = possible(action);
-  return without.map((a, k) => {
-    const b = can ? ahead(from, k, action) : a;
-    const [endA, endB] = [a.at(-1), b.at(-1)];
-    const changes: Pair['changes'] = {};
-    const sizes: Pair['sizes'] = {};
-    for (const m of matters) {
-      const little = ctx.numbers[LITTLE[m]].mid;
-      const mean = meanChange(m, a, b);
-      changes[m] = mean === null ? null : Math.abs(mean) < little || mean === 0 ? 0 : mean > 0 ? 1 : -1;
-      sizes[m] = mean === null || little <= 0 ? 0 : mean / little;
-    }
-    return { changes, sizes, wealth: endA?.year === LAST_YEAR && endB?.year === LAST_YEAR ? wealthOf(endB) - wealthOf(endA) : null };
-  });
+  return without.map((a, k) => compare(ctx, a, can ? ahead(from, k, action) : a, matters));
 }
 
 /** `pairs`, counted for everything this person chose. */
 export function tryAction(life: Life, ctx: LifeContext, choices: Choices, year: Year, action: ActionId): Tried {
-  const matters = life.character.matters;
+  const { matters } = life.character;
+  return tallied(pairs(life, ctx, choices, year, action, matters), matters);
+}
+
+/** Pairs of lives, counted over the things that matter. */
+export function tallied(all: Pair[], matters: readonly Matter[]): Tried {
   const byMatter: Partial<Record<Matter, Tally>> = {};
   const tally = none();
   const wealth: number[] = [];
   let sizes = 0;
-  const all = pairs(life, ctx, choices, year, action, matters);
   // Work means nothing to someone who is retired in all 100 lives: no result rather than "changed little".
   for (const m of matters) if (all.some((p) => p.changes[m] !== null)) byMatter[m] = none();
   for (const pair of all) {
@@ -165,7 +184,7 @@ export function tryAction(life: Life, ctx: LifeContext, choices: Choices, year: 
     sizes += matters.reduce((sum, m) => sum + (pair.sizes[m] ?? 0), 0);
     for (const m of matters) if (byMatter[m]) count(byMatter[m], pair.changes[m] ?? 0);
   }
-  return { tally, byMatter, change: matters.length > 0 ? sizes / all.length / matters.length : 0, wealth: wealth.length > 0 ? rounded(wealth.reduce((a, b) => a + b) / wealth.length) : 0 };
+  return { tally, byMatter, change: matters.length > 0 && all.length > 0 ? sizes / all.length / matters.length : 0, wealth: wealth.length > 0 ? rounded(wealth.reduce((a, b) => a + b) / wealth.length) : 0 };
 }
 
 /** Average difference in a score over the years in which it applies to both lives; null without such years. */
@@ -181,3 +200,5 @@ function meanChange(m: Matter, without: LifeView[], withIt: LifeView[]): number 
   }
   return years === 0 ? null : sum / years;
 }
+
+export { andIf, whyNotIf } from './andIf';

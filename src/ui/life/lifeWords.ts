@@ -225,9 +225,16 @@ export function pensionsFromAbroad({ work, household: h }: LifeView): string[] {
   return [...line('your', work.pensionThere), ...line('your partner’s', h.partnerPensionThere)];
 }
 
+/** What is inside the basic costs that is not for the household itself. */
 export function maintenancePaid({ money }: LifeView): string | undefined {
-  const paid = Math.round((money.maintenanceOut ?? 0) / 5) * 5;
-  return paid > 0 ? `Basic costs include about €${paid.toLocaleString('en-GB')} of maintenance you pay for children who live elsewhere.` : undefined;
+  const inFives = (v = 0) => Math.round(v / 5) * 5;
+  const [paid, study, help] = [inFives(money.maintenanceOut), inFives(money.studyCost), inFives(money.helpPaid)];
+  const parts = [
+    paid > 0 && `about €${paid.toLocaleString('en-GB')} of maintenance you pay for children who live elsewhere`,
+    study > 0 && `about €${study.toLocaleString('en-GB')} for children who study and have a home of their own`,
+    help > 0 && `about €${help.toLocaleString('en-GB')} for a parent’s daily help`,
+  ].filter((p): p is string => !!p);
+  return parts.length ? `Basic costs include ${and(parts)}.` : undefined;
 }
 
 export const RESULTS: Record<NonNullable<YearRecord['action']>['result'], string> = { worked: 'It worked', failed: 'It did not work', notPossible: 'Not possible' };

@@ -1,5 +1,8 @@
 /* What a change costs in a few words, for a closed card. The full sentence, with its sources, is actionCosts. */
+import { FIRST_YEAR } from '../data/years';
 import { flatPrice, moveNumbers, usualRentNow } from './actions';
+import { levelIn } from './engine/growth';
+import { careHoursId } from './engine/money';
 import { isMove, placeOf, type ActionId, type LifeNumberId } from './numbers';
 import type { LifeContext, LifeView } from './types';
 import { eur, percent, plain } from './words';
@@ -44,5 +47,7 @@ export function shortCosts(id: ActionId, view: LifeView, ctx: LifeContext): stri
     case 'abroad': return `${money('act.abroad.cost')}${job ? ', your job here' : ''}, ${view.home.tenure === 'parents' ? 'rent to pay' : 'higher costs'} there`;
     case 'back': return `${money('act.back.cost')}${job ? ' and your job there' : ''}`;
     case 'hobby': return `${money('act.hobby.cost')} and ${hours('act.hobby.hours', 'free ')}`;
+    case 'care': return hours(careHoursId(job), 'free ');
+    case 'payCare': return `about ${eur(n('act.payCare.cost') * levelIn(ctx, view.year - FIRST_YEAR))} a month`;
   }
 }

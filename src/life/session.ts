@@ -7,13 +7,10 @@ import { useSyncExternalStore } from 'react';
 import { FIRST_YEAR, LAST_YEAR, type FutureId, type Year } from '../data/schema';
 import { beforeYear } from './choices';
 import { changedElsewhere, forgetSaved, isSaving, keepSaving, saveLife, savedSimOf, stopSaving, type Saved } from './saved';
-import type { Character, Choices, Life } from './types';
+import type { Character, Choices, Life, Names } from './types';
 
 /** Where the reader is: the welcome page, the questions, the choice of a future, a year of the life, or 2040. */
 export type Stage = 'start' | 'questions' | 'futures' | 'year' | 'end';
-
-/** Names the reader gave, at most 24 characters each: the shape the plan's contract calls `Names`. They never change a number. */
-export type Names = Partial<Record<`partner${number}` | `child${number}` | 'mother' | 'father', string>>;
 
 export type LifeSession = {
   stage: Stage;
