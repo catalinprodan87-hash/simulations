@@ -21,7 +21,7 @@ Read on 30 December 2026, for version 3 (partners with their own age, grown chil
 - *Care hardly shows.* Of people of 45 to 64, 2.4% help a parent every week; in Romania's cities 7.3% care for someone. The known figure holds partners, parents-in-law, disabled children and lesser needs, so the two are not the same measure. `help.given` (40%) is an assumption; at 100% it would come to about 6%.
 - *Care ends a job in 0.1 of 100 lives.* `act.care.stopsWork` is 3% and is drawn once, at the start. Fewer hours or lower pay for those who stay in work have no number.
 - *A need that lasts.* It never ends before the parent dies. In life some people get better. A figure for recovery would be needed, and with it more new cases for the same shares.
-- *Paying for help is all or nothing.* The bill lies between €0 and more than €1,000 by luck, not by what the family can pay or what help is needed. When it can no longer be paid it ends at once; no family pays for fewer hours instead. It would need a figure for what families of different incomes pay and when they stop.
+- *Paying for help is all or nothing.* The bill lies between €0 and more than €1,000 by luck, not by what the family can pay or what help is needed. It does not begin when savings and a year of what is left do not cover a year of it, and it ends at once when they no longer do; no family pays for fewer hours instead. It would need a figure for what families of different incomes pay and when they stop.
 - *Paying seems cheap in savings.* It takes far less off savings and home by 2040 than the sum of the bills, because `cost.savedShare` is 6%, so most of what is not paid would have been spent, not saved, and because the help ends when it cannot be paid. The money left each month shows the bill in full.
 - *Helping hurts and never helps here.* Giving the help makes 21 lives of 100 worse and none better, by free time, work and money. Closeness to the parent is among the nine things that can matter, but no figure was found for what care does to it, so it stays as it was.
 - *A student costs the same in every family.* About €250 a month at home and €480 in a home of their own. With one low pay that is more than is left. Costs and the share who study would need figures by the parents' income. `grown.studyCostAway` also stays at the euros of 2026, while part of it is a rent and rents rise.
@@ -507,7 +507,7 @@ Helping a parent every week, or paying for daily help, tried in 2026 by 102 peop
 | Choice | Possible for | AI boom | Fractured | Managed | What moves, managed future | Savings and home |
 | --- | --- | --- | --- | --- | --- | --- |
 | Help a parent | 102 | 0 / 79 / 21 | 0 / 79 / 21 | 0 / 79 / 21 | free time -56, work -3, money -3 | -€320 |
-| Pay for a parent's help | 88 | 0 / 88 / 12 | 0 / 89 / 11 | 0 / 88 / 12 | money +1 -41 | -€3,200 |
+| Pay for a parent's help | 88 | 0 / 88 / 12 | 0 / 89 / 11 | 0 / 89 / 11 | money +1 -41 | -€3,100 |
 
 ## Typical people
 
