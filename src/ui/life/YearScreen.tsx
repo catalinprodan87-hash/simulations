@@ -47,7 +47,7 @@ type Props = ScreenProps & {
   onCover: (covered: boolean) => void;
 };
 
-export function YearScreen({ simId, sim, contexts, life, future, session, heading, client, records, without, opened, asking, show, aloud, onClose, onWhere, onCity, onInsets, onCover }: Props) {
+export function YearScreen({ simId, sim, contexts, life, future, session, heading, client, records, without, opened, asking, show, aloud, onClose, onWhere, onCity, onAndIf, onInsets, onCover }: Props) {
   const ctx = contexts[future];
   const { year, looking, choices, notes } = session;
   const shown = looking ?? year;
@@ -311,7 +311,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
                 <div className="year__choice">
                   <Suggestions
                     sim={sim} client={client} contexts={contexts} life={life} future={future} choices={past} year={shown} view={view}
-                    chosen={chosen} note={notes[shown]} show={show?.year === shown ? show : undefined} onWhere={(title, refs) => onWhere({ title, refs })}
+                    chosen={chosen} note={notes[shown]} onAndIf={onAndIf} show={show?.year === shown ? show : undefined} onWhere={(title, refs) => onWhere({ title, refs })}
                     onChoose={(action) => {
                       const { [shown]: _, ...rest } = getSession(simId).choices;
                       updateSession(simId, { choices: action ? { ...rest, [shown]: action } : rest });
@@ -323,6 +323,14 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
                   />
                 </div>
               )
+            )}
+
+            {looking === undefined && client && (
+              <section aria-labelledby="year-andif">
+                <h2 className="game__h2" id="year-andif">What could happen</h2>
+                <p>See 100 lives like yours with something happening and without it.</p>
+                <button type="button" className="game__other" onClick={() => onAndIf()}>And if?</button>
+              </section>
             )}
 
             <SaveLife simId={simId} />

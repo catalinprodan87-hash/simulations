@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { actionCosts, actionTitle, actionWhy, type ActionOption } from '../../life/actions';
 import { isMove, type ActionId } from '../../life/numbers';
 import type { Ref } from '../../life/types';
-import { MAX_WISH, readWish, soundsLikeHarm, tidy } from '../../life/readWish';
+import { MAX_WISH, readIf, readWish, soundsLikeHarm, tidy } from '../../life/readWish';
 import { Costs, NotCounted, OwnersMoney, ResultOf, Trip, WhereOf, type YearOf } from './ChangeCard';
 import { useTried } from './changeResults';
 
@@ -45,6 +45,13 @@ export function OwnWords({ of, options, note, onNote }: Props) {
     if (soundsLikeHarm(words)) {
       setText('');
       return setReply({ kind: 'harm' });
+    }
+    // "What if ..." asks what follows; it changes nothing and is not kept.
+    const asked = readIf(words, of.year);
+    if (asked && of.onAndIf) {
+      setText('');
+      setReply(undefined);
+      return of.onAndIf(asked);
     }
     const id = readWish(words, of.view.home.place);
     // A change the research could not support is not among the options: there is no data for it either.

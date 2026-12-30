@@ -48,7 +48,7 @@ function useHundred({ client, future, life }: Pick<ScreenProps, 'client' | 'futu
 }
 
 export function EndScreen(props: ScreenProps) {
-  const { simId, sim, contexts, life, future, session, heading, records, without, opened, onClose, onWhere, onCity } = props;
+  const { simId, sim, contexts, life, future, session, heading, records, without, opened, onClose, onWhere, onCity, onAndIf, client } = props;
   const { choices, notes } = session;
   const last = { record: records[records.length - 1], before: records[records.length - 2], note: notes[LAST_YEAR - 1] };
   const reading = useLifeReading([`${LAST_YEAR}.`, ...happenedLines(last)], props.aloud);
@@ -118,6 +118,13 @@ export function EndScreen(props: ScreenProps) {
         <Part id="end-story" title="Your story">
           <Story records={records} choices={choices} notes={notes} onYear={(y) => lookAt(simId, y)} />
         </Part>
+
+        {client && (
+          <Part id="end-andif" title="What could have happened">
+            <p>Something happens in a year you pick: 100 lives like yours, and your own, with it and without it.</p>
+            <button type="button" className="game__other" onClick={() => onAndIf()}>And if?</button>
+          </Part>
+        )}
 
         <SaveLife simId={simId} className="end__part" />
 
