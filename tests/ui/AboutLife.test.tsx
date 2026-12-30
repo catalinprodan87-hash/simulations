@@ -289,6 +289,22 @@ describe('How a life is calculated', () => {
     ]);
   });
 
+  it('has every number of life.json, under a heading in words and in the order of the list', async () => {
+    load.mockResolvedValue({ life: { numbers: real, droppedActions: [] } } as unknown as LifeBundle);
+    const user = setup();
+    await user.click(open());
+    await within(section()).findByText(/^Pay \(\d+\)$/);
+    const parts = [...new Set(real.map((n) => n.id.split('.')[0]))];
+    const headings = [...section().querySelectorAll('.lifenum__group > summary')].map((s) => s.textContent!);
+    expect(headings).toHaveLength(parts.length);
+    // A group without a heading of its own shows the bare id and stands before all others.
+    for (const h of headings) expect(h).toMatch(/^[A-Z]/);
+    expect(headings[0]).toMatch(/^Pay /);
+    for (const [part, heading] of [['partner', "A partner's age"], ['grown', 'Grown children'], ['help', 'Parents who need daily help']])
+      expect(headings).toContain(`${heading} (${real.filter((n) => n.id.startsWith(`${part}.`)).length})`);
+    expect(section().querySelectorAll('.lifenum__row')).toHaveLength(real.length);
+  });
+
   it('says plainly when the numbers cannot be loaded, and tries again when asked again', async () => {
     load.mockRejectedValueOnce(new Error('life.json missing for simulation "mini"'));
     const user = setup();
