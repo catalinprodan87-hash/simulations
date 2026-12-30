@@ -199,7 +199,7 @@ describe('all other changes', () => {
     await ready();
     await userEvent.click(button(/All other changes/));
     const list = document.getElementById('changes-others')!;
-    expect(within(list).getAllByRole('heading')).toHaveLength(24);
+    expect(within(list).getAllByRole('heading')).toHaveLength(26);
     expect(words(list)).toContain('Sell your flat and rentNot possible this year: You need to own your home first.');
     // A reason with a number in it can be traced, one without has nothing to open.
     const no = (title: string) => within(card(title));

@@ -393,6 +393,9 @@ export function startWorkingLife(run: Run, s: State) {
 
 export type Outcome = 'worked' | 'failed';
 
+/** Hours for a sentence: whole ones, since they are drawn from a wide spread, and never none. */
+const wholeHours = (hours: number) => (hours < 1.5 ? '1 hour' : `${Math.round(hours)} hours`);
+
 /** Do it; a home is sold and bought as `deal` says. 'child' and looking for another kind of work while out of work are drawn with the year's luck in step.ts. */
 export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = dealFor(run, s, id)): Outcome {
   const { n } = run;
@@ -569,7 +572,7 @@ export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = d
       if (id === 'payCare') payForCare(s, who);
       const cost = careCost(run, s);
       const text =
-        id === 'care' ? `You help your ${who} every day, about ${plain(careHours(run, works && !stops))} hours a week.`
+        id === 'care' ? `You help your ${who} every day, about ${wholeHours(careHours(run, works && !stops))} a week.`
         : cost < 2.5 ? `You arrange daily help for your ${who}, and it costs you nothing.`
         : `You pay for daily help for your ${who}, about ${eur(cost)} a month.`;
       ev?.push({ kind: 'action', turning: false, text, refs: numbers(id === 'care' ? careHoursId(works && !stops) : 'act.payCare.cost'), who: [who] });

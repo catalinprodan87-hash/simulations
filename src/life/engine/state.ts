@@ -280,7 +280,7 @@ export type Events = LifeEvent[] | undefined;
 export type Say = (kind: EventKind, turning: boolean, text: string, refs: Ref[], who?: PersonId[]) => void;
 
 /** The usual age of a partner: in a couple the man is `partner.olderMan` years older, on average. For another gender: the same age. */
-export function usualPartnerAge(run: Run, age: number): number {
+export function usualPartnerAge(run: Pick<Run, 'n' | 'c'>, age: number): number {
   const older = run.n('partner.olderMan');
   return Math.max(PARTNER_AGES[0], Math.min(PARTNER_AGES[1], Math.round(age + byGender(run.c.gender, older, -older))));
 }
