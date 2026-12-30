@@ -1,6 +1,6 @@
 /* Small helpers for the sentences of a calculated life. */
 import { LIFE_NUMBERS, type LifeNumberId } from './numbers';
-import type { Ref } from './types';
+import type { LifeView, Ref } from './types';
 
 /** Rounded so that it reads as a calculation, not as an exact forecast. Keeps the sign, never -0. */
 export function rounded(value: number): number {
@@ -42,3 +42,9 @@ export const percent = (value: number) => `${plain(value)}%`;
 export const numbers = (...ids: LifeNumberId[]): Ref[] => ids.filter((id) => id in LIFE_NUMBERS).map((number) => ({ number }));
 export const city = (...indicators: string[]): Ref[] =>
   indicators.map((indicator) => ({ indicator, level: indicator === 'conflictIntensity' ? 'romania' : 'bucharest' }));
+
+/** Whom someone in their parents' home lives with: the one who lives, when the reader told about them; both otherwise. */
+export function theirParents({ people }: Pick<LifeView, 'people'>): 'your parents' | 'your mother' | 'your father' {
+  const living = people.filter((p) => p.role === 'mother' || p.role === 'father');
+  return living.length === 1 ? `your ${living[0].role as 'mother' | 'father'}` : 'your parents';
+}

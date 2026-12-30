@@ -217,17 +217,21 @@ function keepLooking(run: Run, s: State, another: boolean, say: Say | undefined)
 
 const plainOf = (v: number) => String(Math.round(v));
 
+const afterMonths = (months: number) => (months < 11.5 ? ` after about ${months < 1.5 ? 'a month' : `${Math.round(months)} months`}` : '');
+
 /** A new job: returns its pay a month. `sameYear`: the old one was lost this year, so the pay can be compared. */
 function findWork(run: Run, s: State, another: boolean, sameYear: boolean, months: number, say: Say | undefined): number {
   const { i } = s;
   // After studies or a move the pay is already that of the new start; after a lost job it changes.
   const lost = s.search === 'lost';
   const found = findId(s);
+  const waited = s.monthsOut;
   if (another) changeKind(run, s);
   else newJob(s, s.kind, s.pay * (lost ? Math.max(0, 1 + quantile(run.ctx.numbers['jobFind.payChange'], run.d('jobFindPay', i)) / 100) : 1));
   const pay = ownIncome(run, s);
   const compared = sameYear && Math.abs(pay - s.shown) >= 5 ? `, ${eur(pay - s.shown)} ${pay > s.shown ? 'more' : 'less'} than before` : '';
-  const when = sameYear && months < 11.5 ? ` after about ${months < 1.5 ? 'a month' : `${Math.round(months)} months`}` : '';
+  // How long they were without work, where all of it lies in this year: after a lost job, a move or studies.
+  const when = sameYear || (!lost && waited === 0) ? afterMonths(months) : '';
   say?.('jobFound', true, `You find work in ${KIND_WORDS[s.kind!]}${when}${monthly(', for', pay)}${compared}.`, [
     ...numbers(...(another ? (['act.switch.works', 'act.switch.pay'] as const) : [found, ...(lost ? (['jobFind.payChange'] as const) : []), ...(s.abroad ? (['act.abroad.typicalPay', 'pay.countryAverage', 'act.abroad.payPass', 'act.abroad.paySpread'] as const) : [])])),
     ...city('unemployment'),
@@ -256,11 +260,12 @@ function partnerWork(run: Run, s: State, year: number, say: Say | undefined): nu
       s.partnerMonthsOut += 12;
       return paid;
     }
+    const when = s.partnerSearch !== 'lost' && s.partnerMonthsOut === 0 ? afterMonths(months) : '';
     if (s.partnerSearch === 'lost') change();
     Object.assign(s, { partnerOut: false, partnerMonthsOut: 0 });
     const pay = partnerIncome(run, s);
     worked(run, s, true, pay, 1 - find);
-    say?.('partnerJobFound', true, `Your partner finds work${monthly(', for', pay)}.`, refs, [partnerOf(s)]);
+    say?.('partnerJobFound', true, `Your partner finds work${when}${monthly(', for', pay)}.`, refs, [partnerOf(s)]);
     return paid + 12 * (1 - find) * pay;
   }
   const p = partnerLossChance(run, s);

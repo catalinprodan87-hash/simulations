@@ -5,6 +5,7 @@
  * 2. A month that goes from money left to short, or back, is told in that year. In a year without other news it was a quiet year.
  * 3. A year in which pensions are not raised says what that takes from them; before, a sentence of its own said that the income went down.
  * 4. Between €2.50 and €5 left or short, the sentence says the €5 that the money of the month shows, not "about equal".
+ * 5. How long someone looked for work is told in the first year of any search, not only after a job lost in that year.
  */
 import type { LifeEvent, YearRecord } from '../../src/life/types';
 import { city, eur, numbers } from '../../src/life/words';
@@ -35,6 +36,7 @@ export function oldWords(years: YearRecord[], little: number): YearRecord[] {
       if (e.kind === 'debt') return [{ ...e, text: debt(e.text) }];
       if (e.kind === 'pensionFrozen') return [{ ...e, text: 'Pensions are not raised this year.' }];
       if (e.kind === 'balance') return r.events.length === 1 ? [{ ...e, kind: 'quiet', turning: false, text: equal(e.text, r.view.money.left) }] : [];
+      if (e.kind === 'jobFound' && !r.events.some((x) => x.kind === 'jobLost')) return [{ ...e, text: e.text.replace(/ after about (a month|\d+ months)/, '') }];
       if (e.kind === 'quiet') return [{ ...e, text: equal(e.text, r.view.money.left) }];
       return [e];
     }).concat(lost(r, k)),

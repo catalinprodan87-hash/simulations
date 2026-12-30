@@ -10,7 +10,7 @@ import { homeSize, usualPrice, usualRent } from './homes';
 import { describe } from './meters';
 import { ACTION_IDS, PLACE_NAMES, isMove, placeOf, type ActionId, type LifeNumberId, type PlaceId } from './numbers';
 import type { Choices, Life, LifeContext, LifeView, Person, Ref } from './types';
-import { city, eur, isShort, numbers, percent, plain } from './words';
+import { city, eur, isShort, numbers, percent, plain, theirParents } from './words';
 
 export type ActionOption = { id: ActionId; possible: boolean; reason?: string; /** Why the money left each month has not become the savings that are missing. */ saving?: string; /** The numbers behind the reason. */ reasonRefs?: Ref[] };
 
@@ -304,7 +304,7 @@ export function actionWhy(id: ActionId, view: LifeView, ctx: LifeContext, year: 
       const { living, maintenanceOut = 0, helpPaid = 0, childrenCost = 0, studyCost = 0 } = view.money;
       const cost = living - maintenanceOut - helpPaid - childrenCost - studyCost;
       if (view.home.wasParents) return said(`Living in the home that was your parents' costs you about ${eur(cost + view.money.home + view.money.energy)} a month.`, numbers('cost.ownHome', 'cost.energy', 'cost.adult'));
-      return said(`Living with your parents costs you about ${eur(cost)} a month.`, numbers('cost.withParents'));
+      return said(`Living with ${theirParents(view)} costs you about ${eur(cost)} a month.`, numbers('cost.withParents'));
     }
     case 'insulate':
       return said(`Your energy bill is about ${eur(view.money.energy)} a month.`, numbers('cost.energy'), city('energyPriceIndex'));

@@ -196,6 +196,7 @@ describe('paths', () => {
     await parents(u, [false, false]);
     expect(screen.getByRole('alert')).toHaveTextContent('at least one of them is living');
     await parents(u, [true, false]);
+    expect(screen.getByRole('link', { name: 'with your mother, change' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /are a student \(for health and care\)/ })).toBeInTheDocument();
     await finish(u);
     expect(getSession(ID).life!.character).toMatchObject({ work: 'student', lastWork: 'care', place: 'rahova', home: 'parents', partner: false, children: [], parents: { mother: 'unknown' } });

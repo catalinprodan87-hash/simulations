@@ -7,7 +7,7 @@ import type { PersonId } from '../types';
 import { quantile } from '../luck';
 import { eur, numbers } from '../words';
 import { abroadId, deathIds, helpNowId, needChance, parentRisks } from './chances';
-import { freeHours, moneyOf, type Money } from './money';
+import { careHoursId, freeHours, moneyOf, type Money } from './money';
 import { CHILD_GROWN, OLDEST, PARENTS, STAGES, STUDY_PAID_UNTIL, billShown, childrenAtHome, homeWasParents, ownAbroad, paidFor, studiesAway, toHelp, type Grown, type Kid, type Parent, type Parents, type Run, type Say, type State, type Which } from './state';
 
 /* ---------------------------------------------------------------- children */
@@ -238,9 +238,17 @@ export function decideCare(run: Run, s: State, i: number) {
   }
 }
 
-/** Someone who lived with their parents stays in the home after both have died: what changes in a month. */
+/** The daily help ends with the parent who had it: what that gives back, in money and in hours. */
+function helpEnds(run: Run, s: State, whose: Which[], before: { money: Money; free: number }, say: Say) {
+  const paid = before.money.help - moneyOf(run, s, s.i).help;
+  const hours = Math.round(freeHours(run, s, s.i) - before.free);
+  if (paid >= 2.5) say('parentNeedsHelp', false, `The daily help you paid for, about ${eur(paid)} a month, ends.`, numbers('act.payCare.cost'), whose);
+  if (hours >= 1) say('parentNeedsHelp', false, `You no longer give daily help, and you have about ${hours} more free ${hours === 1 ? 'hour' : 'hours'} a week.`, numbers(careHoursId(s.status === 'working')), whose);
+}
+
+/** Someone who lived with their parents stays in the home after both have died: what changes in a month. What ends of their daily help is told by itself. */
 function aloneThere(before: Money, now: Money, s: State, say: Say | undefined) {
-  const costs = (m: Money) => m.home + m.energy + m.living;
+  const costs = (m: Money) => m.home + m.energy + m.living - m.help;
   const by = costs(now) - costs(before);
   const ends = before.support - now.support;
   const parts = [
@@ -283,7 +291,8 @@ export function parentsAge(run: Run, s: State, i: number, choice: ActionId | und
   const before = s.parents;
   /** The last of them dies, and the reader lives in their home: it is told what living there costs from now on. */
   const alone = say && gone.length > 0 && s.tenure === 'parents' && !next.mother && !next.father;
-  const month = alone ? moneyOf(run, s, s.i) : undefined;
+  const hadHelp = gone.filter((who) => s.parents[who]!.given !== 'none');
+  const month = alone || (say && hadHelp.length > 0) ? { money: moneyOf(run, s, s.i), free: freeHours(run, s, s.i) } : undefined;
   s.parents = next;
   for (const who of starts) put(s, who, { needs: true });
   if (run.ordinary) decideCare(run, s, i);
@@ -294,7 +303,8 @@ export function parentsAge(run: Run, s: State, i: number, choice: ActionId | und
       return [deathIds(age)[who === 'mother' ? 0 : 1], 'help.dies', ...(run.c.parents?.[who] === 'unknown' ? [who === 'mother' ? 'parents.motherOlder' as const : 'parents.fatherOlder' as const] : [])];
     }));
     say?.('parentDied', true, gone.length === 2 ? 'Your mother and your father die in the same year.' : `Your ${gone[0]} dies.`, refs, gone);
-    if (month && homeWasParents(run, s)) aloneThere(month, moneyOf(run, s, s.i), s, say);
+    if (say && month && hadHelp.length > 0) helpEnds(run, s, hadHelp, month, say);
+    if (month && alone && homeWasParents(run, s)) aloneThere(month.money, moneyOf(run, s, s.i), s, say);
   }
   for (const who of starts) say?.('parentNeedsHelp', true, `Your ${who} needs help every day from now on.`, numbers(helpNowId(next[who]!.age), 'help.dies'), [who]);
   if (run.ordinary) return;

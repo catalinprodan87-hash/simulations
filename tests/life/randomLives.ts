@@ -7,7 +7,7 @@ import { describe as inWords } from '../../src/life/meters';
 import { ACTION_IDS, PLACE_IDS, type ActionId } from '../../src/life/numbers';
 import { GENDERS, MATTERS, TENURES, WORK_KINDS, type Character, type Choices, type Life, type LifeContext, type LifeView, type YearRecord } from '../../src/life/types';
 import { eur, isShort } from '../../src/life/words';
-import { whoYouAre } from '../../src/ui/life/lifeWords';
+import { inShort, sinceStart, whoYouAre } from '../../src/ui/life/lifeWords';
 
 export const contexts = Object.fromEntries(FUTURE_IDS.map((f) => [f, context(f)])) as Record<(typeof FUTURE_IDS)[number], LifeContext>;
 
@@ -69,7 +69,7 @@ export function wrongs(c: Character, before: YearRecord, year: YearRecord, stopp
     }
   };
   if (!has('childBorn', 'ill', 'stoppedWork', 'retired', 'action')) income(/You find work in [^€]* for about (€[\d,]+) a month/, b.work.pay, 'pay of a new job');
-  if (!has('childBorn', 'partnerIll', 'partnerRetired', 'partnerDied', 'separated')) income(/Your partner (?:finds work|loses their job and finds another within the year), for about (€[\d,]+) a month/, b.household.partnerPay, "pay of a partner's new job");
+  if (!has('childBorn', 'partnerIll', 'partnerRetired', 'partnerDied', 'separated')) income(/Your partner (?:finds work(?: after about (?:a month|\d+ months))?|loses their job and finds another within the year), for about (€[\d,]+) a month/, b.household.partnerPay, "pay of a partner's new job");
   if (a.work.status !== b.work.status) must(has('jobLost', 'jobFound', 'firstJob', 'stoppedWork', 'retired', 'action'), 'own work changes, untold');
 
   // The partner's work.
@@ -94,6 +94,25 @@ export function wrongs(c: Character, before: YearRecord, year: YearRecord, stopp
   }
   for (const x of a.people) if (!b.people.some((z) => z.id === x.id)) must(about(x.id) !== '', `${x.id} is gone, untold`);
 
+  // The daily help of a parent who dies ends: the bill, or the hours. Someone they still help keeps the hours going.
+  for (const x of a.people) {
+    if (b.people.some((z) => z.id === x.id) || (x.role !== 'mother' && x.role !== 'father')) continue;
+    const ends = about(x.id);
+    if (x.needsHelp === 'paid' && (a.money.helpPaid ?? 0) - (b.money.helpPaid ?? 0) >= 5) must(/The daily help you paid for, about €[\d,]+ a month, ends\.|You help your \w+ every week.* and no longer pay for it\./.test(ends), 'the bill for the help of a parent who died ends, untold');
+    const helps = b.people.some((z) => z.needsHelp === 'you');
+    // Work, a course, the habit of the year and the age of the children change free hours too; each has its own words.
+    const other = a.work.status !== b.work.status || a.work.fourDay !== b.work.fourDay || a.work.remote !== b.work.remote || a.work.side !== b.work.side || has('schoolStage', 'separated') || year.action !== undefined;
+    if (x.needsHelp === 'you' && !helps && !other && b.free - a.free >= 2) must(/You no longer give daily help, and you have about \d+ more free hours? a week\./.test(ends), 'the hours of the help of a parent who died come free, untold');
+  }
+  const paidEnds = /The daily help you paid for, about (€[\d,]+) a month, ends\./.exec(all);
+  if (paidEnds) must(!!b.money.helpPaid || a.money.helpPaid === undefined || Math.abs(Number(paidEnds[1].replace(/\D/g, '')) - a.money.helpPaid) <= 0.2 * a.money.helpPaid + 5, 'the bill that ends is not the one that was paid');
+  // Living alone in the home that was the parents': what that costs, without the help and the children, which are told by themselves.
+  const homeCosts = year.events.filter((e) => e.kind === 'parentsHome').map((e) => /your costs go (up|down) by about €([\d,]+)/.exec(e.text))[0];
+  if (homeCosts) {
+    const costs = ({ money: m }: LifeView) => m.home + m.energy + m.living - (m.helpPaid ?? 0) - (m.childrenCost ?? 0) - (m.studyCost ?? 0) - (m.maintenanceOut ?? 0);
+    must(costs(b) - costs(a) > 0 === (homeCosts[1] === 'up'), 'the home costs more or less, told the other way round');
+  }
+
   // Parents who are dead.
   const living = b.people.some((x) => x.role === 'mother' || x.role === 'father');
   if (c.parents && !living) {
@@ -101,6 +120,12 @@ export function wrongs(c: Character, before: YearRecord, year: YearRecord, stopp
     must(!/with your (parents|mother|father)\b|in your parents' home/.test(words), 'words about living with parents who are dead');
     if (b.home.tenure === 'parents') must(b.home.wasParents === true && b.money.home > 0 && b.money.energy > 0 && !b.money.parentsHelp, "the parents' home costs nothing");
   } else must(b.home.wasParents === undefined, "the home was the parents', and one of them lives");
+
+  // One of them lives: nobody lives "with your parents".
+  if (c.parents && b.people.filter((x) => x.role === 'mother' || x.role === 'father').length === 1) {
+    const words = [whoYouAre(b), inWords('home', b).main, inWords('home', b).detail, inShort('home', b), sinceStart('home', a, b), ...(b.home.tenure === 'parents' ? [why('moveOut', b)] : []), ...texts].join(' ');
+    must(!/\b(with|and) (your )?parents\b/i.test(words), 'one parent lives, and the words say parents');
+  }
 
   // Hours of care by the youngest child at home. Without a free hour before, the death of a parent who was helped can be what opens them.
   const youngest = (v: LifeView) => Math.min(99, ...v.people.filter((x) => x.role === 'child' && x.lives === 'withYou').map((x) => x.age));
