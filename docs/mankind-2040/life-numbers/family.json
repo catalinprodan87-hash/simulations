@@ -1,0 +1,494 @@
+{
+  "numbers": [
+    {
+      "id": "grown.study",
+      "low": 57,
+      "mid": 65,
+      "high": 72,
+      "confidence": "estimate",
+      "source": "eurostat-entrants-ro-2024",
+      "assumption": "a-life-grown-study",
+      "note": "Studies after school: university or a post-secondary school. No figure for Bucharest was found. Romania in 2024: the share of people of each age who started that year (source eurostat-entrants-ro-2024) (source eurostat-population-ages-ro-2025), added up from 18 to 21, is 44.7% for university and 5.4% for a post-secondary school. In Bucharest-Ilfov 46.0% of those of 19 to 22 were in education in the 2021 census, 35.4% in Romania (source eurostat-census-activity-2021): 1.30 times. At 18-24, 78.4% in cities and 56.2% in Romania in 2023 to 2025 (source eurostat-learning-young-cities-2025): 1.40 times. 44.7 x 1.35 = 60, plus 5 = 65. Low: here 1.10 times as many finish high school (source eurostat-education-bucharest-2025) and 1.06 times as many who sit the baccalaureate pass it, 79.6% against 74.8% in 2026 (source bac-bucharest-2026) (source bac-romania-2026): 44.7 x 1.17 + 5 = 57. High: of those of 25-29 living with parents, 47.7% have a degree here and 31.1% in Romania (source eurostat-census-family-region-2021), 1.5 times: 44.7 x 1.5 + 5 = 72. Read in a search extract, not at the source: (source bac-bucharest-2026), (source bac-romania-2026)."
+    },
+    {
+      "id": "grown.studyYears",
+      "low": 1,
+      "mid": 4,
+      "high": 6,
+      "confidence": "estimate",
+      "source": "eurostat-students-age-ro-2024",
+      "assumption": "a-life-grown-study",
+      "note": "How people differ: about the 10th, 50th and 90th of 100 who start. Average: students of each age in Romania in 2024 (source eurostat-students-age-ro-2024) over people of that age (source eurostat-population-ages-ro-2025) add up to 1.99 years of university per person at 18 to 25 and 2.19 at 18 to 29. The share of each age who started that year (source eurostat-entrants-ro-2024), added up from 18 to 25, is 49.5%, so 4.0 to 4.4 years for each one who starts. The lives drawn from this range average 3.7, a little less. Low: 19.5% leave after the first year, and 42.7% of those who started a bachelor degree in 2017-18 had not finished it (source uefiscdi-transition-2026). Middle: a bachelor degree takes three or four years. High: medicine takes six, a bachelor and a master five or six. Started at 19, the middle ends at 23; student.finishAge, 24, is about people who finish. Read in a search extract, not at the source: (source uefiscdi-transition-2026)."
+    },
+    {
+      "id": "grown.studyCost",
+      "low": 50,
+      "mid": 65,
+      "high": 90,
+      "confidence": "estimate",
+      "source": "fes-basket-2026",
+      "assumption": "a-life-grown-costs",
+      "note": "What a student who lives at home costs the parents, after money from the state and the student's own pay, as a share of 380 euros (cost.adult). A second adult adds 256 euros in the basket, and a third person 139 lei = 27 euros to energy and building charges (source fes-basket-2026): 283. Fees: about 405,000 people studied for a bachelor degree in 2022, and 223,980 were in places paid by the state the year before (source cnfis-students-2022), so about 45% pay. In 2026-27 the University of Bucharest set 8,000 lei a year but asks for 5,500 at most faculties (source unibuc-fees-2026), and the Academy of Economic Studies up to 10,000 (source ase-fees-2026); at 7,000, a judgement: 0.45 x 7,000 / 12 / 5.22 = 50 euros. In all 333 = 88%. The state gives about 10% of students' income, parents 57% (source anosr-income-2025). Without the state's part 79%, the parents' part alone 50%; middle: halfway, 65. Low 50. High: a fee of 8,000 lei and nobody else pays, 90. Read in a search extract, not at the source: (source cnfis-students-2022), (source unibuc-fees-2026), (source ase-fees-2026), (source anosr-income-2025)."
+    },
+    {
+      "id": "grown.studyCostAway",
+      "low": 93,
+      "mid": 125,
+      "high": 156,
+      "confidence": "speculative",
+      "source": "fes-basket-2026",
+      "assumption": "a-life-grown-costs",
+      "note": "What a student who has moved out costs the parents, after money from the state and the student's own pay, as a share of 380 euros (cost.adult). The same sum as grown.studyCost: an adult's 380 without the 35 of building charges, 27 for energy and charges (source fes-basket-2026), 50 for fees, and a bed: 28% in a dormitory at 454 lei (source anosr-basket-2026), 87 euros, the others half of a usual flat of two rooms at 593 (source storia-rent-2026), 297: 238 on average, a judgement. In all 660 = 174%. Low: the parents' part, 54% for those who live away: 93. High: all but the state's 10%: 156. Middle: halfway, 125. Check: students spend 3,809 lei on average (source eurostudent-romania-2024), 28% live with parents (source eurostudent-housing-2024) and in Europe those who live away have 1.28 times as much (source eurostudent-synopsis-2024): 4,055 lei away. Parents pay 57% for all (source anosr-income-2025) and about 68% at home (source eurostudent-romania-6), so 54% away: 416 euros = 109%, or 137% at the prices of 2026 (source eurostat-prices-romania-2026), because the survey is of 2023. Read in a search extract, not at the source: all but the basket and the prices."
+    },
+    {
+      "id": "grown.homeCost",
+      "low": -45,
+      "mid": 11,
+      "high": 32,
+      "confidence": "speculative",
+      "source": "fes-basket-2026",
+      "assumption": "a-life-grown-costs",
+      "note": "A negative value means the household has more money. How people differ: about the 10th, 50th and 90th of 100. Share of 380 euros (cost.adult). They add 283 euros: a second adult's 256 and 27 for energy and building charges (source fes-basket-2026). What they pay is cost.withParents, as for a reader who lives with parents: 240 in the middle, so 43 = 11%. High: only their own spending, 160, so 123 = 32%. In Romania in 2010, 44% of people of 18 to 34 living with parents put in at least half of their income (source medgyesi-nagy-2019). Net pay was then 930 lei at two thirds of the average wage and 1,359 at the average (source eurostat-net-pay-history-2025), and prices have doubled since (source eurostat-prices-romania-2026): 283 euros are 735 lei of 2010, and half a pay was 63 to 92% of that, a net cost of 6 to 27% for the 44th of 100. Low: a judgement, half of a net pay of 900 euros today, 283 - 450 = -167. How far the low side really goes is unknown. The average of this range is about 0. Read in a search extract, not at the source: (source medgyesi-nagy-2019)."
+    },
+    {
+      "id": "grown.work19to24",
+      "low": 69,
+      "mid": 80,
+      "high": 88,
+      "confidence": "estimate",
+      "source": "eurostat-census-activity-2021",
+      "assumption": "a-life-grown-work",
+      "note": "People not studying. Two counts that do not agree. Census 2021, Bucharest-Ilfov, 19 to 24: 63,381 in work out of 72,084 not in education = 87.9% (source eurostat-census-activity-2021); it counts working students as in work: the high value. Labour force survey, Bucharest-Ilfov, 15 to 24, average 2022 to 2025: 21.4% in work (source eurostat-regional-employment-age-2025) and 8.1% neither in work nor in education or training (source eurostat-neet-bucharest-2025): 21.4 / 29.5 = 72.5%. Students who work are inside the 21.4; without them, at the country's 18% of young workers (source eurostat-young-learning-work-2025), it would be about 4 points lower. Middle: halfway, 80. Low: the survey of 2025 alone, 21.1 / 30.7 = 69%."
+    },
+    {
+      "id": "grown.work25to29",
+      "low": 84,
+      "mid": 90,
+      "high": 92,
+      "confidence": "estimate",
+      "source": "eurostat-census-activity-2021",
+      "assumption": "a-life-grown-work",
+      "note": "People not studying; holds from 30 too, and for anyone from the end of their studies. Census 2021, Bucharest-Ilfov, 25 to 29: 105,084 in work out of 114,418 not in education = 91.8% (source eurostat-census-activity-2021): the high value. Labour force survey, average 2022 to 2025: 83.1% in work, from Romania's cities (source eurostat-employment-cities-age-2025), and 11.6% neither in work nor in education or training in Bucharest-Ilfov, worked out from the groups 15-24 and 15-29 (source eurostat-neet-bucharest-2025) and the people of each age (source eurostat-population-bucharest-2025): 83.1 / 94.7 = 87.8%. Middle: halfway, 90. Low: 2025 alone, 83.0 / 98.8 = 84%. From 30: in Romania's cities at 30-34, 91.1% in work and 8.4% neither (source eurostat-neet-cities-2025): 91.6%, inside this range."
+    },
+    {
+      "id": "grown.abroad",
+      "low": 1.6,
+      "mid": 2.0,
+      "high": 2.4,
+      "confidence": "estimate",
+      "source": "storia-bucharest-migration-2025",
+      "assumption": "a-life-grown-abroad",
+      "note": "Grown children from 19 to 29. From 30 the numbers for all adults hold, a little too high at 30 to 39: 1.5% against the 1.1% found here. The same sum as ordinary.abroadUnder40, for ages 20 to 29. 2020 to 2024: 89,000 people left Bucharest for a year or more (source storia-bucharest-migration-2025), 8.4% of the 1,060,425 who left Romania. In those years 39,879 Romanian citizens of 20 to 29 left the country a year (source eurostat-emigrants-by-age): x 8.4% = 3,350 out of 167,560 people of that age in Bucharest in 2024 (source eurostat-bucharest-ages) = 2.0%; about 2.3% at 20-24 and 1.75% at 25-29, against 1.1% at 30-39. Low: the 33,111 of 2024 give 1.6%. High: the whole country in 2022, 45,090 out of 1.91 million = 2.4%. The Eurostat figures were read at the source; the other was read in a search extract, not at the source."
+    },
+    {
+      "id": "grown.leave19to24",
+      "low": 5.5,
+      "mid": 9,
+      "high": 12,
+      "confidence": "estimate",
+      "source": "eurostat-parents-home-ro",
+      "assumption": "a-life-grown-leave",
+      "note": "Whatever the reason: a partner, a job, a room of their own, another country. No yearly rate is published. Survey, Romania, average 2022 to 2025: 95.7% live with parents at 16-19 and 74.2% at 20-24 (source eurostat-parents-home-ro). 74.2 / 95.7 over 4.5 years is 5.5% a year, over 3 years, if nobody leaves before 19, 8.1%. Children of Bucharest-Ilfov followed over ten years, 2011 census (source eurostat-census-family-region-2011) to 2021 (source eurostat-census-family-region-2021): 76,112 lived with parents at 10-14 and 47,441 at 20-24, 62%; from 5-9 to 15-19 it was 92%. 62.3 / 92.0 = 67.7% from about 17 to 22: 7.5% a year over five years, 12.2% over three. Middle: near the average of these four and what brings a child who is at home at 19 to 75% at 22. Net of those who come back."
+    },
+    {
+      "id": "grown.leave25to29",
+      "low": 8.5,
+      "mid": 11,
+      "high": 14,
+      "confidence": "estimate",
+      "source": "eurostat-parents-home-ro",
+      "assumption": "a-life-grown-leave",
+      "note": "Whatever the reason: a partner, a job, a room of their own, another country. No yearly rate is published. Survey, Romania, average 2022 to 2025 (source eurostat-parents-home-ro): 74.2% live with parents at 20-24, 47.5% at 25-29 and, from the 36.6% at 25-34, about 27% at 30-34: 8.5% a year from 22 to 27, 10.6% from 27 to 32. Children of Bucharest-Ilfov followed over ten years, 2011 census (source eurostat-census-family-region-2011) to 2021 (source eurostat-census-family-region-2021): 72,088 at 15-19 became 26,716 at 25-29, 37%, and 89,154 at 20-24 became 23,298 at 30-34, 26%. Divided by the 67.7% still at home from 17 to 22, 37.1% leaves 54.7% from 22 to 27, 11.3% a year; 26.1% divided by that 54.7% leaves 47.7% from 27 to 32, 13.8% a year. Middle: the average of the four, 11.05. Women leave much earlier: 36% of them and 59% of men lived with parents at 25-29. Net of those who come back."
+    },
+    {
+      "id": "grown.leave30plus",
+      "low": 5,
+      "mid": 8,
+      "high": 12,
+      "confidence": "estimate",
+      "source": "eurostat-census-family-region-2021",
+      "assumption": "a-life-grown-leave",
+      "note": "Whatever the reason: a partner, a job, a room of their own, another country, and also a parent's death. No yearly rate is published. People of Bucharest-Ilfov who lived with their parents, followed over ten years from the 2011 census (source eurostat-census-family-region-2011) to 2021 (source eurostat-census-family-region-2021): 59,849 at 25-29 became 16,795 at 35-39: 11.9% a year; 33,577 at 30-34 became 13,782 at 40-44: 8.5%; 16,895 at 35-39 became 10,006 at 45-49: 5.1%. Middle: a little under the middle group, because a parent's death ends some of these homes and is counted apart in a life. Low and high: the older and the younger group. Net of those who come back."
+    },
+    {
+      "id": "partner.olderMan",
+      "low": 2.6,
+      "mid": 3,
+      "high": 3.7,
+      "confidence": "estimate",
+      "source": "eurostat-marriage-ro",
+      "assumption": "a-life-partner-age",
+      "note": "At a first marriage in Romania men were on average 3.4 years older than women in 1995, 3.6 in 2000, 3.7 in 2005, 3.4 in 2010, 3.5 in 2015, 3.3 in 2020, 3.2 in 2022 and 2023 and 3.1 in 2024 (source eurostat-marriage-ro), 3.4 on average. That compares all men and all women who marry. Measured inside couples the gap is smaller: 2.0 years in Czechia, 2.1 in Slovakia and 2.2 in Estonia (source pew-age-gap-2020), where the first marriages of 1990 to 2015 give 2.8, 2.8 and 2.6 (source eurostat-marriage-neighbours): about three quarters. 3.4 x 0.76 = 2.6: the low value. Middle: halfway, 3. High: the highest year. No figure measured inside couples was found for Romania. Read in a search extract, not at the source: (source pew-age-gap-2020)."
+    },
+    {
+      "id": "separation.pays",
+      "low": 10,
+      "mid": 20,
+      "high": 40,
+      "confidence": "speculative",
+      "source": "oecd-child-maintenance",
+      "assumption": "a-life-maintenance",
+      "note": "Of parents who separate and live apart from their child, those who pay maintenance. Single parents in Romania who said they got any: 11.8% in 2015, 8.5% in 2018, 17.6% in 2021, 12.6% on average; the average of the countries with data was 26.4% in 2018 (source oecd-child-maintenance). A single parent there has a child under 18 and no partner. The widowed are counted too: at 30 to 49, 10 to 14% of the widowed and divorced together are widowed (source eurostat-census-widowed-2021), so about one in eight is taken off; no count for single parents alone was found. Low: 2018 without them, 9.7%. Middle: 2021, the latest, without them, 20%; the average of the three years would give 14%, but payments that are not regular are left out. High: twice the middle, because another count, of lone mothers, finds at least half in 16 of 21 countries, about twice the average above (source hakovirta-maintenance-2022). Romania's sample is small, which may be why the years jump. No count of parents who pay was found for Romania, only of parents who get it. Read in a search extract, not at the source: the count of lone mothers."
+    }
+  ],
+  "droppedActions": [],
+  "sources": [
+    {
+      "id": "eurostat-entrants-ro-2024",
+      "title": "New entrants by education level and age: Romania 2022 to 2024 (educ_uoe_ent01)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_ent01/default/table"
+    },
+    {
+      "id": "eurostat-students-age-ro-2024",
+      "title": "Students in tertiary education by level and age: Romania 2022 to 2024 (educ_uoe_enrt02)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_enrt02/default/table"
+    },
+    {
+      "id": "eurostat-population-ages-ro-2025",
+      "title": "Population on 1 January by single year of age: Romania 2025 (demo_pjan)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table"
+    },
+    {
+      "id": "eurostat-census-activity-2021",
+      "title": "Census 2021: population by activity status and single year of age, Bucharest-Ilfov and Romania (cens_21a_r2)",
+      "publisher": "Eurostat",
+      "year": 2025,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/cens_21a_r2/default/table"
+    },
+    {
+      "id": "eurostat-learning-young-cities-2025",
+      "title": "Participation in education and training in the last four weeks by degree of urbanisation: Romania, ages 18 to 24, 2021 to 2025 (trng_lfs_14)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/trng_lfs_14/default/table"
+    },
+    {
+      "id": "eurostat-young-learning-work-2025",
+      "title": "Young people in education and training by labour status: Romania 2024 and 2025 (edat_lfse_18)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_18/default/table"
+    },
+    {
+      "id": "eurostat-neet-bucharest-2025",
+      "title": "Young people neither in employment nor in education and training by region: Bucharest-Ilfov 2021 to 2025 (edat_lfse_22)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_22/default/table"
+    },
+    {
+      "id": "eurostat-regional-employment-age-2025",
+      "title": "Employment rates by age and region: Bucharest-Ilfov 2021 to 2025 (lfst_r_lfe2emprt)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2emprt/default/table"
+    },
+    {
+      "id": "eurostat-employment-cities-age-2025",
+      "title": "Employment rates by age and degree of urbanisation: Romania's cities 2021 to 2025 (lfst_r_ergau)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_ergau/default/table"
+    },
+    {
+      "id": "eurostat-neet-cities-2025",
+      "title": "Young people neither in employment nor in education and training by degree of urbanisation: Romania's cities 2021 to 2025 (edat_lfse_29)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_29/default/table"
+    },
+    {
+      "id": "eurostat-pupils-age-bucharest-2024",
+      "title": "Pupils and students by single year of age and region: Bucharest-Ilfov 2020 to 2024 (educ_uoe_enra12)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_enra12/default/table"
+    },
+    {
+      "id": "eurydice-romania",
+      "title": "Organisation of the education system and its structure: Romania",
+      "publisher": "Eurydice (European Commission)",
+      "year": 2026,
+      "url": "https://eurydice.eacea.ec.europa.eu/eurypedia/romania/organisation-education-system-and-its-structure"
+    },
+    {
+      "id": "eurostat-census-family-region-2011",
+      "title": "Census 2011: population by family status, five-year age group and small region, Bucharest and Ilfov (cens_11fs_r3)",
+      "publisher": "Eurostat",
+      "year": 2024,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/cens_11fs_r3/default/table"
+    },
+    {
+      "id": "uefiscdi-transition-2026",
+      "title": "Only 42% of pupils in the final year of high school reach university (UEFISCDI data on the pupils of 2022-23; 19.5% leave after the first year)",
+      "publisher": "Edupedu (reporting UEFISCDI)",
+      "year": 2026,
+      "url": "https://www.edupedu.ro/doar-42-dintre-elevii-din-clasele-terminale-de-liceu-ajung-la-facultate-in-romania-peste-30-000-de-studenti-sunt-incadrati-la-risc-ridicat-de-abandon-inca-de-la-intrarea-in-facultate-cercetari-uef/"
+    },
+    {
+      "id": "cnfis-students-2022",
+      "title": "Over 405,000 students at bachelor level (CNFIS data: 223,980 in places paid by the state and 126,997 paying at state universities in 2021-22)",
+      "publisher": "Edupedu (reporting CNFIS)",
+      "year": 2022,
+      "url": "https://www.edupedu.ro/grafic-peste-405-000-de-studenti-incep-anul-universitar-la-studii-de-licenta-numarul-profesorilor-din-mediul-academic-scade-sub-26-de-mii-pentru-prima-data-in-ultimii-10-ani/amp/"
+    },
+    {
+      "id": "unibuc-fees-2026",
+      "title": "University of Bucharest: fees of 8,000 lei a year for first-year students, with a temporary reduction in 2026-27 (5,500 lei at most faculties)",
+      "publisher": "Edupedu",
+      "year": 2026,
+      "url": "https://www.edupedu.ro/universitatea-din-bucuresti-majoreaza-taxele-de-studiu-la-8-000-de-lei-pentru-toti-studentii-de-anul-i-la-toate-facultatile-si-anunta-o-reducere-temporara-in-anul-universitar-2026-2027-c/"
+    },
+    {
+      "id": "ase-fees-2026",
+      "title": "Academy of Economic Studies: fees up by as much as 3,000 lei a year, 10,000 lei at two faculties",
+      "publisher": "Edupedu",
+      "year": 2026,
+      "url": "https://www.edupedu.ro/academia-de-stiinte-economice-majoreaza-taxele-pentru-licenta-cu-pana-la-3-000-de-lei-pe-an-din-toamna-doua-facultati-vor-avea-taxa-de-10-000-de-lei-pentru-anul-i-cresc-taxele-si-pentru-cei-care-d/"
+    },
+    {
+      "id": "eurostudent-romania-2024",
+      "title": "EUROSTUDENT VIII, Romania: students spend 3,809 lei a month on average",
+      "publisher": "Edupedu (reporting the Union of Students in Romania)",
+      "year": 2026,
+      "url": "https://www.edupedu.ro/studentii-castiga-mai-mult-dar-isi-permit-tot-mai-putin-iar-cei-care-nu-muncesc-se-regasesc-deja-pe-deficit-avertizeaza-uniunea-studentilor-din-romania-dupa-raportul-eurostudent-viii/"
+    },
+    {
+      "id": "anosr-basket-2026",
+      "title": "The smallest basket of a student, January 2026: 2,028 lei a month (food 1,071, a bed in a dormitory 454)",
+      "publisher": "Edupedu (reporting ANOSR)",
+      "year": 2026,
+      "url": "https://www.edupedu.ro/un-student-are-cheltuieli-lunare-de-peste-2-000-de-lei-iar-valoarea-minima-a-bursei-sociale-de-925-lei-nu-acopera-nici-macar-cheltuielile-pentru-mancare-arata-o-analiza-anosr-peste-jumatate-dint/"
+    },
+    {
+      "id": "eurostudent-housing-2024",
+      "title": "EUROSTUDENT VIII, national report on Romania, summary: 28% of students live with parents or relatives, 20% in dormitories",
+      "publisher": "Institutul de Stiinte ale Educatiei",
+      "year": 2026,
+      "url": "https://www.ise.ro/wp-content/uploads/2026/03/Raport-national-EUROSTUDENT-8_sinteza_Romania.pdf"
+    },
+    {
+      "id": "eurostudent-synopsis-2024",
+      "title": "EUROSTUDENT 8, Synopsis of Indicators 2021-2024: half of the countries above 1,220 PPS a month for students who live away, 956 for those with parents",
+      "publisher": "EUROSTUDENT",
+      "year": 2024,
+      "url": "https://eurostudent.eu/storage/336/EUROSTUDENT_8_Synopsis_of_Indicators.pdf"
+    },
+    {
+      "id": "eurostudent-romania-6",
+      "title": "EUROSTUDENT VI, national report on Romania 2016-2018: over two thirds of the income of students who live with parents comes from the family",
+      "publisher": "Institutul de Stiinte ale Educatiei",
+      "year": 2018,
+      "url": "http://www.ise.ro/wp-content/uploads/2020/11/Raport_-EUROSTUDENT_6.pdf"
+    },
+    {
+      "id": "students-working-2026",
+      "title": "How many students work in Romania: almost half have a job during their studies, 52% do not work during the semester (EUROSTUDENT VIII)",
+      "publisher": "Economedia",
+      "year": 2026,
+      "url": "https://economedia.ro/cati-studenti-lucreaza-de-fapt-in-romania-aproape-jumatate-au-un-job-in-timpul-facultatii.html"
+    },
+    {
+      "id": "bac-bucharest-2026",
+      "title": "Baccalaureate 2026 by county: Bucharest 79.6% of all candidates, before appeals",
+      "publisher": "Edupedu",
+      "year": 2026,
+      "url": "https://www.edupedu.ro/top-judete-bacalaureat-2026-cluj-alba-si-brasov-sunt-judetele-cu-cea-mai-ridicata-rata-de-promovare-ilfov-ramane-pe-ultimul-loc/"
+    },
+    {
+      "id": "bac-romania-2026",
+      "title": "Baccalaureate 2026: 74.8% of all candidates in Romania passed, before appeals",
+      "publisher": "Radio Bucuresti FM",
+      "year": 2026,
+      "url": "https://www.bucurestifm.ro/2026/07/07/au-fost-afisate-rezultatele-la-bacalaureat-2026-rata-de-promovare-este-de-748/"
+    },
+    {
+      "id": "eurostat-postsecondary-bucharest-2024",
+      "title": "Pupils in post-secondary non-tertiary education by region: Bucharest-Ilfov and Romania 2022 to 2024 (educ_uoe_enrs09)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_enrs09/default/table"
+    },
+    {
+      "id": "eurostat-prices-romania-2026",
+      "title": "Consumer prices (HICP), 2015 = 100: Romania, 2010 (prc_hicp_aind) and November 2026 (prc_hicp_minr)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table"
+    },
+    {
+      "id": "eurostat-marriage-neighbours",
+      "title": "Marriage indicators: mean age at first marriage, Czechia, Slovakia and Estonia 1990 to 2015 (demo_nind)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_nind/default/table"
+    },
+    {
+      "id": "pew-age-gap-2020",
+      "title": "Globally, women are younger than their male partners, more likely to age alone (Czechia 2.0 years, Slovakia 2.1, Estonia 2.2)",
+      "publisher": "Pew Research Center",
+      "year": 2020,
+      "url": "https://www.pewresearch.org/short-reads/2020/01/03/globally-women-are-younger-than-their-male-partners-more-likely-to-age-alone/"
+    },
+    {
+      "id": "oecd-child-maintenance",
+      "title": "OECD Family Database PF1.5: child maintenance, table D (single parents who got some: Romania 11.8% in 2015, 8.5% in 2018, 17.6% in 2021; Luxembourg Income Study)",
+      "publisher": "OECD",
+      "year": 2025,
+      "url": "https://webfs.oecd.org/Els-com/Family_Database/PF_1_5_Child_Maintenance_(Child_Support).pdf"
+    },
+    {
+      "id": "eurostat-census-widowed-2021",
+      "title": "Census 2021: population by age and marital status, Romania, widowed and divorced at 30 to 49 (cens_21m)",
+      "publisher": "Eurostat",
+      "year": 2025,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/cens_21m/default/table"
+    },
+    {
+      "id": "hakovirta-maintenance-2022",
+      "title": "Lone mothers and child support receipt in 21 European countries (EU-SILC 2017-18: from 16% in Luxembourg to 75% in Czechia)",
+      "publisher": "Journal of International and Comparative Social Policy",
+      "year": 2022,
+      "url": "https://research.utu.fi/converis/portal/detail/Publication/175007873?lang=en_US"
+    },
+    {
+      "id": "anosr-income-2025",
+      "title": "Romania is below the European average in money for students: 57% of students' income comes from parents and about 10% from the state",
+      "publisher": "Euronews Romania (reporting ANOSR)",
+      "year": 2025,
+      "url": "https://www.euronews.ro/articole/romania-se-afla-sub-media-europeana-pentru-sustinerea-financiara-acordata-student"
+    },
+    {
+      "id": "medgyesi-nagy-2019",
+      "title": "Income sharing and spending decisions of young people living with their parents (EU-SILC 2010, 17 countries), in Youth Labor in Transition",
+      "publisher": "Oxford University Press",
+      "year": 2019,
+      "url": "https://academic.oup.com/book/26877/chapter/195937621"
+    },
+    {
+      "id": "civil-code-499",
+      "title": "Civil Code, article 499: parents support a grown child who studies, up to the age of 26",
+      "publisher": "codulcivil.ro",
+      "year": 2011,
+      "url": "https://www.codulcivil.ro/art-499-obligatia-de-intretinere/"
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "a-life-grown-study",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Of children who grow up in Bucharest, about 65 in 100 go on to study after school. Half of them study for about four years or longer, and about one in five leaves after the first year.",
+      "reasoning": "No figure follows Bucharest's own pupils past school. The share of a generation that starts to study is known for the country [eurostat-entrants-ro-2024]. It is raised by how much more often people of 19 to 24 are in education in Bucharest-Ilfov [eurostat-census-activity-2021] and in Romania's cities [eurostat-learning-young-cities-2025]. Some of these are students who grew up elsewhere. A check with people who mostly grew up here, those of 25 to 29 who live with their parents, gives a larger difference, not a smaller one: 47.7% have a degree against 31.1% in Romania [eurostat-census-family-region-2021]. A degree also needs the studies to be finished, which may be more common in Bucharest and explain part of that. Post-secondary schools are counted as common as in the country: Bucharest-Ilfov has 10.9% of their pupils [eurostat-postsecondary-bucharest-2024] and 10.0% of people of 19 to 24 [eurostat-population-bucharest-2025] [eurostat-population-ages-ro-2025]. Another published figure, 42.2%, is the share of final-year high school pupils who start university the same autumn [uefiscdi-transition-2026]; it has another base and leaves out later starts, so it says nothing about the 65 (read in a search extract, not at the source). Those who start abroad are not counted. The rates of 2024 are taken to hold to 2040. Studying is decided once, at the end of school; starting years later is left out."
+    },
+    {
+      "id": "a-life-grown-costs",
+      "theme": "way-of-living",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "A grown child who lives at home adds to the household what a second adult adds in the decent-life basket, plus about 27 euros of energy and building charges. Parents carry about two thirds of an adult's costs for a student at home, and about one and a quarter for one who has moved out. A child who works pays what an adult who lives with parents pays in this app.",
+      "reasoning": "The home itself costs the same with or without them. Parents must support a child who studies, up to the age of 26, by law [civil-code-499] (read in a search extract, not at the source). Of all students' income 57% comes from parents and about 10% from the state [anosr-income-2025]; the rest is mostly their own pay. About 48% of students work during term [students-working-2026]; in the labour force survey only about 12% of those in education at 20 to 24 do [eurostat-young-learning-work-2025]. A student who has moved out costs them about twice as much, mainly for a place to live (grown.studyCostAway). Both numbers are built from the same basket, so that they can be compared. A survey of students of 2023 [eurostudent-romania-2024] fits the one for those who moved out, but the same sum for those at home gives about 109% in the money of 2023, far above the 65%: students spend on more than basic costs, and what they use at home may be counted too. So 65 may be low. The survey is about the whole country, and about students of every age, some with a job for years. No figures on what parents pay by where the student lives were found for the present round. The step at 19 from 40 to 65%, about 95 euros a month, is made of the state child allowance that ends (56), fees (50), energy that cost.child leaves out (27) and cost.child being one average over all ages while older children cost more (50), less money from the state (33) and the student's own pay (about 53). The share paid by those who work is the app's own assumption for the reader, so that both sides of the same home agree. The only Romanian figure on it is from 2010 [medgyesi-nagy-2019]; it fits the middle, and says nothing about those who give the most. Money put into the household is also spent on the person who puts it in. What several such children pay in is counted in full, also in the few homes where it is more than all the basic costs and helps with the rent. Read in a search extract, not at the source: [anosr-income-2025], [students-working-2026], [eurostudent-romania-2024], [medgyesi-nagy-2019]."
+    },
+    {
+      "id": "a-life-grown-idle",
+      "theme": "way-of-living",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "A grown child at home who neither studies nor works costs the household as much as a second adult, 68% of the first, and pays nothing.",
+      "reasoning": "The number is cost.secondAdult [fes-basket-2026]. With energy and building charges it would be 74%; the existing number is kept because that is the only difference. No Romanian figure was found on what parents spend on such a child."
+    },
+    {
+      "id": "a-life-grown-work",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Of grown children in Bucharest who are not studying, about 80 in 100 have work at 19 to 24 and 90 in 100 from 25. It is a standing difference between people, not a new draw each year.",
+      "reasoning": "The census [eurostat-census-activity-2021] and the labour force survey [eurostat-regional-employment-age-2025] [eurostat-neet-bucharest-2025] differ by 15 points at 19 to 24 and by 4 at 25 to 29, and the middle is halfway. Part of the gap is that the survey counts people in any training as learning and the census counts only pupils and students without a job. The survey's younger group is 15 to 24, so it holds more people who left school early. The figures include people who came to Bucharest for work, who may have it more often than people who grew up there. The value for 25 to 29 is kept from 30, where cities show about the same share. Students who work are inside the survey's figure for 15 to 24, which makes it about 4 points too high. From the end of studies the value for 25 to 29 is used at any age. The rates are held to 2040 and do not follow the unemployment of young people in each future. That hides a difference: if those without work moved with it, about 75 in 100 instead of 80 would have work at 19 to 24 in 2040 in two of the futures and about 82 in the managed one. No figure was found on how long the same person stays without work after school."
+    },
+    {
+      "id": "a-life-grown-abroad",
+      "theme": "migration",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "About 2% a year of grown children of 19 to 29 move abroad for a year or more. From 30 they do so as often as other adults of Bucharest.",
+      "reasoning": "INS counts the leavers from Bucharest in total only [storia-bucharest-migration-2025]; the share of Romanian citizens among them and their ages are national figures [eurostat-emigrants-by-age], used for Bucharest. The country as a whole also gives 2.0% at 20 to 29. The rate at 19 is taken to be that of 20 to 29. Young people who grew up in Bucharest may leave more or less often than those who came to live there; no figure was found. Studies abroad are inside the rate. They come back at the rate of all Romanians abroad. From 30 the adults' 1.5% is used although 30 to 39 alone gives about 1.1%, so moves at that age are counted a little too high. Each future's own migration trend is not included."
+    },
+    {
+      "id": "a-life-child-stages",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "A child is small up to 2, of kindergarten age from 3 to 5 and of school age from 6 to 18. These are ages, not facts about the child: not everyone goes to kindergarten, and nothing is said at 19 about finishing school.",
+      "reasoning": "By law kindergarten is for ages 3 to 6, compulsory from 4 since 2023 and from 3 from the school year 2030-31; the preparatory class starts for those who are 6 by 31 August, and compulsory schooling lasts to the end of high school [eurydice-romania]. Read in a search extract, not at the source: [eurydice-romania]. In Bucharest-Ilfov 68% of children of 3, 78% of those of 4 and 84% of those of 5 were enrolled in 2024: pupils by age [eurostat-pupils-age-bucharest-2024] over people of that age [eurostat-population-bucharest-2025]. Grade 12 ends 13 years after the start at 6, at 18 or 19. Of people of 20 to 24 in Bucharest-Ilfov 9.1% had not finished high school or a vocational school in 2025 [eurostat-education-bucharest-2025]. No number in a life depends on it."
+    },
+    {
+      "id": "a-life-maintenance-studies",
+      "theme": "way-of-living",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "A parent who pays towards a child who lives with the other parent goes on paying while the child studies, up to the age of 26 at most. Who did not pay before does not start then.",
+      "reasoning": "The law obliges parents to support a grown child who studies, until the studies end and not past 26 [civil-code-499]. Read in a search extract, not at the source: [civil-code-499]. A court sets the amount when parents do not agree, and the child has to ask for it. Whether a parent pays is drawn once for each separation, for younger children and students alike. The same shares of pay as for a younger child are used. While the child lives abroad in a home of their own no money goes either way, because no figure was found for what a student there costs; it begins again when they are back. No figure was found on how many stop paying when the child turns 18, so this may be too high."
+    },
+    {
+      "id": "a-life-separation-students",
+      "theme": "way-of-living",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "When a couple parts, a child who studies and has already moved out is treated like one who still lives at home. The parent with whom the children stay goes on paying for the studies, and the other parent pays maintenance or none.",
+      "reasoning": "The law obliges parents to support a grown child who studies, until the studies end and not past 26 [civil-code-499]. Read in a search extract, not at the source: [civil-code-499]. No figure was found on how parents who have parted share the costs of a student who lives away. So the draws for the children at home are used: how often children stay with the mother, and how often the other parent pays. The share of pay is the same too, although a student who has moved out costs about twice as much, so the parent who goes on paying may carry too much in the model and the other too little. Parents who share the bill in half, and students who then take on more work or move back, are not in it. A child who works in a home of their own costs neither parent anything."
+    },
+    {
+      "id": "a-life-grown-leave",
+      "theme": "way-of-living",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Of grown children who live with their parents, about 9% a year move out at 19 to 24, 11% at 25 to 29 and 8% from 30. It covers every reason, also a partner or a move abroad.",
+      "reasoning": "The rates come from the share living with parents at each age, not from people seen leaving. Two sources are used: a survey of the country, in which some who study elsewhere on their parents' money still count as at home [eurostat-parents-home-ro], and the census of Bucharest-Ilfov in 2011 and 2021, in which the same generation is ten years older the second time [eurostat-census-family-region-2011] [eurostat-census-family-region-2021]. The census also loses children whose whole family moved away, and those who died. The survey is mostly lower and the census higher. From 100 at home at 19, the middle rates leave 75 at 22, 45 at 27, 27 at 32 and 18 at 37; the survey gives about 74, 47 and 27 for the first three. Children who study and those who work get the same rate, and so do women and men, although women leave earlier, because the app does not ask for a child's sex. Moves abroad are inside these rates, so a move abroad that is drawn apart has to be taken off them. The rates of the past are taken to hold to 2040 in every future, whatever rents do."
+    },
+    {
+      "id": "a-life-partner-age",
+      "theme": "social-life",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "When the partner's age is not given and the reader said woman or man, the man is taken to be about three years older. Otherwise the partner is the same age. The reader can change it.",
+      "reasoning": "The app does not ask about the partner's sex, so for couples of the same sex the usual difference is used too, and it says nothing about them. Average ages at a first marriage are the only Romanian figures found [eurostat-marriage-ro]; inside couples the gap is smaller in countries where both are known [pew-age-gap-2020] (read in a search extract, not at the source). Neither says how couples differ: many are of the same age, and in some the woman is older. Later marriages may have a larger gap."
+    }
+  ]
+}

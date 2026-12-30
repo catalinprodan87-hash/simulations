@@ -1,0 +1,276 @@
+/* The "And if?" page: a full sheet over the game. */
+.sheet:has(> .andif) {
+  max-width: 48rem;
+}
+
+.andif {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-wrap: break-word;
+}
+
+.andif :is(p, h4, h5, h6, ul, dl, dd) {
+  margin: 0;
+}
+
+.andif ul[role='list'] {
+  padding: 0;
+  list-style: none;
+}
+
+.andif :is(button, select) {
+  font: inherit;
+  color: inherit;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.andif__form,
+.andif__answer,
+.andif__own {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.andif__answer,
+.andif__own {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 2px solid var(--ink);
+}
+
+.andif__h4 {
+  font-family: var(--display);
+  font-size: var(--step-2);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+/* Room above it when the page goes to it. */
+.andif__answer .andif__h4 {
+  scroll-margin-top: 16px;
+}
+
+.andif__h4:focus {
+  outline: none;
+}
+
+.andif__h5 {
+  margin-top: 12px;
+  font-size: var(--step-1);
+  line-height: 1.2;
+}
+
+.andif__year {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-weight: 700;
+}
+
+.andif__year select {
+  min-width: 6em;
+  padding: 4px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.andif__events {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 8px;
+}
+
+.andif__event,
+.andif__not,
+.andif__go,
+.andif__other {
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--surface);
+  line-height: 1.25;
+}
+
+.andif__event,
+.andif__not {
+  width: 100%;
+  height: 100%;
+  text-align: left;
+}
+
+.andif .andif__event[aria-pressed='true'],
+.andif .andif__go {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.andif__not {
+  border: 2px dashed var(--mute);
+  color: var(--mute);
+}
+
+.andif__not small {
+  display: block;
+  font-size: var(--step--1);
+}
+
+.andif__go,
+.andif__other {
+  align-self: flex-start;
+  font-weight: 700;
+}
+
+.andif .andif__link {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--step--1);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.andif__small {
+  color: var(--mute);
+  font-size: var(--step--1);
+}
+
+.andif .andif__left {
+  margin: 4px 0 0;
+  padding-left: 1.25em;
+}
+
+.andif__splits,
+.andif__after,
+.andif__things {
+  display: grid;
+  gap: 12px;
+}
+
+.andif__of {
+  display: block;
+  font-size: var(--step-0);
+  font-weight: 700;
+}
+
+.andif__pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: 8px 16px;
+}
+
+.andif__pair dt {
+  color: var(--mute);
+  font-size: var(--step--1);
+}
+
+.andif__pair dd > * {
+  display: block;
+}
+
+/* ---- the middle life ---- */
+.middle__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: var(--step--1);
+}
+
+.middle__line {
+  display: inline-block;
+  width: 1.75em;
+  margin-right: 0.4em;
+  vertical-align: middle;
+  border-top: 2px solid var(--ink);
+}
+
+.middle__line.is-without {
+  border-top: 3px dashed var(--mute);
+}
+
+.middle {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.middle__title {
+  font-size: var(--step-0);
+}
+
+.middle__picture {
+  display: flex;
+  flex-direction: column;
+  color: var(--mute);
+  font-size: var(--step--1);
+  line-height: 1.3;
+}
+
+.middle__picture svg {
+  width: 100%;
+  height: 6rem;
+  border-top: 1px solid var(--soft);
+  border-bottom: 1px solid var(--soft);
+  overflow: visible;
+}
+
+.middle__path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Dashes over the full line: where they run together, both can still be seen. */
+.middle__path.is-without {
+  stroke: var(--mute);
+  stroke-width: 3;
+  stroke-dasharray: 5 7;
+  stroke-linecap: butt;
+}
+
+.middle__zero {
+  stroke: var(--soft);
+  stroke-width: 1;
+}
+
+.middle__years {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.middle__years span:only-child {
+  margin: 0 auto;
+}
+
+.middle summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--step--1);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.middle table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.middle :is(th, td) {
+  padding: 4px 8px 4px 0;
+  border-bottom: 1px solid var(--soft);
+  text-align: left;
+  vertical-align: top;
+}

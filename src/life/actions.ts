@@ -2,22 +2,61 @@
 import { FIRST_YEAR, type Year } from '../data/years';
 import { KIND_WORDS, whyNot } from './engine/act';
 import { conceiveId, illnessId } from './engine/chances';
+import { levelIn } from './engine/growth';
+import { careHoursId } from './engine/money';
 import { stateAt } from './engine/run';
+import { PARENTS, toHelp } from './engine/state';
 import { homeSize, usualPrice, usualRent } from './homes';
 import { describe } from './meters';
 import { ACTION_IDS, PLACE_NAMES, isMove, placeOf, type ActionId, type LifeNumberId, type PlaceId } from './numbers';
-import type { Choices, Life, LifeContext, LifeView, Ref } from './types';
-import { city, eur, isShort, numbers, percent, plain } from './words';
+import type { Choices, Life, LifeContext, LifeView, Person, Ref } from './types';
+import { city, eur, isShort, numbers, percent, plain, theirParents } from './words';
 
-export type ActionOption = { id: ActionId; possible: boolean; reason?: string; /** The numbers behind the reason. */ reasonRefs?: Ref[] };
+export type ActionOption = { id: ActionId; possible: boolean; reason?: string; /** Why the money left each month has not become the savings that are missing. */ saving?: string; /** The numbers behind the reason. */ reasonRefs?: Ref[] };
 
 /** Every action of the simulation (dropped ones left out), with a reason when it is not possible for this person this year. */
 export function optionsIn(life: Life, ctx: LifeContext, choices: Choices, year: Year): ActionOption[] {
   const { run, state } = stateAt(life, ctx, choices, year);
   return ACTION_IDS.filter((id) => !ctx.dropped.has(id)).map((id) => {
     const no = whyNot(run, state, id);
-    return no === null ? { id, possible: true } : { id, possible: false, reason: no.text, reasonRefs: no.refs };
+    return no === null ? { id, possible: true } : { id, possible: false, reason: no.text, ...(no.saving ? { saving: no.saving } : {}), reasonRefs: [...no.refs, ...(no.saving ? numbers('cost.savedShare') : [])] };
   });
+}
+
+/** The parent it would be for; nobody when none needs help, or not in this way. */
+const parentFor = (view: LifeView, id: 'care' | 'payCare'): Person | undefined => {
+  const of = (who: string) => view.people.find((p) => p.id === who);
+  const who = toHelp(id, (w) => {
+    const p = of(w);
+    return p?.needsHelp && { given: p.needsHelp, billShown: p.helpCost !== undefined };
+  });
+  return who && of(who);
+};
+const needsHelp = (view: LifeView, id: 'care' | 'payCare'): string => parentFor(view, id)?.role ?? 'parent';
+/** A month of paid help: their own bill once it has been shown, until then the one in the middle. */
+export function helpBill(view: LifeView, ctx: LifeContext): { own?: number; low: number; mid: number; high: number } {
+  const own = parentFor(view, 'payCare')?.helpCost;
+  const { low, mid, high } = ctx.numbers['act.payCare.cost'];
+  const now = levelIn(ctx, view.year - FIRST_YEAR);
+  return { ...(own === undefined ? {} : { own }), low: low * now, mid: mid * now, high: high * now };
+}
+
+/** What the card says for good besides its cost: what a choice ends, how far the cost can lie from the middle, what is not counted. */
+export function cardNotes(id: ActionId, view: LifeView, ctx: LifeContext): string[] {
+  const not = 'Not counted: what the help means to your parent and to you. The numbers hold only its';
+  switch (id) {
+    case 'abroad': {
+      const until = PARENTS.filter((who) => view.people.some((p) => p.id === who && p.needsHelp === 'you'));
+      return until.length > 0 ? [`The help you give your ${until.join(' and your ')} yourself ends when you move.`] : [];
+    }
+    case 'care': return [`${not} hours, its cost and, for a few, the job.`];
+    case 'payCare': {
+      const { own, low, high } = helpBill(view, ctx);
+      const pays = low < 2.5 ? 'pay nothing' : `pay ${eur(low)} or less`;
+      return [...(own !== undefined ? [] : [`About one in ten families ${pays} and one in ten ${eur(high)} or more a month; your own bill shows once it begins.`]), `${not} cost and your time.`];
+    }
+    default: return [];
+  }
 }
 
 export function actionTitle(id: ActionId, view: LifeView): string {
@@ -43,7 +82,18 @@ export function actionTitle(id: ActionId, view: LifeView): string {
     case 'abroad': return 'Move to western Europe';
     case 'back': return 'Move back to Bucharest';
     case 'hobby': return 'Take a hobby course';
+    case 'care': return `Help your ${needsHelp(view, id)} yourself`;
+    case 'payCare': return `Pay for daily help for your ${needsHelp(view, id)}`;
   }
+}
+
+/** A partner whose work a move ends. */
+export const partnerWorks = (view: LifeView): boolean => view.people.some((p) => p.role === 'partner' && p.does === 'working');
+/** ", your job and your partner's here": the work that a move abroad or back leaves behind. */
+function jobsLeft(view: LifeView, where: 'here' | 'there'): string {
+  const mine = view.work.status === 'working';
+  const theirs = partnerWorks(view);
+  return mine && theirs ? `, your job and your partner's ${where}` : mine ? `, your job ${where}` : theirs ? `, your partner's job ${where}` : '';
 }
 
 type Said = { text: string; refs: Ref[] };
@@ -114,18 +164,31 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
       );
     case 'abroad': {
       const { status, chance } = view.work;
-      const works = status === 'student' || status === 'working' || (status === 'out' && chance !== 0);
+      const works = status === 'student' || status === 'working' || (status === 'out' && chance !== 0) || partnerWorks(view);
       const owner = view.home.tenure === 'own' || view.home.tenure === 'loan';
       const letting = (usualRent(ctx, place, view.year) * n('act.abroad.letFlat')) / 100;
       return said(
-        `About ${eur(n('act.abroad.cost'))} to move${status === 'working' ? ', your job here' : ''}, and distance from family and friends; ${works ? `${outOf('act.abroad.job')} have work there within the first months, ` : ''}basic costs there are about ${plain(n('act.abroad.living'))} times as high, and housing, often shared or smaller, costs about ${plain(n('act.abroad.rent'))} times the average rent here${owner ? `, while letting your flat here brings in about ${eur(letting)} a month on average and its costs go on` : ''}.`,
+        `About ${eur(n('act.abroad.cost'))} to move${jobsLeft(view, 'here')}, and distance from family and friends; ${works ? `${outOf('act.abroad.job')} have work there within the first months, ` : ''}basic costs there are about ${plain(n('act.abroad.living'))} times as high, and housing, often shared or smaller, costs about ${plain(n('act.abroad.rent'))} times the average rent here${owner ? `, while letting your flat here brings in about ${eur(letting)} a month on average and its costs go on` : ''}.`,
         'act.abroad.cost', ...(works ? (['act.abroad.job'] as const) : []), 'act.abroad.living', 'act.abroad.rent', ...(owner ? (['act.abroad.letFlat', `rent.${place}`] as const) : []), 'family.abroad', 'friends.abroad',
       );
     }
     case 'back':
-      return said(`About ${eur(n('act.back.cost'))}${view.work.status === 'working' ? ', and your job there' : ''}.`, 'act.back.cost', 'act.back.pay', 'jobFind.year');
+      return said(`About ${eur(n('act.back.cost'))}${jobsLeft(view, 'there').replace(', ', ', and ')}.`, 'act.back.cost', 'act.back.pay', 'jobFind.year');
     case 'hobby':
       return said(`About ${eur(n('act.hobby.cost'))} and ${plain(n('act.hobby.hours'))} hours a week of your free time for a year; ${outOf('act.hobby.keepsUp')} keep it up.`, 'act.hobby.cost', 'act.hobby.hours', 'act.hobby.keepsUp');
+    case 'care': {
+      const works = view.work.status === 'working';
+      const hours = careHoursId(works);
+      const already = view.people.some((p) => p.needsHelp === 'you');
+      const takes = already
+        ? 'No more hours in this model: people were asked for all their hours of care together.'
+        : `About ${plain(n(hours))} hours a week in the middle, for as long as your ${needsHelp(view, id)} lives and you live here; one in ten people give ${plain(ctx.numbers[hours].high)} or more. You have ${plain(view.free)} free hours a week now${view.free < n(hours) ? '; where it takes more than that, free time is counted as none' : ''}.`;
+      return said(`${takes}${works ? ` ${outOf('act.care.stopsWork')} with a job stop working because of it, and look for no work while they help.` : ''}`, hours, ...(already ? [] : (['time.personal'] as const)), ...(works ? (['act.care.stopsWork'] as const) : []));
+    }
+    case 'payCare': {
+      const { own, mid, high } = helpBill(view, ctx);
+      return { text: `About ${own === undefined ? `${eur(mid)} a month in the middle and ${eur(high)} or more for one in ten` : `${eur(own)} a month`}, after your ${needsHelp(view, id)}'s own pension, for as long as they live and you can pay for it; it follows pay in the city.`, refs: [...numbers('act.payCare.cost'), ...city('gdpPerPerson')] };
+    }
   }
 }
 
@@ -238,16 +301,17 @@ export function actionWhy(id: ActionId, view: LifeView, ctx: LifeContext, year: 
       return said(`${describe('home', view).detail}.`, numbers(`rent.${place}`, 'cost.energy'), city('avgRentEur'));
     case 'moveOut': {
       // Without the children's part: those costs go on after a move. A budget lowers both parts alike.
-      const adults = n('cost.withParents') * (view.household.partner ? 2 : 1);
-      const children = (n('cost.adult') * n('cost.child') * view.household.children.length) / 100;
-      const cost = ((view.money.living - (view.money.maintenanceOut ?? 0)) * adults) / (adults + children);
-      return said(`Living with your parents costs you about ${eur(cost)} a month.`, numbers('cost.withParents'));
+      const { living, maintenanceOut = 0, helpPaid = 0, childrenCost = 0, studyCost = 0 } = view.money;
+      const cost = living - maintenanceOut - helpPaid - childrenCost - studyCost;
+      if (view.home.wasParents) return said(`Living in the home that was your parents' costs you about ${eur(cost + view.money.home + view.money.energy)} a month.`, numbers('cost.ownHome', 'cost.energy', 'cost.adult'));
+      return said(`Living with ${theirParents(view)} costs you about ${eur(cost)} a month.`, numbers('cost.withParents'));
     }
     case 'insulate':
       return said(`Your energy bill is about ${eur(view.money.energy)} a month.`, numbers('cost.energy'), city('energyPriceIndex'));
     case 'child': {
-      const conceive = conceiveId(view.age);
-      return said(`Of 100 couples your age who try, about ${plain(n(conceive))} have a child within about a year.`, numbers(conceive));
+      const mother = view.household.motherAge ?? view.age;
+      const conceive = conceiveId(mother);
+      return said(`Of 100 couples ${mother === view.age ? 'your age' : `with a mother of ${plain(mother)}`} who try, about ${plain(n(conceive))} have a child within about a year.`, numbers(conceive));
     }
     case 'club':
       return said(`${percent(w.loneliness[i])} of people in the city often feel lonely.`, city('lonelinessShare'));
@@ -273,5 +337,10 @@ export function actionWhy(id: ActionId, view: LifeView, ctx: LifeContext, year: 
       return said(`Abroad you ${isShort(view.money.left) ? `are about ${eur(view.money.left)} short` : `have about ${eur(view.money.left)} left`} each month.`, numbers('act.abroad.living', 'act.abroad.rent'));
     case 'hobby':
       return said(`Of 100 people who start such a course, about ${plain(n('act.hobby.keepsUp'))} keep it up for a year.`, numbers('act.hobby.keepsUp'));
+    case 'care':
+    case 'payCare': {
+      const p = parentFor(view, id);
+      return said(p ? `Your ${p.role}, ${p.age}, needs help every day, and ${p.needsHelp === 'none' ? 'in this model nobody is counted as giving it' : p.needsHelp === 'you' ? 'you give it yourself now' : 'you pay for it now'}.` : 'It is for a parent who needs help every day.', numbers('help.given'));
+    }
   }
 }

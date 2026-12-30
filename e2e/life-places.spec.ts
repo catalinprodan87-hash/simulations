@@ -8,7 +8,7 @@ import { useRealFonts } from './realFonts';
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: typeof name === 'string' });
 const where = (page: Page) => page.locator('.hud__where');
 const suggested = (page: Page) => expect(page.locator('.changes__place')).toHaveAttribute('aria-busy', 'false', { timeout: 30_000 });
-const QUESTION = 7;
+const QUESTION = 8;
 
 const ask = (page: Page, patch: object = {}) =>
   page.evaluate(async ({ question, patch }) => {

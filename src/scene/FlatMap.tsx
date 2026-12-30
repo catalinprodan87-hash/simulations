@@ -1,12 +1,14 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import type { Place } from '../data/schema';
 import { freeArea, type Size } from './camera';
 import { commute, describeMap } from './describe';
-import { labelItems, thingLabelId } from './items';
+import { figures } from './household';
+import { labelItems, press, thingLabelId } from './items';
 import { MapLabels, type LabelsHandle } from './MapLabels';
 import { LOOKS, YOU } from './palette';
-import { layOut, readTown, type P } from './plan';
+import { distance, inside, layOut, readTown, type P } from './plan';
 import type { LifeMapProps } from './props';
+import { tapped } from './tap';
 import { useDark } from './media';
 import './LifeMap.css';
 
@@ -28,7 +30,7 @@ function townPaths(place: Place) {
 }
 
 /** The neighbourhood from above, for devices without 3D: the same place, the same objects, the same buttons. */
-export function FlatMap({ place, input, insets, focus, onThing, onHome }: LifeMapProps) {
+export function FlatMap({ place, input, insets, focus, onThing, onHome, onPerson }: LifeMapProps) {
   const host = useRef<HTMLDivElement>(null);
   const labels = useRef<LabelsHandle>(null);
   const [size, setSize] = useState<Size>({ width: 390, height: 600 });
@@ -61,22 +63,30 @@ export function FlatMap({ place, input, insets, focus, onThing, onHome }: LifeMa
   const toPixels = ([x, y]: P) => ({ x: mid[0] + (x - at[0]) * scale, y: mid[1] - (y - at[1]) * scale });
   const box = `${at[0] - mid[0] / scale} ${-at[1] - mid[1] / scale} ${size.width / scale} ${size.height / scale}`;
 
-  const people = 1 + (view.household.partner ? 1 : 0) + view.household.children.length;
+  const folk = useMemo(() => figures(view, layout.people).map((f) => ({ ...f, r: 1.1 * (1 + f.size) })), [view, layout]);
+  const reach = Math.max(6, ...folk.map((f) => distance(f.at, layout.people) + f.r + 2));
+  const anchors = new Map([['home', toPixels(layout.home.at)], ['work', toPixels(place.stop.at)], ['abroad', toPixels([layout.home.at[0] + 60, layout.home.at[1] + 60])]]);
+  for (const f of folk) anchors.set(f.id, toPixels([f.at[0], f.at[1] + f.r]));
+  if (without && !without.abroad) anchors.set('without', toPixels(town.homes[without.home.spot].mid));
+  for (const [id, t] of layout.things) anchors.set(thingLabelId(id), toPixels([t.at[0], t.at[1] + 6]));
   useLayoutEffect(() => {
-    const anchors = new Map([['home', toPixels(layout.home.at)], ['you', toPixels([layout.people[0], layout.people[1] + 8])], ['work', toPixels(place.stop.at)], ['abroad', toPixels([layout.home.at[0] + 60, layout.home.at[1] + 60])]]);
-    if (without && !without.abroad) anchors.set('without', toPixels(town.homes[without.home.spot].mid));
-    for (const [id, t] of layout.things) anchors.set(thingLabelId(id), toPixels([t.at[0], t.at[1] + 6]));
-    const [half, high] = [((people - 1) * 2.5 + 3) * scale, 3 * scale];
-    const mine = toPixels(layout.people);
-    const crowd = view.abroad ? null : { left: mine.x - half, right: mine.x + half, top: mine.y - high, bottom: mine.y + high };
+    const dots = folk.map((f) => ({ ...toPixels(f.at), r: f.r * scale }));
+    const crowd = dots.length ? { left: Math.min(...dots.map((d) => d.x - d.r)), right: Math.max(...dots.map((d) => d.x + d.r)), top: Math.min(...dots.map((d) => d.y - d.r)), bottom: Math.max(...dots.map((d) => d.y + d.r)) } : null;
     labels.current?.place({ size, insets, anchors: new Map([...anchors].map(([id, p]) => [id, { ...p, ahead: true }])), people: crowd });
   });
+  // A tap on the picture works like a tap on the label; the keyboard has the labels.
+  const onTap = (e: MouseEvent) => {
+    const { left, top } = e.currentTarget.getBoundingClientRect();
+    const id = tapped({ x: e.clientX - left, y: e.clientY - top }, { anchors, figures: folk.map((f) => ({ id: f.id, foot: toPixels(f.at), head: toPixels(f.at), half: f.r * scale })), onHome: inside([e.clientX - left, e.clientY - top], layout.home.ring.map((p): P => [toPixels(p).x, toPixels(p).y])) });
+    const item = items.find((i) => i.id === id);
+    if (item) press(item, { onThing, onHome, onPerson });
+  };
 
   const home = `${path(layout.home.ring)}Z`;
   return (
     <div className="lifemap lifemap--flat" ref={host} role="group" aria-label={`Map of ${place.name}`} data-tone={input.tone}>
       <p className="visually-hidden">{describeMap(place, input)}</p>
-      <div className="lifemap__picture" aria-hidden="true">
+      <div className="lifemap__picture" aria-hidden="true" onClick={onTap}>
         <svg viewBox={box} preserveAspectRatio="none" focusable="false">
           <rect x="-4000" y="-4000" width="8000" height="8000" fill={look.ground} />
           <path d={paths.parks} fill={look.green} />
@@ -91,14 +101,8 @@ export function FlatMap({ place, input, insets, focus, onThing, onHome }: LifeMa
           {commute(input, place.stop.kind) && <line x1={layout.home.at[0]} y1={-layout.home.at[1]} x2={place.stop.at[0]} y2={-place.stop.at[1]} stroke={YOU} strokeWidth="3" />}
           <path d={home} fill={YOU} fillOpacity={view.abroad ? 0.35 : 1} stroke={look.outline} strokeWidth="1.4" />
           {without && !without.abroad && <path d={`${path(town.homes[without.home.spot].ring)}Z`} fill="none" stroke={look.outline} strokeWidth="2.4" strokeDasharray="6 4" />}
-          {!view.abroad && (
-            <g>
-              <circle cx={layout.people[0]} cy={-layout.people[1]} r={6 + people * 1.6} fill="none" stroke={YOU} strokeWidth="1.8" />
-              {Array.from({ length: people }, (_, i) => (
-                <circle key={i} cx={layout.people[0] + (i - (people - 1) / 2) * 5} cy={-layout.people[1]} r={i > 0 && i >= people - view.household.children.length ? 1.6 : 2.2} fill={i ? look.figure : YOU} stroke={look.outline} strokeWidth="0.6" />
-              ))}
-            </g>
-          )}
+          {folk.length > 0 && <circle cx={layout.people[0]} cy={-layout.people[1]} r={reach} fill="none" stroke={YOU} strokeWidth="1.8" />}
+          {folk.map((f) => <circle key={f.id} data-figure={f.id} cx={f.at[0]} cy={-f.at[1]} r={f.r} fill={f.id === 'you' ? YOU : look.figure} stroke={look.outline} strokeWidth="0.6" />)}
           <g transform={`translate(${place.stop.at[0]} ${-place.stop.at[1]})`}>
             {place.stop.kind === 'metro' ? (
               <>
@@ -118,7 +122,7 @@ export function FlatMap({ place, input, insets, focus, onThing, onHome }: LifeMa
           })}
         </svg>
       </div>
-      <MapLabels ref={labels} items={items} attribution={place.attribution} onThing={onThing} onHome={onHome} />
+      <MapLabels ref={labels} items={items} attribution={place.attribution} onThing={onThing} onHome={onHome} onPerson={onPerson} />
     </div>
   );
 }

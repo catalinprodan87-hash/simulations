@@ -1153,3 +1153,71 @@ button.story-year__when {
     grid-column: 1 / -1;
   }
 }
+
+/* "Your people": a row each, the whole row a button. */
+.people ul,
+.closeup__since {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.people__one {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.people__name {
+  font-weight: 700;
+}
+
+.people__about {
+  color: var(--mute);
+}
+
+.closeup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+
+.closeup__label {
+  font-weight: 600;
+}
+
+.closeup__name {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 20rem;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+/* The name the reader gave, beside a sentence about them. */
+.event__who {
+  margin-right: 0.25em;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}

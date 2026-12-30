@@ -1,6 +1,6 @@
 /* Small helpers for the sentences of a calculated life. */
 import { LIFE_NUMBERS, type LifeNumberId } from './numbers';
-import type { Ref } from './types';
+import type { LifeView, Ref } from './types';
 
 /** Rounded so that it reads as a calculation, not as an exact forecast. Keeps the sign, never -0. */
 export function rounded(value: number): number {
@@ -11,6 +11,16 @@ export function rounded(value: number): number {
 
 /** "€1,250", without a sign: the sentence around it says "short" or "less". */
 export const eur = (value: number): string => `€${Math.abs(rounded(value)).toLocaleString('en-GB')}`;
+
+/**
+ * Why money left each month does not become savings of the same size. `share`: the part of it that is saved, in %; `known`: it is this
+ * life's own and has shown itself, else it is the one in the middle.
+ */
+export function savedWords({ share, known }: { share: number; known: boolean }): string {
+  if (!known) return `In the middle, ${percent(share)} of what is left each month is saved, and the rest counts as spent on other things.`;
+  const all = 'of what is left each month is saved';
+  return share === 0 ? `None ${all}: it counts as spent on other things.` : `${share < 0.5 ? 'Less than 1%' : `About ${percent(share)}`} ${all}, and the rest counts as spent on other things.`;
+}
 
 /** Whether money left is said as "short": by the amount shown, so nobody reads "€0 short". */
 export const isShort = (left: number): boolean => rounded(left) < 0;
@@ -32,3 +42,9 @@ export const percent = (value: number) => `${plain(value)}%`;
 export const numbers = (...ids: LifeNumberId[]): Ref[] => ids.filter((id) => id in LIFE_NUMBERS).map((number) => ({ number }));
 export const city = (...indicators: string[]): Ref[] =>
   indicators.map((indicator) => ({ indicator, level: indicator === 'conflictIntensity' ? 'romania' : 'bucharest' }));
+
+/** Whom someone in their parents' home lives with: the one who lives, when the reader told about them; both otherwise. */
+export function theirParents({ people }: Pick<LifeView, 'people'>): 'your parents' | 'your mother' | 'your father' {
+  const living = people.filter((p) => p.role === 'mother' || p.role === 'father');
+  return living.length === 1 ? `your ${living[0].role as 'mother' | 'father'}` : 'your parents';
+}

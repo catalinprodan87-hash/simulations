@@ -9,9 +9,9 @@ import { Summary } from './Summary';
 import { Where } from './Where';
 import {
   GENDER_OPTIONS, HOME_OPTIONS, HOUSEHOLD_OPTIONS, ILL_OPTIONS, MATTER_OPTIONS, MAX_AGE, MAX_CHILDREN, MAX_CHILD_AGE, MIN_AGE,
-  MIN_PARENT_GAP, PARENTS_OPTIONS, PAY_RANGES, SAVINGS_RANGES, WORK_KIND_OPTIONS, WORK_OPTIONS,
-  answered, hasKind, householdOf, oldestChildAt, paysForHome, validAge, validChildAge, withHousehold, withPlace,
-  type Draft, type Option, type Question, type QuestionId,
+  MAX_PARTNER_AGE, MIN_PARENT_GAP, MIN_PARTNER_AGE, OLDEST_PARENT, PARENTS, PAY_RANGES, SAVINGS_RANGES, WORK_KIND_OPTIONS, WORK_OPTIONS,
+  answered, hasKind, householdOf, oldestChildAt, paysForHome, validAge, validChildAge, validParentAge, validPartnerAge, withHousehold, withPlace,
+  type Draft, type Option, type Parent, type Question, type QuestionId,
 } from './questions';
 
 type Props = {
@@ -44,7 +44,11 @@ function hintFor(id: QuestionId, draft: Draft): string | undefined {
     case 'place': return 'If you live somewhere else, choose the one most like yours.';
     case 'savings': return 'All of it together, in euros.';
     case 'health': return 'Count one that limits your daily life. If you’d rather not say, you start without one, and the 100 lives use the average chance of dying.';
-    case 'parents': return 'If you’d rather not say, the game leaves them out.';
+    case 'partnerAge':
+      return draft.gender === 'other'
+        ? 'If you don’t know, the game takes your own age.'
+        : 'If you don’t know, the game uses the usual difference in age between partners.';
+    case 'parents': return 'Age today. Leave it empty if you don’t know it: the game then uses the usual age. If you’d rather not say, the game leaves your parents out.';
     case 'matters': return 'Pick up to five. Each year, suggestions aim for these.';
     default: return undefined;
   }
@@ -123,15 +127,8 @@ function Answer(props: Props) {
     }
     case 'savings':
       return <Choices options={SAVINGS_RANGES} chosen={draft.savings} onPick={(savings) => onAnswer({ ...draft, savings })} />;
-    case 'parents': {
-      // Someone who lives with their parents has at least one.
-      const options = draft.home === 'parents' ? PARENTS_OPTIONS.filter((o) => o.value !== 0) : PARENTS_OPTIONS;
-      const chosen = !answered(draft, 'parents') ? undefined : draft.parentsAlive ?? 'unsaid';
-      return (
-        <Choices options={options} chosen={chosen}
-          onPick={(v) => onAnswer({ ...draft, parentsAlive: v === 'unsaid' ? undefined : v })} />
-      );
-    }
+    case 'parents': return <ParentsAnswer {...props} />;
+    case 'partnerAge': return <PartnerAgeAnswer {...props} />;
     case 'matters': return <MattersAnswer {...props} />;
   }
 }
@@ -337,6 +334,133 @@ function AgeAnswer({ draft, onDraft, onAnswer }: Props) {
       {wrong && <Problem>Enter your age as a whole number from {MIN_AGE} to {MAX_AGE}.</Problem>}
       <button type="submit" className="create__go">
         Continue
+      </button>
+    </form>
+  );
+}
+
+function PartnerAgeAnswer({ draft, onDraft, onAnswer }: Props) {
+  const [text, setText] = useState(draft.partnerAge === undefined ? '' : String(draft.partnerAge));
+  const [wrong, setWrong] = useState(false);
+  const field = useRef<HTMLInputElement>(null);
+  /** The draft with what stands in the field. */
+  const withAge = (value: string): Draft => {
+    const next: Draft = { ...draft };
+    delete next.partnerAgeUnknown;
+    const age = value === '' ? undefined : Number(value);
+    if (validPartnerAge(age)) next.partnerAge = age;
+    else delete next.partnerAge;
+    return next;
+  };
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    const next = withAge(text);
+    if (next.partnerAge !== undefined) return onAnswer(next);
+    setWrong(true);
+    field.current?.focus();
+  };
+
+  return (
+    <form className="create__form" noValidate onSubmit={submit}>
+      <input ref={field} className="create__number" type="number" inputMode="numeric" min={MIN_PARTNER_AGE} max={MAX_PARTNER_AGE} step={1}
+        value={text} aria-labelledby="create-question" aria-invalid={wrong} aria-describedby={wrong ? 'create-problem' : undefined}
+        onChange={(e) => {
+          setText(e.target.value);
+          setWrong(false);
+          onDraft(withAge(e.target.value));
+        }} />
+      {wrong && <Problem>Enter their age as a whole number from {MIN_PARTNER_AGE} to {MAX_PARTNER_AGE}, or choose “I don’t know”.</Problem>}
+      <button type="submit" className="create__go">
+        Continue
+      </button>
+      <button type="button" className="create__option create__option--centre" aria-pressed={!!draft.partnerAgeUnknown}
+        onClick={once(() => onAnswer({ ...withAge(''), partnerAgeUnknown: true }))}>
+        I don’t know
+      </button>
+    </form>
+  );
+}
+
+type ParentForm = { living?: boolean; text: string };
+
+/** Mother and father on one screen: living or not, with an age for whoever lives, or neither said at all. */
+function ParentsAnswer({ draft, onAnswer }: Props) {
+  const [form, setForm] = useState<Record<Parent, ParentForm>>(() => {
+    const of = (p: Parent): ParentForm => {
+      if (!draft.parents) return { text: '' };
+      const age = draft.parents[p];
+      return { living: age !== undefined, text: typeof age === 'number' ? String(age) : '' };
+    };
+    return { mother: of('mother'), father: of('father') };
+  });
+  const [problem, setProblem] = useState<{ who?: Parent; text: string }>();
+  const fields = useRef(new Map<Parent, HTMLElement>());
+  const change = (p: Parent, patch: Partial<ParentForm>) => {
+    setForm((f) => ({ ...f, [p]: { ...f[p], ...patch } }));
+    setProblem(undefined);
+  };
+  const age = draft.age!;
+  const youngest = age + MIN_PARENT_GAP;
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    const fail = (who: Parent | undefined, text: string) => {
+      setProblem({ who, text });
+      if (who) fields.current.get(who)?.focus();
+    };
+    const open = PARENTS.find((p) => form[p].living === undefined);
+    if (open) return fail(open, 'Say for each of your parents whether they are living, or choose “I’d rather not say”.');
+    const parents: NonNullable<Draft['parents']> = {};
+    for (const p of PARENTS) {
+      if (!form[p].living) continue;
+      const { text } = form[p];
+      if (text !== '' && !validParentAge(Number(text), age)) {
+        return fail(p, `A parent’s age is a whole number from ${youngest} to ${OLDEST_PARENT} at your age.`);
+      }
+      parents[p] = text === '' ? 'unknown' : Number(text);
+    }
+    if (draft.home === 'parents' && Object.keys(parents).length === 0) return fail('mother', 'You live with your parents, so at least one of them is living.');
+    onAnswer({ ...draft, parents });
+  };
+
+  return (
+    <form className="create__form" noValidate onSubmit={submit}>
+      {PARENTS.map((p) => (
+        <fieldset key={p} className="create__parent">
+          <legend>Your {p}</legend>
+          <div className="create__options create__options--grid">
+            {([[true, 'Living'], [false, 'Not living']] as const).map(([living, label], k) => (
+              <button key={label} type="button" className="create__option" aria-pressed={form[p].living === living}
+                ref={(el) => {
+                  // Where the focus goes when nothing is said of this parent yet.
+                  if (k === 0 && el && form[p].living !== true) fields.current.set(p, el);
+                }}
+                onClick={() => change(p, { living })}>
+                {label}
+              </button>
+            ))}
+          </div>
+          {form[p].living && (
+            <div className="create__child">
+              <label htmlFor={`age-${p}`}>Your {p}’s age</label>
+              <input id={`age-${p}`} className="create__number" type="number" inputMode="numeric" min={youngest} max={OLDEST_PARENT} step={1}
+                ref={(el) => {
+                  if (el) fields.current.set(p, el);
+                }}
+                value={form[p].text} aria-invalid={problem?.who === p} aria-describedby={problem?.who === p ? 'create-problem' : undefined}
+                onChange={(e) => change(p, { text: e.target.value })} />
+            </div>
+          )}
+        </fieldset>
+      ))}
+      {problem && <Problem>{problem.text}</Problem>}
+      <button type="submit" className="create__go">
+        Continue
+      </button>
+      <button type="button" className="create__option create__option--centre" aria-pressed={'parents' in draft && !draft.parents}
+        onClick={once(() => onAnswer({ ...draft, parents: undefined }))}>
+        I’d rather not say
       </button>
     </form>
   );

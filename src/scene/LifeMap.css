@@ -43,6 +43,10 @@
   pointer-events: auto;
 }
 
+.maplabels__free {
+  container: map / size;
+}
+
 .maplabels__list {
   margin: 0;
   padding: 0;
@@ -96,7 +100,8 @@
   box-shadow: 0 1px 5px rgb(20 19 46 / 0.28);
 }
 
-.maplabel[data-kind='thing'] .maplabel__pill > span {
+.maplabel[data-kind='thing'] .maplabel__pill > span,
+.maplabel[data-kind='person'] .maplabel__pill > span {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -125,6 +130,7 @@
 /* On the town after dark, a dark label needs an edge to stand out. */
 @media (prefers-color-scheme: dark) {
   .maplabels__more .maplabel__pill,
+  .maplabel[data-kind='person'] .maplabel__pill,
   .maplabel[data-kind='thing']:not([data-new]) .maplabel__pill {
     border-color: var(--mute);
   }
@@ -142,6 +148,23 @@
   background: var(--ink);
   opacity: 0.55;
   z-index: -1;
+}
+
+/* From the label of someone at home to their head. */
+.maplabel[data-line]::after {
+  content: '';
+  position: absolute;
+  top: var(--line-y);
+  left: var(--line-x);
+  width: var(--line-long);
+  height: 2px;
+  margin-top: -1px;
+  background: var(--ink);
+  opacity: 0.55;
+  transform: rotate(var(--line-turn));
+  transform-origin: 0 50%;
+  z-index: -1;
+  pointer-events: none;
 }
 
 /* What the label names lies outside the view: an arrow shows the way. */
@@ -273,9 +296,27 @@
   overflow-y: auto;
   border: 2px solid var(--ink);
   border-radius: 6px;
-  background: var(--surface);
+  /* A shade at the edge behind which the list goes on; at its end the surface that scrolls along covers it. */
+  background:
+    linear-gradient(var(--surface) 40%, transparent) top / 100% 36px no-repeat local,
+    linear-gradient(transparent, var(--surface) 60%) bottom / 100% 36px no-repeat local,
+    linear-gradient(color-mix(in srgb, var(--ink) 38%, transparent), transparent) top / 100% 14px no-repeat scroll,
+    linear-gradient(transparent, color-mix(in srgb, var(--ink) 38%, transparent)) bottom / 100% 14px no-repeat scroll,
+    var(--surface);
   pointer-events: auto;
   z-index: 3;
+}
+
+/* A low map, such as the one above the sheet on a phone: two columns, so that a family fits without scrolling. */
+@container map (max-height: 330px) {
+  .maplabels__rest {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, auto));
+  }
+
+  .maplabels__rest button:nth-child(odd):not(:last-child) {
+    border-right: 1px solid var(--soft);
+  }
 }
 
 .maplabels__rest button {

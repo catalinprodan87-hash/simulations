@@ -3,7 +3,7 @@
  * A test compares every row with the report, so after `npm run life:report` a changed figure fails until it is copied here.
  * `what`, `game` (AI boom, fractured, managed) and `known` are the report's own cells; `verdict` is read off them by a person.
  */
-export const REPORT_DATE = '29 December 2026';
+export const REPORT_DATE = '30 December 2026';
 export const PLAYED = 300;
 
 export type Compared = { what: string; game: [string, string, string]; known: string; verdict: string };
@@ -29,20 +29,26 @@ export const COMPARED: Compared[] = [
   },
   {
     what: 'Out of work, average 2027 to 2040',
-    game: ['3.2%', '3.4%', '2.5%'],
+    game: ['3.3%', '3.5%', '2.6%'],
     known: "the city's own: 4.1%, 4.4%, 3.1%",
     verdict: 'Does not fit: fewer are out of work in the game. The same people grow older together and no new graduates join them.',
   },
   {
     what: 'Tenants and people with parents who buy, a year',
-    game: ['1.6%', '1.6%', '1.7%'],
+    game: ['1.5%', '1.5%', '1.6%'],
     known: '2.9% without help from family, 4.2% in all (sales of 2025)',
-    verdict: 'Does not fit: fewer buy in the game, because fewer can pay. Even if everyone who could pay bought at once, it would be 2.0%. Those who can pay buy and leave the group, and people who move out of their parents’ home have rent to pay and little saved.',
+    verdict: 'Does not fit: fewer buy in the game, because fewer can pay. Those who can pay buy and leave the group, and people who move out of their parents’ home have rent to pay and little saved.',
   },
   {
     what: 'Lived with parents in 2026 and still do in 2040',
-    game: ['17%', '19%', '17%'],
+    game: ['16%', '19%', '15%'],
     known: 'about 10% live with parents at 35 to 44',
-    verdict: 'Higher in the game. It is not quite the same group: these people all lived with their parents in 2026.',
+    verdict: 'Higher in the game. It is not quite the same group: these people all lived with their parents in 2026. Another 6% live in the home that was their parents’, none of whom lives any more; they are not in these shares.',
+  },
+  {
+    what: 'People of 45 to 64 who help a parent every week, 2027 to 2040',
+    game: ['2.4%', '2.4%', '2.4%'],
+    known: "7.3% care for a relative of any kind at least once a week (Romania's cities, 2019)",
+    verdict: 'Lower in the game, and not the same measure: here only parents who need help every day count, not a partner, other relatives or smaller needs. How many give the help is an assumption.',
   },
 ];

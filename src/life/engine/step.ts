@@ -9,25 +9,26 @@
  */
 import { aroundAverage, quantile } from '../luck';
 import type { ActionId } from '../numbers';
-import type { EventKind, Ref, YearRecord } from '../types';
-import { about, city, eur, monthly, numbers, percent } from '../words';
-import { KIND_WORDS, act, buy, buyPlan, changeEmployer, changeKind, comeBack, dealFor, finishCourse, goAbroad, newJob, startWorkingLife, toRent, whyNot } from './act';
+import type { PersonId, Ref, YearRecord } from '../types';
+import { about, city, eur, isShort, monthly, numbers, percent } from '../words';
+import { KIND_WORDS, act, buy, buyPlan, changeEmployer, changeKind, comeBack, dealFor, finishCourse, goAbroad, newJob, startWorkingLife, toRent, whyNot, whyNotMoveOut } from './act';
 import {
-  abroadId, conceiveChance, conceiveId, deathChance, deathIds, dyingChance, findId, finding, illnessChance, illnessId, lossChance, ordinaryBirth, partnerChance, partnerId, partnerLossChance,
+  abroadId, conceiveChance, conceiveId, deathChance, deathIds, dyingChance, findId, finding, illnessChance, illnessId, lossChance, ordinaryBirth, partnerChance, partnerId, partnerIllnessChance, partnerLossChance,
   partnerSeeks, separationChance, separationId,
 } from './chances';
 import { averageGrowth, experience, experienceId, luckyKind, payGrowth, payIn } from './growth';
 import { HABITS, benefitFor, freeHours, moneyOf, ownIncome, owns, partnerIncome, partnerPensionFor, payLoan, pensionFor, priceIn, rentIn, savingsAfter, usedFree, worked } from './money';
-import { CHILD_GROWN, OLDEST, byGender, retireAge, yearOf, type Events, type Run, type State } from './state';
+import { decideCare, endUnpaidCare, growUp, parentsAge } from './people';
+import { OLDEST, PARENTS, byGender, childrenAtHome, coupleAge, helped, homeWasParents, luckFor, motherAge, paidFor, retireAge, usualPartnerAge, waitsForCare, yearOf, type Events, type Grown, type Kid, type Run, type Say, type State } from './state';
 
-type Say = (kind: EventKind, turning: boolean, text: string, refs: Ref[]) => void;
+const partnerOf = (s: State): PersonId => `partner${s.partnerN}`;
 
 /** Moves `s` one year on and returns what became of the action chosen for year i. */
 export function step(run: Run, s: State, choice: ActionId | undefined, ev: Events): YearRecord['action'] {
   const { n, d } = run;
   const { i } = s;
   // Sentences are only written for the reader's own life.
-  const say: Say | undefined = ev && ((kind, turning, text, refs) => void ev.push({ kind, turning, text, refs }));
+  const say: Say | undefined = ev && ((kind, turning, text, refs, who) => void ev.push({ kind, turning, text, refs, ...(who ? { who } : {}) }));
   // What the reader chose is judged, and a home deal worked out, as they saw it: before pay moves and before last year's course ends.
   const why = choice ? whyNot(run, s, choice) : null;
   const deal = choice && !why ? dealFor(run, s, choice) : undefined;
@@ -40,6 +41,7 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
   s.shown = shown.own;
   const partnerAtStart = s.partner;
   const hadSide = s.side;
+  const paidAtStart = PARENTS.filter((who) => s.parents[who]?.given === 'paid');
   // The loss of a job is drawn at the risk shown at the start of the year; a job that starts this year counts from the next one.
   const risk = lossChance(run, s);
   s.newJob = false;
@@ -68,18 +70,18 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
   let ownYear = 12 * month.own;
   let partnerYear = 12 * month.partner;
   if (s.status === 'working') {
-    const u = d('jobLoss', i);
+    const u = luckFor(run, 'jobLoss', i, risk);
     if (u < risk) ownYear = loseJob(run, s, u / risk, say);
     else worked(run, s, false, month.own, 1);
-  } else if (s.status === 'out' && !s.stopped) {
+  } else if (s.status === 'out' && !s.stopped && (another || !waitsForCare(s))) {
     ownYear = keepLooking(run, s, another && d('switchWorks', i) < n('act.switch.works') / 100, say);
     if (another && s.status === 'out') say?.('action', false, 'You look for another kind of work and do not find a place this year.', numbers('act.switch.works'));
     else if (another && action && s.lastMove === i) action.result = 'worked';
   }
-  if (s.partner && !s.partnerRetired && s.partnerPay > 0) partnerYear = partnerWork(run, s, partnerYear, say);
+  if (s.partner && !s.partnerRetired && !s.partnerStopped && s.partnerPay > 0) partnerYear = partnerWork(run, s, partnerYear, say);
 
   // 4. The year's money
-  settle(run, s, 12 * month.left + (ownYear - 12 * month.own) + (partnerYear - 12 * month.partner), ownYear + partnerYear + 12 * (month.side + month.support + month.letting), 12 * month.basics, say);
+  settle(run, s, 12 * month.left + (ownYear - 12 * month.own) + (partnerYear - 12 * month.partner), ownYear + partnerYear + 12 * (month.side + month.support + month.letting), 12 * Math.max(0, month.basics), say);
   if (s.tenure === 'loan') {
     payLoan(run, s);
     if (s.tenure === ('own' as State['tenure'])) say?.('loanPaid', true, 'You pay the last of your home loan, and the flat is yours.', numbers('loan.rate', 'loan.yearsLeft', 'loan.leftToday'));
@@ -91,38 +93,52 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
 
   // 5. A year older
   const born = s.partner && d('birth', i) < (did === 'child' ? conceiveChance(run, s) : run.ordinary ? ordinaryBirth(run, s) : 0);
-  const met = !partnerAtStart && d('partner', i) < partnerChance(run, s);
+  const happens = (key: string, p: number) => luckFor(run, key, i, p) < p;
+  const met = !partnerAtStart && happens('partner', partnerChance(run, s));
   const diesAt = run.ordinary && d('death', i) < dyingChance(run, s);
-  const partnerDies = partnerAtStart && d('partnerDeath', i) < deathChance(run, 'other', s.age);
-  const separates = partnerAtStart && !partnerDies && d('separation', i) < separationChance(run, s);
-  const ill = d('illness', i) < illnessChance(run, s);
+  const partnerDies = partnerAtStart && happens('partnerDeath', s.partnerAge + 1 >= OLDEST ? 1 : deathChance(run, 'other', s.partnerAge));
+  const separates = partnerAtStart && !partnerDies && happens('separation', separationChance(run, s));
+  // What happens to someone who dies or leaves in this year is not told.
+  const partnerFallsIll = partnerAtStart && !partnerDies && !separates && happens('partnerIllness', partnerIllnessChance(run, s));
+  const ill = happens('illness', illnessChance(run, s));
   const age = s.age;
+  const couple = coupleAge(s);
+  const mother = motherAge(run, s);
 
   s.i = i + 1;
   s.age += 1;
   if (s.abroad) s.yearsAbroad += 1;
   if (s.partner) s.ownMoney = ownPart(run, s);
-  growUp(s, say);
+  if (partnerAtStart) s.partnerAge += 1;
+  growUp(run, s, i, say);
   if (born) {
     const before = ownIncome(run, s);
     haveChild(run, s);
     const change = ownIncome(run, s) - before;
     const pay = s.status === 'working' && Math.abs(change) >= 5 ? `, and your pay goes ${change > 0 ? 'up' : 'down'} by about ${eur(change)} a month` : '';
-    say?.('childBorn', true, `Your child is born${pay}.`, numbers(conceiveId(age), 'cost.child', 'child.hoursWoman', 'child.hoursMan', 'child.payWoman', 'child.payMan'));
+    say?.('childBorn', true, `Your child is born${pay}.`, numbers(conceiveId(mother), 'cost.child', 'child.hoursWoman', 'child.hoursMan', 'child.payWoman', 'child.payMan'), [`child${s.children}`]);
     if (action && did === 'child') action.result = 'worked';
-  } else if (did === 'child') say?.('action', false, 'You try for a child, and none is born this year.', numbers(conceiveId(age)));
+  } else if (did === 'child') say?.('action', false, 'You try for a child, and none is born this year.', numbers(conceiveId(mother)));
   if (met) meetPartner(run, s, i, age, say);
-  parentsAge(run, s, i, age, say);
+  parentsAge(run, s, i, choice, say);
   if (partnerDies) {
+    say?.('partnerDied', true, 'Your partner dies.', numbers(...deathIds(s.partnerAge - 1)), [partnerOf(s)]);
     losePartner(s);
-    s.kids = s.kids.map((k) => (k.ours ? { ...k, ours: false } : k));
-    say?.('partnerDied', true, 'Your partner dies.', numbers(...deathIds(age)));
+    const notOurs = <T extends Kid>(k: T): T => (k.ours ? { ...k, ours: false } : k);
+    s.kids = s.kids.map(notOurs);
+    s.grown = s.grown.map(notOurs);
   }
-  if (separates) separate(run, s, age, say);
+  if (separates) separate(run, s, couple, say);
+  if (partnerFallsIll) partnerIllness(run, s, i, say);
   if (ill) fallIll(run, s, i, age, say);
   if (diesAt) s.alive = false;
 
   retire(run, s, say);
+  endUnpaidCare(run, s, (who) => !paidAtStart.includes(who), say);
+  if (s.leftForCare && helped(s, 'you') === 0) {
+    Object.assign(s, { leftForCare: false, monthsOut: 0, search: 'new' });
+    if (s.status === 'out') say?.('stillOut', false, 'You begin to look for work.', numbers('act.care.stopsWork', 'jobFind.year'));
+  }
 
   endHabits(run, s, i, did, say);
 
@@ -135,6 +151,8 @@ function ordinaryYear(run: Run, s: State, did: ActionId | undefined) {
   const { n, d } = run;
   const { i } = s;
   const free = (id: ActionId) => did !== id && !run.ctx.dropped.has(id);
+  // A parent who needed help in 2026 already, or whom they helped before they lived abroad.
+  decideCare(run, s, i);
   if (free('course') && d('ordinaryCourse', i) < n('ordinary.course') / 100 && whyNot(run, s, 'course') === null) {
     s.oneOff += n('act.course.cost');
     s.onceHours += n('act.course.hours');
@@ -147,8 +165,8 @@ function ordinaryYear(run: Run, s: State, did: ActionId | undefined) {
     const plan = buyPlan(run, s);
     if (typeof plan !== 'string') buy(run, s, plan);
   }
-  // The rate is that of adults with their parents who could pay for a rented flat.
-  if (free('moveOut') && s.tenure === 'parents' && d('leaveParents', i) < n('ordinary.leaveParents') / 100 && whyNot(run, s, 'moveOut') === null) act(run, s, 'moveOut', undefined);
+  // The rate is that of adults with their parents who could pay for a rented flat; none is known for a home whose parents have died.
+  if (free('moveOut') && s.tenure === 'parents' && !homeWasParents(run, s) && d('leaveParents', i) < n('ordinary.leaveParents') / 100 && whyNot(run, s, 'moveOut') === null) act(run, s, 'moveOut', undefined);
   if (s.abroad) {
     if (free('back') && did !== 'abroad' && d('ordinaryBack', i) < n('act.abroad.returns') / 100) comeBack(run, s);
   } else if (free('abroad') && did !== 'back' && d('ordinaryAbroad', i) < n(abroadId(s.age)) / 100) {
@@ -199,17 +217,21 @@ function keepLooking(run: Run, s: State, another: boolean, say: Say | undefined)
 
 const plainOf = (v: number) => String(Math.round(v));
 
+const afterMonths = (months: number) => (months < 11.5 ? ` after about ${months < 1.5 ? 'a month' : `${Math.round(months)} months`}` : '');
+
 /** A new job: returns its pay a month. `sameYear`: the old one was lost this year, so the pay can be compared. */
 function findWork(run: Run, s: State, another: boolean, sameYear: boolean, months: number, say: Say | undefined): number {
   const { i } = s;
   // After studies or a move the pay is already that of the new start; after a lost job it changes.
   const lost = s.search === 'lost';
   const found = findId(s);
+  const waited = s.monthsOut;
   if (another) changeKind(run, s);
   else newJob(s, s.kind, s.pay * (lost ? Math.max(0, 1 + quantile(run.ctx.numbers['jobFind.payChange'], run.d('jobFindPay', i)) / 100) : 1));
   const pay = ownIncome(run, s);
   const compared = sameYear && Math.abs(pay - s.shown) >= 5 ? `, ${eur(pay - s.shown)} ${pay > s.shown ? 'more' : 'less'} than before` : '';
-  const when = sameYear && months < 11.5 ? ` after about ${months < 1.5 ? 'a month' : `${Math.round(months)} months`}` : '';
+  // How long they were without work, where all of it lies in this year: after a lost job, a move or studies.
+  const when = sameYear || (!lost && waited === 0) ? afterMonths(months) : '';
   say?.('jobFound', true, `You find work in ${KIND_WORDS[s.kind!]}${when}${monthly(', for', pay)}${compared}.`, [
     ...numbers(...(another ? (['act.switch.works', 'act.switch.pay'] as const) : [found, ...(lost ? (['jobFind.payChange'] as const) : []), ...(s.abroad ? (['act.abroad.typicalPay', 'pay.countryAverage', 'act.abroad.payPass', 'act.abroad.paySpread'] as const) : [])])),
     ...city('unemployment'),
@@ -221,27 +243,33 @@ function findWork(run: Run, s: State, another: boolean, sameYear: boolean, month
 function partnerWork(run: Run, s: State, year: number, say: Say | undefined): number {
   const { d } = run;
   const { i } = s;
+  const seeks = numbers(findId(partnerSeeks(s)), ...(s.partnerAge >= 50 ? (['jobFind.over50'] as const) : []));
   const refs = [...numbers('jobLoss.base', s.partnerOut ? findId(partnerSeeks(s)) : 'jobFind.year'), ...city('unemployment')];
   const change = () => {
     s.partnerPay *= Math.max(0, 1 + quantile(run.ctx.numbers['jobFind.payChange'], d('partnerFindPay', i)) / 100);
   };
   if (s.partnerOut) {
-    const find = finding(run, partnerSeeks(s)).wait(d('partnerFind', i));
+    const { chance, wait } = finding(run, partnerSeeks(s));
+    const find = wait(d('partnerFind', i));
     const months = 12 * Math.min(1, find);
     const paid = benefitMonths(run, s.partnerMonthsOut, months) * s.partnerBenefit;
     if (find >= 1) {
+      // As for the reader: a year without work is told.
+      const looking = s.partnerSearch !== 'lost' && s.partnerMonthsOut < 12 ? 'Your partner looks for work and has not found any yet' : 'Your partner is still looking for work';
+      say?.('partnerStillOut', false, `${looking}; about ${plainOf(100 * chance)} of 100 people in their place find it within a year.`, [...seeks, ...city('unemployment')], [partnerOf(s)]);
       s.partnerMonthsOut += 12;
       return paid;
     }
+    const when = s.partnerSearch !== 'lost' && s.partnerMonthsOut === 0 ? afterMonths(months) : '';
     if (s.partnerSearch === 'lost') change();
     Object.assign(s, { partnerOut: false, partnerMonthsOut: 0 });
     const pay = partnerIncome(run, s);
     worked(run, s, true, pay, 1 - find);
-    say?.('partnerJobFound', true, `Your partner finds work${monthly(', for', pay)}.`, refs);
+    say?.('partnerJobFound', true, `Your partner finds work${when}${monthly(', for', pay)}.`, refs, [partnerOf(s)]);
     return paid + 12 * (1 - find) * pay;
   }
   const p = partnerLossChance(run, s);
-  const u = d('partnerJobLoss', i);
+  const u = luckFor(run, 'partnerJobLoss', i, p);
   if (u >= p) {
     worked(run, s, true, partnerIncome(run, s), 1);
     return year;
@@ -255,17 +283,18 @@ function partnerWork(run: Run, s: State, year: number, say: Say | undefined): nu
   const paid = 12 * t * before + benefitMonths(run, 0, months) * s.partnerBenefit;
   if (find > 1 - t) {
     s.partnerMonthsOut = months;
-    say?.('partnerJobLost', true, 'Your partner loses their job.', refs);
+    say?.('partnerJobLost', true, 'Your partner loses their job.', refs, [partnerOf(s)]);
     return paid;
   }
   change();
   Object.assign(s, { partnerOut: false, partnerMonthsOut: 0 });
   const pay = partnerIncome(run, s);
   worked(run, s, true, pay, 1 - t - find);
-  say?.('partnerJobLost', true, `Your partner loses their job and finds another within the year${monthly(', for', pay)}.`, refs);
+  say?.('partnerJobLost', true, `Your partner loses their job and finds another within the year${monthly(', for', pay)}.`, refs, [partnerOf(s)]);
   return paid + 12 * (1 - t - find) * pay;
 }
 
+/** The year's money, from one January to the next. What it says is about that year, not about the month that the new year shows. */
 function settle(run: Run, s: State, surplus: number, income: number, basics: number, say: Say | undefined) {
   const after = savingsAfter(run, s.savings, surplus, s.oneOff, basics * (1 - run.n('cost.leastShare') / 100), income);
   const hadSavings = s.savings > 0;
@@ -276,10 +305,10 @@ function settle(run: Run, s: State, surplus: number, income: number, basics: num
   const owing = s.savings < -5;
   if (short && !s.short) {
     // When more is missing than the basic costs, bills stay unpaid too: the money left each month shows by how much.
-    const less = after.short > basics + 60 ? `nothing is left for basic costs of about ${eur(basics / 12)} a month` : `you live on about ${eur(after.short / 12)} a month less than basic costs`;
-    say?.('debt', true, `${hadSavings ? 'Your savings are gone, and ' : 'What comes in is not enough: '}${less}${owing && !s.owing ? `, and you owe about ${eur(s.savings)}` : ''}.`, refs);
+    const less = after.short > basics + 60 ? `nothing was left for basic costs${basics >= 60 ? ` of about ${eur(basics / 12)} a month` : ''}` : `you lived on about ${eur(after.short / 12)} a month less than basic costs`;
+    say?.('debt', true, `Over the last year ${hadSavings ? 'your savings ran out' : 'what came in was not enough'}: ${less}${owing && !s.owing ? `, and you now owe about ${eur(s.savings)}` : ''}.`, refs);
   } else if (owing && !s.owing) {
-    say?.('debt', true, `${hadSavings ? 'Your savings are gone, and you' : 'You'} owe about ${eur(s.savings)}.`, refs);
+    say?.('debt', true, `${hadSavings ? 'Over the last year your savings ran out, and you' : 'You'} now owe about ${eur(s.savings)}.`, refs);
   } else if (!owing && s.owing) {
     say?.('debt', true, 'You have paid back what you owed.', refs);
   }
@@ -287,35 +316,29 @@ function settle(run: Run, s: State, surplus: number, income: number, basics: num
   s.short = short;
 }
 
-function growUp(s: State, say: Say | undefined) {
-  const kids = s.kids.map((k) => ({ ...k, age: k.age + 1 }));
-  const grown = kids.filter((k) => k.age >= CHILD_GROWN);
-  s.kids = kids.filter((k) => k.age < CHILD_GROWN);
-  s.away = s.away.map((a) => a + 1).filter((a) => a < CHILD_GROWN);
-  if (grown.length > 0) {
-    const who = grown.length === 1 ? `Your child is ${grown[0].age} and pays their own way now` : `Your children of ${grown.map((k) => k.age).join(' and ')} pay their own way now`;
-    say?.('childGrown', false, `${who}, so your household's costs are lower.`, numbers('cost.child', 'child.olderShare'));
-  }
-}
-
 /**
- * A new partner is the same age, has worked in Romania so far, and brings no children of their own in this version. As many as
- * `ordinary.partnerWorks` have work, with pay drawn over the range of a kind of work; the others find it as often as people who have been without it for a year or more. Past
- * retirement age they have a pension.
+ * A new partner has the usual age for a partner of someone the reader's age, has worked in Romania so far, and brings no children of
+ * their own in this version. As many as `ordinary.partnerWorks` have work, with pay drawn over the range of a kind of work; the others
+ * find it as often as people who have been without it for a year or more. Past retirement age they have a pension.
+ * Someone who lives with their parents moves into a rented flat with them when the two pass the test of moving out by choice; else the
+ * partner comes to live in the parents' home. In a home that was the parents' they stay.
  */
 function meetPartner(run: Run, s: State, i: number, age: number, say: Say | undefined) {
   const { n, d } = run;
   const kind = luckyKind(run, 'partnerKind', i);
-  const retired = s.age >= retireAge(run, 'other', s.i);
+  const partnerAge = usualPartnerAge(run, s.age);
+  const retired = partnerAge >= retireAge(run, 'other', s.i);
   const out = !retired && d('partnerOut', i) >= n('ordinary.partnerWorks') / 100;
   const pay = payIn(run, kind, s.i, d('partnerPlace', i));
-  Object.assign(s, { partner: true, ownMoney: s.savings, partnerPay: pay, partnerLeast: 1, partnerRetired: retired, partnerOut: out, partnerMonthsOut: out ? 12 : 0, partnerSearch: 'new', partnerBenefit: 0, partnerYearsThere: 0, partnerPensionThere: 0 });
+  Object.assign(s, { partner: true, partnerN: s.partnerN + 1, partnerFrom: s.i, partnerAge, partnerIll: false, partnerStopped: false, ownMoney: s.savings, partnerPay: pay, partnerLeast: 1, partnerRetired: retired, partnerOut: out, partnerMonthsOut: out ? 12 : 0, partnerSearch: 'new', partnerBenefit: 0, partnerYearsThere: 0, partnerPensionThere: 0 });
   if (retired) s.partnerPay = partnerPensionFor(run, s);
-  // Few couples share a home with parents: a couple that starts rents a flat of its own.
-  const leaves = s.tenure === 'parents' && !s.abroad;
+  const theirs = homeWasParents(run, s);
+  const stays = s.tenure === 'parents' && (theirs || whyNotMoveOut(run, s) !== null);
+  const leaves = s.tenure === 'parents' && !stays;
   if (leaves) toRent(s);
   const money = out ? 'they have no paid work today' : `they bring in ${about(partnerIncome(run, s))} a month`;
-  say?.('metPartner', true, `You meet someone and move in together${leaves ? ' in a rented flat' : ''}; ${money}.`, [...numbers(partnerId(age), 'ordinary.partnerWorks', `pay.${kind}`, ...(leaves ? ([`rent.${s.place}`] as const) : []))]);
+  const how = stays ? `, and they move in with you in ${theirs ? "the home that was your parents'" : "your parents' home"}` : ` and move in together${leaves ? ' in a rented flat' : ''}`;
+  say?.('metPartner', true, `You meet someone${how}; ${money}.`, [...numbers(partnerId(age), 'ordinary.partnerWorks', `pay.${kind}`, ...(leaves ? ([`rent.${s.place}`] as const) : stays && !theirs ? ([`rent.${s.place}`, 'cost.withParents'] as const) : []))], [partnerOf(s)]);
 }
 
 /** The change in pay after a birth counts for each birth. */
@@ -324,36 +347,15 @@ function haveChild(run: Run, s: State) {
   const woman = Math.max(0, 1 + n('child.payWoman') / 100);
   const man = Math.max(0, 1 + n('child.payMan') / 100);
   if (s.status !== 'retired' && !s.stopped && s.status !== 'student') s.pay *= byGender(run.c.gender, woman, man);
-  if (!s.partnerRetired) s.partnerPay *= byGender(run.c.gender, man, woman);
-  s.kids = [...s.kids, { age: 0, ours: true, ex: 0 }];
+  if (!s.partnerRetired && !s.partnerStopped) s.partnerPay *= byGender(run.c.gender, man, woman);
   s.children++;
+  s.kids = [...s.kids, { n: s.children, born: s.i, age: 0, ours: true, ex: 0, owed: false, there: false }];
   s.childBorn = true;
-}
-
-function parentsAge(run: Run, s: State, i: number, age: number, say: Say | undefined) {
-  const { mother, father, one } = s.parents;
-  if (!mother && !father && !one) return;
-  const { n, d } = run;
-  const m = age + n('parents.motherOlder');
-  const f = age + n('parents.fatherOlder');
-  const both = mother && father;
-  const dies = (key: string, chance: number, parentAge: number) => d(key, i) < chance || parentAge + 1 >= OLDEST;
-  const next = { ...s.parents };
-  const tell = (text: string, parentAge: number) => say?.('parentDied', true, text, numbers(...deathIds(parentAge), 'parents.motherOlder', 'parents.fatherOlder'));
-  if (one && dies('motherDeath', (deathChance(run, 'woman', m) + deathChance(run, 'man', f)) / 2, m)) {
-    next.one = false;
-    tell('Your parent dies.', m);
-  }
-  if (mother && dies('motherDeath', deathChance(run, 'woman', m), m)) next.mother = false;
-  if (father && dies('fatherDeath', deathChance(run, 'man', f), f)) next.father = false;
-  if (both && !next.mother && !next.father) tell('Both your parents die in the same year.', m);
-  else if (mother !== next.mother || father !== next.father) tell(both ? 'One of your parents dies.' : 'Your other parent dies.', mother !== next.mother ? m : f);
-  s.parents = next;
 }
 
 /** The partner is gone, by death or separation: what was "ours" is theirs alone now, so no later partner has a share in it. */
 function losePartner(s: State) {
-  Object.assign(s, { partner: false, homeOurs: false, ownMoney: 0, partnerPay: 0, partnerOut: false, partnerMonthsOut: 0, partnerRetired: false, partnerYearsThere: 0, partnerPensionThere: 0 });
+  Object.assign(s, { partner: false, homeOurs: false, ownMoney: 0, partnerPay: 0, partnerOut: false, partnerMonthsOut: 0, partnerRetired: false, partnerIll: false, partnerStopped: false, partnerYearsThere: 0, partnerPensionThere: 0 });
 }
 
 /** What the two have together: savings, below zero when they owe, and a home that is theirs, less what is owed on it. */
@@ -373,21 +375,58 @@ export function separate(run: Run, s: State, age: number, say: Say | undefined) 
   const i = s.i - 1;
   s.separated = true;
   const theirs = partnerIncome(run, s);
+  const who = partnerOf(s);
   const shared = s.kids.filter((k) => k.ours);
+  // Grown children who still live at home stay with the parent with whom the younger ones live; no number is known for them.
+  const sharedGrown = s.grown.filter((g) => g.ours && g.lives === 'withYou');
+  // Whoever studies in a home of their own is paid for in the same way: by that parent, with the same maintenance (a-life-separation-students).
+  const studying = s.grown.filter((g) => g.ours && g.lives === 'own' && g.does === 'student');
+  // Nothing is paid for those abroad now; the rule holds for them once they are back.
+  const studyHere = studying.filter((g) => !g.there);
+  const atHome: readonly Kid[] = [...sharedGrown, ...shared];
+  const all: readonly Kid[] = [...atHome, ...studyHere];
   const withMother = n('separation.childrenStayWoman') / 100;
   const stay = d('childrenStay', i) < byGender(run.c.gender, withMother, 1 - withMother);
+  // Whether maintenance is paid is settled once for each separation, whoever would pay it.
+  const pays = d('maintenancePaid', i) < n('separation.pays') / 100;
+  const eligible = shared.length + [...sharedGrown, ...studyHere].filter(paidFor).length;
+  const costs = eligible < all.length ? 'the costs of those who are under 19 or study' : 'their costs';
+  /** What the parent who has not got the children pays, or why it is nothing. */
+  const maintenance = (): string => {
+    if (!pays) return 'no maintenance is paid';
+    if (stay) return theirs < 2.5 ? 'your former partner has no income to pay maintenance from' : `your former partner pays towards ${costs}`;
+    if (ownIncome(run, s) >= 2.5) return `you pay towards ${costs}`;
+    return s.status === 'retired' || s.stopped ? 'you have no income to pay maintenance from' : `you pay towards ${costs}${eligible < all.length ? ',' : ''} once you have an income`;
+  };
   let children = '';
-  if (shared.length > 0) {
-    const them = shared.length === 1 ? 'your child lives' : 'your children live';
+  if (all.length > 0) {
+    const others = childrenAtHome(s) > atHome.length || s.away.length > 0 || s.grown.some((g) => g.lives !== 'withYou');
+    const one = atHome.length === 1;
+    // The part that is about these children only, when there are others.
+    const which = others ? `the ${one ? 'child' : 'children'} you have together at home` : one ? 'your child' : 'your children';
+    const alone = studyHere.length === 1;
+    const students = atHome.length > 0 ? (alone ? 'the one who studies' : 'those who study') : alone ? 'your child who studies' : 'your children who study';
+    const parts = [
+      ...(atHome.length > 0 ? [`${which} ${one ? 'lives' : 'live'} mostly with ${stay ? 'you' : 'your partner'}`] : []),
+      ...(studyHere.length > 0 ? [`${stay ? 'you go' : 'your former partner goes'} on paying for ${students} and ${alone ? 'has a home' : 'have homes'} of their own`] : []),
+      ...(eligible > 0 ? [maintenance()] : []),
+    ];
+    children = `; ${parts.length === 1 ? '' : `${parts.slice(0, -1).join(', ')}, and `}${parts[parts.length - 1]}`;
+  }
+  if (all.length + studying.length > 0) {
     if (stay) {
-      s.kids = s.kids.map((k) => (k.ours ? { ...k, ours: false, ex: theirs } : k));
-      children = `; ${them} mostly with you`;
+      s.kids = s.kids.map((k) => (k.ours ? { ...k, ours: false, ex: pays ? theirs : 0 } : k));
+      s.grown = s.grown.map((g) => ((sharedGrown.includes(g) || studying.includes(g)) && pays && paidFor(g) ? { ...g, ex: theirs } : g));
     } else {
       s.kids = s.kids.filter((k) => !k.ours);
-      s.away = [...s.away, ...shared.map((k) => k.age)];
-      children = `; ${them} mostly with your partner, and you pay towards their costs`;
+      s.away = [...s.away, ...shared.map((k) => ({ ...k, ours: false, owed: pays, there: s.abroad }))];
+      s.grown = s.grown.map((g): Grown => {
+        const theirsNow = { ...g, other: true, owed: pays && paidFor(g) };
+        return sharedGrown.includes(g) ? { ...theirsNow, lives: 'otherParent', there: s.abroad } : studying.includes(g) ? theirsNow : g;
+      });
     }
   }
+  s.grown = s.grown.map((g) => (g.ours ? { ...g, ours: false } : g));
   const shareHome = owns(s) && s.homeOurs;
   const price = priceIn(run, s.place, s.size, s.i);
   const half = () => (together(run, s) - ownPart(run, s)) / 2;
@@ -423,8 +462,8 @@ export function separate(run: Run, s: State, age: number, say: Say | undefined) 
   s.savings -= theirHalf;
   s.owing = s.savings < -5;
   losePartner(s);
-  say?.('separated', true, `You and your partner separate${children}.`, numbers(separationId(age), ...(shared.length > 0 ? (['separation.childrenStayWoman', 'separation.oneChild', 'separation.twoChildren', 'separation.threeChildren'] as const) : [])));
-  if (text) say?.('separated', false, text, refs);
+  say?.('separated', true, `You and your partner separate${children}.`, numbers(separationId(age), ...(all.length > 0 ? (['separation.childrenStayWoman'] as const) : []), ...(studyHere.length > 0 ? (['grown.studyCostAway'] as const) : []), ...(eligible > 0 ? (['separation.pays'] as const) : []), ...(eligible > 0 && pays ? (['separation.oneChild', 'separation.twoChildren', 'separation.threeChildren'] as const) : [])), [who, ...all.map((k) => k.n).sort((a, b) => a - b).map((n): PersonId => `child${n}`)]);
+  if (text) say?.('separated', false, text, refs, [who]);
 }
 
 /** The part of a pension that was earned abroad, in the sentence that tells the pension. */
@@ -452,6 +491,29 @@ function fallIll(run: Run, s: State, i: number, age: number, say: Say | undefine
 }
 
 /**
+ * The partner falls ill for long, at the rates for their age, and loses pay or stops working as the reader would. Their health in 2026 is
+ * not known, so their chance of dying stays the published one, which holds ill and well together (as for a reader who did not say).
+ */
+function partnerIllness(run: Run, s: State, i: number, say: Say | undefined) {
+  s.partnerIll = true;
+  const text = 'Your partner falls ill with a long-lasting illness that limits daily life';
+  const refs = [...numbers(illnessId(s.partnerAge - 1), 'illness.airPass'), ...city('airQualityPm25')];
+  const who = [partnerOf(s)];
+  const works = !s.partnerRetired && s.partnerPay > 0;
+  if (works && !s.partnerOut && run.d('partnerStopWork', i) < run.n('illness.stopWork') / 100) {
+    s.partnerPay = partnerPensionFor(run, s);
+    s.partnerStopped = true;
+    say?.('partnerIll', true, `${text}.`, refs, who);
+    say?.('partnerIll', true, `Your partner stops working because of the illness${monthly(', and gets', s.partnerPay)}.`, numbers('illness.stopWork', 'pay.pensionShare', ...(s.partnerYearsThere > 0 ? (['pay.pensionYears'] as const) : [])), who);
+    return;
+  }
+  const before = partnerIncome(run, s);
+  if (works) s.partnerPay *= 1 - Math.min(1, Math.abs(quantile(run.ctx.numbers['illness.payLoss'], run.d('partnerIllPay', i))) / 100);
+  const pay = works && !s.partnerOut ? monthly(', which takes', before - partnerIncome(run, s), ' a month off their pay') : '';
+  say?.('partnerIll', true, `${text}${pay}.`, [...refs, ...(works ? numbers('illness.payLoss') : [])], who);
+}
+
+/**
  * Pay follows the city, a year more of experience and one's own luck, new each year; the changes add up. Out of work it only
  * follows the city. Pensions follow part of the city's growth, except in years when they are not raised and lose that
  * year's inflation: one draw for the whole country, so the reader's and the partner's pension always share it. The rise of 2027 is
@@ -463,12 +525,24 @@ function movePay(run: Run, s: State, i: number, say: Say | undefined) {
   s.levelAbroad *= 1 + n('act.abroad.payGrowth') / 100;
   const frozen = i > 0 && d('pensionFrozen', i) < n('pay.pensionFrozen') / 100;
   const pension = frozen ? 1 / (1 + n('cost.inflation') / 100) : 1 + Math.max(0, averageGrowth(run, i)) * (n('pay.pensionGrowthPass') / 100);
-  if (frozen && (s.status === 'retired' || s.stopped)) say?.('pensionFrozen', false, 'Pensions are not raised this year.', numbers('pay.pensionFrozen', 'cost.inflation'));
+  if (frozen) pensionsFrozen(s, (1 - pension), say);
   const mine = (key: string) => aroundAverage(ctx.numbers['pay.yearLuck'], d(key, i)) / 100;
   if (s.status === 'retired' || s.stopped) s.pay *= pension;
   else if (s.status === 'working') s.pay *= Math.max(0, 1 + payGrowth(run, s.kind, i) + experience(run, s.age) + mine('payLuck'));
   else if (s.status === 'out') s.pay *= Math.max(0, 1 + payGrowth(run, s.kind, i));
-  if (s.partner) s.partnerPay *= s.partnerRetired ? pension : Math.max(0, 1 + payGrowth(run, null, i) + (s.partnerOut ? 0 : experience(run, s.age) + mine('partnerPayLuck')));
+  if (s.partner) s.partnerPay *= s.partnerRetired || s.partnerStopped ? pension : Math.max(0, 1 + payGrowth(run, null, i) + (s.partnerOut ? 0 : experience(run, s.partnerAge) + mine('partnerPayLuck')));
+}
+
+/** What a year without a rise takes from the pensions from Romania of the two; nothing is said where it touches neither. */
+function pensionsFrozen(s: State, lost: number, say: Say | undefined) {
+  if (!say) return;
+  const mine = s.status === 'retired' || s.stopped ? s.pay * lost : 0;
+  const theirs = s.partner && (s.partnerRetired || s.partnerStopped) ? s.partnerPay * lost : 0;
+  const by = mine + theirs;
+  if (by <= 0) return;
+  const part = s.status === 'retired' && s.pensionThere > 0 ? 'the part of yours from Romania' : 'yours';
+  const whose = mine > 0 && theirs > 0 ? `${part} and your partner's together buy` : mine > 0 ? `${part} buys` : "your partner's buys";
+  say('pensionFrozen', false, `Pensions are not raised this year, so after inflation ${whose} ${by < 2.5 ? 'a little' : `about ${eur(by)} a month`} less.`, numbers('pay.pensionFrozen', 'cost.inflation'), theirs > 0 ? [partnerOf(s)] : undefined);
 }
 
 function retire(run: Run, s: State, say: Say | undefined) {
@@ -500,12 +574,12 @@ function retire(run: Run, s: State, say: Say | undefined) {
       }
     }
   }
-  if (s.partner && !s.partnerRetired && s.age >= retireAge(run, 'other', s.i)) {
+  if (s.partner && !s.partnerRetired && s.partnerAge >= retireAge(run, 'other', s.i)) {
     s.partnerRetired = true;
     s.partnerOut = false;
-    s.partnerPay = partnerPensionFor(run, s);
+    if (!s.partnerStopped) s.partnerPay = partnerPensionFor(run, s);
     const pension = partnerIncome(run, s);
-    if (pension > 0) say?.('partnerRetired', true, `Your partner reaches retirement age, and their pension is ${about(pension)} a month${fromAbroad(s.partnerPensionThere)}.`, refs(s.partnerYearsThere));
+    say?.('partnerRetired', true, `Your partner reaches retirement age, and ${pension < 2.5 ? 'has no pension, because they had no income of their own' : `their pension is ${about(pension)} a month${fromAbroad(s.partnerPensionThere)}`}.`, refs(s.partnerYearsThere), [partnerOf(s)]);
   }
 }
 
@@ -540,7 +614,11 @@ function cityNews(run: Run, s: State, i: number, ev: NonNullable<Events>, say: S
     say('rentJump', true, `Rents in the city go up by ${percent(rise)} in a year, and yours is now ${about(rentIn(run, s, now))} a month.`, [...numbers(`rent.${s.place}`), ...city('avgRentEur')]);
   }
   const m = moneyOf(run, s, now);
-  const left = Math.abs(m.left) < 5 ? 'what comes in and what goes out are about equal' : m.left > 0 ? `you have about ${eur(m.left)} left each month` : `you are about ${eur(m.left)} short each month`;
+  const left = (now = '') => (eur(m.left) === '€0' ? `what comes in and what goes out are ${now}about equal` : m.left > 0 ? `you ${now}have about ${eur(m.left)} left each month` : `you are ${now}about ${eur(m.left)} short each month`);
+  /** The month has gone from money left to short, or back: told in the year in which it shows. */
+  const turned = isShort(m.left) !== isShort(before.left);
+  /** A step of a few euros over the line is told, but it does not stop the years from playing on. */
+  const big = turned && Math.abs(m.left - before.left) >= run.n('little.money');
   const change = (word: string, by: number, refs: Ref[]) => ({ word, by, refs });
   const { gender } = run.c;
   const born = ev.some((e) => e.kind === 'childBorn');
@@ -548,21 +626,28 @@ function cityNews(run: Run, s: State, i: number, ev: NonNullable<Events>, say: S
   const incomes = [
     change('Your own income', m.own - before.own, [...(s.status === 'working' ? numbers('pay.growthPass', experienceId(s.age), 'pay.yearLuck', ...payAbroad) : s.status === 'retired' || s.stopped ? numbers('pay.growthPass', 'pay.pensionGrowthPass') : numbers('pay.benefit', 'pay.benefitMonths')), ...city('gdpPerPerson')]),
     change("Your partner's income", m.partner - before.partner, s.partnerOut ? numbers('pay.benefit', 'pay.benefitMonths') : [
-      ...numbers('pay.growthPass', ...(s.partnerRetired ? (['pay.pensionGrowthPass'] as const) : ([experienceId(s.age), 'pay.yearLuck', ...payAbroad, ...(born && gender !== 'woman' ? (['child.payWoman'] as const) : []), ...(born && gender !== 'man' ? (['child.payMan'] as const) : [])] as const))),
+      ...numbers('pay.growthPass', ...(s.partnerRetired || s.partnerStopped ? (['pay.pensionGrowthPass'] as const) : ([experienceId(s.partnerAge), 'pay.yearLuck', ...payAbroad, ...(born && gender !== 'woman' ? (['child.payWoman'] as const) : []), ...(born && gender !== 'man' ? (['child.payMan'] as const) : [])] as const))),
       ...city('gdpPerPerson'),
     ]),
   ];
+  const monthTurned = () => {
+    const text = left('now ');
+    say('balance', big, `${text.charAt(0).toUpperCase()}${text.slice(1)}.`, numbers('cost.adult'));
+  };
   const told = (c: (typeof incomes)[number]) => `${c.word} ${c.by > 0 ? 'goes up' : 'goes down'} by about ${eur(c.by)} a month`;
   if (ev.length > 0) {
     const news = [...ev.map((e) => e.kind as string), did ?? ''];
     for (const [k, tells] of [TELLS_OWN, TELLS_PARTNER].entries()) {
-      if (Math.abs(incomes[k].by) >= run.n('little.money') && !news.some((x) => tells.includes(x))) {
+      // A year in which pensions are not raised says what that takes from them.
+      const pension = news.includes('pensionFrozen') && (k === 0 ? s.status === 'retired' || s.stopped : s.partnerRetired || s.partnerStopped);
+      if (Math.abs(incomes[k].by) >= run.n('little.money') && !pension && !news.some((x) => tells.includes(x)) && !(k === 1 && s.partnerStopped && news.includes('partnerIll'))) {
         // The news of an illness says what it takes off the pay; this is the year as a whole.
-        const ill = k === 0 && s.status === 'working' && news.includes('ill');
+        const ill = k === 0 ? s.status === 'working' && news.includes('ill') : news.includes('partnerIll') && !s.partnerRetired && !s.partnerOut;
         const text = told(incomes[k]);
         say('income', false, `${ill ? `In all, ${text.charAt(0).toLowerCase()}${text.slice(1)}` : text}.`, ill ? [...numbers('illness.payLoss'), ...incomes[k].refs] : incomes[k].refs);
       }
     }
+    if (turned) monthTurned();
     return;
   }
   const changes = [
@@ -571,6 +656,7 @@ function cityNews(run: Run, s: State, i: number, ev: NonNullable<Events>, say: S
     change('Your energy bill', m.energy - before.energy, [...numbers('cost.energy'), ...city('energyPriceIndex')]),
   ].sort((a, b) => Math.abs(b.by) - Math.abs(a.by));
   const [top] = changes;
-  if (Math.abs(top.by) < 5) say('quiet', false, `Little changes this year, and ${left}.`, numbers('cost.adult'));
-  else say('quiet', false, `${told(top)}, and ${left}.`, [...top.refs, ...numbers('cost.adult')]);
+  const kind = turned ? 'balance' : 'quiet';
+  if (Math.abs(top.by) < 5) say(kind, big, `Little changes this year, and ${left()}.`, numbers('cost.adult'));
+  else say(kind, big, `${told(top)}, and ${left()}.`, [...top.refs, ...numbers('cost.adult')]);
 }

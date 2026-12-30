@@ -55,11 +55,20 @@ describe('the counts of the 100 lives', () => {
   });
 
   it('every number it names for a change in the counts is one the model uses for them', () => {
-    const c = person({ age: 35 });
-    for (const id of ['jobLoss.base', 'ordinary.partnerUnder40', 'separation.under40', 'ordinary.birth35to39', 'illness.45to59', 'ordinary.abroadUnder40'] as const) {
+    const alone = person({ age: 35 });
+    // A partner met from 35 on is as old as is usual, so few of those couples are under 40 on average.
+    const couple = person({ age: 33, partner: true, partnerPay: 900, partnerAge: 36 });
+    const child = person({ age: 45, parents: { mother: 84, father: 85 } });
+    for (const [c, id] of [
+      [alone, 'jobLoss.base'], [alone, 'ordinary.partnerUnder40'], [alone, 'ordinary.birth35to39'], [alone, 'illness.45to59'], [alone, 'ordinary.abroadUnder40'],
+      [couple, 'separation.under40'], [couple, 'separation.over40'], [{ ...couple, partnerAge: undefined }, 'partner.olderMan'],
+    ] as const) {
       expect(refsOf(c)).toContain(id);
       expect(movedBy(c, id), id).toBe(true);
     }
+    // Care ends the job of few people: too few to show in the counts of 100 lives.
+    expect(refsOf(child)).toEqual(expect.arrayContaining(['help.given', 'act.care.stopsWork', 'help.now75to84', 'help.now85plus']));
+    expect(refsOf(alone).filter((id) => /^(help|act\.care)/.test(id))).toEqual([]);
   });
 
   it('only names numbers that exist', () => {

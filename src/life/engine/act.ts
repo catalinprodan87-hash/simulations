@@ -2,10 +2,12 @@
 import { quantile } from '../luck';
 import { PLACE_NAMES, isMove, placeOf, type ActionId, type LifeNumberId, type MoveId, type PlaceId } from '../numbers';
 import { WORK_KINDS, type Ref, type WorkKind } from '../types';
-import { about, city, eur, isShort, monthly, numbers, plain } from '../words';
+import { about, city, eur, isShort, monthly, numbers, plain, savedWords } from '../words';
+import { LAST_BIRTH } from './chances';
 import { luckyKind, payLevel } from './growth';
-import { familySize, freeHours, moneyOf, next, owns, paymentFor, priceIn, rentIn, usedFree } from './money';
-import { AGAIN_AFTER, REMOTE_KINDS, type Events, type Run, type State } from './state';
+import { careCost, careHours, careHoursId, familySize, freeHours, moneyOf, next, owns, paymentFor, priceIn, rentIn, savedPart, usedFree } from './money';
+import { canPayFor, giveCare, payForCare, stopCaring, whomToHelp } from './people';
+import { AGAIN_AFTER, PARENTS, REMOTE_KINDS, billShown, childrenAtHome, helped, homeWasParents, motherAge, type Events, type Run, type State } from './state';
 
 export const KIND_WORDS: Record<WorkKind, string> = {
   office: 'office work',
@@ -23,11 +25,12 @@ const COSTS: Partial<Record<ActionId, LifeNumberId>> = {
   course: 'act.course.cost', insulate: 'act.insulate.cost', check: 'act.check.cost', side: 'act.side.cost',
   hobby: 'act.hobby.cost', abroad: 'act.abroad.cost', smaller: 'act.smaller.cost', moveOut: 'act.smaller.cost', back: 'act.back.cost',
 };
-/** Hours a week an action takes. A course and a side business make free time less; the others are a use of it. */
+/** Hours a week an action takes. A course and a side business make free time less; the others are a use of it. Helping a parent is not here: see `whyNot`. */
 const HOURS: Partial<Record<ActionId, LifeNumberId>> = {
   course: 'act.course.hours', together: 'act.together.hours', club: 'act.club.hours', sport: 'act.sport.hours',
   side: 'act.side.hours', hobby: 'act.hobby.hours',
 };
+/** Only for the year in which they begin: helping a parent counts from its start (see `freeHours`). */
 const lessFree = (id: ActionId) => id === 'course' || id === 'side';
 
 export type BuyPlan = { price: number; deposit: number; fees: number; loan: number; payment: number };
@@ -121,15 +124,18 @@ const moveRefs = (s: State, to: PlaceId): Ref[] =>
     ? [...numbers(`price.${s.place}`, `price.${to}`, ...only(s.size > 1, 'home.family'), 'home.priceFollowsRent', 'home.sellFees', 'home.buyFees', 'loan.deposit', 'loan.maxShare', 'loan.maxAge', 'loan.rate', 'loan.years'), ...city('avgRentEur')]
     : [...numbers('act.smaller.cost', `rent.${s.place}`, `rent.${to}`), ...city('avgRentEur')];
 
+/** Said where savings are too small for something although money is left each month. */
+const whySaved = (run: Run, s: State): { saving?: string } => (moneyOf(run, s, s.i).left < 2.5 ? {} : { saving: savedWords(savedPart(run)) });
+
 /** Why they cannot move to this neighbourhood now, or null. */
 function whyNotMove(run: Run, s: State, id: MoveId): No | string | null {
   const to = placeOf(id);
   if (s.abroad) return 'You live abroad now.';
   if (to === s.place) return `You already live in ${PLACE_NAMES[to]}.`;
-  if (s.tenure === 'parents') return "You live in your parents' home: move out first, then choose a neighbourhood.";
+  if (s.tenure === 'parents') return `You live in ${homeWasParents(run, s) ? "the home that was your parents'" : "your parents' home"}: move out first, then choose a neighbourhood.`;
   if (owns(s)) {
     const plan = movePlan(run, s, to);
-    return typeof plan === 'string' ? { text: plan, refs: moveRefs(s, to) } : null;
+    return typeof plan === 'string' ? { text: plan, ...whySaved(run, s), refs: moveRefs(s, to) } : null;
   }
   // As with a first flat: nobody takes on a higher rent they cannot pay. A lower one always helps.
   const dearer = rentThere(run, s, to, s.i) - rentIn(run, s, s.i);
@@ -139,7 +145,7 @@ function whyNotMove(run: Run, s: State, id: MoveId): No | string | null {
   const cost = run.n('act.smaller.cost');
   const missing = cost - s.savings - Math.max(0, 12 * left);
   if (missing <= 0) return null;
-  return { text: `Moving costs about ${eur(cost)}, ${more(missing)} more than your savings and what you would have left in a year with the rent there.`, refs: [...moveRefs(s, to), ...numbers('cost.adult')] };
+  return { text: `Moving costs about ${eur(cost)}, ${more(missing)} more than your savings and what you would have left in a year with the rent there.`, ...whySaved(run, s), refs: [...moveRefs(s, to), ...numbers('cost.adult')] };
 }
 
 /** Moving to another neighbourhood. The flat stays the same kind: as large, and as much dearer or cheaper than usual, as the one before. */
@@ -165,18 +171,22 @@ function moveTo(run: Run, s: State, to: PlaceId, { sale, buy: plan }: Deal, ev: 
 export const saferKinds = (run: Run, s: State): WorkKind[] =>
   WORK_KINDS.filter((k) => s.kind && run.n(`exposure.${k}`) < run.n(`exposure.${s.kind}`));
 
+/** Doing something again renews its gain instead of adding to it. */
+const renew = (now: number, gain: number) => (Math.abs(gain) > Math.abs(now) ? gain : now);
+
 const NEEDS_JOB = 'You need a job first.';
 const wait = (since: number, s: State) => s.i - since < AGAIN_AFTER;
 
 const only = (yes: boolean, id: LifeNumberId): LifeNumberId[] => (yes ? [id] : []);
 
-export type No = { text: string; refs: Ref[] };
+export type No = { text: string; /** Why the money left each month has not become savings; not part of the news of a year. */ saving?: string; refs: Ref[] };
 
 /** Why this action is not possible for this person now, in one sentence with the numbers behind it, or null when it is. */
 export function whyNot(run: Run, s: State, id: ActionId): No | null {
   if (run.ctx.dropped.has(id)) return { text: 'There is no usable data for this choice, so it is not calculated.', refs: [] };
   const own = whyNotOwn(run, s, id);
   if (own) return typeof own === 'string' ? { text: own, refs: [] } : own;
+  // Helping a parent is never refused for lack of hours: the share of people who do it (`help.given`) is of everyone, busy or not.
   const hours = HOURS[id];
   if (hours) {
     const free = Math.max(0, freeHours(run, s, s.i) - usedFree(run, s));
@@ -187,12 +197,18 @@ export function whyNot(run: Run, s: State, id: ActionId): No | null {
       };
     }
   }
+  if (id === 'payCare') {
+    // The bill in the middle, until their own has been shown.
+    const who = whomToHelp(run, s, id)!;
+    const cost = billShown(run, who) ? careCost(run, s, who) : run.n('act.payCare.cost') * s.level;
+    if (!canPayFor(s, moneyOf(run, s, s.i).left, cost)) return { text: `It costs about ${eur(cost)} a month, more than your savings and what you have left in a year.`, ...whySaved(run, s), refs: [...numbers('act.payCare.cost'), ...city('gdpPerPerson')] };
+  }
   const cost = COSTS[id];
   // Going back needs no savings: what is missing becomes debt. Moving out was judged above, with the rent paid.
   if (cost && id !== 'back' && id !== 'moveOut') {
     // A cheaper flat is paid in the year that already has the lower rent.
     const have = s.savings + Math.max(0, 12 * moneyOf(run, id === 'smaller' ? { ...s, cheaper: true } : s, s.i).left);
-    if (have < run.n(cost)) return { text: `It costs about ${eur(run.n(cost))}, more than your savings and what you have left in a year.`, refs: numbers(cost) };
+    if (have < run.n(cost)) return { text: `It costs about ${eur(run.n(cost))}, more than your savings and what you have left in a year.`, ...whySaved(run, s), refs: numbers(cost) };
   }
   return null;
 }
@@ -223,7 +239,7 @@ function whyNotOwn(run: Run, s: State, id: ActionId): No | string | null {
       if (owns(s)) return 'You already own your home.';
       const plan = buyPlan(run, s);
       if (typeof plan !== 'string') return null;
-      return { text: plan, refs: [...numbers(`price.${s.place}`, ...only(s.kids.length > 0, 'home.family'), 'home.priceFollowsRent', 'home.buyFees', 'loan.deposit', 'loan.maxShare', 'loan.maxAge', 'loan.rate', 'loan.years'), ...city('avgRentEur')] };
+      return { text: plan, ...whySaved(run, s), refs: [...numbers(`price.${s.place}`, ...only(childrenAtHome(s) > 0, 'home.family'), 'home.priceFollowsRent', 'home.buyFees', 'loan.deposit', 'loan.maxShare', 'loan.maxAge', 'loan.rate', 'loan.years'), ...city('avgRentEur')] };
     }
     case 'sell':
       if (s.abroad) return 'You live abroad now.';
@@ -233,28 +249,20 @@ function whyNotOwn(run: Run, s: State, id: ActionId): No | string | null {
       if (s.abroad) return 'You live abroad now.';
       if (s.tenure !== 'rent') return 'This is for people who rent.';
       return s.cheaper ? 'You already live in a cheaper flat.' : null;
-    case 'moveOut': {
-      if (s.abroad) return 'You live abroad now.';
-      if (s.tenure !== 'parents') return 'This is for people who live with their parents.';
-      const out = { ...s };
-      toRent(out);
-      const { left } = moneyOf(run, out, s.i);
-      const rent = [...numbers(`rent.${s.place}`, ...only(s.kids.length > 0, 'rent.family'), 'cost.energy', 'cost.adult'), ...city('avgRentEur', 'energyPriceIndex')];
-      if (isShort(left)) return { text: `You would be about ${eur(left)} short each month after rent, energy and basic costs.`, refs: rent };
-      // The move is paid in the year that already has the rent.
-      const cost = run.n('act.smaller.cost');
-      const missing = cost - s.savings - Math.max(0, 12 * left);
-      if (missing <= 0) return null;
-      return { text: `Moving out costs about ${eur(cost)}, ${more(missing)} more than your savings and what you would have left in a year after rent.`, refs: [...numbers('act.smaller.cost'), ...rent] };
-    }
+    case 'moveOut':
+      return whyNotMoveOut(run, s);
     case 'insulate':
       if (s.abroad) return 'You live abroad now.';
       if (!owns(s)) return 'You need to own your home first.';
       return s.insulated ? 'Your flat is already insulated.' : null;
-    case 'child':
+    case 'child': {
       if (!s.partner) return 'In this model it needs a partner.';
-      if (s.age < 45) return null;
-      return run.c.gender === 'woman' ? 'In this model it needs an age under 45.' : 'In this model your partner is as old as you, and a child needs a mother under 45.';
+      if (motherAge(run, s) < LAST_BIRTH) return null;
+      const counted = s.partnerFrom > 0 || run.c.partnerAge !== undefined ? 'is' : 'is counted as';
+      const { gender } = run.c;
+      if (gender === 'woman') return 'In this model it needs an age under 45.';
+      return `In this model a child needs a mother under 45, and ${gender === 'man' ? `your partner ${counted} ${s.partnerAge}` : 'for the two of you the average of your ages counts'}.`;
+    }
     case 'club':
       return s.club ? 'You already take part in one.' : null;
     case 'sport':
@@ -275,7 +283,30 @@ function whyNotOwn(run: Run, s: State, id: ActionId): No | string | null {
       return s.together ? 'You already do this.' : null;
     case 'hobby':
       return null;
+    case 'care':
+    case 'payCare': {
+      if (whomToHelp(run, s, id)) return id === 'care' && s.abroad ? 'You live abroad now.' : null;
+      const already = PARENTS.filter((who) => s.parents[who]?.needs).map((who) => `your ${who}`).join(' and ');
+      if (already) return `You already ${id === 'care' ? 'help' : 'pay for help for'} ${already}.`;
+      return 'This is for people with a living parent who needs help every day.';
+    }
   }
+}
+
+/** Why they cannot leave their parents' home for a rented flat now, or null: asked when they choose it, and when chance brings a partner. */
+export function whyNotMoveOut(run: Run, s: State): No | string | null {
+  if (s.abroad) return 'You live abroad now.';
+  if (s.tenure !== 'parents') return 'This is for people who live with their parents.';
+  const out = { ...s };
+  toRent(out);
+  const { left } = moneyOf(run, out, s.i);
+  const rent = [...numbers(`rent.${s.place}`, ...only(childrenAtHome(s) > 0, 'rent.family'), 'cost.energy', 'cost.adult'), ...city('avgRentEur', 'energyPriceIndex')];
+  if (isShort(left)) return { text: `You would be about ${eur(left)} short each month after rent, energy and basic costs.`, refs: rent };
+  // The move is paid in the year that already has the rent.
+  const cost = run.n('act.smaller.cost');
+  const missing = cost - s.savings - Math.max(0, 12 * left);
+  if (missing <= 0) return null;
+  return { text: `Moving out costs about ${eur(cost)}, ${more(missing)} more than your savings and what you would have left in a year after rent.`, ...whySaved(run, s), refs: [...numbers('act.smaller.cost'), ...rent] };
 }
 
 /** Selling: the price, less the loan and the costs of selling. */
@@ -290,12 +321,9 @@ export function toRent(s: State) {
   Object.assign(s, { tenure: 'rent', spot: 'cheaper', cheaper: false, ownRent: null, balance: 0, payment: 0, size: 1, insulated: false, homeOurs: false });
 }
 
-/** Doing something again renews its gain instead of adding to it. */
-const renew = (now: number, gain: number) => (Math.abs(gain) > Math.abs(now) ? gain : now);
-
 /** A new full-time job, on site, for the coming year with the higher risk of a new employer. */
 export function newJob(s: State, kind: WorkKind | null, pay: number, extraHours = 0) {
-  Object.assign(s, { status: 'working', kind, pay, extraHours, fourDay: false, remote: false, newJob: true, monthsOut: 0, search: 'lost', benefit: 0 });
+  Object.assign(s, { status: 'working', kind, pay, extraHours, fourDay: false, remote: false, newJob: true, leftForCare: false, monthsOut: 0, search: 'lost', benefit: 0 });
 }
 
 export function changeEmployer(run: Run, s: State) {
@@ -338,6 +366,7 @@ export function goAbroad(run: Run, s: State) {
   s.oneOff += run.n('act.abroad.cost');
   s.abroad = true;
   s.yearsAbroad = 0;
+  stopCaring(s);
   if (!owns(s)) Object.assign(s, { tenure: 'rent', cheaper: false, ownRent: null });
   lookAgain(run, s);
   const found = (key: string) => run.d(key, s.i) < run.n('act.abroad.job') / 100;
@@ -354,12 +383,15 @@ export function comeBack(run: Run, s: State) {
   lookAgain(run, s);
 }
 
+/** A partner who works or looks for work: not one who has retired, stopped because of an illness, or never had an income of their own. */
+const partnerInWork = (s: State) => s.partner && !s.partnerRetired && !s.partnerStopped && s.partnerPay > 0;
+
 function lookAgain(run: Run, s: State) {
-  Object.assign(s, { fourDay: false, remote: false, side: false, club: false, extraHours: 0, newJob: false });
+  Object.assign(s, { fourDay: false, remote: false, side: false, club: false, extraHours: 0, newJob: false, leftForCare: false });
   if (s.status === 'student') startWorkingLife(run, s);
   // No benefit is paid after a move, and the search starts anew.
   if (s.status === 'working' || (s.status === 'out' && !s.stopped)) Object.assign(s, { status: 'out', monthsOut: 0, search: 'new', benefit: 0 });
-  if (s.partner && !s.partnerRetired && s.partnerPay > 0) Object.assign(s, { partnerOut: true, partnerMonthsOut: 0, partnerSearch: 'new', partnerBenefit: 0 });
+  if (partnerInWork(s)) Object.assign(s, { partnerOut: true, partnerMonthsOut: 0, partnerSearch: 'new', partnerBenefit: 0 });
 }
 
 /** Studies end: a kind of work (the one they named, or any with equal chances) and starting pay at their own place in it. */
@@ -372,6 +404,9 @@ export function startWorkingLife(run: Run, s: State) {
 
 export type Outcome = 'worked' | 'failed';
 
+/** Hours for a sentence: whole ones, since they are drawn from a wide spread, and never none. */
+const wholeHours = (hours: number) => (hours < 1.5 ? '1 hour' : `${Math.round(hours)} hours`);
+
 /** Do it; a home is sold and bought as `deal` says. 'child' and looking for another kind of work while out of work are drawn with the year's luck in step.ts. */
 export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = dealFor(run, s, id)): Outcome {
   const { n } = run;
@@ -380,6 +415,7 @@ export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = d
   const now = () => moneyOf(run, s, next(i));
   const lucky = (key: string, chance: LifeNumberId) => run.d(key, i) < n(chance) / 100;
   const say = (text: string, ...refs: LifeNumberId[]) => ev?.push({ kind: 'action', text, turning: false, refs: numbers(...refs) });
+  const aboutPartner = (text: string, ...refs: LifeNumberId[]) => ev?.push({ kind: 'action', text, turning: false, refs: numbers(...refs), who: [`partner${s.partnerN}`] });
   const cost = COSTS[id];
   if (cost && id !== 'abroad' && id !== 'back') s.oneOff += n(cost);
   if (lessFree(id)) s.onceHours += n(HOURS[id]!);
@@ -464,13 +500,15 @@ export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = d
       s.spot = 'cheaper';
       say(`You move to a cheaper flat nearby, at about ${eur(now().home)} a month.`, 'act.smaller.rent', 'act.smaller.cost', `rent.${s.place}`);
       return 'worked';
-    case 'moveOut':
+    case 'moveOut': {
+      const from = homeWasParents(run, s) ? "the home that was your parents'" : "your parents' home";
       toRent(s);
       ev?.push({
-        kind: 'action', turning: false, text: `You move out of your parents' home and rent a flat for ${about(now().home)} a month.`,
-        refs: [...numbers('act.smaller.cost', `rent.${s.place}`, ...(s.kids.length > 0 ? (['rent.family'] as const) : []), 'cost.adult', 'cost.energy'), ...city('avgRentEur')],
+        kind: 'action', turning: false, text: `You move out of ${from} and rent a flat for ${about(now().home)} a month.`,
+        refs: [...numbers('act.smaller.cost', `rent.${s.place}`, ...(childrenAtHome(s) > 0 ? (['rent.family'] as const) : []), 'cost.adult', 'cost.energy'), ...city('avgRentEur')],
       });
       return 'worked';
+    }
     case 'insulate':
       s.insulated = true;
       say(`You insulate your flat for about ${eur(n('act.insulate.cost'))}, and the energy bill is now about ${eur(now().energy)} a month.`, 'act.insulate.cost', 'act.insulate.energy');
@@ -522,19 +560,56 @@ export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = d
       s.gain.hobby = renew(s.gain.hobby, run.own('act.hobby.learning'));
       say('You take a hobby course for a year.', 'act.hobby.keepsUp', 'act.hobby.learning', 'act.hobby.cost');
       return 'worked';
-    case 'abroad':
+    case 'abroad': {
+      const helpedUntilNow = PARENTS.filter((who) => s.parents[who]?.given === 'you');
+      const [partnerSought, partnerWorked] = [partnerInWork(s), !s.partnerOut];
       goAbroad(run, s);
       say(
         `You move to western Europe, for about ${eur(n('act.abroad.cost'))}${s.status === 'working' ? `, and start work there${monthly(' for', now().own)}` : s.status === 'out' && !s.stopped ? ', and look for work there' : ''}.`,
         'act.abroad.cost', 'act.abroad.job', 'act.abroad.typicalPay', 'pay.countryAverage', 'act.abroad.payPass', 'act.abroad.paySpread', 'act.abroad.living', 'act.abroad.rent', ...(owns(s) ? (['act.abroad.letFlat'] as const) : []),
       );
+      // Someone who looked for work here and has none there yet goes on looking: the year says so.
+      if (partnerSought && (partnerWorked || !s.partnerOut)) {
+        const starts = s.partnerOut ? '' : `starts work there${monthly(', for', now().partner)}`;
+        aboutPartner(`Your partner ${partnerWorked ? `leaves their job here and ${starts || 'looks for work there'}` : starts}.`, 'act.abroad.job', ...(starts ? (['act.abroad.typicalPay', 'pay.countryAverage', 'act.abroad.payPass', 'act.abroad.paySpread'] as const) : []));
+      }
+      if (helpedUntilNow.length > 0) {
+        ev?.push({ kind: 'parentNeedsHelp', turning: false, text: `You no longer help ${helpedUntilNow.map((who) => `your ${who}`).join(' and ')}, because you live abroad.`, refs: [], who: helpedUntilNow });
+      }
       return 'worked';
-    case 'back':
+    }
+    case 'back': {
+      const partnerWorked = partnerInWork(s) && !s.partnerOut;
       comeBack(run, s);
       say(`You move back to Bucharest, for about ${eur(n('act.back.cost'))}.`, 'act.back.cost', 'act.back.pay');
+      if (partnerWorked) aboutPartner('Your partner leaves their job there and looks for work here.', 'jobFind.year');
       return 'worked';
+    }
     case 'child':
       return 'failed';
+    case 'care':
+    case 'payCare': {
+      const who = whomToHelp(run, s, id)!;
+      const cost = id === 'payCare' ? careCost(run, s, who) : 0;
+      // What it costs this family shows only now. More than they could pay for a year: nothing is paid and nothing changes.
+      if (id === 'payCare' && !canPayFor(s, now().left, cost)) {
+        const text = `Daily help for your ${who} would cost about ${eur(cost)} a month, more than your savings and what you have left in a year, so it does not begin.`;
+        ev?.push({ kind: 'action', turning: false, text, refs: numbers('act.payCare.cost'), who: [who] });
+        return 'failed';
+      }
+      const until = s.parents[who]!.given;
+      const works = s.status === 'working';
+      const stops = id === 'care' && giveCare(run, s, who);
+      if (id === 'payCare') payForCare(s, who);
+      const hours = `about ${wholeHours(careHours(run, works && !stops))}`;
+      const text =
+        id === 'care' ? helped(s, 'you') > 1 ? `You help both your mother and your father every week, ${hours} in all${until === 'paid' ? ', and no longer pay for it' : ''}.` : `You help your ${who} every week, ${hours}${until === 'paid' ? ', and no longer pay for it' : ''}.`
+        : cost < 2.5 ? `You arrange daily help for your ${who}, and it costs you nothing${until === 'you' ? '; you no longer give it yourself' : ''}.`
+        : `You pay for daily help for your ${who}, about ${eur(cost)} a month${until === 'you' ? ', and no longer give it yourself' : ''}.`;
+      ev?.push({ kind: 'action', turning: false, text, refs: numbers(id === 'care' ? careHoursId(works && !stops) : 'act.payCare.cost'), who: [who] });
+      if (stops) ev?.push({ kind: 'stoppedWork', turning: true, text: `You stop working because of the care for your ${who}, and look for no work while you give it.`, refs: numbers('act.care.stopsWork'), who: [who] });
+      return 'worked';
+    }
   }
 }
 

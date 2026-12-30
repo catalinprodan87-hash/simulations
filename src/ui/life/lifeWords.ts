@@ -1,9 +1,9 @@
 /* The sentences of the year and 2040 screens: who you are, how a thing changed, and how two lives compare. They state, and never judge. */
 import { LITTLE } from '../../life/engine';
 import { describe, score } from '../../life/meters';
-import { PLACE_NAMES } from '../../life/numbers';
+import { PLACE_NAMES, type ActionId } from '../../life/numbers';
 import type { Hundred, LifeContext, LifeView, Matter, YearRecord } from '../../life/types';
-import { eur, isShort, percent, plain } from '../../life/words';
+import { eur, isShort, percent, plain, rounded, theirParents } from '../../life/words';
 import { WORK_PHRASES } from './Summary';
 import { livesIn } from './places';
 
@@ -28,8 +28,9 @@ function homeWords(view: LifeView): string {
     case 'loan': return `live in ${place} ${household(view)}, in a flat you are paying off`;
     case 'own': return `live in ${place} ${household(view)}, in a flat you own`;
     case 'parents': {
+      if (view.home.wasParents) return `live in ${place} ${household(view)}, in the home that was your parents'`;
       const { partner, children } = view.household;
-      return `live with ${and(['your parents', ...(partner ? ['your partner'] : []), ...(children.length ? [childrenWords(children.length)] : [])])} in ${place}`;
+      return `live with ${and([theirParents(view), ...(partner ? ['your partner'] : []), ...(children.length ? [childrenWords(children.length)] : [])])} in ${place}`;
     }
   }
 }
@@ -37,7 +38,7 @@ function homeWords(view: LifeView): string {
 function workWords({ work }: LifeView): string {
   if (work.status === 'student') return 'studying';
   if (work.status === 'retired') return 'retired';
-  if (work.status === 'out') return work.chance ? 'out of work' : 'not working because of an illness';
+  if (work.status === 'out') return work.chance ? 'out of work' : `not working because of ${work.chance === null ? 'the care for a parent' : 'an illness'}`;
   return `${WORK_PHRASES[work.kind ?? 'office']}${work.side ? ', with a small business on the side' : ''}`;
 }
 
@@ -46,19 +47,25 @@ export const whoYouAre = (view: LifeView): string => `You are ${view.age}, ${wor
 
 const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 const STATUS: Record<LifeView['work']['status'], string> = { working: 'you worked', out: 'you were out of work', student: 'you were studying', retired: 'you were retired' };
-const TENURE: Record<LifeView['home']['tenure'], string> = { rent: 'you rented', loan: 'you were paying off a flat', own: 'you owned your home', parents: 'you lived with your parents' };
+const TENURE: Record<Exclude<LifeView['home']['tenure'], 'parents'>, string> = { rent: 'you rented', loan: 'you were paying off a flat', own: 'you owned your home' };
+const tenureWords = (view: LifeView) =>
+  view.home.wasParents ? "you lived in the home that was your parents'" : view.home.tenure === 'parents' ? `you lived with ${theirParents(view)}` : TENURE[view.home.tenure];
 const SAME = 'As in 2026';
 
 /** The neighbourhood of the home their "own home" is about: someone abroad may still own one here. */
 const homeIn = (view: LifeView) => (view.abroad && !ownsHome(view) ? livesIn(view) : PLACE_NAMES[view.home.place]);
+
+/** Between two numbers of hours as they are shown (whole ones from ten up), so that the three agree. */
+const shownApart = (a: number, b: number) => Math.round((Number(plain(a)) - Number(plain(b))) * 10) / 10;
 
 /** How a thing that matters changed since 2026, in a few words. Differences that would round to nothing read as no change. */
 export function sinceStart(matter: Matter, now: LifeView, start: LifeView): string {
   const moved = (a: number, b: number, unit: (v: number) => string) => (unit(a) === unit(b) ? SAME : `${a > b ? 'Up' : 'Down'} from ${unit(b)} in 2026`);
   switch (matter) {
     case 'money': {
-      const d = now.money.left - start.money.left;
-      return Math.abs(d) < 5 ? SAME : `${eur(d)} ${d > 0 ? 'more' : 'less'} than in 2026`;
+      // Between the two amounts as they are shown, so that the three agree.
+      const d = rounded(now.money.left) - rounded(start.money.left);
+      return d === 0 ? SAME : `€${Math.abs(d).toLocaleString('en-GB')} ${d > 0 ? 'more' : 'less'} than in 2026`;
     }
     case 'work':
       if (now.work.status !== start.work.status) return `In 2026 ${STATUS[start.work.status]}`;
@@ -66,13 +73,13 @@ export function sinceStart(matter: Matter, now: LifeView, start: LifeView): stri
       if (now.work.status === 'out') return moved(now.work.chance ?? 0, start.work.chance ?? 0, percent);
       return SAME;
     case 'time': {
-      const d = Math.round(now.free) - Math.round(start.free);
-      return d === 0 ? SAME : `${Math.abs(d)} ${Math.abs(d) === 1 ? 'hour' : 'hours'} ${d > 0 ? 'more' : 'fewer'} than in 2026`;
+      const d = shownApart(now.free, start.free);
+      return d === 0 ? SAME : `${plain(d)} ${plain(d) === '1' ? 'hour' : 'hours'} ${d > 0 ? 'more' : 'fewer'} than in 2026`;
     }
     case 'home': {
       // Someone who rents as before, but elsewhere, does not live as in 2026.
       const there = homeIn(now) === homeIn(start) ? '' : ` in ${homeIn(start)}`;
-      if (now.home.tenure !== start.home.tenure) return `In 2026 ${TENURE[start.home.tenure]}${there}`;
+      if (tenureWords(now) !== tenureWords(start)) return `In 2026 ${tenureWords(start)}${there}`;
       const owned = now.home.tenure === 'loan' ? moved(now.home.owned, start.home.owned, percent) : SAME;
       return !there ? owned : owned === SAME ? `In 2026${there}` : `${owned},${there}`;
     }
@@ -94,7 +101,7 @@ export function inShort(matter: Matter, view: LifeView): string {
       if (view.work.status === 'retired') return 'Retired';
       return view.work.status === 'out' ? 'Out of work' : `Working, ${percent(view.work.lossRisk ?? 0)} risk`;
     case 'time': return `${plain(view.free)} hours`;
-    case 'home': return { rent: 'Rented', own: 'Owned', loan: `${percent(view.home.owned)} yours`, parents: 'With parents' }[view.home.tenure];
+    case 'home': return { rent: 'Rented', own: 'Owned', loan: `${percent(view.home.owned)} yours`, parents: view.home.wasParents ? "Home that was your parents'" : `With ${theirParents(view).replace('your parents', 'parents')}` }[view.home.tenure];
     case 'health': return view.health.ill ? 'Long illness' : 'No long illness';
     default: return describe(matter, view).main;
   }
@@ -136,9 +143,11 @@ export function withAndWithout(matter: Matter, mine: LifeView, without: LifeView
   const d = a - b;
   // Exactly the same and nearly the same are two different things to say.
   if (Math.abs(d) < 1e-6) return alike('the same');
-  if (Math.abs(d) < little) return alike('about the same');
+  // So is a difference between two amounts that are both shown as the same one.
+  const apart = matter === 'money' ? Math.abs(rounded(a) - rounded(b)) : undefined;
+  if (Math.abs(d) < little || apart === 0) return alike('about the same');
   const word = MORE_LESS[matter][d > 0 ? 0 : 1];
-  const much = matter === 'money' ? `${eur(d)} ` : matter === 'time' ? `${plain(d)} ` : '';
+  const much = apart !== undefined ? `€${apart.toLocaleString('en-GB')} ` : matter === 'time' ? `${plain(shownApart(a, b))} ` : '';
   return `With your changes: ${much}${word}.`;
 }
 
@@ -177,6 +186,9 @@ const THEY: Record<Exclude<Matter, 'health'>, (n: number) => [less: string, more
 const have = (n: number) => (n === 1 ? 'has' : 'have');
 
 /** You among the lives like yours that reached 2040, for one thing. `place` is left out when there is no order to show. */
+/** What free hours mean when lives are compared. */
+export const TIME_OUT_OF_WORK = 'For anyone out of work, a full working week is counted as if they had a job.';
+
 export function amongTheHundred(matter: Matter, view: LifeView, hundred: Hundred, ctx: LifeContext): { text: string; place?: Place } {
   const living = 100 - hundred.died;
   if (matter === 'health') {
@@ -190,7 +202,7 @@ export function amongTheHundred(matter: Matter, view: LifeView, hundred: Hundred
   if (mine === null) return { text: `You are ${view.work.status === 'retired' ? 'retired' : 'studying'}, so there is no number of yours to place among them.` };
   const place = placeAmong(mine, others, ctx.numbers[LITTLE[matter]].mid);
   const who = matter === 'work' && others.length < living ? ` of working age` : '';
-  return { text: `${place.below || 'None'} of ${place.of}${who} ${THEY[matter](place.below)[0]}, ${place.same || 'none'} about the same, and ${place.above || 'none'} ${THEY[matter](place.above)[1]}.${matter === 'time' ? ' For anyone out of work, a full working week is counted as if they had a job.' : ''}`, place };
+  return { text: `${place.below || 'None'} of ${place.of}${who} ${THEY[matter](place.below)[0]}, ${place.same || 'none'} about the same, and ${place.above || 'none'} ${THEY[matter](place.above)[1]}.${matter === 'time' ? ` ${TIME_OUT_OF_WORK}` : ''}`, place };
 }
 
 /** Rounded amounts that still add up: income less housing, energy and basic costs is what is left. */
@@ -205,7 +217,32 @@ export function monthTable(view: LifeView) {
   const energy = near(money.energy);
   const left = near(money.left);
   // Basic costs are an average, so they take what the rounding leaves over.
-  return { own, partner, other, income, home, energy, living: income - home - energy - left, left };
+  const living = income - home - energy - left;
+  // The parts of them that are not the household's own, each shown once; `rest` is what is left of basic costs without them.
+  const inside = { children: near(money.childrenCost ?? 0), study: near(money.studyCost ?? 0), help: near(money.helpPaid ?? 0), maintenance: near(money.maintenanceOut ?? 0) };
+  const rest = living - inside.children - inside.study - inside.help - inside.maintenance;
+  return { own, partner, other, income, home, energy, living, inside, rest, left };
+}
+
+/** What becomes of the money left in the table above it; nothing when none is left. */
+export function whereItGoes(view: LifeView): string | undefined {
+  const { left } = monthTable(view);
+  if (left < 5) return undefined;
+  const { share, known, back } = view.money.saves;
+  const near = (v: number) => Math.round(v / 5) * 5;
+  const money = (v: number) => `€${v.toLocaleString('en-GB')}`;
+  const owed = Math.min(left, near(back));
+  const rest = left - owed;
+  const pays = owed > 0 ? `about ${money(owed)} pays back what you owe` : '';
+  if (rest === 0) return `Of this, ${pays}.`;
+  const saved = near((rest * share) / 100);
+  const parts =
+    share === 0 ? `nothing is saved and ${pays ? money(rest) : 'all of it'} counts as spent on other things`
+    : saved === 0 ? `less than €5 is saved and the rest counts as spent on other things`
+    : saved === rest ? `about ${money(saved)} is saved`
+    : `about ${money(saved)} is saved and ${money(rest - saved)} counts as spent on other things`;
+  const all = pays ? `Of this, ${pays}, ${parts}.` : `Of this, ${parts}.`;
+  return known ? all : `${all} This uses the share in the middle, ${percent(share)}; your own shows after the first year.`;
 }
 
 /** What "other income" is made of for this person, or nothing when there is none. */
@@ -225,12 +262,11 @@ export function pensionsFromAbroad({ work, household: h }: LifeView): string[] {
   return [...line('your', work.pensionThere), ...line('your partner’s', h.partnerPensionThere)];
 }
 
-export function maintenancePaid({ money }: LifeView): string | undefined {
-  const paid = Math.round((money.maintenanceOut ?? 0) / 5) * 5;
-  return paid > 0 ? `Basic costs include about €${paid.toLocaleString('en-GB')} of maintenance you pay for children who live elsewhere.` : undefined;
-}
-
-export const RESULTS: Record<NonNullable<YearRecord['action']>['result'], string> = { worked: 'It worked', failed: 'It did not work', notPossible: 'Not possible' };
+type Did = NonNullable<YearRecord['action']>;
+/** What could have ended the other way: an employer, luck or their own staying power decides. The rest is simply done. */
+const COULD_FAIL: ReadonlySet<ActionId> = new Set(['course', 'switch', 'raise', 'fourday', 'remote', 'child', 'together', 'club', 'sport', 'save', 'side', 'hobby']);
+export const resultWords = ({ id, result }: Did): string =>
+  result === 'notPossible' ? 'Not possible' : result === 'failed' ? 'It did not work' : COULD_FAIL.has(id) ? 'It worked' : 'Done';
 
 /** What of a home is theirs in euros, after the loan: savings alone would make whoever sold a flat look richer than whoever kept it. */
 export function inTheHome({ home }: LifeView): string {

@@ -287,11 +287,14 @@ describe('About', () => {
     expect(items[0]).toBe('The research, numbers, headlines and life stories were produced by an AI model (Claude), working from the sources above and written rules, and checked by automatic data tests. Mistakes are still possible.');
     expect(items[1]).toBe('The people in the stories are invented. Each life is drawn from its place\u2019s statistics, and none is a real person.');
     expect(items[2]).toMatch(/^The Reality check compares/);
-    expect(items[3]).toMatch(/^Your 2040 runs entirely in your browser: nothing you enter is stored or sent\.$/);
-    expect(items[4]).toBe('Read aloud uses the voices your browser offers. Some of them work online, so the story text is sent to the browser\u2019s maker to be spoken. A voice you choose is remembered only in this browser.');
-    expect(items[5]).toMatch(/^The map uses OpenFreeMap/);
-    expect(items[6]).toBe('The newest sources are from 2025.');
-    expect(items[7]).toMatch(/^Spotted a wrong number or a broken link\? Report it on GitHub/);
+    expect(items[3]).toBe('Your 2040 runs entirely in your browser: nothing you enter is sent anywhere, unless you pick a voice that works online to read your life aloud.');
+    for (const said of [/only if you press “Save this life on this device”/, /including health and family/, /this browser’s storage/, /Anyone using this browser can open it/, /“Forget the saved life” removes it/]) {
+      expect(items[4]).toMatch(said);
+    }
+    expect(items[5]).toBe('Read aloud uses the voices your browser offers. Some of them work online, so the text being read is sent to the browser\u2019s maker to be spoken. In Your 2040 that text is your life, so only a voice on your device is used there unless you pick one that works online. A voice you choose is remembered only in this browser.');
+    expect(items[6]).toMatch(/^The map uses OpenFreeMap/);
+    expect(items[7]).toBe('The newest sources are from 2025.');
+    expect(items[8]).toMatch(/^Spotted a wrong number or a broken link\? Report it on GitHub/);
     expect(within(honest).getByRole('link', { name: 'Reality check' })).toHaveAttribute('href', '/sim/mini/reality');
     for (const [name, href] of [
       [/^OpenFreeMap/, 'https://openfreemap.org'],

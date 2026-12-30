@@ -1,7 +1,7 @@
 /* One change the reader can make: what it costs and how 100 lives went with and without it, and more on demand. */
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { FutureId } from '../../data/schema';
-import { actionCosts, actionTitle, actionWhy, optionsIn } from '../../life/actions';
+import { actionCosts, actionTitle, actionWhy, cardNotes, optionsIn } from '../../life/actions';
 import { LITTLE } from '../../life/engine';
 import { MATTER_LABELS } from '../../life/meters';
 import { isMove, placeOf, type ActionId } from '../../life/numbers';
@@ -59,6 +59,11 @@ const LEAST_WEALTH = 1000;
 /** What the results of a move leave out. */
 export const NotCounted = () => (
   <p className="change__small">Not counted: reputation, schools, noise, safety, or leaving friends nearby.</p>
+);
+
+/** What else the card says for good: see `cardNotes`. */
+export const Notes = ({ id, of }: { id: ActionId; of: YearOf }) => (
+  <>{cardNotes(id, of.view, of.contexts[of.future]).map((note) => <p key={note} className="change__small">{note}</p>)}</>
 );
 
 const TOGETHER = 'savings and home together, after loans';
@@ -260,6 +265,7 @@ export function SuggestedChange({ suggestion, of }: { suggestion: Suggestion; of
         <p><Costs id={id} of={of} /></p>
         <Trip id={id} of={of} />
         {isMove(id) && <NotCounted />}
+        <Notes id={id} of={of} />
         <Body id={id} of={of} under="h3" answer={{ value: suggestion }} />
       </div>
     </li>
@@ -283,7 +289,12 @@ export function OtherChange({ id, of, under: Heading = 'h4', show }: { id: Actio
         </button>
       </Heading>
       <div id={bodyId} className="change__body" hidden={!open}>
-        {open && <Body id={id} of={of} under={Heading} answer={answer} again={again} />}
+        {open && (
+          <>
+            <Notes id={id} of={of} />
+            <Body id={id} of={of} under={Heading} answer={answer} again={again} />
+          </>
+        )}
       </div>
     </li>
   );

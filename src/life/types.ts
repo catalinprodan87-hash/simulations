@@ -31,12 +31,17 @@ export type Character = {
   /** Own net income a month in euros: pay, or a pension or student income. The middle of the range picked. */
   pay: number;
   partner: boolean;
+  /** The partner's age in 2026, 18 to 100. Left out when not answered: the model then uses the usual age for someone their age. */
+  partnerAge?: number;
   /** Partner's net income a month; 0 without a partner. */
   partnerPay: number;
   /** Ages in 2026 of the children who live with them, 0 to 25, at most 5. */
   children: number[];
-  /** Living parents. Left out when the reader prefers not to say: the model then never mentions them. */
-  parentsAlive?: 0 | 1 | 2;
+  /**
+   * Their living parents and how old they are in 2026; 'unknown' = the usual age for someone their age. A missing parent is not living.
+   * The whole field is left out when the reader prefers not to say: the model then never mentions them.
+   */
+  parents?: { mother?: number | 'unknown'; father?: number | 'unknown' };
   /** The neighbourhood they live in today, or the one most like it. */
   place: PlaceId;
   home: Tenure;
@@ -55,6 +60,38 @@ export type Life = { character: Character; seed: string };
 /** At most one action a year, keyed by year. */
 export type Choices = Partial<Record<Year, ActionId>>;
 
+/** Numbered in the order in which they enter the life, from 1 (children of 2026 from the oldest to the youngest). A number is never given twice. */
+export type PersonId = `partner${number}` | `child${number}` | 'mother' | 'father';
+
+/** Names the reader gave, at most 24 characters each. They never change a number. */
+export type Names = Partial<Record<PersonId, string>>;
+
+/** Someone close to the reader, as they are this year. */
+export type Person = {
+  id: PersonId;
+  role: 'partner' | 'child' | 'mother' | 'father';
+  age: number;
+  /** 'withYou': in the reader's home, wherever that is. 'abroad': outside Romania, but not in the reader's home. */
+  lives: 'withYou' | 'otherParent' | 'own' | 'abroad';
+  /** Left out for a parent below retirement age: nobody was asked, and nothing in the model follows from it. */
+  does?: 'small' | 'kindergarten' | 'school' | 'student' | 'working' | 'out' | 'retired' | 'home';
+  /** Net a month, only for a partner. */
+  pay?: number;
+  /** A partner who fell ill during this life, for long. Their health in 2026 is not asked. */
+  ill?: true;
+  /** A parent who needs daily help, and who gives it. */
+  needsHelp?: 'you' | 'paid' | 'none';
+  /** What a month of their daily help costs the reader's family, once that bill has been shown. */
+  helpCost?: number;
+  /** Entered the life after 2026. */
+  since?: Year;
+  /**
+   * What the reader did not tell and the model filled in: the usual age, what a child of 19 or over does today, or that a parent already
+   * needs daily help today (the last two drawn by luck).
+   */
+  assumed?: ('age' | 'does' | 'needsHelp')[];
+};
+
 /** What the numbers of one year look like from outside the model: plain data for screens, map and tests. */
 export type LifeView = {
   year: Year;
@@ -69,7 +106,7 @@ export type LifeView = {
     pay: number;
     /** Chance (%) of losing the job in the coming year; null when not working. */
     lossRisk: number | null;
-    /** Chance (%) of having work next year; null for a student or a retired person. */
+    /** Chance (%) of having work next year; null for a student or a retired person, and for someone out of work who looks for none while they help a parent. */
     chance?: number | null;
     /** The part of `pay` that is a pension from the countries where they worked abroad; left out when there is none. */
     pensionThere?: number;
@@ -80,7 +117,10 @@ export type LifeView = {
   household: {
     partner: boolean;
     partnerPay: number;
+    /** Ages of the children who live with the reader, grown ones too. */
     children: number[];
+    /** With a partner: the age that counts for having a child. The woman's; the average of the two for another gender. */
+    motherAge?: number;
     /** The part of `partnerPay` that is a pension from abroad; left out when there is none. */
     partnerPensionThere?: number;
   };
@@ -89,6 +129,11 @@ export type LifeView = {
     /** The neighbourhood they live in; while abroad, the one they left and would come back to. */
     place: PlaceId;
     spot: HomeSpot;
+    /**
+     * With tenure 'parents': none of their parents lives any more, and they go on living in the home that was theirs. They pay what running
+     * it costs; it is not counted as theirs, because inheritance is not in the model.
+     */
+    wasParents?: true;
     /** They rent a flat they chose because it is cheaper than the one before. */
     cheaper?: true;
     /** What the flat they own would sell for now, before costs; left out for everyone else. */
@@ -107,12 +152,20 @@ export type LifeView = {
     income: number; home: number; energy: number; living: number; left: number; savings: number;
     /** One-off costs paid on the way into this year (fees, a course, a move). */
     oneOff?: number;
+    /** What becomes of `left`: `back` a month pays back what they owe, and `share` % of the rest is saved. `known`: the share is this life's own; else the one in the middle. */
+    saves: { share: number; known: boolean; back: number };
     /* The parts of `income` besides pay, and the maintenance inside `living`; each is left out when there is none. */
     side?: number;
     maintenanceIn?: number;
     parentsHelp?: number;
     letting?: number;
     maintenanceOut?: number;
+    /** What they pay for a parent's daily help; inside `living` too. */
+    helpPaid?: number;
+    /** What the children who live with them add to basic costs; below zero when grown ones who work pay in more than they cost. Inside `living` too. */
+    childrenCost?: number;
+    /** What they pay for children who study and have a home of their own in Romania; inside `living` too. */
+    studyCost?: number;
   };
   /** Free hours a week. */
   free: number;
@@ -121,14 +174,16 @@ export type LifeView = {
   health: { ill: boolean };
   /** 0 to 100, shown to the reader only as words. */
   levels: { family: number; friends: number; learning: number; safety: number };
+  /** Everyone living who is part of this life: the partner, the children from the oldest to the youngest, the mother, the father. */
+  people: Person[];
 };
 
 /** Where a sentence or a result comes from, for "where does this come from?". */
 export type Ref = { number: LifeNumberId } | { indicator: string; level: 'romania' | 'bucharest' };
 
 export const EVENT_KINDS = [
-  'jobLost', 'jobFound', 'stillOut', 'partnerJobLost', 'partnerJobFound', 'partnerRetired', 'pensionFrozen', 'firstJob', 'retired', 'ill', 'stoppedWork', 'separated', 'metPartner', 'childBorn',
-  'parentDied', 'partnerDied', 'childGrown', 'loanPaid', 'rentJump', 'sideClosed', 'debt', 'action', 'income', 'quiet',
+  'jobLost', 'jobFound', 'stillOut', 'partnerJobLost', 'partnerJobFound', 'partnerStillOut', 'partnerRetired', 'pensionFrozen', 'firstJob', 'retired', 'ill', 'stoppedWork', 'separated', 'metPartner', 'childBorn',
+  'parentDied', 'parentsHome', 'partnerDied', 'childGrown', 'partnerIll', 'schoolStage', 'childStudies', 'childWorks', 'childLeaves', 'childAbroad', 'parentNeedsHelp', 'loanPaid', 'rentJump', 'sideClosed', 'debt', 'balance', 'action', 'income', 'quiet',
 ] as const;
 export type EventKind = (typeof EVENT_KINDS)[number];
 
@@ -139,12 +194,14 @@ export type LifeEvent = {
   /** Play pauses here. */
   turning: boolean;
   refs: Ref[];
+  /** Whom the sentence is about, besides the reader. */
+  who?: PersonId[];
 };
 
 /** One lived year: how it starts, and what happened on the way into it. */
 export type YearRecord = {
   view: LifeView;
-  /** Never empty from 2027 on: a year without news has one 'quiet' event; 'income' stands only beside other news. Empty in 2026. */
+  /** Never empty from 2027 on: a year without news has one 'quiet' event; 'income' stands only beside other news. In 2026 only a parent who already needs help is told. */
   events: LifeEvent[];
   /** What became of the action chosen the year before. */
   action?: { id: ActionId; result: 'worked' | 'failed' | 'notPossible' };
@@ -222,6 +279,8 @@ export type MapInput = {
   view: LifeView;
   /** The same life without any changes, when it differs in home: drawn as a dashed outline. */
   without?: LifeView;
+  /** The names the reader gave to the people close to them. */
+  names?: Names;
   things: CityThing[];
   mood: {
     /** 0 to 1, from fine dust. */
@@ -233,4 +292,37 @@ export type MapInput = {
     /** A blackout news item this year. */
     blackout: boolean;
   };
+};
+
+/** What "And if?" can make happen, in the order in which it is offered: chance events in both directions. */
+export const IF_EVENTS = ['loseJob', 'partnerLosesJob', 'ill', 'partnerIll', 'parentNeedsHelp', 'separate', 'meetPartner', 'partnerDies'] as const;
+export type IfEvent = (typeof IF_EVENTS)[number];
+/** It happens on the way into `year`. */
+export type AndIf = { event: IfEvent; year: Year };
+
+export type IfResult = {
+  /**
+   * Of 100 lives going on from now, those in which it could happen in that year, would not have happened by itself, and that went on into
+   * it. Only these are counted below, so each of them is a life with it beside the same life without it.
+   */
+  lives: number;
+  /** Why the others are not counted, the most frequent first: what stood in the way, or that it happens that year anyway. Adds up to 100 with `lives`. */
+  left: { reason: string; count: number }[];
+  /** For each matter, the middle life with it and without it, each year from the year asked to 2040, of the lives that still go on in both; null where it means nothing. */
+  middle: Partial<Record<Matter, { year: Year; with: number | null; without: number | null }[]>>;
+  /** Over what matters to this person, with it compared with without it, on average over the years from the year asked. Adds up to `lives`, not to 100. */
+  tally: Tally;
+  byMatter: Partial<Record<Matter, Tally>>;
+  /** Average difference in what they own in 2040, in euros, over the lives that reach 2040 in both. */
+  wealth: number;
+  /**
+   * The same, counted: of the `lives` that reach 2040 in both, in how many they own at least €1,000 more or less with it. `parted`: in
+   * how many the couple separates and their home is sold only without it, a large difference in few lives.
+   */
+  owned: { lives: number; more: number; less: number; parted: number };
+  /**
+   * What followed in the lives with it: `count` of `lives`, a number of lives and never a percentage; for how things stand in 2040, `of`
+   * the lives that reach it in both. `without`: in how many of the same lives it holds without the event, where that can be asked.
+   */
+  after: { text: string; count: number; of?: number; without?: number; refs: Ref[] }[];
 };

@@ -7,11 +7,14 @@ import type { Choices, Life, LifeContext, LifeView, Ref } from '../../life/types
 import { numbers, plain } from '../../life/words';
 import { Choose, Legend, NotCounted, OtherChange, SuggestedChange, WhereOf, type YearOf } from './ChangeCard';
 import { questionKey, useSuggestions } from './changeResults';
+import type { AndIfFill } from './AndIf';
 import { and } from './lifeWords';
 import { OwnWords } from './OwnWords';
 import './Suggestions.css';
 
 export type SuggestionsProps = {
+  /** Opens "And if?" for own words that ask what follows if something happens. */
+  onAndIf?: (fill: AndIfFill) => void;
   sim: SimulationData;
   client: LivesClient;
   /** For each future, the same numbers with that future's city. */
@@ -191,7 +194,7 @@ function Other({ option: o, of, under: Heading = 'h4' }: { option: ActionOption;
   return (
     <li className="change change--no">
       <Heading className="change__title">{actionTitle(o.id, of.view)}</Heading>
-      <p>Not possible this year: {o.reason}</p>
+      <p>Not possible this year: {o.reason} {o.saving}</p>
       <WhereOf id={o.id} of={of} refs={o.reasonRefs} />
     </li>
   );

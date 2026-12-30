@@ -9,6 +9,7 @@ import { beginLife, updateSession, useSession } from '../../life/session';
 import type { LifeContext } from '../../life/types';
 import type { FutureId, SimulationData } from '../../data/schema';
 import { YEARS } from '../../data/schema';
+import { SavedLife } from '../SavedLife';
 import { QuestionScreen } from './QuestionScreen';
 import { FutureChoice } from './FutureChoice';
 import { QUESTIONS, answered, asked, toCharacter, type Draft, type QuestionId } from './questions';
@@ -155,13 +156,14 @@ function Welcome({ sim, simId, heading, hasDraft, onCreate, onSurprise, onContin
           Surprise me with a character
         </button>
       </div>
+      <SavedLife simId={simId} futures={sim.manifest.futures} />
       <div className="create__small">
         <p>
           This is a possible life, not a prediction or advice. Good choices can end badly and bad ones well, as often as the
           data says.
         </p>
         <p>You choose where you live from six neighbourhoods, one in each sector.</p>
-        <p>Nothing you enter leaves this page, and it is gone when you close or reload the page.</p>
+        <p>Nothing you enter is sent anywhere. It is gone when you close or reload the page, unless you choose to save the life on this device.</p>
       </div>
     </main>
   );

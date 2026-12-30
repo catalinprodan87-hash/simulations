@@ -73,10 +73,12 @@ describe('the objects of the data', () => {
 });
 
 describe('the labels', () => {
-  it('put home, you, what is new and the home without changes ahead of the stop, and older things behind it', () => {
+  it('put home, you, what is new and the home without changes ahead of the stop, then the people at home, and older things last', () => {
     const things = [aThing('new', { isNew: true }), aThing('old', { headline: { title: '', blurb: '', year: 2039 } })];
     const rank = Object.fromEntries(labelItems(anInput({ things, without: aView() }), { kind: 'metro', name: 'x', at: [0, 0] }).map((i) => [i.id, i.rank]));
     for (const first of ['home', 'you', 'thing-new', 'without']) expect(rank[first]).toBeGreaterThan(rank.work);
-    expect(rank.work).toBeGreaterThan(rank['thing-old']);
+    expect(rank.work).toBeGreaterThan(rank['person-partner1']);
+    expect(rank['person-partner1']).toBeGreaterThan(rank['person-child2']);
+    expect(rank['person-child2']).toBeGreaterThan(rank['thing-old']);
   });
 });

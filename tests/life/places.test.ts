@@ -226,7 +226,7 @@ describe('an owner moves', () => {
 
   it('the flat stays as large: a family home is sold and bought as one, also after the children have left', () => {
     const size = 1 + mid('home.family') / 100;
-    const years = live({ home: 'own', pay: 2500, savings: 30000, age: 48, children: [17] }, calm(), { 2029: 'move-obor' }, 2030);
+    const years = live({ home: 'own', pay: 2500, savings: 30000, age: 48, children: [17] }, calm({ 'grown.leave19to24': 100 }), { 2029: 'move-obor' }, 2030);
     expect(years[3].view.household.children).toEqual([]);
     expect(years[4].view.home.worth).toBeCloseTo(size * mid('price.obor'), 6);
     expect(years[4].view.money.oneOff).toBeCloseTo(fees('titan', 'obor', size), 6);

@@ -555,6 +555,7 @@ describe('the map', () => {
     }));
     expect(amount['Your own income'] + amount['Your partner’s income']).toBe(amount['Comes in']);
     expect(amount['Comes in'] + amount.Housing + amount.Energy + amount['Basic costs']).toBe('Left' in amount ? amount.Left : -amount.Short);
+    expect(screen.getByText(/^Of this, about €\d+ is saved and €[\d,]+ counts as spent on other things\./)).toBeInTheDocument();
     fireEvent.keyDown(screen.getByRole('heading', { name: 'Your home in Titan' }), { key: 'Escape' });
     expect(screen.queryByRole('table')).toBeNull();
     await waitFor(() => expect(button(/^Home/)).toHaveFocus());

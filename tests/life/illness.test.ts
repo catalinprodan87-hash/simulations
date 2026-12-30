@@ -157,7 +157,7 @@ describe('who dies', () => {
 
   it('illness of the player changes nothing in how partners and parents die', () => {
     for (let k = 0; k < 200; k++) {
-      const deaths = [true, false].map((ill) => liveTo({ character: person({ age: 66, work: 'retired', pay: 500, partner: true, partnerPay: 400, parentsAlive: 2, ill }), seed: `q${k}` }, testContext('managed', { ...CALM, 'death.man60to69': 60, 'death.man70to79': 80 }), {}, 2040)
+      const deaths = [true, false].map((ill) => liveTo({ character: person({ age: 66, work: 'retired', pay: 500, partner: true, partnerPay: 400, parents: { mother: 'unknown', father: 'unknown' }, ill }), seed: `q${k}` }, testContext('managed', { ...CALM, 'death.man60to69': 60, 'death.man70to79': 80 }), {}, 2040)
         .flatMap((r) => r.events.filter((e) => e.kind === 'partnerDied' || e.kind === 'parentDied').map((e) => `${r.view.year} ${e.kind}`)));
       expect(deaths[0]).toEqual(deaths[1]);
     }

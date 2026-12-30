@@ -9,12 +9,15 @@ import { fork } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { FUTURE_IDS, LAST_YEAR, YEARS, type FutureId } from '../src/data/schema';
-import { LIFE_NUMBERS, LIFE_NUMBER_IDS, PLACE_IDS, PLACE_NAMES, SECTOR_PEOPLE, isMove, type ActionId, type LifeNumberId, type PlaceId } from '../src/life/numbers';
+import { ACTION_IDS, LIFE_NUMBERS, LIFE_NUMBER_IDS, PLACE_IDS, PLACE_NAMES, SECTOR_PEOPLE, isMove, type ActionId, type LifeNumberId, type PlaceId } from '../src/life/numbers';
 import { newRun } from '../src/life/engine/state';
 import { start, viewOf } from '../src/life/engine/view';
 import { MATTERS, type Character, type LifeContext, type LifeView, type Matter } from '../src/life/types';
 import { usualPrice } from '../src/life/homes';
 import { MATTER_LABELS } from '../src/life/meters';
+import {
+  COST_AGES, PARENT_AGES, PARTNER_BANDS, childYears, emptyFamily, familyMonths, peopleWhoseParentNeedsHelp, type ChildYears, type Family, type FamilyRateId, type ParentAge, type PartnerBand,
+} from './life-family';
 import { TYPICAL, cityPeople } from './life-people';
 import { AGES, RATES, context, emptyDeaths, emptyRates, liveAll, illRatio, testActions, type AgeId, type Deaths, type Lived, type Rate, type RateId, type Tested } from './life-measure';
 
@@ -26,6 +29,9 @@ const keptFrom = (old: string, [from, to]: readonly [string, string]) => `${from
 /** Lives per person for what simply happens; actions are always tried over 100. */
 const LIVES = 30;
 const END = YEARS.length - 1;
+/** Tried apart, by at least this many people whose parent already needs help every day: too few of the 300 have one in 2026. */
+const CARE: readonly ActionId[] = ['care', 'payCare'];
+const CARERS = 100;
 
 const share = <T,>(list: readonly T[], test: (x: T) => boolean) => (list.length === 0 ? NaN : (100 * list.filter(test).length) / list.length);
 const mean = (list: readonly number[]) => list.reduce((a, b) => a + b, 0) / Math.max(1, list.length);
@@ -49,10 +55,16 @@ type Result = {
   tested: Tested[];
   deaths: Deaths;
   pensions: Pensions;
+  family: Family;
+  /** Helping a parent and paying for help, tried by people whose parent already needs it in 2026. */
+  care: { people: number; tested: Tested[] };
   /** In the managed future only: everyone put in each neighbourhood in turn. */
   places?: Record<PlaceId, { now: AtPlace; then: AtPlace }>;
   typical: { left: number[]; saved: number[]; reached: number; actions: Tested[] }[];
 };
+
+/** A child who studies, at home or in a home of their own here: the reader pays towards their costs. */
+const paidStudent = (p: LifeView['people'][number]) => p.role === 'child' && p.does === 'student' && (p.lives === 'withYou' || p.lives === 'own');
 
 const GROUPS: [string, (v: LifeView) => boolean][] = [
   ['Everyone', () => true],
@@ -64,8 +76,10 @@ const GROUPS: [string, (v: LifeView) => boolean][] = [
   ['Rents', (v) => !v.abroad && v.home.tenure === 'rent'],
   ['Pays a home loan', (v) => !v.abroad && v.home.tenure === 'loan'],
   ['Owns without a loan', (v) => !v.abroad && v.home.tenure === 'own'],
-  ['With parents', (v) => !v.abroad && v.home.tenure === 'parents'],
-  ['Alone with children', (v) => !v.household.partner && v.household.children.length > 0],
+  ['With parents, or in the home that was theirs', (v) => !v.abroad && v.home.tenure === 'parents'],
+  ['Alone with children under 19', (v) => !v.household.partner && v.household.children.some((a) => a < 19)],
+  ['With a child who studies', (v) => v.people.some(paidStudent)],
+  ['Alone, with a child who studies', (v) => !v.household.partner && v.people.some(paidStudent)],
   ['Abroad', (v) => v.abroad],
 ];
 
@@ -98,12 +112,13 @@ function factsOf(lived: Lived[], ctx: LifeContext): Record<string, number> {
     births: 10 * share(women.filter(([a]) => isWoman.has(a)), ([, b]) => b.household.children.includes(0)),
     deaths: 10 * share(lived, (l) => l.views.length < 2),
     died: share(lived, (l) => l.views.length <= END),
-    ill55: ill(55, 65), ill65: ill(65, 75), ill75: ill(75, 85), ill85: ill(85, 200),
+    ill55: ill(55, 65), ill65: ill(65, 75), ill75: ill(75, 85), ill85: ill(85, 200), ill45to64: ill(45, 65), ill65on: ill(65, 200),
     paired35: paired(35, 45), paired45: paired(45, 65), paired65: paired(65, 200),
     ownStart: share(first, owns), ownEnd: share(last.filter((v) => !v.abroad), owns), buys: share(tenants, ([, b]) => !b.abroad && owns(b)),
     couldBuy: share(lived.flatMap((l) => l.views.slice(0, -1).map((v, i) => [v, l.couldBuy[i]] as const)).filter(([v]) => !v.abroad && !owns(v)), ([, could]) => could),
     loanMean: mean(lived.flatMap((l) => l.loans)), loanMiddle: middle(lived.flatMap((l) => l.loans)),
-    stillWithParents: share(parents, (l) => l.views[END].home.tenure === 'parents' && !l.views[END].abroad),
+    stillWithParents: share(parents, (l) => l.views[END].home.tenure === 'parents' && !l.views[END].home.wasParents && !l.views[END].abroad),
+    inTheirHome: share(parents, (l) => l.views[END].home.wasParents === true && !l.views[END].abroad),
     abroad: share(last, (v) => v.abroad), leaveWorking: movers((v) => v.work.status !== 'retired'), leaveRetired: movers((v) => v.work.status === 'retired'),
     savedStart: middle(first.map((v) => v.money.savings)), savedEnd: middle(last.map((v) => v.money.savings)), savedMean: mean(last.map((v) => v.money.savings)),
     savedMeanStart: mean(first.map((v) => v.money.savings)),
@@ -168,17 +183,20 @@ function resultOf(future: FutureId): Result {
   const { people } = cityPeople(ctx.numbers);
   const rates = emptyRates();
   const deaths = emptyDeaths();
-  const lived = liveAll(people, ctx, LIVES, rates, deaths);
+  const family = emptyFamily();
+  const lived = liveAll(people, ctx, LIVES, rates, deaths, family);
+  const carers = peopleWhoseParentNeedsHelp(people, ctx, CARERS);
   const [first, last] = [0, END].map((i) => lived.filter((l) => l.views[i]).map((l) => l.views[i]));
   return {
-    future, rates, deaths, facts: factsOf(lived, ctx), pensions: pensionsOf(lived),
+    future, rates, deaths, facts: factsOf(lived, ctx), pensions: pensionsOf(lived), family,
+    care: { people: carers.length, tested: testActions(carers.map((c) => c.character), ctx, CARE, {}, 2026, (k) => carers[k].seed) },
     ...(future === 'managed' ? { places: placesOf(people, ctx) } : {}),
     groups: GROUPS.map(([name, test]) => {
       const [a, b] = [first.filter(test), last.filter(test)];
       return { name, start: share(a, inShort), end: share(b, inShort), startCount: a.length / LIVES, endCount: b.length / LIVES };
     }),
     // Coming back is only possible for someone abroad: tried in 2029 by those who left in 2026.
-    tested: [...testActions(people, ctx), ...testActions(people, ctx, ['back'], { 2026: 'abroad' }, 2029)],
+    tested: [...testActions(people, ctx, ACTION_IDS.filter((id) => !CARE.includes(id))), ...testActions(people, ctx, ['back'], { 2026: 'abroad' }, 2029)],
     typical: TYPICAL.map(({ character }) => {
       const reach = liveAll([character], ctx, 200).filter((l) => l.views[END]).map((l) => l.views[END].money);
       const of = (list: number[]) => [0.1, 0.5, 0.9].map((p) => at(list, p));
@@ -198,7 +216,7 @@ function leansOf(): { base: { short: number; saved: number }; leans: Lean[] } {
   };
   const base = outcome(ctx.numbers);
   // Left out: numbers that money does not depend on, and those of actions nobody takes unasked.
-  const money = (id: LifeNumberId) => !/^(commute|illness\.now|little|family|friends|learning|safety|level|time|illness\.air|act\.(?!course|raise|abroad|back))/.test(id);
+  const money = (id: LifeNumberId) => !/^(commute|illness\.now|little|family|friends|learning|safety|level|time|illness\.air|help|parents|act\.(?!course|raise|abroad|back|care\.stopsWork))/.test(id);
   const leans = LIFE_NUMBER_IDS.filter(money).flatMap((id): Lean[] => {
     const number = ctx.numbers[id];
     if (!number || number.low === number.high) return [];
@@ -216,13 +234,17 @@ const NAMES: Record<FutureId, string> = { 'ai-boom': 'AI boom', fractured: 'Frac
 const ACTIONS: Record<ActionId, string> = {
   course: 'Evening course', switch: 'Safer kind of work', raise: 'Better-paid job', fourday: 'Four-day week', remote: 'Work from home', buy: 'Buy a flat', sell: 'Sell and rent',
   smaller: 'Cheaper flat', moveOut: "Move out of the parents' home", insulate: 'Insulate the flat', child: 'Try for a child', together: 'Evening for family', club: 'Club', sport: 'Exercise', check: 'Health check',
-  save: 'Budget', side: 'Side business', hobby: 'Hobby course', abroad: 'Move abroad', back: 'Come back',
+  save: 'Budget', side: 'Side business', hobby: 'Hobby course', abroad: 'Move abroad', back: 'Come back', care: 'Help a parent', payCare: "Pay for a parent's help",
   'move-aviatiei': 'Move to Aviației', 'move-obor': 'Move to Obor', 'move-titan': 'Move to Titan', 'move-berceni': 'Move to Berceni', 'move-rahova': 'Move to Rahova', 'move-drumul-taberei': 'Move to Drumul Taberei',
 };
 const n0 = (v: number) => (Number.isFinite(v) ? Math.round(v).toLocaleString('en-US') : '–');
 const n1 = (v: number) => (Number.isFinite(v) ? v.toFixed(1) : '–');
 const pct = (v: number) => (Number.isFinite(v) ? `${n0(v)}%` : '–');
 const pct1 = (v: number) => (Number.isFinite(v) ? `${v.toFixed(1)}%` : '–');
+/** The family whose month is shown. */
+const EXAMPLE: Character = {
+  place: 'titan', gender: 'woman', age: 46, work: 'office', pay: 1200, partner: true, partnerAge: 49, partnerPay: 1200, children: [], home: 'rent', savings: 3000, matters: ['money'],
+};
 const euros = (v: number) => `${v <= -5 ? '-' : ''}€${n0(Math.abs(Math.round(v / (Math.abs(v) >= 1000 ? 100 : 10)) * (Math.abs(v) >= 1000 ? 100 : 10)))}`;
 /** Columns after the first hold numbers, unless `text` says they hold words. */
 const table = (head: string[], rows: string[][], text = false) => [head, head.map((_, i) => (i === 0 || text ? '---' : '---:')), ...rows].map((r) => `| ${r.join(' | ')} |`).join('\n');
@@ -255,6 +277,115 @@ const EVENTS: Record<RateId, string> = {
   partner: 'Starts living with a partner (single people)', birth: 'Has a child (couples under 45)',
 };
 
+const FAMILY_EVENTS: Record<FamilyRateId, [what: string, note: string]> = {
+  study: ['Goes on to study (children who turn 19)', 'own estimate for Bucharest'],
+  leave19: ["Leaves the parents' home for any reason, 19 to 24", 'set from the shares at home, below'],
+  leave25: ['the same, 25 to 29', 'the same'],
+  leave30: ['the same, from 30', 'the same'],
+  abroad19: ['Moves abroad, 19 to 29 (children)', 'people of 20 to 29 who left Bucharest, 2020 to 2024'],
+  abroad30: ['the same, from 30', 'as for all adults'],
+  partnerIll: ['Partner falls ill for long (partners who are not)', 'as for the reader'],
+  partnerStops: ['A partner who falls ill stops working (those with a job)', 'as for the reader'],
+  partnerDies: ['Partner dies', 'Eurostat, women and men together'],
+  needStarts: ['Parent starts to need help every day (parents who do not)', 'worked out from the shares, below'],
+  parentDies: ['Parent dies', 'Eurostat, mothers and fathers apart'],
+  careGiven: ['Gives the help (once for each parent who needs it)', 'no figure for Romania'],
+  careStops: ['Care ends a job (once, those with a job)', 'no figure for Romania'],
+  maintenance: ['Maintenance is paid (once for each separation with children)', 'single parents who got it: 18% in 2021, 13% on average since 2015 (OECD)'],
+};
+
+/** Partners, children and parents: what goes in, what happened, and what is known from outside. */
+function familyText(results: Result[], families: Family[], heads: string[], ctx: LifeContext): string {
+  const { numbers } = ctx;
+  const add = (list: { cases: number; expected: number; hits: number }[]) =>
+    list.reduce((a, b) => ({ cases: a.cases + b.cases, expected: a.expected + b.expected, hits: a.hits + b.hits }), { cases: 0, expected: 0, hits: 0 });
+  const total = (of: (f: Family) => number) => families.reduce((a, f) => a + of(f), 0);
+  const each = (show: (v: number) => string, of: (f: Family) => number) => families.map((f) => show(of(f)));
+  const kids = (from: number, to: number, of: keyof ChildYears, notStudying = false) =>
+    each(pct, (f) => {
+      const c = childYears([f], from, to);
+      return (100 * c[of]) / (c.all - (notStudying ? c.student : 0));
+    });
+  const childRows: [string, number, number][] = [...[19, 20, 21, 22, 23, 24].map((a): [string, number, number] => [String(a), a, a]), ['25 to 29', 25, 29], ['30 to 32', 30, 32]];
+  const middleAged = (of: 'parent' | 'needs' | 'cares') => each(pct1, (f) => (100 * f.middleAged[of]) / f.middleAged.all);
+  const illAtEnd = (a: PartnerBand) => each(pct, (f) => (100 * f.partnersAtEnd[a].ill) / f.partnersAtEnd[a].all);
+  const helpNow: Record<ParentAge, string> = {
+    'under 65': '–', '65 to 74': pct1(numbers['help.now65to74'].mid), '75 to 84': pct1(numbers['help.now75to84'].mid), '85 and over': pct1(numbers['help.now85plus'].mid),
+  };
+  const thousand = (hits: number, cases: number) => n1((1000 * hits) / cases);
+  const deathRow = (who: string, r: Rate) => [who, thousand(r.hits, r.cases), thousand(r.expected, r.cases), n0(r.cases)];
+  const [rents, ownsIt] = (['rent', 'own'] as const).map((home) => familyMonths({ ...EXAMPLE, home }, ctx));
+  const partnerOf = (g: 'woman' | 'man') => (['hits', 'other'] as const).map((k) => thousand(total((f) => f.partnerOf[g][k]), total((f) => f.partnerOf[g].cases)));
+  const [ofWomen, men] = partnerOf('woman');
+  const [ofMen, women] = partnerOf('man');
+  /** To the nearest €10, also above €1,000: here the difference between the lines counts. */
+  const tens = (v: number) => `${v <= -5 ? '-' : ''}€${n0(10 * Math.round(Math.abs(v) / 10))}`;
+  const lives = (k: 'needed' | 'helped' | 'jobEnded') => n1((100 * total((f) => f.lives[k])) / total((f) => f.lives.all));
+
+  return `## Partners, children and parents
+
+The people close to those played, in the same ${LIVES} lives each. All three futures together where none is named; the luck is the same in all three, so three times the cases are not three times the proof.
+
+${table(['Event', 'Goes in, of 100', 'Happened', 'Cases', 'The number comes from'], (Object.keys(FAMILY_EVENTS) as FamilyRateId[]).map((id) => {
+    const r = add(families.map((f) => f.rates[id]));
+    return [FAMILY_EVENTS[id][0], n1((100 * r.expected) / r.cases), n1((100 * r.hits) / r.cases), n0(r.cases), FAMILY_EVENTS[id][1]];
+  }))}
+
+A chance is for one year, unless the line says once.
+
+**Children who turned 19 after 2026**, of 100 of that age. "With a parent" is with the reader or with the other parent.
+
+${table(['Age', 'Study', 'Work', 'Neither', 'With a parent', 'A home of their own here', 'Abroad', 'Years counted'], childRows.map(([name, from, to]) => {
+    const c = childYears(families, from, to);
+    return [name, ...[c.student, c.working, c.out, c.home, c.own, c.abroad].map((v) => n0((100 * v) / c.all)), n0(c.all)];
+  }))}
+
+Beside figures from outside. A number of the model was set from those marked *, so they are no separate check.
+
+${table(['', ...heads, 'Known'], [
+    ['Children of 19 to 22 who study', ...kids(19, 22, 'student'), '46% of people of that age in Bucharest-Ilfov were in education (census 2021) *'],
+    ['Children of 20 to 24 who live with a parent', ...kids(20, 24, 'home'), '74% in Romania (survey, 2022 to 2025); 62% of the children of Bucharest-Ilfov (census) *'],
+    ['Children of 25 to 29 who live with a parent', ...kids(25, 29, 'home'), '48% in Romania (survey, 2022 to 2025); 37% of the children of Bucharest-Ilfov (census) *'],
+    ['Children of 30 to 32 who live with a parent', ...kids(30, 32, 'home'), 'at 30 to 34: about 27% (survey); 26% (census) *'],
+    ['Children of 19 to 24 who do not study: with work', ...kids(19, 24, 'working', true), '73% (survey, 2022 to 2025), 88% (census 2021) *'],
+    ['Children of 25 to 29 who do not study: with work', ...kids(25, 29, 'working', true), '88% (survey), 92% (census) *'],
+    ['Children of 25 to 29 who live abroad', ...kids(25, 29, 'abroad'), 'not published'],
+    ['People of 45 to 64 with a living parent, 2027 to 2040', ...middleAged('parent'), 'not found for Romania'],
+    ['People of 45 to 64 with a parent who needs help every day, 2027 to 2040', ...middleAged('needs'), 'not published'],
+    ['People of 45 to 64 who help a parent every week, 2027 to 2040', ...middleAged('cares'), "7.3% care for a relative of any kind at least once a week (Romania's cities, 2019)"],
+    ['Hours a week of those who help and have a job, average', ...each(n1, (f) => f.hours.job / f.hours.jobCases), `half give less than ${numbers['act.care.hoursJob'].mid} (put in)`],
+    ['Hours a week of those who help and have no job, average', ...each(n1, (f) => f.hours.noJob / f.hours.noJobCases), `half give less than ${numbers['act.care.hoursNoJob'].mid} (put in)`],
+    ['Single parents of a child under 18 who get maintenance, 2027 to 2040', ...each(pct, (f) => (100 * f.lone.paid) / f.lone.all), '18% in 2021, 13% on average since 2015 (Romania, OECD) *'],
+    ['Single parents who separated after 2026: with maintenance', ...each(pct, (f) => (100 * f.parted.paid) / f.parted.all), 'the same *'],
+    ['Partners of 2026 with a long illness in 2040, at 45 to 64', ...illAtEnd('45 to 64'), `the people played themselves: ${results.map((r) => pct(r.facts.ill45to64)).join(', ')}`],
+    ['Partners of 2026 with a long illness in 2040, at 65 and over', ...illAtEnd('65 and over'), `the people played themselves: ${results.map((r) => pct(r.facts.ill65on)).join(', ')}`],
+  ])}
+
+**Parents who need help every day**
+
+${table(['Age of the parent', 'Published for the age group', 'Goes in, at the ages lived', 'In the lives', 'Of them, helped by the reader', 'Years counted'], PARENT_AGES.map((a) => {
+    const [all, needs, expected, you] = (['all', 'needs', 'expected', 'you'] as const).map((k) => total((f) => f.parents[a][k]));
+    return [a, helpNow[a], pct1((100 * expected) / all), pct1((100 * needs) / all), pct((100 * you) / needs), n0(all)];
+  }))}
+
+Of 100 lives, ${lives('needed')} have a parent who needs help every day at some time up to 2040, in ${lives('helped')} the reader helps every week, and in ${lives('jobEnded')} that ends a job.
+
+**Deaths**, per 1,000 a year
+
+${table(['Who, by age', 'Died', 'Published for the same years', 'Years counted'], [
+    ...PARENT_AGES.map((a) => deathRow(`Parents, ${a}`, add(families.map((f) => f.parentDeaths[a])))),
+    ...PARTNER_BANDS.map((a) => deathRow(`Partners, ${a}`, add(families.map((f) => f.partnerDeaths[a])))),
+  ])}
+
+Parents who need help every day died ${n1(illRatio(families.flatMap((f) => Object.values(f.parentCells))))} times as often as others of the same age and sex; ${numbers['help.dies'].mid} times is put in. The partner's gender is not asked, so the rate of women and men together is used. Partners of women died ${ofWomen} per 1,000 a year; for men of the same ages ${men} is published. Partners of men died ${ofMen}; for women of the same ages it is ${women}.
+
+**A family's month** in 2026, for a couple with one child in Titan, every number in the middle. "Goes out" is housing, energy and basic costs for all of them.
+
+${table(['The child', 'Adds at home', 'Paid while they study elsewhere', 'Goes out: rents', 'Goes out: owns without a loan'], rents.map((m, i) => [m.step, ...[m.child, m.study, m.out, ownsIt[i].out].map(tens)]))}
+
+In the lives, managed future, an only child costs a month on average, wherever the child lives: ${COST_AGES.map((a) => { const c = results[2].family.childCosts[a]; return `${euros(c.sum / c.cases)} at ${a}`; }).join(', ')}. The dearer rent for a family is not in it.`;
+}
+
 function write(results: Result[], lean: ReturnType<typeof leansOf>, old: string): string {
   const ctx = context('managed');
   const { people, leftOut } = cityPeople(ctx.numbers);
@@ -262,6 +393,12 @@ function write(results: Result[], lean: ReturnType<typeof leansOf>, old: string)
   const sum = (id: RateId) => results.reduce((a, r) => ({ cases: a.cases + r.rates[id].cases, expected: a.expected + r.rates[id].expected, hits: a.hits + r.rates[id].hits }), { cases: 0, expected: 0, hits: 0 });
   const some = (test: (c: Character) => boolean) => pct(share(people, test));
   const heads = results.map((r) => NAMES[r.future]);
+  const gaps = people.flatMap((c) => (c.partnerAge === undefined ? [] : [c.gender === 'man' ? c.age - c.partnerAge : c.partnerAge - c.age]));
+  const livingAt = (from: number, to: number) => {
+    const of = people.filter((c) => c.age >= from && c.age < to);
+    return `${pct(share(of, (c) => c.parents?.mother !== undefined))} / ${pct(share(of, (c) => c.parents?.father !== undefined))}`;
+  };
+  const families = results.map((r) => r.family);
   const byAction = [...new Set(results.flatMap((r) => r.tested.map((t) => t.action)))];
   const managed = results.find((r) => r.future === 'managed')!;
   const ages: [string, (c: Character) => boolean][] = [['18 to 39', (c) => c.age < 40], ['40 to 64', (c) => c.age >= 40 && c.age < 65], ['65 and over', (c) => c.age >= 65]];
@@ -316,8 +453,12 @@ ${table(['Trait', 'Share', 'After'], [
     ['With a job / looking / studying / retired', [some((c) => !['looking', 'student', 'retired'].includes(c.work)), some((c) => c.work === 'looking'), some((c) => c.work === 'student'), some((c) => c.work === 'retired')].join(' / '), 'Eurostat labour survey, 2025'],
     ['Living with a partner', some((c) => c.partner), 'Census 2021'],
     ['Own / pay a loan / rent / with parents', (['own', 'loan', 'rent', 'parents'] as const).map((h) => some((c) => c.home === h)).join(' / '), 'Census 2021; loans are an own estimate'],
-    ['Couples with a child under 19', pct(share(people.filter((c) => c.partner), (c) => c.children.length > 0)), 'own estimate; census 42% with one under 25'],
-    ['Women of 30 to 49 without a partner who live with a child under 19', pct(share(people.filter((c) => c.gender === 'woman' && !c.partner && c.age >= 30 && c.age < 50), (c) => c.children.length > 0)), 'census 27 to 45%, by age, children of any age'],
+    ['Couples with a child under 19', pct(share(people.filter((c) => c.partner), (c) => c.children.some((a) => a < 19))), 'own estimate; census 42% with one under 25'],
+    ['Women of 30 to 49 without a partner who live with a child under 19', pct(share(people.filter((c) => c.gender === 'woman' && !c.partner && c.age >= 30 && c.age < 50), (c) => c.children.some((a) => a < 19))), 'census 27 to 45%, by age, children of any age'],
+    ['Living with a child of 19 to 25', some((c) => c.children.some((a) => a >= 19)), 'own estimate, with the app\'s own rate of leaving home'],
+    ['Couples: the man is older by, average / the woman is older', `${n1(mean(gaps))} years / ${pct(share(gaps, (g) => g < 0))}`, 'the app\'s number for the average; the spread is an own estimate'],
+    ['With a living mother / father, at 18 to 44', livingAt(18, 45), 'own estimate, from death rates; no figure for Romania was found'],
+    ['the same at 45 to 64', livingAt(45, 65), 'the same; at 45 to 49 in the United States 74% / 55%, at 60 to 64 30% / 13% (2014)'],
     ['Average pay of those who work', euros(results[0].facts.pay2026), 'the app\'s pay numbers; INS has €1,398'],
     ['Savings: middle / average', `${euros(results[0].facts.savedStart)} / ${euros(results[0].facts.savedMeanStart)}`, 'survey of 2026, whole country'],
   ], true)}
@@ -351,6 +492,7 @@ ${table(['', ...heads, 'Known'], [
     ['Loan as a share of the price, homes bought with one: average', ...f('loanMean', pct), '63% of the value of the home (new loans, 2026)'],
     ['the same: middle', ...f('loanMiddle', pct), 'not published'],
     ['Lived with parents in 2026 and still do in 2040', ...f('stillWithParents', pct), 'about 10% live with parents at 35 to 44'],
+    ["the same: live in the home that was their parents', none of whom lives any more", ...f('inTheirHome', pct), 'not published'],
     ['Move abroad a year, not retired', ...f('leaveWorking', pct1), '1.5% under 40, 0.8% at 40 to 59'],
     ['Move abroad a year, retired', ...f('leaveRetired', pct1), 'about 0.2%'],
     ['Saved in the first year, middle worker, of income', ...f('savingWorker', pct), '9% not spent (Romania 2020), money later spent on cars and repairs in it'],
@@ -367,6 +509,8 @@ ${table(['Age', 'Ill: died per 1,000', 'Not ill: died per 1,000', 'All', 'Publis
   }))}
 
 All ages: ${per1000(deathsOf(null, AGES), 'hits')} died per 1,000 a year, against ${per1000(deathsOf(null, AGES), 'expected')} published for the same years.
+
+${familyText(results, families, heads, ctx)}
 
 ## Pensions from abroad
 
@@ -443,6 +587,15 @@ ${table(['Action', 'What moves', 'Savings and home'], byAction.map((id) => { con
 By age, managed future:
 
 ${table(['Action', ...ages.map(([name]) => name)], byAction.map((id) => [ACTIONS[id], ...ages.map(([, test]) => three(managed.tested.filter((t) => t.action === id && test(people[t.who]))))]))}
+
+## Care for a parent
+
+Helping a parent every week, or paying for daily help, tried in 2026 by ${managed.care.people} people whose parent already needs help every day: the ${people.length} people, taken again and again with other luck until enough of them have one. Over 100 lives, against the same lives in which nothing is chosen for this parent.
+
+${table(['Choice', 'Possible for', ...heads, 'What moves, managed future', 'Savings and home'], CARE.map((id) => {
+    const of = results.map((r) => r.care.tested.filter((t) => t.action === id));
+    return [ACTIONS[id], n0(of[2].length), ...of.map(three), drivers(of[2]), euros(mean(of[2].map((t) => t.wealth)))];
+  }), true)}
 
 ## Typical people
 

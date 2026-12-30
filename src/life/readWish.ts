@@ -1,8 +1,10 @@
 /*
  * Reads the reader's own words, in English or Romanian, by keywords: which change of the game do they mean? A guess that is
  * wrong is worse than none, so anything unclear gives null, and the screen always shows back what was understood.
+ * `readIf` reads the other kind of question: "what if something happens?".
  */
 import { PLACE_IDS, moveId, type ActionId, type MoveId, type PlaceId } from './numbers';
+import type { IfEvent } from './types';
 
 export const MAX_WISH = 140;
 
@@ -69,6 +71,23 @@ const FIRM = any('business', 'company', 'firm', 'shop', 'store', 'bakery', 'cafe
 const FIRMA = any('afacere', 'afacerea', 'firma', 'magazin', 'cafenea', 'brutarie', 'cofetarie', 'restaurant', 'salon', 'librarie', 'atelier', 'business', 'pfa', 'srl');
 const SAFE_JOB = any('nurse', 'electrician', 'plumber', 'carpenter', 'care worker', 'mechanic');
 const MESERIE = any('asistent medical', 'asistenta medicala', 'electrician', 'instalator', 'tamplar', 'infirmiera', 'mecanic');
+
+const MY_PARENT = `(?:my|our|your) (?:old |elderly )?${any('parents?', 'mother', 'father', 'mum', 'mom', 'dad')}(?! in law)`;
+const PARINTE = any('mama', 'tata', 'tatal', 'parinti', 'parintii', 'parintilor', 'ai mei', 'mamei', 'tatalui');
+/*
+ * What may follow the parent. Anything else makes it someone else's parent ("mama lui Andrei", "my parents' dog") or another wish
+ * ("help my mother move").
+ */
+const CARE_END = `(?= *$| ${any(
+  'every day', 'daily', 'each day', 'myself', 'yourself', 'at home', 'now', 'again', 'from now on', 'more', 'too', 'and', 'because', 'if', 'when',
+)}\\b)`;
+const GRIJA_END = `(?= *$| ${any(
+  'mea', 'meu', 'mei', 'mele', 'zilnic', 'in fiecare zi', 'acasa', 'eu', 'singur', 'singura', 'acum', 'de acum', 'de azi', 'mai mult', 'si', 'pentru ca', 'daca', 'cand',
+)}\\b)`;
+/** Said after paying or hiring, help is someone else's to give. */
+const NOT_HIRED = '(?<!\\b(?:pay|paying|hire|hiring|get|find|platesc|platim|angajez|angajam)\\b.*)';
+/** "O ajut pe mama" is the reader's own help; "o ajut pe mama să vândă" is something else. */
+const AJUT = '(?:(?:o|il|sa|sa l|sa o) )*ajut(?:am)? (?:pe )?';
 
 /* ---------------------------------------------------------------- the changes of the game */
 
@@ -235,6 +254,21 @@ const PHRASES: Record<Exclude<ActionId, MoveId>, RegExp[]> = {
     /\binvat sa (?:cint|pictez|desenez|dansez|gatesc|cos|tricotez)\b/,
     /\b(?:un|imi gasesc un) hobby\b/,
   ],
+  care: [
+    word(NOT_HIRED, '(?<!pay(?:ing)? for (?:\\w+ )?)(?:care|caring) for ', MY_PARENT, CARE_END),
+    word(NOT_HIRED, '(?:look|looking) after ', MY_PARENT, CARE_END),
+    word(NOT_HIRED, '(?:take|taking) care of ', MY_PARENT, CARE_END),
+    word(NOT_HIRED, '(?:help|helping) ', MY_PARENT, CARE_END),
+    word(NOT_HIRED, '(?:ingrijesc|ingrijim|(?:am|avem) grija) (?:de |pe )?', PARINTE, GRIJA_END),
+    word(NOT_HIRED, AJUT, PARINTE, GRIJA_END),
+  ],
+  payCare: [
+    word('pay(?:ing)? for (?:daily |home |professional |a )?(?:help|care|carer|caregiver|nurse) for ', MY_PARENT, CARE_END),
+    word('(?:hire|get|find) (?:a |an )?(?:carer|caregiver|nurse) for ', MY_PARENT, CARE_END),
+    word('(?:pay|paying|hire|hiring|get|find) (?:someone|somebody|a person|a carer|a nurse) to (?:help|look after|take care of|care for) ', MY_PARENT, CARE_END),
+    word('(?:platesc|platim|angajez|angajam) (?:pe cineva|o ingrijitoare|un ingrijitor|o infirmiera|ingrijirea) (?:pentru )?', PARINTE, GRIJA_END),
+    word('(?:platesc|platim|angajez|angajam) (?:pe cineva|o ingrijitoare|un ingrijitor|o infirmiera) (?:sa|care sa) (?:(?:o|il|i|le) )?(?:ajute|ingrijeasca|aiba grija) (?:de |pe )?', PARINTE, GRIJA_END),
+  ],
 };
 
 /** Working out of reach of machines is said with "can't", which is not a no. */
@@ -254,7 +288,8 @@ const UNCLEAR: RegExp[] = [
   word('^(?:(?:i want|i wish|i hope|vreau ca) )?(?:my |our |his |her )(?:', FAMILY, '|friends?|boss|neighbours?|neighbors?|partner|girlfriend|boyfriend|kid|child|ex)(?! and (?:i|me))'),
   word('(?:help|let|make|convince|ask|persuade|tell|for|ajut|conving|las|rog) (?:pe |mi |ma )?(?:my |our )(?:', FAMILY, '|friends?|partner|girlfriend|boyfriend|child)(?= to| sell| buy| move| find| start| have| open| learn)'),
   word('^(?:', FAMILIE, '|prietenul|prietena|iubitul|iubita|seful|sefa|vecinul|vecina)(?: (?:meu|mea|mei|mele|nostru|noastra))?'),
-  word('(?:ajut|conving|las|rog) (?:o |il |i |ii |pe )*', FAMILIE),
+  word('(?:conving|las|rog) (?:o |il |i |ii |pe )*', FAMILIE),
+  word('ajut (?:o |il |i |ii |pe )*', FAMILIE, '(?! *$| (?:mea|meu|mei|mele|zilnic|in fiecare zi|acasa|si)\\b)'),
   // Leaving work is not something the game has.
   /\b(?:quit|resign|retire|demisionez|demisia|pensionez|pensie)\b/,
   // A trip, or for a while.
@@ -344,6 +379,95 @@ export function readWish(text: string, home?: PlaceId): ActionId | null {
   const found = (Object.keys(PHRASES) as (keyof typeof PHRASES)[]).filter((id) => PHRASES[id].some((r) => r.test(leaving)));
   if (to) return found.length === 0 ? moveId(to) : null;
   return found.length === 1 && !(elsewhere && AT_HOME.includes(found[0])) ? found[0] : null;
+}
+
+/* ---------------------------------------------------------------- "what if" */
+
+/** Only words that open like this ask what follows, a plain "if" too, because the whole rest must be one of the events; everything else is a wish or a statement, read by `readWish`. */
+const IF_OPENS = new RegExp(
+  `^(?:${any('(?:and|but|so) what if', 'what if', '(?:and )?what (?:happens|would happen) if', 'and if', 'ce ar fi daca', '(?:si )?ce se (?:intimpla|intampla) daca', 'ce s ar (?:intimpla|intampla) daca', '(?:si |dar )?ce daca', 'si daca', 'dar daca', 'if', 'daca')}) `,
+);
+/** "Dacă ..., ce ar fi?" */
+const IF_CLOSES = /^daca (.+) ce ar fi$/;
+const WHEN = /\b(?:(?:in|din) (20\d\d)|next year|la anul|anul viitor)\b/g;
+
+const PARTNER = `(?:my )?${any('partner', 'wife', 'husband', 'girlfriend', 'boyfriend')}`;
+const PARTENER = `${any('partenerul', 'partenera', 'sotul', 'sotia', 'iubitul', 'iubita')}(?: ${any('meu', 'mea')})?`;
+const I = '(?:i |i am |im |i will |i ill )';
+const JOB = `${any('my job', 'a job', 'the job', 'my work')}`;
+const SLUJBA = any('jobul', 'job ul', 'slujba', 'serviciul', 'locul de munca');
+const LONG = '(?: for a long time| long term)?';
+const FALLS = `${any('falls?', 'gets?', 'becomes?', 'is', 'am')} (?:(?:seriously|very|really|long term) )?${any('ill', 'sick')}${LONG}`;
+const PARENT = `(?:my )?(?:(?:old|elderly) )?${any('mother', 'mum', 'mom', 'father', 'dad', 'parents?')}`;
+const NEEDS = `(?:${any('needs?', 'will need', 'starts? needing', 'starts? to need')}) (?:(?:daily|constant) )?${any('help', 'care')}(?: every day| daily)?`;
+const TOGETHER = '(?: and (?:we )?move in(?: together)?)?';
+
+/** Names of illnesses that last: the model has one kind, a long one that limits daily life. */
+const DISEASE = any(
+  '(?:\\w+ )?cancer', 'leuka?emia', 'diabetes', 'multiple sclerosis', 'parkinsons?(?: disease)?', 'epilepsy', 'arthritis', '(?:a )?(?:heart|kidney|lung|liver) disease', 'a (?:stroke|heart attack|tumou?r)',
+  '(?:a |an )?(?:serious |severe |bad )?(?:chronic|long term|long lasting|serious|severe) (?:illness|disease)',
+);
+const BOALA = any(
+  '(?:un )?cancer(?: \\w+)?', 'leucemie', '(?:un )?diabet(?: zaharat)?', 'scleroza multipla', 'parkinson', 'epilepsie', 'artrita', '(?:un )?(?:avc|infarct|accident vascular(?: cerebral)?)', '(?:o )?tumoare',
+  '(?:o )?boala (?:cronica|grava|lunga|de lunga durata|de (?:inima|rinichi|plamani|ficat))',
+);
+const GETS = '(?:gets?|got|has|have|develops?|(?:(?:is|am|gets?|got) )?diagnosed with|falls? ill with)';
+
+/** The whole of what follows "what if" must be one of these: a word more, and it is another question. */
+const IFS: Record<IfEvent, string[]> = {
+  loseJob: [
+    `${I}(?:lose|lost|am losing) ${JOB}`,
+    `${I}(?:(?:am|get|got|was) )?(?:laid off|fired|made redundant|sacked)`,
+    `(?:(?:imi|mi) )?pierd (?:${SLUJBA}|jobul)`,
+    `(?:raman|as ramane) fara (?:job|serviciu|slujba|loc de munca)`,
+    `(?:sunt|as fi|ajung) (?:concediata?|data? afara)`,
+    `ma (?:concediaza|da afara)`,
+  ],
+  partnerLosesJob: [
+    `${PARTNER} (?:loses|lost) (?:(?:their|his|her|the|a) )?(?:job|work)`,
+    `${PARTNER} (?:(?:is|gets|got) )?(?:laid off|fired|made redundant|sacked)`,
+    `${PARTENER} (?:isi|si) (?:pierde|pierd) (?:${SLUJBA})`,
+    `${PARTENER} (?:ramane|este|e) (?:fara (?:job|serviciu|slujba)|concediata?|data? afara)`,
+  ],
+  ill: [`${I}(?:(?:fall|get|become|am) )(?:(?:seriously|very|really|long term) )?(?:ill|sick)${LONG}`, `ma imbolnavesc(?: grav| rau| pe termen lung| de ${BOALA})?`, `${I}${GETS} ${DISEASE}`, `(?:fac|am|capat) ${BOALA}`, `sunt diagnosticata? cu ${BOALA}`],
+  partnerIll: [`${PARTNER} ${FALLS}`, `${PARTENER} se imbolnaveste(?: grav| rau| de ${BOALA})?`, `se imbolnaveste ${PARTENER}`,
+    `${PARTNER} ${GETS} ${DISEASE}`, `${PARTENER} (?:face|are|capata) ${BOALA}`, `${PARTENER} (?:este|e) diagnosticata? cu ${BOALA}`],
+  parentNeedsHelp: [
+    `${PARENT} ${NEEDS}`,
+    `(?:mama|tata|parintii)(?: (?:mea|meu|mei))? (?:are|au|va avea|vor avea) nevoie de (?:ajutor|ingrijire)(?: zilnica?| in fiecare zi)?`,
+  ],
+  separate: [
+    `(?:we|i|${PARTNER} and i) (?:(?:get )?divorced?|separate|split up|break up)(?: (?:with|from) ${PARTNER})?`,
+    `${PARTNER} (?:leaves me|divorces me)`,
+    `(?:ne despartim|divortez|divortam)(?: de ${PARTENER})?`,
+    `ma despart(?: de ${PARTENER})?`,
+    `(?:ma paraseste ${PARTENER}|${PARTENER} ma paraseste)`,
+  ],
+  meetPartner: [
+    `i (?:meet|met) (?:someone|somebody)${TOGETHER}`,
+    `i (?:find|meet|get) (?:a )?(?:new )?(?:partner|girlfriend|boyfriend)${TOGETHER}`,
+    `i move in with (?:someone|somebody)`,
+    `(?:cunosc|intilnesc|intalnesc) pe cineva(?: si ne mutam(?: impreuna)?)?`,
+    `(?:imi )?gasesc (?:(?:un|o) )?(?:nou |noua )?(?:partenera?|iubita?)`,
+    `ma mut cu cineva`,
+  ],
+  partnerDies: [`${PARTNER} (?:dies|passes away)`, `(?:(?:imi|mi) )?moare ${PARTENER}`, `${PARTENER} moare`],
+};
+const IF_PATTERNS = (Object.keys(IFS) as IfEvent[]).map((event) => [event, new RegExp(`^${any(...IFS[event])}$`)] as const);
+
+/** "What if I lose my job in 2030?": the event asked about, and the year if one is said. `now`: the year being lived. */
+export function readIf(text: string, now: number): { event: IfEvent; year?: number } | null {
+  if (text.trim().length > MAX_WISH || soundsLikeHarm(text)) return null;
+  const all = plainWords(text);
+  const when = [...all.matchAll(WHEN)];
+  if (when.length > 1) return null;
+  const words = all.replace(WHEN, ' ').replace(/ +/g, ' ').trim();
+  const rest = IF_CLOSES.exec(words)?.[1] ?? (IF_OPENS.test(words) ? words.replace(IF_OPENS, '') : undefined);
+  if (!rest) return null;
+  const found = IF_PATTERNS.filter(([, pattern]) => pattern.test(rest));
+  if (found.length !== 1) return null;
+  const year = when.length === 0 ? undefined : when[0][1] ? Number(when[0][1]) : now + 1;
+  return { event: found[0][0], ...(year === undefined ? {} : { year }) };
 }
 
 /* ---------------------------------------------------------------- words about harm */

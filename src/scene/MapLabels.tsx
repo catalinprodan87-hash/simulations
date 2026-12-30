@@ -1,8 +1,8 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
-import type { CityThing } from '../life/types';
+import type { CityThing, PersonId } from '../life/types';
 import { freeArea, type Size } from './camera';
-import { placeLabels, type LabelBox, type PlacedLabel, type Rect } from './labels';
-import type { LabelItem } from './items';
+import { lineStart, placeLabels, type LabelBox, type PlacedLabel, type Rect } from './labels';
+import { press, type LabelItem } from './items';
 import type { Insets } from './props';
 
 export type LabelFrame = { size: Size; insets: Insets; anchors: Map<string, { x: number; y: number; ahead?: boolean }>; people: Rect | null };
@@ -15,6 +15,7 @@ type Props = {
   tools?: { closer(): void; further(): void; turn(): void };
   onThing: (thing: CityThing) => void;
   onHome: () => void;
+  onPerson: (id: PersonId) => void;
 };
 
 /** The buttons for moving the map only show where there is room; with the keyboard they can always be reached. */
@@ -25,13 +26,14 @@ const rectOf = (el: HTMLElement | null, origin: DOMRect): Rect | null => {
   const r = el.getBoundingClientRect();
   return { left: r.left - origin.left, top: r.top - origin.top, right: r.right - origin.left, bottom: r.bottom - origin.top };
 };
+const isButton = ({ kind }: LabelItem) => kind === 'home' || kind === 'thing' || kind === 'person';
 const textOf = (item: LabelItem) => (item.thing?.isNew ? `New: ${item.text}` : item.text);
 
 /**
  * The labels on the map, as ordinary buttons and words in the page. The map tells where each one belongs (place);
  * those without room are listed behind the "+n more" button, so every one can be reached.
  */
-export const MapLabels = forwardRef<LabelsHandle, Props>(function MapLabels({ items, attribution, tools, onThing, onHome }, ref) {
+export const MapLabels = forwardRef<LabelsHandle, Props>(function MapLabels({ items, attribution, tools, onThing, onHome, onPerson }, ref) {
   const root = useRef<HTMLDivElement>(null);
   const credit = useRef<HTMLParagraphElement>(null);
   const more = useRef<HTMLButtonElement>(null);
@@ -61,6 +63,7 @@ export const MapLabels = forwardRef<LabelsHandle, Props>(function MapLabels({ it
     for (const item of items) {
       const el = els.current.get(item.id);
       const at = next.anchors.get(item.id);
+      if (el && !at) el.style.visibility = 'hidden';
       if (!el || !at) continue;
       let size = sizes.current.get(item.id);
       if (!size) {
@@ -70,7 +73,7 @@ export const MapLabels = forwardRef<LabelsHandle, Props>(function MapLabels({ it
       }
       // The label that has the keyboard focus stays where it can be seen.
       const focused = el.contains(document.activeElement);
-      boxes.push({ id: item.id, x: at.x, y: at.y, ahead: at.ahead, ...size, rank: focused ? 99 : item.rank, keep: item.keep || focused });
+      boxes.push({ id: item.id, x: at.x, y: at.y, ahead: at.ahead, ...size, rank: focused ? 99 : item.rank, keep: item.keep || focused, yields: item.kind === 'work', ...(item.kind === 'person' && next.people ? { group: next.people } : {}) });
     }
     const taken = [credit.current, more.current, toolbox.current?.dataset.tucked === 'true' ? null : toolbox.current].flatMap((el) => rectOf(el, origin) ?? []);
     const inner = { left: area.left + 6, top: area.top + 6, right: area.right - 6, bottom: area.bottom - 6 };
@@ -87,7 +90,17 @@ export const MapLabels = forwardRef<LabelsHandle, Props>(function MapLabels({ it
       el.style.visibility = 'inherit';
       el.style.transform = `translate(${Math.round(at.left)}px, ${Math.round(at.top)}px)`;
       // A thin line down to the object when the label sits higher than its usual place.
-      const over = at.towards === undefined && b.x > at.left + 8 && b.x < at.left + b.w - 8 && b.y >= at.top + b.h - 2;
+      const line = b.group && at.towards === undefined;
+      el.toggleAttribute('data-line', !!line);
+      if (line) {
+        const from = lineStart({ left: at.left, top: at.top, right: at.left + b.w, bottom: at.top + b.h }, b.x, b.y);
+        const [dx, dy] = [b.x - from.x, b.y - from.y];
+        el.style.setProperty('--line-x', `${Math.round(from.x - at.left)}px`);
+        el.style.setProperty('--line-y', `${Math.round(from.y - at.top)}px`);
+        el.style.setProperty('--line-long', `${Math.round(Math.hypot(dx, dy))}px`);
+        el.style.setProperty('--line-turn', `${Math.round((Math.atan2(dy, dx) * 180) / Math.PI)}deg`);
+      }
+      const over = !line && at.towards === undefined && b.x > at.left + 8 && b.x < at.left + b.w - 8 && b.y >= at.top + b.h - 2;
       const stem = over ? Math.max(0, b.y - (at.top + b.h)) : 0;
       el.toggleAttribute('data-over', over);
       el.style.setProperty('--stem', `${Math.round(stem)}px`);
@@ -102,7 +115,8 @@ export const MapLabels = forwardRef<LabelsHandle, Props>(function MapLabels({ it
       grew = true;
     }
     if (grew && !again) return place(next, true);
-    const buttons = result.hidden.filter((id) => items.some((i) => i.id === id && i.kind === 'thing'));
+    // Whoever has no figure on the map is in the list too.
+    const buttons = items.filter((i) => isButton(i) && i.kind !== 'home' && !result.shown.has(i.id)).map((i) => i.id);
     setHidden((old) => (old.length === buttons.length && old.every((id, i) => id === buttons[i]) ? old : buttons));
   }, [items]);
 
@@ -155,15 +169,16 @@ export const MapLabels = forwardRef<LabelsHandle, Props>(function MapLabels({ it
     if (el) els.current.set(id, el);
     else els.current.delete(id);
   };
-  const buttons = items.filter((i) => i.kind === 'home' || i.kind === 'thing');
-  const words = items.filter((i) => i.kind !== 'home' && i.kind !== 'thing');
+  const on = { onThing, onHome, onPerson };
+  const buttons = items.filter(isButton);
+  const words = items.filter((i) => !isButton(i));
 
   return (
     <div className="maplabels" ref={root}>
       <ul className="maplabels__list" aria-label="On the map" role="list">
         {buttons.map((item) => (
           <li key={item.id} ref={keep(item.id)} className="maplabel" data-kind={item.kind} data-new={item.thing?.isNew || undefined}>
-            <button type="button" className="maplabel__hit" onClick={() => (item.thing ? onThing(item.thing) : onHome())}>
+            <button type="button" className="maplabel__hit" onClick={() => press(item, on)}>
               <span className="maplabel__pill">
                 {item.thing?.isNew && <b>New:</b>}{item.thing?.isNew && ' '}
                 <span>{item.text}</span>
@@ -206,7 +221,7 @@ export const MapLabels = forwardRef<LabelsHandle, Props>(function MapLabels({ it
             {listed.map((item) => (
               <button key={item.id} type="button" onClick={() => {
                 close();
-                if (item.thing) onThing(item.thing);
+                press(item, on);
               }}>
                 {textOf(item)}
               </button>

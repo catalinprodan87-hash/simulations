@@ -25,7 +25,7 @@ describe('the 100 lives after some years', () => {
         const age = 18 + Math.floor(u('age') * 60);
         const work = age < 25 && u('student') < 0.6 ? 'student' as const : age >= 66 ? 'retired' as const : u('out') < 0.15 ? 'looking' as const : 'office' as const;
         const character = person({ age, work, pay: u('poor') < 0.4 ? 250 : 400 + u('pay') * 2500, savings: u('none') < 0.5 ? Math.floor(u('few') * 900) : u('savings') * 90_000, home: TENURES[k % 4], place: PLACE_IDS[k % 6],
-          partner: k % 3 === 0, partnerPay: k % 3 ? 0 : 900, children: age > 25 && k % 4 === 0 ? [6] : [], ill: k % 5 === 0 ? true : undefined });
+          partner: k % 3 === 0, partnerPay: k % 3 ? 0 : 900, children: age > 25 && k % 4 === 0 ? [6] : [], ill: k % 5 === 0 ? true : undefined, ...(k % 7 === 0 && age < 70 ? { parents: { mother: 82, father: 'unknown' as const } } : {}) });
         const year = (2027 + Math.floor(u('year') * 12)) as Year;
         const choices: Choices = {};
         // Side businesses, budgets, life abroad and insulation are what differs between people.

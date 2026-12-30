@@ -9,21 +9,23 @@ import { createLivesClient, type LivesClient } from '../../life/livesClient';
 import { liveTo } from '../../life/engine';
 import { isMove, placeOf, type MoveId, type PlaceId } from '../../life/numbers';
 import type { LifeSession } from '../../life/session';
-import type { CityThing, Life, YearRecord } from '../../life/types';
+import type { CityThing, Life, PersonId, YearRecord } from '../../life/types';
 import { mapInput } from '../../scene/mapInput';
 import type { Insets } from '../../scene/props';
+import { AndIfView, type AndIfFill } from './AndIf';
 import { useMedia } from '../media';
 import { futureTone } from '../tone';
 import { CityView } from './CityView';
 import { EndScreen } from './EndScreen';
 import type { Loaded } from './LifeScreen';
 import { MapStage } from './MapStage';
+import type { Aloud } from './ReadAloud';
 import { Where, type WhereAsked } from './Where';
 import { YearScreen } from './YearScreen';
 import './Game.css';
 
 /** What was tapped on the map. */
-export type Opened = { thing: CityThing } | 'home';
+export type Opened = { thing: CityThing } | { person: PersonId } | 'home';
 
 export type ScreenProps = Loaded & {
   simId: string;
@@ -38,9 +40,14 @@ export type ScreenProps = Loaded & {
   without: YearRecord[];
   opened?: Opened;
   onClose: () => void;
+  /** Opens the card of someone close. */
+  onPerson: (id: PersonId) => void;
   onWhere: (asked: WhereAsked) => void;
   /** Opens the map of the whole city. */
   onCity: () => void;
+  /** Opens "And if?", filled in as far as the reader's own words said. */
+  onAndIf: (fill?: AndIfFill) => void;
+  aloud: Aloud;
 };
 
 /** A move picked on the map of the city: its card is shown among the changes of that year. */
@@ -95,14 +102,17 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
   const [covered, setCovered] = useState(false);
   const beside = useMedia('(min-width: 768px)');
   const onClose = useCallback(() => setOpened(undefined), []);
+  const onPerson = useCallback((person: PersonId) => setOpened({ person }), []);
+  // Read aloud stays on from year to year and on 2040, until the reader leaves the life.
+  const aloud = useState(false);
   // Another year has other things on its map.
   useEffect(() => setOpened(undefined), [shown, life, future]);
 
   const at = shown - FIRST_YEAR;
   const tone = futureTone(sim.manifest.futures, future);
   const input = useMemo(
-    () => mapInput({ sim, things: bundle.things, tone, future, view: records[at].view, ...(changed ? { without: without[at].view } : {}) }),
-    [sim, bundle.things, tone, future, records, without, changed, at],
+    () => mapInput({ sim, things: bundle.things, tone, future, names: session.names, view: records[at].view, ...(changed ? { without: without[at].view } : {}) }),
+    [sim, bundle.things, tone, future, session.names, records, without, changed, at],
   );
   // The neighbourhood they live in that year; abroad, the one they left.
   const home = input.view.home.place;
@@ -117,15 +127,19 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
   }, [simId, next]);
 
   const [city, setCity] = useState(false);
+  const [andIf, setAndIf] = useState<AndIfFill>();
+  const onAndIf = useCallback((fill: AndIfFill = {}) => setAndIf(fill), []);
+  // It belongs to the life and the year it was opened in.
+  useEffect(() => setAndIf(undefined), [shown, stage, life, future]);
   const [sent, setSent] = useState<Shown>();
   // It has been shown: coming back to the page later must not go there again.
   useEffect(() => setSent(undefined), [opened, shown, life, future]);
-  const focus = useMemo(() => (opened && opened !== 'home' ? { thing: opened.thing.id } : ('home' as const)), [opened]);
+  const focus = useMemo(() => (typeof opened === 'object' && 'thing' in opened ? { thing: opened.thing.id } : ('home' as const)), [opened]);
 
-  const screen: ScreenProps = { simId, sim, bundle, contexts, life, future, session, heading, client, records, without, opened, onClose, onWhere: setWhere, onCity: () => setCity(true) };
+  const screen: ScreenProps = { simId, sim, bundle, contexts, life, future, session, heading, client, records, without, opened, onClose, onPerson, onWhere: setWhere, onCity: () => setCity(true), onAndIf, aloud };
   return (
     <main className={`game${end ? ' game--end' : ''}`} data-tone={tone}>
-      {end ? <EndScreen {...screen} /> : <YearScreen {...screen} asking={where !== undefined || city} show={sent} onInsets={setInsets} onCover={setCovered} />}
+      {end ? <EndScreen {...screen} /> : <YearScreen {...screen} asking={where !== undefined || city || andIf !== undefined} show={sent} onInsets={setInsets} onCover={setCovered} />}
       <div className="game__map" key="map" {...(covered && !end ? { inert: '' } : {})}>
         <MapStage
           home={home}
@@ -137,6 +151,7 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
           focus={focus}
           onThing={(thing) => setOpened({ thing })}
           onHome={() => setOpened('home')}
+          onPerson={onPerson}
         />
       </div>
       {city && (
@@ -148,6 +163,14 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
             setSent({ id, year: shown });
           }}
           onClose={() => setCity(false)}
+        />
+      )}
+      {andIf && client && (
+        <AndIfView
+          sim={sim} client={client} contexts={contexts} life={life} future={future} choices={choices} fill={andIf}
+          // From 2040 the 100 lives go on from 2026, and the reader's own life with it can be shown.
+          now={end ? FIRST_YEAR : year} own={end ? records : undefined} names={session.names} lived={(end ? records.slice(0, 1) : records).map((r) => r.view)}
+          onWhere={setWhere} onClose={() => setAndIf(undefined)}
         />
       )}
       {where && <Where {...where} sim={sim} numbers={ctx.numbers} future={future} year={shown} onClose={() => setWhere(undefined)} />}

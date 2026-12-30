@@ -11,6 +11,7 @@ import { step } from '../../src/life/engine/step';
 import { start, viewOf } from '../../src/life/engine/view';
 import { moneyOf } from '../../src/life/engine/money';
 import { describe as describeMeter, score } from '../../src/life/meters';
+import type { ActionId } from '../../src/life/numbers';
 import type { Character, Choices, LifeContext, YearRecord } from '../../src/life/types';
 import { CALM, TEST_VALUES, flatContext, person, testContext } from './testNumbers';
 
@@ -342,10 +343,10 @@ describe('living with parents, and costs that cannot be paid', () => {
   it('the sentence never says that more is missing than the basic costs, and the shortage stays visible', () => {
     const years = live({ pay: 0, work: 'looking', homePay: 1500, savings: 0 }, calm({ 'jobFind.year': 0, 'jobFind.later': 0, 'cost.adult': 380 }));
     const told = texts(years).filter((t) => t.includes('basic costs'));
-    expect(told[0]).toBe('What comes in is not enough: nothing is left for basic costs of about €380 a month.');
+    expect(told[0]).toBe('Over the last year what came in was not enough: nothing was left for basic costs of about €380 a month.');
     years.forEach((r) => expect(r.view.money.left).toBeLessThan(-1800));
     const less = texts(live({ pay: 1000, savings: 0, homePay: 700 }, calm({ 'loan.debtLimit': 0, 'cost.adult': 380, 'cost.energy': 100 }))).filter((t) => t.includes('basic costs'));
-    expect(less).toEqual(['What comes in is not enough: you live on about €180 a month less than basic costs.']);
+    expect(less).toEqual(['Over the last year what came in was not enough: you lived on about €180 a month less than basic costs.']);
   });
 });
 
@@ -415,6 +416,20 @@ describe('smaller rules', () => {
     expect(near.join()).not.toContain('€0');
   });
 
+  it('a refusal for lack of savings says what becomes of the money left each month: the usual share, then the own one', () => {
+    const saving = (choices: Choices, year: Year, id: ActionId, over: Partial<Character>, share = 6) =>
+      optionsIn({ character: person({ savings: 0, ...over }), seed: 'x' }, calm({ 'cost.savedShare': share }), choices, year).find((o) => o.id === id)!;
+    const rest = 'of what is left each month is saved, and the rest counts as spent on other things.';
+    expect(saving({}, 2026, 'buy', { pay: 3000 })).toMatchObject({ possible: false, saving: `In the middle, 6% ${rest}` });
+    expect(saving({}, 2028, 'buy', { pay: 3000 })).toMatchObject({ possible: false, saving: `About 6% ${rest}` });
+    expect(saving({}, 2028, 'buy', { pay: 3000 }, 0)).toMatchObject({ saving: 'None of what is left each month is saved: it counts as spent on other things.' });
+    // Other reasons have nothing to do with savings.
+    expect(saving({}, 2026, 'sell', { pay: 3000 })).not.toHaveProperty('saving');
+    // The news of the year says only why it was not possible.
+    const [, year] = live({ savings: 0, pay: 3000 }, calm(), { 2026: 'buy' }, 2027);
+    expect(year.events.find((e) => e.kind === 'action')!.text).toMatch(/and have no savings\.$/);
+  });
+
   it('a choice that was not possible names its year and stops the play', () => {
     const [, , year] = live({ home: 'rent' }, calm(), { 2027: 'sell' }, 2028);
     expect(year.events).toEqual([expect.objectContaining({ kind: 'action', turning: true, text: 'What you chose in 2027 was not possible: you need to own your home first.' })]);
@@ -432,8 +447,8 @@ describe('smaller rules', () => {
   it('debt is told in one correct sentence', () => {
     const told = [500, 900].flatMap((homePay) => live({ work: 'services', pay: 500, savings: 0, homePay }, calm(), {}, 2030)).flatMap((r) => r.events.filter((e) => e.kind === 'debt').map((e) => e.text));
     expect(told).toHaveLength(2);
-    expect(told[0]).toMatch(/^What comes in is not enough: you live on about €[\d,]+ a month less than basic costs, and you owe about €[\d,]+\.$/);
-    expect(told[1]).toMatch(/^What comes in is not enough: nothing is left for basic costs of about €[\d,]+ a month, and you owe about €[\d,]+\.$/);
+    expect(told[0]).toMatch(/^Over the last year what came in was not enough: you lived on about €[\d,]+ a month less than basic costs, and you now owe about €[\d,]+\.$/);
+    expect(told[1]).toMatch(/^Over the last year what came in was not enough: nothing was left for basic costs of about €[\d,]+ a month, and you now owe about €[\d,]+\.$/);
   });
 
   it('full-time pay never falls below the minimum wage, which grows with average pay', () => {
@@ -470,20 +485,23 @@ describe('smaller rules', () => {
   });
 
   it('someone past retirement age is not told that they reach it', () => {
-    const told = texts(live({ age: 70, pay: 1000 }, calm(), {}, 2027));
-    expect(told).toEqual(['You are past retirement age, and in this model your working life ends now, with a pension of about €450 a month.']);
-    expect(texts(live({ age: 64, gender: 'man', pay: 1000 }, calm(), {}, 2027))).toEqual(['You reach retirement age, and your pension is about €450 a month.']);
+    const told = texts(live({ age: 70, pay: 2400 }, calm(), {}, 2027));
+    expect(told).toEqual(['You are past retirement age, and in this model your working life ends now, with a pension of about €1,080 a month.']);
+    expect(texts(live({ age: 64, gender: 'man', pay: 2400 }, calm(), {}, 2027))).toEqual(['You reach retirement age, and your pension is about €1,080 a month.']);
   });
 
   it('the reason why a man of 45 cannot try for a child names the rule about his partner', () => {
     const c = { partner: true, partnerPay: 800, age: 45 };
-    expect(reason({ ...c, gender: 'man' }, 'child')).toBe('In this model your partner is as old as you, and a child needs a mother under 45.');
+    expect(reason({ ...c, gender: 'man' }, 'child')).toBe('In this model a child needs a mother under 45, and your partner is counted as 45.');
+    expect(reason({ ...c, gender: 'man', partnerAge: 46 }, 'child')).toBe('In this model a child needs a mother under 45, and your partner is 46.');
+    expect(reason({ ...c, gender: 'man', partnerAge: 44 }, 'child')).toBeUndefined();
+    expect(reason({ ...c, gender: 'other', partnerAge: 47 }, 'child')).toBe('In this model a child needs a mother under 45, and for the two of you the average of your ages counts.');
     expect(reason(c, 'child')).toBe('In this model it needs an age under 45.');
   });
 
   it('parents of 90 and over die at their own rate', () => {
     const ctx = calm({ 'parents.motherOlder': 30, 'parents.fatherOlder': 30, 'death.woman90plus': 300, 'death.man90plus': 300 });
-    const gone = (age: number) => seeds(1500).filter((seed) => texts(live({ age, parentsAlive: 1 }, ctx, {}, 2027, seed)).includes('Your parent dies.')).length;
+    const gone = (age: number) => seeds(1500).filter((seed) => texts(live({ age, parents: { mother: 'unknown' } }, ctx, {}, 2027, seed)).includes('Your mother dies.')).length;
     expect(gone(59)).toBe(0);
     near(gone(60), 1500, 0.3);
   });
@@ -508,7 +526,7 @@ describe('the parts of a month in the view', () => {
     const { view, money } = at({ pay: 1000, home: 'own' }, (s) => {
       s.side = true;
       s.abroad = true;
-      s.kids = [{ age: 5, ours: false, ex: 1000 }];
+      s.kids = [{ n: 1, born: 0, age: 5, ours: false, ex: 1000, owed: false, there: false }];
     });
     expect(view.side).toBe(money.side);
     expect(view.maintenanceIn).toBeCloseTo(200, 6);
@@ -521,7 +539,7 @@ describe('the parts of a month in the view', () => {
     expect(student.view.parentsHelp).toBeCloseTo(student.view.income, 6);
     expect(student.view).not.toHaveProperty('maintenanceIn');
 
-    const away = at({ pay: 1000 }, (s) => void (s.away = [5]));
+    const away = at({ pay: 1000 }, (s) => void (s.away = [{ n: 1, born: 0, age: 5, ours: false, ex: 0, owed: true, there: false }]));
     expect(away.view.maintenanceOut).toBeCloseTo(200, 6);
     expect(away.view.living).toBeCloseTo(away.money.basics + 200, 6);
   });

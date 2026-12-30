@@ -3,8 +3,10 @@
  * reader answered themselves. `lived` holds every year from 2026 to the one on show.
  */
 import { PLACE_NAMES, type LifeNumberId, type PlaceId } from '../../life/numbers';
-import type { Character, LifeView, Matter, Ref } from '../../life/types';
+import type { Character, LifeView, Matter, Person, Ref } from '../../life/types';
 import { illnessId } from '../../life/engine/chances';
+import { careHoursId } from '../../life/engine/money';
+import { CHILD_GROWN } from '../../life/engine/state';
 import { city, eur, numbers } from '../../life/words';
 import { pensionsFromAbroad } from './lifeWords';
 
@@ -51,8 +53,8 @@ function soldIn(lived: LifeView[]): PlaceId[] {
 /** What housing and energy cost a month. */
 function housing(lived: LifeView[], c: Character): Traced {
   const view = lived[lived.length - 1];
-  const { abroad, home: { tenure, cheaper }, household: { children } } = view;
-  if (tenure === 'parents' && !abroad) return { refs: numbers('cost.withParents'), lines: [] };
+  const { abroad, home: { tenure, cheaper, wasParents }, household: { children } } = view;
+  if (tenure === 'parents' && !wasParents && !abroad) return { refs: numbers('cost.withParents'), lines: [] };
   const own = ownAnswer(lived, c);
   const owner = tenure === 'own' || tenure === 'loan';
   const today = firstLoan(lived, c);
@@ -65,7 +67,7 @@ function housing(lived: LifeView[], c: Character): Traced {
       ...ids(tenure === 'rent' && !abroad && cheaper === true, 'act.smaller.rent'),
       ...ids(tenure === 'loan' && !own, `price.${view.home.place}`, 'loan.rate', ...(today ? (['loan.leftToday', 'loan.yearsLeft'] as const) : (['loan.deposit', 'loan.years', ...sold.map((p) => `price.${p}` as const), ...when<LifeNumberId>(sold.length > 0, 'home.sellFees', 'home.buyFees')] as const))),
       ...ids(tenure === 'loan', 'cost.inflation'),
-      ...ids(owner, 'cost.ownHome'),
+      ...ids(owner || wasParents === true, 'cost.ownHome'),
       ...ids(abroad, 'act.abroad.rent', ...when<LifeNumberId>(owner, 'act.abroad.letFlat', `rent.${view.home.place}`)),
       ...ids(true, 'cost.energy'),
       // Rents and energy abroad stay as they are in 2026.
@@ -84,12 +86,13 @@ export function moneyRefs(lived: LifeView[], c: Character): Traced {
   const { partner, children, partnerPensionThere } = view.household;
   const { abroad } = view;
   const here = status === 'working' && !abroad;
-  const withParents = view.home.tenure === 'parents' && !abroad;
+  const withParents = view.home.tenure === 'parents' && !view.home.wasParents && !abroad;
   const home = housing(lived, c);
   // Stopped by an illness: a pension before its time, with the years here only. What was earned abroad waits for retirement age.
   const stopped = status === 'out' && chance === 0;
   const workedThere = lived.some((v) => v.abroad && v.work.status === 'working');
   const fromAbroad = pensionsFromAbroad(view);
+  const grown = (does: Person['does']) => view.people.some((p) => p.role === 'child' && p.age >= CHILD_GROWN && p.lives === 'withYou' && p.does === does);
   return {
     lines: [
       ...home.lines,
@@ -105,9 +108,13 @@ export function moneyRefs(lived: LifeView[], c: Character): Traced {
       ...ids(!!pensionThere || !!partnerPensionThere, 'pay.pensionYearAbroad', 'act.abroad.typicalPay'),
       ...ids(side, 'act.side.income'),
       ...home.refs,
-      ...ids(!withParents || children.length > 0, 'cost.adult'),
-      ...ids(partner && !withParents, 'cost.secondAdult'),
-      ...ids(children.length > 0, 'cost.child'),
+      ...ids(!withParents || children.length > 0 || !!view.money.studyCost, 'cost.adult'),
+      ...ids((partner && !withParents) || grown('out'), 'cost.secondAdult'),
+      ...ids(children.some((k) => k < CHILD_GROWN), 'cost.child'),
+      ...ids(grown('student'), 'grown.studyCost'),
+      ...ids(!!view.money.studyCost, 'grown.studyCostAway'),
+      ...ids(grown('working'), 'grown.homeCost'),
+      ...ids(!!view.money.helpPaid, 'act.payCare.cost'),
       ...ids(abroad, 'act.abroad.living'),
       ...(here ? city('gdpPerPerson', 'tasksAutomatedShare') : []),
     ],
@@ -121,7 +128,7 @@ function workRefs(lived: LifeView[], c: Character): Ref[] {
     case 'student': return numbers('student.finishAge', 'jobFind.firstJob');
     case 'retired': return numbers('retire.ageMan', 'retire.ageWoman2026', 'retire.ageWoman2035', 'pay.pensionShare');
     case 'out': {
-      if (!chance) return numbers('illness.stopWork');
+      if (!chance) return numbers(chance === null ? 'act.care.stopsWork' : 'illness.stopWork');
       // A graduate looks for a first job, unless they moved to another country meanwhile and look anew there.
       const first = c.work === 'student' && lived.every((v) => v.work.status !== 'working' && !v.abroad);
       return [
@@ -167,6 +174,7 @@ export function meterRefs(matter: Matter, lived: LifeView[], c: Character): Trac
         ...ids(busy, 'time.work'),
         ...ids(view.work.remote, 'act.remote.days'),
         ...ids(view.work.side, 'act.side.hours'),
+        ...ids(view.people.some((p) => p.needsHelp === 'you'), careHoursId(view.work.status === 'working')),
         ...ids(cared && woman, 'child.hoursWoman'),
         ...ids(cared && man, 'child.hoursMan'),
         ...ids(cared && !children.some((k) => k < 7), 'child.olderShare'),

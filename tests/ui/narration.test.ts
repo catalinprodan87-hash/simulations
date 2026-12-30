@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { getStoredVoice, pickVoice, rankVoices, sceneSpeech, setStoredVoice, splitSentences, voiceLabel, voiceLabels } from '../../src/ui/narration';
+import { getStoredVoice, pickVoice, rankVoices, sceneSpeech, setStoredVoice, splitSentences, voiceLabel, voiceLabels , pickLifeVoice } from '../../src/ui/narration';
 
 describe('splitSentences', () => {
   it('splits on sentence ends and keeps the punctuation', () => {
@@ -177,5 +177,33 @@ describe('the remembered voice', () => {
     expect(getStoredVoice()).toBeUndefined();
     expect(() => setStoredVoice('abc')).not.toThrow();
     expect(() => setStoredVoice(undefined)).not.toThrow();
+  });
+});
+
+describe('pickLifeVoice', () => {
+  const daniel = { lang: 'en-GB', name: 'Daniel', voiceURI: 'daniel', localService: true };
+  const sam = { lang: 'en-US', name: 'Samantha', voiceURI: 'sam', localService: true };
+  const online = { lang: 'en-GB', name: 'Sonia Online (Natural)', voiceURI: 'sonia', localService: false };
+  const unsaid = { lang: 'en-GB', name: 'Unsaid', voiceURI: 'unsaid' };
+  const all = [online, unsaid, sam, daniel];
+
+  it('takes the best voice on the device, and never an online one on its own', () => {
+    expect(pickLifeVoice(all, undefined, undefined, false)).toBe(daniel);
+    expect(pickLifeVoice([online, unsaid], undefined, undefined, false)).toBeUndefined();
+  });
+
+  it('takes over a device voice remembered from Story mode, not an online one', () => {
+    expect(pickLifeVoice(all, undefined, 'sam', false)).toBe(sam);
+    expect(pickLifeVoice(all, undefined, 'sonia', false)).toBe(daniel);
+  });
+
+  it('uses an online voice when picked here, until only the device will do', () => {
+    expect(pickLifeVoice(all, 'sonia', 'sam', false)).toBe(online);
+    expect(pickLifeVoice(all, 'sonia', 'sam', true)).toBe(daniel);
+    expect(pickLifeVoice([online], 'sonia', undefined, true)).toBeUndefined();
+  });
+
+  it('automatic, picked here, is the best voice on the device whatever Story mode remembers', () => {
+    expect(pickLifeVoice(all, '', 'sam', false)).toBe(daniel);
   });
 });

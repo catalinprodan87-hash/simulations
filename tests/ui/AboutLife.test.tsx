@@ -1,9 +1,12 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { readFileSync } from 'node:fs';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, vi } from 'vitest';
 import { loadLife, type LifeBundle } from '../../src/data/load';
 import type { LifeNumber } from '../../src/data/schema';
+import { CHILD_GROWN, STUDY_PAID_UNTIL } from '../../src/life/engine/state';
+import type { LifeNumberId } from '../../src/life/numbers';
 import { CLEAR_GAP } from '../../src/life/suggest';
 import { About } from '../../src/ui/About';
 import { COMPARED, PLAYED, REPORT_DATE } from '../../src/ui/lifeCompared';
@@ -14,6 +17,9 @@ vi.mock('../../src/data/load', async (original) => ({
   loadLife: vi.fn(),
 }));
 const load = vi.mocked(loadLife);
+
+/** The numbers the app really uses: the sentences that name one must name this one. */
+const real = (JSON.parse(readFileSync('public/simulations/mankind-2040/life.json', 'utf8')) as { numbers: LifeNumber[] }).numbers;
 
 const numbers: LifeNumber[] = [
   { id: 'pay.office', low: 700, mid: 1100, high: 1900, confidence: 'estimate', source: 's-life', note: 'n' },
@@ -53,8 +59,8 @@ describe('How a life is calculated', () => {
     setup();
     const text = section().textContent!;
     for (const said of [
-      'You make the decisions: moving out of your parents’ home, changing job, buying or selling a home, moving to another neighbourhood, having a child, moving abroad and the other changes.',
-      'Chance does the rest: losing a job and finding one, a long-lasting illness, meeting a partner, separating, and deaths around you.',
+      'You make the decisions: moving out of your parents’ home, changing job, buying or selling a home, moving to another neighbourhood, having a child, helping a parent, moving abroad and the other changes.',
+      'Chance does the rest: losing a job and finding one, a long-lasting illness, meeting a partner, separating, what grown children do, a parent who comes to need help, and deaths around you.',
       'Rents, home prices, energy prices, the job market and travel times come from the city numbers of the future you choose.',
       'The same choices can end differently.',
       'When studies end you look for your first job.',
@@ -62,10 +68,12 @@ describe('How a life is calculated', () => {
       'At the legal retirement age work ends. The first pension is a share of your last pay.',
       'in some years it is not raised',
       'Pay follows the city, changes with your age and moves up or down with your own luck each year. It grows most under 30 and hardly at all from 45.',
-      'If you are single, you may meet someone and move in together. A new partner is your age and has no children.',
+      'If you are single, you may meet someone and move in together. A new partner has the usual age for a partner of someone your age, and no children.',
       'When a couple separates, what they gained while living together is halved: savings, debts and what a shared home is worth after the loan. What each had before stays theirs.',
       'If you live with your parents, you pay one amount a month for your share of everything.',
-      'You can move out to a rented flat when what comes in would cover it, and your savings with a year of what is left after rent cover the move. Meeting a partner also moves you out.',
+      'You can move out to a rented flat when what comes in would cover it, and your savings with a year of what is left after rent cover the move. When you meet a partner, the two of you move into a rented flat if you pass the same test together; if not, your partner comes to live in your parents’ home.',
+      'If you told us about your parents, live in their home, and none of them lives any more, you stay there and pay for it like an owner without a loan',
+      'A partner who loses a job, or leaves one because you two move abroad or back, looks for another with the same chances as you.',
       'If you move abroad, your household goes with you. Some adults have a job there from the start; the others look for one.',
       'Life abroad uses one average for western Europe.',
       'You choose one of six neighbourhoods, one in each sector: Aviației, Obor, Titan, Berceni, Rahova or Drumul Taberei. If you live elsewhere, you choose the one most like yours.',
@@ -84,7 +92,7 @@ describe('How a life is calculated', () => {
       'The pension from abroad is counted before tax and at today’s rules, and from Romania’s retirement age, although some countries pay later. The shares are in the numbers below.',
       'The figures on long-lasting illness are those of Romania’s cities, because Bucharest is not published alone. Under 45 they rest on few answers.',
       'In the 100 lives an illness raises the chance of dying, by the factors in the numbers below, under Deaths. The deaths at each age stay as published, so people without an illness die less often than the average. The factors come from studies in other countries; no Romanian study was found.',
-      'If you study and live with your parents, they pay what you are short of each month.',
+      'If you study and live with your parents, they pay what you are short of each month, but not what you pay for a parent’s daily help.',
       'If you say you have a long-lasting illness, you start with it. If you would rather not say, you start without one, and your chance of dying in the 100 lives is the published average, also after an illness starts.',
       '“Another gender” uses the average of women and men, because the statistics have no better number.',
       'You do not die in the life you play.',
@@ -95,13 +103,79 @@ describe('How a life is calculated', () => {
       'with the change and without it, with the same luck',
       `A change is suggested only when it helps at least ${CLEAR_GAP} more of the 100 lives than it hurts. At most one of the up to three suggestions is a move to another neighbourhood, and between equal results the change that is larger on average comes first.`,
       'Next to a result the app says how much more or less you own in 2040 with the change: savings and what the home would sell for, less what is owed on it, on average over the lives that reach 2040. The costs of selling that home are not taken off.',
-      'People save only a small part of what is left each month and spend the rest, but paying off a loan turns money into a home. So with a dearer home on a larger loan you can own more by 2040 and still have less money every month.',
+      'Of what is left each month, what you owe is paid back first. Then a part is saved and the rest counts as spent on other things.',
+      'Paying off a loan turns money into a home, while only a part of the money left is saved. So with a dearer home on a larger loan you can own more by 2040 and still have less money every month.',
       'It is a possible life, not advice.',
-      'Nothing you enter leaves the page.',
+      'Nothing you enter is sent anywhere, unless you pick a voice that works online to read your life aloud.',
     ])
       expect(text).toContain(said);
+    expect(text).not.toContain('is your age and has no children');
     expect(text).not.toContain('Everyone starts without');
     expect(text).not.toContain('You start in Titan');
+  });
+
+  it('says what is followed for the people close to you, what is luck, what you decide and what is filled in', () => {
+    setup();
+    const group = (name: string) => within(section()).getByRole('heading', { level: 3, name }).parentElement!;
+    const n = (id: LifeNumberId) => real.find((x) => x.id === id)!;
+    const mid = (id: LifeNumberId) => n(id).mid;
+
+    expect(group('Your partner')).toHaveTextContent('Their gender is not asked, so these rates are the average of women and men.');
+    expect(group('Your partner')).toHaveTextContent('they start without a long-lasting illness. One that starts later can lower their pay or end their work. It does not change their chance of dying, which is the published average.');
+
+    const children = group('Your children');
+    expect(children).toHaveTextContent('From 19, chance decides whether they study and for how long, whether they have work, and when they move into a home of their own, go abroad or come back. You are not asked to decide any of it.');
+    // About two thirds and one and a quarter of an adult's costs.
+    expect(Math.abs(mid('grown.studyCost') / 100 - 2 / 3)).toBeLessThan(0.03);
+    expect(mid('grown.studyCostAway')).toBe(125);
+    expect(children).toHaveTextContent('about two thirds of an adult’s basic costs at home, and about one and a quarter after moving into a home of their own here');
+    expect(n('grown.homeCost').low).toBeLessThan(0);
+    expect(children).toHaveTextContent('With some, the household still pays a little more; with others it has more money than without them.');
+
+    const parted = group('After a separation');
+    expect(parted).toHaveTextContent(`In about ${mid('separation.childrenStayWoman')} of 100 separations the children live mostly with their mother.`);
+    expect(parted).toHaveTextContent(`Maintenance is paid after about ${mid('separation.pays')} of 100 separations`);
+    expect(parted).toHaveTextContent(`for children under ${CHILD_GROWN} and for those who study, until they turn ${STUDY_PAID_UNTIL} at the latest`);
+
+    const saves = n('cost.savedShare');
+    expect(section()).toHaveTextContent(`That part differs from life to life: ${saves.mid}% in the middle, nothing for one in ten and ${saves.high}% or more for one in ten.`);
+    expect(saves.low).toBe(0);
+
+    const care = group('Your parents, and care');
+    expect(care).toHaveTextContent(`they then die about ${Math.round(mid('help.dies'))} times as often as others of their age`);
+    expect(care).toHaveTextContent('If you choose neither, the app says so once and changes no number, because no figure was found for what follows.');
+    expect(care).toHaveTextContent(`half of the people with a job give less than ${mid('act.care.hoursJob')} hours a week, and half of those without one less than ${mid('act.care.hoursNoJob')}.`);
+    expect(care).toHaveTextContent('The hours are counted once, also when you help both parents.');
+    expect(care).toHaveTextContent(`About ${mid('act.care.stopsWork')} of 100 people with a job stop working when the care starts, and look for work again only when it ends.`);
+    expect(n('act.payCare.cost').low).toBe(0);
+    expect(care).toHaveTextContent(`Paying costs about €${mid('act.payCare.cost')} a month in the middle for one parent in 2026`);
+    expect(care).toHaveTextContent(`One in ten families pays nothing, and one in ten €${n('act.payCare.cost').high.toLocaleString('en-US')} or more.`);
+    expect(care).toHaveTextContent('Care means more than its hours and its money, to your parent and to you, and that is not something the app can count.');
+    expect(n('help.given').confidence).toBe('speculative');
+    expect(care).toHaveTextContent(`about ${mid('help.given')} of 100 people whose parent comes to need help give it themselves; this share is an assumption.`);
+    expect(care).toHaveTextContent('In the 100 ways your own life can go on from a year, a parent who is without help that year stays without it, unless you change that.');
+    expect(care).toHaveTextContent(`In the 100 lives from 2026 that show where you stand in 2040, the share of ${mid('help.given')} counts for a parent who needs help in 2026 too.`);
+    expect(care).toHaveTextContent('if your savings and a year of what is left each month do not cover a year of it, it does not begin and nothing is paid.');
+    expect(section()).toHaveTextContent('On a year’s page the app takes 100 lives that go on from that year; on the page of 2040 it takes 100 lives that start as you were in 2026, without the changes you made since.');
+    expect(section()).toHaveTextContent('The names and words you typed are left out even then.');
+
+    const filled = group('What the app fills in about your people');
+    expect(filled).toHaveTextContent(`the man about ${mid('partner.olderMan')} years older. With “another gender” it is the same age as yours.`);
+    expect(filled).toHaveTextContent(`your mother is taken to be ${mid('parents.motherOlder')} years older than you and your father ${mid('parents.fatherOlder')}. If you would rather not say whether your parents are living, the app leaves them out.`);
+    expect(filled).toHaveTextContent('Two things are not asked and are drawn by luck: whether a parent already needs help every day in 2026, and whether a child of 19 or over who lives with you studies or works.');
+    expect(filled).toHaveTextContent('They change no number, and are gone when you close the page, unless you save this life on your device.');
+  });
+
+  it('says what “And if?” forces, which lives it counts, and that your own luck ahead is not shown', () => {
+    setup();
+    const andIf = within(section()).getByRole('heading', { level: 3, name: 'And if?' }).parentElement!;
+    for (const said of [
+      'makes it happen on the way into the year you picked, and compares each life with the same life without it.',
+      'Only that one draw is changed. All other luck stays the same',
+      'Only the lives in which it can happen are counted, without those in which it happens that year anyway.',
+      'During a life it never shows what is coming in yours. On the 2040 page it can also show your own life with it. It never changes your life.',
+    ])
+      expect(andIf).toHaveTextContent(said);
   });
 
   it('says what a life leaves out, grouped, with the longer list behind a disclosure', async () => {
@@ -115,7 +189,7 @@ describe('How a life is calculated', () => {
       'Other neighbourhoods: there are six, and a home anywhere else is counted as in the one you choose.',
       'Where you work: the trip is the average from your neighbourhood.',
       'All long-lasting illnesses count alike, mild or severe.',
-      'Moving abroad follows age only, not children or a home.',
+      'Moving abroad follows age only, not children, a home or a parent who needs help.',
       'Finding a partner follows age only, not gender or children at home.',
       'Separating is as likely with children as without.',
       'Starting a small business once you are retired: no figures were found. One that already runs goes on.',
@@ -124,6 +198,20 @@ describe('How a life is calculated', () => {
       'All private work has the same basic chance of losing the job, apart from how much of it machines may do.',
     ])
       expect(within(left).getByText(line)).toBeVisible();
+    for (const line of [
+      'A child’s death. It is rare, and it does not happen here.',
+      'What happens to a parent whom nobody helps, and what brothers, sisters or your other parent do.',
+      'What care costs you beyond free time and, for a few, the job: shorter hours, lower pay and your health.',
+      'Money from the state for a relative who gives the care, such as the pay of a personal assistant.',
+      'Money for a child who studies abroad.',
+      'Your parents’ own money and home, and your partner’s money beyond pay and a pension.',
+      'Mothers and fathers of the same age need help equally often, and daughters and sons give it equally often.',
+    ])
+      expect(within(left).getByText(line)).toBeVisible();
+    // True before version 3 and not now.
+    expect(left).not.toHaveTextContent('Children stop costing money');
+    expect(left).not.toHaveTextContent('A partner’s own age');
+    expect(left).not.toHaveTextContent('Care for ageing parents');
     // Both were true before version 2 and are not now.
     expect(left).not.toHaveTextContent('A long-lasting illness does not change the chance of dying');
     expect(left).not.toHaveTextContent('as if those years had been worked in Bucharest');
@@ -199,6 +287,22 @@ describe('How a life is calculated', () => {
       'Price of a flat (1)',
       'Trip to work (1)',
     ]);
+  });
+
+  it('has every number of life.json, under a heading in words and in the order of the list', async () => {
+    load.mockResolvedValue({ life: { numbers: real, droppedActions: [] } } as unknown as LifeBundle);
+    const user = setup();
+    await user.click(open());
+    await within(section()).findByText(/^Pay \(\d+\)$/);
+    const parts = [...new Set(real.map((n) => n.id.split('.')[0]))];
+    const headings = [...section().querySelectorAll('.lifenum__group > summary')].map((s) => s.textContent!);
+    expect(headings).toHaveLength(parts.length);
+    // A group without a heading of its own shows the bare id and stands before all others.
+    for (const h of headings) expect(h).toMatch(/^[A-Z]/);
+    expect(headings[0]).toMatch(/^Pay /);
+    for (const [part, heading] of [['partner', "A partner's age"], ['grown', 'Grown children'], ['help', 'Parents who need daily help']])
+      expect(headings).toContain(`${heading} (${real.filter((n) => n.id.startsWith(`${part}.`)).length})`);
+    expect(section().querySelectorAll('.lifenum__row')).toHaveLength(real.length);
   });
 
   it('says plainly when the numbers cannot be loaded, and tries again when asked again', async () => {

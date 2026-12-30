@@ -199,7 +199,7 @@ describe('all other changes', () => {
     await ready();
     await userEvent.click(button(/All other changes/));
     const list = document.getElementById('changes-others')!;
-    expect(within(list).getAllByRole('heading')).toHaveLength(24);
+    expect(within(list).getAllByRole('heading')).toHaveLength(26);
     expect(words(list)).toContain('Sell your flat and rentNot possible this year: You need to own your home first.');
     // A reason with a number in it can be traced, one without has nothing to open.
     const no = (title: string) => within(card(title));
@@ -350,6 +350,28 @@ describe('moving to another neighbourhood', () => {
   });
 });
 
+describe('the cards about daily help for a parent, and the move abroad', () => {
+  const NOT = 'Not counted: what the help means to your parent and to you. The numbers hold only its';
+  const inNeed = Array.from({ length: 200 }, (_, k) => ({ character: person({ age: 58, savings: 90_000, matters: ['money', 'work'], parents: { mother: 88 } }), seed: `n${k}` }))
+    .find((who) => liveTo(who, contexts.fractured, {}, 2027).at(-1)!.view.people[0]?.needsHelp === 'none')!;
+
+  it('say what is not counted and how far the bill can lie from the middle, wherever they stand', async () => {
+    const suggested: Suggestion[] = [{ id: 'care', tally: t(20, 10), byMatter: {}, wealth: 0 }];
+    render(<Year client={fake({ suggest: vi.fn(async () => suggested) })} who={inNeed} />);
+    const care = (await screen.findByRole('heading', { level: 3, name: 'Help your mother yourself' })).closest('li')!;
+    expect(words(care)).toContain(`${NOT} hours, its cost and, for a few, the job.`);
+    await userEvent.click(button(/All other changes/));
+    await userEvent.click(button(/^Pay for daily help for your mother/));
+    const paid = words(card('Pay for daily help'));
+    expect(paid).toContain(`${NOT} cost and your time.`);
+    expect(paid).toMatch(/About one in ten families pay nothing and one in ten €[\d,]+ or more a month; your own bill shows once it begins\./);
+    await userEvent.click(button('Write my own'));
+    await userEvent.type(screen.getByLabelText('What would you change in 2027?'), 'pay for help for my mother{Enter}');
+    expect(screen.getByText(/^Understood as:/)).toHaveTextContent('Understood as: Pay for daily help for your mother');
+    expect(words(document.querySelector('.own__reply')!)).toContain(`${NOT} cost and your time.`);
+  });
+});
+
 describe('own words', () => {
   const write = async (text: string) => {
     await userEvent.click(button('Write my own'));
@@ -388,10 +410,36 @@ describe('own words', () => {
     await write('  get   a dog 🐶 ');
     expect(calls.note).toHaveBeenLastCalledWith('get a dog 🐶');
     expect(screen.getByText('In your story for 2027: “get a dog 🐶”')).toBeInTheDocument();
-    expect(screen.getByText('The numbers stay the same, because the game has no data to calculate this.')).toBeInTheDocument();
+    expect(screen.getByText('The numbers stay the same: the game did not recognise this as something it can calculate.')).toBeInTheDocument();
     await userEvent.click(button('Take it out of the story'));
     expect(calls.note).toHaveBeenLastCalledWith(null);
     expect(screen.queryByText(/In your story/)).toBeNull();
+  });
+
+  it('do not take the place of what was written before without saying so', async () => {
+    await show();
+    await write('get a dog');
+    const input = screen.getByLabelText('What would you change in 2027?');
+    await userEvent.type(input, 'learn to juggle{Enter}');
+    expect(calls.note).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('There is one note a year. For 2027 you wrote: “get a dog”. The new one would take its place: “learn to juggle”.')).toBeInTheDocument();
+    await userEvent.click(button('Keep the old one'));
+    expect(calls.note).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('In your story for 2027: “get a dog”')).toBeInTheDocument();
+    // The new words are still in the field.
+    expect(input).toHaveValue('learn to juggle');
+    await userEvent.type(input, '{Enter}');
+    await userEvent.click(button('Replace it'));
+    expect(calls.note).toHaveBeenLastCalledWith('learn to juggle');
+    expect(screen.getByText('In your story for 2027: “learn to juggle”')).toBeInTheDocument();
+    expect(input).toHaveValue('');
+    // The same words again, or a change kept in the story, go the same way.
+    await userEvent.type(input, 'learn to juggle{Enter}');
+    expect(screen.queryByRole('button', { name: 'Replace it' })).toBeNull();
+    await userEvent.type(input, 'learn guitar{Enter}');
+    await userEvent.click(button('No, only in the story'));
+    expect(button('Replace it')).toBeInTheDocument();
+    expect(calls.note).toHaveBeenLastCalledWith('learn to juggle');
   });
 
   it('say why when the change is not possible this year', async () => {
@@ -406,7 +454,7 @@ describe('own words', () => {
   it('that are not possible for want of money say where the amount comes from', async () => {
     await show();
     await write('vreau să cumpăr un apartament');
-    expect(screen.getByText(/^Not possible this year: You need about €/)).toBeInTheDocument();
+    expect(screen.getByText(/^Not possible this year: You need about €.* of what is left each month is saved, and the rest counts as spent on other things\.$/)).toBeInTheDocument();
     await userEvent.click(button('Where does this come from? Buy a flat'));
     expect(calls.where).toHaveBeenLastCalledWith('Buy a flat', expect.arrayContaining([{ number: 'price.titan' }]));
   });
