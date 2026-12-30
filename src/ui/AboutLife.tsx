@@ -58,7 +58,8 @@ const METHOD: [string, string[]][] = [
     [
       'If you are single, you may meet someone and move in together. A new partner has the usual age for a partner of someone your age, and no children.',
       'When a couple separates, what they gained while living together is halved: savings, debts and what a shared home is worth after the loan. What each had before stays theirs.',
-      'If you live with your parents, you pay one amount a month for your share of everything. If you study and live with your parents, they pay what you are short of each month, but not what you pay for a parent’s daily help. You can move out to a rented flat when what comes in would cover it, and your savings with a year of what is left after rent cover the move. Meeting a partner also moves you out.',
+      'If you live with your parents, you pay one amount a month for your share of everything. If you study and live with your parents, they pay what you are short of each month, but not what you pay for a parent’s daily help. You can move out to a rented flat when what comes in would cover it, and your savings with a year of what is left after rent cover the move. When you meet a partner, the two of you move into a rented flat if you pass the same test together; if not, your partner comes to live in your parents’ home.',
+      'If you told us about your parents, live in their home, and none of them lives any more, you stay there and pay for it like an owner without a loan: basic costs, energy and running costs. It is not counted as your own, because inheritance is left out.',
       'If you move abroad, your household goes with you. Some adults have a job there from the start; the others look for one. Life abroad uses one average for western Europe.',
     ],
   ],
@@ -66,6 +67,7 @@ const METHOD: [string, string[]][] = [
     'Your partner',
     [
       'The app follows your partner’s age, work, pay, pension and health. Losing a job, finding one, a long-lasting illness and death come by chance, and how often follows their age.',
+      'A partner who loses a job, or leaves one because you two move abroad or back, looks for another with the same chances as you. One who has no income of their own in 2026 does not look for work.',
       'Their gender is not asked, so these rates are the average of women and men. Their health today is not asked either: they start without a long-lasting illness. One that starts later can lower their pay or end their work. It does not change their chance of dying, which is the published average.',
     ],
   ],
@@ -214,7 +216,7 @@ const MORE_LEFT_OUT = [
   'Money from selling a home shows in savings, not in the money left each month.',
   'A child who studies costs the same whatever you earn, also when you are short of money.',
   'Studies begin at 19 or not at all.',
-  'Money you give a grown child who has a home of their own and does not study.',
+  'Money you give a grown child who has a home of their own and does not study, also when they have no work: no figure says who pays for them.',
   'Maintenance you get today counts as part of your income, so it does not end when the child grows up. Children who live with their other parent today, and maintenance you pay for them, are not asked about.',
   'A pension from a partner or a parent who died.',
   'Care ends a job as often when it takes one hour a week as when it takes thirty.',

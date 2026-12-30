@@ -63,7 +63,8 @@ Each of these is real. It is left out because no usable number was found, becaus
 **Money**
 
 - Help from family to buy a home, and gifts of money. About three in ten first-time buyers in England had such help; no figure for Romania was found.
-- Inheritance. When parents or a partner's parents die, no home and no money comes from them, and someone who lived with them simply stays.
+- Inheritance. When parents or a partner's parents die, no home and no money comes from them. Someone who lived with them stays in the home that was theirs and pays what running it costs, but it is not counted as their own, and nothing is said about whose it is.
+- What it costs a couple to move in together. When chance brings a partner, no move is paid.
 - The parents' and the partner's own money: savings, a home let out, debts. Only a partner's pay and pension count, and for a parent the bill that is left after their pension.
 - Large purchases: a car, big repairs, a wedding, a long trip. Money left over is spent or saved, never kept for one of these.
 - What happens when costs stay unpaid. People first use their savings, then live on less, then borrow up to a limit. After that bills stay unpaid, and nobody loses their home, their energy or their loan because of it.
@@ -94,7 +95,7 @@ Each of these is real. It is left out because no usable number was found, becaus
 - A partner's gender and their health in 2026, which are not asked. They start without a long-lasting illness and die at the average rate of women and men.
 - A partner's parents, children a new partner brings, and grandchildren.
 - Children who do not live with you in 2026, and maintenance already paid or received then. What you get counts as part of your income and does not end when the child grows up.
-- Money for a child who studies abroad, and money given to a grown child who has a home of their own and does not study.
+- Money for a child who studies abroad, and money given to a grown child who has a home of their own and does not study. A grown child without work who moves out costs nothing any more: no figure says who pays for them.
 - Studies that begin later than 19, and what a child's studies do to their pay.
 - What a child costs by the parents' income. A student costs the same in every family, and children study as often in every family.
 - What happens to a parent whom nobody helps: their health, a home for the elderly, help from brothers, sisters or the other parent. No figure was found, so no number changes.

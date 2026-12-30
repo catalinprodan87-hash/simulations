@@ -2093,8 +2093,8 @@
         "fractured",
         "managed"
       ],
-      "text": "An adult living with parents pays about 240 euros a month in all: own spending of about 160 euros and about half of a full share of food and bills.",
-      "reasoning": "Own spending is clothing, hygiene, phone, transport, health and a little culture in the decent-life basket for one adult [fes-basket-2026]. A full share of food and bills would add about 150 euros. No Romanian figure says how much of it is paid. In the US 72% of young adults living with a parent pay something towards the home [pew-parents-2024], so half is used. Some pay nothing."
+      "text": "An adult living with parents pays about 240 euros a month in all: own spending of about 160 euros and about half of a full share of food and bills. Someone who told us about their parents stays in the home when none of them lives any more. They then pay what an owner without a loan pays: basic costs, energy and running costs. The home is not counted as theirs, and a student gets no more money from their parents.",
+      "reasoning": "Own spending is clothing, hygiene, phone, transport, health and a little culture in the decent-life basket for one adult [fes-basket-2026]. A full share of food and bills would add about 150 euros. No Romanian figure says how much of it is paid. In the US 72% of young adults living with a parent pay something towards the home [pew-parents-2024], so half is used. Some pay nothing. The app does not ask who owns the parents' home, or about brothers and sisters who may have a share in it, and inheritance is left out, so nothing is said about whose home it becomes. Nobody else is left to share its costs with, so the usual ones for one household count."
     },
     {
       "id": "a-life-saved-share",

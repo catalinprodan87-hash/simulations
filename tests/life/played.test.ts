@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { actionCosts, actionWhy, optionsIn } from '../../src/life/actions';
 import { liveTo } from '../../src/life/engine';
 import { newRun } from '../../src/life/engine/state';
-import { moneyOf } from '../../src/life/engine/money';
+import { moneyOf, savingsAfter } from '../../src/life/engine/money';
 import { start } from '../../src/life/engine/view';
 import { describe as inWords } from '../../src/life/meters';
 import { shortCosts } from '../../src/life/shortCosts';
@@ -201,6 +201,11 @@ describe('a month that goes from money left to short, or back', () => {
     expect(rise[m].events.map((e) => e.kind)).toEqual(['balance']);
     expect(texts(rise[m])[0]).toMatch(/^Your own income goes up by about €\d+ a month, and you have about €\d+ left each month\.$/);
   });
+});
+
+it('a side business that costs money where nothing else comes in leaves no savings that nobody had', () => {
+  const run = newRun(person(), calm(), 'x', false);
+  expect(savingsAfter(run, 1000, -6000, 0, 2000, -300).savings).toBeLessThanOrEqual(0);
 });
 
 describe('children', () => {

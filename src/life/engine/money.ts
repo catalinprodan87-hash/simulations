@@ -214,9 +214,11 @@ const real = (run: Run, rate: number) => (1 + rate / 100) / (1 + share(run, 'cos
  * - A shortfall comes out of savings in full. When they are gone, people live on less, down to `cost.leastShare` of basic costs
  *   (`cut` is the most this saves in a year); only what is still missing is borrowed, up to `loan.debtLimit` months
  *   of income. Past it, they go without.
+ * `income`: below zero when a side business costs money and nothing else comes in. Nobody lends on that, and it is no saving either.
  * `short`: how much less than basic costs they lived on this year.
  */
-export function savingsAfter(run: Run, savings: number, surplus: number, oneOff: number, cut: number, income: number): { savings: number; short: number } {
+export function savingsAfter(run: Run, savings: number, surplus: number, oneOff: number, cut: number, yearIncome: number): { savings: number; short: number } {
+  const income = Math.max(0, yearIncome);
   const start = savings * (1 + (savings >= 0 ? share(run, 'savings.realReturn') : real(run, run.n('loan.debtRate'))));
   const net = surplus - oneOff;
   const floor = Math.min(savings, 0 - (income / 12) * run.n('loan.debtLimit'));
