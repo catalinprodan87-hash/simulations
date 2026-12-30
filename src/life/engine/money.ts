@@ -10,7 +10,7 @@ import { FIRST_YEAR } from '../../data/years';
 import { cityRent, homeSize, usualPrice, usualRent } from '../homes';
 import { quantile } from '../luck';
 import type { PlaceId } from '../numbers';
-import { FOUR_DAYS, LAST, byGender, childrenAtHome, helped, studiesAway, yearOf, type Kid, type Run, type State } from './state';
+import { FOUR_DAYS, LAST, byGender, childrenAtHome, helped, ownAbroad, studiesAway, yearOf, type Kid, type Run, type State } from './state';
 
 export type Money = {
   own: number;
@@ -108,7 +108,7 @@ export function partnerIncome(run: Run, s: State): number {
 /** What the other parents pay towards children who live here. */
 function supportIn(run: Run, s: State): number {
   let sum = 0;
-  const paid: readonly Kid[] = s.grown.length > 0 ? [...s.kids, ...s.grown] : s.kids;
+  const paid: readonly Kid[] = s.grown.length > 0 ? [...s.kids, ...s.grown.filter((g) => !ownAbroad(g))] : s.kids;
   for (const kid of paid) {
     if (kid.ex <= 0) continue;
     const together = paid.filter((k) => k.ex === kid.ex).length;
@@ -147,8 +147,8 @@ function grownShare(run: Run, s: State): { costs: number; paidIn: number } {
   return { costs, paidIn };
 }
 
-/** What children who study in a home of their own cost, at the prices of where they live. */
-const studyAway = (run: Run, s: State) => s.grown.reduce((sum, g) => sum + (studiesAway(g) ? run.n('cost.adult') * share(run, 'grown.studyCostAway') * (g.there ? run.n('act.abroad.living', 1) : 1) : 0), 0);
+/** What children who study in a home of their own cost. */
+const studyAway = (run: Run, s: State) => s.grown.reduce((sum, g) => sum + (studiesAway(g) ? run.n('cost.adult') * share(run, 'grown.studyCostAway') : 0), 0);
 
 export const careHoursId = (works: boolean) => (works ? 'act.care.hoursJob' : 'act.care.hoursNoJob');
 /**
@@ -186,7 +186,7 @@ export function moneyOf(run: Run, s: State, i: number): Money {
   const basics = Math.max(0, (adults + children) * saved - paidIn);
   const help = helped(s, 'paid') === 0 ? 0 : helped(s, 'paid') * careCost(run, s);
   const study = s.grown.length > 0 ? studyAway(run, s) : 0;
-  const owed = s.away.length + s.grown.length > 0 ? s.away.filter((k) => k.owed).length + s.grown.filter((g) => g.owed).length : 0;
+  const owed = s.away.length + s.grown.length > 0 ? s.away.filter((k) => k.owed).length + s.grown.filter((g) => g.owed && !ownAbroad(g)).length : 0;
   const living = basics + supportShare(run, owed) * own + study + help;
   // Parents must support a child who studies (Civil Code, article 499): what a student who lives with them is short of, they pay.
   const student = s.status === 'student' && withParents && !s.partner;

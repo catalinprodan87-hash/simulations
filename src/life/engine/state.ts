@@ -281,8 +281,10 @@ export const motherAge = (run: Run, s: State) => byGender(run.c.gender, s.age, s
 /** The age of a couple, for numbers that are published for couples: the average of the two. */
 export const coupleAge = (s: State) => (s.age + s.partnerAge) / 2;
 
-/** Children who study and have left the reader's home: the reader pays for them all the same. */
-export const studiesAway = (g: Grown) => g.does === 'student' && g.lives === 'own' && !g.other;
+/** Children in a home of their own abroad. No number was found for what a student there costs, so no money goes either way for them. */
+export const ownAbroad = (g: Grown) => g.lives === 'own' && g.there;
+/** Children who study and have a home of their own here, after living with the reader: the reader pays for them. */
+export const studiesAway = (g: Grown) => g.does === 'student' && g.lives === 'own' && !g.there && !g.other;
 
 /** Children of any age who live with the reader. */
 export function childrenAtHome(s: State): number {

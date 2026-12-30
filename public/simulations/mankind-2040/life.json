@@ -1187,13 +1187,13 @@
     },
     {
       "id": "separation.pays",
-      "low": 8,
-      "mid": 25,
-      "high": 50,
+      "low": 10,
+      "mid": 20,
+      "high": 40,
       "confidence": "speculative",
       "source": "oecd-child-maintenance",
       "assumption": "a-life-maintenance",
-      "note": "Of parents who separate and live apart from their child, those who pay maintenance. In 2018, 26.4% of single parents in the OECD countries with data said they got any; Romania was in the lowest group, 5 to 10%, and its table gives 8.5, 11.8 and 17.6% for three years, whose order could not be seen (source oecd-child-maintenance). Another count of lone mothers in 2017-18 is higher for the same countries: 16% in Luxembourg, also in that lowest group, and at least half in 16 of 21 countries (source hakovirta-maintenance-2022). Low: the lowest Romanian year. Middle: Romania's 8.5 to 17.6 about doubled, as Luxembourg's is in the other count: 17 to 35, about 25. High: the half that most countries of the other count reach. No count of parents who pay was found for Romania, only of parents who get it. Read in a search extract, not at the source: all figures here."
+      "note": "Of parents who separate and live apart from their child, those who pay maintenance. Single parents in Romania who said they got any: 11.8% in 2015, 8.5% in 2018, 17.6% in 2021, 12.6% on average; the average of the countries with data was 26.4% in 2018 (source oecd-child-maintenance). A single parent there has a child under 18 and no partner. The widowed are counted too: at 30 to 49, 10 to 14% of the widowed and divorced together are widowed (source eurostat-census-widowed-2021), so about one in eight is taken off; no count for single parents alone was found. Low: 2018 without them, 9.7%. Middle: 2021, the latest, without them, 20%; the average of the three years would give 14%, but payments that are not regular are left out. High: twice the middle, because another count, of lone mothers, finds at least half in 16 of 21 countries, about twice the average above (source hakovirta-maintenance-2022). Romania's sample is small, which may be why the years jump. No count of parents who pay was found for Romania, only of parents who get it. Read in a search extract, not at the source: the count of lone mothers."
     },
     {
       "id": "separation.oneChild",
@@ -1349,7 +1349,17 @@
       "confidence": "estimate",
       "source": "fes-basket-2026",
       "assumption": "a-life-grown-costs",
-      "note": "What a student costs the parents, after money from the state and the student's own pay, as a share of 380 euros (cost.adult). A second adult adds 256 euros in the basket, and a third person 139 lei = 27 euros to energy and building charges (source fes-basket-2026): 283. Fees: about 405,000 people studied for a bachelor degree in 2022, and 223,980 were in places paid by the state the year before (source cnfis-students-2022), so about 45% pay. In 2026-27 the University of Bucharest set 8,000 lei a year but asks for 5,500 at most faculties (source unibuc-fees-2026), and the Academy of Economic Studies up to 10,000 (source ase-fees-2026); at 7,000, a judgement: 0.45 x 7,000 / 12 / 5.22 = 50 euros. In all 333 = 88%. The state gives about 10% of students' income, parents 57% (source anosr-income-2025). Without the state's part 79%, the parents' part alone 50%; middle: halfway, 65. Low 50. High: a fee of 8,000 lei and nobody else pays, 90. Read in a search extract, not at the source: (source cnfis-students-2022), (source unibuc-fees-2026), (source ase-fees-2026), (source anosr-income-2025)."
+      "note": "What a student who lives at home costs the parents, after money from the state and the student's own pay, as a share of 380 euros (cost.adult). A second adult adds 256 euros in the basket, and a third person 139 lei = 27 euros to energy and building charges (source fes-basket-2026): 283. Fees: about 405,000 people studied for a bachelor degree in 2022, and 223,980 were in places paid by the state the year before (source cnfis-students-2022), so about 45% pay. In 2026-27 the University of Bucharest set 8,000 lei a year but asks for 5,500 at most faculties (source unibuc-fees-2026), and the Academy of Economic Studies up to 10,000 (source ase-fees-2026); at 7,000, a judgement: 0.45 x 7,000 / 12 / 5.22 = 50 euros. In all 333 = 88%. The state gives about 10% of students' income, parents 57% (source anosr-income-2025). Without the state's part 79%, the parents' part alone 50%; middle: halfway, 65. Low 50. High: a fee of 8,000 lei and nobody else pays, 90. Read in a search extract, not at the source: (source cnfis-students-2022), (source unibuc-fees-2026), (source ase-fees-2026), (source anosr-income-2025)."
+    },
+    {
+      "id": "grown.studyCostAway",
+      "low": 93,
+      "mid": 125,
+      "high": 156,
+      "confidence": "speculative",
+      "source": "fes-basket-2026",
+      "assumption": "a-life-grown-costs",
+      "note": "What a student who has moved out costs the parents, after money from the state and the student's own pay, as a share of 380 euros (cost.adult). The same sum as grown.studyCost: an adult's 380 without the 35 of building charges, 27 for energy and charges (source fes-basket-2026), 50 for fees, and a bed: 28% in a dormitory at 454 lei (source anosr-basket-2026), 87 euros, the others half of a usual flat of two rooms at 593 (source storia-rent-2026), 297: 238 on average, a judgement. In all 660 = 174%. Low: the parents' part, 54% for those who live away: 93. High: all but the state's 10%: 156. Middle: halfway, 125. Check: students spend 3,809 lei on average (source eurostudent-romania-2024), 28% live with parents (source eurostudent-housing-2024) and in Europe those who live away have 1.28 times as much (source eurostudent-synopsis-2024): 4,055 lei away. Parents pay 57% for all (source anosr-income-2025) and about 68% at home (source eurostudent-romania-6), so 54% away: 416 euros = 109%, or 137% at the prices of 2026 (source eurostat-prices-romania-2026), because the survey is of 2023. Read in a search extract, not at the source: all but the basket and the prices."
     },
     {
       "id": "grown.homeCost",

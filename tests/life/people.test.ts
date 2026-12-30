@@ -219,6 +219,21 @@ describe('children', () => {
     expect(texts([years[4]], 'childWorks')).toEqual(['2030 Your child ends their studies and starts work, and your costs go down by about €440 a month.']);
   });
 
+  it('no money goes either way for a child who studies abroad; it begins again when they are back', () => {
+    const ctx = calm({ 'grown.study': 100, 'grown.studyYears': 9, 'grown.studyCostAway': 110, 'cost.adult': 400, 'rent.family': 0, 'grown.abroad': 100, 'act.abroad.returns': 100, 'separation.oneChild': 20 });
+    const { run, s } = at({ children: [20] }, ctx);
+    s.grown = s.grown.map((g) => ({ ...g, ex: 1000 }));
+    const [here, away] = [moneyOf(run, s, 0), (step(run, s, undefined, undefined), moneyOf(run, s, 0))];
+    expect(s.grown[0]).toMatchObject({ lives: 'own', there: true, does: 'student' });
+    expect([here.maintenance, away.maintenance].map(Math.round)).toEqual([200, 0]);
+    expect(here.children).toBeGreaterThan(0);
+    expect([away.children, away.study]).toEqual([0, 0]);
+    step(run, s, undefined, undefined);
+    const back = moneyOf(run, s, 0);
+    expect(back.study).toBeCloseTo(440, 6);
+    expect(Math.round(back.maintenance)).toBe(200);
+  });
+
   it('go abroad and back with you; who had left stays where they are', () => {
     const { run, s, people } = at({ children: [21, 9], home: 'own' }, calm());
     s.grown = s.grown.map((g) => ({ ...g, lives: 'own' as const }));

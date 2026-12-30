@@ -160,7 +160,7 @@ export type LifeView = {
     helpPaid?: number;
     /** What the children who live with them add to basic costs; below zero when grown ones who work pay in more than they cost. Inside `living` too. */
     childrenCost?: number;
-    /** What they pay for children who study and have a home of their own; inside `living` too. */
+    /** What they pay for children who study and have a home of their own in Romania; inside `living` too. */
     studyCost?: number;
   };
   /** Free hours a week. */

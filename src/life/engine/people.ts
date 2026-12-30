@@ -8,7 +8,7 @@ import { quantile } from '../luck';
 import { eur, numbers } from '../words';
 import { abroadId, deathIds, helpNowId, needChance, parentRisks } from './chances';
 import { moneyOf } from './money';
-import { CHILD_GROWN, OLDEST, PARENTS, STAGES, STUDY_PAID_UNTIL, childrenAtHome, paidFor, studiesAway, type Grown, type Kid, type Parent, type Parents, type Run, type Say, type State, type Which } from './state';
+import { CHILD_GROWN, OLDEST, PARENTS, STAGES, STUDY_PAID_UNTIL, childrenAtHome, ownAbroad, paidFor, studiesAway, type Grown, type Kid, type Parent, type Parents, type Run, type Say, type State, type Which } from './state';
 
 /* ---------------------------------------------------------------- children */
 
@@ -84,14 +84,15 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
 
   for (let g of s.grown) {
     const age = g.age - 1;
-    const maintained = g.owed || g.ex > 0 ? MAINTENANCE : [];
+    const maintained = (g.owed || g.ex > 0) && !ownAbroad(g) ? MAINTENANCE : [];
     if (g.does === 'student' && g.age >= g.until) {
       const next: Grown = { ...g, does: workOrNot(run, g.age, true, g.luck), studied: true, ex: 0, owed: false, assumed: false };
       tell(next.does === 'working' ? 'childWorks' : 'childGrown', g, `ends their studies and ${next.does === 'working' ? 'starts work' : 'has no paid work'}`, ['grown.studyYears', workId(g.age, true), ...maintained, ...costIds(g), ...costIds(next)], () => swap(next));
       g = next;
     } else if (g.does === 'student' && !paidFor(g) && (g.owed || g.ex > 0)) {
       const next: Grown = { ...g, ex: 0, owed: false };
-      tell('childStudies', g, `still studies at ${STUDY_PAID_UNTIL}, and maintenance for them ends`, MAINTENANCE, () => swap(next));
+      if (ownAbroad(g)) swap(next);
+      else tell('childStudies', g, `still studies at ${STUDY_PAID_UNTIL}, and maintenance for them ends`, MAINTENANCE, () => swap(next));
       g = next;
     } else if (g.does !== 'student' && workOrNot(run, g.age, g.studied, g.luck) !== g.does) {
       // The share who have work is another one from 25 on.
@@ -106,9 +107,9 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
     const goes = there ? 0 : run.n(goesId) / 100;
     if (run.d(`child${g.n}Abroad`, i) < goes) {
       const next: Grown = { ...g, lives: 'own', there: true };
-      tell('childAbroad', g, 'moves abroad', [goesId, ...costIds(g), ...costIds(next)], () => swap(next));
+      tell('childAbroad', g, 'moves abroad', [goesId, ...maintained, ...costIds(g)], () => swap(next));
     } else if (g.lives === 'own') {
-      if (there && run.d(`child${g.n}Back`, i) < run.n('act.abroad.returns') / 100) tell('childAbroad', g, 'moves back to Romania', ['act.abroad.returns'], () => swap({ ...g, there: false }));
+      if (there && run.d(`child${g.n}Back`, i) < run.n('act.abroad.returns') / 100) tell('childAbroad', g, 'moves back to Romania', ['act.abroad.returns', ...(g.owed || g.ex > 0 ? MAINTENANCE : []), ...costIds({ ...g, there: false })], () => swap({ ...g, there: false }));
     } else {
       // The published rate holds everyone who leaves, those who go abroad too.
       const leaves = Math.max(0, (run.n(leaveId(age)) / 100 - goes) / (1 - goes));
