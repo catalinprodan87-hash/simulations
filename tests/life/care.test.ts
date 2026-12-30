@@ -193,12 +193,12 @@ describe('someone with hardly any free time', () => {
     const text = actionCosts('care', view, ctx).text;
     expect(text).toContain('About 10 hours a week in the middle');
     expect(text).toContain(`You have ${plain(free)} free hours a week now; where it takes more than that, free time is counted as none.`);
-    expect(shortCosts('care', view, ctx)).toBe(`10 hours a week, with ${plain(free)} free now`);
+    expect(shortCosts('care', view, ctx)).toBe(`about 10 hours a week, with ${plain(free)} free now`);
     // With enough of it, only what it takes and what there is.
     const { run: r2, s: s2 } = at(mother70, ctx);
     const calmer = viewOf(r2, s2);
     expect(actionCosts('care', calmer, ctx).text).toMatch(/ You have [\d.]+ free hours a week now\.( |$)/);
-    expect(shortCosts('care', calmer, ctx)).toBe('10 free hours a week');
+    expect(shortCosts('care', calmer, ctx)).toBe('about 10 free hours a week');
   });
 
   it('free time falls to none, not below; the meter and the comparison show what was really free', () => {

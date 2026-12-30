@@ -331,6 +331,21 @@ describe('on the 2040 page', () => {
     expect(health.textContent).toContain('As it wasNo long-lasting illness');
   });
 
+  it('shows the names the reader gave beside the sentences of their own life, and never on someone who comes with the event', async () => {
+    const names = { partner1: 'Ana', partner2: 'Radu', mother: 'Elena' };
+    const { unmount } = show(fake(async () => result({}, 2030)), { now: 2026, own: records, names });
+    await ask('Your partner dies', 2030);
+    const own = await screen.findByRole('region', { name: 'Your own life with it' });
+    expect(own.textContent).toContain('Ana Your partner dies.');
+    unmount();
+    const single = { ...life, character: { ...who, partner: false, partnerPay: 0 } };
+    show(fake(async () => result({}, 2030)), { now: 2026, life: single, own: liveTo(single, contexts.fractured, {}, 2040), names: { partner1: 'Radu', partner2: 'Radu' } });
+    await ask('You meet someone and move in together', 2030);
+    const region = await screen.findByRole('region', { name: 'Your own life with it' });
+    expect(region.textContent).toMatch(/You meet someone/);
+    expect(region.textContent).not.toContain('Radu');
+  });
+
   it('under money says what of the home is theirs in both, when they own one, and nothing about it when they rent', async () => {
     const money = async () => within(await screen.findByRole('region', { name: 'Your own life with it' })).getByRole('listitem', { name: 'Money' }).textContent!;
     const own = { ...life, character: { ...who, home: 'own' as const } };

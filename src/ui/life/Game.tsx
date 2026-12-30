@@ -169,7 +169,7 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
         <AndIfView
           sim={sim} client={client} contexts={contexts} life={life} future={future} choices={choices} fill={andIf}
           // From 2040 the 100 lives go on from 2026, and the reader's own life with it can be shown.
-          now={end ? FIRST_YEAR : year} own={end ? records : undefined} lived={(end ? records.slice(0, 1) : records).map((r) => r.view)}
+          now={end ? FIRST_YEAR : year} own={end ? records : undefined} names={session.names} lived={(end ? records.slice(0, 1) : records).map((r) => r.view)}
           onWhere={setWhere} onClose={() => setAndIf(undefined)}
         />
       )}

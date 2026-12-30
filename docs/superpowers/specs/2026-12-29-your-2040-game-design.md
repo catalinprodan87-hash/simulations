@@ -1,7 +1,7 @@
 # Your 2040, the game: design and versions
 
 Status: approved by the user on 29 Dec 2026. Plan: docs/superpowers/plans/2026-12-29-your-2040-v1-plan.md.
-Version 1 is live since 29 Dec 2026, version 2 since 30 Dec 2026. Version 3, details and plan: docs/superpowers/plans/2026-12-30-your-2040-v3-plan.md.
+Version 1 is live since 29 Dec 2026, versions 2 and 3 since 30 Dec 2026. Version 3, details and plan: docs/superpowers/plans/2026-12-30-your-2040-v3-plan.md.
 Replaces section 12.2 (Your 2040) of the first design, and its non-goals "a 3D, game-style world" and "stepping in" as far as the visitor's **own life** goes. Nobody can change the world's events.
 
 ## 1. What and why

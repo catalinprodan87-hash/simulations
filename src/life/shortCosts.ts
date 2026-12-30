@@ -49,7 +49,7 @@ export function shortCosts(id: ActionId, view: LifeView, ctx: LifeContext): stri
     case 'care': {
       if (view.people.some((p) => p.needsHelp === 'you')) return 'no more hours';
       const id = careHoursId(job);
-      return view.free < n(id) ? `${hours(id)}, with ${plain(view.free)} free now` : hours(id, 'free ');
+      return view.free < n(id) ? `about ${hours(id)}, with ${plain(view.free)} free now` : `about ${hours(id, 'free ')}`;
     }
     case 'payCare': {
       const { own, mid, high } = helpBill(view, ctx);

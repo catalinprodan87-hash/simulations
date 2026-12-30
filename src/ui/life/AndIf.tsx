@@ -9,7 +9,8 @@ import { LITTLE, ifInLife, whyNotIf } from '../../life/engine';
 import type { LivesClient } from '../../life/livesClient';
 import { MATTER_LABELS, describe } from '../../life/meters';
 import type { LifeNumberId } from '../../life/numbers';
-import { IF_EVENTS, type AndIf, type Choices, type IfEvent, type IfResult, type Life, type LifeContext, type LifeView, type Matter, type Ref, type Tally, type YearRecord } from '../../life/types';
+import { IF_EVENTS, type AndIf, type Choices, type IfEvent, type IfResult, type Life, type LifeContext, type LifeView, type Matter, type Names, type PersonId, type Ref, type Tally, type YearRecord } from '../../life/types';
+import { namesOf } from '../../life/peopleWords';
 import { numbers } from '../../life/words';
 import { useStill } from '../../scene/media';
 import { Sheet } from '../Sheet';
@@ -67,6 +68,8 @@ export type AndIfProps = {
   lived: LifeView[];
   /** The reader's whole life, on the 2040 page only. */
   own?: YearRecord[];
+  /** The names the reader gave, for the sentences of their own life. */
+  names?: Names;
   fill?: AndIfFill;
   onWhere: (asked: WhereAsked) => void;
   onClose: () => void;
@@ -328,7 +331,7 @@ function Split({ name, tally, lives }: { name: string; tally?: Tally; lives: num
 }
 
 /** The reader's own life with it: the same luck otherwise. */
-function OwnLife({ life, contexts, future, choices, q, own }: AndIfProps & { q: AndIf; own: YearRecord[] }) {
+function OwnLife({ life, contexts, future, choices, q, own, names = {} }: AndIfProps & { q: AndIf; own: YearRecord[] }) {
   const { years: withIt, place } = useMemo(() => ifInLife(life, contexts[future], choices, q), [life, contexts, future, choices, q]);
   const id = useId();
   const at = q.year - FIRST_YEAR;
@@ -336,6 +339,13 @@ function OwnLife({ life, contexts, future, choices, q, own }: AndIfProps & { q: 
   const needs = (r: YearRecord) => r.view.people.filter((p) => p.needsHelp !== undefined).map((p) => p.id);
   const parent = q.event === 'parentNeedsHelp' && withIt[at].view.people.find((p) => p.needsHelp !== undefined && !needs(own[at]).includes(p.id));
   const alone = parent && withIt.slice(at).every((r) => (r.view.people.find((p) => p.id === parent.id)?.needsHelp ?? 'none') === 'none');
+  // Whoever comes into the life with it is someone else than the one the reader named, so only those who were there before keep a name.
+  const before = own[at - 1].view.people.map((p) => p.id);
+  const said = (r: YearRecord, known: (id: PersonId) => boolean) =>
+    r.events.map((e, k) => {
+      const who = namesOf(e.who?.filter(known), names);
+      return <span key={k}>{k > 0 && ' '}{who && <><span className="event__who">{who}</span>{' '}</>}{e.text}</span>;
+    });
   const [end, was] = [withIt[withIt.length - 1].view, own[own.length - 1].view];
   return (
     <section className="andif__own" aria-labelledby={id}>
@@ -349,8 +359,8 @@ function OwnLife({ life, contexts, future, choices, q, own }: AndIfProps & { q: 
           <p className="andif__small">The same life with the same luck otherwise. Your life stays as it was.</p>
           <h5 className="andif__h5">What happened in {q.year}</h5>
           <dl className="andif__pair">
-            <div><dt>With it</dt><dd>{withIt[at].events.map((e) => e.text).join(' ')}</dd></div>
-            <div><dt>As it was</dt><dd>{own[at].events.map((e) => e.text).join(' ')}</dd></div>
+            <div><dt>With it</dt><dd>{said(withIt[at], (id) => before.includes(id))}</dd></div>
+            <div><dt>As it was</dt><dd>{said(own[at], () => true)}</dd></div>
           </dl>
           {alone && <p>In this life nobody is counted as giving your {parent.role} the help, and no figure was found for what follows from that.</p>}
           <h5 className="andif__h5">In {LAST_YEAR}</h5>
