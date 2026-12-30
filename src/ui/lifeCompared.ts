@@ -29,7 +29,7 @@ export const COMPARED: Compared[] = [
   },
   {
     what: 'Out of work, average 2027 to 2040',
-    game: ['3.3%', '3.5%', '2.5%'],
+    game: ['3.3%', '3.5%', '2.6%'],
     known: "the city's own: 4.1%, 4.4%, 3.1%",
     verdict: 'Does not fit: fewer are out of work in the game. The same people grow older together and no new graduates join them.',
   },

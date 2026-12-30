@@ -13,7 +13,7 @@ Read on 30 December 2026, for version 3 (partners with their own age, grown chil
 **Followed by hand, draw by draw**
 
 - *Care that ends a job.* A woman of 48 whose mother is 77. The draw for the need was 0.0004, under a chance of 0.0135; for giving the help 0.370, under 0.40; for leaving the job 0.0163, under 0.03. She gives less than one hour a week, and the job ends all the same: how many hours the care takes does not count in that draw.
-- *Help that is paid.* A single woman of 52 with €1,100 of pay and €6,000 saved, whose mother needs help in 2026, pays about €890 a month from 2027. The savings are gone in 2028, and she owes about €25,000 when her mother dies in 2039. Her bill is one of the higher ones: one family in ten pays €1,000 or more. No rule lets her pay less or stop.
+- *Help that is paid.* A single woman of 52 with €1,100 of pay and €6,000 saved, whose mother of 80 needs help in 2026. Her bill comes to about €1,090 a month, one of the higher ones: one family in ten pays €1,000 or more. After a year €364 of the savings are left and the help ends, because savings and a year of what is left each month no longer cover another year of it. Her mother then has no help until she dies in 2039. Before this rule was added, the bill went on and she owed about €25,000 by then.
 - *A lone mother of 45, a child of 17, rents.* Over 200 lives she is short in 96% of the years with the child at school, in 90% of those with a student at home, in 95% of those with a student who has moved out and in 54% of those with a child at home who works. The parent's income plays no part in whether the child studies or in what it costs.
 
 **New in version 3: what looks too good, too bad or too tidy**
@@ -21,8 +21,9 @@ Read on 30 December 2026, for version 3 (partners with their own age, grown chil
 - *Care hardly shows.* Of people of 45 to 64, 2.4% help a parent every week; in Romania's cities 7.3% care for someone. The known figure holds partners, parents-in-law, disabled children and lesser needs, so the two are not the same measure. `help.given` (40%) is an assumption; at 100% it would come to about 6%.
 - *Care ends a job in 0.1 of 100 lives.* `act.care.stopsWork` is 3% and is drawn once, at the start. Fewer hours or lower pay for those who stay in work have no number.
 - *A need that lasts.* It never ends before the parent dies. In life some people get better. A figure for recovery would be needed, and with it more new cases for the same shares.
-- *Paying for help is all or nothing.* The bill lies between €0 and more than €1,000 by luck, not by what the family can pay or what help is needed, and it cannot be changed later. It would need a figure for what families of different incomes pay, and a rule for stopping.
-- *Paying seems cheap in savings.* It takes far less off savings and home by 2040 than the sum of the bills, because `cost.savedShare` is 6%: most of what is not paid would have been spent, not saved. The money left each month shows the bill in full.
+- *Paying for help is all or nothing.* The bill lies between €0 and more than €1,000 by luck, not by what the family can pay or what help is needed. When it can no longer be paid it ends at once; no family pays for fewer hours instead. It would need a figure for what families of different incomes pay and when they stop.
+- *Paying seems cheap in savings.* It takes far less off savings and home by 2040 than the sum of the bills, because `cost.savedShare` is 6%, so most of what is not paid would have been spent, not saved, and because the help ends when it cannot be paid. The money left each month shows the bill in full.
+- *Helping hurts and never helps here.* Giving the help makes 21 lives of 100 worse and none better, by free time, work and money. Closeness to the parent is among the nine things that can matter, but no figure was found for what care does to it, so it stays as it was.
 - *A student costs the same in every family.* About €250 a month at home and €480 in a home of their own. With one low pay that is more than is left. Costs and the share who study would need figures by the parents' income. `grown.studyCostAway` also stays at the euros of 2026, while part of it is a rent and rents rise.
 - *A child abroad costs nothing.* When a child studies abroad, the parents' month gets €250 or €480 lighter. No figure for what parents pay then was found.
 - *Rent falls in the year the last child leaves,* by about 21%, because the usual rent with children at home is that of a larger flat (`rent.family`). Nobody moves and no move is paid.
@@ -45,8 +46,8 @@ Read on 30 December 2026, for version 3 (partners with their own age, grown chil
 - *Births.* 43 to 46 a year per 1,000 women, against 44 published. The chances were set to give the published births.
 - *Homes.* 1.4 to 1.6% of people without a home buy one in a year, against 2.9% who do so without help from their family. In about 3% of years they could pay.
 - *Pay.* `pay.growthPass` lifts average pay by 59% in the managed future while output per person rises by 44%. It is the strongest lever on who is short of money.
-- *Out of work.* 2.5% in the managed future, against 3.1% in the city's own figures. These people get older together and no new graduates join them.
-- *Alone with children under 19.* 58% are short of money in 2026 and 14 to 26% of those in the group in 2040. The groups are 12 and 5 people, too few to say much.
+- *Out of work.* 2.6% in the managed future, against 3.1% in the city's own figures. These people get older together and no new graduates join them.
+- *Alone with children under 19.* 58% are short of money in 2026 and 14 to 25% of those in the group in 2040. The groups are 12 and 5 people, too few to say much.
 - *Moving abroad* leaves less money in 58 lives of 100 and more in 31. In real life people who move expect to gain from it; the model lets anyone move.
 - *Living with parents.* 17 to 19% of those who did in 2026 still do in 2040, against about 10% at 35 to 44.
 - *Small changes.* A family evening, a club, exercise, a budget, a hobby and a health check change 0 to 2 lives of 100, because most people give a weekly habit up within a few years.
@@ -100,7 +101,7 @@ Each of these is real. It is left out because no usable number was found, becaus
 - Needs smaller than help every day with eating, getting up, dressing, using the toilet or washing, and getting better from them.
 - What care does to those who give it: shorter hours, lower pay, health, closeness. Only the free time and the few jobs that end are counted.
 - A paid family assistant and the allowances a household gets for someone with a severe disability. The usual bill put in is what is left after them, as far as the sources say.
-- Changing or ending help once it has begun, other than by moving abroad.
+- Paying for fewer hours of help, or for help part of the year.
 - Getting better: a long-lasting illness stays. Its treatment costs nothing here, and mental health is not counted apart.
 - What a child means to you, and what care means to you and your parent. The model counts money, hours and, for a child, a small average change in closeness to family.
 
@@ -152,7 +153,7 @@ A year of a life, per 100. "Goes in" is the chance the numbers give these people
 
 | Event | Goes in | Happened | Years counted |
 | --- | ---: | ---: | ---: |
-| Loses the job (people with a job) | 1.5 | 1.4 | 230,834 |
+| Loses the job (people with a job) | 1.5 | 1.4 | 230,705 |
 | Falls ill for long (people who are not) | 1.7 | 1.7 | 257,981 |
 | Dies | 1.6 | 1.6 | 344,271 |
 | Separates (couples) | 0.8 | 0.8 | 190,170 |
@@ -165,8 +166,8 @@ Against figures the model was not given in this form:
 | --- | ---: | ---: | ---: | ---: |
 | Births a year per 1,000 women of 20 to 44, first five years | 45 | 43 | 46 | 44 (Eurostat 2024) |
 | Deaths a year per 1,000 adults, first year | 12.2 | 12.2 | 12.2 | 13.5 (Eurostat 2024) |
-| Out of work, average 2027 to 2040 | 3.3% | 3.5% | 2.5% | the city's own: 4.1%, 4.4%, 3.1% |
-| The same without today's students | 2.7% | 2.9% | 2.1% | the same |
+| Out of work, average 2027 to 2040 | 3.3% | 3.5% | 2.6% | the city's own: 4.1%, 4.4%, 3.1% |
+| The same without today's students | 2.8% | 3.0% | 2.1% | the same |
 | Students with work one to three years after they finish | 87% | 86% | 91% | 92% in the region, 86% in Romania (2022 to 2025) |
 | With a long illness in 2040, at 55 to 64 | 26% | 27% | 26% | Romania's cities: 36% in 2023, 22% in 2025 |
 | at 65 to 74 | 52% | 52% | 51% | 63%; 48% |
@@ -179,7 +180,7 @@ Against figures the model was not given in this form:
 | Years in which tenants and people with parents could pay for a home | 2.9% | 2.9% | 3.1% | not published |
 | Tenants and people with parents who buy, a year | 1.5% | 1.4% | 1.6% | 2.9% without help from family, 4.2% in all (sales of 2025) |
 | Loan as a share of the price, homes bought with one: average | 68% | 67% | 68% | 63% of the value of the home (new loans, 2026) |
-| the same: middle | 80% | 80% | 79% | not published |
+| the same: middle | 80% | 80% | 80% | not published |
 | Lived with parents in 2026 and still do in 2040 | 17% | 19% | 17% | about 10% live with parents at 35 to 44 |
 | Move abroad a year, not retired | 0.9% | 0.9% | 0.9% | 1.5% under 40, 0.8% at 40 to 59 |
 | Move abroad a year, retired | 0.2% | 0.2% | 0.2% | about 0.2% |
@@ -249,7 +250,7 @@ Beside figures from outside. A number of the model was set from those marked *, 
 | People of 45 to 64 with a parent who needs help every day, 2027 to 2040 | 6.1% | 6.1% | 6.1% | not published |
 | People of 45 to 64 who help a parent every week, 2027 to 2040 | 2.4% | 2.4% | 2.4% | 7.3% care for a relative of any kind at least once a week (Romania's cities, 2019) |
 | Hours a week of those who help and have a job, average | 12.5 | 12.5 | 12.5 | half give less than 9 (put in) |
-| Hours a week of those who help and have no job, average | 23.4 | 23.4 | 23.5 | half give less than 19 (put in) |
+| Hours a week of those who help and have no job, average | 23.1 | 23.1 | 23.1 | half give less than 19 (put in) |
 | Single parents of a child under 18 who get maintenance, 2027 to 2040 | 3% | 3% | 3% | 18% in 2021, 13% on average since 2015 (Romania, OECD) * |
 | Single parents who separated after 2026: with maintenance | 16% | 16% | 16% | the same * |
 | Partners of 2026 with a long illness in 2040, at 45 to 64 | 14% | 15% | 14% | the people played themselves: 19%, 19%, 19% |
@@ -336,7 +337,7 @@ The same 300 people, all of them put in one neighbourhood after another, with th
 | Free hours a week of those who work, average | 26.4 | 26.2 | 25.0 | 24.7 | 24.5 | 24.9 |
 | Left a month after basic costs, middle | €1,100 | €1,200 | €1,200 | €1,200 | €1,200 | €1,200 |
 | Left a month after basic costs, average | €1,500 | €1,600 | €1,600 | €1,700 | €1,700 | €1,700 |
-| Short of money each month | 14.4% | 10.2% | 10.5% | 9.9% | 9.5% | 9.3% |
+| Short of money each month | 14.5% | 10.2% | 10.6% | 10.0% | 9.5% | 9.4% |
 
 ## Moving to another neighbourhood
 
@@ -370,8 +371,8 @@ By renting or owning (nobody who lives with their parents can move):
 | --- | ---: | ---: | ---: | ---: |
 | Income of the household a month, middle | €1,500 | €2,500 | €1,700 | €2,200 |
 | Left each month after basic costs, middle | €630 | €1,400 | €730 | €1,200 |
-| Savings, middle | €800 | €11,300 | €7,100 | €10,300 |
-| Savings, average | €3,900 | €23,300 | €15,700 | €21,200 |
+| Savings, middle | €800 | €11,300 | €7,000 | €10,300 |
+| Savings, average | €3,900 | €23,200 | €15,700 | €21,200 |
 | Owe money (home loans not counted) | 0% | 6% | 11% | 6% |
 | Average pay, change since 2026 |  | +82% | +22% | +59% |
 | Output per person in the city, change |  | +62% | +15% | +44% |
@@ -384,19 +385,19 @@ Known (Eurostat 2025), none of it the same measure: 23% of people in Romania liv
 |  | 2026 | AI boom, 2040 | Fractured, 2040 | Managed, 2040 |
 | --- | ---: | ---: | ---: | ---: |
 | Everyone | 16% (300) | 9% (238) | 18% (238) | 10% (238) |
-| Working | 11% (191) | 4% (153) | 8% (153) | 4% (155) |
-| Out of work | 50% (6) | 53% (6) | 62% (7) | 52% (5) |
+| Working | 11% (191) | 4% (153) | 8% (152) | 4% (155) |
+| Out of work | 50% (6) | 54% (7) | 64% (7) | 54% (5) |
 | Studying | 33% (18) | – | – | – |
 | Retired, alone | 37% (46) | 26% (47) | 45% (47) | 29% (47) |
 | Retired, with a partner | 0% (39) | 4% (32) | 16% (32) | 6% (32) |
 | Rents | 31% (49) | 18% (56) | 29% (56) | 18% (55) |
 | Pays a home loan | 13% (28) | 2% (33) | 8% (33) | 2% (34) |
 | Owns without a loan | 15% (193) | 7% (126) | 16% (126) | 9% (126) |
-| With parents | 0% (30) | 1% (5) | 2% (6) | 1% (5) |
-| Alone with children under 19 | 58% (12) | 14% (5) | 26% (4) | 15% (5) |
-| With a child who studies | 18% (6) | 6% (11) | 10% (11) | 6% (11) |
+| With parents | 0% (30) | 2% (5) | 2% (6) | 2% (5) |
+| Alone with children under 19 | 58% (12) | 14% (5) | 25% (4) | 15% (5) |
+| With a child who studies | 18% (6) | 6% (11) | 11% (11) | 7% (11) |
 | Alone, with a child who studies | 62% (1) | 12% (3) | 24% (3) | 16% (3) |
-| Abroad | – | 14% (18) | 18% (18) | 13% (18) |
+| Abroad | – | 15% (18) | 18% (18) | 14% (18) |
 
 Live on less than the basic costs in 2040: AI boom 7%, Fractured 13%, Managed 7%. In at least one year: 22%, 29%, 22%.
 
@@ -419,7 +420,7 @@ Each action is tried in 2026 by everyone for whom it is possible, over 100 lives
 | Four-day week | 191 | 9 / 83 / 8 | 9 / 83 / 8 | 9 / 83 / 8 | 28% |
 | Work from home | 83 | 3 / 97 / 0 | 5 / 95 / 0 | 3 / 97 / 0 | 21% |
 | Cheaper flat | 45 | 26 / 74 / 0 | 25 / 75 / 0 | 26 / 74 / 0 | 38% |
-| Move abroad | 227 | 9 / 62 / 29 | 13 / 61 / 26 | 10 / 63 / 27 | 21% |
+| Move abroad | 227 | 9 / 62 / 29 | 12 / 62 / 26 | 10 / 63 / 27 | 20% |
 | Move to Aviației | 80 | 0 / 49 / 51 | 0 / 49 / 51 | 0 / 49 / 51 | 5% |
 | Move to Obor | 162 | 4 / 63 / 33 | 4 / 63 / 33 | 4 / 63 / 33 | 9% |
 | Move to Berceni | 200 | 5 / 90 / 5 | 4 / 89 / 7 | 5 / 90 / 5 | 10% |
@@ -431,9 +432,9 @@ Each action is tried in 2026 by everyone for whom it is possible, over 100 lives
 | Insulate the flat | 185 | 0 / 99 / 1 | 0 / 99 / 1 | 0 / 99 / 1 | 0% |
 | Move out of the parents' home | 13 | 0 / 77 / 23 | 0 / 77 / 23 | 0 / 78 / 22 | 0% |
 | Buy a flat | 2 | 38 / 62 / 0 | 25 / 75 / 0 | 35 / 65 / 0 | 100% |
-| Come back | 227 | 19 / 62 / 19 | 15 / 62 / 23 | 18 / 63 / 19 | 27% |
+| Come back | 227 | 19 / 63 / 18 | 15 / 62 / 23 | 18 / 63 / 19 | 27% |
 
-For how many of the 300 people does the best action help more lives than it hurts, managed future: by at least 1 in 100 for 87%, by at least 5 in 100 for 65%, by at least 10 in 100 for 44%, by at least 20 in 100 for 34%.
+For how many of the 300 people does the best action help more lives than it hurts, managed future: by at least 1 in 100 for 86%, by at least 5 in 100 for 64%, by at least 10 in 100 for 43%, by at least 20 in 100 for 34%.
 
 What drives it, in the managed future: of 100 lives, how many come closer (+) to each of the nine things and how many end further away (-), whoever picked it. Savings and home: average difference in 2040 in savings and what the home is worth together, less what is owed on it.
 
@@ -452,9 +453,9 @@ What drives it, in the managed future: of 100 lives, how many come closer (+) to
 | Four-day week | free time +36, money -34 | -€1,900 |
 | Work from home | free time +11 | €0 |
 | Cheaper flat | money +82, a home of my own +1 | €3,300 |
-| Move abroad | money +31 -58, work +2 -37, a home of my own -5, free time +3 | -€8,500 |
+| Move abroad | money +31 -58, work +2 -37, a home of my own -5, free time +2 | -€8,500 |
 | Move to Aviației | money -98, a home of my own -75 | €41,800 |
-| Move to Obor | money +8 -62, a home of my own +5 -48 | -€3,400 |
+| Move to Obor | money +8 -62, a home of my own +5 -48 | -€3,500 |
 | Move to Berceni | money +8 -16, a home of my own +4 -5 | -€14,200 |
 | Move to Rahova | money +11 -8, a home of my own +5 -3 | -€15,600 |
 | Move to Drumul Taberei | money +11 -21, a home of my own +5 -10 | -€12,500 |
@@ -464,7 +465,7 @@ What drives it, in the managed future: of 100 lives, how many come closer (+) to
 | Insulate the flat | money -3 | -€170 |
 | Move out of the parents' home | money -70, a home of my own -8 | -€6,800 |
 | Buy a flat | a home of my own +49, money +23 -1 | €5,700 |
-| Come back | money +47 -39, work +10 -37, free time -3, a home of my own +3 | €1,700 |
+| Come back | money +48 -38, work +10 -37, a home of my own +3, free time -2 | €1,600 |
 
 By age, managed future:
 
@@ -495,7 +496,7 @@ By age, managed future:
 | Insulate the flat | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 97 / 3 |
 | Move out of the parents' home | 0 / 68 / 32 | 0 / 99 / 1 | – |
 | Buy a flat | 27 / 73 / 0 | 42 / 58 / 0 | – |
-| Come back | 19 / 52 / 29 | 14 / 65 / 21 | 26 / 73 / 1 |
+| Come back | 19 / 52 / 29 | 15 / 65 / 20 | 26 / 73 / 1 |
 
 ## Care for a parent
 
@@ -503,8 +504,8 @@ Helping a parent every week, or paying for daily help, tried in 2026 by 102 peop
 
 | Choice | Possible for | AI boom | Fractured | Managed | What moves, managed future | Savings and home |
 | --- | --- | --- | --- | --- | --- | --- |
-| Help a parent | 102 | 0 / 88 / 12 | 0 / 88 / 12 | 0 / 88 / 12 | free time -34 | -€50 |
-| Pay for a parent's help | 88 | 8 / 78 / 14 | 8 / 78 / 14 | 8 / 78 / 14 | money +1 -52, free time +21 | -€4,600 |
+| Help a parent | 102 | 0 / 79 / 21 | 0 / 79 / 21 | 0 / 79 / 21 | free time -56, work -3, money -3 | -€320 |
+| Pay for a parent's help | 88 | 0 / 88 / 12 | 0 / 89 / 11 | 0 / 88 / 12 | money +1 -41 | -€3,200 |
 
 ## Typical people
 
@@ -512,19 +513,19 @@ Of 100 lives: how many reach 2040, and what is left each month then (one in ten 
 
 |  | AI boom | Fractured | Managed |
 | --- | ---: | ---: | ---: |
-| Student of 20, with parents | 100: -€160 / €1,300 / €3,400 | 100: -€430 / €820 / €2,400 | 100: -€80 / €1,300 / €3,000 |
-| Shop worker of 24, rents | 99: -€270 / €760 / €2,800 | 99: -€400 / €310 / €1,700 | 99: -€100 / €690 / €2,300 |
-| Office worker of 29, rents alone | 99: -€50 / €1,100 / €3,400 | 99: -€210 / €650 / €2,000 | 99: €50 / €1,000 / €2,800 |
-| IT couple of 33, rents | 98: €1,300 / €3,900 / €5,700 | 98: €670 / €2,300 / €3,300 | 98: €1,500 / €3,400 / €4,700 |
-| Nurse of 38, two children, home loan | 99: €410 / €2,600 / €3,400 | 99: -€120 / €1,200 / €2,000 | 99: €350 / €2,100 / €2,800 |
-| Driver of 41, one child, owns | 93: €880 / €2,800 / €3,500 | 93: €320 / €1,500 / €2,200 | 93: €730 / €2,300 / €3,000 |
-| Lone mother of 36, shop work, rents | 99: -€470 / €310 / €2,300 | 99: -€640 / -€30 / €1,200 | 99: -€440 / €240 / €1,900 |
+| Student of 20, with parents | 100: -€160 / €1,200 / €3,400 | 100: -€430 / €820 / €2,400 | 100: €20 / €1,200 / €3,000 |
+| Shop worker of 24, rents | 99: -€270 / €760 / €2,800 | 99: -€400 / €310 / €1,800 | 99: -€50 / €690 / €2,300 |
+| Office worker of 29, rents alone | 99: -€50 / €1,100 / €3,400 | 99: -€210 / €650 / €2,100 | 99: €50 / €1,000 / €2,800 |
+| IT couple of 33, rents | 98: €1,300 / €3,900 / €5,700 | 98: €670 / €2,300 / €3,300 | 98: €1,400 / €3,300 / €4,700 |
+| Nurse of 38, two children, home loan | 99: €400 / €2,600 / €3,400 | 99: -€120 / €1,200 / €1,900 | 99: €350 / €2,100 / €2,800 |
+| Driver of 41, one child, owns | 93: €840 / €2,800 / €3,500 | 93: €320 / €1,500 / €2,200 | 93: €660 / €2,300 / €3,000 |
+| Lone mother of 36, shop work, rents | 99: -€470 / €310 / €2,300 | 99: -€640 / -€30 / €1,200 | 99: -€440 / €250 / €2,000 |
 | Teacher of 47, owns | 96: €970 / €3,000 / €3,700 | 96: €360 / €1,600 / €2,200 | 96: €820 / €2,500 / €3,200 |
-| Out of work at 44, owns | 89: €770 / €2,400 / €4,100 | 89: €210 / €1,300 / €2,700 | 89: €560 / €2,000 / €3,400 |
+| Out of work at 44, owns | 89: €720 / €2,400 / €4,100 | 89: €180 / €1,300 / €2,500 | 89: €450 / €2,000 / €3,400 |
 | Civil servant of 58, owns | 71: €90 / €790 / €1,100 | 71: -€230 / €290 / €440 | 71: €10 / €630 / €860 |
 | Retired couple of 69, own | 43: -€270 / €600 / €1,200 | 43: -€320 / €250 / €600 | 43: -€240 / €490 / €970 |
 | Widow of 77, owns, one pension | 32: €150 / €200 / €430 | 32: -€30 / €10 / €100 | 32: €100 / €140 / €320 |
-| Office worker of 52, a child of 20 at home, owns | 91: €70 / €1,100 / €1,500 | 91: -€180 / €520 / €760 | 91: €20 / €940 / €1,300 |
+| Office worker of 52, a child of 20 at home, owns | 91: €70 / €1,100 / €1,500 | 91: -€170 / €520 / €760 | 91: €20 / €940 / €1,300 |
 | Lone mother of 45, a child of 17, rents | 96: -€540 / €370 / €1,800 | 96: -€670 / €30 / €910 | 96: -€370 / €310 / €1,500 |
 
 Their actions in the managed future (helped / little / hurt), where at least 5 lives in 100 change:
@@ -533,45 +534,45 @@ Their actions in the managed future (helped / little / hurt), where at least 5 l
 | --- | --- |
 | Student of 20, with parents | Club 4 / 94 / 2 |
 | Shop worker of 24, rents | Better-paid job 5 / 94 / 1; Four-day week 0 / 74 / 26; Cheaper flat 89 / 11 / 0; Club 4 / 94 / 2; Move to Rahova 35 / 65 / 0; Move to Drumul Taberei 86 / 14 / 0 |
-| Office worker of 29, rents alone | Evening course 11 / 88 / 1; Better-paid job 6 / 94 / 0; Four-day week 0 / 71 / 29; Cheaper flat 89 / 11 / 0; Side business 25 / 74 / 1; Move abroad 55 / 25 / 20; Move to Rahova 27 / 73 / 0; Move to Drumul Taberei 83 / 17 / 0 |
-| IT couple of 33, rents | Four-day week 30 / 70 / 0; Work from home 12 / 88 / 0; Buy a flat 33 / 67 / 0; Try for a child 0 / 85 / 15; Evening for family 4 / 95 / 1; Side business 1 / 51 / 48; Move abroad 0 / 24 / 76; Move to Aviației 0 / 19 / 81; Move to Obor 0 / 56 / 44; Move to Berceni 12 / 88 / 0; Move to Rahova 14 / 86 / 0; Move to Drumul Taberei 9 / 91 / 0 |
+| Office worker of 29, rents alone | Evening course 11 / 88 / 1; Better-paid job 6 / 94 / 0; Four-day week 0 / 71 / 29; Cheaper flat 89 / 11 / 0; Side business 25 / 74 / 1; Move abroad 55 / 23 / 22; Move to Rahova 27 / 73 / 0; Move to Drumul Taberei 83 / 17 / 0 |
+| IT couple of 33, rents | Four-day week 30 / 70 / 0; Work from home 12 / 88 / 0; Buy a flat 33 / 67 / 0; Try for a child 0 / 85 / 15; Evening for family 4 / 95 / 1; Side business 1 / 51 / 48; Move abroad 0 / 25 / 75; Move to Aviației 0 / 19 / 81; Move to Obor 0 / 56 / 44; Move to Berceni 12 / 88 / 0; Move to Rahova 14 / 86 / 0; Move to Drumul Taberei 9 / 91 / 0 |
 | Nurse of 38, two children, home loan | Four-day week 33 / 67 / 0; Try for a child 0 / 55 / 45; Evening for family 4 / 95 / 1; Side business 0 / 53 / 47 |
-| Driver of 41, one child, owns | Evening course 10 / 88 / 2; Safer kind of work 1 / 95 / 4; Better-paid job 6 / 94 / 0; Four-day week 0 / 69 / 31; Sell and rent 0 / 1 / 99; Try for a child 0 / 60 / 40; Evening for family 4 / 95 / 1; Side business 27 / 72 / 1; Move abroad 44 / 25 / 31; Move to Aviației 0 / 1 / 99; Move to Obor 0 / 1 / 99 |
+| Driver of 41, one child, owns | Evening course 10 / 88 / 2; Safer kind of work 1 / 95 / 4; Better-paid job 6 / 94 / 0; Four-day week 0 / 69 / 31; Sell and rent 0 / 1 / 99; Try for a child 0 / 60 / 40; Evening for family 4 / 95 / 1; Side business 27 / 72 / 1; Move abroad 45 / 24 / 31; Move to Aviației 0 / 1 / 99; Move to Obor 0 / 1 / 99 |
 | Lone mother of 36, shop work, rents | Better-paid job 6 / 94 / 0; Four-day week 0 / 73 / 27; Cheaper flat 93 / 7 / 0; Evening for family 4 / 95 / 1; Move to Rahova 89 / 11 / 0; Move to Drumul Taberei 92 / 8 / 0 |
 | Teacher of 47, owns | Four-day week 31 / 69 / 0; Work from home 16 / 84 / 0; Side business 0 / 52 / 48; Move abroad 6 / 93 / 1 |
-| Out of work at 44, owns | Sell and rent 0 / 5 / 95; Try for a child 0 / 74 / 26; Side business 28 / 71 / 1; Move abroad 69 / 19 / 12; Move to Obor 0 / 7 / 93; Move to Berceni 0 / 94 / 6; Move to Rahova 1 / 93 / 6; Move to Drumul Taberei 0 / 95 / 5 |
-| Civil servant of 58, owns | Evening course 6 / 89 / 5; Safer kind of work 1 / 95 / 4; Better-paid job 5 / 94 / 1; Sell and rent 0 / 4 / 96; Side business 3 / 70 / 27; Move abroad 55 / 16 / 29; Move to Obor 0 / 77 / 23; Move to Berceni 3 / 85 / 12; Move to Rahova 3 / 85 / 12; Move to Drumul Taberei 1 / 87 / 12 |
+| Out of work at 44, owns | Sell and rent 0 / 5 / 95; Try for a child 0 / 74 / 26; Side business 28 / 71 / 1; Move abroad 66 / 22 / 12; Move to Obor 0 / 7 / 93; Move to Berceni 0 / 94 / 6; Move to Rahova 1 / 93 / 6; Move to Drumul Taberei 0 / 95 / 5 |
+| Civil servant of 58, owns | Evening course 6 / 89 / 5; Safer kind of work 1 / 95 / 4; Better-paid job 5 / 94 / 1; Sell and rent 0 / 4 / 96; Side business 3 / 70 / 27; Move abroad 58 / 14 / 28; Move to Obor 0 / 77 / 23; Move to Berceni 3 / 85 / 12; Move to Rahova 3 / 85 / 12; Move to Drumul Taberei 1 / 87 / 12 |
 | Retired couple of 69, own | Evening for family 7 / 92 / 1; Club 9 / 89 / 2 |
 | Widow of 77, owns, one pension | Sell and rent 0 / 3 / 97; Move to Berceni 0 / 73 / 27; Move to Rahova 0 / 73 / 27; Move to Drumul Taberei 0 / 73 / 27 |
-| Office worker of 52, a child of 20 at home, owns | Evening course 7 / 90 / 3; Better-paid job 4 / 94 / 2; Work from home 17 / 83 / 0; Sell and rent 0 / 3 / 97; Evening for family 4 / 95 / 1; Side business 4 / 72 / 24; Move abroad 52 / 20 / 28; Move to Aviației 0 / 1 / 99; Move to Obor 0 / 2 / 98; Move to Rahova 2 / 95 / 3 |
+| Office worker of 52, a child of 20 at home, owns | Evening course 7 / 90 / 3; Better-paid job 4 / 94 / 2; Work from home 17 / 83 / 0; Sell and rent 0 / 3 / 97; Evening for family 4 / 95 / 1; Side business 4 / 72 / 24; Move abroad 51 / 15 / 34; Move to Aviației 0 / 1 / 99; Move to Obor 0 / 2 / 98; Move to Rahova 2 / 95 / 3 |
 | Lone mother of 45, a child of 17, rents | Better-paid job 6 / 94 / 0; Four-day week 0 / 71 / 29; Cheaper flat 92 / 8 / 0; Evening for family 4 / 95 / 1; Side business 28 / 71 / 1; Move to Rahova 73 / 27 / 0; Move to Drumul Taberei 89 / 11 / 0 |
 
 ## What the results lean on
 
 One number at a time at its low and its high value, all others in the middle, managed future. These are the numbers worth checking first. Fewer lives are played here than above, so only the differences count.
 
-Short of money in 2040 (9.9% with every number in the middle of its range):
+Short of money in 2040 (10.1% with every number in the middle of its range):
 
 | Number | Low value | High value |
 | --- | ---: | ---: |
-| Share of the growth in GDP per person that reaches real pay (`pay.growthPass`) | 13.0% | 5.7% |
-| Basic living costs of the first adult, without rent, loan and energy (`cost.adult`) | 6.7% | 12.8% |
-| First state pension as a share of the last net pay (`pay.pensionShare`) | 10.9% | 7.7% |
-| Real pay growth with experience at 30 to 44, on top of the growth in average pay (minus = slower than the average) (`pay.growth30to44`) | 10.5% | 8.9% |
-| Share of the growth in real pay that reaches pensions already being paid, in a year in which they are raised (`pay.pensionGrowthPass`) | 11.2% | 9.6% |
-| A second adult's basic costs, as a share of the first's (`cost.secondAdult`) | 9.0% | 10.5% |
-| How much more a flat costs to rent with children at home (`rent.family`) | 9.0% | 10.5% |
-| Real pay growth with experience from 45, on top of the growth in average pay (minus = slower than the average) (`pay.growth45plus`) | 10.3% | 8.8% |
+| Share of the growth in GDP per person that reaches real pay (`pay.growthPass`) | 13.2% | 5.9% |
+| Basic living costs of the first adult, without rent, loan and energy (`cost.adult`) | 6.9% | 13.0% |
+| First state pension as a share of the last net pay (`pay.pensionShare`) | 11.1% | 7.9% |
+| Share of the growth in real pay that reaches pensions already being paid, in a year in which they are raised (`pay.pensionGrowthPass`) | 11.4% | 9.8% |
+| Real pay growth with experience at 30 to 44, on top of the growth in average pay (minus = slower than the average) (`pay.growth30to44`) | 10.7% | 9.1% |
+| Real pay growth with experience from 45, on top of the growth in average pay (minus = slower than the average) (`pay.growth45plus`) | 10.5% | 9.0% |
+| A second adult's basic costs, as a share of the first's (`cost.secondAdult`) | 9.2% | 10.7% |
+| Building costs, repairs, tax and insurance of a flat you own (`cost.ownHome`) | 9.5% | 11.0% |
 
-Middle savings in 2040 (€10,200):
+Middle savings in 2040 (€10,100):
 
 | Number | Low value | High value |
 | --- | ---: | ---: |
-| Share of the money left after basic costs that people really save (`cost.savedShare`) | €760 | €34,300 |
-| Share of the growth in GDP per person that reaches real pay (`pay.growthPass`) | €8,600 | €12,100 |
-| Basic living costs of the first adult, without rent, loan and energy (`cost.adult`) | €11,200 | €8,500 |
-| Return on savings after inflation (`savings.realReturn`) | €9,400 | €11,600 |
-| First state pension as a share of the last net pay (`pay.pensionShare`) | €9,700 | €10,800 |
-| Own money needed for a home loan, as a share of the price (`loan.deposit`) | €9,700 | €10,800 |
-| People out of work for a year or more who find work (`jobFind.later`) | €9,400 | €10,300 |
-| How one person's pay in western Europe differs from the typical pay there, moved by their own pay at home (`act.abroad.paySpread`) | €9,600 | €10,500 |
+| Share of the money left after basic costs that people really save (`cost.savedShare`) | €720 | €34,200 |
+| Share of the growth in GDP per person that reaches real pay (`pay.growthPass`) | €8,600 | €12,000 |
+| Basic living costs of the first adult, without rent, loan and energy (`cost.adult`) | €11,200 | €8,600 |
+| Return on savings after inflation (`savings.realReturn`) | €9,300 | €11,600 |
+| First state pension as a share of the last net pay (`pay.pensionShare`) | €9,700 | €10,700 |
+| Own money needed for a home loan, as a share of the price (`loan.deposit`) | €9,700 | €10,700 |
+| How one person's pay in western Europe differs from the typical pay there, moved by their own pay at home (`act.abroad.paySpread`) | €9,400 | €10,400 |
+| People out of work for a year or more who find work (`jobFind.later`) | €9,200 | €10,200 |
