@@ -177,6 +177,9 @@ const THEY: Record<Exclude<Matter, 'health'>, (n: number) => [less: string, more
 const have = (n: number) => (n === 1 ? 'has' : 'have');
 
 /** You among the lives like yours that reached 2040, for one thing. `place` is left out when there is no order to show. */
+/** What free hours mean when lives are compared. */
+export const TIME_OUT_OF_WORK = 'For anyone out of work, a full working week is counted as if they had a job.';
+
 export function amongTheHundred(matter: Matter, view: LifeView, hundred: Hundred, ctx: LifeContext): { text: string; place?: Place } {
   const living = 100 - hundred.died;
   if (matter === 'health') {
@@ -190,7 +193,7 @@ export function amongTheHundred(matter: Matter, view: LifeView, hundred: Hundred
   if (mine === null) return { text: `You are ${view.work.status === 'retired' ? 'retired' : 'studying'}, so there is no number of yours to place among them.` };
   const place = placeAmong(mine, others, ctx.numbers[LITTLE[matter]].mid);
   const who = matter === 'work' && others.length < living ? ` of working age` : '';
-  return { text: `${place.below || 'None'} of ${place.of}${who} ${THEY[matter](place.below)[0]}, ${place.same || 'none'} about the same, and ${place.above || 'none'} ${THEY[matter](place.above)[1]}.${matter === 'time' ? ' For anyone out of work, a full working week is counted as if they had a job.' : ''}`, place };
+  return { text: `${place.below || 'None'} of ${place.of}${who} ${THEY[matter](place.below)[0]}, ${place.same || 'none'} about the same, and ${place.above || 'none'} ${THEY[matter](place.above)[1]}.${matter === 'time' ? ` ${TIME_OUT_OF_WORK}` : ''}`, place };
 }
 
 /** Rounded amounts that still add up: income less housing, energy and basic costs is what is left. */

@@ -48,6 +48,11 @@
   line-height: 1.1;
 }
 
+/* Room above it when the page goes to it. */
+.andif__answer .andif__h4 {
+  scroll-margin-top: 16px;
+}
+
 .andif__h4:focus {
   outline: none;
 }
@@ -134,6 +139,11 @@
 .andif__small {
   color: var(--mute);
   font-size: var(--step--1);
+}
+
+.andif .andif__left {
+  margin: 4px 0 0;
+  padding-left: 1.25em;
 }
 
 .andif__splits,

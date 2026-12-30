@@ -1156,7 +1156,7 @@ button.story-year__when {
 
 /* "Your people": a row each, the whole row a button. */
 .people ul,
-.person__since {
+.closeup__since {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1191,18 +1191,18 @@ button.story-year__when {
   color: var(--mute);
 }
 
-.person {
+.closeup {
   display: flex;
   flex-direction: column;
   gap: 8px;
   overflow-wrap: anywhere;
 }
 
-.person__label {
+.closeup__label {
   font-weight: 600;
 }
 
-.person__name {
+.closeup__name {
   box-sizing: border-box;
   width: 100%;
   max-width: 20rem;

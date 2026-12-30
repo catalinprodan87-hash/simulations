@@ -6,6 +6,7 @@ import { useId } from 'react';
 import { MATTER_LABELS, LEVEL_WORDS } from '../../life/meters';
 import type { IfResult, Matter } from '../../life/types';
 import { eur, isShort, percent, plain } from '../../life/words';
+import { TIME_OUT_OF_WORK } from './lifeWords';
 
 type Point = NonNullable<IfResult['middle'][Matter]>[number];
 
@@ -106,6 +107,7 @@ export function MiddleChart({ matter, points }: { matter: Matter; points: Point[
         <span className="middle__end">{ends[0]}</span>
         <span className="middle__years"><span>{points[0].year}</span>{points.length > 1 && <span>{points[points.length - 1].year}</span>}</span>
       </div>
+      {matter === 'time' && <p className="andif__small">{TIME_OUT_OF_WORK}</p>}
       {same && <p className="andif__small">The same with it and without it, every year.</p>}
       <details>
         <summary>The numbers by year<span className="visually-hidden">: {title}</span></summary>

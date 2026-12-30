@@ -2,7 +2,7 @@
 // "And if?": one event made to happen in one year, and nothing else changed.
 import { describe, expect, it, vi } from 'vitest';
 import { FUTURE_IDS } from '../../src/data/years';
-import { ahead, andIf, liveTo, whyNotIf, withoutAction } from '../../src/life/engine';
+import { ahead, andIf, ifInLife, liveTo, whyNotIf, withoutAction } from '../../src/life/engine';
 import { below, newRun, type Force } from '../../src/life/engine/state';
 import { step } from '../../src/life/engine/step';
 import { start } from '../../src/life/engine/view';
@@ -33,7 +33,11 @@ describe('the event itself', () => {
       const q: AndIf = { event, year: 2033 };
       const [a, b] = [liveTo(l, ctx, {}, 2040), liveTo(l, ctx, {}, 2040, q)];
       expect(b.slice(0, 7)).toEqual(a.slice(0, 7));
-      if (!has(b[7], event)) expect(b).toEqual(a);
+      const { years, place } = ifInLife(l, ctx, {}, q);
+      expect(years).toEqual(b);
+      // Three ways it can go in one life: made to happen, there anyway, or without a place that year.
+      expect(place, `${seed} ${event}`).toBe(!has(b[7], event) ? 'none' : has(a[7], event) ? 'anyway' : 'made');
+      if (place !== 'made') expect(b).toEqual(a);
       else could++;
     }
     expect(could).toBeGreaterThan(10);
@@ -117,15 +121,17 @@ describe('over 100 lives', () => {
     expect(r.lives).toBeLessThanOrEqual(100);
     expect(r.tally.helped + r.tally.little + r.tally.hurt).toBe(r.lives);
     for (const m of l.character.matters) if (r.byMatter[m]) expect(r.byMatter[m]!.helped + r.byMatter[m]!.little + r.byMatter[m]!.hurt).toBe(r.lives);
-    expect(r.lives === 100).toBe(r.why === undefined);
-    if (r.why) {
-      expect(r.why).toMatch(/^In \d+ of the 100 lives [a-z][^.]*\.$/);
-      expect((r.why.match(/\d+/g) ?? []).map(Number).filter((_, k) => k !== 1).reduce((a, b) => a + b)).toBe(100 - r.lives);
-    }
+    expect(r.left.reduce((sum, x) => sum + x.count, r.lives)).toBe(100);
+    expect(r.left.map((x) => x.count)).toEqual(r.left.map((x) => x.count).sort((a, b) => b - a));
+    // Each is the end of "In 4 of the 100 lives, ..."; nobody is told that they have died.
+    for (const x of r.left) expect(x.reason).toMatch(/^(?!.*you (have died|die)\b)[a-z][^.]*$/);
+    expect(r.owned.lives).toBeLessThanOrEqual(r.lives);
+    expect(r.owned.more + r.owned.less).toBeLessThanOrEqual(r.owned.lives);
     for (const m of MATTERS) expect(r.middle[m]!.map((x) => x.year)).toEqual([2032, 2033, 2034, 2035, 2036, 2037, 2038, 2039, 2040]);
     for (const a of r.after) {
       expect(a.count).toBeGreaterThanOrEqual(0);
-      expect(a.count).toBeLessThanOrEqual(r.lives);
+      expect(a.count).toBeLessThanOrEqual(a.of ?? r.lives);
+      expect(a.of ?? 0).toBeLessThanOrEqual(r.lives);
       expect(a.refs.length, a.text).toBeGreaterThan(0);
       expect(a.text).toMatch(/^(You|Your|Children|The) [^.]*\.$/);
     }
@@ -150,7 +156,7 @@ describe('over 100 lives', () => {
     const by = withoutAction(l, c, {}, 2026).without.filter((views) => views[0]?.health.ill).length;
     expect(by).toBeGreaterThan(30);
     expect(r.lives).toBe(100 - by);
-    expect(r.why).toBe(`In ${by} of the 100 lives it happens that year anyway.`);
+    expect(r.left).toEqual([{ reason: 'it happens that year anyway', count: by }]);
     expect(r.middle.health![0]).toEqual({ year: 2027, with: 0, without: 100 });
     // Nothing pulls the comparison towards no difference: for each life counted, the year asked differs.
     expect(andIf(l, c, {}, 2026, { event: 'ill', year: 2040 }).lives).toBe(0);
@@ -166,7 +172,7 @@ describe('over 100 lives', () => {
   it('a partner at the oldest age of the model dies that year anyway', () => {
     const c = flatContext({ ...CALM });
     const l = life({ age: 60, partnerAge: 107, children: [], parents: {} });
-    expect(andIf(l, c, {}, 2026, { event: 'partnerDies', year: 2029 })).toMatchObject({ lives: 0, why: 'In 100 of the 100 lives it happens that year anyway.' });
+    expect(andIf(l, c, {}, 2026, { event: 'partnerDies', year: 2029 })).toMatchObject({ lives: 0, left: [{ reason: 'it happens that year anyway', count: 100 }] });
   });
 
   it('two parents: when one of them starts to need help by itself, that life is not counted either', () => {
@@ -190,8 +196,8 @@ describe('over 100 lives', () => {
     const c = flatContext({ 'retire.ageMan': 65, 'jobFind.year': 80 });
     const near = life({ gender: 'man', age: 60, partner: false, partnerPay: 0, partnerAge: undefined, children: [], parents: {} });
     const said = (year: number) => andIf(near, c, {}, 2026, { event: 'loseJob', year }).after.map((a) => a.text);
-    expect(said(2029)).toEqual(['You have work again at the start of 2029.', 'You have work at the start of 2030.']);
-    expect(said(2030)).toEqual(['You have work again at the start of 2030.']);
+    expect(said(2029)).toEqual(['You find other work within the same year.', 'You have work at the start of 2030.']);
+    expect(said(2030)).toEqual(['You find other work within the same year.']);
     expect(said(2031)).toEqual([]);
   });
 
@@ -199,14 +205,14 @@ describe('over 100 lives', () => {
     const c = flatContext({ 'partner.olderMan': 0, 'retire.ageMan': 65, 'retire.ageWoman2026': 65, 'retire.ageWoman2035': 65, 'separation.over40': 20, 'ordinary.partnerOver40': 60, 'jobLoss.base': 1 });
     const l = life({ age: 52, partnerAge: 60, children: [], parents: {} });
     const r = andIf(l, c, {}, 2026, { event: 'partnerLosesJob', year: 2031 });
-    expect(r.after[0].text).toMatch(/^Your partner has work again at the start of 2031; in \d+ other lives they have retired by then\.$/);
+    expect(r.after[0].text).toMatch(/^Your partner finds other work within the same year; in \d+ other lives they have retired by then\.$/);
     const retired = Number(r.after[0].text.match(/in (\d+) other/)![1]);
     expect(retired + r.after[0].count).toBeLessThanOrEqual(r.lives);
   });
 
   it("a parent's death is told only as far as the life of the reader goes", () => {
     const r = andIf(life(), ctx, {}, 2026, { event: 'parentNeedsHelp', year: 2029 });
-    expect(r.after.map((a) => a.text)).toContain('The parent who needs the help dies before 2040, while you are living.');
+    expect(r.after.map((a) => a.text)).toContain('The parent who needs the help dies before 2040, while the life goes on.');
   });
 
   it('is the same every time, and depends on nothing chosen for the year itself or later', () => {
@@ -222,8 +228,40 @@ describe('over 100 lives', () => {
     expect(r.middle.learning!.every((x) => x.with === x.without)).toBe(true);
   });
 
+  it('how things stand in 2040 is counted only in the lives that reach it, with it and without it', () => {
+    const old = life({ age: 70, work: 'retired', pay: 650, partnerPay: 650, partnerAge: 74, children: [], parents: {}, home: 'own', ill: true });
+    for (const event of ['partnerDies', 'separate'] as const) {
+      const r = andIf(old, ctx, {}, 2026, { event, year: 2029 });
+      const { from, without } = withoutAction(old, ctx, {}, 2026);
+      const both = without.flatMap((a, k) => {
+        const force: Force = { event, i: 2, done: false };
+        const b = ahead(from, k, undefined, force);
+        return force.done && !force.anyway && a.at(-1)?.year === 2040 && b.at(-1)?.year === 2040 ? [[a.at(-1)!, b.at(-1)!]] : [];
+      });
+      expect(both.length).toBeLessThan(r.lives);
+      expect(r.after.find((a) => a.text === 'You live with a partner in 2040.')).toMatchObject({
+        of: both.length, count: both.filter(([, b]) => b.household.partner).length, without: both.filter(([a]) => a.household.partner).length,
+      });
+      expect(r.owned.lives).toBe(both.length);
+    }
+  });
+
+  it('what they own: a few couples who part later without it, and share their home, are counted apart', () => {
+    const rare = { 'death.man70to79': 0.1, 'death.woman70to79': 0.1, 'death.man80plus': 0.1, 'death.woman80plus': 0.1 };
+    const c = flatContext({ ...CALM, ...rare, 'separation.over40': 1.5 });
+    const old = life({ age: 70, work: 'retired', pay: 650, partnerPay: 650, partnerAge: 72, children: [], parents: {}, home: 'own', savings: 20_000 });
+    const r = andIf(old, c, {}, 2026, { event: 'partnerDies', year: 2027 });
+    expect(r.owned.lives).toBeGreaterThan(80);
+    expect(r.owned.parted).toBeGreaterThan(3);
+    expect(r.owned.parted).toBe(withoutAction(old, c, {}, 2026).without.filter((v) => v.at(-1)!.year === 2040 && v.some((x) => x.home.tenure === 'rent')).length);
+    // Most own less, and still the average can be above zero.
+    expect(r.owned.less).toBeGreaterThan(r.owned.more);
+    expect(r.owned.more).toBeGreaterThanOrEqual(r.owned.parted);
+    expect(andIf(old, flatContext({ ...CALM, ...rare }), {}, 2026, { event: 'partnerDies', year: 2027 }).owned.parted).toBe(0);
+  });
+
   it('dying is told only for someone who said whether they are ill', () => {
-    const told = (ill: boolean | undefined) => andIf(life({ ill }), ctx, {}, NOW, { event: 'ill', year: 2032 }).after.some((a) => a.text === 'You die before 2040.');
+    const told = (ill: boolean | undefined) => andIf(life({ ill }), ctx, {}, NOW, { event: 'ill', year: 2032 }).after.some((a) => a.text === 'The life ends before 2040.');
     expect(told(false)).toBe(true);
     expect(told(undefined)).toBe(false);
   });
@@ -266,7 +304,7 @@ describe('the edges', () => {
     const r = andIf(l, c, {}, 2026, { event: 'separate', year: 2030 });
     expect(r.lives).toBeGreaterThan(0);
     expect(r.lives).toBeLessThan(40);
-    expect(r.why).toMatch(/you have no partner then/);
+    expect(r.left.map((x) => x.reason)).toContain('you have no partner then');
     expect(why(life(), 'meetPartner', 2027, {}, 2026)).toBe('You already have a partner.');
   });
 
@@ -294,7 +332,7 @@ describe('the edges', () => {
     const c = testContext('managed', { 'death.woman80plus': 700, 'death.woman90plus': 700, 'death.illUnder65': 1, 'death.ill65plus': 1 });
     const r = andIf(life({ age: 85, work: 'retired', pay: 400, partnerAge: 80, children: [], parents: {} }), c, {}, 2026, { event: 'partnerDies', year: 2029 });
     expect(r.lives).toBeLessThan(12);
-    expect(r.why).toMatch(/you have died by then/);
+    expect(r.left.map((x) => x.reason)).toContain('the life has ended by then');
     expect(r.after.every((a) => a.count <= r.lives)).toBe(true);
   });
 

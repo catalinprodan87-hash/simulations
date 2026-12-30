@@ -7,12 +7,15 @@ import { score } from '../meters';
 import type { LifeNumberId } from '../numbers';
 import { MATTERS, type AndIf, type Choices, type IfResult, type Life, type LifeContext, type LifeView, type Matter, type Person, type PersonId } from '../types';
 import { numbers } from '../words';
-import { ahead, compare, forceOf, tallied, withoutAction } from './index';
+import { ahead, compare, forceOf, tallied, wealthOf, withoutAction } from './index';
 import { retireAge, type Force } from './state';
 import { stateAt } from './run';
 import { viewOf } from './view';
 
 const RESULT_LIVES = 100;
+const ENDED = 'the life has ended by then';
+/** A smaller difference in what they own is not counted, in euros. */
+const LITTLE_OWNED = 1000;
 
 /**
  * Why it cannot be asked for this life, or null. For the coming year that is exact; for a later one only what is certain in every life
@@ -71,14 +74,14 @@ export function andIf(life: Life, ctx: LifeContext, choices: Choices, now: Year,
     const a = without[k];
     // The two are the same up to the year before, so a life that ends by then needs no second run.
     if (a.length < at) {
-      out('you have died by then');
+      out(ENDED);
       continue;
     }
     const force = forceOf(q);
     const b = ahead(from, k, undefined, force);
     const before = at === 0 ? today : a[at - 1];
-    if (!force.done) out(b.length <= at && a.length <= at ? 'you have died by then' : whyNotThen(q, before));
-    else if (b.length <= at || a.length <= at) out('you have died by then');
+    if (!force.done) out(b.length <= at && a.length <= at ? ENDED : whyNotThen(q, before));
+    else if (b.length <= at || a.length <= at) out(ENDED);
     // With it and without it are the same life: there is nothing to compare. Its other luck does not depend on this draw, so leaving it out
     // favours neither side.
     else if (force.anyway) out('it happens that year anyway');
@@ -86,19 +89,40 @@ export function andIf(life: Life, ctx: LifeContext, choices: Choices, now: Year,
   }
 
   const { tally, byMatter, wealth } = tallied(lives.map((l) => compare(ctx, l.without, l.with, matters)), matters);
-  const why = [...left].sort((x, y) => y[1] - x[1]);
   return {
     lives: lives.length,
-    ...(why.length > 0 ? { why: `${why.map(([reason, count], n) => (n === 0 ? `In ${count} of the ${RESULT_LIVES} lives ${reason}` : `in ${count} ${reason}`)).join(', and ')}.` } : {}),
+    left: [...left].map(([reason, count]) => ({ reason, count })).sort((x, y) => y.count - x.count),
     middle: Object.fromEntries(MATTERS.map((m) => [m, middleOf(m, lives, q.year)])),
     tally,
     byMatter,
     wealth,
+    owned: ownedOf(lives),
     after: lives.length > 0 ? afterOf(q, lives, life.character.ill !== undefined) : [],
   };
 }
 
 const partnerIn = (v: LifeView) => v.people.find((p) => p.role === 'partner');
+
+const last = (views: LifeView[]) => (views.at(-1)?.year === LAST_YEAR ? views.at(-1) : undefined);
+/** The lives that reach 2040 with it and without it. */
+const reaching = (lives: Two[]) => lives.filter((l) => last(l.with) && last(l.without));
+const ownsHome = (v: LifeView) => v.home.tenure === 'own' || v.home.tenure === 'loan';
+
+function ownedOf(lives: Two[]): IfResult['owned'] {
+  const both = reaching(lives);
+  const gains = both.map((l) => wealthOf(last(l.with)!) - wealthOf(last(l.without)!));
+  /** A home of theirs goes in the year in which the partner does: only a separation sells it. */
+  const parts = ({ before }: Two, views: LifeView[]) => views.some((v, k) => {
+    const was = k === 0 ? before : views[k - 1];
+    return partnerIn(was) !== undefined && !partnerIn(v) && ownsHome(was) && !ownsHome(v);
+  });
+  return {
+    lives: both.length,
+    more: gains.filter((g) => g >= LITTLE_OWNED).length,
+    less: gains.filter((g) => g <= -LITTLE_OWNED).length,
+    parted: both.filter((l) => parts(l, l.without) && !parts(l, l.with)).length,
+  };
+}
 
 /** Why it had no place in one life, from the year before it: the end of a sentence about how many lives. */
 function whyNotThen({ event }: AndIf, before: LifeView): string {
@@ -151,19 +175,21 @@ function afterOf({ event, year }: AndIf, lives: Two[], healthKnown: boolean): If
   const facts: IfResult['after'] = [];
   const fact = (text: string, ids: LifeNumberId[], holds: (l: Two) => boolean, also?: (l: Two) => boolean) =>
     void facts.push({ text, count: lives.filter(holds).length, ...(also ? { without: lives.filter(also).length } : {}), refs: numbers(...ids) });
+  /** How things stand in 2040, in the lives that reach it in both: a life that has ended says nothing about it. */
+  const end = reaching(lives);
+  const atEnd = (text: string, ids: LifeNumberId[], holds: (l: Two) => boolean, also?: (l: Two) => boolean) => {
+    if (end.length > 0) facts.push({ text, count: end.filter(holds).length, of: end.length, ...(also ? { without: end.filter(also).length } : {}), refs: numbers(...ids) });
+  };
   const nextYear = year + 1;
   const partnerIs = (v: LifeView | undefined, does: Person['does']) => v !== undefined && partnerIn(v)?.does === does;
-  const last = (views: LifeView[]) => (views.at(-1)?.year === LAST_YEAR ? views.at(-1) : undefined);
-  const partnerAtEnd = (views: LifeView[]) => {
-    const v = last(views);
-    return v !== undefined && v.household.partner;
-  };
-  const partnerFact = () => fact(`You live with a partner in ${LAST_YEAR}.`, ['ordinary.partnerUnder40', 'ordinary.partnerOver40', 'ordinary.partnerOver60'], (l) => partnerAtEnd(l.with), (l) => partnerAtEnd(l.without));
+  const partnerAtEnd = (views: LifeView[]) => last(views)!.household.partner;
+  const partnerFact = () => atEnd(`You live with a partner in ${LAST_YEAR}.`, ['ordinary.partnerUnder40', 'ordinary.partnerOver40', 'ordinary.partnerOver60'], (l) => partnerAtEnd(l.with), (l) => partnerAtEnd(l.without));
   switch (event) {
     case 'loseJob':
     case 'partnerLosesJob': {
       const works = (v: LifeView | undefined) => (event === 'loseJob' ? v?.work.status === 'working' : partnerIs(v, 'working'));
-      const [who, they] = event === 'loseJob' ? ['You have', 'you'] : ['Your partner has', 'they'];
+      const [who, they] = event === 'loseJob' ? ['You', 'you'] : ['Your partner', 'they'];
+      const verb = (you: string, partner: string) => `${who} ${event === 'loseJob' ? you : partner}`;
       const retired = (v: LifeView | undefined) => (event === 'loseJob' ? v?.work.status === 'retired' : partnerIs(v, 'retired'));
       /** Work means nothing to whoever has retired by then: their number is said beside it, and nothing at all when everyone has. */
       const work = (k: 0 | 1, text: string, ids: LifeNumberId[], also?: (l: Two) => boolean) => {
@@ -171,15 +197,15 @@ function afterOf({ event, year }: AndIf, lives: Two[], healthKnown: boolean): If
         if (over === lives.filter((l) => l.with[k]).length) return;
         fact(`${text}${over > 0 ? `; in ${over} other ${over === 1 ? 'life' : 'lives'} ${they} have retired by then` : ''}.`, ids, (l) => works(l.with[k]), also);
       };
-      work(0, `${who} work again at the start of ${year}`, ['jobFind.year']);
-      if (nextYear <= LAST_YEAR) work(1, `${who} work at the start of ${nextYear}`, ['jobFind.year', 'jobFind.later'], (l) => works(l.without[1]));
+      work(0, `${verb('find', 'finds')} other work within the same year`, ['jobFind.year']);
+      if (nextYear <= LAST_YEAR) work(1, `${verb('have', 'has')} work at the start of ${nextYear}`, ['jobFind.year', 'jobFind.later'], (l) => works(l.without[1]));
       break;
     }
     case 'ill': {
       const worked = lives.some((l) => l.before.work.status === 'working');
       if (worked) fact('You stop working because of the illness.', ['illness.stopWork'], (l) => l.before.work.status === 'working' && l.at.work.status === 'out' && l.at.work.chance === 0);
       // Without an answer about their health the risk of dying holds ill and well together, and falling ill does not move it.
-      if (healthKnown && year < LAST_YEAR) fact(`You die before ${LAST_YEAR}.`, ['death.illUnder65', 'death.ill65plus'], (l) => !last(l.with), (l) => !last(l.without));
+      if (healthKnown && year < LAST_YEAR) fact(`The life ends before ${LAST_YEAR}.`, ['death.illUnder65', 'death.ill65plus'], (l) => !last(l.with), (l) => !last(l.without));
       break;
     }
     case 'partnerIll':
@@ -190,15 +216,14 @@ function afterOf({ event, year }: AndIf, lives: Two[], healthKnown: boolean): If
       const lived = (views: LifeView[], id: PersonId | undefined) => views.at(-1)!.people.some((p) => p.id === id);
       fact('You give the help yourself.', ['help.given'], (l) => l.at.people.find((p) => p.id === l.force.who)?.needsHelp === 'you');
       if (lives.some((l) => l.before.work.status === 'working')) fact('You stop working because of the care.', ['help.given', 'act.care.stopsWork'], (l) => l.before.work.status === 'working' && l.at.work.status === 'out' && l.without[0].work.status === 'working');
-      if (year < LAST_YEAR) fact(`The parent who needs the help dies before ${LAST_YEAR}, while you are living.`, ['help.dies'], (l) => !lived(l.with, l.force.who), (l) => !lived(l.without, l.force.who));
+      if (year < LAST_YEAR) fact(`The parent who needs the help dies before ${LAST_YEAR}, while the life goes on.`, ['help.dies'], (l) => !lived(l.with, l.force.who), (l) => !lived(l.without, l.force.who));
       break;
     }
     case 'separate': {
       const young = (v: LifeView, lives: Person['lives']) => v.people.filter((p) => p.role === 'child' && p.age < 19 && p.lives === lives).map((p) => p.id);
       const moved = (l: Two) => young(l.at, 'otherParent').some((id) => young(l.before, 'withYou').includes(id));
       if (lives.some((l) => young(l.before, 'withYou').length > 0)) fact('Children who lived with you live mostly with their other parent.', ['separation.childrenStayWoman'], moved);
-      const owned = (v: LifeView) => v.home.tenure === 'own' || v.home.tenure === 'loan';
-      if (lives.some((l) => owned(l.before))) fact('Your flat is sold to share what you own.', ['home.sellFees'], (l) => owned(l.before) && !owned(l.at));
+      if (lives.some((l) => ownsHome(l.before))) fact('Your flat is sold to share what you own.', ['home.sellFees'], (l) => ownsHome(l.before) && !ownsHome(l.at));
       if (year < LAST_YEAR) partnerFact();
       break;
     }
@@ -207,11 +232,8 @@ function afterOf({ event, year }: AndIf, lives: Two[], healthKnown: boolean): If
       break;
     case 'meetPartner': {
       fact('Your partner has paid work when you move in together.', ['ordinary.partnerWorks'], (l) => partnerIs(l.at, 'working'));
-      const same = (l: Two) => {
-        const end = last(l.with);
-        return end !== undefined && partnerIn(end)?.id === partnerIn(l.at)?.id;
-      };
-      if (year < LAST_YEAR) fact(`You still live together in ${LAST_YEAR}.`, ['separation.under40', 'separation.over40'], same);
+      const same = (l: Two) => partnerIn(last(l.with)!)?.id === partnerIn(l.at)?.id;
+      if (year < LAST_YEAR) atEnd(`You still live together in ${LAST_YEAR}.`, ['separation.under40', 'separation.over40'], same);
       break;
     }
   }

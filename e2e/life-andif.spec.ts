@@ -40,6 +40,12 @@ test('asked in 2027 for 2030: the numbers add up, and the life is as it was', as
   await sheet(page).getByRole('button', { name: 'Show what follows' }).click();
   const status = sheet(page).getByRole('status');
   await expect(status).toContainText('of the 100 lives count.', { timeout: 60_000 });
+  // It opened below the question: the page has gone to it, and it has the focus.
+  const answer = sheet(page).getByRole('heading', { name: 'You lose your job in 2030' });
+  await expect(answer).toBeFocused();
+  const fromTop = () => answer.evaluate((h) => Math.round(h.getBoundingClientRect().top - h.closest('.sheet')!.getBoundingClientRect().top));
+  await expect.poll(fromTop).toBeLessThan(80);
+  expect(await fromTop()).toBeGreaterThanOrEqual(0);
   const lives = Number(/^(\d+) of/.exec((await status.textContent())!)![1]);
 
   const splits = await sheet(page).getByRole('list', { name: 'Better or worse' }).locator('.tally > .visually-hidden').allTextContents();

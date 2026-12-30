@@ -112,7 +112,7 @@ const METHOD: [string, string[]][] = [
       'You pick one thing that chance can bring, and a year. On a year’s page the app takes 100 lives that go on from that year; on the page of 2040 it takes 100 lives that start as you were in 2026, without the changes you made since. It makes it happen on the way into the year you picked, and compares each life with the same life without it.',
       'Only that one draw is changed. All other luck stays the same, so what differs afterwards follows from it.',
       // The same figure as FEW_LIVES on that page.
-      'Only the lives in which it can happen are counted, without those in which it happens that year anyway. The app says how many they are and why the others are left out. With fewer than 20 it does not say how many are better or worse.',
+      'Only the lives in which it can happen are counted, without those in which it happens that year anyway. The app says how many they are and why the others are left out. With fewer than 20 it does not say how many are better or worse. What holds in 2040 is counted over the lives that reach that year.',
       'During a life it never shows what is coming in yours. On the 2040 page it can also show your own life with it. It never changes your life.',
     ],
   ],

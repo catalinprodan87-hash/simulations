@@ -21,9 +21,21 @@ export const forceOf = ({ event, year }: AndIf): Force => ({ event, i: year - FI
  * The reader's life from 2026 to `year`. A choice for a year shows from the next one on. `q`: the same life if this happened, with all
  * its other luck; where the event had no place in it, it is the life itself.
  */
-export function liveTo(life: Life, ctx: LifeContext, choices: Choices, year: Year, q?: AndIf): YearRecord[] {
+export const liveTo = (life: Life, ctx: LifeContext, choices: Choices, year: Year, q?: AndIf): YearRecord[] => lived(life, ctx, choices, year, q && forceOf(q));
+
+/**
+ * The reader's whole life if this happened. `place`: 'made' to happen, 'anyway' = it happens that year by itself, or 'none' = it cannot
+ * happen that year; for the last two it is their life as it was.
+ */
+export function ifInLife(life: Life, ctx: LifeContext, choices: Choices, q: AndIf): { years: YearRecord[]; place: 'made' | 'anyway' | 'none' } {
+  const force = forceOf(q);
+  const years = lived(life, ctx, choices, LAST_YEAR, force);
+  return { years, place: !force.done ? 'none' : force.anyway ? 'anyway' : 'made' };
+}
+
+function lived(life: Life, ctx: LifeContext, choices: Choices, year: Year, force: Force | undefined): YearRecord[] {
   const run = newRun(life.character, ctx, life.seed, false);
-  if (q) run.force = forceOf(q);
+  run.force = force;
   const s = start(run);
   // How things are in 2026, not news: a need that nobody was asked about.
   const today = PARENTS.filter((who) => s.parents[who]?.before).map((who): LifeEvent => ({

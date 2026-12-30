@@ -3,14 +3,15 @@
  * During a life their own coming luck is not shown; on the 2040 page their own life with it stands beside the life as it was.
  * Nothing here changes the life.
  */
-import { useEffect, useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { FIRST_YEAR, LAST_YEAR, YEARS, type FutureId, type SimulationData, type Year } from '../../data/schema';
-import { LITTLE, liveTo, whyNotIf } from '../../life/engine';
+import { LITTLE, ifInLife, whyNotIf } from '../../life/engine';
 import type { LivesClient } from '../../life/livesClient';
 import { MATTER_LABELS, describe } from '../../life/meters';
 import type { LifeNumberId } from '../../life/numbers';
 import { IF_EVENTS, type AndIf, type Choices, type IfEvent, type IfResult, type Life, type LifeContext, type LifeView, type Matter, type Ref, type Tally, type YearRecord } from '../../life/types';
 import { numbers } from '../../life/words';
+import { useStill } from '../../scene/media';
 import { Sheet } from '../Sheet';
 import { MiddleChart, MiddleKey } from './MiddleChart';
 import type { WhereAsked } from './Where';
@@ -78,6 +79,10 @@ export function AndIfView(props: AndIfProps) {
   const [year, setYear] = useState<Year>(() => after.find((y) => y === fill?.year) ?? after[0] ?? LAST_YEAR);
   /** The question put to the 100 lives: the one picked, once asked for. */
   const [asked, setAsked] = useState<AndIf>();
+  /** Own words named a year that cannot be asked: said until the reader picks a year. */
+  const [picked, setPicked] = useState(false);
+  const instead = !picked && fill?.year !== undefined && fill.year !== year && after.length > 0;
+  const changed = own?.some((r) => r.action !== undefined);
   const why = useMemo(
     () => new Map(after.length === 0 ? [] : IF_EVENTS.map((e) => [e, whyNotIf(life, ctx, choices, now, { event: e, year })])),
     [after, life, ctx, choices, now, year],
@@ -89,7 +94,9 @@ export function AndIfView(props: AndIfProps) {
     <Sheet title="And if?" onClose={onClose}>
       <div className="andif">
         <p>
-          {own
+          {changed
+            ? `These 100 lives start as you were in ${now}. The changes you made are not in them; they are in your own life, shown after them.`
+            : own
             ? `These are 100 lives like yours from ${now} on. Your own life with it is shown after them.`
             : `These are 100 lives like yours from ${now} on. What will happen in your own life is not shown.`}
         </p>
@@ -108,11 +115,13 @@ export function AndIfView(props: AndIfProps) {
               <label htmlFor={yearId}>In which year</label>
               <select id={yearId} value={year} onChange={(e) => {
                 setYear(Number(e.target.value) as Year);
+                setPicked(true);
                 setAsked(undefined);
               }}>
                 {after.map((y) => <option key={y} value={y}>{y}</option>)}
               </select>
             </p>
+            {instead && <p>{fill.year! > LAST_YEAR ? `This life ends in ${LAST_YEAR}` : 'That year is not ahead of you'}; {year} is shown.</p>}
             <h4 className="andif__h4" id={listId}>What could happen</h4>
             <ul className="andif__events" role="list" aria-labelledby={listId}>
               {IF_EVENTS.map((e) => {
@@ -164,11 +173,25 @@ function Answer(props: AndIfProps & { q: AndIf }) {
   }, [client, future, life, choices, now, q, round]);
 
   const id = useId();
+  const still = useStill();
+  const heading = useRef<HTMLHeadingElement>(null);
+  // It opens below the question, on a phone below the edge of the screen: whoever asked is taken to it.
+  const show = () => heading.current?.scrollIntoView?.({ block: 'start', behavior: still ? 'auto' : 'smooth' });
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+    show();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q]);
+  // While the lives are counted there is little below it, so it may not have come all the way up.
+  useEffect(() => {
+    if (got && document.activeElement === heading.current) show();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [got]);
   const result = got && 'result' in got ? got.result : undefined;
   return (
     <>
       <section className="andif__answer" aria-labelledby={id}>
-        <h4 className="andif__h4" id={id} tabIndex={-1}>{IF_LABELS[q.event]} in {q.year}</h4>
+        <h4 className="andif__h4" id={id} tabIndex={-1} ref={heading}>{IF_LABELS[q.event]} in {q.year}</h4>
         <p role="status">
           {!got ? 'Living 100 lives like yours…'
             : !result ? 'The 100 lives could not be calculated.'
@@ -194,17 +217,26 @@ function Answer(props: AndIfProps & { q: AndIf }) {
 
 const unique = (refs: Ref[]) => [...new Map(refs.map((r) => [JSON.stringify(r), r])).values()];
 
-function Result({ result, q, life, lived, now, onWhere }: AndIfProps & { q: AndIf; result: IfResult }) {
-  const { lives, why, after, tally, byMatter, middle, wealth } = result;
+function Result({ result, q, life, lived, now, own, onWhere }: AndIfProps & { q: AndIf; result: IfResult }) {
+  const { lives, left, after, tally, byMatter, middle, wealth, owned } = result;
   const { matters } = life.character;
   const enough = lives >= FEW_LIVES;
   /** Some of the lives go on to 2040, so there is something to compare that they own. */
   const reach = middle.money?.at(-1)?.with != null;
-  const owned = wealthLine(wealth);
+  const average = wealthLine(wealth);
   const betterId = useId();
+  const leftId = useId();
   return (
     <>
-      {why && <p>{why}</p>}
+      {left.length === 1 && <p>In {left[0].count} of the 100 lives, {left[0].reason}.</p>}
+      {left.length > 1 && (
+        <div>
+          <p id={leftId}>The other {100 - lives} of the 100 lives do not count:</p>
+          <ul className="andif__left" aria-labelledby={leftId}>
+            {left.map(({ reason, count }) => <li key={reason}>In {count}, {reason}.</li>)}
+          </ul>
+        </div>
+      )}
       {enough && (
         <>
           <h5 className="andif__h5" id={betterId}>Better or worse</h5>
@@ -221,8 +253,8 @@ function Result({ result, q, life, lived, now, onWhere }: AndIfProps & { q: AndI
           <ul className="andif__after" role="list">
             {after.map((a) => (
               <li key={a.text}>
-                <strong>{a.count} of {lives} lives:</strong> {a.text}
-                {a.without !== undefined && <span className="andif__small"> Without it: {a.without} of {lives}.</span>}
+                <strong>{a.of === undefined ? `${a.count} of ${lives} lives:` : `${a.count} of the ${a.of} lives that reach ${LAST_YEAR}:`}</strong> {a.text}
+                {a.without !== undefined && <span className="andif__small"> Without it: {a.without} of {a.of ?? lives}.</span>}
               </li>
             ))}
           </ul>
@@ -236,28 +268,30 @@ function Result({ result, q, life, lived, now, onWhere }: AndIfProps & { q: AndI
           {matters.map((m) => <MiddleChart key={m} matter={m} points={middle[m] ?? []} />)}
           {reach && (
             <p>
-              {owned
-                ? `With it, ${owned.charAt(0).toLowerCase()}${owned.slice(1)}`
+              {average
+                ? `With it, ${average.charAt(0).toLowerCase()}${average.slice(1)}`
                 : 'With it, what you own in 2040, savings and home together after loans, differs by less than €1,000 on average.'}
+              {` Of the ${owned.lives} lives that reach ${LAST_YEAR}, it is at least €1,000 more in ${owned.more || 'none'} and at least €1,000 less in ${owned.less || 'none'}.`}
+              {owned.parted > 0 && ` In ${owned.parted} of them the two of you separate later without it, and your home is sold to share what you own; with it, the home stays yours. That large difference in ${owned.parted === 1 ? 'one life' : 'few lives'} moves the average.`}
             </p>
           )}
         </>
       )}
-      <button type="button" className="andif__link" onClick={() => onWhere(whereOf(q, result, life, lived, now))}>
+      <button type="button" className="andif__link" onClick={() => onWhere(whereOf(q, result, life, lived, now, own?.some((r) => r.action !== undefined) ?? false))}>
         Where does this come from?
       </button>
     </>
   );
 }
 
-function whereOf(q: AndIf, result: IfResult, life: Life, lived: LifeView[], now: Year): WhereAsked {
+function whereOf(q: AndIf, result: IfResult, life: Life, lived: LifeView[], now: Year, changed: boolean): WhereAsked {
   const { matters } = life.character;
   const meters = matters.map((m) => meterRefs(m, lived, life.character));
   return {
     title: `And if? ${IF_LABELS[q.event]} in ${q.year}`,
     refs: unique([...numbers(...EVENT_REFS[q.event]), ...result.after.flatMap((a) => a.refs), ...meters.flatMap((t) => t.refs), ...matters.flatMap((m) => numbers(LITTLE[m]))]),
     lines: [
-      `The 100 lives start as yours is in ${now}. In each, this is made to happen on the way into ${q.year}, and all other luck stays the same.`,
+      `The 100 lives start as yours ${changed ? `was in ${now}, without the changes you made since` : `is in ${now}`}. In each, this is made to happen on the way into ${q.year}, and all other luck stays the same.`,
       'A difference smaller than the last numbers below counts as “about the same”.',
     ],
   };
@@ -292,20 +326,23 @@ function Split({ name, tally, lives }: { name: string; tally?: Tally; lives: num
   );
 }
 
-const sameViews = (a: YearRecord, b: YearRecord) => JSON.stringify([a.view, a.events]) === JSON.stringify([b.view, b.events]);
-
 /** The reader's own life with it: the same luck otherwise. */
 function OwnLife({ life, contexts, future, choices, q, own }: AndIfProps & { q: AndIf; own: YearRecord[] }) {
-  const withIt = useMemo(() => liveTo(life, contexts[future], choices, LAST_YEAR, q), [life, contexts, future, choices, q]);
+  const { years: withIt, place } = useMemo(() => ifInLife(life, contexts[future], choices, q), [life, contexts, future, choices, q]);
   const id = useId();
   const at = q.year - FIRST_YEAR;
-  const nothing = withIt.every((r, i) => sameViews(r, own[i]));
+  /** A parent who needs the help only with it, and whom nobody helps in any year. */
+  const needs = (r: YearRecord) => r.view.people.filter((p) => p.needsHelp !== undefined).map((p) => p.id);
+  const parent = q.event === 'parentNeedsHelp' && withIt[at].view.people.find((p) => p.needsHelp !== undefined && !needs(own[at]).includes(p.id));
+  const alone = parent && withIt.slice(at).every((r) => (r.view.people.find((p) => p.id === parent.id)?.needsHelp ?? 'none') === 'none');
   const [end, was] = [withIt[withIt.length - 1].view, own[own.length - 1].view];
   return (
     <section className="andif__own" aria-labelledby={id}>
       <h4 className="andif__h4" id={id}>Your own life with it</h4>
-      {nothing ? (
+      {place === 'none' ? (
         <p>In your own life it has no place in {q.year}, so nothing differs.</p>
+      ) : place === 'anyway' ? (
+        <p>In your own life it happens in {q.year} anyway, so nothing differs.</p>
       ) : (
         <>
           <p className="andif__small">The same life with the same luck otherwise. Your life stays as it was.</p>
@@ -314,6 +351,7 @@ function OwnLife({ life, contexts, future, choices, q, own }: AndIfProps & { q: 
             <div><dt>With it</dt><dd>{withIt[at].events.map((e) => e.text).join(' ')}</dd></div>
             <div><dt>As it was</dt><dd>{own[at].events.map((e) => e.text).join(' ')}</dd></div>
           </dl>
+          {alone && <p>In this life nobody is counted as giving your {parent.role} the help, and no figure was found for what follows from that.</p>}
           <h5 className="andif__h5">In {LAST_YEAR}</h5>
           <ul className="andif__things" role="list">
             {life.character.matters.map((m) => <Beside key={m} matter={m} withIt={end} was={was} />)}

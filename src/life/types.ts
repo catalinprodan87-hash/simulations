@@ -299,8 +299,8 @@ export type IfResult = {
    * it. Only these are counted below, so each of them is a life with it beside the same life without it.
    */
   lives: number;
-  /** Why the others are not counted: what stood in the way, or that it happens that year anyway. Left out when there are none. */
-  why?: string;
+  /** Why the others are not counted, the most frequent first: what stood in the way, or that it happens that year anyway. Adds up to 100 with `lives`. */
+  left: { reason: string; count: number }[];
   /** For each matter, the middle life with it and without it, each year from the year asked to 2040, of the lives that still go on in both; null where it means nothing. */
   middle: Partial<Record<Matter, { year: Year; with: number | null; without: number | null }[]>>;
   /** Over what matters to this person, with it compared with without it, on average over the years from the year asked. Adds up to `lives`, not to 100. */
@@ -309,8 +309,13 @@ export type IfResult = {
   /** Average difference in what they own in 2040, in euros, over the lives that reach 2040 in both. */
   wealth: number;
   /**
-   * What followed in the lives with it: `count` of `lives`, a number of lives and never a percentage. `without`: in how many of the same
-   * lives it holds without the event, where that can be asked.
+   * The same, counted: of the `lives` that reach 2040 in both, in how many they own at least €1,000 more or less with it. `parted`: in
+   * how many the couple separates and their home is sold only without it, a large difference in few lives.
    */
-  after: { text: string; count: number; without?: number; refs: Ref[] }[];
+  owned: { lives: number; more: number; less: number; parted: number };
+  /**
+   * What followed in the lives with it: `count` of `lives`, a number of lives and never a percentage; for how things stand in 2040, `of`
+   * the lives that reach it in both. `without`: in how many of the same lives it holds without the event, where that can be asked.
+   */
+  after: { text: string; count: number; of?: number; without?: number; refs: Ref[] }[];
 };

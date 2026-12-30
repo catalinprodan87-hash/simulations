@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { assumedWords, doesWords, goneFrom, goneWords, happenedTo, helpWords, livesWords, namesOf } from '../../../src/life/peopleWords';
 import { clearSession, getSession } from '../../../src/life/session';
@@ -8,6 +9,14 @@ import { Events, happenedLines } from '../../../src/ui/life/Events';
 
 const ID = 'mankind-2040';
 beforeEach(() => clearSession(ID));
+
+it('the card about a person shares no class with the buttons of the story, which look like something to press', () => {
+  const css = readFileSync('src/ui/Panel.css', 'utf8');
+  render(<PersonCard simId={ID} id="mother" records={records.slice(0, 1)} names={{}} />);
+  const used = [...document.querySelectorAll('[class]')].flatMap((e) => [...e.classList]);
+  expect(used.length).toBeGreaterThan(2);
+  for (const c of new Set(used)) expect(css, c).not.toMatch(new RegExp(`\\.${c}\\b`));
+});
 
 const partner: Person = { id: 'partner1', role: 'partner', age: 36, lives: 'withYou', pay: 1000, does: 'working', assumed: ['age'] };
 const child: Person = { id: 'child1', role: 'child', age: 12, lives: 'withYou', does: 'school' };

@@ -38,18 +38,18 @@ export function PersonCard({ simId, id, records, names }: Props) {
   };
 
   return (
-    <div className="person">
+    <div className="closeup">
       {facts.filter(Boolean).map((f) => <p key={f}>{f}.</p>)}
       {filled && <p className="game__small">{filled}</p>}
       {happened.length === 0 ? (
         records.length > 1 && <p>Nothing has happened to them since 2026.</p>
       ) : (
-        <ul className="person__since" role="list">
+        <ul className="closeup__since" role="list">
           {happened.map((e, i) => <li key={i}><strong>{e.year}:</strong> {e.text}</li>)}
         </ul>
       )}
-      <label className="person__label" htmlFor="person-name">Name</label>
-      <input id="person-name" className="person__name" type="text" maxLength={MAX_NAME} autoComplete="off" spellCheck={false}
+      <label className="closeup__label" htmlFor="person-name">Name</label>
+      <input id="person-name" className="closeup__name" type="text" maxLength={MAX_NAME} autoComplete="off" spellCheck={false}
         aria-describedby="person-name-hint" value={names[id] ?? ''} onChange={(e) => rename(e.target.value)} />
       <p id="person-name-hint" className="game__small">
         You can leave it empty, up to {MAX_NAME} characters. It is shown beside the text and never changes a number. It is not sent
