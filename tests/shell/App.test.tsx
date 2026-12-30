@@ -4,6 +4,7 @@ import { App, AppErrorBoundary } from '../../src/App';
 import { loadSimulation, SimulationNotFoundError } from '../../src/data/load';
 import { serveFiles } from '../ui/life/fromDisk';
 import { makeData } from '../ui/makeData';
+import { serveTwoLives } from '../ui/twoLives/game';
 
 vi.mock('../../src/data/load', async (original) => ({
   ...(await original<typeof import('../../src/data/load')>()),
@@ -55,6 +56,28 @@ describe('the life and the sample lives', () => {
     render(<App />);
     expect(document.title).toBe('Sample lives – Mini');
     expect(await screen.findByText('Sample lives are coming soon.')).toBeInTheDocument();
+  });
+});
+
+describe('Two lives', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('has screens of its own and asks for no file of another simulation', async () => {
+    const fetcher = serveTwoLives();
+    window.location.hash = '#/sim/two-lives';
+    render(<App />);
+    expect(await screen.findByRole('heading', { level: 1, name: 'born title' })).toBeInTheDocument();
+    expect(document.title).toBe('Two lives');
+    expect(fetcher.mock.calls.map(([url]) => String(url)).filter((url) => !url.includes('/two-lives/'))).toEqual([]);
+    expect(vi.mocked(loadSimulation)).not.toHaveBeenCalledWith('two-lives');
+  });
+
+  it('has only the pages it has: a page of Mankind is not found here', () => {
+    window.location.hash = '#/sim/two-lives/explore';
+    render(<App />);
+    expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Simulation home' })).toHaveAttribute('href', '#/sim/two-lives');
+    expect(document.title).toBe('Page not found – Two lives');
   });
 });
 

@@ -1,0 +1,312 @@
+/* Two lives: the village (tone 3) on the left, Bucharest (tone 1) on the right, you in yellow. */
+:root {
+  --two-you: #ffb21a;
+  --two-on-you: #1a1844;
+}
+
+.two__scenes {
+  display: grid;
+  grid-template: clamp(130px, 22vh, 400px) auto / 1fr 1fr;
+}
+
+.two__scenes svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.two__scenes stop {
+  transition: stop-color 0.8s;
+}
+
+@media (min-width: 768px) {
+  .two__scenes {
+    grid-template-rows: clamp(150px, 30vh, 400px) auto;
+  }
+}
+
+.two__scenes span {
+  padding: 6px 4px;
+  background: var(--tone-fill);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+.two {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: 14px var(--gutter) 32px;
+  overflow-wrap: anywhere;
+}
+
+.two h1 {
+  margin: 0;
+  font-size: min(clamp(2rem, 8vw, 3rem), 14vw);
+  font-weight: 800;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.two h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: var(--step-2);
+  font-weight: 800;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.two p {
+  margin: 0;
+}
+
+.two__opening {
+  max-width: var(--measure);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* One mark for each moment; the ones behind you are filled. */
+.two__progress {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.two__progress i {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--soft);
+}
+
+.two__progress i[data-on='true'] {
+  background: var(--two-you);
+}
+
+.two .two__situation {
+  margin: 6px 0 12px;
+  font-size: 1.0625rem;
+  color: var(--mute);
+}
+
+.two__ask {
+  font-weight: 700;
+}
+
+.two__answers {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.two button {
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.two button:hover {
+  background: var(--soft);
+}
+
+.two .two__go {
+  flex: 1 1 9rem;
+  max-width: 20rem;
+  margin-left: auto;
+  border-color: var(--two-you);
+  background: var(--two-you);
+  color: var(--two-on-you);
+  text-align: center;
+}
+
+.two .two__go:hover {
+  border-color: #ffc552;
+  background: #ffc552;
+}
+
+.two .two__quiet {
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--mute);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.two__result {
+  outline: none;
+  scroll-margin-block: 8px 9rem;
+}
+
+.two__outcomes {
+  display: grid;
+  gap: 10px;
+}
+
+.two__outcome {
+  padding: 10px 14px 12px;
+  border-radius: 12px;
+  background: var(--tone-fill);
+  color: #fff;
+  font-size: 1.0625rem;
+  line-height: 1.42;
+}
+
+.two .two__outcome > :first-child {
+  margin: 0 0 2px;
+  font-family: inherit;
+  font-size: var(--step--1);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.two .two__care {
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+.two__bars {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.two__bar p {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.two__bar ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.two__bar li {
+  display: grid;
+  grid-template-columns: 5rem 1fr 2.5rem;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.8125rem;
+  color: var(--mute);
+}
+
+.two__bar b {
+  color: var(--ink);
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* The mark is at 50. */
+.two .two__key {
+  grid-column: 1 / -1;
+  font-size: 0.8125rem;
+  color: var(--mute);
+}
+
+.two__track {
+  position: relative;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--soft);
+}
+
+.two__track i {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--tone);
+  transition: width 0.7s;
+}
+
+.two__track::after {
+  content: '';
+  position: absolute;
+  inset: -2px auto -2px 50%;
+  width: 2px;
+  background: var(--ink);
+}
+
+.two__foot {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 8px 0;
+  background: var(--paper);
+}
+
+.two__wish {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  width: 100%;
+}
+
+.two__wish p {
+  font-weight: 700;
+}
+
+.two__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin-bottom: 8px;
+}
+
+.two__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--step--1);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+/* In rem of the reader's own text size: three short buttons fit beside each other only when the text is not enlarged. */
+@container (min-width: 21rem) {
+  .two__wish {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .two__wish p {
+    grid-column: 1 / -1;
+  }
+
+  .two .two__wish button {
+    padding-inline: 2px;
+    text-align: center;
+  }
+}
+
+.two {
+  container-type: inline-size;
+}
+
+@container (min-width: 36rem) {
+  .two__answers,
+  .two__outcomes {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .two__bars {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}

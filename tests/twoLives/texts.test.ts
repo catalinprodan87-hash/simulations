@@ -27,6 +27,10 @@ describe('the texts of the eleven moments', () => {
     expect(new Set(all).size).toBe(all.length);
   });
 
+  it('says what to do about chest pain in real life', () => {
+    expect(moments.filter((m) => m.care).map((m) => [m.id, m.care])).toEqual([['chest', 'In real life, call 112 straight away.']]);
+  });
+
   it('titles read on after "At 16, ", except the first', () => {
     expect(moments[0].title).toBe('You are born');
     for (const m of moments.slice(1)) expect(m.title).toMatch(/^[a-z]/);

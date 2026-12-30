@@ -87,6 +87,7 @@ export function inspectTwoLives(dir: string, options: ValidateOptions = {}): Ins
   for (const m of life.moments) {
     if (m.kind === 'unsaid' && m.says === undefined) errors.push(`${m.id}: says which answer?`);
     if (m.kind !== 'unsaid' && m.says !== undefined) errors.push(`${m.id}: only unsaid moments have says`);
+    if (m.id === 'chest' && !m.care) errors.push('chest: say what to do in real life');
     m.options.forEach((option, i) => {
       for (const place of PLACES) checkCell(`${m.id} / option ${i + 1} / ${place}`, option[place], m.kind === 'setting');
     });

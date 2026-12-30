@@ -38,6 +38,7 @@ describe('inspectTwoLives', () => {
     ['an extra moment', (d) => void d.moments.push(d.moments[10]), 'there are 12 moments, not 11'],
     ['an unsaid moment without says', (d) => void delete d.moments[2].says, 'sad: says which answer?'],
     ['says on another moment', (d) => void (d.moments[1].says = 0), 'afternoon: only unsaid moments have says'],
+    ['chest pain without what to do in real life', (d) => void delete d.moments[7].care, 'chest: say what to do in real life'],
     ['a text that is too long', (d) => void (cell(d).outcomes[0].text = 'x'.repeat(161)), '161 characters, at most 160'],
     ['a source nobody cites', (d) => void d.sources.push({ ...d.sources[0], id: 'unused' }), "source 'unused' is not cited"],
     ['an assumption nobody cites', (d) => void d.assumptions.push({ ...d.assumptions[0], id: 'a-unused' }), "assumption 'a-unused' is not cited"],

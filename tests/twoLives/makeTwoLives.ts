@@ -18,7 +18,7 @@ export function makeTwoLives(change?: (d: TwoLivesData) => void): TwoLivesData {
       });
       return {
         id, age, kind, title: `${id} title`, situation: `${id} situation`,
-        ...(kind === 'unsaid' ? { says: 0 as const } : {}), options: [option(0), option(1)],
+        ...(kind === 'unsaid' ? { says: 0 as const } : {}), ...(id === 'chest' ? { care: 'In real life, do this.' } : {}), options: [option(0), option(1)],
       };
     }),
     sources: [{ id: 'test-source', title: 'A study', publisher: 'A journal', year: 2020, url: 'https://example.org/study' }],

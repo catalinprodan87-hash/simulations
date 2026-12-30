@@ -1912,6 +1912,7 @@
    "kind": "choice",
    "title": "your chest hurts on the stairs",
    "situation": "It's the third time this week.",
+   "care": "In real life, call 112 straight away.",
    "options": [
     {
      "label": "See a doctor today",

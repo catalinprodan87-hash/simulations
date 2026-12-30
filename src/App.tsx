@@ -11,6 +11,7 @@ import { SimEntry } from './ui/SimEntry';
 import { StoryScreen } from './ui/StoryScreen';
 import { SampleLivesScreen } from './ui/SampleLives';
 import { BackToSim } from './ui/BackToSim';
+import { Waiting } from './ui/twoLives/Waiting';
 
 const SECTION_TITLES: Record<string, string> = {
   explore: 'Explore',
@@ -22,6 +23,8 @@ const SECTION_TITLES: Record<string, string> = {
   about: 'How this works',
 };
 const KNOWN = new Set(Object.keys(SECTION_TITLES));
+/** Two lives has screens of its own, and fewer of them. */
+const knows = (sim: string, page: string) => (sim === 'two-lives' ? page === 'about' : KNOWN.has(page));
 
 /** "mankind-2040" becomes "Mankind 2040". */
 const simName = (id: string) => id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
@@ -32,7 +35,7 @@ export function titleFor(pathname: string): string {
   if (parts[0] !== 'sim' || parts.length < 2) return 'Page not found – Simulations';
   const sim = simName(parts[1]);
   if (parts.length === 2) return sim;
-  if (KNOWN.has(parts[2])) return `${SECTION_TITLES[parts[2]]} – ${sim}`;
+  if (knows(parts[1], parts[2])) return `${SECTION_TITLES[parts[2]]} – ${sim}`;
   return `Page not found – ${sim}`;
 }
 
@@ -91,9 +94,22 @@ function LifeRoute() {
   );
 }
 
+const loadTwoLivesScreen = () => lazy(() => import('./ui/twoLives/TwoLives').then((m) => ({ default: m.TwoLives })));
+
+/** One element for every page of the game, so the life being played stays while another page is read. */
+function TwoLivesRoute() {
+  const [TwoLives] = useState(loadTwoLivesScreen);
+  return (
+    <Suspense fallback={<Waiting />}>
+      <TwoLives />
+    </Suspense>
+  );
+}
+
 /** Another simulation in the address starts its screen afresh: no data, error or open sheet of the last one stays behind. */
 function Simulation() {
   const { id } = useParams();
+  if (id === 'two-lives') return <NotFound />; // its own routes come first: what arrives here is an address it does not have
   return <Outlet key={id} />;
 }
 
@@ -145,6 +161,10 @@ export function App() {
       <HashRouter>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/sim/two-lives" element={<TwoLivesRoute />}>
+            <Route index />
+            <Route path="about" />
+          </Route>
           <Route path="/sim/:id" element={<Simulation />}>
             <Route index element={<SimEntry />} />
             <Route path="explore" element={<ExploreScreen />} />

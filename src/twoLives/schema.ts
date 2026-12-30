@@ -33,6 +33,8 @@ export const MomentSchema = z.object({
   kind: z.enum(['setting', 'choice', 'unsaid']),
   title: nonEmpty,
   situation: nonEmpty,
+  /** What to do when this happens in real life, shown under every outcome. */
+  care: nonEmpty.optional(),
   /** Unsaid moments only: which answer says it. */
   says: z.union([z.literal(0), z.literal(1)]).optional(),
   options: z.tuple([OptionSchema, OptionSchema]),
