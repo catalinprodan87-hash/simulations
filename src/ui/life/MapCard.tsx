@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { called } from '../../life/peopleWords';
-import type { Character, CityThing, LifeView, Names } from '../../life/types';
+import type { Character, CityThing, LifeView, Names, YearRecord } from '../../life/types';
 import { describe } from '../../life/meters';
 import { PLACE_NAMES } from '../../life/numbers';
 import { ConfidenceChip } from '../ConfidenceChip';
@@ -12,9 +12,9 @@ import { household, maintenancePaid, monthTable, otherIncome } from './lifeWords
 import { moneyRefs } from './meterRefs';
 import { PersonCard } from './PersonCard';
 
-type Props = Pick<ScreenProps, 'simId' | 'sim' | 'future' | 'onWhere'> & { opened: Opened; /** Every year from 2026 to the one on show. */ lived: LifeView[]; character: Character; names: Names; /** Shown in a dialog, which has a title of its own and has the focus already. */ inDialog?: boolean };
+type Props = Pick<ScreenProps, 'simId' | 'sim' | 'future' | 'onWhere'> & { opened: Opened; /** Every year from 2026 to the one on show. */ lived: LifeView[]; records: YearRecord[]; character: Character; names: Names; /** Shown in a dialog, which has a title of its own and has the focus already. */ inDialog?: boolean };
 
-export function MapCard({ opened, lived, character, names, inDialog, ...rest }: Props) {
+export function MapCard({ opened, lived, records, character, names, inDialog, ...rest }: Props) {
   const view = lived[lived.length - 1];
   const title = useRef<HTMLHeadingElement>(null);
   const id = opened === 'home' ? 'home' : 'person' in opened ? opened.person : opened.thing.id;
@@ -26,12 +26,12 @@ export function MapCard({ opened, lived, character, names, inDialog, ...rest }: 
   return (
     <div className="mapcard">
       <Title className="game__h2" tabIndex={-1} ref={title}>{name}</Title>
-      {opened === 'home' ? <Home lived={lived} character={character} {...rest} /> : 'person' in opened ? <PersonCard id={opened.person} lived={lived} names={names} /> : <Thing thing={opened.thing} {...rest} />}
+      {opened === 'home' ? <Home lived={lived} character={character} {...rest} /> : 'person' in opened ? <PersonCard simId={rest.simId} id={opened.person} records={records} names={names} /> : <Thing thing={opened.thing} {...rest} />}
     </div>
   );
 }
 
-function Thing({ thing, simId, sim, future }: Omit<Props, 'opened' | 'lived' | 'character' | 'names'> & { thing: CityThing }) {
+function Thing({ thing, simId, sim, future }: Omit<Props, 'opened' | 'lived' | 'records' | 'character' | 'names'> & { thing: CityThing }) {
   const { headline } = thing;
   const world = sim.manifest.futures.find((f) => f.id === future)?.title ?? future;
   return (
@@ -51,7 +51,7 @@ function Thing({ thing, simId, sim, future }: Omit<Props, 'opened' | 'lived' | '
 
 const euros = (v: number) => `€${Math.abs(v).toLocaleString('en-GB')}`;
 
-function Home({ lived, character, onWhere }: Omit<Props, 'opened' | 'names'>) {
+function Home({ lived, character, onWhere }: Omit<Props, 'opened' | 'names' | 'records'>) {
   const view = lived[lived.length - 1];
   const m = monthTable(view);
   const traced = moneyRefs(lived, character);

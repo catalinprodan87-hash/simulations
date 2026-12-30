@@ -56,6 +56,13 @@ async function live(session: Partial<LifeSession> = {}, seed = 'abc') {
 const button = (name: string | RegExp) => screen.getByRole('button', { name });
 const press = (name: string | RegExp) => fireEvent.click(button(name));
 const toggle = () => button('Read aloud');
+/** A life in which the mother of 100 needs help from the start. */
+function seedWithNeed() {
+  for (let k = 0; ; k++) {
+    const [first] = liveTo({ character: person({ parents: { mother: 100 } }), seed: `n${k}` }, ctx, {}, 2026);
+    if (first.events.length > 0) return `n${k}`;
+  }
+}
 const wait = (ms = 0) => act(() => void vi.advanceTimersByTime(ms));
 const lit = () => [...document.querySelectorAll('.sentence--lit')].map((e) => e.textContent);
 const now = () => getSession(ID).year;
@@ -130,6 +137,39 @@ describe('read aloud in the game', () => {
     expect(announcement()).toHaveAttribute('aria-live', 'off');
     press('Read aloud');
     expect(announcement()).not.toHaveAttribute('aria-live');
+  });
+
+  it('reads the name of who the sentence is about, but never with a voice that works online', async () => {
+    const sp = installSpeech([DEVICE, ONLINE]);
+    // 2026 itself holds news here: a parent of 100 who already needs help.
+    const life = { character: person({ parents: { mother: 100 } }), seed: seedWithNeed() };
+    beginLife(ID, life, FUTURE);
+    updateSession(ID, { names: { mother: 'Ileana' } });
+    render(
+      <MemoryRouter initialEntries={[`/sim/${ID}/you`]}>
+        <Routes>
+          <Route path="/sim/:id/you" element={<LifeScreen />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    await screen.findByRole('group', { name: /Map of/ }, { timeout: 5000 });
+    expect(screen.queryByText(/Nothing has happened yet/)).toBeNull();
+    expect(screen.getByText('Each year you can change something, or just press Play.')).toBeInTheDocument();
+    vi.useFakeTimers();
+    press('Read aloud');
+    const said = sp.queued();
+    const at = said.indexOf('Ileana.');
+    expect(said[at + 1]).toBe('In this life your mother already needs help every day.');
+    expect(said.at(-1)).toBe('Each year you can change something, or just press Play.');
+    sp.start(at);
+    expect(lit()).toEqual(['Ileana']);
+    fireEvent.change(screen.getByRole('combobox', { name: 'Voice', hidden: true }), { target: { value: ONLINE.voiceURI } });
+    wait();
+    expect(sp.log.queue.every((u) => u.voice === ONLINE)).toBe(true);
+    expect(sp.queued().join(' ')).not.toContain('Ileana');
+    expect(sp.queued()).toContain('In this life your mother already needs help every day.');
+    // On the page the name stays.
+    expect(screen.getByText('Ileana', { selector: '.event__who' })).toBeInTheDocument();
   });
 
   it('turned off, stops at once', async () => {
