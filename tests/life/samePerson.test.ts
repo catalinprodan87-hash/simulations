@@ -3,15 +3,16 @@
 import { describe, expect, it } from 'vitest';
 import { FUTURE_IDS } from '../../src/data/schema';
 import { optionsIn } from '../../src/life/actions';
-import { aheadOf } from '../../src/life/engine';
+import { aheadOf, pairs, wealthOf } from '../../src/life/engine';
 import { whyNot } from '../../src/life/engine/act';
 import { moneyOf } from '../../src/life/engine/money';
 import { step } from '../../src/life/engine/step';
+import { viewOf } from '../../src/life/engine/view';
 import { ACTION_IDS, PLACE_IDS, type ActionId } from '../../src/life/numbers';
 import { luck } from '../../src/life/luck';
 import { TENURES, type Choices } from '../../src/life/types';
 import type { Year } from '../../src/data/years';
-import { flatContext, person, testContext } from './testNumbers';
+import { CALM, flatContext, person, testContext } from './testNumbers';
 
 describe('the 100 lives after some years', () => {
   it('nothing offered in a year is refused in any of the 100 lives', () => {
@@ -60,5 +61,25 @@ describe('the 100 lives after some years', () => {
     // Asking what is possible does not make anything known.
     optionsIn(life, ctx, {}, 2028);
     expect(new Set(lives({}, 2028, 'side').map((m) => m.side)).size).toBeGreaterThan(50);
+  });
+
+  it('what one of the 100 shows first says nothing about the others, or about the reader', () => {
+    // What a business would bring is still open: the reader has none.
+    const ctx = flatContext({ ...CALM, 'act.side.closes': 0 });
+    const life = { character: person({ pay: 2000, savings: 20_000 }), seed: 'z' };
+    const compared = pairs(life, ctx, {}, 2028, 'side', ['money']);
+    const gains = [0, 1, 2, 99].map((k) => {
+      const lived = (action?: ActionId) => {
+        const { run, state } = aheadOf(life, ctx, {}, 2028, k);
+        step(run, state, action, undefined);
+        while (state.i < 14) step(run, state, undefined, undefined);
+        return wealthOf(viewOf(run, state));
+      };
+      const gain = lived('side') - lived();
+      // Lived on its own, each is the same life as among the hundred.
+      expect(compared[k].wealth, `life ${k}`).toBeCloseTo(gain, 6);
+      return Math.round(gain);
+    });
+    expect(new Set(gains).size).toBe(4);
   });
 });

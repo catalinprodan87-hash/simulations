@@ -33,6 +33,45 @@ describe('an income that changes in a year with other news', () => {
     expect(events('abroad').some((e) => e.kind === 'income')).toBe(false);
   });
 
+  it('is not told twice beside a birth, a course that ends, a new kind of work, a new employer or a job of the partner', () => {
+    const own = (id: ActionId, over: Parameters<typeof flatContext>[0], year = 2027) => {
+      const ctx = flatContext({ ...CALM, 'pay.growth30to44': 10, 'little.money': 85, ...over });
+      const { events: told, view } = liveTo({ character: person({ age: 32, pay: 2000, partner: true, partnerPay: 1000, savings: 20_000 }), seed: 'x' }, ctx, { [year - 1]: id }, 2028).find((r) => r.view.year === year)!;
+      expect(view.work.pay).not.toBeCloseTo(2000, -2);
+      return told.map((e) => e.text);
+    };
+    const birth = own('child', { 'conceive.30to34': 100, 'child.payWoman': -20 });
+    expect(birth[0]).toMatch(/^Your child is born, and your pay goes down by about €\d+ a month\.$/);
+    for (const texts of [birth, own('course', { 'act.course.finish': 100, 'act.course.pay': 5 }), own('switch', { 'act.switch.works': 100, 'act.switch.pay': -30 }), own('raise', { 'act.raise.works': 100, 'act.raise.pay': 20 })]) {
+      expect(texts.length).toBeGreaterThan(0);
+      expect(texts.filter((t) => /^(In all, y|Y)our own income/.test(t)), texts.join(' | ')).toEqual([]);
+    }
+    // A partner who loses the job and finds another: the pay stands in that sentence.
+    const lost = liveTo({ character: person({ age: 60, work: 'retired', pay: 900, partner: true, partnerPay: 3000, savings: 20_000 }), seed: 'x' }, flatContext({ ...CALM, 'jobLoss.base': 100, 'jobFind.year': 0, 'jobFind.later': 0, 'little.money': 85 }), {}, 2027)[1].events.map((e) => e.text);
+    expect(lost).toEqual(['Your partner loses their job.']);
+    // Finding work, and retiring: that sentence says the new income.
+    const later = (kind: string, who: Partial<Character>, over: Parameters<typeof flatContext>[0]) => {
+      const years = liveTo({ character: person({ partner: true, partnerPay: 3000, savings: 20_000, ...who }), seed: 'x' }, flatContext({ ...CALM, 'little.money': 85, ...over }), {}, 2032);
+      const at = years.findIndex((r) => r.events.some((e) => e.kind === kind));
+      expect(Math.abs(years[at].view.household.partnerPay - years[at - 1].view.household.partnerPay)).toBeGreaterThan(100);
+      return years[at].events.map((e) => e.text);
+    };
+    for (const texts of [
+      later('partnerJobFound', { age: 45, work: 'retired', pay: 900 }, { 'jobLoss.base': 100, 'jobFind.year': 0, 'jobFind.later': 100 }),
+      later('partnerRetired', { age: 61, gender: 'man', pay: 1500 }, {}),
+    ]) {
+      expect(texts.join(' ')).toMatch(/Your partner (finds work, for|reaches retirement age, and their pension is) about €/);
+      expect(texts.filter((t) => t.startsWith("Your partner's income"))).toEqual([]);
+    }
+  });
+
+  it('is told beside something tried that did not work, which did not change it', () => {
+    const ctx = flatContext({ ...CALM, 'pay.growth30to44': 10, 'little.money': 85, 'act.fourday.works': 0 });
+    const texts = liveTo({ character: person({ age: 36, pay: 2000, savings: 20_000 }), seed: 'x' }, ctx, { 2026: 'fourday' }, 2027)[1].events.map((e) => e.text);
+    expect(texts).toHaveLength(2);
+    expect(texts[1]).toBe('Your own income goes up by about €200 a month.');
+  });
+
   it('stays the one sentence of a year without news', () => {
     expect(events(undefined).map((e) => e.kind)).toEqual(['quiet']);
   });

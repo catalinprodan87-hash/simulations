@@ -324,6 +324,9 @@ describe('moving to another neighbourhood', () => {
     const sold = await card(/^Sell your flat/);
     expect(sold).toContain('This result leaves out what you own: on average about €74,000 less by 2040 in savings and home together, after loans and the costs of this deal.');
     expect(sold).not.toContain('part of the difference is the building');
+    // Under More it is not said a second time.
+    await userEvent.click(button(/^More about: Sell your flat/));
+    expect((await card(/^Sell your flat/)).match(/€74,000/g)).toHaveLength(1);
     unmount();
     render(<Year client={only('buy', 31_000)} who={{ character: person({ home: 'rent', pay: 2500, savings: 60_000, matters: ['money'] }), seed: 'x' }} />);
     expect(await card(/^Buy a flat/)).toContain('This result leaves out what you own: on average about €31,000 more by 2040');

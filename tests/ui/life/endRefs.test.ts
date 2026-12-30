@@ -1,7 +1,7 @@
 import { hundred, liveTo } from '../../../src/life/engine';
 import type { FutureId } from '../../../src/data/schema';
 import type { Character, LifeContext, Ref } from '../../../src/life/types';
-import { futuresRefs, hundredRefs } from '../../../src/ui/life/endRefs';
+import { futuresRefs, homeRefs, hundredRefs } from '../../../src/ui/life/endRefs';
 import { person, testContext } from '../../life/testNumbers';
 
 const ctx = testContext('managed');
@@ -96,5 +96,17 @@ describe('the table of the three futures', () => {
     const c = person();
     expect(futuresRefs(there(c), c, true).lines[0]).toMatch(/the same choices/);
     expect(futuresRefs(there(c), c, false).lines[0]).not.toMatch(/choices/);
+  });
+});
+
+describe('what stands behind "in your home"', () => {
+  const years = (over: Partial<Character>, choices = {}) => liveTo({ character: person(over), seed: 'h' }, ctx, choices, 2027).map((r) => r.view);
+  it('is the price of every neighbourhood they own in, and the loan only when there is one', () => {
+    const [before, after] = years({ home: 'own', place: 'obor', savings: 60_000 }, { 2026: 'move-rahova' });
+    expect([before.home.place, after.home.place]).toEqual(['obor', 'rahova']);
+    expect(ids(homeRefs([before, after], ctx))).toEqual(['price.obor', 'price.rahova', 'home.priceFollowsRent', 'avgRentEur']);
+    const [owes] = years({ home: 'loan', place: 'berceni' });
+    expect(ids(homeRefs([owes], ctx))).toEqual(['price.berceni', 'home.priceFollowsRent', 'avgRentEur', 'loan.rate']);
+    expect(homeRefs(years({ home: 'rent' }), ctx)).toEqual([]);
   });
 });

@@ -33,7 +33,7 @@ function parted(run: Run, s: State) {
   const said: LifeEvent[] = [];
   const after = { ...s };
   part(run, after, 44, (kind, turning, text, refs) => void said.push({ kind, turning, text, refs }));
-  return { after, said: said.map((e) => e.text).slice(1) };
+  return { after, said: said.map((e) => e.text).slice(1), refs: said.at(-1)!.refs };
 }
 
 describe('a separation', () => {
@@ -81,6 +81,49 @@ describe('a separation', () => {
     const moved = at(single({ home: 'own' }), (run, x) => { meets(x); act(run, x, 'move-rahova', undefined); });
     expect(moved.s.homeOurs).toBe(false);
     expect(parted(moved.run, moved.s).after).toMatchObject({ savings: moved.s.savings, tenure: 'own' });
+  });
+
+  it('what a dearer home of their own needs, costs included, comes from their own money first', () => {
+    // €90,000 of their own and a flat from before; since then €20,000 more, together.
+    const { run, s } = at(single({ home: 'own', place: 'rahova', savings: 90_000 }), (_, x) => { meets(x); x.savings += 20_000; });
+    const moved = { ...s };
+    act(run, moved, 'move-obor', undefined);
+    expect(moved).toMatchObject({ tenure: 'own', homeOurs: false });
+    const spent = s.savings - moved.savings;
+    expect(spent).toBeGreaterThan(5000);
+    expect(spent).toBeLessThan(90_000);
+    expect(moved.ownMoney).toBeCloseTo(90_000 - spent, 6);
+    expect(parted(run, moved).after.savings).toBeCloseTo(moved.savings - 10_000, 6);
+    // When it takes more than all of their own, none of that is left, and nothing is owed.
+    const little = { ...s, ownMoney: 1000 };
+    act(run, little, 'move-obor', undefined);
+    expect(little.ownMoney).toBe(0);
+    expect(parted(run, little).after.savings).toBeCloseTo(little.savings / 2, 6);
+  });
+
+  it('debts from before a partner whom they meet later stay theirs', () => {
+    const ctx = flatContext({ ...CALM, 'ordinary.partnerUnder40': 100, 'ordinary.partnerOver40': 100, 'ordinary.partnerWorks': 0 });
+    const run = newRun(single({ home: 'own', pay: 1500, savings: -20_000 }), ctx, 'x', false);
+    const s = start(run);
+    step(run, s, undefined, undefined);
+    expect(s.partner).toBe(true);
+    expect(s.savings).toBeGreaterThan(-20_000);
+    expect(s.savings).toBeLessThan(-1000);
+    expect(s.ownMoney).toBeCloseTo(s.savings, 6);
+    expect(parted(run, s).after.savings).toBeCloseTo(s.savings, 6);
+  });
+
+  it('debts that the sale of the flat pays are not paid back a second time in the year after', () => {
+    const ctx = flatContext({ ...CALM, 'separation.over40': 100 });
+    const years = liveTo({ character: couple({ home: 'own', savings: -3000, pay: 700, partnerPay: 0 }), seed: 'x' }, ctx, {}, 2028);
+    expect(texts(years[1]).some((t) => t.startsWith('The flat is sold'))).toBe(true);
+    expect(years[1].view.money.savings).toBeGreaterThan(5000);
+    expect(texts(years[2])).not.toContain('You have paid back what you owed.');
+  });
+
+  it('names the costs of selling and the rent they pay from then on', () => {
+    const { run, s } = at(couple({ home: 'own', savings: 1000, place: 'obor' }));
+    expect(parted(run, s).refs).toEqual(expect.arrayContaining([{ number: 'price.obor' }, { number: 'home.sellFees' }, { number: 'rent.obor' }]));
   });
 
   it('whoever sells the common flat before parting has as much as whoever parts first', () => {

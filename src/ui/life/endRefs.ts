@@ -3,7 +3,8 @@
  * the three futures.
  */
 import type { LifeNumberId } from '../../life/numbers';
-import { WORK_KINDS, type Character, type LifeNumbers, type LifeView, type Ref } from '../../life/types';
+import { WORK_KINDS, type Character, type LifeContext, type LifeNumbers, type LifeView, type Ref } from '../../life/types';
+import { usualPrice } from '../../life/homes';
 import { abroadId, birthId, deathIds, illDeathIds, illnessId, partnerId, separationId } from '../../life/engine/chances';
 import { city, numbers } from '../../life/words';
 import { meterRefs, type Traced } from './meterRefs';
@@ -100,5 +101,13 @@ export function futuresRefs(lives: There[], c: Character, changed: boolean): Tra
     ],
   };
 }
+
+/** Where the worth of the homes in the comparison comes from. */
+export const homeRefs = (views: LifeView[], ctx: LifeContext): Ref[] => {
+  const owned = views.filter((v) => v.home.worth !== undefined);
+  const places = [...new Set(owned.map((v) => v.home.place))];
+  const large = owned.some((v) => v.home.worth! > 1.001 * usualPrice(ctx, v.home.place, v.year));
+  return owned.length === 0 ? [] : [...numbers(...places.map((p) => `price.${p}` as const), ...(large ? (['home.family'] as const) : []), 'home.priceFollowsRent'), ...city('avgRentEur'), ...(owned.some((v) => v.home.owed) ? numbers('loan.rate') : [])];
+};
 
 const once = (refs: Ref[]): Ref[] => [...new Map(refs.map((r) => [JSON.stringify(r), r])).values()];

@@ -3,7 +3,7 @@ import { liveTo } from '../../../src/life/engine';
 import { FIRST_YEAR } from '../../../src/data/schema';
 import { PLACE_IDS, PLACE_NAMES } from '../../../src/life/numbers';
 import { livesIn } from '../../../src/ui/life/places';
-import { amongTheHundred, homeWithout, household, inShort, maintenancePaid, monthTable, otherIncome, pensionsFromAbroad, placeAmong, sinceStart, whoYouAre, withAndWithout } from '../../../src/ui/life/lifeWords';
+import { amongTheHundred, homeWithout, household, inShort, inTheHome, maintenancePaid, monthTable, otherIncome, pensionsFromAbroad, placeAmong, sinceStart, whoYouAre, withAndWithout } from '../../../src/ui/life/lifeWords';
 import { moneyRefs } from '../../../src/ui/life/meterRefs';
 import { CALM, person, testContext } from '../../life/testNumbers';
 
@@ -187,4 +187,17 @@ it('has a short form of every matter', () => {
   expect(inShort('home', view({ home: 'own' }))).toBe('Owned');
   expect(inShort('money', money(-60))).toBe('€60 short');
   expect(inShort('money', money(-0.3))).toBe('€0 left');
+});
+
+describe('what of a home is theirs', () => {
+  const home = (worth?: number, owed?: number) => {
+    const v = view();
+    return inTheHome({ ...v, home: { ...v.home, worth, owed } });
+  };
+  it('is its worth, less what is owed on it, also when that is more', () => {
+    expect(home()).toBe('No home of your own');
+    expect(home(120_000)).toBe('€120,000 in your home');
+    expect(home(120_000, 50_000)).toBe('€70,000 in your home, after the loan');
+    expect(home(90_000, 98_000)).toBe('Your home is worth €8,000 less than its loan');
+  });
 });

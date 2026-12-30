@@ -232,3 +232,10 @@ export function maintenancePaid({ money }: LifeView): string | undefined {
 
 export const RESULTS: Record<NonNullable<YearRecord['action']>['result'], string> = { worked: 'It worked', failed: 'It did not work', notPossible: 'Not possible' };
 
+/** What of a home is theirs in euros, after the loan: savings alone would make whoever sold a flat look richer than whoever kept it. */
+export function inTheHome({ home }: LifeView): string {
+  if (home.worth === undefined) return 'No home of your own';
+  const theirs = home.worth - (home.owed ?? 0);
+  if (theirs < 0) return `Your home is worth ${eur(theirs)} less than its loan`;
+  return `${eur(theirs)} in your home${home.owed ? ', after the loan' : ''}`;
+}

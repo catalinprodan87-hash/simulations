@@ -207,3 +207,25 @@ describe('buying a first home', () => {
     expect(bought).toBeGreaterThan(30);
   });
 });
+
+describe('a loan that is almost nothing', () => {
+  it('is told by its size, because its payment would round to €0 a month', () => {
+    const texts = (home: 'own' | 'rent', id: ActionId) => {
+      const run = newRun(person({ age: 40, pay: 3000, home, place: 'rahova', savings: 0 }), flatContext(CALM), 'x', false);
+      const s = start(run);
+      const missing = () => (dealFor(run, s, id).buy ?? { price: 0, fees: 0 });
+      // First more than enough, to know the price; then €200 less than it takes.
+      s.savings = 1_000_000;
+      const { price, fees } = missing();
+      s.savings = price + fees - 200 - (dealFor(run, s, id).sale?.net ?? 0);
+      const { loan, payment } = dealFor(run, s, id).buy!;
+      expect(loan).toBeCloseTo(200, 6);
+      expect(payment).toBeLessThan(2.5);
+      const said: LifeEvent[] = [];
+      act(run, s, id, said);
+      return said.map((e) => e.text).join(' ');
+    };
+    expect(texts('own', 'move-obor')).toMatch(/, with a new loan of about €200\.$/);
+    expect(texts('rent', 'buy')).toMatch(/ of your own and a loan of about €200\.$/);
+  });
+});
