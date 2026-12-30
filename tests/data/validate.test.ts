@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { checkRegistry, inspectSimulation, validateSimulation } from '../../scripts/validate-data';
+import { checkRegistry, inspectFolder, inspectSimulation, validateSimulation } from '../../scripts/validate-data';
 import { RegistrySchema } from '../../src/data/schema';
 
 const FIXTURE = path.join(__dirname, 'fixtures', 'mini-sim');
@@ -971,5 +971,24 @@ describe('source id case', () => {
   it('no real source id has a capital letter', () => {
     const sources = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'public', 'simulations', 'mankind-2040', 'sources.json'), 'utf8'));
     expect(sources.map((s: { id: string }) => s.id).filter((id: string) => /[A-Z]/.test(id))).toEqual([]);
+  });
+});
+
+describe('inspectFolder', () => {
+  it('checks a folder named two-lives by its own rules', () => {
+    const dir = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'folder-')), 'two-lives');
+    fs.mkdirSync(dir);
+    tmpDirs.push(path.dirname(dir));
+    const errors = inspectFolder(dir).errors.join('\n');
+    expect(errors).toContain('life.json missing');
+    expect(errors).not.toContain('manifest.json');
+  });
+
+  it('checks any other folder as a simulation of futures', () => {
+    expect(inspectFolder(FIXTURE, { full: false })).toEqual(inspectSimulation(FIXTURE, { full: false }));
+  });
+
+  it('the data of Two lives has no errors', () => {
+    expect(inspectFolder(path.join(__dirname, '../../public/simulations/two-lives'))).toEqual({ errors: [], pending: [] });
   });
 });

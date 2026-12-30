@@ -2,7 +2,7 @@
 
 What each source says, how each number was made, what was not found, and every later correction. All sources were opened on 30 December 2026. "Opened" says how much of it we could read: **full** (the full text), **abstract**, or **data** (the table itself).
 
-The numbers are in `life.json`; each `note` there shows its own arithmetic. Assumptions are in `assumptions.json`.
+The numbers are in `public/simulations/two-lives/life.json`; each `note` there shows its own arithmetic. Assumptions are in `assumptions.json` beside it.
 
 ## The scale
 

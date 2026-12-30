@@ -44,6 +44,7 @@ import {
 import { levelForZoom } from '../src/sim/level';
 import { PLACE_IDS } from '../src/life/numbers';
 import { checkCity, checkLife, checkPlace, checkThings } from './validate-life';
+import { inspectTwoLives } from './validate-two-lives';
 import { MOOD_LABELS, POP_AGE_LABELS, POP_JOB_LABELS } from '../src/ui/labels';
 
 export const MAX_UPDATE_CHARS = 280;
@@ -684,6 +685,11 @@ export function checkRegistry(root: string, options: ValidateOptions = {}): stri
   return errors;
 }
 
+/** Two lives has its own files and rules; every other folder is a simulation of three futures. */
+export function inspectFolder(dir: string, options: ValidateOptions = {}): Inspection {
+  return path.basename(path.resolve(dir)) === 'two-lives' ? inspectTwoLives(dir, options) : inspectSimulation(dir, options);
+}
+
 function main(argv: string[]): number {
   const full = !argv.includes('--partial');
   const dirs = argv.filter((a) => !a.startsWith('--'));
@@ -691,7 +697,7 @@ function main(argv: string[]): number {
 
   if (dirs.length > 0) {
     for (const d of dirs) {
-      const result = inspectSimulation(path.resolve(d), { full });
+      const result = inspectFolder(path.resolve(d), { full });
       report(`${d} (${full ? 'full' : 'partial'} mode)`, result);
       errorCount += result.errors.length;
     }
@@ -703,7 +709,7 @@ function main(argv: string[]): number {
       ? fs.readdirSync(SIMULATIONS_ROOT).filter((e) => fs.statSync(path.join(SIMULATIONS_ROOT, e)).isDirectory())
       : [];
     for (const folder of folders) {
-      const result = inspectSimulation(path.join(SIMULATIONS_ROOT, folder), { full });
+      const result = inspectFolder(path.join(SIMULATIONS_ROOT, folder), { full });
       report(`${folder} (${full ? 'full' : 'partial'} mode)`, result);
       errorCount += result.errors.length;
     }
