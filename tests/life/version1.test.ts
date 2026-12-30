@@ -11,7 +11,8 @@
  *    would have spent.
  * 3. Whoever buys a home with a loan puts their savings into it and borrows what is missing, not the most that a bank lends.
  * 4. A separation halves what the two saved together, not only the home.
- * 5. Words only: an illness is told by what it takes off the pay, and a quiet year names every source of an income that changed.
+ * 5. Words only: an illness is told by what it takes off the pay, a quiet year names every source of an income that changed, and a sale
+ *    names a loan only where there was one.
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';

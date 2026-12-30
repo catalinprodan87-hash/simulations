@@ -229,3 +229,16 @@ describe('a loan that is almost nothing', () => {
     expect(texts('rent', 'buy')).toMatch(/ of your own and a loan of about €200\.$/);
   });
 });
+
+describe('selling', () => {
+  it('names a loan only when there was one', () => {
+    const told = (home: 'own' | 'loan') => {
+      const run = newRun(person({ age: 40, pay: 3000, home, savings: 0 }), flatContext(CALM), 'x', false);
+      const said: LifeEvent[] = [];
+      act(run, start(run), 'sell', said);
+      return said[0].text;
+    };
+    expect(told('own')).toMatch(/^You sell your flat, keep about €[\d,]+ after the costs of selling, and rent another one nearby\.$/);
+    expect(told('loan')).toMatch(/^You sell your flat, keep about €[\d,]+ after the loan and costs, and rent another one nearby\.$/);
+  });
+});

@@ -451,11 +451,12 @@ export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = d
       return 'worked';
     }
     case 'sell': {
+      const owed = s.balance > 0;
       const sale = deal.sale!;
       settleDeal(s, { sale });
       toRent(s);
       s.sold = true;
-      say(`You sell your flat, keep ${about(Math.max(0, sale.net))} after the loan and costs, and rent another one nearby.`, `price.${s.place}`, 'home.sellFees', `rent.${s.place}`);
+      say(`You sell your flat, keep ${about(Math.max(0, sale.net))} after ${owed ? 'the loan and costs' : 'the costs of selling'}, and rent another one nearby.`, `price.${s.place}`, 'home.sellFees', `rent.${s.place}`);
       return 'worked';
     }
     case 'smaller':
