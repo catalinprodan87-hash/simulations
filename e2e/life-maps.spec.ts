@@ -176,12 +176,20 @@ for (const flat of [false, true]) {
       await page.setViewportSize({ width: 1000, height: 700 });
       const partner = page.locator('.maplabel[data-kind=person][data-line]').filter({ visible: true, hasText: 'Your partner' });
       await expect(partner).toBeVisible();
-      at = await partner.evaluate((el) => {
+      const head = () => partner.evaluate((el) => {
         const box = el.getBoundingClientRect();
         const n = (key: string) => parseFloat(getComputedStyle(el).getPropertyValue(key));
         const turn = (n('--line-turn') * Math.PI) / 180;
         return { x: box.left + n('--line-x') + Math.cos(turn) * n('--line-long'), y: box.top + n('--line-y') + Math.sin(turn) * n('--line-long') + 5 };
       });
+      // The page takes its wide shape in steps, and the camera follows: click once the head stands still.
+      at = await head();
+      await expect.poll(async () => {
+        const before = at;
+        await page.waitForTimeout(150);
+        at = await head();
+        return Math.hypot(at.x - before.x, at.y - before.y);
+      }).toBeLessThan(1);
       name = /^Your partner$/;
     }
     await page.mouse.click(at.x, at.y);

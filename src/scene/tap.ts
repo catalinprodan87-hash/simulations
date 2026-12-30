@@ -6,7 +6,7 @@ export type Standing = { id: string; foot: Point; head: Point; /** Half its widt
 /** A finger this many pixels away still means the thing. */
 const NEAR = 32;
 /** Within the home, only what is this near counts before the home itself. */
-const CLOSE = 12;
+const CLOSE = 20;
 /** Half the width of a peg, as a part of its height. */
 const SLIM = 0.17;
 
