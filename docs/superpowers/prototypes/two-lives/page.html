@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One person, two lives</title>
+<meta name="claude:search" content="A three-minute life game. You live one life twice, side by side: in a small mountain village that shares everything and in modern Bucharest. Ten moments, one choice each, and every choice plays out differently in both places. Illustrated valley and city scenes, bars for happiness, calm and belonging, and a closing chart. A rough test version of a utopia village simulation.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f7fb,#14132e);--card:light-dark(#fff,#1e1d40);--ink:light-dark(#1a1844,#ecebf7);--mute:light-dark(#57597f,#aeb0d2);--soft:light-dark(#dedfec,#34335c);--v:#0d7f69;--c:#4246d8;--vt:light-dark(#0b6f5c,#5fd3b8);--ct:light-dark(#4246d8,#a3a6ff);--you:#ffb21a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Public Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,8vw,48px)}h2{font-size:26px}p{margin:0}
+button{font:inherit;font-weight:600;min-height:48px;padding:10px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+button:hover{background:var(--soft)}button:focus-visible{outline:3px solid var(--you);outline-offset:2px}
+.go{background:var(--you);border-color:var(--you);color:#1a1844;text-align:center}.go:hover{background:#ffc552}
+.link{border:0;background:none;min-height:44px;padding:8px 0;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#scene{display:grid;grid-template-columns:1fr 1fr;height:clamp(170px,30vh,400px)}
+#scene svg{display:block;width:100%;height:100%}
+#scene stop{transition:stop-color .8s}
+.names{display:grid;grid-template-columns:1fr 1fr;color:#fff;font-weight:700;text-align:center}
+.names span{padding:7px 4px}.names span:first-child{background:var(--v)}.names span:last-child{background:var(--c)}
+</style>
+<div id="scene" aria-hidden="true">
+<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMax slice">
+<defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop class="hi" offset="0" stop-color="#8ec9f0"/><stop class="lo" offset=".8" stop-color="#ffe2b0"/></linearGradient></defs>
+<rect width="200" height="200" fill="url(#s1)"/>
+<circle class="sun" cx="150" cy="96" r="11" fill="#fff3c4"/>
+<path d="M-10 160 C10 128 22 112 38 100 C48 92 54 98 62 108 C76 96 88 82 100 86 C116 92 124 112 136 110 C152 104 164 92 210 130 V200 H-10Z" fill="#7fa3b8"/>
+<path d="M88 91 C92 85 97 84 101 86 C107 89 111 94 114 99 L106 97 L101 102 L95 95Z" fill="#fff"/>
+<path d="M100 86 C116 92 124 112 136 110 C152 104 164 92 210 130 V200 H112Z" fill="#668a9f"/>
+<path d="M-10 160 C30 130 60 136 92 146 C130 156 160 132 210 140 V200 H-10Z" fill="#3f8a6b"/>
+<g id="firs"></g>
+<path d="M-10 172 C50 158 140 160 210 170 V200 H-10Z" fill="#6fb35d"/>
+<g id="huts"></g>
+<path d="M-10 186 C60 180 140 182 210 187 V200 H-10Z" fill="#5a9f4c"/>
+<g class="folk"></g>
+</svg>
+<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMax slice">
+<defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop class="hi" offset="0" stop-color="#8ec9f0"/><stop class="lo" offset=".8" stop-color="#ffe2b0"/></linearGradient></defs>
+<rect width="200" height="200" fill="url(#s2)"/>
+<circle class="sun" cx="112" cy="96" r="11" fill="#fff3c4"/>
+<g id="far"></g><g id="blocks"></g>
+<rect y="176" width="200" height="24" fill="#6d6f8e"/><rect y="176" width="200" height="8" fill="#a3a5bf"/>
+<path d="M0 193H200" stroke="#e6e7f2" stroke-width="1.6" stroke-dasharray="12 9"/>
+<g class="folk"></g>
+</svg>
+</div>
+<div class="names"><span>The village</span><span>Bucharest</span></div>
+
+<style>
+main{max-width:860px;margin:0 auto;padding:18px 16px 48px}
+#dots{display:flex;gap:5px;margin-bottom:14px}#dots i{flex:1;height:5px;border-radius:3px;background:var(--soft)}#dots i.on{background:var(--you)}
+#ask{color:var(--mute);margin:6px 0 16px;font-size:17px}
+#opts{display:grid;gap:10px}
+#out{display:grid;gap:10px;outline:none}
+.res{border-radius:12px;padding:12px 14px;color:#fff;font-size:17px;line-height:1.42}
+.res b{display:block;font-size:14px;margin-bottom:2px}
+.res.a{background:var(--v)}.res.b{background:var(--c)}
+#bars{display:grid;gap:12px;margin:18px 0}
+.bar b{font-size:15px}.row{display:grid;grid-template-columns:78px 1fr 34px;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+.track{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.track i{display:block;height:100%;border-radius:5px;transition:width .7s}
+.row em{font-style:normal;font-weight:700;text-align:right;color:var(--ink)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+#play .foot{position:sticky;bottom:0;background:var(--bg);padding:8px 0}
+.foot .go{flex:1 1 150px;max-width:320px;margin-left:auto}
+.note{font-size:14px;color:var(--mute)}
+@media(min-width:620px){#opts,#out{grid-template-columns:1fr 1fr}#bars{grid-template-columns:repeat(3,1fr);gap:20px}.row{grid-template-columns:70px 1fr 28px}}
+</style>
+<main>
+<section id="play">
+<div id="dots" aria-hidden="true"></div>
+<h1 id="title"></h1>
+<p id="ask"></p>
+<div id="opts"></div>
+<div id="out" aria-live="polite" tabindex="-1"></div>
+<div id="bars"></div>
+<div class="foot"><button class="link" id="back">Go back one step</button><button class="go" id="next">Next</button></div>
+<p class="note" style="margin-top:14px">A test version. The bars are rough guesses made for this story, not real data.</p>
+</section>
+
+<style>
+#end h2{margin:30px 0 10px}
+#chart{display:block;width:100%;height:220px;margin-top:12px}
+#chart text{font:600 13px 'Public Sans',sans-serif}
+.three{display:grid;gap:10px}
+[aria-pressed=true]{background:var(--ink);color:var(--bg)}[aria-pressed=true]:hover{background:var(--ink)}
+.sum{display:grid;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}.chips button{border-radius:24px;border-width:1.5px;padding:8px 15px;min-height:44px}
+.vt{color:var(--vt);font-weight:700}.ct{color:var(--ct);font-weight:700}
+@media(min-width:620px){.three{grid-template-columns:repeat(3,1fr)}.three button{text-align:center}.sum{grid-template-columns:1fr 1fr}}
+</style>
+<section id="end" hidden>
+<h1 id="endt" tabindex="-1" style="outline:none">You lived to 80. Twice.</h1>
+<p style="color:var(--mute);margin-top:6px">How good life felt at each age, from low to high. Happiness, calm and belonging together.</p>
+<svg id="chart" role="img"></svg>
+<h2>Which life would you choose?</h2>
+<div class="three" id="pick"></div>
+<div id="after" hidden>
+<h2>What each life gave you, and what it cost</h2>
+<div class="sum" id="sum"></div>
+<h2>What would you keep from each?</h2>
+<p class="vt">From the village</p><div class="chips" id="kv"></div>
+<p class="ct">From Bucharest</p><div class="chips" id="kc"></div>
+<div class="foot"><button id="copy">Copy my result</button><button class="go" id="again">Live again</button></div>
+<p class="note" id="said" aria-live="polite" style="margin-top:12px">Try again as the other kind of person. The same village can feel very different.</p>
+</div>
+</section>
+</main>
+
+<script>
+{
+/*LOGIC*/
+// Each option: [label, village text, village change, city text, city change]. Changes are [happiness, calm, belonging].
+const M=[
+[0,'You are born','The same child, in two places. What kind of person will you be?',
+ ['I love having people around','Eleven people hold you on your first day. You like it.',[4,3,6],'Your parents and grandmother take turns. The flat is quiet, and you cry for company.',[3,0,2]],
+ ['I need my own space','Eleven people hold you on your first day. You cry until they give you back.',[1,-3,4],'Your parents and grandmother take turns. You sleep well.',[3,4,3]]],
+[7,'School is over for the day','You have three hours until dinner.',
+ ['Go out and play','Twenty children, one river, and every adult knows your name.',[6,3,5],'You play behind the block until your grandmother calls from the fourth floor.',[5,1,4]],
+ ['Stay in with a book','The village has forty books. By summer, you’ve read them all.',[1,3,1],'The library is two tram stops away. You bring home four books a week.',[6,4,1]]],
+[16,'You’ve been sad for weeks','You don’t know why.',
+ ['Tell someone','A neighbour sits with you every evening. By Sunday everyone knows, and you wish they didn’t.',[3,3,5],'Your best friend listens. Seeing a psychologist takes a month, but she’s good.',[4,6,3]],
+ ['Keep it to yourself','It doesn’t work. The baker asks why you stopped laughing.',[1,1,4],'It works. Nobody notices until spring.',[-5,-8,-5]]],
+[19,'You dream of making films','Nobody in your family has ever done that.',
+ ['Go after it','No camera, no cinema, no teacher. You tell stories by the fire and people love them. It isn’t the same.',[-8,-4,1],'You get into film school. You share a room, eat badly and have never felt so alive.',[11,-1,3]],
+ ['Choose something safer','You learn carpentry. Your first table stands in the shared dining hall.',[3,4,4],'You study accounting. It pays well. Sometimes you walk past the cinema slowly.',[-2,3,1]]],
+[26,'You could work more','You’d get a bigger home and less free time.',
+ ['Work more','Your extra hours buy another room. Some people admire it. Some stop greeting you.',[2,-3,-5],'You get promoted. You buy the flat you wanted. Your phone buzzes in bed.',[5,-6,-2]],
+ ['Keep your evenings','You finish at three and swim in the river. Nobody asks why.',[6,6,3],'You’re home by seven. The rent goes up, and so does your pulse.',[2,-3,2]]],
+[29,'You fall in love','You’re not sure they feel the same.',
+ ['Say it','They say yes. The whole village knew before you did.',[7,3,4],'They say yes. You walk home across the whole city, smiling at strangers.',[8,3,4]],
+ ['Wait','They marry your neighbour, and you see them every day. In time, you marry too.',[-5,-5,-1],'They move abroad. After a hard year, you meet someone who suits you better.',[2,-1,1]]],
+[33,'Your first child is born','You haven’t slept in four days.',
+ ['Ask for help','Hot food arrives for six weeks. So does advice nobody asked for.',[6,5,7],'Your mother stays for a month. After that it’s the two of you and a waiting list for nursery.',[5,-1,3]],
+ ['Manage alone','They come anyway.',[4,2,5],'You manage. You and your partner talk mostly about laundry.',[-1,-5,-3]]],
+[42,'Your chest hurts on the stairs','It’s the third time this week.',
+ ['See a doctor today','The village doctor knows what it is, but can’t fix it. The medicine arrives after five weeks. You’re afraid the whole time.',[-8,-13,2],'The ambulance takes twelve minutes. By evening you’re treated, and alone in a white room.',[3,2,-1]],
+ ['Wait a while','You collapse in the field. They carry you home. You live, but you never work a full day again.',[-12,-13,3],'You collapse at work. Surgeons save you. The fear stays for a year.',[-3,-6,0]]],
+[51,'A close friend lies to you','It costs you something you can’t get back.',
+ ['Forgive them','Neighbours sit with you both until it’s settled. It takes three nights. It holds.',[4,4,6],'You meet for coffee. It’s awkward, then it’s fine. You see each other twice a year.',[3,3,1]],
+ ['Cut them off','You still pass each other every morning. Your children stop playing together.',[-5,-7,-8],'You block the number. It’s easy, and a little too quiet.',[0,2,-4]]],
+[68,'Your partner dies','The house is very quiet.',
+ ['Let people in','Nobody lets you eat alone. Someone sits beside you every evening until you can sleep.',[1,3,7],'Your children call on Sundays. The woman from the second floor starts bringing soup.',[0,0,4]],
+ ['Be alone for a while','They leave food at the door and knock every single day, even when you ask them not to.',[-2,-2,4],'No one disturbs you. Weeks pass. It’s what you wanted, at first.',[-5,-5,-6]]]
+];
+// People who need others gain more in the village; people who need space lose calm there.
+const TEMPER=[{v:[.4,0,0],c:[0,-.4,-.5]},{v:[-.4,-.7,-.4],c:[0,.4,0]}];
+const clamp=x=>Math.max(4,Math.min(96,x));
+function run(p){
+  const h=[{v:[50,50,50],c:[50,50,50],dv:[0,0,0],dc:[0,0,0]}];
+  p.forEach((k,i)=>{const o=M[i][3+k],q=h[i],t=i?TEMPER[p[0]]:{v:[0,0,0],c:[0,0,0]};
+    const v=q.v.map((x,j)=>clamp(x+o[2][j]+t.v[j])),c=q.c.map((x,j)=>clamp(x+o[4][j]+t.c[j]));
+    h.push({v,c,dv:v.map((x,j)=>x-q.v[j]),dc:c.map((x,j)=>x-q.c[j])})});
+  return h}
+const avg=a=>(a[0]+a[1]+a[2])/3;
+/*END*/
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const NAMES=['Happiness','Calm','Safety and belonging'];
+const PICKS=['The village','Bucharest','Something in between'];
+const KV=['Shared meals','Neighbours who notice','Equal shares','Shorter workdays','Children growing up together','Nature'];
+const KC=['Privacy','A modern hospital','Freedom to be different','More people to meet','Films, music and internet','Earning more if I want'];
+let S={p:[],shown:false,end:-1,kv:[],kc:[]};
+
+// Scenery
+const R=n=>{let x=Math.sin(n*91.7)*4375.5;return x-Math.floor(x)};
+$('firs').innerHTML=[...Array(20)].map((_,i)=>{const x=i*11-6+R(i)*7,h=15+R(i+40)*10,y=160+R(i+9)*6;return `<path d="M${x} ${y-h}l${h*.3} ${h}h${-h*.6}z" fill="${i%2?'#1f6350':'#2a7459'}"/>`}).join('');
+$('huts').innerHTML=[[18,180,22],[50,175,17],[134,176,18],[162,181,24]].map(([x,y,w])=>`<path d="M${x} ${y}v${-w*.5}h${w}v${w*.5}z" fill="#f3e3c3"/><path d="M${x+w*.6} ${y}v${-w*.5}h${w*.4}v${w*.5}z" fill="#d9c39b"/><path d="M${x-3} ${y-w*.48}l${w*.5+3} ${-w*.62}l${w*.5+3} ${w*.62}z" fill="#8a4b32"/><path d="M${x+w*.5} ${y-w*1.1}l${w*.5+3} ${w*.62}h${-w*.5}z" fill="#6d3825"/><rect class="win" x="${x+w*.18}" y="${y-w*.36}" width="${w*.2}" height="${w*.2}"/>`).join('');
+$('far').innerHTML=[[4,118,20],[30,104,16],[84,122,24],[128,108,18],[172,116,26]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="70" fill="#9fb0cf"/>`).join('');
+$('blocks').innerHTML=[[-6,106,42,'#d8d3dc','#b9b2c4'],[40,130,34,'#e8c9b0','#cba68b'],[126,124,32,'#cfd6e8','#aab4d0'],[160,96,46,'#e2ddd2','#c0b9aa']].map(([x,y,w,a,b],k)=>{let s=`<rect x="${x}" y="${y}" width="${w}" height="${178-y}" fill="${a}"/><rect x="${x+w*.8}" y="${y}" width="${w*.2}" height="${178-y}" fill="${b}"/>`;
+  for(let yy=y+5,r=0;yy<168;yy+=9,r++)for(let xx=x+4,c=0;xx<x+w*.74;xx+=8,c++)s+=`<rect class="win" data-r="${R(k*50+r*7+c).toFixed(2)}" x="${xx}" y="${yy}" width="4.6" height="5"/>`;return s}).join('');
+
+// Sky from dawn (birth) to night (old age)
+const SKY=[['#8ec9f0','#ffe2b0'],['#7cc4f2','#e4f4fb'],['#74bdee','#dff1fa'],['#6bb6ec','#e6f3f5'],['#6bb0e6','#f4f0dc'],['#78aee0','#fbe7c2'],['#8aa6d6','#fcd9a4'],['#8b93c9','#fbbf86'],['#6e6fb2','#f59a76'],['#2b2a63','#8c6aa6'],['#1a1844','#4b4287']];
+const person=(x,y,h,col,old)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="0" rx="${h*.24}" ry="1.4" fill="#1a1844" opacity=".22"/><path d="M${-h*.17} 0L${-h*.12} ${-h*.62}Q0 ${-h*.82} ${h*.12} ${-h*.62}L${h*.17} 0z" fill="${col}"/><circle cy="${-h*.85}" r="${h*.15}" fill="#f1c9a5"/><path d="M${-h*.155} ${-h*.86}a${h*.155} ${h*.16} 0 0 1 ${h*.31} 0q${-h*.15} ${-h*.09} ${-h*.31} 0z" fill="${old?'#e9e9f2':'#4a2f27'}"/>${old?`<path d="M${h*.26} 0V${-h*.45}" stroke="#4a2f27" stroke-width="1.3"/>`:''}</g>`;
+const SPOTS=[[-19,0],[20,1],[-33,-2],[34,-1],[-46,2],[47,1],[-26,-5]];
+function draw(i,st){
+  const s=SKY[Math.min(i,10)],n=i>=8;
+  document.querySelectorAll('#scene .hi').forEach(e=>e.setAttribute('stop-color',s[0]));
+  document.querySelectorAll('#scene .lo').forEach(e=>e.setAttribute('stop-color',s[1]));
+  document.querySelectorAll('#scene .sun').forEach(e=>{e.setAttribute('cy',i>9?88:[104,92,88,86,86,88,92,98,106,90][i]);e.setAttribute('fill',i>8?'#e9e9f8':'#fff3c4')});
+  document.querySelectorAll('#scene .win').forEach(e=>e.setAttribute('fill',(e.dataset.r?+e.dataset.r<(n?.6:.12):n)?'#ffd772':'#5b6388'));
+  const age=i<10?M[i][0]:80,h=age<3?10:age<12?17:age<18?25:30;
+  [['v',14,'#c7401f'],['c',22,'#8b8fc4']].forEach(([k,per,alt],j)=>{
+    const m=Math.max(0,Math.min(7,Math.round((st[k][2]-18)/per)));let g='';
+    for(let q=m-1;q>=0;q--){const[x,y]=SPOTS[q];g+=person(100+x,190+y,q%3===2?18:28,j?['#7a7fb5','#5d6399','#9094c2'][q%3]:['#a8551b','#e6e0cf','#2f6f8f'][q%3],q%4===1)}
+    g+=person(100,193,h,'#ffb21a',age>60);document.querySelectorAll('.folk')[j].innerHTML=g})}
+
+function bars(st,ch){
+  const f=x=>{x=Math.round(x);return!ch||!x?'':x>0?'+'+x:'−'+-x};
+  $('bars').innerHTML=NAMES.map((n,j)=>`<div class="bar"><b>${n}</b>${[['Village','v','--v','dv'],['Bucharest','c','--c','dc']].map(([l,k,c,d])=>`<div class="row"><span>${l}</span><span class="track"><i style="width:${Math.round(st[k][j])}%;background:var(${c})"></i></span><em>${f(st[d][j])}</em></div>`).join('')}</div>`).join('')}
+
+function show(focus){
+  const H=run(S.p),done=S.p.length===M.length&&!S.shown;
+  $('play').hidden=done;$('end').hidden=!done;
+  if(done){draw(10,H[10]);ending(H);if(focus){$('endt').focus({preventScroll:true});scrollTo(0,0)}return}
+  const i=S.shown?S.p.length-1:S.p.length,m=M[i],st=H[S.p.length];
+  draw(i,st);
+  $('dots').innerHTML=M.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('');
+  $('title').textContent=i?`At ${m[0]}, ${m[1][0].toLowerCase()+m[1].slice(1)}`:m[1];
+  $('ask').textContent=m[2];
+  $('opts').hidden=S.shown;$('out').hidden=!S.shown;$('next').hidden=!S.shown;$('back').hidden=!S.p.length;
+  if(S.shown){const o=m[3+S.p[i]];
+    $('out').innerHTML=`<div class="res a"><b>The village</b>${o[1]}</div><div class="res b"><b>Bucharest</b>${o[3]}</div>`;
+    $('ask').textContent='You chose: '+o[0].toLowerCase().replace(/^i /,'I ')+'.';
+    $('next').textContent=i===M.length-1?'See both lives':'Next';
+    if(focus)$('out').focus({preventScroll:true})
+  }else{$('opts').innerHTML=[0,1].map(k=>`<button data-k="${k}">${m[3+k][0]}</button>`).join('');
+    if(focus){scrollTo(0,0);$('opts').firstChild.focus({preventScroll:true})}}
+  $('bars').hidden=!S.p.length;bars(st,S.shown)}
+
+function ending(H){
+  const v=H.map(x=>avg(x.v)),c=H.map(x=>avg(x.c));chart(v,c);
+  $('pick').innerHTML=PICKS.map((n,i)=>`<button data-i="${i}" aria-pressed="${S.end===i}">${n}</button>`).join('');
+  $('after').hidden=S.end<0;
+  const top=(k,sg)=>{let b=1;for(let i=1;i<=10;i++)if(sg*avg(H[i][k])>sg*avg(H[b][k]))b=i;return M[b-1]};
+  $('sum').innerHTML=[['a','The village','dv',1],['b','Bucharest','dc',3]].map(([cl,n,k,t])=>{
+    const best=top(k,1),worst=top(k,-1),txt=m=>m[3+S.p[M.indexOf(m)]][t];
+    return `<div class="res ${cl}"><b>${n} at its best, age ${best[0]}</b>${txt(best)}<b style="margin-top:12px">At its hardest, age ${worst[0]}</b>${txt(worst)}</div>`}).join('');
+  [['kv',KV],['kc',KC]].forEach(([id,L])=>$(id).innerHTML=L.map((n,i)=>`<button data-i="${i}" aria-pressed="${S[id].includes(i)}">${n}</button>`).join(''))}
+
+function chart(v,c){
+  v=[...v.slice(1),v[10]];c=[...c.slice(1),c[10]]; // state after each moment, then level to 80
+  const s=$('chart'),w=s.clientWidth||340,h=220,l=6,r=78,t=14,b=26,ages=[...M.map(m=>m[0]),80];
+  const all=[...v,...c],lo=Math.min(...all)-4,hi=Math.max(...all)+4;
+  const X=a=>l+a/80*(w-l-r),Y=y=>t+(hi-y)/(hi-lo)*(h-t-b),P=a=>a.map((y,i)=>`${i?'L':'M'}${X(ages[i]).toFixed(1)} ${Y(y).toFixed(1)}`).join('');
+  let yv=Y(v[10])+4,yc=Y(c[10])+4;if(Math.abs(yv-yc)<17){const m=(yv+yc)/2,up=yv<=yc;yv=m+(up?-9:9);yc=m+(up?9:-9)}
+  s.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  s.setAttribute('aria-label',`Line chart from birth to 80. The village ends at ${Math.round(v[10])} out of 100 and Bucharest at ${Math.round(c[10])}.`);
+  s.innerHTML=[0,20,40,60,80].map(a=>`<path d="M${X(a)} ${t}V${h-b}" stroke="var(--soft)"/><text x="${X(a)}" y="${h-7}" fill="var(--mute)" text-anchor="${a?'middle':'start'}">${a}</text>`).join('')+
+  `<path d="${P(c)}" fill="none" stroke="var(--ct)" stroke-width="3.5" stroke-linejoin="round"/><path d="${P(v)}" fill="none" stroke="var(--vt)" stroke-width="3.5" stroke-linejoin="round"/><text x="${X(80)+7}" y="${yv}" fill="var(--vt)">Village</text><text x="${X(80)+7}" y="${yc}" fill="var(--ct)">Bucharest</text>`}
+
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.p.push(+b.dataset.k);S.shown=true;show(1)};
+$('next').onclick=()=>{S.shown=false;show(1)};
+$('back').onclick=()=>{S.p.pop();S.shown=false;show(1)};
+$('pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.end=+b.dataset.i;show();$('pick').children[S.end].focus({preventScroll:true})};
+['kv','kc'].forEach(id=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,a=S[id];a.includes(i)?a.splice(a.indexOf(i),1):a.push(i);b.setAttribute('aria-pressed',a.includes(i))});
+$('again').onclick=()=>{S={p:[],shown:false,end:-1,kv:[],kc:[]};show(1)};
+$('copy').onclick=async()=>{const H=run(S.p)[10],n=a=>a.map(Math.round).join('/'),k=(a,L)=>a.map(i=>L[i].toLowerCase()).join(', ')||'nothing';
+  const t=`My two lives: I chose ${PICKS[S.end].toLowerCase().replace('bucharest','Bucharest')}. ${S.p[0]?'I need my own space.':'I love having people around.'} From the village I’d keep: ${k(S.kv,KV)}. From Bucharest I’d keep: ${k(S.kc,KC)}. Happiness/calm/belonging at 80: village ${n(H.v)}, Bucharest ${n(H.c)}. Choices: ${S.p.map(x=>x?'B':'A').join('')}.`;
+  try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Paste it into the chat.'}catch{$('said').textContent=t}};
+const ro=new ResizeObserver(()=>{if(!$('end').hidden){const H=run(S.p);chart(H.map(x=>avg(x.v)),H.map(x=>avg(x.c)))}});ro.observe($('chart'));
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+const start=d=>{if(Array.isArray(d?.p))S={...S,...d};show()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
