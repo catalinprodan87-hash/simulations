@@ -41,12 +41,11 @@ export function MapStage({ home, place, failed = false, onAgain, ...rest }: Prop
   const ready = place?.id === home;
   const loading = <p className="game__loading">Loading the map of {PLACE_NAMES[home]}…</p>;
   const { insets } = rest;
-  /** Past what lies over the map. */
-  const free = () => `${insets.top}px ${insets.right}px ${insets.bottom}px ${insets.left}px`;
+  const free = `${insets.top}px ${insets.right}px ${insets.bottom}px ${insets.left}px`;
   return (
     <div className="game__stage" ref={stage} tabIndex={-1}>
       {!ready && failed ? (
-        <div className="game__nomap" style={{ padding: free(), scrollPadding: free() }}>
+        <div className="game__nomap" style={{ padding: free, scrollPadding: free }}>
           <p role="status">The map of {PLACE_NAMES[home]} did not load.</p>
           <div className="game__nomap-buttons">
             <button type="button" className="game__other" onClick={() => {
