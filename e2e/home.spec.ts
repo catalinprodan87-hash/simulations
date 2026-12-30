@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { expectNoHorizontalScroll, snapshot, watchErrors } from './checks';
 
-test('homepage shows the live and coming-soon tiles and fits the screen', async ({ page }, testInfo) => {
+test('homepage shows both simulations and fits the screen', async ({ page }, testInfo) => {
   const errors = watchErrors(page);
   await page.goto('./');
 
@@ -9,12 +9,19 @@ test('homepage shows the live and coming-soon tiles and fits the screen', async 
   const tiles = page.getByRole('listitem');
   await expect(tiles).toHaveCount(2);
   await expect(tiles.nth(0).getByRole('link', { name: /Mankind 2040/ })).toBeVisible();
-  await expect(tiles.nth(1).getByText('Coming soon')).toBeVisible();
-  await expect(tiles.nth(1).getByRole('link')).toHaveCount(0);
+  await expect(tiles.nth(1).getByRole('link', { name: /Two lives/ })).toBeVisible();
 
   await expectNoHorizontalScroll(page);
   await snapshot(page, testInfo, 'home');
   expect(errors).toEqual([]);
+});
+
+test('the tile of Two lives opens the game', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('link', { name: /Two lives/ }).click();
+  await expect(page).toHaveURL(/#\/sim\/two-lives$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'You are born' })).toBeVisible();
+  await expect(page).toHaveTitle('Two lives');
 });
 
 test('the live tile opens the simulation', async ({ page }) => {
@@ -28,6 +35,8 @@ test('the live tile opens the simulation', async ({ page }) => {
 
 test('the live tile is a comfortable touch target (≥ 44 px tall)', async ({ page }) => {
   await page.goto('./');
-  const box = await page.getByRole('link', { name: /Mankind 2040/ }).boundingBox();
-  expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  for (const name of [/Mankind 2040/, /Two lives/]) {
+    const box = await page.getByRole('link', { name }).boundingBox();
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  }
 });

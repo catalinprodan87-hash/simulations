@@ -12,8 +12,6 @@ type LoadState =
 
 export const REGISTRY_URL = `${import.meta.env.BASE_URL}simulations/registry.json`;
 
-const RULER_YEARS = Array.from({ length: 15 }, (_, i) => 2026 + i);
-
 export function HomePage() {
   const [state, setState] = useState<LoadState>({ kind: 'loading' });
 
@@ -39,16 +37,9 @@ export function HomePage() {
       <header className="home__intro">
         <h1 className="home__title">Simulations</h1>
         <p className="home__lede">
-          Pre-written futures you can watch, explore and compare. Each one is a plausible picture built from
-          published data and labelled assumptions, not a prediction.
+          Questions you can play, watch and compare. Each simulation is a plausible picture built from published data and
+          labelled assumptions, not a prediction.
         </p>
-        <div className="ruler" role="img" aria-label="Timeline from 2026 to 2040">
-          {RULER_YEARS.map((year) => (
-            <span key={year} className={year === 2026 ? 'ruler__tick ruler__tick--now' : 'ruler__tick'}>
-              {(year === 2026 || year === 2040) && <span className="ruler__year">{year}</span>}
-            </span>
-          ))}
-        </div>
       </header>
 
       <section className="home__list" aria-labelledby="sims-heading">

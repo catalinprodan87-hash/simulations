@@ -20,6 +20,7 @@ In the user's words: "the outcome it's not positive and not negative, it's based
 - Design: docs/superpowers/specs/2026-12-01-mankind-2040-design.md
 - Plan: docs/superpowers/plans/2026-12-01-mankind-2040-plan.md
 - Look of the app (Almanac restyle; where it differs from the first design, this one counts): docs/superpowers/specs/2026-12-08-almanac-restyle-design.md and docs/superpowers/plans/2026-12-26-almanac-restyle-plan.md
+- Two lives, the second simulation, with data, rules and screens of its own: docs/superpowers/specs/2026-12-30-two-lives-design.md and docs/superpowers/plans/2026-12-30-two-lives-plan.md
 - Prompts and models: START-HERE.md
 - Content rules: the simulation-content skill (.claude/skills/simulation-content/).
 

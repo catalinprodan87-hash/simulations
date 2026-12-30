@@ -18,63 +18,8 @@
   color: var(--mute);
 }
 
-/* The year ruler: 15 ticks, one per simulated year; "now" is the accented one. */
-.ruler {
-  display: grid;
-  grid-template-columns: repeat(15, 1fr);
-  max-width: 40rem;
-  margin: 40px 0 0;
-  padding: 0;
-  list-style: none;
-  border-bottom: 2px solid var(--ink);
-}
-
-.ruler__tick {
-  position: relative;
-  height: 28px;
-  border-left: 1px solid var(--ink);
-}
-
-.ruler__tick:nth-child(odd) {
-  height: 18px;
-  margin-top: 10px;
-}
-
-.ruler__tick--now,
-.ruler__tick--now:nth-child(odd) {
-  height: 28px;
-  margin-top: 0;
-  border-left: 4px solid var(--ink);
-}
-
-.ruler__tick:last-child {
-  border-right: 1px solid var(--ink);
-  height: 28px;
-  margin-top: 0;
-}
-
-.ruler__year {
-  position: absolute;
-  font-variant-numeric: tabular-nums;
-  top: calc(100% + 8px);
-  left: -2px;
-  font-size: var(--step--1);
-  font-weight: 600;
-  color: var(--mute);
-}
-
-.ruler__tick:last-child .ruler__year {
-  left: auto;
-  right: -2px;
-}
-
-.ruler__tick--now .ruler__year {
-  color: var(--ink);
-  font-weight: 700;
-}
-
 .home__list {
-  margin-top: 88px;
+  margin-top: 56px;
 }
 
 .home__status {
@@ -97,7 +42,7 @@
 
 @media (min-width: 768px) {
   .home__cards {
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: 1fr 1fr;
   }
 }
 
