@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom';
 import { FIRST_YEAR, LAST_YEAR, type FutureId, type Year } from '../../data/schema';
 import { actionTitle } from '../../life/actions';
 import { LITTLE, liveTo } from '../../life/engine';
+import { usualPrice } from '../../life/homes';
 import { newSeed } from '../../life/luck';
 import { MATTER_LABELS, describe } from '../../life/meters';
 import { clearSession, lookAt, replayLife, type LifeSession } from '../../life/session';
@@ -89,7 +90,7 @@ export function EndScreen(props: ScreenProps) {
               <Thing key={m} matter={m} now={now} start={start} without={changed ? other : undefined} ctx={ctx} waiting={waiting}
                 onWhere={() => onWhere({
                   title: `${MATTER_LABELS[m]}: ${describe(m, now).main}`,
-                  refs: [...meterRefs(m, lived, life.character).refs, ...(m === 'money' ? homeRefs([now, start, ...(changed ? [other] : [])]) : []), ...numbers(LITTLE[m])],
+                  refs: [...meterRefs(m, lived, life.character).refs, ...(m === 'money' ? homeRefs([now, start, ...(changed ? [other] : [])], ctx) : []), ...numbers(LITTLE[m])],
                   lines: [...meterRefs(m, lived, life.character).lines, 'It starts from what you entered for 2026, and these numbers move it. The last one says how small a difference counts as “about the same”.'],
                 })} />
             ))}
@@ -200,10 +201,11 @@ function Story({ records, choices, notes, onYear }: StoryProps) {
 }
 
 /** Where the worth of the homes in the comparison comes from. */
-const homeRefs = (views: LifeView[]) => {
+const homeRefs = (views: LifeView[], ctx: LifeContext) => {
   const owned = views.filter((v) => v.home.worth !== undefined);
   const places = [...new Set(owned.map((v) => v.home.place))];
-  return owned.length === 0 ? [] : [...numbers(...places.map((p) => `price.${p}` as const), 'home.priceFollowsRent'), ...city('avgRentEur'), ...(owned.some((v) => v.home.owed) ? numbers('loan.rate') : [])];
+  const large = owned.some((v) => v.home.worth! > 1.001 * usualPrice(ctx, v.home.place, v.year));
+  return owned.length === 0 ? [] : [...numbers(...places.map((p) => `price.${p}` as const), ...(large ? (['home.family'] as const) : []), 'home.priceFollowsRent'), ...city('avgRentEur'), ...(owned.some((v) => v.home.owed) ? numbers('loan.rate') : [])];
 };
 
 type ThingProps = { matter: Matter; now: LifeView; start: LifeView; without?: LifeView; ctx: LifeContext; waiting: Waiting; onWhere: () => void };

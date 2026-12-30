@@ -402,7 +402,14 @@ export function separate(run: Run, s: State, age: number, say: Say | undefined) 
     toRent(s);
     theirHalf = half();
     s.dealFees += mine - (s.savings - theirHalf);
-    text = `The flat is sold and what you own together is shared: each of you ${theirHalf >= 0 ? 'keeps' : 'still owes'} ${about(theirHalf)}, and you rent from now on.`;
+    // The reader's own part comes on top of the half that each of the two has.
+    const own = s.savings - 2 * theirHalf;
+    const each = `The flat is sold and what you own together is shared: each of you ${theirHalf >= 0 ? 'keeps' : 'still owes'} ${about(theirHalf)}`;
+    text =
+      Math.abs(own) < 2.5 ? `${each}, and you rent from now on.`
+      : own < 0 ? `${each}. You also still owe ${about(own)} from before, and you rent from now on.`
+      : Math.abs(theirHalf) < 2.5 ? `The flat is sold. What is left, ${about(own)}, is money you had before, and you rent from now on.`
+      : `${each}. You also keep ${about(own)} that you had before, and you rent from now on.`;
     refs.push(...numbers('home.sellFees', `rent.${s.place}`));
   } else if (shareHome) {
     text = theirHalf < 2.5 ? 'You keep the flat, because it was paid with money you had before.' : `You keep the flat and pay your former partner half of what you own together, ${about(theirHalf)}, from your savings.`;
@@ -432,8 +439,10 @@ function fallIll(run: Run, s: State, i: number, age: number, say: Say | undefine
     say?.('stoppedWork', true, `You stop working because of your illness${monthly(', and get', pay)}.`, numbers('illness.stopWork', 'pay.pensionShare', ...(s.yearsThere > 0 ? (['pay.pensionYears'] as const) : [])));
     return;
   }
+  const before = ownIncome(run, s);
   s.pay *= 1 - Math.min(1, Math.abs(run.own('illness.payLoss')) / 100);
-  const pay = s.status === 'working' && s.pay > 5 ? `, and your pay goes down to about ${eur(ownIncome(run, s))} a month` : '';
+  // Only what the illness does: with the pay rise of the year the pay can still be higher than the year before.
+  const pay = s.status === 'working' ? monthly(', which takes', before - ownIncome(run, s), ' a month off your pay') : '';
   say?.('ill', true, `${text}${pay}.`, [...refs, ...numbers('illness.payLoss')]);
 }
 
@@ -528,15 +537,26 @@ function cityNews(run: Run, s: State, i: number, ev: NonNullable<Events>, say: S
   const m = moneyOf(run, s, now);
   const left = Math.abs(m.left) < 5 ? 'what comes in and what goes out are about equal' : m.left > 0 ? `you have about ${eur(m.left)} left each month` : `you are about ${eur(m.left)} short each month`;
   const change = (word: string, by: number, refs: Ref[]) => ({ word, by, refs });
+  const { gender } = run.c;
+  const born = ev.some((e) => e.kind === 'childBorn');
+  const payAbroad = s.abroad ? (['act.abroad.payGrowth', 'act.abroad.payPass'] as const) : [];
   const incomes = [
-    change('Your own income', m.own - before.own, [...(s.status === 'working' ? numbers('pay.growthPass', experienceId(s.age), 'pay.yearLuck') : s.status === 'retired' || s.stopped ? numbers('pay.growthPass', 'pay.pensionGrowthPass') : numbers('pay.benefit', 'pay.benefitMonths')), ...city('gdpPerPerson')]),
-    change("Your partner's income", m.partner - before.partner, [...numbers('pay.growthPass', ...(s.partnerRetired ? (['pay.pensionGrowthPass'] as const) : ([experienceId(s.age), 'pay.yearLuck'] as const))), ...city('gdpPerPerson')]),
+    change('Your own income', m.own - before.own, [...(s.status === 'working' ? numbers('pay.growthPass', experienceId(s.age), 'pay.yearLuck', ...payAbroad) : s.status === 'retired' || s.stopped ? numbers('pay.growthPass', 'pay.pensionGrowthPass') : numbers('pay.benefit', 'pay.benefitMonths')), ...city('gdpPerPerson')]),
+    change("Your partner's income", m.partner - before.partner, s.partnerOut ? numbers('pay.benefit', 'pay.benefitMonths') : [
+      ...numbers('pay.growthPass', ...(s.partnerRetired ? (['pay.pensionGrowthPass'] as const) : ([experienceId(s.age), 'pay.yearLuck', ...payAbroad, ...(born && gender !== 'woman' ? (['child.payWoman'] as const) : []), ...(born && gender !== 'man' ? (['child.payMan'] as const) : [])] as const))),
+      ...city('gdpPerPerson'),
+    ]),
   ];
   const told = (c: (typeof incomes)[number]) => `${c.word} ${c.by > 0 ? 'goes up' : 'goes down'} by about ${eur(c.by)} a month`;
   if (ev.length > 0) {
     const news = [...ev.map((e) => e.kind as string), did ?? ''];
     for (const [k, tells] of [TELLS_OWN, TELLS_PARTNER].entries()) {
-      if (Math.abs(incomes[k].by) >= run.n('little.money') && !news.some((x) => tells.includes(x))) say('income', false, `${told(incomes[k])}.`, incomes[k].refs);
+      if (Math.abs(incomes[k].by) >= run.n('little.money') && !news.some((x) => tells.includes(x))) {
+        // The news of an illness says what it takes off the pay; this is the year as a whole.
+        const ill = k === 0 && s.status === 'working' && news.includes('ill');
+        const text = told(incomes[k]);
+        say('income', false, `${ill ? `In all, ${text.charAt(0).toLowerCase()}${text.slice(1)}` : text}.`, ill ? [...numbers('illness.payLoss'), ...incomes[k].refs] : incomes[k].refs);
+      }
     }
     return;
   }

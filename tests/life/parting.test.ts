@@ -106,6 +106,29 @@ describe('a separation', () => {
     expect(texts(year).some((t) => t.startsWith('The flat is sold'))).toBe(true);
   });
 
+  it('says what the reader keeps of a flat that is sold: their half, and what they had before', () => {
+    const amounts = (t: string) => [...t.matchAll(/€([\d,]+)/g)].map((x) => Number(x[1].replaceAll(',', '')));
+    // Bought together with money from before and a loan. Then prices and savings move.
+    const bought = (balance: number, savings: number, ownMoney: number) => at(couple({ home: 'loan' }), (run, x) => {
+      Object.assign(x, { savings, ownMoney, balance: priceIn(run, x.place, x.size, x.i) - balance });
+    });
+    const some = bought(60_000, 1000, 30_000);
+    const a = parted(some.run, some.s);
+    expect(a.said[0]).toMatch(/^The flat is sold and what you own together is shared: each of you keeps about €[\d,]+\. You also keep about €30,000 that you had before, and you rent from now on\.$/);
+    expect(Math.abs(amounts(a.said[0]).reduce((x, y) => x + y) - a.after.savings)).toBeLessThan(1000);
+    // The costs of the sale eat what they gained together: what is left is the reader's own, not nothing.
+    const rest = bought(60_000, 100, 59_000);
+    const b = parted(rest.run, rest.s);
+    expect(b.after.savings).toBeGreaterThan(50_000);
+    expect(b.said[0]).toMatch(/^The flat is sold\. What is left, about €[\d,]+, is money you had before, and you rent from now on\.$/);
+    expect(Math.abs(amounts(b.said[0])[0] - b.after.savings)).toBeLessThan(1000);
+    // Debts from before the partner, and a flat worth less than its loan.
+    const owes = bought(-20_000, -1000, -8000);
+    const c = parted(owes.run, owes.s);
+    expect(c.said[0]).toMatch(/^The flat is sold and what you own together is shared: each of you still owes about €[\d,]+\. You also still owe about €8,000 from before, and you rent from now on\.$/);
+    expect(Math.abs(amounts(c.said[0]).reduce((x, y) => x + y) + c.after.savings)).toBeLessThan(100);
+  });
+
   it('over random lives: what leaves is exactly the former partner’s half, and nobody is worse or better off than that', () => {
     let count = 0;
     const kinds = new Set<string>();

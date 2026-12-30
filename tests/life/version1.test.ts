@@ -4,13 +4,14 @@
  * numbers and city numbers of that day and a fingerprint of 36 lives in each future, made with the code of version 1 (commit 81a27ab).
  * Moves abroad are left out: they now earn a pension there.
  *
- * Some of these lives differ from version 1, because a rule of it was wrong. Each has its new fingerprint, and in `changed` the first
- * year that differs and why. The rules corrected:
+ * Some of these lives differ from version 1, because a rule or a sentence of it was wrong. Each has its new fingerprint, and in `changed` the first
+ * year that differs and why. What was corrected:
  * 1. What a year offers is judged by the state the reader saw, before pay moves and before last year's course has ended.
  * 2. The fees of selling and buying a home are paid out of the money of that deal, not out of the part of the year's money that people
  *    would have spent.
  * 3. Whoever buys a home with a loan puts their savings into it and borrows what is missing, not the most that a bank lends.
  * 4. A separation halves what the two saved together, not only the home.
+ * 5. Words only: an illness is told by what it takes off the pay, and a quiet year names every source of an income that changed.
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';

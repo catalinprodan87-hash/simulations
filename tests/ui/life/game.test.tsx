@@ -1,9 +1,10 @@
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { clearSimulationCache } from '../../../src/data/load';
 import type { FutureId, Year } from '../../../src/data/schema';
 import { liveTo } from '../../../src/life/engine';
+import { LIFE_NUMBERS } from '../../../src/life/numbers';
 import { beginLife, clearSession, getSession, updateSession, type LifeSession } from '../../../src/life/session';
 import type { Character, Life } from '../../../src/life/types';
 import { LifeScreen } from '../../../src/ui/life/LifeScreen';
@@ -681,6 +682,21 @@ describe('2040', () => {
     await end({}, { matters: ['money'], home: 'loan' });
     expect(screen.getAllByText(/in your home(, after the loan)?$/)).toHaveLength(2);
     expect(screen.getAllByText(/in your home, after the loan$/).length).toBeGreaterThan(0);
+  });
+
+  it("names the size of a family's flat among the sources of its worth, and only there", async () => {
+    const sources = async (children: number[]) => {
+      await end({}, { matters: ['money'], home: 'own', partner: true, partnerPay: 900, children });
+      fireEvent.click(within(screen.getByRole('region', { name: 'What matters to you' })).getByRole('button', { name: /^Where does this come from/ }));
+      const text = screen.getByRole('dialog', { name: 'Where does this come from?' }).textContent!;
+      cleanup();
+      clearSession(ID);
+      return text;
+    };
+    const { what: name } = LIFE_NUMBERS['home.family'];
+    expect(await sources([])).not.toContain(name);
+    // The child has grown up by 2040; the flat is as large as it was.
+    expect(await sources([10])).toContain(name);
   });
 
   it('says nothing of homes to a tenant who never owned one', async () => {
