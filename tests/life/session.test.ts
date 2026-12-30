@@ -226,12 +226,34 @@ describe('saving a life', () => {
     expect(isSaving('mini')).toBe(false);
   });
 
-  it('otherwise the last write wins', () => {
+  it('nor is a life written over that another tab has saved since, until the reader saves again', () => {
     beginLife('mini', life, 'managed');
     keepLife('mini');
     elsewhere(JSON.stringify({ ...saved(), year: 2035 }));
+    expect(isSaving('mini')).toBe(false);
     nextYear('mini');
-    expect(saved().year).toBe(2027);
+    expect(saved().year).toBe(2035);
+    keepLife('mini');
+    nextYear('mini');
+    expect(saved().year).toBe(2028);
+  });
+
+  it('also when the word of that write has not arrived yet', () => {
+    beginLife('mini', life, 'managed');
+    keepLife('mini');
+    localStorage.setItem(KEY, JSON.stringify({ ...saved(), year: 2035 }));
+    nextYear('mini');
+    expect(saved().year).toBe(2035);
+    expect(isSaving('mini')).toBe(false);
+    expect(getSession('mini').saveFailed).toBeFalsy();
+  });
+
+  it('goes on saving when the storage tells of something else', () => {
+    beginLife('mini', life, 'managed');
+    keepLife('mini');
+    elsewhere('x', 'simulations.life.other');
+    elsewhere('x', 'something');
+    expect(isSaving('mini')).toBe(true);
   });
 
   it('tells screens when another tab changes what is saved', () => {

@@ -6,7 +6,7 @@
 import { useSyncExternalStore } from 'react';
 import { FIRST_YEAR, LAST_YEAR, type FutureId, type Year } from '../data/schema';
 import { beforeYear } from './choices';
-import { forgetSaved, isGone, isSaving, keepSaving, saveLife, savedSimOf, stopSaving, type Saved } from './saved';
+import { changedElsewhere, forgetSaved, isSaving, keepSaving, saveLife, savedSimOf, stopSaving, type Saved } from './saved';
 import type { Character, Choices, Life } from './types';
 
 /** Where the reader is: the welcome page, the questions, the choice of a future, a year of the life, or 2040. */
@@ -62,8 +62,8 @@ function put(simId: string, session: LifeSession) {
 export function updateSession(simId: string, patch: Partial<LifeSession>): void {
   const next = { ...getSession(simId), ...patch };
   if (isSaving(simId) && KEPT.some((k) => k in patch)) {
-    // Forgotten somewhere else, also when word of it has not arrived: it is not brought back.
-    if (isGone(simId)) stopSaving(simId);
+    // Forgotten or written in another tab, also when word of it has not arrived: nothing is brought back or written over.
+    if (changedElsewhere(simId)) stopSaving(simId);
     else next.saveFailed = !saveLife(simId, next);
   }
   put(simId, next);
@@ -86,13 +86,13 @@ export function openSaved(simId: string, { life, future, year, stage, choices, n
   put(simId, { ...fresh(), stage, life, future, year, draft: life.character, choices, notes, names: names as Names, from: numbers });
 }
 
-// A second tab: a life forgotten there is not written back from here, and between two writes the last one wins.
+// A second tab: once it forgets or writes the saved life, this one stops writing until the reader asks again.
 if (typeof window !== 'undefined') {
   window.addEventListener('storage', (e) => {
     const simIds = e.key === null ? [...sessions.keys()] : [savedSimOf(e.key)];
     for (const simId of simIds) {
       if (simId === undefined) continue;
-      if (isGone(simId)) stopSaving(simId);
+      if (isSaving(simId) && changedElsewhere(simId)) stopSaving(simId);
       // A new object, so that the screens read the storage again.
       put(simId, { ...getSession(simId) });
     }

@@ -1,7 +1,11 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fingerprint, forgetSaved, hasSaved, isSaving, readSaved, rememberNumbers, saveLife, type Saved } from '../../src/life/saved';
+import { FUTURE_IDS } from '../../src/data/schema';
+import { liveTo } from '../../src/life/engine';
+import { MODEL, fingerprint, forgetSaved, hasSaved, isSaving, readSaved, rememberNumbers, saveLife, type Saved } from '../../src/life/saved';
 import { beginLife, clearSession, getSession, updateSession } from '../../src/life/session';
-import type { Character, Life } from '../../src/life/types';
+import type { Character, Choices, Life } from '../../src/life/types';
 import { testContext } from './testNumbers';
 
 const KEY = 'simulations.life.mini';
@@ -165,4 +169,21 @@ describe('the fingerprint of the numbers', () => {
     expect(fingerprint({ ...ctx, dropped: new Set(['club']) })).not.toBe(fingerprint(ctx));
     expect(fingerprint({ ...ctx, world: { ...ctx.world, rent: ctx.world.rent.map((v) => v + 1) } })).not.toBe(fingerprint(ctx));
   });
+});
+
+/*
+ * A saved life says that some years may differ when the numbers or the rules have changed. The rules have no fingerprint
+ * of their own, so 36 lives are lived with fixed numbers. If this fails, the rules now give other results: raise MODEL in
+ * saved.ts and put the new pair here. Before a version is live, only the second one changes.
+ */
+it('MODEL is raised when the rules give other results', () => {
+  const v1 = JSON.parse(readFileSync('tests/life/version1.json', 'utf8')) as { lives: { character: Omit<Character, 'place'>; seed: string; choices: Choices }[] };
+  const lived = FUTURE_IDS.flatMap((future) =>
+    v1.lives.map(({ character: c, seed, choices }) =>
+      // What a life comes to, not the words for it.
+      liveTo({ character: { ...c, place: 'drumul-taberei' }, seed }, contexts[future], choices, 2040).map(({ view, events }) => [view.money, view.levels, view.household, events.map((e) => e.kind)]),
+    ),
+  );
+  const print = createHash('sha256').update(JSON.stringify(lived, (_, v: unknown) => (typeof v === 'number' ? Number(v.toPrecision(8)) : v))).digest('hex').slice(0, 16);
+  expect([MODEL, print]).toEqual([3, '74f0764d5061de9c']);
 });

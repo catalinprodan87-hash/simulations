@@ -55,11 +55,14 @@ const SavedSchema = z
 
 export type Saved = z.infer<typeof SavedSchema>;
 
-/** The lives this page is writing: the reader asked for it, and has not forgotten them or started another. */
-const saving = new Set<string>();
+/**
+ * The lives this page is writing, each with the text it last read or wrote: the reader asked for it, and has not
+ * forgotten them or started another.
+ */
+const saving = new Map<string, string | null>();
 export const isSaving = (simId: string): boolean => saving.has(simId);
-/** From now on each change of the life in memory is written. */
-export const keepSaving = (simId: string): void => void saving.add(simId);
+/** From now on each change of the life in memory is written over what is stored now. */
+export const keepSaving = (simId: string): void => void saving.set(simId, stored(simId));
 export const stopSaving = (simId: string): void => void saving.delete(simId);
 
 /** The fingerprint of each future's numbers, told by the screen that has loaded them. */
@@ -69,9 +72,16 @@ export function rememberNumbers(simId: string, contexts: Record<FutureId, LifeCo
 }
 export const numbersOf = (simId: string, future: FutureId): string | undefined => printed.get(`${simId}/${future}`);
 
-/** Short, and the same for the same numbers: the values the model reads, not the words about them. */
+/**
+ * Raise it when the rules in engine/ change what a life comes to with the same numbers, so that a saved life says that
+ * some years may differ. tests/life/saved.test.ts fails when that happens.
+ */
+export const MODEL = 3;
+
+/** Short, and the same for the same numbers and rules: the values the model reads, not the words about them. */
 export function fingerprint({ numbers, dropped, world }: LifeContext): string {
   const text = JSON.stringify([
+    MODEL,
     Object.entries(numbers).map(([id, n]) => `${id} ${n.low} ${n.mid} ${n.high}`).sort(),
     [...dropped].sort(),
     world,
@@ -118,10 +128,13 @@ function stored(simId: string): string | null {
 
 export const hasSaved = (simId: string): boolean => stored(simId) !== null;
 
-/** True only when the storage can be read and holds nothing: the life was forgotten, here or elsewhere. */
-export function isGone(simId: string): boolean {
+/**
+ * True when what is stored is not what this page last read or wrote: the life was forgotten or written in another tab.
+ * False when the storage cannot be read.
+ */
+export function changedElsewhere(simId: string): boolean {
   try {
-    return localStorage.getItem(key(simId)) === null;
+    return localStorage.getItem(key(simId)) !== saving.get(simId);
   } catch {
     return false;
   }
