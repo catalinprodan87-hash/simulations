@@ -3,7 +3,8 @@ import { HOME_SPOTS, PLACE_IDS, PLACE_NAMES } from '../../src/life/numbers';
 import { blocked, distance, footprint, inside, isFree, isSeen, layOut, middle, overlap, parkTrees, peopleGround, readTown, stopGround, toSegment, type P } from '../../src/scene/plan';
 import { mapInput } from '../../src/scene/mapInput';
 import { checkPlace } from '../../scripts/validate-life';
-import { aView, cityThings, homeIn, placeText, realSim, thePlace } from './helpers';
+import { figures } from '../../src/scene/household';
+import { aChild, aHousehold, aParent, aPartner, aView, cityThings, homeIn, placeText, realSim, thePlace } from './helpers';
 
 const sim = realSim();
 const defs = cityThings();
@@ -81,6 +82,59 @@ describe.each(PLACE_IDS)('%s', (id) => {
         before.set(t.id, s.at);
       }
     }
+  });
+});
+
+describe('the people at home', () => {
+  const BODY = 1.6;
+  describe.each(PLACE_IDS)('in %s', (id) => {
+    const place = thePlace(id);
+    const town = readTown(place);
+    const road = (p: P) => place.roads.some(({ line, width }) => width >= 4 && line.some((q, i) => i > 0 && toSegment(p, line[i - 1], q) < width / 2 + BODY));
+    it.each(HOME_SPOTS)('beside the home %s: alone or up to nine stand on free ground, in sight and apart', (spot) => {
+      const things = FUTURE_IDS.flatMap((future) => YEARS.map((year) => mapInput({ sim, things: defs, tone: 1, future, view: aView({ year, home: homeIn(id, spot) }) }).things));
+      const layouts = things.map((t) => ({ t, plan: layOut(town, spot, t) }));
+      for (const n of [0, 1, 2, 3, 4, 5, 6, 7, 8]) {
+        const stand = figures(aView({ home: homeIn(id, spot), people: aHousehold(n) }), layouts[0].plan.people).map((f) => f.at);
+        expect(stand).toHaveLength(n + 1);
+        stand.forEach((p, i) => {
+          const name = `${n} others, figure ${i}`;
+          expect(isFree(town, p, BODY + 0.4, BODY), `${name} on free ground`).toBe(true);
+          expect(road(p), `${name} off the road`).toBe(false);
+          expect(isSeen(town, p), `${name} in sight`).toBe(true);
+          expect(inside(p, peopleGround(layouts[0].plan.people)), `${name} on the ground kept clear`).toBe(true);
+          for (const q of stand.slice(i + 1)) expect(distance(p, q), name).toBeGreaterThan(2 * BODY + 0.6);
+          expect(inside(p, stopGround(place)), `${name} not at the stop`).toBe(false);
+        });
+      }
+      const nine = figures(aView({ people: aHousehold(8) }), layouts[0].plan.people).map((f) => f.at);
+      for (const { t, plan } of layouts) {
+        // The same place in every year of every future.
+        expect(plan.people).toEqual(layouts[0].plan.people);
+        for (const p of nine) {
+          for (const x of t) {
+            const s = plan.things.get(x.id)!;
+            if (s.many) for (const tree of s.many) expect(distance(tree, p), x.id).toBeGreaterThan(6);
+            else if (!s.buildings) expect(inside(p, footprint(x.kind, s.at, s.turn)), x.id).toBe(false);
+          }
+          expect(plan.hides(p)).toBe(true);
+          expect(plan.hides([p[0] + 5, p[1]])).toBe(true);
+        }
+      }
+    });
+  });
+  it('are sized by age, you first and the smallest in front, and nobody is there who lives elsewhere or abroad', () => {
+    const at: P = [0, 0];
+    const people = [aPartner, aChild(1, 17), aChild(2, 9), aChild(3, 1), aParent('mother'), aChild(4, 12, { lives: 'otherParent' })];
+    const all = figures(aView({ people }), at);
+    expect(all.map((f) => f.id)).toEqual(['you', 'person-partner1', 'person-mother', 'person-child1', 'person-child2', 'person-child3']);
+    const size = Object.fromEntries(all.map((f) => [f.id, f.size]));
+    expect(size.you).toBeGreaterThan(size['person-partner1']);
+    expect(size['person-mother']).toBe(size['person-partner1']);
+    expect(size['person-child1']).toBeGreaterThan(size['person-child2'] + 0.1);
+    expect(size['person-child2']).toBeGreaterThan(size['person-child3'] + 0.1);
+    expect(figures(aView({ people, abroad: true }), at)).toEqual([]);
+    expect(figures(aView({ people: [...aHousehold(8), aChild(6, 0)] }), at)).toHaveLength(9);
   });
 });
 

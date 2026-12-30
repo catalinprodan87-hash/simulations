@@ -9,14 +9,16 @@ import type { MapInput } from '../life/types';
 import { between, flightTime, freeArea, isSame, keepInside, LENS, viewOf, type Size, type View } from './camera';
 import { commute } from './describe';
 import { building, dashedOutline, drawWindows, ground, laneMarks, ribbons, windowTexture } from './geometry';
+import { figures, type Figure } from './household';
 import { thingLabelId } from './items';
 import { LABEL_HEIGHT, makePaints, mesh, paint, panelMesh, pegGeometry, stopModel, thingModel, treeMesh } from './objects';
 import { INK, LOOKS, YOU, YOU_WALL, type Look } from './palette';
 import { along, around, distance, inside, layOut, lineLength, nearer, parkTrees, part, puddle, readTown, VIEW_TURN, type Layout, type Mark, type P } from './plan';
 import type { Insets, LifeMapProps } from './props';
+import type { Standing } from './tap';
 
 export type Anchor = { x: number; y: number; ahead: boolean };
-export type Frame = { size: Size; insets: Insets; anchors: Map<string, Anchor>; /** Where the household stands, in pixels. */ people: { left: number; top: number; right: number; bottom: number } | null };
+export type Frame = { size: Size; insets: Insets; anchors: Map<string, Anchor>; /** Everyone at home, in pixels, and the box around them all. */ figures: Standing[]; people: { left: number; top: number; right: number; bottom: number } | null };
 
 export type LifeScene = {
   draw(input: MapInput, focus: LifeMapProps['focus']): void;
@@ -35,6 +37,10 @@ export type LifeScene = {
 type Move = { from: number; length: number; step: (t: number) => void; casts: boolean };
 
 const TREES = 1100;
+/** The height of a grown-up on the map, in metres: large enough to be seen beside a block of flats. */
+const TALL = 10.3;
+/** The peg is drawn this much larger. */
+const PEG = TALL / 8.95;
 /** A lake within this many metres of the stop belongs in the wide view. */
 const SHORE = 350;
 /** Milliseconds between two frames that count as slow: under 22 pictures a second. */
@@ -170,6 +176,7 @@ export function createScene(canvas: HTMLCanvasElement, place: Place, options: { 
 
   let input: MapInput | null = null;
   let layout: Layout | null = null;
+  let folk: Figure[] = [];
   let focus: LifeMapProps['focus'];
   let insets: Insets = { top: 0, right: 0, bottom: 0, left: 0 };
   let size: Size = { width: 1, height: 1 };
@@ -320,21 +327,12 @@ export function createScene(canvas: HTMLCanvasElement, place: Place, options: { 
   function report() {
     const out = new Map<string, Anchor>();
     for (const [id, p] of anchors) out.set(id, project(p));
-    let people: Frame['people'] = null;
-    if (layout && input && !input.view.abroad) {
-      const a = project(v3(layout.people, 0));
-      const b = project(v3(layout.people, 12));
-      const h = Math.abs(a.y - b.y);
-      const w = h * (0.5 + 0.4 * folk(input).length);
-      people = { left: a.x - w / 2, right: a.x + w / 2, top: b.y, bottom: a.y };
-    }
-    options.onFrame({ size, insets, anchors: out, people });
-  }
-
-  /** Heights of the people at home, you first. */
-  function folk({ view: { household } }: MapInput): number[] {
-    const grown = (age: number) => (age >= 16 ? 0.94 : 0.42 + (age / 16) * 0.48);
-    return [1.06, ...(household.partner ? [1] : []), ...household.children.map(grown)];
+    const standing = folk.map((f): Standing => ({ id: f.id, foot: project(v3(f.at)), head: project(v3(f.at, f.size * TALL)) }));
+    const xs = standing.flatMap((f) => [f.foot.x, f.head.x]);
+    const ys = standing.flatMap((f) => [f.foot.y, f.head.y]);
+    const wide = Math.max(0, ...standing.map((f) => Math.abs(f.foot.y - f.head.y) * 0.17));
+    const people = standing.length ? { left: Math.min(...xs) - wide, right: Math.max(...xs) + wide, top: Math.min(...ys), bottom: Math.max(...ys) } : null;
+    options.onFrame({ size, insets, anchors: out, figures: standing, people });
   }
 
   const byStop = (of: MapInput) => commute(of, place.stop.kind);
@@ -356,25 +354,7 @@ export function createScene(canvas: HTMLCanvasElement, place: Place, options: { 
       anchors.set('without', v3(b.mid, b.height + 3));
     }
 
-    if (!v.abroad) {
-      const people = folk(now);
-      const [px, py] = plan.people;
-      const wide = 4.6;
-      const geometry = pegGeometry();
-      people.forEach((h, i) => {
-        const p = new THREE.Mesh(i ? geometry.clone() : geometry, i ? paints.figure : youBody);
-        const right = (i - (people.length - 1) / 2) * wide;
-        p.position.set(px + Math.cos(VIEW_TURN) * right, 0, -(py + Math.sin(VIEW_TURN) * right));
-        p.scale.setScalar(h * 1.15);
-        p.castShadow = true;
-        life.add(p);
-      });
-      const r = 6 + people.length * 2.4;
-      const ring = new THREE.Mesh(new THREE.RingGeometry(r, r + 1.8, 56).rotateX(-Math.PI / 2), you);
-      ring.position.copy(v3(plan.people, 0.4));
-      life.add(ring);
-      anchors.set('you', v3(plan.people, 11.5));
-    }
+    drawPeople(now, plan, before);
 
     // The way to work, or away.
     const start = v3(plan.home.at, plan.home.height);
@@ -398,6 +378,51 @@ export function createScene(canvas: HTMLCanvasElement, place: Place, options: { 
         curve.getPointAt(Math.min(1, u), dot.position);
       });
     } else moves.delete('way');
+  }
+
+  /** You, and everyone who lives with you in one mesh. Whoever is new this year grows into place while the others make room. */
+  function drawPeople(now: MapInput, plan: Layout, before: MapInput | null) {
+    moves.delete('people');
+    const last = folk;
+    folk = figures(now.view, plan.people);
+    if (!folk.length) return;
+    const [me, ...others] = folk;
+    const mine = mesh(pegGeometry(), youBody);
+    mine.receiveShadow = false;
+    life.add(mine);
+    const rest = others.length ? new THREE.InstancedMesh(pegGeometry(), paints.figure, others.length) : null;
+    if (rest) {
+      rest.castShadow = true;
+      // They move after they are made, so the bounds found at first would be wrong.
+      rest.frustumCulled = false;
+      life.add(rest);
+    }
+    const o = new THREE.Object3D();
+    const stand = (f: Figure, t: number) => {
+      const from = last.find((l) => l.id === f.id);
+      const [a, b] = [from?.at ?? f.at, f.at];
+      o.position.copy(v3([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]));
+      o.scale.setScalar(PEG * (from ? from.size + (f.size - from.size) * t : f.size * (0.02 + 0.98 * t)));
+      o.updateMatrix();
+      return o;
+    };
+    const step = (t: number) => {
+      const { position, scale } = stand(me, t);
+      mine.position.copy(position);
+      mine.scale.copy(scale);
+      others.forEach((f, i) => rest?.setMatrixAt(i, stand(f, t).matrix));
+      if (rest) rest.instanceMatrix.needsUpdate = true;
+    };
+    const stay = !!before && before.year !== now.year && !before.view.abroad && before.view.home.spot === now.view.home.spot;
+    const changed = last.length !== folk.length || folk.some((f, i) => f.id !== last[i].id);
+    if (stay && changed) move('people', 0.9, (t) => step(arrive(t)), true);
+    else step(1);
+
+    const r = Math.max(6, ...folk.map((f) => distance(f.at, plan.people) + 3.4));
+    const ring = new THREE.Mesh(new THREE.RingGeometry(r, r + 1.8, 56).rotateX(-Math.PI / 2), you);
+    ring.position.copy(v3(plan.people, 0.4));
+    life.add(ring);
+    for (const f of folk) anchors.set(f.id, v3(f.at, f.size * TALL + 1));
   }
 
   function drawCity(now: MapInput, plan: Layout, arriving: boolean) {

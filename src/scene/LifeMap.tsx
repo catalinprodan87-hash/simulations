@@ -2,11 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Fallback } from '../ui/Fallback';
 import { describeMap } from './describe';
 import { FlatMap } from './FlatMap';
-import { labelItems, thingLabelId } from './items';
+import { labelItems, press } from './items';
 import { MapLabels, type LabelsHandle } from './MapLabels';
 import { useDark, useStill } from './media';
 import type { LifeMapProps } from './props';
 import { createScene, type Frame, type LifeScene } from './scene';
+import { tapped } from './tap';
 import './LifeMap.css';
 
 export type { LifeMapProps } from './props';
@@ -16,7 +17,6 @@ const TRIES = 3;
 const PATIENCE = 2500;
 /** A touch that moved less than this many pixels is a tap. */
 const TAP = 7;
-const NEAR = 32;
 
 /**
  * The neighbourhood in 3D with this year of this life on it. Load it with React.lazy: three.js comes only with this
@@ -45,7 +45,7 @@ export default function LifeMap(props: LifeMapProps) {
   );
 }
 
-function SceneMap({ place, input, insets, focus, onThing, onHome, onLost, onFail }: LifeMapProps & { onLost: () => void; onFail: (e: unknown) => void }) {
+function SceneMap({ place, input, insets, focus, onThing, onHome, onPerson, onLost, onFail }: LifeMapProps & { onLost: () => void; onFail: (e: unknown) => void }) {
   const host = useRef<HTMLDivElement>(null);
   const labels = useRef<LabelsHandle>(null);
   const scene = useRef<LifeScene | null>(null);
@@ -59,8 +59,8 @@ function SceneMap({ place, input, insets, focus, onThing, onHome, onLost, onFail
   const items = useMemo(() => labelItems(year, place.stop), [year, place]);
   const aim = JSON.stringify(focus);
 
-  const now = useRef({ onThing, onHome, onLost, onFail, things: year.things });
-  now.current = { onThing, onHome, onLost, onFail, things: year.things };
+  const now = useRef({ onThing, onHome, onPerson, onLost, onFail, items });
+  now.current = { onThing, onHome, onPerson, onLost, onFail, items };
   const first = useRef({ dark, still });
 
   useEffect(() => {
@@ -113,17 +113,11 @@ function SceneMap({ place, input, insets, focus, onThing, onHome, onLost, onFail
     canvas.addEventListener('webglcontextlost', onContextLost);
     canvas.addEventListener('webglcontextrestored', onContextBack);
     const stopGestures = gestures(canvas, s, (x, y) => {
-      // A tap on an object works like a tap on its label.
-      let best: { d: number; id: string } | null = null;
-      for (const [id, a] of frame.current?.anchors ?? []) {
-        const d = Math.hypot(a.x - x, a.y - y);
-        if (a.ahead && d < NEAR && (!best || d < best.d)) best = { d, id };
-      }
-      if (!best) return;
-      const { id } = best;
-      const thing = now.current.things.find((t) => thingLabelId(t.id) === id);
-      if (thing) now.current.onThing(thing);
-      else if (id === 'home') now.current.onHome();
+      // A tap on an object or a person works like a tap on the label.
+      if (!frame.current) return;
+      const id = tapped({ x, y }, frame.current);
+      const item = now.current.items.find((i) => i.id === id);
+      if (item) press(item, now.current);
     });
     return () => {
       window.clearTimeout(timer);
@@ -160,7 +154,7 @@ function SceneMap({ place, input, insets, focus, onThing, onHome, onLost, onFail
     <div className="lifemap" role="group" aria-label={`Map of ${place.name}`} data-tone={input.tone}>
       <p className="visually-hidden">{describeMap(place, year)}</p>
       <div className="lifemap__picture" ref={host} aria-hidden="true" />
-      <MapLabels ref={labels} items={items} attribution={place.attribution} tools={tools} onThing={onThing} onHome={onHome} />
+      <MapLabels ref={labels} items={items} attribution={place.attribution} tools={tools} onThing={onThing} onHome={onHome} onPerson={onPerson} />
     </div>
   );
 }

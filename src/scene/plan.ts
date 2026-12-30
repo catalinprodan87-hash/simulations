@@ -110,12 +110,12 @@ export function isSeen(town: Town, p: P): boolean {
 }
 
 /** The nearest free and visible ground to a wished point, away from what is already there. */
-function freeSpot(town: Town, wish: P, room: number, taken: { at: P; room: number }[], wide = room * 0.7, ok: (p: P) => boolean = () => true): P {
+function freeSpot(town: Town, wish: P, room: number, taken: { at: P; room: number }[], wide = room * 0.7, ok: (p: P) => boolean = () => true, step = 5): P {
   let hiddenButFree: P | null = null;
   // Ground in sight close by comes first, then ground behind a building; only where there is neither, further away.
-  for (let r = 0; r <= 400 && !(r > 110 && hiddenButFree); r += 5)
-    for (let k = 0; k < Math.max(1, Math.round(r / 3)); k++) {
-      const a = (k / Math.max(1, Math.round(r / 3))) * Math.PI * 2;
+  for (let r = 0; r <= 400 && !(r > 110 && hiddenButFree); r += step)
+    for (let k = 0, all = Math.max(1, Math.round((r * 5) / (step * 3))); k < all; k++) {
+      const a = (k / all) * Math.PI * 2;
       const p: P = [wish[0] + r * Math.cos(a), wish[1] + r * Math.sin(a)];
       if (taken.some((t) => distance(t.at, p) < t.room + room) || !isFree(town, p, room) || !ok(p)) continue;
       if ([[0, 0], [wide, 0], [-wide, 0], [0, -wide]].every(([right, away]) => isSeen(town, shift(p, right, away)))) return p;
@@ -241,8 +241,26 @@ export function footprint(kind: ThingKind, at: P, turn: number): P[] {
   const [c, s] = [Math.cos(turn), Math.sin(turn)];
   return ([[left, front], [right, front], [right, back], [left, back]] as P[]).map(([x, z]) => [at[0] + x * c + z * s, at[1] + x * s - z * c]);
 }
-/** The people at home stand within a ring; its square is kept clear. */
-export const peopleGround = ([x, y]: P): P[] => [[x - 7, y - 7], [x + 7, y - 7], [x + 7, y + 7], [x - 7, y + 7]];
+/** How many people stand in each row, from the back to the front: rows of three at most, each in the gaps of the one behind it. */
+const ROWS: number[][] = [[1], [2], [3], [2, 2], [2, 3], [3, 3], [2, 3, 2], [3, 2, 3], [3, 3, 3]];
+/** Metres between two people in a row, and between two rows. */
+const BESIDE = 4.1;
+const BEHIND = 4.4;
+/** Metres around someone without walls or water, and from the middle of their body to the edge of a street. */
+const STAND = 2.2;
+const KERB = 1.8;
+/** Where one to nine people stand around a point, as seen in the first view: the back row first, each row from the left. */
+export function standing(at: P, people: number): P[] {
+  const rows = ROWS[Math.min(ROWS.length, Math.max(1, people)) - 1];
+  // Rows of the same length would hide each other: they are moved a quarter of a place apart.
+  const moved = rows.length > 1 && rows.every((n) => n === rows[0]) ? BESIDE / 4 : 0;
+  return rows.flatMap((n, row) => Array.from({ length: n }, (_, i) => shift(at, (i - (n - 1) / 2) * BESIDE + (row % 2 ? -moved : moved), ((rows.length - 1) / 2 - row) * BEHIND)));
+}
+const EVERYONE = ROWS.length;
+/** The ground the largest household needs, kept clear also for a smaller one: nothing else moves when somebody comes or goes. */
+export const peopleGround = (at: P): P[] => ([[-7, -6.4], [7, -6.4], [7, 6.4], [-7, 6.4]] as P[]).map(([right, away]) => shift(at, right, away));
+const roomForAll = (town: Town) => (at: P) =>
+  !overlap(peopleGround(at), stopGround(town.place)) && Array.from({ length: EVERYONE }, (_, i) => standing(at, i + 1)).flat().every((p) => isFree(town, p, STAND, KERB) && isSeen(town, p));
 /** The stairs of the metro or the tram shelter. */
 export const stopGround = (place: Place): P[] => {
   const [x, y] = place.stop.at;
@@ -288,7 +306,7 @@ export type Spot = {
 
 export type Layout = {
   home: { at: P; height: number; ring: P[] };
-  /** Where the household stands, on the camera's side of the home. */
+  /** The middle of the ground where the household stands, on the camera's side of the home. */
   people: P;
   things: Map<string, Spot>;
   /** Whether a tree at a point would stand on an object or the people, or in front of them in the first view. */
@@ -309,7 +327,7 @@ function solarRoofs(town: Town, home: P): number[] {
 }
 
 /** Where the search for a row of trees starts, seen from the home: metres to the right and further away. */
-const ROWS: P[] = [[0, -30], [-60, -30], [60, -30], [0, 40], [0, -90], [-110, 0], [110, 0]];
+const TREE_ROWS: P[] = [[0, -30], [-60, -30], [60, -30], [0, 40], [0, -90], [-110, 0], [110, 0]];
 const FULL_ROW = 12;
 /** Places for trees on both sides of a street, where neither a wall nor another street is in the way. */
 function besideStreet(town: Town, { line, width }: { line: Line; width: number }): P[] {
@@ -323,10 +341,19 @@ function besideStreet(town: Town, { line, width }: { line: Line; width: number }
   return many;
 }
 
+/** The nearest ground to the front of a home where the largest household has room. Looked for once in each town: it is the same every year. */
+const grounds = new WeakMap<Town, Partial<Record<HomeSpot, P>>>();
+function peopleAt(town: Town, spot: HomeSpot): P {
+  const known = grounds.get(town) ?? {};
+  grounds.set(town, known);
+  const { mid, reach } = town.homes[spot];
+  return (known[spot] ??= freeSpot(town, shift(mid, 6, -(reach + 12)), 4, [], 4, roomForAll(town), 2));
+}
+
 export function layOut(town: Town, spot: HomeSpot, things: CityThing[]): Layout {
   const home = town.homes[spot];
   const front = (p: P) => isSeen(town, p);
-  const people = freeSpot(town, shift(home.mid, 6, -(home.reach + 12)), 7, [], 11);
+  const people = peopleAt(town, spot);
   const taken: { at: P; room: number }[] = [{ at: people, room: 13 }];
   const covered: P[][] = [peopleGround(people), stopGround(town.place)];
   const fits = (kind: ThingKind) => (at: P, turn: number) => {
@@ -375,7 +402,7 @@ export function layOut(town: Town, spot: HomeSpot, things: CityThing[]): Layout 
     else if (t.kind === 'works') place = onRoad(shift(home.mid, 34, 0), [4, 8], 16);
     else if (t.kind === 'trees') {
       // The nearest street with room for a row of trees; where walls stand close, the one with the most room.
-      for (const [right, away] of ROWS) {
+      for (const [right, away] of TREE_ROWS) {
         const s = onRoad(shift(home.mid, right, away), [7, 20], 130);
         const many = s?.way ? besideStreet(town, s.way) : [];
         if (!s || many.length <= (place?.many?.length ?? 0)) continue;
@@ -405,8 +432,8 @@ export function layOut(town: Town, spot: HomeSpot, things: CityThing[]): Layout 
     out.set(t.id, place);
   }
   // New trees leave the view to the other objects open.
-  const open = [people, ...[...out.values()].filter((s) => !s.many && !s.buildings).map((s) => s.at)];
-  const hides = (p: P) => open.some((at) => [0, 9, 18].some((d) => distance(shift(at, 0, -d), p) < 11));
+  const open = [{ at: people, clear: 14 }, ...[...out.values()].filter((s) => !s.many && !s.buildings).map((s) => ({ at: s.at, clear: 11 }))];
+  const hides = (p: P) => open.some(({ at, clear }) => [0, 9, 18].some((d) => distance(shift(at, 0, -d), p) < clear));
   for (const s of out.values()) s.many = s.many?.filter((p) => !hides(p));
   return { hides, home: { at: home.mid, height: home.height, ring: home.ring }, people, things: out };
 }
