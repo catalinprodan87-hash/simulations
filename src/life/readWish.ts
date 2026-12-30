@@ -79,7 +79,7 @@ const PARINTE = any('mama', 'tata', 'tatal', 'parinti', 'parintii', 'parintilor'
  * ("help my mother move").
  */
 const CARE_END = `(?= *$| ${any(
-  'every day', 'daily', 'each day', 'myself', 'at home', 'now', 'again', 'from now on', 'more', 'too', 'and', 'because', 'if', 'when',
+  'every day', 'daily', 'each day', 'myself', 'yourself', 'at home', 'now', 'again', 'from now on', 'more', 'too', 'and', 'because', 'if', 'when',
 )}\\b)`;
 const GRIJA_END = `(?= *$| ${any(
   'mea', 'meu', 'mei', 'mele', 'zilnic', 'in fiecare zi', 'acasa', 'eu', 'singur', 'singura', 'acum', 'de acum', 'de azi', 'mai mult', 'si', 'pentru ca', 'daca', 'cand',

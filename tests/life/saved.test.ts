@@ -173,7 +173,7 @@ describe('the fingerprint of the numbers', () => {
 
 /*
  * A saved life says that some years may differ when the numbers or the rules have changed. The rules have no fingerprint
- * of their own, so 36 lives are lived with fixed numbers. If this fails, the rules now give other results: raise MODEL in
+ * of their own, so 54 lives are lived with fixed numbers, 18 of them with partners, grown children and parents. If this fails, the rules now give other results: raise MODEL in
  * saved.ts and put the new pair here. Before a version is live, only the second one changes.
  */
 it('MODEL is raised when the rules give other results', () => {
@@ -184,6 +184,18 @@ it('MODEL is raised when the rules give other results', () => {
       liveTo({ character: { ...c, place: 'drumul-taberei' }, seed }, contexts[future], choices, 2040).map(({ view, events }) => [view.money, view.levels, view.household, events.map((e) => e.kind)]),
     ),
   );
+  // The people of version 3, with needs and changes that version 1 did not have.
+  const family: Partial<Character>[] = [
+    { age: 34 },
+    { age: 47, gender: 'man', work: 'public', partnerAge: 51, children: [17, 12, 4], parents: { mother: 74, father: 79 } },
+    { age: 62, children: [19, 24], parents: { mother: 86 }, ill: false },
+  ];
+  for (const future of FUTURE_IDS)
+    for (const change of family)
+      for (const choices of [{}, { 2028: 'care', 2031: 'payCare', 2034: 'abroad' }] as Choices[])
+        lived.push(liveTo({ character: { ...character, ...change }, seed: `family ${change.age}` }, contexts[future], choices, 2040).map(({ view, events }) => [view.money, view.levels, view.household, view.people, events.map((e) => e.kind)] as never));
+  // They say nothing about help for a parent unless one of them needs it.
+  expect(JSON.stringify(lived)).toContain('"needsHelp":"you"');
   const print = createHash('sha256').update(JSON.stringify(lived, (_, v: unknown) => (typeof v === 'number' ? Number(v.toPrecision(8)) : v))).digest('hex').slice(0, 16);
-  expect([MODEL, print]).toEqual([3, '660fa2071a5fa540']);
+  expect([MODEL, print]).toEqual([3, 'ad7c14bf76ac4d84']);
 });

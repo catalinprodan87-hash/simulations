@@ -293,10 +293,9 @@ function whyNotOwn(run: Run, s: State, id: ActionId): No | string | null {
       return null;
     case 'care':
     case 'payCare': {
-      if (toHelp(s)) return id === 'care' && s.abroad ? 'You live abroad now.' : null;
-      const [you, paid] = (['you', 'paid'] as const).map((given) => PARENTS.filter((who) => s.parents[who]?.given === given).map((who) => `your ${who}`).join(' and '));
-      if (you && paid) return `You already help ${you} and pay for help for ${paid}.`;
-      if (you || paid) return you ? `You already help ${you}.` : `You already pay for help for ${paid}.`;
+      if (toHelp(s, id)) return id === 'care' && s.abroad ? 'You live abroad now.' : null;
+      const already = PARENTS.filter((who) => s.parents[who]?.needs).map((who) => `your ${who}`).join(' and ');
+      if (already) return `You already ${id === 'care' ? 'help' : 'pay for help for'} ${already}.`;
       return 'This is for people with a living parent who needs help every day.';
     }
   }
@@ -567,16 +566,17 @@ export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = d
       return 'failed';
     case 'care':
     case 'payCare': {
-      const who = toHelp(s)!;
+      const who = toHelp(s, id)!;
+      const until = s.parents[who]!.given;
       const works = s.status === 'working';
       const stops = id === 'care' && giveCare(run, s, who);
       if (id === 'payCare') payForCare(s, who);
       const cost = careCost(run, s, who);
       const hours = `about ${wholeHours(careHours(run, works && !stops))}`;
       const text =
-        id === 'care' ? helped(s, 'you') > 1 ? `You help both your mother and your father every week, ${hours} in all.` : `You help your ${who} every week, ${hours}.`
-        : cost < 2.5 ? `You arrange daily help for your ${who}, and it costs you nothing.`
-        : `You pay for daily help for your ${who}, about ${eur(cost)} a month.`;
+        id === 'care' ? helped(s, 'you') > 1 ? `You help both your mother and your father every week, ${hours} in all${until === 'paid' ? ', and no longer pay for it' : ''}.` : `You help your ${who} every week, ${hours}${until === 'paid' ? ', and no longer pay for it' : ''}.`
+        : cost < 2.5 ? `You arrange daily help for your ${who}, and it costs you nothing${until === 'you' ? '; you no longer give it yourself' : ''}.`
+        : `You pay for daily help for your ${who}, about ${eur(cost)} a month${until === 'you' ? ', and no longer give it yourself' : ''}.`;
       ev?.push({ kind: 'action', turning: false, text, refs: numbers(id === 'care' ? careHoursId(works && !stops) : 'act.payCare.cost'), who: [who] });
       if (stops) ev?.push({ kind: 'stoppedWork', turning: true, text: `You stop working because of the care for your ${who}, and look for no work while you give it.`, refs: numbers('act.care.stopsWork'), who: [who] });
       return 'worked';

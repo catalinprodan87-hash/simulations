@@ -311,5 +311,8 @@ export function childrenAtHome(s: State): number {
 export const helped = (s: State, given: Parent['given']): number => PARENTS.reduce((sum, p) => sum + +(s.parents[p]?.needs === true && s.parents[p].given === given), 0);
 /** Out of work to help a parent: no work comes by chance as long as they help one. */
 export const waitsForCare = (s: State): boolean => s.leftForCare && s.status === 'out' && helped(s, 'you') > 0;
-/** Whom the reader could start to help now: the parent who needs it and has no help; when both do, the mother first. */
-export const toHelp = (s: State): Which | undefined => PARENTS.find((p) => s.parents[p]?.needs && s.parents[p].given === 'none');
+/** Whom this action is for: the parent who needs help and has none, or else one who is helped the other way until now; the mother first. */
+export function toHelp(s: State, id: 'care' | 'payCare'): Which | undefined {
+  const who = (given: Parent['given']) => PARENTS.find((p) => s.parents[p]?.needs && s.parents[p].given === given);
+  return who('none') ?? who(id === 'care' ? 'paid' : 'you');
+}

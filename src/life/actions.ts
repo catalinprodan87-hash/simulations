@@ -8,7 +8,7 @@ import { stateAt } from './engine/run';
 import { homeSize, usualPrice, usualRent } from './homes';
 import { describe } from './meters';
 import { ACTION_IDS, PLACE_NAMES, isMove, placeOf, type ActionId, type LifeNumberId, type PlaceId } from './numbers';
-import type { Choices, Life, LifeContext, LifeView, Ref } from './types';
+import type { Choices, Life, LifeContext, LifeView, Person, Ref } from './types';
 import { city, eur, isShort, numbers, percent, plain } from './words';
 
 export type ActionOption = { id: ActionId; possible: boolean; reason?: string; /** The numbers behind the reason. */ reasonRefs?: Ref[] };
@@ -23,7 +23,11 @@ export function optionsIn(life: Life, ctx: LifeContext, choices: Choices, year: 
 }
 
 /** The parent it would be for: the one who needs daily help and has none; with neither, a parent in general. */
-const needsHelp = (view: LifeView): string => view.people.find((p) => p.needsHelp === 'none')?.role ?? 'parent';
+const toHelp = (view: LifeView, id: 'care' | 'payCare') => {
+  const who = (given: Person['needsHelp']) => view.people.find((p) => p.needsHelp === given);
+  return who('none') ?? who(id === 'care' ? 'paid' : 'you');
+};
+const needsHelp = (view: LifeView, id: 'care' | 'payCare'): string => toHelp(view, id)?.role ?? 'parent';
 
 export function actionTitle(id: ActionId, view: LifeView): string {
   if (isMove(id)) return `Move to ${PLACE_NAMES[placeOf(id)]}`;
@@ -48,8 +52,8 @@ export function actionTitle(id: ActionId, view: LifeView): string {
     case 'abroad': return 'Move to western Europe';
     case 'back': return 'Move back to Bucharest';
     case 'hobby': return 'Take a hobby course';
-    case 'care': return `Help your ${needsHelp(view)} yourself`;
-    case 'payCare': return `Pay for daily help for your ${needsHelp(view)}`;
+    case 'care': return `Help your ${needsHelp(view, id)} yourself`;
+    case 'payCare': return `Pay for daily help for your ${needsHelp(view, id)}`;
   }
 }
 
@@ -139,12 +143,12 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
       const already = view.people.some((p) => p.needsHelp === 'you');
       const takes = already
         ? 'No more hours in this model: people were asked for all their hours of care together.'
-        : `About ${plain(n(hours))} hours a week in the middle, for as long as your ${needsHelp(view)} lives and you live here; one in ten people give ${plain(ctx.numbers[hours].high)} or more. You have ${plain(view.free)} free hours a week now${view.free < n(hours) ? '; where it takes more than that, free time is counted as none' : ''}.`;
+        : `About ${plain(n(hours))} hours a week in the middle, for as long as your ${needsHelp(view, id)} lives and you live here; one in ten people give ${plain(ctx.numbers[hours].high)} or more. You have ${plain(view.free)} free hours a week now${view.free < n(hours) ? '; where it takes more than that, free time is counted as none' : ''}.`;
       return said(`${takes}${works ? ` ${outOf('act.care.stopsWork')} with a job stop working because of it, and look for no work while they help.` : ''}`, hours, ...(already ? [] : (['time.personal'] as const)), ...(works ? (['act.care.stopsWork'] as const) : []));
     }
     case 'payCare': {
       const now = n('act.payCare.cost') * levelIn(ctx, view.year - FIRST_YEAR);
-      return { text: `About ${eur(now)} a month in the middle, after your ${needsHelp(view)}'s own pension, for as long as they live; it follows pay in the city.`, refs: [...numbers('act.payCare.cost'), ...city('gdpPerPerson')] };
+      return { text: `About ${eur(now)} a month in the middle, after your ${needsHelp(view, id)}'s own pension, for as long as they live; it follows pay in the city.`, refs: [...numbers('act.payCare.cost'), ...city('gdpPerPerson')] };
     }
   }
 }
@@ -295,8 +299,8 @@ export function actionWhy(id: ActionId, view: LifeView, ctx: LifeContext, year: 
       return said(`Of 100 people who start such a course, about ${plain(n('act.hobby.keepsUp'))} keep it up for a year.`, numbers('act.hobby.keepsUp'));
     case 'care':
     case 'payCare': {
-      const p = view.people.find((x) => x.needsHelp === 'none');
-      return said(p ? `Your ${p.role}, ${p.age}, needs help every day, and in this model nobody is counted as giving it.` : 'It is for a parent who needs help every day.', numbers('help.given'));
+      const p = toHelp(view, id);
+      return said(p ? `Your ${p.role}, ${p.age}, needs help every day, and ${p.needsHelp === 'none' ? 'in this model nobody is counted as giving it' : p.needsHelp === 'you' ? 'you give it yourself now' : 'you pay for it now'}.` : 'It is for a parent who needs help every day.', numbers('help.given'));
     }
   }
 }

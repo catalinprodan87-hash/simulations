@@ -128,7 +128,7 @@ function workRefs(lived: LifeView[], c: Character): Ref[] {
     case 'student': return numbers('student.finishAge', 'jobFind.firstJob');
     case 'retired': return numbers('retire.ageMan', 'retire.ageWoman2026', 'retire.ageWoman2035', 'pay.pensionShare');
     case 'out': {
-      if (!chance) return numbers('illness.stopWork');
+      if (!chance) return numbers(chance === null ? 'act.care.stopsWork' : 'illness.stopWork');
       // A graduate looks for a first job, unless they moved to another country meanwhile and look anew there.
       const first = c.work === 'student' && lived.every((v) => v.work.status !== 'working' && !v.abroad);
       return [

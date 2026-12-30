@@ -343,7 +343,7 @@ describe('a parent who needs daily help', () => {
     expect(texts(live(start70, calm({ ...NEED, 'act.payCare.cost': 0 }), { 2026: 'payCare' }, 2027), 'action')).toEqual(['2027 You arrange daily help for your mother, and it costs you nothing.']);
   });
 
-  it('is offered only for a living parent who needs it and has no help yet, the mother first', () => {
+  it('is offered only for a living parent who needs it and is not helped that way yet, the mother first', () => {
     const why = (c: Partial<Character>, ctx: LifeContext, choices: Choices = {}, year = 2026) =>
       Object.fromEntries(optionsIn({ character: person(c), seed: 'x' }, ctx, choices, year).filter((o) => o.id === 'care' || o.id === 'payCare').map((o) => [o.id, o.possible || o.reason]));
     const nobody = 'This is for people with a living parent who needs help every day.';
@@ -352,9 +352,23 @@ describe('a parent who needs daily help', () => {
     const both = { age: 45, savings: 90_000, parents: { mother: 70, father: 72 } };
     expect(why(both, calm(NEED))).toEqual({ care: true, payCare: true });
     expect(why(both, calm(NEED), { 2026: 'care' }, 2027)).toEqual({ care: true, payCare: true });
-    expect(why(both, calm(NEED), { 2026: 'care', 2027: 'payCare' }, 2028)).toEqual({ care: 'You already help your mother and pay for help for your father.', payCare: 'You already help your mother and pay for help for your father.' });
+    expect(why(both, calm(NEED), { 2026: 'care', 2027: 'payCare' }, 2028)).toEqual({ care: true, payCare: true });
+    expect(why(both, calm(NEED), { 2026: 'care', 2027: 'care' }, 2028)).toEqual({ care: 'You already help your mother and your father.', payCare: true });
+    expect(why(start70, calm(NEED), { 2026: 'payCare' }, 2027)).toEqual({ care: true, payCare: 'You already pay for help for your mother.' });
     expect(why({ ...start70, pay: 300, savings: 0 }, calm({ ...NEED, 'act.payCare.cost': 600 })).payCare).toBe('It costs about €600 a month, more than your savings and what you have left in a year.');
     expect(why({ ...both, pay: 3000 }, calm({ ...NEED, 'act.abroad.job': 100 }), { 2026: 'abroad' }, 2027)).toEqual({ care: 'You live abroad now.', payCare: true });
+  });
+
+  it('can change from giving the help to paying for it, and back', () => {
+    const ctx = calm(NEED);
+    const years = live(start70, ctx, { 2026: 'care', 2027: 'payCare', 2028: 'care' }, 2029);
+    const given = years.map((r) => r.view.people.find((p) => p.id === 'mother')?.needsHelp);
+    expect(given).toEqual(['none', 'you', 'paid', 'you']);
+    expect(years.map((r) => (r.view.money.helpPaid ?? 0) > 0)).toEqual([false, false, true, false]);
+    expect(years[2].view.free).toBeGreaterThan(years[1].view.free);
+    const said = texts(years, 'action');
+    expect(said[1]).toMatch(/^2028 You pay for daily help for your mother, about €\d+ a month, and no longer give it yourself\.$/);
+    expect(said[2]).toMatch(/^2029 You help your mother every week, about \d+ hours, and no longer pay for it\.$/);
   });
 
   it('helping ends with a move abroad, and is told', () => {

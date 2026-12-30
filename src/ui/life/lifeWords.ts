@@ -37,7 +37,7 @@ function homeWords(view: LifeView): string {
 function workWords({ work }: LifeView): string {
   if (work.status === 'student') return 'studying';
   if (work.status === 'retired') return 'retired';
-  if (work.status === 'out') return work.chance ? 'out of work' : 'not working because of an illness';
+  if (work.status === 'out') return work.chance ? 'out of work' : `not working because of ${work.chance === null ? 'the care for a parent' : 'an illness'}`;
   return `${WORK_PHRASES[work.kind ?? 'office']}${work.side ? ', with a small business on the side' : ''}`;
 }
 
