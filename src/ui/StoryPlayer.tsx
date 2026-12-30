@@ -4,7 +4,8 @@ import { assumptionReasoning, getCharacterUpdate, nameAndAge } from '../data/que
 import type { FutureId, SimulationData } from '../data/schema';
 import { futureTone } from './tone';
 import { initialStory, sceneToTimeline, storyEnded, storyProgress, storyReducer } from '../sim/story';
-import { getStoredVoice, pickVoice, rankVoices, sceneSpeech, setStoredVoice, voiceId, voiceLabels } from './narration';
+import { getStoredVoice, pickVoice, sceneSpeech, setStoredVoice, voiceId, voiceLabels } from './narration';
+import { useReadAloud } from './useReadAloud';
 import { BackToSim } from './BackToSim';
 import { CharacterCard } from './CharacterCard';
 import type { FigureCardProps } from './FigureCard';
@@ -26,10 +27,6 @@ const TICK_MS = 100;
 /** One tick never counts more than this, so a sleeping laptop does not skip a story. */
 const MAX_STEP_MS = 500;
 
-/** The browser can read text aloud (feature-detected when the player renders; nothing is stored). */
-const canSpeak = () =>
-  typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
-
 type Props = { id: string; data: SimulationData; future: FutureId };
 
 export function StoryPlayer({ id, data, future }: Props) {
@@ -42,8 +39,6 @@ export function StoryPlayer({ id, data, future }: Props) {
   const [characterId, setCharacterId] = useState<string>();
   const [figure, setFigure] = useState<FigureCardProps>();
   const [whyOpen, setWhyOpen] = useState(false);
-  const speechAvailable = canSpeak();
-  const [tabHidden, setTabHidden] = useState(() => typeof document !== 'undefined' && document.hidden);
 
   const scene = scenes[state.index];
   const ended = storyEnded(state, scenes);
@@ -71,130 +66,28 @@ export function StoryPlayer({ id, data, future }: Props) {
     };
   }, [state.playing]);
 
-  useEffect(() => {
-    const onVisibility = () => setTabHidden(document.hidden);
-    document.addEventListener('visibilitychange', onVisibility);
-    return () => document.removeEventListener('visibilitychange', onVisibility);
-  }, []);
-
-  // Voices can arrive after the page loads (Chrome fills the list late), so they are kept in a ref and refreshed.
-  // The ranked English voices (state, so the picker fills in when they arrive). The speech effect reads them through a ref.
-  const [rankedVoices, setRankedVoices] = useState<SpeechSynthesisVoice[]>([]);
-  const voices = useRef<SpeechSynthesisVoice[]>([]);
-  const voiceOptionLabels = useMemo(() => voiceLabels(rankedVoices), [rankedVoices]);
-  // The voice the reader chose (the voiceURI), remembered in this browser only.
-  const [chosenVoice, setChosenVoice] = useState<string | undefined>(getStoredVoice);
-  const chosenRef = useRef(chosenVoice);
-  // Counts voice changes that really change the voice in effect; the speech effect restarts on it (never on late voices).
-  const [voiceRun, setVoiceRun] = useState(0);
-  const voiceSelectId = useId();
-  // The voice the live run speaks with (undefined: the browser's default), so a new choice is compared with what is heard.
-  const speakingVoice = useRef<SpeechSynthesisVoice | undefined>(undefined);
-  // A network voice failed (offline): until voices change or the network is back, go straight to a local voice.
-  const networkFailed = useRef(false);
-  const voiceFor = (uri: string | undefined) =>
-    pickVoice(networkFailed.current ? voices.current.filter((v) => v.localService !== false) : voices.current, uri);
-  useEffect(() => {
-    if (!speechAvailable) return;
-    const synth = window.speechSynthesis;
-    const load = () => {
-      networkFailed.current = false;
-      voices.current = synth.getVoices?.() ?? [];
-      setRankedVoices(rankVoices(voices.current));
-    };
-    load();
-    const online = () => {
-      networkFailed.current = false;
-    };
-    synth.addEventListener?.('voiceschanged', load);
-    window.addEventListener('online', online);
-    return () => {
-      synth.removeEventListener?.('voiceschanged', load);
-      window.removeEventListener('online', online);
-    };
-  }, [speechAvailable]);
-
   // Read aloud. Speech runs only while the scene is playing, the tab is showing and its speech is unfinished; every other
-  // case (pause, a sheet, a hidden tab, a new scene, off, leaving) ends the effect, and its cleanup cancels the speech.
-  // Paused means silent: turning read aloud on while paused speaks nothing until Play, which then speaks the scene.
-  // `live` ignores events from an utterance we cancelled ourselves (Chrome reports those as errors).
-  const readAloud = !!state.readAloud && speechAvailable;
-  const speechDone = !!state.speechDone;
-  const speakNow = readAloud && state.playing && !ended && !tabHidden && !speechDone;
+  // case (pause, a sheet, a hidden tab, a new scene, off, leaving) stops it. Paused means silent: turning read aloud on
+  // while paused speaks nothing until Play, which then speaks the scene.
   const { index: sceneIndex, sceneRun = 0 } = state;
-  // Turning it on is a user gesture, and iOS only speaks inside one: that first speak is synchronous. Every other run waits
-  // one task, so the cancel of the previous scene settles before the new queue starts. If it is turned on while paused
-  // nothing speaks and the flag waits: the next run (Play, Watch again, closing a sheet) then speaks synchronously, which is
-  // fine because each of those is a click too.
-  const fromGesture = useRef(false);
-  // The chunk being spoken, from its utterance's start event: 0 is the year and place, n is sentence n - 1 of the caption.
-  // Undefined when nothing is spoken, or when the browser never reports a start (then nothing lights up).
-  // It carries the scene run it was started in: a new scene renders once before the cleanup below clears the old chunk.
-  const [speaking, setSpeaking] = useState<{ chunk: number; index: number; run: number }>();
-  const speakingChunk = speaking?.index === sceneIndex && speaking.run === sceneRun ? speaking.chunk : undefined;
-  useEffect(() => {
-    if (!speakNow) return;
-    const synth = window.speechSynthesis;
-    let live = true;
-    let attempt = 0; // a new attempt (the local-voice retry) makes events from the old one stale
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    // Held here so the browser cannot garbage-collect an utterance mid-speech and lose its events.
-    const held: SpeechSynthesisUtterance[] = [];
-    const chunks = sceneSpeech(scenes[sceneIndex]);
-    const run = (voice: SpeechSynthesisVoice | undefined, canRetry: boolean) => {
-      const mine = ++attempt;
-      const alive = () => live && mine === attempt;
-      const done = () => {
-        if (!alive()) return;
-        setSpeaking(undefined);
-        dispatch({ type: 'speechDone' });
-      };
-      held.length = 0;
-      speakingVoice.current = voice;
-      chunks.forEach((text, i) => {
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = voice ? voice.lang.replace('_', '-') : 'en-GB';
-        u.rate = 1;
-        if (voice) u.voice = voice;
-        u.onstart = () => {
-          if (alive()) setSpeaking({ chunk: i, index: sceneIndex, run: sceneRun });
-        };
-        u.onerror = (e) => {
-          if (!alive()) return;
-          // A network voice that fails (offline): try the scene once more with the best voice on the device.
-          if (canRetry && voice?.localService === false && (e.error === 'network' || e.error === 'synthesis-failed')) {
-            attempt++;
-            setSpeaking(undefined);
-            networkFailed.current = true;
-            synth.cancel();
-            const local = pickVoice(voices.current.filter((v) => v.localService !== false), chosenRef.current);
-            timers.push(setTimeout(() => live && run(local, false), 0));
-            return;
-          }
-          done(); // "not-allowed", "synthesis-failed": never stall the story
-        };
-        if (i === chunks.length - 1) u.onend = done;
-        held.push(u);
-      });
-      dispatch({ type: 'speechStart' }); // the stall cap counts from here
-      synth.resume?.(); // Chrome can be stuck paused
-      held.forEach((u) => synth.speak(u));
-    };
-    const start = () => run(voiceFor(chosenRef.current), true);
-    if (fromGesture.current) {
-      fromGesture.current = false;
-      start();
-    } else {
-      timers.push(setTimeout(start, 0));
-    }
-    return () => {
-      live = false;
-      timers.forEach(clearTimeout);
-      held.length = 0;
-      setSpeaking(undefined);
-      synth.cancel();
-    };
-  }, [speakNow, sceneIndex, sceneRun, scenes, voiceRun]);
+  const chunks = useMemo(() => sceneSpeech(scenes[sceneIndex]), [scenes, sceneIndex]);
+  const aloud = useReadAloud({
+    active: !!state.readAloud && state.playing && !ended && !state.speechDone,
+    runKey: `${sceneIndex} ${sceneRun}`,
+    chunks,
+    pick: (voices, chosen, deviceOnly) => pickVoice(deviceOnly ? voices.filter((v) => v.localService !== false) : voices, chosen),
+    remembered: getStoredVoice,
+    remember: setStoredVoice,
+    onStart: () => dispatch({ type: 'speechStart' }), // the stall cap counts from here
+    onDone: () => dispatch({ type: 'speechDone' }),
+  });
+  const speechAvailable = aloud.supported;
+  const readAloud = !!state.readAloud && speechAvailable;
+  const rankedVoices = aloud.voices;
+  const voiceOptionLabels = useMemo(() => voiceLabels(rankedVoices), [rankedVoices]);
+  const voiceSelectId = useId();
+  // Chunk 0 is the year and place, n is sentence n - 1 of the caption.
+  const speakingChunk = aloud.speakingChunk;
 
   // Someone reading a chart or a card should not have the story move on under them: the reducer holds the story
   // (pausing it) and releases it when the sheet closes, resuming only if it was playing and has not ended meanwhile.
@@ -385,7 +278,7 @@ export function StoryPlayer({ id, data, future }: Props) {
                   className="story__aloud"
                   aria-pressed={readAloud}
                   onClick={() => {
-                    fromGesture.current = !readAloud;
+                    aloud.fromClick(!readAloud);
                     dispatch({ type: 'readAloud', on: !readAloud });
                   }}
                 >
@@ -402,19 +295,8 @@ export function StoryPlayer({ id, data, future }: Props) {
                 <select
                   id={voiceSelectId}
                   className="story__voice-select"
-                  value={rankedVoices.some((v) => voiceId(v) === chosenVoice) ? chosenVoice : ''}
-                  onChange={(e) => {
-                    const uri = e.target.value || undefined;
-                    const before = voiceFor(chosenRef.current);
-                    const after = voiceFor(uri);
-                    setStoredVoice(uri);
-                    chosenRef.current = uri;
-                    setChosenVoice(uri);
-                    // Picking the voice already in use changes nothing. Otherwise the scene is read again with the new one,
-                    // through the normal path (one task after the cancel). No gesture flag is touched here: speech is already
-                    // unlocked while it is live, and a flag waiting for Play must stay.
-                    if (speakNow ? after !== speakingVoice.current : before !== after) setVoiceRun((n) => n + 1);
-                  }}
+                  value={rankedVoices.some((v) => voiceId(v) === aloud.chosen) ? aloud.chosen : ''}
+                  onChange={(e) => aloud.choose(e.target.value || undefined)}
                 >
                   <option value="">Automatic (best available)</option>
                   {rankedVoices.map((v, i) => (

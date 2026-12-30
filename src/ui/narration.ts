@@ -58,6 +58,19 @@ export function pickVoice<T extends V>(voices: readonly T[], preferredUri?: stri
   return (preferredUri ? ranked.find((v) => voiceId(v) === preferredUri) : undefined) ?? ranked[0];
 }
 
+/**
+ * The voice the game reads a life with. Only one that works on the device, unless a voice that works online was picked in the
+ * game itself: its maker would get the text of the life. `chosen` is what was picked here ('' for automatic), `inherited` what
+ * Story mode remembers. Undefined: nothing may be read.
+ */
+export function pickLifeVoice<T extends V>(voices: readonly T[], chosen: string | undefined, inherited: string | undefined, deviceOnly: boolean): T | undefined {
+  const ranked = rankVoices(voices);
+  const device = ranked.filter((v) => v.localService === true);
+  const of = (list: T[], uri: string | undefined) => list.find((v) => voiceId(v) === uri);
+  const wanted = chosen === undefined ? of(device, inherited) : of(deviceOnly ? device : ranked, chosen);
+  return wanted ?? device[0];
+}
+
 const REGIONS: Record<string, string> = {
   gb: 'UK', us: 'US', ie: 'Ireland', au: 'Australia', nz: 'New Zealand', za: 'South Africa', in: 'India', ca: 'Canada',
 };
@@ -125,6 +138,25 @@ export function setStoredVoice(uri: string | undefined): void {
   try {
     if (uri) localStorage.setItem(VOICE_KEY, uri);
     else localStorage.removeItem(VOICE_KEY);
+  } catch {
+    /* blocked storage: the choice just lasts until the page is closed */
+  }
+}
+
+const LIFE_VOICE_KEY = 'simulations.voice.life';
+
+/** The game's own choice of voice, apart from Story mode's: '' once automatic was picked, undefined if nothing ever was. */
+export function getLifeVoice(): string | undefined {
+  try {
+    return localStorage.getItem(LIFE_VOICE_KEY) ?? undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export function setLifeVoice(uri: string | undefined): void {
+  try {
+    localStorage.setItem(LIFE_VOICE_KEY, uri ?? '');
   } catch {
     /* blocked storage: the choice just lasts until the page is closed */
   }

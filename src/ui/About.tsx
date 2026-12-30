@@ -243,7 +243,12 @@ function Honest({ id, data }: { id: string; data: SimulationData }) {
             each real year arrives.
           </p>
         </li>
-        <li><p>Your 2040 runs entirely in your browser: nothing you enter is sent anywhere.</p></li>
+        <li>
+          <p>
+            Your 2040 runs entirely in your browser: nothing you enter is sent anywhere, unless you pick a voice that works online to
+            read your life aloud.
+          </p>
+        </li>
         <li>
           <p>
             A life is kept on your device only if you press “Save this life on this device”. Then one life is kept in this browser’s
@@ -255,8 +260,9 @@ function Honest({ id, data }: { id: string; data: SimulationData }) {
         </li>
         <li>
           <p>
-            Read aloud uses the voices your browser offers. Some of them work online, so the story text is sent to the browser’s maker to be
-            spoken. A voice you choose is remembered only in this browser.
+            Read aloud uses the voices your browser offers. Some of them work online, so the text being read is sent to the browser’s maker to
+            be spoken. In Your 2040 that text is your life, so only a voice on your device is used there unless you pick one that works
+            online. A voice you choose is remembered only in this browser.
           </p>
         </li>
         <li>
