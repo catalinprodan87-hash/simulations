@@ -398,19 +398,24 @@ export function separate(run: Run, s: State, age: number, say: Say | undefined) 
   if (shareHome && (theirHalf < 0 || s.savings < theirHalf)) {
     // Not enough saved to pay for the other half of the flat: it is sold, and each bears half of the costs.
     const fees = (price * n('home.sellFees')) / 100;
+    const owed = s.savings < -5;
     s.savings += price - fees - s.balance;
     toRent(s);
     theirHalf = half();
     s.dealFees += mine - (s.savings - theirHalf);
     // The reader's own part comes on top of the half that each of the two has.
     const own = s.savings - 2 * theirHalf;
-    const each = `The flat is sold and what you own together is shared: each of you ${theirHalf >= 0 ? 'keeps' : 'still owes'} ${about(theirHalf)}`;
+    // The news of the same year may just have said how much they owe.
+    const sold = `The flat is sold${owed && s.savings >= 0 ? ', which also pays back what you owed' : ''}`;
+    const each = `${sold}${owed && s.savings >= 0 ? ',' : ''} and what you own together is shared: each of you ${theirHalf >= 0 ? 'keeps' : 'still owes'} ${about(theirHalf)}`;
+    // Whoever lives abroad rents there already.
+    const rent = s.abroad ? '' : ', and you rent from now on';
     text =
-      Math.abs(own) < 2.5 ? `${each}, and you rent from now on.`
-      : own < 0 ? `${each}. You also still owe ${about(own)} from before, and you rent from now on.`
-      : Math.abs(theirHalf) < 2.5 ? `The flat is sold. What is left, ${about(own)}, is money you had before, and you rent from now on.`
-      : `${each}. You also keep ${about(own)} that you had before, and you rent from now on.`;
-    refs.push(...numbers('home.sellFees', `rent.${s.place}`));
+      Math.abs(own) < 2.5 ? `${each}${rent}.`
+      : own < 0 ? `${each}. You also still owe ${about(own)} from before${rent}.`
+      : Math.abs(theirHalf) < 2.5 ? `${sold}. What is left, ${about(own)}, is money you had before${rent}.`
+      : `${each}. You also keep ${about(own)} that you had before${rent}.`;
+    refs.push(...numbers('home.sellFees', ...(s.abroad ? [] : [`rent.${s.place}` as const])));
   } else if (shareHome) {
     text = theirHalf < 2.5 ? 'You keep the flat, because it was paid with money you had before.' : `You keep the flat and pay your former partner half of what you own together, ${about(theirHalf)}, from your savings.`;
   } else if (theirHalf >= 2.5) text = `Your former partner takes half of what you saved together, ${about(theirHalf)}.`;

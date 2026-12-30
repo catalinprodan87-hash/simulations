@@ -126,6 +126,15 @@ describe('a separation', () => {
     expect(parted(run, s).refs).toEqual(expect.arrayContaining([{ number: 'price.obor' }, { number: 'home.sellFees' }, { number: 'rent.obor' }]));
   });
 
+  it('says that the sale pays back what they owed, and tells nobody abroad that they rent from now on', () => {
+    const owing = at(couple({ home: 'own', savings: -3000 }));
+    expect(parted(owing.run, owing.s).said[0]).toMatch(/^The flat is sold, which also pays back what you owed, and what you own together is shared: each of you keeps about €[\d,]+, and you rent from now on\.$/);
+    const away = at(couple({ home: 'own', savings: 1000 }), (_, x) => void Object.assign(x, { abroad: true }));
+    const { said, refs } = parted(away.run, away.s);
+    expect(said[0]).toMatch(/^The flat is sold and what you own together is shared: each of you keeps about €[\d,]+\.$/);
+    expect(refs).not.toContainEqual({ number: `rent.${away.s.place}` });
+  });
+
   it('whoever sells the common flat before parting has as much as whoever parts first', () => {
     const { run, s } = at(couple({ home: 'own', savings: 1000 }));
     const sells = { ...s };
