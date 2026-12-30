@@ -6,7 +6,7 @@ import { sentenceClass } from '../StoryCaption';
 import type { LifeEvent, Names, YearRecord } from '../../life/types';
 import { Told } from './ReadAloud';
 import type { WhereAsked } from './Where';
-import { RESULTS } from './lifeWords';
+import { resultWords } from './lifeWords';
 
 type Props = {
   record: YearRecord;
@@ -17,17 +17,17 @@ type Props = {
   onWhere: (asked: WhereAsked) => void;
   /** The names the reader gave; shown beside the sentences about those people. */
   names?: Names;
-  /** The names are read aloud too: never with a voice that works online. */
-  namesAloud?: boolean;
+  /** What the reader typed, names and own words, is read aloud too: never with a voice that works online. */
+  typedAloud?: boolean;
   /** Which of `happenedLines` is being read aloud. */
   speaking?: number;
 };
 
-/** What read aloud says of a year, sentence by sentence, in the order it stands below. `names`: those to be read, when they may be. */
+/** What read aloud says of a year, sentence by sentence, in the order it stands below. `note` and `names` are what the reader typed: given only when it may be read. */
 export function happenedLines({ record, before, note, names = {} }: Pick<Props, 'record' | 'before' | 'note' | 'names'>): string[] {
   const { action, events } = record;
   return [
-    ...(action && before ? [`Your change in ${before.view.year}: ${actionTitle(action.id, before.view)}.`, `${RESULTS[action.result]}.`] : []),
+    ...(action && before ? [`Your change in ${before.view.year}: ${actionTitle(action.id, before.view)}.`, `${resultWords(action)}.`] : []),
     ...(note ? [`In ${record.view.year - 1} you wrote: ${note}.`, 'The numbers stay as they are.'] : []),
     ...events.flatMap((e) => {
       const who = namesOf(e.who, names);
@@ -39,7 +39,7 @@ export function happenedLines({ record, before, note, names = {} }: Pick<Props, 
 /** Marked only while it is read: a sentence fades between its colours, which must not happen when the theme changes. */
 const mark = (i: number, speaking?: number) => (speaking === undefined ? undefined : sentenceClass(i, speaking));
 
-export function Events({ record, before, note, onWhere, names = {}, namesAloud = false, speaking }: Props) {
+export function Events({ record, before, note, onWhere, names = {}, typedAloud = false, speaking }: Props) {
   const { action, events } = record;
   /** The place of each part's first sentence among all that is read. */
   let at = 0;
@@ -49,13 +49,13 @@ export function Events({ record, before, note, onWhere, names = {}, namesAloud =
     return speaking === undefined ? undefined : speaking - first;
   };
   const did = action && before ? from(2) : undefined;
-  const wrote = note ? from(2) : undefined;
+  const wrote = note && typedAloud ? from(2) : undefined;
   return (
     <div className="events">
       {action && before && (
         <p className="events__did">
           <span className={mark(0, did)}>Your change in {before.view.year}: <strong>{actionTitle(action.id, before.view)}</strong>.</span>{' '}
-          <span className={mark(1, did)}>{RESULTS[action.result]}.</span>
+          <span className={mark(1, did)}>{resultWords(action)}.</span>
         </p>
       )}
       {note && (
@@ -67,7 +67,7 @@ export function Events({ record, before, note, onWhere, names = {}, namesAloud =
       <ul className="events__list" role="list">
         {events.map((e, i) => {
           const who = namesOf(e.who, names);
-          const read = who && namesAloud ? from(1) : undefined;
+          const read = who && typedAloud ? from(1) : undefined;
           return <Event key={i} event={e} who={who} whoSpeaking={read} speaking={from(splitSentences(e.text).length)} onWhere={onWhere} />;
         })}
       </ul>

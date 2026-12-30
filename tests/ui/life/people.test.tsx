@@ -125,10 +125,10 @@ describe('a name beside the sentence', () => {
     expect([...container.querySelectorAll('.event p')].map((p) => p.textContent)).toEqual(['Ana Your child of 19 goes on to study.', 'Ana You and your partner separate.']);
   });
 
-  it.each([true, false])('lights what is being read, with the name read: %s', (namesAloud) => {
-      const lines = happenedLines({ record, names: namesAloud ? names : {} });
+  it.each([true, false])('lights what is being read, with the name read: %s', (typedAloud) => {
+      const lines = happenedLines({ record, names: typedAloud ? names : {} });
       for (let i = 0; i < lines.length; i++) {
-        const { container, unmount } = render(<Events record={record} onWhere={() => {}} names={names} namesAloud={namesAloud} speaking={i} />);
+        const { container, unmount } = render(<Events record={record} onWhere={() => {}} names={names} typedAloud={typedAloud} speaking={i} />);
         const on = [...container.querySelectorAll('.sentence--lit')].map((e) => e.textContent);
         expect(on).toEqual([lines[i].replace(/^Ana\.$/, 'Ana')]);
         unmount();

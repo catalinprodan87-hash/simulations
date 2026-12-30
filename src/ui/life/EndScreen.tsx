@@ -23,7 +23,7 @@ import type { ScreenProps } from './Game';
 import { MapCard } from './MapCard';
 import { People } from './People';
 import { ReadAloud, useLifeReading } from './ReadAloud';
-import { RESULTS, amongTheHundred, inShort, inTheHome, quietYears, sinceStart, whoYouAre, withAndWithout, type Place } from './lifeWords';
+import { amongTheHundred, inShort, inTheHome, quietYears, resultWords, sinceStart, whoYouAre, withAndWithout, type Place } from './lifeWords';
 import { meterRefs } from './meterRefs';
 import { livesIn } from './places';
 import { NumbersChanged, SaveLife } from './SaveLife';
@@ -53,7 +53,7 @@ export function EndScreen(props: ScreenProps) {
   const { simId, sim, contexts, life, future, session, heading, records, without, opened, onClose, onPerson, onWhere, onCity, onAndIf, client } = props;
   const { choices, notes, names } = session;
   const last = { record: records[records.length - 1], before: records[records.length - 2], note: notes[LAST_YEAR - 1] };
-  const reading = useLifeReading((local) => [`${LAST_YEAR}.`, ...happenedLines({ ...last, names: local ? names : {} })], props.aloud);
+  const reading = useLifeReading((local) => [`${LAST_YEAR}.`, ...happenedLines(local ? { ...last, names } : { ...last, note: undefined })], props.aloud);
   const ctx = contexts[future];
   const { futures } = sim.manifest;
   const mine = futures.find((f) => f.id === future)!;
@@ -87,7 +87,7 @@ export function EndScreen(props: ScreenProps) {
 
         <Part id="end-last" title={`What happened in ${LAST_YEAR}`}>
           <ReadAloud reading={reading} />
-          <Events {...last} onWhere={onWhere} names={names} namesAloud={reading.local} speaking={reading.speaking} />
+          <Events {...last} onWhere={onWhere} names={names} typedAloud={reading.local} speaking={reading.speaking} />
         </Part>
 
         <People className="end__part" records={records} names={names} onPerson={onPerson} />
@@ -187,7 +187,7 @@ function Story({ records, choices, notes, names, onYear }: StoryProps) {
   }
   const line = (r: YearRecord) => {
     const { year } = r.view;
-    const became = records[year - FIRST_YEAR + 1]?.action?.result;
+    const became = records[year - FIRST_YEAR + 1]?.action;
     const [chose, wrote] = [choices[year], notes[year]];
     return (
       <li key={year} className="story-year">
@@ -206,7 +206,7 @@ function Story({ records, choices, notes, names, onYear }: StoryProps) {
               </p>
             );
           })}
-          {chose && year < LAST_YEAR && <p className="story-year__mine">You chose: {actionTitle(chose, r.view)}. {became ? `${RESULTS[became]}.` : ''}</p>}
+          {chose && year < LAST_YEAR && <p className="story-year__mine">You chose: {actionTitle(chose, r.view)}. {became ? `${resultWords(became)}.` : ''}</p>}
           {wrote && <p className="story-year__mine">You wrote: <q>{wrote}</q></p>}
         </div>
       </li>

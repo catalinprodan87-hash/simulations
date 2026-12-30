@@ -122,7 +122,7 @@ describe('read aloud in the game', () => {
     press('Read aloud');
     const said = sp.queued();
     expect(said[1]).toMatch(/^Your change in 2026: .+\.$/);
-    expect(said[2]).toMatch(/^(It worked|It did not work|Not possible)\.$/);
+    expect(said[2]).toMatch(/^(It worked|Done|It did not work|Not possible)\.$/);
     expect(said.slice(3, 5)).toEqual(['In 2026 you wrote: adopt a cat.', 'The numbers stay as they are.']);
     sp.start(3);
     expect(lit()).toEqual(['In 2026 you wrote: adopt a cat.']);
@@ -170,6 +170,57 @@ describe('read aloud in the game', () => {
     expect(sp.queued()).toContain('In this life your mother already needs help every day.');
     // On the page the name stays.
     expect(screen.getByText('Ileana', { selector: '.event__who' })).toBeInTheDocument();
+  });
+
+  it("reads the reader's own words never with a voice that works online, in a year and in 2040", async () => {
+    localStorage.setItem('simulations.voice.life', 'google-uk');
+    const sp = installSpeech([DEVICE, ONLINE]);
+    const one = await live({ year: 2028, choices: { 2027: 'check' }, notes: { 2027: 'adopt a cat', 2039: 'adopt a cat' } });
+    vi.useFakeTimers();
+    press('Read aloud');
+    expect(sp.log.queue.length).toBeGreaterThan(3);
+    expect(sp.log.queue.every((u) => u.voice === ONLINE)).toBe(true);
+    expect(sp.queued().join(' ')).not.toMatch(/cat|you wrote|numbers stay/);
+    // They stay on the page, and what is lit is what is read.
+    expect(screen.getByText('adopt a cat')).toBeInTheDocument();
+    for (let i = 1; i < sp.queued().length; i++) {
+      sp.start(i);
+      expect(lit()).toEqual([sp.queued()[i]]);
+    }
+    press('Read aloud');
+    vi.useRealTimers();
+    one.unmount();
+    clearSession(ID);
+    await live({ year: 2040, stage: 'end', notes: { 2039: 'adopt a cat' } });
+    vi.useFakeTimers();
+    sp.log.spoken.length = 0;
+    press('Read aloud');
+    expect(sp.queued()[0]).toBe('2040.');
+    expect(sp.queued().join(' ')).not.toContain('cat');
+    fireEvent.change(screen.getByRole('combobox', { name: 'Voice', hidden: true }), { target: { value: DEVICE.voiceURI } });
+    wait();
+    expect(sp.queued()).toContain('In 2039 you wrote: adopt a cat.');
+  });
+
+  it('does not start with sentences prepared for another voice, and prepares them again', async () => {
+    localStorage.setItem('simulations.voice.life', 'google-uk');
+    const sp = installSpeech([DEVICE, ONLINE]);
+    await live({ year: 2028, notes: { 2027: 'adopt a cat' } });
+    vi.useFakeTimers();
+    press('Read aloud');
+    // The online voice fails: the device's own takes over, and may read the reader's words.
+    act(() => sp.log.queue[0].onerror?.({ error: 'network' }));
+    sp.log.spoken.length = 0;
+    // The network is back before it has started, and before the page has drawn again.
+    act(() => {
+      window.dispatchEvent(new Event('online'));
+      vi.advanceTimersByTime(0);
+    });
+    wait();
+    expect(sp.log.spoken.length).toBeGreaterThan(0);
+    for (const u of sp.log.spoken) if (u.voice !== DEVICE) expect(u.text).not.toMatch(/cat/);
+    expect(sp.log.queue.every((u) => u.voice === ONLINE)).toBe(true);
+    expect(sp.queued()[0]).toBe('2028.');
   });
 
   it('turned off, stops at once', async () => {

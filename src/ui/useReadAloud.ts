@@ -3,7 +3,7 @@
  * speech at a time, an utterance for each chunk. What is read and when is the caller's.
  */
 import { useEffect, useRef, useState } from 'react';
-import { rankVoices } from './narration';
+import { rankVoices, voiceId } from './narration';
 
 /** The browser can read text aloud (feature-detected when the caller renders; nothing is stored). */
 export const canSpeak = () =>
@@ -162,7 +162,18 @@ export function useReadAloud(options: ReadAloudOptions) {
       held.forEach((u) => synth.speak(u));
       wait(0);
     };
-    const start = () => run(voiceFor(chosenRef.current), true);
+    const start = () => {
+      if (!needsVoice) return run(voiceFor(chosenRef.current), true);
+      // The text was prepared for the voice of this render, and names in it may be meant for a voice of this device only. The network or
+      // the list of voices can have changed since: then nothing is said with it, and it is prepared again for the voice of now.
+      const list = rankVoices(voices.current);
+      const now = latest.current.pick(list, chosenRef.current, networkFailed.current);
+      if (now && voice && voiceId(now) === voiceId(voice) && now.localService === voice.localService) return run(now, true);
+      setRanked(list);
+      setChosen(chosenRef.current);
+      setFailedState(networkFailed.current);
+      setVoiceRun((n) => n + 1);
+    };
     if (fromGesture.current) {
       fromGesture.current = false;
       start();

@@ -1,9 +1,9 @@
 import type { Character, Choices, Hundred, LifeView, Matter } from '../../../src/life/types';
 import { liveTo } from '../../../src/life/engine';
 import { FIRST_YEAR } from '../../../src/data/schema';
-import { PLACE_IDS, PLACE_NAMES } from '../../../src/life/numbers';
+import { ACTION_IDS, PLACE_IDS, PLACE_NAMES, type ActionId } from '../../../src/life/numbers';
 import { livesIn } from '../../../src/ui/life/places';
-import { amongTheHundred, homeWithout, household, inShort, inTheHome, monthTable, otherIncome, pensionsFromAbroad, placeAmong, sinceStart, whoYouAre, withAndWithout } from '../../../src/ui/life/lifeWords';
+import { amongTheHundred, homeWithout, household, inShort, inTheHome, monthTable, otherIncome, pensionsFromAbroad, placeAmong, resultWords, sinceStart, whoYouAre, withAndWithout } from '../../../src/ui/life/lifeWords';
 import { moneyRefs } from '../../../src/ui/life/meterRefs';
 import { CALM, person, testContext } from '../../life/testNumbers';
 
@@ -15,6 +15,31 @@ const money = (left: number): LifeView => {
   const v = view();
   return { ...v, money: { ...v.money, left } };
 };
+
+describe('what became of a change', () => {
+  it('"It worked" is said of what can fail, "Done" of what cannot', () => {
+    const [failed, worked] = [new Set<ActionId>(), new Set<ActionId>()];
+    const lives = [
+      person({ place: 'obor', savings: 60_000, partner: true, partnerPay: 900, parents: { mother: 88, father: 90 } }), person({ home: 'own', savings: 60_000, partner: true, partnerPay: 900, parents: { mother: 88 } }),
+      person({ age: 22, home: 'parents', pay: 2500, savings: 20_000 }),
+    ];
+    for (const character of lives) {
+      for (const id of ACTION_IDS) {
+        for (let k = 0; k < 40; k++) {
+          const choices: Choices = id === 'back' ? { 2026: 'abroad', 2028: 'back' } : { 2028: id };
+          const a = liveTo({ character, seed: `r${k}` }, ctx, choices, 2029)[3].action!;
+          if (a.result === 'failed') failed.add(id);
+          if (a.result === 'worked') worked.add(id);
+        }
+      }
+    }
+    expect(ACTION_IDS.filter((id) => !worked.has(id))).toEqual([]);
+    // Paying for help begins or does not, by the bill and not by a chance: where it begins it is done.
+    for (const id of worked) expect(resultWords({ id, result: 'worked' }), id).toBe(failed.has(id) && id !== 'payCare' ? 'It worked' : 'Done');
+    expect(resultWords({ id: 'raise', result: 'failed' })).toBe('It did not work');
+    expect(resultWords({ id: 'check', result: 'notPossible' })).toBe('Not possible');
+  });
+});
 
 describe('where the money of a month comes from', () => {
   it('names the pay in Romania that own pay is compared with, only for someone abroad', () => {

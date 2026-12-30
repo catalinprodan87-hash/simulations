@@ -77,7 +77,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
         `${looking !== undefined ? 'Looking back. ' : ''}${shown}.`,
         ...(shown === FIRST_YEAR
           ? [...splitSentences(who), ...happenedLines({ record, names: read }), ...splitSentences(said)]
-          : happenedLines({ record, before, note: notes[shown - 1], names: read })),
+          : happenedLines({ record, before, note: local ? notes[shown - 1] : undefined, names: read })),
       ];
     },
     aloud,
@@ -304,14 +304,14 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
               {shown === FIRST_YEAR ? (
                 <>
                   <p className="year__who"><Told text={who} speaking={whoRead} /></p>
-                  {news && <Events record={record} onWhere={onWhere} names={names} namesAloud={reading.local} speaking={newsRead} />}
+                  {news && <Events record={record} onWhere={onWhere} names={names} typedAloud={reading.local} speaking={newsRead} />}
                   <p><Told text={said} speaking={saidRead} /></p>
                   {year === FIRST_YEAR && Object.keys(choices).length + Object.keys(notes).length > 0 && (
                     <p>Your changes from before come along. Each one waits for its year, and you can still change it then.</p>
                   )}
                 </>
               ) : (
-                <Events record={record} before={before} note={notes[shown - 1]} onWhere={onWhere} names={names} namesAloud={reading.local} speaking={reading.speaking} />
+                <Events record={record} before={before} note={notes[shown - 1]} onWhere={onWhere} names={names} typedAloud={reading.local} speaking={reading.speaking} />
               )}
               {stopped === shown && looking === undefined && <p className="game__small">Play stopped here. Press Play to go on.</p>}
               <CityWay view={view} without={without[shown - FIRST_YEAR].view} onCity={onCity} />

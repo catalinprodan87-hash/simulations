@@ -16,7 +16,7 @@ const ONLINE_SAYS = 'Works online: the text of your life goes to the browser’s
 
 /**
  * `linesFor` gives what is read of the year on show, the year first; `local` says whether the voice works on this device, and only
- * then may names the reader gave be among the words. `paused` while something else has the page.
+ * then may what the reader typed (names, own words) be among the words. `paused` while something else has the page.
  */
 export function useLifeReading(linesFor: (local: boolean) => string[], [wanted, setWanted]: Aloud, paused = false) {
   const sheet = useSheetOpen();

@@ -1,7 +1,7 @@
 /* The sentences of the year and 2040 screens: who you are, how a thing changed, and how two lives compare. They state, and never judge. */
 import { LITTLE } from '../../life/engine';
 import { describe, score } from '../../life/meters';
-import { PLACE_NAMES } from '../../life/numbers';
+import { PLACE_NAMES, type ActionId } from '../../life/numbers';
 import type { Hundred, LifeContext, LifeView, Matter, YearRecord } from '../../life/types';
 import { eur, isShort, percent, plain } from '../../life/words';
 import { WORK_PHRASES } from './Summary';
@@ -232,7 +232,11 @@ export function pensionsFromAbroad({ work, household: h }: LifeView): string[] {
   return [...line('your', work.pensionThere), ...line('your partner’s', h.partnerPensionThere)];
 }
 
-export const RESULTS: Record<NonNullable<YearRecord['action']>['result'], string> = { worked: 'It worked', failed: 'It did not work', notPossible: 'Not possible' };
+type Did = NonNullable<YearRecord['action']>;
+/** What could have ended the other way: an employer, luck or their own staying power decides. The rest is simply done. */
+const COULD_FAIL: ReadonlySet<ActionId> = new Set(['course', 'switch', 'raise', 'fourday', 'remote', 'child', 'together', 'club', 'sport', 'save', 'side', 'hobby']);
+export const resultWords = ({ id, result }: Did): string =>
+  result === 'notPossible' ? 'Not possible' : result === 'failed' ? 'It did not work' : COULD_FAIL.has(id) ? 'It worked' : 'Done';
 
 /** What of a home is theirs in euros, after the loan: savings alone would make whoever sold a flat look richer than whoever kept it. */
 export function inTheHome({ home }: LifeView): string {
