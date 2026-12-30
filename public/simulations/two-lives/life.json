@@ -64,7 +64,7 @@
    "age": 0,
    "kind": "setting",
    "title": "You are born",
-   "situation": "Do you love having people around, or need your own space?",
+   "situation": "The same child, in two places. What kind of person are you?",
    "options": [
     {
      "label": "I love having people around",
@@ -84,7 +84,7 @@
          -4.5
         ],
         "stays": 1,
-        "text": "Until 40, there are many people and still fewer than you want.",
+        "text": "You cry whenever a visitor leaves. There are many visitors, and they all go home.",
         "confidence": "speculative",
         "sources": [
          "kim-extraversion-2018",
@@ -110,7 +110,7 @@
          5.5
         ],
         "stays": 1,
-        "text": "Until 40, there is nearly always someone, and you like it.",
+        "text": "You go from lap to lap on the bench by the gate, and fall asleep in the noise.",
         "confidence": "speculative",
         "sources": [
          "kim-extraversion-2018",
@@ -146,7 +146,7 @@
          -4.5
         ],
         "stays": 1,
-        "text": "Until 40, there are many people and still fewer than you want.",
+        "text": "Visitors come on Sunday and stay until seven. When the door closes behind them, you cry for an hour.",
         "confidence": "speculative",
         "sources": [
          "kim-extraversion-2018",
@@ -172,7 +172,7 @@
          5.5
         ],
         "stays": 1,
-        "text": "Until 40, there is nearly always someone, and you like it.",
+        "text": "Your grandmother, two aunts and the neighbour from the third floor take turns. You like every one of them.",
         "confidence": "speculative",
         "sources": [
          "kim-extraversion-2018",
@@ -211,7 +211,7 @@
          -5.5
         ],
         "stays": 1,
-        "text": "Until 40, you never quite get the time alone you need.",
+        "text": "Everyone wants to hold you. You cry until they give you back, and then the next one comes.",
         "confidence": "speculative",
         "sources": [
          "kim-extraversion-2018",
@@ -237,7 +237,7 @@
          4.5
         ],
         "stays": 1,
-        "text": "Until 40, you get your hours alone, and they do you good.",
+        "text": "Your pram stands under the walnut tree. People look in, whisper and leave you alone.",
         "confidence": "speculative",
         "sources": [
          "kim-extraversion-2018",
@@ -273,7 +273,7 @@
          -5.5
         ],
         "stays": 1,
-        "text": "Until 40, you never quite get the time alone you need.",
+        "text": "The neighbours' television comes through the wall. You wake each time the lift door closes.",
         "confidence": "speculative",
         "sources": [
          "kim-extraversion-2018",
@@ -299,7 +299,7 @@
          4.5
         ],
         "stays": 1,
-        "text": "Until 40, you get your hours alone, and they do you good.",
+        "text": "You have the small room to yourself. You lie looking at the light on the ceiling, and don't cry when the door closes.",
         "confidence": "speculative",
         "sources": [
          "kim-extraversion-2018",
@@ -326,8 +326,8 @@
    "id": "afternoon",
    "age": 7,
    "kind": "choice",
-   "title": "Three free hours",
-   "situation": "School is over and you have three hours until dinner.",
+   "title": "school is over for the day",
+   "situation": "You have three hours until dinner.",
    "options": [
     {
      "label": "Go out and play",
@@ -347,7 +347,7 @@
          -5
         ],
         "stays": 0.2,
-        "text": "You go out and nobody else is there.",
+        "text": "You get to the river late, and the others have gone. You throw stones at a fence post until dark.",
         "confidence": "estimate",
         "sources": [
          "outdoor-play-2026",
@@ -372,7 +372,7 @@
          5
         ],
         "stays": 0.2,
-        "text": "You play until it is dark.",
+        "text": "Nine of you build a dam across the stream. You come home wet to the knees and hungry.",
         "confidence": "estimate",
         "sources": [
          "outdoor-play-2026",
@@ -407,7 +407,7 @@
          -5
         ],
         "stays": 0.2,
-        "text": "You go out and nobody else is there.",
+        "text": "The older ones have the pitch behind the block. You sit on the kerb and watch until your grandmother calls.",
         "confidence": "estimate",
         "sources": [
          "outdoor-play-2026",
@@ -432,7 +432,7 @@
          5
         ],
         "stays": 0.2,
-        "text": "You play until it is dark.",
+        "text": "They need one more for hide and seek behind the block. You are the last one found, behind a green car.",
         "confidence": "estimate",
         "sources": [
          "outdoor-play-2026",
@@ -470,7 +470,7 @@
          -5
         ],
         "stays": 0.2,
-        "text": "You read, and hear the others outside.",
+        "text": "You read the same page three times. Outside they are calling for your cousin, and nobody calls for you.",
         "confidence": "estimate",
         "sources": [
          "outdoor-play-2026",
@@ -495,7 +495,7 @@
          5
         ],
         "stays": 0.2,
-        "text": "You read to the last page.",
+        "text": "You read under the kitchen table, up to the last page. They have to call you three times for dinner.",
         "confidence": "estimate",
         "sources": [
          "outdoor-play-2026",
@@ -530,7 +530,7 @@
          -5
         ],
         "stays": 0.2,
-        "text": "You read, and hear the others outside.",
+        "text": "You read on the balcony. Down in the yard they are picking teams, and nobody looks up.",
         "confidence": "estimate",
         "sources": [
          "outdoor-play-2026",
@@ -555,7 +555,7 @@
          5
         ],
         "stays": 0.2,
-        "text": "You read to the last page.",
+        "text": "You read in the armchair by the window, up to the last page. Then you turn back and start again.",
         "confidence": "estimate",
         "sources": [
          "outdoor-play-2026",
@@ -581,8 +581,8 @@
    "id": "sad",
    "age": 16,
    "kind": "unsaid",
-   "title": "Sad for weeks",
-   "situation": "You have been sad for weeks and don't know why.",
+   "title": "you've been sad for weeks",
+   "situation": "You don't know why.",
    "says": 0,
    "options": [
     {
@@ -603,7 +603,7 @@
          -3.5
         ],
         "stays": 0.2,
-        "text": "You tell someone, and they change the subject.",
+        "text": "You tell your cousin on the way to the bus. Your cousin says everybody gets like that, and talks about Saturday.",
         "confidence": "estimate",
         "sources": [
          "suppression-four-years-2012",
@@ -630,7 +630,7 @@
          6.5
         ],
         "stays": 0.2,
-        "text": "You tell someone, and they listen.",
+        "text": "You tell the neighbour while you shell beans. The neighbour listens and asks nothing. The next evening you go again.",
         "confidence": "estimate",
         "sources": [
          "suppression-four-years-2012",
@@ -667,7 +667,7 @@
          -3.5
         ],
         "stays": 0.2,
-        "text": "You tell someone, and they change the subject.",
+        "text": "You tell your best friend on the metro. They say they are tired too, and get off at the next stop.",
         "confidence": "estimate",
         "sources": [
          "suppression-four-years-2012",
@@ -694,7 +694,7 @@
          6.5
         ],
         "stays": 0.2,
-        "text": "You tell someone, and they listen.",
+        "text": "You tell your best friend on a bench in the park. It gets dark, and neither of you leaves.",
         "confidence": "estimate",
         "sources": [
          "suppression-four-years-2012",
@@ -734,7 +734,7 @@
          -6.5
         ],
         "stays": 0.2,
-        "text": "You say you are tired. It goes on into spring.",
+        "text": "At the shop they ask if you are ill. You say you are tired. A month later you still say it.",
         "confidence": "estimate",
         "sources": [
          "suppression-four-years-2012",
@@ -761,7 +761,7 @@
          3.5
         ],
         "stays": 0.2,
-        "text": "You say nothing. After some weeks it lifts.",
+        "text": "You walk the dog up to the forest every evening. One day you notice that you are whistling.",
         "confidence": "estimate",
         "sources": [
          "suppression-four-years-2012",
@@ -798,7 +798,7 @@
          -6.5
         ],
         "stays": 0.2,
-        "text": "You say you are tired. It goes on into spring.",
+        "text": "Your parents ask if something is wrong. You say it's homework. Weeks later it is still homework.",
         "confidence": "estimate",
         "sources": [
          "suppression-four-years-2012",
@@ -825,7 +825,7 @@
          3.5
         ],
         "stays": 0.2,
-        "text": "You say nothing. After some weeks it lifts.",
+        "text": "You ride the tram to the last stop and back with your music on. After some weeks you stop needing to.",
         "confidence": "estimate",
         "sources": [
          "suppression-four-years-2012",
@@ -853,8 +853,8 @@
    "id": "work",
    "age": 26,
    "kind": "choice",
-   "title": "You could work more",
-   "situation": "You could work more hours for more pay.",
+   "title": "you could work more",
+   "situation": "Ten more hours a week, for more pay.",
    "options": [
     {
      "label": "Work more",
@@ -874,7 +874,7 @@
          -5
         ],
         "stays": 0.2,
-        "text": "The money comes, and the evenings go.",
+        "text": "You take the last bus home. There is money for the roof, and you see the garden only on Sundays.",
         "confidence": "speculative",
         "sources": [
          "german-hours-2022",
@@ -898,7 +898,7 @@
          5
         ],
         "stays": 0.2,
-        "text": "The money comes, and the work suits you.",
+        "text": "You like being the one they call. The roof gets new tiles, and you sleep well under it.",
         "confidence": "speculative",
         "sources": [
          "german-hours-2022",
@@ -932,7 +932,7 @@
          -5
         ],
         "stays": 0.2,
-        "text": "The money comes, and the evenings go.",
+        "text": "Your phone buzzes in bed. You buy a better sofa and fall asleep on it in your clothes.",
         "confidence": "speculative",
         "sources": [
          "german-hours-2022",
@@ -956,7 +956,7 @@
          5
         ],
         "stays": 0.2,
-        "text": "The money comes, and the work suits you.",
+        "text": "You like the project, and people ask for you by name. You move to a flat with a balcony.",
         "confidence": "speculative",
         "sources": [
          "german-hours-2022",
@@ -993,7 +993,7 @@
          -5
         ],
         "stays": 0.2,
-        "text": "You are home by six and count what is left before payday.",
+        "text": "You are home by five. The roof leaks for another winter, and you lie awake listening to it.",
         "confidence": "speculative",
         "sources": [
          "german-hours-2022",
@@ -1016,7 +1016,7 @@
          5
         ],
         "stays": 0.2,
-        "text": "You are home by six, and the evening is yours.",
+        "text": "You are home by five. You swim before dinner, and most evenings someone eats outside with you.",
         "confidence": "speculative",
         "sources": [
          "german-hours-2022",
@@ -1049,7 +1049,7 @@
          -5
         ],
         "stays": 0.2,
-        "text": "You are home by six and count what is left before payday.",
+        "text": "You are home by six. The rent goes up in May, and you do the sum again every evening.",
         "confidence": "speculative",
         "sources": [
          "german-hours-2022",
@@ -1072,7 +1072,7 @@
          5
         ],
         "stays": 0.2,
-        "text": "You are home by six, and the evening is yours.",
+        "text": "You are home by six. You learn to cook three things well and invite people to eat them.",
         "confidence": "speculative",
         "sources": [
          "german-hours-2022",
@@ -1096,8 +1096,8 @@
    "id": "love",
    "age": 29,
    "kind": "unsaid",
-   "title": "You fall in love",
-   "situation": "You fall in love and are not sure they feel the same.",
+   "title": "you fall in love",
+   "situation": "You're not sure they feel the same.",
    "says": 0,
    "options": [
     {
@@ -1118,7 +1118,7 @@
          -1
         ],
         "stays": 0.2,
-        "text": "You say it. They do not feel the same.",
+        "text": "You say it at the end of a wedding. They are kind about it. On Monday you meet at the bus stop.",
         "confidence": "speculative",
         "sources": [
          "suppression-four-years-2012",
@@ -1147,7 +1147,7 @@
          4
         ],
         "stays": 0.2,
-        "text": "You say it. They feel the same.",
+        "text": "You say it at the end of a wedding. They were waiting for the music to stop, to tell you the same.",
         "confidence": "speculative",
         "sources": [
          "suppression-four-years-2012",
@@ -1186,7 +1186,7 @@
          -1
         ],
         "stays": 0.2,
-        "text": "You say it. They do not feel the same.",
+        "text": "You say it outside the metro. They hug you and say they are sorry. You let two trains go.",
         "confidence": "speculative",
         "sources": [
          "suppression-four-years-2012",
@@ -1215,7 +1215,7 @@
          4
         ],
         "stays": 0.2,
-        "text": "You say it. They feel the same.",
+        "text": "You say it outside the metro. They feel the same, and you walk home across the whole city.",
         "confidence": "speculative",
         "sources": [
          "suppression-four-years-2012",
@@ -1257,7 +1257,7 @@
          -4
         ],
         "stays": 0.2,
-        "text": "You wait, and they start seeing someone else.",
+        "text": "By autumn they are with someone from the next village. You hear it in the queue at the shop.",
         "confidence": "speculative",
         "sources": [
          "suppression-four-years-2012",
@@ -1286,7 +1286,7 @@
          1
         ],
         "stays": 0.2,
-        "text": "You wait, and one evening they say it first.",
+        "text": "In August you are picking plums from the same tree, and they say it first.",
         "confidence": "speculative",
         "sources": [
          "suppression-four-years-2012",
@@ -1325,7 +1325,7 @@
          -4
         ],
         "stays": 0.2,
-        "text": "You wait, and they start seeing someone else.",
+        "text": "They start bringing someone to your Friday dinners. You move one seat down and ask how they met.",
         "confidence": "speculative",
         "sources": [
          "suppression-four-years-2012",
@@ -1354,7 +1354,7 @@
          1
         ],
         "stays": 0.2,
-        "text": "You wait, and one evening they say it first.",
+        "text": "In August the night bus is forty minutes late. Before it comes, they say it first.",
         "confidence": "speculative",
         "sources": [
          "suppression-four-years-2012",
@@ -1384,8 +1384,8 @@
    "id": "child",
    "age": 33,
    "kind": "choice",
-   "title": "Your first child",
-   "situation": "Your first child is born.",
+   "title": "your first child is born",
+   "situation": "You have hardly slept in four days.",
    "options": [
     {
      "label": "Ask for help",
@@ -1405,7 +1405,7 @@
          -5
         ],
         "stays": 0,
-        "text": "You ask, and everyone is busy that month.",
+        "text": "You ask. Everyone is working, and they all say next week. At four in the morning you walk the baby round the yard.",
         "confidence": "speculative",
         "sources": [
          "bhps-life-events-2012",
@@ -1432,7 +1432,7 @@
          5
         ],
         "stays": 0,
-        "text": "You ask, and someone comes and stays.",
+        "text": "You ask. Your partner's mother brings soup and takes the baby until noon. You sleep for five hours.",
         "confidence": "speculative",
         "sources": [
          "bhps-life-events-2012",
@@ -1469,7 +1469,7 @@
          -5
         ],
         "stays": 0,
-        "text": "You ask, and everyone is busy that month.",
+        "text": "You ask. Everyone says after the holidays. Until then it's the two of you and the washing machine at night.",
         "confidence": "speculative",
         "sources": [
          "bhps-life-events-2012",
@@ -1496,7 +1496,7 @@
          5
         ],
         "stays": 0,
-        "text": "You ask, and someone comes and stays.",
+        "text": "You ask. Your father sleeps on the sofa for a month. You hear him singing to the baby in the kitchen.",
         "confidence": "speculative",
         "sources": [
          "bhps-life-events-2012",
@@ -1536,7 +1536,7 @@
          -5
         ],
         "stays": 0,
-        "text": "You manage, on four hours of sleep.",
+        "text": "You manage. The gate stays shut, and you and your partner talk mostly about laundry.",
         "confidence": "speculative",
         "sources": [
          "bhps-life-events-2012",
@@ -1561,7 +1561,7 @@
          5
         ],
         "stays": 0,
-        "text": "You manage, and find your own way of doing it.",
+        "text": "You manage. By the third week the baby sleeps from nine to two, and the three of you have breakfast in bed.",
         "confidence": "speculative",
         "sources": [
          "bhps-life-events-2012",
@@ -1596,7 +1596,7 @@
          -5
         ],
         "stays": 0,
-        "text": "You manage, on four hours of sleep.",
+        "text": "You manage. For a month you speak only to each other, the doctor and the man who brings the shopping.",
         "confidence": "speculative",
         "sources": [
          "bhps-life-events-2012",
@@ -1621,7 +1621,7 @@
          5
         ],
         "stays": 0,
-        "text": "You manage, and find your own way of doing it.",
+        "text": "You manage. You learn which floorboard creaks, and the baby sleeps on your chest until noon.",
         "confidence": "speculative",
         "sources": [
          "bhps-life-events-2012",
@@ -1647,8 +1647,8 @@
    "id": "now",
    "age": 40,
    "kind": "setting",
-   "title": "Who are you now?",
-   "situation": "More people, or more space?",
+   "title": "the question comes back",
+   "situation": "People, or space of your own: what do you want more of from here on?",
    "options": [
     {
      "label": "More people",
@@ -1668,7 +1668,7 @@
          -4.5
         ],
         "stays": 1,
-        "text": "From 40 on, there are many people and still fewer than you want.",
+        "text": "You open the gate to everyone. They come, eat and leave, and none of them asks how you are.",
         "confidence": "speculative",
         "sources": [
          "kim-extraversion-2018",
@@ -1694,7 +1694,7 @@
          5.5
         ],
         "stays": 1,
-        "text": "From 40 on, there is nearly always someone, and you like it.",
+        "text": "You put a longer table in the yard. There is nearly always someone at it.",
         "confidence": "speculative",
         "sources": [
          "kim-extraversion-2018",
@@ -1730,7 +1730,7 @@
          -4.5
         ],
         "stays": 1,
-        "text": "From 40 on, there are many people and still fewer than you want.",
+        "text": "You say yes to every invitation. You know two hundred people, and can't think of five for your birthday.",
         "confidence": "speculative",
         "sources": [
          "kim-extraversion-2018",
@@ -1756,7 +1756,7 @@
          5.5
         ],
         "stays": 1,
-        "text": "From 40 on, there is nearly always someone, and you like it.",
+        "text": "Thursday becomes the evening people come to you. After a year they no longer ask if it's on.",
         "confidence": "speculative",
         "sources": [
          "kim-extraversion-2018",
@@ -1795,7 +1795,7 @@
          -5.5
         ],
         "stays": 1,
-        "text": "From 40 on, you never quite get the time alone you need.",
+        "text": "You put a lock on the gate. By winter people walk past without stopping. You look up at every step on the road.",
         "confidence": "speculative",
         "sources": [
          "kim-extraversion-2018",
@@ -1821,7 +1821,7 @@
          4.5
         ],
         "stays": 1,
-        "text": "From 40 on, you get your hours alone, and they do you good.",
+        "text": "You put a bench behind the house, where the road can't see it. You drink your coffee there every morning.",
         "confidence": "speculative",
         "sources": [
          "kim-extraversion-2018",
@@ -1857,7 +1857,7 @@
          -5.5
         ],
         "stays": 1,
-        "text": "From 40 on, you never quite get the time alone you need.",
+        "text": "You stop answering at weekends. The forty messages become ten, then two. You look at your phone more than before.",
         "confidence": "speculative",
         "sources": [
          "kim-extraversion-2018",
@@ -1883,7 +1883,7 @@
          4.5
         ],
         "stays": 1,
-        "text": "From 40 on, you get your hours alone, and they do you good.",
+        "text": "You stop answering at weekends. On Sunday mornings you walk through empty streets to the lake.",
         "confidence": "speculative",
         "sources": [
          "kim-extraversion-2018",
@@ -1910,8 +1910,8 @@
    "id": "chest",
    "age": 42,
    "kind": "choice",
-   "title": "Your chest hurts",
-   "situation": "Your chest hurts on the stairs.",
+   "title": "your chest hurts on the stairs",
+   "situation": "It's the third time this week.",
    "options": [
     {
      "label": "See a doctor today",
@@ -1931,7 +1931,7 @@
          -5
         ],
         "stays": 0,
-        "text": "It is your heart. You are treated late.",
+        "text": "It is your heart. The ambulance goes to the town, then on to the city. They treat you that night. For two months you hardly see your friends.",
         "confidence": "estimate",
         "sources": [
          "chest-pain-causes-2015",
@@ -1955,7 +1955,7 @@
          0
         ],
         "stays": 0,
-        "text": "It is not your heart.",
+        "text": "You wait all morning for a test that takes ten minutes. It's a muscle, from splitting firewood.",
         "confidence": "estimate",
         "sources": [
          "chest-pain-causes-2015",
@@ -1989,7 +1989,7 @@
          -4.5
         ],
         "stays": 0,
-        "text": "It is your heart. You are treated that evening.",
+        "text": "It is your heart. They treat you the same afternoon. For weeks the stairs are too much, and you hardly see your friends.",
         "confidence": "estimate",
         "sources": [
          "chest-pain-causes-2015",
@@ -2013,7 +2013,7 @@
          0
         ],
         "stays": 0,
-        "text": "It is not your heart.",
+        "text": "You wait all afternoon for a test that takes ten minutes. It's a muscle, from carrying a wardrobe.",
         "confidence": "estimate",
         "sources": [
          "chest-pain-causes-2015",
@@ -2050,7 +2050,7 @@
          -5
         ],
         "stays": 0,
-        "text": "It is your heart. You are treated late.",
+        "text": "A week later you sit down in the yard and can't get up. It is your heart. They treat you that night. For two months you get no further than the gate.",
         "confidence": "estimate",
         "sources": [
          "chest-pain-causes-2015",
@@ -2074,7 +2074,7 @@
          0
         ],
         "stays": 0,
-        "text": "It is not your heart.",
+        "text": "It goes on for some days and then stops. You never find out what it was.",
         "confidence": "estimate",
         "sources": [
          "chest-pain-causes-2015",
@@ -2108,7 +2108,7 @@
          -5
         ],
         "stays": 0,
-        "text": "It is your heart. You are treated late.",
+        "text": "A week later you sit down on the office stairs and can't get up. It is your heart. They treat you that night. For two months you miss every evening out.",
         "confidence": "estimate",
         "sources": [
          "chest-pain-causes-2015",
@@ -2132,7 +2132,7 @@
          0
         ],
         "stays": 0,
-        "text": "It is not your heart.",
+        "text": "After some days it stops. You never find out what it was.",
         "confidence": "estimate",
         "sources": [
          "chest-pain-causes-2015",
@@ -2157,8 +2157,8 @@
    "id": "father",
    "age": 47,
    "kind": "unsaid",
-   "title": "Your father is getting old",
-   "situation": "Your father is getting old, and you have never told him what he means to you.",
+   "title": "your father is getting old",
+   "situation": "You have never told him what he means to you.",
    "says": 0,
    "options": [
     {
@@ -2179,7 +2179,7 @@
          -3.5
         ],
         "stays": 0.2,
-        "text": "You tell him, and he asks if you are ill.",
+        "text": "You say it in his car, on the way to town. He asks if you are ill, and turns up the heating.",
         "confidence": "estimate",
         "sources": [
          "suppression-four-years-2012",
@@ -2208,7 +2208,7 @@
          6.5
         ],
         "stays": 0.2,
-        "text": "You tell him. He nods, and holds on to your arm.",
+        "text": "You say it in his car, on the way to town. He says 'you too', and on the way back he takes the long road.",
         "confidence": "estimate",
         "sources": [
          "suppression-four-years-2012",
@@ -2247,7 +2247,7 @@
          -3.5
         ],
         "stays": 0.2,
-        "text": "You tell him, and he asks if you are ill.",
+        "text": "You say it over coffee in his kitchen. He turns up the radio and asks about your car.",
         "confidence": "estimate",
         "sources": [
          "suppression-four-years-2012",
@@ -2276,7 +2276,7 @@
          6.5
         ],
         "stays": 0.2,
-        "text": "You tell him. He nods, and holds on to your arm.",
+        "text": "You say it over coffee in his kitchen. He folds his napkin and says he knew, and you both laugh.",
         "confidence": "estimate",
         "sources": [
          "suppression-four-years-2012",
@@ -2318,7 +2318,7 @@
          -6.5
         ],
         "stays": 0.2,
-        "text": "You leave it, and it is there at every visit.",
+        "text": "You mend his fence and talk about the rain. On the way home you say it aloud, alone in the car.",
         "confidence": "estimate",
         "sources": [
          "suppression-four-years-2012",
@@ -2347,7 +2347,7 @@
          3.5
         ],
         "stays": 0.2,
-        "text": "You leave it, and repair his fence together.",
+        "text": "You mend his fence and talk about the rain. He holds the posts and you hammer, until it gets dark.",
         "confidence": "estimate",
         "sources": [
          "suppression-four-years-2012",
@@ -2386,7 +2386,7 @@
          -6.5
         ],
         "stays": 0.2,
-        "text": "You leave it, and it is there at every visit.",
+        "text": "You bring his shopping and stay ten minutes with your coat on. He asks if there was something else. You say no.",
         "confidence": "estimate",
         "sources": [
          "suppression-four-years-2012",
@@ -2415,7 +2415,7 @@
          3.5
         ],
         "stays": 0.2,
-        "text": "You leave it, and repair his fence together.",
+        "text": "You watch the match with him every Sunday. He falls asleep in the second half, and you turn the sound down.",
         "confidence": "estimate",
         "sources": [
          "suppression-four-years-2012",
@@ -2445,8 +2445,8 @@
    "id": "friend",
    "age": 51,
    "kind": "unsaid",
-   "title": "A lie",
-   "situation": "A close friend lies to you.",
+   "title": "a close friend lies to you",
+   "situation": "It costs you money, and you hear the truth from someone else.",
    "says": 0,
    "options": [
     {
@@ -2467,7 +2467,7 @@
          -5
         ],
         "stays": 0.2,
-        "text": "You tell them. They call less after that.",
+        "text": "You tell them on the road. They deny it, and from then on they cross the road when they see you.",
         "confidence": "speculative",
         "sources": [
          "confronting-2024",
@@ -2489,7 +2489,7 @@
          5
         ],
         "stays": 0.2,
-        "text": "You tell them. It is an awkward evening, and then it is over.",
+        "text": "You tell them on the road. They go red and say it's true. On Saturday they come by with half of the money.",
         "confidence": "speculative",
         "sources": [
          "confronting-2024",
@@ -2521,7 +2521,7 @@
          -5
         ],
         "stays": 0.2,
-        "text": "You tell them. They call less after that.",
+        "text": "You tell them over coffee. They say it isn't true and leave. By spring they have stopped calling.",
         "confidence": "speculative",
         "sources": [
          "confronting-2024",
@@ -2543,7 +2543,7 @@
          5
         ],
         "stays": 0.2,
-        "text": "You tell them. It is an awkward evening, and then it is over.",
+        "text": "You tell them over coffee. They look at the table and say it's true. The week after, they call, and you pick up.",
         "confidence": "speculative",
         "sources": [
          "confronting-2024",
@@ -2578,7 +2578,7 @@
          -5
         ],
         "stays": 0.2,
-        "text": "You say nothing, and check what they tell you from then on.",
+        "text": "You say nothing. You sit at the same table at every wedding and check each word they say.",
         "confidence": "speculative",
         "sources": [
          "confronting-2024",
@@ -2600,7 +2600,7 @@
          5
         ],
         "stays": 0.2,
-        "text": "You say nothing, and by summer you hardly think of it.",
+        "text": "You say nothing. By summer you lend them your ladder and don't think about the money.",
         "confidence": "speculative",
         "sources": [
          "confronting-2024",
@@ -2632,7 +2632,7 @@
          -5
         ],
         "stays": 0.2,
-        "text": "You say nothing, and check what they tell you from then on.",
+        "text": "You say nothing. When you eat out together you check the bill twice, and you meet less and less.",
         "confidence": "speculative",
         "sources": [
          "confronting-2024",
@@ -2654,7 +2654,7 @@
          5
         ],
         "stays": 0.2,
-        "text": "You say nothing, and by summer you hardly think of it.",
+        "text": "You say nothing. After a few months you are laughing at the same films again.",
         "confidence": "speculative",
         "sources": [
          "confronting-2024",
@@ -2677,8 +2677,8 @@
    "id": "partner",
    "age": 68,
    "kind": "choice",
-   "title": "Your partner dies",
-   "situation": "Your partner dies.",
+   "title": "your partner dies",
+   "situation": "There are still two cups on the table.",
    "options": [
     {
      "label": "Let people in",
@@ -2698,7 +2698,7 @@
          -13
         ],
         "stays": 0.7,
-        "text": "People come by, and the evenings stay long.",
+        "text": "Someone sits with you every evening. When they leave, you set out two plates and put one back.",
         "confidence": "estimate",
         "sources": [
          "bhps-life-events-2012",
@@ -2724,7 +2724,7 @@
          -3
         ],
         "stays": 0,
-        "text": "People come by, and some evenings you forget to look at the clock.",
+        "text": "Someone brings dinner and stays. Some nights you don't sleep. In spring you plant beans together, in crooked rows.",
         "confidence": "estimate",
         "sources": [
          "bhps-life-events-2012",
@@ -2760,7 +2760,7 @@
          -13
         ],
         "stays": 0.7,
-        "text": "People come by, and the evenings stay long.",
+        "text": "Friends come most evenings. When they leave, you sit down in your chair, and at midnight you are still in it.",
         "confidence": "estimate",
         "sources": [
          "bhps-life-events-2012",
@@ -2786,7 +2786,7 @@
          -3
         ],
         "stays": 0,
-        "text": "People come by, and some evenings you forget to look at the clock.",
+        "text": "The neighbour from the second floor brings dinner. Some days you can't eat it. By spring you take turns cooking.",
         "confidence": "estimate",
         "sources": [
          "bhps-life-events-2012",
@@ -2825,7 +2825,7 @@
          -14.5
         ],
         "stays": 0.7,
-        "text": "You keep the door closed, and winter is long.",
+        "text": "You don't open the gate. The food they leave there is still in its pots in the evening.",
         "confidence": "estimate",
         "sources": [
          "bhps-life-events-2012",
@@ -2851,7 +2851,7 @@
          -4.5
         ],
         "stays": 0,
-        "text": "You keep the door closed until you are ready to open it.",
+        "text": "You don't open the gate until Easter. Then you sweep the yard and wave to whoever passes.",
         "confidence": "estimate",
         "sources": [
          "bhps-life-events-2012",
@@ -2887,7 +2887,7 @@
          -14.5
         ],
         "stays": 0.7,
-        "text": "You keep the door closed, and winter is long.",
+        "text": "You don't answer the bell. The notes your friends push under the door lie in the hall for weeks.",
         "confidence": "estimate",
         "sources": [
          "bhps-life-events-2012",
@@ -2913,7 +2913,7 @@
          -4.5
         ],
         "stays": 0,
-        "text": "You keep the door closed until you are ready to open it.",
+        "text": "You don't answer the bell. You go through the photographs, one box a week. After the last box you call people back.",
         "confidence": "estimate",
         "sources": [
          "bhps-life-events-2012",
