@@ -14,7 +14,7 @@ import { againFrom, getSession, lookAt, nextYear, updateSession } from '../../li
 import { beforeYear } from '../../life/choices';
 import type { Choices, LifeView, Matter } from '../../life/types';
 import type { Insets } from '../../scene/props';
-import { AskSheet, NOT_SAVED } from '../AskSheet';
+import { AskSheet } from '../AskSheet';
 import { LEVEL_NAMES } from '../labels';
 import { useMedia } from '../media';
 import { Events } from './Events';
@@ -22,6 +22,7 @@ import { CityWay } from './CityView';
 import type { ScreenProps, Shown } from './Game';
 import { LifeSheet, rem, type SheetControl } from './LifeSheet';
 import { MapCard } from './MapCard';
+import { GoneForGood, NumbersChanged, SaveLife } from './SaveLife';
 import { Suggestions } from './Suggestions';
 import { sinceStart, whoYouAre } from './lifeWords';
 import { meterRefs } from './meterRefs';
@@ -258,6 +259,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
           <>
             <section aria-labelledby="year-what">
               <h2 className="game__h2" id="year-what">{shown === FIRST_YEAR ? 'This is you' : 'What happened'}</h2>
+              <NumbersChanged simId={simId} />
               {shown === FIRST_YEAR ? (
                 <>
                   <p className="year__who">{whoYouAre(view)}</p>
@@ -301,6 +303,8 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
               )
             )}
 
+            <SaveLife simId={simId} />
+
             <CityNews sim={sim} simId={simId} future={future} year={shown} />
             <p className="game__small year__foot">
               A possible life, not a prediction or advice. <Link to={`/sim/${simId}/about`}>How this works</Link>
@@ -311,7 +315,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
 
       {asked && (
         <AskSheet what={`Start again from ${shown}`} onGo={startAgain} onClose={() => setAsked(false)}>
-          <Again year={shown} until={year} choices={choices} notes={notes} views={(y) => records[Math.min(y, year) - FIRST_YEAR].view} />
+          <Again simId={simId} year={shown} until={year} choices={choices} notes={notes} views={(y) => records[Math.min(y, year) - FIRST_YEAR].view} />
         </AskSheet>
       )}
     </>
@@ -375,6 +379,7 @@ function CityNews({ sim, simId, future, year }: { sim: SimulationData; simId: st
 }
 
 type AgainProps = {
+  simId: string;
   year: Year;
   /** The year being lived. After a replay, choices and notes of later years still wait for theirs. */
   until: Year;
@@ -385,7 +390,7 @@ type AgainProps = {
 };
 
 /** What is lost by starting again: all that was chosen or written from that year on. */
-function Again({ year, until, choices, notes, views }: AgainProps) {
+function Again({ simId, year, until, choices, notes, views }: AgainProps) {
   const lost = YEARS.filter((y) => y >= year && (choices[y] || notes[y]));
   return (
     <>
@@ -403,7 +408,7 @@ function Again({ year, until, choices, notes, views }: AgainProps) {
               </li>
             ))}
           </ul>
-          <p>{NOT_SAVED}</p>
+          <GoneForGood simId={simId} />
         </>
       )}
     </>

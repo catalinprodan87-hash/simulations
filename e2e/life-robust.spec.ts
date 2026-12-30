@@ -64,10 +64,10 @@ test('the background worker does not load: the page counts the 100 lives itself'
   await expect(year(page)).toHaveText(/^2037/);
 });
 
-test('nothing entered is stored or sent, and what an older or broken save left behind does no harm', async ({ page, baseURL }) => {
+test('nothing entered is stored or sent unless asked for, and what an older or broken save left behind does no harm', async ({ page, baseURL }) => {
   const errors = watchErrors(page);
   await without3d(page);
-  // The game keeps nothing on the device. Whatever stands there under a likely name is not read and not changed.
+  // The game keeps nothing on the device until asked (life-saved.spec.ts). Whatever stands there under a likely name is not read and not changed.
   const left = { life: '{"stage":"end","year":1999', session: '{"life":null,"choices":{"2050":"fly"}}', 'mankind-2040': 'undefined', 'simulations.life': '[]' };
   await page.addInitScript((left) => {
     for (const store of [localStorage, sessionStorage]) for (const [k, v] of Object.entries(left)) store.setItem(k, v);

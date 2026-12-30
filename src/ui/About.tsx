@@ -243,7 +243,16 @@ function Honest({ id, data }: { id: string; data: SimulationData }) {
             each real year arrives.
           </p>
         </li>
-        <li><p>Your 2040 runs entirely in your browser: nothing you enter is stored or sent.</p></li>
+        <li><p>Your 2040 runs entirely in your browser: nothing you enter is sent anywhere.</p></li>
+        <li>
+          <p>
+            A life is kept on your device only if you press “Save this life on this device”. Then one life is kept in this browser’s
+            storage for this site: your answers, including health and family if you gave them, your changes and words, names, the
+            future, the year and when it was saved. Each later change is saved by itself. Anyone using this browser can open it. “Forget
+            the saved life” removes it, in the game, on its first page or on the simulation’s page; clearing this site’s data in the
+            browser removes it too.
+          </p>
+        </li>
         <li>
           <p>
             Read aloud uses the voices your browser offers. Some of them work online, so the story text is sent to the browser’s maker to be

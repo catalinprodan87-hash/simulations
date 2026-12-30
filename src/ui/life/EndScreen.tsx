@@ -23,6 +23,7 @@ import { MapCard } from './MapCard';
 import { RESULTS, amongTheHundred, inShort, inTheHome, quietYears, sinceStart, whoYouAre, withAndWithout, type Place } from './lifeWords';
 import { meterRefs } from './meterRefs';
 import { livesIn } from './places';
+import { NumbersChanged, SaveLife } from './SaveLife';
 
 type Waiting = { hundred?: Hundred; failed: boolean };
 
@@ -76,6 +77,7 @@ export function EndScreen(props: ScreenProps) {
         <p className="end__world">
           This was {mine.title}. A possible life, not a prediction or advice. <Link to={`/sim/${simId}/about`}>How this works</Link>
         </p>
+        <NumbersChanged simId={simId} />
         <CityWay view={now} without={other} onCity={onCity} />
 
         <Part id="end-last" title={`What happened in ${LAST_YEAR}`}>
@@ -113,6 +115,8 @@ export function EndScreen(props: ScreenProps) {
           <Story records={records} choices={choices} notes={notes} onYear={(y) => lookAt(simId, y)} />
         </Part>
 
+        <SaveLife simId={simId} className="end__part" />
+
         <Part id="end-next" title="What next?">
           <div className="end__next">
             <button type="button" className="game__go" onClick={() => replayLife(simId, { ...life, seed: newSeed() }, future)}>
@@ -134,7 +138,7 @@ export function EndScreen(props: ScreenProps) {
         </Part>
       </div>
 
-      {asked && <NewLifeSheet session={session} onStart={() => clearSession(simId)} onClose={() => setAsked(false)} />}
+      {asked && <NewLifeSheet simId={simId} session={session} onStart={() => clearSession(simId)} onClose={() => setAsked(false)} />}
 
       {opened && (
         <Sheet title={`On the map in ${LAST_YEAR}`} onClose={onClose}>

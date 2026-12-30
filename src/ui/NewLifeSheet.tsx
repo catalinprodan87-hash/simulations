@@ -1,8 +1,13 @@
 /* The question before a whole life is lost. */
+import { hasSaved, isSaving } from '../life/saved';
 import type { LifeSession } from '../life/session';
 import { AskSheet, NOT_SAVED } from './AskSheet';
 
-export function NewLifeSheet({ session, onStart, onClose }: { session: LifeSession; onStart: () => void; onClose: () => void }) {
+type Props = { simId: string; session: LifeSession; onStart: () => void; onClose: () => void };
+
+export function NewLifeSheet({ simId, session, onStart, onClose }: Props) {
+  // Starting a new life never touches what is saved: it says whether this life is there, and what stays.
+  const kept = isSaving(simId) && !session.saveFailed;
   const changes = Object.keys(session.choices).length;
   const lost = [
     'your character',
@@ -12,7 +17,17 @@ export function NewLifeSheet({ session, onStart, onClose }: { session: LifeSessi
   ];
   return (
     <AskSheet what="Start a new life" onGo={onStart} onClose={onClose}>
-      <p>You will lose this life: {lost.slice(0, -1).join(', ')} and {lost[lost.length - 1]}. {NOT_SAVED}</p>
+      {kept ? (
+        <p>This life is saved on this device. It stays there, and you can go on with it, until you save another one or forget it.</p>
+      ) : (
+        <>
+          <p>
+            You will lose this life: {lost.slice(0, -1).join(', ')} and {lost[lost.length - 1]}.{' '}
+            {session.saveFailed ? 'As it is now it is not saved, so it cannot be brought back.' : NOT_SAVED}
+          </p>
+          {hasSaved(simId) && <p>The life saved on this device stays there until you save another one or forget it.</p>}
+        </>
+      )}
     </AskSheet>
   );
 }
