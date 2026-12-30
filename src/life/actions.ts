@@ -3,6 +3,7 @@ import { FIRST_YEAR, type Year } from '../data/years';
 import { KIND_WORDS, whyNot } from './engine/act';
 import { conceiveId, illnessId } from './engine/chances';
 import { levelIn } from './engine/growth';
+import { careHoursId } from './engine/money';
 import { stateAt } from './engine/run';
 import { homeSize, usualPrice, usualRent } from './homes';
 import { describe } from './meters';
@@ -132,8 +133,11 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
       return said(`About ${eur(n('act.back.cost'))}${view.work.status === 'working' ? ', and your job there' : ''}.`, 'act.back.cost', 'act.back.pay', 'jobFind.year');
     case 'hobby':
       return said(`About ${eur(n('act.hobby.cost'))} and ${plain(n('act.hobby.hours'))} hours a week of your free time for a year; ${outOf('act.hobby.keepsUp')} keep it up.`, 'act.hobby.cost', 'act.hobby.hours', 'act.hobby.keepsUp');
-    case 'care':
-      return said(`About ${plain(n('act.care.hours'))} hours a week in the middle, for as long as your ${needsHelp(view)} lives and you live here; one in ten people give ${plain(ctx.numbers['act.care.hours'].high)} or more.`, 'act.care.hours', 'act.care.family');
+    case 'care': {
+      const works = view.work.status === 'working';
+      const hours = careHoursId(works);
+      return said(`About ${plain(n(hours))} hours a week in the middle, for as long as your ${needsHelp(view)} lives and you live here; one in ten people give ${plain(ctx.numbers[hours].high)} or more.${works ? ` ${outOf('act.care.stopsWork')} with a job stop working because of it.` : ''}`, hours, ...(works ? (['act.care.stopsWork'] as const) : []));
+    }
     case 'payCare': {
       const now = n('act.payCare.cost') * levelIn(ctx, view.year - FIRST_YEAR);
       return { text: `About ${eur(now)} a month in the middle, after your ${needsHelp(view)}'s own pension, for as long as they live; it follows pay in the city.`, refs: [...numbers('act.payCare.cost'), ...city('gdpPerPerson')] };
@@ -250,8 +254,8 @@ export function actionWhy(id: ActionId, view: LifeView, ctx: LifeContext, year: 
       return said(`${describe('home', view).detail}.`, numbers(`rent.${place}`, 'cost.energy'), city('avgRentEur'));
     case 'moveOut': {
       // Without the children's part: those costs go on after a move. A budget lowers both parts alike.
-      const { living, maintenanceOut = 0, helpPaid = 0, childrenCost = 0 } = view.money;
-      const cost = living - maintenanceOut - helpPaid - childrenCost;
+      const { living, maintenanceOut = 0, helpPaid = 0, childrenCost = 0, studyCost = 0 } = view.money;
+      const cost = living - maintenanceOut - helpPaid - childrenCost - studyCost;
       return said(`Living with your parents costs you about ${eur(cost)} a month.`, numbers('cost.withParents'));
     }
     case 'insulate':

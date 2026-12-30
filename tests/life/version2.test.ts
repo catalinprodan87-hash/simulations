@@ -4,8 +4,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { FUTURE_IDS, type FutureId } from '../../src/data/years';
 import { hundred, liveTo, tryAction } from '../../src/life/engine';
+import type { LifeNumber } from '../../src/data/schema';
 import type { ActionId, LifeNumberId } from '../../src/life/numbers';
-import type { Character, Choices, CityWorld, LifeContext, LifeNumber, YearRecord } from '../../src/life/types';
+import type { Character, Choices, CityWorld, LifeContext, YearRecord } from '../../src/life/types';
 import { TEST_VALUES } from './testNumbers';
 
 type Three = [number, number, number];

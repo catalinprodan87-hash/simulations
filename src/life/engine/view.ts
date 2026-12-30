@@ -15,7 +15,7 @@ export function start(run: Run): State {
   const partnerAge = c.partner ? (c.partnerAge ?? usualPartnerAge(run, c.age)) : 0;
   // Numbered from the oldest to the youngest, as they came into the family; the list keeps the order of the answers.
   const order = c.children.map((_, k) => k).sort((a, b) => c.children[b] - c.children[a]);
-  const children = c.children.map((age, k): Kid => ({ n: order.indexOf(k) + 1, born: 0, age, ours: c.partner, ex: 0, there: false }));
+  const children = c.children.map((age, k): Kid => ({ n: order.indexOf(k) + 1, born: 0, age, ours: c.partner, ex: 0, owed: false, there: false }));
   const s: State = {
     i: 0,
     age: c.age,
@@ -84,7 +84,7 @@ export function start(run: Run): State {
     together: false,
     budget: false,
     insulated: false,
-    gain: { together: 0, club: 0, hobby: 0, course: 0, care: 0 },
+    gain: { together: 0, club: 0, hobby: 0, course: 0 },
     onceHours: 0,
     oneOff: 0,
     dealFees: 0,
@@ -126,7 +126,7 @@ function levels(run: Run, s: State, costs: number): LifeView['levels'] {
   const awayFade = (1 - n('level.fade') / 100) ** Math.max(0, s.yearsAbroad - 1);
   return {
     family: level(
-      n('family.start') + (s.partner ? n('family.partner') : 0) + Math.min(2, childrenAtHome(s)) * n('family.child') + (s.abroad ? n('family.abroad') : 0) + s.gain.together + s.gain.care,
+      n('family.start') + (s.partner ? n('family.partner') : 0) + Math.min(2, childrenAtHome(s)) * n('family.child') + (s.abroad ? n('family.abroad') : 0) + s.gain.together,
     ),
     // The loss of the first years abroad fades.
     friends: level(
@@ -154,9 +154,10 @@ const parts = (m: Money): Partial<LifeView['money']> =>
       maintenanceIn: m.maintenance,
       parentsHelp: m.support - m.maintenance,
       letting: m.letting,
-      maintenanceOut: m.living - m.basics - m.help,
+      maintenanceOut: m.living - m.basics - m.help - m.study,
       helpPaid: m.help,
       childrenCost: m.children,
+      studyCost: m.study,
     }).filter(([, v]) => Math.abs(v) > 1e-9),
   );
 

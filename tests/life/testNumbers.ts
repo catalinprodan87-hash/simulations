@@ -41,11 +41,12 @@ export const TEST_VALUES: Record<LifeNumberId, [number, number, number]> = {
   'act.side.cost': [1000, 2500, 6000], 'act.side.hours': [8, 12, 18], 'act.side.closes': [10, 15, 22], 'act.side.income': [-40, 120, 500],
   'act.hobby.cost': [250, 450, 800], 'act.hobby.hours': [2, 3, 5], 'act.hobby.keepsUp': [40, 55, 70], 'act.hobby.learning': [2, 6, 11],
   'act.abroad.cost': [1500, 2800, 5000], 'act.abroad.job': [40, 45, 55], 'act.abroad.typicalPay': [1700, 2100, 2500], 'act.abroad.payGrowth': [0, 0.3, 0.8], 'act.abroad.payPass': [30, 50, 70], 'act.abroad.paySpread': [-25, 0, 35], 'act.abroad.living': [1.3, 1.5, 1.7], 'act.abroad.rent': [0.9, 1.3, 1.9], 'act.abroad.letFlat': [20, 45, 65], 'act.abroad.returns': [3, 6, 10], 'act.back.cost': [600, 1500, 3000], 'act.back.pay': [-8, 4, 16],
+  'separation.pays': [20, 50, 80],
   'partner.olderMan': [2, 3, 4],
-  'grown.study': [45, 55, 65], 'grown.studyYears': [1, 4, 6], 'grown.studyCost': [45, 60, 80], 'grown.homeCost': [-30, 10, 35], 'grown.work19to24': [70, 78, 84], 'grown.work25to29': [82, 88, 93], 'grown.abroad': [0.8, 1.5, 2.5],
+  'grown.study': [45, 55, 65], 'grown.studyYears': [1, 4, 6], 'grown.studyCost': [45, 60, 80], 'grown.studyCostAway': [80, 105, 140], 'grown.homeCost': [-30, 10, 35], 'grown.work19to24': [70, 78, 84], 'grown.work25to29': [82, 88, 93], 'grown.abroad': [0.8, 1.5, 2.5],
   'grown.leave19to24': [4, 7, 11], 'grown.leave25to29': [9, 14, 20], 'grown.leave30plus': [5, 9, 14],
   'help.now65to74': [4, 7, 10], 'help.now75to84': [13, 18, 24], 'help.now85plus': [35, 42, 52], 'help.dies': [1.8, 2.4, 3], 'help.given': [20, 32, 45],
-  'act.care.hours': [8, 14, 25], 'act.care.family': [-4, 2, 6], 'act.payCare.cost': [250, 450, 900],
+  'act.care.hoursJob': [3, 10, 24], 'act.care.hoursNoJob': [5, 18, 40], 'act.care.stopsWork': [1, 5, 10], 'act.payCare.cost': [0, 450, 900],
 };
 
 /** No chance events at all: what is left is the arithmetic. */

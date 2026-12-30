@@ -39,18 +39,19 @@ export const REMOTE_KINDS: readonly WorkKind[] = ['office', 'tech', 'public', 'e
 
 /**
  * A child under 19. `n`: the number in their id. `born`: the year (index) in which they entered this life, 0 for the children of 2026.
- * `ex`: pay of the other parent when they live apart and pay towards this child, else 0. `ours`: shared with today's partner.
+ * `ex`: pay of the other parent when they live apart and pay maintenance for this child, else 0. `owed`: the reader pays it for them.
+ * `ours`: shared with today's partner.
  * `there`: lives abroad while not in the reader's home.
  */
-export type Kid = { n: number; born: number; age: number; ours: boolean; ex: number; there: boolean };
+export type Kid = { n: number; born: number; age: number; ours: boolean; ex: number; owed: boolean; there: boolean };
 
 /**
- * A child of 19 or over. `until`: the age at which their studies end. `luck`: compared with the share of their age who have work, one
- * number for their whole life. `adds`: what they add to the costs at home while they work, as a share of the first adult's. `paid`: the
- * reader pays maintenance for them while they study. `assumed`: what they do was drawn for 2026, not lived.
+ * A child of 19 or over. `until`: the age at which their studies end. `studied`: they have ended them. `luck`: compared with the share who
+ * have work, one number for their whole life. `adds`: what they add to the costs at home while they work, as a share of the first adult's.
+ * `other`: they come from the other parent's home, not the reader's. `assumed`: what they do was drawn for 2026, not lived.
  */
 export type Grown = Kid & {
-  lives: 'withYou' | 'otherParent' | 'own'; does: 'student' | 'working' | 'out'; until: number; luck: number; adds: number; paid: boolean; assumed: boolean;
+  lives: 'withYou' | 'otherParent' | 'own'; does: 'student' | 'working' | 'out'; until: number; studied: boolean; luck: number; adds: number; other: boolean; assumed: boolean;
 };
 /** Children of an age and occupation for whom a parent living apart pays. */
 export const paidFor = (g: Pick<Grown, 'age' | 'does'>) => g.does === 'student' && g.age < STUDY_PAID_UNTIL;
@@ -162,7 +163,7 @@ export type State = {
   budget: boolean;
   insulated: boolean;
   /** Gains in closeness and learning. They fade when what brought them has ended. */
-  gain: { together: number; club: number; hobby: number; course: number; care: number };
+  gain: { together: number; club: number; hobby: number; course: number };
   /** Hours a week that only this year took. */
   onceHours: number;
   /** One-off costs of the year that come out of the year's money, then out of savings. */
@@ -222,8 +223,11 @@ export function luckFor(run: Run, key: string, i: number, p: number): number {
 }
 export const below = (u: number, p: number) => (u < p ? u : Math.min(p * (1 - 1e-12), (p * (u - p)) / (1 - p)));
 
-/** `payPlace`: where their first pay lies among people in that work. `partnerAbroadPay`: where a partner's pay lies in western Europe. */
-export type OnceKey = 'payPlace' | 'partnerAbroadPay';
+/**
+ * `payPlace`: where their first pay lies among people in that work. `partnerAbroadPay`: where a partner's pay lies in western Europe.
+ * `careHours`: where the time they give a parent lies among people with a job, or among people without one.
+ */
+export type OnceKey = 'payPlace' | 'partnerAbroadPay' | 'careHours';
 
 /**
  * `known`: what the reader's life has already shown (`Run.seen` of that life). A life that goes on from there is the same person with
@@ -276,6 +280,9 @@ export function usualPartnerAge(run: Run, age: number): number {
 export const motherAge = (run: Run, s: State) => byGender(run.c.gender, s.age, s.partnerAge);
 /** The age of a couple, for numbers that are published for couples: the average of the two. */
 export const coupleAge = (s: State) => (s.age + s.partnerAge) / 2;
+
+/** Children who study and have left the reader's home: the reader pays for them all the same. */
+export const studiesAway = (g: Grown) => g.does === 'student' && g.lives === 'own' && !g.other;
 
 /** Children of any age who live with the reader. */
 export function childrenAtHome(s: State): number {

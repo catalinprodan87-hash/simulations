@@ -169,7 +169,7 @@ function afterOf({ event, year }: AndIf, lives: Two[], healthKnown: boolean): If
       const worked = lives.some((l) => l.before.work.status === 'working');
       if (worked) fact('You stop working because of the illness.', ['illness.stopWork'], (l) => l.before.work.status === 'working' && l.at.work.status === 'out' && l.at.work.chance === 0);
       // Without an answer about their health the risk of dying holds ill and well together, and falling ill does not move it.
-      if (healthKnown && year < LAST_YEAR) fact(`You die before ${LAST_YEAR}.`, ['illness.diesUnder65', 'illness.dies65plus'].filter((id): id is LifeNumberId => numbers(id as LifeNumberId).length > 0), (l) => !last(l.with), (l) => !last(l.without));
+      if (healthKnown && year < LAST_YEAR) fact(`You die before ${LAST_YEAR}.`, ['death.illUnder65', 'death.ill65plus'], (l) => !last(l.with), (l) => !last(l.without));
       break;
     }
     case 'partnerIll':
@@ -178,6 +178,7 @@ function afterOf({ event, year }: AndIf, lives: Two[], healthKnown: boolean): If
     case 'parentNeedsHelp': {
       const lived = (views: LifeView[], id: PersonId | undefined) => views.at(-1)!.people.some((p) => p.id === id);
       fact('You give the help yourself.', ['help.given'], (l) => l.at.people.find((p) => p.id === l.force.who)?.needsHelp === 'you');
+      if (lives.some((l) => l.before.work.status === 'working')) fact('You stop working because of the care.', ['help.given', 'act.care.stopsWork'], (l) => l.before.work.status === 'working' && l.at.work.status === 'out' && l.without[0].work.status === 'working');
       if (year < LAST_YEAR) fact(`The parent who needs the help dies before ${LAST_YEAR}.`, ['help.dies'], (l) => !lived(l.with, l.force.who), (l) => !lived(l.without, l.force.who));
       break;
     }

@@ -5,8 +5,8 @@ import { WORK_KINDS, type Ref, type WorkKind } from '../types';
 import { about, city, eur, isShort, monthly, numbers, plain } from '../words';
 import { LAST_BIRTH } from './chances';
 import { luckyKind, payLevel } from './growth';
-import { careCost, familySize, freeHours, moneyOf, next, owns, paymentFor, priceIn, rentIn, usedFree } from './money';
-import { giveCare, payForCare, renew, stopCaring } from './people';
+import { careCost, careHours, careHoursId, familySize, freeHours, moneyOf, next, owns, paymentFor, priceIn, rentIn, usedFree } from './money';
+import { giveCare, payForCare, stopCaring } from './people';
 import { AGAIN_AFTER, PARENTS, REMOTE_KINDS, childrenAtHome, motherAge, toHelp, type Events, type Run, type State } from './state';
 
 export const KIND_WORDS: Record<WorkKind, string> = {
@@ -28,7 +28,7 @@ const COSTS: Partial<Record<ActionId, LifeNumberId>> = {
 /** Hours a week an action takes. A course, a side business and helping a parent make free time less; the others are a use of it. */
 const HOURS: Partial<Record<ActionId, LifeNumberId>> = {
   course: 'act.course.hours', together: 'act.together.hours', club: 'act.club.hours', sport: 'act.sport.hours',
-  side: 'act.side.hours', hobby: 'act.hobby.hours', care: 'act.care.hours',
+  side: 'act.side.hours', hobby: 'act.hobby.hours',
 };
 /** Only for the year in which they begin: helping a parent counts from its start (see `freeHours`). */
 const lessFree = (id: ActionId) => id === 'course' || id === 'side';
@@ -168,6 +168,9 @@ function moveTo(run: Run, s: State, to: PlaceId, { sale, buy: plan }: Deal, ev: 
 export const saferKinds = (run: Run, s: State): WorkKind[] =>
   WORK_KINDS.filter((k) => s.kind && run.n(`exposure.${k}`) < run.n(`exposure.${s.kind}`));
 
+/** Doing something again renews its gain instead of adding to it. */
+const renew = (now: number, gain: number) => (Math.abs(gain) > Math.abs(now) ? gain : now);
+
 const NEEDS_JOB = 'You need a job first.';
 const wait = (since: number, s: State) => s.i - since < AGAIN_AFTER;
 
@@ -180,7 +183,7 @@ export function whyNot(run: Run, s: State, id: ActionId): No | null {
   if (run.ctx.dropped.has(id)) return { text: 'There is no usable data for this choice, so it is not calculated.', refs: [] };
   const own = whyNotOwn(run, s, id);
   if (own) return typeof own === 'string' ? { text: own, refs: [] } : own;
-  const hours = HOURS[id];
+  const hours = id === 'care' ? careHoursId(s.status === 'working') : HOURS[id];
   if (hours) {
     const free = Math.max(0, freeHours(run, s, s.i) - usedFree(run, s));
     if (free < run.n(hours)) {
@@ -548,7 +551,7 @@ export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = d
         'act.abroad.cost', 'act.abroad.job', 'act.abroad.typicalPay', 'pay.countryAverage', 'act.abroad.payPass', 'act.abroad.paySpread', 'act.abroad.living', 'act.abroad.rent', ...(owns(s) ? (['act.abroad.letFlat'] as const) : []),
       );
       if (helpedUntilNow.length > 0) {
-        ev?.push({ kind: 'parentNeedsHelp', turning: false, text: `You no longer help ${helpedUntilNow.map((who) => `your ${who}`).join(' and ')} every day, because you live abroad.`, refs: numbers('act.care.hours'), who: helpedUntilNow });
+        ev?.push({ kind: 'parentNeedsHelp', turning: false, text: `You no longer help ${helpedUntilNow.map((who) => `your ${who}`).join(' and ')} every day, because you live abroad.`, refs: [], who: helpedUntilNow });
       }
       return 'worked';
     }
@@ -561,10 +564,16 @@ export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = d
     case 'care':
     case 'payCare': {
       const who = toHelp(s)!;
-      if (id === 'care') giveCare(run, s, who);
-      else payForCare(s, who);
-      const text = id === 'care' ? `You help your ${who} every day, about ${plain(run.own('act.care.hours'))} hours a week.` : `You pay for daily help for your ${who}, about ${eur(careCost(run, s))} a month.`;
-      ev?.push({ kind: 'action', turning: false, text, refs: numbers(...(id === 'care' ? (['act.care.hours', 'act.care.family'] as const) : (['act.payCare.cost'] as const))), who: [who] });
+      const works = s.status === 'working';
+      const stops = id === 'care' && giveCare(run, s, who);
+      if (id === 'payCare') payForCare(s, who);
+      const cost = careCost(run, s);
+      const text =
+        id === 'care' ? `You help your ${who} every day, about ${plain(careHours(run, works && !stops))} hours a week.`
+        : cost < 2.5 ? `You arrange daily help for your ${who}, and it costs you nothing.`
+        : `You pay for daily help for your ${who}, about ${eur(cost)} a month.`;
+      ev?.push({ kind: 'action', turning: false, text, refs: numbers(id === 'care' ? careHoursId(works && !stops) : 'act.payCare.cost'), who: [who] });
+      if (stops) ev?.push({ kind: 'stoppedWork', turning: true, text: `You stop working because of the care for your ${who}.`, refs: numbers('act.care.stopsWork'), who: [who] });
       return 'worked';
     }
   }
