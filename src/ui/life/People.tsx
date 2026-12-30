@@ -7,9 +7,10 @@ type Props = {
   records: YearRecord[];
   names: Names;
   onPerson: (id: PersonId) => void;
+  className?: string;
 };
 
-export function People({ records, names, onPerson }: Props) {
+export function People({ records, names, onPerson, className }: Props) {
   const { people } = records[records.length - 1].view;
   const gone = goneFrom(records);
   const about = (p: Person) => {
@@ -25,7 +26,7 @@ export function People({ records, names, onPerson }: Props) {
     </li>
   );
   return (
-    <section className="people" aria-labelledby="people-title">
+    <section className={className ? `people ${className}` : 'people'} aria-labelledby="people-title">
       <h2 className="game__h2" id="people-title">Your people</h2>
       {people.length + gone.length === 0 ? (
         <p>Nobody else is part of this life.</p>

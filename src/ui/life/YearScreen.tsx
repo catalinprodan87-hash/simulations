@@ -154,13 +154,14 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
     if (!card) return;
     const active = document.activeElement as HTMLElement | null;
     from.current = active?.closest('.maplabels') ? active : null;
-    row.current = active?.closest<HTMLElement>('[data-person]')?.dataset.person;
     sheet.current?.open();
   }, [card]);
   const closeCard = () => {
     onClose();
+    const person = row.current;
+    row.current = undefined;
     afterwards.current = () => {
-      const listed = row.current && document.querySelector<HTMLElement>(`[data-person="${row.current}"]`);
+      const listed = person && document.querySelector<HTMLElement>(`[data-person="${person}"]`);
       if (listed) return listed.focus();
       from.current?.focus({ preventScroll: true });
       // Tapped on the picture itself, gone, or under the open sheet: the year takes the focus.
@@ -344,7 +345,10 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
               )
             )}
 
-            <People records={records.slice(0, lived.length)} names={names} onPerson={onPerson} />
+            <People records={records.slice(0, lived.length)} names={names} onPerson={(id) => {
+              row.current = id;
+              onPerson(id);
+            }} />
 
             <SaveLife simId={simId} />
 

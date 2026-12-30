@@ -90,7 +90,7 @@ export function EndScreen(props: ScreenProps) {
           <Events {...last} onWhere={onWhere} names={names} namesAloud={reading.local} speaking={reading.speaking} />
         </Part>
 
-        <People records={records} names={names} onPerson={onPerson} />
+        <People className="end__part" records={records} names={names} onPerson={onPerson} />
 
         <Part id="end-matters" title="What matters to you">
           {!changed && <p>You changed nothing in this life, so there is no other version of it to compare with.</p>}
