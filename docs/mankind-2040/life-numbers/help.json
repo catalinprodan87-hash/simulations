@@ -1,0 +1,424 @@
+{
+  "numbers": [
+    {
+      "id": "help.now65to74",
+      "low": 1.6,
+      "mid": 2.1,
+      "high": 3.3,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-personal-care",
+      "assumption": "a-life-help-need",
+      "note": "People who have severe difficulty doing without help at least one of: eating, getting out of bed or a chair, dressing, using the toilet, washing. Bucharest is not published alone, so Romania's cities stand in (source eurostat-ehis-personal-care). Cities, 65-74: 1.6% in 2014 and 2.6% in 2019, the two latest surveys; halfway 2.1. Two surveys are averaged because each rests on few answers in the cities and they move a lot: from 75 up the whole country rose from 10.6 to 17.3% in the same years while Hungary fell from 16.9 to 9.5%. Low: cities in 2014. High: the whole country in 2019, 3.3 (2.2 in 2014, 3.1 in 2008; source eurostat-ehis-personal-care-2008). People in care homes are not asked. In 2019 men (3.3) had more than women (2.1) at this age in the cities, in the country it was 3.4 and 3.2; one share is used for both. Read at the source."
+    },
+    {
+      "id": "help.now75to84",
+      "low": 7,
+      "mid": 8.2,
+      "high": 12.9,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-personal-care",
+      "assumption": "a-life-help-need",
+      "note": "Same question as help.now65to74. Romania's cities, 75 and over: 9.4% in 2014, 12.5% in 2019 (source eurostat-ehis-personal-care), halfway 10.95. The newer surveys do not split the group. In 2008 they did: Romania 9.5% at 75-84 and 21.1% from 85, 2.22 times as many (source eurostat-ehis-personal-care-2008). In Bucharest-Ilfov 27.8% of people of 75 and over are 85 or older (source eurostat-population-bucharest-2025). So 10.95 / (0.722 + 0.278 x 2.22) = 8.2. Low: cities in 2014, 9.4, split the same way = 7.0. High: the whole country in 2019, 17.3, = 12.9. Other ratios: 1.4 to 2.0 in Bulgaria, Hungary, Poland, Slovakia and Czechia in 2008, and 2.6 to 3.4 for severe limits of any kind in Romania's cities in 2019 to 2025 (source eurostat-limits-cities-ro-2025); they would give 6.6 to 9.9. Read at the source."
+    },
+    {
+      "id": "help.now85plus",
+      "low": 15.6,
+      "mid": 18.2,
+      "high": 28.7,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-personal-care",
+      "assumption": "a-life-help-need",
+      "note": "Same question and same steps as help.now75to84: 8.2 x 2.22 = 18.2 (source eurostat-ehis-personal-care-2008). Low: cities in 2014, 7.0 x 2.22 = 15.6. High: the whole country in 2019, 12.9 x 2.22 = 28.7. The group is measured only as part of everyone of 75 and over, so this is the weakest of the three shares. With the other ratios named there it would be 14 to 22. People in care homes are not asked, and most of them are this old: Romania has 45,306 beds in such homes, some of them for younger disabled adults (source eurostat-care-home-beds), for 3.8 million people of 65 and over (source esn-romania-2025), about 1%. Read at the source, except the last figure."
+    },
+    {
+      "id": "help.dies",
+      "low": 2,
+      "mid": 3.2,
+      "high": 5,
+      "confidence": "estimate",
+      "source": "us-adl-dependency-deaths-2014",
+      "assumption": "a-life-help-deaths",
+      "note": "Yearly risk of dying of people who need daily help, divided by that of people of the same age and sex who do not. Middle: 3.21 (range 2.80 to 3.67) over four years for Americans of 65 and over who need help with washing, dressing, eating, walking, the toilet or getting up, with only age, sex and ethnic group taken into account (source us-adl-dependency-deaths-2014). It is the closest to our definition. Others: Japan, needing help with dressing 4.16 for men and 2.46 for women (source japan-adl-deaths-2012); Belgium, severe limits of any kind 3.0 (source gali-review-2018). Low: five large surveys with SHARE, 1.84 with two or more such difficulties once illnesses are taken out (source five-surveys-adl-deaths-2025), which is too low for us, because the illness belongs to the need for help; and years left to live from 70, 10.6 without difficulties against 5.1 with moderate ones, 2.1 times (source us-adl-stages-2012). High: 5.6 within one year for the most severe stage (source us-adl-stages-2012) and 5.21 for Dutch men of 55 who cannot move about well (source disability-mortality-netherlands-2011). No study from Romania or its neighbours was found. All read in search extracts, not at the source."
+    },
+    {
+      "id": "help.given",
+      "low": 25,
+      "mid": 40,
+      "high": 60,
+      "confidence": "speculative",
+      "source": "share-care-gaps-2026",
+      "assumption": "a-life-help-given",
+      "note": "People with a parent who needs daily help who care for that parent themselves at least once a week. No survey gives this share for Romania, so three routes. One: in southern, eastern and Baltic Europe more than 60% of older people who need care get help daily or weekly from their children (source share-care-gaps-2026). If one of two children helps, the other does in about 40 to 50% of cases (a gap of 30.9 points; source siblings-care-share-2026), so 62% of parents means about 0.62 / (2 - 0.45) = 40% of children. Two: in families with two children, 3.6 to 4.1% of children help a parent at least weekly and about 10% of parents have a difficulty with personal care (source siblings-care-share-2026): at most 36 to 41%. Three: in Romania's cities 7.3% of people of 45 to 64 care for a relative at least weekly (source eurostat-informal-care-ro-2019). With this file's shares, about 7.5% of that age have a parent who needs daily help. If half to two thirds of the care for relatives goes to parents: 49 to 65%, too high as far as some of those parents need less. Low: the second route with a third of the help going to parents who need less. High: inside the third. The first figure was read in a search extract, not at the source; the others at the source."
+    },
+    {
+      "id": "act.care.hours",
+      "low": 3,
+      "mid": 13,
+      "high": 35,
+      "confidence": "estimate",
+      "source": "eurostat-care-hours-2016",
+      "assumption": "a-life-care-hours",
+      "note": "Hours a week of people in Romania who care for someone ill, disabled or old, 2016 (source eurostat-care-hours-2016). Under 10, 10 to 19, 20 or more hours: 42, 44 and 14% at 45-54, 35, 24 and 41% at 55-64; average of both ages 39, 34 and 28%. The 50th of 100 is a third of the way into the second group: 10 + 11.4 / 33.9 x 10 = 13. The 10th: 10 / 38.6 x 10 = 3. The 90th lies in the open group; if the hours above 20 fall away evenly with an average of 15 more, 20 + 1.0 x 15 = 35. All adults in cities: 52, 27 and 21%, which gives 10 in the middle; people with a job in cities 57, 28 and 15%, about 9. Compare averages of 28 hours in Hungary, 36 in Poland and 29 in Slovenia (source hungary-poland-slovenia-carers-2019), 9.4 in Austria in 2009 (source austria-parent-stroke-2020). The survey covers care for anyone, not only parents, and not only daily needs, which makes the figure rather low for us. These hours are the carer's own, after what others in the family do. The Eurostat and Austrian figures were read at the source, the others in a search extract."
+    },
+    {
+      "id": "act.care.family",
+      "low": -8,
+      "mid": 0,
+      "high": 8,
+      "confidence": "speculative",
+      "assumption": "a-life-care-closeness",
+      "note": "No study was found that followed closeness before and after someone began to care for a parent. What there is points to no change on average: a review of 55 studies calls the link between caring for a parent and well-being insubstantial (source filial-support-review-2010), and in Norway, following the same people, it is the parent's frailty and not the care that goes with lower life satisfaction (source norway-frail-parents-2025). Closer children are the ones who later help (source norway-why-care-2023), so carers rating the relation higher is not an effect. Middle: 0. Low and high person: 0 - 7.7 and 0 + 7.7, the usual spread of this scale (a-life-level-scale), rounded to 8. Read in search extracts, not at the source."
+    },
+    {
+      "id": "act.payCare.cost",
+      "low": 150,
+      "mid": 600,
+      "high": 1100,
+      "confidence": "speculative",
+      "source": "home-care-prices-2026",
+      "assumption": "a-life-care-cost",
+      "note": "What is left for the family after the parent's own pension and, for half of them, the state's allowance. At 5.22 lei per euro (source ecb-euro-rates-2026). Four prices in Bucharest, middle of each range, in lei a month: help at home 4 hours on 22 days, 2,200 to 3,960 = 3,080 (source home-care-prices-2026); 8 hours on weekdays, 4,500 to 6,500 = 5,500 (source home-care-split-2026); someone living in, 4,000 to 6,500 = 5,250 (source live-in-care-bucharest-2026) plus 818 for food (source fes-basket-2026); a private care home, 4,000 to 7,700 = 5,850 (source care-home-prices-bucharest-2026). In euros 590, 1,054, 1,163 and 1,121. The parent's pension: 52.6% (source ins-pensions-q3-2026) of 5,688 lei (source ins-bucharest-pay-aug-2026) = 2,992 lei = 573 euros. At home the parent needs 535 of it (cost.adult 380, cost.energy 80, cost.ownHome 75), so about 40 is left; in a care home all but 50 goes to the home. Left to pay: 550, 1,014, 1,123 and 598. With the allowance, 2,025 lei until June and 2,162.5 from July = 401 euros (source ro-companion-allowance-2026): 149, 613, 722 and 197. Eight cases, each counted once because nobody publishes how often each occurs: the middle one is 606, the ends about 150 and 1,100. For the whole family, not per child. All prices were read in search extracts, not at the source; they are asking prices, not what families were found to pay."
+    }
+  ],
+  "droppedActions": [],
+  "sources": [
+    {
+      "id": "eurostat-ehis-personal-care",
+      "title": "Difficulties in personal care activities by sex, age and degree of urbanisation: Romania and neighbours, 2014 and 2019 (hlth_ehis_pc1u)",
+      "publisher": "Eurostat",
+      "year": 2024,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_ehis_pc1u/default/table"
+    },
+    {
+      "id": "eurostat-ehis-personal-care-2008",
+      "title": "Limitations in personal care activities by sex and age, 65-74, 75-84 and 85 and over: Romania and neighbours, 2008 (hlth_ehis_st10)",
+      "publisher": "Eurostat",
+      "year": 2024,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_ehis_st10/default/table"
+    },
+    {
+      "id": "eurostat-ehis-method",
+      "title": "Functional and activity limitations in the European health interview survey: definitions and coverage (hlth_det)",
+      "publisher": "Eurostat",
+      "year": 2024,
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/hlth_det_esms.htm"
+    },
+    {
+      "id": "eurostat-ehis-home-care",
+      "title": "Use of home care services by people with severe difficulty in personal care: Romania 2014 and 2019 (hlth_ehis_am7sa)",
+      "publisher": "Eurostat",
+      "year": 2024,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_ehis_am7sa/default/table"
+    },
+    {
+      "id": "eurostat-informal-care-ro-2019",
+      "title": "People giving informal care at least once a week by age and degree of urbanisation: Romania 2019 (hlth_ehis_ic1u)",
+      "publisher": "Eurostat",
+      "year": 2024,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_ehis_ic1u/default/table"
+    },
+    {
+      "id": "eurostat-care-hours-2016",
+      "title": "People giving informal care by hours a week, age, work and degree of urbanisation: Romania 2016 (ilc_ats18)",
+      "publisher": "Eurostat",
+      "year": 2024,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_ats18/default/table"
+    },
+    {
+      "id": "eurostat-care-home-beds",
+      "title": "Beds in nursing and other residential long-term care facilities: Romania 2024 (hlth_rs_bdltc)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_rs_bdltc/default/table"
+    },
+    {
+      "id": "esn-romania-2025",
+      "title": "Social Services Index 2025, Romania: 3,817,031 people of 65 and over in 2024",
+      "publisher": "European Social Network",
+      "year": 2025,
+      "url": "https://www.esn-eu.org/social-services-index/2025/romania"
+    },
+    {
+      "id": "esn-romania-2024",
+      "title": "Social Services Index 2024, Romania: 242,000 older people with serious limitations, 6% of those of 65 and over (health insurance house)",
+      "publisher": "European Social Network",
+      "year": 2024,
+      "url": "https://www.esn-eu.org/social-services-index/2024/romania"
+    },
+    {
+      "id": "us-adl-dependency-deaths-2014",
+      "title": "Using claims data to predict dependency in activities of daily living as a proxy for frailty (deaths of dependent people of 65 and over, 2006 survey)",
+      "publisher": "Pharmacoepidemiology and Drug Safety",
+      "year": 2014,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25335470/"
+    },
+    {
+      "id": "japan-adl-deaths-2012",
+      "title": "Activities of daily living rather than depressive symptoms increase the risk of mortality in Japanese community-dwelling elderly people: a 4-year longitudinal survey",
+      "publisher": "Journal of the American Geriatrics Society",
+      "year": 2012,
+      "url": "https://agsjournals.onlinelibrary.wiley.com/doi/10.1111/j.1532-5415.2012.03981.x"
+    },
+    {
+      "id": "five-surveys-adl-deaths-2025",
+      "title": "Associations of activities of daily living disability with all-cause mortality: evidence from five major longitudinal studies (HRS, CHARLS, SHARE, ELSA, MHAS)",
+      "publisher": "Research Square (preprint; later in BMC Public Health)",
+      "year": 2025,
+      "url": "https://assets-eu.researchsquare.com/files/rs-7084168/v1/5324bf531b62d17e76e66841.pdf"
+    },
+    {
+      "id": "us-adl-stages-2012",
+      "title": "All-cause 1-, 5- and 10-year mortality in elderly people according to activities of daily living stage (second Longitudinal Study of Aging, 70 and over)",
+      "publisher": "Journal of the American Geriatrics Society",
+      "year": 2012,
+      "url": "https://doi.org/10.1111/j.1532-5415.2011.03867.x"
+    },
+    {
+      "id": "us-disability-recovery-2020",
+      "title": "Caregiving, recovery and death after incident ADL/IADL disability among older adults in the United States",
+      "publisher": "Journal of Applied Gerontology",
+      "year": 2020,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7105395/"
+    },
+    {
+      "id": "hannover-care-2013",
+      "title": "Course and deaths of people in long-term care with and without medical rehabilitation: the Hannover study",
+      "publisher": "Zeitschrift für Gerontologie und Geriatrie",
+      "year": 2013,
+      "url": "https://link.springer.com/article/10.1007/s00391-013-0521-9"
+    },
+    {
+      "id": "us-monthly-recovery-2004",
+      "title": "Recovery from disability among community-dwelling older persons, JAMA 2004 (754 people of 70 and over, asked every month), news release",
+      "publisher": "National Institute on Aging",
+      "year": 2004,
+      "url": "https://www.eurekalert.org/news-releases/837976"
+    },
+    {
+      "id": "share-care-gaps-2026",
+      "title": "Left behind: long-term care gaps and healthcare access in later life (SHARE waves 8 and 9)",
+      "publisher": "Review of Economics of the Household",
+      "year": 2026,
+      "url": "https://link.springer.com/article/10.1007/s11150-026-09877-7"
+    },
+    {
+      "id": "siblings-care-share-2026",
+      "title": "How siblings share parental care: theory and evidence from Europe (SHARE, families with two children)",
+      "publisher": "IZA Discussion Paper 19108",
+      "year": 2026,
+      "url": "https://docs.iza.org/dp19108.pdf"
+    },
+    {
+      "id": "hungary-poland-slovenia-carers-2019",
+      "title": "The burden of informal caregiving in Hungary, Poland and Slovenia: results from national representative surveys",
+      "publisher": "European Journal of Health Economics",
+      "year": 2019,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6544749/"
+    },
+    {
+      "id": "austria-parent-stroke-2020",
+      "title": "Health of elderly parents, their children's labor supply, and the role of migrant care workers (Austria, all families)",
+      "publisher": "IZA Discussion Paper 13774",
+      "year": 2020,
+      "url": "https://docs.iza.org/dp13774.pdf"
+    },
+    {
+      "id": "netherlands-parent-hospital-2020",
+      "title": "The kids are alright: labour market effects of unexpected parental hospitalisations in the Netherlands",
+      "publisher": "Journal of Health Economics",
+      "year": 2020,
+      "url": "https://repub.eur.nl/pub/123060"
+    },
+    {
+      "id": "share-care-work-2018",
+      "title": "New evidence on employment effects of informal care provision in Europe (SHARE 2004 to 2013)",
+      "publisher": "Health Services Research",
+      "year": 2018,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29473156/"
+    },
+    {
+      "id": "eqls-care-work-2013",
+      "title": "The indirect costs of long-term care (care and work by country, survey of 2011 and 2012), research note 8/2013",
+      "publisher": "European Commission",
+      "year": 2013,
+      "url": "https://ec.europa.eu/social/BlobServlet?docId=11780&langId=en"
+    },
+    {
+      "id": "netherlands-carer-health-2019",
+      "title": "Health effects of caring for and about parents and spouses (Netherlands, 2010 to 2013)",
+      "publisher": "Journal of the Economics of Ageing",
+      "year": 2019,
+      "url": "https://repub.eur.nl/pub/115777"
+    },
+    {
+      "id": "filial-support-review-2010",
+      "title": "Consequences of filial support for two generations: a narrative and quantitative review (55 studies)",
+      "publisher": "Journal of Family Issues",
+      "year": 2010,
+      "url": "https://www.researchgate.net/publication/240705004_Consequences_of_Filial_Support_for_Two_Generations_A_Narrative_and_Quantitative_Review"
+    },
+    {
+      "id": "norway-frail-parents-2025",
+      "title": "Frail parents and adult children's life satisfaction: a longitudinal analysis of Norwegian data",
+      "publisher": "European Journal of Ageing",
+      "year": 2025,
+      "url": "https://link.springer.com/article/10.1007/s10433-025-00883-9"
+    },
+    {
+      "id": "norway-why-care-2023",
+      "title": "Why care? How filial responsibility norms and relationship quality matter for subsequent provision of care to ageing parents (Norway, 2007 and 2017)",
+      "publisher": "Ageing and Society",
+      "year": 2023,
+      "url": "https://www.cambridge.org/core/journals/ageing-and-society/article/why-care-how-filial-responsibility-norms-and-relationship-quality-matter-for-subsequent-provision-of-care-to-ageing-parents/6520D801917C146DFD705B7919ECA3DB"
+    },
+    {
+      "id": "us-care-paradox-2024",
+      "title": "A care paradox: the relationship between older adults' caregiving arrangements and institutionalization and mortality",
+      "publisher": "Research on Aging",
+      "year": 2024,
+      "url": "https://journals.sagepub.com/doi/abs/10.1177/01640275241229416"
+    },
+    {
+      "id": "us-unmet-need-deaths-2015",
+      "title": "Unmet need for ADL assistance is associated with mortality among older adults with mild disability",
+      "publisher": "Journals of Gerontology",
+      "year": 2015,
+      "url": "https://www.researchgate.net/publication/274402013_Unmet_Need_for_ADL_Assistance_Is_Associated_With_Mortality_Among_Older_Adults_With_Mild_Disability"
+    },
+    {
+      "id": "home-care-prices-2026",
+      "title": "Home care for an old parent: 2,200 to 3,960 lei a month for 4 hours on 22 working days, December 2026",
+      "publisher": "Financiarul",
+      "year": 2026,
+      "url": "https://financiarul.ro/finante-personale/ingrijirea-la-domiciliu-a-unui-parinte-varstnic-te-poate-costa-intre-2-200-si-3-960-de-lei-pentru-4-ore-de-ajutor-in-casa-pe-zi-timp-de-22-de-zile-lucratoare/"
+    },
+    {
+      "id": "home-care-split-2026",
+      "title": "Sharing the cost of a parent's care between brothers and sisters (home carer in Bucharest, 8 hours on weekdays: 4,500 to 6,500 lei a month)",
+      "publisher": "Financiarul",
+      "year": 2026,
+      "url": "https://financiarul.ro/finante-personale/puteti-imparti-costul-ingrijirii-parintelui-varstnic-intre-frati-dupa-cat-isi-permite-fiecare/"
+    },
+    {
+      "id": "live-in-care-bucharest-2026",
+      "title": "Price of home care for old people in Bucharest, 2026: 35 to 60 lei an hour, 4,000 to 6,500 lei a month living in",
+      "publisher": "Kompanio",
+      "year": 2026,
+      "url": "https://kompanio.ro/resurse/pret-ingrijire-batrani-la-domiciliu-bucuresti"
+    },
+    {
+      "id": "care-home-prices-bucharest-2026",
+      "title": "Care homes in Bucharest and their prices, 2026 (from 4,000 to 7,700 lei a month)",
+      "publisher": "BatraniFericiti.ro",
+      "year": 2026,
+      "url": "https://www.batranifericiti.ro/camine-de-batrani/bucuresti"
+    },
+    {
+      "id": "ro-companion-allowance-2026",
+      "title": "The companion allowance rises on 1 July 2026: from 2,025 to 2,162.5 lei, half the gross minimum wage",
+      "publisher": "Digi24",
+      "year": 2026,
+      "url": "https://www.digi24.ro/stiri/actualitate/social/creste-indemnizatia-de-insotitor-de-la-1-iulie-2026-suma-pe-care-o-vor-primi-beneficiarii-dupa-majorarea-salariului-minim-3786299"
+    },
+    {
+      "id": "ro-disability-bulletin-2025",
+      "title": "Statistical bulletin on adults with disabilities, second quarter of 2025 (454,899 are over 65)",
+      "publisher": "National Authority for the Rights of Persons with Disabilities",
+      "year": 2025,
+      "url": "https://mmuncii.gov.ro/wp-content/uploads/2026/07/ANPDPD-Buletin-statistic-adulti-cu-handicap-MMFTSS-trim-II-2025.pdf"
+    },
+    {
+      "id": "ro-disability-certificates-2026",
+      "title": "How many Romanians have a disability certificate (43.8% of them severe, 31 March 2026)",
+      "publisher": "Gândul",
+      "year": 2026,
+      "url": "https://www.gandul.ro/social/cati-romani-au-certificat-de-dizabilitate-care-este-handicapul-pentru-care-se-emit-cele-mai-multe-incadrari-20970851"
+    },
+    {
+      "id": "sector5-care-home-contribution",
+      "title": "Payment form of the public care home for old people, Sector 5 (up to 60% of the resident's income, the family adds to it)",
+      "publisher": "DGASPC Sector 5",
+      "year": 2026,
+      "url": "https://dgaspc5.ro/wp-content/uploads/2026/09/Angajament-de-plata-UIDPV.pdf"
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "a-life-help-need",
+      "theme": "health",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "A parent \"needs help every day\" when they have severe difficulty doing at least one of these without help: eating, getting out of bed or a chair, dressing, using the toilet, washing. This is so for about 2% of people of 65 to 74, 8% of those of 75 to 84 and 18% of those of 85 and over. Once it starts, it stays.",
+      "reasoning": "The question is that of the European health survey [eurostat-ehis-personal-care] [eurostat-ehis-method]. It asks about difficulty and not about \"every day\"; these are things done every day. Needing help only with shopping, cooking or cleaning does not count here. The wider count is much larger: 31% of people of 65 and over in Romania's cities had at least some difficulty with personal care in 2019. The middle is halfway between the surveys of 2014 and 2019 in cities. A check: the health insurance house counts 242,000 older people with serious limitations, 6% of those of 65 and over [esn-romania-2024]; the survey gives 5.0 and 6.6% in cities and 6.1 and 9.3% in the country. Severe limits of any kind have fallen in the cities since then, from 21.7% of people of 75 and over in 2019 to 11.8% in 2025, partly because the survey changed in 2024 [eurostat-limits-cities-ro-2025], so today's share may be nearer the low end. From share to yearly chance: s is the share at an age (a smooth line through the three shares at 70, 79 and 89; under 65 the share at 65, about 1%), M the published yearly risk of dying and k the ratio in help.dies. Those without the need die at w = M / (1 + s (k - 1)), those with it at k w. The chance to start needing help is i = (s at the next age x (1 - M) - s x (1 - k w)) / ((1 - s) x (1 - w)). With the middle values, for a woman: 0.5% a year at 70, 1.0% at 75, 2.2% at 80, 3.2% at 85 and 8% at 90. For men the chance is about a fifth higher at 70 to 85. Used year by year this gives the smooth line back exactly, and the three shares closely: 2.1, 7.6 and 18.0% over the ages of Bucharest-Ilfov, where the group of 75 to 84 is unusually young [eurostat-population-bucharest-2025]. Getting better: many do after a short spell; in the United States 22% had recovered within two years of a new difficulty of any kind, household tasks included [us-disability-recovery-2020], and about 80% within six months when people of 70 and over are asked every month, though many lose it again [us-monthly-recovery-2004]. Of Germans who had been granted long-term care, 4 to 10% no longer needed it within ten years [hannover-care-2013]. The chance above is therefore a net one: spells that end are not shown, and the number of people who need help at any time is still right. What is not certain: how the shares will move until 2040; they are kept as they are."
+    },
+    {
+      "id": "a-life-help-deaths",
+      "theme": "health",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "In one year, people who need help every day die about 3 times as often as people of the same age who do not. The number of deaths at each age stays as published.",
+      "reasoning": "No study with exactly our definition was found. The nearest is a US survey of people of 65 and over who need help with the same kinds of tasks [us-adl-dependency-deaths-2014]. The studies follow people for four to ten years after one question; in the first year the gap is larger [us-adl-stages-2012], and some studies of any severe limit or disability find a smaller one at older ages [gali-mortality-spain-2024] [disability-mortality-us-2024], others no clear pattern. One ratio is used for all ages. It is higher than the ratio for a long-lasting illness (1.8 from 65), because daily help is the severe end of it: a parent has one of the two ratios, never both. The ratio says who dies, not why. With it, someone who starts to need help at 80 has it for about 3.7 years on average (5.2 with the low ratio, 2.7 with the high one), at 70 for about 7. Short spells at the very end of life are mostly missing: in the United States 47% died within two years of a new difficulty [us-disability-recovery-2020], against about 40% here at 80."
+    },
+    {
+      "id": "a-life-help-given",
+      "theme": "social-life",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "About 40 of 100 people whose parent needs daily help care for that parent themselves at least once a week. Brothers and sisters are not asked about.",
+      "reasoning": "The share is counted per child, not per parent, so what brothers and sisters do is already inside it: in Europe about nine in ten people with a living parent have at least one [siblings-care-share-2026]. Someone who is an only child helps more often, and someone with several less often; the model cannot tell them apart. In families with two children, one child's help goes with more help from the other, not less [siblings-care-share-2026]. Who else gives the care: in Austria, of people with care needs, 30% got it from the spouse, 24% from a daughter and 12% from a son [austria-parent-stroke-2020]. In Romania 17% of people of 65 and over with severe difficulties used any home care service in 2019, 25% in 2014, against 50% in the EU [eurostat-ehis-home-care]. Daughters help more often than sons; one share is used for both. What happens to parents whose children do not help is not known: people without a carer in the United States moved to a home or died less often than those with one [us-care-paradox-2024], because the frailest are the ones who get care, and studies of help that is missing [us-unmet-need-deaths-2015] do not say whose help it was. So the model changes nothing for the parent when the reader does not help, and nothing when they do."
+    },
+    {
+      "id": "a-life-care-hours",
+      "theme": "way-of-living",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Helping a parent every week takes about 13 hours a week; one in ten gives 3 hours or less, one in ten 35 or more. These hours are taken from free time.",
+      "reasoning": "The hours come from a survey of everyone who cares for someone [eurostat-care-hours-2016]. The ages 45 to 64 are used, because most people whose parent needs help are that old, and the whole country, because the city figures at that age are not published in full. Surveys that ask only people who call themselves carers find more, 28 to 36 hours in Hungary, Poland and Slovenia [hungary-poland-slovenia-carers-2019]. A figure of 35.5 hours and 15% carers, given for Romania in a report found there, is the same as Poland's in that study and looks like a mix-up; it is not used. The hours are those of one carer, after what others in the family do. They count until the parent dies."
+    },
+    {
+      "id": "a-life-care-closeness",
+      "theme": "social-life",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Helping a parent does not change closeness to family on average. For some it grows, for others it falls.",
+      "reasoning": "No study measures closeness before and after. Reviews and panel studies find little or no average effect of the care itself [filial-support-review-2010] [norway-frail-parents-2025]; carers and others differ because closer children help more often [norway-why-care-2023]. The spread between people is the one used for every effect on this scale (a-life-level-scale)."
+    },
+    {
+      "id": "a-life-care-work",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Helping a parent changes neither paid work nor health in the model.",
+      "reasoning": "The evidence is mixed. Austria, all families: a year after a parent's stroke 2.5 points fewer of the children had a job and their pay was 3.9% lower, 5.7% after three years; daughters lost 4.4 points, sons little, and nothing changed in their health; once care workers from abroad became affordable, much of the effect was gone [austria-parent-stroke-2020]. Netherlands: no effect of a parent's sudden hospital stay on work or pay [netherlands-parent-hospital-2020]. Europe: 14 points fewer in the labour force, with a range from 31 fewer to 3 more [share-care-work-2018]. Romania, 2011: carers no less often at work, but less often with more hours of care, not corrected for who becomes a carer [eqls-care-work-2013]. In the Netherlands caring harms mental health mainly for people who care for a partner [netherlands-carer-health-2019]. So a loss of work is likely for some, above all daughters where paid care is scarce, but its size for Romania is not known. Leaving it out makes caring look cheaper than it may be."
+    },
+    {
+      "id": "a-life-care-cost",
+      "theme": "wealth-inequality",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Paying for daily help costs a family in Bucharest about 600 euros a month in 2026, on top of the parent's own pension and, for about half, the state's companion allowance; one in ten pays 150 or less, one in ten 1,100 or more. The reader pays all of it.",
+      "reasoning": "Three things come off the price. The parent's own pension: an average one of 573 euros just covers their own living costs at home and most of the price of living in a care home. The companion allowance (indemnizație de însoțitor), paid on top of a pension to people with a certificate of severe disability who have no paid personal assistant [ro-companion-allowance-2026]. How many get it is not published by age. 454,899 people over 65 have a disability certificate [ro-disability-bulletin-2025] and 43.8% of all certificates are severe [ro-disability-certificates-2026], about 200,000 if old people are like the others; between 230,000 and 355,000 people of 65 and over need daily help by our definition. So half is a guess on the low side of 56 to 86%, because some have an assistant instead. Whether it is still paid in a care home was not confirmed. Public care homes take up to 60% of the resident's income and ask the family for the rest [sector5-care-home-contribution]; they have few places and are left out, as is the small home care service of the sectors. Between brothers and sisters the cost may be shared: with one who pays half, it is 300 euros. A second parent in the same home may cover part of the living costs, which is not counted. The cost is mostly wages, so it should rise with pay in the city and not only with prices."
+    }
+  ]
+}
