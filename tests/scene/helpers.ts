@@ -32,7 +32,7 @@ export const aView = (over: Partial<LifeView> = {}): LifeView => ({
   work: { status: 'working', kind: 'office', pay: 900, lossRisk: 3, fourDay: false, remote: false, side: false },
   household: { partner: true, partnerPay: 800, children: [4, 9] },
   home: { place: 'titan', tenure: 'rent', spot: 'start', owned: 0, cost: 500, share: 35 },
-  money: { income: 1700, home: 500, energy: 100, living: 700, left: 400, savings: 2000 },
+  money: { income: 1700, home: 500, energy: 100, living: 700, left: 400, savings: 2000, saves: { share: 6, known: true, back: 0 } },
   free: 20,
   health: { ill: false },
   levels: { family: 50, friends: 50, learning: 50, safety: 50 },

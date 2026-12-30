@@ -194,7 +194,7 @@ function Other({ option: o, of, under: Heading = 'h4' }: { option: ActionOption;
   return (
     <li className="change change--no">
       <Heading className="change__title">{actionTitle(o.id, of.view)}</Heading>
-      <p>Not possible this year: {o.reason}</p>
+      <p>Not possible this year: {o.reason} {o.saving}</p>
       <WhereOf id={o.id} of={of} refs={o.reasonRefs} />
     </li>
   );

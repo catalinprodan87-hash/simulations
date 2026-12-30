@@ -12,14 +12,14 @@ import { ACTION_IDS, PLACE_NAMES, isMove, placeOf, type ActionId, type LifeNumbe
 import type { Choices, Life, LifeContext, LifeView, Person, Ref } from './types';
 import { city, eur, isShort, numbers, percent, plain } from './words';
 
-export type ActionOption = { id: ActionId; possible: boolean; reason?: string; /** The numbers behind the reason. */ reasonRefs?: Ref[] };
+export type ActionOption = { id: ActionId; possible: boolean; reason?: string; /** Why the money left each month has not become the savings that are missing. */ saving?: string; /** The numbers behind the reason. */ reasonRefs?: Ref[] };
 
 /** Every action of the simulation (dropped ones left out), with a reason when it is not possible for this person this year. */
 export function optionsIn(life: Life, ctx: LifeContext, choices: Choices, year: Year): ActionOption[] {
   const { run, state } = stateAt(life, ctx, choices, year);
   return ACTION_IDS.filter((id) => !ctx.dropped.has(id)).map((id) => {
     const no = whyNot(run, state, id);
-    return no === null ? { id, possible: true } : { id, possible: false, reason: no.text, reasonRefs: no.refs };
+    return no === null ? { id, possible: true } : { id, possible: false, reason: no.text, ...(no.saving ? { saving: no.saving } : {}), reasonRefs: [...no.refs, ...(no.saving ? numbers('cost.savedShare') : [])] };
   });
 }
 

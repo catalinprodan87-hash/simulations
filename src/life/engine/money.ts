@@ -227,6 +227,16 @@ export function savingsAfter(run: Run, savings: number, surplus: number, oneOff:
   return after < floor ? { savings: floor, short: spared + floor - after } : { savings: after, short: spared };
 }
 
+/** The part of what is left that is saved, in %: this life's own once a year has shown it, and the one in the middle until then. */
+export const savedPart = (run: Run): { share: number; known: boolean } => {
+  const known = run.seen.has('cost.savedShare');
+  return { share: Math.min(100, known ? run.own('cost.savedShare') : run.n('cost.savedShare')), known };
+};
+
+/** What a month like this one pays back of a debt, before anything is saved (as in `savingsAfter`). */
+export const paidBack = (run: Run, savings: number, left: number, income: number): number =>
+  Math.min(Math.max(0, -savings / 12), Math.max(0, left), Math.max(0, income) * share(run, 'loan.maxShare'));
+
 /** Monthly payment that pays back `amount` in `years`. */
 export function paymentFor(run: Run, amount: number, years: number): number {
   const r = run.n('loan.rate') / 1200;

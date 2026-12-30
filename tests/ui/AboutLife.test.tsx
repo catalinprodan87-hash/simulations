@@ -101,7 +101,8 @@ describe('How a life is calculated', () => {
       'with the change and without it, with the same luck',
       `A change is suggested only when it helps at least ${CLEAR_GAP} more of the 100 lives than it hurts. At most one of the up to three suggestions is a move to another neighbourhood, and between equal results the change that is larger on average comes first.`,
       'Next to a result the app says how much more or less you own in 2040 with the change: savings and what the home would sell for, less what is owed on it, on average over the lives that reach 2040. The costs of selling that home are not taken off.',
-      'People save only a small part of what is left each month and spend the rest, but paying off a loan turns money into a home. So with a dearer home on a larger loan you can own more by 2040 and still have less money every month.',
+      'Of what is left each month, what you owe is paid back first. Then a part is saved and the rest counts as spent on other things.',
+      'Paying off a loan turns money into a home, while only a part of the money left is saved. So with a dearer home on a larger loan you can own more by 2040 and still have less money every month.',
       'It is a possible life, not advice.',
       'Nothing you enter is sent anywhere, unless you pick a voice that works online to read your life aloud.',
     ])
@@ -133,6 +134,10 @@ describe('How a life is calculated', () => {
     expect(parted).toHaveTextContent(`In about ${mid('separation.childrenStayWoman')} of 100 separations the children live mostly with their mother.`);
     expect(parted).toHaveTextContent(`Maintenance is paid after about ${mid('separation.pays')} of 100 separations`);
     expect(parted).toHaveTextContent(`for children under ${CHILD_GROWN} and for those who study, until they turn ${STUDY_PAID_UNTIL} at the latest`);
+
+    const saves = n('cost.savedShare');
+    expect(section()).toHaveTextContent(`That part differs from life to life: ${saves.mid}% in the middle, nothing for one in ten and ${saves.high}% or more for one in ten.`);
+    expect(saves.low).toBe(0);
 
     const care = group('Your parents, and care');
     expect(care).toHaveTextContent(`they then die about ${Math.round(mid('help.dies'))} times as often as others of their age`);

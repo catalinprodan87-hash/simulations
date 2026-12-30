@@ -5,10 +5,11 @@ import { called } from '../../life/peopleWords';
 import type { Character, CityThing, LifeView, Names, YearRecord } from '../../life/types';
 import { describe } from '../../life/meters';
 import { PLACE_NAMES } from '../../life/numbers';
+import { numbers } from '../../life/words';
 import { ConfidenceChip } from '../ConfidenceChip';
 import { WhereButton } from './Events';
 import type { Opened, ScreenProps } from './Game';
-import { household, monthTable, otherIncome } from './lifeWords';
+import { household, monthTable, otherIncome, whereItGoes } from './lifeWords';
 import { moneyRefs } from './meterRefs';
 import { PersonCard } from './PersonCard';
 
@@ -58,6 +59,7 @@ function Home({ lived, character, onWhere }: Omit<Props, 'opened' | 'names' | 'r
   const { main, detail } = describe('home', view);
   const saved = describe('money', view).detail;
   const parts = [m.own, m.partner, m.other].filter((v) => v !== 0).length;
+  const goes = whereItGoes(view);
   const { children, study, help, maintenance } = m.inside;
   const split = [children, study, help, maintenance].some((v) => v !== 0);
   return (
@@ -87,11 +89,12 @@ function Home({ lived, character, onWhere }: Omit<Props, 'opened' | 'names' | 'r
           <Row name={m.left < 0 ? 'Short' : 'Left'} value={euros(m.left)} sum />
         </tbody>
       </table>
+      {goes && <p>{goes}</p>}
       {m.other !== 0 && <p className="game__small">{otherIncome(view)}</p>}
       <p className="game__small">
         In 2026 euros, rounded to €5. {saved}.{(view.money.oneOff ?? 0) >= 5 ? ` One-off costs this year: ${euros(Math.round((view.money.oneOff ?? 0) / 5) * 5)}, not in the table.` : ''}
       </p>
-      <WhereButton about="Money in a month" onClick={() => onWhere({ title: `Money in a month of ${view.year}`, refs: traced.refs, lines: ['What came in during 2026 is what you entered. The numbers below move it from there and set the costs.', ...traced.lines] })} />
+      <WhereButton about="Money in a month" onClick={() => onWhere({ title: `Money in a month of ${view.year}`, refs: [...traced.refs, ...(goes ? numbers('cost.savedShare') : [])], lines: ['What came in during 2026 is what you entered. The numbers below move it from there and set the costs.', ...traced.lines] })} />
     </>
   );
 }

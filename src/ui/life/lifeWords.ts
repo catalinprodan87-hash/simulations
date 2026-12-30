@@ -3,7 +3,7 @@ import { LITTLE } from '../../life/engine';
 import { describe, score } from '../../life/meters';
 import { PLACE_NAMES, type ActionId } from '../../life/numbers';
 import type { Hundred, LifeContext, LifeView, Matter, YearRecord } from '../../life/types';
-import { eur, isShort, percent, plain } from '../../life/words';
+import { eur, isShort, percent, plain, rounded } from '../../life/words';
 import { WORK_PHRASES } from './Summary';
 import { livesIn } from './places';
 
@@ -57,8 +57,9 @@ export function sinceStart(matter: Matter, now: LifeView, start: LifeView): stri
   const moved = (a: number, b: number, unit: (v: number) => string) => (unit(a) === unit(b) ? SAME : `${a > b ? 'Up' : 'Down'} from ${unit(b)} in 2026`);
   switch (matter) {
     case 'money': {
-      const d = now.money.left - start.money.left;
-      return Math.abs(d) < 5 ? SAME : `${eur(d)} ${d > 0 ? 'more' : 'less'} than in 2026`;
+      // Between the two amounts as they are shown, so that the three agree.
+      const d = rounded(now.money.left) - rounded(start.money.left);
+      return d === 0 ? SAME : `€${Math.abs(d).toLocaleString('en-GB')} ${d > 0 ? 'more' : 'less'} than in 2026`;
     }
     case 'work':
       if (now.work.status !== start.work.status) return `In 2026 ${STATUS[start.work.status]}`;
@@ -213,6 +214,27 @@ export function monthTable(view: LifeView) {
   const inside = { children: near(money.childrenCost ?? 0), study: near(money.studyCost ?? 0), help: near(money.helpPaid ?? 0), maintenance: near(money.maintenanceOut ?? 0) };
   const rest = living - inside.children - inside.study - inside.help - inside.maintenance;
   return { own, partner, other, income, home, energy, living, inside, rest, left };
+}
+
+/** What becomes of the money left in the table above it; nothing when none is left. */
+export function whereItGoes(view: LifeView): string | undefined {
+  const { left } = monthTable(view);
+  if (left < 5) return undefined;
+  const { share, known, back } = view.money.saves;
+  const near = (v: number) => Math.round(v / 5) * 5;
+  const money = (v: number) => `€${v.toLocaleString('en-GB')}`;
+  const owed = Math.min(left, near(back));
+  const rest = left - owed;
+  const pays = owed > 0 ? `about ${money(owed)} pays back what you owe` : '';
+  if (rest === 0) return `Of this, ${pays}.`;
+  const saved = near((rest * share) / 100);
+  const parts =
+    share === 0 ? `nothing is saved and ${pays ? money(rest) : 'all of it'} counts as spent on other things`
+    : saved === 0 ? `less than €5 is saved and the rest counts as spent on other things`
+    : saved === rest ? `about ${money(saved)} is saved`
+    : `about ${money(saved)} is saved and ${money(rest - saved)} counts as spent on other things`;
+  const all = pays ? `Of this, ${pays}, ${parts}.` : `Of this, ${parts}.`;
+  return known ? all : `${all} This uses the share in the middle, ${percent(share)}; your own shows after the first year.`;
 }
 
 /** What "other income" is made of for this person, or nothing when there is none. */

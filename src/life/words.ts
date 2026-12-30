@@ -12,6 +12,16 @@ export function rounded(value: number): number {
 /** "€1,250", without a sign: the sentence around it says "short" or "less". */
 export const eur = (value: number): string => `€${Math.abs(rounded(value)).toLocaleString('en-GB')}`;
 
+/**
+ * Why money left each month does not become savings of the same size. `share`: the part of it that is saved, in %; `known`: it is this
+ * life's own and has shown itself, else it is the one in the middle.
+ */
+export function savedWords({ share, known }: { share: number; known: boolean }): string {
+  if (!known) return `In the middle, ${percent(share)} of what is left each month is saved, and the rest counts as spent on other things.`;
+  const all = 'of what is left each month is saved';
+  return share === 0 ? `None ${all}: it counts as spent on other things.` : `${share < 0.5 ? 'Less than 1%' : `About ${percent(share)}`} ${all}, and the rest counts as spent on other things.`;
+}
+
 /** Whether money left is said as "short": by the amount shown, so nobody reads "€0 short". */
 export const isShort = (left: number): boolean => rounded(left) < 0;
 

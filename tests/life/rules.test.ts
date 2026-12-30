@@ -11,6 +11,7 @@ import { step } from '../../src/life/engine/step';
 import { start, viewOf } from '../../src/life/engine/view';
 import { moneyOf } from '../../src/life/engine/money';
 import { describe as describeMeter, score } from '../../src/life/meters';
+import type { ActionId } from '../../src/life/numbers';
 import type { Character, Choices, LifeContext, YearRecord } from '../../src/life/types';
 import { CALM, TEST_VALUES, flatContext, person, testContext } from './testNumbers';
 
@@ -413,6 +414,20 @@ describe('smaller rules', () => {
     expect(near.length).toBeGreaterThan(0);
     near.forEach((r) => expect(r).toMatch(/, (€\d+|a little) more than you have saved\.$/));
     expect(near.join()).not.toContain('€0');
+  });
+
+  it('a refusal for lack of savings says what becomes of the money left each month: the usual share, then the own one', () => {
+    const saving = (choices: Choices, year: Year, id: ActionId, over: Partial<Character>, share = 6) =>
+      optionsIn({ character: person({ savings: 0, ...over }), seed: 'x' }, calm({ 'cost.savedShare': share }), choices, year).find((o) => o.id === id)!;
+    const rest = 'of what is left each month is saved, and the rest counts as spent on other things.';
+    expect(saving({}, 2026, 'buy', { pay: 3000 })).toMatchObject({ possible: false, saving: `In the middle, 6% ${rest}` });
+    expect(saving({}, 2028, 'buy', { pay: 3000 })).toMatchObject({ possible: false, saving: `About 6% ${rest}` });
+    expect(saving({}, 2028, 'buy', { pay: 3000 }, 0)).toMatchObject({ saving: 'None of what is left each month is saved: it counts as spent on other things.' });
+    // Other reasons have nothing to do with savings.
+    expect(saving({}, 2026, 'sell', { pay: 3000 })).not.toHaveProperty('saving');
+    // The news of the year says only why it was not possible.
+    const [, year] = live({ savings: 0, pay: 3000 }, calm(), { 2026: 'buy' }, 2027);
+    expect(year.events.find((e) => e.kind === 'action')!.text).toMatch(/and have no savings\.$/);
   });
 
   it('a choice that was not possible names its year and stops the play', () => {

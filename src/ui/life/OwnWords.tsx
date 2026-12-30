@@ -117,7 +117,7 @@ export function OwnWords({ of, options, note, onNote }: Props) {
   );
 }
 
-function Understood({ id, of, reason, reasonRefs, onYes, onNo }: { id: ActionId; of: YearOf; reason?: string; reasonRefs?: Ref[]; onYes: () => void; onNo: (why: string) => void }) {
+function Understood({ id, of, reason, saving, reasonRefs, onYes, onNo }: { id: ActionId; of: YearOf; reason?: string; saving?: string; reasonRefs?: Ref[]; onYes: () => void; onNo: (why: string) => void }) {
   const [answer, again] = useTried(of, of.future, id, reason === undefined);
   const ctx = of.contexts[of.future];
   return (
@@ -125,7 +125,7 @@ function Understood({ id, of, reason, reasonRefs, onYes, onNo }: { id: ActionId;
       <p>Understood as: <strong>{actionTitle(id, of.view)}</strong></p>
       {reason !== undefined ? (
         <>
-          <p>Not possible this year: {reason}</p>
+          <p>Not possible this year: {reason} {saving}</p>
           <WhereOf id={id} of={of} refs={reasonRefs} />
           <button type="button" className="change__choose" onClick={() => onNo('The numbers stay the same, because it is not possible this year.')}>Keep it only in the story</button>
         </>

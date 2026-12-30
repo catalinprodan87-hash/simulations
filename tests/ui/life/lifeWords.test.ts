@@ -3,9 +3,10 @@ import { liveTo } from '../../../src/life/engine';
 import { FIRST_YEAR } from '../../../src/data/schema';
 import { ACTION_IDS, PLACE_IDS, PLACE_NAMES, type ActionId } from '../../../src/life/numbers';
 import { livesIn } from '../../../src/ui/life/places';
-import { amongTheHundred, homeWithout, household, inShort, inTheHome, monthTable, otherIncome, pensionsFromAbroad, placeAmong, resultWords, sinceStart, whoYouAre, withAndWithout } from '../../../src/ui/life/lifeWords';
+import { amongTheHundred, homeWithout, household, inShort, inTheHome, monthTable, otherIncome, pensionsFromAbroad, placeAmong, resultWords, sinceStart, whereItGoes, whoYouAre, withAndWithout } from '../../../src/ui/life/lifeWords';
 import { moneyRefs } from '../../../src/ui/life/meterRefs';
-import { CALM, person, testContext } from '../../life/testNumbers';
+import { describe as describeMatter } from '../../../src/life/meters';
+import { CALM, flatContext, person, testContext } from '../../life/testNumbers';
 
 const ctx = testContext('fractured');
 const view = (over: Parameters<typeof person>[0] = {}, change: Partial<LifeView> = {}): LifeView => ({
@@ -73,6 +74,45 @@ describe('what is in a month besides pay', () => {
   });
 });
 
+describe('what becomes of the money left', () => {
+  const goes = (left: number, saves: LifeView['money']['saves']) => {
+    const v = view();
+    return whereItGoes({ ...v, money: { ...v.money, left, saves } });
+  };
+  const own = (share: number, back = 0) => ({ share, known: true, back });
+  it('says what is saved and what counts as spent, and the two add up', () => {
+    expect(goes(510, own(6))).toBe('Of this, about €30 is saved and €480 counts as spent on other things.');
+    expect(goes(1500, own(20))).toBe('Of this, about €300 is saved and €1,200 counts as spent on other things.');
+    expect(goes(510, own(0))).toBe('Of this, nothing is saved and all of it counts as spent on other things.');
+    expect(goes(30, own(6))).toBe('Of this, less than €5 is saved and the rest counts as spent on other things.');
+    expect(goes(500, own(100))).toBe('Of this, about €500 is saved.');
+  });
+  it('a debt is paid back first', () => {
+    expect(goes(510, own(10, 200))).toBe('Of this, about €200 pays back what you owe, about €30 is saved and €280 counts as spent on other things.');
+    expect(goes(510, own(10, 510))).toBe('Of this, about €510 pays back what you owe.');
+    expect(goes(510, own(0, 200))).toBe('Of this, about €200 pays back what you owe, nothing is saved and €310 counts as spent on other things.');
+  });
+  it('is the usual share until a year has shown the own one, and nothing when nothing is left', () => {
+    expect(goes(510, { share: 6, known: false, back: 0 })).toBe(
+      'Of this, about €30 is saved and €480 counts as spent on other things. This uses the share in the middle, 6%; your own shows after the first year.',
+    );
+    expect(goes(0, own(6))).toBeUndefined();
+    expect(goes(-200, own(6))).toBeUndefined();
+  });
+  it('is what the savings of the next year grow by', () => {
+    const flat = flatContext({ ...CALM, 'savings.realReturn': 0 });
+    for (const seed of ['a', 'b', 'c', 'd']) {
+      const years = liveTo({ character: person({ pay: 2500, savings: 1000 }), seed }, flat, {}, 2030);
+      expect(years[0].view.money.saves.known).toBe(false);
+      years.slice(1).forEach(({ view: v }, k) => {
+        const { left, savings, saves } = v.money;
+        expect(saves.known).toBe(true);
+        expect(savings - years[k].view.money.savings).toBeCloseTo((12 * left * saves.share) / 100, 0);
+      });
+    }
+  });
+});
+
 describe('who you are', () => {
   it('says age, work, home and household in one sentence', () => {
     expect(whoYouAre(view())).toBe('You are 35, work in an office, and rent a flat in Titan, where you live on your own.');
@@ -90,6 +130,12 @@ describe('since 2026', () => {
     expect(sinceStart('money', money(400), money(300))).toBe('€100 more than in 2026');
     expect(sinceStart('money', money(200), money(300))).toBe('€100 less than in 2026');
     expect(sinceStart('money', money(302), money(300))).toBe('As in 2026');
+  });
+
+  it('the difference in money is the one between the two amounts shown', () => {
+    expect([describeMatter('money', money(2341)).main, describeMatter('money', money(1322)).main]).toEqual(['€2,300 left each month', '€1,320 left each month']);
+    expect(sinceStart('money', money(2341), money(1322))).toBe('€980 more than in 2026');
+    expect(sinceStart('money', money(-503), money(548))).toBe('€1,050 less than in 2026');
   });
 });
 

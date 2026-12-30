@@ -140,7 +140,7 @@ function PlaceNow({ place, contexts, life, future, session, year, view, withoutP
         </div>
       ) : (
         <div className="cityplace__move">
-          <p>Moving to {name} is not possible this year: {option.reason}</p>
+          <p>Moving to {name} is not possible this year: {option.reason} {option.saving}</p>
           {!!option.reasonRefs?.length && (
             <WhereButton about={`why moving to ${name} is not possible`} onClick={() => onWhere({ title: `Move to ${name}`, refs: option.reasonRefs! })} />
           )}

@@ -454,7 +454,7 @@ describe('own words', () => {
   it('that are not possible for want of money say where the amount comes from', async () => {
     await show();
     await write('vreau să cumpăr un apartament');
-    expect(screen.getByText(/^Not possible this year: You need about €/)).toBeInTheDocument();
+    expect(screen.getByText(/^Not possible this year: You need about €.* of what is left each month is saved, and the rest counts as spent on other things\.$/)).toBeInTheDocument();
     await userEvent.click(button('Where does this come from? Buy a flat'));
     expect(calls.where).toHaveBeenLastCalledWith('Buy a flat', expect.arrayContaining([{ number: 'price.titan' }]));
   });

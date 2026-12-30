@@ -138,7 +138,8 @@ const METHOD: [string, string[]][] = [
       // The same figure as CLEAR_GAP in the suggestions; a test holds the two together.
       'A change is suggested only when it helps at least 5 more of the 100 lives than it hurts. At most one of the up to three suggestions is a move to another neighbourhood, and between equal results the change that is larger on average comes first. You can still choose any other.',
       'Next to a result the app says how much more or less you own in 2040 with the change: savings and what the home would sell for, less what is owed on it, on average over the lives that reach 2040. The costs of selling that home are not taken off.',
-      'People save only a small part of what is left each month and spend the rest, but paying off a loan turns money into a home. So with a dearer home on a larger loan you can own more by 2040 and still have less money every month.',
+      'Of what is left each month, what you owe is paid back first. Then a part is saved and the rest counts as spent on other things. That part differs from life to life: 6% in the middle, nothing for one in ten and 22% or more for one in ten.',
+      'Paying off a loan turns money into a home, while only a part of the money left is saved. So with a dearer home on a larger loan you can own more by 2040 and still have less money every month.',
       'It is a possible life, not advice. Nothing you enter is sent anywhere, unless you pick a voice that works online to read your life aloud. The names and words you typed are left out even then.',
     ],
   ],

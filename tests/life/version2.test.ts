@@ -37,11 +37,13 @@ const round = (_: string, v: unknown) => (typeof v === 'number' ? Number(v.toPre
 const print = (x: unknown) => createHash('sha256').update(JSON.stringify(x, round)).digest('hex').slice(0, 16);
 /** What version 2 could show: the list of people is new, and empty for someone who has nobody. */
 function asBefore(years: YearRecord[]) {
-  return years.map(({ view: { people, ...view }, ...rest }) => {
+  return years.map(({ view: { people, money: { saves: _saves, ...money }, ...view }, ...rest }) => {
     expect(people).toEqual([]);
-    expect(view.money.helpPaid ?? 0).toBe(0);
-    expect(view.money.childrenCost ?? 0).toBe(0);
-    return { view, ...rest };
+    expect(money.helpPaid ?? 0).toBe(0);
+    expect(money.childrenCost ?? 0).toBe(0);
+    // In the same order as then: the fingerprint is one of the text.
+    const { year, age, alive, abroad, work, household, home, ...others } = view;
+    return { view: { year, age, alive, abroad, work, household, home, money, ...others }, ...rest };
   });
 }
 

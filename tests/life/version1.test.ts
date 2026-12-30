@@ -46,7 +46,9 @@ function fingerprint(years: YearRecord[]): string {
   const asBefore = years.map(({ view: { people: _people, ...view }, ...rest }) => ({ view, ...rest })).map((r) => {
     const { place: _place, worth: _worth, cheaper: _cheaper, owed: _owed, ...home } = r.view.home;
     // The sentence about an income that changes beside other news is new; it changes nothing in the life.
-    return { ...r, events: r.events.filter((e) => e.kind !== 'income'), view: { ...r.view, home } };
+    // Which part of the money left is saved is shown now; it was always so.
+    const { saves: _saves, ...money } = r.view.money;
+    return { ...r, events: r.events.filter((e) => e.kind !== 'income'), view: { ...r.view, home, money } };
   });
   return createHash('sha256').update(JSON.stringify(asBefore, round).replaceAll('"price.titan"', '"home.price"')).digest('hex').slice(0, 16);
 }
