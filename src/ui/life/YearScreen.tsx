@@ -182,7 +182,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
   const chosen = choices[shown];
 
   const startAgain = () => {
-    againFrom(simId, shown);
+    againFrom(simId, shown, lived);
     setAsked(false);
     setStopped(undefined);
     // After the question has closed and given its focus back.
