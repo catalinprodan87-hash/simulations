@@ -1,8 +1,10 @@
 /*
  * Reads the reader's own words, in English or Romanian, by keywords: which change of the game do they mean? A guess that is
  * wrong is worse than none, so anything unclear gives null, and the screen always shows back what was understood.
+ * `readIf` reads the other kind of question: "what if something happens?".
  */
 import { PLACE_IDS, moveId, type ActionId, type MoveId, type PlaceId } from './numbers';
+import type { IfEvent } from './types';
 
 export const MAX_WISH = 140;
 
@@ -359,6 +361,83 @@ export function readWish(text: string, home?: PlaceId): ActionId | null {
   const found = (Object.keys(PHRASES) as (keyof typeof PHRASES)[]).filter((id) => PHRASES[id].some((r) => r.test(leaving)));
   if (to) return found.length === 0 ? moveId(to) : null;
   return found.length === 1 && !(elsewhere && AT_HOME.includes(found[0])) ? found[0] : null;
+}
+
+/* ---------------------------------------------------------------- "what if" */
+
+/** Only words that open like this ask what follows; everything else is a wish or a statement, read by `readWish`. */
+const IF_OPENS = new RegExp(
+  `^(?:${any('(?:and|but|so) what if', 'what if', '(?:and )?what (?:happens|would happen) if', 'and if', 'ce ar fi daca', '(?:si )?ce se (?:intimpla|intampla) daca', 'ce s ar (?:intimpla|intampla) daca', '(?:si |dar )?ce daca', 'si daca', 'dar daca')}) `,
+);
+/** "Dacă ..., ce ar fi?" */
+const IF_CLOSES = /^daca (.+) ce ar fi$/;
+const WHEN = /\b(?:(?:in|din) (20\d\d)|next year|la anul|anul viitor)\b/g;
+
+const PARTNER = `(?:my )?${any('partner', 'wife', 'husband', 'girlfriend', 'boyfriend')}`;
+const PARTENER = `${any('partenerul', 'partenera', 'sotul', 'sotia', 'iubitul', 'iubita')}(?: ${any('meu', 'mea')})?`;
+const I = '(?:i |i am |im |i will |i ill )';
+const JOB = `${any('my job', 'a job', 'the job', 'my work')}`;
+const SLUJBA = any('jobul', 'job ul', 'slujba', 'serviciul', 'locul de munca');
+const LONG = '(?: for a long time| long term)?';
+const FALLS = `${any('falls?', 'gets?', 'becomes?', 'is', 'am')} (?:(?:seriously|very|really|long term) )?${any('ill', 'sick')}${LONG}`;
+const PARENT = `(?:my )?(?:(?:old|elderly) )?${any('mother', 'mum', 'mom', 'father', 'dad', 'parents?')}`;
+const NEEDS = `(?:${any('needs?', 'will need', 'starts? needing', 'starts? to need')}) (?:(?:daily|constant) )?${any('help', 'care')}(?: every day| daily)?`;
+const TOGETHER = '(?: and (?:we )?move in(?: together)?)?';
+
+/** The whole of what follows "what if" must be one of these: a word more, and it is another question. */
+const IFS: Record<IfEvent, string[]> = {
+  loseJob: [
+    `${I}(?:lose|lost|am losing) ${JOB}`,
+    `${I}(?:(?:am|get|got|was) )?(?:laid off|fired|made redundant|sacked)`,
+    `(?:(?:imi|mi) )?pierd (?:${SLUJBA}|jobul)`,
+    `(?:raman|as ramane) fara (?:job|serviciu|slujba|loc de munca)`,
+    `(?:sunt|as fi|ajung) (?:concediata?|data? afara)`,
+    `ma (?:concediaza|da afara)`,
+  ],
+  partnerLosesJob: [
+    `${PARTNER} (?:loses|lost) (?:(?:their|his|her|the|a) )?(?:job|work)`,
+    `${PARTNER} (?:(?:is|gets|got) )?(?:laid off|fired|made redundant|sacked)`,
+    `${PARTENER} (?:isi|si) (?:pierde|pierd) (?:${SLUJBA})`,
+    `${PARTENER} (?:ramane|este|e) (?:fara (?:job|serviciu|slujba)|concediata?|data? afara)`,
+  ],
+  ill: [`${I}(?:(?:fall|get|become|am) )(?:(?:seriously|very|really|long term) )?(?:ill|sick)${LONG}`, `ma imbolnavesc(?: grav| rau| pe termen lung)?`],
+  partnerIll: [`${PARTNER} ${FALLS}`, `${PARTENER} se imbolnaveste(?: grav| rau)?`, `se imbolnaveste ${PARTENER}`],
+  parentNeedsHelp: [
+    `${PARENT} ${NEEDS}`,
+    `(?:mama|tata|parintii)(?: (?:mea|meu|mei))? (?:are|au|va avea|vor avea) nevoie de (?:ajutor|ingrijire)(?: zilnica?| in fiecare zi)?`,
+  ],
+  separate: [
+    `(?:we|i|${PARTNER} and i) (?:(?:get )?divorced?|separate|split up|break up)(?: (?:with|from) ${PARTNER})?`,
+    `${PARTNER} (?:leaves me|divorces me)`,
+    `(?:ne despartim|divortez|divortam)(?: de ${PARTENER})?`,
+    `ma despart(?: de ${PARTENER})?`,
+    `(?:ma paraseste ${PARTENER}|${PARTENER} ma paraseste)`,
+  ],
+  meetPartner: [
+    `i (?:meet|met) (?:someone|somebody)${TOGETHER}`,
+    `i (?:find|meet|get) (?:a )?(?:new )?(?:partner|girlfriend|boyfriend)${TOGETHER}`,
+    `i move in with (?:someone|somebody)`,
+    `(?:cunosc|intilnesc|intalnesc) pe cineva(?: si ne mutam(?: impreuna)?)?`,
+    `(?:imi )?gasesc (?:(?:un|o) )?(?:nou |noua )?(?:partenera?|iubita?)`,
+    `ma mut cu cineva`,
+  ],
+  partnerDies: [`${PARTNER} (?:dies|passes away)`, `(?:(?:imi|mi) )?moare ${PARTENER}`, `${PARTENER} moare`],
+};
+const IF_PATTERNS = (Object.keys(IFS) as IfEvent[]).map((event) => [event, new RegExp(`^${any(...IFS[event])}$`)] as const);
+
+/** "What if I lose my job in 2030?": the event asked about, and the year if one is said. `now`: the year being lived. */
+export function readIf(text: string, now: number): { event: IfEvent; year?: number } | null {
+  if (text.trim().length > MAX_WISH || soundsLikeHarm(text)) return null;
+  const all = plainWords(text);
+  const when = [...all.matchAll(WHEN)];
+  if (when.length > 1) return null;
+  const words = all.replace(WHEN, ' ').replace(/ +/g, ' ').trim();
+  const rest = IF_OPENS.test(words) ? words.replace(IF_OPENS, '') : IF_CLOSES.exec(words)?.[1];
+  if (!rest) return null;
+  const found = IF_PATTERNS.filter(([, pattern]) => pattern.test(rest));
+  if (found.length !== 1) return null;
+  const year = when.length === 0 ? undefined : when[0][1] ? Number(when[0][1]) : now + 1;
+  return { event: found[0][0], ...(year === undefined ? {} : { year }) };
 }
 
 /* ---------------------------------------------------------------- words about harm */
