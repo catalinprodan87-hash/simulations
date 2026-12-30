@@ -37,7 +37,7 @@ export function score(matter: Matter, view: LifeView): number | null {
 }
 
 type LevelStep = 0 | 1 | 2 | 3 | 4;
-const LEVEL_WORDS: Record<'family' | 'friends' | 'learning' | 'safety', readonly [string, string, string, string, string]> = {
+export const LEVEL_WORDS: Record<'family' | 'friends' | 'learning' | 'safety', readonly [string, string, string, string, string]> = {
   family: ['Very distant', 'Distant', 'Fairly close', 'Close', 'Very close'],
   friends: ['Very distant', 'Distant', 'Fairly close', 'Close', 'Very close'],
   learning: ['Very little', 'A little', 'Some', 'A lot', 'A great deal'],
