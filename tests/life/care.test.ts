@@ -3,13 +3,15 @@
 import { describe, expect, it, vi } from 'vitest';
 import { actionCosts, actionTitle, optionsIn } from '../../src/life/actions';
 import { ahead, aheadOf, liveTo, tryAction, withoutAction } from '../../src/life/engine';
-import { careCost, careHours, freeHours, moneyOf, partnerIncome } from '../../src/life/engine/money';
+import { whyNot } from '../../src/life/engine/act';
+import { careCost, careHours, freeHours, moneyOf, partnerIncome, usedFree } from '../../src/life/engine/money';
 import { newRun } from '../../src/life/engine/state';
 import { step } from '../../src/life/engine/step';
 import { start, viewOf } from '../../src/life/engine/view';
 import { describe as inWords, score } from '../../src/life/meters';
 import { shortCosts } from '../../src/life/shortCosts';
-import type { Character, Choices, LifeContext, YearRecord } from '../../src/life/types';
+import type { Character, Choices, LifeContext, LifeEvent, YearRecord } from '../../src/life/types';
+import { plain } from '../../src/life/words';
 import { CALM, flatContext, person, testContext } from './testNumbers';
 
 vi.setConfig({ testTimeout: 60_000 });
@@ -168,6 +170,63 @@ describe('the hours are those of one person, for everyone they care for', () => 
     expect(freeHours(run, s, 0)).toBeLessThan(40);
     step(run, s, 'care', undefined);
     expect(s.parents.father!.given).toBe('you');
+  });
+});
+
+describe('someone with hardly any free time', () => {
+  // Work, two small children, the home and the trip leave 5 hours; the care takes 10.
+  const ctx = calm({ 'time.personal': 77, 'time.houseworkWoman': 19, 'child.hoursWoman': 25 });
+  const busy = { ...mother70, age: 40, gender: 'woman', children: [2, 5] } as Partial<Character>;
+  const now = () => { const { run, s } = at(busy, ctx); return { run, s, free: freeHours(run, s, 0) }; };
+
+  it('is not refused the care, as others in the 100 lives are not; the card says what it takes and what is free', () => {
+    const { run, s, free } = now();
+    expect(free).toBeGreaterThan(0);
+    expect(free).toBeLessThan(10);
+    const life = { character: person(busy), seed: 'x' };
+    expect(optionsIn(life, ctx, {}, 2026).find((o) => o.id === 'care')).toMatchObject({ possible: true });
+    // The check stands for everything else that takes hours.
+    expect(whyNot(run, { ...s, sport: true, club: true }, 'side')!.text).toMatch(/^It takes about .* hours a week, and you have .* free besides what you already do\.$/);
+    const view = viewOf(run, s);
+    const text = actionCosts('care', view, ctx).text;
+    expect(text).toContain('About 10 hours a week in the middle');
+    expect(text).toContain(`You have ${plain(free)} free hours a week now; where it takes more than that, free time is counted as none.`);
+    expect(shortCosts('care', view, ctx)).toBe(`10 hours a week, with ${plain(free)} free now`);
+    // With enough of it, only what it takes and what there is.
+    const { run: r2, s: s2 } = at(mother70, ctx);
+    const calmer = viewOf(r2, s2);
+    expect(actionCosts('care', calmer, ctx).text).toMatch(/ You have [\d.]+ free hours a week now\.( |$)/);
+    expect(shortCosts('care', calmer, ctx)).toBe('10 free hours a week');
+  });
+
+  it('free time falls to none, not below; the meter and the comparison show what was really free', () => {
+    const { free } = now();
+    const life = { character: person(busy), seed: 'x' };
+    const next = liveTo(life, ctx, { 2026: 'care' }, 2027)[1].view;
+    const without = liveTo(life, ctx, {}, 2027)[1].view;
+    expect(next.people.find((p) => p.id === 'mother')!.needsHelp).toBe('you');
+    expect(next.free).toBe(0);
+    expect(score('time', next)).toBe(0);
+    expect(inWords('time', next).main).toBe('0 free hours a week');
+    expect(without.free).toBeCloseTo(free, 1);
+    const r = tryAction({ ...life, character: { ...life.character, matters: ['time'] } }, ctx, {}, 2026, 'care');
+    expect(r.byMatter.time!.helped).toBe(0);
+    expect(r.byMatter.time!.hurt).toBeGreaterThan(90);
+  });
+
+  it('habits for which no time is left end, and nothing else that takes hours can begin', () => {
+    const { run, s } = now();
+    s.sport = true;
+    const said: LifeEvent[] = [];
+    step(run, s, 'care', said);
+    expect(said.map((e) => e.text)).toContain('You stop running or exercising: you have about 0 free hours a week now.');
+    expect(usedFree(run, s)).toBe(0);
+    expect(whyNot(run, s, 'sport')!.text).toMatch(/, and you have 0 free\.$/);
+  });
+
+  it('paying for help still needs the money', () => {
+    const { run, s } = at({ ...busy, savings: 0, pay: 500, homePay: 900 }, ctx);
+    expect(whyNot(run, s, 'payCare')!.text).toMatch(/^It costs about €300 a month, more than your savings/);
   });
 });
 

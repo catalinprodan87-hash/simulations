@@ -25,7 +25,7 @@ const COSTS: Partial<Record<ActionId, LifeNumberId>> = {
   course: 'act.course.cost', insulate: 'act.insulate.cost', check: 'act.check.cost', side: 'act.side.cost',
   hobby: 'act.hobby.cost', abroad: 'act.abroad.cost', smaller: 'act.smaller.cost', moveOut: 'act.smaller.cost', back: 'act.back.cost',
 };
-/** Hours a week an action takes. A course, a side business and helping a parent make free time less; the others are a use of it. */
+/** Hours a week an action takes. A course and a side business make free time less; the others are a use of it. Helping a parent is not here: see `whyNot`. */
 const HOURS: Partial<Record<ActionId, LifeNumberId>> = {
   course: 'act.course.hours', together: 'act.together.hours', club: 'act.club.hours', sport: 'act.sport.hours',
   side: 'act.side.hours', hobby: 'act.hobby.hours',
@@ -183,8 +183,8 @@ export function whyNot(run: Run, s: State, id: ActionId): No | null {
   if (run.ctx.dropped.has(id)) return { text: 'There is no usable data for this choice, so it is not calculated.', refs: [] };
   const own = whyNotOwn(run, s, id);
   if (own) return typeof own === 'string' ? { text: own, refs: [] } : own;
-  // The hours are those of one person for everyone they care for, so a second parent adds none.
-  const hours = id !== 'care' ? HOURS[id] : helped(s, 'you') > 0 ? undefined : careHoursId(s.status === 'working');
+  // Helping a parent is never refused for lack of hours: the share of people who do it (`help.given`) is of everyone, busy or not.
+  const hours = HOURS[id];
   if (hours) {
     const free = Math.max(0, freeHours(run, s, s.i) - usedFree(run, s));
     if (free < run.n(hours)) {

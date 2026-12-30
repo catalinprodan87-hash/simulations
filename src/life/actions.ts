@@ -136,10 +136,11 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
     case 'care': {
       const works = view.work.status === 'working';
       const hours = careHoursId(works);
-      const takes = view.people.some((p) => p.needsHelp === 'you')
+      const already = view.people.some((p) => p.needsHelp === 'you');
+      const takes = already
         ? 'No more hours in this model: people were asked for all their hours of care together.'
-        : `About ${plain(n(hours))} hours a week in the middle, for as long as your ${needsHelp(view)} lives and you live here; one in ten people give ${plain(ctx.numbers[hours].high)} or more.`;
-      return said(`${takes}${works ? ` ${outOf('act.care.stopsWork')} with a job stop working because of it, and look for no work while they help.` : ''}`, hours, ...(works ? (['act.care.stopsWork'] as const) : []));
+        : `About ${plain(n(hours))} hours a week in the middle, for as long as your ${needsHelp(view)} lives and you live here; one in ten people give ${plain(ctx.numbers[hours].high)} or more. You have ${plain(view.free)} free hours a week now${view.free < n(hours) ? '; where it takes more than that, free time is counted as none' : ''}.`;
+      return said(`${takes}${works ? ` ${outOf('act.care.stopsWork')} with a job stop working because of it, and look for no work while they help.` : ''}`, hours, ...(already ? [] : (['time.personal'] as const)), ...(works ? (['act.care.stopsWork'] as const) : []));
     }
     case 'payCare': {
       const now = n('act.payCare.cost') * levelIn(ctx, view.year - FIRST_YEAR);
