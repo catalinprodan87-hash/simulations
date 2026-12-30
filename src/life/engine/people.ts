@@ -207,6 +207,7 @@ export function parentsAge(run: Run, s: State, i: number, choice: ActionId | und
   if (force?.event === 'parentNeedsHelp' && force.i === i) {
     const all = could.reduce((sum, c) => sum + c.chance, 0);
     force.done = all > 0;
+    if (starts.length > 0) force.anyway = true;
     // Made to happen: to one of the two, as likely each as it would have been by itself.
     if (all > 0 && starts.length === 0) starts.push(run.d('whichParent', i) * all < could[0].chance ? could[0].who : could[1].who);
     force.who = starts[0];

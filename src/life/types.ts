@@ -297,9 +297,12 @@ export type IfEvent = (typeof IF_EVENTS)[number];
 export type AndIf = { event: IfEvent; year: Year };
 
 export type IfResult = {
-  /** Of 100 lives going on from now, those in which it could happen in that year and that went on into it. Only these are counted below. */
+  /**
+   * Of 100 lives going on from now, those in which it could happen in that year, would not have happened by itself, and that went on into
+   * it. Only these are counted below, so each of them is a life with it beside the same life without it.
+   */
   lives: number;
-  /** What stood in the way in the others; left out when there are none. */
+  /** Why the others are not counted: what stood in the way, or that it happens that year anyway. Left out when there are none. */
   why?: string;
   /** For each matter, the middle life with it and without it, each year from the year asked to 2040, of the lives that still go on in both; null where it means nothing. */
   middle: Partial<Record<Matter, { year: Year; with: number | null; without: number | null }[]>>;

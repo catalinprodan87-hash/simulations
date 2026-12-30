@@ -136,10 +136,77 @@ describe('over 100 lives', () => {
       const force: Force = { event, i: 2032 - 2026 - 1, done: false };
       const b = ahead(from, k, undefined, force);
       expect(b.slice(0, 3)).toEqual(without[k].slice(0, 3));
-      if (!force.done) expect(b).toEqual(without[k]);
+      if (!force.done || force.anyway) expect(b).toEqual(without[k]);
       else if (b.length > 3) counted++;
     }
     expect(counted).toBe(r.lives);
+  });
+
+  it('a life in which it happens that year anyway is not counted, and the answer says how many there are', () => {
+    // Every other life falls ill that year by itself.
+    const c = testContext('managed', { 'illness.30to44': 50, 'illness.45to59': 50, 'illness.airPass': 0, 'illness.women': 1 });
+    const l = life({ ill: false });
+    const r = andIf(l, c, {}, 2026, { event: 'ill', year: 2027 });
+    const by = withoutAction(l, c, {}, 2026).without.filter((views) => views[0]?.health.ill).length;
+    expect(by).toBeGreaterThan(30);
+    expect(r.lives).toBe(100 - by);
+    expect(r.why).toBe(`In ${by} of the 100 lives it happens that year anyway.`);
+    expect(r.middle.health![0]).toEqual({ year: 2027, with: 0, without: 100 });
+    // Nothing pulls the comparison towards no difference: for each life counted, the year asked differs.
+    expect(andIf(l, c, {}, 2026, { event: 'ill', year: 2040 }).lives).toBe(0);
+    expect(r.byMatter.money!.helped + r.byMatter.money!.little + r.byMatter.money!.hurt).toBe(r.lives);
+  });
+
+  it('leaving those out moves nothing else: who falls ill then is as likely to be any of the others', () => {
+    const p = 0.4;
+    const u = Array.from({ length: 50_000 }, (_, k) => (k + 0.5) / 50_000).filter((x) => x >= p).map((x) => below(x, p) / p);
+    for (let k = 1; k < 10; k++) expect(u.filter((x) => x < k / 10).length / u.length).toBeCloseTo(k / 10, 3);
+  });
+
+  it('a partner at the oldest age of the model dies that year anyway', () => {
+    const c = flatContext({ ...CALM });
+    const l = life({ age: 60, partnerAge: 107, children: [], parents: {} });
+    expect(andIf(l, c, {}, 2026, { event: 'partnerDies', year: 2029 })).toMatchObject({ lives: 0, why: 'In 100 of the 100 lives it happens that year anyway.' });
+  });
+
+  it('two parents: when one of them starts to need help by itself, that life is not counted either', () => {
+    const force: Force = { event: 'parentNeedsHelp', i: 0, done: false };
+    const c = testContext('managed', { 'help.now65to74': 5, 'help.now75to84': 60, 'help.now85plus': 95 });
+    let anyway = 0;
+    for (const seed of seeds(60)) {
+      const l = life({ parents: { mother: 78, father: 78 } }, seed);
+      const natural = has(liveTo(l, c, {}, 2027)[1], 'parentNeedsHelp');
+      const run = newRun(l.character, c, seed, false);
+      run.force = { ...force };
+      step(run, start(run), undefined, undefined);
+      if (!run.force.done) continue;
+      expect(run.force.anyway ?? false, seed).toBe(natural);
+      if (natural) anyway++;
+    }
+    expect(anyway).toBeGreaterThan(3);
+  });
+
+  it('work after a lost job is not told of people who have retired by then', () => {
+    const c = flatContext({ 'retire.ageMan': 65, 'jobFind.year': 80 });
+    const near = life({ gender: 'man', age: 60, partner: false, partnerPay: 0, partnerAge: undefined, children: [], parents: {} });
+    const said = (year: number) => andIf(near, c, {}, 2026, { event: 'loseJob', year }).after.map((a) => a.text);
+    expect(said(2029)).toEqual(['You have work again at the start of 2029.', 'You have work at the start of 2030.']);
+    expect(said(2030)).toEqual(['You have work again at the start of 2030.']);
+    expect(said(2031)).toEqual([]);
+  });
+
+  it('where only some have retired, the sentence says how many', () => {
+    const c = flatContext({ 'partner.olderMan': 0, 'retire.ageMan': 65, 'retire.ageWoman2026': 65, 'retire.ageWoman2035': 65, 'separation.over40': 20, 'ordinary.partnerOver40': 60, 'jobLoss.base': 1 });
+    const l = life({ age: 52, partnerAge: 60, children: [], parents: {} });
+    const r = andIf(l, c, {}, 2026, { event: 'partnerLosesJob', year: 2031 });
+    expect(r.after[0].text).toMatch(/^Your partner has work again at the start of 2031; in \d+ other lives they have retired by then\.$/);
+    const retired = Number(r.after[0].text.match(/in (\d+) other/)![1]);
+    expect(retired + r.after[0].count).toBeLessThanOrEqual(r.lives);
+  });
+
+  it("a parent's death is told only as far as the life of the reader goes", () => {
+    const r = andIf(life(), ctx, {}, 2026, { event: 'parentNeedsHelp', year: 2029 });
+    expect(r.after.map((a) => a.text)).toContain('The parent who needs the help dies before 2040, while you are living.');
   });
 
   it('is the same every time, and depends on nothing chosen for the year itself or later', () => {

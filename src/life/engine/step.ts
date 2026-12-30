@@ -95,7 +95,7 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
   const happens = (key: string, p: number) => luckFor(run, key, i, p) < p;
   const met = !partnerAtStart && happens('partner', partnerChance(run, s));
   const diesAt = run.ordinary && d('death', i) < dyingChance(run, s);
-  const partnerDies = partnerAtStart && (happens('partnerDeath', deathChance(run, 'other', s.partnerAge)) || s.partnerAge + 1 >= OLDEST);
+  const partnerDies = partnerAtStart && happens('partnerDeath', s.partnerAge + 1 >= OLDEST ? 1 : deathChance(run, 'other', s.partnerAge));
   const separates = partnerAtStart && !partnerDies && happens('separation', separationChance(run, s));
   // What happens to someone who dies or leaves in this year is not told.
   const partnerFallsIll = partnerAtStart && !partnerDies && !separates && happens('partnerIllness', partnerIllnessChance(run, s));

@@ -204,8 +204,8 @@ export type Run = {
   n: (id: LifeNumberId, neutral?: number) => number;
 };
 
-/** `done`: it could happen, so it did. `who`: the parent it happened to. */
-export type Force = { event: IfEvent; i: number; done: boolean; who?: Which };
+/** `done`: it could happen, so it did. `anyway`: it would have happened that year by itself, so nothing was changed. `who`: the parent it happened to. */
+export type Force = { event: IfEvent; i: number; done: boolean; anyway?: true; who?: Which };
 
 /** The luck behind each event that can be made to happen. Which of the two parents starts to need help is settled in people.ts. */
 const FORCED: Record<string, IfEvent> = {
@@ -222,6 +222,7 @@ export function luckFor(run: Run, key: string, i: number, p: number): number {
   const { force } = run;
   if (!force || force.i !== i || force.event !== FORCED[key] || p <= 0) return u;
   force.done = true;
+  if (u < p) force.anyway = true;
   return below(u, p);
 }
 export const below = (u: number, p: number) => (u < p ? u : Math.min(p * (1 - 1e-12), (p * (u - p)) / (1 - p)));
