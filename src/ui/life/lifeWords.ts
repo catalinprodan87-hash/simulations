@@ -143,9 +143,11 @@ export function withAndWithout(matter: Matter, mine: LifeView, without: LifeView
   const d = a - b;
   // Exactly the same and nearly the same are two different things to say.
   if (Math.abs(d) < 1e-6) return alike('the same');
-  if (Math.abs(d) < little) return alike('about the same');
+  // So is a difference between two amounts that are both shown as the same one.
+  const apart = matter === 'money' ? Math.abs(rounded(a) - rounded(b)) : undefined;
+  if (Math.abs(d) < little || apart === 0) return alike('about the same');
   const word = MORE_LESS[matter][d > 0 ? 0 : 1];
-  const much = matter === 'money' ? `€${Math.abs(rounded(a) - rounded(b)).toLocaleString('en-GB')} ` : matter === 'time' ? `${plain(shownApart(a, b))} ` : '';
+  const much = apart !== undefined ? `€${apart.toLocaleString('en-GB')} ` : matter === 'time' ? `${plain(shownApart(a, b))} ` : '';
   return `With your changes: ${much}${word}.`;
 }
 

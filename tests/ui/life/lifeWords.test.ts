@@ -220,6 +220,9 @@ describe('with and without your changes', () => {
     expect(said(300, 500)).toBe('With your changes: €200 less left each month.');
     expect(said(300, 320)).toBe('What is left each month is about the same with and without your changes.');
     expect(said(300, 300)).toBe('What is left each month is the same with and without your changes.');
+    // Both are shown as €2,100: nobody reads "€0 less".
+    expect(said(2055, 2145)).toBe('What is left each month is about the same with and without your changes.');
+    expect(said(2040, 2150)).toBe('With your changes: €200 less left each month.');
   });
 
   it('health is yes or no', () => {
