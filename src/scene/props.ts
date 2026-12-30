@@ -22,8 +22,8 @@ export type LifeMapProps = {
   focus?: 'home' | 'area' | { thing: string };
   onThing: (thing: CityThing) => void;
   onHome: () => void;
-  /** Someone close to the reader was tapped. */
-  onPerson?: (id: PersonId) => void;
+  /** Someone who lives with the reader was tapped. */
+  onPerson: (id: PersonId) => void;
 };
 
 /**

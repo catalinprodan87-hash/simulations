@@ -1,15 +1,15 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
 import { describeMap } from '../../src/scene/describe';
 import { FlatMap } from '../../src/scene/FlatMap';
 import LifeMap from '../../src/scene/LifeMap';
 import { PLACE_IDS } from '../../src/life/numbers';
-import { aThing, anInput, aView, homeIn, thePlace, titan } from './helpers';
+import { aChild, aHousehold, aParent, aPartner, aThing, anInput, aView, homeIn, thePlace, titan } from './helpers';
 
 const place = titan();
 const insets = { top: 0, right: 0, bottom: 0, left: 0 };
-const props = (over: Parameters<typeof anInput>[0] = {}) => ({ place, input: anInput(over), insets, onThing: vi.fn(), onHome: vi.fn() });
+const props = (over: Parameters<typeof anInput>[0] = {}) => ({ place, input: anInput(over), insets, onThing: vi.fn(), onHome: vi.fn(), onPerson: vi.fn() });
 const three = ['cooling', 'club', 'nursery'].map((kind, i) => aThing(kind, { kind: kind as 'club', isNew: i === 0, label: `The ${kind}` }));
 
 describe('FlatMap', () => {
@@ -54,6 +54,63 @@ describe('FlatMap', () => {
   });
 });
 
+describe('the people at home', () => {
+  const family = { view: aView({ people: [aPartner, aChild(1, 17), aChild(2, 9), aParent('mother', { lives: 'own' })] }), names: { child2: 'Ana' } };
+
+  it('each have a button, also with the keyboard, that opens their card; those who live elsewhere have none', async () => {
+    const p = props(family);
+    render(<FlatMap {...p} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Your child, 17' }));
+    expect(p.onPerson).toHaveBeenLastCalledWith('child1');
+    screen.getByRole('button', { name: 'Ana' }).focus();
+    await userEvent.keyboard('{Enter}');
+    expect(p.onPerson).toHaveBeenLastCalledWith('child2');
+    expect(screen.getByRole('button', { name: 'Your partner' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /mother/ })).toBeNull();
+    expect(p.onHome).not.toHaveBeenCalled();
+  });
+
+  it('are drawn as dots beside yours, and a tap on one opens the same card', () => {
+    const p = props(family);
+    const { container } = render(<FlatMap {...p} />);
+    const dots = [...container.querySelectorAll('[data-figure]')];
+    expect(dots.map((d) => d.getAttribute('data-figure'))).toEqual(['you', 'person-partner1', 'person-child1', 'person-child2']);
+    const size = (i: number) => Number(dots[i].getAttribute('r'));
+    expect(size(1)).toBeGreaterThan(size(3));
+    // The picture is 390 by 600 where a page has no layout, and drawn in metres.
+    const [left, top, width] = container.querySelector('svg')!.getAttribute('viewBox')!.split(' ').map(Number);
+    const at = (d: Element) => ({ clientX: ((Number(d.getAttribute('cx')) - left) * 390) / width, clientY: ((Number(d.getAttribute('cy')) - top) * 390) / width });
+    fireEvent.click(container.querySelector('.lifemap__picture')!, at(dots[3]));
+    expect(p.onPerson).toHaveBeenLastCalledWith('child2');
+    fireEvent.click(container.querySelector('.lifemap__picture')!, at(dots[0]));
+    expect(p.onPerson).toHaveBeenCalledOnce();
+  });
+
+  it('without room on the map are in the list with the rest, and open from there', async () => {
+    const p = props({ view: aView({ people: aHousehold(8) }), things: Array.from({ length: 12 }, (_, i) => aThing(`t${i}`, { isNew: true })) });
+    render(<FlatMap {...p} />);
+    await userEvent.click(screen.getByRole('button', { name: /^\+\d+ more$/ }));
+    const row = within(screen.getByRole('group', { name: 'More on the map' })).getByRole('button', { name: 'Your father' });
+    await userEvent.click(row);
+    expect(p.onPerson).toHaveBeenCalledWith('father');
+  });
+
+  it('more of them than the map has room to draw can all be reached', async () => {
+    const p = props({ view: aView({ people: [...aHousehold(8), aChild(6, 0), aChild(7, 0)] }) });
+    const { container } = render(<FlatMap {...p} />);
+    expect(container.querySelectorAll('[data-figure]')).toHaveLength(9);
+    await userEvent.click(screen.getByRole('button', { name: /^\+\d+ more$/ }));
+    const all = screen.getAllByRole('button').filter((b) => /^Your (partner|child|mother|father)/.test(b.textContent!) && b.closest<HTMLElement>('.maplabel')?.style.visibility !== 'hidden');
+    expect(all).toHaveLength(10);
+  });
+
+  it('are not on the map of a home left for another country', () => {
+    const { container } = render(<FlatMap {...props({ view: aView({ abroad: true }) })} />);
+    expect(container.querySelector('[data-figure]')).toBeNull();
+    expect(screen.queryByRole('button', { name: /partner|child/ })).toBeNull();
+  });
+});
+
 describe('LifeMap without 3D', () => {
   it('shows the flat map with the same buttons', async () => {
     const p = props({ things: three });
@@ -79,9 +136,20 @@ describe('LifeMap without 3D', () => {
 describe('the map in words', () => {
   it('says who lives where, how they get to work and what is new', () => {
     const text = describeMap(place, anInput({ things: three }));
-    expect(text).toContain('You live with your partner and 2 children.');
+    expect(text).toContain('You live with your partner and your children (9 and 4).');
     expect(text).toContain('by metro');
     expect(text).toContain('The cooling (new this year), The club (since 2029)');
+  });
+  it.each<[string, Partial<Parameters<typeof aView>[0] & object>, object, string]>([
+    ['nobody', { people: [] }, {}, 'You are the only one in your home on the map.'],
+    ['one person', { people: [aPartner] }, {}, 'You live with your partner.'],
+    ['one child', { people: [aChild(1, 0)] }, {}, 'You live with your child (0).'],
+    ['a parent, and another who lives elsewhere', { people: [aParent('mother'), aParent('father', { lives: 'own' })] }, {}, 'You live with your mother.'],
+    ['names', { people: [aPartner, aChild(1, 9), aChild(2, 4), aParent('father')] }, { partner1: 'Ana', child2: 'Mihai' }, 'You live with Ana, Mihai, your child (9) and your father.'],
+    ['children who live elsewhere', { people: [aChild(1, 20, { lives: 'own' }), aChild(2, 12, { lives: 'otherParent' }), aChild(3, 25, { lives: 'abroad' })] }, {}, 'You are the only one in your home on the map.'],
+    ['eight', { people: aHousehold(8) }, {}, 'You live with your partner, your children (17, 9, 1, 5 and 0), your mother and your father.'],
+  ])('says who lives with you in one sentence: %s', (_, view, names, sentence) => {
+    expect(describeMap(place, anInput({ view: aView(view), names }))).toContain(` ${sentence} `);
   });
   it('living abroad keeps the map on the home left behind', () => {
     const text = describeMap(place, anInput({ view: aView({ abroad: true }), without: aView() }));
