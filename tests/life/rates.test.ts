@@ -110,7 +110,7 @@ describe('rates match the numbers put in', () => {
       near(...rate(person({ age: 24 }), flatContext(), ordinary, (b, a) => (b.partner ? null : a.partner)), mid('ordinary.partnerUnder40') / 100, 'partner under 40');
       near(...rate(person({ age: 45 }), flatContext(), ordinary, (b, a) => (b.partner ? null : a.partner)), mid('ordinary.partnerOver40') / 100, 'partner 40 to 59');
       near(...rate(person({ age: 60 }), flatContext(), ordinary, (b, a) => (b.partner ? null : a.partner)), mid('ordinary.partnerOver60') / 100, 'partner from 60');
-      const old = person({ age: 80, partner: true, partnerPay: 400, work: 'retired', pay: 500 });
+      const old = person({ age: 80, partner: true, partnerAge: 80, partnerPay: 400, work: 'retired', pay: 500 });
       const dies = (mid('death.man80plus') + mid('death.woman80plus')) / 2000;
       near(...rate(old, flatContext({ 'separation.over40': 0, 'ordinary.partnerOver60': 0 }), ordinary, (b, a) => (b.partner ? !a.partner : null), 10), dies, 'partner dying');
     }
@@ -125,7 +125,7 @@ describe('rates match the numbers put in', () => {
   });
 
   it('parents die at the rates for their age, and are never mentioned when the reader did not say', () => {
-    const c = person({ age: 46, parentsAlive: 2 });
+    const c = person({ age: 46, parents: { mother: 'unknown', father: 'unknown' } });
     const ctx = flatContext({ 'parents.motherOlder': 24, 'parents.fatherOlder': 24 });
     near(...rate(c, ctx, false, (b, a) => (b.parents.mother ? !a.parents.mother : null), 9), mid('death.woman70to79') / 1000, 'mother');
     near(...rate(c, ctx, false, (b, a) => (b.parents.father ? !a.parents.father : null), 9), mid('death.man70to79') / 1000, 'father');

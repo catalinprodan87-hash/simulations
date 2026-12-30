@@ -13,6 +13,9 @@
  * 4. A separation halves what the two saved together, not only the home.
  * 5. Words only: an illness is told by what it takes off the pay, a quiet year names every source of an income that changed, and a sale
  *    names a loan only where there was one.
+ *
+ * Since version 3 partners, children and parents have lives of their own, so only the lives in which there was never anybody
+ * are compared: three of the 36. version2.test.ts does the same for 48 more people.
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -40,7 +43,7 @@ const numbers = Object.fromEntries(
 
 const round = (_: string, v: unknown) => (typeof v === 'number' ? Number(v.toPrecision(10)) : v);
 function fingerprint(years: YearRecord[]): string {
-  const asBefore = years.map((r) => {
+  const asBefore = years.map(({ view: { people: _people, ...view }, ...rest }) => ({ view, ...rest })).map((r) => {
     const { place: _place, worth: _worth, cheaper: _cheaper, owed: _owed, ...home } = r.view.home;
     // The sentence about an income that changes beside other news is new; it changes nothing in the life.
     return { ...r, events: r.events.filter((e) => e.kind !== 'income'), view: { ...r.view, home } };
@@ -51,7 +54,12 @@ function fingerprint(years: YearRecord[]): string {
 it.each(FUTURE_IDS)('in Titan and without a move, every life is the one of version 1: %s', (future) => {
   const ctx: LifeContext = { numbers, dropped: new Set(), world: v1.worlds[future] };
   expect(v1.lives.length).toBe(36);
+  let alone = 0;
   for (const { character, seed, choices, lived } of v1.lives) {
-    expect(fingerprint(liveTo({ character: { ...character, place: 'titan' }, seed }, ctx, choices, 2040)), seed).toBe(lived[future]);
+    const years = liveTo({ character: { ...character, place: 'titan' }, seed }, ctx, choices, 2040);
+    if (character.parentsAlive || years.some((r) => r.view.people.length > 0)) continue;
+    alone++;
+    expect(fingerprint(years), seed).toBe(lived[future]);
   }
+  expect(alone).toBeGreaterThanOrEqual(3);
 });

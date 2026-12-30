@@ -4,7 +4,7 @@ import { PLACE_NAMES } from '../../life/numbers';
 import type { LifeContext } from '../../life/types';
 import { homePayRanges } from './places';
 import {
-  PAY_RANGES, SAVINGS_RANGES, WORK_KIND_OPTIONS, householdOf, paysForHome,
+  PAY_RANGES, SAVINGS_RANGES, WORK_KIND_OPTIONS, householdOf, parentsAnswer, paysForHome,
   type Draft, type Household, type Option, type QuestionId,
 } from './questions';
 
@@ -100,7 +100,7 @@ export function Summary({ ctx, draft, onChange }: { ctx: LifeContext; draft: Dra
           </>
         )}{' '}
         You have saved {part('savings', lower(label(SAVINGS_RANGES, savings)))}.{' '}
-        {part('parents', PARENTS_PHRASES[draft.parentsAlive ?? 'unsaid'])}.{' '}
+        {part('parents', PARENTS_PHRASES[parentsAnswer(draft)])}.{' '}
         {draft.ill === undefined ? (
           <>Long-lasting illness: {part('health', 'Not said', 'Long-lasting illness not said')}.</>
         ) : (

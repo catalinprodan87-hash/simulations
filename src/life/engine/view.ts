@@ -1,17 +1,21 @@
 /* The start of a life, and what one year of it looks like from outside. */
-import type { LifeView } from '../types';
-import { lossChance, workNextYear } from './chances';
+import type { LifeView, Person } from '../types';
+import { helpShare, lossChance, workNextYear } from './chances';
 import { familySize, freeHours, gainedHours, loanToday, moneyOf, ownedShare, owns, priceIn, type Money } from './money';
 import { luckyKind, payIn } from './growth';
-import { OLDEST_PARENT, isKind, retireAge, yearOf, type Run, type State } from './state';
+import {
+  CHILD_GROWN, OLDEST_PARENT, PARENTS, STAGES, childrenAtHome, isKind, motherAge, retireAge, usualPartnerAge, yearOf, type Grown, type Kid, type Parents, type Run, type State, type Which,
+} from './state';
+import { grownUp } from './people';
 
 export function start(run: Run): State {
-  const { c, n } = run;
+  const { c } = run;
   const status = c.work === 'looking' ? 'out' : c.work === 'student' || c.work === 'retired' ? c.work : 'working';
   const kind = isKind(c.work) ? c.work : status === 'out' ? (c.lastWork ?? luckyKind(run, 'kind', 0)) : status === 'student' ? (c.lastWork ?? null) : null;
-  const mother = c.age + n('parents.motherOlder');
-  const father = c.age + n('parents.fatherOlder');
-  const living = c.parentsAlive ?? 0;
+  const partnerAge = c.partner ? (c.partnerAge ?? usualPartnerAge(run, c.age)) : 0;
+  // Numbered from the oldest to the youngest, as they came into the family; the list keeps the order of the answers.
+  const order = c.children.map((_, k) => k).sort((a, b) => c.children[b] - c.children[a]);
+  const children = c.children.map((age, k): Kid => ({ n: order.indexOf(k) + 1, born: 0, age, ours: c.partner, ex: 0, there: false }));
   const s: State = {
     i: 0,
     age: c.age,
@@ -41,17 +45,23 @@ export function start(run: Run): State {
     lastCourse: -99,
     lastMove: -99,
     partner: c.partner,
+    partnerN: c.partner ? 1 : 0,
+    partnerFrom: 0,
+    partnerAge,
+    partnerIll: false,
+    partnerStopped: false,
     partnerPay: c.partner ? c.partnerPay : 0,
     partnerLeast: leastOf(run, c.partnerPay),
     partnerOut: false,
     partnerMonthsOut: 0,
     partnerSearch: 'lost',
     partnerBenefit: 0,
-    partnerRetired: c.partner && c.age >= retireAge(run, 'other', 0),
+    partnerRetired: c.partner && partnerAge >= retireAge(run, 'other', 0),
     partnerYearsThere: 0,
     partnerPensionThere: 0,
-    kids: c.children.map((age) => ({ age, ours: c.partner, ex: 0 })),
+    kids: children.filter((k) => k.age < CHILD_GROWN),
     away: [],
+    grown: children.filter((k) => k.age >= CHILD_GROWN).map((k): Grown => ({ ...grownUp(run, k, 0, 'withYou'), assumed: true })),
     children: c.children.length,
     place: c.place,
     tenure: c.home,
@@ -74,15 +84,11 @@ export function start(run: Run): State {
     together: false,
     budget: false,
     insulated: false,
-    gain: { together: 0, club: 0, hobby: 0, course: 0 },
+    gain: { together: 0, club: 0, hobby: 0, course: 0, care: 0 },
     onceHours: 0,
     oneOff: 0,
     dealFees: 0,
-    parents: {
-      mother: living === 2 && mother <= OLDEST_PARENT,
-      father: living === 2 && father <= OLDEST_PARENT,
-      one: living === 1 && mother <= OLDEST_PARENT,
-    },
+    parents: parentsOf(run),
     startFree: 0,
     shown: 0,
     lostJob: false,
@@ -93,6 +99,20 @@ export function start(run: Run): State {
   if (s.tenure === 'loan') Object.assign(s, loanToday(run, priceIn(run, s.place, s.size, 0), s.age, c.homePay));
   s.startFree = gainedHours(run, s, 0);
   return s;
+}
+
+/** Whether a parent needs daily help today is not asked: it is drawn, as often as people of that age do. */
+function parentsOf(run: Run): Parents {
+  const { c, n, d } = run;
+  const parents: Parents = {};
+  for (const who of PARENTS) {
+    const told = c.parents?.[who];
+    if (told === undefined) continue;
+    const age = told === 'unknown' ? Math.min(OLDEST_PARENT, Math.round(c.age + n(who === 'mother' ? 'parents.motherOlder' : 'parents.fatherOlder'))) : told;
+    const needs = d(`${who}NeedsHelp`, 0) < helpShare(run, age);
+    parents[who] = { age, needs, before: needs, given: 'none', decided: false, told: false };
+  }
+  return parents;
 }
 
 /** The share of the minimum wage that someone's pay today is, at most all of it: less than a full-time minimum stays less. */
@@ -106,7 +126,7 @@ function levels(run: Run, s: State, costs: number): LifeView['levels'] {
   const awayFade = (1 - n('level.fade') / 100) ** Math.max(0, s.yearsAbroad - 1);
   return {
     family: level(
-      n('family.start') + (s.partner ? n('family.partner') : 0) + Math.min(2, s.kids.length) * n('family.child') + (s.abroad ? n('family.abroad') : 0) + s.gain.together,
+      n('family.start') + (s.partner ? n('family.partner') : 0) + Math.min(2, childrenAtHome(s)) * n('family.child') + (s.abroad ? n('family.abroad') : 0) + s.gain.together + s.gain.care,
     ),
     // The loss of the first years abroad fades.
     friends: level(
@@ -134,9 +154,56 @@ const parts = (m: Money): Partial<LifeView['money']> =>
       maintenanceIn: m.maintenance,
       parentsHelp: m.support - m.maintenance,
       letting: m.letting,
-      maintenanceOut: m.living - m.basics,
+      maintenanceOut: m.living - m.basics - m.help,
+      helpPaid: m.help,
+      childrenCost: m.children,
     }).filter(([, v]) => Math.abs(v) > 1e-9),
   );
+
+const stage = (age: number) => (age < STAGES[0].age ? 'small' : age < STAGES[1].age ? 'kindergarten' : 'school');
+
+/** Everyone close to the reader who lives, in the order of `LifeView.people`. */
+export function peopleOf(run: Run, s: State, partnerPay: number): Person[] {
+  const { c } = run;
+  const people: Person[] = [];
+  const entered = (i: number) => (i > 0 ? { since: yearOf(i) } : {});
+  if (s.partner) {
+    people.push({
+      id: `partner${s.partnerN}`, role: 'partner', age: s.partnerAge, lives: 'withYou', pay: partnerPay,
+      does: s.partnerRetired ? 'retired' : s.partnerOut || s.partnerStopped ? 'out' : s.partnerPay > 0 ? 'working' : 'home',
+      ...(s.partnerIll ? { ill: true as const } : {}),
+      ...entered(s.partnerFrom),
+      ...(s.partnerFrom === 0 && c.partnerAge === undefined ? { assumed: ['age' as const] } : {}),
+    });
+  }
+  if (s.kids.length + s.away.length + s.grown.length > 0) {
+    const child = (k: Kid, lives: Person['lives'], does: Person['does']): Person => ({ id: `child${k.n}`, role: 'child', age: k.age, lives, does, ...entered(k.born) });
+    const children = [
+      ...s.kids.map((k) => child(k, 'withYou', stage(k.age))),
+      ...s.away.map((k) => child(k, 'otherParent', stage(k.age))),
+      ...s.grown.map((g) => ({ ...child(g, g.lives === 'own' && g.there ? 'abroad' : g.lives, g.does), ...(g.assumed ? { assumed: ['does' as const] } : {}) })),
+    ];
+    // Of the same age: in the order of their numbers.
+    people.push(...children.sort((a, b) => b.age - a.age || numberOf(a) - numberOf(b)));
+  }
+  for (const who of PARENTS) {
+    const p = s.parents[who];
+    if (p) people.push(parentOf(run, s, who, p));
+  }
+  return people;
+}
+const numberOf = (p: Person) => Number(p.id.slice('child'.length));
+
+const assumed = (age: boolean, needsHelp: boolean): Pick<Person, 'assumed'> =>
+  age || needsHelp ? { assumed: [...(age ? (['age'] as const) : []), ...(needsHelp ? (['needsHelp'] as const) : [])] } : {};
+
+const parentOf = (run: Run, s: State, who: Which, p: NonNullable<Parents[Which]>): Person => ({
+  id: who, role: who, age: p.age,
+  lives: s.tenure === 'parents' && !s.abroad ? 'withYou' : 'own',
+  ...(p.age >= retireAge(run, who === 'mother' ? 'woman' : 'man', s.i) ? { does: 'retired' as const } : {}),
+  ...(p.needs ? { needsHelp: p.given } : {}),
+  ...assumed(run.c.parents?.[who] === 'unknown', p.before),
+});
 
 /** The largest housing share shown: someone with no income has no share to speak of. */
 export const MAX_SHARE = 999;
@@ -165,7 +232,8 @@ export function viewOf(run: Run, s: State): LifeView {
     household: {
       partner: s.partner,
       partnerPay: m.partner,
-      children: s.kids.map((k) => k.age),
+      children: s.grown.length > 0 ? [...s.grown.filter((g) => g.lives === 'withYou'), ...s.kids].map((k) => k.age) : s.kids.map((k) => k.age),
+      ...(s.partner ? { motherAge: motherAge(run, s) } : {}),
       ...(s.partnerRetired && s.partnerPensionThere > 0 ? { partnerPensionThere: s.partnerPensionThere } : {}),
     },
     home: {
@@ -183,5 +251,6 @@ export function viewOf(run: Run, s: State): LifeView {
     ...(s.status === 'out' ? { freeAsIfWorking: gainedHours(run, s, s.i) } : {}),
     health: { ill: s.ill },
     levels: levels(run, s, costs),
+    people: peopleOf(run, s, m.partner),
   };
 }

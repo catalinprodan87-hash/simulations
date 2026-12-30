@@ -1,11 +1,17 @@
 /* How pay moves with the city: growth in GDP per person, more or less for work that machines change more than the average. */
 import { quantile } from '../luck';
-import { WORK_KINDS, type Gender, type WorkKind } from '../types';
+import { WORK_KINDS, type Gender, type LifeContext, type WorkKind } from '../types';
 import { extraExposure } from './chances';
 import { byGender, type Run } from './state';
 
 /** Real growth in average pay from year i to i + 1, before the effect of machines. */
-export const averageGrowth = (run: Run, i: number) => (run.w.gdpPerPerson[i + 1] / run.w.gdpPerPerson[i] - 1) * (run.n('pay.growthPass') / 100);
+export const averageGrowth = (run: Pick<Run, 'w' | 'n'>, i: number) => (run.w.gdpPerPerson[i + 1] / run.w.gdpPerPerson[i] - 1) * (run.n('pay.growthPass') / 100);
+/** Average pay in year i compared with 2026: `State.level` of every life. */
+export function levelIn({ world, numbers }: LifeContext, i: number): number {
+  let level = 1;
+  for (let k = 0; k < i; k++) level *= 1 + averageGrowth({ w: world, n: (id) => numbers[id]?.mid ?? 0 }, k);
+  return level;
+}
 
 export const experienceId = (age: number) => (age < 30 ? 'pay.growthUnder30' : age < 45 ? 'pay.growth30to44' : 'pay.growth45plus');
 /** What a year of work at this age adds to pay, on top of the average. */

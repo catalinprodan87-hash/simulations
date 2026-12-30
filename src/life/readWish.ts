@@ -70,6 +70,9 @@ const FIRMA = any('afacere', 'afacerea', 'firma', 'magazin', 'cafenea', 'brutari
 const SAFE_JOB = any('nurse', 'electrician', 'plumber', 'carpenter', 'care worker', 'mechanic');
 const MESERIE = any('asistent medical', 'asistenta medicala', 'electrician', 'instalator', 'tamplar', 'infirmiera', 'mecanic');
 
+const MY_PARENT = `(?:my|our|your) (?:old |elderly )?${any('parents?', 'mother', 'father', 'mum', 'mom', 'dad')}`;
+const PARINTE = any('mama', 'tata', 'parinti', 'parintii', 'parintilor', 'ai mei', 'mamei', 'tatalui');
+
 /* ---------------------------------------------------------------- the changes of the game */
 
 const PHRASES: Record<Exclude<ActionId, MoveId>, RegExp[]> = {
@@ -234,6 +237,18 @@ const PHRASES: Record<Exclude<ActionId, MoveId>, RegExp[]> = {
     word('invat (?:sa cint la |la )?', ARTA),
     /\binvat sa (?:cint|pictez|desenez|dansez|gatesc|cos|tricotez)\b/,
     /\b(?:un|imi gasesc un) hobby\b/,
+  ],
+  care: [
+    word('(?<!pay(?:ing)? for (?:\\w+ )?)(?:care|caring) for ', MY_PARENT),
+    word('(?:look|looking) after ', MY_PARENT),
+    word('(?:take|taking) care of ', MY_PARENT),
+    word('help ', MY_PARENT, ' (?:every day|daily)'),
+    word('(?:ingrijesc|ingrijim|(?:am|avem) grija) (?:de |pe )?', PARINTE),
+  ],
+  payCare: [
+    word('pay(?:ing)? for (?:daily |home |professional |a )?(?:help|care|carer|caregiver|nurse) for ', MY_PARENT),
+    word('(?:hire|get|find) (?:a |an )?(?:carer|caregiver|nurse) for ', MY_PARENT),
+    word('(?:platesc|platim|angajez|angajam) (?:pe cineva|o ingrijitoare|un ingrijitor|o infirmiera|ingrijirea) (?:pentru )?', PARINTE),
   ],
 };
 

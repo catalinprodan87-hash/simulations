@@ -7,25 +7,62 @@
 import { FIRST_YEAR, YEARS, type Year } from '../../data/years';
 import { luckOf, quantile } from '../luck';
 import { LIFE_NUMBERS, type HomeSpot, type LifeNumberId, type PlaceId } from '../numbers';
-import { WORK_KINDS, type Character, type CityWorld, type Gender, type LifeContext, type LifeEvent, type Tenure, type WorkKind } from '../types';
+import { WORK_KINDS, type Character, type CityWorld, type EventKind, type Gender, type IfEvent, type LifeContext, type LifeEvent, type PersonId, type Ref, type Tenure, type WorkKind } from '../types';
 
 export const LAST = YEARS.length - 1;
 export const yearOf = (i: number): Year => FIRST_YEAR + i;
 
-/** Rule: a child leaves the household's costs and care in the year they turn 19, when most have finished school. */
+/**
+ * Rules by law: the ages of kindergarten, school and high school. Only the age is said, never that a child goes there: about a third of
+ * those of 3 do not.
+ */
+export const STAGES = [
+  { age: 3, name: 'kindergarten' },
+  { age: 6, name: 'school' },
+  { age: 15, name: 'high school' },
+] as const;
+/** Rule: in the year a child turns 19 the age of school is over. From then on they study, work or do neither, and cost what the numbers for grown children say. */
 export const CHILD_GROWN = 19;
+/** Rule by law: a parent who lives apart pays for a child who studies until they turn this age (Civil Code, article 499). */
+export const STUDY_PAID_UNTIL = 26;
 /** Rule: someone who took a course, or changed jobs or kind of work, can choose the same again after three years. */
 export const AGAIN_AFTER = 3;
-/** Rule: parents who would be over 105 today are not counted; nobody in the model lives past 110. */
+/** Rule: a living parent whose age is not known is at most 105 today; nobody in the model lives past 110. */
 export const OLDEST_PARENT = 105;
+/** Rule: a partner whose age is not known is 18 to 100. */
+export const PARTNER_AGES = [18, 100] as const;
 export const OLDEST = 110;
 /** A four-day week is four fifths of the hours, the pay and the commutes. */
 export const FOUR_DAYS = 0.8;
 /** Of the kinds of work, the ones that can be done from home. */
 export const REMOTE_KINDS: readonly WorkKind[] = ['office', 'tech', 'public', 'education'];
 
-/** `ex`: pay of the other parent when they live apart and pay towards this child, else 0. `ours`: shared with today's partner. */
-export type Kid = { age: number; ours: boolean; ex: number };
+/**
+ * A child under 19. `n`: the number in their id. `born`: the year (index) in which they entered this life, 0 for the children of 2026.
+ * `ex`: pay of the other parent when they live apart and pay towards this child, else 0. `ours`: shared with today's partner.
+ * `there`: lives abroad while not in the reader's home.
+ */
+export type Kid = { n: number; born: number; age: number; ours: boolean; ex: number; there: boolean };
+
+/**
+ * A child of 19 or over. `until`: the age at which their studies end. `luck`: compared with the share of their age who have work, one
+ * number for their whole life. `adds`: what they add to the costs at home while they work, as a share of the first adult's. `paid`: the
+ * reader pays maintenance for them while they study. `assumed`: what they do was drawn for 2026, not lived.
+ */
+export type Grown = Kid & {
+  lives: 'withYou' | 'otherParent' | 'own'; does: 'student' | 'working' | 'out'; until: number; luck: number; adds: number; paid: boolean; assumed: boolean;
+};
+/** Children of an age and occupation for whom a parent living apart pays. */
+export const paidFor = (g: Pick<Grown, 'age' | 'does'>) => g.does === 'student' && g.age < STUDY_PAID_UNTIL;
+
+/**
+ * A living parent. `decided`: one of the 100 lives has settled whether they give the daily help. `told`: the reader has been told that
+ * nothing was chosen. `before`: they needed it in 2026 already; nobody was asked, so it is drawn.
+ */
+export type Parent = { age: number; needs: boolean; before: boolean; given: 'you' | 'paid' | 'none'; decided: boolean; told: boolean };
+export type Parents = { mother?: Parent; father?: Parent };
+export const PARENTS = ['mother', 'father'] as const;
+export type Which = (typeof PARENTS)[number];
 
 /** How a search for work began. 'lost': after a job, and the next pay is compared with it. 'first': after studies. 'new': the pay is known already. */
 export type Search = 'lost' | 'first' | 'new';
@@ -65,6 +102,14 @@ export type State = {
   lastCourse: number;
   lastMove: number;
   partner: boolean;
+  /** The number in the id of today's partner, or of the last one; partners are counted from 1. */
+  partnerN: number;
+  /** The year (index) in which today's partner came, 0 for a partner of 2026. */
+  partnerFrom: number;
+  partnerAge: number;
+  partnerIll: boolean;
+  /** An illness ended the partner's working life before retirement age. */
+  partnerStopped: boolean;
   partnerPay: number;
   partnerLeast: number;
   partnerOut: boolean;
@@ -75,9 +120,12 @@ export type State = {
   /** The same for today's partner. */
   partnerYearsThere: number;
   partnerPensionThere: number;
+  /** Children under 19 who live with the reader. */
   kids: readonly Kid[];
-  /** Ages of children who live with their other parent and are paid for. */
-  away: readonly number[];
+  /** Children under 19 who live with their other parent and are paid for. */
+  away: readonly Kid[];
+  /** Children of 19 and over, wherever they live. */
+  grown: readonly Grown[];
   /** Children they have had, wherever they live now, grown up or not. */
   children: number;
   /** The neighbourhood of the home; while abroad, the one they left. */
@@ -114,15 +162,15 @@ export type State = {
   budget: boolean;
   insulated: boolean;
   /** Gains in closeness and learning. They fade when what brought them has ended. */
-  gain: { together: number; club: number; hobby: number; course: number };
+  gain: { together: number; club: number; hobby: number; course: number; care: number };
   /** Hours a week that only this year took. */
   onceHours: number;
   /** One-off costs of the year that come out of the year's money, then out of savings. */
   oneOff: number;
   /** The year's costs of selling and buying a home, already paid out of the money of that deal. */
   dealFees: number;
-  /** Living parents the reader told us about. `one`: only one lives, and we don't know which. */
-  parents: { mother: boolean; father: boolean; one: boolean };
+  /** Living parents the reader told us about. */
+  parents: Parents;
   /** Free hours at the start that count for closeness to friends. */
   startFree: number;
   /** Own income a month shown at the start of the year, for "more than before". */
@@ -140,6 +188,8 @@ export type Run = {
   ordinary: boolean;
   /** Luck, 0 to 1, of one event in year i. */
   d: (key: string, i: number) => number;
+  /** "And if?": an event that is made to happen on the way out of year i, wherever this life leaves room for it. */
+  force?: Force;
   /** This life's own value of a number. It is asked for only once it takes effect: what it brings, costs or changes is then known. */
   own: (id: LifeNumberId) => number;
   /** A draw made once for a whole life, 0 to 1, asked for like `own`. */
@@ -149,6 +199,28 @@ export type Run = {
   /** The average; `neutral` stands in for a number that left with a dropped action. */
   n: (id: LifeNumberId, neutral?: number) => number;
 };
+
+/** `done`: it could happen, so it did. `who`: the parent it happened to. */
+export type Force = { event: IfEvent; i: number; done: boolean; who?: Which };
+
+/** The luck behind each event that can be made to happen. Which of the two parents starts to need help is settled in people.ts. */
+const FORCED: Record<string, IfEvent> = {
+  jobLoss: 'loseJob', partnerJobLoss: 'partnerLosesJob', illness: 'ill', partnerIllness: 'partnerIll', separation: 'separate', partner: 'meetPartner', partnerDeath: 'partnerDies',
+};
+
+/**
+ * The luck of an event that happens when it is below p. Where the event is made to happen, luck that lies below p already stays as it is,
+ * and any other is moved below it in proportion: spread evenly over 0 to p, as when it happens by itself, because the month in which a
+ * job is lost is read from the same number.
+ */
+export function luckFor(run: Run, key: string, i: number, p: number): number {
+  const u = run.d(key, i);
+  const { force } = run;
+  if (!force || force.i !== i || force.event !== FORCED[key] || p <= 0) return u;
+  force.done = true;
+  return below(u, p);
+}
+export const below = (u: number, p: number) => (u < p ? u : Math.min(p * (1 - 1e-12), (p * (u - p)) / (1 - p)));
 
 /** `payPlace`: where their first pay lies among people in that work. `partnerAbroadPay`: where a partner's pay lies in western Europe. */
 export type OnceKey = 'payPlace' | 'partnerAbroadPay';
@@ -191,3 +263,28 @@ export function retireAge(run: Run, g: Gender, i: number): number {
 export const isKind = (work: string | undefined): work is WorkKind => (WORK_KINDS as readonly string[]).includes(work ?? '');
 
 export type Events = LifeEvent[] | undefined;
+/** Adds a sentence for the reader; left out where nobody reads (the 100 lives). */
+export type Say = (kind: EventKind, turning: boolean, text: string, refs: Ref[], who?: PersonId[]) => void;
+
+/** The usual age of a partner: in a couple the man is `partner.olderMan` years older, on average. For another gender: the same age. */
+export function usualPartnerAge(run: Run, age: number): number {
+  const older = run.n('partner.olderMan');
+  return Math.max(PARTNER_AGES[0], Math.min(PARTNER_AGES[1], Math.round(age + byGender(run.c.gender, older, -older))));
+}
+
+/** The age that counts for having a child: the woman's. For another gender nobody was asked who that is, so the average of the two. */
+export const motherAge = (run: Run, s: State) => byGender(run.c.gender, s.age, s.partnerAge);
+/** The age of a couple, for numbers that are published for couples: the average of the two. */
+export const coupleAge = (s: State) => (s.age + s.partnerAge) / 2;
+
+/** Children of any age who live with the reader. */
+export function childrenAtHome(s: State): number {
+  let count = s.kids.length;
+  for (const g of s.grown) if (g.lives === 'withYou') count++;
+  return count;
+}
+
+/** The parents who get daily help in this way. */
+export const helped = (s: State, given: Parent['given']): number => PARENTS.reduce((sum, p) => sum + +(s.parents[p]?.needs === true && s.parents[p].given === given), 0);
+/** Whom the reader could start to help now: the parent who needs it and has no help; when both do, the mother first. */
+export const toHelp = (s: State): Which | undefined => PARENTS.find((p) => s.parents[p]?.needs && s.parents[p].given === 'none');

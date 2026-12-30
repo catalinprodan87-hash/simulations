@@ -10,7 +10,7 @@ import { Where } from './Where';
 import {
   GENDER_OPTIONS, HOME_OPTIONS, HOUSEHOLD_OPTIONS, ILL_OPTIONS, MATTER_OPTIONS, MAX_AGE, MAX_CHILDREN, MAX_CHILD_AGE, MIN_AGE,
   MIN_PARENT_GAP, PARENTS_OPTIONS, PAY_RANGES, SAVINGS_RANGES, WORK_KIND_OPTIONS, WORK_OPTIONS,
-  answered, hasKind, householdOf, oldestChildAt, paysForHome, validAge, validChildAge, withHousehold, withPlace,
+  answered, hasKind, householdOf, oldestChildAt, parentsAnswer, paysForHome, validAge, validChildAge, withHousehold, withParentsAnswer, withPlace,
   type Draft, type Option, type Question, type QuestionId,
 } from './questions';
 
@@ -126,10 +126,10 @@ function Answer(props: Props) {
     case 'parents': {
       // Someone who lives with their parents has at least one.
       const options = draft.home === 'parents' ? PARENTS_OPTIONS.filter((o) => o.value !== 0) : PARENTS_OPTIONS;
-      const chosen = !answered(draft, 'parents') ? undefined : draft.parentsAlive ?? 'unsaid';
+      const chosen = !answered(draft, 'parents') ? undefined : parentsAnswer(draft);
       return (
         <Choices options={options} chosen={chosen}
-          onPick={(v) => onAnswer({ ...draft, parentsAlive: v === 'unsaid' ? undefined : v })} />
+          onPick={(v) => onAnswer(withParentsAnswer(draft, v))} />
       );
     }
     case 'matters': return <MattersAnswer {...props} />;

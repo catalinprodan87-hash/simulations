@@ -45,7 +45,7 @@ describe('the list of questions', () => {
 
 const done: Draft = {
   gender: 'woman', age: 40, work: 'office', pay: 1500, partner: false, partnerPay: 2300, children: [], place: 'titan', home: 'rent', savings: 1000,
-  parentsAlive: undefined, matters: ['money'],
+  parents: undefined, matters: ['money'],
 };
 
 describe('the six neighbourhoods', () => {
@@ -120,7 +120,7 @@ describe('toCharacter', () => {
       gender: 'woman', age: 40, work: 'office', pay: 1500, partner: false, partnerPay: 0, children: [], place: 'titan', home: 'rent',
       savings: 1000, matters: ['money'],
     });
-    expect('parentsAlive' in c).toBe(false);
+    expect('parents' in c || 'parentsAlive' in c).toBe(false);
     expect('lastWork' in c).toBe(false);
   });
 
@@ -129,7 +129,7 @@ describe('toCharacter', () => {
     expect(toCharacter({ ...done, work: 'looking' })).toBeNull();
     expect(toCharacter({ ...done, work: 'student' })).toBeNull();
     expect(toCharacter({ ...done, age: 20, children: [7] })).toBeNull();
-    expect(toCharacter({ ...done, home: 'parents', parentsAlive: 0 })).toBeNull();
+    expect(toCharacter({ ...done, home: 'parents', parents: {} })).toBeNull();
     expect(toCharacter({ ...done, home: undefined })).toBeNull();
     expect(toCharacter({ ...done, place: undefined })).toBeNull();
   });
@@ -156,7 +156,8 @@ function check(c: Character) {
     expect(c.age - k).toBeLessThanOrEqual(50);
   }
   expect(SAVINGS_RANGES.map((r) => r.value)).toContain(c.savings);
-  expect([0, 1, 2]).toContain(c.parentsAlive);
+  expect(c.parents).toBeDefined();
+  expect(Object.values(c.parents!).every((p) => p === 'unknown')).toBe(true);
   expect(typeof c.ill).toBe('boolean');
   if (c.home === 'rent' || c.home === 'loan') {
     const ranges = homePayRanges(ctx, c.place).map((r) => r.value);
@@ -164,12 +165,12 @@ function check(c: Character) {
     // never more than comes into the home, apart from the smallest range
     expect(c.homePay!).toBeLessThanOrEqual(Math.max(ranges[0], c.pay + c.partnerPay));
   } else expect('homePay' in c).toBe(false);
-  if (c.age >= 80) expect(c.parentsAlive).toBe(0);
+  if (c.age >= 80) expect(c.parents).toEqual({});
   if (c.home === 'parents') {
     expect(c.age).toBeLessThanOrEqual(34);
     expect(c.partner).toBe(false);
     expect(c.children).toEqual([]);
-    expect(c.parentsAlive).toBeGreaterThan(0);
+    expect(Object.keys(c.parents!).length).toBeGreaterThan(0);
   }
   expect(c.matters.length).toBeGreaterThanOrEqual(1);
   expect(c.matters.length).toBeLessThanOrEqual(5);

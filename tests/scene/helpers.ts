@@ -30,6 +30,7 @@ export const aView = (over: Partial<LifeView> = {}): LifeView => ({
   free: 20,
   health: { ill: false },
   levels: { family: 50, friends: 50, learning: 50, safety: 50 },
+  people: [],
   ...over,
 });
 

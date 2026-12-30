@@ -477,13 +477,16 @@ describe('smaller rules', () => {
 
   it('the reason why a man of 45 cannot try for a child names the rule about his partner', () => {
     const c = { partner: true, partnerPay: 800, age: 45 };
-    expect(reason({ ...c, gender: 'man' }, 'child')).toBe('In this model your partner is as old as you, and a child needs a mother under 45.');
+    expect(reason({ ...c, gender: 'man' }, 'child')).toBe('In this model a child needs a mother under 45, and your partner is counted as 45.');
+    expect(reason({ ...c, gender: 'man', partnerAge: 46 }, 'child')).toBe('In this model a child needs a mother under 45, and your partner is 46.');
+    expect(reason({ ...c, gender: 'man', partnerAge: 44 }, 'child')).toBeUndefined();
+    expect(reason({ ...c, gender: 'other', partnerAge: 47 }, 'child')).toBe('In this model a child needs a mother under 45, and for the two of you the average of your ages counts.');
     expect(reason(c, 'child')).toBe('In this model it needs an age under 45.');
   });
 
   it('parents of 90 and over die at their own rate', () => {
     const ctx = calm({ 'parents.motherOlder': 30, 'parents.fatherOlder': 30, 'death.woman90plus': 300, 'death.man90plus': 300 });
-    const gone = (age: number) => seeds(1500).filter((seed) => texts(live({ age, parentsAlive: 1 }, ctx, {}, 2027, seed)).includes('Your parent dies.')).length;
+    const gone = (age: number) => seeds(1500).filter((seed) => texts(live({ age, parents: { mother: 'unknown' } }, ctx, {}, 2027, seed)).includes('Your mother dies.')).length;
     expect(gone(59)).toBe(0);
     near(gone(60), 1500, 0.3);
   });
@@ -508,7 +511,7 @@ describe('the parts of a month in the view', () => {
     const { view, money } = at({ pay: 1000, home: 'own' }, (s) => {
       s.side = true;
       s.abroad = true;
-      s.kids = [{ age: 5, ours: false, ex: 1000 }];
+      s.kids = [{ n: 1, born: 0, age: 5, ours: false, ex: 1000, there: false }];
     });
     expect(view.side).toBe(money.side);
     expect(view.maintenanceIn).toBeCloseTo(200, 6);
@@ -521,7 +524,7 @@ describe('the parts of a month in the view', () => {
     expect(student.view.parentsHelp).toBeCloseTo(student.view.income, 6);
     expect(student.view).not.toHaveProperty('maintenanceIn');
 
-    const away = at({ pay: 1000 }, (s) => void (s.away = [5]));
+    const away = at({ pay: 1000 }, (s) => void (s.away = [{ n: 1, born: 0, age: 5, ours: false, ex: 0, there: false }]));
     expect(away.view.maintenanceOut).toBeCloseTo(200, 6);
     expect(away.view.living).toBeCloseTo(away.money.basics + 200, 6);
   });

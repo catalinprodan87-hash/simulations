@@ -179,6 +179,22 @@ export function asked(d: Draft): Question[] {
   });
 }
 
+/**
+ * "Are your parents living?" as the model takes it: both living, of an age it does not know, or neither. "One of them" does not say
+ * which, so the model leaves that parent out, as for someone who would rather not say, and only the answer itself is kept.
+ */
+export function withParentsAnswer(d: Draft, v: ParentsAnswer): Draft {
+  const { parents: _, parentsAlive: __, ...rest } = d;
+  if (v === 1) return { ...rest, parentsAlive: 1 };
+  return { ...rest, parents: v === 2 ? { mother: 'unknown', father: 'unknown' } : v === 0 ? {} : undefined };
+}
+
+/** The answer to that question that a draft holds. */
+export function parentsAnswer({ parents, parentsAlive }: Draft): ParentsAnswer {
+  if (parents === undefined) return parentsAlive ?? 'unsaid';
+  return [parents.mother, parents.father].filter((p) => p !== undefined).length as 0 | 1 | 2;
+}
+
 /** Out of work or studying: what kind of work is behind it or ahead of it. */
 export const hasKind = (work: Work | undefined): boolean => work === 'looking' || work === 'student';
 
@@ -209,8 +225,8 @@ export function answered(d: Draft, id: QuestionId): boolean {
     case 'health': return 'ill' in d || !!d.matters?.length;
     // "I'd rather not say" leaves no value behind; reaching the last question shows it was answered.
     case 'parents':
-      if (d.home === 'parents' && d.parentsAlive === 0) return false;
-      return 'parentsAlive' in d || !!d.matters?.length;
+      if (d.home === 'parents' && parentsAnswer(d) === 0) return false;
+      return 'parents' in d || 'parentsAlive' in d || !!d.matters?.length;
     case 'matters': return !!d.matters?.length && d.matters.length <= MAX_MATTERS;
   }
 }
@@ -227,6 +243,7 @@ export function toCharacter(d: Draft): Character | null {
     partner: d.partner ?? false,
     partnerPay: d.partner ? d.partnerPay! : 0,
     children: [...(d.children ?? [])],
+    ...(d.parents === undefined ? {} : { parents: d.parents }),
     ...(d.parentsAlive === undefined ? {} : { parentsAlive: d.parentsAlive }),
     place: d.place!,
     home: d.home!,

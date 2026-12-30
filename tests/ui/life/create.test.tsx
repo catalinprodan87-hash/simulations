@@ -100,7 +100,7 @@ describe('paths', () => {
     expect(s.stage).toBe('year');
     expect(s.future).toBe('fractured');
     expect(s.life!.character).toEqual({
-      gender: 'woman', age: 40, work: 'office', pay: 1500, partner: false, partnerPay: 0, children: [], parentsAlive: 2,
+      gender: 'woman', age: 40, work: 'office', pay: 1500, partner: false, partnerPay: 0, children: [], parents: { mother: 'unknown' as const, father: 'unknown' as const },
       place: 'titan', home: 'rent', homePay: 475, savings: 6000, ill: false, matters: ['money', 'health'],
     });
     expect(s.life!.seed).toMatch(/^.{8,}$/);
@@ -123,7 +123,7 @@ describe('paths', () => {
     await finish(u);
     const c = getSession(ID).life!.character;
     expect(c).toMatchObject({ partner: true, partnerPay: 0, children: [], place: 'obor', home: 'loan', savings: 0 });
-    expect('parentsAlive' in c).toBe(false);
+    expect('parents' in c || 'parentsAlive' in c).toBe(false);
     expect('homePay' in c).toBe(false);
     expect('ill' in c).toBe(false);
   });
@@ -283,7 +283,7 @@ describe('limits and messages', () => {
 
 const DONE = {
   gender: 'woman' as const, age: 40, work: 'office' as const, pay: 1500, partner: false, partnerPay: 0, children: [],
-  place: 'titan' as const, home: 'rent' as const, savings: 1000, parentsAlive: 2 as const,
+  place: 'titan' as const, home: 'rent' as const, savings: 1000, parents: { mother: 'unknown' as const, father: 'unknown' as const },
 };
 
 describe('the neighbourhood', () => {
@@ -383,7 +383,7 @@ describe('rent, loan payment and health', () => {
   });
 
   it('asks about health in neutral words and says what silence means', async () => {
-    updateSession(ID, { stage: 'questions', question: 10, draft: { ...DONE, parentsAlive: undefined } });
+    updateSession(ID, { stage: 'questions', question: 10, draft: { ...DONE, parents: undefined } });
     const u = user();
     show();
     expect(title()).toHaveTextContent('Do you have a long-lasting illness or health problem?');
@@ -451,7 +451,7 @@ describe('order on the last question', () => {
     before(screen.getByRole('region', { name: 'This is you' }), screen.getByRole('button', { name: 'Money' }));
 
   it('is matters first for someone who answered, also after changing an answer', async () => {
-    updateSession(ID, { stage: 'questions', question: 11, draft: { ...DONE, ill: false, parentsAlive: undefined } });
+    updateSession(ID, { stage: 'questions', question: 11, draft: { ...DONE, ill: false, parents: undefined } });
     const u = user();
     show();
     await press(u, 'Both');
@@ -565,7 +565,7 @@ describe('surprise me', () => {
   });
 
   it('asks about parents again when living with them contradicts "neither"', async () => {
-    updateSession(ID, { stage: 'questions', question: 4, draft: { ...DONE, age: 25, parentsAlive: 0, matters: ['money'] } });
+    updateSession(ID, { stage: 'questions', question: 4, draft: { ...DONE, age: 25, parents: {}, matters: ['money'] } });
     const u = user();
     show();
     await press(u, 'With my parents');
