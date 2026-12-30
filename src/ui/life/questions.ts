@@ -1,13 +1,17 @@
 /* The character questions: their order, their answers, which of them a person gets, and when the answers make a Character. */
 import { MATTERS, MAX_MATTERS, WORKS, WORK_KINDS } from '../../life/types';
+import { OLDEST_PARENT, PARTNER_AGES } from '../../life/engine/state';
 import type { Character, Gender, Matter, PlaceId, Tenure, Work, WorkKind } from '../../life/types';
 
-/** The answers so far. `surprised`: the person came from "Surprise me" and is new to the reader. */
-export type Draft = Partial<Character> & { surprised?: boolean };
+/**
+ * The answers so far. `surprised`: the person came from "Surprise me" and is new to the reader. `partnerAgeUnknown`: "I don't
+ * know" was the answer. `askPartnerAge`: a partner came into the household after the last question was seen.
+ */
+export type Draft = Partial<Character> & { surprised?: boolean; partnerAgeUnknown?: boolean; askPartnerAge?: boolean };
 
 export type Question = { id: QuestionId; title: string };
 export type QuestionId =
-  | 'gender' | 'age' | 'work' | 'pay' | 'household' | 'partnerPay' | 'children' | 'place' | 'home' | 'savings' | 'health' | 'parents' | 'matters';
+  | 'gender' | 'age' | 'work' | 'pay' | 'household' | 'partnerAge' | 'partnerPay' | 'children' | 'place' | 'home' | 'savings' | 'health' | 'parents' | 'matters';
 
 export const QUESTIONS: readonly Question[] = [
   { id: 'gender', title: 'Who are you?' },
@@ -15,6 +19,7 @@ export const QUESTIONS: readonly Question[] = [
   { id: 'work', title: 'What do you do?' },
   { id: 'pay', title: 'What comes in for you each month, after tax?' },
   { id: 'household', title: 'Who do you live with?' },
+  { id: 'partnerAge', title: 'How old is your partner?' },
   { id: 'partnerPay', title: 'What comes in for your partner each month?' },
   { id: 'children', title: 'How old are your children?' },
   { id: 'place', title: 'Which neighbourhood do you live in?' },
@@ -32,6 +37,11 @@ export const MAX_AGE = 90;
 export const MAX_CHILDREN = 5;
 export const MAX_CHILD_AGE = 25;
 export const MIN_PARENT_GAP = 14;
+export { OLDEST_PARENT };
+export const [MIN_PARTNER_AGE, MAX_PARTNER_AGE] = PARTNER_AGES;
+
+export const PARENTS = ['mother', 'father'] as const;
+export type Parent = (typeof PARENTS)[number];
 
 export const GENDER_OPTIONS: Option<Gender>[] = [
   { value: 'woman', label: 'Woman' },
@@ -108,14 +118,6 @@ export const ILL_OPTIONS: Option<IllAnswer>[] = [
   { value: 'unsaid', label: 'I’d rather not say' },
 ];
 
-export type ParentsAnswer = 2 | 1 | 0 | 'unsaid';
-export const PARENTS_OPTIONS: Option<ParentsAnswer>[] = [
-  { value: 2, label: 'Both' },
-  { value: 1, label: 'One of them' },
-  { value: 0, label: 'Neither' },
-  { value: 'unsaid', label: 'I’d rather not say' },
-];
-
 export const MATTER_NAMES: Record<Matter, string> = {
   money: 'Money',
   work: 'My work',
@@ -143,6 +145,11 @@ export function householdOf(d: Draft): Household | undefined {
 
 export function withHousehold(d: Draft, h: Household): Draft {
   const next: Draft = { ...d, partner: h === 'partner' || h === 'partnerChildren' };
+  if (!next.partner) {
+    delete next.partnerAge;
+    delete next.partnerAgeUnknown;
+    delete next.askPartnerAge;
+  } else if (!d.partner) next.askPartnerAge = true;
   if (h === 'partnerChildren' || h === 'children') {
     if (!d.children?.length) delete next.children;
   } else next.children = [];
@@ -172,27 +179,11 @@ export function withPlace(d: Draft, place: PlaceId, ranges: (place: PlaceId) => 
 export function asked(d: Draft): Question[] {
   const h = householdOf(d);
   return QUESTIONS.filter(({ id }) => {
-    if (id === 'partnerPay') return d.partner === true;
+    if (id === 'partnerAge' || id === 'partnerPay') return d.partner === true;
     if (id === 'children') return h === 'partnerChildren' || h === 'children' || (h === 'parents' && !!d.children?.length);
     if (id === 'home') return h !== 'parents';
     return true;
   });
-}
-
-/**
- * "Are your parents living?" as the model takes it: both living, of an age it does not know, or neither. "One of them" does not say
- * which, so the model leaves that parent out, as for someone who would rather not say, and only the answer itself is kept.
- */
-export function withParentsAnswer(d: Draft, v: ParentsAnswer): Draft {
-  const { parents: _, parentsAlive: __, ...rest } = d;
-  if (v === 1) return { ...rest, parentsAlive: 1 };
-  return { ...rest, parents: v === 2 ? { mother: 'unknown', father: 'unknown' } : v === 0 ? {} : undefined };
-}
-
-/** The answer to that question that a draft holds. */
-export function parentsAnswer({ parents, parentsAlive }: Draft): ParentsAnswer {
-  if (parents === undefined) return parentsAlive ?? 'unsaid';
-  return [parents.mother, parents.father].filter((p) => p !== undefined).length as 0 | 1 | 2;
 }
 
 /** Out of work or studying: what kind of work is behind it or ahead of it. */
@@ -200,6 +191,12 @@ export const hasKind = (work: Work | undefined): boolean => work === 'looking' |
 
 export const validAge = (age: number | undefined): age is number =>
   age !== undefined && Number.isInteger(age) && age >= MIN_AGE && age <= MAX_AGE;
+
+export const validPartnerAge = (age: number | undefined): age is number =>
+  age !== undefined && Number.isInteger(age) && age >= MIN_PARTNER_AGE && age <= MAX_PARTNER_AGE;
+
+/** A parent's age for someone of this age. */
+export const validParentAge = (parent: number, age: number) => Number.isInteger(parent) && parent >= age + MIN_PARENT_GAP && parent <= OLDEST_PARENT;
 
 export const validChildAge = (k: number) => Number.isInteger(k) && k >= 0 && k <= MAX_CHILD_AGE;
 
@@ -213,6 +210,8 @@ export function answered(d: Draft, id: QuestionId): boolean {
     case 'work': return d.work !== undefined && (!hasKind(d.work) || d.lastWork !== undefined);
     case 'pay': return d.pay !== undefined;
     case 'household': return householdOf(d) !== undefined;
+    case 'partnerAge':
+      return validPartnerAge(d.partnerAge) || !!d.partnerAgeUnknown || (d.partnerAge === undefined && !d.askPartnerAge && !!d.matters?.length);
     case 'partnerPay': return d.partnerPay !== undefined;
     case 'children': {
       const k = d.children ?? [];
@@ -224,9 +223,13 @@ export function answered(d: Draft, id: QuestionId): boolean {
     // Like the parents below: "I'd rather not say" leaves no value behind.
     case 'health': return 'ill' in d || !!d.matters?.length;
     // "I'd rather not say" leaves no value behind; reaching the last question shows it was answered.
-    case 'parents':
-      if (d.home === 'parents' && parentsAnswer(d) === 0) return false;
-      return 'parents' in d || 'parentsAlive' in d || !!d.matters?.length;
+    case 'parents': {
+      if (!d.parents) return 'parents' in d || !!d.matters?.length;
+      const ages = PARENTS.flatMap((p) => (d.parents![p] === undefined ? [] : [d.parents![p]!]));
+      // Someone who lives with their parents has at least one.
+      if (d.home === 'parents' && ages.length === 0) return false;
+      return ages.every((a) => a === 'unknown' || (validAge(d.age) && validParentAge(a, d.age)));
+    }
     case 'matters': return !!d.matters?.length && d.matters.length <= MAX_MATTERS;
   }
 }
@@ -241,10 +244,10 @@ export function toCharacter(d: Draft): Character | null {
     ...(hasKind(d.work) ? { lastWork: d.lastWork! } : {}),
     pay: d.pay!,
     partner: d.partner ?? false,
+    ...(d.partner && d.partnerAge !== undefined ? { partnerAge: d.partnerAge } : {}),
     partnerPay: d.partner ? d.partnerPay! : 0,
     children: [...(d.children ?? [])],
     ...(d.parents === undefined ? {} : { parents: d.parents }),
-    ...(d.parentsAlive === undefined ? {} : { parentsAlive: d.parentsAlive }),
     place: d.place!,
     home: d.home!,
     savings: d.savings!,

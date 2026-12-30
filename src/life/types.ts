@@ -42,11 +42,6 @@ export type Character = {
    * The whole field is left out when the reader prefers not to say: the model then never mentions them.
    */
   parents?: { mother?: number | 'unknown'; father?: number | 'unknown' };
-  /**
-   * The answer to the older question "Are your parents living?", kept only where it does not say which of them: 1 = one of them. The model
-   * reads nothing from it. Goes when the question asks about each parent.
-   */
-  parentsAlive?: 0 | 1 | 2;
   /** The neighbourhood they live in today, or the one most like it. */
   place: PlaceId;
   home: Tenure;

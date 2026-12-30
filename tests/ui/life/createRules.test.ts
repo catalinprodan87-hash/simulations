@@ -1,4 +1,4 @@
-import { PAY_RANGES, QUESTIONS, SAVINGS_RANGES, asked, toCharacter, withPlace, type Draft } from '../../../src/ui/life/questions';
+import { PAY_RANGES, QUESTIONS, SAVINGS_RANGES, asked, toCharacter, withPlace, type Draft, answered, withHousehold } from '../../../src/ui/life/questions';
 import { realContext } from './realNumbers';
 import { randomCharacter } from '../../../src/ui/life/randomCharacter';
 import { homePayRanges, placeFacts } from '../../../src/ui/life/places';
@@ -23,18 +23,18 @@ const ids = (d: Draft) => asked(d).map((q) => q.id);
 describe('the list of questions', () => {
   it('is in one fixed order', () => {
     expect(QUESTIONS.map((q) => q.id)).toEqual([
-      'gender', 'age', 'work', 'pay', 'household', 'partnerPay', 'children', 'place', 'home', 'savings', 'health', 'parents', 'matters',
+      'gender', 'age', 'work', 'pay', 'household', 'partnerAge', 'partnerPay', 'children', 'place', 'home', 'savings', 'health', 'parents', 'matters',
     ]);
   });
 
   it('leaves out what does not apply', () => {
     const without = (...gone: string[]) => QUESTIONS.map((q) => q.id).filter((id) => !gone.includes(id));
-    expect(ids({})).toEqual(without('partnerPay', 'children'));
-    expect(ids({ partner: false, children: [] })).toEqual(without('partnerPay', 'children'));
+    expect(ids({})).toEqual(without('partnerAge', 'partnerPay', 'children'));
+    expect(ids({ partner: false, children: [] })).toEqual(without('partnerAge', 'partnerPay', 'children'));
     expect(ids({ partner: true, children: [] })).toEqual(without('children'));
     expect(ids({ partner: true })).toEqual(without());
-    expect(ids({ partner: false, children: [4] })).toEqual(without('partnerPay'));
-    expect(ids({ partner: false, children: [], home: 'parents' })).toEqual(without('partnerPay', 'children', 'home'));
+    expect(ids({ partner: false, children: [4] })).toEqual(without('partnerAge', 'partnerPay'));
+    expect(ids({ partner: false, children: [], home: 'parents' })).toEqual(without('partnerAge', 'partnerPay', 'children', 'home'));
   });
 
   it('stores the middle of each range', () => {
@@ -120,8 +120,28 @@ describe('toCharacter', () => {
       gender: 'woman', age: 40, work: 'office', pay: 1500, partner: false, partnerPay: 0, children: [], place: 'titan', home: 'rent',
       savings: 1000, matters: ['money'],
     });
-    expect('parents' in c || 'parentsAlive' in c).toBe(false);
+    expect('parents' in c).toBe(false);
     expect('lastWork' in c).toBe(false);
+  });
+
+  it('keeps the partner’s age when given, and asks again for a partner who came in later', () => {
+    const two = { ...done, partner: true, partnerPay: 1000 };
+    expect(toCharacter({ ...two, partnerAge: 38 })).toMatchObject({ partnerAge: 38 });
+    expect('partnerAge' in toCharacter({ ...two, partnerAgeUnknown: true })!).toBe(false);
+    expect('partnerAge' in toCharacter({ ...done, partnerAge: 38 })!).toBe(false);
+    expect(toCharacter({ ...two, partnerAge: 17 })).toBeNull();
+    const came = withHousehold(done, 'partner');
+    expect(answered(came, 'partnerAge')).toBe(false);
+    expect(answered({ ...came, partnerAgeUnknown: true }, 'partnerAge')).toBe(true);
+    expect('partnerAge' in withHousehold({ ...two, partnerAge: 38 }, 'alone')).toBe(false);
+  });
+
+  it('keeps each parent as said, with an age that fits the reader’s own', () => {
+    expect(toCharacter({ ...done, parents: { mother: 66, father: 'unknown' } })).toMatchObject({ parents: { mother: 66, father: 'unknown' } });
+    expect(toCharacter({ ...done, parents: {} })).toMatchObject({ parents: {} });
+    expect(toCharacter({ ...done, parents: { mother: 53 } })).toBeNull();
+    expect(toCharacter({ ...done, parents: { mother: 106 } })).toBeNull();
+    expect(toCharacter({ ...done, home: 'parents', parents: { father: 'unknown' } })).not.toBeNull();
   });
 
   it('gives nothing while an answer is missing or no longer fits', () => {

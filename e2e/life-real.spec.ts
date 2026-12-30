@@ -30,6 +30,9 @@ test('the real numbers: from the questions to 2040 with one change', async ({ pa
   await press('Office');
   await press('€1,200 to €1,800');
   await press('Partner and children');
+  await asks('How old is your partner?');
+  await page.getByRole('spinbutton').fill('38');
+  await press('Continue');
   await asks('What comes in for your partner each month?');
   await press('€800 to €1,200');
   await page.getByRole('spinbutton').fill('5');
@@ -40,7 +43,8 @@ test('the real numbers: from the questions to 2040 with one change', async ({ pa
   await press('€400 to €550');
   await press('€2,000 to €10,000');
   await press('No');
-  await press('Both');
+  for (const parent of ['Your mother', 'Your father']) await page.getByRole('group', { name: parent }).getByRole('button', { name: 'Living', exact: true }).click();
+  await press('Continue');
   await asks('What matters most to you?');
   for (const matter of ['Money', 'My work', 'Health', 'Family']) await press(matter);
   await press('Choose your future');

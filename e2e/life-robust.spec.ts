@@ -124,11 +124,11 @@ test('the amounts in a reason why something is not possible can be traced', asyn
   await page.screenshot({ path: info.outputPath(`reasons-${info.project.name}.png`) });
 });
 
-/** Answers in the order of the questions; a number is an age, a list is the children's ages. */
+/** Answers in the order of the questions; a number is an age, a list is the children's ages; 'Both' and 'Neither' are of the parents. */
 const EDGES: { who: string; future: RegExp; answers: (string | RegExp | number | number[])[]; matters: string[]; ends: string }[] = [
   { who: '18, a student without income', future: /^AI Boom/, answers: ['Man', 18, 'Student', 'Tech and IT', 'Nothing', 'With my parents', /^Rahova/, 'Almost nothing', 'No', 'Both'], matters: ['Money', 'Learning', 'My work'], ends: 'You are 32' },
   { who: '75, ill, without income', future: /^Fractured World/, answers: ['Woman', 75, 'Retired', 'Nothing', 'On my own', /^Obor/, 'I own it without a loan', 'Almost nothing', 'Yes', 'Neither'], matters: ['Health', 'My work', 'Money'], ends: 'You are 89' },
-  { who: '90, with a loan', future: /^Managed Transition/, answers: ['Man', 90, 'Retired', 'Under €500', 'With a partner', 'Nothing', /^Aviației/, 'I own it with a loan', 'Over €1,550', 'Up to €2,000', 'I’d rather not say', 'Neither'], matters: ['A home of my own', 'Feeling safe', 'Free time'], ends: 'You are 104' },
+  { who: '90, with a loan', future: /^Managed Transition/, answers: ['Man', 90, 'Retired', 'Under €500', 'With a partner', 'I don’t know', 'Nothing', /^Aviației/, 'I own it with a loan', 'Over €1,550', 'Up to €2,000', 'I’d rather not say', 'Neither'], matters: ['A home of my own', 'Feeling safe', 'Free time'], ends: 'You are 104' },
   { who: 'five children, out of work, without income', future: /^Fractured World/, answers: ['Woman', 38, 'Looking for work', 'Health and care', 'Nothing', 'Children without a partner', [0, 3, 7, 12, 17], /^Rahova/, 'I rent', 'Over €850', 'Almost nothing', 'No', 'I’d rather not say'], matters: ['Money', 'Free time', 'Family', 'My work', 'A home of my own'], ends: 'You are 52' },
 ];
 
@@ -140,7 +140,10 @@ for (const { who, future, answers, matters, ends } of EDGES) {
     await page.goto('./#/sim/mankind-2040/you');
     await button(page, 'Create your character').click();
     for (const a of answers) {
-      if (typeof a === 'string' || a instanceof RegExp) await button(page, a).last().click();
+      if (a === 'Both' || a === 'Neither') {
+        for (const parent of ['Your mother', 'Your father']) await page.getByRole('group', { name: parent }).getByRole('button', { name: a === 'Both' ? 'Living' : 'Not living', exact: true }).click();
+        await button(page, 'Continue').click();
+      } else if (typeof a === 'string' || a instanceof RegExp) await button(page, a).last().click();
       else {
         for (const [i, age] of [a].flat().entries()) {
           if (i > 0) await button(page, 'Add a child').click();

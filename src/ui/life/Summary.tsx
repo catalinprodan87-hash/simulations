@@ -4,7 +4,7 @@ import { PLACE_NAMES } from '../../life/numbers';
 import type { LifeContext } from '../../life/types';
 import { homePayRanges } from './places';
 import {
-  PAY_RANGES, SAVINGS_RANGES, WORK_KIND_OPTIONS, householdOf, parentsAnswer, paysForHome,
+  PARENTS, PAY_RANGES, SAVINGS_RANGES, WORK_KIND_OPTIONS, householdOf, paysForHome,
   type Draft, type Household, type Option, type QuestionId,
 } from './questions';
 
@@ -34,12 +34,15 @@ const HOUSEHOLD_PHRASES: Record<Household, string> = {
 
 const GENDER_PHRASES = { woman: 'a woman', man: 'a man', other: 'of another gender' };
 
-const PARENTS_PHRASES = {
-  2: 'Both your parents are living',
-  1: 'One of your parents is living',
-  0: 'Neither of your parents is living',
-  unsaid: 'You’d rather not say whether your parents are living',
-};
+/** What was said of the parents, a sentence for each of them. */
+function parentsPhrase(parents: Draft['parents']): string {
+  if (!parents) return 'You’d rather not say whether your parents are living';
+  if (!PARENTS.some((p) => parents[p] !== undefined)) return 'Neither of your parents is living';
+  return PARENTS.map((p) => {
+    const age = parents[p];
+    return `Your ${p} is ${age === undefined ? 'not living' : age === 'unknown' ? 'living' : `living, aged ${age}`}`;
+  }).join('. ');
+}
 
 const list = (items: number[]) =>
   items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
@@ -82,6 +85,9 @@ export function Summary({ ctx, draft, onChange }: { ctx: LifeContext; draft: Dra
         {draft.partner && draft.partnerPay !== undefined && (
           <> Your partner brings in {part('partnerPay', lower(label(PAY_RANGES, draft.partnerPay)))}.</>
         )}
+        {draft.partner && (draft.partnerAge !== undefined
+          ? <> Your partner is {part('partnerAge', String(draft.partnerAge), `Your partner’s age, ${draft.partnerAge}`)}.</>
+          : <> Your partner’s age: {part('partnerAge', 'Not said', 'Your partner’s age not said')}.</>)}
         {kids.length > 0 && (
           <> Your {kids.length === 1 ? 'child is' : 'children are'} {part('children', list(kids))}.</>
         )}
@@ -100,7 +106,7 @@ export function Summary({ ctx, draft, onChange }: { ctx: LifeContext; draft: Dra
           </>
         )}{' '}
         You have saved {part('savings', lower(label(SAVINGS_RANGES, savings)))}.{' '}
-        {part('parents', PARENTS_PHRASES[parentsAnswer(draft)])}.{' '}
+        {part('parents', parentsPhrase(draft.parents))}.{' '}
         {draft.ill === undefined ? (
           <>Long-lasting illness: {part('health', 'Not said', 'Long-lasting illness not said')}.</>
         ) : (
