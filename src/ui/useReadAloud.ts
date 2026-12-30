@@ -85,7 +85,8 @@ export function useReadAloud(options: ReadAloudOptions) {
 
   // Speech runs only while it is wanted and the tab is showing; every other case ends the effect, and its cleanup cancels the
   // speech. `live` ignores events from an utterance we cancelled ourselves (Chrome reports those as errors).
-  const voice = latest.current.pick(ranked, chosen, failed);
+  // Only asked for where it matters: Story mode renders on every tick of its clock.
+  const voice = needsVoice ? latest.current.pick(ranked, chosen, failed) : undefined;
   const speakNow = active && supported && !tabHidden && (!needsVoice || !!voice);
   // Turning it on is a user gesture, and iOS only speaks inside one: that first speak is synchronous. Every other run waits
   // one task, so the cancel of the previous text settles before the new queue starts. If it is turned on while nothing may
@@ -183,7 +184,7 @@ export function useReadAloud(options: ReadAloudOptions) {
     /** The English voices of this browser, best first. */
     voices: ranked,
     chosen,
-    /** The voice a run would use now. */
+    /** With `needsVoice`: the voice a run would use now, undefined when there is none it may use. */
     voice,
     failed,
     speakingChunk: speaking?.key === runKey ? speaking.chunk : undefined,
@@ -201,7 +202,8 @@ export function useReadAloud(options: ReadAloudOptions) {
     /** Called from the click that turns reading on or off. */
     fromClick(on: boolean) {
       fromGesture.current = on;
-      if (on) setFailed(false);
     },
+    /** The reader asks again after a voice that works online failed. */
+    retry: () => setFailed(false),
   };
 }
