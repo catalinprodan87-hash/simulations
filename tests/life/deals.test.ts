@@ -139,14 +139,19 @@ describe('someone who owes nearly as much as the flat brings', () => {
     return { run, s };
   };
 
-  it('puts at least the deposit into the next flat from savings: no bank lends all of the price', () => {
-    const { run, s } = owing(0.95, 60_000);
-    const { sale, buy } = dealFor(run, s, 'move-berceni');
-    const least = (buy!.price * run.n('loan.deposit')) / 100;
-    // Without that rule the loan would be all that the sale leaves open.
-    expect(sale!.net).toBeLessThan(least);
-    expect(buy!.deposit).toBeCloseTo(least, 6);
-    expect(buy!.loan).toBeCloseTo(buy!.price - least, 6);
+  it('needs the deposit and the fees of the next flat of their own: a bank lends the rest of the price and not a euro more', () => {
+    const { run, s } = owing(0.95, 0);
+    const price = priceIn(run, 'berceni', s.size, s.i);
+    const least = (price * run.n('loan.deposit')) / 100;
+    const fees = (price * run.n('home.buyFees')) / 100;
+    const short = least + fees - dealFor(run, s, 'sell').sale!.net;
+    expect(short).toBeGreaterThan(0);
+    expect(whyNot(run, { ...s, savings: short - 1 }, 'move-berceni')?.text).toMatch(/of your own for the deposit and fees/);
+    const enough = { ...s, savings: short + 1 };
+    expect(whyNot(run, enough, 'move-berceni')).toBeNull();
+    const { buy } = dealFor(run, enough, 'move-berceni');
+    expect(buy!.deposit).toBeCloseTo(least + 1, 6);
+    expect(buy!.loan).toBeCloseTo(price - least - 1, 6);
   });
 
   it('can sell at a loss as long as savings cover it, and not a euro further', () => {
