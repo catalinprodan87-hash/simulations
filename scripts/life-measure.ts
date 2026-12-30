@@ -12,6 +12,7 @@ import { start, viewOf } from '../src/life/engine/view';
 import { ACTION_IDS, type ActionId } from '../src/life/numbers';
 import { MATTERS, type Character, type Choices, type LifeContext, type LifeView, type Matter } from '../src/life/types';
 import { lifeContext } from '../src/life/world';
+import { countFamily, type Family } from './life-family';
 
 const SIM = 'public/simulations/mankind-2040';
 const read = (file: string) => JSON.parse(readFileSync(`${SIM}/${file}`, 'utf8'));
@@ -97,7 +98,7 @@ function loanShare(run: Run, s: State): number {
 }
 
 /** Every person's life, `lives` times, making ordinary decisions as often as people do. */
-export function liveAll(people: readonly Character[], ctx: LifeContext, lives: number, rates = emptyRates(), deaths = emptyDeaths()): Lived[] {
+export function liveAll(people: readonly Character[], ctx: LifeContext, lives: number, rates = emptyRates(), deaths = emptyDeaths(), family?: Family): Lived[] {
   return people.flatMap((character, who) =>
     Array.from({ length: lives }, (_, k) => {
       const run = newRun(character, ctx, `report${who}-${k}`, true);
@@ -108,6 +109,8 @@ export function liveAll(people: readonly Character[], ctx: LifeContext, lives: n
       const could = () => !s.abroad && !owns(s) && typeof buyPlan(run, s) !== 'string';
       const couldBuy = [could()];
       const loans: number[] = [];
+      let ended = false;
+      let parted = false;
       while (s.alive && s.i < LAST) {
         const chances = {
           jobLoss: lossChance(run, s), illness: illnessChance(run, s), death: dyingChance(run, s),
@@ -121,9 +124,12 @@ export function liveAll(people: readonly Character[], ctx: LifeContext, lives: n
         dies.expected += deathChance(run, character.gender, s.age);
         s.lostJob = s.separated = s.childBorn = false;
         const owned = owns(s);
+        const before = family && { ...s };
         step(run, s, undefined, undefined);
         if (!owned && s.tenure === 'loan') loans.push(loanShare(run, s));
         countYear(rates, chances, s);
+        parted ||= s.separated;
+        if (family && before && countFamily(family, run, before, s, parted)) ended = true;
         if (!s.alive) {
           dies.hits++;
           cell[health].hits++;
@@ -133,6 +139,13 @@ export function liveAll(people: readonly Character[], ctx: LifeContext, lives: n
         short.push(s.short);
         pay.push(ownIncome(run, s));
         couldBuy.push(could());
+      }
+      if (family) {
+        const some = (test: (p: LifeView['people'][number]) => boolean) => +views.some((v) => v.people.some(test));
+        family.lives.all++;
+        family.lives.needed += some((p) => p.needsHelp !== undefined);
+        family.lives.helped += some((p) => p.needsHelp === 'you');
+        family.lives.jobEnded += +ended;
       }
       return { character, who, views, short, pay, couldBuy, loans, abroadPension: s.pensionThere, partnerAbroadPension: s.partnerPensionThere };
     }),
@@ -152,9 +165,9 @@ export type Tested = {
 };
 
 /** Every action that is possible for these people in a year (2026, before any choice, unless said otherwise), over 100 lives each. */
-export function testActions(people: readonly Character[], ctx: LifeContext, only: readonly ActionId[] = ACTION_IDS, choices: Choices = {}, year: Year = 2026): Tested[] {
+export function testActions(people: readonly Character[], ctx: LifeContext, only: readonly ActionId[] = ACTION_IDS, choices: Choices = {}, year: Year = 2026, seedOf = (who: number) => `report${who}`): Tested[] {
   return people.flatMap((character, who) => {
-    const life = { character, seed: `report${who}` };
+    const life = { character, seed: seedOf(who) };
     return optionsIn(life, ctx, choices, year)
       .filter((o) => o.possible && only.includes(o.id))
       .map(({ id }) => {

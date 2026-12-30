@@ -5,8 +5,8 @@
  * hand: each trait is spread evenly over the 300 (one person for each 300th of the scale, in a fixed mixed order), so
  * the same people come out every time and small groups are neither missing nor doubled by chance.
  */
-import { illShare } from '../src/life/engine/chances';
-import { newRun } from '../src/life/engine/state';
+import { deathChance, illShare } from '../src/life/engine/chances';
+import { newRun, type Run } from '../src/life/engine/state';
 import { luck, quantile } from '../src/life/luck';
 import { PLACE_IDS, SECTOR_PEOPLE, type PlaceId } from '../src/life/numbers';
 import { MATTERS, WORK_KINDS, type Character, type Gender, type LifeContext, type LifeNumbers, type Matter, type Tenure, type WorkKind } from '../src/life/types';
@@ -56,6 +56,25 @@ const SAVED: readonly [share: number, months: number][] = [[25, 0], [48, 1], [70
 /** Women's age at a birth: 29 on average today (eurostat-mother-age-ro), men about three years more. Children per person: own estimate, about 1.3. */
 const CHILDREN: readonly [share: number, count: number][] = [[22, 0], [65, 1], [93, 2], [100, 3]];
 
+/**
+ * Own estimates, as standard deviations in years around the averages of the app's numbers. Couples: with 4.5 the woman is older in about
+ * one in five, as in a Croatian study of marriages (hrcak.srce.hr/file/44065, read in a search extract). Mothers: births mostly from 18 to 36.
+ */
+const SPREAD = { couple: 4.5, mother: 5.5 };
+/**
+ * Own estimate: over the years in which today's parents have lived, people in Romania died about 1.3 times as often at each age as the
+ * app's numbers say for the years to come. Check: of Americans of 45 to 49, 26% had lost their mother and 45% their father in 2014, and
+ * of those of 60 to 64, 70% and 87% (Census Bureau, SIPP, read in a search extract). No figure for Romania was found.
+ */
+const PAST_DEATHS = 1.3;
+
+/** Share of parents of this age today who are living, of those who lived when their child was born. */
+export function livingShare(run: Run, who: 'mother' | 'father', childAge: number, age: number): number {
+  let living = 1;
+  for (let a = age - childAge; a < age; a++) living *= 1 - Math.min(1, PAST_DEATHS * deathChance(run, who === 'mother' ? 'woman' : 'man', a));
+  return living;
+}
+
 const band = (age: number) => Math.min(14, Math.floor((age - 15) / 5));
 const pick = <T,>(u: number, table: readonly (readonly [number, T])[]): T => table.find(([to]) => 100 * u < to)?.[1] ?? table[table.length - 1][1];
 
@@ -92,7 +111,7 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
   );
   const total = cells.reduce((sum, c) => sum + c.weight, 0);
   const leftOut = 1 - total / cells.reduce((sum, c) => sum + c.all, 0);
-  const keys = ['partner', 'work', 'kind', 'pay', 'partnerWork', 'partnerKind', 'partnerPay', 'home', 'loan', 'saved', 'children', 'parents', 'matters', 'place'] as const;
+  const keys = ['partner', 'work', 'kind', 'pay', 'partnerWork', 'partnerKind', 'partnerPay', 'home', 'loan', 'saved', 'children', 'parents', 'matters', 'place', 'partnerGap', 'mother', 'father', 'motherAge', 'fatherGap'] as const;
   const traits = Object.fromEntries(keys.map((k) => [k, spread(k, count)])) as Record<(typeof keys)[number], number[]>;
   const sectors = PLACE_IDS.reduce((sum, p) => sum + SECTOR_PEOPLE[p], 0);
   const placeAt = (u: number): PlaceId => {
@@ -101,6 +120,8 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
   };
   // Who is ill already, by age and sex, as the model itself reckons it for Romania's cities.
   const model = newRun(TYPICAL[0].character, { numbers } as LifeContext, 'shares', true);
+  /** A value around an average, at place u among people. */
+  const around = (u: number, middle: number, sd: number) => Math.round(quantile({ ...numbers['pay.office'], low: middle - 1.2816 * sd, mid: middle, high: middle + 1.2816 * sd }, u));
   const kindAt = (u: number): WorkKind => {
     let sum = 0;
     return WORK_KINDS.find((k) => (sum += JOBS[k]) > 100 * u) ?? 'services';
@@ -136,10 +157,12 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
 
     const partner = 100 * u('partner') < PARTNER[sex][b];
     const other: Sex = sex === 'man' ? 'woman' : 'man';
-    const theirs = 100 * u('partnerWork') < EMPLOYED[other][b];
-    const partnerPay = !partner ? 0 : theirs ? payOf(kindAt(u('partnerKind')), other, age, u('partnerPay')) : age >= 55 ? pension(u('partnerPay'), other) : 0;
+    const partnerAge = Math.max(18, Math.min(100, age + (sex === 'woman' ? 1 : -1) * around(u('partnerGap'), numbers['partner.olderMan'].mid, SPREAD.couple)));
+    const theirs = 100 * u('partnerWork') < EMPLOYED[other][band(partnerAge)];
+    const partnerPay = !partner ? 0 : theirs ? payOf(kindAt(u('partnerKind')), other, partnerAge, u('partnerPay')) : partnerAge >= 55 ? pension(u('partnerPay'), other) : 0;
 
-    // Children were born around their parent's 26th to 34th birthday; those of 19 and over have left the costs of the household.
+    // Children were born around their parent's 26th to 34th birthday. The app asks about those who live at home, up to 25: from 19 on
+    // as many are still there as the model's own yearly rate of leaving gives.
     // Lone parents: as many as in the census, spread evenly by age over the people without a partner, because they are too few to leave
     // to a mixed order. They have one child, or two for three in ten (own estimate).
     const sumBefore = singles[sex];
@@ -149,13 +172,27 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
     const first = 27 + (sex === 'man' ? 3 : 0) + Math.round(8 * (luck(`p${k}`, 'firstChild', 0) - 0.5));
     // Someone counted as a lone parent has a child already.
     const eldest = lone ? Math.max(0, age - first) : age - first;
-    const children = Array.from({ length: wanted }, (_, c) => eldest - 4 * c).filter((a) => a >= 0 && a < 19);
+    const atHome = (a: number, c: number) => a < 19 || luck(`p${k}`, `child${c}Home`, 0) < (1 - numbers['grown.leave19to24'].mid / 100) ** (a - 19);
+    const children = Array.from({ length: wanted }, (_, c) => eldest - 4 * c).filter((a, c) => a >= 0 && a <= 25 && atHome(a, c));
 
     const illBefore = sick[sex];
     sick[sex] += illShare(model, sex, age);
     const ill = Math.round(sick[sex]) > Math.round(illBefore);
 
     const parents = !partner && wanted === 0 && u('parents') < WITH_PARENTS[sex][b] / (100 - PARTNER[sex][b] - LONE_PARENTS[sex][b]);
+
+    // The parents who are living, and how old they are. Whoever lives in their parents' home has at least one.
+    const motherAge = Math.min(105, age + Math.max(16, around(u('motherAge'), numbers['parents.motherOlder'].mid, SPREAD.mother)));
+    const fatherAge = Math.min(105, Math.max(age + 16, motherAge + around(u('fatherGap'), numbers['parents.fatherOlder'].mid - numbers['parents.motherOlder'].mid, SPREAD.couple)));
+    const [motherLives, fatherLives] = [livingShare(model, 'mother', age, motherAge), livingShare(model, 'father', age, fatherAge)];
+    const mother = u('mother') < motherLives;
+    const father = u('father') < fatherLives;
+    const oneMore = parents && !mother && !father;
+    const living = {
+      ...(mother || (oneMore && motherLives >= fatherLives) ? { mother: motherAge } : {}),
+      ...(father || (oneMore && motherLives < fatherLives) ? { father: fatherAge } : {}),
+    };
+
     // Nobody pays off a loan that takes more of the income than a bank allows.
     const canPay = (numbers['loan.maxShare'].mid / 100) * (pay + partnerPay) > 0.0033 * numbers[`price.${place}`].mid;
     const home: Tenure = parents ? 'parents' : 100 * u('home') < RENTS[b] ? 'rent' : canPay && 100 * u('loan') < LOANS[b] ? 'loan' : 'own';
@@ -170,7 +207,7 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
     const m = Math.floor(u('matters') * 84);
     return {
       place: place, gender: sex, age, work: status === 'working' ? kind : status, ...(status === 'looking' || status === 'student' ? { lastWork: kind } : {}),
-      pay: roundTo(pay, 10), partner, partnerPay: roundTo(partnerPay, 10), children, home, savings: roundTo(savings, 100), ill, matters: threes[m],
+      pay: roundTo(pay, 10), partner, ...(partner ? { partnerAge } : {}), partnerPay: roundTo(partnerPay, 10), children, parents: living, home, savings: roundTo(savings, 100), ill, matters: threes[m],
     };
   });
   return { people, leftOut };
@@ -184,18 +221,20 @@ const one = (name: string, gender: Gender, age: number, work: Character['work'],
   character: { place: 'titan', gender, age, work, pay, partner: false, partnerPay: 0, children: [], home, savings, matters, ...more } satisfies Character,
 });
 
-/** Twelve lives a reader might enter. Pay is near the middle for the work and age. */
+/** Lives a reader might enter. Pay is near the middle for the work and age; which parents live is an example. */
 export const TYPICAL: { name: string; character: Character }[] = [
-  one('Student of 20, with parents', 'woman', 20, 'student', 250, 'parents', 500, ['learning', 'friends', 'money'], { lastWork: 'office' }),
-  one('Shop worker of 24, rents', 'man', 24, 'services', 750, 'rent', 500, ['money', 'home', 'friends']),
-  one('Office worker of 29, rents alone', 'woman', 29, 'office', 1100, 'rent', 4000, ['money', 'home', 'work']),
-  one('IT couple of 33, rents', 'man', 33, 'tech', 2000, 'rent', 20000, ['home', 'family', 'time'], { partner: true, partnerPay: 1300 }),
-  one('Nurse of 38, two children, home loan', 'woman', 38, 'care', 1100, 'loan', 3000, ['family', 'time', 'health'], { partner: true, partnerPay: 1150, children: [4, 9] }),
-  one('Driver of 41, one child, owns', 'man', 41, 'transport', 1200, 'own', 3000, ['money', 'family', 'work'], { partner: true, partnerPay: 950, children: [11] }),
-  one('Lone mother of 36, shop work, rents', 'woman', 36, 'services', 930, 'rent', 500, ['money', 'family', 'safety'], { children: [7] }),
-  one('Teacher of 47, owns', 'woman', 47, 'education', 1080, 'own', 6000, ['learning', 'time', 'health'], { partner: true, partnerPay: 1200, children: [15] }),
-  one('Out of work at 44, owns', 'man', 44, 'looking', 190, 'own', 2000, ['work', 'money', 'health'], { lastWork: 'trades', partner: true, partnerPay: 900, children: [13] }),
-  one('Civil servant of 58, owns', 'man', 58, 'public', 1350, 'own', 10000, ['health', 'money', 'time'], { partner: true, partnerPay: 640 }),
-  one('Retired couple of 69, own', 'man', 69, 'retired', 700, 'own', 4000, ['health', 'family', 'friends'], { partner: true, partnerPay: 580 }),
-  one('Widow of 77, owns, one pension', 'woman', 77, 'retired', 580, 'own', 1000, ['health', 'money', 'safety']),
+  one('Student of 20, with parents', 'woman', 20, 'student', 250, 'parents', 500, ['learning', 'friends', 'money'], { lastWork: 'office', parents: { mother: 46, father: 49 } }),
+  one('Shop worker of 24, rents', 'man', 24, 'services', 750, 'rent', 500, ['money', 'home', 'friends'], { parents: { mother: 50, father: 53 } }),
+  one('Office worker of 29, rents alone', 'woman', 29, 'office', 1100, 'rent', 4000, ['money', 'home', 'work'], { parents: { mother: 55, father: 58 } }),
+  one('IT couple of 33, rents', 'man', 33, 'tech', 2000, 'rent', 20000, ['home', 'family', 'time'], { partner: true, partnerAge: 31, partnerPay: 1300, parents: { mother: 59, father: 62 } }),
+  one('Nurse of 38, two children, home loan', 'woman', 38, 'care', 1100, 'loan', 3000, ['family', 'time', 'health'], { partner: true, partnerAge: 41, partnerPay: 1150, children: [4, 9], parents: { mother: 64, father: 67 } }),
+  one('Driver of 41, one child, owns', 'man', 41, 'transport', 1200, 'own', 3000, ['money', 'family', 'work'], { partner: true, partnerAge: 38, partnerPay: 950, children: [11], parents: { mother: 67 } }),
+  one('Lone mother of 36, shop work, rents', 'woman', 36, 'services', 930, 'rent', 500, ['money', 'family', 'safety'], { children: [7], parents: { mother: 62, father: 65 } }),
+  one('Teacher of 47, owns', 'woman', 47, 'education', 1080, 'own', 6000, ['learning', 'time', 'health'], { partner: true, partnerAge: 50, partnerPay: 1200, children: [15], parents: { mother: 73, father: 76 } }),
+  one('Out of work at 44, owns', 'man', 44, 'looking', 190, 'own', 2000, ['work', 'money', 'health'], { lastWork: 'trades', partner: true, partnerAge: 41, partnerPay: 900, children: [13], parents: { mother: 70 } }),
+  one('Civil servant of 58, owns', 'man', 58, 'public', 1350, 'own', 10000, ['health', 'money', 'time'], { partner: true, partnerAge: 55, partnerPay: 640, parents: { mother: 84 } }),
+  one('Retired couple of 69, own', 'man', 69, 'retired', 700, 'own', 4000, ['health', 'family', 'friends'], { partner: true, partnerAge: 66, partnerPay: 580, parents: {} }),
+  one('Widow of 77, owns, one pension', 'woman', 77, 'retired', 580, 'own', 1000, ['health', 'money', 'safety'], { parents: {} }),
+  one('Office worker of 52, a child of 20 at home, owns', 'woman', 52, 'office', 1200, 'own', 6000, ['family', 'money', 'time'], { partner: true, partnerAge: 55, partnerPay: 1200, children: [20], parents: { mother: 78, father: 81 } }),
+  one('Lone mother of 45, a child of 17, rents', 'woman', 45, 'services', 1000, 'rent', 1000, ['money', 'family', 'home'], { children: [17], parents: { mother: 71 } }),
 ];
