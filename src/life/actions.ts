@@ -148,7 +148,7 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
     }
     case 'payCare': {
       const now = n('act.payCare.cost') * levelIn(ctx, view.year - FIRST_YEAR);
-      return { text: `About ${eur(now)} a month in the middle, after your ${needsHelp(view, id)}'s own pension, for as long as they live; it follows pay in the city.`, refs: [...numbers('act.payCare.cost'), ...city('gdpPerPerson')] };
+      return { text: `About ${eur(now)} a month in the middle, after your ${needsHelp(view, id)}'s own pension, for as long as they live and you can pay for it; it follows pay in the city.`, refs: [...numbers('act.payCare.cost'), ...city('gdpPerPerson')] };
     }
   }
 }

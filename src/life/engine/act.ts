@@ -6,7 +6,7 @@ import { about, city, eur, isShort, monthly, numbers, plain } from '../words';
 import { LAST_BIRTH } from './chances';
 import { luckyKind, payLevel } from './growth';
 import { careCost, careHours, careHoursId, familySize, freeHours, moneyOf, next, owns, paymentFor, priceIn, rentIn, usedFree } from './money';
-import { giveCare, payForCare, stopCaring } from './people';
+import { canPayFor, giveCare, payForCare, stopCaring } from './people';
 import { AGAIN_AFTER, PARENTS, REMOTE_KINDS, childrenAtHome, helped, motherAge, toHelp, type Events, type Run, type State } from './state';
 
 export const KIND_WORDS: Record<WorkKind, string> = {
@@ -195,9 +195,8 @@ export function whyNot(run: Run, s: State, id: ActionId): No | null {
     }
   }
   if (id === 'payCare') {
-    const year = 12 * run.n('act.payCare.cost') * s.level;
-    const have = s.savings + Math.max(0, 12 * moneyOf(run, s, s.i).left);
-    if (have < year) return { text: `It costs about ${eur(year / 12)} a month, more than your savings and what you have left in a year.`, refs: [...numbers('act.payCare.cost'), ...city('gdpPerPerson')] };
+    const cost = run.n('act.payCare.cost') * s.level;
+    if (!canPayFor(s, moneyOf(run, s, s.i).left, cost)) return { text: `It costs about ${eur(cost)} a month, more than your savings and what you have left in a year.`, refs: [...numbers('act.payCare.cost'), ...city('gdpPerPerson')] };
   }
   const cost = COSTS[id];
   // Going back needs no savings: what is missing becomes debt. Moving out was judged above, with the rent paid.

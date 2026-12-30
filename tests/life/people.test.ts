@@ -359,6 +359,20 @@ describe('a parent who needs daily help', () => {
     expect(why({ ...both, pay: 3000 }, calm({ ...NEED, 'act.abroad.job': 100 }), { 2026: 'abroad' }, 2027)).toEqual({ care: 'You live abroad now.', payCare: true });
   });
 
+  it('ends when savings and what is left no longer pay for a year of it, and can be chosen again', () => {
+    const ctx = calm({ ...NEED, 'act.payCare.cost': 900 });
+    const years = live({ ...start70, savings: 14_000, pay: 900 }, ctx, { 2026: 'payCare' }, 2032);
+    const at = years.findIndex((r) => r.events.some((e) => e.text === 'You can no longer pay for the daily help for your mother, and it ends.'));
+    expect(at).toBeGreaterThan(1);
+    expect(years[at].events.find((e) => e.kind === 'parentNeedsHelp')).toMatchObject({ turning: true, who: ['mother'] });
+    expect(care(years).slice(1, at).every((x) => x === 'paid')).toBe(true);
+    expect(care(years).slice(at).every((x) => x === 'none')).toBe(true);
+    expect(years[at].view.money.savings).toBeGreaterThan(-12 * 900);
+    // Said once, not again a year later as if nothing had been chosen.
+    expect(texts(years, 'parentNeedsHelp')).toHaveLength(2);
+    expect(care(live({ ...start70, savings: 14_000, pay: 900 }, ctx, { 2026: 'payCare', [2026 + at]: 'care' }, 2027 + at)).at(-1)).toBe('you');
+  });
+
   it('can change from giving the help to paying for it, and back', () => {
     const ctx = calm(NEED);
     const years = live(start70, ctx, { 2026: 'care', 2027: 'payCare', 2028: 'care' }, 2029);

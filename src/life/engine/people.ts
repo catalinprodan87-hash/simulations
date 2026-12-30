@@ -162,6 +162,20 @@ export function giveCare(run: Run, s: State, who: Which): boolean {
 /** From now on the family pays for it. */
 export const payForCare = (s: State, who: Which) => put(s, who, { given: 'paid' });
 
+/** Whether savings and a year's money left, before this help, are enough for a year of it: asked when it begins and each year after. */
+export const canPayFor = (s: State, monthLeft: number, monthCost: number) => s.savings + Math.max(0, 12 * monthLeft) >= 12 * monthCost;
+
+/** Paid help ends when it can no longer be paid for; for two parents, the father's first. The parent then stays without it until the reader chooses again. */
+export function endUnpaidCare(run: Run, s: State, say: Say | undefined) {
+  for (const who of [...PARENTS].reverse()) {
+    if (!s.parents[who]?.needs || s.parents[who].given !== 'paid') continue;
+    const { left, help } = moneyOf(run, s, s.i);
+    if (canPayFor(s, left + help, help)) return;
+    put(s, who, { given: 'none', decided: true, told: true });
+    say?.('parentNeedsHelp', true, `You can no longer pay for the daily help for your ${who}, and it ends.`, numbers('act.payCare.cost'), [who]);
+  }
+}
+
 /** Daily help cannot be given from another country. Returns whom they helped until now. Back home it is settled anew. */
 export function stopCaring(s: State): Which[] {
   const until = PARENTS.filter((who) => s.parents[who]?.given === 'you');
