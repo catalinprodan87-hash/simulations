@@ -180,7 +180,7 @@ test('a parent who needs help: the two changes of care, with what they cost, and
   await expect(page.getByText('In this life your mother already needs help every day.').last()).toBeVisible();
   await expect(page.getByText(/Nothing has happened yet/)).toHaveCount(0);
   await button(page, /^All other changes/).click();
-  for (const name of ['Help your mother every day yourself', 'Pay for daily help for your mother']) {
+  for (const name of ['Help your mother yourself', 'Pay for daily help for your mother']) {
     const card = page.locator('.change', { has: page.getByRole('heading', { name }) });
     await expect(card).toContainText(/Costs:.*(hours|a month)/);
   }
