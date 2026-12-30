@@ -12,6 +12,14 @@ import { CHILD_GROWN, OLDEST, PARENTS, STAGES, STUDY_PAID_UNTIL, childrenAtHome,
 
 /* ---------------------------------------------------------------- children */
 
+/** The names of a child's luck, made once: 100 lives ask for them thousands of times. */
+const luckKeys = new Map<string, string[]>();
+function luckKey(n: number, what: 'StudyYears' | 'Work' | 'Study' | 'HomeCost' | 'Abroad' | 'Back' | 'Leaves'): string {
+  let keys = luckKeys.get(what);
+  if (!keys) luckKeys.set(what, (keys = []));
+  return (keys[n] ??= `child${n}${what}`);
+}
+
 /**
  * Work or not, for a grown child who does not study. Each child has one luck for life, so nobody goes in and out of work by the year. Who
  * has ended their studies has work as often as people of 25 to 29, at any age.
@@ -25,13 +33,13 @@ const workId = (age: number, studied: boolean): LifeNumberId => (age < 25 && !st
  */
 export function grownUp(run: Run, kid: Kid, i: number, lives: Grown['lives']): Grown {
   const { d, n, ctx } = run;
-  const until = CHILD_GROWN + Math.max(1, Math.round(quantile(ctx.numbers['grown.studyYears'], d(`child${kid.n}StudyYears`, i))));
-  const luck = d(`child${kid.n}Work`, i);
-  const goes = d(`child${kid.n}Study`, i) < n('grown.study') / 100;
+  const until = CHILD_GROWN + Math.max(1, Math.round(quantile(ctx.numbers['grown.studyYears'], d(luckKey(kid.n, 'StudyYears'), i))));
+  const luck = d(luckKey(kid.n, 'Work'), i);
+  const goes = d(luckKey(kid.n, 'Study'), i) < n('grown.study') / 100;
   const studied = goes && kid.age >= until;
   const does = goes && !studied ? 'student' : workOrNot(run, kid.age, studied, luck);
   const paid = does === 'student';
-  const adds = quantile(ctx.numbers['grown.homeCost'], d(`child${kid.n}HomeCost`, i)) / 100;
+  const adds = quantile(ctx.numbers['grown.homeCost'], d(luckKey(kid.n, 'HomeCost'), i)) / 100;
   return { ...kid, ex: paid ? kid.ex : 0, owed: paid && kid.owed, lives, until, studied, luck, adds, does, other: lives === 'otherParent', assumed: false };
 }
 
@@ -61,7 +69,7 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
   }
 
   /** One step in the life of one child, with what it does to the reader's costs. */
-  const tell = (kind: Parameters<Say>[0], child: Kid, does: string, refs: LifeNumberId[], change: () => void) => {
+  const tell = (kind: Parameters<Say>[0], child: Kid, does: string, refs: () => LifeNumberId[], change: () => void) => {
     if (!say) return change();
     const month = () => {
       const m = moneyOf(run, s, s.i);
@@ -77,7 +85,7 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
       ends < 5 ? '' : `the ${eur(ends)} a month that their other parent paid towards their costs ends`,
     ].filter(Boolean);
     const money = parts.length === 0 ? '' : `, ${parts.length === 1 ? 'and ' : ''}${parts.join(', and ')}`;
-    say(kind, false, `Your child${all === 1 ? '' : ` of ${child.age}`} ${does}${money}.`, numbers(...refs), [`child${child.n}`]);
+    say(kind, false, `Your child${all === 1 ? '' : ` of ${child.age}`} ${does}${money}.`, numbers(...refs()), [`child${child.n}`]);
   };
   const swap = (g: Grown) => void (s.grown = s.grown.map((x) => (x.n === g.n ? g : x)));
   const costIds = (g: Grown): LifeNumberId[] => (studiesAway(g) ? ['grown.studyCostAway'] : g.lives === 'withYou' ? [COST_IDS[g.does], ...(s.tenure === 'rent' && childrenAtHome(s) === 1 ? (['rent.family'] as const) : [])] : []);
@@ -87,17 +95,17 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
     const maintained = (g.owed || g.ex > 0) && !ownAbroad(g) ? MAINTENANCE : [];
     if (g.does === 'student' && g.age >= g.until) {
       const next: Grown = { ...g, does: workOrNot(run, g.age, true, g.luck), studied: true, ex: 0, owed: false, assumed: false };
-      tell(next.does === 'working' ? 'childWorks' : 'childGrown', g, `ends their studies and ${next.does === 'working' ? 'starts work' : 'has no paid work'}`, ['grown.studyYears', workId(g.age, true), ...maintained, ...costIds(g), ...costIds(next)], () => swap(next));
+      tell(next.does === 'working' ? 'childWorks' : 'childGrown', g, `ends their studies and ${next.does === 'working' ? 'starts work' : 'has no paid work'}`, () => ['grown.studyYears', workId(g.age, true), ...maintained, ...costIds(g), ...costIds(next)], () => swap(next));
       g = next;
     } else if (g.does === 'student' && !paidFor(g) && (g.owed || g.ex > 0)) {
       const next: Grown = { ...g, ex: 0, owed: false };
       if (ownAbroad(g)) swap(next);
-      else tell('childStudies', g, `still studies at ${STUDY_PAID_UNTIL}, and maintenance for them ends`, MAINTENANCE, () => swap(next));
+      else tell('childStudies', g, `still studies at ${STUDY_PAID_UNTIL}, and maintenance for them ends`, () => MAINTENANCE, () => swap(next));
       g = next;
     } else if (g.does !== 'student' && workOrNot(run, g.age, g.studied, g.luck) !== g.does) {
       // The share who have work is another one from 25 on.
       const next: Grown = { ...g, does: g.does === 'out' ? 'working' : 'out', assumed: false };
-      tell(next.does === 'working' ? 'childWorks' : 'childGrown', g, next.does === 'working' ? 'finds work' : 'no longer has paid work', [workId(g.age, g.studied), ...costIds(g), ...costIds(next)], () => swap(next));
+      tell(next.does === 'working' ? 'childWorks' : 'childGrown', g, next.does === 'working' ? 'finds work' : 'no longer has paid work', () => [workId(g.age, g.studied), ...costIds(g), ...costIds(next)], () => swap(next));
       g = next;
     }
     // Whoever lives in the reader's home is where the reader is. What a child who studies costs, and maintenance for them, goes on wherever
@@ -105,16 +113,16 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
     const there = g.lives === 'withYou' ? s.abroad : g.there;
     const goesId = age < 30 ? 'grown.abroad' : abroadId(age);
     const goes = there ? 0 : run.n(goesId) / 100;
-    if (run.d(`child${g.n}Abroad`, i) < goes) {
+    if (run.d(luckKey(g.n, 'Abroad'), i) < goes) {
       const next: Grown = { ...g, lives: 'own', there: true };
-      tell('childAbroad', g, 'moves abroad', [goesId, ...maintained, ...costIds(g)], () => swap(next));
+      tell('childAbroad', g, 'moves abroad', () => [goesId, ...maintained, ...costIds(g)], () => swap(next));
     } else if (g.lives === 'own') {
-      if (there && run.d(`child${g.n}Back`, i) < run.n('act.abroad.returns') / 100) tell('childAbroad', g, 'moves back to Romania', ['act.abroad.returns', ...(g.owed || g.ex > 0 ? MAINTENANCE : []), ...costIds({ ...g, there: false })], () => swap({ ...g, there: false }));
+      if (there && run.d(luckKey(g.n, 'Back'), i) < run.n('act.abroad.returns') / 100) tell('childAbroad', g, 'moves back to Romania', () => ['act.abroad.returns', ...(g.owed || g.ex > 0 ? MAINTENANCE : []), ...costIds({ ...g, there: false })], () => swap({ ...g, there: false }));
     } else {
       // The published rate holds everyone who leaves, those who go abroad too.
       const leaves = Math.max(0, (run.n(leaveId(age)) / 100 - goes) / (1 - goes));
       const next: Grown = { ...g, lives: 'own', there };
-      if (run.d(`child${g.n}Leaves`, i) < leaves) tell('childLeaves', g, 'moves into a home of their own', [leaveId(age), ...costIds(g), ...costIds(next)], () => swap(next));
+      if (run.d(luckKey(g.n, 'Leaves'), i) < leaves) tell('childLeaves', g, 'moves into a home of their own', () => [leaveId(age), ...costIds(g), ...costIds(next)], () => swap(next));
     }
   }
 
@@ -126,7 +134,7 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
       { student: ['childStudies', 'goes on to study', 'grown.study'], working: ['childWorks', 'starts work', workId(k.age, false)], out: ['childGrown', 'neither studies nor has paid work', workId(k.age, false)] } as const
     )[next.does];
     const old: LifeNumberId[] = [...(withYou ? (['cost.child'] as const) : []), ...(k.owed || k.ex > 0 ? MAINTENANCE : [])];
-    tell(kind, k, does, [id, ...old, ...costIds(next)], () => {
+    tell(kind, k, does, () => [id, ...old, ...costIds(next)], () => {
       s.kids = s.kids.filter((x) => x !== k);
       s.away = s.away.filter((x) => x !== k);
       s.grown = [...s.grown, next];

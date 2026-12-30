@@ -229,6 +229,14 @@ export const below = (u: number, p: number) => (u < p ? u : Math.min(p * (1 - 1e
  */
 export type OnceKey = 'payPlace' | 'partnerAbroadPay' | 'careHours';
 
+/** The middle of every number by its name, which is looked up faster than in the object: a year of suggestions asks millions of times. */
+const allMiddles = new WeakMap<LifeContext['numbers'], Map<string, number>>();
+function middlesOf(numbers: LifeContext['numbers']): Map<string, number> {
+  let middles = allMiddles.get(numbers);
+  if (!middles) allMiddles.set(numbers, (middles = new Map(Object.entries(numbers).map(([id, { mid }]) => [id, mid]))));
+  return middles;
+}
+
 /**
  * `known`: what the reader's life has already shown (`Run.seen` of that life). A life that goes on from there is the same person with
  * other luck ahead, so these values stay the reader's, and only the others are drawn anew.
@@ -236,6 +244,7 @@ export type OnceKey = 'payPlace' | 'partnerAbroadPay' | 'careHours';
 export function newRun(c: Character, ctx: LifeContext, seed: string, ordinary: boolean, known?: ReadonlyMap<string, number>): Run {
   const lucky = luckOf(seed);
   const seen = new Map<string, number>(known);
+  const middles = middlesOf(ctx.numbers);
   const once = (key: string, value: () => number) => {
     let v = seen.get(key);
     if (v === undefined) seen.set(key, (v = value()));
@@ -247,7 +256,7 @@ export function newRun(c: Character, ctx: LifeContext, seed: string, ordinary: b
     w: ctx.world,
     ordinary,
     d: (key, i) => lucky(key, FIRST_YEAR + i),
-    n: (id, neutral = 0) => ctx.numbers[id]?.mid ?? neutral,
+    n: (id, neutral = 0) => middles.get(id) ?? neutral,
     seen,
     own: (id) => once(id, () => (LIFE_NUMBERS[id].spread === 'people' ? quantile(ctx.numbers[id], lucky(id, 0)) : ctx.numbers[id].mid)),
     once: (key) => once(key, () => lucky(key, FIRST_YEAR)),

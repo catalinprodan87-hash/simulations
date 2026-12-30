@@ -12,8 +12,17 @@ const clamp = (p: number, max = 0.98) => Math.max(0, Math.min(max, p));
  * hold what machines do to the average worker, so only this difference moves one kind of work against another. No number says how
  * common each kind is, so the average is the plain one.
  */
-export const extraExposure = (run: Run, kind: WorkKind) =>
-  (run.n(`exposure.${kind}`) - WORK_KINDS.reduce((sum, k) => sum + run.n(`exposure.${k}`), 0) / WORK_KINDS.length) / 100;
+export function extraExposure(run: Run, kind: WorkKind): number {
+  let extra = exposures.get(run.ctx.numbers);
+  if (!extra) {
+    const average = WORK_KINDS.reduce((sum, k) => sum + run.n(`exposure.${k}`), 0) / WORK_KINDS.length;
+    extra = Object.fromEntries(WORK_KINDS.map((k) => [k, (run.n(`exposure.${k}`) - average) / 100])) as Record<WorkKind, number>;
+    exposures.set(run.ctx.numbers, extra);
+  }
+  return extra[kind];
+}
+/** Calculated once for a set of numbers: a year of suggestions asks for it hundreds of thousands of times. */
+const exposures = new WeakMap<LifeContext['numbers'], Record<WorkKind, number>>();
 
 /** Change in the risk from machines doing more tasks than in 2026, for this kind of work compared with the average. */
 const machines = (run: Run, i: number, kind: WorkKind) =>
@@ -114,11 +123,21 @@ const deathBand = (age: number): DeathBand =>
   byAge(age, [[30, '18to29'], [45, '30to44'], [60, '45to59'], [70, '60to69'], [80, '70to79'], [90, '80plus'], [Infinity, '90plus']]);
 export const deathIds = (age: number): LifeNumberId[] => [`death.woman${deathBand(age)}`, `death.man${deathBand(age)}`];
 
+/** Asked hundreds of thousands of times with the same few answers: each gender and age is calculated once for a set of numbers. */
+function byGenderAndAge<T>(calculate: (run: Run, g: Gender, age: number) => T): (run: Run, g: Gender, age: number) => T {
+  const tables = new WeakMap<LifeContext['numbers'], Record<Gender, T[]>>();
+  return (run, g, age) => {
+    let table = tables.get(run.ctx.numbers);
+    if (!table) tables.set(run.ctx.numbers, (table = { woman: [], man: [], other: [] }));
+    return (table[g][age] ??= calculate(run, g, age));
+  };
+}
+
 /** Dying within a year at this age, with and without an illness together: the published rate. Used for parents and partners, whose health is not known. */
-export const deathChance = (run: Run, g: Gender, age: number): number => {
+export const deathChance = byGenderAndAge((run, g, age): number => {
   const [woman, man] = deathIds(age);
   return clamp(byGender(g, run.n(woman), run.n(man)) / 1000, 1);
-};
+});
 
 /** Rule: at 16, where the yearly illness rates start to be added up, 1% are ill (assumption a-life-illness-now). */
 const FIRST_ILL = { age: 16, share: 0.01 };
@@ -204,23 +223,23 @@ function shareAt(run: Pick<Run, 'n'>, age: number): number {
 }
 
 /** A parent's year: the published risk of dying at this age, split between those who need daily help and the others. No illness is counted beside it. */
-export function parentRisks(run: Run, g: Gender, age: number): { all: number; others: number; needs: number } {
+export const parentRisks = byGenderAndAge((run, g, age): { all: number; others: number; needs: number } => {
   const all = deathChance(run, g, age);
   const [others, needs] = split(all, helpShare(run, age), run.n('help.dies', 1));
   return { all, others, needs };
-}
+});
 
 /**
  * Starting to need daily help within a year, for someone who did not need it and lives on. No yearly rate is published. This is the one
  * that turns the share at this age into the share a year older, after more of those who need help than of the others have died. It is a
  * net chance: people who get better are already taken off it, so a need that has begun stays.
  */
-export function needChance(run: Run, g: Gender, age: number): number {
+export const needChance = byGenderAndAge((run, g, age): number => {
   const [now, then] = [helpShare(run, age), helpShare(run, age + 1)];
   const { all, others, needs } = parentRisks(run, g, age);
   const left = (1 - now) * (1 - others);
   return left <= 0 ? 0 : clamp((then * (1 - all) - now * (1 - needs)) / left);
-}
+});
 
 export const separationId = (age: number): LifeNumberId => (age < 40 ? 'separation.under40' : 'separation.over40');
 /** The number is per couple, with divorces placed by the ages of women and men together: the couple's average age counts. */

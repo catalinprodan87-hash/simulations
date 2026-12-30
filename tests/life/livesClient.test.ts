@@ -1,9 +1,9 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { hundred, tryAction } from '../../src/life/engine';
+import { andIf, hundred, tryAction } from '../../src/life/engine';
 import { createLivesClient } from '../../src/life/livesClient';
 import { answer, suggest, type Question } from '../../src/life/suggest';
-import type { Life, LifeContext } from '../../src/life/types';
+import type { AndIf, Life, LifeContext } from '../../src/life/types';
 import { person, testContext, testLifeData, testSim } from './testNumbers';
 
 const data = testLifeData();
@@ -69,15 +69,18 @@ describe.each(['no worker', 'works', 'refuses', 'fails', 'crashes'] as const)('t
     vi.stubGlobal('Worker', FakeWorker);
   });
 
-  it('suggest, tryIn and hundred', async () => {
+  it('suggest, tryIn, andIf and hundred', async () => {
     const client = make();
-    const [s, t, h] = await Promise.all([
+    const q: AndIf = { event: 'loseJob', year: 2031 };
+    const [s, t, i, h] = await Promise.all([
       client.suggest('fractured', life, { 2026: 'course' }, 2028),
       client.tryIn('managed', life, { 2026: 'course' }, 2028, 'abroad'),
+      client.andIf('managed', life, { 2026: 'course' }, 2028, q),
       client.hundred('ai-boom', life.character),
     ]);
     expect(s).toEqual(suggest(life, ctx, { 2026: 'course' }, 2028));
     expect(t).toEqual(tryAction(life, testContext('managed'), { 2026: 'course' }, 2028, 'abroad'));
+    expect(i).toEqual(andIf(life, testContext('managed'), { 2026: 'course' }, 2028, q));
     expect(h).toEqual(hundred(life.character, testContext('ai-boom')));
     client.dispose();
   });
@@ -113,6 +116,23 @@ describe('asking', () => {
     await client.hundred('fractured', life.character);
     await client.hundred('fractured', { ...life.character });
     expect(asked).toHaveLength(once + 5);
+  });
+
+  it('remembers what follows from an event, by event, year, moment and life', async () => {
+    const client = make();
+    const q: AndIf = { event: 'loseJob', year: 2031 };
+    await client.andIf('fractured', life, {}, 2027, q);
+    const { asked } = FakeWorker.made[0];
+    await client.andIf('fractured', { ...life }, { 2027: 'raise', 2030: 'club' }, 2027, { ...q });
+    expect(asked).toHaveLength(1);
+    await client.andIf('fractured', life, {}, 2027, { ...q, year: 2032 });
+    await client.andIf('fractured', life, {}, 2027, { ...q, event: 'ill' });
+    await client.andIf('managed', life, {}, 2027, q);
+    await client.andIf('fractured', life, {}, 2028, q);
+    await client.andIf('fractured', life, { 2026: 'club' }, 2027, q);
+    await client.andIf('fractured', { ...life, seed: 'y' }, {}, 2027, q);
+    expect(asked).toHaveLength(7);
+    expect(asked[0]).toEqual({ kind: 'andIf', future: 'fractured', life, choices: {}, now: 2027, q });
   });
 
   it('two of the same question at once are calculated once, and both are answered', async () => {

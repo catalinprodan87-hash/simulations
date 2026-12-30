@@ -5,6 +5,7 @@ import { deathChance, helpShare, needChance, parentRisks } from '../../src/life/
 import { careHours } from '../../src/life/engine/money';
 import { newRun, type Grown, type Parent, type State } from '../../src/life/engine/state';
 import { step } from '../../src/life/engine/step';
+import { suggest } from '../../src/life/suggest';
 import { start } from '../../src/life/engine/view';
 import type { Character, LifeContext } from '../../src/life/types';
 import { TEST_VALUES, flatContext, person } from './testNumbers';
@@ -80,6 +81,18 @@ describe('a partner', () => {
       near(pays, 0.3, stay ? 'to you' : 'by you');
     }
   });
+});
+
+it('a year of suggestions stays quick for a family of six', () => {
+  const life = (seed: string) => ({ character: person({ age: 45, partner: true, partnerPay: 900, children: [16, 12, 4], savings: 20_000, home: 'own', parents: { mother: 'unknown', father: 'unknown' } }), seed });
+  suggest(life('warm'), flatContext(), {}, 2026);
+  const times = Array.from({ length: 5 }, (_, k) => {
+    const from = performance.now();
+    suggest(life(`quick${k}`), flatContext(), {}, 2026);
+    return performance.now() - from;
+  }).sort((a, b) => a - b);
+  // About 0.3 seconds on a slow machine; the wide margin is for a busy one.
+  expect(times[2]).toBeLessThan(3000);
 });
 
 describe('grown children', () => {
