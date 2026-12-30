@@ -295,7 +295,7 @@ describe('a parent who needs daily help', () => {
   it('nothing chosen: one plain sentence, once, and no number changes', () => {
     const years = live(start70, calm(NEED));
     const without = live(start70, calm());
-    expect(texts(years, 'parentNeedsHelp').slice(1)).toEqual(['2027 Your mother still needs help every day. You neither give it nor pay for it, and no figure was found for what follows from that.']);
+    expect(texts(years, 'parentNeedsHelp').slice(1)).toEqual(['2027 Your mother still needs help every day, which you neither give nor pay for; no figure was found for what follows from that.']);
     const numbers = (r: YearRecord) => { const { people: _, ...rest } = r.view; return rest; };
     expect(years.map(numbers)).toEqual(without.map(numbers));
   });
