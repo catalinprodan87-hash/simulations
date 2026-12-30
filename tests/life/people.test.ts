@@ -174,7 +174,7 @@ describe('children', () => {
     // Maintenance goes on for a child who studies, until 26.
     const share = (r: YearRecord) => Math.round((100 * (r.view.money.maintenanceOut ?? 0)) / r.view.work.pay);
     expect(years.slice(1).map(share)).toEqual([30, 30, 30, 30, 30, 30, 30, 30, 20]);
-    expect(texts(years, 'childStudies').at(-1)).toMatch(/^2035 Your child of 26 still studies at 26, and maintenance for them ends, and your costs go down by about €\d+ a month\.$/);
+    expect(texts(years, 'childStudies').at(-1)).toMatch(/^2035 Your child of 26 still studies, and maintenance for them ends, and your costs go down by about €\d+ a month\.$/);
 
     const with_ = live({ ...couple, age: 38, partnerAge: 38, children: [17, 6] }, ctx(100), {}, 2035);
     expect(list(with_[1])).toEqual(['child1 18 withYou school', 'child2 7 withYou school']);

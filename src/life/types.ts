@@ -197,7 +197,7 @@ export type LifeEvent = {
 /** One lived year: how it starts, and what happened on the way into it. */
 export type YearRecord = {
   view: LifeView;
-  /** Never empty from 2027 on: a year without news has one 'quiet' event; 'income' stands only beside other news. Empty in 2026. */
+  /** Never empty from 2027 on: a year without news has one 'quiet' event; 'income' stands only beside other news. In 2026 only a parent who already needs help is told. */
   events: LifeEvent[];
   /** What became of the action chosen the year before. */
   action?: { id: ActionId; result: 'worked' | 'failed' | 'notPossible' };

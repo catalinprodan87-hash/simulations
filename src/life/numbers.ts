@@ -305,9 +305,9 @@ export const LIFE_NUMBERS = {
   'act.abroad.returns': avg(YEARLY, 'Romanians abroad who come back'),
   'act.back.cost': avg('€', 'Cost of moving back from abroad'),
   'act.back.pay': ppl('%', 'Pay after coming back from abroad, compared with people who never left'),
-  'act.care.hoursJob': ppl(HOURS, 'Time that helping a parent every day takes from someone with a job'),
-  'act.care.hoursNoJob': ppl(HOURS, 'Time that helping a parent every day takes from someone without a job'),
-  'act.care.stopsWork': avg('%', 'People with a job who stop working when they start to help a parent every day'),
+  'act.care.hoursJob': ppl(HOURS, 'Time that people with a job who care for others every week give in all'),
+  'act.care.hoursNoJob': ppl(HOURS, 'Time that people without a job who care for others every week give in all'),
+  'act.care.stopsWork': avg('%', 'People with a job who stop working when they start to care for a parent'),
   'act.payCare.cost': ppl(MONTH, "What a family in Bucharest pays towards a parent's daily help"),
 } as const satisfies Record<string, NumberSpec>;
 

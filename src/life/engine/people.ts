@@ -68,8 +68,8 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
     }
   }
 
-  /** One step in the life of one child, with what it does to the reader's costs. */
-  const tell = (kind: Parameters<Say>[0], child: Kid, does: string, refs: () => LifeNumberId[], change: () => void) => {
+  /** One step in the life of one child, with what it does to the reader's costs. `ending`: said only where no amount says it. */
+  const tell = (kind: Parameters<Say>[0], child: Kid, does: string, refs: () => LifeNumberId[], change: () => void, ending = '') => {
     if (!say) return change();
     const month = () => {
       const m = moneyOf(run, s, s.i);
@@ -82,10 +82,10 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
     const ends = before.maintenance - now.maintenance;
     const parts = [
       Math.abs(by) < 5 ? '' : `your costs go ${by > 0 ? 'up' : 'down'} by about ${eur(by)} a month`,
-      ends < 5 ? '' : `the ${eur(ends)} a month that their other parent paid towards their costs ends`,
+      ends >= 5 ? `the ${eur(ends)} a month that their other parent paid towards their costs ends` : ends <= -5 ? `their other parent pays about ${eur(ends)} a month towards their costs` : '',
     ].filter(Boolean);
     const money = parts.length === 0 ? '' : `, ${parts.length === 1 ? 'and ' : ''}${parts.join(', and ')}`;
-    say(kind, false, `Your child${all === 1 ? '' : ` of ${child.age}`} ${does}${money}.`, numbers(...refs()), [`child${child.n}`]);
+    say(kind, false, `Your child${all === 1 ? '' : ` of ${child.age}`} ${does}${ends < 5 ? ending : ''}${money}.`, numbers(...refs()), [`child${child.n}`]);
   };
   const swap = (g: Grown) => void (s.grown = s.grown.map((x) => (x.n === g.n ? g : x)));
   const costIds = (g: Grown): LifeNumberId[] => (studiesAway(g) ? ['grown.studyCostAway'] : g.lives === 'withYou' ? [COST_IDS[g.does], ...(s.tenure === 'rent' && childrenAtHome(s) === 1 ? (['rent.family'] as const) : [])] : []);
@@ -100,7 +100,7 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
     } else if (g.does === 'student' && !paidFor(g) && (g.owed || g.ex > 0)) {
       const next: Grown = { ...g, ex: 0, owed: false };
       if (ownAbroad(g)) swap(next);
-      else tell('childStudies', g, `still studies at ${STUDY_PAID_UNTIL}, and maintenance for them ends`, () => MAINTENANCE, () => swap(next));
+      else tell('childStudies', g, all === 1 ? `still studies at ${STUDY_PAID_UNTIL}` : 'still studies', () => MAINTENANCE, () => swap(next), ', and maintenance for them ends');
       g = next;
     } else if (g.does !== 'student' && workOrNot(run, g.age, g.studied, g.luck) !== g.does) {
       // The share who have work is another one from 25 on.
@@ -108,8 +108,8 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
       tell(next.does === 'working' ? 'childWorks' : 'childGrown', g, next.does === 'working' ? 'finds work' : 'no longer has paid work', () => [workId(g.age, g.studied), ...costIds(g), ...costIds(next)], () => swap(next));
       g = next;
     }
-    // Whoever lives in the reader's home is where the reader is. What a child who studies costs, and maintenance for them, goes on wherever
-    // they live, until their studies end.
+    // Whoever lives in the reader's home is where the reader is. A child who studies goes on costing, and maintenance for them goes on, in
+    // any home in Romania until their studies end; while they live abroad on their own no money goes either way (see `ownAbroad`).
     const there = g.lives === 'withYou' ? s.abroad : g.there;
     const goesId = age < 30 ? 'grown.abroad' : abroadId(age);
     const goes = there ? 0 : run.n(goesId) / 100;

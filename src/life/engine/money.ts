@@ -25,7 +25,7 @@ export type Money = {
   home: number;
   energy: number;
   living: number;
-  /** Basic living costs: `living` without what is paid for children living elsewhere, by maintenance or while they study, and for a parent's daily help. */
+  /** Basic living costs, below zero when grown children pay in more than all of them: `living` without what is paid for children living elsewhere, by maintenance or while they study, and for a parent's daily help. */
   basics: number;
   /** The part of `basics` that the children at home add; below zero when what grown ones pay in is more. */
   children: number;
@@ -185,7 +185,7 @@ export function moneyOf(run: Run, s: State, i: number): Money {
   const saved = (s.budget ? Math.max(0, 1 - Math.abs(run.own('act.save.cut')) / 100) : 1) * prices;
   // Living on less, or abroad, changes what children cost, not the money that those who work pay in.
   const paidIn = run.n('cost.adult') * grown.paidIn;
-  const basics = Math.max(0, (adults + children) * saved - paidIn);
+  const basics = (adults + children) * saved - paidIn;
   const help = helpPaid(run, s);
   const study = s.grown.length > 0 ? studyAway(run, s) : 0;
   const owed = s.away.length + s.grown.length > 0 ? s.away.filter((k) => k.owed).length + s.grown.filter((g) => g.owed && !ownAbroad(g)).length : 0;

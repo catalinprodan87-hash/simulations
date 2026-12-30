@@ -80,7 +80,7 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
   if (s.partner && !s.partnerRetired && !s.partnerStopped && s.partnerPay > 0) partnerYear = partnerWork(run, s, partnerYear, say);
 
   // 4. The year's money
-  settle(run, s, 12 * month.left + (ownYear - 12 * month.own) + (partnerYear - 12 * month.partner), ownYear + partnerYear + 12 * (month.side + month.support + month.letting), 12 * month.basics, say);
+  settle(run, s, 12 * month.left + (ownYear - 12 * month.own) + (partnerYear - 12 * month.partner), ownYear + partnerYear + 12 * (month.side + month.support + month.letting), 12 * Math.max(0, month.basics), say);
   if (s.tenure === 'loan') {
     payLoan(run, s);
     if (s.tenure === ('own' as State['tenure'])) say?.('loanPaid', true, 'You pay the last of your home loan, and the flat is yours.', numbers('loan.rate', 'loan.yearsLeft', 'loan.leftToday'));
@@ -292,7 +292,7 @@ function settle(run: Run, s: State, surplus: number, income: number, basics: num
   const owing = s.savings < -5;
   if (short && !s.short) {
     // When more is missing than the basic costs, bills stay unpaid too: the money left each month shows by how much.
-    const less = after.short > basics + 60 ? `nothing is left for basic costs of about ${eur(basics / 12)} a month` : `you live on about ${eur(after.short / 12)} a month less than basic costs`;
+    const less = after.short > basics + 60 ? `nothing is left for basic costs${basics >= 60 ? ` of about ${eur(basics / 12)} a month` : ''}` : `you live on about ${eur(after.short / 12)} a month less than basic costs`;
     say?.('debt', true, `${hadSavings ? 'Your savings are gone, and ' : 'What comes in is not enough: '}${less}${owing && !s.owing ? `, and you owe about ${eur(s.savings)}` : ''}.`, refs);
   } else if (owing && !s.owing) {
     say?.('debt', true, `${hadSavings ? 'Your savings are gone, and you' : 'You'} owe about ${eur(s.savings)}.`, refs);
@@ -362,29 +362,51 @@ export function separate(run: Run, s: State, age: number, say: Say | undefined) 
   const shared = s.kids.filter((k) => k.ours);
   // Grown children who still live at home stay with the parent with whom the younger ones live; no number is known for them.
   const sharedGrown = s.grown.filter((g) => g.ours && g.lives === 'withYou');
-  const all: readonly Kid[] = [...sharedGrown, ...shared];
+  // Whoever studies in a home of their own is paid for in the same way: by that parent, with the same maintenance (a-life-separation-students).
+  const studying = s.grown.filter((g) => g.ours && g.lives === 'own' && g.does === 'student');
+  // Nothing is paid for those abroad now; the rule holds for them once they are back.
+  const studyHere = studying.filter((g) => !g.there);
+  const atHome: readonly Kid[] = [...sharedGrown, ...shared];
+  const all: readonly Kid[] = [...atHome, ...studyHere];
   const withMother = n('separation.childrenStayWoman') / 100;
   const stay = d('childrenStay', i) < byGender(run.c.gender, withMother, 1 - withMother);
   // Whether maintenance is paid is settled once for each separation, whoever would pay it.
   const pays = d('maintenancePaid', i) < n('separation.pays') / 100;
-  const eligible = shared.length + sharedGrown.filter(paidFor).length;
-  const maintenance = (who: string) =>
-    eligible === 0 ? '' : !pays ? ', and no maintenance is paid' : `, and ${who} towards ${eligible < all.length ? 'the costs of those who are under 19 or study' : 'their costs'}`;
+  const eligible = shared.length + [...sharedGrown, ...studyHere].filter(paidFor).length;
+  const costs = eligible < all.length ? 'the costs of those who are under 19 or study' : 'their costs';
+  /** What the parent who has not got the children pays, or why it is nothing. */
+  const maintenance = (): string => {
+    if (!pays) return 'no maintenance is paid';
+    if (stay) return theirs < 2.5 ? 'your former partner has no income to pay maintenance from' : `your former partner pays towards ${costs}`;
+    if (ownIncome(run, s) >= 2.5) return `you pay towards ${costs}`;
+    return s.status === 'retired' || s.stopped ? 'you have no income to pay maintenance from' : `you pay towards ${costs}${eligible < all.length ? ',' : ''} once you have an income`;
+  };
   let children = '';
   if (all.length > 0) {
-    const others = childrenAtHome(s) > all.length || s.away.length > 0 || s.grown.some((g) => g.lives !== 'withYou');
-    const them = all.length === 1 ? 'your child lives' : 'your children live';
+    const others = childrenAtHome(s) > atHome.length || s.away.length > 0 || s.grown.some((g) => g.lives !== 'withYou');
+    const one = atHome.length === 1;
     // The part that is about these children only, when there are others.
-    const which = others ? `the ${all.length === 1 ? 'child you have together lives' : 'children you have together at home live'}` : them;
+    const which = others ? `the ${one ? 'child' : 'children'} you have together at home` : one ? 'your child' : 'your children';
+    const alone = studyHere.length === 1;
+    const students = atHome.length > 0 ? (alone ? 'the one who studies' : 'those who study') : alone ? 'your child who studies' : 'your children who study';
+    const parts = [
+      ...(atHome.length > 0 ? [`${which} ${one ? 'lives' : 'live'} mostly with ${stay ? 'you' : 'your partner'}`] : []),
+      ...(studyHere.length > 0 ? [`${stay ? 'you go' : 'your former partner goes'} on paying for ${students} and ${alone ? 'has a home' : 'have homes'} of their own`] : []),
+      ...(eligible > 0 ? [maintenance()] : []),
+    ];
+    children = `; ${parts.length === 1 ? '' : `${parts.slice(0, -1).join(', ')}, and `}${parts[parts.length - 1]}`;
+  }
+  if (all.length + studying.length > 0) {
     if (stay) {
       s.kids = s.kids.map((k) => (k.ours ? { ...k, ours: false, ex: pays ? theirs : 0 } : k));
-      s.grown = s.grown.map((g) => (sharedGrown.includes(g) && pays && paidFor(g) ? { ...g, ex: theirs } : g));
-      children = `; ${which} mostly with you${maintenance('your former partner pays')}`;
+      s.grown = s.grown.map((g) => ((sharedGrown.includes(g) || studying.includes(g)) && pays && paidFor(g) ? { ...g, ex: theirs } : g));
     } else {
       s.kids = s.kids.filter((k) => !k.ours);
       s.away = [...s.away, ...shared.map((k) => ({ ...k, ours: false, owed: pays, there: s.abroad }))];
-      s.grown = s.grown.map((g): Grown => (sharedGrown.includes(g) ? { ...g, lives: 'otherParent', there: s.abroad, other: true, owed: pays && paidFor(g) } : g));
-      children = `; ${which} mostly with your partner${maintenance('you pay')}`;
+      s.grown = s.grown.map((g): Grown => {
+        const theirsNow = { ...g, other: true, owed: pays && paidFor(g) };
+        return sharedGrown.includes(g) ? { ...theirsNow, lives: 'otherParent', there: s.abroad } : studying.includes(g) ? theirsNow : g;
+      });
     }
   }
   s.grown = s.grown.map((g) => (g.ours ? { ...g, ours: false } : g));
@@ -423,7 +445,7 @@ export function separate(run: Run, s: State, age: number, say: Say | undefined) 
   s.savings -= theirHalf;
   s.owing = s.savings < -5;
   losePartner(s);
-  say?.('separated', true, `You and your partner separate${children}.`, numbers(separationId(age), ...(all.length > 0 ? (['separation.childrenStayWoman'] as const) : []), ...(eligible > 0 ? (['separation.pays'] as const) : []), ...(eligible > 0 && pays ? (['separation.oneChild', 'separation.twoChildren', 'separation.threeChildren'] as const) : [])), [who, ...all.map((k): PersonId => `child${k.n}`)]);
+  say?.('separated', true, `You and your partner separate${children}.`, numbers(separationId(age), ...(all.length > 0 ? (['separation.childrenStayWoman'] as const) : []), ...(studyHere.length > 0 ? (['grown.studyCostAway'] as const) : []), ...(eligible > 0 ? (['separation.pays'] as const) : []), ...(eligible > 0 && pays ? (['separation.oneChild', 'separation.twoChildren', 'separation.threeChildren'] as const) : [])), [who, ...all.map((k) => k.n).sort((a, b) => a - b).map((n): PersonId => `child${n}`)]);
   if (text) say?.('separated', false, text, refs, [who]);
 }
 

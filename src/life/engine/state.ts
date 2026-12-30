@@ -48,7 +48,7 @@ export type Kid = { n: number; born: number; age: number; ours: boolean; ex: num
 /**
  * A child of 19 or over. `until`: the age at which their studies end. `studied`: they have ended them. `luck`: compared with the share who
  * have work, one number for their whole life. `adds`: what they add to the costs at home while they work, as a share of the first adult's.
- * `other`: they come from the other parent's home, not the reader's. `assumed`: what they do was drawn for 2026, not lived.
+ * `other`: the other parent pays for them, not the reader: they come from that home, or it was settled so at a separation. `assumed`: what they do was drawn for 2026, not lived.
  */
 export type Grown = Kid & {
   lives: 'withYou' | 'otherParent' | 'own'; does: 'student' | 'working' | 'out'; until: number; studied: boolean; luck: number; adds: number; other: boolean; assumed: boolean;
