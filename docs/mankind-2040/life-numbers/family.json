@@ -122,13 +122,13 @@
     },
     {
       "id": "separation.pays",
-      "low": 8,
-      "mid": 25,
-      "high": 50,
+      "low": 10,
+      "mid": 20,
+      "high": 40,
       "confidence": "speculative",
       "source": "oecd-child-maintenance",
       "assumption": "a-life-maintenance",
-      "note": "Of parents who separate and live apart from their child, those who pay maintenance. In 2018, 26.4% of single parents in the OECD countries with data said they got any; Romania was in the lowest group, 5 to 10%, and its table gives 8.5, 11.8 and 17.6% for three years, whose order could not be seen (source oecd-child-maintenance). Another count of lone mothers in 2017-18 is higher for the same countries: 16% in Luxembourg, also in that lowest group, and at least half in 16 of 21 countries (source hakovirta-maintenance-2022). Low: the lowest Romanian year. Middle: Romania's 8.5 to 17.6 about doubled, as Luxembourg's is in the other count: 17 to 35, about 25. High: the half that most countries of the other count reach. No count of parents who pay was found for Romania, only of parents who get it. Read in a search extract, not at the source: all figures here."
+      "note": "Of parents who separate and live apart from their child, those who pay maintenance. Single parents in Romania who said they got any: 11.8% in 2015, 8.5% in 2018, 17.6% in 2021, 12.6% on average; the average of the countries with data was 26.4% in 2018 (source oecd-child-maintenance). A single parent there has a child under 18 and no partner. The widowed are counted too: at 30 to 49, 10 to 14% of the widowed and divorced together are widowed (source eurostat-census-widowed-2021), so about one in eight is taken off; no count for single parents alone was found. Low: 2018 without them, 9.7%. Middle: 2021, the latest, without them, 20%; the average of the three years would give 14%, but payments that are not regular are left out. High: twice the middle, because another count, of lone mothers, finds at least half in 16 of 21 countries, about twice the average above (source hakovirta-maintenance-2022). Romania's sample is small, which may be why the years jump. No count of parents who pay was found for Romania, only of parents who get it. Read in a search extract, not at the source: the count of lone mothers."
     }
   ],
   "droppedActions": [],
@@ -338,10 +338,17 @@
     },
     {
       "id": "oecd-child-maintenance",
-      "title": "OECD Family Database PF1.5: child maintenance (26.4% of single parents got some in 2018; Romania in the lowest group, 5 to 10%; data to 2021)",
+      "title": "OECD Family Database PF1.5: child maintenance, table D (single parents who got some: Romania 11.8% in 2015, 8.5% in 2018, 17.6% in 2021; Luxembourg Income Study)",
       "publisher": "OECD",
-      "year": 2021,
+      "year": 2025,
       "url": "https://webfs.oecd.org/Els-com/Family_Database/PF_1_5_Child_Maintenance_(Child_Support).pdf"
+    },
+    {
+      "id": "eurostat-census-widowed-2021",
+      "title": "Census 2021: population by age and marital status, Romania, widowed and divorced at 30 to 49 (cens_21m)",
+      "publisher": "Eurostat",
+      "year": 2025,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/cens_21m/default/table"
     },
     {
       "id": "hakovirta-maintenance-2022",
