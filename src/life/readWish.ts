@@ -72,8 +72,22 @@ const FIRMA = any('afacere', 'afacerea', 'firma', 'magazin', 'cafenea', 'brutari
 const SAFE_JOB = any('nurse', 'electrician', 'plumber', 'carpenter', 'care worker', 'mechanic');
 const MESERIE = any('asistent medical', 'asistenta medicala', 'electrician', 'instalator', 'tamplar', 'infirmiera', 'mecanic');
 
-const MY_PARENT = `(?:my|our|your) (?:old |elderly )?${any('parents?', 'mother', 'father', 'mum', 'mom', 'dad')}`;
-const PARINTE = any('mama', 'tata', 'parinti', 'parintii', 'parintilor', 'ai mei', 'mamei', 'tatalui');
+const MY_PARENT = `(?:my|our|your) (?:old |elderly )?${any('parents?', 'mother', 'father', 'mum', 'mom', 'dad')}(?! in law)`;
+const PARINTE = any('mama', 'tata', 'tatal', 'parinti', 'parintii', 'parintilor', 'ai mei', 'mamei', 'tatalui');
+/*
+ * What may follow the parent. Anything else makes it someone else's parent ("mama lui Andrei", "my parents' dog") or another wish
+ * ("help my mother move").
+ */
+const CARE_END = `(?= *$| ${any(
+  'every day', 'daily', 'each day', 'myself', 'at home', 'now', 'again', 'from now on', 'more', 'too', 'and', 'because', 'if', 'when',
+)}\\b)`;
+const GRIJA_END = `(?= *$| ${any(
+  'mea', 'meu', 'mei', 'mele', 'zilnic', 'in fiecare zi', 'acasa', 'eu', 'singur', 'singura', 'acum', 'de acum', 'de azi', 'mai mult', 'si', 'pentru ca', 'daca', 'cand',
+)}\\b)`;
+/** Said after paying or hiring, help is someone else's to give. */
+const NOT_HIRED = '(?<!\\b(?:pay|paying|hire|hiring|get|find|platesc|platim|angajez|angajam)\\b.*)';
+/** "O ajut pe mama" is the reader's own help; "o ajut pe mama să vândă" is something else. */
+const AJUT = '(?:(?:o|il|sa|sa l|sa o) )*ajut(?:am)? (?:pe )?';
 
 /* ---------------------------------------------------------------- the changes of the game */
 
@@ -241,16 +255,19 @@ const PHRASES: Record<Exclude<ActionId, MoveId>, RegExp[]> = {
     /\b(?:un|imi gasesc un) hobby\b/,
   ],
   care: [
-    word('(?<!pay(?:ing)? for (?:\\w+ )?)(?:care|caring) for ', MY_PARENT),
-    word('(?:look|looking) after ', MY_PARENT),
-    word('(?:take|taking) care of ', MY_PARENT),
-    word('help ', MY_PARENT, ' (?:every day|daily)'),
-    word('(?:ingrijesc|ingrijim|(?:am|avem) grija) (?:de |pe )?', PARINTE),
+    word(NOT_HIRED, '(?<!pay(?:ing)? for (?:\\w+ )?)(?:care|caring) for ', MY_PARENT, CARE_END),
+    word(NOT_HIRED, '(?:look|looking) after ', MY_PARENT, CARE_END),
+    word(NOT_HIRED, '(?:take|taking) care of ', MY_PARENT, CARE_END),
+    word(NOT_HIRED, '(?:help|helping) ', MY_PARENT, CARE_END),
+    word(NOT_HIRED, '(?:ingrijesc|ingrijim|(?:am|avem) grija) (?:de |pe )?', PARINTE, GRIJA_END),
+    word(NOT_HIRED, AJUT, PARINTE, GRIJA_END),
   ],
   payCare: [
-    word('pay(?:ing)? for (?:daily |home |professional |a )?(?:help|care|carer|caregiver|nurse) for ', MY_PARENT),
-    word('(?:hire|get|find) (?:a |an )?(?:carer|caregiver|nurse) for ', MY_PARENT),
-    word('(?:platesc|platim|angajez|angajam) (?:pe cineva|o ingrijitoare|un ingrijitor|o infirmiera|ingrijirea) (?:pentru )?', PARINTE),
+    word('pay(?:ing)? for (?:daily |home |professional |a )?(?:help|care|carer|caregiver|nurse) for ', MY_PARENT, CARE_END),
+    word('(?:hire|get|find) (?:a |an )?(?:carer|caregiver|nurse) for ', MY_PARENT, CARE_END),
+    word('(?:pay|paying|hire|hiring|get|find) (?:someone|somebody|a person|a carer|a nurse) to (?:help|look after|take care of|care for) ', MY_PARENT, CARE_END),
+    word('(?:platesc|platim|angajez|angajam) (?:pe cineva|o ingrijitoare|un ingrijitor|o infirmiera|ingrijirea) (?:pentru )?', PARINTE, GRIJA_END),
+    word('(?:platesc|platim|angajez|angajam) (?:pe cineva|o ingrijitoare|un ingrijitor|o infirmiera) (?:sa|care sa) (?:(?:o|il|i|le) )?(?:ajute|ingrijeasca|aiba grija) (?:de |pe )?', PARINTE, GRIJA_END),
   ],
 };
 
@@ -271,7 +288,8 @@ const UNCLEAR: RegExp[] = [
   word('^(?:(?:i want|i wish|i hope|vreau ca) )?(?:my |our |his |her )(?:', FAMILY, '|friends?|boss|neighbours?|neighbors?|partner|girlfriend|boyfriend|kid|child|ex)(?! and (?:i|me))'),
   word('(?:help|let|make|convince|ask|persuade|tell|for|ajut|conving|las|rog) (?:pe |mi |ma )?(?:my |our )(?:', FAMILY, '|friends?|partner|girlfriend|boyfriend|child)(?= to| sell| buy| move| find| start| have| open| learn)'),
   word('^(?:', FAMILIE, '|prietenul|prietena|iubitul|iubita|seful|sefa|vecinul|vecina)(?: (?:meu|mea|mei|mele|nostru|noastra))?'),
-  word('(?:ajut|conving|las|rog) (?:o |il |i |ii |pe )*', FAMILIE),
+  word('(?:conving|las|rog) (?:o |il |i |ii |pe )*', FAMILIE),
+  word('ajut (?:o |il |i |ii |pe )*', FAMILIE, '(?! *$| (?:mea|meu|mei|mele|zilnic|in fiecare zi|acasa|si)\\b)'),
   // Leaving work is not something the game has.
   /\b(?:quit|resign|retire|demisionez|demisia|pensionez|pensie)\b/,
   // A trip, or for a while.

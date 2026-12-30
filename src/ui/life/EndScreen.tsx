@@ -6,11 +6,12 @@ import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from
 import { Link } from 'react-router-dom';
 import { FIRST_YEAR, LAST_YEAR, type FutureId, type Year } from '../../data/schema';
 import { actionTitle } from '../../life/actions';
+import { namesOf } from '../../life/peopleWords';
 import { LITTLE, liveTo } from '../../life/engine';
 import { newSeed } from '../../life/luck';
 import { MATTER_LABELS, describe } from '../../life/meters';
 import { clearSession, lookAt, replayLife, type LifeSession } from '../../life/session';
-import type { Choices, Hundred, LifeContext, LifeView, Matter, YearRecord } from '../../life/types';
+import type { Choices, Hundred, LifeContext, LifeView, Matter, Names, YearRecord } from '../../life/types';
 import { numbers } from '../../life/words';
 import { NewLifeSheet } from '../NewLifeSheet';
 import { Sheet } from '../Sheet';
@@ -20,6 +21,7 @@ import { Events, WhereButton, happenedLines } from './Events';
 import { futuresRefs, homeRefs, hundredRefs } from './endRefs';
 import type { ScreenProps } from './Game';
 import { MapCard } from './MapCard';
+import { People } from './People';
 import { ReadAloud, useLifeReading } from './ReadAloud';
 import { RESULTS, amongTheHundred, inShort, inTheHome, quietYears, sinceStart, whoYouAre, withAndWithout, type Place } from './lifeWords';
 import { meterRefs } from './meterRefs';
@@ -48,10 +50,10 @@ function useHundred({ client, future, life }: Pick<ScreenProps, 'client' | 'futu
 }
 
 export function EndScreen(props: ScreenProps) {
-  const { simId, sim, contexts, life, future, session, heading, records, without, opened, onClose, onWhere, onCity, onAndIf, client } = props;
-  const { choices, notes } = session;
+  const { simId, sim, contexts, life, future, session, heading, records, without, opened, onClose, onPerson, onWhere, onCity, onAndIf, client } = props;
+  const { choices, notes, names } = session;
   const last = { record: records[records.length - 1], before: records[records.length - 2], note: notes[LAST_YEAR - 1] };
-  const reading = useLifeReading([`${LAST_YEAR}.`, ...happenedLines(last)], props.aloud);
+  const reading = useLifeReading((local) => [`${LAST_YEAR}.`, ...happenedLines({ ...last, names: local ? names : {} })], props.aloud);
   const ctx = contexts[future];
   const { futures } = sim.manifest;
   const mine = futures.find((f) => f.id === future)!;
@@ -85,8 +87,10 @@ export function EndScreen(props: ScreenProps) {
 
         <Part id="end-last" title={`What happened in ${LAST_YEAR}`}>
           <ReadAloud reading={reading} />
-          <Events {...last} onWhere={onWhere} speaking={reading.speaking} />
+          <Events {...last} onWhere={onWhere} names={names} namesAloud={reading.local} speaking={reading.speaking} />
         </Part>
+
+        <People className="end__part" records={records} names={names} onPerson={onPerson} />
 
         <Part id="end-matters" title="What matters to you">
           {!changed && <p>You changed nothing in this life, so there is no other version of it to compare with.</p>}
@@ -116,7 +120,7 @@ export function EndScreen(props: ScreenProps) {
         </Part>
 
         <Part id="end-story" title="Your story">
-          <Story records={records} choices={choices} notes={notes} onYear={(y) => lookAt(simId, y)} />
+          <Story records={records} choices={choices} notes={notes} names={names} onYear={(y) => lookAt(simId, y)} />
         </Part>
 
         {client && (
@@ -152,8 +156,8 @@ export function EndScreen(props: ScreenProps) {
       {asked && <NewLifeSheet simId={simId} session={session} onStart={() => clearSession(simId)} onClose={() => setAsked(false)} />}
 
       {opened && (
-        <Sheet title={`On the map in ${LAST_YEAR}`} onClose={onClose}>
-          <MapCard inDialog opened={opened} lived={lived} character={life.character} names={session.names} simId={simId} sim={sim} future={future} onWhere={onWhere} />
+        <Sheet title={typeof opened === 'object' && 'person' in opened ? `Your people in ${LAST_YEAR}` : `On the map in ${LAST_YEAR}`} onClose={onClose}>
+          <MapCard inDialog opened={opened} lived={lived} records={records} character={life.character} names={session.names} simId={simId} sim={sim} future={future} onWhere={onWhere} />
         </Sheet>
       )}
     </>
@@ -167,10 +171,10 @@ const Part = ({ id, title, children }: { id: string; title: string; children: Re
   </section>
 );
 
-type StoryProps = { records: YearRecord[]; choices: Choices; notes: LifeSession['notes']; onYear: (year: Year) => void };
+type StoryProps = { records: YearRecord[]; choices: Choices; notes: LifeSession['notes']; names: Names; onYear: (year: Year) => void };
 
 /** Year by year. Quiet years in a row are one line that opens into its years. */
-function Story({ records, choices, notes, onYear }: StoryProps) {
+function Story({ records, choices, notes, names, onYear }: StoryProps) {
   const told = (r: YearRecord) => {
     const { year } = r.view;
     return year === FIRST_YEAR || r.events.some((e) => e.kind !== 'quiet') || (choices[year] && year < LAST_YEAR) || notes[year];
@@ -193,7 +197,15 @@ function Story({ records, choices, notes, onYear }: StoryProps) {
           </button>
         )}
         <div className="story-year__what">
-          {year === FIRST_YEAR ? <p>{whoYouAre(r.view)}</p> : r.events.map((e, k) => <p key={k} className={e.kind === 'quiet' ? 'story-year__quiet' : undefined}>{e.text}</p>)}
+          {year === FIRST_YEAR && <p>{whoYouAre(r.view)}</p>}
+          {r.events.map((e, k) => {
+            const who = namesOf(e.who, names);
+            return (
+              <p key={k} className={e.kind === 'quiet' ? 'story-year__quiet' : undefined}>
+                {who && <><span className="event__who">{who}</span>{' '}</>}{e.text}
+              </p>
+            );
+          })}
           {chose && year < LAST_YEAR && <p className="story-year__mine">You chose: {actionTitle(chose, r.view)}. {became ? `${RESULTS[became]}.` : ''}</p>}
           {wrote && <p className="story-year__mine">You wrote: <q>{wrote}</q></p>}
         </div>

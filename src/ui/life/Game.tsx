@@ -40,6 +40,8 @@ export type ScreenProps = Loaded & {
   without: YearRecord[];
   opened?: Opened;
   onClose: () => void;
+  /** Opens the card of someone close. */
+  onPerson: (id: PersonId) => void;
   onWhere: (asked: WhereAsked) => void;
   /** Opens the map of the whole city. */
   onCity: () => void;
@@ -100,6 +102,7 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
   const [covered, setCovered] = useState(false);
   const beside = useMedia('(min-width: 768px)');
   const onClose = useCallback(() => setOpened(undefined), []);
+  const onPerson = useCallback((person: PersonId) => setOpened({ person }), []);
   // Read aloud stays on from year to year and on 2040, until the reader leaves the life.
   const aloud = useState(false);
   // Another year has other things on its map.
@@ -133,7 +136,7 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
   useEffect(() => setSent(undefined), [opened, shown, life, future]);
   const focus = useMemo(() => (typeof opened === 'object' && 'thing' in opened ? { thing: opened.thing.id } : ('home' as const)), [opened]);
 
-  const screen: ScreenProps = { simId, sim, bundle, contexts, life, future, session, heading, client, records, without, opened, onClose, onWhere: setWhere, onCity: () => setCity(true), onAndIf, aloud };
+  const screen: ScreenProps = { simId, sim, bundle, contexts, life, future, session, heading, client, records, without, opened, onClose, onPerson, onWhere: setWhere, onCity: () => setCity(true), onAndIf, aloud };
   return (
     <main className={`game${end ? ' game--end' : ''}`} data-tone={tone}>
       {end ? <EndScreen {...screen} /> : <YearScreen {...screen} asking={where !== undefined || city || andIf !== undefined} show={sent} onInsets={setInsets} onCover={setCovered} />}
@@ -148,7 +151,7 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
           focus={focus}
           onThing={(thing) => setOpened({ thing })}
           onHome={() => setOpened('home')}
-          onPerson={(person) => setOpened({ person })}
+          onPerson={onPerson}
         />
       </div>
       {city && (

@@ -11,7 +11,7 @@ import { testContext } from './testNumbers';
 const KEY = 'simulations.life.mini';
 const character: Character = {
   gender: 'woman', age: 34, work: 'looking', lastWork: 'office', pay: 1000, partner: true, partnerPay: 800, children: [4, 7],
-  parentsAlive: 2, place: 'titan', home: 'rent', savings: 6000, homePay: 300, ill: true, matters: ['money', 'family'],
+  parents: { mother: 61, father: 'unknown' }, place: 'titan', home: 'rent', savings: 6000, homePay: 300, ill: true, matters: ['money', 'family'],
 };
 const life: Life = { seed: 'x', character };
 const contexts = { 'ai-boom': testContext('ai-boom'), fractured: testContext('fractured'), managed: testContext('managed') };
@@ -69,9 +69,8 @@ describe('a saved life', () => {
     expect(stored()).toMatchObject({ year: 2040, stage: 'end' });
   });
 
-  it('holds the parents and the partner’s age of the next shape too', () => {
+  it('holds the parents and the partner’s age', () => {
     expect(read((s) => {
-      delete s.life.character.parentsAlive;
       s.life.character.partnerAge = 36;
       s.life.character.parents = { mother: 61, father: 'unknown' };
     })).toMatchObject({ life: { character: { partnerAge: 36, parents: { mother: 61, father: 'unknown' } } } });
@@ -80,7 +79,7 @@ describe('a saved life', () => {
 
   it('can do without what was not answered', () => {
     expect(read((s) => {
-      for (const k of ['parentsAlive', 'ill', 'homePay', 'lastWork']) delete s.life.character[k];
+      for (const k of ['parents', 'ill', 'homePay', 'lastWork']) delete s.life.character[k];
     })).not.toBe('broken');
   });
 
@@ -89,6 +88,7 @@ describe('a saved life', () => {
     ['no version', (s) => delete s.v],
     ['a field it does not know', (s) => (s.health = 'good')],
     ['a field of the character it does not know', (s) => (s.life.character.pet = 'cat')],
+    ['the old count of living parents', (s) => (s.life.character.parentsAlive = 2)],
     ['a missing part of the character', (s) => delete s.life.character.pay],
     ['no life', (s) => delete s.life],
     ['an age below 18', (s) => (s.life.character.age = 7)],

@@ -2,19 +2,19 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { called } from '../../life/peopleWords';
-import type { Character, CityThing, LifeView, Names } from '../../life/types';
+import type { Character, CityThing, LifeView, Names, YearRecord } from '../../life/types';
 import { describe } from '../../life/meters';
 import { PLACE_NAMES } from '../../life/numbers';
 import { ConfidenceChip } from '../ConfidenceChip';
 import { WhereButton } from './Events';
 import type { Opened, ScreenProps } from './Game';
-import { household, maintenancePaid, monthTable, otherIncome } from './lifeWords';
+import { household, monthTable, otherIncome } from './lifeWords';
 import { moneyRefs } from './meterRefs';
 import { PersonCard } from './PersonCard';
 
-type Props = Pick<ScreenProps, 'simId' | 'sim' | 'future' | 'onWhere'> & { opened: Opened; /** Every year from 2026 to the one on show. */ lived: LifeView[]; character: Character; names: Names; /** Shown in a dialog, which has a title of its own and has the focus already. */ inDialog?: boolean };
+type Props = Pick<ScreenProps, 'simId' | 'sim' | 'future' | 'onWhere'> & { opened: Opened; /** Every year from 2026 to the one on show. */ lived: LifeView[]; records: YearRecord[]; character: Character; names: Names; /** Shown in a dialog, which has a title of its own and has the focus already. */ inDialog?: boolean };
 
-export function MapCard({ opened, lived, character, names, inDialog, ...rest }: Props) {
+export function MapCard({ opened, lived, records, character, names, inDialog, ...rest }: Props) {
   const view = lived[lived.length - 1];
   const title = useRef<HTMLHeadingElement>(null);
   const id = opened === 'home' ? 'home' : 'person' in opened ? opened.person : opened.thing.id;
@@ -26,12 +26,12 @@ export function MapCard({ opened, lived, character, names, inDialog, ...rest }: 
   return (
     <div className="mapcard">
       <Title className="game__h2" tabIndex={-1} ref={title}>{name}</Title>
-      {opened === 'home' ? <Home lived={lived} character={character} {...rest} /> : 'person' in opened ? <PersonCard id={opened.person} lived={lived} names={names} /> : <Thing thing={opened.thing} {...rest} />}
+      {opened === 'home' ? <Home lived={lived} character={character} {...rest} /> : 'person' in opened ? <PersonCard simId={rest.simId} id={opened.person} records={records} names={names} /> : <Thing thing={opened.thing} {...rest} />}
     </div>
   );
 }
 
-function Thing({ thing, simId, sim, future }: Omit<Props, 'opened' | 'lived' | 'character' | 'names'> & { thing: CityThing }) {
+function Thing({ thing, simId, sim, future }: Omit<Props, 'opened' | 'lived' | 'records' | 'character' | 'names'> & { thing: CityThing }) {
   const { headline } = thing;
   const world = sim.manifest.futures.find((f) => f.id === future)?.title ?? future;
   return (
@@ -51,13 +51,15 @@ function Thing({ thing, simId, sim, future }: Omit<Props, 'opened' | 'lived' | '
 
 const euros = (v: number) => `€${Math.abs(v).toLocaleString('en-GB')}`;
 
-function Home({ lived, character, onWhere }: Omit<Props, 'opened' | 'names'>) {
+function Home({ lived, character, onWhere }: Omit<Props, 'opened' | 'names' | 'records'>) {
   const view = lived[lived.length - 1];
   const m = monthTable(view);
   const traced = moneyRefs(lived, character);
   const { main, detail } = describe('home', view);
   const saved = describe('money', view).detail;
   const parts = [m.own, m.partner, m.other].filter((v) => v !== 0).length;
+  const { children, study, help, maintenance } = m.inside;
+  const split = [children, study, help, maintenance].some((v) => v !== 0);
   return (
     <>
       <p>
@@ -77,12 +79,15 @@ function Home({ lived, character, onWhere }: Omit<Props, 'opened' | 'names'>) {
           <Row name="Comes in" value={euros(m.income)} sum />
           <Row name="Housing" value={`−${euros(m.home)}`} />
           <Row name="Energy" value={`−${euros(m.energy)}`} />
-          <Row name="Basic costs" value={`−${euros(m.living)}`} />
+          <Row name={split ? 'Other basic costs' : 'Basic costs'} value={out(split ? m.rest : m.living)} />
+          {children !== 0 && <Row name={children < 0 ? 'Grown children pay in' : 'Children at home'} value={out(children)} />}
+          {study !== 0 && <Row name="Children who study elsewhere" value={out(study)} />}
+          {help !== 0 && <Row name="A parent’s daily help" value={out(help)} />}
+          {maintenance !== 0 && <Row name="Maintenance you pay" value={out(maintenance)} />}
           <Row name={m.left < 0 ? 'Short' : 'Left'} value={euros(m.left)} sum />
         </tbody>
       </table>
       {m.other !== 0 && <p className="game__small">{otherIncome(view)}</p>}
-      {maintenancePaid(view) && <p className="game__small">{maintenancePaid(view)}</p>}
       <p className="game__small">
         In 2026 euros, rounded to €5. {saved}.{(view.money.oneOff ?? 0) >= 5 ? ` One-off costs this year: ${euros(Math.round((view.money.oneOff ?? 0) / 5) * 5)}, not in the table.` : ''}
       </p>
@@ -90,6 +95,9 @@ function Home({ lived, character, onWhere }: Omit<Props, 'opened' | 'names'>) {
     </>
   );
 }
+
+/** A cost as it leaves the month; one below zero comes in. */
+const out = (v: number) => `${v < 0 ? '+' : '−'}${euros(v)}`;
 
 const Row = ({ name, value, sum }: { name: string; value: string; sum?: boolean }) => (
   <tr className={sum ? 'month__sum' : undefined}>

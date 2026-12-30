@@ -3,7 +3,7 @@ import { liveTo } from '../../../src/life/engine';
 import { FIRST_YEAR } from '../../../src/data/schema';
 import { PLACE_IDS, PLACE_NAMES } from '../../../src/life/numbers';
 import { livesIn } from '../../../src/ui/life/places';
-import { amongTheHundred, homeWithout, household, inShort, inTheHome, maintenancePaid, monthTable, otherIncome, pensionsFromAbroad, placeAmong, sinceStart, whoYouAre, withAndWithout } from '../../../src/ui/life/lifeWords';
+import { amongTheHundred, homeWithout, household, inShort, inTheHome, monthTable, otherIncome, pensionsFromAbroad, placeAmong, sinceStart, whoYouAre, withAndWithout } from '../../../src/ui/life/lifeWords';
 import { moneyRefs } from '../../../src/ui/life/meterRefs';
 import { CALM, person, testContext } from '../../life/testNumbers';
 
@@ -37,9 +37,14 @@ describe('what is in a month besides pay', () => {
       'Other income is your side business, maintenance for your children and rent from your flat in Titan.',
     );
   });
-  it('says when basic costs include maintenance that is paid', () => {
-    expect(maintenancePaid(with_({}))).toBeUndefined();
-    expect(maintenancePaid(with_({ maintenanceOut: 152 }))).toBe('Basic costs include about €150 of maintenance you pay for children who live elsewhere.');
+  it('takes children, studies, paid help and maintenance out of the rest of basic costs, once each', () => {
+    const plain = monthTable(with_({}));
+    expect(plain.inside).toEqual({ children: 0, study: 0, help: 0, maintenance: 0 });
+    expect(plain.rest).toBe(plain.living);
+    const m = monthTable(with_({ childrenCost: -52, studyCost: 101, helpPaid: 449, maintenanceOut: 152 }));
+    expect(m.inside).toEqual({ children: -50, study: 100, help: 450, maintenance: 150 });
+    expect(m.rest).toBe(m.living - (-50 + 100 + 450 + 150));
+    expect(m.living).toBe(plain.living);
   });
 });
 
@@ -169,7 +174,7 @@ describe('among the 100', () => {
 });
 
 it('the money of a month adds up after rounding, in every year of many lives', () => {
-  const people = [person(), person({ home: 'loan', partner: true, partnerPay: 800, children: [2] }), person({ home: 'parents', age: 22 }), person({ pay: 400, home: 'own' })];
+  const people = [person(), person({ partner: true, partnerPay: 900, children: [17, 4], age: 45, parents: { mother: 90 } }), person({ home: 'loan', partner: true, partnerPay: 800, children: [2] }), person({ home: 'parents', age: 22 }), person({ pay: 400, home: 'own' })];
   for (const character of people) {
     for (let k = 0; k < 10; k++) {
       for (const r of liveTo({ character, seed: `m${k}` }, ctx, { 2028: 'side', 2030: 'abroad' }, 2040)) {
@@ -177,6 +182,8 @@ it('the money of a month adds up after rounding, in every year of many lives', (
         expect(m.income).toBe(m.own + m.partner + m.other);
         expect(m.income - m.home - m.energy - m.living).toBe(m.left);
         expect(m.living).toBeGreaterThanOrEqual(0);
+        expect(m.rest + m.inside.children + m.inside.study + m.inside.help + m.inside.maintenance).toBe(m.living);
+        expect(m.rest).toBeGreaterThanOrEqual(0);
         expect(Math.abs(m.left - r.view.money.left)).toBeLessThanOrEqual(2.5);
       }
     }

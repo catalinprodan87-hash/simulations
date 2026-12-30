@@ -49,7 +49,6 @@ describe('who is there in 2026', () => {
     expect(live({ parents: { father: 70 } }, calm())[0].view.people.map((p) => p.id)).toEqual(['father']);
     expect(live({ parents: {} }, calm())[0].view.people).toEqual([]);
     expect(live({}, calm())[0].view.people).toEqual([]);
-    expect(live({ parentsAlive: 1 }, calm())[0].view.people).toEqual([]);
   });
 
   it('parents live with a reader who lives in their home, until they move out', () => {

@@ -57,7 +57,7 @@ it.each(FUTURE_IDS)('in Titan and without a move, every life is the one of versi
   let alone = 0;
   for (const { character, seed, choices, lived } of v1.lives) {
     const years = liveTo({ character: { ...character, place: 'titan' }, seed }, ctx, choices, 2040);
-    if (character.parentsAlive || years.some((r) => r.view.people.length > 0)) continue;
+    if ((character as { parentsAlive?: number }).parentsAlive || years.some((r) => r.view.people.length > 0)) continue;
     alone++;
     expect(fingerprint(years), seed).toBe(lived[future]);
   }

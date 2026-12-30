@@ -24,8 +24,6 @@ const character = z.strictObject({
   partnerPay: money,
   partnerAge: z.number().int().min(18).max(100).optional(),
   children: z.array(z.number().int().min(0).max(25)).max(5),
-  // Both shapes of "are your parents living?": the count, and the two with their ages.
-  parentsAlive: z.union([z.literal(0), z.literal(1), z.literal(2)]).optional(),
   parents: z.strictObject({ mother: parentAge.optional(), father: parentAge.optional() }).optional(),
   place: z.enum(PLACE_IDS),
   home: z.enum(TENURES),

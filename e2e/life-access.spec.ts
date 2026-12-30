@@ -157,7 +157,7 @@ for (const scheme of ['light', 'dark'] as const) {
     }
     await jump(page, { stage: 'futures' });
     await expectContrast(page);
-    await jump(page, { stage: 'questions', question: 12 });
+    await jump(page, { stage: 'questions', question: 13 });
     const chosen = page.getByRole('button', { name: 'Money', pressed: true });
     await expect(chosen).toBeVisible();
     await expectContrast(page);

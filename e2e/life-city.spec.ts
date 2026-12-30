@@ -69,7 +69,7 @@ test('with the keyboard only: the question, the map of the city, a move and the 
   await live(page);
   await page.evaluate(async () => {
     const s = await import(/* @vite-ignore */ '/simulations/src/life/session.ts' as string);
-    s.updateSession('mankind-2040', { stage: 'questions', question: 7, draft: { gender: 'woman', age: 36, work: 'office', pay: 1500, partner: false, children: [] } });
+    s.updateSession('mankind-2040', { stage: 'questions', question: 8, draft: { gender: 'woman', age: 36, work: 'office', pay: 1500, partner: false, children: [] } });
   });
   await expect(page.getByRole('heading', { level: 1, name: 'Which neighbourhood do you live in?' })).toBeVisible();
   await tabTo(page, /^Rahova/);

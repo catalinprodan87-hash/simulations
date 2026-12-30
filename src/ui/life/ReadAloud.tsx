@@ -14,9 +14,15 @@ export type Aloud = [wanted: boolean, set: (wanted: boolean) => void];
 
 const ONLINE_SAYS = 'Works online: the text of your life goes to the browser’s maker';
 
-/** `lines` is what is read of the year on show, the year first. `paused` while something else has the page. */
-export function useLifeReading(lines: string[], [wanted, setWanted]: Aloud, paused = false) {
+/**
+ * `linesFor` gives what is read of the year on show, the year first; `local` says whether the voice works on this device, and only
+ * then may names the reader gave be among the words. `paused` while something else has the page.
+ */
+export function useLifeReading(linesFor: (local: boolean) => string[], [wanted, setWanted]: Aloud, paused = false) {
   const sheet = useSheetOpen();
+  /** Not until the voice is known to be of this device. */
+  const [local, setLocal] = useState(false);
+  const lines = linesFor(local);
   const key = lines.join('\n');
   // The same words are the same text to read, however often the page renders.
   const chunks = useMemo(() => lines, [key]);
@@ -34,6 +40,8 @@ export function useLifeReading(lines: string[], [wanted, setWanted]: Aloud, paus
     stallCap: true,
     onDone: () => setRead(key),
   });
+  // Set while rendering, so that nothing is ever spoken with words meant for another voice.
+  if ((speech.voice?.localService === true) !== local) setLocal(!local);
   const on = wanted && !!speech.voice;
   /** The year on show is not read to its end yet: Play waits. */
   const busy = useRef(false);
@@ -49,6 +57,7 @@ export function useLifeReading(lines: string[], [wanted, setWanted]: Aloud, paus
 
   return {
     speech,
+    local,
     wanted,
     on,
     busy,
