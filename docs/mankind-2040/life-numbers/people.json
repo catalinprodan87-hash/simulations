@@ -1090,8 +1090,8 @@
         "fractured",
         "managed"
       ],
-      "text": "A parent living apart pays about 20% of net pay for one child, 27% for two and 40% for three or more, about four fifths of the legal ceiling.",
-      "reasoning": "The Civil Code sets ceilings of a quarter, a third and a half of net income [civil-code-529]. Courts can set less, and some parents pay less or nothing. No statistics on amounts awarded or paid were found. The middle is a judgement, and it can be too high if non-payment is common."
+      "text": "About a quarter of the parents who live apart from their child pay maintenance. Those who do pay about 20% of net pay for one child, 27% for two and 40% for three or more, about four fifths of the legal ceiling.",
+      "reasoning": "The Civil Code sets ceilings of a quarter, a third and a half of net income [civil-code-529]. Courts can set less. No statistics on amounts awarded or paid were found, so the shares of pay are a judgement about those who pay. Few single parents in Romania say they get maintenance, among the fewest in the OECD: 8.5 to 17.6% in three years [oecd-child-maintenance]. Another study finds more in the same countries [hakovirta-maintenance-2022], so a quarter is used. Read in a search extract, not at the source: [oecd-child-maintenance], [hakovirta-maintenance-2022]. Those surveys count parents who live alone with children, not all who separated, and money given informally may be missing. Whether a parent pays is drawn once for each separation and then stays."
     },
     {
       "id": "a-life-child-pay",
