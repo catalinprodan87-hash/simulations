@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { isSaving, readSaved, type Saved } from '../../src/life/saved';
-import { againFrom, beginLife, clearSession, forgetLife, getSession, keepLife, lifeInProgress, lookAt, nextYear, openSaved, replayLife, updateSession, useSession } from '../../src/life/session';
+import { fingerprint, isSaving, readSaved, rememberNumbers, type Saved } from '../../src/life/saved';
+import { againFrom, beginLife, clearSession, forgetLife, getSession, keepLife, lifeInProgress, lookAt, nextYear, openSaved, replayLife, settleNames, updateSession, useSession } from '../../src/life/session';
 import { liveTo } from '../../src/life/engine';
 import type { Choices, Life, LifeView, PersonId } from '../../src/life/types';
 import { person, testContext } from './testNumbers';
@@ -134,6 +134,49 @@ describe('names', () => {
     updateSession('mini', { year: 2035, choices: { 2027: 'child' }, names: { child1: 'Ana', partner1: 'Dan' } });
     againFrom('mini', 2027, years({ 2027: 'child' }, 2027));
     expect(getSession('mini').names).toEqual({ partner1: 'Dan' });
+  });
+
+  describe('in a life opened with other numbers than it was saved with', () => {
+    const contexts = { 'ai-boom': testContext('ai-boom'), fractured: testContext('fractured'), managed: testContext('managed') };
+    const left = { partner1: 'Dan', child1: 'Ana', child2: 'Ion', mother: 'Mama' };
+    const kept = (sim: string, numbers: string) => {
+      beginLife('mini', family, 'managed');
+      updateSession('mini', { names: all, year: 2036 });
+      keepLife('mini');
+      const s = { ...saved(), numbers };
+      localStorage.setItem(`simulations.life.${sim}`, JSON.stringify(s));
+      clearSession('mini');
+      return s;
+    };
+
+    it('only those of people who were there in 2026 stay', () => {
+      rememberNumbers('known', contexts);
+      openSaved('known', kept('known', 'older'));
+      expect(getSession('known')).toMatchObject({ names: left, from: 'older', namesDropped: true });
+      openSaved('known', kept('known', fingerprint(contexts.managed)));
+      expect(getSession('known')).toMatchObject({ names: all, namesDropped: false });
+    });
+
+    it('also when the numbers are loaded only after it was opened', () => {
+      openSaved('later', kept('later', 'older'));
+      expect(getSession('later').names).toEqual(all);
+      rememberNumbers('later', contexts);
+      settleNames('later');
+      expect(getSession('later').names).toEqual(left);
+    });
+
+    it('a name given since is kept the next time, and the older numbers are remembered until the life goes on', () => {
+      rememberNumbers('known', contexts);
+      openSaved('known', kept('known', 'older'));
+      updateSession('known', { names: { ...left, child3: 'Mara' } });
+      const again = readSaved('known') as Saved;
+      expect(again).toMatchObject({ numbers: fingerprint(contexts.managed), from: 'older' });
+      clearSession('known');
+      openSaved('known', again);
+      expect(getSession('known')).toMatchObject({ names: { ...left, child3: 'Mara' }, from: 'older' });
+      nextYear('known');
+      expect(readSaved('known')).not.toHaveProperty('from');
+    });
   });
 
   it('go with the life', () => {
@@ -290,6 +333,40 @@ describe('saving a life', () => {
     expect(saved().year).toBe(2035);
     expect(isSaving('mini')).toBe(false);
     expect(getSession('mini').saveFailed).toBeFalsy();
+  });
+
+  it('says that it is no longer saved because of another tab, until the reader saves it again or it ends', () => {
+    const lost = () => {
+      beginLife('mini', life, 'managed');
+      keepLife('mini');
+      expect(getSession('mini').savedElsewhere).toBeUndefined();
+      elsewhere(JSON.stringify({ ...saved(), year: 2035 }));
+      expect(getSession('mini').savedElsewhere).toBe(true);
+      nextYear('mini');
+      expect(getSession('mini').savedElsewhere).toBe(true);
+    };
+    lost();
+    keepLife('mini');
+    expect(getSession('mini').savedElsewhere).toBeUndefined();
+    lost();
+    forgetLife('mini');
+    expect(getSession('mini').savedElsewhere).toBeUndefined();
+    lost();
+    openSaved('mini', saved());
+    expect(getSession('mini').savedElsewhere).toBeUndefined();
+    lost();
+    beginLife('mini', life, 'managed');
+    expect(getSession('mini').savedElsewhere).toBeUndefined();
+    // Before the word of it arrives, the next change finds out.
+    keepLife('mini');
+    localStorage.removeItem(KEY);
+    nextYear('mini');
+    expect(getSession('mini').savedElsewhere).toBe(true);
+    // A life that was never saved lost nothing.
+    clearSession('mini');
+    beginLife('mini', life, 'managed');
+    elsewhere('{}');
+    expect(getSession('mini').savedElsewhere).toBeUndefined();
   });
 
   it('goes on saving when the storage tells of something else', () => {

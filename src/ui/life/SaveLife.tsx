@@ -6,7 +6,7 @@ import { NOT_SAVED } from '../AskSheet';
 import { ForgetSheet } from '../SavedLife';
 
 export function SaveLife({ simId, className }: { simId: string; className?: string }) {
-  const { saveFailed } = useSession(simId);
+  const { saveFailed, savedElsewhere } = useSession(simId);
   const [asked, setAsked] = useState(false);
   const main = useRef<HTMLButtonElement>(null);
   const id = useId();
@@ -21,7 +21,8 @@ export function SaveLife({ simId, className }: { simId: string; className?: stri
       <p aria-live="polite" aria-atomic="true">
         {saveFailed
           ? `This life is not saved: the browser did not let the app write it to this device.${there ? ' What was saved before is still there.' : ''}`
-          : saving && 'Saved on this device'}
+          : saving ? 'Saved on this device'
+          : savedElsewhere && 'This life is no longer being saved: the saved life was changed in another tab.'}
       </p>
       <p className="game__small" id={`${id}-what`}>
         {saving
@@ -52,10 +53,15 @@ export function SaveLife({ simId, className }: { simId: string; className?: stri
 
 /** Said when a saved life was calculated from other numbers than the app has now. */
 export function NumbersChanged({ simId }: { simId: string }) {
-  const { from, future } = useSession(simId);
+  const { from, future, namesDropped } = useSession(simId);
   const now = future && numbersOf(simId, future);
   if (!from || !now || from === now) return null;
-  return <p>The app’s numbers have changed since this life was saved, so some years may differ from what you saw.</p>;
+  return (
+    <p>
+      The app’s numbers have changed since this life was saved, so some years may differ from what you saw.
+      {namesDropped && ' The names of people who came into it after 2026 were not kept, because others may have come instead.'}
+    </p>
+  );
 }
 
 /** What becomes of what is dropped when a life goes back to an earlier year. */

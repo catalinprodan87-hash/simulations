@@ -84,6 +84,21 @@ describe('the save control in the game', () => {
     expect(said()).toHaveTextContent(/This life is not saved.*What was saved before is still there\./);
   });
 
+  it('says that another tab has changed what was saved, until it is saved again', async () => {
+    render(<SaveLife simId={ID} />);
+    await userEvent.click(button('Save this life on this device'));
+    act(() => {
+      localStorage.setItem(KEY, JSON.stringify({ ...(readSaved(ID) as Saved), year: 2035 }));
+      window.dispatchEvent(new StorageEvent('storage', { key: KEY }));
+    });
+    const line = 'This life is no longer being saved: the saved life was changed in another tab.';
+    expect(said()).toHaveTextContent(line);
+    act(() => nextYear(ID));
+    expect(said()).toHaveTextContent(line);
+    await userEvent.click(button('Save this life on this device'));
+    expect(said()).toHaveTextContent(/^Saved on this device$/);
+  });
+
   it('says that saving replaces a life already saved, which can also be forgotten, after a question', async () => {
     keepLife(ID);
     clearSession(ID);
@@ -118,6 +133,29 @@ describe('a life saved with other numbers', () => {
     act(() => nextYear(ID));
     expect(screen.queryByText(changed)).toBeNull();
     expect(readSaved(ID)).toMatchObject({ numbers: fingerprint(contexts.fractured) });
+  });
+
+  it('says so again after a reload, when only a name was given', () => {
+    open('older');
+    act(() => updateSession(ID, { names: { mother: 'Mama' } }));
+    const again = readSaved(ID) as Saved;
+    act(() => {
+      clearSession(ID);
+      openSaved(ID, again);
+    });
+    expect(screen.getByText(changed)).toBeInTheDocument();
+    expect(screen.queryByText(/were not kept/)).toBeNull();
+  });
+
+  it('says that names of people who came later were not kept', () => {
+    liveALife(ID);
+    updateSession(ID, { names: { partner2: 'Radu' } });
+    keepLife(ID);
+    const saved = { ...(readSaved(ID) as Saved), numbers: 'older' };
+    clearSession(ID);
+    openSaved(ID, saved);
+    render(<NumbersChanged simId={ID} />);
+    expect(screen.getByText(changed)).toHaveTextContent('The names of people who came into it after 2026 were not kept, because others may have come instead.');
   });
 
   it('says nothing when they are the same', () => {

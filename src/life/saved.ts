@@ -38,9 +38,10 @@ const yearKey = z.string().regex(/^20(2[6-9]|3\d)$/);
 const SavedSchema = z
   .strictObject({
     v: z.literal(1),
-    savedAt: z.string(),
-    /** The fingerprint of the numbers the life was calculated from. */
+    /** The fingerprint of the numbers this was last written with. */
     numbers: z.string(),
+    /** The one it had before, when it was opened with other numbers and has not gone on since. */
+    from: z.string().optional(),
     life: z.strictObject({ seed: z.string().min(1).max(100), character }),
     future: z.enum(FUTURE_IDS),
     year: z.number().int().min(FIRST_YEAR).max(LAST_YEAR),
@@ -92,10 +93,11 @@ export function fingerprint({ numbers, dropped, world }: LifeContext): string {
 /** Writes the life and goes on writing it from now on. False when there is no life, or the browser does not take it. */
 export function saveLife(simId: string, s: LifeSession): boolean {
   if (!s.life || !s.future) return false;
+  const numbers = numbersOf(simId, s.future) ?? s.named ?? '';
   const saved = SavedSchema.safeParse({
     v: 1,
-    savedAt: new Date().toISOString(),
-    numbers: numbersOf(simId, s.future) ?? s.from ?? '',
+    numbers,
+    ...(s.from && s.from !== numbers ? { from: s.from } : {}),
     life: s.life,
     future: s.future,
     year: s.year,

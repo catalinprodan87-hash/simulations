@@ -6,7 +6,7 @@
 import { useSyncExternalStore } from 'react';
 import { FIRST_YEAR, LAST_YEAR, type FutureId, type Year } from '../data/schema';
 import { beforeYear } from './choices';
-import { changedElsewhere, forgetSaved, isSaving, keepSaving, saveLife, savedSimOf, stopSaving, type Saved } from './saved';
+import { changedElsewhere, forgetSaved, isSaving, keepSaving, numbersOf, saveLife, savedSimOf, stopSaving, type Saved } from './saved';
 import type { Character, Choices, Life, LifeView, Names, PersonId } from './types';
 
 /** Where the reader is: the welcome page, the questions, the choice of a future, a year of the life, or 2040. */
@@ -32,8 +32,14 @@ export type LifeSession = {
   names: Names;
   /** The last write of a life to be saved did not work. */
   saveFailed?: boolean;
+  /** The saved life was written or forgotten in another tab, so this one is no longer saved, until the reader saves it again. */
+  savedElsewhere?: boolean;
   /** The fingerprint of the numbers a life was opened with, until it goes on. */
   from?: string;
+  /** The one its names were given with, until today's numbers are known: see `settleNames`. */
+  named?: string;
+  /** Names were left out for that reason; said until the life goes on. */
+  namesDropped?: boolean;
 };
 
 const fresh = (): LifeSession => ({ stage: 'start', question: 0, draft: {}, year: FIRST_YEAR, choices: {}, notes: {}, names: {} });
@@ -60,27 +66,44 @@ export function updateSession(simId: string, patch: Partial<LifeSession>): void 
   const next = { ...getSession(simId), ...patch };
   if (isSaving(simId) && KEPT.some((k) => k in patch)) {
     // Forgotten or written in another tab, also when word of it has not arrived: nothing is brought back or written over.
-    if (changedElsewhere(simId)) stopSaving(simId);
-    else next.saveFailed = !saveLife(simId, next);
+    if (changedElsewhere(simId)) {
+      stopSaving(simId);
+      next.savedElsewhere = true;
+    } else next.saveFailed = !saveLife(simId, next);
   }
   put(simId, next);
 }
 
 /** "Save this life on this device": writes it now, and each change after. */
 export function keepLife(simId: string): void {
-  updateSession(simId, { saveFailed: !saveLife(simId, getSession(simId)) });
+  const s = getSession(simId);
+  const saveFailed = !saveLife(simId, s);
+  updateSession(simId, { saveFailed, savedElsewhere: saveFailed ? s.savedElsewhere : undefined });
 }
 
 /** Takes the saved life off the device; the one in memory goes on. */
 export function forgetLife(simId: string): void {
   forgetSaved(simId);
-  put(simId, { ...getSession(simId), saveFailed: undefined });
+  put(simId, { ...getSession(simId), saveFailed: undefined, savedElsewhere: undefined });
 }
 
 /** Go on with the life read from the device. */
-export function openSaved(simId: string, { life, future, year, stage, choices, notes, names, numbers }: Saved): void {
+export function openSaved(simId: string, { life, future, year, stage, choices, notes, names, numbers, from }: Saved): void {
   keepSaving(simId);
-  put(simId, { ...fresh(), stage, life, future, year, draft: life.character, choices, notes, names: names as Names, from: numbers });
+  put(simId, { ...fresh(), stage, life, future, year, draft: life.character, choices, notes, names: names as Names, from: from ?? numbers, named: numbers });
+  settleNames(simId);
+}
+
+/**
+ * With other numbers another person can come into the life under the same number, so only the names of those who were there in 2026 stay.
+ * Asked when a saved life is opened, and again once today's numbers are loaded.
+ */
+export function settleNames(simId: string): void {
+  const s = getSession(simId);
+  const now = s.future && numbersOf(simId, s.future);
+  if (!s.named || !s.life || !now) return;
+  const names = s.named === now ? s.names : namesFor(s.names, from2026(s.life.character));
+  put(simId, { ...s, named: undefined, names, namesDropped: Object.keys(names).length < Object.keys(s.names).length });
 }
 
 // A second tab: once it forgets or writes the saved life, this one stops writing until the reader asks again.
@@ -89,9 +112,10 @@ if (typeof window !== 'undefined') {
     const simIds = e.key === null ? [...sessions.keys()] : [savedSimOf(e.key)];
     for (const simId of simIds) {
       if (simId === undefined) continue;
-      if (isSaving(simId) && changedElsewhere(simId)) stopSaving(simId);
+      const lost = isSaving(simId) && changedElsewhere(simId);
+      if (lost) stopSaving(simId);
       // A new object, so that the screens read the storage again.
-      put(simId, { ...getSession(simId) });
+      put(simId, { ...getSession(simId), ...(lost ? { savedElsewhere: true } : {}) });
     }
   });
 }
@@ -106,7 +130,7 @@ export function clearSession(simId: string): void {
 export function beginLife(simId: string, life: Life, future: FutureId): void {
   // A new life is never written over a saved one unless the reader asks again.
   stopSaving(simId);
-  updateSession(simId, { stage: 'year', life, future, draft: life.character, year: FIRST_YEAR, looking: undefined, choices: {}, notes: {}, names: {}, saveFailed: undefined, from: undefined });
+  updateSession(simId, { stage: 'year', life, future, draft: life.character, year: FIRST_YEAR, looking: undefined, choices: {}, notes: {}, names: {}, saveFailed: undefined, savedElsewhere: undefined, from: undefined, named: undefined });
 }
 
 /** A number is given again to whoever comes next, so a name goes with those who come later once the years are lived again. */

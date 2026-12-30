@@ -52,7 +52,7 @@ describe('a saved life', () => {
     expect(isSaving('mini')).toBe(true);
     expect(hasSaved('mini')).toBe(true);
     expect(readSaved('mini')).toEqual({
-      v: 1, savedAt: expect.any(String), numbers: fingerprint(contexts.fractured), life, future: 'fractured', year: 2031, stage: 'year',
+      v: 1, numbers: fingerprint(contexts.fractured), life, future: 'fractured', year: 2031, stage: 'year',
       choices: { 2027: 'raise', 2035: 'club' }, notes: { 2028: 'adopt a cat' }, names: { partner1: 'Ana', mother: 'Mama' },
     });
   });
@@ -87,6 +87,7 @@ describe('a saved life', () => {
     ['an older version', (s) => (s.v = 0)],
     ['no version', (s) => delete s.v],
     ['a field it does not know', (s) => (s.health = 'good')],
+    ['the time it was saved, which is not kept', (s) => (s.savedAt = '2026-12-30T10:00:00Z')],
     ['a field of the character it does not know', (s) => (s.life.character.pet = 'cat')],
     ['the old count of living parents', (s) => (s.life.character.parentsAlive = 2)],
     ['a missing part of the character', (s) => delete s.life.character.pay],
