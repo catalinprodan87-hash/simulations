@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { loadLife, loadPlace, loadSimulation, type LifeBundle } from '../../data/load';
 import { FUTURE_IDS, type FutureId, type SimulationData } from '../../data/schema';
+import { rememberNumbers } from '../../life/saved';
 import { useSession } from '../../life/session';
 import type { LifeContext } from '../../life/types';
 import { lifeContext } from '../../life/world';
@@ -22,6 +23,8 @@ async function load(id: string): Promise<Loaded> {
   const sim = await loadSimulation(id);
   const bundle = await life;
   const contexts = Object.fromEntries(FUTURE_IDS.map((f) => [f, lifeContext(sim, bundle.life, f)])) as Record<FutureId, LifeContext>;
+  // What a saved life is compared with.
+  rememberNumbers(id, contexts);
   return { sim, bundle, contexts };
 }
 

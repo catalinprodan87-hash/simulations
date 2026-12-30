@@ -85,7 +85,7 @@ const METHOD: [string, string[]][] = [
       'A change is suggested only when it helps at least 5 more of the 100 lives than it hurts. At most one of the up to three suggestions is a move to another neighbourhood, and between equal results the change that is larger on average comes first. You can still choose any other.',
       'Next to a result the app says how much more or less you own in 2040 with the change: savings and what the home would sell for, less what is owed on it, on average over the lives that reach 2040. The costs of selling that home are not taken off.',
       'People save only a small part of what is left each month and spend the rest, but paying off a loan turns money into a home. So with a dearer home on a larger loan you can own more by 2040 and still have less money every month.',
-      'It is a possible life, not advice. Nothing you enter leaves the page.',
+      'It is a possible life, not advice. Nothing you enter is sent anywhere.',
     ],
   ],
 ];
