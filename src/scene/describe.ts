@@ -5,7 +5,7 @@ import { atHome } from './household';
 import type { MapYear } from './props';
 
 const SPOT: Record<HomeSpot, string> = { start: 'the flat you started in', cheaper: 'a flat you rent', bought: 'the flat you bought' };
-const homeWords = ({ tenure, spot, cheaper }: MapInput['view']['home']) => (tenure === 'parents' ? "your parents' home" : cheaper ? 'a cheaper flat' : SPOT[spot]);
+const homeWords = ({ tenure, spot, cheaper, wasParents }: MapInput['view']['home']) => (wasParents ? "the home that was your parents'" : tenure === 'parents' ? "your parents' home" : cheaper ? 'a cheaper flat' : SPOT[spot]);
 
 const and = (parts: string[]) => (parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts[0]);
 
