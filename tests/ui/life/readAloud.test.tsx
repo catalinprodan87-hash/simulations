@@ -402,7 +402,8 @@ describe('the voices of the game', () => {
     fireEvent.change(picker(), { target: { value: 'google-uk' } });
     expect(sp.log.queue[0].voice).toBe(ONLINE);
     expect(toggle()).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/the text of your life goes to the browser.s maker\.$/)).toBeInTheDocument();
+    const warnings = screen.getAllByText(/^Works online: the text of your life goes to the browser.s maker\.$/);
+    expect(warnings.some((w) => !w.closest('details'))).toBe(true); // in view while that voice reads
   });
 
   it('with no voice at all, says so, never speaks with the browser\'s default, and leaves Play alone', async () => {

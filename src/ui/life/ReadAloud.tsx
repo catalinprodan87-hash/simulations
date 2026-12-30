@@ -2,7 +2,7 @@
  * Read aloud in the game: the year, then what happened in it, one utterance a sentence. It reads with a voice on the device; a
  * voice that works online would get the text of a life, so it is used only when picked here.
  */
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSheetOpen } from '../Sheet';
 import { StoryCaption } from '../StoryCaption';
 import { getLifeVoice, getStoredVoice, pickLifeVoice, setLifeVoice, voiceId, voiceLabels } from '../narration';
@@ -71,7 +71,6 @@ export function ReadAloud({ reading }: { reading: ReturnType<typeof useLifeReadi
   const { speech, wanted, on, toggle } = reading;
   const { voices, voice, chosen, failed } = speech;
   const labels = useMemo(() => voiceLabels(voices), [voices]);
-  const id = useId();
   if (!speech.supported) return null;
   const device = voices.filter((v) => v.localService === true);
   const online = voices.filter((v) => v.localService !== true);
@@ -95,9 +94,10 @@ export function ReadAloud({ reading }: { reading: ReturnType<typeof useLifeReadi
       </button>
       {wanted && !voice && <p className="game__small" role="status">{why}</p>}
       {wanted && (online.length > 0 || device.length > 1) && (
-        <div className="aloud__voice">
-          <label htmlFor={id}>Voice</label>
-          <select id={id} value={value} onChange={(e) => {
+        // Folded away once a voice reads, so that the sentences stay in view; open while one has to be picked.
+        <details className="aloud__voice" key={voice ? 'reads' : 'pick'} open={!voice || undefined}>
+          <summary>Voice</summary>
+          <select aria-label="Voice" value={value} onChange={(e) => {
             speech.retry(); // a pick is another try
             speech.choose(e.target.value || undefined);
           }}>
@@ -107,8 +107,10 @@ export function ReadAloud({ reading }: { reading: ReturnType<typeof useLifeReadi
           </select>
           {/* A closed list shows one name, so the warning stands under it too. */}
           {online.length > 0 && <p className="game__small">{ONLINE_SAYS}.</p>}
-        </div>
+        </details>
       )}
+      {/* In view whenever an online voice does the reading, the list open or not. */}
+      {on && voice!.localService !== true && <p className="game__small">{ONLINE_SAYS}.</p>}
     </div>
   );
 }

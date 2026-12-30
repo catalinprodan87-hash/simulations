@@ -71,7 +71,7 @@ export function EndScreen(props: ScreenProps) {
   return (
     <>
       <div className="end">
-        <p className="visually-hidden" role="status" aria-live={reading.on ? 'off' : undefined}>{waiting.hundred ? 'The 100 lives like yours are ready.' : waiting.failed ? 'The 100 lives could not be calculated.' : ''}</p>
+        <p className="visually-hidden" role="status" aria-live={reading.busy.current ? 'off' : undefined}>{waiting.hundred ? 'The 100 lives like yours are ready.' : waiting.failed ? 'The 100 lives could not be calculated.' : ''}</p>
         <p className="end__year" aria-hidden="true">{LAST_YEAR}</p>
         <h1 className="end__title" ref={heading} tabIndex={-1}>
           <span className="visually-hidden">{LAST_YEAR}.</span> {whoYouAre(now)}

@@ -23,17 +23,18 @@
 }
 
 .aloud__voice {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 4px;
   width: 100%;
   max-width: 26rem;
 }
 
-.aloud__voice label {
+.aloud__voice summary {
+  width: fit-content;
+  min-width: 44px;
+  min-height: 44px;
+  align-content: center;
   font-size: var(--step--1);
   font-weight: 700;
+  cursor: pointer;
 }
 
 .aloud__voice select {
@@ -47,6 +48,10 @@
   background: var(--surface);
   border: 2px solid var(--ink);
   border-radius: 6px;
+}
+
+.aloud__voice p {
+  margin-top: 4px;
 }
 
 @media (forced-colors: active) {
