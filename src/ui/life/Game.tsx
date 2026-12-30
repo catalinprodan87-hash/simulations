@@ -9,7 +9,7 @@ import { createLivesClient, type LivesClient } from '../../life/livesClient';
 import { liveTo } from '../../life/engine';
 import { isMove, placeOf, type MoveId, type PlaceId } from '../../life/numbers';
 import type { LifeSession } from '../../life/session';
-import type { CityThing, Life, YearRecord } from '../../life/types';
+import type { CityThing, Life, PersonId, YearRecord } from '../../life/types';
 import { mapInput } from '../../scene/mapInput';
 import type { Insets } from '../../scene/props';
 import { useMedia } from '../media';
@@ -24,7 +24,7 @@ import { YearScreen } from './YearScreen';
 import './Game.css';
 
 /** What was tapped on the map. */
-export type Opened = { thing: CityThing } | 'home';
+export type Opened = { thing: CityThing } | { person: PersonId } | 'home';
 
 export type ScreenProps = Loaded & {
   simId: string;
@@ -105,8 +105,8 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
   const at = shown - FIRST_YEAR;
   const tone = futureTone(sim.manifest.futures, future);
   const input = useMemo(
-    () => mapInput({ sim, things: bundle.things, tone, future, view: records[at].view, ...(changed ? { without: without[at].view } : {}) }),
-    [sim, bundle.things, tone, future, records, without, changed, at],
+    () => mapInput({ sim, things: bundle.things, tone, future, names: session.names, view: records[at].view, ...(changed ? { without: without[at].view } : {}) }),
+    [sim, bundle.things, tone, future, session.names, records, without, changed, at],
   );
   // The neighbourhood they live in that year; abroad, the one they left.
   const home = input.view.home.place;
@@ -124,7 +124,7 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
   const [sent, setSent] = useState<Shown>();
   // It has been shown: coming back to the page later must not go there again.
   useEffect(() => setSent(undefined), [opened, shown, life, future]);
-  const focus = useMemo(() => (opened && opened !== 'home' ? { thing: opened.thing.id } : ('home' as const)), [opened]);
+  const focus = useMemo(() => (typeof opened === 'object' && 'thing' in opened ? { thing: opened.thing.id } : ('home' as const)), [opened]);
 
   const screen: ScreenProps = { simId, sim, bundle, contexts, life, future, session, heading, client, records, without, opened, onClose, onWhere: setWhere, onCity: () => setCity(true), aloud };
   return (
@@ -141,6 +141,7 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
           focus={focus}
           onThing={(thing) => setOpened({ thing })}
           onHome={() => setOpened('home')}
+          onPerson={(person) => setOpened({ person })}
         />
       </div>
       {city && (

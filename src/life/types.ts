@@ -275,6 +275,8 @@ export type MapInput = {
   view: LifeView;
   /** The same life without any changes, when it differs in home: drawn as a dashed outline. */
   without?: LifeView;
+  /** The names the reader gave to the people close to them. */
+  names?: Names;
   things: CityThing[];
   mood: {
     /** 0 to 1, from fine dust. */

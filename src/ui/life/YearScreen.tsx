@@ -275,7 +275,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
         }
       >
         {card ? (
-          <MapCard opened={opened} lived={lived} character={life.character} simId={simId} sim={sim} future={future} onWhere={onWhere} />
+          <MapCard opened={opened} lived={lived} character={life.character} names={session.names} simId={simId} sim={sim} future={future} onWhere={onWhere} />
         ) : (
           <>
             <section aria-labelledby="year-what">

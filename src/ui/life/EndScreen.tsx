@@ -146,7 +146,7 @@ export function EndScreen(props: ScreenProps) {
 
       {opened && (
         <Sheet title={`On the map in ${LAST_YEAR}`} onClose={onClose}>
-          <MapCard inDialog opened={opened} lived={lived} character={life.character} simId={simId} sim={sim} future={future} onWhere={onWhere} />
+          <MapCard inDialog opened={opened} lived={lived} character={life.character} names={session.names} simId={simId} sim={sim} future={future} onWhere={onWhere} />
         </Sheet>
       )}
     </>

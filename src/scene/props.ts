@@ -1,7 +1,7 @@
 import type { Place } from '../data/schema';
 import type { City, FutureId, Year } from '../data/schema';
 import type { PlaceId } from '../life/numbers';
-import type { CityThing, MapInput } from '../life/types';
+import type { CityThing, MapInput, PersonId } from '../life/types';
 
 /** Pixels of the map that something else covers: the bar on top, the sheet below or beside it. */
 export type Insets = { top: number; right: number; bottom: number; left: number };
@@ -22,6 +22,8 @@ export type LifeMapProps = {
   focus?: 'home' | 'area' | { thing: string };
   onThing: (thing: CityThing) => void;
   onHome: () => void;
+  /** Someone close to the reader was tapped. */
+  onPerson?: (id: PersonId) => void;
 };
 
 /**

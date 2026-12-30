@@ -1,6 +1,6 @@
 import type { CityThingDef, FutureId, Headline, Level, SimulationData, Year } from '../data/schema';
 import type { PlaceId } from '../life/numbers';
-import type { CityThing, LifeView } from '../life/types';
+import type { CityThing, LifeView, Names } from '../life/types';
 import type { MapYear } from './props';
 
 /*
@@ -57,11 +57,12 @@ function elsewhere(view: LifeView, without?: LifeView): Pick<MapYear, 'without' 
 }
 
 /** Everything the map draws for one year of one life. */
-export function mapInput({ sim, things, tone, future, view, without }: {
+export function mapInput({ sim, things, tone, future, names, view, without }: {
   sim: SimulationData;
   things: CityThingDef[];
   tone: 1 | 2 | 3;
   future: FutureId;
+  names?: Names;
   view: LifeView;
   without?: LifeView;
 }): MapYear {
@@ -73,6 +74,7 @@ export function mapInput({ sim, things, tone, future, view, without }: {
     tone,
     year,
     view,
+    ...(names ? { names } : {}),
     ...elsewhere(view, without),
     things: thingsIn(headlines, things, future, year, view.home.place),
     mood: {
