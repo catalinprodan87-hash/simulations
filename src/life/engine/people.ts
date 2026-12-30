@@ -229,6 +229,6 @@ export function parentsAge(run: Run, s: State, i: number, choice: ActionId | und
     const p = s.parents[who];
     if (!p || !before[who]?.needs || p.given !== 'none' || p.told || choice === 'care' || choice === 'payCare') continue;
     put(s, who, { told: true });
-    say?.('parentNeedsHelp', false, `Your ${who} still needs help every day. You neither give it nor pay for it, and no figure was found for what follows from that.`, [], [who]);
+    say?.('parentNeedsHelp', false, `Your ${who} still needs help every day, which you neither give nor pay for; no figure was found for what follows from that.`, [], [who]);
   }
 }
