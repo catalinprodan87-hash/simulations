@@ -3,14 +3,14 @@ import { FIRST_YEAR, type Year } from '../data/years';
 import { KIND_WORDS, whyNot } from './engine/act';
 import { conceiveId, illnessId } from './engine/chances';
 import { levelIn } from './engine/growth';
-import { careHoursId, childCostId } from './engine/money';
+import { careHoursId, childCostId, planSaves } from './engine/money';
 import { stateAt } from './engine/run';
 import { FOUR_DAYS, PARENTS, toHelp } from './engine/state';
 import { homeSize, usualPrice, usualRent } from './homes';
 import { shareBelow } from './luck';
 import { describe } from './meters';
 import { ACTION_IDS, PLACE_NAMES, isMove, placeOf, type ActionId, type LifeNumberId, type PlaceId } from './numbers';
-import type { Choices, Life, LifeContext, LifeView, Person, Ref } from './types';
+import type { Choices, Life, LifeContext, LifeView, Person, Ref, SavePlan } from './types';
 import { city, eur, isShort, numbers, percent, plain, theirParents } from './words';
 
 export type ActionOption = { id: ActionId; possible: boolean; reason?: string; /** Why the money left each month has not become the savings that are missing. */ saving?: string; /** The numbers behind the reason. */ reasonRefs?: Ref[] };
@@ -74,6 +74,20 @@ function raiseWords(view: LifeView, ctx: LifeContext): string {
   const half = Math.abs(middle) < 5 ? 'half get about the same as now or less' : middle > 0 ? `half get at most ${eur(middle)} a month more` : `half get at least ${eur(middle)} a month less`;
   const best = high < 5 ? '' : `, 10 get at least ${eur(high)} more`;
   return `Of 100 people who look, about ${works} find one within a year. Of 100 who do, ${half}${best}, and ${lower === 0 ? 'none get' : `about ${lower} get`} less than now.`;
+}
+
+/**
+ * What a plan for saving comes to for this person, as a part of what is left each month after a debt, in %: for the one in ten who keep
+ * least of a plan, the one in the middle, and the one in ten who keep most. What they usually save is their own once it has shown itself
+ * (`saves.usual`). How much of a plan they keep is said from the numbers only, unless they live with this very plan and know it.
+ */
+export function planOutlook(view: LifeView, ctx: LifeContext, plan: SavePlan): { low: number; middle: number; high: number } {
+  const { saves, plan: now } = view.money;
+  if (plan === now && saves.known) return { low: saves.share, middle: saves.share, high: saves.share };
+  const kept = ctx.numbers['plan.kept'];
+  const share = ctx.numbers['cost.savedShare'];
+  const at = (end: 'low' | 'mid' | 'high') => planSaves(plan, saves.usual ?? (plan === 'usual' ? share[end] : share.mid), kept[end]);
+  return { low: at('low'), middle: at('mid'), high: at('high') };
 }
 
 /** What the card says for good besides its cost: what a choice ends, how far the cost can lie from the middle, what it can give, what is not counted. */

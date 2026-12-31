@@ -182,8 +182,8 @@ export type LifeView = {
     income: number; home: number; energy: number; living: number; left: number; savings: number;
     /** One-off costs paid on the way into this year (fees, a course, a move). */
     oneOff?: number;
-    /** What becomes of `left`: `back` a month pays back what they owe, and `share` % of the rest is saved. `known`: the share is this life's own; else the one in the middle. */
-    saves: { share: number; known: boolean; back: number };
+    /** What becomes of `left`: `back` a month pays back what they owe, and `share` % of the rest is saved. `known`: the share is this life's own; else the one in the middle. `usual`: the share they save without a plan, once it has shown itself. */
+    saves: { share: number; known: boolean; back: number; usual?: number };
     /** The plan for saving that holds this year. */
     plan?: SavePlan;
     /** Left out when they live with parents: one amount covers it all there. */

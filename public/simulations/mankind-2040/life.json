@@ -508,15 +508,6 @@
       "note": "The same items for a couple: 3,144 lei against 1,810 for one adult (source fes-basket-2026), so the second adult adds 1,334 lei = 256 euros, 67% of 380. Low: 50%, the usual scale for comparing households."
     },
     {
-      "id": "cost.child",
-      "low": 15,
-      "mid": 40,
-      "high": 51,
-      "confidence": "estimate",
-      "source": "fes-basket-2026",
-      "note": "Net of the state child allowance. The same items as for adults (source fes-basket-2026): first child 4,335 - 3,144 = 1,191 lei = 228 euros, second child 5,295 - 4,335 = 960 lei = 184 euros, average 206. Allowance from 2 to 18 years in 2026: 292 lei / 5.22 = 56 euros (source child-allowance-2026). 206 - 56 = 150 euros = 39% of the first adult's 380, rounded to 40. Low: 30% on the usual scale for comparing households, 114 - 56 = 58 euros = 15%. High: 66% (250 euros, a first child of school age) - 56 = 194 euros = 51%. Under 2 the allowance is 719 lei; it has not been raised with prices since 2025. Read in a search extract, not at the source: (source child-allowance-2026)."
-    },
-    {
       "id": "cost.child0to5",
       "low": 12,
       "mid": 34,

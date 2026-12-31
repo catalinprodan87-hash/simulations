@@ -1,7 +1,7 @@
 /* The start of a life, and what one year of it looks like from outside. */
 import type { LifeView, Person } from '../types';
 import { helpShare, lossChance, workNextYear } from './chances';
-import { billsOf, careCost, childCost, familySize, freeHours, gainedHours, loanToday, moneyOf, ownedShare, owns, paidBack, priceIn, savedPart, type Money } from './money';
+import { billsOf, careCost, childCost, familySize, freeHours, gainedHours, loanToday, moneyOf, ownedShare, owns, paidBack, priceIn, savedPart, usualShown, type Money } from './money';
 import { luckyKind, payIn } from './growth';
 import {
   CHILD_GROWN, OLDEST_PARENT, PARENTS, STAGES, billShown, childrenAtHome, homeWasParents, isKind, motherAge, retireAge, usualPartnerAge, yearOf, type Grown, type Kid, type Parents, type Run, type State, type Which,
@@ -216,6 +216,7 @@ export function viewOf(run: Run, s: State): LifeView {
   const free = freeHours(run, s, s.i);
   const costs = m.home + m.energy + m.living;
   const housing = m.home + m.energy;
+  const usual = usualShown(run);
   // Nobody reads what a month of one of the 100 lives is for, and thousands of them are lived for each year of suggestions.
   const bills = run.ordinary ? undefined : billsOf(run, s, s.i, m);
   return {
@@ -252,7 +253,7 @@ export function viewOf(run: Run, s: State): LifeView {
       cost: m.home,
       share: housing <= 0 ? 0 : m.income <= 0 ? MAX_SHARE : Math.min(MAX_SHARE, (100 * housing) / m.income),
     },
-    money: { income: m.income, home: m.home, energy: m.energy, living: m.living, left: m.left, savings: s.savings, oneOff: s.oneOff + s.dealFees, saves: { ...savedPart(run, s.plan), back: paidBack(run, s.savings, m.left, m.income) }, plan: s.plan, ...(bills ? { bills } : {}), ...parts(m) },
+    money: { income: m.income, home: m.home, energy: m.energy, living: m.living, left: m.left, savings: s.savings, oneOff: s.oneOff + s.dealFees, saves: { ...savedPart(run, s.plan), back: paidBack(run, s.savings, m.left, m.income), ...(usual === undefined ? {} : { usual }) }, plan: s.plan, ...(bills ? { bills } : {}), ...parts(m) },
     free,
     ...(s.status === 'out' ? { freeAsIfWorking: gainedHours(run, s, s.i) } : {}),
     health: { ill: s.ill },

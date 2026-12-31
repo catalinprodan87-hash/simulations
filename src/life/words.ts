@@ -20,7 +20,7 @@ export function savedWords({ share, known }: { share: number; known: boolean }, 
   if (plan === 0) return 'You plan to save nothing of what is left each month: it counts as spent on other things.';
   if (plan !== 'usual') {
     const plans = `You plan to save ${PART_WORDS[plan]} of what is left each month`;
-    if (!known) return `${plans}. In the middle, people keep ${percent((100 * share) / plan)} of such a plan, so ${percent(share)} is saved, and the rest counts as spent on other things.`;
+    if (!known) return `${plans}. People differ in how much of a plan they keep; in the middle, about ${percent(share)} is really saved, and the rest counts as spent on other things.`;
     return share === 0 ? `${plans}, and nothing is really saved. It counts as spent on other things.` : `${plans}, and ${share < 0.5 ? 'less than 1%' : `about ${percent(share)}`} is really saved. The rest counts as spent on other things.`;
   }
   if (!known) return `In the middle, ${percent(share)} of what is left each month is saved, and the rest counts as spent on other things.`;

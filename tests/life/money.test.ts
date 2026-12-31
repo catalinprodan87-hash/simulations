@@ -5,9 +5,9 @@
  */
 import { describe, expect, it } from 'vitest';
 import { FUTURE_IDS, type Year } from '../../src/data/years';
-import { actionCosts, cardNotes, optionsIn, raiseOutlook } from '../../src/life/actions';
+import { actionCosts, cardNotes, optionsIn, planOutlook, raiseOutlook } from '../../src/life/actions';
 import { ahead, liveTo, withoutAction } from '../../src/life/engine';
-import { childCostId, moneyOf, savingsAfter } from '../../src/life/engine/money';
+import { childCostId, moneyOf, planSaves, savingsAfter } from '../../src/life/engine/money';
 import { newRun, type Kid } from '../../src/life/engine/state';
 import { start } from '../../src/life/engine/view';
 import { luck, shareBelow } from '../../src/life/luck';
@@ -216,20 +216,44 @@ describe('a plan for saving', () => {
     expect(two.slice(5).every((r) => r.flow!.saved === 0)).toBe(true);
   });
 
-  it('a plan of 50 saves 50 x plan.kept, and as usual without one', () => {
-    const shareOf = ({ saved, extras }: Flow) => saved / (saved + extras);
-    const kept = new Set<number>();
+  it('saves what it says up to the usual share, and of a larger plan what is kept, but never less than usual', () => {
+    expect(planSaves('usual', 22, 40)).toBe(22);
+    // No larger than usual: kept, whatever becomes of larger plans.
+    expect([planSaves(0, 22, 40), planSaves(0, 0, 40), planSaves(25, 30, 5), planSaves(25, 25, 5)]).toEqual([0, 0, 25, 25]);
+    // Larger than usual: a part of it, and at least the usual share.
+    expect([planSaves(50, 6, 40), planSaves(25, 22, 40), planSaves(50, 22, 90)]).toEqual([20, 22, 45]);
+    // Draws above the 90th of 100 can lie above 100.
+    expect([planSaves('usual', 130, 40), planSaves(75, 6, 140), planSaves(75, 130, 5)]).toEqual([100, 75, 75]);
+  });
+
+  it('a larger plan never saves less than a smaller one', () => {
+    for (let u = 0; u <= 120; u += 5)
+      for (let k = 0; k <= 120; k += 5) {
+        const saved = SAVE_PLANS.map((p) => planSaves(p, u, k));
+        expect(saved, `${u} ${k}`).toEqual([...saved].sort((a, b) => a - b));
+        expect(saved.every((v, i) => v <= SAVE_PLANS[i])).toBe(true);
+      }
+    // And in lives, with the same luck.
     for (let k = 0; k < 40; k++) {
+      const shares = SAVE_PLANS.map((p) => live(c, contexts.managed, {}, 2027, { 2026: p }, `more${k}`)[1].flow!).map((f) => f.saved / Math.max(1e-9, f.saved + f.extras));
+      for (let n = 1; n < shares.length; n++) expect(shares[n], `more${k}`).toBeGreaterThanOrEqual(shares[n - 1] - 1e-9);
+    }
+  });
+
+  it('is what a life saves, by its own draws', () => {
+    const shareOf = ({ saved, extras }: Flow) => (100 * saved) / (saved + extras);
+    const met = { usual: 0, small: 0, kept: 0, atLeast: 0 };
+    for (let k = 0; k < 60; k++) {
       const seed = `kept${k}`;
       const run = newRun(person(c), contexts.managed, seed, false);
-      const own = (plans?: Life['plans']) => live(c, contexts.managed, {}, 2030, plans, seed).slice(1).flatMap((r) => (r.flow!.saved + r.flow!.extras > 1 ? [shareOf(r.flow!)] : []));
-      for (const s of own({ 2026: 50 })) expect(s).toBeCloseTo((0.5 * run.own('plan.kept')) / 100, 8);
-      for (const s of own({ 2026: 0 })) expect(s).toBe(0);
-      for (const plans of [undefined, {}, { 2026: 'usual' }] as const) for (const s of own(plans)) expect(s).toBeCloseTo(run.own('cost.savedShare') / 100, 8);
-      kept.add(run.own('plan.kept'));
+      const [u, kept] = [run.own('cost.savedShare'), run.own('plan.kept')];
+      for (const plan of OPTIONS) {
+        const should = planSaves(plan, u, kept);
+        for (const { flow } of live(c, contexts.managed, {}, 2030, { 2026: plan }, seed).slice(1)) if (flow!.saved + flow!.extras > 1) expect(shareOf(flow!)).toBeCloseTo(should, 8);
+        met[plan === 'usual' ? 'usual' : plan <= u ? 'small' : should > u ? 'kept' : 'atLeast']++;
+      }
     }
-    // Not all differ: at the ends of the range two lives can keep the same.
-    expect(kept.size).toBeGreaterThan(30);
+    for (const [what, n] of Object.entries(met)) expect(n, what).toBeGreaterThan(5);
   });
 
   it('changes no other luck, and "as usual" is a life without a plan', () => {
@@ -247,25 +271,49 @@ describe('a plan for saving', () => {
   });
 
   it('is what the year on show says becomes of the money left', () => {
-    const ctx = calm({ 'plan.kept': [20, 60, 95], 'cost.savedShare': [10, 35, 70] });
-    const own = newRun(person(c), ctx, 'x', false).own('plan.kept');
-    const saves = (plans: Life['plans']) => live(c, ctx, {}, 2027, plans).map((r) => r.view.money.saves);
-    expect(saves({ 2026: 50 })).toEqual([{ share: 30, known: false, back: 0 }, { share: expect.closeTo(own / 2, 8), known: true, back: 0 }]);
+    const ctx = calm({ 'plan.kept': [20, 60, 95], 'cost.savedShare': [1, 2, 3] });
+    const drawn = newRun(person(c), ctx, 'x', false);
+    const [kept, usual] = [drawn.own('plan.kept'), drawn.own('cost.savedShare')];
+    const saves = (plans?: Life['plans'], year: Year = 2027) => live(c, ctx, {}, year, plans).map((r) => r.view.money.saves);
+    expect(saves()).toEqual([{ share: 2, known: false, back: 0 }, { share: usual, known: true, back: 0, usual }]);
+    expect(saves({ 2026: 50 })).toEqual([{ share: 30, known: false, back: 0 }, { share: expect.closeTo(kept / 2, 8), known: true, back: 0 }]);
     // What becomes of a plan to save nothing is known from the start.
     expect(saves({ 2026: 0 })).toEqual([{ share: 0, known: true, back: 0 }, { share: 0, known: true, back: 0 }]);
-    // A new plan of another size uses the part they are known to keep; as usual has a share of its own, not seen yet.
-    expect(saves({ 2026: 50, 2027: 25 })[1]).toEqual({ share: expect.closeTo(own / 4, 8), known: true, back: 0 });
-    expect(saves({ 2026: 50, 2027: 'usual' })[1]).toEqual({ share: 35, known: false, back: 0 });
+    // How much they keep is never told from another plan: a new one shows the middle until it has been lived with.
+    expect(saves({ 2026: 50, 2027: 75 }, 2028).slice(1)).toEqual([{ share: 45, known: false, back: 0 }, { share: expect.closeTo(0.75 * kept, 8), known: true, back: 0 }]);
+    expect(saves({ 2026: 50, 2027: 75, 2028: 50 }, 2028)[2]).toEqual({ share: expect.closeTo(kept / 2, 8), known: true, back: 0 });
+    // Nor what they save as usual, while only their plan has shown itself.
+    expect(saves({ 2026: 50, 2027: 'usual' })[1]).toEqual({ share: 2, known: false, back: 0 });
+  });
+
+  it('before it is chosen, what it can bring is said from the numbers and what has shown itself', () => {
+    const ctx = calm({ 'plan.kept': [5, 40, 90], 'cost.savedShare': [0, 6, 22] });
+    const first = live(c, ctx, {}, 2026)[0].view;
+    expect(planOutlook(first, ctx, 'usual')).toEqual({ low: 0, middle: 6, high: 22 });
+    expect(planOutlook(first, ctx, 0)).toEqual({ low: 0, middle: 0, high: 0 });
+    expect(planOutlook(first, ctx, 25)).toEqual({ low: 6, middle: 10, high: 22.5 });
+    expect(planOutlook(first, ctx, 75)).toEqual({ low: 6, middle: 30, high: 67.5 });
+    const later = live(c, ctx, {}, 2027)[1].view;
+    const usual = newRun(person(c), ctx, 'x', false).own('cost.savedShare');
+    expect(planOutlook(later, ctx, 'usual')).toEqual({ low: usual, middle: usual, high: usual });
+    expect(planOutlook(later, ctx, 50)).toEqual({ low: planSaves(50, usual, 5), middle: planSaves(50, usual, 40), high: planSaves(50, usual, 90) });
+    // The middle is what the year on show says once the plan is made, and what it brought is what stands there afterwards.
+    const [, planned, lived] = live(c, ctx, {}, 2028, { 2027: 50 });
+    expect(planned.view.money.saves).toMatchObject({ share: planOutlook(later, ctx, 50).middle });
+    expect(planOutlook(lived.view, ctx, 50).high).toBe(lived.view.money.saves.share);
+    // Two people alike in all that has shown itself read the same, whatever they will keep.
+    const others = Array.from({ length: 30 }, (_, k) => live(c, ctx, {}, 2026, undefined, `o${k}`)[0].view);
+    expect(new Set(others.map((v) => JSON.stringify(planOutlook(v, ctx, 50)))).size).toBe(1);
   });
 
   it('a reason that speaks of saving follows the plan, with its number', () => {
-    const buy = (plans?: Life['plans'], year: Year = 2026) => optionsIn({ character: person({ pay: 2500, savings: 0 }), seed: 'x', ...(plans ? { plans } : {}) }, calm({ 'plan.kept': 60 }), {}, year).find((o) => o.id === 'buy')!;
-    expect(buy().saving).toBe('In the middle, 50% of what is left each month is saved, and the rest counts as spent on other things.');
-    expect(buy({ 2026: 50 }).saving).toBe('You plan to save half of what is left each month. In the middle, people keep 60% of such a plan, so 30% is saved, and the rest counts as spent on other things.');
+    const buy = (plans?: Life['plans'], year: Year = 2026) => optionsIn({ character: person({ pay: 2500, savings: 0 }), seed: 'x', ...(plans ? { plans } : {}) }, calm({ 'plan.kept': 60, 'cost.savedShare': 5 }), {}, year).find((o) => o.id === 'buy')!;
+    expect(buy().saving).toBe('In the middle, 5% of what is left each month is saved, and the rest counts as spent on other things.');
+    expect(buy({ 2026: 50 }).saving).toBe('You plan to save half of what is left each month. People differ in how much of a plan they keep; in the middle, about 30% is really saved, and the rest counts as spent on other things.');
     expect(buy({ 2026: 25 }, 2027).saving).toBe('You plan to save a quarter of what is left each month, and about 15% is really saved. The rest counts as spent on other things.');
     expect(buy({ 2026: 0 }).saving).toBe('You plan to save nothing of what is left each month: it counts as spent on other things.');
     const refs = (o: ReturnType<typeof buy>) => o.reasonRefs!.flatMap((r) => ('number' in r ? [r.number] : [])).filter((id) => id === 'cost.savedShare' || id === 'plan.kept');
-    expect([buy(), buy({ 2026: 75 }), buy({ 2026: 0 })].map(refs)).toEqual([['cost.savedShare'], ['plan.kept'], []]);
+    expect([buy(), buy({ 2026: 75 }), buy({ 2026: 0 })].map(refs)).toEqual([['cost.savedShare'], ['cost.savedShare', 'plan.kept'], []]);
     expect(savedWords({ share: 0.2, known: true }, 75)).toBe('You plan to save three quarters of what is left each month, and less than 1% is really saved. The rest counts as spent on other things.');
     expect(savedWords({ share: 0, known: true }, 25)).toBe('You plan to save a quarter of what is left each month, and nothing is really saved. It counts as spent on other things.');
   });

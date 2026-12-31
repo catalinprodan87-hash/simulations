@@ -280,17 +280,50 @@ export function savingsAfter(run: Run, savings: number, surplus: number, oneOff:
 }
 export type YearMoney = Pick<Flow, 'paidBack' | 'saved' | 'extras' | 'fromSavings' | 'borrowed'> & { savings: number; short: number };
 
-/** The number behind the part that is saved: as people usually do, or how much of a plan they keep. A plan to save nothing needs none. */
-export const savedIds = (plan: SavePlan) => (plan === 'usual' ? (['cost.savedShare'] as const) : plan > 0 ? (['plan.kept'] as const) : []);
-/** Of what is left after a debt, the part this life really saves, 0 to 1. */
-const reallySaved = (run: Run, plan: SavePlan) =>
-  Math.min(1, plan === 'usual' ? run.own('cost.savedShare') / 100 : plan > 0 ? (plan / 100) * (run.own('plan.kept') / 100) : 0);
+/**
+ * The part really saved of what is left, in %. `usual`: what this person saves without a plan. `kept`: how much of a plan they keep. Both
+ * in %. Planning to save no more than usual is always kept. Of a larger plan only a part is, and nobody saves less than usual because
+ * they planned more: our assumption, as saving rose in all the studies behind `plan.kept`.
+ */
+export function planSaves(plan: SavePlan, usual: number, kept: number): number {
+  const u = Math.max(0, Math.min(100, usual));
+  if (plan === 'usual') return u;
+  return plan <= u ? plan : Math.max(u, (plan * Math.max(0, Math.min(100, kept))) / 100);
+}
 
-/** The part of what is left that is saved, in %: this life's own once a year has shown it, and the one in the middle until then. */
-export const savedPart = (run: Run, plan: SavePlan): { share: number; known: boolean } => {
-  const known = savedIds(plan).every((id) => run.seen.has(id));
-  return { share: known ? 100 * reallySaved(run, plan) : Math.min(100, plan === 'usual' ? run.n('cost.savedShare') : (plan * run.n('plan.kept')) / 100), known };
-};
+/** The numbers behind the part that is saved. A plan to save nothing needs none. */
+export const savedIds = (plan: SavePlan) => (plan === 'usual' ? (['cost.savedShare'] as const) : plan > 0 ? (['cost.savedShare', 'plan.kept'] as const) : []);
+/** Under this name `Run.seen` holds what a plan came to in this life, in %, once a year has shown it. */
+const shownAs = (plan: SavePlan) => `savedUnder${plan}`;
+
+/** Of what is left after a debt, the part this life really saves, 0 to 1. */
+function reallySaved(run: Run, plan: SavePlan): number {
+  if (plan === 'usual') return planSaves(plan, run.own('cost.savedShare'), 0) / 100;
+  if (plan === 0) return 0;
+  let saved = run.seen.get(shownAs(plan));
+  if (saved === undefined) {
+    const usual = run.hidden('cost.savedShare');
+    saved = planSaves(plan, usual, run.hidden('plan.kept'));
+    run.seen.set(shownAs(plan), saved);
+    // Only the one of the two that decided has shown itself.
+    run.own(saved > usual ? 'plan.kept' : 'cost.savedShare');
+  }
+  return saved / 100;
+}
+
+/** What this person saves without a plan, in %: only once a year has shown it. */
+export const usualShown = (run: Run): number | undefined => (run.seen.has('cost.savedShare') ? planSaves('usual', run.own('cost.savedShare'), 0) : undefined);
+
+/**
+ * The part of what is left that is saved, in %: this life's own once a year has shown it, and with the numbers in the middle until then.
+ * How much they keep of a plan is never told from another plan: whoever changes plans would else know beforehand what the new one brings.
+ */
+export function savedPart(run: Run, plan: SavePlan): { share: number; known: boolean } {
+  const usual = usualShown(run);
+  const lived = plan === 'usual' ? usual : run.seen.get(shownAs(plan));
+  if (lived !== undefined) return { share: lived, known: true };
+  return { share: planSaves(plan, usual ?? run.n('cost.savedShare'), run.n('plan.kept')), known: plan !== 'usual' && (plan === 0 || plan <= (usual ?? -1)) };
+}
 
 /** What a month like this one pays back of a debt, before anything is saved (as in `savingsAfter`). */
 export const paidBack = (run: Run, savings: number, left: number, income: number): number =>

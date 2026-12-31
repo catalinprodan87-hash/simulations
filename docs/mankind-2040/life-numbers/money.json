@@ -418,15 +418,6 @@
       "note": "The same items for a couple: 3,144 lei against 1,810 for one adult (source fes-basket-2026), so the second adult adds 1,334 lei = 256 euros, 67% of 380. Low: 50%, the usual scale for comparing households."
     },
     {
-      "id": "cost.child",
-      "low": 15,
-      "mid": 40,
-      "high": 51,
-      "confidence": "estimate",
-      "source": "fes-basket-2026",
-      "note": "Net of the state child allowance. The same items as for adults (source fes-basket-2026): first child 4,335 - 3,144 = 1,191 lei = 228 euros, second child 5,295 - 4,335 = 960 lei = 184 euros, average 206. Allowance from 2 to 18 years in 2026: 292 lei / 5.22 = 56 euros (source child-allowance-2026). 206 - 56 = 150 euros = 39% of the first adult's 380, rounded to 40. Low: 30% on the usual scale for comparing households, 114 - 56 = 58 euros = 15%. High: 66% (250 euros, a first child of school age) - 56 = 194 euros = 51%. Under 2 the allowance is 719 lei; it has not been raised with prices since 2025. Read in a search extract, not at the source: (source child-allowance-2026)."
-    },
-    {
       "id": "cost.child0to5",
       "low": 12,
       "mid": 34,
@@ -2651,8 +2642,8 @@
         "fractured",
         "managed"
       ],
-      "text": "Of what people plan to save, half still have 40% or less after a year. One in ten has almost nothing of it, one in ten 90% or more.",
-      "reasoning": "Studies measure whether a goal was reached, not what share of it was saved. About three in ten goals are reached in an app [goal-app-2021], one in ten in a bank account without a bonus [commitment-savings-2006], two in three when half as much again is added at the end of the year [saveusa-2015]. The share between is a guess. Those who set goals had chosen to, so most people would keep less. In all these studies saving still rose: by about a third to double. No study followed Romanians."
+      "text": "Of what people plan to save, half still have 40% or less after a year. One in ten has almost nothing of it, one in ten 90% or more. Nobody saves less by planning more: who usually saves more than they keep of a plan goes on saving that, and a plan to save less than usual is kept.",
+      "reasoning": "Studies measure whether a goal was reached, not what share of it was saved. About three in ten goals are reached in an app [goal-app-2021], one in ten in a bank account without a bonus [commitment-savings-2006], two in three when half as much again is added at the end of the year [saveusa-2015]. The share between is a guess. Those who set goals had chosen to, so most people would keep less. In all these studies saving still rose: by about a third to double. From this we assume that a plan never lowers what someone saves; no study tested that for each person. No study followed Romanians."
     }
   ]
 }

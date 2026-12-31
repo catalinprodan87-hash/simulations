@@ -200,9 +200,11 @@ export type Run = {
   force?: Force;
   /** This life's own value of a number. It is asked for only once it takes effect: what it brings, costs or changes is then known. */
   own: (id: LifeNumberId) => number;
+  /** The same value without it counting as known: for a rule in which it may not show itself. */
+  hidden: (id: LifeNumberId) => number;
   /** A draw made once for a whole life, 0 to 1, asked for like `own`. */
   once: (key: OnceKey) => number;
-  /** The values asked for so far, by `own` and `once`. */
+  /** The values asked for so far, by `own` and `once`, and what a plan for saving came to (money.ts). */
   seen: Map<string, number>;
   /** The average; `neutral` stands in for a number that left with a dropped action. */
   n: (id: LifeNumberId, neutral?: number) => number;
@@ -259,6 +261,7 @@ export function newRun(c: Character, ctx: LifeContext, seed: string, ordinary: b
     if (v === undefined) seen.set(key, (v = value()));
     return v;
   };
+  const drawn = (id: LifeNumberId) => (LIFE_NUMBERS[id].spread === 'people' ? quantile(ctx.numbers[id], lucky(id, 0)) : ctx.numbers[id].mid);
   return {
     c,
     ctx,
@@ -267,7 +270,8 @@ export function newRun(c: Character, ctx: LifeContext, seed: string, ordinary: b
     d: (key, i) => lucky(key, FIRST_YEAR + i),
     n: (id, neutral = 0) => middles.get(id) ?? neutral,
     seen,
-    own: (id) => once(id, () => (LIFE_NUMBERS[id].spread === 'people' ? quantile(ctx.numbers[id], lucky(id, 0)) : ctx.numbers[id].mid)),
+    own: (id) => once(id, () => drawn(id)),
+    hidden: (id) => seen.get(id) ?? drawn(id),
     once: (key) => once(key, () => lucky(key, FIRST_YEAR)),
   };
 }

@@ -106,7 +106,7 @@ export const LIFE_NUMBERS = {
   'cost.child15to18': avg('%', "Basic costs of a child of 15 to 18 after the state child allowance, as a share of the first adult's"),
   'bill.food': avg('%', 'Food, as a share of the basic living costs of adults'),
   'bill.home': avg('%', 'Things for the home and hygiene, as a share of the basic living costs of adults'),
-  'bill.services': avg('%', 'Transport, phone, internet and other services, as a share of the basic living costs of adults'),
+  'bill.services': avg('%', 'Public transport, phone, internet and TV, haircuts, and a course or sport, as a share of the basic living costs of adults'),
   'bill.clothes': avg('%', 'Clothes and shoes, as a share of the basic living costs of adults'),
   'bill.health': avg('%', 'Health, as a share of the basic living costs of adults'),
   'bill.culture': avg('%', 'Culture, education and holidays, as a share of the basic living costs of adults'),
