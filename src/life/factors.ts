@@ -24,13 +24,13 @@ const factor = <const L extends readonly string[], const G extends Given>(levels
 /** `names`: how a level is told in a sentence about a group ("people with a university degree"). */
 export const FACTORS = {
   // Answers
-  education: factor(EDUCATIONS, 'age', 'Education', { high: 'a university degree', middle: 'high school or a trade', low: 'at most ten classes' }),
+  education: factor(EDUCATIONS, 'age', 'Education', { high: 'a university degree', middle: 'high school or a trade', low: 'ten classes or fewer at school' }),
   contract: factor(['permanent', 'temporary', 'self'], 'education', 'Contract', { permanent: 'a permanent contract', temporary: 'a temporary contract', self: 'work for themselves or without a contract' }),
-  smoking: factor(['never', 'stopped', 'daily'], 'genderEducation', 'Smoking', { never: 'never smoked', stopped: 'smoked before', daily: 'smoke every day' }),
+  smoking: factor(['never', 'stopped', 'daily'], 'genderEducation', 'Smoking', { never: 'never smoked', stopped: 'smoked before, or only now and then', daily: 'smoke every day' }),
   alcohol: factor(['little', 'heavy'], 'genderEducation', 'Alcohol', { little: 'drink little or nothing', heavy: 'drink a lot at least once a week' }),
   sport: factor(['little', 'often'], 'education', 'Exercise', { little: 'exercise little', often: 'exercise every week' }),
   sleep: factor(['enough', 'short'], 'education', 'Sleep', { enough: 'sleep six hours or more', short: 'sleep less than six hours' }),
-  mood: factor(['well', 'low'], 'education', 'Mood', { well: 'mostly feel well', low: 'have felt low for weeks' }),
+  mood: factor(['well', 'low'], 'education', 'Mood', { well: 'mostly feel well', low: 'rarely felt happy lately' }),
   lonely: factor(['no', 'yes'], 'education', 'Loneliness', { no: 'are seldom lonely', yes: 'are often lonely' }),
   childhood: factor(['fine', 'hard'], 'education', 'Childhood', { fine: 'had enough as a child', hard: 'grew up with too little money' }),
   married: factor(['yes', 'no'], 'none', 'Married', { yes: 'are married', no: 'live together unmarried' }),
@@ -39,8 +39,8 @@ export const FACTORS = {
   // Circumstances the life itself knows once it runs; the first two are also asked
   tenure: factor(['5plus', '1to4', 'under1'], 'age', 'Years in the job', { '5plus': 'five years or more in the job', '1to4': 'one to four years in the job', under1: 'less than a year in the job' }),
   together: factor(['15plus', '5to14', 'under5'], 'age', 'Years together', { '15plus': 'fifteen years or more together', '5to14': 'five to fourteen years together', under5: 'less than five years together' }),
-  debts: factor(['no', 'yes'], 'education', 'Debts', { no: 'no debts besides a home loan', yes: 'debts they struggle with' }),
-  jobless: factor(['no', 'yes'], 'education', 'Work of the couple', { no: 'nobody is out of work', yes: 'one of the two is out of work' }),
+  debts: factor(['no', 'yes'], 'education', 'Debts', { no: 'no debts they struggle with', yes: 'debts they struggle with' }),
+  jobless: factor(['no', 'yes'], 'education', 'Work of the couple', { no: 'neither of the two is out of work', yes: 'one of the two is out of work' }),
 } as const;
 export type Factor = keyof typeof FACTORS;
 export type LevelOf<F extends Factor> = (typeof FACTORS)[F]['levels'][number];
@@ -78,7 +78,7 @@ export const oddsId = (c: Chance, f: Factor, level: string, end = '') => `odds.$
 
 const GROUP_WORDS: Record<string, string> = {
   '': 'all adults it is about', '.under35': 'people under 35', '.35to54': 'people of 35 to 54', '.55plus': 'people of 55 and over',
-  '.high': 'people with a university degree', '.middle': 'people with high school or a trade', '.low': 'people with at most ten classes',
+  '.high': 'people with a university degree', '.middle': 'people with high school or a trade', '.low': 'people with ten classes or fewer',
 };
 const groupWords = (g: string) => (g.startsWith('.woman') ? `women, ${GROUP_WORDS[g.slice(6)]}` : g.startsWith('.man') ? `men, ${GROUP_WORDS[g.slice(4)]}` : GROUP_WORDS[g]);
 

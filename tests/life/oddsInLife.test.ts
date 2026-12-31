@@ -268,7 +268,7 @@ describe('"Why?"', () => {
     const { why } = liveTo(life, ctx, {}, 2040).flatMap((r) => r.events).find((e) => e.kind === 'jobLost')!;
     expect(why).toMatchObject({ who: 'employees of 30 to 49', usual: 10 });
     const what = why!.steps.map((x) => x.what);
-    expect(what).toEqual(expect.arrayContaining(['work outside public administration, education or health', 'at most ten classes', 'a temporary contract', 'unemployment this year', 'what machines do in this kind of work']));
+    expect(what).toEqual(expect.arrayContaining(['work outside public administration, education or health', 'ten classes or fewer at school', 'a temporary contract', 'unemployment this year', 'what machines do in this kind of work']));
     expect(new Set(why!.steps.map((x) => x.from))).toEqual(new Set(['you', 'world']));
   });
 
