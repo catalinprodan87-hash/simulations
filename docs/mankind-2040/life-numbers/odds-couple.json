@@ -2,294 +2,612 @@
   "numbers": [
     {
       "id": "share.married.no",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 9,
+      "mid": 14,
+      "high": 25,
+      "confidence": "estimate",
+      "source": "eurostat-census-couples-bucharest-2011",
+      "assumption": "a-life-odds-married",
+      "note": "Of couples who live together. Bucharest, census of 2011: 8.6% of couples, 27% at 25-29, 12% at 30-34 and 6% from 35 (source eurostat-census-couples-bucharest-2011): the low value. The numbers for separation take a quarter under 40 and a tenth from 40; with 29% of people in a couple under 40 in 2021 (source eurostat-census-couples-education-2021): 0.29 x 25 + 0.71 x 10 = 14%. High: the census of 2021 found far more, but seems to mix the two up. One share for all ages: too low for the young and too high for the old."
     },
     {
       "id": "share.closeness.tense",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 6,
+      "mid": 12,
+      "high": 18,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "relate-argue-2017",
+      "assumption": "a-life-odds-closeness",
+      "note": "No Romanian figure for how often couples argue. In the United Kingdom 6% said they argue all or most of the time (source relate-argue-2017), and 18% were in a relationship with severe problems (source relate-distress-2016). In Romania 9% of people with a partner had argued about money in the last few weeks, a survey of 600 (source bcr-couples-money-2024). In Norway the study used for odds.separate.closeness.tense takes the most dissatisfied 9.5% (source rosand-dissolution-2014). Middle: halfway between 6 and 18. Read in a search extract, not at the source: (source relate-argue-2017), (source relate-distress-2016), (source bcr-couples-money-2024)."
     },
     {
       "id": "share.school.middling.high",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 28,
+      "mid": 34,
+      "high": 41,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "salvati-exam-2026",
+      "assumption": "a-life-odds-school",
+      "note": "“Badly” is what does not reach an average of 5 in the exam after eight classes: 7.8% of those who sat it in Bucharest in 2026 (source en8-bucharest-2026), 16% of those who started school nine years before (source salvati-exam-2026): 15% of all. “Well”, 45%, is a judgement. Spread over the parents’ education so that it explains an eighth of the differences between pupils in the city; in the country social background explains 26% (source pisa-2022-romania). Parents with a degree: 59% well, 34% so-so, 7% badly. Read in a search extract, not at the source: (source en8-bucharest-2026), (source salvati-exam-2026), (source pisa-2022-romania)."
     },
     {
       "id": "share.school.middling.middle",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 38,
+      "mid": 45,
+      "high": 50,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "salvati-exam-2026",
+      "assumption": "a-life-odds-school",
+      "note": "“Badly” is what does not reach an average of 5 in the exam after eight classes: 7.8% of those who sat it in Bucharest in 2026 (source en8-bucharest-2026), 16% of those who started school nine years before (source salvati-exam-2026): 15% of all. “Well”, 45%, is a judgement. Spread over the parents’ education so that it explains an eighth of the differences between pupils in the city; in the country social background explains 26% (source pisa-2022-romania). Parents with high school or a trade: 36% well, 45% so-so, 19% badly. Read in a search extract, not at the source: (source en8-bucharest-2026), (source salvati-exam-2026), (source pisa-2022-romania)."
     },
     {
       "id": "share.school.middling.low",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 36,
+      "mid": 44,
+      "high": 50,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "salvati-exam-2026",
+      "assumption": "a-life-odds-school",
+      "note": "“Badly” is what does not reach an average of 5 in the exam after eight classes: 7.8% of those who sat it in Bucharest in 2026 (source en8-bucharest-2026), 16% of those who started school nine years before (source salvati-exam-2026): 15% of all. “Well”, 45%, is a judgement. Spread over the parents’ education so that it explains an eighth of the differences between pupils in the city; in the country social background explains 26% (source pisa-2022-romania). Parents with at most ten classes: 16% well, 44% so-so, 40% badly. Read in a search extract, not at the source: (source en8-bucharest-2026), (source salvati-exam-2026), (source pisa-2022-romania)."
     },
     {
       "id": "share.school.badly.high",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 3,
+      "mid": 7,
+      "high": 12,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "salvati-exam-2026",
+      "assumption": "a-life-odds-school",
+      "note": "“Badly” is what does not reach an average of 5 in the exam after eight classes: 7.8% of those who sat it in Bucharest in 2026 (source en8-bucharest-2026), 16% of those who started school nine years before (source salvati-exam-2026): 15% of all. “Well”, 45%, is a judgement. Spread over the parents’ education so that it explains an eighth of the differences between pupils in the city; in the country social background explains 26% (source pisa-2022-romania). Low and high: 8% and 22% of all pupils do badly instead of 15%. Read in a search extract, not at the source: (source en8-bucharest-2026), (source salvati-exam-2026), (source pisa-2022-romania)."
     },
     {
       "id": "share.school.badly.middle",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 10,
+      "mid": 19,
+      "high": 28,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "salvati-exam-2026",
+      "assumption": "a-life-odds-school",
+      "note": "“Badly” is what does not reach an average of 5 in the exam after eight classes: 7.8% of those who sat it in Bucharest in 2026 (source en8-bucharest-2026), 16% of those who started school nine years before (source salvati-exam-2026): 15% of all. “Well”, 45%, is a judgement. Spread over the parents’ education so that it explains an eighth of the differences between pupils in the city; in the country social background explains 26% (source pisa-2022-romania). Low and high: 8% and 22% of all pupils do badly instead of 15%. Read in a search extract, not at the source: (source en8-bucharest-2026), (source salvati-exam-2026), (source pisa-2022-romania)."
     },
     {
       "id": "share.school.badly.low",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 26,
+      "mid": 40,
+      "high": 47,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "salvati-exam-2026",
+      "assumption": "a-life-odds-school",
+      "note": "“Badly” is what does not reach an average of 5 in the exam after eight classes: 7.8% of those who sat it in Bucharest in 2026 (source en8-bucharest-2026), 16% of those who started school nine years before (source salvati-exam-2026): 15% of all. “Well”, 45%, is a judgement. Spread over the parents’ education so that it explains an eighth of the differences between pupils in the city; in the country social background explains 26% (source pisa-2022-romania). Low and high: 8% and 22% of all pupils do badly instead of 15%; the high value is held at 47 instead of 52, because the two highs cannot pass 100 together. Read in a search extract, not at the source: (source en8-bucharest-2026), (source salvati-exam-2026), (source pisa-2022-romania)."
     },
     {
       "id": "share.together.5to14.under35",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 36,
+      "mid": 43,
+      "high": 49,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-marriage-ro",
+      "assumption": "a-life-odds-together",
+      "note": "No count of years together exists. Worked out by following 60,000 people: they move in together about a year and a half before the mean age of a first marriage in their time (22.4 for women and 25.6 for men in 1990, 28.4 and 31.5 in 2024) (source eurostat-marriage-ro), spread by 5.5 years, part at the rates of separation.under40 and separation.over40 (a little more often in the first years), and start again with someone at the rates of ordinary.partner. At 20 to 34: 55% under five years, 43% five to fourteen, 2% longer."
     },
     {
       "id": "share.together.5to14.35to54",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 28,
+      "mid": 33,
+      "high": 38,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-marriage-ro",
+      "assumption": "a-life-odds-together",
+      "note": "No count of years together exists. Worked out by following 60,000 people: they move in together about a year and a half before the mean age of a first marriage in their time (22.4 for women and 25.6 for men in 1990, 28.4 and 31.5 in 2024) (source eurostat-marriage-ro), spread by 5.5 years, part at the rates of separation.under40 and separation.over40 (a little more often in the first years), and start again with someone at the rates of ordinary.partner. At 35 to 54: 8 to 9% under five years, 33% five to fourteen, 58% longer."
     },
     {
       "id": "share.together.5to14.55plus",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 2,
+      "mid": 4,
+      "high": 8,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-marriage-ro",
+      "assumption": "a-life-odds-together",
+      "note": "No count of years together exists. Worked out by following 60,000 people: they move in together about a year and a half before the mean age of a first marriage in their time (22.4 for women and 25.6 for men in 1990, 28.4 and 31.5 in 2024) (source eurostat-marriage-ro), spread by 5.5 years, part at the rates of separation.under40 and separation.over40 (a little more often in the first years), and start again with someone at the rates of ordinary.partner. From 55: 2.4%. A little more is taken, because people who lost a partner to death and start again are counted roughly."
     },
     {
       "id": "share.together.under5.under35",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 48,
+      "mid": 55,
+      "high": 61,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-marriage-ro",
+      "assumption": "a-life-odds-together",
+      "note": "No count of years together exists. Worked out by following 60,000 people: they move in together about a year and a half before the mean age of a first marriage in their time (22.4 for women and 25.6 for men in 1990, 28.4 and 31.5 in 2024) (source eurostat-marriage-ro), spread by 5.5 years, part at the rates of separation.under40 and separation.over40 (a little more often in the first years), and start again with someone at the rates of ordinary.partner. At 20 to 34: 50 to 61% when they move in three years or no time before the wedding."
     },
     {
       "id": "share.together.under5.35to54",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 6,
+      "mid": 9,
+      "high": 13,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-marriage-ro",
+      "assumption": "a-life-odds-together",
+      "note": "No count of years together exists. Worked out by following 60,000 people: they move in together about a year and a half before the mean age of a first marriage in their time (22.4 for women and 25.6 for men in 1990, 28.4 and 31.5 in 2024) (source eurostat-marriage-ro), spread by 5.5 years, part at the rates of separation.under40 and separation.over40 (a little more often in the first years), and start again with someone at the rates of ordinary.partner. At 35 to 54: 7 to 9%."
     },
     {
       "id": "share.together.under5.55plus",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 0.5,
+      "mid": 1.5,
+      "high": 4,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-marriage-ro",
+      "assumption": "a-life-odds-together",
+      "note": "No count of years together exists. Worked out by following 60,000 people: they move in together about a year and a half before the mean age of a first marriage in their time (22.4 for women and 25.6 for men in 1990, 28.4 and 31.5 in 2024) (source eurostat-marriage-ro), spread by 5.5 years, part at the rates of separation.under40 and separation.over40 (a little more often in the first years), and start again with someone at the rates of ordinary.partner. From 55: 1.1%."
     },
     {
       "id": "share.debts.yes.high",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 2,
+      "mid": 4,
+      "high": 8,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-loan-burden-ro-2025",
+      "assumption": "a-life-odds-debts",
+      "note": "For all education groups together about 6%. In Romania 22% of people with loans or hire purchase call them a heavy burden, average 2019 to 2025 without 2020 (source eurostat-loan-burden-ro-2025). About 1.2 million people have a consumer loan from a bank and 0.7 million a credit card (source bnr-mortgage-holders-2024), others owe non-bank lenders: with overlap about a fifth to a quarter of adults, counted with their household. 0.22 x 0.23 = 5%. Behind on loan payments: 1.4 to 2.3% (source eurostat-loan-arrears-ro-2025), partly the same people. No figure by education was found. A heavy burden is about twice as common among the poor (39% against 20%), who also borrow less: 4% is a judgement. Read in a search extract, not at the source: (source bnr-mortgage-holders-2024)."
     },
     {
       "id": "share.debts.yes.middle",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 3.5,
+      "mid": 7,
+      "high": 12,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-loan-burden-ro-2025",
+      "assumption": "a-life-odds-debts",
+      "note": "For all education groups together about 6%. In Romania 22% of people with loans or hire purchase call them a heavy burden, average 2019 to 2025 without 2020 (source eurostat-loan-burden-ro-2025). About 1.2 million people have a consumer loan from a bank and 0.7 million a credit card (source bnr-mortgage-holders-2024), others owe non-bank lenders: with overlap about a fifth to a quarter of adults, counted with their household. 0.22 x 0.23 = 5%. Behind on loan payments: 1.4 to 2.3% (source eurostat-loan-arrears-ro-2025), partly the same people. No figure by education was found; 7% is a judgement, near the average and a little above. Read in a search extract, not at the source: (source bnr-mortgage-holders-2024)."
     },
     {
       "id": "share.debts.yes.low",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 4,
+      "mid": 9,
+      "high": 18,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-loan-burden-ro-2025",
+      "assumption": "a-life-odds-debts",
+      "note": "For all education groups together about 6%. In Romania 22% of people with loans or hire purchase call them a heavy burden, average 2019 to 2025 without 2020 (source eurostat-loan-burden-ro-2025). About 1.2 million people have a consumer loan from a bank and 0.7 million a credit card (source bnr-mortgage-holders-2024), others owe non-bank lenders: with overlap about a fifth to a quarter of adults, counted with their household. 0.22 x 0.23 = 5%. Behind on loan payments: 1.4 to 2.3% (source eurostat-loan-arrears-ro-2025), partly the same people. No figure by education was found. A heavy burden is about twice as common among the poor (39% against 20%), but they get fewer loans: 9% is a judgement. Read in a search extract, not at the source: (source bnr-mortgage-holders-2024)."
     },
     {
       "id": "share.jobless.yes.high",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.5,
+      "mid": 2.6,
+      "high": 4,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-odds-jobless",
+      "note": "By the reader’s own education. Out of work and looking at 35 to 54 in Bucharest-Ilfov, census of 2021: 1.4% with a degree, 3.0% with high school or a trade, 5.2% with at most ten classes (source eurostat-census-education-2021). The partner’s part follows who lives with whom, a judgement. A quarter is taken off, a judgement too, because people in a couple are out of work less often than others. Partners of people with a degree: 65% degree, 30% middle, 5% low = 2.1%. (1.4 + 2.1) x 0.75 = 2.6%."
     },
     {
       "id": "share.jobless.yes.middle",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 3,
+      "mid": 4.4,
+      "high": 6.5,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-odds-jobless",
+      "note": "By the reader’s own education. Out of work and looking at 35 to 54 in Bucharest-Ilfov, census of 2021: 1.4% with a degree, 3.0% with high school or a trade, 5.2% with at most ten classes (source eurostat-census-education-2021). The partner’s part follows who lives with whom, a judgement. A quarter is taken off, a judgement too, because people in a couple are out of work less often than others. Partners: 30% degree, 60% middle, 10% low = 2.8%. (3.0 + 2.8) x 0.75 = 4.4%."
     },
     {
       "id": "share.jobless.yes.low",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 4,
+      "mid": 6.7,
+      "high": 12,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-odds-jobless",
+      "note": "By the reader’s own education. Out of work and looking at 35 to 54 in Bucharest-Ilfov, census of 2021: 1.4% with a degree, 3.0% with high school or a trade, 5.2% with at most ten classes (source eurostat-census-education-2021). The partner’s part follows who lives with whom, a judgement. A quarter is taken off, a judgement too, because people in a couple are out of work less often than others. Partners: 10% degree, 50% middle, 40% low = 3.7%. (5.2 + 3.7) x 0.75 = 6.7%. High: the survey finds more than twice as many out of work in this group as the census."
     },
     {
       "id": "odds.separate.education.middle",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.85,
+      "mid": 1.15,
+      "high": 1.4,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gonalons-pons-gangl-2021",
+      "assumption": "a-life-odds-separation-education",
+      "note": "The direction is open for Romania. A survey of families in 18 European countries has Romania among those where people with more schooling divorced more, over past generations (source dronkers-education-divorce), and in Europe that has turned round over time (source matysiak-education-divorce-2014). In 29 countries, Romania among them, couples where she has a degree part 0.89 times and where he has one 0.81 times as often as the others, 2004 to 2014, net of being married, work, children and home (source gonalons-pons-gangl-2021). With partners often alike, one person’s degree goes with about 0.78 times, so no degree with 1.28 times. Half of that is taken, because Romania’s own past points the other way: 1.15. The Romanian census of 2021 is not used: it has half of the people with a degree who had married divorced at 50 to 54, which cannot be right. Read in a search extract, not at the source: (source dronkers-education-divorce), (source matysiak-education-divorce-2014)."
     },
     {
       "id": "odds.separate.education.low",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.8,
+      "mid": 1.2,
+      "high": 1.7,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gonalons-pons-gangl-2021",
+      "assumption": "a-life-odds-separation-education",
+      "note": "The direction is open for Romania. A survey of families in 18 European countries has Romania among those where people with more schooling divorced more, over past generations (source dronkers-education-divorce), and in Europe that has turned round over time (source matysiak-education-divorce-2014). In 29 countries, Romania among them, couples where she has a degree part 0.89 times and where he has one 0.81 times as often as the others, 2004 to 2014, net of being married, work, children and home (source gonalons-pons-gangl-2021). With partners often alike, one person’s degree goes with about 0.78 times, so no degree with 1.28 times. In that study at most ten classes and high school do not differ. In Hungary, Czechia and Poland people with few classes are divorced 1.2 to 1.5 times as often as those with high school at 35 to 44 (source eurostat-census-marital-education-2021), not net of anything. A little above the middle group: 1.2. Read in a search extract, not at the source: (source dronkers-education-divorce), (source matysiak-education-divorce-2014)."
     },
     {
       "id": "odds.separate.married.no",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.5,
+      "mid": 2.5,
+      "high": 4,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gonalons-pons-gangl-2021",
+      "assumption": "a-life-odds-married",
+      "note": "Net of years together, closeness, work and debts. 6 times in 29 countries of Europe and the United States, without knowing the years together (source gonalons-pons-gangl-2021); 2.0 to 5.1 times among parents in six countries, net of the years since the birth (source musick-michelmore-2018); 1.5 to 5 times in 16 countries (source liefbroer-unions-2006). In Romania unmarried couples are among the more stable (source zilincikova-2018). The rates separation.under40 and over40 are built with 3 times; part of that is that unmarried couples are newer and less close, so 2.5. Read in a search extract, not at the source: (source liefbroer-unions-2006), (source zilincikova-2018)."
     },
     {
       "id": "odds.separate.together.5to14",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.1,
+      "mid": 1.5,
+      "high": 2.2,
+      "confidence": "estimate",
+      "source": "eurostat-divorce-duration-ro",
+      "assumption": "a-life-odds-together",
+      "note": "Against 15 years or more; net of age, which the rates already hold. Divorces of 2024 over the marriages of each year in Romania (source eurostat-divorce-duration-ro) (source eurostat-marriage-ro): 0.65% a year after 5 to 14 years and 0.27% after 15 to 34, 2.4 times; the same in 2019. But the rates under and over 40 differ 2.3 times for the same reason, so the square root is taken: 2.4 ^ 0.5 = 1.55. In the United States each year of marriage takes 5 to 8% off the odds of either leaving (source sayer-2011)."
     },
     {
       "id": "odds.separate.together.under5",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.1,
+      "mid": 1.8,
+      "high": 3,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-divorce-duration-ro",
+      "assumption": "a-life-odds-together",
+      "note": "Against 15 years or more; net of age, being married and closeness. In Romania 0.68% of marriages under five years old ended in divorce in 2024, as many as after 5 to 14 years, 0.65% (source eurostat-divorce-duration-ro). But a divorce comes a year or more after the couple has parted, so the first years are counted too low, and couples who do not marry part most in the first years. A fifth more than at 5 to 14 years: 1.5 x 1.2 = 1.8. High: the 5 to 8% a year in the United States (source sayer-2011), without the correction for age."
     },
     {
       "id": "odds.separate.closeness.tense",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.8,
+      "mid": 3,
+      "high": 4.5,
+      "confidence": "estimate",
+      "source": "rosand-dissolution-2014",
+      "assumption": "a-life-odds-closeness",
+      "note": "Norway, 18,523 couples expecting a child, parted within three years (source rosand-dissolution-2014). The most dissatisfied tenth of women against all others: 4.2 times as it stands, 2.4 times net of schooling, work, strain, low mood and his answer. When he is as dissatisfied, 1.6 times more. Both together, partly the same thing: about 3. It is about being dissatisfied, not about arguing, and after more than three years it fades, which the number does not show."
     },
     {
       "id": "odds.separate.jobless.yes",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.05,
+      "mid": 1.25,
+      "high": 1.5,
+      "confidence": "estimate",
+      "source": "gonalons-pons-gangl-2021",
+      "assumption": "a-life-odds-jobless",
+      "note": "The part that is an effect, because work is also lost inside a life. When a plant closed, husbands who lost their job divorced 11% more in Norway (source rege-closure-divorce-2007), 13% more over 12 years in Sweden (source eliason-divorce-2012) and slightly more in Austria (source halla-displacement-2020); in the United States only layoffs did, not closures (source charles-stephens-2004). Most of them were soon back in work, so the years without work must count for more than 11 to 13%. Going together with it: 1.49 times when he and 1.14 when she is out of work, 29 countries (source gonalons-pons-gangl-2021); 1.23 and 1.27 in Norway, not certain (source rosand-dissolution-2014). Middle: 1.25. Read in a search extract, not at the source: (source rege-closure-divorce-2007), (source eliason-divorce-2012), (source halla-displacement-2020), (source charles-stephens-2004)."
     },
     {
       "id": "odds.separate.debts.yes",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.05,
+      "mid": 1.3,
+      "high": 2,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "dwp-families-debt-2004",
+      "assumption": "a-life-odds-debts",
+      "note": "Net of work, closeness and schooling. In the United Kingdom families with any arrears were twice as likely to split up, but arrears on credit alone mattered little (source dwp-families-debt-2004); arrears on rent or mortgage raise the risk also net of how tight money feels (source coulter-thomas-2019). How much is an effect is not known: money trouble and leaving can come from the same cause. In Norway one lasting strain, money among them, goes with 1.1 to 1.2 times (source rosand-dissolution-2014). Middle: a third of the way from 1 to 2. Read in a search extract, not at the source: (source dwp-families-debt-2004), (source coulter-thomas-2019)."
     },
     {
       "id": "odds.study.education.middle",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.65,
+      "mid": 0.8,
+      "high": 0.92,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-parents-education-2021",
+      "assumption": "a-life-odds-study",
+      "note": "By the parents’ education, net of how school goes. Of Romanians of 25 to 34, 85% have a degree if a parent has one and 26% if the parents have high school or a trade (source eurostat-parents-education-2021): 0.3 times, for the whole country and with school results in it. With the shares and the odds here, 81 and 55 in 100 go on to study in Bucharest, so that all together give the 65 of grown.study. Among pupils with the same good results 97% of the best-off and 75% of the poorest quarter expect a degree (source pisa-2018-romania): 0.77. Between those two groups here: 0.8. Read in a search extract, not at the source: (source pisa-2018-romania)."
     },
     {
       "id": "odds.study.education.low",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.35,
+      "mid": 0.55,
+      "high": 0.75,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-parents-education-2021",
+      "assumption": "a-life-odds-study",
+      "note": "By the parents’ education, net of how school goes. Of Romanians of 25 to 34, 4% of those whose parents have at most ten classes have a degree and 85% of those with a parent who has one (source eurostat-parents-education-2021); most of the first grew up in villages. With the numbers here 30 in 100 go on to study in Bucharest. Among pupils with the same good results the poorest quarter expect a degree 0.77 times as often as the best-off (source pisa-2018-romania), and what people expect differs less than what they do: 0.55, a judgement. Read in a search extract, not at the source: (source pisa-2018-romania)."
     },
     {
       "id": "odds.study.school.middling",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.55,
+      "mid": 0.7,
+      "high": 0.85,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "bac-bucharest-2026",
+      "assumption": "a-life-odds-study",
+      "note": "Net of the parents’ education. No Romanian figure by marks was found. In Bucharest 79.6% of those who sat the baccalaureate in 2026 passed (source bac-bucharest-2026), and it is needed to go to university but not to a post-secondary school. With the numbers here 87 in 100 of those who do well go on to study, 57 of those who do so-so. Read in a search extract, not at the source: (source bac-bucharest-2026)."
     },
     {
       "id": "odds.study.school.badly",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.08,
+      "mid": 0.25,
+      "high": 0.4,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "oecd-equity-2018",
+      "assumption": "a-life-odds-study",
+      "note": "Net of the parents’ education. No Romanian figure by marks was found. In Switzerland 1% of the weakest quarter of readers at 15 finish university by 25 and 39% of the best quarter (source oecd-equity-2018); many places at Romanian universities and post-secondary schools are open to anyone who has finished, so much more than that. With the numbers here 19 in 100 of those who do badly go on to study. Read in a search extract, not at the source: (source oecd-equity-2018)."
     }
   ],
   "droppedActions": [],
-  "sources": [],
-  "assumptions": []
+  "sources": [
+    {
+      "id": "eurostat-census-education-2021",
+      "title": "Census 2021: population by activity status, five-year age group and education, Bucharest-Ilfov (cens_21ae_r2)",
+      "publisher": "Eurostat",
+      "year": 2025,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/cens_21ae_r2/default/table"
+    },
+    {
+      "id": "eurostat-census-couples-bucharest-2011",
+      "title": "Census 2011: people in married and unmarried couples by age, Bucharest (cens_11fs_r3)",
+      "publisher": "Eurostat",
+      "year": 2024,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/cens_11fs_r3/default/table"
+    },
+    {
+      "id": "eurostat-census-couples-education-2021",
+      "title": "Census 2021: people in a couple and lone parents by age and education, Bucharest-Ilfov (cens_21fe_r2)",
+      "publisher": "Eurostat",
+      "year": 2025,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/cens_21fe_r2/default/table"
+    },
+    {
+      "id": "eurostat-census-marital-education-2021",
+      "title": "Census 2021: marital status by age and education, Romania, Hungary, Czechia and Poland (cens_21me_r2)",
+      "publisher": "Eurostat",
+      "year": 2025,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/cens_21me_r2/default/table"
+    },
+    {
+      "id": "eurostat-loan-burden-ro-2025",
+      "title": "Financial burden of repaying loans and hire purchase, among people with such debts: Romania 2019 to 2025 (ilc_mded05)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_mded05/default/table"
+    },
+    {
+      "id": "eurostat-loan-arrears-ro-2025",
+      "title": "Arrears on hire purchase or other loan payments: Romania 2019 to 2025 (ilc_mdes08)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_mdes08/default/table"
+    },
+    {
+      "id": "eurostat-parents-education-2021",
+      "title": "Education by the education of the parents: Romania 2021, people of 25 to 34 (lfso_21educ08)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfso_21educ08/default/table"
+    },
+    {
+      "id": "gonalons-pons-gangl-2021",
+      "title": "Marriage and Masculinity: Male-Breadwinner Culture, Unemployment, and Separation Risk in 29 Countries (355,897 couples, 6,978 of them in Romania)",
+      "publisher": "Gonalons-Pons and Gangl / American Sociological Review",
+      "year": 2021,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8211126/"
+    },
+    {
+      "id": "rosand-dissolution-2014",
+      "title": "Relationship dissatisfaction and other risk factors for future relationship dissolution: a population-based study of 18,523 couples (Norway)",
+      "publisher": "Røsand and others / Social Psychiatry and Psychiatric Epidemiology",
+      "year": 2014,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3889678/"
+    },
+    {
+      "id": "musick-michelmore-2018",
+      "title": "Cross-National Comparisons of Union Stability in Cohabiting and Married Families With Children",
+      "publisher": "Musick and Michelmore / Demography",
+      "year": 2018,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6286255/"
+    },
+    {
+      "id": "zilincikova-2018",
+      "title": "Stability of cohabiting unions in Europe (14 countries, Romania among those where they are fairly stable)",
+      "publisher": "Žilinčíková / N-IUSSP",
+      "year": 2018,
+      "url": "https://niussp.org/family-and-households/stability-of-cohabiting-unions-in-europe/"
+    },
+    {
+      "id": "sayer-2011",
+      "title": "She left, he left: how employment and satisfaction affect women’s and men’s decisions to leave marriages (United States)",
+      "publisher": "Sayer, England, Allison and Kangas / American Journal of Sociology",
+      "year": 2011,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3347912/"
+    },
+    {
+      "id": "relate-distress-2016",
+      "title": "One in five couples in distressed relationships (18% of people in a couple; United Kingdom)",
+      "publisher": "HuffPost UK (reporting Relate)",
+      "year": 2016,
+      "url": "https://huffingtonpost.co.uk/entry/one-in-five-couple-distressed-relationship_uk_574476c2e4b00006e9af38e2"
+    },
+    {
+      "id": "relate-argue-2017",
+      "title": "The biggest strain on couples in relationships (6% argue all or most of the time, 42% now and then; 5,000 people asked in 2016, United Kingdom)",
+      "publisher": "HuffPost UK (reporting Relate and YouGov)",
+      "year": 2017,
+      "url": "https://huffingtonpost.co.uk/entry/biggest-strain-on-couples-in-relationships-revealed_uk_58d3a794e4b0f838c62fb3a7"
+    },
+    {
+      "id": "bcr-couples-money-2024",
+      "title": "Money in the couple: survey of 600 people who live with a partner, Romania (9% argued about money in the last few weeks)",
+      "publisher": "BCR and Unlock Market Research",
+      "year": 2024,
+      "url": "https://cdn.edupedu.ro/wp-content/uploads/2024/02/Studiu-BCR-Unlock-Viata-financiara-in-cuplu-14-feb-2024.pdf"
+    },
+    {
+      "id": "dronkers-education-divorce",
+      "title": "The Changing Impact of Education on Divorce and Break-Up Risk (in Romania more schooling went with more divorce; page without a date, found in 2026)",
+      "publisher": "Dronkers / Institute for Family Studies",
+      "year": 2026,
+      "url": "https://ifstudies.org/blog/the-changing-impact-of-education-on-divorce-and-break-up-risk"
+    },
+    {
+      "id": "matysiak-education-divorce-2014",
+      "title": "The educational gradient in marital disruption: a meta-analysis of European research findings",
+      "publisher": "Matysiak, Styrc and Vignoli / Population Studies",
+      "year": 2014,
+      "url": "https://ideas.repec.org/a/taf/rpstxx/v68y2014i2p197-215.html"
+    },
+    {
+      "id": "rege-closure-divorce-2007",
+      "title": "Plant Closure and Marital Dissolution (Norway: 11% more divorces when the husband’s plant closed)",
+      "publisher": "Rege, Telle and Votruba / Statistics Norway",
+      "year": 2007,
+      "url": "https://www.ssb.no/forskning/discussion-papers/plant-closure-and-marital-dissolution"
+    },
+    {
+      "id": "eliason-divorce-2012",
+      "title": "Lost jobs, broken marriages (Sweden: 13% more divorces over 12 years)",
+      "publisher": "Eliason / Journal of Population Economics",
+      "year": 2012,
+      "url": "https://link.springer.com/doi/10.1007/s00148-011-0394-4"
+    },
+    {
+      "id": "halla-displacement-2020",
+      "title": "Job displacement, family dynamics and spousal labor supply (Austria: a small rise in divorce)",
+      "publisher": "Halla, Schmieder and Weber / American Economic Journal: Applied Economics",
+      "year": 2020,
+      "url": "https://www.iza.org/publications/dp/11752/job-displacement-family-dynamics-and-spousal-labor-supply"
+    },
+    {
+      "id": "charles-stephens-2004",
+      "title": "Job Displacement, Disability, and Divorce (United States: more divorces after layoffs, none after plant closings)",
+      "publisher": "Charles and Stephens / Journal of Labor Economics",
+      "year": 2004,
+      "url": "https://www.nber.org/papers/w8578"
+    },
+    {
+      "id": "dwp-families-debt-2004",
+      "title": "Characteristics of families in debt and the nature of indebtedness (DWP Research Report 211, United Kingdom)",
+      "publisher": "Kempson, McKay and Willitts / Department for Work and Pensions",
+      "year": 2004,
+      "url": "https://www.bristol.ac.uk/media-library/sites/geography/migrated/documents/pfrc0402.pdf"
+    },
+    {
+      "id": "coulter-thomas-2019",
+      "title": "A new look at the housing antecedents of separation (United Kingdom: arrears on rent or mortgage)",
+      "publisher": "Coulter and Thomas / Demographic Research",
+      "year": 2019,
+      "url": "https://www.demographic-research.org/volumes/vol40/26"
+    },
+    {
+      "id": "pisa-2018-romania",
+      "title": "PISA 2018 country note: Romania (who among high achievers expects to finish higher education)",
+      "publisher": "OECD",
+      "year": 2019,
+      "url": "https://search.oecd.org/pisa/publications/PISA2018_CN_ROU.pdf"
+    },
+    {
+      "id": "pisa-2022-romania",
+      "title": "PISA 2022 country note: Romania (26% of the differences in mathematics go with social background)",
+      "publisher": "OECD",
+      "year": 2023,
+      "url": "https://www.oecd.org/en/publications/pisa-2022-results-volume-i-and-ii-country-notes_ed6fbcc5-en/romania_cfe329e8-en.html"
+    },
+    {
+      "id": "en8-bucharest-2026",
+      "title": "National exam after eight classes, 2026: 92.2% of pupils in Bucharest have an average of 5 or more",
+      "publisher": "Ziarul Financiar",
+      "year": 2026,
+      "url": "https://www.zf.ro/eveniment/contestatiile-au-ridicat-rata-de-promovare-la-evaluarea-nationala-la-23191504"
+    },
+    {
+      "id": "salvati-exam-2026",
+      "title": "Analysis of the national exam of 2026: 84% of those who started school in Bucharest nine years earlier passed",
+      "publisher": "Salvați Copiii",
+      "year": 2026,
+      "url": "https://www.salvaticopiii.ro/sites/ro/files/2026-07/analiza_evaluare_nationala.pdf"
+    },
+    {
+      "id": "oecd-equity-2018",
+      "title": "Equity in Education: Breaking Down Barriers to Social Mobility (Switzerland: 1% of the weakest quarter of readers and 39% of the best finish university by 25)",
+      "publisher": "OECD",
+      "year": 2018,
+      "url": "https://www.oecd.org/en/publications/equity-in-education_9789264073234-en.html"
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "a-life-odds-married",
+      "theme": "social-life",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "About one couple in seven in Bucharest lives together unmarried, and such couples part about 2.5 times as often as married ones of the same length and closeness.",
+      "reasoning": "The share is the one behind the yearly rates of parting in the life model, so that the rates and the split use the same people: a quarter under 40 and a tenth over 40. The census of 2011 found fewer [eurostat-census-couples-bucharest-2011]. One share is used at every age, so for couples over 40 the married come out slightly safer than they should. Raw differences between countries run from 1.5 to 6 times [gonalons-pons-gangl-2021] [musick-michelmore-2018] [liefbroer-unions-2006]. Marrying is not taken to be the cause: people who marry differ, which is right for what someone brings along."
+    },
+    {
+      "id": "a-life-odds-closeness",
+      "theme": "social-life",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "About one couple in eight often argues, and such a couple parts about three times as often in a year as one that gets on well.",
+      "reasoning": "How many is a judgement between two British figures [relate-argue-2017] [relate-distress-2016], both read in a search extract; none was found for Romania. The risk comes from couples in Norway, asked in pregnancy and followed for three years, by how dissatisfied they were [rosand-dissolution-2014]. Arguing and being dissatisfied are taken as the same thing. Many couples who part did not argue much before, and most who argue stay together."
+    },
+    {
+      "id": "a-life-odds-together",
+      "theme": "social-life",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Under 35 more than half of the couples have lived together for less than five years; from 55 nearly all for fifteen or more. Newer couples part up to 1.8 times as often as those of fifteen years, at the same age.",
+      "reasoning": "No Romanian count of years together was found. The shares come from ages at first marriage [eurostat-marriage-ro] and the rates of parting and meeting that the life model uses. The risk comes from Romanian divorces by length of marriage [eurostat-divorce-duration-ro]. The low and high of each share are for that share alone; they do not add up. Age and length go together so closely that the split between them is a judgement: half to each."
+    },
+    {
+      "id": "a-life-odds-debts",
+      "theme": "wealth-inequality",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "About six people in a hundred have debts besides a home loan that they struggle with, more of them with less schooling. Such debts make parting about 1.3 times as likely.",
+      "reasoning": "Built from the share of borrowers who call their loans a heavy burden [eurostat-loan-burden-ro-2025] and a rough share of borrowers. By schooling nothing was found; the differences follow poverty. British families in arrears split up twice as often [dwp-families-debt-2004], but arrears on credit alone mattered little, and part of the link is that couples in trouble also get into debt. Because debts also begin inside a life, only about a third of the difference is used."
+    },
+    {
+      "id": "a-life-odds-jobless",
+      "theme": "social-life",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "In about one couple in 25 one of the two is out of work and looking. While that lasts the couple is about 1.25 times as likely to part.",
+      "reasoning": "The share comes from unemployment by schooling in the census [eurostat-census-education-2021] and a judgement on who lives with whom. Plant closures, where the job loss is nobody’s doing, raise divorce by 11 to 13% over many years [rege-closure-divorce-2007] [eliason-divorce-2012], most of them years with work again. Couples with someone unemployed part 1.1 to 1.5 times as often in 29 countries [gonalons-pons-gangl-2021], which holds other causes too. The number lies between. It is larger for his job than for hers, above all where men are expected to earn; the game uses one number for both."
+    },
+    {
+      "id": "a-life-odds-separation-education",
+      "theme": "social-life",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "People without a degree part slightly more often than people with one: 1.15 times with high school or a trade, 1.2 times with at most ten classes. It may also be the other way round in Romania.",
+      "reasoning": "Two kinds of evidence disagree. In older cohorts more schooling went with more divorce in Romania [dronkers-education-divorce] (read in a search extract, not at the source). In newer data for 29 countries, Romania included, a degree goes with fewer separations [gonalons-pons-gangl-2021], and in Bucharest at 30 to 39 lone mothers are more common among women with less schooling [eurostat-census-couples-education-2021]. Half of the newer difference is used, and the range includes 1."
+    },
+    {
+      "id": "a-life-odds-school",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Of pupils in Bucharest about 45 in 100 do well at school, 40 so-so and 15 badly; with parents who have a degree 7 in 100 do badly, with parents who have at most ten classes 40.",
+      "reasoning": "What counts as well, so-so or badly is up to the parent who answers. Badly is tied to not passing the exam after eight classes [salvati-exam-2026] [en8-bucharest-2026]; well is a judgement. No results by the parents’ education were found for the city. The spread between the groups is set at about 0.55 of a standard deviation for each step, half as much explained as by the whole social background in the country [pisa-2022-romania]. The exam and PISA figures were read in search extracts, not at the source."
+    },
+    {
+      "id": "a-life-odds-study",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Of children in Bucharest who do well at school about 87 in 100 go on to study, of those who do badly about 19. With the same results, a child of parents without a degree does so 0.55 to 0.8 times as often as one with a parent who has a degree.",
+      "reasoning": "The four numbers were set together, so that with the shares all children give the 65 in 100 of grown.study and no group goes above 100. The country’s own gap by parents is far larger, 85, 26 and 4 in 100 [eurostat-parents-education-2021], but it is about villages too, about degrees and not about starting, and school results are inside it. Studying after a post-secondary school is counted as studying. No follow-up of Romanian pupils by marks and parents was found."
+    }
+  ]
 }
