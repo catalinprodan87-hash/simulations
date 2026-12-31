@@ -11,7 +11,7 @@ import { LITTLE, liveTo } from '../../life/engine';
 import { newSeed } from '../../life/luck';
 import { MATTER_LABELS, describe } from '../../life/meters';
 import { clearSession, lookAt, replayLife, type LifeSession } from '../../life/session';
-import type { Choices, Hundred, LifeContext, LifeView, Matter, Names, YearRecord } from '../../life/types';
+import type { Choices, Hundred, Life, LifeContext, LifeView, Matter, Names, YearRecord } from '../../life/types';
 import { numbers } from '../../life/words';
 import { NewLifeSheet } from '../NewLifeSheet';
 import { Sheet } from '../Sheet';
@@ -23,7 +23,7 @@ import { onMap, type ScreenProps } from './Game';
 import { MapCard } from './MapCard';
 import { People } from './People';
 import { ReadAloud, useLifeReading } from './ReadAloud';
-import { amongTheHundred, inShort, inTheHome, quietYears, resultWords, sinceStart, whoYouAre, withAndWithout, type Place } from './lifeWords';
+import { amongTheHundred, inShort, inTheHome, planLine, quietYears, resultWords, sinceStart, whoYouAre, withAndWithout, type Place } from './lifeWords';
 import { meterRefs } from './meterRefs';
 import { livesIn } from './places';
 import { NumbersChanged, SaveLife } from './SaveLife';
@@ -61,7 +61,7 @@ export function EndScreen(props: ScreenProps) {
   const start = records[0].view;
   const lived = useMemo(() => records.map((r) => r.view), [records]);
   const other = without[without.length - 1].view;
-  const changed = records.some((r) => r.action);
+  const changed = without !== records;
   const matters = life.character.matters;
   const waiting = useHundred(props);
   const [asked, setAsked] = useState(false);
@@ -121,7 +121,7 @@ export function EndScreen(props: ScreenProps) {
         </Part>
 
         <Part id="end-story" title="Your story">
-          <Story records={records} choices={choices} notes={notes} names={names} onYear={(y) => lookAt(simId, y)} />
+          <Story records={records} choices={choices} plans={life.plans} notes={notes} names={names} onYear={(y) => lookAt(simId, y)} />
         </Part>
 
         {client && (
@@ -172,13 +172,13 @@ const Part = ({ id, title, children }: { id: string; title: string; children: Re
   </section>
 );
 
-type StoryProps = { records: YearRecord[]; choices: Choices; notes: LifeSession['notes']; names: Names; onYear: (year: Year) => void };
+type StoryProps = { records: YearRecord[]; choices: Choices; plans: Life['plans']; notes: LifeSession['notes']; names: Names; onYear: (year: Year) => void };
 
 /** Year by year. Quiet years in a row are one line that opens into its years. */
-function Story({ records, choices, notes, names, onYear }: StoryProps) {
+function Story({ records, choices, plans = {}, notes, names, onYear }: StoryProps) {
   const told = (r: YearRecord) => {
     const { year } = r.view;
-    return year === FIRST_YEAR || r.events.some((e) => e.kind !== 'quiet') || (choices[year] && year < LAST_YEAR) || notes[year];
+    return year === FIRST_YEAR || r.events.some((e) => e.kind !== 'quiet') || ((choices[year] || plans[year] !== undefined) && year < LAST_YEAR) || notes[year];
   };
   const runs: YearRecord[][] = [];
   for (const r of records) {
@@ -189,7 +189,7 @@ function Story({ records, choices, notes, names, onYear }: StoryProps) {
   const line = (r: YearRecord) => {
     const { year } = r.view;
     const became = records[year - FIRST_YEAR + 1]?.action;
-    const [chose, wrote] = [choices[year], notes[year]];
+    const [chose, planned, wrote] = [choices[year], plans[year], notes[year]];
     return (
       <li key={year} className="story-year">
         {year === LAST_YEAR ? <span className="story-year__when">{year}</span> : (
@@ -208,6 +208,7 @@ function Story({ records, choices, notes, names, onYear }: StoryProps) {
             );
           })}
           {chose && year < LAST_YEAR && <p className="story-year__mine">You chose: {actionTitle(chose, r.view)}. {became ? `${resultWords(became)}.` : ''}</p>}
+          {planned !== undefined && year < LAST_YEAR && <p className="story-year__mine">{planLine(planned)}</p>}
           {wrote && <p className="story-year__mine">You wrote: <q>{wrote}</q></p>}
         </div>
       </li>

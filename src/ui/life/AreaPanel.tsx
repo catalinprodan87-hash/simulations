@@ -1,7 +1,7 @@
 /* What an area of the life opens: how it stands this year, then every change that belongs to it. */
 import type { ReactNode } from 'react';
 import { AREA_NAMES, type Area } from '../../life/areas';
-import type { Character, LifeView, Names, PersonId, YearRecord } from '../../life/types';
+import type { Character, LifeContext, LifeView, Names, PersonId, YearRecord } from '../../life/types';
 import type { LifeSession } from '../../life/session';
 import { CityWay } from './CityView';
 import { WhereButton } from './Events';
@@ -24,6 +24,9 @@ type Props = {
   character: Character;
   names: Names;
   session: LifeSession;
+  /** The simulation and the numbers of the future they live in: for the plan for saving. */
+  simId: string;
+  ctx: LifeContext;
   onWhere: (asked: WhereAsked) => void;
   onPerson: (id: PersonId) => void;
   onCity: () => void;
@@ -44,12 +47,12 @@ export function AreaPanel(props: Props) {
   );
 }
 
-function Facts({ area, lived, records, without, character, names, session, onWhere, onPerson, onCity }: Props) {
+function Facts({ area, lived, records, without, character, names, session, simId, ctx, onWhere, onPerson, onCity }: Props) {
   const view = lived[lived.length - 1];
   const meters = { lived, character, onWhere };
   switch (area) {
     case 'money':
-      return <MoneyPanel {...{ lived, records, character, names, session, onWhere }} />;
+      return <MoneyPanel {...{ lived, records, character, names, session, onWhere, simId, ctx }} />;
     case 'work': {
       const { status, kind, fourDay, remote, side } = view.work;
       const how = [fourDay && 'You work four days a week.', remote && 'You work from home part of the week.', side && 'You have a small business on the side.'].filter(Boolean).join(' ');

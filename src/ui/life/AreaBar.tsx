@@ -17,20 +17,22 @@ type Props = {
   /** The change chosen for next year, and its name. */
   chosen?: ActionId;
   chosenTitle?: string;
+  /** A plan for saving made this year, in words. */
+  plan?: string;
   /** A tap on the open area closes it. */
   onArea: (area: Area) => void;
   /** Next year and Play, or the ways out of looking back. */
   children: ReactNode;
 };
 
-export function AreaBar({ open, chosen, chosenTitle, onArea, children }: Props) {
-  const marked = chosen && AREA_OF[chosen];
+export function AreaBar({ open, chosen, chosenTitle, plan, onArea, children }: Props) {
+  const made = (area: Area) => [chosen && AREA_OF[chosen] === area && `change chosen: ${chosenTitle}`, area === 'money' && plan].filter(Boolean).join(', ');
   return (
     <div className="areabar">
       <nav className="areabar__areas" aria-label="Your life">
         {AREAS.map((area) => (
-          <button key={area} type="button" className="areabar__area" data-area={area} data-chosen={marked === area || undefined} aria-expanded={open === area}
-            aria-label={marked === area ? `${AREA_NAMES[area]}, change chosen: ${chosenTitle}` : undefined} onClick={() => onArea(area)}>
+          <button key={area} type="button" className="areabar__area" data-area={area} data-chosen={made(area) !== '' || undefined} aria-expanded={open === area}
+            aria-label={made(area) ? `${AREA_NAMES[area]}, ${made(area)}` : undefined} onClick={() => onArea(area)}>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">{SIGNS[area]}</svg>
             <span>{AREA_NAMES[area]}</span>
           </button>

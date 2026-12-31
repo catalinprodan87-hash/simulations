@@ -281,7 +281,7 @@ function Result({ result, q, life, lived, now, own, onWhere }: AndIfProps & { q:
           )}
         </>
       )}
-      <button type="button" className="andif__link" onClick={() => onWhere(whereOf(q, result, life, lived, now, own?.some((r) => r.action !== undefined) ?? false))}>
+      <button type="button" className="andif__link" onClick={() => onWhere(whereOf(q, result, life, lived, now, own !== undefined && (own.some((r) => r.action !== undefined) || Object.keys(life.plans ?? {}).some((y) => Number(y) > now))))}>
         Where does this come from?
       </button>
     </>

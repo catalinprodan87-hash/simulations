@@ -1060,3 +1060,49 @@ describe('2040', () => {
     expect(screen.getByRole('link', { name: 'Compare the futures' })).toHaveAttribute('href', expect.stringContaining(`/sim/${ID}/compare`));
   });
 });
+
+describe('a plan for saving in the game', () => {
+  const well = { pay: 3500, home: 'own' as const, children: [] };
+
+  it('leaves the panel open, marks Money, and is told when looking back', async () => {
+    await live(well, 'abc', { year: 2028 });
+    fireEvent.click(area('Money'));
+    fireEvent.click(await screen.findByRole('radio', { name: /^Half/ }));
+    expect(getSession(ID).life!.plans).toEqual({ 2028: 50 });
+    expect(panel()).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: /^Half/ })).toBeChecked();
+    expect(area('Money')).toHaveAccessibleName('Money, You planned to save half of the money left');
+    press('Next year');
+    expect(panel()).not.toBeInTheDocument();
+    expect(area('Money')).toHaveAccessibleName('Money');
+    press('Look at 2028');
+    fireEvent.click(area('Money'));
+    expect(screen.queryByRole('radio')).not.toBeInTheDocument();
+    expect(within(panel()!).getByText('You planned to save half of the money left.')).toBeInTheDocument();
+  });
+
+  it('is lost with the years when starting again, and says so before', async () => {
+    const life = { character: person(well), seed: 'abc', plans: { 2027: 25, 2029: 0 } } as Life;
+    beginLife(ID, life, FUTURE);
+    updateSession(ID, { life, year: 2031, looking: 2028 });
+    show();
+    await screen.findByRole('group', { name: /Map of/ }, { timeout: 5000 });
+    press('Start again from 2028');
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveTextContent('2029: You planned to save nothing');
+    expect(dialog).not.toHaveTextContent('2027');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Start again from 2028' }));
+    expect(getSession(ID).life!.plans).toEqual({ 2027: 25 });
+  });
+
+  it('2040: counts as a change, stands in the story, and is compared with the life without it', async () => {
+    const life = { character: person({ ...well, matters: ['money', 'work', 'health'] }), seed: 'abc', plans: { 2027: 75 } } as Life;
+    beginLife(ID, life, FUTURE);
+    updateSession(ID, { life, year: 2040, stage: 'end' });
+    show();
+    await screen.findByRole('heading', { name: 'Your story' }, { timeout: 5000 });
+    expect(screen.getByText('You planned to save three quarters of the money left.')).toBeInTheDocument();
+    expect(screen.queryByText(/You changed nothing in this life/)).not.toBeInTheDocument();
+    expect(screen.getAllByText('Without your changes').length).toBeGreaterThan(0);
+  });
+});

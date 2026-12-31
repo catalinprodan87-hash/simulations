@@ -13,7 +13,7 @@ import { liveTo } from '../../life/engine';
 import { PLACE_NAMES } from '../../life/numbers';
 import { againFrom, getSession, lookAt, nextYear, updateSession } from '../../life/session';
 import { beforeYear } from '../../life/choices';
-import type { Choices, LifeView, PersonId } from '../../life/types';
+import type { Choices, Life, LifeView, PersonId } from '../../life/types';
 import { eur, isShort, plain } from '../../life/words';
 import type { Insets } from '../../scene/props';
 import { AskSheet } from '../AskSheet';
@@ -33,7 +33,7 @@ import { Meters } from './Meter';
 import { GoneForGood, NumbersChanged, SaveLife, SaveTrouble } from './SaveLife';
 import { AreaChanges, Suggestions, type SuggestionsProps } from './Suggestions';
 import { YearCard } from './YearCard';
-import { whoYouAre } from './lifeWords';
+import { planLine, whoYouAre } from './lifeWords';
 
 /** What 2026 says of the way on. Where 2026 already holds news (a parent who needs help), only the second sentence. */
 const HOW_IT_GOES = 'Each year you can change something, or just press Play.';
@@ -242,6 +242,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
   useEffect(() => onCover(covered), [covered, onCover]);
 
   const chosen = choices[shown];
+  const plan = life.plans?.[shown];
 
   const startAgain = () => {
     againFrom(simId, shown, lived);
@@ -270,7 +271,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
           <p className="year__who"><Told text={who} speaking={whoRead} /></p>
           {news && <Events record={record} onWhere={inPanel ? onWhere : undefined} names={names} typedAloud={reading.local} speaking={newsRead} />}
           <p><Told text={said} speaking={saidRead} /></p>
-          {year === FIRST_YEAR && Object.keys(choices).length + Object.keys(notes).length > 0 && (
+          {year === FIRST_YEAR && Object.keys(choices).length + Object.keys(notes).length + Object.keys(life.plans ?? {}).length > 0 && (
             <p>Your changes from before come along. Each one waits for its year, and you can still change it then.</p>
           )}
         </>
@@ -286,7 +287,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
     looking !== undefined ? (
       <section aria-labelledby="year-chose">
         <h2 className="game__h2" id="year-chose">What you changed in {shown}</h2>
-        <p>{chosen ? `${actionTitle(chosen, view)}.` : 'Nothing.'}{notes[shown] && <> You wrote: <q>{notes[shown]}</q></>}</p>
+        <p>{chosen ? `${actionTitle(chosen, view)}.` : plan === undefined && 'Nothing.'}{plan !== undefined && ` ${planLine(plan)}`}{notes[shown] && <> You wrote: <q>{notes[shown]}</q></>}</p>
         <p className="game__small">You are looking back, so nothing can be changed here.</p>
       </section>
     ) : client && list({
@@ -386,10 +387,10 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
                 </p>
               </>
             ) : tapped ? (
-              <MapCard opened={tapped} lived={lived} records={records.slice(0, lived.length)} character={life.character} names={names} session={session} simId={simId} sim={sim} future={future} onWhere={onWhere} />
+              <MapCard opened={tapped} lived={lived} records={records.slice(0, lived.length)} character={life.character} names={names} session={session} simId={simId} sim={sim} future={future} ctx={ctx} onWhere={onWhere} />
             ) : area && (
               <AreaPanel key={area} area={area} lived={lived} records={records.slice(0, lived.length)} without={without[shown - FIRST_YEAR].view} character={life.character} names={names} session={session}
-                onWhere={onWhere} onCity={onCity}
+                simId={simId} ctx={ctx} onWhere={onWhere} onCity={onCity}
                 onPerson={(id) => {
                   setRow(id);
                   onPerson(id);
@@ -402,7 +403,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
       </div>
 
       {!only.on && (
-        <AreaBar open={area} chosen={looking === undefined ? chosen : undefined} chosenTitle={chosen && actionTitle(chosen, view)}
+        <AreaBar open={area} chosen={looking === undefined ? chosen : undefined} chosenTitle={chosen && actionTitle(chosen, view)} plan={looking === undefined && plan !== undefined ? planLine(plan).slice(0, -1) : undefined}
           onArea={(a) => (a === area ? close() : onOpen({ area: a }))}>
           {looking !== undefined ? (
             <>
@@ -428,7 +429,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
 
       {asked && (
         <AskSheet what={`Start again from ${shown}`} onGo={startAgain} onClose={() => setAsked(false)}>
-          <Again simId={simId} year={shown} until={year} choices={choices} notes={notes} views={(y) => records[Math.min(y, year) - FIRST_YEAR].view} />
+          <Again simId={simId} year={shown} until={year} choices={choices} plans={life.plans} notes={notes} views={(y) => records[Math.min(y, year) - FIRST_YEAR].view} />
         </AskSheet>
       )}
     </>
@@ -473,14 +474,15 @@ type AgainProps = {
   /** The year being lived. After a replay, choices and notes of later years still wait for theirs. */
   until: Year;
   choices: Choices;
+  plans: Life['plans'];
   notes: Partial<Record<Year, string>>;
   /** The life in a year, or, for a year still to come, as it is now. */
   views: (y: Year) => LifeView;
 };
 
 /** What is lost by starting again: all that was chosen or written from that year on. */
-function Again({ simId, year, until, choices, notes, views }: AgainProps) {
-  const lost = YEARS.filter((y) => y >= year && (choices[y] || notes[y]));
+function Again({ simId, year, until, choices, plans = {}, notes, views }: AgainProps) {
+  const lost = YEARS.filter((y) => y >= year && (choices[y] || plans[y] !== undefined || notes[y]));
   return (
     <>
       <p>Everything after {year} is lived again. The luck of this life stays the same.</p>
@@ -492,7 +494,7 @@ function Again({ simId, year, until, choices, notes, views }: AgainProps) {
           <ul>
             {lost.map((y) => (
               <li key={y}>
-                {y}: {[choices[y] && actionTitle(choices[y], views(y)), notes[y] && `“${notes[y]}”`].filter(Boolean).join(', ')}
+                {y}: {[choices[y] && actionTitle(choices[y], views(y)), plans[y] !== undefined && planLine(plans[y]!).slice(0, -1), notes[y] && `“${notes[y]}”`].filter(Boolean).join(', ')}
                 {y > until && ' (still waiting for its year)'}
               </li>
             ))}

@@ -99,8 +99,9 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
   }, [sim, bundle.life]);
 
   const records = useMemo(() => liveTo(life, ctx, choices, year), [life, ctx, choices, year]);
-  const changed = records.some((r) => r.action);
-  const without = useMemo(() => (changed ? liveTo(life, ctx, {}, year) : records), [changed, life, ctx, year, records]);
+  // A plan for saving is a change like any other once a year has gone by with it.
+  const changed = records.some((r) => r.action) || Object.keys(life.plans ?? {}).some((y) => Number(y) < year);
+  const without = useMemo(() => (changed ? liveTo({ character: life.character, seed: life.seed }, ctx, {}, year) : records), [changed, life, ctx, year, records]);
 
   const [opened, setOpened] = useState<Opened>();
   const [where, setWhere] = useState<WhereAsked>();
@@ -112,9 +113,11 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
   // Read aloud stays on from year to year and on 2040, until the reader leaves the life.
   const aloud = useState(false);
   // Another year has other things on its map, and begins with nothing open. Set while rendering, so that no panel shows a year it was not opened in.
-  const [openedIn, setOpenedIn] = useState({ shown, life, future });
-  if (openedIn.shown !== shown || openedIn.life !== life || openedIn.future !== future) {
-    setOpenedIn({ shown, life, future });
+  // A plan for saving makes another object of the same life, and leaves the panel it was made in open.
+  const { character, seed } = life;
+  const [openedIn, setOpenedIn] = useState({ shown, character, seed, future });
+  if (openedIn.shown !== shown || openedIn.character !== character || openedIn.seed !== seed || openedIn.future !== future) {
+    setOpenedIn({ shown, character, seed, future });
     setOpened(undefined);
   }
 
@@ -140,7 +143,7 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
   const [andIf, setAndIf] = useState<AndIfFill>();
   const onAndIf = useCallback((fill: AndIfFill = {}) => setAndIf(fill), []);
   // It belongs to the life and the year it was opened in.
-  useEffect(() => setAndIf(undefined), [shown, stage, life, future]);
+  useEffect(() => setAndIf(undefined), [shown, stage, character, seed, future]);
   const [sent, setSent] = useState<Shown>();
   // It has been shown: coming back to the page later must not go there again.
   const atHome = typeof opened === 'object' && 'area' in opened && opened.area === 'home';

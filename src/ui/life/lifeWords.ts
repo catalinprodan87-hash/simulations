@@ -267,6 +267,9 @@ export function leftToSave(view: LifeView): { owed: number; rest: number } {
 /** What a plan for saving is called in a sentence: "Your plan is to save half." */
 export const PLAN_WORDS: Record<Exclude<SavePlan, 'usual'>, string> = { 0: 'nothing', 25: 'a quarter', 50: 'half', 75: 'three quarters' };
 
+/** A plan made in a year, as a sentence of its own. */
+export const planLine = (plan: SavePlan) => (plan === 'usual' ? 'You went back to saving as usual, without a plan.' : plan === 0 ? 'You planned to save nothing.' : `You planned to save ${PLAN_WORDS[plan]} of the money left.`);
+
 /** What becomes of the money left in the table above it; nothing when none is left. */
 export function whereItGoes(view: LifeView): string | undefined {
   if (monthTable(view).left < 5) return undefined;
