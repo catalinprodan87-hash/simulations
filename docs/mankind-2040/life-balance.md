@@ -6,9 +6,7 @@ Nothing here is a target. A share that looks odd is a reason to look at a number
 ## Findings
 
 <!-- findings: written by a person, kept by the script -->
-Read on 31 December 2026, for release 4 (costs split, a child by age, a plan for saving).
-
-**Release 4, read on 31 December 2026** (the month split, a child by age, plans for saving, a new job's pay). The tables are counted anew; the findings below this block were written for version 3 and their lives were not followed again by hand.
+Read on 31 December 2026, for release 4 (the month split, a child by age, plans for saving, a new job's pay). The tables are counted anew; the findings below this block were written on 30 December 2026 for version 3 and their lives were not followed again by hand.
 
 - *A plan only ever shows as more money.* In the managed future the middle savings in 2040 are €9,600 with no plan, €19,600 planning a quarter, €30,000 half and €39,600 three quarters. The share who owe money hardly moves (6 or 7%). This follows from `plan.kept` (speculative, 40% in the middle), from the assumption that a larger plan never lowers what someone saves, and from the money not saved going on things the model does not follow, so that giving them up costs nothing here. It is the weakest base for the largest gap in these tables.
 - *A plan to save nothing* leaves savings where they began: one person's ten, fifty and ninety in a hundred are often the same amount.
