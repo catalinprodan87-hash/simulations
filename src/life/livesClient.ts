@@ -2,13 +2,13 @@
  * The 100 lives behind suggestions and the end page. Everything is asked for through this client: it works through the questions
  * one small piece at a time, in a worker, or in the page itself (with a pause after each piece) where a worker is not available.
  */
-import type { FutureId, LifeData, SimulationData, Year } from '../data/schema';
+import type { LifeData, SimulationData, Year } from '../data/schema';
 import { optionsIn } from './actions';
 import { beforeYear, planned } from './choices';
 import type { FromWorker, ToWorker } from './livesWorker';
 import type { ActionId } from './numbers';
 import { answer, best, type Question } from './suggest';
-import type { AndIf, Character, Choices, Hundred, IfResult, Life, LifeContext, Suggestion, Tally } from './types';
+import type { AndIf, Character, Choices, Hundred, IfResult, Life, LifeContext, Suggestion, Tally, WorldId } from './types';
 import { lifeContext } from './world';
 
 export type TriedAction = { tally: Tally; byMatter: Suggestion['byMatter']; change: number; wealth: number };
@@ -19,12 +19,12 @@ export type TriedAction = { tally: Tally; byMatter: Suggestion['byMatter']; chan
  */
 export interface LivesClient {
   /** The best actions for what matters to this person in this year, at most three; empty when none clearly helps more lives than it hurts. */
-  suggest(future: FutureId, life: Life, choices: Choices, year: Year): Promise<Suggestion[]>;
+  suggest(future: WorldId, life: Life, choices: Choices, year: Year): Promise<Suggestion[]>;
   /** One action over 100 lives, also for another future. */
-  tryIn(future: FutureId, life: Life, choices: Choices, year: Year, action: ActionId): Promise<TriedAction>;
+  tryIn(future: WorldId, life: Life, choices: Choices, year: Year, action: ActionId): Promise<TriedAction>;
   /** What follows if this happens, over 100 lives going on from `now`. A question about another moment does not drop it; `suggest` does. */
-  andIf(future: FutureId, life: Life, choices: Choices, now: Year, q: AndIf): Promise<IfResult>;
-  hundred(future: FutureId, character: Character): Promise<Hundred>;
+  andIf(future: WorldId, life: Life, choices: Choices, now: Year, q: AndIf): Promise<IfResult>;
+  hundred(future: WorldId, character: Character): Promise<Hundred>;
   /** Ends the worker and drops what was asked. Asking again starts a new one. */
   dispose(): void;
 }
@@ -46,14 +46,14 @@ const FIRST_ANSWER_MS = 3_000;
 const NEXT_ANSWER_MS = 15_000;
 /** The reader waits this long for the worker to download. After that the page answers until the worker is there. */
 const DOWNLOAD_MS = 3_000;
-/** A whole life in three futures needs under 1,000. */
+/** A whole life in a drawn world and three futures needs under 1,000. */
 const MOST_REMEMBERED = 3000;
 
 const never = <T>() => new Promise<T>(() => {});
 
 export function createLivesClient(sim: SimulationData, life: LifeData): LivesClient {
-  const contexts = new Map<FutureId, LifeContext>();
-  const ctx = (f: FutureId) => {
+  const contexts = new Map<WorldId, LifeContext>();
+  const ctx = (f: WorldId) => {
     let c = contexts.get(f);
     if (!c) contexts.set(f, (c = lifeContext(sim, life, f)));
     return c;
@@ -68,7 +68,7 @@ export function createLivesClient(sim: SimulationData, life: LifeData): LivesCli
   /** The download takes longer than the reader should wait. */
   let late = false;
   let answered = false;
-  let told = new Set<FutureId>();
+  let told = new Set<WorldId>();
   let inPage = typeof Worker === 'undefined';
   let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -186,7 +186,7 @@ export function createLivesClient(sim: SimulationData, life: LifeData): LivesCli
     return { l, earlier, moment: JSON.stringify([l, earlier, year]) };
   }
 
-  const tryOne = (future: FutureId, life: Life, choices: Choices, year: Year, action: ActionId, first: boolean) => {
+  const tryOne = (future: WorldId, life: Life, choices: Choices, year: Year, action: ActionId, first: boolean) => {
     const { l, earlier, moment } = about(life, choices, year);
     return ask({ kind: 'try', future, life: l, choices: earlier, year, action }, `${future} ${action} ${moment}`, moment, first) as Promise<TriedAction>;
   };

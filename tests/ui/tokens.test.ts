@@ -72,7 +72,7 @@ for (const [mode, m] of Object.entries(modes)) {
       }
     });
 
-    for (const n of [1, 2, 3]) {
+    for (const n of [0, 1, 2, 3]) {
       it(`tone ${n} passes`, () => {
         const body = m.tone(n);
         const tone = prop(body, 'tone');

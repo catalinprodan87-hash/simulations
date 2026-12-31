@@ -2,10 +2,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { loadLife, loadPlace, loadSimulation, type LifeBundle } from '../../data/load';
-import { FUTURE_IDS, type FutureId, type SimulationData } from '../../data/schema';
+import { FUTURE_IDS, type SimulationData } from '../../data/schema';
 import { rememberNumbers } from '../../life/saved';
 import { settleNames, useSession } from '../../life/session';
-import type { LifeContext } from '../../life/types';
+import type { LifeContext, WorldId } from '../../life/types';
 import { lifeContext } from '../../life/world';
 import { BackToSim } from '../BackToSim';
 import { LoadError, loadFailure, loadFailureTitle, type LoadFailure } from '../LoadError';
@@ -14,7 +14,7 @@ import { Create } from './Create';
 import { Game } from './Game';
 import { prepareMap } from './MapStage';
 
-export type Loaded = { sim: SimulationData; bundle: LifeBundle; contexts: Record<FutureId, LifeContext> };
+export type Loaded = { sim: SimulationData; bundle: LifeBundle; contexts: Record<WorldId, LifeContext> };
 
 async function load(id: string): Promise<Loaded> {
   const life = loadLife(id);
@@ -22,7 +22,7 @@ async function load(id: string): Promise<Loaded> {
   life.catch(() => {});
   const sim = await loadSimulation(id);
   const bundle = await life;
-  const contexts = Object.fromEntries(FUTURE_IDS.map((f) => [f, lifeContext(sim, bundle.life, f)])) as Record<FutureId, LifeContext>;
+  const contexts = Object.fromEntries([...FUTURE_IDS, 'drawn' as const].map((f) => [f, lifeContext(sim, bundle.life, f)])) as Record<WorldId, LifeContext>;
   // What a saved life is compared with.
   rememberNumbers(id, contexts);
   settleNames(id);

@@ -4,10 +4,10 @@
  * each change is written there. It is never sent anywhere.
  */
 import { useSyncExternalStore } from 'react';
-import { FIRST_YEAR, LAST_YEAR, type FutureId, type Year } from '../data/schema';
+import { FIRST_YEAR, LAST_YEAR, type Year } from '../data/schema';
 import { beforeYear, planIn } from './choices';
 import { changedElsewhere, forgetSaved, isSaving, keepSaving, numbersOf, saveLife, savedSimOf, stopSaving, type Saved } from './saved';
-import type { Character, Choices, Life, LifeView, Names, PersonId, SavePlan } from './types';
+import type { Character, Choices, Life, LifeView, Names, PersonId, SavePlan, WorldId } from './types';
 
 /** Where the reader is: the welcome page, the questions, the choice of a future, a year of the life, or 2040. */
 export type Stage = 'start' | 'questions' | 'futures' | 'year' | 'end';
@@ -20,7 +20,7 @@ export type LifeSession = {
   draft: Partial<Character>;
   /** Set when the life begins. */
   life?: Life;
-  future?: FutureId;
+  future?: WorldId;
   /** The year being lived: the furthest one reached. */
   year: Year;
   /** An earlier year being looked at, read-only. */
@@ -132,7 +132,7 @@ function withPlans({ plans: _before, ...life }: Life, plans: Life['plans'] = {})
 }
 
 /** Start living: the same life can begin again in another future, without the choices and plans it had. */
-export function beginLife(simId: string, life: Life, future: FutureId): void {
+export function beginLife(simId: string, life: Life, future: WorldId): void {
   // A new life is never written over a saved one unless the reader asks again.
   stopSaving(simId);
   updateSession(simId, { stage: 'year', life: withPlans(life), future, draft: life.character, year: FIRST_YEAR, looking: undefined, choices: {}, notes: {}, names: {}, saveFailed: undefined, savedElsewhere: undefined, from: undefined, named: undefined });
@@ -148,8 +148,8 @@ const from2026 = ({ partner, children, parents }: Character): PersonId[] => [
   ...(partner ? ['partner1' as const] : []), ...children.map((_, k): PersonId => `child${k + 1}`), ...(['mother', 'father'] as const).filter((who) => parents?.[who] !== undefined),
 ];
 
-/** Live again from 2026 with the same choices, plans for saving and own words, in another future or with other luck. Each choice counts when its year comes. */
-export function replayLife(simId: string, life: Life, future: FutureId): void {
+/** Live again from 2026 with the same choices, plans for saving and own words, in another future, another drawn world or with other luck. Each choice counts when its year comes. */
+export function replayLife(simId: string, life: Life, future: WorldId): void {
   updateSession(simId, { names: namesFor(getSession(simId).names, from2026(life.character)), stage: 'year', life, future, year: FIRST_YEAR, looking: undefined, from: undefined });
 }
 
@@ -194,6 +194,6 @@ const subscribe = (l: () => void) => {
 export const useSession = (simId: string): LifeSession => useSyncExternalStore(subscribe, () => getSession(simId));
 
 /** The future and year of the life in memory, or null: for "Back to my life". */
-export function lifeInProgress(s: LifeSession): { future: FutureId; year: Year } | null {
+export function lifeInProgress(s: LifeSession): { future: WorldId; year: Year } | null {
   return s.life && s.future && (s.stage === 'year' || s.stage === 'end') ? { future: s.future, year: s.year } : null;
 }

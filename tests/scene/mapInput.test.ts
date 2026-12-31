@@ -46,6 +46,21 @@ describe('mood', () => {
   });
 });
 
+describe('a drawn world', () => {
+  it('has its own air and energy, and only the news and objects told in it', () => {
+    const { headlines } = sim.futures.managed;
+    const told = things.filter((d) => d.future === 'managed' && d.kind === 'bus');
+    const drawn = { value: (id: string) => (id === 'airQualityPm25' ? 15 : id === 'energyPriceIndex' ? 200 : undefined), news: headlines.filter((h) => h.year === 2039), things: told };
+    const of = (year: number, d = drawn) => mapInput({ sim, things, tone: 0, future: 'fractured', drawn: d, view: aView({ year }) });
+    expect(of(2032).tone).toBe(0);
+    expect(of(2032).mood).toMatchObject({ haze: 0.5, lit: litFrom(200), blackout: false, heat: false });
+    // An object belongs to the future whose news it is, also when another one is told by now.
+    expect(of(2032).things.map((t) => [t.kind, t.isNew, t.headline.year])).toEqual([['bus', true, 2032]]);
+    expect(of(2039).mood).toMatchObject({ heat: true, blackout: true });
+    expect(of(2039, { ...drawn, news: [] }).mood).toMatchObject({ heat: false, blackout: false });
+  });
+});
+
 describe('objects', () => {
   it('carry their news item and are new only in their first year', () => {
     const [bus] = at('managed', 2032).things.filter((t) => t.kind === 'bus');

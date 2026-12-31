@@ -1,13 +1,15 @@
 /* "Where does this come from?": every number behind a sentence, a meter or a suggestion, with its label and its source or assumption. */
 import { Fragment } from 'react';
 import { assumptionText, getIndicator } from '../../data/query';
-import type { FutureId, SimulationData, Year } from '../../data/schema';
-import type { LifeNumbers, Ref } from '../../life/types';
+import { FIRST_YEAR, type FutureId, type SimulationData, type Year } from '../../data/schema';
+import type { LifeNumbers, Ref, WorldId } from '../../life/types';
+import { worldValue, type DrawnWorld } from '../../life/worldNews';
 import { ConfidenceChip } from '../ConfidenceChip';
 import { LifeNumberRow } from '../LifeNumberRow';
 import { Sheet } from '../Sheet';
 import { NoteWithSources, SourceLink } from '../SourceLink';
 import { LEVEL_NAMES, withUnit } from '../labels';
+import { sharesInWords } from '../worldName';
 
 export type WhereAsked = {
   /** The sentence, meter or suggestion asked about. */
@@ -19,15 +21,17 @@ export type WhereAsked = {
   everyFuture?: boolean;
 };
 
-type Props = WhereAsked & { sim: SimulationData; numbers: LifeNumbers; /** Left out before a future is chosen: 2026 is the same in all of them. */ future?: FutureId; year: Year; onClose: () => void };
+type Props = WhereAsked & { sim: SimulationData; numbers: LifeNumbers; /** Left out before a future is chosen: 2026 is the same in all of them. */ future?: WorldId; /** The world of a drawn life. */ drawn?: DrawnWorld; year: Year; onClose: () => void };
 
 const keyOf = (r: Ref) => ('number' in r ? r.number : `${r.level}/${r.indicator}`);
 
-export function Where({ title, refs, lines = [], everyFuture, sim, numbers, future, year, onClose }: Props) {
+export function Where({ title, refs, lines = [], everyFuture, sim, numbers, future, drawn, year, onClose }: Props) {
   const once = refs.filter((r, i) => refs.findIndex((x) => keyOf(x) === keyOf(r)) === i);
-  const own = once.flatMap((r) => ('number' in r && numbers[r.number] ? [numbers[r.number]] : []));
+  const about = once.flatMap((r) => ('number' in r && numbers[r.number] ? [numbers[r.number]] : []));
   const city = once.flatMap((r) => ('indicator' in r ? [r] : []));
-  const futures = everyFuture ? sim.manifest.futures.map((f) => f.id) : [future ?? sim.manifest.futures[0].id];
+  // In 2026 a drawn world is what the others are: today.
+  const own = drawn && !everyFuture && year > FIRST_YEAR ? drawn : undefined;
+  const futures = everyFuture ? sim.manifest.futures.map((f) => f.id) : [future === undefined || future === 'drawn' ? sim.manifest.futures[0].id : future];
   return (
     <Sheet title="Where does this come from?" onClose={onClose}>
       <div className="where">
@@ -37,15 +41,21 @@ export function Where({ title, refs, lines = [], everyFuture, sim, numbers, futu
           <>
             <h4 className="where__sub">The city in {year}</h4>
             <ul className="lifenum__list where__list" role="list">
-              {city.map((r) => <CityNumber key={keyOf(r)} sim={sim} futures={futures} named={everyFuture || future !== undefined} year={year} {...r} />)}
+              {city.map((r) => own ? <DrawnNumber key={keyOf(r)} sim={sim} drawn={own} year={year} {...r} /> : <CityNumber key={keyOf(r)} sim={sim} futures={futures} named={everyFuture || (future !== undefined && future !== 'drawn')} year={year} {...r} />)}
             </ul>
+            {own && (
+              <p className="lifenum__meta">
+                This world is drawn. In {year} its numbers are a mix of the three written futures: {sharesInWords(sim.manifest.futures, own.path.weights[year - FIRST_YEAR])}.
+                What recessions and energy crises do to unemployment, output per person and energy prices comes on top.
+              </p>
+            )}
           </>
         )}
-        {own.length > 0 && (
+        {about.length > 0 && (
           <>
             <h4 className="where__sub">Numbers about people</h4>
             <ul className="lifenum__list where__list" role="list">
-              {own.map((n) => <LifeNumberRow key={n.id} data={sim} n={n} />)}
+              {about.map((n) => <LifeNumberRow key={n.id} data={sim} n={n} />)}
             </ul>
           </>
         )}
@@ -79,6 +89,37 @@ function CityNumber({ sim, futures, named, year, indicator, level }: CityProps) 
           </Fragment>
         );
       })}
+    </li>
+  );
+}
+
+/** As finely as the three futures give it: a mix has no more digits than what it is made of. */
+function asFineAs(value: number, points: number[]): number {
+  let step = 100_000;
+  while (step > 0.001 && points.some((p) => Math.abs(p / step - Math.round(p / step)) > 1e-6)) step /= 10;
+  return Number((Math.round(value / step) * step).toFixed(3));
+}
+
+/** The same in a drawn world: its own value, and those it is a mix of. */
+function DrawnNumber({ sim, drawn, year, indicator, level }: Pick<CityProps, 'sim' | 'year' | 'indicator' | 'level'> & { drawn: DrawnWorld }) {
+  const def = sim.manifest.indicators.find((i) => i.id === indicator);
+  const value = worldValue(sim, drawn, level, indicator, year);
+  const written = sim.manifest.futures.flatMap((f) => {
+    const point = getIndicator(sim, f.id, level, indicator, year);
+    return point ? [{ name: f.shortTitle, value: point.value }] : [];
+  });
+  const each = written.map((w) => `${w.name} ${withUnit(w.value, def?.unit ?? '')}`);
+  return (
+    <li className="lifenum__row">
+      <p className="lifenum__what">{def?.label ?? indicator}, {LEVEL_NAMES[level]}</p>
+      {value === undefined ? <p className="lifenum__meta">No data for {year}.</p> : (
+        <>
+          <p>
+            <strong className="lifenum__value">{withUnit(asFineAs(value, written.map((w) => w.value)), def?.unit ?? '')}</strong> <ConfidenceChip confidence="speculative" />
+          </p>
+          <p className="lifenum__meta">{year}, in this drawn world. In the three written futures: {each.join('; ')}.</p>
+        </>
+      )}
     </li>
   );
 }

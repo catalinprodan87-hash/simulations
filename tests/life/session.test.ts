@@ -30,6 +30,20 @@ describe('the life in memory', () => {
     expect(lifeInProgress(getSession('mini'))).toEqual({ future: 'managed', year: 2026 });
   });
 
+  it('lives again in another drawn world with the same luck, and a new life has the world of its seed', () => {
+    beginLife('mini', life, 'drawn');
+    expect(lifeInProgress(getSession('mini'))).toEqual({ future: 'drawn', year: 2026 });
+    updateSession('mini', { choices: { 2027: 'course' } });
+    setPlan('mini', 2026, 50);
+    replayLife('mini', { ...getSession('mini').life!, world: 'w2' }, 'drawn');
+    expect(getSession('mini')).toMatchObject({ future: 'drawn', choices: { 2027: 'course' }, life: { seed: 'x', world: 'w2', plans: { 2026: 50 } } });
+    // A plan and going back leave it the world it has.
+    setPlan('mini', 2026, 0);
+    expect(getSession('mini').life!.world).toBe('w2');
+    againFrom('mini', 2026, []);
+    expect(getSession('mini').life).toEqual({ ...life, world: 'w2' });
+  });
+
   it('tells screens about changes', () => {
     const { result } = renderHook(() => useSession('mini'));
     act(() => updateSession('mini', { question: 2 }));

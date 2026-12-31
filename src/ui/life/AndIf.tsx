@@ -4,12 +4,13 @@
  * Nothing here changes the life.
  */
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { FIRST_YEAR, LAST_YEAR, YEARS, type FutureId, type SimulationData, type Year } from '../../data/schema';
+import { FIRST_YEAR, LAST_YEAR, YEARS, type SimulationData, type Year } from '../../data/schema';
+import { unchanged } from '../../life/choices';
 import { LITTLE, ifInLife, whyNotIf } from '../../life/engine';
 import type { LivesClient } from '../../life/livesClient';
 import { MATTER_LABELS, describe } from '../../life/meters';
 import type { LifeNumberId } from '../../life/numbers';
-import { IF_EVENTS, type AndIf, type Choices, type IfEvent, type IfResult, type Life, type LifeContext, type LifeView, type Matter, type Names, type PersonId, type Ref, type Tally, type YearRecord } from '../../life/types';
+import { IF_EVENTS, type AndIf, type Choices, type IfEvent, type IfResult, type Life, type LifeContext, type LifeView, type Matter, type Names, type PersonId, type Ref, type Tally, type WorldId, type YearRecord } from '../../life/types';
 import { namesOf } from '../../life/peopleWords';
 import { numbers } from '../../life/words';
 import { useStill } from '../../scene/media';
@@ -58,9 +59,9 @@ export type AndIfFill = { event?: IfEvent; year?: number };
 export type AndIfProps = {
   sim: SimulationData;
   client: LivesClient;
-  contexts: Record<FutureId, LifeContext>;
+  contexts: Record<WorldId, LifeContext>;
   life: Life;
-  future: FutureId;
+  future: WorldId;
   choices: Choices;
   /** The year the 100 lives go on from: the one being lived, or 2026 from the 2040 page. */
   now: Year;
@@ -79,7 +80,7 @@ export type AndIfProps = {
 const changedIn = (own: YearRecord[] | undefined, life: Life) => own !== undefined && (own.some((r) => r.action !== undefined) || Object.keys(life.plans ?? {}).length > 0);
 const useStart = (life: Life, own: YearRecord[] | undefined) => {
   const without = own !== undefined;
-  return useMemo<Life>(() => (without ? { character: life.character, seed: life.seed } : life), [life, without]);
+  return useMemo<Life>(() => (without ? unchanged(life) : life), [life, without]);
 };
 
 export function AndIfView(props: AndIfProps) {

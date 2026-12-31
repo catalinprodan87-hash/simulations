@@ -5,7 +5,7 @@ import { FUTURE_IDS, type FutureId, type SimulationData, type Year } from '../..
 import { liveTo } from '../../../src/life/engine';
 import { createLivesClient, type LivesClient, type TriedAction } from '../../../src/life/livesClient';
 import { beforeYear } from '../../../src/life/choices';
-import type { Choices, LifeContext, Suggestion, Tally } from '../../../src/life/types';
+import type { Choices, LifeContext, WorldId, Suggestion, Tally } from '../../../src/life/types';
 import { wealthLine } from '../../../src/ui/life/ChangeCard';
 import { AREAS, AREA_OF, type Area } from '../../../src/life/areas';
 import { actionTitle, optionsIn } from '../../../src/life/actions';
@@ -16,7 +16,7 @@ import { person, testContext, testLifeData, testSim } from '../../life/testNumbe
 import { makeData } from '../makeData';
 
 const sim = { ...testSim, manifest: makeData().manifest } as SimulationData;
-const contexts = Object.fromEntries(FUTURE_IDS.map((f) => [f, testContext(f)])) as Record<FutureId, LifeContext>;
+const contexts = Object.fromEntries(FUTURE_IDS.map((f) => [f, testContext(f)])) as Record<WorldId, LifeContext>;
 const life = { character: person({ matters: ['money', 'work'] }), seed: 'x' };
 const titleOf = (f: FutureId) => sim.manifest.futures.find((x) => x.id === f)!.title;
 

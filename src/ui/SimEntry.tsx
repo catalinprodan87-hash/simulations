@@ -8,6 +8,7 @@ import './SimEntry.css';
 import { ConfidenceChip } from './ConfidenceChip';
 import { CONFIDENCE_LABELS } from './labels';
 import { futureTone } from './tone';
+import { worldName } from './worldName';
 import { useIsPhone } from './media';
 import { NewLifeSheet } from './NewLifeSheet';
 import { SavedLife } from './SavedLife';
@@ -37,7 +38,7 @@ function LifeEntry({ id, futures }: { id: string; futures: SimulationData['manif
         )}
         <span id="live-text" className="entry__live-text">
           {life
-            ? `You are in ${life.year}, in ${futures.find((f) => f.id === life.future)?.title ?? life.future}.`
+            ? `You are in ${life.year}, in ${worldName(futures, life.future)}.`
             : `Create a character, choose a future, and live ${FIRST_YEAR} to ${LAST_YEAR} in Bucharest, year by year. Change things, or just watch.`}
         </span>
         {/* One mark for each year of the life; the years already lived are filled. */}

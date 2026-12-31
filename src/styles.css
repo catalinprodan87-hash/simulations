@@ -58,6 +58,13 @@
   --tone-lit: color-mix(in srgb, var(--tone) 22%, var(--surface));
 }
 
+/* A drawn world is none of the three: grey. */
+[data-tone='0'] {
+  --tone: #5d5a6b;
+  --tone-fill: #5d5a6b;
+  --tone-year: #5d5a6b;
+}
+
 [data-tone='1'] {
   --tone: #4246d8;
   --tone-fill: #4246d8;
@@ -89,6 +96,11 @@
 
   [data-tone] {
     --tone-lit: color-mix(in srgb, var(--tone) 28%, var(--surface));
+  }
+
+  [data-tone='0'] {
+    --tone: #c2bfd0;
+    --tone-year: #7b7890;
   }
 
   [data-tone='1'] {

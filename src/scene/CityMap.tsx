@@ -160,7 +160,7 @@ export function CityMap({ city, year, future, tone, home, abroad = false, withou
           </ul>
           {news.length > 0 && (
             <>
-              <p className="citymap__head" id={`${id}-news`}>Opened since 2026, as in the news of this future</p>
+              <p className="citymap__head" id={`${id}-news`}>Opened since 2026, as in the news of this world</p>
               <ul role="list" aria-labelledby={`${id}-news`}>
                 {news.map((n) => <li key={n.headline}><b>{n.year}</b>{' '}<span>{n.headline}</span></li>)}
               </ul>

@@ -39,7 +39,7 @@ export type CityMapProps = {
   /** Metro lines are drawn from the year they open in this future; those opening in this very year are marked as new. */
   year: Year;
   future: FutureId;
-  tone: 1 | 2 | 3;
+  tone: 0 | 1 | 2 | 3;
   /** The neighbourhood of the home. */
   home: PlaceId;
   /** Lives abroad: the home is then the one left behind. */
