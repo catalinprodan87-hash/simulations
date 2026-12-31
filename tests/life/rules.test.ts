@@ -363,9 +363,9 @@ describe('free time and habits', () => {
   });
 
   it('family evenings, a club and exercise go on for as long as people keep them up', () => {
-    const over = { 'act.together.keepsUp': 60, 'act.club.keepsUp': 60, 'act.sport.keepsUp': 60, 'act.habit.keepsLater': 80 };
+    const ctx = calm({ 'act.together.keepsUp': 60, 'act.club.keepsUp': 60, 'act.sport.keepsUp': 60, 'act.habit.keepsLater': 80 });
     for (const [id, stop] of [['together', 'keeping'], ['club', 'going to'], ['sport', 'running']] as const) {
-      const lives = seeds(1500).map((seed) => live({}, calm(over), { 2026: id }, 2029, seed));
+      const lives = seeds(1500).map((seed) => live({}, ctx, { 2026: id }, 2029, seed));
       const kept = lives.filter((l) => l[1].action!.result === 'worked');
       near(kept.length, 1500, 0.6);
       const stopsIn = (y: number) => kept.filter((l) => l[y].events.some((e) => e.text.startsWith(`You stop ${stop}`)));
