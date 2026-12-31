@@ -1,5 +1,5 @@
 /*
- * The start of a life: the welcome page, the questions one at a time, and the choice of a future. Everything answered
+ * The start of a life: the welcome page, the questions one at a time in six chapters, and the choice of a future. Everything answered
  * lives in the session, so leaving (also with the browser's Back button) and coming back loses nothing.
  */
 import { useEffect, useRef, type RefObject } from 'react';
@@ -12,15 +12,23 @@ import { YEARS } from '../../data/schema';
 import { SavedLife } from '../SavedLife';
 import { QuestionScreen } from './QuestionScreen';
 import { FutureChoice } from './FutureChoice';
-import { QUESTIONS, answered, asked, toCharacter, type Draft, type QuestionId } from './questions';
+import { ChapterPage } from './ChapterPage';
+import { CHAPTERS, QUESTIONS, STEPS, answered, asked, chapterOf, steps, toCharacter, withChapter, withoutChapter, type Draft, type QuestionId, type StepId } from './questions';
 import { randomCharacter } from './randomCharacter';
 import './Create.css';
 
 export { QUESTIONS } from './questions';
 export { randomCharacter } from './randomCharacter';
 
-const indexOf = (id: QuestionId) => QUESTIONS.findIndex((q) => q.id === id);
-const firstOpen = (d: Draft): QuestionId => asked(d).find((q) => !answered(d, q.id))?.id ?? 'matters';
+const indexOf = (id: StepId) => STEPS.indexOf(id);
+/** The first question without an answer; a chapter that has not been started begins with its own page. */
+function firstOpen(d: Draft): StepId {
+  const open = asked(d).find((q) => !answered(d, q.id))?.id;
+  if (!open || open === 'matters') return 'matters';
+  const chapter = chapterOf(open)!;
+  const first = asked(d).find((q) => chapterOf(q.id) === chapter)!.id;
+  return first === open && !d.matters ? chapter.id : open;
+}
 
 type Props = {
   simId: string;
@@ -44,12 +52,10 @@ export function Create({ simId, sim, ctx }: Props) {
   }, [screen]);
 
   // A list of what matters, even an empty one, records that the last question has been seen.
-  const goTo = (id: QuestionId, draft: Draft = s.draft) =>
-    updateSession(simId, {
-      stage: 'questions',
-      question: indexOf(id),
-      draft: id === 'matters' ? { ...draft, matters: draft.matters ?? [] } : draft,
-    });
+  const goTo = (id: StepId, draft: Draft = s.draft) => {
+    const { editing: _editing, ...seen } = draft;
+    updateSession(simId, { stage: 'questions', question: indexOf(id), draft: id === 'matters' ? { ...seen, matters: draft.matters ?? [] } : draft });
+  };
 
   if (s.stage === 'start') {
     return (
@@ -58,7 +64,7 @@ export function Create({ simId, sim, ctx }: Props) {
         simId={simId}
         heading={heading}
         hasDraft={Object.keys(s.draft).length > 0}
-        onCreate={() => goTo('gender', {})}
+        onCreate={() => goTo('you', {})}
         onSurprise={() => goTo('matters', { ...randomCharacter(ctx), surprised: true })}
         onContinue={() => goTo(firstOpen(s.draft))}
       />
@@ -66,29 +72,57 @@ export function Create({ simId, sim, ctx }: Props) {
   }
 
   if (s.stage === 'questions') {
-    const list = asked(s.draft);
-    const at = Math.max(0, list.findIndex((q) => indexOf(q.id) >= s.question));
-    const question = list[at];
+    const draft: Draft = s.draft;
+    const list = steps(draft);
+    const at = Math.max(0, list.findIndex((id) => indexOf(id) >= s.question));
+    const id = list[at];
+    const after = (d: Draft): StepId => steps(d).find((step) => indexOf(step) > indexOf(id)) ?? 'matters';
+    const onBack = () => {
+      const { editing } = draft;
+      if (editing === id) return goTo('matters');
+      if (at === 0) return updateSession(simId, { stage: 'start' });
+      const before = list[at - 1];
+      // A question that a changed answer brought along leads back to that answer.
+      const near = !editing || (chapterOf(before) === chapterOf(editing) && indexOf(before) >= indexOf(editing));
+      goTo(near ? before : editing);
+    };
+    // Someone who has been to the last question is changing one answer: go back there, unless more is now needed.
+    const onward = (d: Draft) => goTo(d.matters ? firstOpen(d) : after(d), d);
+
+    const page = CHAPTERS.find((c) => c.id === id);
+    if (page) {
+      return (
+        <ChapterPage
+          key={id}
+          chapter={page}
+          draft={draft}
+          heading={heading}
+          onStart={() => {
+            const whole = withChapter(draft, page.id);
+            goTo(after(whole), whole);
+          }}
+          onSkip={() => onward(withoutChapter(draft, page.id))}
+          onBack={onBack}
+        />
+      );
+    }
+    const question = QUESTIONS.find((q) => q.id === id)!;
+    const chapter = asked(draft).filter((q) => chapterOf(q.id) === chapterOf(question.id));
     return (
       <QuestionScreen
-        key={question.id}
+        key={id}
         sim={sim}
         ctx={ctx}
         question={question}
-        number={at + 1}
-        total={list.length}
-        draft={s.draft}
+        number={chapter.indexOf(question) + 1}
+        total={chapter.length}
+        draft={draft}
         heading={heading}
-        onDraft={(draft) => updateSession(simId, { draft })}
-        onAnswer={(draft) => {
-          // Someone who has been to the last question is changing one answer: go back there, unless more is now needed.
-          const after = asked(draft);
-          const next = draft.matters ? firstOpen(draft) : after[after.findIndex((q) => q.id === question.id) + 1].id;
-          goTo(next, draft);
-        }}
-        onChange={(id) => goTo(id)}
-        onDone={() => (toCharacter(s.draft) ? updateSession(simId, { stage: 'futures' }) : goTo(firstOpen(s.draft)))}
-        onBack={() => (at === 0 ? updateSession(simId, { stage: 'start' }) : goTo(list[at - 1].id))}
+        onDraft={(d) => updateSession(simId, { draft: d })}
+        onAnswer={onward}
+        onChange={(changed: QuestionId) => goTo(changed, { ...draft, editing: changed })}
+        onDone={() => (toCharacter(draft) ? updateSession(simId, { stage: 'futures' }) : goTo(firstOpen(draft)))}
+        onBack={onBack}
       />
     );
   }
@@ -162,7 +196,11 @@ function Welcome({ sim, simId, heading, hasDraft, onCreate, onSurprise, onContin
           This is a possible life, not a prediction or advice. Good choices can end badly and bad ones well, as often as the
           data says.
         </p>
-        <p>You choose where you live from six neighbourhoods, one in each sector.</p>
+        <p>You answer questions in six short chapters, and can skip most of them. You choose where you live from six neighbourhoods, one in each sector.</p>
+        <p>
+          You are not asked about ethnicity, religion or politics. The odds in the game therefore do not know about them, and what
+          discrimination does to a life is missing.
+        </p>
         <p>Nothing you enter is sent anywhere. It is gone when you close or reload the page, unless you choose to save the life on this device.</p>
       </div>
     </main>

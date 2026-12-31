@@ -1,0 +1,98 @@
+/** "Surprise me": the new answers come out as often as the shares in the numbers say. */
+import { FACTORS, shareId, type Factor, type ShareId } from '../../../src/life/factors';
+import type { Character, LifeContext } from '../../../src/life/types';
+import { drawLevel, drawStart } from '../../../src/ui/life/drawStart';
+import { randomCharacter } from '../../../src/ui/life/randomCharacter';
+import { START_OPTIONS } from '../../../src/ui/life/questions';
+import { realContext } from './realNumbers';
+
+function seeded(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Shares that differ from each other everywhere, so that a wrong group shows. They are for this test only. */
+const real = realContext();
+const ctx: LifeContext = { ...real, numbers: { ...real.numbers } };
+(Object.keys(FACTORS) as Factor[]).forEach((f, i) => {
+  const ids = Object.keys(real.numbers).filter((id) => id.startsWith(`share.${f}.`)) as ShareId[];
+  ids.forEach((id, k) => {
+    const mid = 6 + ((i * 7 + k * 11) % 37);
+    ctx.numbers[id] = { ...real.numbers[id], low: mid, mid, high: mid };
+  });
+});
+
+const N = 20_000;
+const person: Omit<Character, 'start' | 'matters'> = { gender: 'woman', age: 40, work: 'office', pay: 1500, partner: true, partnerPay: 1000, children: [8, 3, 12], place: 'titan', home: 'rent', savings: 0 };
+const share = (f: Factor, level: string, group = '') => {
+  const of = (l: string) => ctx.numbers[shareId(f, l, group)].mid;
+  const others = FACTORS[f].levels.slice(1) as readonly string[];
+  return (others.includes(level) ? of(level) : 100 - others.reduce((sum, l) => sum + of(l), 0)) / 100;
+};
+
+describe('the answers of someone made up', () => {
+  const random = seeded(5);
+  const lives = Array.from({ length: N }, () => drawStart(ctx, person, random));
+  const near = (list: typeof lives, is: (s: (typeof lives)[number]) => boolean, expected: number, what: string) => {
+    const got = list.filter(is).length / list.length;
+    // Four standard errors: one run in 16,000 would be further off by chance.
+    expect(Math.abs(got - expected), `${what}: ${got} for ${expected}`).toBeLessThan(4 * Math.sqrt((expected * (1 - expected)) / list.length));
+  };
+
+  it('have the shares of 20,000: education by age, the rest by education, gender or age', () => {
+    for (const edu of FACTORS.education.levels) {
+      near(lives, (s) => s.education === edu, share('education', edu, '.35to54'), `education ${edu}`);
+      const those = lives.filter((s) => s.education === edu);
+      for (const f of ['contract', 'sport', 'sleep', 'mood', 'lonely', 'childhood'] as const) {
+        for (const l of FACTORS[f].levels) near(those, (s) => s[f] === l, share(f, l, `.${edu}`), `${f} ${l} ${edu}`);
+      }
+      for (const f of ['smoking', 'alcohol'] as const) for (const l of FACTORS[f].levels) near(those, (s) => s[f] === l, share(f, l, `.woman.${edu}`), `${f} ${l} ${edu}`);
+      near(those, (s) => s.debts! > 0, share('debts', 'yes', `.${edu}`), `debts ${edu}`);
+      near(those, (s) => s.school![0] === 'badly', share('school', 'badly', `.${edu}`), `school ${edu}`);
+      near(lives.filter((s) => s.partnerEducation === edu), (s) => s.partnerContract === 'self', share('contract', 'self', `.${edu}`), `partner ${edu}`);
+    }
+    near(lives, (s) => s.married === 'no', share('married', 'no'), 'married');
+    near(lives, (s) => s.closeness === 'tense', share('closeness', 'tense'), 'closeness');
+  });
+
+  it('have whole years inside the band that was drawn', () => {
+    // Together they were both at least 14; the usual partner of this woman is older than she is.
+    const bands = { tenure: { under1: [0, 0], '1to4': [1, 4], '5plus': [5, 24] }, together: { under5: [0, 4], '5to14': [5, 14], '15plus': [15, 26] } } as const;
+    for (const f of ['tenure', 'together'] as const) {
+      for (const [l, [from, to]] of Object.entries(bands[f])) {
+        const inside = (years: number | undefined) => years! >= from && years! <= to;
+        near(lives, (s) => inside(s[f]), share(f, l, '.35to54'), `${f} ${l}`);
+        // Each year of the band comes up.
+        expect(new Set(lives.map((s) => s[f]).filter(inside)).size, `${f} ${l}`).toBe(to - from + 1);
+      }
+    }
+    expect(lives.every((s) => Number.isInteger(s.tenure) && s.tenure! <= 24 && Number.isInteger(s.together) && s.together! <= 26)).toBe(true);
+  });
+
+  it('tell nothing that does not apply, and never a number of years that cannot be', () => {
+    const one = drawStart(ctx, { ...person, work: 'retired', partner: false, partnerPay: 0, children: [4] }, random);
+    expect(Object.keys(one).sort()).toEqual(['alcohol', 'childhood', 'debts', 'education', 'help', 'lonely', 'mood', 'sleep', 'smoking', 'sport']);
+    expect(lives.every((s) => s.school!.length === 3 && s.school![1] === null && s.school![0] !== null)).toBe(true);
+    const owed = START_OPTIONS.debts.map((o) => o.value) as number[];
+    expect(lives.every((s) => owed.includes(s.debts!))).toBe(true);
+    for (let i = 0; i < 500; i++) {
+      const young = drawStart(ctx, { ...person, age: 18 }, random);
+      expect(young.tenure! <= 2 && young.together! <= 4).toBe(true);
+    }
+  });
+
+  it('count another gender as the average of women and men', () => {
+    const of = (gender: Character['gender']) => Array.from({ length: N }, () => drawLevel(ctx, 'smoking', { gender, age: 40, education: 'high' }, random)).filter((l) => l === 'daily').length / N;
+    const middle = (share('smoking', 'daily', '.woman.high') + share('smoking', 'daily', '.man.high')) / 2;
+    expect(Math.abs(of('other') - middle)).toBeLessThan(0.015);
+  });
+
+  it('stand in the character, with the real numbers too', () => {
+    for (let i = 0; i < 200; i++) expect(randomCharacter(real, random).start!.education).toBeDefined();
+  });
+});

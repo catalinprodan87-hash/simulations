@@ -5,7 +5,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { doubleText, expectContrast, expectHeadingsInOrder, expectNoHorizontalScroll, expectNoTextCutOff, expectTouchTargets, snapshot, watchErrors } from './checks';
 import { useTestLife } from './life-data';
-import { areaButton, live, openArea, panel, suggested, without3d } from './life-session';
+import { START, SKIP, areaButton, live, openArea, openStep, panel, suggested, without3d } from './life-session';
 import { useRealFonts } from './realFonts';
 
 const year = (page: Page) => page.locator('.hud__year');
@@ -45,23 +45,30 @@ test('by keyboard: a partner, a child and parents; a name for the child, on the 
   await page.goto('./#/sim/mankind-2040/you');
   const go = (name: string | RegExp) => press(page, button(page, name));
   await go('Create your character');
+  await go(START);
   await go('Woman');
   await type(page, page.getByRole('spinbutton'), '36');
   await page.keyboard.press('Enter');
+  await go(/^Titan/);
+  await go('I rent');
+  await press(page, page.getByRole('group', { name: 'What is your rent each month?' }).getByRole('button').nth(1));
+  await go(SKIP);
   await go('Office');
+  await go(SKIP);
   await go('€1,200 to €1,800');
+  await go('€2,000 to €10,000');
+  await go(START);
+  await go('No');
+  for (let i = 0; i < 6; i++) await go('Skip');
+  await go(START);
   await go('Partner and children');
   await expect(page.getByRole('heading', { level: 1, name: 'How old is your partner?' })).toBeFocused();
   await type(page, page.getByRole('spinbutton'), '38');
   await page.keyboard.press('Enter');
   await go('€800 to €1,200');
+  for (let i = 0; i < 6; i++) await go('Skip');
   await type(page, page.getByRole('spinbutton'), '5');
   await page.keyboard.press('Enter');
-  await go(/^Titan/);
-  await go('I rent');
-  await press(page, page.getByRole('group', { name: 'What is your rent each month?' }).getByRole('button').nth(1));
-  await go('€2,000 to €10,000');
-  await go('No');
 
   await expect(page.getByRole('heading', { level: 1, name: 'Are your parents living?' })).toBeFocused();
   await press(page, parent(page, 'mother').getByRole('button', { name: 'Living', exact: true }), 'Space');
@@ -71,6 +78,7 @@ test('by keyboard: a partner, a child and parents; a name for the child, on the 
   await expectNoHorizontalScroll(page);
   await snapshot(page, info, 'people-parents');
   await go('Continue');
+  await go(SKIP);
   await expect(page.getByRole('region', { name: 'This is you' })).toContainText('Your partner is 38.');
   await expect(page.getByRole('region', { name: 'This is you' })).toContainText('Your mother is living, aged 68. Your father is not living.');
   await go('Money');
@@ -144,15 +152,11 @@ test('320 px with text at double size: the questions, the list and a card', asyn
   const errors = watchErrors(page);
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('./#/sim/mankind-2040/you');
-  const ask = async (question: number) => {
-    await page.evaluate(async (question) => {
-      const s = await import(/* @vite-ignore */ '/simulations/src/life/session.ts' as string);
-      s.updateSession('mankind-2040', { stage: 'questions', question, draft: { gender: 'woman', age: 36, work: 'office', pay: 1500, partner: true, partnerPay: 1000, children: [5], place: 'titan', home: 'rent', savings: 6000, parents: { mother: 68 } } });
-    }, question);
-  };
+  const ask = (question: string) =>
+    openStep(page, question, { draft: { gender: 'woman', age: 36, work: 'office', pay: 1500, partner: true, partnerPay: 1000, children: [5], place: 'titan', home: 'rent', savings: 6000, parents: { mother: 68 } } });
   await expect(button(page, 'Create your character')).toBeVisible();
   await doubleText(page);
-  for (const [question, name] of [[5, 'partner-age'], [12, 'parents']] as const) {
+  for (const [question, name] of [['partnerAge', 'partner-age'], ['parents', 'parents']] as const) {
     await ask(question);
     await expect(page.locator('.create__question')).toBeVisible();
     await expectNoHorizontalScroll(page);

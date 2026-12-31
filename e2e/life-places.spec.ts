@@ -1,19 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 import { doubleText, expectContrast, expectHeadingsInOrder, expectNoHorizontalScroll, expectNoTextCutOff, expectNothingCovered, expectTouchTargets, watchErrors } from './checks';
-import { closePanel, live, openArea, panel, without3d } from './life-session';
+import { closePanel, live, openArea, openStep, panel, without3d } from './life-session';
 import { useRealFonts } from './realFonts';
 
 /* The six neighbourhoods on the real numbers: the question, moving, and the name of the one lived in on every page. */
 
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: typeof name === 'string' });
 const where = (page: Page) => page.locator('.hud__where');
-const QUESTION = 8;
-
-const ask = (page: Page, patch: object = {}) =>
-  page.evaluate(async ({ question, patch }) => {
-    const s = await import(/* @vite-ignore */ '/simulations/src/life/session.ts' as string);
-    s.updateSession('mankind-2040', { stage: 'questions', question, ...patch });
-  }, { question: QUESTION, patch });
+const ask = (page: Page, patch: object = {}) => openStep(page, 'place', patch);
 
 test.beforeEach(async ({ page }) => {
   await useRealFonts(page);

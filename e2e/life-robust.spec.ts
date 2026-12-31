@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { expectHeadingsInOrder, expectNoHorizontalScroll, expectTouchTargets, watchErrors } from './checks';
 import { useTestLife } from './life-data';
-import { AREA_LABELS, closePanel, live, openArea, openYear, panel, suggested, without3d } from './life-session';
+import { AREA_LABELS, SKIP, START, closePanel, live, openArea, openYear, panel, suggested, without3d } from './life-session';
 import { useRealFonts } from './realFonts';
 
 /* What a life does when a part of the app does not arrive, what it leaves behind, and people at the edges on the real numbers. */
@@ -126,12 +126,12 @@ test('the amounts in a reason why something is not possible can be traced', asyn
   await page.screenshot({ path: info.outputPath(`reasons-${info.project.name}.png`) });
 });
 
-/** Answers in the order of the questions; a number is an age, a list is the children's ages; 'Both' and 'Neither' are of the parents. */
+/** Answers in the order of the screens; a number is an age or years, a list is the children's ages; 'Both' and 'Neither' are of the parents. */
 const EDGES: { who: string; future: RegExp; answers: (string | RegExp | number | number[])[]; matters: string[]; ends: string }[] = [
-  { who: '18, a student without income', future: /^AI Boom/, answers: ['Man', 18, 'Student', 'Tech and IT', 'Nothing', 'With my parents', /^Rahova/, 'Almost nothing', 'No', 'Both'], matters: ['Money', 'Learning', 'My work'], ends: 'You are 32' },
-  { who: '75, ill, without income', future: /^Fractured World/, answers: ['Woman', 75, 'Retired', 'Nothing', 'On my own', /^Obor/, 'I own it without a loan', 'Almost nothing', 'Yes', 'Neither'], matters: ['Health', 'My work', 'Money'], ends: 'You are 89' },
-  { who: '90, with a loan', future: /^Managed Transition/, answers: ['Man', 90, 'Retired', 'Under €500', 'With a partner', 'I don’t know', 'Nothing', /^Aviației/, 'I own it with a loan', 'Over €1,550', 'Up to €2,000', 'I’d rather not say', 'Neither'], matters: ['A home of my own', 'Feeling safe', 'Free time'], ends: 'You are 104' },
-  { who: 'five children, out of work, without income', future: /^Fractured World/, answers: ['Woman', 38, 'Looking for work', 'Health and care', 'Nothing', 'Children without a partner', [0, 3, 7, 12, 17], /^Rahova/, 'I rent', 'Over €850', 'Almost nothing', 'No', 'I’d rather not say'], matters: ['Money', 'Free time', 'Family', 'My work', 'A home of my own'], ends: 'You are 52' },
+  { who: '18, a student without income', future: /^AI Boom/, answers: [START, 'Man', 18, /^Rahova/, 'I live with my parents, in their home', START, /^High school/, 'Student', 'Tech and IT', START, 'Nothing', 'Almost nothing', 'Nothing', START, 'No', 'Skip', 'Skip', 'Skip', 'Skip', 'Skip', 'Skip', START, 'Both', SKIP], matters: ['Money', 'Learning', 'My work'], ends: 'You are 32' },
+  { who: '75, ill, without income', future: /^Fractured World/, answers: [START, 'Woman', 75, /^Obor/, 'I own it without a loan', SKIP, 'Retired', SKIP, 'Nothing', 'Almost nothing', START, 'Yes', 'Every day', 'Once a week or more', 'Less often, or not at all', 'Less than six hours', 'Rarely or never', 'Often', START, 'On my own', 'Neither', START, 'Bad, there was often too little', 'No'], matters: ['Health', 'My work', 'Money'], ends: 'You are 89' },
+  { who: '90, with a loan', future: /^Managed Transition/, answers: [START, 'Man', 90, /^Aviației/, 'I own it with a loan', 'Over €1,550', SKIP, 'Retired', SKIP, 'Under €500', 'Up to €2,000', SKIP, START, 'With a partner', 'I don’t know', 'Nothing', 'Skip', 'Yes', 60, 'Yes', /^We get on well/, 'Neither', SKIP], matters: ['A home of my own', 'Feeling safe', 'Free time'], ends: 'You are 104' },
+  { who: 'five children, out of work, without income', future: /^Fractured World/, answers: [START, 'Woman', 38, /^Rahova/, 'I rent', 'Over €850', START, 'Ten classes or fewer', 'Looking for work', 'Health and care', START, 'Nothing', 'Almost nothing', 'Over €30,000', SKIP, START, 'Children without a partner', [0, 3, 7, 12, 17], 'Badly', 'Continue', 'I’d rather not say', SKIP], matters: ['Money', 'Free time', 'Family', 'My work', 'A home of my own'], ends: 'You are 52' },
 ];
 
 for (const { who, future, answers, matters, ends } of EDGES) {

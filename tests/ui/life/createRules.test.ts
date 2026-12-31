@@ -1,4 +1,6 @@
-import { PAY_RANGES, QUESTIONS, SAVINGS_RANGES, asked, toCharacter, withPlace, type Draft, answered, withHousehold } from '../../../src/ui/life/questions';
+import { CHAPTERS, PAY_RANGES, QUESTIONS, SAVINGS_RANGES, START_OPTIONS, STEPS, answered, asked, atSchool, isOptional, partnerMayWork, questionCount, steps, toCharacter, withChildren, withHousehold, withPlace, withStart, withWork, withoutChapter, type Draft } from '../../../src/ui/life/questions';
+import { FACTORS, START_LEVELS } from '../../../src/life/factors';
+import { chancesMoved } from '../../../src/ui/life/ChapterPage';
 import { realContext } from './realNumbers';
 import { randomCharacter } from '../../../src/ui/life/randomCharacter';
 import { homePayRanges, placeFacts } from '../../../src/ui/life/places';
@@ -21,20 +23,61 @@ const ctx = realContext();
 const ids = (d: Draft) => asked(d).map((q) => q.id);
 
 describe('the list of questions', () => {
-  it('is in one fixed order', () => {
-    expect(QUESTIONS.map((q) => q.id)).toEqual([
-      'gender', 'age', 'work', 'pay', 'household', 'partnerAge', 'partnerPay', 'children', 'place', 'home', 'savings', 'health', 'parents', 'matters',
+  it('is in one fixed order, in six chapters', () => {
+    expect(CHAPTERS.map((c) => c.questions.map((q) => q.id))).toEqual([
+      ['gender', 'age', 'place', 'home'],
+      ['education', 'work', 'contract', 'tenure'],
+      ['pay', 'savings', 'debts'],
+      ['health', 'smoking', 'alcohol', 'sport', 'sleep', 'mood', 'lonely'],
+      ['household', 'partnerAge', 'partnerPay', 'partnerEducation', 'partnerContract', 'partnerIll', 'together', 'married', 'closeness', 'children', 'school', 'parents'],
+      ['childhood', 'help'],
     ]);
+    expect(QUESTIONS).toHaveLength(33);
+    expect(new Set(STEPS).size).toBe(39);
+    expect(QUESTIONS.map((q) => q.id).filter((id) => !isOptional(id))).toEqual(['gender', 'age', 'place', 'home', 'work', 'pay', 'savings', 'household', 'partnerAge', 'partnerPay', 'children', 'matters']);
+  });
+
+  it('asks each part of `start`, and offers every level of its factor and no other', () => {
+    for (const [id, levels] of Object.entries(START_LEVELS)) {
+      if (id === 'school') continue;
+      const offered = START_OPTIONS[id as keyof typeof START_OPTIONS].map((o) => o.value) as string[];
+      expect([...offered].sort(), id).toEqual([...levels].sort());
+    }
+    // Every factor that is asked stands with its chapter, so that its page says what it moves.
+    const told = CHAPTERS.flatMap((c) => c.factors);
+    expect([...told].sort()).toEqual(Object.keys(FACTORS).filter((f) => f !== 'jobless').sort());
+    for (const c of CHAPTERS) if (c.factors.length) expect(chancesMoved(c).length, c.id).toBeGreaterThan(0);
   });
 
   it('leaves out what does not apply', () => {
     const without = (...gone: string[]) => QUESTIONS.map((q) => q.id).filter((id) => !gone.includes(id));
-    expect(ids({})).toEqual(without('partnerAge', 'partnerPay', 'children'));
-    expect(ids({ partner: false, children: [] })).toEqual(without('partnerAge', 'partnerPay', 'children'));
-    expect(ids({ partner: true, children: [] })).toEqual(without('children'));
-    expect(ids({ partner: true })).toEqual(without());
-    expect(ids({ partner: false, children: [4] })).toEqual(without('partnerAge', 'partnerPay'));
-    expect(ids({ partner: false, children: [], home: 'parents' })).toEqual(without('partnerAge', 'partnerPay', 'children', 'home'));
+    const job = ['contract', 'tenure'];
+    const partner = ['partnerAge', 'partnerPay', 'partnerEducation', 'partnerContract', 'partnerIll', 'together', 'married', 'closeness'];
+    const kids = ['children', 'school'];
+    expect(ids({})).toEqual(without(...job, ...partner, ...kids));
+    expect(ids({ work: 'office', partner: false, children: [] })).toEqual(without(...partner, ...kids));
+    for (const work of ['student', 'retired', 'looking'] as const) expect(ids({ work, partner: false, children: [] })).toEqual(without(...job, ...partner, ...kids));
+    expect(ids({ work: 'tech', partner: true, partnerPay: 1000, children: [] })).toEqual(without(...kids));
+    expect(ids({ work: 'tech', partner: true, partnerPay: 0, children: [] })).toEqual(without('partnerContract', ...kids));
+    expect(ids({ work: 'tech', partner: true, partnerPay: 650, children: [8] })).toEqual(without());
+    expect(ids({ work: 'tech', partner: false, children: [4] })).toEqual(without(...partner, 'school'));
+    expect(ids({ work: 'tech', partner: false, children: [], home: 'parents' })).toEqual(without('household', ...partner, ...kids));
+  });
+
+  it('a partner who may work: something comes in, below retirement age', () => {
+    expect(partnerMayWork({ partner: true, partnerPay: 1000, partnerAge: 64 })).toBe(true);
+    expect(partnerMayWork({ partner: true, partnerPay: 1000, partnerAge: 65 })).toBe(false);
+    expect(partnerMayWork({ partner: true, partnerPay: 1000, age: 70 })).toBe(false);
+    expect(partnerMayWork({ partner: true, partnerPay: 0, partnerAge: 40 })).toBe(false);
+    expect([5, 6, 18, 19].map(atSchool)).toEqual([false, true, true, false]);
+  });
+
+  it('a skipped chapter keeps what the game needs, and its count says how many questions there can be', () => {
+    const d = withoutChapter({ work: 'office', partner: true, children: [8] }, 'people');
+    expect(steps(d).filter((id) => CHAPTERS[4].questions.some((q) => q.id === id))).toEqual(['household', 'partnerAge', 'partnerPay', 'children']);
+    const count = (draft: Draft) => CHAPTERS.map((c) => Object.values(questionCount(draft, c)).join('-'));
+    expect(count({})).toEqual(['4-4', '2-4', '3-3', '7-7', '2-12', '2-2']);
+    expect(count({ home: 'parents', partner: false, children: [], work: 'trades' })).toEqual(['4-4', '4-4', '3-3', '7-7', '1-1', '2-2']);
   });
 
   it('stores the middle of each range', () => {
@@ -47,6 +90,41 @@ const done: Draft = {
   gender: 'woman', age: 40, work: 'office', pay: 1500, partner: false, partnerPay: 2300, children: [], place: 'titan', home: 'rent', savings: 1000,
   parents: undefined, matters: ['money'],
 };
+
+describe('what an earlier answer does to the later ones', () => {
+  const start = { education: 'high', contract: 'permanent', tenure: 4, partnerEducation: 'low', partnerContract: 'self', partnerIll: true, together: 5, married: 'yes', closeness: 'close', school: ['well', null] } as const;
+  const full: Draft = { ...done, partner: true, children: [8, 3], start: { ...start, school: [...start.school] } };
+
+  it('another job keeps the contract, no job drops it', () => {
+    expect(withWork(full, 'tech').start).toMatchObject({ contract: 'permanent', tenure: 4 });
+    expect(Object.keys(withWork(full, 'retired').start!)).not.toEqual(expect.arrayContaining(['contract']));
+    expect(withWork(full, 'retired').start).toMatchObject({ education: 'high', closeness: 'close' });
+  });
+
+  it('a partner who is gone takes their answers along, and children theirs', () => {
+    expect(withHousehold(full, 'children').start).toEqual({ education: 'high', contract: 'permanent', tenure: 4, school: ['well', null] });
+    expect(withHousehold(full, 'partner').start).toMatchObject({ partnerIll: true, together: 5 });
+    expect(withHousehold(full, 'partner').start).not.toHaveProperty('school');
+    expect(withHousehold(full, 'partnerChildren').start).toEqual(full.start);
+    expect(withHousehold({ ...full, start: undefined, skipped: ['married', 'smoking'] }, 'alone').skipped).toEqual(['smoking']);
+  });
+
+  it('school belongs to a child of school age', () => {
+    expect(withChildren(full, [{ age: 19, school: 'well' }, { age: 6, school: 'badly' }]).start!.school).toEqual([null, 'badly']);
+    expect(withChildren(full, [{ age: 19, school: 'well' }]).start).not.toHaveProperty('school');
+    expect('children' in withChildren(full, [])).toBe(false);
+  });
+
+  it('only what applies reaches the character', () => {
+    const c = toCharacter({ ...full, work: 'retired', partnerPay: 0, partnerAge: 40, children: [8, 3] })!;
+    expect(c.start).toEqual({ education: 'high', partnerEducation: 'low', partnerIll: true, together: 5, married: 'yes', closeness: 'close', school: ['well', null] });
+    expect('start' in toCharacter(withStart(done, 'smoking', undefined))!).toBe(false);
+    for (const key of ['skipped', 'left', 'editing']) expect(key in toCharacter({ ...done, skipped: ['smoking'], left: ['past'], editing: 'age' })!).toBe(false);
+    // Years that cannot be are asked again.
+    expect(toCharacter({ ...done, start: { tenure: 25 } })).toBeNull();
+    expect(toCharacter({ ...done, start: { tenure: 24 } })).toMatchObject({ start: { tenure: 24 } });
+  });
+});
 
 describe('the six neighbourhoods', () => {
   it('stand with their sector, the way there and their own numbers', () => {
@@ -196,6 +274,8 @@ function check(c: Character) {
   expect(c.matters.length).toBeLessThanOrEqual(5);
   expect(new Set(c.matters).size).toBe(c.matters.length);
   for (const m of c.matters) expect(MATTERS).toContain(m);
+  // Every question about them has an answer; tenure and years together are possible at their age.
+  for (const { id } of asked(c)) if (isOptional(id)) expect(answered({ ...c, matters: undefined }, id), id).toBe(true);
   // the same rules as for a person who answers the questions
   expect(toCharacter(c)).toEqual(c);
 }

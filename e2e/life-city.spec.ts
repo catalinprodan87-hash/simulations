@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { doubleText, expectApart, expectContrast, expectHeadingsInOrder, expectNoHorizontalScroll, expectNoTextCutOff, expectNothingCovered, expectTouchTargets, tabTo, watchErrors } from './checks';
-import { begin, live, openArea, panel, without3d } from './life-session';
+import { begin, live, openArea, openStep, panel, without3d } from './life-session';
 import { useRealFonts } from './realFonts';
 
 /* The map of the neighbourhood lived in, and the map of the whole city, on the real numbers. */
@@ -67,10 +67,7 @@ test('with the keyboard only: the question, the map of the city, a move and the 
   test.setTimeout(60_000);
   const errors = watchErrors(page);
   await live(page);
-  await page.evaluate(async () => {
-    const s = await import(/* @vite-ignore */ '/simulations/src/life/session.ts' as string);
-    s.updateSession('mankind-2040', { stage: 'questions', question: 8, draft: { gender: 'woman', age: 36, work: 'office', pay: 1500, partner: false, children: [] } });
-  });
+  await openStep(page, 'place', { draft: { gender: 'woman', age: 36, work: 'office', pay: 1500, partner: false, children: [] } });
   await expect(page.getByRole('heading', { level: 1, name: 'Which neighbourhood do you live in?' })).toBeVisible();
   await tabTo(page, /^Rahova/);
   await page.keyboard.press('Enter');
