@@ -9,8 +9,9 @@ import { beginLife, clearSession, getSession, updateSession, type LifeSession } 
 import type { Character, Life } from '../../../src/life/types';
 import { LifeScreen } from '../../../src/ui/life/LifeScreen';
 import { placeFacts } from '../../../src/ui/life/places';
-import type { SuggestionsProps } from '../../../src/ui/life/Suggestions';
+import type { AreaChanges, SuggestionsProps } from '../../../src/ui/life/Suggestions';
 import { PLAY_MS } from '../../../src/ui/life/YearScreen';
+import * as lives from '../../../src/life/livesClient';
 import { person, testContext } from '../../life/testNumbers';
 import { serveFiles } from './fromDisk';
 
@@ -19,10 +20,15 @@ vi.mock('../../../src/ui/life/Suggestions', () => ({
   Suggestions: (p: SuggestionsProps) => (
     <section aria-label={`Changes in ${p.year}`}>
       <p>before: {Object.keys(p.choices).join(' ') || 'none'}</p>
-      {p.show && <p>asked for: {p.show.id}</p>}
       <button type="button" aria-pressed={p.chosen === 'raise'} onClick={() => p.onChoose('raise')}>Better job</button>
       <button type="button" onClick={() => p.onChoose(null)}>Nothing</button>
       <button type="button" onClick={() => p.onNote('adopt a cat')}>Write</button>
+    </section>
+  ),
+  AreaChanges: (p: Parameters<typeof AreaChanges>[0]) => (
+    <section aria-label={`Changes in ${p.area}`}>
+      {p.show && <p>asked for: {p.show.id}</p>}
+      <button type="button" aria-pressed={p.chosen === 'raise'} onClick={() => p.onChoose('raise')}>Better job</button>
     </section>
   ),
 }));
@@ -55,6 +61,11 @@ const show = (id = ID) =>
 
 const button = (name: string | RegExp) => screen.getByRole('button', { name });
 const press = (name: string | RegExp) => fireEvent.click(button(name));
+/** One of the five buttons below the map. */
+const area = (name: string) => within(screen.getByRole('navigation', { name: 'Your life' })).getByRole('button', { name: new RegExp(`^${name}`) });
+/** Everything about the year on show. */
+const more = () => press(/^More about \d{4}$/);
+const panel = () => screen.queryByTestId('life-sheet');
 const year = () => Number(screen.getByRole('heading', { level: 1 }).textContent!.slice(0, 4));
 
 async function live(over: Partial<Character> = {}, seed = 'abc', session: Partial<LifeSession> = {}): Promise<Life> {
@@ -160,6 +171,8 @@ describe('the map of the city', () => {
   const rich = { savings: 90_000, homePay: 325 };
   const open = async (over: Partial<Character> = rich, session: Partial<LifeSession> = {}) => {
     await live(over, 'abc', session);
+    // On the page of 2040 it stands on the page itself.
+    if (session.stage !== 'end') fireEvent.click(area('Home'));
     button('See the map of Bucharest').focus();
     press('See the map of Bucharest');
     return screen.findByRole('dialog', { name: /^Bucharest in/ });
@@ -202,6 +215,11 @@ describe('the map of the city', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(screen.getByText('asked for: move-obor')).toBeInTheDocument();
     expect(getSession(ID).choices).toEqual({});
+    // It stands under Home, and is not gone to again once that is closed.
+    expect(area('Home')).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.click(area('Home'));
+    fireEvent.click(area('Home'));
+    expect(screen.queryByText('asked for: move-obor')).toBeNull();
   });
 
   it('says why a move is not possible, and offers none at home, in the past or at the end', async () => {
@@ -263,18 +281,25 @@ describe('a year', () => {
     expect(screen.getByRole('heading', { name: 'This is you' })).toBeInTheDocument();
     expect(screen.getByText(/^You are 35, work in an office/)).toBeInTheDocument();
     expect(screen.getByText(/Nothing has happened yet\. Each year you can change something, or just press Play\./)).toBeInTheDocument();
+    // At first the map, the card and the areas: no panel.
+    expect(panel()).toBeNull();
+    more();
+    expect(screen.getByRole('heading', { name: 'This is you' })).toHaveFocus();
+    expect(screen.getByText(/^You are 35, work in an office/)).toBeInTheDocument();
     expect(screen.getByText(/A possible life, not a prediction or advice/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'How this works' })).toHaveAttribute('href', `/sim/${ID}/about`);
   });
 
   it('shows only what matters to this person', async () => {
     await live({ matters: ['health', 'friends'] });
+    more();
     const meters = within(screen.getByRole('list', { name: 'What matters to you' }));
     expect(meters.getAllByRole('button').map((b) => b.querySelector('.meter__name')!.textContent)).toEqual(['Health', 'Friends']);
   });
 
   it('has the news of Bucharest first, then Romania, with ways into Explore at this future and year', async () => {
     await live({}, 'abc', { year: 2031 });
+    more();
     expect(screen.getByRole('link', { name: 'Explore Bucharest in 2031' })).toHaveAttribute('href', `/sim/${ID}/explore?future=${FUTURE}&year=2031&level=bucharest`);
     const places = within(screen.getByRole('region', { name: 'In the news' })).getAllByRole('heading', { level: 3 });
     expect(places.map((h) => h.textContent)).toEqual(['Bucharest', 'Romania']);
@@ -282,6 +307,7 @@ describe('a year', () => {
 
   it('next year applies the choice of this year and tells what became of it', async () => {
     const life = await live();
+    more();
     press('Better job');
     expect(getSession(ID).choices).toEqual({ 2026: 'raise' });
     expect(button('Better job')).toHaveAttribute('aria-pressed', 'true');
@@ -293,8 +319,13 @@ describe('a year', () => {
     expect(screen.getByText('Look for a better-paid job').closest('p')).toHaveTextContent(
       `Your change in 2026: Look for a better-paid job. ${record.action!.result === 'worked' ? 'It worked' : 'It did not work'}.`,
     );
-    const events = within(screen.getByRole('region', { name: 'What happened' }));
+    const events = within(screen.getByRole('region', { name: 'What happened in 2027' }));
     for (const e of record.events) expect(events.getAllByText(e.text)[0]).toBeInTheDocument();
+    // The panel closes with its year.
+    expect(panel()).toBeNull();
+    more();
+    const all = within(screen.getByRole('region', { name: 'What happened' }));
+    for (const e of record.events) expect(all.getAllByText(e.text)[0]).toBeInTheDocument();
     // the changes of the years before are known to the suggestions, this year has none yet
     expect(screen.getByText('before: 2026')).toBeInTheDocument();
     expect(button('Better job')).toHaveAttribute('aria-pressed', 'false');
@@ -302,6 +333,7 @@ describe('a year', () => {
 
   it('a choice can be taken back, and own words are kept for the story', async () => {
     await live();
+    more();
     press('Better job');
     press('Nothing');
     expect(getSession(ID).choices).toEqual({});
@@ -335,7 +367,7 @@ describe('play', () => {
     expect(year()).toBe(2027);
     expect(button('Pause')).toBeInTheDocument();
     // while the years pass there is nothing to choose
-    expect(screen.queryByRole('region', { name: /^Changes in/ })).toBeNull();
+    expect(panel()).toBeNull();
     wait(PLAY_MS - 1);
     expect(year()).toBe(2027);
     wait(1);
@@ -379,14 +411,31 @@ describe('play', () => {
     stands();
 
     press('Play');
+    more();
+    expect(screen.getByRole('heading', { name: 'What happened' })).toHaveFocus();
     fireEvent.click(screen.getAllByRole('button', { name: /Money.*Where does this come from/ })[0]);
-    expect(screen.getByRole('dialog', { name: 'Where does this come from?' })).toBeInTheDocument();
-    press('Close');
+    const dialog = screen.getByRole('dialog', { name: 'Where does this come from?' });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
     stands();
 
     press('Play');
-    press(/^Home/);
-    press('Back to 2027');
+    fireEvent.click(area('Money'));
+    stands();
+    // Pressed with a panel open, Play closes it first.
+    fireEvent.click(area('Work'));
+    press('Play');
+    expect(panel()).toBeNull();
+    press('Pause');
+    act(() => updateSession(ID, { year: 2026 }));
+
+    press('Play');
+    press('Map only');
+    press('Back to the game');
+    stands();
+
+    press('Play');
+    fireEvent.click(within(screen.getByRole('list', { name: 'On the map' })).getByRole('button', { name: /^Home/ }));
+    press('Close');
     stands();
 
     press('Play');
@@ -426,15 +475,20 @@ describe('a replay', () => {
     expect(screen.queryByText(/Your changes from before come along/)).toBeNull();
     for (const y of [2027, 2028]) {
       expect(year()).toBe(y);
+      more();
       expect(button('Better job')).toHaveAttribute('aria-pressed', 'false');
       press('Next year');
     }
+    // Seen without opening anything.
+    expect(area('Work')).toHaveAccessibleName('Work, change chosen: Look for a better-paid job');
+    more();
     expect(button('Better job')).toHaveAttribute('aria-pressed', 'true');
     press('Next year');
     expect(screen.getByText('Look for a better-paid job').closest('p')).toHaveTextContent('Your change in 2029: Look for a better-paid job.');
     press('Next year');
     expect(screen.getByText('adopt a cat').closest('p')).toHaveTextContent('In 2030 you wrote: adopt a cat.');
     // The next one still waits; taken back now, it never happens, and the earlier ones stay.
+    more();
     expect(button('Better job')).toHaveAttribute('aria-pressed', 'true');
     press('Nothing');
     press('Next year');
@@ -461,6 +515,7 @@ describe('a replay', () => {
     await replayed();
     press('Next year');
     press('Look at 2026');
+    more();
     expect(within(screen.getByRole('region', { name: 'What you changed in 2026' })).getByText(/Sell your flat and rent/)).toBeInTheDocument();
     press('Back to 2027');
     expect(getSession(ID)).toMatchObject({ year: 2027, looking: undefined, choices });
@@ -472,6 +527,13 @@ describe('looking back', () => {
     await live({}, 'abc', { year: 2030, choices: { 2029: 'raise' }, notes: { 2029: 'adopt a cat' } });
     press('Look at 2029');
     expect(year()).toBe(2029);
+    // A choice made that year is no choice for the next one: no area carries the mark.
+    expect(document.querySelector('.areabar [data-chosen]')).toBeNull();
+    fireEvent.click(area('Work'));
+    expect(screen.queryByRole('region', { name: /^Changes in/ })).toBeNull();
+    expect(screen.getByRole('region', { name: 'What you changed in 2029' })).toBeInTheDocument();
+    fireEvent.click(area('Work'));
+    more();
     expect(screen.queryByRole('region', { name: /^Changes in/ })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Next year' })).toBeNull();
     const chose = within(screen.getByRole('region', { name: 'What you changed in 2029' }));
@@ -542,12 +604,13 @@ describe('looking back', () => {
   });
 });
 
-describe('the map', () => {
-  it('home opens the money of the month as a table that adds up, and closing goes back to its label', async () => {
+const onMap = (name: RegExp) => within(screen.getByRole('list', { name: 'On the map' })).getByRole('button', { name });
+
+describe('the areas and the map', () => {
+  it('Money shows the month as a table that adds up', async () => {
     await live({ partner: true, partnerPay: 800 });
-    button(/^Home/).focus();
-    press(/^Home/);
-    expect(screen.getByRole('heading', { name: 'Your home in Titan' })).toHaveFocus();
+    fireEvent.click(area('Money'));
+    expect(screen.getByRole('heading', { name: 'Money' })).toHaveFocus();
     const rows = within(screen.getByRole('table', { name: 'Money in a month of 2026' })).getAllByRole('row');
     const amount = Object.fromEntries(rows.map((r) => {
       const [name, value] = [within(r).getByRole('rowheader').textContent!, within(r).getByRole('cell').textContent!];
@@ -556,20 +619,212 @@ describe('the map', () => {
     expect(amount['Your own income'] + amount['Your partner’s income']).toBe(amount['Comes in']);
     expect(amount['Comes in'] + amount.Housing + amount.Energy + amount['Basic costs']).toBe('Left' in amount ? amount.Left : -amount.Short);
     expect(screen.getByText(/^Of this, about €\d+ is saved and €[\d,]+ counts as spent on other things\./)).toBeInTheDocument();
-    fireEvent.keyDown(screen.getByRole('heading', { name: 'Your home in Titan' }), { key: 'Escape' });
-    expect(screen.queryByRole('table')).toBeNull();
-    await waitFor(() => expect(button(/^Home/)).toHaveFocus());
+    expect(screen.getByRole('region', { name: 'Changes in money' })).toBeInTheDocument();
+  });
+
+  it.each([
+    [/^Home/, 'Home', 'Your home in Titan'],
+    [/^You, 35/, 'You', undefined],
+    [/to work/, 'Work', 'You work in an office'],
+  ])('a tap on %s opens %s, and Escape goes back to its label', async (label, name, says) => {
+    await live({ partner: true, partnerPay: 800 });
+    onMap(label).focus();
+    fireEvent.click(onMap(label));
+    expect(screen.getByRole('heading', { level: 2, name })).toHaveFocus();
+    expect(area(name)).toHaveAttribute('aria-expanded', 'true');
+    if (says) expect(screen.getByRole('heading', { name: says })).toBeInTheDocument();
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    expect(panel()).toBeNull();
+    expect(onMap(label)).toHaveFocus();
+  });
+
+  it('someone tapped on the map opens in Family; from the list the way back leads to their row', async () => {
+    const u = userEvent.setup();
+    await live({ partner: true, partnerPay: 800 });
+    await u.click(onMap(/^Your partner/));
+    expect(screen.getByRole('heading', { name: 'Your partner' })).toHaveFocus();
+    expect(area('Family')).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.queryByRole('button', { name: /All your people/ })).toBeNull();
+    await u.click(button('Close'));
+    expect(onMap(/^Your partner/)).toHaveFocus();
+    const row = () => within(screen.getByRole('region', { name: 'Your people' })).getByRole('button', { name: /^Your partner/ });
+    await u.click(area('Family'));
+    for (const back of ['press', 'Escape']) {
+      await u.click(row());
+      if (back === 'press') await u.click(button(/All your people/));
+      else await u.keyboard('{Escape}');
+      expect(row()).toHaveFocus();
+    }
+    await u.keyboard('{Escape}');
+    expect(panel()).toBeNull();
+    expect(area('Family')).toHaveFocus();
+  });
+
+  it('one panel is open at a time; the open area, Close and Escape close it, and the focus goes back', async () => {
+    const u = userEvent.setup();
+    await live();
+    await u.click(area('You'));
+    expect(within(screen.getByRole('list', { name: 'How you are' })).getAllByRole('button').map((b) => b.querySelector('.meter__name')!.textContent)).toEqual(['Health', 'Free time', 'Family', 'Friends']);
+    await u.click(area('Work'));
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Work');
+    expect(area('You')).toHaveAttribute('aria-expanded', 'false');
+    await u.click(area('Work'));
+    expect(panel()).toBeNull();
+    expect(area('Work')).toHaveFocus();
+    more();
+    await u.keyboard('{Escape}');
+    expect(button('More about 2026')).toHaveFocus();
+    await u.click(area('Home'));
+    await u.click(button('Close'));
+    expect(area('Home')).toHaveFocus();
+  });
+
+  it('a chosen change is seen on its area, whichever panel it was chosen in', async () => {
+    await live();
+    expect(area('Work')).toHaveAccessibleName('Work');
+    fireEvent.click(area('Work'));
+    press('Better job');
+    expect(getSession(ID).choices).toEqual({ 2026: 'raise' });
+    expect(area('Work')).toHaveAccessibleName('Work, change chosen: Look for a better-paid job');
+    expect(document.querySelectorAll('.areabar [data-chosen]')).toHaveLength(1);
+  });
+
+  it('the card can be folded, stays so from year to year, and a turning point opens it again', async () => {
+    const { life, first } = withQuietYears();
+    await live(life.character, life.seed);
+    const card = () => screen.getByRole('region', { name: /^What happened in/ });
+    press('Next year');
+    press('What happened in 2027');
+    await waitFor(() => expect(button('What happened in 2027')).toHaveFocus());
+    expect(button('What happened in 2027')).toHaveAttribute('aria-expanded', 'false');
+    press('Next year');
+    expect(card()).toHaveTextContent(/^What happened in 2028\s*$/);
+    vi.useFakeTimers();
+    press('Play');
+    act(() => vi.advanceTimersByTime(PLAY_MS * 20));
+    expect(year()).toBe(first);
+    expect(card()).toHaveTextContent(/Play stopped here/);
   });
 
   it('a thing in the city opens its news item', async () => {
     await live({}, 'abc', { year: 2036 });
     const map = within(screen.getByRole('list', { name: 'On the map' }));
-    const thing = map.getAllByRole('button').find((b) => !/^(Home|You|Metro|\+)/.test(b.textContent!))!;
+    const thing = map.getAllByRole('button').find((b) => !/^(Home|You|Metro|Bus|Tram|\+)|to work/.test(b.textContent!))!;
+    thing.focus();
     fireEvent.click(thing);
     expect(screen.getByText(/It stands at an example spot on the map/)).toBeInTheDocument();
     expect(screen.getByText('Speculative')).toBeInTheDocument();
-    press('Back to 2036');
-    expect(screen.getByRole('heading', { name: 'What happened' })).toBeInTheDocument();
+    press('Close');
+    expect(screen.getByRole('heading', { name: 'What happened in 2036' })).toBeInTheDocument();
+    expect(thing).toHaveFocus();
+  });
+});
+
+describe('map only', () => {
+  const screenApi = (fullscreen: () => Promise<void>) => {
+    let element: Element | null = null;
+    const change = (el: Element | null) => {
+      element = el;
+      document.dispatchEvent(new Event('fullscreenchange'));
+    };
+    const request = vi.fn(() => fullscreen().then(() => change(document.documentElement)));
+    const exit = vi.fn(async () => change(null));
+    Object.defineProperty(document, 'fullscreenElement', { configurable: true, get: () => element });
+    Object.assign(document, { exitFullscreen: exit });
+    Object.assign(document.documentElement, { requestFullscreen: request });
+    return { request, exit, change };
+  };
+  afterEach(() => {
+    for (const key of ['fullscreenElement', 'exitFullscreen']) Reflect.deleteProperty(document, key);
+    Reflect.deleteProperty(document.documentElement, 'requestFullscreen');
+  });
+  const alone = () => {
+    expect(year()).toBe(2030);
+    expect(button('Back to the game')).toHaveFocus();
+    for (const gone of ['Next year', 'Play', 'Map only', 'More about 2030']) expect(screen.queryByRole('button', { name: gone })).toBeNull();
+    expect(screen.queryByRole('navigation', { name: 'Your life' })).toBeNull();
+  };
+  const back = () => {
+    expect(button('Next year')).toBeInTheDocument();
+    expect(button('Map only')).toHaveFocus();
+  };
+
+  it('works the same where the browser has no full screen, and comes back by the button and by Escape', async () => {
+    const u = userEvent.setup();
+    await live({}, 'abc', { year: 2030 });
+    await u.click(area('Money'));
+    await u.click(button('Map only'));
+    alone();
+    await u.click(button('Back to the game'));
+    back();
+    await u.click(button('Map only'));
+    alone();
+    await u.keyboard('{Escape}');
+    back();
+    expect(panel()).toBeNull();
+  });
+
+  it('asks for full screen where there is one, and leaving it by the browser comes back too', async () => {
+    const u = userEvent.setup();
+    const api = screenApi(async () => {});
+    await live({}, 'abc', { year: 2030 });
+    expect(api.request).not.toHaveBeenCalled();
+    await u.click(button('Map only'));
+    alone();
+    expect(api.request).toHaveBeenCalledTimes(1);
+    act(() => api.change(null));
+    back();
+    await u.click(button('Map only'));
+    await u.click(button('Back to the game'));
+    back();
+    expect(api.exit).toHaveBeenCalledTimes(1);
+  });
+
+  it('a browser that refuses full screen still shows the map alone', async () => {
+    const u = userEvent.setup();
+    screenApi(() => Promise.reject(new TypeError('no')));
+    await live({}, 'abc', { year: 2030 });
+    await u.click(button('Map only'));
+    alone();
+  });
+
+  it('what is tapped on the map opens in the game', async () => {
+    await live({}, 'abc', { year: 2030 });
+    press('Map only');
+    fireEvent.click(onMap(/^Home/));
+    expect(screen.getByRole('heading', { level: 2, name: 'Home' })).toHaveFocus();
+    expect(button('Next year')).toBeInTheDocument();
+  });
+});
+
+describe('the 100 lives', () => {
+  it('are asked for only when a year stands still: never while Play runs or when looking back, and once however often a panel opens', async () => {
+    const suggest = vi.fn((..._: unknown[]) => Promise.resolve([]));
+    const made = vi.spyOn(lives, 'createLivesClient').mockReturnValue({ suggest, dispose: () => {} } as unknown as lives.LivesClient);
+    const { life } = withQuietYears();
+    await live(life.character, life.seed);
+    const settle = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
+    const years = () => suggest.mock.calls.map((c) => c[3]);
+    vi.useFakeTimers();
+    press('Play');
+    suggest.mockClear();
+    await settle(PLAY_MS + 100);
+    expect(year()).toBe(2028);
+    expect(years()).toEqual([]);
+    press('Pause');
+    await settle(1000);
+    expect(years()).toEqual([2028]);
+    for (const name of ['Money', 'Work', 'Work', 'Home', 'Home']) fireEvent.click(area(name));
+    more();
+    press('Close');
+    await settle(2000);
+    expect(years()).toEqual([2028]);
+    press('Look at 2027');
+    await settle(2000);
+    press('Back to 2028');
+    await settle(2000);
+    expect(years()).toEqual([2028]);
+    made.mockRestore();
   });
 });
 
@@ -582,7 +837,7 @@ describe('the neighbourhood', () => {
     updateSession(ID, { year: 2030, choices: { 2027: 'move-obor' } });
     show();
     await screen.findByRole('button', { name: 'Next year' });
-    expect(where()).toHaveTextContent(/You are 39 in Obor$/);
+    expect(where()).toHaveTextContent(/^You, 39 in Obor€[\d,]+ (left|short) a month \d+ h free a week$/);
     press('Look at 2029');
     press('Look at 2028');
     expect(where()).toHaveTextContent('in Obor');
@@ -596,9 +851,10 @@ describe('the neighbourhood', () => {
     beginLife(ID, { character: person({ ...rich, place: 'rahova' }), seed: 'abc' }, FUTURE);
     show();
     expect(await screen.findByText('The map of Rahova did not load.')).toBeInTheDocument();
-    press('Your home and money');
-    expect(screen.getByRole('heading', { name: 'Your home in Rahova' })).toHaveFocus();
-    press('Back to 2026');
+    press('Your home');
+    expect(screen.getByRole('heading', { level: 2, name: 'Home' })).toHaveFocus();
+    expect(screen.getByRole('heading', { name: 'Your home in Rahova' })).toBeInTheDocument();
+    press('Close');
     press('Next year');
     expect(year()).toBe(2027);
   });
@@ -620,9 +876,9 @@ describe('the neighbourhood', () => {
     beginLife(ID, { character: person({ savings: 0, pay: 650, homePay: 325 }), seed: 'abc' }, FUTURE);
     updateSession(ID, { year: 2027, choices: { 2026: 'move-aviatiei' } });
     show();
-    expect(await screen.findByRole('heading', { name: 'What happened' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'What happened in 2027' })).toBeInTheDocument();
     expect(where()).toHaveTextContent('in Titan');
-    expect(screen.getByRole('region', { name: 'What happened' })).toHaveTextContent(/not possible/i);
+    expect(screen.getByRole('region', { name: 'What happened in 2027' })).toHaveTextContent(/not possible/i);
   });
 });
 
@@ -630,7 +886,8 @@ describe('where a number comes from', () => {
   it('opens for a meter with city and own numbers, and gives the focus back', async () => {
     const u = userEvent.setup();
     await live({ matters: ['work'] }, 'abc', { year: 2031 });
-    const meter = screen.getByRole('button', { name: /^Work/ });
+    more();
+    const meter = within(screen.getByRole('list', { name: 'What matters to you' })).getByRole('button', { name: /^Work/ });
     await u.click(meter);
     const dialog = screen.getByRole('dialog', { name: 'Where does this come from?' });
     const row = within(dialog).getByText('Unemployment, Bucharest').closest('li')!;
@@ -645,6 +902,7 @@ describe('where a number comes from', () => {
 
   it('opens for an event', async () => {
     await live({}, 'abc', { year: 2027 });
+    more();
     fireEvent.click(within(screen.getByRole('region', { name: 'What happened' })).getAllByRole('button', { name: /^Where does this come from/ })[0]);
     expect(screen.getByRole('dialog', { name: 'Where does this come from?' })).toBeInTheDocument();
   });

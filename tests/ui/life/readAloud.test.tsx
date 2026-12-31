@@ -387,18 +387,40 @@ describe('read aloud in the game', () => {
     expect(sp.queued()).toEqual([]);
   });
 
-  it('pauses under a sheet or the map of the city, and under a card of the map', async () => {
+  const area = (name: string) => within(screen.getByRole('navigation', { name: 'Your life' })).getByRole('button', { name });
+  const meter = () => fireEvent.click(within(screen.getByRole('list', { name: 'What matters to you' })).getByRole('button', { name: /^Money/ }));
+
+  it('goes on in the panel of the year, and pauses under a sheet, an area, the map of the city and the map alone', async () => {
     const sp = installSpeech();
     await live({ year: 2028 });
     vi.useFakeTimers();
     press('Read aloud');
-    for (const open of ['See the map of Bucharest', /^Money/]) {
-      press(open);
-      expect(sp.queued()).toEqual([]);
-      fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Close' }));
-      wait();
-      expect(sp.queued()[0]).toBe('2028.');
-    }
+    // The same sentences stand there, so nothing is cut off or begun again.
+    const before = sp.queued();
+    press('More about 2028');
+    wait();
+    expect(sp.queued()).toEqual(before);
+    expect(button('Read aloud')).toHaveAttribute('aria-pressed', 'true');
+    meter();
+    expect(sp.queued()).toEqual([]);
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Close' }));
+    wait();
+    expect(sp.queued()[0]).toBe('2028.');
+    // In an area the sentence that is read could not be seen.
+    fireEvent.click(area('Home'));
+    expect(sp.queued()).toEqual([]);
+    press('See the map of Bucharest');
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Close' }));
+    wait();
+    expect(sp.queued()).toEqual([]);
+    press('Close');
+    wait();
+    expect(sp.queued()[0]).toBe('2028.');
+    press('Map only');
+    expect(sp.queued()).toEqual([]);
+    press('Back to the game');
+    wait();
+    expect(sp.queued()[0]).toBe('2028.');
   });
 
   it('a year read to its end is not read again when a sheet closes', async () => {
@@ -407,7 +429,8 @@ describe('read aloud in the game', () => {
     vi.useFakeTimers();
     press('Read aloud');
     sp.finishAll();
-    press(/^Money/);
+    press('More about 2028');
+    meter();
     fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Close' }));
     wait(1000);
     expect(sp.queued()).toEqual([]);

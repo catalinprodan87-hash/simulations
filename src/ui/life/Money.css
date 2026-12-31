@@ -1,0 +1,311 @@
+/* The money of a life: the month with its bars, the plan, the last year, and the years. Costs are grey, what comes in is ink, what is left has the colour of the future. */
+.money {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  max-width: 30rem;
+}
+
+.money__part {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.money p {
+  margin: 0;
+}
+
+.money__title {
+  margin: 0;
+  font-size: var(--step-1);
+  line-height: 1.2;
+}
+
+/* ---- the parts that look back, folded ---- */
+.money__part--folded + .money__part--folded {
+  margin-top: -28px;
+}
+
+.money__fold {
+  width: 100%;
+  border-bottom: 1px solid var(--soft);
+}
+
+.money__fold > summary {
+  display: list-item;
+  min-height: 48px;
+  margin-left: 1.1em;
+  padding: 12px 0;
+  list-style-position: outside;
+  cursor: pointer;
+}
+
+.money__fold > summary > .money__title {
+  display: inline;
+}
+
+.money__fold[open] {
+  padding-bottom: 20px;
+}
+
+.money__fold[open] > * + * {
+  margin-top: 8px;
+}
+
+/* ---- the month, and the last year ---- */
+.money .money__month {
+  max-width: none;
+}
+
+.money__month th {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.money__month td {
+  vertical-align: top;
+}
+
+.money__month .money__group > * {
+  padding-top: 10px;
+  border-top: 1px solid var(--mute);
+  font-weight: 700;
+}
+
+/* Ruled off from the lines above, also as the first row of its group. */
+.money .money__month tbody + tbody .month__sum > * {
+  border-top: 2px solid var(--ink);
+}
+
+.money__month tbody:last-child tr:first-child > * {
+  padding-top: 8px;
+}
+
+.money__month .money__line > * {
+  padding: 3px 0 5px;
+  border-top: 0;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.money__month .money__line td {
+  padding-left: 12px;
+}
+
+.money__month small {
+  color: var(--mute);
+  font-size: var(--step--1);
+}
+
+.money__bar {
+  display: block;
+  height: 6px;
+  min-width: 2px;
+  margin-top: 3px;
+  background: var(--mute);
+  border-radius: 0 3px 3px 0;
+}
+
+/* ---- the plan ---- */
+.money__plans {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.money__plans legend {
+  padding: 0 0 6px;
+}
+
+.money__plan {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 0;
+  border-top: 1px solid var(--soft);
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.money__plan input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0 0 0 4px;
+  accent-color: var(--ink);
+}
+
+.money__plan strong {
+  display: block;
+}
+
+.money__amount {
+  font-size: 0.9375rem;
+}
+
+/* ---- the years ---- */
+.money__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: var(--step--1);
+}
+
+.money__key i {
+  display: inline-block;
+  width: 1.5em;
+  margin-right: 0.4em;
+  vertical-align: middle;
+  border-top: 2px solid var(--ink);
+}
+
+.money__key .is-costs {
+  border-top: 3px dashed var(--mute);
+}
+
+.money__key .is-left {
+  width: 0.7em;
+  height: 0.9em;
+  border: 0;
+  background: var(--tone);
+}
+
+.money__chart {
+  --half: 0.6em;
+  display: grid;
+  grid-template: 9rem auto / auto minmax(0, 1fr);
+  gap: 2px 8px;
+  width: 100%;
+  color: var(--mute);
+  font-size: var(--step--1);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.money__ticks {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+}
+
+/* The lowest and highest lines stand at the middle of their labels. */
+.money__chart svg {
+  width: 100%;
+  height: calc(100% - 2 * var(--half));
+  margin: var(--half) 0;
+  overflow: visible;
+}
+
+.money__chart line {
+  stroke: var(--soft);
+}
+
+.money__chart .is-zero {
+  stroke: var(--mute);
+}
+
+.money__chart rect.is-left {
+  fill: var(--tone);
+}
+
+.money__chart path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.money__chart .is-costs {
+  stroke: var(--mute);
+  stroke-width: 3;
+  stroke-dasharray: 5 5;
+  stroke-linecap: butt;
+}
+
+.money__ends {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+}
+
+.money__more {
+  width: 100%;
+}
+
+.money__more summary {
+  display: list-item;
+  min-height: 44px;
+  margin-left: 1.1em;
+  padding: 10px 0;
+  list-style-position: outside;
+  cursor: pointer;
+}
+
+.money__scroll {
+  overflow-x: auto;
+}
+
+.money__years {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.money__years caption {
+  padding-bottom: 6px;
+  color: var(--mute);
+  text-align: left;
+}
+
+.money__years :is(th, td) {
+  padding: 5px 0 5px 8px;
+  border-bottom: 1px solid var(--soft);
+  text-align: right;
+  vertical-align: bottom;
+}
+
+.money__years tr > :first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.money__children {
+  width: 100%;
+}
+
+.money__children li + li {
+  border-top: 1px solid var(--soft);
+}
+
+@media (forced-colors: active) {
+  .money__bar,
+  .money__key .is-left {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .money__chart rect.is-left {
+    fill: CanvasText;
+  }
+}
+
+/* On the page of 2040 the panel stands in a dialog, outside the rules of the game. */
+.money button {
+  font-family: inherit;
+}
+
+.money ul[role='list'] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

@@ -2,10 +2,10 @@
  * What moves each thing that matters, for "Where does this come from?": the numbers of the model, and in plain words what the
  * reader answered themselves. `lived` holds every year from 2026 to the one on show.
  */
-import { PLACE_NAMES, type LifeNumberId, type PlaceId } from '../../life/numbers';
-import type { Character, LifeView, Matter, Person, Ref } from '../../life/types';
+import { LIFE_NUMBERS, PLACE_NAMES, isMove, type ActionId, type LifeNumberId, type PlaceId } from '../../life/numbers';
+import type { Character, LifeView, Matter, Person, PersonId, Ref, YearRecord } from '../../life/types';
 import { illnessId } from '../../life/engine/chances';
-import { careHoursId, childCostId } from '../../life/engine/money';
+import { careHoursId, childCostId, savedIds } from '../../life/engine/money';
 import { CHILD_GROWN } from '../../life/engine/state';
 import { city, eur, numbers } from '../../life/words';
 import { pensionsFromAbroad } from './lifeWords';
@@ -79,6 +79,10 @@ function housing(lived: LifeView[], c: Character): Traced {
 
 const growthId = (age: number): LifeNumberId => (age < 30 ? 'pay.growthUnder30' : age < 45 ? 'pay.growth30to44' : 'pay.growth45plus');
 
+/** What a parent living apart pays, for as many children as these. */
+const maintenanceIds = (children: number): LifeNumberId[] => (['separation.oneChild', 'separation.twoChildren', 'separation.threeChildren'] as const).slice(0, Math.max(1, children));
+const childrenOf = (view: LifeView, at: (lives: Person['lives']) => boolean) => view.people.filter((p) => p.role === 'child' && at(p.lives)).length;
+
 /** The money of a month: what comes in, housing, energy and basic costs. */
 export function moneyRefs(lived: LifeView[], c: Character): Traced {
   const view = lived[lived.length - 1];
@@ -115,9 +119,102 @@ export function moneyRefs(lived: LifeView[], c: Character): Traced {
       ...ids(!!view.money.studyCost, 'grown.studyCostAway'),
       ...ids(grown('working'), 'grown.homeCost'),
       ...ids(!!view.money.helpPaid, 'act.payCare.cost'),
+      ...ids(!!view.money.maintenanceOut, ...maintenanceIds(childrenOf(view, (l) => l !== 'withYou'))),
+      ...ids(!!view.money.maintenanceIn, ...maintenanceIds(childrenOf(view, (l) => l === 'withYou'))),
       ...ids(abroad, 'act.abroad.living'),
       ...(here ? city('gdpPerPerson', 'tasksAutomatedShare') : []),
     ],
+  };
+}
+
+const BILLS: LifeNumberId[] = ['bill.food', 'bill.building', 'bill.services', 'bill.home', 'bill.culture', 'bill.clothes', 'bill.health', 'bill.heating', 'bill.electricity', 'bill.gas'];
+const views = (records: YearRecord[]) => records.map((r) => r.view);
+/** A change that worked, and how things stood when it had. */
+const did = (records: YearRecord[], id: ActionId) => records.filter((r) => r.action?.id === id && r.action.result === 'worked').pop()?.view;
+
+/** A month line by line, as the Money panel shows it: also what each bill is a share of, a budget, an insulated flat, and what becomes of the money left. */
+export function monthRefs(records: YearRecord[], c: Character): Traced {
+  const lived = views(records);
+  const view = lived[lived.length - 1];
+  const { saves, plan = 'usual', left, bills } = view.money;
+  const { lines, refs } = moneyRefs(lived, c);
+  const warm = did(records, 'insulate');
+  const { place, spot } = view.home;
+  const sameFlat = warm !== undefined && !view.abroad && lived.filter((v) => v.year >= warm.year).every((v) => v.home.place === place && v.home.spot === spot);
+  return {
+    lines: [
+      ...lines,
+      ...when(bills !== undefined, `What basic costs and energy are for is an average for Bucharest: the same shares for everyone.${view.abroad ? ' None were found for life abroad, so they stand in there.' : ''}`),
+    ],
+    refs: [
+      ...refs,
+      ...ids(bills !== undefined, ...BILLS),
+      ...ids(did(records, 'save') !== undefined, 'act.save.cut'),
+      ...ids(sameFlat, 'act.insulate.energy'),
+      ...ids(left >= 2.5, ...savedIds(plan)),
+      ...ids(saves.back > 0, 'loan.maxShare', 'loan.debtRate'),
+    ],
+  };
+}
+
+/** What a plan for saving comes to, before it is chosen. */
+export const planRefs = (view: LifeView): Traced => ({
+  lines: [
+    '“Most people” are 8 of 10: one in ten save less with this plan, and one in ten more.',
+    'A plan to save no more than you usually do is counted as kept. Of a larger plan people keep a part, and nobody is counted as saving less than usual because they planned more. Both are our assumptions.',
+  ],
+  refs: ids(true, 'plan.kept', 'cost.savedShare', ...when<LifeNumberId>(view.money.saves.back > 0, 'loan.maxShare', 'loan.debtRate')),
+});
+
+/** The twelve months before the year on show: the months at both ends of them, and what became of the money. */
+export function lastYearRefs(records: YearRecord[], c: Character): Traced {
+  const now = records[records.length - 1];
+  const before = records.slice(0, -1);
+  const { flow, action } = now;
+  if (!flow || before.length === 0) return { refs: [], lines: [] };
+  const [a, b] = [monthRefs(before, c), monthRefs(records, c)];
+  const once = action && (isMove(action.id) ? 'act.smaller.cost' : `act.${action.id}.cost`);
+  return {
+    lines: [
+      'The months of a year are counted one by one, with what changed during it, such as a job lost or found. The numbers below are those behind the month before it and the month after it.',
+      ...new Set([...a.lines, ...b.lines]),
+    ],
+    refs: [
+      ...a.refs, ...b.refs,
+      ...ids(flow.oneOff > 0 && once !== undefined && once in LIFE_NUMBERS, once as LifeNumberId),
+      ...ids(flow.saved + flow.extras > 0, ...savedIds(records[records.length - 2].view.money.plan ?? 'usual')),
+      ...ids(flow.fromSavings > 0, 'savings.realReturn'),
+      ...ids(flow.paidBack > 0, 'loan.maxShare', 'loan.debtRate'),
+      ...ids(flow.borrowed > 0 || flow.without > 0, 'cost.leastShare', 'loan.debtLimit'),
+    ],
+  };
+}
+
+/** Every month from 2026 to the year on show, and what is saved of them. */
+export function yearsRefs(records: YearRecord[], c: Character): Traced {
+  const all = records.map((_, i) => monthRefs(records.slice(0, i + 1), c));
+  return { lines: [...new Set(all.flatMap((t) => t.lines))], refs: [...all.flatMap((t) => t.refs), ...numbers('savings.realReturn')] };
+}
+
+/** What the children cost, or one of them, in every year from 2026 to the one on show. */
+export function childrenRefs(records: YearRecord[], only?: PersonId): Traced {
+  const abroad = records.some((r) => r.view.abroad);
+  const budget = did(records, 'save') !== undefined;
+  const found = records.flatMap(({ view }) =>
+    view.people.filter((p) => p.role === 'child' && p.cost && (!only || p.id === only)).flatMap((p): LifeNumberId[] => {
+      // Maintenance is a share of pay; for a student it can come beside the costs of their studies.
+      const owed = view.money.maintenanceOut && p.lives !== 'withYou' ? maintenanceIds(childrenOf(view, (l) => l !== 'withYou')) : [];
+      if (p.lives === 'withYou') return ['cost.adult', p.age < CHILD_GROWN ? childCostId(p.age) : p.does === 'student' ? 'grown.studyCost' : p.does === 'working' ? 'grown.homeCost' : 'cost.secondAdult'];
+      return p.lives === 'own' && p.does === 'student' ? ['cost.adult', 'grown.studyCostAway', ...owed] : owed;
+    }),
+  );
+  return {
+    lines: [
+      'The cost of a year is twelve times the month shown for it. The state child allowance is taken off already.',
+      'It is an estimate. It leaves out what a bigger home costs and the pay lost by caring for a child.',
+      ...when(found.some((id) => id.startsWith('separation.')), 'Maintenance is a share of your pay, for all the children it is paid for together.'),
+    ],
+    refs: numbers(...new Set([...found, ...when<LifeNumberId>(abroad, 'act.abroad.living'), ...when<LifeNumberId>(budget, 'act.save.cut')])),
   };
 }
 
