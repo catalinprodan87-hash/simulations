@@ -55,7 +55,7 @@ export function MapStage({ home, place, failed = false, onAgain, ...rest }: Prop
             }}>
               Try again
             </button>
-            <button type="button" className="game__other" onClick={rest.onHome}>Your home and money</button>
+            <button type="button" className="game__other" onClick={rest.onHome}>Your home</button>
           </div>
         </div>
       ) : (!ready || !painted) && loading}

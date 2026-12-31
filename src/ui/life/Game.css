@@ -13,6 +13,9 @@
   position: fixed;
   inset: 0;
   overflow: hidden;
+  /* A bar, the map's own room, and the areas. The map itself lies under all three. */
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
   /* Its height is counted in lines of text below, so that a small phone and large text get the same short bar. */
   container: game / size;
 }
@@ -227,23 +230,19 @@
 
 /* ---- the bar over the map ---- */
 .hud {
-  position: absolute;
+  position: relative;
   z-index: 3;
-  top: 0;
-  right: 0;
-  left: 0;
-  /* The sheet takes the other 60% at most: the two never overlap. */
-  max-height: 40%;
+  max-height: 40cqh;
   overflow: hidden auto;
   padding-top: env(safe-area-inset-top);
   background: var(--surface);
+  border-bottom: 2px solid var(--ink);
 }
 
 .hud__row {
   display: flex;
-  flex-wrap: wrap;
   align-items: stretch;
-  min-height: 64px;
+  min-height: 56px;
 }
 
 .hud__step {
@@ -267,58 +266,76 @@
   display: flex;
   align-items: center;
   margin: 0;
-  padding: 0 10px 0.04em;
+  padding: 0 9px 0.04em;
   background: var(--tone-year);
   color: #fff;
-  font-size: min(4.25rem, 17.4vw);
+  font-size: min(3.5rem, 14.4vw);
   line-height: 0.95;
   font-variant-numeric: tabular-nums;
 }
 
 .hud__where {
-  flex: 1 1 min(5.25rem, 20vw);
+  flex: 1 1 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  gap: 1px;
   /* A name breaks between its words, never inside one. */
   min-width: min-content;
-  padding: 4px 4px 4px 10px;
+  padding: 4px 2px 4px 10px;
   line-height: 1.2;
-}
-
-.hud__where span {
-  white-space: nowrap;
-}
-
-/* The age stays together; the neighbourhood may take a line of its own, so "Leave" keeps its place. */
-.hud__where .hud__you,
-.hud__you span + span {
-  white-space: normal;
-}
-
-.hud__you {
-  font-size: var(--step--1);
 }
 
 .hud__where strong {
   font-family: var(--display);
-  font-size: min(1.375rem, 5.7vw);
+  font-size: min(1.25rem, 5.4vw);
   font-weight: 800;
   line-height: 1.05;
-  overflow-wrap: break-word;
+}
+
+.hud__now {
+  font-size: min(var(--step--1), 4.6vw);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud__now > span {
+  display: inline-block;
+}
+
+.hud__now > span + span::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin: 0 6px 0 3px;
+  vertical-align: middle;
+  background: currentColor;
+}
+
+/* On a phone the bar has room for the numbers alone; a screen reader still hears what they count. */
+.hud__per {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.hud__world {
+  display: none;
 }
 
 /* Two arrows leave less room for the year. */
 .hud__row[data-looking] .hud__year {
-  padding-inline: 8px;
-  font-size: min(4.25rem, 13vw);
+  padding-inline: 7px;
+  font-size: min(3.5rem, 11vw);
 }
 
 .hud__leave {
   flex: none;
   justify-content: center;
   margin-left: auto;
-  padding: 0 12px 0 8px;
+  padding: 0 12px 0 6px;
 }
 
 /* The years from 2026 to 2040: lived, now, to come. */
@@ -341,30 +358,265 @@
   background: var(--you);
 }
 
-.game .meters {
+/* Map only: the year and the way back, with the town showing between them. */
+.hud[data-only] {
+  background: none;
+  border-bottom: 0;
+  pointer-events: none;
+}
+
+.hud[data-only] .hud__row {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hud[data-only] .hud__year {
+  min-height: 56px;
+}
+
+.hud__back {
+  margin: 4px 8px 4px 0;
+  pointer-events: auto;
+}
+
+/* ---- the room between the bar and the areas ---- */
+.game__over {
+  position: relative;
+  z-index: 2;
+  min-height: 0;
+  /* The map below it is there to be moved. */
+  pointer-events: none;
+}
+
+.game__over > * {
+  pointer-events: auto;
+}
+
+/* ---- the card of the year ---- */
+.yearcard {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
   display: flex;
-  overflow-x: auto;
-  scrollbar-width: none;
-  border-bottom: 2px solid var(--ink);
-  /* A shadow on the side where more of them are. The plain pieces scroll along and cover it at the end of the row. */
+  flex-direction: column;
+  width: calc(100% - 16px);
+  max-height: min(max(19cqh, 9.25rem), 100% - 16px);
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.yearcard__said {
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: 10px 12px 4px;
+  /* A shadow on the edge where more of the words are; the plain pieces scroll along and cover it at the end. */
   background:
-    linear-gradient(to right, var(--surface) 40%, transparent) left / 36px 100% local,
-    linear-gradient(to left, var(--surface) 40%, transparent) right / 36px 100% local,
-    linear-gradient(to right, color-mix(in srgb, var(--ink) 38%, transparent), transparent) left / 12px 100% scroll,
-    linear-gradient(to left, color-mix(in srgb, var(--ink) 38%, transparent), transparent) right / 12px 100% scroll,
+    linear-gradient(to bottom, var(--surface) 40%, transparent) top / 100% 28px local,
+    linear-gradient(to top, var(--surface) 40%, transparent) bottom / 100% 28px local,
+    linear-gradient(to bottom, color-mix(in srgb, var(--ink) 34%, transparent), transparent) top / 100% 9px scroll,
+    linear-gradient(to top, color-mix(in srgb, var(--ink) 34%, transparent), transparent) bottom / 100% 9px scroll,
     var(--surface);
   background-repeat: no-repeat;
 }
 
-/* A little over two fit on a phone, so that the third one is seen to go on. */
-.meter {
-  flex: 1 1 0;
-  display: flex;
-  min-width: clamp(8rem, 40vw, 9.5rem);
+.yearcard__said :is(.event p, .year__who) {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
-.meter + .meter {
+.yearcard__said .event--turning p {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.yearcard__said .event + .event {
+  margin-top: 4px;
+}
+
+.yearcard__said .events__did {
+  padding: 4px 8px;
+}
+
+.yearcard__foot {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 4px;
+  padding: 0 0 0 4px;
+}
+
+.yearcard__foot button {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  font-size: var(--step--1);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.yearcard__foot button:focus-visible,
+.yearcard__line:focus-visible {
+  outline-offset: -4px;
+}
+
+.yearcard__foot .aloud {
+  flex: 0 1 auto;
+  gap: 0;
+}
+
+/* A voice is changed under "More about"; here the list stands only when nothing is read before one is picked. */
+.yearcard .aloud__voice:not([open]) {
+  display: none;
+}
+
+.yearcard .aloud > :not(button) {
+  padding: 0 8px 6px;
+}
+
+.yearcard__more {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.yearcard__foot .yearcard__fold {
+  display: grid;
+  place-content: center;
+  min-width: 48px;
+  margin-left: auto;
+}
+
+.yearcard[data-folded] {
+  width: auto;
+  max-width: calc(100% - 16px);
+}
+
+.yearcard__line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 12px;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* ---- the five areas, and the way on ---- */
+.areabar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: var(--surface);
+  border-top: 2px solid var(--ink);
+}
+
+.areabar__areas {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.areabar__area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 4px 0 3px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.areabar__area + .areabar__area {
   border-left: 1px solid var(--soft);
+}
+
+.areabar__area svg {
+  flex: none;
+  box-sizing: content-box;
+  width: 22px;
+  height: 22px;
+  padding: 1px 7px;
+  border-radius: 4px;
+}
+
+.areabar__area > span:not(.visually-hidden) {
+  font-family: var(--display);
+  font-size: min(1.125rem, 6.2cqw);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.game .areabar__area[aria-expanded='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* A change is chosen here: yellow is you. */
+.areabar__area[data-chosen] svg {
+  background: var(--you);
+  color: var(--on-you);
+}
+
+.areabar__area:focus-visible {
+  outline-offset: -4px;
+}
+
+.areabar__area[aria-expanded='true']:focus-visible {
+  outline-color: var(--paper);
+}
+
+.areabar__go {
+  display: flex;
+  gap: 8px;
+  padding: 6px 8px;
+  border-top: 1px solid var(--soft);
+}
+
+.areabar__go button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  padding-inline: 8px;
+}
+
+@media (hover: hover) {
+  .areabar__area:not([aria-expanded='true']):hover,
+  .yearcard__line:hover,
+  .yearcard__foot button:not([aria-pressed='true']):hover,
+  .lsheet__top button:hover {
+    background: color-mix(in srgb, var(--ink) 8%, var(--surface));
+  }
+}
+
+/* ---- what matters, each with its level ---- */
+.game .meters {
+  display: flex;
+  flex-direction: column;
+}
+
+.meter {
+  display: flex;
+  border-top: 1px solid var(--soft);
 }
 
 .meter button {
@@ -374,36 +626,28 @@
   align-items: flex-start;
   gap: 1px;
   min-height: 44px;
-  padding: 7px 10px 8px 12px;
+  padding: 8px 0;
   border: 0;
   background: none;
   text-align: left;
-  line-height: 1.25;
+  line-height: 1.3;
   cursor: pointer;
 }
 
-.meter button:focus-visible {
-  outline-offset: -4px;
-}
-
-.meter__name {
-  font-size: 0.8125rem;
+.meter__name,
+.meter__more {
   color: var(--mute);
+  font-size: var(--step--1);
 }
 
 .meter__main {
-  font-size: 0.9375rem;
   font-weight: 700;
-}
-
-.meter__more {
-  font-size: 0.8125rem;
 }
 
 .meter__level {
   display: flex;
   gap: 2px;
-  width: 5.5rem;
+  width: 7rem;
   margin: 3px 0 2px;
 }
 
@@ -420,7 +664,6 @@
 /* ---- the panel ---- */
 .lsheet {
   position: absolute;
-  z-index: 5;
   right: 0;
   bottom: 0;
   left: 0;
@@ -438,21 +681,51 @@
   transition: none;
 }
 
-.lsheet__handle {
+.lsheet__top {
   flex: none;
+  position: relative;
   display: flex;
-  align-items: flex-start;
-  justify-content: center;
+  align-items: stretch;
+  justify-content: space-between;
   min-height: 44px;
-  margin-bottom: -18px;
-  padding: 10px 0 0;
+}
+
+.lsheet__top button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--gutter);
   border: 0;
   background: none;
+  font-size: var(--step--1);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lsheet__top .lsheet__close {
+  flex: none;
+  margin-left: auto;
+}
+
+.lsheet__top .lsheet__handle {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding: 10px 0 0;
   cursor: grab;
   touch-action: none;
 }
 
-.lsheet__handle:focus-visible {
+/* In the middle of the sheet, also when only one button stands beside it. */
+.lsheet__top .lsheet__handle:nth-child(1) {
+  padding-left: 4.5rem;
+}
+
+.lsheet__top .lsheet__handle:disabled {
+  visibility: hidden;
+}
+
+.lsheet__top button:focus-visible {
   outline-offset: -4px;
 }
 
@@ -468,30 +741,21 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 28px;
   min-height: 0;
   overflow: hidden auto;
   overscroll-behavior: contain;
-  padding: 2px var(--gutter) 20px;
+  padding: 0 var(--gutter) 24px;
 }
 
-.lsheet__body > section {
+.lsheet__body > * {
+  flex: none;
+}
+
+.lsheet__body > section:not(.changes) {
   display: flex;
   flex-direction: column;
   gap: 8px;
-}
-
-.lsheet__foot {
-  flex: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
-  border-top: 1px solid var(--soft);
-}
-
-.lsheet__foot button {
-  flex: 1 1 40%;
 }
 
 .lsheet--side {
@@ -499,7 +763,6 @@
   right: auto;
   width: var(--panel);
   height: auto;
-  padding-top: env(safe-area-inset-top);
   padding-left: env(safe-area-inset-left);
   border-top: 0;
   border-right: 2px solid var(--ink);
@@ -507,31 +770,29 @@
   transition: none;
 }
 
-.lsheet--side .lsheet__body {
-  padding-top: 20px;
+.area > .game__h2 {
+  font-size: 2.25rem;
 }
 
-.hud--side {
-  left: var(--panel);
-  max-height: 58%;
+/* Under the name of the area, as the changes are. */
+.area .people > .game__h2 {
+  margin-bottom: 8px;
+  font-family: var(--font);
+  font-size: var(--step-1);
+  line-height: 1.2;
 }
 
-/* In the panel, on a screen too low for them above the map: one under the other, nothing to scroll sideways. */
-.lsheet__body > .meters {
-  flex: none;
-  flex-direction: column;
-  border-bottom: 0;
-  background: none;
+/* The area has said its name already. */
+.area .meter:only-child .meter__name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
-.lsheet__body > .meters .meter {
-  max-width: none;
-  border-top: 1px solid var(--soft);
-  border-left: 0;
-}
-
-.lsheet__body > .meters button {
-  padding-inline: 0;
+.area__name {
+  font-size: 1.125rem;
 }
 
 .year__who {
@@ -984,27 +1245,49 @@ button.story-year__when {
   gap: 0 24px;
 }
 
+@media (min-width: 768px), (min-width: 560px) and (max-height: 480px) {
+  .hud__per {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  /* The card stands in the corner that a panel opens from, so the map keeps its place. */
+  .yearcard {
+    bottom: 12px;
+    left: 12px;
+    width: min(23rem, 44cqw);
+    max-height: calc(100% - 24px);
+  }
+
+  .areabar {
+    flex-direction: row;
+  }
+
+  .areabar__areas {
+    flex: 1;
+  }
+
+  .areabar__area {
+    flex-direction: row;
+    gap: 4px;
+  }
+
+  .areabar__go {
+    align-items: center;
+    border-top: 0;
+    border-left: 2px solid var(--ink);
+  }
+
+  .areabar__go button {
+    flex: 1 0 auto;
+    padding-inline: 16px;
+  }
+}
+
 @media (min-width: 768px) {
-  .hud__row {
-    min-height: 84px;
-  }
-
-  .hud__year {
-    font-size: 5.5rem;
-  }
-
-  .hud__where strong {
-    font-size: 1.75rem;
-  }
-
-  .hud__you {
-    font-size: var(--step-0);
-  }
-
-  .meter {
-    max-width: 18rem;
-  }
-
   /* The story of the life on the left, the town beside it for as long as you read. */
   .game--end {
     grid-template: 'page map' auto / minmax(0, 11fr) minmax(0, 9fr);
@@ -1032,82 +1315,117 @@ button.story-year__when {
   }
 }
 
-/* A small phone, a phone on its side, or large text: every line of the bar counts. How a thing changed since 2026 is
-   then one tap away, and still read aloud. */
-@container game (max-height: 42rem) {
+/* A wide and high enough screen: larger letters, and the name of the future. */
+@container game (min-width: 60rem) and (min-height: 36rem) {
   .hud__row {
-    min-height: 48px;
+    min-height: 68px;
   }
 
   .hud__year {
-    font-size: min(3rem, 16vw);
+    padding-inline: 14px;
+    font-size: 4.5rem;
   }
 
   .hud__where {
-    padding: 4px 0 4px 6px;
-    font-size: var(--step--1);
+    padding-left: 16px;
   }
 
   .hud__where strong {
-    font-size: min(1.125rem, 5.7vw);
+    font-size: 1.625rem;
   }
 
-  .hud__leave {
-    padding: 0 6px 0 4px;
+  .hud__now {
+    font-size: var(--step-0);
   }
 
-  .hud .meter {
-    flex: 1 0 auto;
-    min-width: 0;
-    max-width: min(16rem, 78cqw);
+  .hud__world {
+    display: grid;
+    align-content: center;
+    padding: 0 16px;
+    font-weight: 600;
   }
 
-  .hud .meter button {
-    padding-block: 4px 5px;
+  .yearcard {
+    bottom: 16px;
+    left: 16px;
   }
 
-  .hud .meter__level {
+  .yearcard__said {
+    padding: 16px 16px 6px;
+  }
+
+  .yearcard__foot {
+    padding: 0 4px 4px 8px;
+  }
+
+  .areabar__area {
+    gap: 8px;
+    min-height: 64px;
+  }
+
+  .areabar__area > span:not(.visually-hidden) {
+    font-size: 1.5rem;
+  }
+
+  .areabar__go {
+    padding-inline: 16px;
+  }
+
+  .areabar__go button {
+    min-height: 48px;
+    padding-inline: 24px;
+  }
+}
+
+/* A narrow phone, or large text: money and hours stand one under the other. */
+@container game (max-width: 23.5rem) {
+  .hud__now > span {
+    display: block;
+  }
+
+  .hud__now > span + span::before {
+    display: none;
+  }
+}
+
+/* A phone on its side, or large text: every line of the bars counts. */
+@container game (max-height: 30rem) {
+  .hud__row {
+    min-height: 44px;
+  }
+
+  .hud__year {
+    font-size: min(2.5rem, 13vw);
+  }
+
+  .hud__where {
+    padding-block: 2px;
+  }
+
+  .hud__where strong {
+    font-size: min(1.0625rem, 5.2vw);
+  }
+
+  .areabar__area {
+    min-height: 48px;
+  }
+
+  .areabar__go {
+    padding-block: 2px;
+  }
+}
+
+@container game (max-height: 30rem) and (max-width: 30rem) {
+  .areabar__area {
+    min-height: 44px;
+  }
+
+  .areabar__area:not([data-chosen]) svg {
     display: none;
   }
 
-  .hud .meter__more {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  .lsheet__foot {
-    padding-block: 6px;
-  }
-
-  .lsheet__body {
-    padding-bottom: 8px;
-  }
-
-  .lsheet__foot button {
-    min-height: 44px;
-  }
-}
-
-/* Large text on a narrow screen: the longer words take the wider button. */
-/* A computer screen at 400% zoom: every line of the bar is taken from the map. */
-@container game (max-height: 20rem) {
-  .hud__where {
-    padding-block: 1px;
-    line-height: 1.1;
-  }
-
-  .hud__where strong {
-    font-size: min(1rem, 5.7vw);
-    line-height: 1;
-  }
-}
-
-@container game (max-width: 16rem) {
-  .lsheet__foot button {
-    flex: 1 1 auto;
+  .areabar__area[data-chosen] svg {
+    height: 14px;
   }
 }
 
@@ -1145,6 +1463,13 @@ button.story-year__when {
   .lsheet__grip {
     background: ButtonText;
   }
+
+  .areabar__area[aria-expanded='true'],
+  .areabar__area[data-chosen] svg {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
 }
 
 /* Now on its own line, the two it is compared with side by side below it. */
@@ -1173,8 +1498,8 @@ button.story-year__when {
   width: 100%;
   min-height: 48px;
   padding: 8px 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  border: 2px solid var(--soft);
+  border-radius: 6px;
   background: transparent;
   color: inherit;
   font: inherit;

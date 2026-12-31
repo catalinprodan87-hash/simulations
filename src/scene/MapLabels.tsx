@@ -1,9 +1,8 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
-import type { CityThing, PersonId } from '../life/types';
 import { freeArea, type Size } from './camera';
 import { lineStart, placeLabels, type LabelBox, type PlacedLabel, type Rect } from './labels';
 import { press, type LabelItem } from './items';
-import type { Insets } from './props';
+import type { Insets, LifeMapProps } from './props';
 
 export type LabelFrame = { size: Size; insets: Insets; anchors: Map<string, { x: number; y: number; ahead?: boolean }>; people: Rect | null };
 export type LabelsHandle = { place(frame: LabelFrame): void };
@@ -13,10 +12,7 @@ type Props = {
   attribution: string;
   /** Closer, further, turn: only where the map can move. */
   tools?: { closer(): void; further(): void; turn(): void };
-  onThing: (thing: CityThing) => void;
-  onHome: () => void;
-  onPerson: (id: PersonId) => void;
-};
+} & Pick<LifeMapProps, 'onThing' | 'onHome' | 'onPerson' | 'onArea' | 'onMapOnly'>;
 
 /** The buttons for moving the map only show where there is room; with the keyboard they can always be reached. */
 const ROOM_FOR_TOOLS = { width: 560, height: 380 };
@@ -26,19 +22,21 @@ const rectOf = (el: HTMLElement | null, origin: DOMRect): Rect | null => {
   const r = el.getBoundingClientRect();
   return { left: r.left - origin.left, top: r.top - origin.top, right: r.right - origin.left, bottom: r.bottom - origin.top };
 };
-const isButton = ({ kind }: LabelItem) => kind === 'home' || kind === 'thing' || kind === 'person';
+/** What has no other way to it than its label: without room on the map it goes to the list. */
+const isListed = ({ kind }: LabelItem) => kind === 'thing' || kind === 'person';
 const textOf = (item: LabelItem) => (item.thing?.isNew ? `New: ${item.text}` : item.text);
 
 /**
  * The labels on the map, as ordinary buttons and words in the page. The map tells where each one belongs (place);
  * those without room are listed behind the "+n more" button, so every one can be reached.
  */
-export const MapLabels = forwardRef<LabelsHandle, Props>(function MapLabels({ items, attribution, tools, onThing, onHome, onPerson }, ref) {
+export const MapLabels = forwardRef<LabelsHandle, Props>(function MapLabels({ items, attribution, tools, onThing, onHome, onPerson, onArea, onMapOnly }, ref) {
   const root = useRef<HTMLDivElement>(null);
   const credit = useRef<HTMLParagraphElement>(null);
   const more = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const toolbox = useRef<HTMLDivElement>(null);
+  const only = useRef<HTMLButtonElement>(null);
   const els = useRef(new Map<string, HTMLElement>());
   const sizes = useRef(new Map<string, { w: number; h: number }>());
   const last = useRef<Map<string, PlacedLabel>>(new Map());
@@ -75,7 +73,7 @@ export const MapLabels = forwardRef<LabelsHandle, Props>(function MapLabels({ it
       const focused = el.contains(document.activeElement);
       boxes.push({ id: item.id, x: at.x, y: at.y, ahead: at.ahead, ...size, rank: focused ? 99 : item.rank, keep: item.keep || focused, yields: item.kind === 'work', ...(item.kind === 'person' && next.people ? { group: next.people } : {}) });
     }
-    const taken = [credit.current, more.current, toolbox.current?.dataset.tucked === 'true' ? null : toolbox.current].flatMap((el) => rectOf(el, origin) ?? []);
+    const taken = [credit.current, more.current, only.current, toolbox.current?.dataset.tucked === 'true' ? null : toolbox.current].flatMap((el) => rectOf(el, origin) ?? []);
     const inner = { left: area.left + 6, top: area.top + 6, right: area.right - 6, bottom: area.bottom - 6 };
     const result = placeLabels(boxes, inner, { taken, avoid: next.people ? [next.people] : [], last: last.current });
     last.current = result.shown;
@@ -116,7 +114,7 @@ export const MapLabels = forwardRef<LabelsHandle, Props>(function MapLabels({ it
     }
     if (grew && !again) return place(next, true);
     // Whoever has no figure on the map is in the list too.
-    const buttons = items.filter((i) => isButton(i) && i.kind !== 'home' && !result.shown.has(i.id)).map((i) => i.id);
+    const buttons = items.filter((i) => isListed(i) && !result.shown.has(i.id)).map((i) => i.id);
     setHidden((old) => (old.length === buttons.length && old.every((id, i) => id === buttons[i]) ? old : buttons));
   }, [items]);
 
@@ -127,10 +125,11 @@ export const MapLabels = forwardRef<LabelsHandle, Props>(function MapLabels({ it
     sizes.current.clear();
     if (frame.current) place(frame.current);
   }, [place]);
+  const alone = !onMapOnly;
   // The credit, the list button and the map buttons moved: the labels keep clear of where they are now.
   useLayoutEffect(() => {
     if (frame.current) place(frame.current);
-  }, [place, tucked, free, hidden.length]);
+  }, [place, tucked, free, hidden.length, alone]);
   useEffect(() => {
     const again = () => {
       sizes.current.clear();
@@ -169,7 +168,8 @@ export const MapLabels = forwardRef<LabelsHandle, Props>(function MapLabels({ it
     if (el) els.current.set(id, el);
     else els.current.delete(id);
   };
-  const on = { onThing, onHome, onPerson };
+  const on = { onThing, onHome, onPerson, onArea };
+  const isButton = (i: LabelItem) => i.kind === 'home' || isListed(i) || (!!onArea && (i.kind === 'you' || i.kind === 'work'));
   const buttons = items.filter(isButton);
   const words = items.filter((i) => !isButton(i));
 
@@ -196,13 +196,21 @@ export const MapLabels = forwardRef<LabelsHandle, Props>(function MapLabels({ it
         ))}
       </div>
       <div className="maplabels__free" style={free}>
-        {tools && (
-          <div className="maplabels__tools" ref={toolbox} data-tucked={tucked} role="group" aria-label="Move the map">
-            <button type="button" onClick={tools.closer} aria-label="Closer">+</button>
-            <button type="button" onClick={tools.further} aria-label="Further away">−</button>
-            <button type="button" onClick={tools.turn} aria-label="Turn the map">↻</button>
-          </div>
-        )}
+        <div className="maplabels__corner">
+          {onMapOnly && (
+            <button type="button" className="maplabels__only" ref={only} onClick={onMapOnly}>
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M1.5 6V1.5H6M10 1.5h4.5V6M14.5 10v4.5H10M6 14.5H1.5V10" fill="none" stroke="currentColor" strokeWidth="2.2" /></svg>
+              <span>Map only</span>
+            </button>
+          )}
+          {tools && (
+            <div className="maplabels__tools" ref={toolbox} data-tucked={tucked} role="group" aria-label="Move the map">
+              <button type="button" onClick={tools.closer} aria-label="Closer">+</button>
+              <button type="button" onClick={tools.further} aria-label="Further away">−</button>
+              <button type="button" onClick={tools.turn} aria-label="Turn the map">↻</button>
+            </div>
+          )}
+        </div>
         <div className="maplabels__foot">
           <button type="button" ref={more} className="maplabels__more" aria-expanded={showing} data-empty={!listed.length || undefined} disabled={!listed.length} onClick={() => setOpen(!showing)}>
             <span className="maplabel__pill">+{Math.max(1, listed.length)} more</span>

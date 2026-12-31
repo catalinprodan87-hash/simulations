@@ -30,7 +30,7 @@ function townPaths(place: Place) {
 }
 
 /** The neighbourhood from above, for devices without 3D: the same place, the same objects, the same buttons. */
-export function FlatMap({ place, input, insets, focus, onThing, onHome, onPerson }: LifeMapProps) {
+export function FlatMap({ place, input, insets, focus, onThing, onHome, onPerson, onArea, onMapOnly }: LifeMapProps) {
   const host = useRef<HTMLDivElement>(null);
   const labels = useRef<LabelsHandle>(null);
   const [size, setSize] = useState<Size>({ width: 390, height: 600 });
@@ -79,7 +79,7 @@ export function FlatMap({ place, input, insets, focus, onThing, onHome, onPerson
     const { left, top } = e.currentTarget.getBoundingClientRect();
     const id = tapped({ x: e.clientX - left, y: e.clientY - top }, { anchors, figures: folk.map((f) => ({ id: f.id, foot: toPixels(f.at), head: toPixels(f.at), half: f.r * scale })), onHome: inside([e.clientX - left, e.clientY - top], layout.home.ring.map((p): P => [toPixels(p).x, toPixels(p).y])) });
     const item = items.find((i) => i.id === id);
-    if (item) press(item, { onThing, onHome, onPerson });
+    if (item) press(item, { onThing, onHome, onPerson, onArea });
   };
 
   const home = `${path(layout.home.ring)}Z`;
@@ -122,7 +122,7 @@ export function FlatMap({ place, input, insets, focus, onThing, onHome, onPerson
           })}
         </svg>
       </div>
-      <MapLabels ref={labels} items={items} attribution={place.attribution} onThing={onThing} onHome={onHome} onPerson={onPerson} />
+      <MapLabels ref={labels} items={items} attribution={place.attribution} onThing={onThing} onHome={onHome} onPerson={onPerson} onArea={onArea} onMapOnly={onMapOnly} />
     </div>
   );
 }

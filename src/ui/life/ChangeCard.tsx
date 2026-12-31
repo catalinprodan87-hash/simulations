@@ -14,7 +14,7 @@ import { partlyTheBuilding, tripAfterMove } from './places';
 import type { SuggestionsProps } from './Suggestions';
 
 /** What a card needs to know about the year. */
-export type YearOf = Omit<SuggestionsProps, 'note' | 'onNote' | 'show'>;
+export type YearOf = Omit<SuggestionsProps, 'found' | 'note' | 'onNote'>;
 type TallyOf = Omit<Suggestion, 'id'>;
 
 const PARTS = [
@@ -272,19 +272,33 @@ export function SuggestedChange({ suggestion, of }: { suggestion: Suggestion; of
   );
 }
 
-/** One of all the other changes: its name and cost, and tried on the 100 lives when it is opened. */
-export function OtherChange({ id, of, under: Heading = 'h4', show }: { id: ActionId; of: YearOf; under?: Title; /** Picked elsewhere: open it. */ show?: object }) {
+type OtherProps = {
+  id: ActionId;
+  of: YearOf;
+  under?: Title;
+  /** Picked elsewhere: open it. */
+  show?: object;
+  /** It is among the suggestions of the year: its result stands on the closed card. */
+  suggested?: Suggestion;
+};
+
+/** One change of an area: its name and cost, and tried on the 100 lives when it is opened. */
+export function OtherChange({ id, of, under: Heading = 'h4', show, suggested }: OtherProps) {
   const [open, setOpen] = useState(!!show);
   useEffect(() => {
     if (show) setOpen(true);
   }, [show]);
   const bodyId = useId();
-  const [answer, again] = useTried(of, of.future, id, open);
+  const [tried, again] = useTried(of, of.future, id, open && !suggested);
+  const answer = suggested ? { value: suggested } : tried;
   return (
     <li className="change" data-chosen={of.chosen === id} data-change={id}>
       <Heading className="change__title">
         <button type="button" className="change__open" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen(!open)}>
           <span>{actionTitle(id, of.view)}</span> <Costs id={id} of={of} /> <Trip id={id} of={of} />
+          {suggested && !open && (
+            <span className="change__suggested"><b>Suggested</b> Closer to what matters to you in {suggested.tally.helped} of 100 lives</span>
+          )}
           {of.chosen === id && !open && <When />}
         </button>
       </Heading>

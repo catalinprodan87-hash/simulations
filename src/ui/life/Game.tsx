@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { loadPlace } from '../../data/load';
 import { FIRST_YEAR, type FutureId, type Place, type Year } from '../../data/schema';
+import type { Area } from '../../life/areas';
 import { createLivesClient, type LivesClient } from '../../life/livesClient';
 import { liveTo } from '../../life/engine';
 import { isMove, placeOf, type MoveId, type PlaceId } from '../../life/numbers';
@@ -18,6 +19,7 @@ import { futureTone } from '../tone';
 import { CityView } from './CityView';
 import { EndScreen } from './EndScreen';
 import type { Loaded } from './LifeScreen';
+import { useMapOnly } from './MapOnly';
 import { MapStage } from './MapStage';
 import type { Aloud } from './ReadAloud';
 import { Where, type WhereAsked } from './Where';
@@ -25,7 +27,10 @@ import { YearScreen } from './YearScreen';
 import './Game.css';
 
 /** What was tapped on the map. */
-export type Opened = { thing: CityThing } | { person: PersonId } | 'home';
+export type OnMap = { thing: CityThing } | { person: PersonId } | 'home';
+/** What the panel shows: one of those, one of the five areas, or everything about the year. While a year is lived its home stands in the area. */
+export type Opened = OnMap | { area: Area } | 'year';
+export const onMap = (opened?: Opened): OnMap | undefined => (opened === undefined || opened === 'year' || (typeof opened === 'object' && 'area' in opened) ? undefined : opened);
 
 export type ScreenProps = Loaded & {
   simId: string;
@@ -40,6 +45,7 @@ export type ScreenProps = Loaded & {
   without: YearRecord[];
   opened?: Opened;
   onClose: () => void;
+  onOpen: (opened: Opened) => void;
   /** Opens the card of someone close. */
   onPerson: (id: PersonId) => void;
   onWhere: (asked: WhereAsked) => void;
@@ -105,8 +111,12 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
   const onPerson = useCallback((person: PersonId) => setOpened({ person }), []);
   // Read aloud stays on from year to year and on 2040, until the reader leaves the life.
   const aloud = useState(false);
-  // Another year has other things on its map.
-  useEffect(() => setOpened(undefined), [shown, life, future]);
+  // Another year has other things on its map, and begins with nothing open. Set while rendering, so that no panel shows a year it was not opened in.
+  const [openedIn, setOpenedIn] = useState({ shown, life, future });
+  if (openedIn.shown !== shown || openedIn.life !== life || openedIn.future !== future) {
+    setOpenedIn({ shown, life, future });
+    setOpened(undefined);
+  }
 
   const at = shown - FIRST_YEAR;
   const tone = futureTone(sim.manifest.futures, future);
@@ -133,13 +143,29 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
   useEffect(() => setAndIf(undefined), [shown, stage, life, future]);
   const [sent, setSent] = useState<Shown>();
   // It has been shown: coming back to the page later must not go there again.
-  useEffect(() => setSent(undefined), [opened, shown, life, future]);
+  const atHome = typeof opened === 'object' && 'area' in opened && opened.area === 'home';
+  useEffect(() => {
+    if (!atHome) setSent(undefined);
+  }, [atHome]);
   const focus = useMemo(() => (typeof opened === 'object' && 'thing' in opened ? { thing: opened.thing.id } : ('home' as const)), [opened]);
 
-  const screen: ScreenProps = { simId, sim, bundle, contexts, life, future, session, heading, client, records, without, opened, onClose, onPerson, onWhere: setWhere, onCity: () => setCity(true), onAndIf, aloud };
+  // Nothing but the map. Whatever is opened from it is shown in the game.
+  const only = useMapOnly();
+  const { leave } = only;
+  useEffect(() => {
+    if (opened || end) leave();
+  }, [opened, end, leave]);
+  const wasOnly = useRef(false);
+  useEffect(() => {
+    if (wasOnly.current && !only.on && !opened) document.querySelector<HTMLElement>('.maplabels__only')?.focus({ preventScroll: true });
+    wasOnly.current = only.on;
+  }, [only.on]);
+  const openArea = useCallback((area: Area) => setOpened({ area }), []);
+
+  const screen: ScreenProps = { simId, sim, bundle, contexts, life, future, session, heading, client, records, without, opened, onClose, onOpen: setOpened, onPerson, onWhere: setWhere, onCity: () => setCity(true), onAndIf, aloud };
   return (
     <main className={`game${end ? ' game--end' : ''}`} data-tone={tone}>
-      {end ? <EndScreen {...screen} /> : <YearScreen {...screen} asking={where !== undefined || city || andIf !== undefined} show={sent} onInsets={setInsets} onCover={setCovered} />}
+      {end ? <EndScreen {...screen} /> : <YearScreen {...screen} asking={where !== undefined || city || andIf !== undefined} show={sent} only={only} onInsets={setInsets} onCover={setCovered} />}
       <div className="game__map" key="map" {...(covered && !end ? { inert: '' } : {})}>
         <MapStage
           home={home}
@@ -150,8 +176,13 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
           insets={!end ? insets : beside ? NO_INSETS : UNDER_YEAR}
           focus={focus}
           onThing={(thing) => setOpened({ thing })}
-          onHome={() => setOpened('home')}
+          onHome={() => setOpened(end ? 'home' : { area: 'home' })}
           onPerson={onPerson}
+          onArea={end ? undefined : openArea}
+          onMapOnly={end || only.on ? undefined : () => {
+            setOpened(undefined);
+            only.enter();
+          }}
         />
       </div>
       {city && (
@@ -161,6 +192,7 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
           onMove={(id) => {
             setCity(false);
             setSent({ id, year: shown });
+            setOpened({ area: 'home' });
           }}
           onClose={() => setCity(false)}
         />

@@ -4,7 +4,7 @@ import type { CityThing, MapInput, PersonId } from '../life/types';
 import { commute } from './describe';
 import { atHome, personLabelId } from './household';
 
-/** One label of the map. 'home', 'person' and 'thing' are buttons; the others are plain words that the description repeats. */
+/** One label of the map. 'home', 'person' and 'thing' are buttons, and 'you' and 'work' where they open something; the others are plain words that the description repeats. */
 export type LabelItem = {
   id: string;
   kind: 'home' | 'you' | 'person' | 'without' | 'work' | 'abroad' | 'thing';
@@ -34,10 +34,11 @@ export function labelItems(input: MapInput, stop: Place['stop']): LabelItem[] {
   return out;
 }
 
-type On = { onHome: () => void; onThing: (thing: CityThing) => void; onPerson: (id: PersonId) => void };
+type On = { onHome: () => void; onThing: (thing: CityThing) => void; onPerson: (id: PersonId) => void; onArea?: (area: 'you' | 'work') => void };
 /** What a tap on a label, on its row in the list, or on what it names in the picture opens. The plain words open nothing. */
-export function press({ kind, thing, person }: LabelItem, { onHome, onThing, onPerson }: On) {
+export function press({ kind, thing, person }: LabelItem, { onHome, onThing, onPerson, onArea }: On) {
   if (thing) onThing(thing);
   else if (person) onPerson(person);
   else if (kind === 'home') onHome();
+  else if (kind === 'you' || kind === 'work') onArea?.(kind);
 }

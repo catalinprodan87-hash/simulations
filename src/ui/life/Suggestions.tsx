@@ -1,12 +1,13 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { AREA_NAMES, AREA_OF, type Area } from '../../life/areas';
 import { LAST_YEAR, type FutureId, type SimulationData, type Year } from '../../data/schema';
 import { actionTitle, optionsIn, type ActionOption } from '../../life/actions';
 import type { LivesClient } from '../../life/livesClient';
 import { PLACE_NAMES, isMove, moveId, placeOf, type ActionId } from '../../life/numbers';
-import type { Choices, Life, LifeContext, LifeView, Ref } from '../../life/types';
+import type { Choices, Life, LifeContext, LifeView, Ref, Suggestion } from '../../life/types';
 import { numbers, plain } from '../../life/words';
 import { Choose, Legend, NotCounted, OtherChange, SuggestedChange, WhereOf, type YearOf } from './ChangeCard';
-import { questionKey, useSuggestions } from './changeResults';
+import { questionKey, type Found } from './changeResults';
 import type { AndIfFill } from './AndIf';
 import { and } from './lifeWords';
 import { OwnWords } from './OwnWords';
@@ -29,8 +30,8 @@ export type SuggestionsProps = {
   chosen?: ActionId;
   /** Own words kept for the story this year. */
   note?: string;
-  /** A change to open and go to, picked elsewhere. */
-  show?: { id: ActionId };
+  /** What the 100 lives say of this year. It is asked for by the screen, so that opening a panel again asks nothing. */
+  found: Found;
   /** null = change nothing. */
   onChoose: (action: ActionId | null) => void;
   /** Own words that cannot be calculated: kept for the story, the numbers stay as they are. */
@@ -39,26 +40,40 @@ export type SuggestionsProps = {
   onWhere: (title: string, refs: Ref[]) => void;
 };
 
-/** The choice of a year: change nothing, up to three suggestions, own words, all other changes. A choice made in 2040 would start after the end. */
+/** The choice of a year: change nothing, up to three suggestions, own words. Every other change stands in its area. A choice made in 2040 would start after the end. */
 export function Suggestions(props: SuggestionsProps) {
   return props.year < LAST_YEAR ? <Changes {...props} /> : null;
 }
 
 const NONE = 'No change clearly helps more lives than it hurts this year.';
 
+/** Said once for a screen reader: a choice when it changes, and how many suggestions a year has when they arrive while this is open. */
+function useSaid(key: string, { chosen, view, year }: Pick<SuggestionsProps, 'chosen' | 'view' | 'year'>, answer?: Found[0]): string {
+  const [said, setSaid] = useState('');
+  const before = useRef({ key, chosen, answer });
+  useEffect(() => {
+    const last = before.current;
+    before.current = { key, chosen, answer };
+    if (last.key === key && last.chosen !== chosen) setSaid(chosen ? `${actionTitle(chosen, view)}: starts next year.` : 'Nothing changes this year.');
+    else if (answer && last.answer !== answer) setSaid('failed' in answer ? 'The 100 lives could not be calculated.' : answer.value.length ? `Suggestions for ${year}: ${answer.value.length}.` : NONE);
+    else if (last.key !== key) setSaid('');
+  }, [key, chosen, view, answer, year]);
+  return said;
+}
+
+const suggestedIn = ([answer]: Found) => (answer && 'value' in answer ? answer.value : []);
+
 function Changes(props: SuggestionsProps) {
-  const { life, contexts, future, choices, year, view, chosen, note, show, onChoose, onNote, onWhere } = props;
-  const [answer, again] = useSuggestions(props, future);
+  const { life, contexts, future, choices, year, view, chosen, note, found, onChoose, onNote, onWhere } = props;
+  const [answer, again] = found;
   const [how, setHow] = useState(false);
   const { 'act.together.keepsUp': keepsUp, 'act.habit.keepsLater': keepsLater } = contexts[future].numbers;
-  const [open, setOpen] = useState<'own' | 'others' | null>(null);
+  const [own, setOwn] = useState(false);
   const key = questionKey(props, future);
   const options = useMemo(() => optionsIn(life, contexts[future], choices, year), [key, contexts]);
-  const suggested = answer && 'value' in answer ? answer.value : [];
-  // Nobody moves to where they live already.
-  const others = options.filter((o) => !suggested.some((s) => s.id === o.id) && o.id !== moveId(view.home.place));
-  const moves = others.filter((o) => isMove(o.id));
-  const chosenOther = others.some((o) => o.id === chosen) ? chosen : undefined;
+  const suggested = suggestedIn(found);
+  const chosenOther = suggested.some((s) => s.id === chosen) ? undefined : chosen;
+  const said = useSaid(key, props, answer);
 
   // While a new year is being tried, its place keeps the height that the last results had.
   const place = useRef<HTMLDivElement>(null);
@@ -67,32 +82,8 @@ function Changes(props: SuggestionsProps) {
     if (answer) setHeight(place.current?.offsetHeight || undefined);
   }, [answer]);
 
-  // A change picked elsewhere: once the suggestions are there its card stands still, and is opened and gets the focus.
-  const block = useRef<HTMLElement>(null);
-  const went = useRef<typeof show>();
-  useEffect(() => {
-    if (!show || went.current === show) return;
-    if (!answer) return place.current?.focus();
-    const card = block.current?.querySelector<HTMLElement>(`[data-change="${show.id}"]`);
-    if (!card) return setOpen('others');
-    went.current = show;
-    // Among the suggestions a card has no button to open it: there its name takes the focus.
-    (card.querySelector<HTMLElement>('.change__open') ?? card.querySelector<HTMLElement>('.change__title'))?.focus();
-  }, [show, answer, open]);
-
-  // Said once for a screen reader: how many suggestions a year has when they are there, and a choice when it changes.
-  const [said, setSaid] = useState('');
-  const before = useRef({ key, chosen, answer: undefined as typeof answer });
-  useEffect(() => {
-    const last = before.current;
-    before.current = { key, chosen, answer };
-    if (last.key === key && last.chosen !== chosen) setSaid(chosen ? `${actionTitle(chosen, view)}: starts next year.` : 'Nothing changes this year.');
-    else if (answer && last.answer !== answer) setSaid('failed' in answer ? 'The 100 lives could not be calculated.' : answer.value.length ? `Suggestions for ${year}: ${answer.value.length}.` : NONE);
-    else if (last.key !== key) setSaid('');
-  }, [key, chosen, view, answer, year]);
-
   return (
-    <section className="changes" aria-labelledby="changes-title" ref={block}>
+    <section className="changes" aria-labelledby="changes-title">
       <h2 id="changes-title">Change something?</h2>
       <p className="visually-hidden" role="status">{said}</p>
 
@@ -158,39 +149,66 @@ function Changes(props: SuggestionsProps) {
 
       <div className="changes__fold">
         <h3>
-          <button type="button" aria-expanded={open === 'own'} aria-controls="changes-own" onClick={() => setOpen(open === 'own' ? null : 'own')}>
+          <button type="button" aria-expanded={own} aria-controls="changes-own" onClick={() => setOwn(!own)}>
             <span>Write my own</span>
           </button>
         </h3>
-        <div id="changes-own" hidden={open !== 'own'}>
+        <div id="changes-own" hidden={!own}>
           <OwnWords key={key} of={props} options={options} note={note} onNote={onNote} />
         </div>
       </div>
 
-      <div className="changes__fold">
-        <h3>
-          <button type="button" aria-expanded={open === 'others'} aria-controls="changes-others" onClick={() => setOpen(open === 'others' ? null : 'others')}>
-            <span>All other changes</span> {chosenOther && <span className="change__when">Chosen: {actionTitle(chosenOther, view)}</span>}
-          </button>
-        </h3>
-        <div id="changes-others" hidden={open !== 'others'}>
-          {open === 'others' && (
-            <>
-              <ul className="changes__list">
-                {others.filter((o) => !isMove(o.id)).map((o) => <Other key={`${key} ${o.id}`} option={o} of={props} />)}
-              </ul>
-              {moves.length > 0 && <Moves key={key} moves={moves} of={props} />}
-            </>
-          )}
-        </div>
-      </div>
+      {chosenOther && <p className="changes__elsewhere">You chose: <strong>{actionTitle(chosenOther, view)}</strong>. It stands under {AREA_NAMES[AREA_OF[chosenOther]]}.</p>}
+      <p>Every change, with its cost, stands under Money, Work, Family, Home or You.</p>
     </section>
   );
 }
 
-/** One of the other changes, or the reason why it is not possible. */
-function Other({ option: o, of, under: Heading = 'h4' }: { option: ActionOption; of: YearOf & Pick<SuggestionsProps, 'show'>; under?: 'h4' | 'h5' }) {
-  if (o.possible) return <OtherChange id={o.id} of={of} under={Heading} show={of.show?.id === o.id ? of.show : undefined} />;
+type AreaProps = SuggestionsProps & {
+  area: Area;
+  /** A change to open and go to, picked elsewhere. */
+  show?: { id: ActionId };
+};
+
+/** Every change of one area in this year, in an order that stays: first what is possible, a suggested one marked; then what is not, and why. */
+export function AreaChanges(props: AreaProps) {
+  return props.year < LAST_YEAR ? <InArea {...props} /> : null;
+}
+
+function InArea({ area, show, ...props }: AreaProps) {
+  const { life, contexts, future, choices, year, view, found } = props;
+  const key = questionKey(props, future);
+  const all = useMemo(() => optionsIn(life, contexts[future], choices, year), [key, contexts]);
+  // Nobody moves to where they live already.
+  const here = all.filter((o) => AREA_OF[o.id] === area && o.id !== moveId(view.home.place));
+  const moves = here.filter((o) => isMove(o.id));
+  const rest = [true, false].flatMap((possible) => here.filter((o) => !isMove(o.id) && o.possible === possible));
+  const said = useSaid(key, props);
+  const suggested = suggestedIn(found);
+  const of: Listed = { ...props, show, suggested };
+
+  // A change picked elsewhere: its card is opened and gets the focus.
+  const block = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (show) block.current?.querySelector<HTMLElement>(`[data-change="${show.id}"] .change__open`)?.focus();
+  }, [show]);
+
+  return (
+    <section className="changes" aria-labelledby="area-changes" ref={block}>
+      <h3 id="area-changes">What you can change</h3>
+      <p className="visually-hidden" role="status">{said}</p>
+      <div className="changes__key"><Legend /></div>
+      {rest.length > 0 && <ul className="changes__list">{rest.map((o) => <Other key={`${key} ${o.id}`} option={o} of={of} />)}</ul>}
+      {moves.length > 0 && <Moves key={key} moves={moves} of={of} />}
+    </section>
+  );
+}
+
+type Listed = YearOf & Pick<AreaProps, 'show'> & { suggested: Suggestion[] };
+
+/** One change of an area, or the reason why it is not possible. */
+function Other({ option: o, of, under: Heading = 'h4' }: { option: ActionOption; of: Listed; under?: 'h4' | 'h5' }) {
+  if (o.possible) return <OtherChange id={o.id} of={of} under={Heading} show={of.show?.id === o.id ? of.show : undefined} suggested={of.suggested.find((s) => s.id === o.id)} />;
   return (
     <li className="change change--no">
       <Heading className="change__title">{actionTitle(o.id, of.view)}</Heading>
@@ -201,7 +219,7 @@ function Other({ option: o, of, under: Heading = 'h4' }: { option: ActionOption;
 }
 
 /** The other neighbourhoods together. A reason that holds for all of them (living abroad or with parents) is said once. */
-function Moves({ moves, of }: { moves: ActionOption[]; of: YearOf & Pick<SuggestionsProps, 'show'> }) {
+function Moves({ moves, of }: { moves: ActionOption[]; of: Listed }) {
   const [{ reason }] = moves;
   const none = moves.length > 1 && moves.every((o) => !o.possible && o.reason === reason && !o.reasonRefs?.length);
   return (

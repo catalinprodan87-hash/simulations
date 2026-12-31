@@ -24,6 +24,10 @@ export type LifeMapProps = {
   onHome: () => void;
   /** Someone who lives with the reader was tapped. */
   onPerson: (id: PersonId) => void;
+  /** The reader themselves, or their way to work, was tapped. Left out where these are plain words. */
+  onArea?: (area: 'you' | 'work') => void;
+  /** Shows nothing but the map. Left out where that is not offered. */
+  onMapOnly?: () => void;
 };
 
 /**
