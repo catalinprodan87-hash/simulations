@@ -54,8 +54,36 @@ export type Character = {
   matters: Matter[];
 };
 
-/** One life: a character and its luck. The same seed keeps the same luck in every future. */
-export type Life = { character: Character; seed: string };
+/** What part (%) of the money left after basic costs the reader plans to save. */
+export const SAVE_PLANS = [0, 25, 50, 75] as const;
+/** 'usual': no plan; people save what they save (cost.savedShare). */
+export type SavePlan = (typeof SAVE_PLANS)[number] | 'usual';
+
+/**
+ * One life: a character, its luck, and what the reader plans to save. The same seed keeps the same luck in every future. A plan holds
+ * from its year on until another one takes its place.
+ */
+export type Life = { character: Character; seed: string; plans?: Partial<Record<Year, SavePlan>> };
+
+/** The adults' own basic costs and the energy a month, by what they are for. */
+export type Bills = Record<'food' | 'home' | 'services' | 'clothes' | 'health' | 'culture' | 'building' | 'heating' | 'electricity' | 'gas', number>;
+
+/** Where the money of the twelve months before this year came from and went: income + fromSavings + borrowed + without = costs + oneOff + paidBack + saved + extras. */
+export type Flow = {
+  income: number;
+  /** Home, energy and all basic living costs. */
+  costs: number;
+  oneOff: number;
+  /** Paid back of a debt, besides the home loan. */
+  paidBack: number;
+  saved: number;
+  /** Spent on things beyond basic costs, which the model does not follow. */
+  extras: number;
+  fromSavings: number;
+  borrowed: number;
+  /** What they went without: basic costs that nobody paid. */
+  without: number;
+};
 
 /** At most one action a year, keyed by year. */
 export type Choices = Partial<Record<Year, ActionId>>;
@@ -81,6 +109,8 @@ export type Person = {
   ill?: true;
   /** A parent who needs daily help, and who gives it. */
   needsHelp?: 'you' | 'paid' | 'none';
+  /** Only for a child: what the reader's household pays for them a month, maintenance too; below zero when they pay in more than they cost. */
+  cost?: number;
   /** What a month of their daily help costs the reader's family, once that bill has been shown. */
   helpCost?: number;
   /** Entered the life after 2026. */
@@ -154,6 +184,10 @@ export type LifeView = {
     oneOff?: number;
     /** What becomes of `left`: `back` a month pays back what they owe, and `share` % of the rest is saved. `known`: the share is this life's own; else the one in the middle. */
     saves: { share: number; known: boolean; back: number };
+    /** The plan for saving that holds this year. */
+    plan?: SavePlan;
+    /** Left out when they live with parents: one amount covers it all there. */
+    bills?: Bills;
     /* The parts of `income` besides pay, and the maintenance inside `living`; each is left out when there is none. */
     side?: number;
     maintenanceIn?: number;
@@ -203,6 +237,8 @@ export type YearRecord = {
   view: LifeView;
   /** Never empty from 2027 on: a year without news has one 'quiet' event; 'income' stands only beside other news. In 2026 only a parent who already needs help is told. */
   events: LifeEvent[];
+  /** The money of the twelve months that led into this year; none in 2026. */
+  flow?: Flow;
   /** What became of the action chosen the year before. */
   action?: { id: ActionId; result: 'worked' | 'failed' | 'notPossible' };
 };
