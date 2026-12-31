@@ -63,7 +63,7 @@ const years = (n: number) => (n === 0 ? 'less than a year' : `${n} ${n === 1 ? '
 /** What a skipped question was about; in a list after "Skipped". */
 const SKIPPED_NAMES: Partial<Record<QuestionId, string>> = {
   education: 'education', contract: 'contract', tenure: 'years in the job', smoking: 'smoking', alcohol: 'alcohol', sport: 'exercise', sleep: 'sleep',
-  mood: 'how you have felt', lonely: 'loneliness', childhood: 'money at home as a child', partnerEducation: 'your partner’s education',
+  mood: 'how often you felt happy', lonely: 'loneliness', childhood: 'money at home as a child', partnerEducation: 'your partner’s education',
   partnerContract: 'your partner’s contract', together: 'years together', married: 'whether you are married', closeness: 'how you get on', school: 'school',
 };
 /** Skipping these means something else than the average, so it is said. */
@@ -115,11 +115,11 @@ export function Summary({ ctx, draft, onChange }: { ctx: LifeContext; draft: Dra
         return draft.ill === undefined
           ? <>Long-lasting illness: {part(id, 'Not said', 'Long-lasting illness not said')}.</>
           : <>You have {part(id, draft.ill ? 'a long-lasting illness' : 'no long-lasting illness')}.</>;
-      case 'smoking': return <>You {part(id, { never: 'have never smoked', stopped: 'smoked before, not now', daily: 'smoke every day' }[start.smoking!])}.</>;
-      case 'alcohol': return <>You drink a lot on one day {part(id, { little: 'never or less than once a week', heavy: 'once a week or more' }[start.alcohol!], `Drinking a lot on one day, ${start.alcohol === 'heavy' ? 'once a week or more' : 'never or less than once a week'}`)}.</>;
+      case 'smoking': return <>You {part(id, { never: 'have never smoked', stopped: 'smoked before, or smoke only now and then', daily: 'smoke every day' }[start.smoking!])}.</>;
+      case 'alcohol': return <>You drink a lot at one time {part(id, { little: 'never or less than once a week', heavy: 'once a week or more' }[start.alcohol!], `Drinking a lot at one time, ${start.alcohol === 'heavy' ? 'once a week or more' : 'never or less than once a week'}`)}.</>;
       case 'sport': return <>You {part(id, { little: 'do not exercise every week', often: 'exercise every week' }[start.sport!])}.</>;
       case 'sleep': return <>You sleep {part(id, { enough: 'six hours or more', short: 'less than six hours' }[start.sleep!], `Sleep, ${start.sleep === 'short' ? 'less than six hours' : 'six hours or more'}`)}.</>;
-      case 'mood': return <>Lately you have felt {part(id, { well: 'mostly well, or up and down', low: 'low, for some weeks' }[start.mood!])}.</>;
+      case 'mood': return <>In the last four weeks you have felt happy {part(id, { well: 'sometimes or more often', low: 'rarely or never' }[start.mood!], `Felt happy ${start.mood === 'low' ? 'rarely or never' : 'sometimes or more often'}`)}.</>;
       case 'lonely': return <>You feel lonely {part(id, { no: 'never, seldom or now and then', yes: 'often' }[start.lonely!], `Lonely, ${start.lonely === 'yes' ? 'often' : 'never, seldom or now and then'}`)}.</>;
       case 'household': return <>You live {part(id, HOUSEHOLD_PHRASES[householdOf(draft) as Exclude<Household, 'parents'>])}.</>;
       case 'partnerAge':
@@ -146,7 +146,7 @@ export function Summary({ ctx, draft, onChange }: { ctx: LifeContext; draft: Dra
         return <>School goes {part(id, text, `School goes ${text}`)}.</>;
       }
       case 'parents': return <>{part(id, parentsPhrase(draft.parents))}.</>;
-      case 'childhood': return <>When you were a child, there was {part(id, start.childhood === 'fine' ? 'enough money at home' : 'often too little money at home')}.</>;
+      case 'childhood': return <>When you were about 14, {part(id, start.childhood === 'fine' ? 'there was enough money at home' : 'there was often too little money at home')}.</>;
       case 'help': return <>In a bad year {part(id, start.help ? 'family or friends could help you with money' : 'nobody could help you with money')}.</>;
       default: return null;
     }

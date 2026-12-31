@@ -90,7 +90,7 @@ test('by keyboard, with everything skipped: the summary says so, one answer is c
   }
   await expect(title(page)).toHaveText('What matters most to you?');
   await expect(title(page)).toBeFocused();
-  await expect(you(page)).toContainText('Skipped, the average of people like you: smoking, alcohol, exercise, sleep, how you have felt, loneliness.');
+  await expect(you(page)).toContainText('Skipped, the average of people like you: smoking, alcohol, exercise, sleep, how often you felt happy, loneliness.');
 
   await go(/^Exercise, skipped, change/);
   await expect(title(page)).toHaveText('Do you exercise every week?');
@@ -131,14 +131,14 @@ test('a full run: every question answered, with nothing of it in the address, th
   await tap(START); await tap('A university degree'); await tap('Office'); await tap('Permanent'); await fill(6);
   await tap(START); await tap('€1,200 to €1,800'); await tap('€2,000 to €10,000'); await tap('€1,000 to €5,000');
   await tap(START);
-  for (const a of ['Yes', 'Every day', 'Once a week or more', 'Every week', 'Less than six hours', 'Low, for some weeks now', 'Often']) await tap(a);
+  for (const a of ['Yes', 'Every day', 'Once a week or more', 'Every week', 'Less than six hours', 'Rarely or never', 'Often']) await tap(a);
   await tap(START); await tap('Partner and children'); await fill(43); await tap('€800 to €1,200'); await tap('Ten classes or fewer'); await tap('Permanent'); await tap('No'); await fill(12);
   await tap('Yes'); await tap('We often argue'); await fill(9); await tap('So-so');
   await page.getByRole('group', { name: 'Your mother' }).getByRole('button', { name: 'Living', exact: true }).click();
   await page.getByRole('group', { name: 'Your father' }).getByRole('button', { name: 'Living', exact: true }).click();
   taps += 2;
   await tap('Continue');
-  await tap(START); await tap('There was often too little'); await tap('No');
+  await tap(START); await tap('Bad, there was often too little'); await tap('No');
   await expect(title(page)).toHaveText('What matters most to you?');
   await expect(you(page)).not.toContainText(/Skipped|Not said|Still to answer|undefined/);
   await snapshot(page, info, 'full');

@@ -68,7 +68,7 @@ test('the real numbers: from the questions to 2040 with one change', async ({ pa
   for (const parent of ['Your mother', 'Your father']) await page.getByRole('group', { name: parent }).getByRole('button', { name: 'Living', exact: true }).click();
   await press('Continue');
   await press(START);
-  await press('There was enough for what we needed');
+  await press('Good, or enough to get by');
   await press('Yes');
   await asks('What matters most to you?');
   for (const matter of ['Money', 'My work', 'Health', 'Family']) await press(matter);

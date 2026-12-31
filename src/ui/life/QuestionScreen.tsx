@@ -56,13 +56,11 @@ function hintFor(id: QuestionId, draft: Draft): string | undefined {
     case 'education': case 'partnerEducation': return 'Only what is finished counts, not what is still going on.';
     case 'tenure': return `In whole years, from 0 for less than a year to ${mostYears(draft, 'tenure')} at your age.`;
     case 'debts': return 'Loans from a bank or a shop, credit cards, unpaid bills, and money owed to people you know.';
-    case 'smoking': return 'The numbers are about smoking every day. If you smoke only now and then, skip this.';
-    case 'alcohol': return 'A lot is about six glasses of beer, wine or spirits on one day.';
-    case 'sport': return 'Sport, the gym, cycling or fast walks, in your free time.';
-    case 'mood': return 'Think of the last few weeks.';
+    case 'alcohol': return 'A lot is 60 grams of alcohol or more: about a litre and a half of beer, or most of a bottle of wine.';
+    case 'sport': return 'Sport or exercise in your free time, once a week or more. The way to work or to the shops does not count.';
     case 'partnerContract': return 'If your partner does not work, skip this.';
     case 'together': return `In whole years, from 0 for less than a year to ${mostYears(draft, 'together')} at ${draft.partnerAge === undefined ? 'your age' : 'your ages'}.`;
-    case 'school': return 'Think of how the past year went.';
+    case 'school': return '“Badly” means marks that may stay below 5 on average in the exam after eight classes. A little under half of pupils do “well”.';
     case 'help': return 'Family or friends who could give you money, not only lend it.';
     case 'age': return `From ${MIN_AGE} to ${MAX_AGE}.`;
     case 'pay':

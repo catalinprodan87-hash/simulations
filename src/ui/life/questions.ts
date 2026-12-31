@@ -76,10 +76,10 @@ export const CHAPTERS: readonly Chapter[] = [
     questions: [
       { id: 'health', title: 'Do you have a long-lasting illness or health problem?' },
       { id: 'smoking', title: 'Do you smoke?' },
-      { id: 'alcohol', title: 'How often do you drink a lot on one day?' },
+      { id: 'alcohol', title: 'How often do you drink a lot at one time?' },
       { id: 'sport', title: 'Do you exercise every week?' },
       { id: 'sleep', title: 'How long do you usually sleep at night?' },
-      { id: 'mood', title: 'How have you felt lately?' },
+      { id: 'mood', title: 'How often have you felt happy in the last four weeks?' },
       { id: 'lonely', title: 'How often do you feel lonely?' },
     ],
   },
@@ -108,7 +108,7 @@ export const CHAPTERS: readonly Chapter[] = [
     also: 'Someone who could help with money changes what happens in a year when you run short.',
     apart: 'If you skip the second one, the game counts on no help.',
     questions: [
-      { id: 'childhood', title: 'How was money at home when you were a child?' },
+      { id: 'childhood', title: 'How was money at home when you were about 14?' },
       { id: 'help', title: 'Could family or friends help you with money in a bad year?' },
     ],
   },
@@ -185,7 +185,10 @@ const YES_NO: Option<boolean>[] = [
   { value: false, label: 'No' },
 ];
 
-/** The new questions answered from a list: each answer is a level of its factor (src/life/factors.ts). */
+/**
+ * The new questions answered from a list: each answer is a level of its factor (src/life/factors.ts), in the words in which its share was
+ * measured (docs/mankind-2040/life-numbers/odds-*.json). Half of those who smoke now and then are counted with those who stopped.
+ */
 export const START_OPTIONS = {
   education: EDUCATION_OPTIONS,
   contract: CONTRACT_OPTIONS,
@@ -200,7 +203,7 @@ export const START_OPTIONS = {
   ],
   smoking: [
     { value: 'never', label: 'I never have' },
-    { value: 'stopped', label: 'I did before, not now' },
+    { value: 'stopped', label: 'I smoked before, or only now and then' },
     { value: 'daily', label: 'Every day' },
   ],
   alcohol: [
@@ -216,16 +219,16 @@ export const START_OPTIONS = {
     { value: 'short', label: 'Less than six hours' },
   ],
   mood: [
-    { value: 'well', label: 'Mostly well, or up and down' },
-    { value: 'low', label: 'Low, for some weeks now' },
+    { value: 'well', label: 'Sometimes, or more often' },
+    { value: 'low', label: 'Rarely or never' },
   ],
   lonely: [
     { value: 'no', label: 'Never, seldom or now and then' },
     { value: 'yes', label: 'Often' },
   ],
   childhood: [
-    { value: 'fine', label: 'There was enough for what we needed' },
-    { value: 'hard', label: 'There was often too little' },
+    { value: 'fine', label: 'Good, or enough to get by' },
+    { value: 'hard', label: 'Bad, there was often too little' },
   ],
   help: YES_NO,
   partnerEducation: EDUCATION_OPTIONS,

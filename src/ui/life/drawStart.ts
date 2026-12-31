@@ -49,7 +49,8 @@ export function drawStart(ctx: LifeContext, person: Omit<Character, 'start' | 'm
 
   const start: Start = { education };
   if (isJob(person.work)) Object.assign(start, { contract: draw('contract'), tenure: drawYears('tenure', mostYearsInJob(person)) } satisfies Start);
-  // The share is that of people with debts; how much they owe is only an example, like the pay and the savings of someone made up.
+  // The share is that of people with debts they struggle with; how much they owe is only an example, like the pay and the savings of
+  // someone made up, and whether they struggle with that much is for the game to work out.
   const owed = START_OPTIONS.debts.map((o) => o.value).filter((v) => v > 0);
   start.debts = draw('debts') === 'yes' ? owed[whole(0, owed.length - 1)] : 0;
   for (const f of ['smoking', 'alcohol', 'sport', 'sleep', 'mood', 'lonely', 'childhood'] as const) Object.assign(start, { [f]: draw(f) });

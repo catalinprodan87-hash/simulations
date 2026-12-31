@@ -181,11 +181,11 @@ describe('paths', () => {
     await reply(u, 'How much do you owe, besides a home loan?', '€1,000 to €5,000');
     await begin(u);
     await reply(u, 'Do you have a long-lasting illness or health problem?', 'No');
-    await reply(u, 'Do you smoke?', 'I did before, not now');
-    await reply(u, 'How often do you drink a lot on one day?', 'Never, or less than once a week');
+    await reply(u, 'Do you smoke?', 'I smoked before, or only now and then');
+    await reply(u, 'How often do you drink a lot at one time?', 'Never, or less than once a week');
     await reply(u, 'Do you exercise every week?', 'Every week');
     await reply(u, 'How long do you usually sleep at night?', 'Less than six hours');
-    await reply(u, 'How have you felt lately?', 'Mostly well, or up and down');
+    await reply(u, 'How often have you felt happy in the last four weeks?', 'Sometimes, or more often');
     await reply(u, 'How often do you feel lonely?', 'Often');
     await begin(u);
     await reply(u, 'Who do you live with?', 'Partner and children');
@@ -203,7 +203,7 @@ describe('paths', () => {
     expect(progress()).toBe('Chapter 5 of 6, question 12 of 12');
     await parents(u);
     await begin(u);
-    await reply(u, 'How was money at home when you were a child?', 'There was often too little');
+    await reply(u, 'How was money at home when you were about 14?', 'Bad, there was often too little');
     await reply(u, 'Could family or friends help you with money in a bad year?', 'Yes');
     await finish(u);
     const s = getSession(ID);
