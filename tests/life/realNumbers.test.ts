@@ -7,8 +7,11 @@ import { RATES, context, emptyRates, liveAll, testActions } from '../../scripts/
 import { FUTURE_IDS } from '../../src/data/schema';
 import { deathChance, illShare, illnessChance, lossChance, separationChance } from '../../src/life/engine/chances';
 import { LAST, newRun } from '../../src/life/engine/state';
+import { step } from '../../src/life/engine/step';
 import { start } from '../../src/life/engine/view';
 import { LIFE_NUMBERS, LIFE_NUMBER_IDS, type LifeNumberId } from '../../src/life/numbers';
+import { luck } from '../../src/life/luck';
+import { randomCharacter } from '../../src/ui/life/randomCharacter';
 import { person } from './testNumbers';
 
 // These play thousands of lives: a busy machine needs longer than the usual 5 seconds.
@@ -93,6 +96,28 @@ describe('the real numbers', () => {
     const together = (...ids: LifeNumberId[]) => ids.reduce((sum, id) => sum + mid(id), 0);
     expect(together('bill.food', 'bill.home', 'bill.services', 'bill.clothes', 'bill.health', 'bill.culture', 'bill.building')).toBeCloseTo(100, 8);
     expect(together('bill.heating', 'bill.electricity', 'bill.gas')).toBeCloseTo(100, 8);
+  });
+
+  it('someone who told nothing stays the average of people like them for 14 years: losing a job and separating', () => {
+    const ctx = context('managed');
+    const same = { ...ctx, numbers: Object.fromEntries(Object.entries(ctx.numbers).map(([id, n]) => [id, id.startsWith('odds.') ? { ...n, low: 1, mid: 1, high: 1 } : n])) as typeof ctx.numbers };
+    const sums = { job: [0, 0], couple: [0, 0] };
+    for (let k = 0; k < 3000; k++) {
+      // "Surprise me" people: about half of them live in a couple, as people do. With few couples in 2026 most would be new ones here, and part more often.
+      let n = 0;
+      const { start: _, ...c } = randomCharacter(ctx, () => luck(`average${k}`, `answer${n++}`, 2026));
+      const [run, usual] = [newRun(c, ctx, `a${k}`, true), newRun(c, same, `a${k}`, true)];
+      const s = start(run);
+      for (let i = 0; i < LAST && s.alive; i++) {
+        for (const [r, at] of [[run, 0], [usual, 1]] as const) {
+          sums.job[at] += lossChance(r, s);
+          sums.couple[at] += separationChance(r, s);
+        }
+        step(run, s, undefined, undefined);
+      }
+    }
+    // With years that stayed unknown, while new jobs and new couples were known to be recent, these were 1.12 and 1.09.
+    for (const [what, [own, usual]] of Object.entries(sums)) expect(Math.abs(own / usual - 1), `${what}: ${own / usual}`).toBeLessThan(0.03);
   });
 
   it('every action can be calculated for the typical people, and its 100 lives add up', () => {
