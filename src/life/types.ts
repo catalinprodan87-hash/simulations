@@ -1,5 +1,6 @@
 /* The shapes shared by the life model, the screens and the map. The model's own state stays inside src/life/engine. */
 import type { FutureId, LifeNumber, Year } from '../data/schema';
+import type { Start } from './factors';
 import type { ActionId, HomeSpot, LifeNumberId, PlaceId, ThingKind } from './numbers';
 
 export type { ActionId, HomeSpot, LifeNumberId, PlaceId, ThingKind };
@@ -50,6 +51,8 @@ export type Character = {
   homePay?: number;
   /** Has a long-lasting illness that limits daily life today. Left out when the reader prefers not to say: they start without one, and the published chance of dying stays theirs. */
   ill?: boolean;
+  /** What they said beyond the first questions; each part may be missing. */
+  start?: Start;
   /** One to five, in the order picked. */
   matters: Matter[];
 };
@@ -81,6 +84,8 @@ export type Flow = {
   extras: number;
   fromSavings: number;
   borrowed: number;
+  /** Given by family or friends in a year with a gap; left out when nothing was. On the side the money came from. */
+  fromFamily?: number;
   /** What they went without: basic costs that nobody paid. */
   without: number;
 };
@@ -230,7 +235,14 @@ export type LifeEvent = {
   refs: Ref[];
   /** Whom the sentence is about, besides the reader. */
   who?: PersonId[];
+  /** For something luck decided: how likely it was, and what made it so. */
+  why?: Why;
 };
+
+/** One step from the usual chance to this person's: `times` it goes up (over 1) or down. */
+export type WhyStep = { what: string; times: number; refs: Ref[]; /** 'you': an answer; 'life': what happened in this life; 'world': the year; 'choice': something they chose. */ from: 'you' | 'life' | 'world' | 'choice' };
+/** Shares of 100 people a year: usual x every step = chance (unless it reaches a limit of the model). `who`: whose usual rate it is, "people of 30 to 44". */
+export type Why = { usual: number; who: string; refs: Ref[]; steps: WhyStep[]; chance: number };
 
 /** One lived year: how it starts, and what happened on the way into it. */
 export type YearRecord = {
@@ -244,8 +256,11 @@ export type YearRecord = {
 };
 
 /** The city's numbers the model uses, 2026 to 2040 (15 values each), read from one future's indicators. */
+/** One of the written futures, or a world drawn for each life between them. */
+export type WorldId = FutureId | 'drawn';
+
 export type CityWorld = {
-  future: FutureId;
+  future: WorldId;
   unemployment: number[];
   tasksAutomated: number[];
   gdpPerPerson: number[];
@@ -261,7 +276,14 @@ export type CityWorld = {
 export type LifeNumbers = Record<LifeNumberId, LifeNumber>;
 
 /** Everything the model needs for one future. */
-export type LifeContext = { numbers: LifeNumbers; dropped: ReadonlySet<ActionId>; world: CityWorld };
+export type LifeContext = {
+  numbers: LifeNumbers;
+  dropped: ReadonlySet<ActionId>;
+  /** The world of a written future. Where it is drawn, the average of the three by their likelihood: each life has its own (worlds.ts). */
+  world: CityWorld;
+  /** Only where the world is drawn: what it is drawn between. `likely` adds up to 1. */
+  drawn?: { futures: Record<FutureId, CityWorld>; likely: Record<FutureId, number> };
+};
 
 /** Results of an action over 100 lives; helped + little + hurt = 100. */
 export type Tally = { helped: number; little: number; hurt: number };

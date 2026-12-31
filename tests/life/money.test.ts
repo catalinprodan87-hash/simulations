@@ -160,14 +160,14 @@ describe('what a child costs', () => {
 
 describe('the money of a year', () => {
   it('every euro of the year is somewhere', () => {
-    const used: Record<keyof Flow, number> = { income: 0, costs: 0, oneOff: 0, paidBack: 0, saved: 0, extras: 0, fromSavings: 0, borrowed: 0, without: 0 };
+    const used: Record<Exclude<keyof Flow, 'fromFamily'>, number> = { income: 0, costs: 0, oneOff: 0, paidBack: 0, saved: 0, extras: 0, fromSavings: 0, borrowed: 0, without: 0 };
     const paysIn = (r: YearRecord) => r.view.people.some((p) => (p.cost ?? 0) < 0);
     each(true, (year, before) => {
       const { flow, view } = year;
       must((flow === undefined) === (before === undefined), 'a year without its money', view.year);
       if (!flow) return;
       must(Math.abs(inOf(flow) - outOf(flow)) < 0.5, 'the year does not add up', flow);
-      for (const [key, v] of Object.entries(flow) as [keyof Flow, number][]) {
+      for (const [key, v] of Object.entries(flow) as [keyof typeof used, number][]) {
         // Only grown children at home can make a household cost less than nothing: they pay in more than all of it.
         must(v >= 0 || (key === 'costs' && (paysIn(year) || paysIn(before!))), `${key} below zero`, flow);
         used[key] += +(v > 0);

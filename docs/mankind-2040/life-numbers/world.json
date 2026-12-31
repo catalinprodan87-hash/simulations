@@ -1,0 +1,88 @@
+{
+  "numbers": [
+    {
+      "id": "support.given",
+      "low": 1,
+      "mid": 2,
+      "high": 3,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "world.drift",
+      "low": 0.1,
+      "mid": 0.2,
+      "high": 0.4,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "world.recessionRate",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "world.recessionUnemployment",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "world.recessionGdp",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "world.recessionYears",
+      "low": 1,
+      "mid": 2,
+      "high": 3,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "world.energyRate",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "world.energyPrice",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "world.energyYears",
+      "low": 1,
+      "mid": 2,
+      "high": 3,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    }
+  ],
+  "droppedActions": [],
+  "sources": [],
+  "assumptions": []
+}

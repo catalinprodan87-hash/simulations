@@ -11,6 +11,8 @@
  *             Each life draws its own value.
  *   'average' low and high say how unsure the average is. Every life uses the middle; the range is shown to the reader.
  */
+import { ODDS_NUMBERS, SHARE_NUMBERS } from './factors';
+
 export type Spread = 'people' | 'average';
 export type NumberSpec = { unit: string; spread: Spread; what: string };
 
@@ -322,6 +324,21 @@ export const LIFE_NUMBERS = {
   'act.care.hoursNoJob': ppl(HOURS, 'Time that people without a job who care for others every week give in all'),
   'act.care.stopsWork': avg('%', 'People with a job who stop working when they start to care for a parent'),
   'act.payCare.cost': ppl(MONTH, "What a family in Bucharest pays towards a parent's daily help"),
+
+  // ---------------------------------------------------------------- what makes odds differ between people (factors.ts)
+  ...SHARE_NUMBERS,
+  ...ODDS_NUMBERS,
+  'support.given': ppl('€ a year', 'What family and friends give in a bad year to someone who can count on them'),
+
+  // ---------------------------------------------------------------- the world drawn for each life
+  'world.drift': avg('times', 'How far a world moves in a year between the written futures: the typical change in the odds of one future against another'),
+  'world.recessionRate': avg(YEARLY, 'Chance that a recession begins'),
+  'world.recessionUnemployment': avg('%', 'Rise in unemployment in the first year of a recession, as a share of its level'),
+  'world.recessionGdp': avg('%', 'Fall in GDP per person in the first year of a recession, compared with where it would have been'),
+  'world.recessionYears': avg('years', 'Years until half of the effect of a recession is gone'),
+  'world.energyRate': avg(YEARLY, 'Chance that an energy crisis begins'),
+  'world.energyPrice': avg('%', 'Rise in energy prices in the first year of an energy crisis'),
+  'world.energyYears': avg('years', 'Years until half of the effect of an energy crisis is gone'),
 } as const satisfies Record<string, NumberSpec>;
 
 export type LifeNumberId = keyof typeof LIFE_NUMBERS;

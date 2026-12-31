@@ -39,6 +39,10 @@ const GROUPS: Record<string, string> = {
   little: 'What counts as a change',
   ordinary: 'What people ordinarily do in a year',
   act: 'What your own choices cost and change',
+  share: 'How many people are in each group',
+  odds: 'How much likelier things are in each group',
+  support: 'Help from family and friends',
+  world: 'The world drawn for a life',
 };
 
 type Entry = LifeData['numbers'][number];

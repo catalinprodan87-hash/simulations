@@ -4,11 +4,17 @@
  */
 import { readFileSync } from 'node:fs';
 import { FUTURE_IDS, type FutureId, type IndicatorSeries, type LifeData, type LifeNumber, type SimulationData } from '../../src/data/schema';
+import { ODDS_NUMBERS, SHARE_NUMBERS, type OddsId, type ShareId } from '../../src/life/factors';
 import { LIFE_NUMBER_IDS, type ActionId, type LifeNumberId } from '../../src/life/numbers';
 import { lifeContext } from '../../src/life/world';
 import type { Character, LifeContext } from '../../src/life/types';
 
+/** Neutral: nobody's odds differ, and no world leaves its future. A test that is about them sets its own. */
+const NEUTRAL = Object.fromEntries([...Object.keys(SHARE_NUMBERS).map((id) => [id, [20, 20, 20]]), ...Object.keys(ODDS_NUMBERS).map((id) => [id, [1, 1, 1]])]) as Record<ShareId | OddsId, [number, number, number]>;
+
 export const TEST_VALUES: Record<LifeNumberId, [number, number, number]> = {
+  ...NEUTRAL,
+  'support.given': [100, 600, 2000], 'world.drift': [0, 0, 0], 'world.recessionRate': [0, 0, 0], 'world.recessionUnemployment': [30, 50, 80], 'world.recessionGdp': [-8, -5, -3], 'world.recessionYears': [1, 2, 4], 'world.energyRate': [0, 0, 0], 'world.energyPrice': [20, 40, 80], 'world.energyYears': [1, 2, 3],
   'pay.office': [750, 1150, 2000], 'pay.tech': [1300, 2300, 4200], 'pay.trades': [600, 900, 1500], 'pay.transport': [600, 900, 1500], 'pay.care': [750, 1200, 2200], 'pay.education': [750, 1050, 1500], 'pay.services': [520, 720, 1200], 'pay.public': [850, 1250, 2000],
   'pay.countryAverage': [980, 1000, 1020], 'pay.womenGap': [2, 4, 9], 'pay.pensionShare': [35, 45, 55], 'pay.pensionGrowthPass': [0, 40, 60], 'pay.pensionFrozen': [5, 12, 25], 'pay.pensionYears': [33, 35, 38], 'pay.pensionYearAbroad': [1.7, 2.2, 2.5], 'pay.minimum': [500, 520, 540], 'pay.benefit': [200, 260, 350], 'pay.benefitMonths': [6, 9, 12], 'pay.growthPass': [40, 65, 90], 'pay.growthUnder30': [1, 2.5, 4], 'pay.growth30to44': [0, 1, 2], 'pay.growth45plus': [-1, -0.3, 0.5], 'pay.starter': [-35, -25, -15], 'pay.aiDrag': [-4, -1.5, 1], 'pay.yearLuck': [-8, 0, 9],
   'exposure.office': [40, 55, 70], 'exposure.tech': [30, 45, 60], 'exposure.trades': [10, 18, 28], 'exposure.transport': [15, 28, 45], 'exposure.care': [10, 20, 30], 'exposure.education': [12, 24, 35], 'exposure.services': [20, 32, 45], 'exposure.public': [30, 45, 55],

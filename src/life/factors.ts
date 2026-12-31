@@ -1,0 +1,113 @@
+/*
+ * What makes one person's odds differ from another's of the same age and gender. This table is the contract between the questions,
+ * the research (life.json) and the engine (odds.ts): which answers or circumstances there are, and which chance each of them moves.
+ *
+ * The first level of a factor is the one the others are compared with (1 time). For every other level there are
+ *   share.<factor>.<level>[.<group>]   how many people are in it, in %, for each group named by `given`
+ *   odds.<chance>.<factor>.<level>     how many times as likely it then is, with the other factors of that chance already counted
+ */
+export const EDUCATIONS = ['high', 'middle', 'low'] as const;
+export type Education = (typeof EDUCATIONS)[number];
+
+const GROUPS = {
+  none: [''],
+  age: ['.under35', '.35to54', '.55plus'],
+  education: ['.high', '.middle', '.low'],
+  genderEducation: ['.woman.high', '.woman.middle', '.woman.low', '.man.high', '.man.middle', '.man.low'],
+} as const;
+type Given = keyof typeof GROUPS;
+
+const factor = <const L extends readonly string[], const G extends Given>(levels: L, given: G, what: string, names: { [K in L[number]]: string }) => ({ levels, given, what, names });
+
+/** `names`: how a level is told in a sentence about a group ("people with a university degree"). */
+export const FACTORS = {
+  // Answers
+  education: factor(EDUCATIONS, 'age', 'Education', { high: 'a university degree', middle: 'high school or a trade', low: 'at most ten classes' }),
+  contract: factor(['permanent', 'temporary', 'self'], 'education', 'Contract', { permanent: 'a permanent contract', temporary: 'a temporary contract', self: 'work for themselves or without a contract' }),
+  smoking: factor(['never', 'stopped', 'daily'], 'genderEducation', 'Smoking', { never: 'never smoked', stopped: 'smoked before', daily: 'smoke every day' }),
+  alcohol: factor(['little', 'heavy'], 'genderEducation', 'Alcohol', { little: 'drink little or nothing', heavy: 'drink a lot at least once a week' }),
+  sport: factor(['little', 'often'], 'education', 'Exercise', { little: 'exercise little', often: 'exercise every week' }),
+  sleep: factor(['enough', 'short'], 'education', 'Sleep', { enough: 'sleep six hours or more', short: 'sleep less than six hours' }),
+  mood: factor(['well', 'low'], 'education', 'Mood', { well: 'mostly feel well', low: 'have felt low for weeks' }),
+  lonely: factor(['no', 'yes'], 'education', 'Loneliness', { no: 'are seldom lonely', yes: 'are often lonely' }),
+  childhood: factor(['fine', 'hard'], 'education', 'Childhood', { fine: 'had enough as a child', hard: 'grew up with too little money' }),
+  married: factor(['yes', 'no'], 'none', 'Married', { yes: 'are married', no: 'live together unmarried' }),
+  closeness: factor(['close', 'tense'], 'none', 'The two of you', { close: 'get on well', tense: 'often argue' }),
+  school: factor(['well', 'middling', 'badly'], 'education', 'School', { well: 'do well at school', middling: 'do so-so at school', badly: 'do badly at school' }),
+  // Circumstances the life itself knows once it runs; the first two are also asked
+  tenure: factor(['5plus', '1to4', 'under1'], 'age', 'Years in the job', { '5plus': 'five years or more in the job', '1to4': 'one to four years in the job', under1: 'less than a year in the job' }),
+  together: factor(['15plus', '5to14', 'under5'], 'age', 'Years together', { '15plus': 'fifteen years or more together', '5to14': 'five to fourteen years together', under5: 'less than five years together' }),
+  debts: factor(['no', 'yes'], 'education', 'Debts', { no: 'no debts besides a home loan', yes: 'debts they struggle with' }),
+  jobless: factor(['no', 'yes'], 'education', 'Work of the couple', { no: 'nobody is out of work', yes: 'one of the two is out of work' }),
+} as const;
+export type Factor = keyof typeof FACTORS;
+export type LevelOf<F extends Factor> = (typeof FACTORS)[F]['levels'][number];
+type Other<F extends Factor> = (typeof FACTORS)[F]['levels'] extends readonly [string, ...infer R extends string[]] ? R[number] : never;
+
+/** Which factors move which chance. `study`: a child of 19 goes on to study; its education is that of the parents. */
+export const CHANCES = {
+  loseJob: { factors: ['education', 'contract', 'tenure'], what: 'losing the job' },
+  findJob: { factors: ['education'], what: 'finding work' },
+  ill: { factors: ['education', 'smoking', 'alcohol', 'sport', 'sleep', 'mood', 'childhood', 'debts'], what: 'a new long-lasting illness' },
+  die: { factors: ['education', 'smoking', 'alcohol', 'sport', 'lonely'], what: 'dying' },
+  separate: { factors: ['education', 'married', 'together', 'closeness', 'jobless', 'debts'], what: 'separating' },
+  study: { factors: ['education', 'school'], what: 'going on to study' },
+} as const satisfies Record<string, { factors: readonly Factor[]; what: string }>;
+export type Chance = keyof typeof CHANCES;
+
+export type ShareId = { [F in Factor]: `share.${F}.${Other<F>}${(typeof GROUPS)[(typeof FACTORS)[F]['given']][number]}` }[Factor];
+export type OddsId = { [C in Chance]: { [F in (typeof CHANCES)[C]['factors'][number]]: `odds.${C}.${F}.${Other<F>}` }[(typeof CHANCES)[C]['factors'][number]] }[Chance];
+
+export const shareId = (f: Factor, level: string, group = '') => `share.${f}.${level}${group}` as ShareId;
+export const oddsId = (c: Chance, f: Factor, level: string) => `odds.${c}.${f}.${level}` as OddsId;
+
+const GROUP_WORDS: Record<string, string> = {
+  '': 'all adults it is about', '.under35': 'people under 35', '.35to54': 'people of 35 to 54', '.55plus': 'people of 55 and over',
+  '.high': 'people with a university degree', '.middle': 'people with high school or a trade', '.low': 'people with at most ten classes',
+};
+const groupWords = (g: string) => (g.startsWith('.woman') ? `women, ${GROUP_WORDS[g.slice(6)]}` : g.startsWith('.man') ? `men, ${GROUP_WORDS[g.slice(4)]}` : GROUP_WORDS[g]);
+
+type Spec = { unit: string; spread: 'average'; what: string };
+const others = (f: Factor) => FACTORS[f].levels.slice(1) as readonly string[];
+const nameOf = (f: Factor, level: string) => (FACTORS[f].names as Record<string, string>)[level];
+
+export const SHARE_NUMBERS = Object.fromEntries(
+  (Object.keys(FACTORS) as Factor[]).flatMap((f) => others(f).flatMap((l) => GROUPS[FACTORS[f].given].map((g) => [shareId(f, l, g), { unit: '%', spread: 'average', what: `${FACTORS[f].what}, “${nameOf(f, l)}”: share of ${groupWords(g)}` }]))),
+) as Record<ShareId, Spec>;
+
+export const ODDS_NUMBERS = Object.fromEntries(
+  (Object.keys(CHANCES) as Chance[]).flatMap((c) => CHANCES[c].factors.flatMap((f) => others(f).map((l) => [oddsId(c, f, l), { unit: 'times', spread: 'average', what: `Chance of ${CHANCES[c].what} with “${nameOf(f, l)}”, compared with “${nameOf(f, FACTORS[f].levels[0])}”` }]))),
+) as Record<OddsId, Spec>;
+
+/**
+ * What the reader said about themselves beyond the first questions. Everything may be left out: the average of people like them then
+ * counts, worked out from what they did say.
+ */
+export type Start = {
+  education?: Education;
+  contract?: LevelOf<'contract'>;
+  /** Whole years in today's job. */
+  tenure?: number;
+  /** Owed besides a home loan, in euros. */
+  debts?: number;
+  smoking?: LevelOf<'smoking'>;
+  alcohol?: LevelOf<'alcohol'>;
+  sport?: LevelOf<'sport'>;
+  sleep?: LevelOf<'sleep'>;
+  mood?: LevelOf<'mood'>;
+  lonely?: LevelOf<'lonely'>;
+  childhood?: LevelOf<'childhood'>;
+  /** Family or friends who could help with money in a bad year. */
+  help?: boolean;
+  /** Today's partner. */
+  partnerEducation?: Education;
+  partnerContract?: LevelOf<'contract'>;
+  partnerIll?: boolean;
+  /** Whole years living together. */
+  together?: number;
+  married?: LevelOf<'married'>;
+  closeness?: LevelOf<'closeness'>;
+  /** One for each of `Character.children`, in the same order; null where it was skipped or the child is not at school. */
+  school?: (LevelOf<'school'> | null)[];
+};
+export const START_LEVELS = { education: EDUCATIONS, contract: FACTORS.contract.levels, smoking: FACTORS.smoking.levels, alcohol: FACTORS.alcohol.levels, sport: FACTORS.sport.levels, sleep: FACTORS.sleep.levels, mood: FACTORS.mood.levels, lonely: FACTORS.lonely.levels, childhood: FACTORS.childhood.levels, married: FACTORS.married.levels, closeness: FACTORS.closeness.levels, school: FACTORS.school.levels } as const;

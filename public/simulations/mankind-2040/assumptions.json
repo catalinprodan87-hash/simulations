@@ -1628,5 +1628,16 @@
     ],
     "text": "Helping a parent, or paying for help, changes no level directly in the model: not closeness to family, not health, not the parent's life. What it means to the parent and to the child is not in the numbers.",
     "reasoning": "There is an effect in studies, but no usable size. Of 196 daughters in the United States asked twice, 18 months apart, those who cared for a parent with both mental and physical impairments came to rate the relationship worse, those who cared for one with physical impairments only did not [daughters-relationship-2003]. A review calls the average link between helping a parent and well-being insubstantial [filial-support-review-2010]. In Norway it is the parent's frailty, not the care, that goes with lower life satisfaction [norway-frail-parents-2025], and closer children are the ones who later help [norway-why-care-2023], so a comparison of carers with others says little. The direction depends on the parent's illness, which the model does not know. A number of zero with a spread would only add gains and losses at random, so there is none."
+  },
+  {
+    "id": "a-life-placeholder",
+    "theme": "wealth-inequality",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Placeholder: nobody’s odds differ.",
+    "reasoning": "Only until the research of release 5 is in."
   }
 ]
