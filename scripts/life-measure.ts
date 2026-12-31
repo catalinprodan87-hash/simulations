@@ -1,5 +1,5 @@
 /* What the balance report counts in the simulated lives. Nothing here judges a result: it only counts. */
-import { FUTURE_IDS, type FutureId, type LifeData, type SimulationData, type Year } from '../src/data/schema';
+import { FUTURE_IDS, type LifeData, type SimulationData, type Year } from '../src/data/schema';
 import { readFileSync } from 'node:fs';
 import { optionsIn } from '../src/life/actions';
 import { pairs } from '../src/life/engine';
@@ -10,16 +10,16 @@ import { LAST, newRun, type Run, type State } from '../src/life/engine/state';
 import { step } from '../src/life/engine/step';
 import { start, viewOf } from '../src/life/engine/view';
 import { ACTION_IDS, type ActionId } from '../src/life/numbers';
-import { MATTERS, type Character, type Choices, type LifeContext, type LifeView, type Matter } from '../src/life/types';
+import { MATTERS, type Character, type Choices, type LifeContext, type LifeView, type Matter, type WorldId } from '../src/life/types';
 import { lifeContext } from '../src/life/world';
 import { countFamily, type Family } from './life-family';
 
 const SIM = 'public/simulations/mankind-2040';
 const read = (file: string) => JSON.parse(readFileSync(`${SIM}/${file}`, 'utf8'));
 export const lifeData = read('life.json') as LifeData;
-/** The three futures with only what the life model reads. */
-export const sim = { futures: Object.fromEntries(FUTURE_IDS.map((f) => [f, { indicators: read(`futures/${f}/indicators.json`) }])) } as unknown as SimulationData;
-export const context = (future: FutureId): LifeContext => lifeContext(sim, lifeData, future);
+/** The three futures with only what the life model reads, and their likelihoods for a drawn world. */
+export const sim = { manifest: read('manifest.json'), futures: Object.fromEntries(FUTURE_IDS.map((f) => [f, { indicators: read(`futures/${f}/indicators.json`) }])) } as unknown as SimulationData;
+export const context = (future: WorldId): LifeContext => lifeContext(sim, lifeData, future);
 
 export const RATES = ['jobLoss', 'illness', 'death', 'separation', 'partner', 'birth'] as const;
 export type RateId = (typeof RATES)[number];

@@ -6,6 +6,8 @@
  * the same people come out every time and small groups are neither missing nor doubled by chance.
  */
 import { deathChance, illShare } from '../src/life/engine/chances';
+import { drawStart } from '../src/ui/life/drawStart';
+import { randomCharacter } from '../src/ui/life/randomCharacter';
 import { newRun, type Run } from '../src/life/engine/state';
 import { luck, quantile } from '../src/life/luck';
 import { PLACE_IDS, SECTOR_PEOPLE, type PlaceId } from '../src/life/numbers';
@@ -212,6 +214,22 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
   });
   return { people, leftOut };
 }
+
+/** A source of random numbers that gives the same ones in every run. */
+function fixed(seed: string): () => number {
+  let k = 0;
+  return () => luck(seed, `draw ${k++}`, 0);
+}
+
+/**
+ * The answers beyond the first questions, drawn for each person the way "Surprise me" draws them: education by age, the rest from the
+ * published shares. The first answers stay as they are, so these people still resemble the city.
+ */
+export const answered = (people: readonly Character[], ctx: LifeContext): Character[] =>
+  people.map((c, k) => ({ ...c, start: drawStart(ctx, c, fixed(`answers${k}`)) }));
+
+/** People as "Surprise me" makes them: the same in every run. Their ages and work are only a spread to start from, not a picture of the city. */
+export const surprisePeople = (ctx: LifeContext, count: number): Character[] => Array.from({ length: count }, (_, k) => randomCharacter(ctx, fixed(`surprise${k}`)));
 
 /** All 84 ways to pick three of the nine things that can matter. */
 const threes: Matter[][] = MATTERS.flatMap((a, i) => MATTERS.slice(i + 1).flatMap((b, j) => MATTERS.slice(i + j + 2).map((c) => [a, b, c])));
