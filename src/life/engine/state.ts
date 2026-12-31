@@ -7,6 +7,7 @@
 import { FIRST_YEAR, YEARS, type Year } from '../../data/years';
 import { luckOf, quantile } from '../luck';
 import { LIFE_NUMBERS, type HomeSpot, type LifeNumberId, type PlaceId } from '../numbers';
+import { pathOf, soonOf, worldOf, type WorldPath } from '../worlds';
 import { WORK_KINDS, type Character, type CityWorld, type EventKind, type Gender, type Flow, type IfEvent, type LifeContext, type LifeEvent, type PersonId, type Ref, type SavePlan, type Tenure, type WorkKind } from '../types';
 
 export const LAST = YEARS.length - 1;
@@ -191,8 +192,13 @@ export type State = {
 /** One life being run: the person, the future and the luck. `ordinary`: makes ordinary decisions and can die (the 100 lives). */
 export type Run = {
   c: Character;
+  /** In a drawn world its `world` is this life's own, as `w`. */
   ctx: LifeContext;
   w: CityWorld;
+  /** The course of a drawn world. */
+  path?: WorldPath;
+  /** The same run for what is said of a year before it comes: in a drawn world what can be expected of it, not what it will be. See `beforehand`. */
+  soon?: Run;
   ordinary: boolean;
   /** Luck, 0 to 1, of one event in year i. */
   d: (key: string, i: number) => number;
@@ -250,9 +256,10 @@ function middlesOf(numbers: LifeContext['numbers']): Map<string, number> {
 
 /**
  * `known`: what the reader's life has already shown (`Run.seen` of that life). A life that goes on from there is the same person with
- * other luck ahead, so these values stay the reader's, and only the others are drawn anew.
+ * other luck ahead, so these values stay the reader's, and only the others are drawn anew. `path`: the course of a drawn world; it comes
+ * from the seed when left out.
  */
-export function newRun(c: Character, ctx: LifeContext, seed: string, ordinary: boolean, known?: ReadonlyMap<string, number>): Run {
+export function newRun(c: Character, ctx: LifeContext, seed: string, ordinary: boolean, known?: ReadonlyMap<string, number>, path = ctx.drawn && pathOf(ctx, seed)): Run {
   const lucky = luckOf(seed);
   const seen = new Map<string, number>(known);
   const middles = middlesOf(ctx.numbers);
@@ -262,7 +269,7 @@ export function newRun(c: Character, ctx: LifeContext, seed: string, ordinary: b
     return v;
   };
   const drawn = (id: LifeNumberId) => (LIFE_NUMBERS[id].spread === 'people' ? quantile(ctx.numbers[id], lucky(id, 0)) : ctx.numbers[id].mid);
-  return {
+  const run: Run = {
     c,
     ctx,
     w: ctx.world,
@@ -274,7 +281,13 @@ export function newRun(c: Character, ctx: LifeContext, seed: string, ordinary: b
     hidden: (id) => seen.get(id) ?? drawn(id),
     once: (key) => once(key, () => lucky(key, FIRST_YEAR)),
   };
+  if (!path) return run;
+  const inWorld = (w: CityWorld): Run => ({ ...run, ctx: { ...ctx, world: w }, w, path });
+  return { ...inWorld(worldOf(ctx, path)), soon: inWorld(soonOf(ctx, path)) };
 }
+
+/** The run to ask for a chance of the coming year that is shown before that year comes. A year itself is lived with the run as it is. */
+export const beforehand = (run: Run, s: Pick<State, 'i'>): Run => (run.soon && s.i < LAST ? run.soon : run);
 
 /** The value for a woman, a man, or the average of the two for another gender. */
 export const byGender = (g: Gender, woman: number, man: number) => (g === 'woman' ? woman : g === 'man' ? man : (woman + man) / 2);

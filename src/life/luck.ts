@@ -32,7 +32,7 @@ export function luckOf(seed: string): (key: string, year: Year) => number {
 }
 
 /** How many standard deviations from the middle a share u of people lies (Acklam's approximation). */
-function normal(u: number): number {
+export function normal(u: number): number {
   if (u > 0.5) return -normal(1 - u);
   if (u < 0.02425) {
     const q = Math.sqrt(-2 * Math.log(Math.max(u, 1e-12)));

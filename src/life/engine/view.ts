@@ -4,7 +4,7 @@ import { helpShare, lossChance, workNextYear } from './chances';
 import { billsOf, careCost, childCost, familySize, freeHours, gainedHours, loanToday, moneyOf, ownedShare, owns, paidBack, priceIn, savedPart, usualShown, type Money } from './money';
 import { luckyKind, payIn } from './growth';
 import {
-  CHILD_GROWN, OLDEST_PARENT, PARENTS, STAGES, billShown, childrenAtHome, homeWasParents, isKind, motherAge, retireAge, usualPartnerAge, yearOf, type Grown, type Kid, type Parents, type Run, type State, type Which,
+  CHILD_GROWN, OLDEST_PARENT, PARENTS, STAGES, beforehand, billShown, childrenAtHome, homeWasParents, isKind, motherAge, retireAge, usualPartnerAge, yearOf, type Grown, type Kid, type Parents, type Run, type State, type Which,
 } from './state';
 import { grownUp } from './people';
 
@@ -228,8 +228,8 @@ export function viewOf(run: Run, s: State): LifeView {
       status: s.status,
       kind: s.status === 'working' || s.status === 'out' ? s.kind : null,
       pay: m.own,
-      lossRisk: s.status === 'working' ? 100 * lossChance(run, s) : null,
-      chance: workNextYear(run, s),
+      lossRisk: s.status === 'working' ? 100 * lossChance(beforehand(run, s), s) : null,
+      chance: workNextYear(beforehand(run, s), s),
       ...(s.status === 'retired' && s.pensionThere > 0 ? { pensionThere: s.pensionThere } : {}),
       fourDay: s.fourDay,
       remote: s.remote,
