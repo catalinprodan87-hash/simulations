@@ -3546,84 +3546,93 @@
     },
     {
       "id": "support.given",
-      "low": 1,
-      "mid": 2,
-      "high": 3,
+      "low": 300,
+      "mid": 1000,
+      "high": 4000,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "ymm-family-money-2025",
+      "assumption": "a-life-family-help",
+      "note": "In an ordinary year, 55% of Romanians of 18 to 35 get money from their family, usually up to 5,000 lei, and 22% get more than 1,000 euros (source ymm-family-money-2025): so the middle one of those helped is taken to get about 800. With a job loss US parents gave 5,257 dollars, against 4,236 for parents without a new grandchild, the nearest to an ordinary case (source mcgarry-family-money-2012), 1.24 times as much: 800 x 1.24 = about 1,000. High: a little under 5,000 euros, which 59% of households in Hungary, 55% in Croatia and 60% in the euro area say they could get from friends or relatives in an emergency (source hfcs-2023-tables). Low: a judgement, a few hundred euros. No figure for a bad year in Romania was found. Read in a search extract, not at the source: (source ymm-family-money-2025) (source mcgarry-family-money-2012)."
     },
     {
       "id": "world.drift",
-      "low": 0.1,
-      "mid": 0.2,
-      "high": 0.4,
+      "low": 0.5,
+      "mid": 0.8,
+      "high": 1.5,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "ameco-autumn-2026",
+      "assumption": "a-life-world-drift",
+      "note": "Standard deviation of the yearly change in the log odds: at 0.8 the odds of one future against another typically become up to 2.2 times higher or lower in a year (e to the power 0.8). Spread of GDP per person over drawn worlds, shocks included: 5.7% in 2031, 10.1% in 2036, 13.6% in 2040. Past forecasts of steady growth missed by 7.3 to 9.4% after 5 years, 11.4 to 17% after 10 and 14.5 to 23% after 14 in western Europe; in Romania by 10.9 to 13.5% after 5 years and 11.1 to 16% after 10 (source ameco-autumn-2026). With 0.5: 4.6, 7.8 and 10.7%; with 1.5: 7.3, 12.1 and 15.4%; with 0.2: 3.6, 4.9 and 6.1%, far too sure. Even worlds that each follow one written future to the letter reach only 7.9, 12.3 and 15.5%."
     },
     {
       "id": "world.recessionRate",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 8,
+      "mid": 9.5,
+      "high": 12,
+      "confidence": "estimate",
+      "source": "ameco-autumn-2026",
+      "assumption": "a-life-recession",
+      "note": "A recession begins in a year in which GDP per person falls by more than 0.5%, after a year in which it did not. 27 EU countries and the UK, 1971 to 2025 (new members from 1995): 118 beginnings in 1,226 country-years = 9.6%. Romania, 1994 to 2025: 1997, 2009 and 2020, 3 in 32 years = 9.4% (source ameco-autumn-2026). Low: only falls of more than 1% (8.0%), or without 2020 (7.8%). High: every fall counts (11.2%), or Romania with 2026, when GDP per person is expected to fall by 0.2% (4 in 33 years = 12%)."
     },
     {
       "id": "world.recessionUnemployment",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 15,
+      "mid": 35,
+      "high": 55,
+      "confidence": "estimate",
+      "source": "ameco-autumn-2026",
+      "assumption": "a-life-recession",
+      "note": "In %, not points: 35 lifts 3.0 to 4.05. EU countries since 1971, compared with years without a recession: unemployment is 24% higher in the first year, 41% in the second, 43% in the fourth and 23% after eight years, 35% on average over nine years. New members: 32% in the first year, about 56% from the second to the fifth (high). Romania's three recessions: 11% in the first two years, 15% over six (low) (source ameco-autumn-2026). Bucharest region: 3.4% in 2008, 4.0 and 4.7 in the next two years; 2.5% in 2019, 4.7 and 3.5 after it (source eurostat-regional-unemployment-2025), 46% on average. The real rise takes two years; the game puts it in the first."
     },
     {
       "id": "world.recessionGdp",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 4.5,
+      "mid": 6,
+      "high": 9,
+      "confidence": "estimate",
+      "source": "ameco-autumn-2026",
+      "assumption": "a-life-recession",
+      "note": "GDP per person fell by 3.4% on average in the first year of the 118 recessions, 4.1% in Romania's three. In years without a recession it grows, so the gap is larger: 6.5% with 2020 and 6.0% without it. Low: the middle recession, 4.8% below the country's own average growth. High: new members 8.9%, Romania 7.8% (source ameco-autumn-2026)."
     },
     {
       "id": "world.recessionYears",
-      "low": 1,
-      "mid": 2,
-      "high": 3,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 3,
+      "mid": 7,
+      "high": 15,
+      "confidence": "estimate",
+      "source": "ameco-autumn-2026",
+      "assumption": "a-life-recession",
+      "note": "Unemployment, compared with years without a recession: the highest point is 43% above, and it takes until about eight years after the start to fall to half of that; in new members six, in all countries since 1995 seven. In Romania the rise from 7.1 to 9.1% of 2009 to 2011 was half gone in 2016 (source ameco-autumn-2026). Low: in the US unemployment falls by a tenth of its level each year once a recovery begins (source hall-kudlyak-2020), which halves a rise of 35% in about a year and a half; with the climb before it, three years. High: GDP per person does not come back; the gap is as wide after eight years as after one, as others found (source cerra-saxena-2008). Read in a search extract, not at the source: (source hall-kudlyak-2020) (source cerra-saxena-2008)."
     },
     {
       "id": "world.energyRate",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 4,
+      "mid": 8,
+      "high": 10,
+      "confidence": "estimate",
+      "source": "eurostat-energy-prices-2025",
+      "assumption": "a-life-energy-crisis",
+      "note": "An energy crisis begins in a year in which electricity, gas and heating for households get at least 10% dearer than other prices do, with none in the two years before. EU countries and the UK, 1997 to 2025: 66 in 785 country-years = 8.4%; counting petrol too, 6.8%. Romania, 2002 to 2025: 2002 (+13.8%) and 2022 (+15.6%), 2 in 24 years = 8.3%. Low: only rises of 15% and more (4.3%) (source eurostat-energy-prices-2025). Worldwide: 1973, 1979, 2021 and 2026, 4 in 56 years = 7%. High: a judgement, for a country that lifted its price cap in July 2025."
     },
     {
       "id": "world.energyPrice",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 15,
+      "mid": 20,
+      "high": 30,
+      "confidence": "estimate",
+      "source": "eurostat-energy-prices-2025",
+      "assumption": "a-life-energy-crisis",
+      "note": "What households pay, after caps and subsidies and after inflation. In the 66 cases bills are 17% higher in the first year and 26% in the second, compared with years without a crisis; with petrol 16 and 22%. The average of the two years is 20%. Romania, 2020 to 2022: 7.2% and then 15.6%, together 24%, with the price cap. EU, 2022: 30% in one year (high). Low: the first year alone, or Romania in 2022 (source eurostat-energy-prices-2025)."
     },
     {
       "id": "world.energyYears",
-      "low": 1,
-      "mid": 2,
-      "high": 3,
+      "low": 3,
+      "mid": 6,
+      "high": 12,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-energy-prices-2025",
+      "assumption": "a-life-energy-crisis",
+      "note": "EU bills were 39% above 2020 in 2022 and still 27% above it in 2025, after inflation. Without their usual rise of 1.35% a year, the jump of 2022 was about half gone after three years (low). In all 66 cases together bills are 26% higher after one year and still 15 to 19% after five to seven, so half was not gone by then; with petrol, 22% and 14% (source eurostat-energy-prices-2025). World prices of 27 out of 44 raw materials took more than five years to lose half of a jump (source cashin-prices-2000). The middle lies between. High: a judgement. Read in a search extract, not at the source: (source cashin-prices-2000)."
     }
   ],
   "droppedActions": []
