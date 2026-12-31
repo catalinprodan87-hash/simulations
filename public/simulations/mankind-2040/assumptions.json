@@ -1641,6 +1641,149 @@
     "reasoning": "Only until the research of release 5 is in."
   },
   {
+    "id": "a-life-odds-education",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Schooling in Bucharest is taken between the census and the labour force survey: about 46 in 100 people under 55 have a degree and 8 in 100 at most ten classes.",
+    "reasoning": "The census of 2021 finds degrees with about 48% of people of 25 to 64 in Bucharest-Ilfov, partly from registers [eurostat-census-education-2021], the survey with 40% [eurostat-education-bucharest-2025]. Neither is clearly right. Under 35 the ages 20 to 34 are used; some of them are still studying. The shares are of all people, not of those at work. From 55 on people at work have much more schooling than all people of that age, so there the chance of losing a job comes out about a tenth too low."
+  },
+  {
+    "id": "a-life-odds-contract",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About one worker in a hundred in Bucharest has a temporary contract, and about seven in a hundred work for themselves or without a contract, more among those with few classes.",
+    "reasoning": "Temporary contracts are rare in the Romanian survey, 2% of employees in the country and 0.4% in the cities [eurostat-temporary-education-ro-2025]. Self-employed people are 4.6% of those at work in Bucharest-Ilfov [eurostat-status-bucharest-2025]; the country’s much higher figures for people without a degree are mostly farmers [eurostat-self-education-ro-2025]. How many work without a contract is not known: a survey count gives about 2% in towns [geofactbook-informal-urban-2024], other methods find a fifth of all work in private firms [ela-undeclared-ro-2023]. The first is used with a wide range (both read in a search extract, not at the source)."
+  },
+  {
+    "id": "a-life-odds-tenure",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Seven in ten workers in Bucharest have been five years or more in their job, but fewer than half of those under 35.",
+    "reasoning": "The region’s survey gives years in the job for all ages together [eurostat-tenure-bucharest-2025]; the country gives them for 20 to 34 [eurostat-tenure-young-ro-2024] and for 50 to 74 [eurostat-tenure-ro-2025]. Workers of 35 to 54 are what is left. New jobs were rarer in 2025 than in 2023; the average of three years is used."
+  },
+  {
+    "id": "a-life-odds-job-loss",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Losing a job is about 1.8 times as likely with high school or a trade as with a degree, and 2.9 times with at most ten classes; 2.2 times with a temporary contract; 3 times in the first year of a job and 1.7 times in the next four, against later.",
+    "reasoning": "All are multiplied, and each is what is left after the others. For schooling it is worked out from unemployment in Bucharest [eurostat-census-education-2021] [eurostat-unemployment-education-bucharest-2025], less the parts that come from public work, contracts and time in the job. For contracts it comes from people seen again a year later [eurostat-contract-moves-2025], less the parts of time in the job, schooling and age. No study with all of these at once was found for Romania or its neighbours. For time in the job only studies from Spain and the United States were found [bde-job-destruction-2015] [farber-job-loss-1993], read in search extracts. Net of age, because young people have both new jobs and a higher risk. In the first year of a new job the number for time in the job takes the place of act.raise.newJobRisk and says the same."
+  },
+  {
+    "id": "a-life-odds-job-finding",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "People with a degree find work only slightly faster than others: high school or a trade 0.95 times as often, at most ten classes 0.85 times.",
+    "reasoning": "In Romania the unemployed with little schooling are not out of work longer than those with a degree [eurostat-long-unemployment-education-ro-2025]. Schooling protects against losing a job much more than it helps to find one, as in the United States [cairo-cajner-2018]. The survey does not see who gives up looking, which is more common with little schooling, so the numbers are a little below 1; by how much is a judgement."
+  },
+  {
+    "id": "a-life-odds-married",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About one couple in seven in Bucharest lives together unmarried, and such couples part about 2.5 times as often as married ones of the same length and closeness.",
+    "reasoning": "The share is the one behind the yearly rates of parting in the life model, so that the rates and the split use the same people: a quarter under 40 and a tenth over 40. The census of 2011 found fewer [eurostat-census-couples-bucharest-2011]. One share is used at every age, so for couples over 40 the married come out slightly safer than they should. Raw differences between countries run from 1.5 to 6 times [gonalons-pons-gangl-2021] [musick-michelmore-2018] [liefbroer-unions-2006]. Marrying is not taken to be the cause: people who marry differ, which is right for what someone brings along."
+  },
+  {
+    "id": "a-life-odds-closeness",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About one couple in eight often argues, and such a couple parts about three times as often in a year as one that gets on well.",
+    "reasoning": "How many is a judgement between two British figures [relate-argue-2017] [relate-distress-2016], both read in a search extract; none was found for Romania. The risk comes from couples in Norway, asked in pregnancy and followed for three years, by how dissatisfied they were [rosand-dissolution-2014]. Arguing and being dissatisfied are taken as the same thing. Many couples who part did not argue much before, and most who argue stay together."
+  },
+  {
+    "id": "a-life-odds-together",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Under 35 more than half of the couples have lived together for less than five years; from 55 nearly all for fifteen or more. Newer couples part up to 1.8 times as often as those of fifteen years, at the same age.",
+    "reasoning": "No Romanian count of years together was found. The shares come from ages at first marriage [eurostat-marriage-ro] and the rates of parting and meeting that the life model uses. The risk comes from Romanian divorces by length of marriage [eurostat-divorce-duration-ro]. The low and high of each share are for that share alone; they do not add up. Age and length go together so closely that the split between them is a judgement: half to each."
+  },
+  {
+    "id": "a-life-odds-debts",
+    "theme": "wealth-inequality",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About six people in a hundred have debts besides a home loan that they struggle with, more of them with less schooling. Such debts make parting about 1.3 times as likely.",
+    "reasoning": "Built from the share of borrowers who call their loans a heavy burden [eurostat-loan-burden-ro-2025] and a rough share of borrowers. By schooling nothing was found; the differences follow poverty. British families in arrears split up twice as often [dwp-families-debt-2004], but arrears on credit alone mattered little, and part of the link is that couples in trouble also get into debt. Because debts also begin inside a life, only about a third of the difference is used."
+  },
+  {
+    "id": "a-life-odds-jobless",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "In about one couple in 25 one of the two is out of work and looking. While that lasts the couple is about 1.25 times as likely to part.",
+    "reasoning": "The share comes from unemployment by schooling in the census [eurostat-census-education-2021] and a judgement on who lives with whom. Plant closures, where the job loss is nobody’s doing, raise divorce by 11 to 13% over many years [rege-closure-divorce-2007] [eliason-divorce-2012], most of them years with work again. Couples with someone unemployed part 1.1 to 1.5 times as often in 29 countries [gonalons-pons-gangl-2021], which holds other causes too. The number lies between. It is larger for his job than for hers, above all where men are expected to earn; the game uses one number for both."
+  },
+  {
+    "id": "a-life-odds-separation-education",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "People without a degree part slightly more often than people with one: 1.15 times with high school or a trade, 1.2 times with at most ten classes. It may also be the other way round in Romania.",
+    "reasoning": "Two kinds of evidence disagree. In older cohorts more schooling went with more divorce in Romania [dronkers-education-divorce] (read in a search extract, not at the source). In newer data for 29 countries, Romania included, a degree goes with fewer separations [gonalons-pons-gangl-2021], and in Bucharest at 30 to 39 lone mothers are more common among women with less schooling [eurostat-census-couples-education-2021]. Half of the newer difference is used, and the range includes 1."
+  },
+  {
+    "id": "a-life-odds-school",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Of pupils in Bucharest about 45 in 100 do well at school, 40 so-so and 15 badly; with parents who have a degree 7 in 100 do badly, with parents who have at most ten classes 40.",
+    "reasoning": "What counts as well, so-so or badly is up to the parent who answers. Badly is tied to not passing the exam after eight classes [salvati-exam-2026] [en8-bucharest-2026]; well is a judgement. No results by the parents’ education were found for the city. The spread between the groups is set at about 0.55 of a standard deviation for each step, half as much explained as by the whole social background in the country [pisa-2022-romania]. The exam and PISA figures were read in search extracts, not at the source."
+  },
+  {
+    "id": "a-life-odds-study",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Of children in Bucharest who do well at school about 87 in 100 go on to study, of those who do badly about 19. With the same results, a child of parents without a degree does so 0.55 to 0.8 times as often as one with a parent who has a degree.",
+    "reasoning": "The four numbers were set together, so that with the shares all children give the 65 in 100 of grown.study and no group goes above 100. The country’s own gap by parents is far larger, 85, 26 and 4 in 100 [eurostat-parents-education-2021], but it is about villages too, about degrees and not about starting, and school results are inside it. Studying after a post-secondary school is counted as studying. No follow-up of Romanian pupils by marks and parents was found."
+  },
+  {
     "id": "a-life-family-help",
     "theme": "social-life",
     "futures": [
