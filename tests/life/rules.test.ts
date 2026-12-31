@@ -526,7 +526,7 @@ describe('the parts of a month in the view', () => {
     const { view, money } = at({ pay: 1000, home: 'own' }, (s) => {
       s.side = true;
       s.abroad = true;
-      s.kids = [{ n: 1, born: 0, age: 5, ours: false, ex: 1000, owed: false, there: false }];
+      s.kids = [{ n: 1, born: 0, age: 5, ours: false, ex: 1000, owed: false, there: false, two: false }];
     });
     expect(view.side).toBe(money.side);
     expect(view.maintenanceIn).toBeCloseTo(200, 6);
@@ -539,7 +539,7 @@ describe('the parts of a month in the view', () => {
     expect(student.view.parentsHelp).toBeCloseTo(student.view.income, 6);
     expect(student.view).not.toHaveProperty('maintenanceIn');
 
-    const away = at({ pay: 1000 }, (s) => void (s.away = [{ n: 1, born: 0, age: 5, ours: false, ex: 0, owed: true, there: false }]));
+    const away = at({ pay: 1000 }, (s) => void (s.away = [{ n: 1, born: 0, age: 5, ours: false, ex: 0, owed: true, there: false, two: false }]));
     expect(away.view.maintenanceOut).toBeCloseTo(200, 6);
     expect(away.view.living).toBeCloseTo(away.money.basics + 200, 6);
   });

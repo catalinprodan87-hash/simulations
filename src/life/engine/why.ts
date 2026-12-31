@@ -38,7 +38,8 @@ export const ofReader = (run: Run, s: State): Origin => (factor) => {
   switch (factor) {
     case 'education': return s.education === run.c.start?.education ? 'you' : 'life';
     case 'tenure': return s.jobYears === null ? 'life' : s.jobFrom;
-    case 'sport': return run.c.start?.sport ? 'you' : 'choice';
+    // Whoever did not say but began to exercise here did not exercise before: that shows in the life, and is not what they chose.
+    case 'sport': return run.c.start?.sport ? 'you' : 'life';
     case 'debts': return s.debtsFrom;
     case 'jobless': return s.i === 0 ? 'you' : 'life';
     case 'together': return s.partnerFrom === 0 && s.coupleYears !== null ? 'you' : 'life';

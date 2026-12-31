@@ -42,6 +42,37 @@ describe('over a population drawn from the shares', () => {
       }
   });
 
+  it('going on to study: also for the children of two parents drawn apart, of whom the higher schooling counts, whoever of them told it', () => {
+    const rank = ['high', 'middle', 'low'] as const;
+    const kids = Array.from({ length: PEOPLE }, (_, k) => {
+      const [a, b] = ['a', 'b'].map((who) => drawnFrom(`${who}${k}`, 45, 'other').education!);
+      const education = rank.find((e) => e === a || e === b)!;
+      // How a child does at school goes by the higher schooling of the two.
+      const u = 100 * luck(`${k}`, 'school', 2026);
+      const badly = STRONG[`share.school.badly.${education}`];
+      return { a, education, school: u < badly ? 'badly' : u < badly + STRONG[`share.school.middling.${education}`] ? 'middling' : 'well' } as const;
+    });
+    const groups: Record<string, Known[]> = {
+      both: kids.map(({ education }) => ({ age: 45, education, ofTwo: true })),
+      'both, and school': kids.map(({ education, school }) => ({ age: 45, education, school, ofTwo: true })),
+      one: kids.map(({ a }) => ({ age: 45, ofTwo: a })),
+      'one, and school': kids.map(({ a, school }) => ({ age: 45, ofTwo: a, school })),
+      'school alone': kids.map(({ school }) => ({ age: 45, ofTwo: true, school })),
+    };
+    for (const [what, group] of Object.entries(groups)) {
+      for (const [usual, limit] of [[0.1, 1], [0.65, 1]]) {
+        const values = group.map((p) => chanceOf(numbers, 'study', p, usual, limit));
+        const mean = values.reduce((x, y) => x + y) / PEOPLE;
+        const error = Math.sqrt(values.reduce((sum, v) => sum + (v - usual) ** 2, 0)) / PEOPLE;
+        expect(Math.abs(mean / usual - 1), `${what}, ${usual}`).toBeLessThan(Math.max(0.01, (3 * error) / usual));
+      }
+    }
+    expect(factorOf(numbers, 'study', { age: 45, ofTwo: true })).toBe(1);
+    // With one person's shares they came out too high.
+    const wrong = kids.reduce((sum, { education }) => sum + factorOf(numbers, 'study', { age: 45, education }), 0) / PEOPLE;
+    expect(wrong).toBeGreaterThan(1.1);
+  });
+
   it('and exactly so when every kind of person is counted by their share, for each part of the answers', () => {
     /** Every combination of levels of the first factors of a chance, with its probability. */
     const everybody = (chance: Chance, asked: readonly Factor[], age: number, gender: Gender) => {
@@ -213,7 +244,7 @@ describe('the factor', () => {
     }
     // Years that are only partly known are a step too, and none while nothing is.
     const least = (atLeast: number) => factorSteps(numbers, 'loseJob', { age: 40, education: 'low', atLeast });
-    expect([0, 1, 3, 9].map((y) => least(y).map((s) => s.what))).toEqual([['at most ten classes'], ...['at least one year in the job', 'at least three years in the job', 'five years or more in the job'].map((t) => ['at most ten classes', t])]);
+    expect([0, 1, 3, 9].map((y) => least(y).map((s) => s.what))).toEqual([['ten classes or fewer at school'], ...['at least one year in the job', 'at least three years in the job', 'five years or more in the job'].map((t) => ['ten classes or fewer at school', t])]);
     expect(factorSteps(numbers, 'separate', { age: 30, atLeast: 6 }).map((s) => s.what)).toEqual(['at least six years together']);
     expect(least(3).reduce((product, s) => product * s.times, 1)).toBeCloseTo(factorOf(numbers, 'loseJob', { age: 40, education: 'low', atLeast: 3 }), 9);
     const { ids } = factorSteps(numbers, 'die', at({ education: 'low', smoking: 'daily', gender: 'man' }))[1];

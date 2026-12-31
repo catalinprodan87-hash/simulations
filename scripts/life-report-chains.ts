@@ -70,8 +70,6 @@ const emptyChains = (): Chains => ({
   ill: counts(EDUCATIONS),
 });
 
-const higher = (a: Education | undefined, b: Education | undefined) => (a === undefined ? b : b === undefined ? a : EDUCATIONS[Math.min(EDUCATIONS.indexOf(a), EDUCATIONS.indexOf(b))]);
-
 /** Each chance of the coming year, as the game works it out and with no answer counted. */
 function chancesOf(run: Run, plain: Run, s: State, into: Sums) {
   if (s.status === 'working') add(into.loseJob, s.age, lossChance(run, s), lossChance(plain, s));
@@ -82,7 +80,8 @@ function chancesOf(run: Run, plain: Run, s: State, into: Sums) {
   if (s.partner) add(into.separate, s.age, separationChance(run, s), separationChance(plain, s));
   for (const k of [...s.kids, ...s.away]) {
     if (k.age !== CHILD_GROWN - 1) continue;
-    add(into.study, s.age, studyChance(run, higher(s.education, k.theirs), k.school), studyChance(plain, higher(s.education, k.theirs), k.school));
+    const parents = { own: s.education, other: k.theirs, two: k.two };
+    add(into.study, s.age, studyChance(run, parents, k.school), studyChance(plain, parents, k.school));
   }
 }
 

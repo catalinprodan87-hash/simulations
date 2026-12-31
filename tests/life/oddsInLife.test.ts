@@ -8,6 +8,7 @@ import { dyingChance, finding, illnessChance, lossChance, partnerDyingChance, pa
 import { learn } from '../../src/life/engine/money';
 import { stateAt } from '../../src/life/engine/run';
 import { newRun, type State } from '../../src/life/engine/state';
+import { newTrail } from '../../src/life/engine/why';
 import { separate, step } from '../../src/life/engine/step';
 import { start } from '../../src/life/engine/view';
 import type { Start } from '../../src/life/factors';
@@ -112,8 +113,10 @@ describe('each chance has its factor, once', () => {
       [{}, undefined, undefined],
     ];
     for (const [told, education, school] of cases) {
-      const expected = studyChance(run, education, school);
-      expect(expected).toBeCloseTo(0.4 * factorOf(numbers, 'study', { age: 45, education, school }), 9);
+      const { education: own, partnerEducation: other } = told;
+      const expected = studyChance(run, { own, other, two: true }, school);
+      // Compared with the higher schooling of any two parents; where only one told theirs, the other's stays open.
+      expect(expected).toBeCloseTo(0.4 * factorOf(numbers, 'study', { age: 45, school, ...(own && other ? { education, ofTwo: true } : { ofTwo: own ?? other ?? true }) }), 9);
       let hits = 0;
       for (let k = 0; k < LIVES; k++) {
         const x = at({ ...couple, age: 45, partnerAge: 45, children: [18, 6], start: told }, ctx, `study${k}`);
@@ -122,6 +125,17 @@ describe('each chance has its factor, once', () => {
       }
       expect(Math.abs(hits / LIVES - expected), JSON.stringify(told)).toBeLessThan(4 * Math.sqrt((expected * (1 - expected)) / LIVES));
     }
+  });
+
+  it('a child of a reader who lives without a partner is compared with the schooling of one parent, also when a partner comes later', () => {
+    const { run, s } = at({ age: 45, children: [18], start: { education: 'low' } }, quiet({ 'grown.study': 40 }));
+    expect(s.kids[0]).toMatchObject({ two: false, theirs: undefined });
+    const alone = studyChance(run, { own: 'low', other: undefined, two: s.kids[0].two }, undefined);
+    expect(alone).toBeCloseTo(0.4 * factorOf(numbers, 'study', { age: 45, education: 'low' }), 9);
+    // Of two parents the other one may have more.
+    expect(studyChance(run, { own: 'low', other: undefined, two: true }, undefined)).toBeGreaterThan(alone);
+    const pair = at({ ...couple, children: [3] }, quiet()).s;
+    expect(pair.kids[0].two).toBe(true);
   });
 
   it('and it happens that often in lives', () => {
@@ -305,8 +319,29 @@ describe('"Why?"', () => {
     const { why } = liveTo(life, ctx, {}, 2040).flatMap((r) => r.events).find((e) => e.kind === 'jobLost')!;
     expect(why).toMatchObject({ who: 'employees of 30 to 49', usual: 10 });
     const what = why!.steps.map((x) => x.what);
-    expect(what).toEqual(expect.arrayContaining(['work outside public administration, education or health', 'ten classes or fewer at school', 'a temporary contract', 'unemployment this year', 'what machines do in this kind of work']));
+    expect(what).toEqual(expect.arrayContaining(['a job in the private sector', 'ten classes or fewer at school', 'a temporary contract', 'unemployment this year', 'what machines do in this kind of work']));
     expect(new Set(why!.steps.map((x) => x.from))).toEqual(new Set(['you', 'world']));
+  });
+
+  it('says whose schooling it is where a child goes on to study, and never that exercising little was chosen', () => {
+    const words = (parents: Parameters<typeof studyChance>[1]) => {
+      const why = newTrail();
+      studyChance(at({}, strong()).run, parents, undefined, why);
+      return why.steps.map((w) => w.what);
+    };
+    expect(words({ own: 'low', other: 'high', two: true })).toEqual(['a parent with a university degree']);
+    expect(words({ own: 'low', other: 'middle', two: true })).toEqual(['parents with high school or a trade at most']);
+    expect(words({ own: 'low', other: 'low', two: true })).toEqual(['parents with ten classes or fewer at school']);
+    expect(words({ own: undefined, other: 'middle', two: true })).toEqual(['a parent with high school or a trade']);
+    expect(words({ own: 'low', other: undefined, two: false })).toEqual(['a parent with ten classes or fewer at school']);
+    expect(words({ own: undefined, other: undefined, two: true })).toEqual([]);
+    const from = (told: Start) => {
+      const { run, s } = at({ start: told }, strong());
+      const why = newTrail();
+      illnessChance(run, Object.assign(s, { sport: true }), why);
+      return why.steps.filter((w) => w.what === 'exercise little').map((w) => w.from);
+    };
+    expect([from({}), from({ sport: 'little' })]).toEqual([['life'], ['you']]);
   });
 
   it('is not made for the 100 lives', () => {

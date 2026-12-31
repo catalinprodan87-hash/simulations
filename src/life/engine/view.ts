@@ -4,7 +4,7 @@ import { helpShare, lossChance, studyChance, workNextYear } from './chances';
 import { billsOf, careCost, childCost, familySize, freeHours, gainedHours, learn, loanToday, moneyOf, ownedShare, owns, paidBack, priceIn, savedPart, usualShown, type Money } from './money';
 import { luckyKind, payIn } from './growth';
 import {
-  CHILD_GROWN, OLDEST_PARENT, PARENTS, STAGES, beforehand, billShown, childrenAtHome, higherOf, homeWasParents, isKind, motherAge, retireAge, usualPartnerAge, yearOf, type Grown, type Kid, type Parents, type Run, type State, type Which,
+  CHILD_GROWN, OLDEST_PARENT, PARENTS, STAGES, beforehand, billShown, childrenAtHome, homeWasParents, isKind, motherAge, retireAge, usualPartnerAge, yearOf, type Grown, type Kid, type Parents, type Run, type State, type Which,
 } from './state';
 import { grownUp } from './people';
 
@@ -16,7 +16,7 @@ export function start(run: Run): State {
   const partnerAge = c.partner ? (c.partnerAge ?? usualPartnerAge(run, c.age)) : 0;
   // Numbered from the oldest to the youngest, as they came into the family; the list keeps the order of the answers.
   const order = c.children.map((_, k) => k).sort((a, b) => c.children[b] - c.children[a]);
-  const children = c.children.map((age, k): Kid => ({ n: order.indexOf(k) + 1, born: 0, age, ours: c.partner, ex: 0, owed: false, there: false, theirs: c.partner ? told.partnerEducation : undefined, school: told.school?.[k] ?? undefined }));
+  const children = c.children.map((age, k): Kid => ({ n: order.indexOf(k) + 1, born: 0, age, ours: c.partner, ex: 0, owed: false, there: false, two: c.partner, theirs: c.partner ? told.partnerEducation : undefined, school: told.school?.[k] ?? undefined }));
   const s: State = {
     i: 0,
     age: c.age,
@@ -74,7 +74,7 @@ export function start(run: Run): State {
     partnerPensionThere: 0,
     kids: children.filter((k) => k.age < CHILD_GROWN),
     away: [],
-    grown: children.filter((k) => k.age >= CHILD_GROWN).map((k): Grown => ({ ...grownUp(run, k, 0, 'withYou', studyChance(run, higherOf(told.education, k.theirs), k.school)), assumed: true })),
+    grown: children.filter((k) => k.age >= CHILD_GROWN).map((k): Grown => ({ ...grownUp(run, k, 0, 'withYou', studyChance(run, { own: told.education, other: k.theirs, two: k.two }, k.school)), assumed: true })),
     children: c.children.length,
     place: c.place,
     tenure: c.home,

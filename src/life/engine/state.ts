@@ -45,9 +45,9 @@ export const REMOTE_KINDS: readonly WorkKind[] = ['office', 'tech', 'public', 'e
  * `ours`: shared with today's partner.
  * `there`: lives abroad while not in the reader's home.
  * `theirs`: the education of their other parent, and `school` how they do at school, where the reader told; a partner who leaves changes
- * neither.
+ * neither. `two`: another parent was in the home when the child came into this life.
  */
-export type Kid = { n: number; born: number; age: number; ours: boolean; ex: number; owed: boolean; there: boolean; theirs?: Education; school?: LevelOf<'school'> };
+export type Kid = { n: number; born: number; age: number; ours: boolean; ex: number; owed: boolean; there: boolean; two: boolean; theirs?: Education; school?: LevelOf<'school'> };
 
 /**
  * A child of 19 or over. `until`: the age at which their studies end. `studied`: they have ended them. `luck`: compared with the share who

@@ -8,7 +8,7 @@ import { quantile } from '../luck';
 import { eur, numbers } from '../words';
 import { abroadId, deathIds, helpNowId, needStarts, parentDyingChance, studyChance } from './chances';
 import { careHoursId, childCostId, freeHours, kidCost, moneyOf, type Money } from './money';
-import { CHILD_GROWN, PARENTS, STAGES, STUDY_PAID_UNTIL, billShown, childrenAtHome, higherOf, homeWasParents, ownAbroad, paidFor, studiesAway, toHelp, type Grown, type Kid, type Parent, type Parents, type Run, type Say, type State, type Which } from './state';
+import { CHILD_GROWN, PARENTS, STAGES, STUDY_PAID_UNTIL, billShown, childrenAtHome, homeWasParents, ownAbroad, paidFor, studiesAway, toHelp, type Grown, type Kid, type Parent, type Parents, type Run, type Say, type State, type Which } from './state';
 import { because, newTrail, together, type Trail } from './why';
 
 /* ---------------------------------------------------------------- children */
@@ -171,7 +171,7 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
     const withYou = s.kids.includes(k);
     const trail = say && newTrail();
     // The education of its parents counts, wherever they live now: the higher of the two.
-    const study = studyChance(run, higherOf(s.education, k.theirs), k.school, trail);
+    const study = studyChance(run, { own: s.education, other: k.theirs, two: k.two }, k.school, trail);
     const next = grownUp(run, k, i, withYou ? 'withYou' : 'otherParent', study);
     const [kind, does, id] = (
       { student: ['childStudies', ['goes on to study', 'go on to study'], 'grown.study'], working: ['childWorks', ['starts work', 'start work'], workId(k.age, false)], out: ['childGrown', ['neither studies nor has paid work', 'neither study nor have paid work'], workId(k.age, false)] } as const

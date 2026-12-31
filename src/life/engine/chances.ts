@@ -5,7 +5,7 @@ import { chanceOf, type Known } from '../odds';
 import { WORK_KINDS, type Gender, type LifeContext, type WorkKind } from '../types';
 import { city, numbers } from '../words';
 import { next, passOn } from './money';
-import { OLDEST, byGender, coupleAge, motherAge, tenureOf, togetherOf, waitsForCare, type Run, type Search, type State } from './state';
+import { OLDEST, byGender, coupleAge, higherOf, motherAge, tenureOf, togetherOf, waitsForCare, type Run, type Search, type State } from './state';
 import { oddsOf, ofPartner, ofReader, schooling, stepped, usually, withKnown, type Trail } from './why';
 
 const PUBLIC: readonly WorkKind[] = ['public', 'education', 'care'];
@@ -54,7 +54,7 @@ export function lossChance(run: Run, s: State, why?: Trail): number {
   const isPublic = PUBLIC.includes(s.kind);
   const usual = usualLoss(run, s.age, why);
   const sector = run.n(isPublic ? 'jobLoss.public' : 'jobLoss.private');
-  if (why) stepped(why, `work ${isPublic ? 'in' : 'outside'} public administration, education or health`, sector, s.kind === run.c.work ? 'you' : 'life', numbers(isPublic ? 'jobLoss.public' : 'jobLoss.private'));
+  if (why) stepped(why, isPublic ? 'work in public administration, education or health' : 'a job in the private sector', sector, s.kind === run.c.work ? 'you' : 'life', numbers(isPublic ? 'jobLoss.public' : 'jobLoss.private'));
   const course = s.trained ? Math.max(0, 1 + run.n('act.course.jobLoss') / 100) : 1;
   const unemployment = passOn(run.w.unemployment, to, run.n('jobLoss.unemploymentPass'));
   const tasks = machines(run, to, s.kind);
@@ -375,11 +375,20 @@ export function separationChance(run: Run, s: State, why?: Trail): number {
 
 /** Our assumption: the rate is that of all people of 19, whose parents are mostly 35 to 54, so it is the schooling of that age that theirs is compared with. */
 const PARENT_AGE = 45;
-/** Going on to study at 19: `education` is that of the parents. */
-export function studyChance(run: Run, education: Education | undefined, school: LevelOf<'school'> | undefined, why?: Trail): number {
+/** The schooling of the reader and of the child's other parent, as far as told. `two`: there was another parent in the home. */
+export type ParentsSchooling = { own: Education | undefined; other: Education | undefined; two: boolean };
+/**
+ * Going on to study at 19. Of two parents the higher schooling counts, so it is compared with the higher one of any two parents: more
+ * children have a parent with a degree than there are people with one. Where one parent told theirs, the other's stays open. A child of
+ * whom only one parent was ever in this life is compared with the schooling of one.
+ */
+export function studyChance(run: Run, { own, other, two }: ParentsSchooling, school: LevelOf<'school'> | undefined, why?: Trail): number {
   const usual = run.n('grown.study') / 100;
   if (why) usually(why, usual, 'people of 19 in Bucharest', numbers('grown.study'));
-  return oddsOf(run, 'study', { age: PARENT_AGE, education, school }, usual, 1, why, schooling(run, education));
+  const education = higherOf(own, other);
+  const told = own !== undefined && other !== undefined;
+  const known: Known = !two || told ? { age: PARENT_AGE, education, school, ...(two ? { ofTwo: true } : {}) } : { age: PARENT_AGE, school, ofTwo: education ?? true };
+  return oddsOf(run, 'study', known, usual, 1, why, schooling(run, education));
 }
 
 const womanBand = (age: number) => (age < 30 ? 'under30' : age < 35 ? '30to34' : age < 40 ? '35to39' : '40to44');
