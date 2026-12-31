@@ -159,14 +159,14 @@ const usualIllness = (run: Run, g: Gender, age: number, why: Trail | undefined):
 /** What the reader said of their health and habits. Whether they feel lonely stays as they told it: closeness to friends in this life has a scale of its own. */
 const healthOf = ({ c }: Run, s: State): Known => {
   const { smoking, alcohol, sport, sleep, mood, childhood, lonely } = c.start ?? NOTHING;
-  return { age: s.age, gender: c.gender, education: s.education, smoking, alcohol, sport: sport ?? (s.sport ? 'little' : undefined), sleep, mood, childhood, lonely, debts: s.debts };
+  return { age: s.age, gender: c.gender, education: s.education, smoking, alcohol, sport, sleep, mood, childhood, lonely, debts: s.debts };
 };
 const NOTHING: Start = {};
 
 /**
  * Sport that began in this life counts by what studies call its effect, not by the whole difference between people who exercise and
- * others: the answer of 2026 stays what it was. Who exercises already is not offered it, and who did not say but begins with it did not
- * exercise before, so nobody has both.
+ * others: the answer of 2026 stays what it was, also when it was not given. To take from beginning that they did not exercise before would
+ * raise their chances, of dying too, by a choice of which no study says that. Who said they exercise already is not offered it.
  */
 export function illnessChance(run: Run, s: State, why?: Trail): number {
   if (s.ill) return 0;

@@ -397,5 +397,9 @@ describe('a parent who needs daily help', () => {
     const years = live({ age: 45, parents: { mother: 70, father: 72 } }, calm({ 'death.woman70to79': 1000, 'death.man70to79': 1000 }), {}, 2027);
     expect(texts([years[1]], 'parentDied')).toEqual(['2027 Your mother and your father die in the same year.']);
     expect(years[1].view.people).toEqual([]);
+    // Each reason says whose it is.
+    const likely = live({ age: 45, parents: { mother: 70, father: 72 } }, calm({ ...NEED, 'death.woman70to79': 990, 'death.man70to79': 980 }), {}, 2027);
+    const steps = likely[1].events.find((e) => e.kind === 'parentDied')?.why?.steps.map((x) => x.what);
+    expect(steps).toEqual([expect.stringMatching(/^your mother needs /), expect.stringMatching(/^your father needs /)]);
   });
 });

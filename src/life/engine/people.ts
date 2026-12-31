@@ -316,7 +316,9 @@ export function parentsAge(run: Run, s: State, i: number, choice: ActionId | und
       const age = before[who]!.age;
       return [deathIds(age)[who === 'mother' ? 0 : 1], 'help.dies', ...(run.c.parents?.[who] === 'unknown' ? [who === 'mother' ? 'parents.motherOlder' as const : 'parents.fatherOlder' as const] : [])];
     }));
-    say?.('parentDied', true, gone.length === 2 ? 'Your mother and your father die in the same year.' : `Your ${gone[0]} dies.`, refs, gone, together(whys, 'a mother and a father of these ages, both in one year'));
+    // Where both die, each reason says whose it is.
+    const named = gone.length < 2 ? whys : whys.map((w, k) => ({ ...w, steps: w.steps.map((x) => ({ ...x, what: `your ${gone[k]} ${x.what}` })) }));
+    say?.('parentDied', true, gone.length === 2 ? 'Your mother and your father die in the same year.' : `Your ${gone[0]} dies.`, refs, gone, together(named, 'a mother and a father of these ages, both in one year'));
     if (say && month && hadHelp.length > 0) helpEnds(run, s, hadHelp, month, say);
     if (month && alone && homeWasParents(run, s)) aloneThere(month.money, moneyOf(run, s, s.i), s, say);
   }

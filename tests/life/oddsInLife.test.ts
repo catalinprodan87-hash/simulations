@@ -79,9 +79,16 @@ describe('each chance has its factor, once', () => {
       s.sport = begins;
       return illnessChance(run, s);
     };
-    // Who did not say and begins did not exercise before.
-    expect(chance({}, true) / chance({ sport: 'little' }, false)).toBeCloseTo(1 + base / 100, 9);
+    // Who did not say stays the average, and beginning takes off only what studies call its effect.
+    expect(chance({}, true) / chance({}, false)).toBeCloseTo(1 + base / 100, 9);
     expect(chance({ sport: 'little' }, true) / chance({ sport: 'little' }, false)).toBeCloseTo(1 + base / 100, 9);
+    // No study was found for what beginning does to dying, so it moves nothing, up or down.
+    const dying = (told: Start, begins: boolean) => {
+      const { run, s } = at({ start: told }, strong());
+      s.sport = begins;
+      return dyingChance(run, s);
+    };
+    for (const told of [{}, { sport: 'little' }, { education: 'high' }] as Start[]) expect(dying(told, true)).toBe(dying(told, false));
     const sport = (told: Start) => optionsIn({ character: person({ start: told }), seed: 'x' }, quiet(), {}, 2026).find((o) => o.id === 'sport')!;
     expect(sport({ sport: 'often' })).toMatchObject({ possible: false, reason: 'You already exercise every week.' });
     expect([sport({ sport: 'little' }).possible, sport({}).possible]).toEqual([true, true]);
@@ -341,7 +348,7 @@ describe('"Why?"', () => {
       illnessChance(run, Object.assign(s, { sport: true }), why);
       return why.steps.filter((w) => w.what === 'exercise little').map((w) => w.from);
     };
-    expect([from({}), from({ sport: 'little' })]).toEqual([['life'], ['you']]);
+    expect([from({}), from({ sport: 'little' })]).toEqual([[], ['you']]);
   });
 
   it('is not made for the 100 lives', () => {
