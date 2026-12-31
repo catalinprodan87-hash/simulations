@@ -134,3 +134,33 @@ test("a source link's accessible name in Chromium is '<title> (opens in a new ta
   expect(names.length).toBeGreaterThan(0);
   expect(names[0]).toBe(`${title} (opens in a new tab)`);
 });
+
+test('how this works: the example of your odds and the split lists of shares read well at this size, light and dark', async ({ page }, testInfo) => {
+  const errors = watchErrors(page);
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto('./#/sim/mankind-2040/about');
+    await page.reload();
+    await page.getByRole('button', { name: 'Show an example with real numbers' }).click();
+    const odds = page.getByRole('heading', { level: 3, name: 'Your odds' }).locator('..');
+    await expect(odds).toContainText(/Of 1,000 people of 45 to 59, \d+ fall ill for long in a year\./);
+    await expect(odds.locator('.lifenum__row')).toHaveCount(3);
+    await expect(odds).not.toContainText(/undefined|NaN/);
+    await expectNoHorizontalScroll(page);
+    await expectTouchTargets(page);
+    await odds.scrollIntoViewIfNeeded();
+    await snapshot(page, testInfo, `about-odds-${scheme}`);
+    await page.getByRole('button', { name: 'Show the numbers behind a life' }).click();
+    const group = page.locator('.lifenum__group', { hasText: 'How much likelier things are in each group' });
+    await group.locator(':scope > summary').click();
+    await expect(group.getByRole('heading', { level: 4 })).toHaveCount(6);
+    await expectNoHorizontalScroll(page);
+    await group.scrollIntoViewIfNeeded();
+    await snapshot(page, testInfo, `about-numbers-${scheme}`);
+    await page.getByRole('heading', { level: 3, name: 'Where this is weak' }).scrollIntoViewIfNeeded();
+    await snapshot(page, testInfo, `about-weak-${scheme}`);
+    await page.getByRole('heading', { level: 2, name: 'Compared with real figures' }).scrollIntoViewIfNeeded();
+    await snapshot(page, testInfo, `about-compared-${scheme}`);
+  }
+  expect(errors).toEqual([]);
+});

@@ -1,7 +1,12 @@
 /* The three parts of How this works about the life game: how a life is calculated, what it leaves out, and how it compares. */
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { SimulationData } from '../data/schema';
-import { PLACE_IDS, PLACE_NAMES } from '../life/numbers';
+import { loadLife } from '../data/load';
+import type { LifeData, SimulationData } from '../data/schema';
+import { PLACE_IDS, PLACE_NAMES, type LifeNumberId } from '../life/numbers';
+import { chanceOf, type Levels } from '../life/odds';
+import type { LifeNumbers as Numbers } from '../life/types';
+import { LifeNumberRow } from './LifeNumberRow';
 import { LifeNumbers } from './LifeNumbers';
 import { COMPARED, PLAYED, REPORT_DATE } from './lifeCompared';
 
@@ -14,7 +19,43 @@ const METHOD: [string, string[]][] = [
     [
       'You make the decisions: moving out of your parents’ home, changing job, buying or selling a home, moving to another neighbourhood, having a child, helping a parent, moving abroad and the other changes.',
       'Chance does the rest: losing a job and finding one, a long-lasting illness, meeting a partner, separating, what grown children do, a parent who comes to need help, and deaths around you. How often follows published figures and stated assumptions. The same choices can end differently.',
-      'Rents, home prices, energy prices, the job market and travel times come from the city numbers of the future you choose.',
+      'Rents, home prices, energy prices, the job market and travel times come from the city numbers of the world your life is in.',
+    ],
+  ],
+  [
+    'Your odds',
+    [
+      'Each chance starts from a published rate for people of your age, and of your gender where it is published, most often in Romania.',
+      'What is known about you then moves it: your schooling, your health, your habits and more, each only for the chances a study links it to. After that come what this year brings, what has happened to you and what you chose.',
+      'Nothing counts twice. Each number says what one answer adds when the others are already counted: people who smoke often had less schooling, and each of the two gets only its own part.',
+      'Over everybody of an age and gender it still comes back to the published rate: where some are above it, others are below.',
+      'Going together is not causing. Studies find that people with these answers meet a thing more or less often, not that changing the answer would change your chance by as much. What you begin during a life, such as exercise, counts only by what studies call its effect.',
+    ],
+  ],
+  [
+    'If you skip a question',
+    [
+      'The game then uses the average of people like you, worked out from your other answers.',
+      'Some things differ. Skipped debts: you start without any, and your chances still use the average. Skipped help with money: nobody gives you any.',
+      'A skipped illness, yours or your partner’s: the life starts without one. Skipped parents: the game leaves them out.',
+    ],
+  ],
+  [
+    'A world for each life',
+    [
+      'Unless you pick a written future, the world is drawn for your life. It starts as a mix of the three written futures, by how likely each one is. One of them, never told, is where this world is heading. Each year the mix moves, mostly by chance and a little towards it.',
+      // world.recessionRate and world.energyRate; a test holds them to the numbers.
+      'A recession or an energy crisis can begin in any year, as often as in Europe’s past. A recession begins in about 10 of 100 years, an energy crisis in about 8.',
+      'By 2040 most drawn worlds have come close to one of the written futures, but not all: the worlds are set to lie about as far apart as past forecasts were wrong.',
+      'What crises do on average is taken off, so that over many worlds the average stays that of the three futures. So a world with a recession can still have less unemployment than the written future it is near.',
+      'Where the world is drawn, each of the 100 also goes on in a world of its own, which is yours up to the year they start from.',
+    ],
+  ],
+  [
+    'Family help and debts',
+    [
+      'If you say family or friends could help with money in a bad year, they give what your savings do not cover, up to an amount a year. It differs from life to life and shows only once you need that much.',
+      'Debts besides a home loan that you told us are yours from the start, and are paid back before anything is saved.',
     ],
   ],
   [
@@ -86,8 +127,9 @@ const METHOD: [string, string[]][] = [
     'Your partner',
     [
       'The app follows your partner’s age, work, pay, pension and health. Losing a job, finding one, a long-lasting illness and death come by chance, and how often follows their age.',
-      'A partner who loses a job, or leaves one because you two move abroad or back, looks for another with the same chances as you. One who has no income of their own in 2026 does not look for work.',
-      'Their gender is not asked, so these rates are the average of women and men. Their health today is not asked either: they start without a long-lasting illness. One that starts later can lower their pay or end their work. It does not change their chance of dying, which is the published average.',
+      'A partner who loses a job, or leaves one because you two move abroad or back, looks for another in the same way as you. One who has no income of their own in 2026 does not look for work.',
+      'Their gender and habits are not asked, so these rates are the average of women and men. Their schooling and contract move them, where you gave them.',
+      'Whether your partner has a long-lasting illness today is asked, and you may skip it: they then start without one, and an illness, also a later one, does not change their chance of dying. If you answer, the answer raises or lowers that chance. An illness can lower their pay or end their work.',
     ],
   ],
   [
@@ -142,7 +184,7 @@ const METHOD: [string, string[]][] = [
   [
     'Health and you',
     [
-      'If you say you have a long-lasting illness, you start with it. If you would rather not say, you start without one, and your chance of dying in the 100 lives is the published average, also after an illness starts.',
+      'If you say you have a long-lasting illness, you start with it. If you would rather not say, you start without one, and an illness, also one that starts later, neither raises nor lowers your chance of dying.',
       'The figures on long-lasting illness are those of Romania’s cities, because Bucharest is not published alone. Under 45 they rest on few answers.',
       'In the 100 lives an illness raises the chance of dying, by the factors in the numbers below, under Deaths. The deaths at each age stay as published, so people without an illness die less often than the average. The factors come from studies in other countries; no Romanian study was found.',
       '“Another gender” uses the average of women and men, because the statistics have no better number.',
@@ -164,7 +206,26 @@ const METHOD: [string, string[]][] = [
       'Next to a result the app says how much more or less you own in 2040 with the change: savings and what the home would sell for, less what is owed on it, on average over the lives that reach 2040. The costs of selling that home are not taken off.',
       'Of what is left each month, what you owe is paid back first. Then a part is saved and the rest counts as spent on other things. That part differs from life to life: 6% in the middle, nothing for one in ten and 22% or more for one in ten.',
       'Paying off a loan turns money into a home, while only a part of the money left is saved. So with a dearer home on a larger loan you can own more by 2040 and still have less money every month.',
-      'It is a possible life, not advice. Nothing you enter is sent anywhere, unless you pick a voice that works online to read your life aloud. The names and words you typed are left out even then.',
+      'It is a possible life, not advice.',
+    ],
+  ],
+  [
+    'Where your answers stay',
+    [
+      'Your life is worked out on your own device. Your answers are kept only if you save the life, and then in this browser, with your health and family if you gave them. Anyone using this browser can open it.',
+      'Nothing you enter is sent anywhere, unless you pick a voice that works online to read your life aloud. The names and words you typed are left out even then.',
+    ],
+  ],
+  [
+    'Where this is weak',
+    [
+      'The gap in length of life by schooling is probably too small for women, and for men with high school. Romania’s own figures on it are weak.',
+      'How school goes, and what it does to going on to study, rests partly on one study from Switzerland: no Romanian figure by marks was found. In the game more children go on to study than the published share that was put in.',
+      'Debts and separation: how much debts raise the chance of parting rests on a few studies from other countries, and how much of it is cause is not known. An illness does not move it at all, though a study from Finland finds it does.',
+      'What family and friends give in a bad year is our own estimate: nobody measures it for Romania.',
+      'Drawn worlds differ less in unemployment than Bucharest’s own past did.',
+      'Some shares are far from real ones: in the game more of those out of work have a job a year later, and fewer owe money than are behind with bills in Romania.',
+      'An epidemic, an earthquake and war closer to home are not in the game. They come in a later release.',
     ],
   ],
 ];
@@ -174,7 +235,7 @@ const LEFT_OUT: [string, string[]][] = [
   [
     'Money',
     [
-      'Help from family to buy a home, gifts and inheritance.',
+      'Help from family to buy a home, inheritance, and gifts other than help in a bad year.',
       'Large costs such as a car, big repairs or a wedding.',
       'State help other than unemployment benefit, pensions and the child allowance.',
       'What happens after unpaid bills: nobody loses their home or energy supply.',
@@ -215,7 +276,14 @@ const LEFT_OUT: [string, string[]][] = [
     'The city and the future',
     [
       'City news, such as a flood or a strike, does not strike your own life. Only yearly figures do.',
-      'Your education, contacts and character, and discrimination. They are not asked and not counted.',
+    ],
+  ],
+  [
+    'What is not asked',
+    [
+      'Your ethnicity, religion and politics are not asked, and no chance differs by them. In life they can matter much.',
+      'For example, Roma people in Romania meet higher risks and worse treatment than others. The game cannot show this.',
+      'Your contacts and character are not asked either, and discrimination of any kind is not counted.',
     ],
   ],
   [
@@ -224,11 +292,11 @@ const LEFT_OUT: [string, string[]][] = [
       'All long-lasting illnesses count alike, mild or severe.',
       'Moving abroad follows age only, not children, a home or a parent who needs help.',
       'Finding a partner follows age only, not gender or children at home.',
-      'Separating is as likely with children as without.',
-      'Children study, work and leave home as often in every family, whatever the parents earn.',
+      'Separating is as likely with children as without, and after an illness.',
+      'What the parents earn does not move whether children study, work or leave home.',
       'Mothers and fathers of the same age need help equally often, and daughters and sons give it equally often.',
       'How often the 100 lives move out of their parents’ home or buy a home does not follow age.',
-      'All private work has the same basic chance of losing the job, apart from how much of it machines may do.',
+      'Private work of every kind has the same basic chance of losing the job, apart from how much of it machines may do. Your schooling, contract and years in the job then move it.',
     ],
   ],
 ];
@@ -245,7 +313,7 @@ const MORE_LEFT_OUT = [
   'Maintenance you get today counts as part of your income, so it does not end when the child grows up. Children who live with their other parent today, and maintenance you pay for them, are not asked about.',
   'A pension from a partner or a parent who died.',
   'Care ends a job as often when it takes one hour a week as when it takes thirty.',
-  'Mental health is not counted apart.',
+  'Of mental health only one thing is asked, feeling low for weeks. It moves the chance of a long-lasting illness and nothing else.',
   'Costs and rents abroad stay as they are in 2026.',
   'Tax on a pension from abroad, and most workplace pensions there.',
   'The three futures change little about life abroad, apart from losing and finding work.',
@@ -259,6 +327,55 @@ const Lines = ({ lines }: { lines: string[] }) => (
   </>
 );
 
+/** The person of the example: an age and two answers. No gender, so the published rate is the number itself. */
+const AGE = 50;
+const EXAMPLE_IDS: LifeNumberId[] = ['illness.45to59', 'odds.ill.education.low', 'odds.ill.smoking.daily'];
+
+/** "Your odds" with real numbers, worked out as a life works them out. The numbers are fetched only when the reader asks. */
+function OddsExample({ id, data }: { id: string; data: SimulationData }) {
+  const [life, setLife] = useState<LifeData>();
+  const [failed, setFailed] = useState(false);
+  const show = () => {
+    setFailed(false);
+    loadLife(id).then(
+      (bundle) => setLife(bundle.life),
+      () => setFailed(true),
+    );
+  };
+  if (!life)
+    return (
+      <>
+        <button type="button" className="lifenum__btn" onClick={show}>
+          Show an example with real numbers
+        </button>
+        {failed && <p role="alert">The numbers are not available right now.</p>}
+      </>
+    );
+  const numbers = Object.fromEntries(life.numbers.map((n) => [n.id, n])) as Numbers;
+  const used = EXAMPLE_IDS.map((x) => life.numbers.find((n) => n.id === x));
+  if (used.some((n) => !n)) return <p role="alert">The numbers are not available right now.</p>;
+  const usual = numbers['illness.45to59'].mid / 100;
+  const in1000 = (known: Levels) => Math.round(1000 * chanceOf(numbers, 'ill', { age: AGE, ...known }, usual));
+  return (
+    <>
+      <p>
+        Of 1,000 people of 45 to 59, {Math.round(1000 * usual)} fall ill for long in a year. For someone of {AGE} with at most ten classes:{' '}
+        {in1000({ education: 'low' })} in 1,000. For one who also smokes every day: {in1000({ education: 'low', smoking: 'daily' })} in 1,000. For
+        someone with a university degree who never smoked: {in1000({ education: 'high', smoking: 'never' })} in 1,000.
+      </p>
+      <p>
+        Gender and the other answers are left out here, so they count as the average. How many people are in each group also goes into the
+        result. The published rate and two of the numbers used:
+      </p>
+      <ul className="lifenum__list" role="list">
+        {used.map((n) => (
+          <LifeNumberRow key={n!.id} data={data} n={n!} />
+        ))}
+      </ul>
+    </>
+  );
+}
+
 export function AboutLife({ id, data }: { id: string; data: SimulationData }) {
   const names = data.manifest.futures;
   const nameOf = (future: string) => names.find((f) => f.id === future)?.shortTitle ?? future;
@@ -268,12 +385,13 @@ export function AboutLife({ id, data }: { id: string; data: SimulationData }) {
         <h2 id="about-life">How a life is calculated</h2>
         <p>
           In <Link to={`/sim/${id}/you`}>Live your 2040</Link>, your life is worked out one year at a time, from researched
-          numbers, the city numbers of the future you choose, and luck.
+          numbers, the city numbers of the world your life is in, and luck.
         </p>
         {METHOD.map(([title, lines]) => (
           <div key={title} className="about__group">
             <h3>{title}</h3>
             <Lines lines={lines} />
+            {title === 'Your odds' && <OddsExample id={id} data={data} />}
           </div>
         ))}
         <LifeNumbers id={id} data={data} />
@@ -304,7 +422,7 @@ export function AboutLife({ id, data }: { id: string; data: SimulationData }) {
         <h2 id="about-compared">Compared with real figures</h2>
         <p>
           The model was run for {PLAYED} people who together resemble the adults of Bucharest and Ilfov. Some of what happened to
-          them can be set beside published figures. Counted on {REPORT_DATE}.
+          them can be set beside published figures, in drawn worlds (“Nobody knows”) and in the three written futures. Counted on {REPORT_DATE}.
         </p>
         <ul className="about__list" role="list">
           {COMPARED.map((c) => (
@@ -312,9 +430,9 @@ export function AboutLife({ id, data }: { id: string; data: SimulationData }) {
               <p>
                 <strong>{c.what}</strong>
               </p>
-              {/* The order of the report: AI boom, fractured, managed. */}
+              {/* The order of the report: drawn worlds, AI boom, fractured, managed. */}
               <p>
-                In the game: {(['ai-boom', 'fractured', 'managed'] as const).map((f, i) => `${nameOf(f)} ${c.game[i]}`).join(', ')}
+                In the game: Nobody knows {c.game[0]}, {(['ai-boom', 'fractured', 'managed'] as const).map((f, i) => `${nameOf(f)} ${c.game[i + 1]}`).join(', ')}
               </p>
               <p>Known: {c.known}</p>
               <p className="about__meta">{c.verdict}</p>

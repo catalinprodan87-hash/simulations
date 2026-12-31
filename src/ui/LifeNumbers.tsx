@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { loadLife } from '../data/load';
 import type { LifeData, SimulationData } from '../data/schema';
+import { CHANCES, FACTORS } from '../life/factors';
 import { LifeNumberRow } from './LifeNumberRow';
 import './LifeNumbers.css';
 
@@ -58,6 +59,46 @@ function grouped(numbers: Entry[]): [string, Entry[]][] {
   return [...groups].sort(([a], [b]) => order.indexOf(a) - order.indexOf(b));
 }
 
+/** The long lists are split by the second part of the id: the factor of a share, the chance of an odds number. */
+const PARTS: Record<string, (key: string) => string> = {
+  share: (factor) => FACTORS[factor as keyof typeof FACTORS].what,
+  odds: (chance) => {
+    const { what } = CHANCES[chance as keyof typeof CHANCES];
+    return what[0].toUpperCase() + what.slice(1);
+  },
+};
+
+function Rows({ data, list }: { data: SimulationData; list: Entry[] }) {
+  return (
+    <ul className="lifenum__list" role="list">
+      {list.map((n) => (
+        <LifeNumberRow key={n.id} data={data} n={n} />
+      ))}
+    </ul>
+  );
+}
+
+/** One group: a long one of shares or odds under headings of its own, in the order of the list. */
+function Group({ data, name, list }: { data: SimulationData; name: string; list: Entry[] }) {
+  const heading = PARTS[name];
+  if (!heading) return <Rows data={data} list={list} />;
+  const parts = new Map<string, Entry[]>();
+  for (const n of list) {
+    const part = n.id.split('.')[1];
+    parts.set(part, [...(parts.get(part) ?? []), n]);
+  }
+  return (
+    <>
+      {[...parts].map(([part, of]) => (
+        <div key={part}>
+          <h4 className="lifenum__part">{heading(part)}</h4>
+          <Rows data={data} list={of} />
+        </div>
+      ))}
+    </>
+  );
+}
+
 /** Every personal number behind a calculated life; the file is fetched only when the reader opens the list. */
 export function LifeNumbers({ id, data }: { id: string; data: SimulationData }) {
   const [open, setOpen] = useState(false);
@@ -88,11 +129,7 @@ export function LifeNumbers({ id, data }: { id: string; data: SimulationData }) 
               <summary>
                 {GROUPS[key] ?? key} ({list.length})
               </summary>
-              <ul className="lifenum__list" role="list">
-                {list.map((n) => (
-                  <LifeNumberRow key={n.id} data={data} n={n} />
-                ))}
-              </ul>
+              <Group data={data} name={key} list={list} />
             </details>
           ))}
       </div>
