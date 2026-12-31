@@ -5,6 +5,7 @@
  */
 import { z } from 'zod';
 import { FIRST_YEAR, FUTURE_IDS, LAST_YEAR, type FutureId } from '../data/years';
+import { START_LEVELS } from './factors';
 import { ACTION_IDS, PLACE_IDS } from './numbers';
 import { MAX_WISH } from './readWish';
 import type { LifeSession } from './session';
@@ -14,6 +15,30 @@ const key = (simId: string) => `simulations.life.${simId}`;
 
 const money = z.number().nonnegative();
 const parentAge = z.union([z.number().int().min(0).max(130), z.literal('unknown')]);
+const level = <F extends keyof typeof START_LEVELS>(f: F) => z.enum(START_LEVELS[f]).optional();
+const years = z.number().int().min(0).max(80).optional();
+/** What the reader told about the start, each part only when they answered it. */
+const start = z.strictObject({
+  education: level('education'),
+  contract: level('contract'),
+  tenure: years,
+  partnerEducation: level('education'),
+  partnerContract: level('contract'),
+  partnerIll: z.boolean().optional(),
+  married: level('married'),
+  together: years,
+  closeness: level('closeness'),
+  smoking: level('smoking'),
+  alcohol: level('alcohol'),
+  sport: level('sport'),
+  sleep: level('sleep'),
+  mood: level('mood'),
+  lonely: level('lonely'),
+  debts: money.optional(),
+  help: z.boolean().optional(),
+  school: z.array(z.enum(START_LEVELS.school).nullable()).max(5).optional(),
+  childhood: level('childhood'),
+});
 const character = z.strictObject({
   gender: z.enum(GENDERS),
   age: z.number().int().min(18).max(90),
@@ -31,6 +56,7 @@ const character = z.strictObject({
   homePay: money.optional(),
   ill: z.boolean().optional(),
   matters: z.array(z.enum(MATTERS)).min(1).max(MAX_MATTERS),
+  start: start.optional(),
 });
 
 /** 2026 to 2039: the years in which something can be chosen or written. */
@@ -80,7 +106,7 @@ export const numbersOf = (simId: string, future: FutureId): string | undefined =
  * Raise it when the rules in engine/ change what a life comes to with the same numbers, so that a saved life says that
  * some years may differ. tests/life/saved.test.ts fails when that happens.
  */
-export const MODEL = 4;
+export const MODEL = 5;
 
 /** Short, and the same for the same numbers and rules: the values the model reads, not the words about them. */
 export function fingerprint({ numbers, dropped, world }: LifeContext): string {

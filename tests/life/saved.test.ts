@@ -1,12 +1,14 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { FUTURE_IDS } from '../../src/data/schema';
+import { FUTURE_IDS, type FutureId } from '../../src/data/schema';
 import { liveTo } from '../../src/life/engine';
 import { MODEL, fingerprint, forgetSaved, hasSaved, isSaving, readSaved, rememberNumbers, saveLife, type Saved } from '../../src/life/saved';
 import { beginLife, clearSession, getSession, updateSession } from '../../src/life/session';
-import type { Character, Choices, Life } from '../../src/life/types';
-import { testContext } from './testNumbers';
+import type { Start } from '../../src/life/factors';
+import type { Character, Choices, Life, LifeContext } from '../../src/life/types';
+import { STRONG } from './oddsNumbers';
+import { TEST_VALUES, oldTenure, testContext } from './testNumbers';
 
 const KEY = 'simulations.life.mini';
 const character: Character = {
@@ -189,12 +191,13 @@ describe('the fingerprint of the numbers', () => {
  * of their own, so 54 lives are lived with fixed numbers, 18 of them with partners, grown children and parents. If this fails, the rules now give other results: raise MODEL in
  * saved.ts and put the new pair here. Before a version is live, only the second one changes.
  */
-it('MODEL is raised when the rules give other results', () => {
+const printOf = (contexts: Record<FutureId, LifeContext>, told: Start[]) => {
   const v1 = JSON.parse(readFileSync('tests/life/version1.json', 'utf8')) as { lives: { character: Omit<Character, 'place'>; seed: string; choices: Choices }[] };
+  const start = (k: number) => (told.length > 0 ? { start: told[k % told.length] } : {});
   const lived = FUTURE_IDS.flatMap((future) =>
-    v1.lives.map(({ character: c, seed, choices }) =>
+    v1.lives.map(({ character: c, seed, choices }, k) =>
       // What a life comes to, not the words for it.
-      liveTo({ character: { ...c, place: 'drumul-taberei' }, seed }, contexts[future], choices, 2040).map(({ view, events }) => [view.money, view.levels, view.household, events.map((e) => e.kind)]),
+      liveTo({ character: { ...c, place: 'drumul-taberei', ...start(k) }, seed }, contexts[future], choices, 2040).map(({ view, events }) => [view.money, view.levels, view.household, events.map((e) => e.kind)]),
     ),
   );
   // The people of version 3, with needs and changes that version 1 did not have.
@@ -204,11 +207,25 @@ it('MODEL is raised when the rules give other results', () => {
     { age: 62, children: [19, 24], parents: { mother: 86 }, ill: false },
   ];
   for (const future of FUTURE_IDS)
-    for (const change of family)
+    for (const [k, change] of family.entries())
       for (const choices of [{}, { 2028: 'care', 2031: 'payCare', 2034: 'abroad' }] as Choices[])
-        lived.push(liveTo({ character: { ...character, ...change }, seed: `family ${change.age}` }, contexts[future], choices, 2040).map(({ view, events }) => [view.money, view.levels, view.household, view.people, events.map((e) => e.kind)] as never));
+        lived.push(liveTo({ character: { ...character, ...change, ...start(k) }, seed: `family ${change.age}` }, contexts[future], choices, 2040).map(({ view, events }) => [view.money, view.levels, view.household, view.people, events.map((e) => e.kind)] as never));
   // They say nothing about help for a parent unless one of them needs it.
   expect(JSON.stringify(lived)).toContain('"needsHelp":"you"');
-  const print = createHash('sha256').update(JSON.stringify(lived, (_, v: unknown) => (typeof v === 'number' ? Number(v.toPrecision(8)) : v))).digest('hex').slice(0, 16);
-  expect([MODEL, print]).toEqual([4, '4015a6d4eadb090b']);
+  return createHash('sha256').update(JSON.stringify(lived, (_, v: unknown) => (typeof v === 'number' ? Number(v.toPrecision(8)) : v))).digest('hex').slice(0, 16);
+};
+
+it('MODEL is raised when the rules give other results', () => {
+  const strong = Object.fromEntries(FUTURE_IDS.map((f) => [f, testContext(f, STRONG)])) as Record<FutureId, LifeContext>;
+  const told: Start[] = [
+    {},
+    { education: 'low', contract: 'temporary', tenure: 1, smoking: 'daily', mood: 'low', lonely: 'yes', debts: 9000, help: true, partnerEducation: 'middle', partnerIll: true, married: 'no', together: 3, school: ['badly', 'well', null] },
+    { education: 'high', contract: 'permanent', tenure: 12, sport: 'often', debts: 0, help: false, partnerContract: 'self', together: 20, closeness: 'tense' },
+  ];
+  expect([MODEL, printOf(strong, told)]).toEqual([5, '1616dc8e468b2eb1']);
+});
+
+it('with odds that make no difference and nothing told, lives come out as with the rules of model 4', () => {
+  const old = Object.fromEntries(FUTURE_IDS.map((f) => [f, testContext(f, oldTenure(TEST_VALUES['act.raise.newJobRisk']))])) as Record<FutureId, LifeContext>;
+  expect(printOf(old, [])).toBe('4015a6d4eadb090b');
 });
