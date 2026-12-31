@@ -9,8 +9,9 @@
 import { FIRST_YEAR } from '../../data/years';
 import { cityRent, homeSize, usualPrice, usualRent } from '../homes';
 import { quantile } from '../luck';
-import type { PlaceId } from '../numbers';
-import { FOUR_DAYS, LAST, PARENTS, byGender, childrenAtHome, helped, homeWasParents, ownAbroad, studiesAway, yearOf, type Kid, type Run, type State, type Which } from './state';
+import type { LifeNumberId, PlaceId } from '../numbers';
+import type { Bills, Flow, SavePlan } from '../types';
+import { FOUR_DAYS, LAST, PARENTS, byGender, childrenAtHome, helped, homeWasParents, ownAbroad, studiesAway, yearOf, type Grown, type Kid, type Run, type State, type Which } from './state';
 
 export type Money = {
   own: number;
@@ -132,23 +133,39 @@ export const owns = (s: State) => s.tenure === 'own' || s.tenure === 'loan';
 export const ownedShare = (run: Run, s: State, i: number) =>
   s.tenure === 'own' ? 100 : s.tenure === 'loan' ? Math.max(0, Math.min(100, 100 * (1 - s.balance / Math.max(1, priceIn(run, s.place, s.size, i))))) : 0;
 
+/** Which number says what a child under 19 costs at this age. */
+export const childCostId = (age: number) => (age < 6 ? 'cost.child0to5' : age < 15 ? 'cost.child6to14' : 'cost.child15to18') satisfies LifeNumberId;
+
+/** What living on a budget, or abroad, makes of the usual basic costs. */
+const lessBy = (run: Run, s: State) => (s.budget ? Math.max(0, 1 - Math.abs(run.own('act.save.cut')) / 100) : 1) * (s.abroad ? run.n('act.abroad.living', 1) : 1);
+
+/** What a child under 19 who lives with the reader costs a month at this age. */
+export const kidCost = (run: Run, s: State, age: number) => run.n('cost.adult') * share(run, childCostId(age)) * lessBy(run, s);
+
 /**
- * What grown children who live with the reader cost, as a share of the first adult's costs: without work and studies, that of a second
- * adult. `paidIn`: what those who work pay in beyond what they cost.
+ * What a grown child who lives with the reader adds, as a share of the first adult's costs: without work and studies, that of a second
+ * adult. Below zero for one who works and pays in more than they cost.
  */
-function grownShare(run: Run, s: State): { costs: number; paidIn: number } {
-  let [costs, paidIn] = [0, 0];
-  for (const g of s.grown) {
-    if (g.lives !== 'withYou') continue;
-    const by = g.does === 'working' ? g.adds : share(run, g.does === 'student' ? 'grown.studyCost' : 'cost.secondAdult');
-    if (by >= 0) costs += by;
-    else paidIn -= by;
-  }
-  return { costs, paidIn };
+const grownShare = (run: Run, g: Grown) => (g.does === 'working' ? g.adds : share(run, g.does === 'student' ? 'grown.studyCost' : 'cost.secondAdult'));
+/** The same a month. Living on less, or abroad, changes what children cost, not the money that those who work pay in. */
+function grownCost(run: Run, s: State, g: Grown): number {
+  const by = grownShare(run, g);
+  return run.n('cost.adult') * by * (by >= 0 ? lessBy(run, s) : 1);
 }
 
-/** What children who study in a home of their own cost. */
-const studyAway = (run: Run, s: State) => s.grown.reduce((sum, g) => sum + (studiesAway(g) ? run.n('cost.adult') * share(run, 'grown.studyCostAway') : 0), 0);
+/** What a child who studies in a home of their own costs. */
+const studyAway = (run: Run) => run.n('cost.adult') * share(run, 'grown.studyCostAway');
+
+/** Children for whom the reader pays maintenance now. */
+const owedNow = (s: State) => (s.away.length + s.grown.length > 0 ? s.away.filter((k) => k.owed).length + s.grown.filter((g) => g.owed && !ownAbroad(g)).length : 0);
+
+/** What the household pays for this child in the month `m`: their part of `m.children`, `m.study` and the maintenance paid, which is the same for each. */
+export function childCost(run: Run, s: State, m: Money, child: Kid | Grown): number {
+  const grown = 'lives' in child ? child : undefined;
+  const home = grown ? (grown.lives === 'withYou' ? grownCost(run, s, grown) : 0) : s.kids.includes(child) ? kidCost(run, s, child.age) : 0;
+  const owed = child.owed && !(grown && ownAbroad(grown)) ? (m.living - m.basics - m.study - m.help) / owedNow(s) : 0;
+  return home + owed + (grown && studiesAway(grown) ? studyAway(run) : 0);
+}
 
 export const careHoursId = (works: boolean) => (works ? 'act.care.hoursJob' : 'act.care.hoursNoJob');
 /**
@@ -160,6 +177,14 @@ export const careHours = (run: Run, works: boolean) => quantile(run.ctx.numbers[
 
 /** What daily help for this parent costs a month: mostly wages, so it follows average pay in the city, for whoever pays from abroad too. */
 export const careCost = (run: Run, s: State, who: Which) => quantile(run.ctx.numbers['act.payCare.cost'], run.once(`${who}HelpCost`)) * s.level;
+/** The energy bill before the flat was insulated. */
+const energyBefore = (run: Run, s: State, i: number) => run.n('cost.energy') * (s.abroad ? run.n('act.abroad.living', 1) : run.w.energyIndex[i] / run.w.energyIndex[0]);
+/** What insulating the flat left of it, as a share. */
+const insulated = (run: Run, s: State) => (s.insulated && !s.abroad ? Math.max(0, 1 + run.own('act.insulate.energy') / 100) : 1);
+
+/** With their parents, one amount for each adult covers the home, the energy and all basic costs. */
+const livesWithParents = (run: Run, s: State) => s.tenure === 'parents' && !homeWasParents(run, s);
+
 const helpPaid = (run: Run, s: State) => PARENTS.reduce((sum, who) => sum + (s.parents[who]?.needs && s.parents[who].given === 'paid' ? careCost(run, s, who) : 0), 0);
 
 export function moneyOf(run: Run, s: State, i: number): Money {
@@ -175,32 +200,47 @@ export function moneyOf(run: Run, s: State, i: number): Money {
   const home = flat + (abroad ? cityRent(run.ctx, FIRST_YEAR, childrenAtHome(s) > 0) * run.n('act.abroad.rent', 1) : s.tenure === 'rent' ? rentIn(run, s, i) : 0);
   const letting = abroad && owns(s) ? usualRent(run.ctx, s.place, yearOf(i), s.size > 1) * share(run, 'act.abroad.letFlat') : 0;
 
-  const prices = abroad ? run.n('act.abroad.living', 1) : 1;
-  // With their parents, one amount for each adult covers the home, the energy and all basic costs.
-  const withParents = s.tenure === 'parents' && !wasParents;
-  const energy = withParents
-    ? 0
-    : run.n('cost.energy') * (abroad ? 1 : run.w.energyIndex[i] / run.w.energyIndex[0]) * (s.insulated && !abroad ? Math.max(0, 1 + run.own('act.insulate.energy') / 100) : 1) * prices;
+  const withParents = livesWithParents(run, s);
+  const energy = withParents ? 0 : energyBefore(run, s, i) * insulated(run, s);
   const adults = withParents ? run.n('cost.withParents') * (s.partner ? 2 : 1) : run.n('cost.adult') * (1 + (s.partner ? share(run, 'cost.secondAdult') : 0));
-  const grown = s.grown.length > 0 ? grownShare(run, s) : { costs: 0, paidIn: 0 };
-  const children = run.n('cost.adult') * (s.kids.length * share(run, 'cost.child') + grown.costs);
-  const saved = (s.budget ? Math.max(0, 1 - Math.abs(run.own('act.save.cut')) / 100) : 1) * prices;
-  // Living on less, or abroad, changes what children cost, not the money that those who work pay in.
-  const paidIn = run.n('cost.adult') * grown.paidIn;
-  const basics = (adults + children) * saved - paidIn;
+  const less = lessBy(run, s);
+  let [children, study] = [0, 0];
+  for (const k of s.kids) children += kidCost(run, s, k.age);
+  for (const g of s.grown) {
+    if (g.lives === 'withYou') children += grownCost(run, s, g);
+    else if (studiesAway(g)) study += studyAway(run);
+  }
+  const basics = adults * less + children;
   const help = helpPaid(run, s);
-  const study = s.grown.length > 0 ? studyAway(run, s) : 0;
-  const owed = s.away.length + s.grown.length > 0 ? s.away.filter((k) => k.owed).length + s.grown.filter((g) => g.owed && !ownAbroad(g)).length : 0;
-  const living = basics + supportShare(run, owed) * own + study + help;
+  const living = basics + supportShare(run, owedNow(s)) * own + study + help;
   // Parents must support a child who studies (Civil Code, article 499): what a student who lives with them is short of, they pay. The bill
   // for a parent's daily help is no cost of the student's own living, so it stays with whoever chose to pay it, and neither are the costs
   // of a partner who lives there too.
   const student = s.status === 'student' && withParents;
-  const partners = s.partner ? run.n('cost.withParents') * saved : 0;
+  const partners = s.partner ? run.n('cost.withParents') * less : 0;
   const maintenance = supportIn(run, s);
   const support = Math.max(maintenance, student ? home + energy + living - help - partners - own - side : 0);
   const income = Math.max(0, own + partner + side + support + letting);
-  return { own, partner, side, support, maintenance, letting, income, home, energy, living, basics, children: children * saved - paidIn, study, help, left: income - home - energy - living };
+  return { own, partner, side, support, maintenance, letting, income, home, energy, living, basics, children, study, help, left: income - home - energy - living };
+}
+
+const BASIC_BILLS = ['food', 'home', 'services', 'clothes', 'health', 'culture', 'building'] as const;
+
+/**
+ * What the adults' own basic costs and the energy of the month `m` are for. The shares are those of Bucharest; none was found for life
+ * abroad, so they stand in there. Insulation takes from the heating; where it saves more than the heating takes, the rest comes off
+ * electricity and gas alike. With their parents one amount covers everything, and nothing says what it is for.
+ */
+export function billsOf(run: Run, s: State, i: number, m: Money): Bills | undefined {
+  if (livesWithParents(run, s)) return undefined;
+  const own = m.basics - m.children;
+  const before = energyBefore(run, s, i);
+  const heating = before * share(run, 'bill.heating') - (before - m.energy);
+  const others = share(run, 'bill.electricity') + share(run, 'bill.gas');
+  const rest = heating >= 0 ? before : others > 0 ? m.energy / others : 0;
+  const bills = { heating: Math.max(0, heating), electricity: rest * share(run, 'bill.electricity'), gas: rest * share(run, 'bill.gas') } as Bills;
+  for (const id of BASIC_BILLS) bills[id] = own * share(run, `bill.${id}`);
+  return bills;
 }
 
 /** Real yearly return or interest from a nominal yearly rate in %. */
@@ -210,33 +250,46 @@ const real = (run: Run, rate: number) => (1 + rate / 100) / (1 + share(run, 'cos
  * Savings after a year in which `surplus` was left (or missing) after basic costs, and `oneOff` was paid.
  * - One-off costs come out of what is left that year, then out of savings.
  * - Debt is paid back first, with up to `loan.maxShare` of the year's income.
- * - Only `cost.savedShare` of the rest is really saved; people spend the remainder.
+ * - Only a part of the rest is really saved (`savedPart`); people spend the remainder.
  * - A shortfall comes out of savings in full. When they are gone, people live on less, down to `cost.leastShare` of basic costs
  *   (`cut` is the most this saves in a year); only what is still missing is borrowed, up to `loan.debtLimit` months
  *   of income. Past it, they go without.
  * `income`: below zero when a side business costs money and nothing else comes in. Nobody lends on that, and it is no saving either.
  * `short`: how much less than basic costs they lived on this year.
+ * The other parts say where the money came from and went: surplus + fromSavings + borrowed + short = oneOff + paidBack + saved + extras.
+ * What savings earn and what a debt costs in interest is in none of them: it is not money of the month.
  */
-export function savingsAfter(run: Run, savings: number, surplus: number, oneOff: number, cut: number, yearIncome: number): { savings: number; short: number } {
+export function savingsAfter(run: Run, savings: number, surplus: number, oneOff: number, cut: number, yearIncome: number, plan: SavePlan = 'usual'): YearMoney {
   const income = Math.max(0, yearIncome);
   const start = savings * (1 + (savings >= 0 ? share(run, 'savings.realReturn') : real(run, run.n('loan.debtRate'))));
   const net = surplus - oneOff;
   const floor = Math.min(savings, 0 - (income / 12) * run.n('loan.debtLimit'));
   if (net >= 0) {
     const back = Math.min(Math.max(0, -start), net, income * share(run, 'loan.maxShare'));
-    return { savings: Math.max(start < 0 ? floor : 0, start + back + (net - back) * Math.min(1, run.own('cost.savedShare') / 100)), short: 0 };
+    const saved = (net - back) * reallySaved(run, plan);
+    return { savings: Math.max(start < 0 ? floor : 0, start + back + saved), short: 0, paidBack: back, saved, extras: net - back - saved, fromSavings: 0, borrowed: 0 };
   }
   const missing = Math.max(0, -net - Math.max(0, start));
   const spared = Math.min(missing, cut);
   const borrowed = missing - spared;
   const after = missing > 0 ? Math.min(0, start) - borrowed : start + net;
-  return after < floor ? { savings: floor, short: spared + floor - after } : { savings: after, short: spared };
+  const over = Math.max(0, floor - after);
+  // Interest that nobody lends them any more is paid out of what they live on.
+  const lent = borrowed - over;
+  return { savings: over > 0 ? floor : after, short: spared + over, paidBack: Math.max(0, -lent), saved: 0, extras: 0, fromSavings: Math.max(0, -net - missing), borrowed: Math.max(0, lent) };
 }
+export type YearMoney = Pick<Flow, 'paidBack' | 'saved' | 'extras' | 'fromSavings' | 'borrowed'> & { savings: number; short: number };
+
+/** The number behind the part that is saved: as people usually do, or how much of a plan they keep. A plan to save nothing needs none. */
+export const savedIds = (plan: SavePlan) => (plan === 'usual' ? (['cost.savedShare'] as const) : plan > 0 ? (['plan.kept'] as const) : []);
+/** Of what is left after a debt, the part this life really saves, 0 to 1. */
+const reallySaved = (run: Run, plan: SavePlan) =>
+  Math.min(1, plan === 'usual' ? run.own('cost.savedShare') / 100 : plan > 0 ? (plan / 100) * (run.own('plan.kept') / 100) : 0);
 
 /** The part of what is left that is saved, in %: this life's own once a year has shown it, and the one in the middle until then. */
-export const savedPart = (run: Run): { share: number; known: boolean } => {
-  const known = run.seen.has('cost.savedShare');
-  return { share: Math.min(100, known ? run.own('cost.savedShare') : run.n('cost.savedShare')), known };
+export const savedPart = (run: Run, plan: SavePlan): { share: number; known: boolean } => {
+  const known = savedIds(plan).every((id) => run.seen.has(id));
+  return { share: known ? 100 * reallySaved(run, plan) : Math.min(100, plan === 'usual' ? run.n('cost.savedShare') : (plan * run.n('plan.kept')) / 100), known };
 };
 
 /** What a month like this one pays back of a debt, before anything is saved (as in `savingsAfter`). */

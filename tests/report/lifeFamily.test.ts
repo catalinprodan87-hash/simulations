@@ -98,7 +98,7 @@ describe('what the report counts about them', () => {
     const months = familyMonths({ ...base, partner: true, partnerPay: 1000 }, ctx);
     const step = (name: string) => months.find((m) => m.step === name)!;
     const share = (id: LifeNumberId) => (mid('cost.adult') * mid(id)) / 100;
-    expect(step('at 18, at school').child).toBeCloseTo(share('cost.child'), 6);
+    expect(step('at 18, at school').child).toBeCloseTo(share('cost.child15to18'), 6);
     expect(step('from 19, studies and lives at home').child).toBeCloseTo(share('grown.studyCost'), 6);
     expect(step('studies and has moved out').study).toBeCloseTo(share('grown.studyCostAway'), 6);
     expect(step('studies abroad')).toMatchObject({ child: 0, study: 0 });

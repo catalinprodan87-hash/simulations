@@ -5,7 +5,7 @@ import { WORK_KINDS, type Ref, type WorkKind } from '../types';
 import { about, city, eur, isShort, monthly, numbers, plain, savedWords } from '../words';
 import { LAST_BIRTH } from './chances';
 import { luckyKind, payLevel } from './growth';
-import { careCost, careHours, careHoursId, familySize, freeHours, moneyOf, next, owns, paymentFor, priceIn, rentIn, savedPart, usedFree } from './money';
+import { careCost, careHours, careHoursId, familySize, freeHours, moneyOf, next, owns, paymentFor, priceIn, rentIn, savedIds, savedPart, usedFree } from './money';
 import { canPayFor, giveCare, payForCare, stopCaring, whomToHelp } from './people';
 import { AGAIN_AFTER, PARENTS, REMOTE_KINDS, billShown, childrenAtHome, helped, homeWasParents, motherAge, type Events, type Run, type State } from './state';
 
@@ -125,7 +125,7 @@ const moveRefs = (s: State, to: PlaceId): Ref[] =>
     : [...numbers('act.smaller.cost', `rent.${s.place}`, `rent.${to}`), ...city('avgRentEur')];
 
 /** Said where savings are too small for something although money is left each month. */
-const whySaved = (run: Run, s: State): { saving?: string } => (moneyOf(run, s, s.i).left < 2.5 ? {} : { saving: savedWords(savedPart(run)) });
+const whySaved = (run: Run, s: State): Pick<No, 'saving' | 'savingRefs'> => (moneyOf(run, s, s.i).left < 2.5 ? {} : { saving: savedWords(savedPart(run, s.plan), s.plan), savingRefs: numbers(...savedIds(s.plan)) });
 
 /** Why they cannot move to this neighbourhood now, or null. */
 function whyNotMove(run: Run, s: State, id: MoveId): No | string | null {
@@ -179,7 +179,7 @@ const wait = (since: number, s: State) => s.i - since < AGAIN_AFTER;
 
 const only = (yes: boolean, id: LifeNumberId): LifeNumberId[] => (yes ? [id] : []);
 
-export type No = { text: string; /** Why the money left each month has not become savings; not part of the news of a year. */ saving?: string; refs: Ref[] };
+export type No = { text: string; /** Why the money left each month has not become savings; not part of the news of a year. */ saving?: string; /** The numbers behind that. */ savingRefs?: Ref[]; refs: Ref[] };
 
 /** Why this action is not possible for this person now, in one sentence with the numbers behind it, or null when it is. */
 export function whyNot(run: Run, s: State, id: ActionId): No | null {
@@ -452,11 +452,15 @@ export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = d
     }
     case 'raise': {
       if (!lucky('jobChange', 'act.raise.works')) {
-        say('You look for a better-paid job and do not get one this year.', 'act.raise.works');
+        say(`You look for a better-paid job and find none this year; pay in your old job goes on${monthly(', now', now().own)}.`, 'act.raise.works');
         return 'failed';
       }
+      const old = now().own;
       changeEmployer(run, s);
-      say(`You move to a new employer, ${payWords(s.shown, now().own)}.`, 'act.raise.works', 'act.raise.pay', 'act.raise.hours', 'act.raise.newJobRisk');
+      const pay = now().own;
+      const by = pay - old;
+      const beside = Math.abs(by) < 5 ? 'about what your old job would pay now' : `${eur(by)} ${by > 0 ? 'more' : 'less'} than your old job would pay now`;
+      say(`You move to a new employer, ${pay < 2.5 ? 'at about the pay of your old job' : `for ${about(pay)} a month, ${beside}`}.`, 'act.raise.works', 'act.raise.pay', 'act.raise.hours', 'act.raise.newJobRisk');
       return 'worked';
     }
     case 'fourday':

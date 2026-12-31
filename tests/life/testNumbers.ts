@@ -14,8 +14,8 @@ export const TEST_VALUES: Record<LifeNumberId, [number, number, number]> = {
   'exposure.office': [40, 55, 70], 'exposure.tech': [30, 45, 60], 'exposure.trades': [10, 18, 28], 'exposure.transport': [15, 28, 45], 'exposure.care': [10, 20, 30], 'exposure.education': [12, 24, 35], 'exposure.services': [20, 32, 45], 'exposure.public': [30, 45, 55],
   'jobLoss.base': [1.5, 2.5, 4], 'jobLoss.under30': [1.2, 1.6, 2], 'jobLoss.over50': [0.7, 0.9, 1.1], 'jobLoss.public': [0.2, 0.35, 0.6], 'jobLoss.private': [1.1, 1.2, 1.3], 'jobLoss.unemploymentPass': [5, 8, 12], 'jobLoss.aiPass': [0, 8, 20],
   'jobFind.year': [45, 58, 70], 'jobFind.later': [20, 32, 45], 'jobFind.firstJob': [55, 70, 80], 'jobFind.over50': [0.5, 0.65, 0.8], 'jobFind.unemploymentPass': [3, 5, 8], 'jobFind.payChange': [-25, -4, 12], 'student.finishAge': [22, 23, 25], 'retire.ageMan': [65, 65, 65], 'retire.ageWoman2026': [62.5, 62.8, 63], 'retire.ageWoman2035': [65, 65, 65],
-  'cost.adult': [320, 420, 560], 'cost.secondAdult': [50, 60, 70], 'cost.child': [30, 40, 55], 'cost.leastShare': [55, 70, 85],
-  // The same at every age as cost.child was, so that the kept lives of versions 1 and 2 still come out the same.
+  'cost.adult': [320, 420, 560], 'cost.secondAdult': [50, 60, 70], 'cost.leastShare': [55, 70, 85],
+  // The same at every age, as when one number stood for all of them, so that the kept lives of versions 1 and 2 still come out the same.
   'cost.child0to5': [30, 40, 55], 'cost.child6to14': [30, 40, 55], 'cost.child15to18': [30, 40, 55],
   'bill.food': [35, 45, 55], 'bill.home': [10, 15, 20], 'bill.services': [12, 17, 22], 'bill.clothes': [4, 6, 9], 'bill.health': [3, 5, 8], 'bill.culture': [3, 5, 8], 'bill.building': [5, 7, 10],
   'bill.heating': [30, 40, 50], 'bill.electricity': [35, 45, 55], 'bill.gas': [10, 15, 20], 'plan.kept': [20, 60, 95],

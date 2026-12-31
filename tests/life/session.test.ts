@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fingerprint, isSaving, readSaved, rememberNumbers, type Saved } from '../../src/life/saved';
-import { againFrom, beginLife, clearSession, forgetLife, getSession, keepLife, lifeInProgress, lookAt, nextYear, openSaved, replayLife, settleNames, updateSession, useSession } from '../../src/life/session';
+import { againFrom, beginLife, clearSession, forgetLife, getSession, keepLife, lifeInProgress, lookAt, nextYear, openSaved, replayLife, setPlan, settleNames, updateSession, useSession } from '../../src/life/session';
 import { liveTo } from '../../src/life/engine';
 import type { Choices, Life, LifeView, PersonId } from '../../src/life/types';
 import { person, testContext } from './testNumbers';
@@ -89,6 +89,65 @@ const elsewhere = (value: string | null, key: string | null = KEY) => {
   else localStorage.setItem(key, value);
   window.dispatchEvent(new StorageEvent('storage', { key, newValue: value }));
 };
+
+describe('a plan for saving', () => {
+  const plans = () => getSession('mini').life!.plans;
+  const at = (year: 2026 | 2030 | 2040) => {
+    beginLife('mini', life, 'managed');
+    updateSession('mini', { year });
+  };
+
+  it('belongs to the life, from its year on', () => {
+    at(2026);
+    setPlan('mini', 2026, 50);
+    updateSession('mini', { year: 2030 });
+    setPlan('mini', 2030, 0);
+    expect(plans()).toEqual({ 2026: 50, 2030: 0 });
+    setPlan('mini', 2030, 25);
+    expect(plans()).toEqual({ 2026: 50, 2030: 25 });
+  });
+
+  it('that changes nothing is not kept', () => {
+    at(2026);
+    setPlan('mini', 2026, 'usual');
+    expect(getSession('mini').life).toEqual(life);
+    setPlan('mini', 2026, 50);
+    updateSession('mini', { year: 2030 });
+    setPlan('mini', 2030, 75);
+    setPlan('mini', 2030, 50);
+    expect(plans()).toEqual({ 2026: 50 });
+    setPlan('mini', 2030, 'usual');
+    expect(plans()).toEqual({ 2026: 50, 2030: 'usual' });
+  });
+
+  it('cannot change a year already lived, nor 2040, nor a life that is not there', () => {
+    setPlan('mini', 2026, 50);
+    expect(getSession('mini').life).toBeUndefined();
+    at(2030);
+    setPlan('mini', 2029, 50);
+    expect(plans()).toBeUndefined();
+    at(2040);
+    setPlan('mini', 2040, 50);
+    expect(plans()).toBeUndefined();
+  });
+
+  it('goes with "start again from" up to that year only, stays on a replay, and a new life has none', () => {
+    at(2026);
+    setPlan('mini', 2026, 50);
+    updateSession('mini', { year: 2030 });
+    setPlan('mini', 2030, 0);
+    replayLife('mini', getSession('mini').life!, 'fractured');
+    expect(plans()).toEqual({ 2026: 50, 2030: 0 });
+    updateSession('mini', { year: 2034 });
+    againFrom('mini', 2030, []);
+    expect(plans()).toEqual({ 2026: 50 });
+    againFrom('mini', 2026, []);
+    expect(getSession('mini').life).toEqual(life);
+    setPlan('mini', 2026, 75);
+    beginLife('mini', getSession('mini').life!, 'managed');
+    expect(getSession('mini').life).toEqual(life);
+  });
+});
 
 describe('names', () => {
   const family: Life = { seed: 'x', character: { ...life.character, partner: true, partnerPay: 900, children: [12, 7], parents: { mother: 70 } } };

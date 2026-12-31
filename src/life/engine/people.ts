@@ -7,7 +7,7 @@ import type { PersonId } from '../types';
 import { quantile } from '../luck';
 import { eur, numbers } from '../words';
 import { abroadId, deathIds, helpNowId, needChance, parentRisks } from './chances';
-import { careHoursId, freeHours, moneyOf, type Money } from './money';
+import { careHoursId, childCostId, freeHours, kidCost, moneyOf, type Money } from './money';
 import { CHILD_GROWN, OLDEST, PARENTS, STAGES, STUDY_PAID_UNTIL, billShown, childrenAtHome, homeWasParents, ownAbroad, paidFor, studiesAway, toHelp, type Grown, type Kid, type Parent, type Parents, type Run, type Say, type State, type Which } from './state';
 
 /* ---------------------------------------------------------------- children */
@@ -82,7 +82,10 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
       const now = young.filter((k) => k.age === age);
       if (now.length === 0) continue;
       const whose = all === 1 ? 'Your child reaches' : now.length === 1 ? 'One of your children reaches' : now.length === all ? 'Your children reach' : `${HOW_MANY[now.length] ?? now.length} of your children reach`;
-      say('schoolStage', false, `${whose} the age of ${name}.`, [], now.map((k): PersonId => `child${k.n}`));
+      // Only those who live with the reader cost by their age; for the others maintenance is paid, which does not follow it.
+      const by = now.reduce((sum, k) => sum + (s.kids.includes(k) ? kidCost(run, s, age) - kidCost(run, s, age - 1) : 0), 0);
+      const told = Math.abs(by) >= 5;
+      say('schoolStage', false, `${whose} the age of ${name}${told ? `, and your costs go ${by > 0 ? 'up' : 'down'} by about ${eur(by)} a month` : ''}.`, told ? numbers('cost.adult', childCostId(age - 1), childCostId(age)) : [], now.map((k): PersonId => `child${k.n}`));
     }
     // The care of children takes hours by the age of the youngest at home: fewer from 7 on, none from 18 on.
     const youngest = Math.min(...s.kids.map((k) => k.age));
@@ -168,7 +171,7 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
     const [kind, does, id] = (
       { student: ['childStudies', ['goes on to study', 'go on to study'], 'grown.study'], working: ['childWorks', ['starts work', 'start work'], workId(k.age, false)], out: ['childGrown', ['neither studies nor has paid work', 'neither study nor have paid work'], workId(k.age, false)] } as const
     )[next.does];
-    const old: LifeNumberId[] = [...(withYou ? (['cost.child'] as const) : []), ...(k.owed || k.ex > 0 ? MAINTENANCE : [])];
+    const old: LifeNumberId[] = [...(withYou ? (['cost.child15to18'] as const) : []), ...(k.owed || k.ex > 0 ? MAINTENANCE : [])];
     tell(kind, k, does, () => [id, ...old, ...costIds(next)], () => {
       s.kids = s.kids.filter((x) => x !== k);
       s.away = s.away.filter((x) => x !== k);

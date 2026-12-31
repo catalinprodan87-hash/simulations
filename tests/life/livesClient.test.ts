@@ -107,15 +107,19 @@ describe('asking', () => {
     await client.tryIn('fractured', { ...life }, {}, 2027, 'raise');
     // A choice of this year or a later one is not part of the question.
     await client.suggest('fractured', life, { 2027: 'raise', 2030: 'club' }, 2027);
+    // Nor is a plan for saving of a later year; one of this year is.
+    await client.suggest('fractured', { ...life, plans: { 2030: 50 } }, {}, 2027);
     expect(asked).toHaveLength(once);
+    await client.tryIn('fractured', { ...life, plans: { 2027: 50 } }, {}, 2027, 'raise');
+    expect(asked).toHaveLength(once + 1);
     await client.tryIn('fractured', life, { 2026: 'club' }, 2027, 'raise');
     await client.tryIn('managed', life, {}, 2027, 'raise');
     await client.tryIn('fractured', { ...life, seed: 'y' }, {}, 2027, 'raise');
     await client.tryIn('fractured', life, {}, 2028, 'raise');
-    expect(asked).toHaveLength(once + 4);
+    expect(asked).toHaveLength(once + 5);
     await client.hundred('fractured', life.character);
     await client.hundred('fractured', { ...life.character });
-    expect(asked).toHaveLength(once + 5);
+    expect(asked).toHaveLength(once + 6);
   });
 
   it('remembers what follows from an event, by event, year, moment and life', async () => {

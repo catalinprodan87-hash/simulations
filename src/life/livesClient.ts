@@ -4,7 +4,7 @@
  */
 import type { FutureId, LifeData, SimulationData, Year } from '../data/schema';
 import { optionsIn } from './actions';
-import { beforeYear } from './choices';
+import { beforeYear, planned } from './choices';
 import type { FromWorker, ToWorker } from './livesWorker';
 import type { ActionId } from './numbers';
 import { answer, best, type Question } from './suggest';
@@ -179,14 +179,15 @@ export function createLivesClient(sim: SimulationData, life: LifeData): LivesCli
     });
   }
 
-  /** What a question about a year depends on: only the choices of the years before it. */
-  function about(l: Life, choices: Choices, year: Year) {
+  /** What a question about a year depends on: only the choices of the years before it, and the plans for saving up to it. */
+  function about(whole: Life, choices: Choices, year: Year) {
     const earlier = beforeYear(choices, year);
-    return { earlier, moment: JSON.stringify([l, earlier, year]) };
+    const l = planned(whole, year);
+    return { l, earlier, moment: JSON.stringify([l, earlier, year]) };
   }
 
-  const tryOne = (future: FutureId, l: Life, choices: Choices, year: Year, action: ActionId, first: boolean) => {
-    const { earlier, moment } = about(l, choices, year);
+  const tryOne = (future: FutureId, life: Life, choices: Choices, year: Year, action: ActionId, first: boolean) => {
+    const { l, earlier, moment } = about(life, choices, year);
     return ask({ kind: 'try', future, life: l, choices: earlier, year, action }, `${future} ${action} ${moment}`, moment, first) as Promise<TriedAction>;
   };
 
@@ -203,9 +204,9 @@ export function createLivesClient(sim: SimulationData, life: LifeData): LivesCli
       ctx(future);
       return tryOne(future, l, choices, year, action, true);
     },
-    andIf: async (future, l, choices, now, q) => {
+    andIf: async (future, life, choices, now, q) => {
       ctx(future);
-      const { earlier, moment } = about(l, choices, now);
+      const { l, earlier, moment } = about(life, choices, now);
       return ask({ kind: 'andIf', future, life: l, choices: earlier, now, q }, `${future} if ${q.event} ${q.year} ${moment}`, moment, true) as Promise<IfResult>;
     },
     hundred: async (future, character) => {

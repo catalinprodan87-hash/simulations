@@ -7,7 +7,7 @@
 import { FIRST_YEAR, YEARS, type Year } from '../../data/years';
 import { luckOf, quantile } from '../luck';
 import { LIFE_NUMBERS, type HomeSpot, type LifeNumberId, type PlaceId } from '../numbers';
-import { WORK_KINDS, type Character, type CityWorld, type EventKind, type Gender, type IfEvent, type LifeContext, type LifeEvent, type PersonId, type Ref, type Tenure, type WorkKind } from '../types';
+import { WORK_KINDS, type Character, type CityWorld, type EventKind, type Gender, type Flow, type IfEvent, type LifeContext, type LifeEvent, type PersonId, type Ref, type SavePlan, type Tenure, type WorkKind } from '../types';
 
 export const LAST = YEARS.length - 1;
 export const yearOf = (i: number): Year => FIRST_YEAR + i;
@@ -155,6 +155,10 @@ export type State = {
   payment: number;
   /** Below zero is debt. */
   savings: number;
+  /** What the reader plans to save of the money left, from this year on: set at the start of each year (see run.ts). The 100 lives go on with it. */
+  plan: SavePlan;
+  /** The money of the year just lived, only where somebody reads it. */
+  flow?: Flow;
   owing: boolean;
   /** No money left: living on less than the basic costs. */
   short: boolean;

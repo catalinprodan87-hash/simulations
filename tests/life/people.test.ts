@@ -127,7 +127,7 @@ describe('children', () => {
   });
 
   it('at 19: studies, then work or none; each step says what it does to the costs', () => {
-    const studies = calm({ 'grown.study': 100, 'grown.studyYears': 2, 'grown.work19to24': 100, 'cost.adult': 400, 'cost.child': 30, 'grown.studyCost': 80, 'grown.homeCost': -20 });
+    const studies = calm({ 'grown.study': 100, 'grown.studyYears': 2, 'grown.work19to24': 100, 'cost.adult': 400, 'cost.child15to18': 30, 'grown.studyCost': 80, 'grown.homeCost': -20 });
     const years = live({ children: [17] }, studies, {}, 2031);
     expect(years.map((r) => r.view.people[0].does)).toEqual(['school', 'school', 'student', 'student', 'working', 'working']);
     expect(years.map((r) => Math.round(r.view.money.childrenCost ?? 0))).toEqual([120, 120, 320, 320, -80, -80]);
@@ -135,7 +135,7 @@ describe('children', () => {
       '2027 Your child turns 18, and you have about 9 more free hours a week, because no hours of care are counted from that age on.',
       '2028 Your child goes on to study, and your costs go up by about €200 a month.', '2030 Your child ends their studies and starts work, and your costs go down by about €400 a month.',
     ]);
-    const out = live({ children: [18] }, calm({ 'grown.study': 0, 'grown.work19to24': 0, 'cost.adult': 400, 'cost.child': 30, 'cost.secondAdult': 60 }), {}, 2027);
+    const out = live({ children: [18] }, calm({ 'grown.study': 0, 'grown.work19to24': 0, 'cost.adult': 400, 'cost.child15to18': 30, 'cost.secondAdult': 60 }), {}, 2027);
     expect(out[1].view.people[0].does).toBe('out');
     expect(texts([out[1]], 'childGrown')).toEqual(['2027 Your child neither studies nor has paid work, and your costs go up by about €120 a month.']);
   });

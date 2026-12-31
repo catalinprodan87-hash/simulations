@@ -3,10 +3,11 @@ import { FIRST_YEAR, type Year } from '../data/years';
 import { KIND_WORDS, whyNot } from './engine/act';
 import { conceiveId, illnessId } from './engine/chances';
 import { levelIn } from './engine/growth';
-import { careHoursId } from './engine/money';
+import { careHoursId, childCostId } from './engine/money';
 import { stateAt } from './engine/run';
-import { PARENTS, toHelp } from './engine/state';
+import { FOUR_DAYS, PARENTS, toHelp } from './engine/state';
 import { homeSize, usualPrice, usualRent } from './homes';
+import { shareBelow } from './luck';
 import { describe } from './meters';
 import { ACTION_IDS, PLACE_NAMES, isMove, placeOf, type ActionId, type LifeNumberId, type PlaceId } from './numbers';
 import type { Choices, Life, LifeContext, LifeView, Person, Ref } from './types';
@@ -19,7 +20,7 @@ export function optionsIn(life: Life, ctx: LifeContext, choices: Choices, year: 
   const { run, state } = stateAt(life, ctx, choices, year);
   return ACTION_IDS.filter((id) => !ctx.dropped.has(id)).map((id) => {
     const no = whyNot(run, state, id);
-    return no === null ? { id, possible: true } : { id, possible: false, reason: no.text, ...(no.saving ? { saving: no.saving } : {}), reasonRefs: [...no.refs, ...(no.saving ? numbers('cost.savedShare') : [])] };
+    return no === null ? { id, possible: true } : { id, possible: false, reason: no.text, ...(no.saving ? { saving: no.saving } : {}), reasonRefs: [...no.refs, ...(no.savingRefs ?? [])] };
   });
 }
 
@@ -41,7 +42,41 @@ export function helpBill(view: LifeView, ctx: LifeContext): { own?: number; low:
   return { ...(own === undefined ? {} : { own }), low: low * now, mid: mid * now, high: high * now };
 }
 
-/** What the card says for good besides its cost: what a choice ends, how far the cost can lie from the middle, what is not counted. */
+/** What a child costs a month in basic costs, in words, from their birth, from 6 and from 15. `same`: the amounts read alike. */
+export function childBill(ctx: LifeContext): { small: string; school: string; older: string; same: boolean } {
+  const [small, school, older] = [0, 6, 15].map((age) => eur((ctx.numbers['cost.adult'].mid * ctx.numbers[childCostId(age)].mid) / 100));
+  return { small, school, older, same: small === school && school === older };
+}
+
+/**
+ * What looking for a better-paid job can give this person, from the numbers. Of 100 people who look, `works` find one. Of 100 who find one,
+ * half get at most `middle` euros a month more than now, 10 get at least `high` more, and `lower` get less. Below zero: less than now.
+ * It follows what the change itself does (`changeEmployer`): five days a week again, no pay under the minimum wage, and abroad only a part
+ * of a difference in pay shows.
+ */
+export function raiseOutlook(view: LifeView, ctx: LifeContext): { works: number; middle: number; high: number; lower: number } {
+  const n = (x: LifeNumberId) => ctx.numbers[x].mid;
+  const { pay, fourDay } = view.work;
+  const change = ctx.numbers['act.raise.pay'];
+  const week = pay / (fourDay ? FOUR_DAYS : 1);
+  const passes = view.abroad ? n('act.abroad.payPass') / 100 : 1;
+  // Someone who told us less than a full-time minimum keeps at least that. Abroad the view does not show where their pay here stands.
+  const least = view.abroad ? 0 : Math.min(week, n('pay.minimum') * levelIn(ctx, view.year - FIRST_YEAR));
+  const gain = (by: number) => Math.max(least, week * Math.max(0, 1 + by / 100) ** passes) - pay;
+  // The change at which the new pay is the one of today.
+  const even = passes > 0 ? 100 * ((pay / Math.max(1e-9, week)) ** (1 / passes) - 1) : 0;
+  return { works: Math.round(n('act.raise.works')), middle: gain(change.mid), high: gain(change.high), lower: least >= pay ? 0 : Math.round(100 * shareBelow(change, even)) };
+}
+
+/** The same in two sentences. */
+function raiseWords(view: LifeView, ctx: LifeContext): string {
+  const { works, middle, high, lower } = raiseOutlook(view, ctx);
+  const half = Math.abs(middle) < 5 ? 'half get about the same as now or less' : middle > 0 ? `half get at most ${eur(middle)} a month more` : `half get at least ${eur(middle)} a month less`;
+  const best = high < 5 ? '' : `, 10 get at least ${eur(high)} more`;
+  return `Of 100 people who look, about ${works} find one within a year. Of 100 who do, ${half}${best}, and ${lower === 0 ? 'none get' : `about ${lower} get`} less than now.`;
+}
+
+/** What the card says for good besides its cost: what a choice ends, how far the cost can lie from the middle, what it can give, what is not counted. */
 export function cardNotes(id: ActionId, view: LifeView, ctx: LifeContext): string[] {
   const not = 'Not counted: what the help means to your parent and to you. The numbers hold only its';
   switch (id) {
@@ -49,6 +84,7 @@ export function cardNotes(id: ActionId, view: LifeView, ctx: LifeContext): strin
       const until = PARENTS.filter((who) => view.people.some((p) => p.id === who && p.needsHelp === 'you'));
       return until.length > 0 ? [`The help you give your ${until.join(' and your ')} yourself ends when you move.`] : [];
     }
+    case 'raise': return [raiseWords(view, ctx)];
     case 'care': return [`${not} hours, its cost and, for a few, the job.`];
     case 'payCare': {
       const { own, low, high } = helpBill(view, ctx);
@@ -117,8 +153,8 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
     }
     case 'raise':
       return said(
-        `${outOf('act.raise.works')} get one within a year; the risk of losing the job is ${plain(n('act.raise.newJobRisk'))} times as high in the first year${view.work.fourDay || view.work.remote ? ', and the new job is five days a week on site' : ''}.`,
-        'act.raise.works', 'act.raise.newJobRisk', 'act.raise.hours',
+        `The risk of losing the job is ${plain(n('act.raise.newJobRisk'))} times as high in the first year${view.work.fourDay || view.work.remote ? ', and the new job is five days a week on site' : ''}.`,
+        'act.raise.works', 'act.raise.pay', 'act.raise.newJobRisk', 'act.raise.hours',
       );
     case 'fourday':
       return said(`A fifth of your pay, about ${eur(view.work.pay / 5)} a month; ${outOf('act.fourday.works')} who ask get it.`, 'act.fourday.works');
@@ -142,11 +178,13 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
       };
     case 'insulate':
       return said(`About ${eur(n('act.insulate.cost'))}, paid once.`, 'act.insulate.cost', 'act.insulate.energy');
-    case 'child':
+    case 'child': {
+      const { small, school, older, same } = childBill(ctx);
       return said(
-        `About ${eur((n('cost.adult') * n('cost.child')) / 100)} a month in basic costs, and hours of care: about ${plain(n('child.hoursWoman'))} a week for a mother and ${plain(n('child.hoursMan'))} for a father of a small child.`,
-        'cost.adult', 'cost.child', 'child.hoursWoman', 'child.hoursMan', 'child.payWoman', 'child.payMan',
+        `About ${small} a month in basic costs${same ? '' : ` until the child is 6, ${school} until 15 and ${older} until 19`}, and hours of care: about ${plain(n('child.hoursWoman'))} a week for a mother and ${plain(n('child.hoursMan'))} for a father of a small child.`,
+        'cost.adult', 'cost.child0to5', 'cost.child6to14', 'cost.child15to18', 'child.hoursWoman', 'child.hoursMan', 'child.payWoman', 'child.payMan',
       );
+    }
     case 'together':
       return said(`About ${plain(n('act.together.hours'))} hours a week of your free time for as long as you do it; ${outOf('act.together.keepsUp')} still do after a year.`, 'act.together.hours', 'act.together.keepsUp', 'act.habit.keepsLater');
     case 'club':

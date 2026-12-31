@@ -1,13 +1,13 @@
 /* The life model: one life year by year, 100 lives like it, and what an action changes over 100 lives. */
 import { FIRST_YEAR, LAST_YEAR, type Year } from '../../data/years';
-import { beforeYear } from '../choices';
+import { beforeYear, planned } from '../choices';
 import { score } from '../meters';
 import type { ActionId, LifeNumberId } from '../numbers';
 import { MATTERS, type AndIf, type Character, type Choices, type Hundred, type Life, type LifeContext, type LifeEvent, type LifeView, type Matter, type Tally, type YearRecord } from '../types';
 import { numbers, rounded } from '../words';
 import { helpNowId } from './chances';
 import { LAST, PARENTS, newRun, yearOf, type Force, type Parents, type Run, type State } from './state';
-import { stateAt } from './run';
+import { holdPlan, stateAt } from './run';
 import { step } from './step';
 import { start, viewOf } from './view';
 import { whyNot } from './act';
@@ -37,6 +37,7 @@ function lived(life: Life, ctx: LifeContext, choices: Choices, year: Year, force
   const run = newRun(life.character, ctx, life.seed, false);
   run.force = force;
   const s = start(run);
+  holdPlan(life, s);
   // How things are in 2026, not news: a need that nobody was asked about.
   const today = PARENTS.filter((who) => s.parents[who]?.before).map((who): LifeEvent => ({
     kind: 'parentNeedsHelp', turning: false, text: `In this life your ${who} already needs help every day.`, refs: numbers(helpNowId(s.parents[who]!.age)), who: [who],
@@ -45,7 +46,8 @@ function lived(life: Life, ctx: LifeContext, choices: Choices, year: Year, force
   while (s.i < Math.min(LAST, year - FIRST_YEAR)) {
     const events: LifeEvent[] = [];
     const action = step(run, s, choices[yearOf(s.i)], events);
-    out.push({ view: viewOf(run, s), events, ...(action ? { action } : {}) });
+    holdPlan(life, s);
+    out.push({ view: viewOf(run, s), events, ...(s.flow ? { flow: s.flow } : {}), ...(action ? { action } : {}) });
   }
   return out;
 }
@@ -119,7 +121,7 @@ export function ahead(from: From, k: number, action: ActionId | undefined, force
 let kept: { key: string; ctx: LifeContext; from: From; possible: (id: ActionId) => boolean; without: LifeView[][] } | undefined;
 
 export function withoutAction(life: Life, ctx: LifeContext, choices: Choices, year: Year) {
-  const key = JSON.stringify([life, beforeYear(choices, year), year]);
+  const key = JSON.stringify([planned(life, year), beforeYear(choices, year), year]);
   if (kept?.key === key && kept.ctx === ctx) return kept;
   const from: From = { life, ctx, ...stateAt(life, ctx, choices, year) };
   const without = Array.from({ length: LIVES }, (_, k) => ahead(from, k, undefined));

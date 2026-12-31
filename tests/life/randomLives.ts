@@ -1,37 +1,15 @@
 /* Random lives with the numbers of the app, for the tests that compare what is said with what is so. */
 import { context } from '../../scripts/life-measure';
 import { FUTURE_IDS } from '../../src/data/years';
-import { optionsIn } from '../../src/life/actions';
-import { luck } from '../../src/life/luck';
 import { describe as inWords } from '../../src/life/meters';
-import { ACTION_IDS, PLACE_IDS, type ActionId } from '../../src/life/numbers';
-import { GENDERS, MATTERS, TENURES, WORK_KINDS, type Character, type Choices, type Life, type LifeContext, type LifeView, type YearRecord } from '../../src/life/types';
+import type { ActionId } from '../../src/life/numbers';
+import type { Character, LifeContext, LifeView, YearRecord } from '../../src/life/types';
 import { eur, isShort } from '../../src/life/words';
 import { inShort, sinceStart, whoYouAre } from '../../src/ui/life/lifeWords';
 
-export const contexts = Object.fromEntries(FUTURE_IDS.map((f) => [f, context(f)])) as Record<(typeof FUTURE_IDS)[number], LifeContext>;
+export { anyone, choicesOf } from './anyone';
 
-/** Anyone the questions can describe, with odd corners more often than in the city. */
-export function anyone(seed: string): Character {
-  let n = 0;
-  const u = () => luck(seed, `draw${n++}`, 2026);
-  const pick = <T>(from: readonly T[]): T => from[Math.floor(u() * from.length)];
-  const age = 18 + Math.floor(u() * (u() < 0.7 ? 48 : 73));
-  const work = age >= 65 || (age >= 58 && u() < 0.3) ? 'retired' : age < 30 && u() < 0.4 ? 'student' : u() < 0.1 ? 'looking' : pick(WORK_KINDS);
-  const withParents = u() < 0.25;
-  const partner = !withParents && u() < 0.55;
-  const children = age > 19 && u() < 0.5 ? Array.from({ length: 1 + Math.floor(u() * 4) }, () => Math.floor(u() * (Math.min(25, age - 16) + 1))) : [];
-  if (children.length > 1 && u() < 0.2) children[1] = children[0];
-  const parent = (older: number) => (age + older > 104 || u() < 0.3 ? undefined : u() < 0.3 ? ('unknown' as const) : age + older + Math.floor(u() * 10));
-  const [mother, father] = [parent(18), parent(20)];
-  const parents = { ...(mother === undefined ? {} : { mother }), ...(father === undefined ? {} : { father }) };
-  return {
-    gender: pick(GENDERS), age, work, ...(work === 'student' || work === 'looking' ? { lastWork: pick(WORK_KINDS) } : {}), pay: pick([0, 300, 650, 1000, 1500, 2300, 3650]),
-    partner, partnerPay: partner ? pick([0, 400, 1000, 1500, 2300]) : 0, ...(partner && u() < 0.6 ? { partnerAge: Math.max(18, age - 8 + Math.floor(u() * 17)) } : {}),
-    children, ...(u() < 0.85 ? { parents } : {}), place: pick(PLACE_IDS), home: withParents ? 'parents' : pick(TENURES.filter((t) => t !== 'parents')),
-    savings: pick([0, 1000, 6000, 20_000, 55_000, 120_000]), ...(u() < 0.8 ? { ill: u() < 0.15 } : {}), matters: MATTERS.slice(0, 5),
-  };
-}
+export const contexts = Object.fromEntries(FUTURE_IDS.map((f) => [f, context(f)])) as Record<(typeof FUTURE_IDS)[number], LifeContext>;
 
 const partnerOf = (v: LifeView) => v.people.find((p) => p.role === 'partner');
 const MONTH = /(?:have|are) (?:now )?about (€[\d,]+) (left|short) each month/;
@@ -133,18 +111,4 @@ export function wrongs(c: Character, before: YearRecord, year: YearRecord, stopp
 
   must(new Set(texts).size === texts.length, 'the same sentence twice');
   return out;
-}
-
-/** What they choose, in about three years of ten. Mostly something possible; moves of country and home, and care, more often than the others. */
-export function choicesOf(life: Life, ctx: LifeContext): Choices {
-  const { seed } = life;
-  const choices: Choices = {};
-  for (let y = 2026; y < 2040; y++) {
-    if (luck(seed, 'chooses', y) > 0.3) continue;
-    const can = luck(seed, 'any', y) < 0.1 ? [...ACTION_IDS] : optionsIn(life, ctx, choices, y).filter((o) => o.possible).map((o) => o.id);
-    const big = can.filter((id) => ['abroad', 'back', 'moveOut', 'buy', 'sell', 'care', 'payCare'].includes(id));
-    const from = big.length > 0 && luck(seed, 'big', y) < 0.4 ? big : can;
-    choices[y] = from[Math.floor(luck(seed, 'which', y) * from.length)];
-  }
-  return choices;
 }

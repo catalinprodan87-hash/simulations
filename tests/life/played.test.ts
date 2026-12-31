@@ -230,7 +230,7 @@ describe('children', () => {
   });
 
   it('two of the same age who do the same are told in one sentence, with both amounts together', () => {
-    const over = { 'grown.study': 100, 'grown.studyYears': 1, 'grown.work19to24': 100, 'grown.work25to29': 100, 'cost.adult': 400, 'cost.child': 30, 'grown.studyCost': 80, 'grown.homeCost': -20, 'grown.leave19to24': 0 } satisfies Over;
+    const over = { 'grown.study': 100, 'grown.studyYears': 1, 'grown.work19to24': 100, 'grown.work25to29': 100, 'cost.adult': 400, 'cost.child15to18': 30, 'grown.studyCost': 80, 'grown.homeCost': -20, 'grown.leave19to24': 0 } satisfies Over;
     const years = told([18, 18], over, 2028);
     expect(texts(years[1])).toContain('Your two children of 19 go on to study, and your costs go up by about €400 a month.');
     expect(years[1].events.find((e) => e.kind === 'childStudies')!.who).toEqual(['child1', 'child2']);

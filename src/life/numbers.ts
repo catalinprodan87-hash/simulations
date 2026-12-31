@@ -101,7 +101,6 @@ export const LIFE_NUMBERS = {
   // ---------------------------------------------------------------- costs
   'cost.adult': avg(MONTH, 'Basic living costs of the first adult, without rent, loan and energy'),
   'cost.secondAdult': avg('%', "A second adult's basic costs, as a share of the first's"),
-  'cost.child': avg('%', "A child's basic costs after the state child allowance, as a share of the first adult's"),
   'cost.child0to5': avg('%', "Basic costs of a child of 0 to 5 after the state child allowance, as a share of the first adult's"),
   'cost.child6to14': avg('%', "Basic costs of a child of 6 to 14 after the state child allowance, as a share of the first adult's"),
   'cost.child15to18': avg('%', "Basic costs of a child of 15 to 18 after the state child allowance, as a share of the first adult's"),
@@ -331,7 +330,7 @@ export const LIFE_NUMBER_IDS = Object.keys(LIFE_NUMBERS) as LifeNumberId[];
 /** Moving to another neighbourhood: one action for each. */
 export type MoveId = `move-${PlaceId}`;
 export const moveId = (place: PlaceId): MoveId => `move-${place}`;
-const MOVE_IDS = PLACE_IDS.map(moveId);
+export const MOVE_IDS = PLACE_IDS.map(moveId);
 
 /** What someone can choose. An action the research cannot support is listed in life.json `droppedActions` and never offered. */
 export const ACTION_IDS = [

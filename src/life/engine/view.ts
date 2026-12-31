@@ -1,7 +1,7 @@
 /* The start of a life, and what one year of it looks like from outside. */
 import type { LifeView, Person } from '../types';
 import { helpShare, lossChance, workNextYear } from './chances';
-import { careCost, familySize, freeHours, gainedHours, loanToday, moneyOf, ownedShare, owns, paidBack, priceIn, savedPart, type Money } from './money';
+import { billsOf, careCost, childCost, familySize, freeHours, gainedHours, loanToday, moneyOf, ownedShare, owns, paidBack, priceIn, savedPart, type Money } from './money';
 import { luckyKind, payIn } from './growth';
 import {
   CHILD_GROWN, OLDEST_PARENT, PARENTS, STAGES, billShown, childrenAtHome, homeWasParents, isKind, motherAge, retireAge, usualPartnerAge, yearOf, type Grown, type Kid, type Parents, type Run, type State, type Which,
@@ -76,6 +76,7 @@ export function start(run: Run): State {
     balance: 0,
     payment: 0,
     savings: c.savings,
+    plan: 'usual',
     owing: c.savings < 0,
     short: false,
     ill: c.ill === true,
@@ -165,13 +166,13 @@ const parts = (m: Money): Partial<LifeView['money']> =>
 const stage = (age: number) => (age < STAGES[0].age ? 'small' : age < STAGES[1].age ? 'kindergarten' : 'school');
 
 /** Everyone close to the reader who lives, in the order of `LifeView.people`. */
-export function peopleOf(run: Run, s: State, partnerPay: number): Person[] {
+export function peopleOf(run: Run, s: State, m: Money): Person[] {
   const { c } = run;
   const people: Person[] = [];
   const entered = (i: number) => (i > 0 ? { since: yearOf(i) } : {});
   if (s.partner) {
     people.push({
-      id: `partner${s.partnerN}`, role: 'partner', age: s.partnerAge, lives: 'withYou', pay: partnerPay,
+      id: `partner${s.partnerN}`, role: 'partner', age: s.partnerAge, lives: 'withYou', pay: m.partner,
       does: s.partnerRetired ? 'retired' : s.partnerOut || s.partnerStopped ? 'out' : s.partnerPay > 0 ? 'working' : 'home',
       ...(s.partnerIll ? { ill: true as const } : {}),
       ...entered(s.partnerFrom),
@@ -179,7 +180,7 @@ export function peopleOf(run: Run, s: State, partnerPay: number): Person[] {
     });
   }
   if (s.kids.length + s.away.length + s.grown.length > 0) {
-    const child = (k: Kid, lives: Person['lives'], does: Person['does']): Person => ({ id: `child${k.n}`, role: 'child', age: k.age, lives, does, ...entered(k.born) });
+    const child = (k: Kid, lives: Person['lives'], does: Person['does']): Person => ({ id: `child${k.n}`, role: 'child', age: k.age, lives, does, ...(run.ordinary ? {} : { cost: childCost(run, s, m, k) }), ...entered(k.born) });
     const children = [
       ...s.kids.map((k) => child(k, 'withYou', stage(k.age))),
       ...s.away.map((k) => child(k, 'otherParent', stage(k.age))),
@@ -215,6 +216,8 @@ export function viewOf(run: Run, s: State): LifeView {
   const free = freeHours(run, s, s.i);
   const costs = m.home + m.energy + m.living;
   const housing = m.home + m.energy;
+  // Nobody reads what a month of one of the 100 lives is for, and thousands of them are lived for each year of suggestions.
+  const bills = run.ordinary ? undefined : billsOf(run, s, s.i, m);
   return {
     year: yearOf(s.i),
     age: s.age,
@@ -249,11 +252,11 @@ export function viewOf(run: Run, s: State): LifeView {
       cost: m.home,
       share: housing <= 0 ? 0 : m.income <= 0 ? MAX_SHARE : Math.min(MAX_SHARE, (100 * housing) / m.income),
     },
-    money: { income: m.income, home: m.home, energy: m.energy, living: m.living, left: m.left, savings: s.savings, oneOff: s.oneOff + s.dealFees, saves: { ...savedPart(run), back: paidBack(run, s.savings, m.left, m.income) }, ...parts(m) },
+    money: { income: m.income, home: m.home, energy: m.energy, living: m.living, left: m.left, savings: s.savings, oneOff: s.oneOff + s.dealFees, saves: { ...savedPart(run, s.plan), back: paidBack(run, s.savings, m.left, m.income) }, plan: s.plan, ...(bills ? { bills } : {}), ...parts(m) },
     free,
     ...(s.status === 'out' ? { freeAsIfWorking: gainedHours(run, s, s.i) } : {}),
     health: { ill: s.ill },
     levels: levels(run, s, costs),
-    people: peopleOf(run, s, m.partner),
+    people: peopleOf(run, s, m),
   };
 }
