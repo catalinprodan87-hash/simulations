@@ -5,6 +5,15 @@ import { forgetLife, keepLife, useSession } from '../../life/session';
 import { NOT_SAVED } from '../AskSheet';
 import { ForgetSheet } from '../SavedLife';
 
+const NOT_WRITTEN = 'This life is not saved: the browser did not let the app write it to this device.';
+const CHANGED_ELSEWHERE = 'This life is no longer being saved: the saved life was changed in another tab.';
+
+/** On the card of the year: a life that was being saved and is not any more. Always there, so that a change of it is read out. */
+export function SaveTrouble({ simId }: { simId: string }) {
+  const { saveFailed, savedElsewhere } = useSession(simId);
+  return <p className="year__save" aria-live="polite" aria-atomic="true">{saveFailed ? NOT_WRITTEN : savedElsewhere && !isSaving(simId) && CHANGED_ELSEWHERE}</p>;
+}
+
 export function SaveLife({ simId, className }: { simId: string; className?: string }) {
   const { saveFailed, savedElsewhere } = useSession(simId);
   const [asked, setAsked] = useState(false);
@@ -20,9 +29,9 @@ export function SaveLife({ simId, className }: { simId: string; className?: stri
       {/* Always here, so that a change of it is read out. Not a "status": the year's own is the one of these screens. */}
       <p aria-live="polite" aria-atomic="true">
         {saveFailed
-          ? `This life is not saved: the browser did not let the app write it to this device.${there ? ' What was saved before is still there.' : ''}`
+          ? `${NOT_WRITTEN}${there ? ' What was saved before is still there.' : ''}`
           : saving ? 'Saved on this device'
-          : savedElsewhere && 'This life is no longer being saved: the saved life was changed in another tab.'}
+          : savedElsewhere && CHANGED_ELSEWHERE}
       </p>
       <p className="game__small" id={`${id}-what`}>
         {saving

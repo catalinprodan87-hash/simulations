@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { expectNoHorizontalScroll, expectNoTextCutOff, expectTouchTargets, snapshot, watchErrors } from './checks';
-import { without3d } from './life-session';
+import { AREA_LABELS, openArea, openYear, suggested, without3d } from './life-session';
 import { useRealFonts } from './realFonts';
 
 /*
@@ -52,9 +52,15 @@ test('the real numbers: from the questions to 2040 with one change', async ({ pa
 
   const year = page.locator('.hud__year');
   await expect(year).toHaveText('2026, Fractured World');
+  await openYear(page);
   const choose = page.locator('.changes__list').getByRole('button', { name: /^Choose/ }).first();
   await expect(choose).toBeVisible({ timeout: 45_000 });
   await choose.click();
+  await suggested(page);
+  for (const area of AREA_LABELS) {
+    await openArea(page, area);
+    await expect(page.locator('main')).not.toContainText(/NaN|undefined|Infinity/);
+  }
   for (let y = 2027; y < 2040; y++) {
     await press('Next year');
     await expect(year).toHaveText(`${y}, Fractured World`);

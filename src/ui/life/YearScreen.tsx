@@ -30,7 +30,7 @@ import { LEAST_MAP, LifeSheet } from './LifeSheet';
 import { MapCard } from './MapCard';
 import { BackToGame, type MapOnly } from './MapOnly';
 import { Meters } from './Meter';
-import { GoneForGood, NumbersChanged, SaveLife } from './SaveLife';
+import { GoneForGood, NumbersChanged, SaveLife, SaveTrouble } from './SaveLife';
 import { AreaChanges, Suggestions, type SuggestionsProps } from './Suggestions';
 import { YearCard } from './YearCard';
 import { whoYouAre } from './lifeWords';
@@ -81,7 +81,7 @@ const pageOf = (opened: Opened) =>
 
 export function YearScreen({ simId, sim, contexts, life, future, session, heading, client, records, without, opened, asking, show, only, aloud, onClose, onOpen, onPerson, onWhere, onCity, onAndIf, onInsets, onCover }: Props) {
   const ctx = contexts[future];
-  const { year, looking, choices, notes, names } = session;
+  const { year, looking, choices, notes, names, saveFailed, savedElsewhere } = session;
   const shown = looking ?? year;
   const record = records[shown - FIRST_YEAR];
   const before = records[shown - FIRST_YEAR - 1];
@@ -96,6 +96,10 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
   const [stopped, setStopped] = useState<Year>();
   const [asked, setAsked] = useState(false);
   const [folded, setFolded] = useState(false);
+  // That a life is no longer being saved is said on the card, so it opens.
+  useEffect(() => {
+    if (saveFailed || savedElsewhere) setFolded(false);
+  }, [saveFailed, savedElsewhere]);
 
   const who = shown === FIRST_YEAR ? whoYouAre(view) : '';
   const news = record.events.length > 0;
@@ -348,7 +352,9 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
         {!only.on && !isOpen && (
           <YearCard ref={more} year={shown} title={shown === FIRST_YEAR ? title : `${title} in ${shown}`} folded={folded} onFold={setFolded}
             onMore={() => onOpen('year')} onTaken={setCard} speaking={reading.speaking} tools={<ReadAloud reading={reading} />}>
+            <NumbersChanged simId={simId} />
             {happened(false)}
+            <SaveTrouble simId={simId} />
           </YearCard>
         )}
         {!only.on && opened && (

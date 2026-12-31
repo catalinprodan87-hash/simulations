@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { doubleText, expectContrast, expectHeadingsInOrder, expectNoHorizontalScroll, expectNoTextCutOff, expectTouchTargets, snapshot, tabTo, watchErrors } from './checks';
 import { useTestLife } from './life-data';
-import { live, without3d } from './life-session';
+import { live, openYear, without3d } from './life-session';
 import { useRealFonts } from './realFonts';
 
 test.beforeEach(async ({ page }) => {
@@ -30,6 +30,7 @@ test('asked in 2027 for 2030: the numbers add up, and the life is as it was', as
   test.setTimeout(120_000);
   const errors = watchErrors(page);
   await live(page, { year: 2027 });
+  await openYear(page);
   await opener(page).scrollIntoViewIfNeeded().catch(() => {});
   const before = await held(page);
   await opener(page).click();
@@ -88,7 +89,9 @@ test('by keyboard only, and at 320 px with text twice the size', async ({ page }
   test.setTimeout(120_000);
   const errors = watchErrors(page);
   await live(page, { year: 2027 });
-  await opener(page).focus();
+  await tabTo(page, /^More about 2027$/);
+  await page.keyboard.press('Enter');
+  await tabTo(page, /^And if\?$/);
   await page.keyboard.press('Enter');
   await tabTo(page, /^2028/);
   await page.keyboard.press('ArrowDown');
@@ -119,6 +122,7 @@ test('own words fill it in, and nothing is asked yet', async ({ page }) => {
   const errors = watchErrors(page);
   await live(page, { year: 2027 });
   const before = await held(page);
+  await openYear(page);
   await page.getByRole('button', { name: 'Write my own' }).click();
   await page.getByRole('textbox', { name: 'What would you change in 2027?' }).fill('ce ar fi dacă îmi pierd jobul în 2030');
   await page.keyboard.press('Enter');

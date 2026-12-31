@@ -125,11 +125,19 @@ export async function doubleText(page: Page) {
 export async function expectNoTextCutOff(page: Page, root = 'main') {
   const cut = await page.evaluate((rootSelector) => {
     const out: string[] = [];
+    const clippedToADot = (el: HTMLElement) => {
+      for (let up: HTMLElement | null = el; up; up = up.parentElement) {
+        if (up.offsetWidth <= 1 && up.offsetHeight <= 1 && getComputedStyle(up).position === 'absolute' && getComputedStyle(up).clipPath !== 'none') return true;
+      }
+      return false;
+    };
     const walk = document.createTreeWalker(document.querySelector(rootSelector)!, NodeFilter.SHOW_TEXT);
     for (let node = walk.nextNode(); node; node = walk.nextNode()) {
       const el = node.parentElement!;
       if (!node.textContent!.trim() || !el.checkVisibility({ visibilityProperty: true })) continue;
       if (el.closest('.visually-hidden, .map__hint, .split__likely, [inert], .maplibregl-map')) continue;
+      // Kept for a screen reader by a rule for small screens, in the way .visually-hidden does it.
+      if (clippedToADot(el)) continue;
       const range = document.createRange();
       range.selectNodeContents(node);
       const r = range.getBoundingClientRect();

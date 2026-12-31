@@ -210,7 +210,7 @@ type Listed = YearOf & Pick<AreaProps, 'show'> & { suggested: Suggestion[] };
 function Other({ option: o, of, under: Heading = 'h4' }: { option: ActionOption; of: Listed; under?: 'h4' | 'h5' }) {
   if (o.possible) return <OtherChange id={o.id} of={of} under={Heading} show={of.show?.id === o.id ? of.show : undefined} suggested={of.suggested.find((s) => s.id === o.id)} />;
   return (
-    <li className="change change--no">
+    <li className="change change--no" data-change={o.id}>
       <Heading className="change__title">{actionTitle(o.id, of.view)}</Heading>
       <p>Not possible this year: {o.reason} {o.saving}</p>
       <WhereOf id={o.id} of={of} refs={o.reasonRefs} />

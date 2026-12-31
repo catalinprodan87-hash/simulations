@@ -2,14 +2,14 @@ import { expect, test, type Page } from '@playwright/test';
 import { FUTURE_IDS, type FutureId } from '../src/data/years';
 import { PLACE_IDS, PLACE_NAMES, type PlaceId } from '../src/life/numbers';
 import { watchErrors } from './checks';
-import { begin, live, without3d } from './life-session';
+import { begin, closePanel, live, openArea, panel, without3d } from './life-session';
 import { useRealFonts } from './realFonts';
 
 /* Each of the six neighbourhoods in each of the three futures, drawn for real: in 3D and flat, on the real files. */
 
 /** What stands in the picture itself, with everything that lies over it out of sight. */
 async function picture(page: Page) {
-  const png = await page.locator('.lifemap__picture').screenshot({ style: '.maplabels, .hud, .lsheet, .game > :not(.game__map) { visibility: hidden !important }' });
+  const png = await page.locator('.lifemap__picture').screenshot({ style: '.maplabels, .game > :not(.game__map) { visibility: hidden !important }' });
   return page.evaluate(async (url) => {
     const image = await createImageBitmap(await (await fetch(url)).blob());
     const pen = new OffscreenCanvas(image.width, image.height).getContext('2d')!;
@@ -161,7 +161,7 @@ for (const flat of [false, true]) {
       await page.getByRole('group', { name: 'More on the map' }).getByRole('button', { name: 'Ana' }).press('Enter');
     }
     await expect(card.getByRole('heading', { name: 'Ana' })).toBeVisible();
-    await page.getByRole('button', { name: /^Back to \d{4}$/ }).last().click();
+    await closePanel(page);
     await expect(card).toHaveCount(0);
 
     // A tap on a figure itself. In 3D the line from a label ends at the head.
@@ -209,6 +209,10 @@ test('flat: the list of what had no room shows a family of five whole, without s
   test.skip(info.project.name !== 'phone', 'A wide map has room for the labels.');
   await without3d(page);
   await live(page, { year: 2026 }, 'abc', FAMILY);
+  // On a small phone over half a sheet the map is at its smallest, so most have no room.
+  await page.setViewportSize({ width: 360, height: 640 });
+  await openArea(page, 'Work');
+  await expect.poll(async () => Number(/\d+/.exec((await page.locator('.maplabels__more').textContent()) ?? '')?.[0] ?? 0)).toBeGreaterThanOrEqual(4);
   await page.locator('.maplabels__more:not([data-empty])').click();
   const list = page.getByRole('group', { name: 'More on the map' });
   expect(await list.getByRole('button').count()).toBeGreaterThanOrEqual(4);
@@ -228,14 +232,14 @@ test('3D: a click anywhere on the building of the home opens it, and one on anot
   await drawn(page, 'titan', 'fractured', 1);
   const label = (await page.locator('.maplabel[data-kind=home]').boundingBox())!;
   const [x, foot] = [label.x + label.width / 2, label.y + label.height];
-  const heading = page.locator('.mapcard').getByRole('heading', { name: 'Your home in Titan' });
+  const heading = panel(page).getByRole('heading', { name: 'Your home in Titan' });
   for (const [dx, dy] of [[0, 60], [0, 95], [-35, 100], [35, 90]]) {
     await page.mouse.click(x + dx, foot + dy);
     await expect(heading, `${dx}, ${dy} from the label`).toBeVisible();
-    await page.getByRole('button', { name: 'Back to 2026' }).last().click();
+    await closePanel(page);
     await expect(heading).toHaveCount(0);
   }
   // The block to the left of it.
   await page.mouse.click(x - 140, foot + 60);
-  await expect(page.locator('.mapcard')).toHaveCount(0);
+  await expect(panel(page)).toHaveCount(0);
 });
