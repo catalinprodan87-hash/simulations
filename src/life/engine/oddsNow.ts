@@ -1,13 +1,15 @@
 /*
  * "Your chances this year": what luck may bring in the year ahead, each with the steps to it, before anything is chosen. The same
  * calculation as in step.ts, from the state at the start of the year. None of these chances reads a number that differs between people
- * and is drawn for each life (`Run.own`, `Run.once`), so none can give away a draw that has not shown itself; a test holds that.
+ * and is drawn for each life (`Run.own`, `Run.once`), so none can give away a draw that has not shown itself; a test holds that. In a drawn
+ * world they stand on what can be expected of the year, as every chance told before it (`beforehand`), so what then happens may rest on
+ * another unemployment.
  */
 import type { Year } from '../../data/years';
 import type { Choices, Life, LifeContext, Why } from '../types';
 import { finding, illnessChance, lossChance, partnerLossChance, separationChance } from './chances';
 import { stateAt } from './run';
-import { LAST, waitsForCare, type Run, type State } from './state';
+import { LAST, beforehand, waitsForCare, type Run, type State } from './state';
 import { because, newTrail, type Trail } from './why';
 
 /** `why.chance`: of 100 people like them, about how many it happens to within the year. */
@@ -23,8 +25,9 @@ const ALL: { id: Odds['id']; name: string; applies: (s: State) => boolean; chanc
 
 /** Only what can happen to them in the year ahead; nothing in the last one. */
 export function oddsNow(life: Life, ctx: LifeContext, choices: Choices, year: Year): Odds[] {
-  const { run, state: s } = stateAt(life, ctx, choices, year);
+  const { run: lived, state: s } = stateAt(life, ctx, choices, year);
   if (s.i >= LAST) return [];
+  const run = beforehand(lived, s);
   return ALL.filter(({ applies }) => applies(s)).map(({ id, name, chance }) => {
     const trail = newTrail();
     return { id, name, why: because(trail, chance(run, s, trail))! };

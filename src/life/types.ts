@@ -66,7 +66,13 @@ export type SavePlan = (typeof SAVE_PLANS)[number] | 'usual';
  * One life: a character, its luck, and what the reader plans to save. The same seed keeps the same luck in every future. A plan holds
  * from its year on until another one takes its place.
  */
-export type Life = { character: Character; seed: string; plans?: Partial<Record<Year, SavePlan>> };
+export type Life = {
+  character: Character;
+  seed: string;
+  plans?: Partial<Record<Year, SavePlan>>;
+  /** The luck of a drawn world, where it is not the one that comes with `seed`: the same person in another world. A written future ignores it. */
+  world?: string;
+};
 
 /** The adults' own basic costs and the energy a month, by what they are for. */
 export type Bills = Record<'food' | 'home' | 'services' | 'clothes' | 'health' | 'culture' | 'building' | 'heating' | 'electricity' | 'gas', number>;
@@ -336,9 +342,10 @@ export type CityThing = {
 
 /** Everything the map draws for one year. */
 export type MapInput = {
+  /** Whose news and objects these are. */
   future: FutureId;
-  /** The future's colour, see ui/tone.ts. */
-  tone: 1 | 2 | 3;
+  /** The future's colour, or 0 in a drawn world: see ui/tone.ts. */
+  tone: 0 | 1 | 2 | 3;
   year: Year;
   view: LifeView;
   /** The same life without any changes, when it differs in home: drawn as a dashed outline. */

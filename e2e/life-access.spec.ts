@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { doubleText, expectApart, expectContrast, expectHeadingsInOrder, expectNoHorizontalScroll, expectNoTextCutOff, expectNothingCovered, expectTouchTargets } from './checks';
 import { useTestLife } from './life-data';
-import { AREA_LABELS, areaButton, areaChanges, live, openArea, openYear, panel, suggested, without3d } from './life-session';
+import { AREA_LABELS, areaButton, areaChanges, live, openArea, openStep, openYear, panel, suggested, without3d } from './life-session';
 import { useRealFonts } from './realFonts';
 
 /* The game by keyboard, for a screen reader, on very small screens, with large text and in forced colours. */
@@ -205,7 +205,7 @@ for (const scheme of ['light', 'dark'] as const) {
     }
     await jump(page, { stage: 'futures' });
     await expectContrast(page);
-    await jump(page, { stage: 'questions', question: 13 });
+    await openStep(page, 'matters');
     const chosen = page.getByRole('button', { name: 'Money', pressed: true });
     await expect(chosen).toBeVisible();
     await expectContrast(page);

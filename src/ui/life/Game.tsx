@@ -4,18 +4,21 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { loadPlace } from '../../data/load';
-import { FIRST_YEAR, type FutureId, type Place, type Year } from '../../data/schema';
+import { FIRST_YEAR, type Place, type Year } from '../../data/schema';
 import type { Area } from '../../life/areas';
+import { unchanged } from '../../life/choices';
 import { createLivesClient, type LivesClient } from '../../life/livesClient';
 import { liveTo } from '../../life/engine';
 import { isMove, placeOf, type MoveId, type PlaceId } from '../../life/numbers';
 import type { LifeSession } from '../../life/session';
-import type { CityThing, Life, PersonId, YearRecord } from '../../life/types';
+import type { CityThing, Life, PersonId, WorldId, YearRecord } from '../../life/types';
+import { tellWorld, thingsTold, worldValue, type DrawnWorld, type ToldYear } from '../../life/worldNews';
+import { lifePath, seenFrom } from '../../life/worlds';
 import { mapInput } from '../../scene/mapInput';
 import type { Insets } from '../../scene/props';
 import { AndIfView, type AndIfFill } from './AndIf';
 import { useMedia } from '../media';
-import { futureTone } from '../tone';
+import { worldTone } from '../tone';
 import { CityView } from './CityView';
 import { EndScreen } from './EndScreen';
 import type { Loaded } from './LifeScreen';
@@ -35,7 +38,9 @@ export const onMap = (opened?: Opened): OnMap | undefined => (opened === undefin
 export type ScreenProps = Loaded & {
   simId: string;
   life: Life;
-  future: FutureId;
+  future: WorldId;
+  /** Where the world is drawn: its course and its news. Whatever is shown of it stays with the years up to the one on show. */
+  drawn?: DrawnWorld & { told: ToldYear[] };
   session: LifeSession;
   heading: RefObject<HTMLHeadingElement>;
   client?: LivesClient;
@@ -85,8 +90,8 @@ function useHomeMap(simId: string, wanted: PlaceId) {
   return { place, failed: failed === wanted, again: useCallback(() => setTries((n) => n + 1), []) };
 }
 
-export function Game({ simId, sim, bundle, contexts, life, future, session, heading }: Props) {
-  const ctx = contexts[future];
+export function Game({ simId, sim, bundle, contexts: loaded, life, future, session, heading }: Props) {
+  const ctx = loaded[future];
   const { year, choices, stage } = session;
   const end = stage === 'end';
   const shown = session.looking ?? year;
@@ -99,9 +104,16 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
   }, [sim, bundle.life]);
 
   const records = useMemo(() => liveTo(life, ctx, choices, year), [life, ctx, choices, year]);
+  const { character, seed, world } = life;
+  const drawn = useMemo(() => {
+    const path = lifePath({ seed, world }, ctx);
+    return path && { ctx, path, told: tellWorld(sim, { ctx, path }) };
+  }, [sim, ctx, seed, world]);
+  // What the screens read of a drawn world: as it was up to the year on show, and after it only what can be expected.
+  const contexts = useMemo(() => (drawn ? { ...loaded, drawn: { ...ctx, world: seenFrom(ctx, drawn.path, shown - FIRST_YEAR) } } : loaded), [loaded, drawn, ctx, shown]);
   // A plan for saving is a change like any other once a year has gone by with it.
   const changed = records.some((r) => r.action) || Object.keys(life.plans ?? {}).some((y) => Number(y) < year);
-  const without = useMemo(() => (changed ? liveTo({ character: life.character, seed: life.seed }, ctx, {}, year) : records), [changed, life, ctx, year, records]);
+  const without = useMemo(() => (changed ? liveTo(unchanged(life), ctx, {}, year) : records), [changed, life, ctx, year, records]);
 
   const [opened, setOpened] = useState<Opened>();
   const [where, setWhere] = useState<WhereAsked>();
@@ -114,25 +126,27 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
   const aloud = useState(false);
   // Another year has other things on its map, and begins with nothing open. Set while rendering, so that no panel shows a year it was not opened in.
   // A plan for saving makes another object of the same life, and leaves the panel it was made in open.
-  const { character, seed } = life;
-  const [openedIn, setOpenedIn] = useState({ shown, character, seed, future });
-  if (openedIn.shown !== shown || openedIn.character !== character || openedIn.seed !== seed || openedIn.future !== future) {
-    setOpenedIn({ shown, character, seed, future });
+  const [openedIn, setOpenedIn] = useState({ shown, character, seed, world, future });
+  if (openedIn.shown !== shown || openedIn.character !== character || openedIn.seed !== seed || openedIn.world !== world || openedIn.future !== future) {
+    setOpenedIn({ shown, character, seed, world, future });
     setOpened(undefined);
   }
 
   const at = shown - FIRST_YEAR;
-  const tone = futureTone(sim.manifest.futures, future);
+  const tone = worldTone(sim.manifest.futures, future);
   const input = useMemo(
-    () => mapInput({ sim, things: bundle.things, tone, future, names: session.names, view: records[at].view, ...(changed ? { without: without[at].view } : {}) }),
-    [sim, bundle.things, tone, future, session.names, records, without, changed, at],
+    () => {
+      const own = drawn && { value: (indicator: string, y: Year) => worldValue(sim, drawn, 'bucharest', indicator, y), news: drawn.told[at].headlines, things: thingsTold(bundle.things, drawn.told) };
+      return mapInput({ sim, things: bundle.things, tone, future: future === 'drawn' ? drawn!.told[at].future : future, drawn: own, names: session.names, view: records[at].view, ...(changed ? { without: without[at].view } : {}) });
+    },
+    [sim, bundle.things, tone, future, drawn, session.names, records, without, changed, at],
   );
   // The neighbourhood they live in that year; abroad, the one they left.
   const home = input.view.home.place;
   const map = useHomeMap(simId, home);
   // A map goes with the year it was drawn for, so the one before keeps its own until it is replaced.
-  const drawn = useRef(input);
-  if (map.place?.id === home) drawn.current = input;
+  const pictured = useRef(input);
+  if (map.place?.id === home) pictured.current = input;
   // The map of a chosen move is fetched ahead of the year it is for.
   const next = choices[year];
   useEffect(() => {
@@ -143,7 +157,7 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
   const [andIf, setAndIf] = useState<AndIfFill>();
   const onAndIf = useCallback((fill: AndIfFill = {}) => setAndIf(fill), []);
   // It belongs to the life and the year it was opened in.
-  useEffect(() => setAndIf(undefined), [shown, stage, character, seed, future]);
+  useEffect(() => setAndIf(undefined), [shown, stage, character, seed, world, future]);
   const [sent, setSent] = useState<Shown>();
   // It has been shown: coming back to the page later must not go there again.
   const atHome = typeof opened === 'object' && 'area' in opened && opened.area === 'home';
@@ -165,7 +179,7 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
   }, [only.on]);
   const openArea = useCallback((area: Area) => setOpened({ area }), []);
 
-  const screen: ScreenProps = { simId, sim, bundle, contexts, life, future, session, heading, client, records, without, opened, onClose, onOpen: setOpened, onPerson, onWhere: setWhere, onCity: () => setCity(true), onAndIf, aloud };
+  const screen: ScreenProps = { simId, sim, bundle, contexts, life, future, drawn, session, heading, client, records, without, opened, onClose, onOpen: setOpened, onPerson, onWhere: setWhere, onCity: () => setCity(true), onAndIf, aloud };
   return (
     <main className={`game${end ? ' game--end' : ''}`} data-tone={tone}>
       {end ? <EndScreen {...screen} /> : <YearScreen {...screen} asking={where !== undefined || city || andIf !== undefined} show={sent} only={only} onInsets={setInsets} onCover={setCovered} />}
@@ -175,7 +189,7 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
           place={map.place}
           failed={map.failed}
           onAgain={map.again}
-          input={drawn.current}
+          input={pictured.current}
           insets={!end ? insets : beside ? NO_INSETS : UNDER_YEAR}
           focus={focus}
           onThing={(thing) => setOpened({ thing })}
@@ -208,7 +222,7 @@ export function Game({ simId, sim, bundle, contexts, life, future, session, head
           onWhere={setWhere} onClose={() => setAndIf(undefined)}
         />
       )}
-      {where && <Where {...where} sim={sim} numbers={ctx.numbers} future={future} year={shown} onClose={() => setWhere(undefined)} />}
+      {where && <Where {...where} sim={sim} numbers={ctx.numbers} future={future} drawn={drawn} year={shown} onClose={() => setWhere(undefined)} />}
     </main>
   );
 }

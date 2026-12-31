@@ -13,6 +13,11 @@ export function planned(life: Life, year: Year): Life {
   return Object.keys(until).length > 0 ? { ...bare, plans: until } : bare;
 }
 
+/** The same person with the same luck, in the same world, who changes nothing: no plans for saving either. */
+export function unchanged({ plans: _made, ...life }: Life): Life {
+  return life;
+}
+
 /** The plan for saving that holds in a year: the last one made by then. */
 export function planIn({ plans }: Life, year: Year): SavePlan {
   const years = Object.keys(plans ?? {}).map(Number).filter((y) => y <= year);

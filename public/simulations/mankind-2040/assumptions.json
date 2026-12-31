@@ -1630,14 +1630,300 @@
     "reasoning": "There is an effect in studies, but no usable size. Of 196 daughters in the United States asked twice, 18 months apart, those who cared for a parent with both mental and physical impairments came to rate the relationship worse, those who cared for one with physical impairments only did not [daughters-relationship-2003]. A review calls the average link between helping a parent and well-being insubstantial [filial-support-review-2010]. In Norway it is the parent's frailty, not the care, that goes with lower life satisfaction [norway-frail-parents-2025], and closer children are the ones who later help [norway-why-care-2023], so a comparison of carers with others says little. The direction depends on the parent's illness, which the model does not know. A number of zero with a spread would only add gains and losses at random, so there is none."
   },
   {
-    "id": "a-life-placeholder",
+    "id": "a-life-odds-education",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Schooling in Bucharest is taken between the census and the labour force survey: about 46 in 100 people under 55 have a degree and 8 in 100 at most ten classes.",
+    "reasoning": "The census of 2021 finds degrees with about 48% of people of 25 to 64 in Bucharest-Ilfov, partly from registers [eurostat-census-education-2021], the survey with 40% [eurostat-education-bucharest-2025]. Neither is clearly right. Under 35 the ages 20 to 34 are used; some of them are still studying. The shares are of all people, not of those at work. From 55 on people at work have much more schooling than all people of that age, so there the chance of losing a job comes out about a tenth too low."
+  },
+  {
+    "id": "a-life-odds-contract",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About one worker in a hundred in Bucharest has a temporary contract, and about seven in a hundred work for themselves or without a contract, more among those with few classes.",
+    "reasoning": "Temporary contracts are rare in the Romanian survey, 2% of employees in the country and 0.4% in the cities [eurostat-temporary-education-ro-2025]. Self-employed people are 4.6% of those at work in Bucharest-Ilfov [eurostat-status-bucharest-2025]; the country’s much higher figures for people without a degree are mostly farmers [eurostat-self-education-ro-2025]. How many work without a contract is not known: a survey count gives about 2% in towns [geofactbook-informal-urban-2024], other methods find a fifth of all work in private firms [ela-undeclared-ro-2023]. The first is used with a wide range (both read in a search extract, not at the source)."
+  },
+  {
+    "id": "a-life-odds-tenure",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Seven in ten workers in Bucharest have been five years or more in their job, but fewer than half of those under 35.",
+    "reasoning": "The region’s survey gives years in the job for all ages together [eurostat-tenure-bucharest-2025]; the country gives them for 20 to 34 [eurostat-tenure-young-ro-2024] and for 50 to 74 [eurostat-tenure-ro-2025]. Workers of 35 to 54 are what is left. New jobs were rarer in 2025 than in 2023; the average of three years is used."
+  },
+  {
+    "id": "a-life-odds-job-loss",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Losing a job is about 1.8 times as likely with high school or a trade as with a degree, and 2.9 times with at most ten classes; 2.2 times with a temporary contract; 3 times in the first year of a job and 1.7 times in the next four, against later.",
+    "reasoning": "All are multiplied, and each is what is left after the others. For schooling it is worked out from unemployment in Bucharest [eurostat-census-education-2021] [eurostat-unemployment-education-bucharest-2025], less the parts that come from public work, contracts and time in the job. For contracts it comes from people seen again a year later [eurostat-contract-moves-2025], less the parts of time in the job, schooling and age. No study with all of these at once was found for Romania or its neighbours. For time in the job only studies from Spain and the United States were found [bde-job-destruction-2015] [farber-job-loss-1993], read in search extracts. Net of age, because young people have both new jobs and a higher risk. In the first year of a new job the number for time in the job takes the place of act.raise.newJobRisk and says the same."
+  },
+  {
+    "id": "a-life-odds-job-finding",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "People with a degree find work only slightly faster than others: high school or a trade 0.95 times as often, at most ten classes 0.85 times.",
+    "reasoning": "In Romania the unemployed with little schooling are not out of work longer than those with a degree [eurostat-long-unemployment-education-ro-2025]. Schooling protects against losing a job much more than it helps to find one, as in the United States [cairo-cajner-2018]. The survey does not see who gives up looking, which is more common with little schooling, so the numbers are a little below 1; by how much is a judgement."
+  },
+  {
+    "id": "a-life-odds-married",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About one couple in seven in Bucharest lives together unmarried, and such couples part about 2.5 times as often as married ones of the same length and closeness.",
+    "reasoning": "The share is the one behind the yearly rates of parting in the life model, so that the rates and the split use the same people: a quarter under 40 and a tenth over 40. The census of 2011 found fewer [eurostat-census-couples-bucharest-2011]. One share is used at every age, so for couples over 40 the married come out slightly safer than they should. Raw differences between countries run from 1.5 to 6 times [gonalons-pons-gangl-2021] [musick-michelmore-2018] [liefbroer-unions-2006]. Marrying is not taken to be the cause: people who marry differ, which is right for what someone brings along."
+  },
+  {
+    "id": "a-life-odds-closeness",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About one couple in eight often argues, and such a couple parts about three times as often in a year as one that gets on well.",
+    "reasoning": "How many is a judgement between two British figures [relate-argue-2017] [relate-distress-2016], both read in a search extract; none was found for Romania. The risk comes from couples in Norway, asked in pregnancy and followed for three years, by how dissatisfied they were [rosand-dissolution-2014]. Arguing and being dissatisfied are taken as the same thing. Many couples who part did not argue much before, and most who argue stay together."
+  },
+  {
+    "id": "a-life-odds-together",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Under 35 more than half of the couples have lived together for less than five years; from 55 nearly all for fifteen or more. Newer couples part up to 1.8 times as often as those of fifteen years, at the same age.",
+    "reasoning": "No Romanian count of years together was found. The shares come from ages at first marriage [eurostat-marriage-ro] and the rates of parting and meeting that the life model uses. The risk comes from Romanian divorces by length of marriage [eurostat-divorce-duration-ro]. The low and high of each share are for that share alone; they do not add up. Age and length go together so closely that the split between them is a judgement: half to each."
+  },
+  {
+    "id": "a-life-odds-debts",
     "theme": "wealth-inequality",
     "futures": [
       "ai-boom",
       "fractured",
       "managed"
     ],
-    "text": "Placeholder: nobody’s odds differ.",
-    "reasoning": "Only until the research of release 5 is in."
+    "text": "About six people in a hundred have debts besides a home loan that they struggle with, more of them with less schooling. Such debts make parting about 1.3 times as likely.",
+    "reasoning": "Built from the share of borrowers who call their loans a heavy burden [eurostat-loan-burden-ro-2025] and a rough share of borrowers. By schooling nothing was found; the differences follow poverty. British families in arrears split up twice as often [dwp-families-debt-2004], but arrears on credit alone mattered little, and part of the link is that couples in trouble also get into debt. Because debts also begin inside a life, only about a third of the difference is used."
+  },
+  {
+    "id": "a-life-odds-jobless",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "In about one couple in 25 one of the two is out of work and looking. While that lasts the couple is about 1.25 times as likely to part.",
+    "reasoning": "The share comes from unemployment by schooling in the census [eurostat-census-education-2021] and a judgement on who lives with whom. Plant closures, where the job loss is nobody’s doing, raise divorce by 11 to 13% over many years [rege-closure-divorce-2007] [eliason-divorce-2012], most of them years with work again. Couples with someone unemployed part 1.1 to 1.5 times as often in 29 countries [gonalons-pons-gangl-2021], which holds other causes too. The number lies between. It is larger for his job than for hers, above all where men are expected to earn; the game uses one number for both."
+  },
+  {
+    "id": "a-life-odds-separation-education",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "People without a degree part slightly more often than people with one: 1.15 times with high school or a trade, 1.2 times with at most ten classes. It may also be the other way round in Romania.",
+    "reasoning": "Two kinds of evidence disagree. In older cohorts more schooling went with more divorce in Romania [dronkers-education-divorce] (read in a search extract, not at the source). In newer data for 29 countries, Romania included, a degree goes with fewer separations [gonalons-pons-gangl-2021], and in Bucharest at 30 to 39 lone mothers are more common among women with less schooling [eurostat-census-couples-education-2021]. Half of the newer difference is used, and the range includes 1."
+  },
+  {
+    "id": "a-life-odds-school",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Of pupils in Bucharest about 45 in 100 do well at school, 40 so-so and 15 badly; with parents who have a degree 7 in 100 do badly, with parents who have at most ten classes 40.",
+    "reasoning": "What counts as well, so-so or badly is up to the parent who answers. Badly is tied to not passing the exam after eight classes [salvati-exam-2026] [en8-bucharest-2026]; well is a judgement. No results by the parents’ education were found for the city. The spread between the groups is set at about 0.55 of a standard deviation for each step, half as much explained as by the whole social background in the country [pisa-2022-romania]. The exam and PISA figures were read in search extracts, not at the source."
+  },
+  {
+    "id": "a-life-odds-study",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Of children in Bucharest who do well at school about 87 in 100 go on to study, of those who do badly about 19. With the same results, a child of parents without a degree does so 0.55 to 0.8 times as often as one with a parent who has a degree.",
+    "reasoning": "The four numbers were set together, so that with the shares all children give the 65 in 100 of grown.study and no group goes above 100. The country’s own gap by parents is far larger, 85, 26 and 4 in 100 [eurostat-parents-education-2021], but it is about villages too, about degrees and not about starting, and school results are inside it. Studying after a post-secondary school is counted as studying. No follow-up of Romanian pupils by marks and parents was found."
+  },
+  {
+    "id": "a-life-odds-shares",
+    "theme": "health",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "How many people smoke every day, smoked before, or drink a lot at least once a week is taken from Romania as a whole in 2019, by gender and education. Each age from 25 to 74 counts the same.",
+    "reasoning": "The large European health survey asks the same questions in every country; its last round with results for Romania is 2019 [eurostat-ehis-smoking-ro-2019] [eurostat-ehis-former-smokers-ro-2019] [eurostat-ehis-heavy-drinking-ro-2019]. People with at most ten classes are much older than the others, and old people smoke less; averaged over ages they smoke more than people with a degree, while the published total says the opposite. That is why the five age groups are averaged. The published share of former daily smokers is a share of those who do not smoke every day, not of all: only then do the figures for men and women add up to the figure for both, at every age. It is turned into a share of all here. Bucharest is not published. Men in cities drink heavily less often, 16.9 against 20.1% [eurostat-ehis-heavy-drinking-cities-ro-2019]. People say they smoke and drink less than they do, so the high values lie further away than the low ones. Within an education the answers are taken as independent of each other; in life smoking, drinking and low mood go together, so the lives with several of them are rarer here than in reality."
+  },
+  {
+    "id": "a-life-odds-sport-share",
+    "theme": "health",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About 20% of people with a degree, 6% of those with high school or a trade and 2% of those with at most ten classes exercise every week.",
+    "reasoning": "Two surveys are far apart. The European health survey finds that 6.3% of Romanians do sport or exercise in their free time at least once a week [eurostat-ehis-sport-ro-2019]; the Eurobarometer finds 20% [eurobarometer-sport-2022]. The first asks how much sport or exercise people do in a typical week, the second how often they exercise or play sport. Nothing says which one a reader has in mind, so the middle lies halfway in proportion. Only the first has figures by education, and they are used for the differences."
+  },
+  {
+    "id": "a-life-odds-sleep-share",
+    "theme": "health",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About 8% of adults sleep less than six hours, a little more with less schooling.",
+    "reasoning": "No official figure exists. Private Romanian surveys run from 7.6% under six hours to one in five under five hours, by who was asked and how [secom-sleep-2026] [roneuro-sleep-2025]. The lower ones fit the large studies abroad, 6.5% [kocevska-sleep-2021]. The difference by education is that of Italy for six hours or less [italy-sleep-2020]."
+  },
+  {
+    "id": "a-life-odds-mood",
+    "theme": "health",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Having felt low for weeks is taken as rarely or never happy in the last four weeks: 7% of people with a degree, 12% in the middle, 20% with at most ten classes.",
+    "reasoning": "No survey in Romania asks this. Being rarely or never happy [eurostat-happy-ro-2022] and having at least mild signs of depression [eurostat-ehis-depression-severity-ro-2019] give nearly the same shares by education, though they are different surveys. Signs that doctors would count as depression are five to seven times rarer [eurostat-ehis-depression-ro-2019]; Romania reports 4.1% against 7.0% in the EU, and people may not say so to an interviewer. This is an answer about feelings, not an illness and not a diagnosis."
+  },
+  {
+    "id": "a-life-odds-lonely-share",
+    "theme": "health",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About 10% of adults are often lonely: 6% of people with a degree, 9% in the middle, 15% with at most ten classes.",
+    "reasoning": "The surveys disagree on the level: 14 to 16% for Romania in an online survey [jrc-loneliness-map-2022], over 10% in 2016 [eqls-loneliness-2019], and 6.2% on average in Europe in the official survey of 2022, whose figure for Romania could not be read [eusilc-2022-modules]. The difference by education is that of people who feel left out of society, which is published for Romania [eurostat-left-out-ro-2022]. Feeling left out is not the same as being lonely."
+  },
+  {
+    "id": "a-life-odds-childhood",
+    "theme": "health",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About a quarter of adults grew up with too little money: 4% of people with a degree, 20% in the middle, 58% with at most ten classes. Once education is counted, it adds about 10% to the risk of a long-lasting illness.",
+    "reasoning": "The share is worked out, not published: the European survey asks about the financial situation at home at about 14, but shows only how poor people are today by their answer [eurostat-childhood-poverty-ro-2023]. The difference by education is that of people who could not get basic school things [eurostat-childhood-school-ro-2023]. Most of what a poor childhood does to health runs through less schooling, worse jobs and habits, and those are counted elsewhere. What is left differs between studies: something for women and nothing for men in Europe [landos-childhood-2019], one sign out of several in China [china-childhood-2017]. All three studies were read in the abstract only. It is one of the weakest numbers here."
+  },
+  {
+    "id": "a-life-odds-ill",
+    "theme": "health",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Each habit or circumstance raises or lowers the yearly risk of a long-lasting illness by the same proportion at every age, with the others already taken into account.",
+    "reasoning": "The studies follow people for four to twenty-five years and count new limits in daily life [whitehall-behaviours-2016] [dijon-behaviours-2013] [charls-mood-disability-2022] or new diseases [whitehall-sleep-2022]. Most were done from 50 up, in other countries; under 45 nothing was found, and few fall ill there in any case. Limits are milder in our question than in most studies, so the true ratios may be nearer to 1. Odds are turned into risks where limits are common. The risks are multiplied; in Dijon three bad habits together gave 2.53 times the risk, close to the 2.7 of the three multiplied [dijon-behaviours-2013]. Whether that holds for low mood, debts, sleep and childhood on top is not known, so the least favourable lives may come out too bad. The game uses the answer given at the start for all the years, as the studies do; people change. A low mood, short sleep and debt can also be early signs of an illness nobody has noticed yet, so the middle values lie below the plain results. Read in the abstract only: [dijon-behaviours-2013], [tak-activity-2013], [charls-mood-disability-2022], [us-mood-disability-2009], [finland-debt-disease-2016]. These are differences between groups, not what would happen to one person who changes."
+  },
+  {
+    "id": "a-life-odds-die",
+    "theme": "health",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Smoking, heavy drinking, exercise and loneliness change the risk of dying in a year beyond what they do through long-lasting illness.",
+    "reasoning": "In the game a person who is ill already dies more often, 2.5 times under 65 and 1.8 times from 65. Someone who smokes falls ill more often, so part of the extra deaths of smokers is there already. That part is worked out with the game's own rates of illness and death: over the deaths from 30 to 85, people with 1.4 times the illness die 1.06 times as often, with 1.15 times 1.03, with 0.7 times 0.93. The ratio from the studies is divided by it. The ratios are kept the same at all ages; at the oldest ages they are probably smaller. Read in the abstract only: [chances-smoking-2015], [spain-binge-2024], [zhao-alcohol-2023], [loneliness-meta-2023], [ukbiobank-loneliness-2017]."
+  },
+  {
+    "id": "a-life-odds-education",
+    "theme": "health",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "A university degree goes with fewer illnesses and a longer life than habits explain. Compared with it, people with at most ten classes have 1.75 times the yearly risk of a long-lasting illness and 1.4 times the risk of dying, and people with high school or a trade 1.5 times and the same.",
+    "reasoning": "Education stands for income, work, housing and care here; none of them is counted on its own. The numbers are what is left of the published difference after the other answers in this list. For illness the difference comes from Romania [eurostat-limits-education-ro-2025]. For deaths Romania's own figures are weak [eurostat-life-expectancy-education-2017]: deaths and people come from two sources that are not joined person by person, the gap for men halved from 2013 to 2014, which real deaths hardly do, and from 65 up people with little schooling seem to live longer than those with a degree, by 1.4 years in 2017. Bulgaria, Croatia, Estonia, Hungary, Poland, Slovakia and Slovenia show a gap about 1.6 times as large; some of their figures may have the same weakness, which can also make the gap too large. The middle is halfway. Because the deaths start from the published gap, a life expectancy by education close to it is no proof that the numbers are right. The gap differs a lot between men and women and one number serves both, so it comes out too large for women: with these numbers and Romania's mix of education the degree brings about 7 more years at 30 for men and 5 for women, against 7.3 and 1.9 published on average from 2007 to 2017."
+  },
+  {
+    "id": "a-life-odds-sport",
+    "theme": "health",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "People who already exercise every week have 0.7 times the risk of a long-lasting illness. Someone who starts in the game gets only the effect that trials find, 11% less.",
+    "reasoning": "The first number describes a group: people who exercise are also those who can, and who look after themselves in other ways [whitehall-behaviours-2016] [tak-activity-2013]. It holds for whoever says at the start that they exercise. The second number, act.sport.illness, is what starting does by itself, and is used only when a person decides to start. Both never count for the same person: the 0.7 already holds the 0.89. For deaths the start counts as well (0.8); a decision to exercise changes them only through illness, because trials find almost no effect on deaths [ballin-2021]."
+  },
+  {
+    "id": "a-life-family-help",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Family and friends who can be counted on give about 1,000 euros in a year in which costs exceed income and savings are gone; one in ten gives less than 300, one in ten more than 4,000.",
+    "reasoning": "Nobody measures this for Romania, so an ordinary year is raised by what a job loss adds in the US [ymm-family-money-2025] [mcgarry-family-money-2012]. The survey is online and only of people of 18 to 35, and it is not clear whether the 22% who get over 1,000 euros are a share of all or of those helped; the second would make the ordinary year smaller. Older people have fewer parents to ask but more grown children. Help in kind (food, a room, looking after children) is left out. What people say they could get in an emergency [hfcs-2023-tables] sets the upper end; what they do get is usually much less."
+  },
+  {
+    "id": "a-life-world-drift",
+    "theme": "driver",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "The real course of the world becomes clear step by step. By 2040 most drawn worlds have come close to one of the three written futures; about 8 in 100 still lie well between them.",
+    "reasoning": "Chosen so that drawn worlds lie as far apart as past forecasts were wrong. Steady growth stands for the forecast [ameco-autumn-2026]: the IMF's five-year forecasts miss about 84% as much as that [cgd-growth-2050], and for up to half of the countries they do no better than it [imf-forecast-errors-2021]. The smaller figure for past errors uses each country's own average over the whole period, which nobody knew beforehand; the larger one uses the ten years before. Growth over 14 years here differs by about 1 point a year (13.6% / 14), against 0.84 to 1.27 in expert surveys and long series [christensen-growth-2018]. Drawn worlds are still too alike in three ways. In the first two years the written futures hardly differ (GDP per person 1.8% apart in 2027, against 2.8% in the past). Unemployment differs by 19% of its level in 2031 and 26% in 2036; it moved by 24% in Romania over both 5 and 10 years, and by almost 60% in the Bucharest region over both [eurostat-regional-unemployment-2025], because no written future takes the city above 4.8% or below 2.9%, while it was at 8.0% in 2013 and 1.8% in 2025. And no world can leave the range of the three futures except through a shock. Energy prices differ by 22% in 2036, as in EU countries over ten years (22%) and more than in Romania (9%) [eurostat-energy-prices-2025]. Low: 0.5, below past errors at every distance. High: 1.5, where nine in ten worlds follow one written future from about 2032. IMF and CGD papers were read in a search extract."
+  },
+  {
+    "id": "a-life-recession",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Recessions come as often, as deep and as long as in Romania and the EU since the 1970s. All have the same size, begin in any year with the same chance and fade by half in seven years, for unemployment and for GDP per person.",
+    "reasoning": "Counted in yearly figures for 28 countries [ameco-autumn-2026]; the years of leaving communism before 1995 are left out for new members (1994 for Romania). The effect is measured against years without a recession in the same country, with the growth of the two years before and the last change in the series held equal. Two simplifications matter. Unemployment climbs for two years and then stays high, while the game starts at the top and fades. And one half-life serves both series, though GDP per person hardly comes back. The written futures contain recessions of their own (Fractured World in 2027 and 2031); their average is not counted twice, but a world close to that future can have both. With 9.5% a year, GDP per person falls by more than 0.5% in 13.5% of the years in drawn worlds, against 13.2% in EU countries and 15.6% in Romania. 25 of the 118 recessions began in 2020, so an epidemic drawn on its own would need a lower rate here, about 7.8%. The link between energy crises and recessions is left out."
+  },
+  {
+    "id": "a-life-energy-crisis",
+    "theme": "energy",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Energy crises come as often as in EU countries since 1997, raise household bills by 20% above inflation at once, and are half gone after six years. Caps and subsidies like those of 2021 to 2025 are part of the figure.",
+    "reasoning": "Counted in consumer prices for electricity, gas, heating and other fuels, divided by all prices [eurostat-energy-prices-2025]. One in three of the counted cases is 2021 or 2022, and in small or newly freed markets a rise can come from ending a fixed price, as in Romania in 2002, 2018 and July 2025, not from a crisis. Yearly household prices before 1996 were not found, so 1973 and 1979 only confirm how often. The oil shock of 2026 is already in the starting year, so it is not drawn. The written futures hold their own price rises (Fractured World: +21% in 2027 and +44% in 2031); their average is not counted twice."
   }
 ]

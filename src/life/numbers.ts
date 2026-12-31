@@ -331,7 +331,7 @@ export const LIFE_NUMBERS = {
   'support.given': ppl('€ a year', 'What family and friends give in a bad year to someone who can count on them'),
 
   // ---------------------------------------------------------------- the world drawn for each life
-  'world.drift': avg('times', 'How far a world moves in a year between the written futures: the typical change in the odds of one future against another'),
+  'world.drift': avg('steps', 'How far a world typically moves in a year between the written futures (0.7 steps = the odds of one future against another double or halve)'),
   'world.recessionRate': avg(YEARLY, 'Chance that a recession begins'),
   'world.recessionUnemployment': avg('%', 'Rise in unemployment in the first year of a recession, as a share of its level'),
   'world.recessionGdp': avg('%', 'Fall in GDP per person in the first year of a recession, compared with where it would have been'),

@@ -1,23 +1,18 @@
-/* The three futures as bands, sized by likelihood like the simulation's first page, and a way to let chance pick. */
+/* The world of the life: drawn, because nobody knows which one comes, or one of the three written futures, as bands sized by likelihood. */
 import { useState, type CSSProperties, type RefObject } from 'react';
 import { assumptionReasoning } from '../../data/query';
-import type { FutureId, SimulationData } from '../../data/schema';
+import type { SimulationData } from '../../data/schema';
+import type { WorldId } from '../../life/types';
 import { ConfidenceChip } from '../ConfidenceChip';
 import { useIsPhone } from '../media';
 import { futureTone } from '../tone';
 import '../SimEntry.css';
 
-/** A future drawn by the likelihoods. */
-export function drawFuture(futures: SimulationData['manifest']['futures'], random: () => number = Math.random): FutureId {
-  let at = random() * futures.reduce((sum, f) => sum + f.likelihood.percent, 0);
-  return (futures.find((f) => (at -= f.likelihood.percent) < 0) ?? futures[futures.length - 1]).id;
-}
-
 type Props = {
   sim: SimulationData;
   heading: RefObject<HTMLHeadingElement>;
   onBack: () => void;
-  onChoose: (future: FutureId) => void;
+  onChoose: (future: WorldId) => void;
 };
 
 export function FutureChoice({ sim, heading, onBack, onChoose }: Props) {
@@ -25,6 +20,7 @@ export function FutureChoice({ sim, heading, onBack, onChoose }: Props) {
   const [why, setWhy] = useState(false);
   const futures = sim.manifest.futures;
   const reasons = [...new Set(futures.map((f) => f.likelihood.assumption))];
+  const odds = futures.map((f) => `${f.shortTitle} ${f.likelihood.percent}%`);
   return (
     <main className="create create--futures">
       <div className="create__bar">
@@ -36,6 +32,15 @@ export function FutureChoice({ sim, heading, onBack, onChoose }: Props) {
         Choose your future
       </h1>
       <p className="create__hint">The same life meets a different world in each one.</p>
+      <button type="button" className="create__option create__unknown" aria-labelledby="unknown-title" aria-describedby="unknown-text" onClick={(e) => e.detail <= 1 && onChoose('drawn')}>
+        <span className="create__unknown-title" id="unknown-title">Nobody knows</span>{' '}
+        <span className="create__unknown-text" id="unknown-text">
+          The world is drawn for this life. It starts as a mix of the three futures below, by how likely each one is: {odds.slice(0, -1).join(', ')} and {odds[odds.length - 1]}.
+          Every year it moves, mostly by chance, and a recession or an energy crisis can come. Over the years most worlds come close to one of the three. Which one, you see only as you live it.
+        </span>
+      </button>
+      <h2 className="create__compare">To compare</h2>
+      <p className="create__hint">Three futures written from 2026 to 2040. Nothing in the world is left to chance in them, only your own luck.</p>
       <div className="create__likely">
         <span>How likely each one is</span>
         <ConfidenceChip confidence={futures[0].likelihood.confidence} />
@@ -58,11 +63,6 @@ export function FutureChoice({ sim, heading, onBack, onChoose }: Props) {
           </li>
         ))}
       </ul>
-      <button type="button" className="create__option create__option--centre create__chance"
-        onClick={(e) => e.detail <= 1 && onChoose(drawFuture(futures))}>
-        Let chance decide
-      </button>
-      <p className="create__note">Chance follows the likelihoods.</p>
       <button type="button" className="create__link" aria-expanded={why} aria-controls="create-why" onClick={() => setWhy(!why)}>
         Why these likelihoods?
       </button>

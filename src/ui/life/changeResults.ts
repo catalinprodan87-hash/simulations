@@ -1,10 +1,10 @@
 /* Asks the lives client and hands the answer to a card, never one that belongs to another year or person. */
 import { useEffect, useRef, useState } from 'react';
-import type { FutureId, Year } from '../../data/schema';
+import type { Year } from '../../data/schema';
 import { beforeYear } from '../../life/choices';
 import type { LivesClient, TriedAction } from '../../life/livesClient';
 import type { ActionId } from '../../life/numbers';
-import type { Choices, Life, Suggestion } from '../../life/types';
+import type { Choices, Life, Suggestion, WorldId } from '../../life/types';
 
 export type Asked = { client: LivesClient; life: Life; choices: Choices; year: Year };
 /** undefined while waiting. */
@@ -53,9 +53,9 @@ function useAnswer<T>(key: string | null, client: LivesClient | undefined, ask: 
 export type Found = ReturnType<typeof useSuggestions>;
 
 /** `stands`: the year stands still. While years are playing, or an earlier one is looked at, the 100 lives are left alone. */
-export const useSuggestions = ({ client, ...asked }: Omit<Asked, 'client'> & { client?: LivesClient }, future: FutureId, stands = true) =>
+export const useSuggestions = ({ client, ...asked }: Omit<Asked, 'client'> & { client?: LivesClient }, future: WorldId, stands = true) =>
   useAnswer<Suggestion[]>(stands ? questionKey(asked, future) : null, client, (c) => c.suggest(future, asked.life, asked.choices, asked.year), SETTLE_MS);
 
 /** One action over the 100 lives; nothing is asked before `open`. */
-export const useTried = (asked: Asked, future: FutureId, action: ActionId, open = true) =>
+export const useTried = (asked: Asked, future: WorldId, action: ActionId, open = true) =>
   useAnswer<TriedAction>(open ? questionKey(asked, future, action) : null, asked.client, (c) => c.tryIn(future, asked.life, asked.choices, asked.year, action));

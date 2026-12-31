@@ -128,7 +128,7 @@ test('with the keyboard only, from the entry page to 2027', async ({ page }) => 
   await expect(page.getByRole('heading', { level: 1, name: 'What matters most to you?' })).toBeFocused();
   await tabTo(page, /^Choose your future/);
   await page.keyboard.press('Enter');
-  await tabTo(page, /Managed/);
+  await tabTo(page, /^Managed Transition/);
   await page.keyboard.press('Enter');
   await expect(year(page)).toBeFocused();
   await expect(year(page)).toHaveText('2026, Managed Transition');

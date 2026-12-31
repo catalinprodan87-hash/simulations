@@ -1,6 +1,6 @@
-/* The colours of the model town. One family per future (by tone, as everywhere in the app) for day, and one for night:
+/* The colours of the model town. One family per future (by tone, as everywhere in the app; 0 is the grey of a drawn world) for day, and one for night:
    the app's dark mode shows the town after dark. Yellow is only ever "you". */
-import type { Tone } from '../ui/tone';
+import type { LifeTone } from '../ui/tone';
 
 export const YOU = '#ffb21a';
 export const YOU_WALL = '#ffcf70';
@@ -36,7 +36,11 @@ type Pair = { day: Look; night: Look };
 const day = { lamp: '#ffe3a3', outline: INK, sun: '#fff0db', sunPower: 2.3, skyPower: 1.75, glow: 0.3 };
 const night = { lamp: '#ffd488', outline: '#ecebf7', sun: '#aab4ff', sunPower: 0.95, skyPower: 1.25, glow: 1.15 };
 
-export const LOOKS: Record<Tone, Pair> = {
+export const LOOKS: Record<LifeTone, Pair> = {
+  0: {
+    day: { ...day, sky: '#d9d8e2', ground: '#e9e8ec', green: '#cdd8cd', water: '#a6b4c6', road: '#ffffff', wall: '#f8f7f9', roof: '#cfccd8', pane: '#aeabbd', tree: '#869f8b', figure: '#757189', strong: '#5d5a6b', pale: '#b9b5c6', shade: '#c0becb' },
+    night: { ...night, sky: '#1c1b2b', ground: '#302f41', green: '#33413d', water: '#263850', road: '#4c4a60', wall: '#64617c', roof: '#76728d', pane: '#413f56', tree: '#4a6757', figure: '#b0acc4', strong: '#918dac', pale: '#c0bcd4', shade: '#2c2a3d' },
+  },
   1: {
     day: { ...day, sky: '#cfd3fb', ground: '#e4e4f7', green: '#c5d3dd', water: '#98a1ee', road: '#ffffff', wall: '#f5f5ff', roof: '#cbcdf0', pane: '#a9acd6', tree: '#7d9fa6', figure: '#6f72ad', strong: '#4246d8', pale: '#aeb1f3', shade: '#b9bbe6' },
     night: { ...night, sky: '#1b1a42', ground: '#2b2a5c', green: '#2a3a5e', water: '#1d2a72', road: '#45447f', wall: '#5a5a9a', roof: '#6a6ab0', pane: '#3a3970', tree: '#3f6272', figure: '#a3a6e0', strong: '#7276ff', pale: '#a9acff', shade: '#2a2960' },

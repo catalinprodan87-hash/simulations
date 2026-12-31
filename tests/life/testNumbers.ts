@@ -91,6 +91,11 @@ export const testSim = {
   futures: Object.fromEntries(FUTURE_IDS.map((f) => [f, { indicators: series(f), headlines: [], characters: [], populationMix: [] }])),
 } as unknown as SimulationData;
 
+/** The same with how likely each future is, which a drawn world needs. */
+const LIKELY: Record<FutureId, number> = { 'ai-boom': 40, fractured: 35, managed: 25 };
+export const drawnSim = { ...testSim, manifest: { futures: FUTURE_IDS.map((id) => ({ id, title: id, likelihood: { percent: LIKELY[id], assumption: 'a' } })) } } as unknown as SimulationData;
+export const drawnContext = (over: Partial<Record<LifeNumberId, Override>> = {}): LifeContext => lifeContext(drawnSim, testLifeData(over), 'drawn');
+
 export const testContext = (future: FutureId, over: Partial<Record<LifeNumberId, Override>> = {}, dropped: ActionId[] = []): LifeContext =>
   lifeContext(testSim, testLifeData(over, dropped), future);
 

@@ -5,14 +5,16 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadCity } from '../../data/load';
-import { FIRST_YEAR, LAST_YEAR, type City, type Year } from '../../data/schema';
+import { FIRST_YEAR, FUTURE_IDS, LAST_YEAR, type City, type Year } from '../../data/schema';
 import { optionsIn } from '../../life/actions';
 import { beforeYear } from '../../life/choices';
 import { PLACE_NAMES, moveId, type MoveId, type PlaceId } from '../../life/numbers';
 import type { LifeView } from '../../life/types';
 import { eur, plain } from '../../life/words';
+import { cityTold } from '../../life/worldNews';
 import { CityMap } from '../../scene/CityMap';
 import { Sheet } from '../Sheet';
+import type { LifeTone } from '../tone';
 import { WhereButton } from './Events';
 import type { ScreenProps } from './Game';
 import { homeWithout } from './lifeWords';
@@ -29,8 +31,8 @@ export function CityWay({ view, without, onCity }: { view: LifeView; without: Li
   );
 }
 
-type Props = Pick<ScreenProps, 'simId' | 'contexts' | 'life' | 'future' | 'session' | 'onWhere'> & {
-  tone: 1 | 2 | 3;
+type Props = Pick<ScreenProps, 'simId' | 'contexts' | 'life' | 'future' | 'drawn' | 'session' | 'onWhere'> & {
+  tone: LifeTone;
   year: Year;
   view: LifeView;
   withoutPlace?: PlaceId;
@@ -41,7 +43,7 @@ type Props = Pick<ScreenProps, 'simId' | 'contexts' | 'life' | 'future' | 'sessi
 };
 
 export function CityView(props: Props) {
-  const { simId, future, tone, year, view, withoutPlace, onClose } = props;
+  const { simId, future, drawn, tone, year, view, withoutPlace, onClose } = props;
   const [city, setCity] = useState<City>();
   const [failed, setFailed] = useState(false);
   const [tries, setTries] = useState(0);
@@ -60,6 +62,9 @@ export function CityView(props: Props) {
     };
   }, [simId, tries]);
 
+  // In a drawn world each line opens in the year its news was told; the map then finds it in any future.
+  const map = useMemo(() => city && (drawn ? cityTold(city, drawn.told) : city), [city, drawn]);
+
   const [place, setPlace] = useState<PlaceId>();
   const box = useRef<HTMLDivElement>(null);
   /** What was tapped: going back to the map goes back to it. */
@@ -75,11 +80,11 @@ export function CityView(props: Props) {
   return (
     <Sheet title={`Bucharest in ${year}`} onClose={onClose}>
       <div className="cityview" ref={box} tabIndex={-1}>
-        {city ? (
+        {map ? (
           <div hidden={place !== undefined}>
             <p className="cityview__how">Press a neighbourhood for its numbers.</p>
             <CityMap
-              city={city} year={year} future={future} tone={tone} home={view.home.place} abroad={view.abroad} without={withoutPlace}
+              city={map} year={year} future={future === 'drawn' ? FUTURE_IDS[0] : future} tone={tone} home={view.home.place} abroad={view.abroad} without={withoutPlace}
               onPlace={(p) => {
                 from.current = document.activeElement as HTMLElement | null;
                 setPlace(p);

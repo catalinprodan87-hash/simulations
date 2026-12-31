@@ -4,12 +4,12 @@
  * 'broken', never half a life. Nothing here throws when storage is blocked or full.
  */
 import { z } from 'zod';
-import { FIRST_YEAR, FUTURE_IDS, LAST_YEAR, type FutureId } from '../data/years';
+import { FIRST_YEAR, FUTURE_IDS, LAST_YEAR } from '../data/years';
 import { START_LEVELS } from './factors';
 import { ACTION_IDS, PLACE_IDS } from './numbers';
 import { MAX_WISH } from './readWish';
 import type { LifeSession } from './session';
-import { GENDERS, MATTERS, MAX_MATTERS, SAVE_PLANS, TENURES, WORKS, WORK_KINDS, type LifeContext } from './types';
+import { GENDERS, MATTERS, MAX_MATTERS, SAVE_PLANS, TENURES, WORKS, WORK_KINDS, type LifeContext, type WorldId } from './types';
 
 const key = (simId: string) => `simulations.life.${simId}`;
 
@@ -73,8 +73,11 @@ const SavedSchema = z
       character,
       /** Left out by whoever made none, and in lives saved before there were plans. */
       plans: z.record(yearKey, z.union([z.literal(SAVE_PLANS), z.literal('usual')])).optional(),
+      /** The luck of a drawn world, where it is not that of the seed. */
+      world: z.string().min(1).max(100).optional(),
     }),
-    future: z.enum(FUTURE_IDS),
+    /** A written future, or a drawn world. */
+    future: z.enum([...FUTURE_IDS, 'drawn']),
     year: z.number().int().min(FIRST_YEAR).max(LAST_YEAR),
     stage: z.enum(['year', 'end']),
     choices: z.record(yearKey, z.enum(ACTION_IDS)),
@@ -95,12 +98,12 @@ export const isSaving = (simId: string): boolean => saving.has(simId);
 export const keepSaving = (simId: string): void => void saving.set(simId, stored(simId));
 export const stopSaving = (simId: string): void => void saving.delete(simId);
 
-/** The fingerprint of each future's numbers, told by the screen that has loaded them. */
+/** The fingerprint of the numbers of each future and of the drawn worlds, told by the screen that has loaded them. */
 const printed = new Map<string, string>();
-export function rememberNumbers(simId: string, contexts: Record<FutureId, LifeContext>): void {
-  for (const f of FUTURE_IDS) printed.set(`${simId}/${f}`, fingerprint(contexts[f]));
+export function rememberNumbers(simId: string, contexts: Partial<Record<WorldId, LifeContext>>): void {
+  for (const [f, ctx] of Object.entries(contexts)) printed.set(`${simId}/${f}`, fingerprint(ctx));
 }
-export const numbersOf = (simId: string, future: FutureId): string | undefined => printed.get(`${simId}/${future}`);
+export const numbersOf = (simId: string, future: WorldId): string | undefined => printed.get(`${simId}/${future}`);
 
 /**
  * Raise it when the rules in engine/ change what a life comes to with the same numbers, so that a saved life says that
@@ -109,12 +112,13 @@ export const numbersOf = (simId: string, future: FutureId): string | undefined =
 export const MODEL = 5;
 
 /** Short, and the same for the same numbers and rules: the values the model reads, not the words about them. */
-export function fingerprint({ numbers, dropped, world }: LifeContext): string {
+export function fingerprint({ numbers, dropped, world, drawn }: LifeContext): string {
   const text = JSON.stringify([
     MODEL,
     Object.entries(numbers).map(([id, n]) => `${id} ${n.low} ${n.mid} ${n.high}`).sort(),
     [...dropped].sort(),
     world,
+    ...(drawn ? [drawn] : []),
   ]);
   let h = 0x811c9dc5;
   for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);

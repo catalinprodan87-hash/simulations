@@ -5,6 +5,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { readSaved } from '../life/saved';
 import { forgetLife, lifeInProgress, openSaved, useSession } from '../life/session';
+import { worldName } from './worldName';
 import { LAST_YEAR, type FutureId } from '../data/years';
 import { AskSheet } from './AskSheet';
 import './SavedLife.css';
@@ -47,7 +48,7 @@ export function SavedLife({ simId, futures, onOpened }: Props) {
         <>
           <button type="button" className="saved__go" aria-describedby={`${id}-where`} onClick={go}>Go on with your saved life</button>
           <p id={`${id}-where`}>
-            {saved.year === LAST_YEAR ? 'You reached' : 'You are in'} {saved.year}, in {futures.find((f) => f.id === saved.future)?.title ?? saved.future}.
+            {saved.year === LAST_YEAR ? 'You reached' : 'You are in'} {saved.year}, in {worldName(futures, saved.future)}.
           </p>
           {Object.keys(session.draft).length > 0 && <p>Going on with it drops the answers you have given for a new life.</p>}
         </>

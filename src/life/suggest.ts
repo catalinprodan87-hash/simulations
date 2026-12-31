@@ -1,9 +1,9 @@
 /* The suggestions of a year: every possible action tried on the 100 lives, and the ones that help most often. */
-import type { FutureId, Year } from '../data/schema';
+import type { Year } from '../data/schema';
 import { optionsIn } from './actions';
 import { andIf, hundred, tryAction } from './engine';
 import { isMove, type ActionId } from './numbers';
-import type { AndIf, Character, Choices, Life, LifeContext, Suggestion } from './types';
+import type { AndIf, Character, Choices, Life, LifeContext, Suggestion, WorldId } from './types';
 
 export const MOST_SUGGESTIONS = 3;
 /** How many more of the 100 lives a change must help than hurt: with only 100 lives, a smaller gap says little. */
@@ -35,9 +35,9 @@ export function suggest(life: Life, ctx: LifeContext, choices: Choices, year: Ye
 
 /** One piece of work for the lives client, small enough to do between two frames: one action, one "and if?", or the 100 lives. */
 export type Question =
-  | { kind: 'try'; future: FutureId; life: Life; choices: Choices; year: Year; action: ActionId }
-  | { kind: 'andIf'; future: FutureId; life: Life; choices: Choices; now: Year; q: AndIf }
-  | { kind: 'hundred'; future: FutureId; character: Character };
+  | { kind: 'try'; future: WorldId; life: Life; choices: Choices; year: Year; action: ActionId }
+  | { kind: 'andIf'; future: WorldId; life: Life; choices: Choices; now: Year; q: AndIf }
+  | { kind: 'hundred'; future: WorldId; character: Character };
 
 /** The same calculation in the worker and in the page. */
 export const answer = (q: Question, ctx: LifeContext) =>

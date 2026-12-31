@@ -189,7 +189,7 @@ describe('CityMap', () => {
   });
   it('names the news behind every opening until this year', () => {
     show({ year: 2037 });
-    const news = within(screen.getByRole('list', { name: 'Opened since 2026, as in the news of this future' })).getAllByRole('listitem').map((l) => l.textContent);
+    const news = within(screen.getByRole('list', { name: 'Opened since 2026, as in the news of this world' })).getAllByRole('listitem').map((l) => l.textContent);
     expect(news).toEqual([
       '2033 M6 metro line to Otopeni airport opens',
       '2036 M5 metro reaches Piața Iancului and M4 reaches Eroii Revoluției',

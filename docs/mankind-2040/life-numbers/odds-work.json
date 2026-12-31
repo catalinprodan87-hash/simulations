@@ -2,252 +2,421 @@
   "numbers": [
     {
       "id": "share.education.middle.under35",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 41,
+      "mid": 45,
+      "high": 53,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-odds-education",
+      "note": "High school, a trade or a post-secondary school (ISCED 3 and 4). Bucharest-Ilfov. Census 2021, 20 to 34: 47.8% degree, 41.2% middle, 11.0% low (source eurostat-census-education-2021): the low value. Labour force survey, average 2023 to 2025: 44.7% at 25-34 and 74% at 20-24, where most degrees are still to come (source eurostat-education-bucharest-2025): about 53% for both together, the high value. Middle: nearer the census, which counts everybody."
     },
     {
       "id": "share.education.middle.35to54",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 42,
+      "mid": 47,
+      "high": 54,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-odds-education",
+      "note": "Bucharest-Ilfov. Census 2021, 35 to 54: 49.9% degree, 41.7% middle, 8.3% low (source eurostat-census-education-2021): the low value. Labour force survey, 25 to 64, average 2023 to 2025: 53.1% middle, 6.8% low, 40.1% degree (source eurostat-education-bucharest-2025): the high value. The two disagree on degrees by about ten points; middle: halfway."
     },
     {
       "id": "share.education.middle.55plus",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 51,
+      "mid": 54,
+      "high": 59,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-odds-education",
+      "note": "Bucharest-Ilfov. Census 2021, 55 and over, the oldest included: 26.5% degree, 51.6% middle, 22.0% low (source eurostat-census-education-2021). At 55 to 74 the middle is 55.8%. The labour force survey finds fewer degrees than the census at 25 to 64 (source eurostat-education-bucharest-2025), so the middle value is a little higher."
     },
     {
       "id": "share.education.low.under35",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 6,
+      "mid": 9,
+      "high": 11,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-odds-education",
+      "note": "At most ten classes (ISCED 0 to 2). Bucharest-Ilfov. Census 2021, 20 to 34: 11.0% (source eurostat-census-education-2021). Labour force survey, average 2023 to 2025, 25 to 34: 6.4% (source eurostat-education-bucharest-2025). Middle: halfway."
     },
     {
       "id": "share.education.low.35to54",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 6,
+      "mid": 7.5,
+      "high": 8.5,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-odds-education",
+      "note": "Bucharest-Ilfov. Census 2021, 35 to 54: 8.3% (source eurostat-census-education-2021). Labour force survey, 25 to 64, average 2023 to 2025: 6.8% (source eurostat-education-bucharest-2025). Middle: halfway."
     },
     {
       "id": "share.education.low.55plus",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 17,
+      "mid": 21,
+      "high": 22,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-odds-education",
+      "note": "Bucharest-Ilfov, census 2021: 22.0% at 55 and over, 17.2% at 55 to 74 (source eurostat-census-education-2021). People with a job at that age have it less often, 9.2%, so for losing a job the group of 55 and over is taken a little too close to those with few classes."
     },
     {
       "id": "share.contract.temporary.high",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 0.2,
+      "mid": 0.4,
+      "high": 1.5,
+      "confidence": "estimate",
+      "source": "eurostat-temporary-education-ro-2025",
+      "assumption": "a-life-odds-contract",
+      "note": "Romania, average 2023 to 2025, 20 to 64: 0.6% of employees with a degree (source eurostat-temporary-education-ro-2025); in the cities 0.4% of all employees against 2.0% in the country. Low: a third of the country’s figure. High: the survey may miss short contracts; no count by the labour inspection could be opened."
     },
     {
       "id": "share.contract.temporary.middle",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 0.5,
+      "mid": 0.8,
+      "high": 3,
+      "confidence": "estimate",
+      "source": "eurostat-temporary-education-ro-2025",
+      "assumption": "a-life-odds-contract",
+      "note": "Romania, average 2023 to 2025, 20 to 64: 2.1% of employees; in the cities 0.6% in 2023, the last year with a figure (source eurostat-temporary-education-ro-2025). A little above it, because the small sample hides later years. High: above the country’s figure, for contracts the survey misses."
     },
     {
       "id": "share.contract.temporary.low",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 1.5,
+      "mid": 3,
+      "high": 7,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-temporary-education-ro-2025",
+      "assumption": "a-life-odds-contract",
+      "note": "Romania, average 2023 to 2025, 20 to 64: 5.6% of employees, 7.3% in 2023; the cities have no figure for this group (source eurostat-temporary-education-ro-2025). In the cities temporary work is a fifth to a quarter as common as in the country; for this group about half is taken, a judgement, because building and cleaning jobs are there too."
     },
     {
       "id": "share.contract.self.high",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 5,
+      "mid": 6.5,
+      "high": 9,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-self-education-ro-2025",
+      "assumption": "a-life-odds-contract",
+      "note": "Works for themselves: 5.6% of people with a degree in Romania, average 2023 to 2025 (source eurostat-self-education-ro-2025), few of them farmers, so the same is taken here; all education groups together are 4.6% in Bucharest-Ilfov (source eurostat-status-bucharest-2025). Without a contract: about 2% of work in towns (source geofactbook-informal-urban-2024), half of it added here. High: more hidden work; estimates from other methods are ten times larger for private firms (source ela-undeclared-ro-2023). Read in a search extract, not at the source: (source geofactbook-informal-urban-2024), (source ela-undeclared-ro-2023)."
     },
     {
       "id": "share.contract.self.middle",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 3.5,
+      "mid": 6,
+      "high": 12,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-status-bucharest-2025",
+      "assumption": "a-life-odds-contract",
+      "note": "Works for themselves: about 3.5%, so that the three groups together give the 4.6% of Bucharest-Ilfov (source eurostat-status-bucharest-2025); in the country it is 9.1% (source eurostat-self-education-ro-2025), with many farmers. Without a contract: about 2% of work in towns (source geofactbook-informal-urban-2024), a little more is added here. High: hidden work is far more common by other methods, 21.7% of work in private firms (source ela-undeclared-ro-2023). Read in a search extract, not at the source: (source geofactbook-informal-urban-2024), (source ela-undeclared-ro-2023)."
     },
     {
       "id": "share.contract.self.low",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 8,
+      "mid": 16,
+      "high": 30,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-self-education-ro-2025",
+      "assumption": "a-life-odds-contract",
+      "note": "Works for themselves: about 8% here, a quarter of the 32% in the country, average 2023 to 2025 (source eurostat-self-education-ro-2025), because most of those are farmers; this fits the 4.6% for all in Bucharest-Ilfov (source eurostat-status-bucharest-2025). Without a contract: as much again, a judgement; hidden work is most common in jobs that need no diploma, and only about 2% of town work is counted as such (source geofactbook-informal-urban-2024). High: the country’s figure. Read in a search extract, not at the source: (source geofactbook-informal-urban-2024)."
     },
     {
       "id": "share.tenure.1to4.under35",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 40,
+      "mid": 45,
+      "high": 52,
+      "confidence": "estimate",
+      "source": "eurostat-tenure-young-ro-2024",
+      "assumption": "a-life-odds-tenure",
+      "note": "Romania 2024, 20 to 34 with at least high school: 42.2% (source eurostat-tenure-young-ro-2024); in Bucharest-Ilfov at 15 to 24, average 2023 to 2025, about 66% (source eurostat-tenure-bucharest-2025). Weighted by people at work: about 45."
     },
     {
       "id": "share.tenure.1to4.35to54",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 12,
+      "mid": 15,
+      "high": 19,
+      "confidence": "estimate",
+      "source": "eurostat-tenure-bucharest-2025",
+      "assumption": "a-life-odds-tenure",
+      "note": "What is left. Bucharest-Ilfov, all ages, average 2023 to 2025: 22.1% have been one to four years in the job (source eurostat-tenure-bucharest-2025). With 27% of workers under 35 at 45% and 14% from 55 at 9%, the 59% between have (22.1 - 12.2 - 1.3) / 0.59 = 14.7%."
     },
     {
       "id": "share.tenure.1to4.55plus",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 7,
+      "mid": 9,
+      "high": 11,
+      "confidence": "estimate",
+      "source": "eurostat-tenure-ro-2025",
+      "assumption": "a-life-odds-tenure",
+      "note": "Romania 2025, 50 to 74: 9.7% in the country and 8.9% in the cities (source eurostat-tenure-ro-2025)."
     },
     {
       "id": "share.tenure.under1.under35",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 7,
+      "mid": 10,
+      "high": 14,
+      "confidence": "estimate",
+      "source": "eurostat-tenure-young-ro-2024",
+      "assumption": "a-life-odds-tenure",
+      "note": "Romania 2024, 20 to 34 with at least high school: 9.7% (source eurostat-tenure-young-ro-2024); more among those with less, but the cities have about a third less than the country (source eurostat-tenure-ro-2025). In Bucharest-Ilfov at 15 to 24, average 2023 to 2025: 24.4% (source eurostat-tenure-bucharest-2025)."
     },
     {
       "id": "share.tenure.under1.35to54",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 2,
+      "mid": 3.7,
+      "high": 5,
+      "confidence": "estimate",
+      "source": "eurostat-tenure-bucharest-2025",
+      "assumption": "a-life-odds-tenure",
+      "note": "What is left. Bucharest-Ilfov, all ages, average 2023 to 2025: 5.1% have been less than a year in the job, 3.6% in 2025 (source eurostat-tenure-bucharest-2025). With 27% of workers under 35 at 10% and 14% from 55 at 1.5%: (5.1 - 2.7 - 0.2) / 0.59 = 3.7%."
     },
     {
       "id": "share.tenure.under1.55plus",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 0.8,
+      "mid": 1.5,
+      "high": 2.7,
+      "confidence": "estimate",
+      "source": "eurostat-tenure-ro-2025",
+      "assumption": "a-life-odds-tenure",
+      "note": "Romania 2025, 50 to 74: 2.0% in the country and 0.8% in the cities (source eurostat-tenure-ro-2025); 2.7% in the country in 2023. Middle: between them."
     },
     {
       "id": "odds.loseJob.education.middle",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.1,
+      "mid": 1.8,
+      "high": 2.4,
+      "confidence": "estimate",
+      "source": "eurostat-unemployment-education-bucharest-2025",
+      "assumption": "a-life-odds-job-loss",
+      "note": "Net of contract, years in the job and kind of work. Unemployment of high school or a trade against a degree in Bucharest-Ilfov: 1.9 times in the survey, 25 and over, average 2015 to 2025 (source eurostat-unemployment-education-bucharest-2025); 2.2 times in the census of 2021, 35 to 54 (3.0% against 1.4%) (source eurostat-census-education-2021). About 2.0. People find work at nearly the same pace (odds.findJob.education.middle), so nearly all of it is losing work. Taken off: more people with a degree are in public work, which is safer (1.11 times), and contracts (1.01): 2.0 / 1.12 = 1.8. Low: from 2022 to 2025 the survey for the region shows only 1.1 times, on very few unemployed people, while the country still shows 2.9. In the United States too the gap is one of losing jobs, not of finding them (source cairo-cajner-2018). Read in a search extract, not at the source: (source cairo-cajner-2018)."
     },
     {
       "id": "odds.loseJob.education.low",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.9,
+      "mid": 2.9,
+      "high": 4.2,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-odds-job-loss",
+      "note": "Net of contract, years in the job and kind of work. Unemployment against a degree in Bucharest-Ilfov: 5.8 times in the survey, 2015 to 2018 and 2020, the only years with a figure (source eurostat-unemployment-education-bucharest-2025); 3.8 times in the census of 2021, 35 to 54 (5.2% against 1.4%) (source eurostat-census-education-2021). The census is preferred, the survey is small. A slower search explains 1 / 0.85 of it: about 3.8 with some weight on the survey. Taken off: public work (1.16), temporary contracts (1.07) and shorter time in the job (1.05): 3.8 / 1.30 = 2.9."
     },
     {
       "id": "odds.loseJob.contract.temporary",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.5,
+      "mid": 2.2,
+      "high": 3.5,
+      "confidence": "estimate",
+      "source": "eurostat-contract-moves-2025",
+      "assumption": "a-life-odds-job-loss",
+      "note": "Net of education, age and years in the job. Out of work a year later, 2011 to 2025: 1.65% of temporary and 0.29% of permanent employees in Romania, 5.6 times; 9.6% and 2.0% in the EU, 4.9 times (source eurostat-contract-moves-2025). Romania’s sample is small. Of about 5.2 times, 1.8 is time in the job: most temporary workers are new, and new jobs end more often. Another 1.2 is education and 1.1 age. 5.2 / (1.8 x 1.2 x 1.1) = 2.2. High: only half of this is taken off."
     },
     {
       "id": "odds.loseJob.contract.self",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.8,
+      "mid": 1.4,
+      "high": 2.5,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-contract-moves-2025",
+      "assumption": "a-life-odds-job-loss",
+      "note": "Two kinds of people in one answer. Working for themselves: out of work a year later 0.35% against 0.29% of permanent employees in Romania, 1.2 times, and the same as them in the EU, 2011 to 2025 (source eurostat-contract-moves-2025): about 1.0. Without a contract: no figure; taken like a temporary contract, 2.2. If a third have no contract: 0.67 x 1.0 + 0.33 x 2.2 = 1.4. A business that ends more often leads to another job than to unemployment, so what is lost here may be counted too low."
     },
     {
       "id": "odds.loseJob.tenure.1to4",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.2,
+      "mid": 1.7,
+      "high": 2.3,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "farber-job-loss-1993",
+      "assumption": "a-life-odds-job-loss",
+      "note": "Against five years or more; net of age, education and contract. No figure with these three steps was found. In the United States about 10% lost their job in the first year of it and under 3% after more than ten years (source farber-job-loss-1993); in Spain 7.5% of jobs up to two years old end and 2.2% of older ones (source bde-job-destruction-2015). A steady fall between the two ends puts one to four years at about the square root of the first step: 3.0 ^ 0.5 = 1.7. Read in a search extract, not at the source: (source farber-job-loss-1993), (source bde-job-destruction-2015)."
     },
     {
       "id": "odds.loseJob.tenure.under1",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 2,
+      "mid": 3,
+      "high": 4.5,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "bde-job-destruction-2015",
+      "assumption": "a-life-odds-job-loss",
+      "note": "Against five years or more; net of age, education and contract. 3.4 times for jobs up to two years old in Spain (source bde-job-destruction-2015), over 3.3 times for the first year against more than ten years in the United States (source farber-job-loss-1993), neither net of the contract; the first year against five years or more would be higher, without fixed-term jobs lower: 3.0. It fits act.raise.newJobRisk, 2.5 times the later risk: with 20% at one to four years and 76% above, the later risk is 1.15, and 3.0 / 1.15 = 2.6. Read in a search extract, not at the source: (source farber-job-loss-1993), (source bde-job-destruction-2015)."
     },
     {
       "id": "odds.findJob.education.middle",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 0.8,
+      "mid": 0.95,
+      "high": 1.1,
+      "confidence": "estimate",
+      "source": "eurostat-long-unemployment-education-ro-2025",
+      "assumption": "a-life-odds-job-finding",
+      "note": "Of the unemployed in Romania, 25 to 64, average 2021 to 2025, those out for 12 months or more: 42% with a degree, 40% with high school or a trade (source eurostat-long-unemployment-education-ro-2025): no difference, if anything the other way. Those who stop looking leave the count too, and that is more common with less schooling, so a little below 1. In the United States all find work at the same pace (source cairo-cajner-2018). Read in a search extract, not at the source: (source cairo-cajner-2018)."
     },
     {
       "id": "odds.findJob.education.low",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.65,
+      "mid": 0.85,
+      "high": 1.05,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-long-unemployment-education-ro-2025",
+      "assumption": "a-life-odds-job-finding",
+      "note": "Of the unemployed in Romania, 25 to 64, average 2021 to 2025, those out for 12 months or more: 39% with at most ten classes, 42% with a degree (source eurostat-long-unemployment-education-ro-2025): they do not stay longer in the count. The OECD finds that people with little schooling take longer to be back in work after losing a job (source oecd-displaced-2013), and many leave the count because they stop looking, for which no figure was found. 0.85 is a judgement. Read in a search extract, not at the source: (source oecd-displaced-2013)."
     }
   ],
   "droppedActions": [],
-  "sources": [],
+  "sources": [
+    {
+      "id": "eurostat-census-education-2021",
+      "title": "Census 2021: population by activity status, five-year age group and education, Bucharest-Ilfov (cens_21ae_r2)",
+      "publisher": "Eurostat",
+      "year": 2025,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/cens_21ae_r2/default/table"
+    },
+    {
+      "id": "eurostat-temporary-education-ro-2025",
+      "title": "Temporary employees by education and degree of urbanisation: Romania 2023 to 2025 (lfst_r_e2tgaedcu)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_e2tgaedcu/default/table"
+    },
+    {
+      "id": "eurostat-self-education-ro-2025",
+      "title": "Self-employed persons by education: Romania 2023 to 2025, set against employed persons (lfsa_egaed) (lfsa_esgaed)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsa_esgaed/default/table"
+    },
+    {
+      "id": "eurostat-status-bucharest-2025",
+      "title": "Employed persons by professional status and region: Bucharest-Ilfov 2023 to 2025 (lfst_r_lfe2estat)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2estat/default/table"
+    },
+    {
+      "id": "eurostat-tenure-bucharest-2025",
+      "title": "Employed persons by job tenure and region: Bucharest-Ilfov 2023 to 2025 (lfst_r_egad)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_egad/default/table"
+    },
+    {
+      "id": "eurostat-tenure-ro-2025",
+      "title": "Employed persons by job tenure, age and degree of urbanisation: Romania 2025 (lfst_r_egadu)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_egadu/default/table"
+    },
+    {
+      "id": "eurostat-tenure-young-ro-2024",
+      "title": "Employed persons of 20 to 34 by job tenure and education: Romania 2024 (lfso_24lmk08)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfso_24lmk08/default/table"
+    },
+    {
+      "id": "eurostat-contract-moves-2025",
+      "title": "Labour transitions by type of contract, from one year to the next: Romania, the EU and some of its countries, 2011 to 2025 (ilc_lvhl32)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvhl32/default/table"
+    },
+    {
+      "id": "eurostat-unemployment-education-bucharest-2025",
+      "title": "Unemployment rates by education and region: Bucharest-Ilfov 2015 to 2025 (lfst_r_lfu3rt)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfu3rt/default/table"
+    },
+    {
+      "id": "eurostat-long-unemployment-education-ro-2025",
+      "title": "Long-term unemployment by education: Romania 2021 to 2025 (lfst_r_lfu2ltu)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfu2ltu/default/table"
+    },
+    {
+      "id": "geofactbook-informal-urban-2024",
+      "title": "Informal employment in the towns of Romania, 2024: 2.21% (ILO figures)",
+      "publisher": "GeoFactbook (using ILO data)",
+      "year": 2024,
+      "url": "https://geofactbook.com/countries/romania/urban-informal-employment-share"
+    },
+    {
+      "id": "ela-undeclared-ro-2023",
+      "title": "Undeclared work factsheet 2023: Romania (21.7% of the work in private firms in 2019; 81% of those who do it are employees)",
+      "publisher": "European Labour Authority",
+      "year": 2023,
+      "url": "https://www.ela.europa.eu/sites/default/files/2024-02/RO-UDW_factsheet-2023-fin.pdf"
+    },
+    {
+      "id": "cairo-cajner-2018",
+      "title": "Human Capital and Unemployment Dynamics: Why More Educated Workers Enjoy Greater Employment Stability",
+      "publisher": "Cairó and Cajner / The Economic Journal",
+      "year": 2018,
+      "url": "https://www.federalreserve.gov/econres/feds/human-capital-and-unemployment-dynamics-why-more-educated-workers-enjoy-greater-employment-stability.htm"
+    },
+    {
+      "id": "farber-job-loss-1993",
+      "title": "The Incidence and Costs of Job Loss: 1982-91 (about 10% in the first year of a job, under 3% after more than ten years)",
+      "publisher": "Farber / Brookings Papers on Economic Activity",
+      "year": 1993,
+      "url": "https://www.brookings.edu/wp-content/uploads/1993/01/1993a_bpeamicro_farber.pdf"
+    }
+  ],
   "assumptions": [
     {
-      "id": "a-life-placeholder",
-      "theme": "wealth-inequality",
+      "id": "a-life-odds-education",
+      "theme": "jobs",
       "futures": [
         "ai-boom",
         "fractured",
         "managed"
       ],
-      "text": "Placeholder: nobody’s odds differ.",
-      "reasoning": "Only until the research of release 5 is in."
+      "text": "Schooling in Bucharest is taken between the census and the labour force survey: about 46 in 100 people under 55 have a degree and 8 in 100 at most ten classes.",
+      "reasoning": "The census of 2021 finds degrees with about 48% of people of 25 to 64 in Bucharest-Ilfov, partly from registers [eurostat-census-education-2021], the survey with 40% [eurostat-education-bucharest-2025]. Neither is clearly right. Under 35 the ages 20 to 34 are used; some of them are still studying. The shares are of all people, not of those at work. From 55 on people at work have much more schooling than all people of that age, so there the chance of losing a job comes out about a tenth too low."
+    },
+    {
+      "id": "a-life-odds-contract",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "About one worker in a hundred in Bucharest has a temporary contract, and about seven in a hundred work for themselves or without a contract, more among those with few classes.",
+      "reasoning": "Temporary contracts are rare in the Romanian survey, 2% of employees in the country and 0.4% in the cities [eurostat-temporary-education-ro-2025]. Self-employed people are 4.6% of those at work in Bucharest-Ilfov [eurostat-status-bucharest-2025]; the country’s much higher figures for people without a degree are mostly farmers [eurostat-self-education-ro-2025]. How many work without a contract is not known: a survey count gives about 2% in towns [geofactbook-informal-urban-2024], other methods find a fifth of all work in private firms [ela-undeclared-ro-2023]. The first is used with a wide range (both read in a search extract, not at the source)."
+    },
+    {
+      "id": "a-life-odds-tenure",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Seven in ten workers in Bucharest have been five years or more in their job, but fewer than half of those under 35.",
+      "reasoning": "The region’s survey gives years in the job for all ages together [eurostat-tenure-bucharest-2025]; the country gives them for 20 to 34 [eurostat-tenure-young-ro-2024] and for 50 to 74 [eurostat-tenure-ro-2025]. Workers of 35 to 54 are what is left. New jobs were rarer in 2025 than in 2023; the average of three years is used."
+    },
+    {
+      "id": "a-life-odds-job-loss",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Losing a job is about 1.8 times as likely with high school or a trade as with a degree, and 2.9 times with at most ten classes; 2.2 times with a temporary contract; 3 times in the first year of a job and 1.7 times in the next four, against later.",
+      "reasoning": "All are multiplied, and each is what is left after the others. For schooling it is worked out from unemployment in Bucharest [eurostat-census-education-2021] [eurostat-unemployment-education-bucharest-2025], less the parts that come from public work, contracts and time in the job. For contracts it comes from people seen again a year later [eurostat-contract-moves-2025], less the parts of time in the job, schooling and age. No study with all of these at once was found for Romania or its neighbours. For time in the job only studies from Spain and the United States were found [bde-job-destruction-2015] [farber-job-loss-1993], read in search extracts. Net of age, because young people have both new jobs and a higher risk. In the first year of a new job the number for time in the job takes the place of act.raise.newJobRisk and says the same."
+    },
+    {
+      "id": "a-life-odds-job-finding",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "People with a degree find work only slightly faster than others: high school or a trade 0.95 times as often, at most ten classes 0.85 times.",
+      "reasoning": "In Romania the unemployed with little schooling are not out of work longer than those with a degree [eurostat-long-unemployment-education-ro-2025]. Schooling protects against losing a job much more than it helps to find one, as in the United States [cairo-cajner-2018]. The survey does not see who gives up looking, which is more common with little schooling, so the numbers are a little below 1; by how much is a judgement."
     }
   ]
 }

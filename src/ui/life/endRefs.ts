@@ -105,7 +105,7 @@ export function futuresRefs(lives: There[], c: Character, changed: boolean): Tra
   return {
     refs: once(each.flatMap((f) => f.refs)),
     lines: [
-      `Each column is 2040 in this life, lived in that future: the same answers${changed ? ', the same choices' : ''} and the same luck. The numbers about people are the same in all three; the numbers of the city differ.`,
+      `Each column is 2040 in this life, lived in that future: the same answers${changed ? ', the same choices' : ''} and the same luck. The numbers about people are the same in all ${lives.length === 3 ? 'three' : 'of them'}; the numbers of the city differ.`,
       ...each[0].lines.filter(everywhere),
       ...each.flatMap((f) => f.lines.filter((l) => !everywhere(l)).map((l) => `${f.title}: ${l}`)),
       CITY_LINE,
