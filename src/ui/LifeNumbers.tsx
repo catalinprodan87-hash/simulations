@@ -13,6 +13,8 @@ const GROUPS: Record<string, string> = {
   student: 'Studying',
   retire: 'Retiring',
   cost: 'Living costs',
+  bill: 'What living costs are spent on',
+  plan: 'A plan for saving',
   savings: 'Savings',
   rent: 'Rent',
   price: 'Price of a flat',

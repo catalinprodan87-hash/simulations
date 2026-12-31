@@ -22,6 +22,7 @@ const METHOD: [string, string[]][] = [
     [
       'When studies end you look for your first job. The chance of finding work is different for a first job, in the first year after losing a job, and after a year without one.',
       'Pay follows the city, changes with your age and moves up or down with your own luck each year. It grows most under 30 and hardly at all from 45.',
+      'If you look for a better-paid job, only some who look find one within a year. In the middle the new job pays a little more than the old one would have, and many who move earn less than before. Hours can change, and in the first year with a new employer the job is lost more often. The shares are in the numbers below.',
       'At the legal retirement age work ends. The first pension is a share of your last pay. After that it follows part of the growth in pay, and in some years it is not raised.',
     ],
   ],
@@ -31,6 +32,24 @@ const METHOD: [string, string[]][] = [
       'Years worked abroad do not count as worked in Romania. Each country pays for the years worked there.',
       'The pension from Romania is the usual share of what your work pays here, and each year worked abroad takes off one year’s worth of the working years behind the average Romanian pension. Each year worked in western Europe adds a pension that is a set share of the pay there. A partner’s is worked out the same way.',
       'The pension from abroad is counted before tax and at today’s rules, and from Romania’s retirement age, although some countries pay later. The shares are in the numbers below.',
+    ],
+  ],
+  [
+    'Where the money goes',
+    [
+      'The basic costs of the adults are split into food, things for the home and hygiene, services such as public transport, phone and internet, clothes, health, culture and holidays, and the charges of the building. The split is that of a basket of what a decent life costs one adult.',
+      'The energy bill is split into heating, electricity, and hot water with cooking gas, as for a two-room flat on district heating. No published figure was found for hot water and cooking gas, so that part is our own estimate.',
+      'Everyone has the same split. Abroad the shares of Bucharest are used. If you live with your parents, one amount covers everything and is not split. The shares are in the numbers below.',
+      'The yearly table of where the money went leaves out what savings earn and what a debt costs in interest, the money that moves when a home is bought or sold, and what a separation takes. So your savings can change by more or less than the table shows.',
+    ],
+  ],
+  [
+    'A plan for saving',
+    [
+      'You can plan to save none, a quarter, half or three quarters of what is left each month after basic costs and after paying back a debt. The plan is your decision and holds until you change it. Without one you save what you usually save.',
+      'People keep only part of a plan, and how much differs from life to life. A larger plan is never taken to make anyone save less: whoever usually saves more than they would keep of the plan goes on saving that. A plan to save no more than usual is kept.',
+      'These numbers are speculative. The studies behind them measured whether people reached a goal, not what share of a plan they saved, and none followed people in Romania.',
+      'Money that is not saved goes on things beyond the basic costs, which the game does not follow.',
     ],
   ],
   [
@@ -74,7 +93,9 @@ const METHOD: [string, string[]][] = [
   [
     'Your children',
     [
-      'A child under 19 adds a share of an adult’s basic costs, after the state child allowance, and takes hours of care until 18. The app says when a child reaches the age of kindergarten, school and high school, and nothing about how they do there.',
+      'A child under 19 adds a share of an adult’s basic costs, after the state child allowance. The share grows with age: it is smallest from 0 to 5, larger from 6 to 14 and largest from 15 to 18. School costs count in full; private lessons, clubs, clothes, culture and holidays count half.',
+      'That share leaves out a bigger home, lost pay and a car. A larger flat for a family shows in the usual rent and in the price of a flat bought then, and a birth during the life changes the parents’ pay. A car is not counted anywhere.',
+      'A child takes hours of care until 18. The app says when a child reaches the age of kindergarten, school and high school, and nothing about how they do there.',
       'From 19, chance decides whether they study and for how long, whether they have work, and when they move into a home of their own, go abroad or come back. You are not asked to decide any of it.',
       'A child who studies costs you about two thirds of an adult’s basic costs at home, and about one and a quarter after moving into a home of their own here. That is what is left after scholarships and their own pay.',
       'A child who works and lives with you pays a part of the costs. With some, the household still pays a little more; with others it has more money than without them. A child at home who neither studies nor works costs as much as a second adult. One with a home of their own who does not study costs nothing.',
@@ -134,6 +155,7 @@ const METHOD: [string, string[]][] = [
       'To show where you stand, the app plays 100 lives with your answers. To test a change, it takes your life as it is that year and plays 100 ways it can go on, with the change and without it, with the same luck.',
       'They are you with other luck ahead: what has already shown itself in your life, such as what your small business brings in, is the same in all 100.',
       'These lives also make ordinary decisions, as often as people do, and can die. The app says how many did.',
+      'The 100 lives that go on from a year keep the plan for saving that you have that year. Those that start from 2026 to show where you stand in 2040 have no plan of yours, as they have none of your changes.',
       'Of the people without a home of their own who could pay for one, about half buy it in a year. Whoever has chosen to sell and rent stays a tenant, unless they choose to buy again.',
       'How often a couple in them has a child follows the woman’s age and the children the couple already has.',
       'These lives never move to another neighbourhood on their own: people do move within Bucharest, but where to is not published.',
@@ -214,6 +236,8 @@ const LEFT_OUT: [string, string[]][] = [
 const MORE_LEFT_OUT = [
   'Changes in taxes, pension rules or benefits decided after 2026.',
   'Money left over is spent or saved, never kept for one large purchase.',
+  'People with less money spend a larger part of it on food; everyone has the same split.',
+  'A second child costing a little less than the first: each child costs the same share for their age.',
   'Money from selling a home shows in savings, not in the money left each month.',
   'A child who studies costs the same whatever you earn, also when you are short of money.',
   'Studies begin at 19 or not at all.',

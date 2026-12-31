@@ -19,6 +19,7 @@ import {
   COST_AGES, PARENT_AGES, PARTNER_BANDS, childYears, emptyFamily, familyMonths, peopleWhoseParentNeedsHelp, type ChildYears, type Family, type FamilyRateId, type ParentAge, type PartnerBand,
 } from './life-family';
 import { TYPICAL, cityPeople } from './life-people';
+import { PLANS, childByAge, planResults, type PlanResult } from './life-report-money';
 import { AGES, RATES, context, emptyDeaths, emptyRates, liveAll, illRatio, testActions, type AgeId, type Deaths, type Lived, type Rate, type RateId, type Tested } from './life-measure';
 
 const FILE = 'docs/mankind-2040/life-balance.md';
@@ -32,6 +33,9 @@ const END = YEARS.length - 1;
 /** Tried apart, by at least this many people whose parent already needs help every day: too few of the 300 have one in 2026. */
 const CARE: readonly ActionId[] = ['care', 'payCare'];
 const CARERS = 100;
+/** Lives for each plan for saving: per person of the city, and per typical person. */
+const PLAN_LIVES = 10;
+const PLAN_TYPICAL_LIVES = 200;
 
 const share = <T,>(list: readonly T[], test: (x: T) => boolean) => (list.length === 0 ? NaN : (100 * list.filter(test).length) / list.length);
 const mean = (list: readonly number[]) => list.reduce((a, b) => a + b, 0) / Math.max(1, list.length);
@@ -61,6 +65,10 @@ type Result = {
   /** In the managed future only: everyone put in each neighbourhood in turn. */
   places?: Record<PlaceId, { now: AtPlace; then: AtPlace }>;
   typical: { left: number[]; saved: number[]; reached: number; actions: Tested[] }[];
+  /** Each plan for saving, over all the people of the city. */
+  plans: PlanResult[];
+  /** In the managed future only: the same for each typical person. */
+  typicalPlans?: PlanResult[][];
 };
 
 /** A child who studies, at home or in a home of their own here: the reader pays towards their costs. */
@@ -190,7 +198,8 @@ function resultOf(future: FutureId): Result {
   return {
     future, rates, deaths, facts: factsOf(lived, ctx), pensions: pensionsOf(lived), family,
     care: { people: carers.length, tested: testActions(carers.map((c) => c.character), ctx, CARE, {}, 2026, (k) => carers[k].seed) },
-    ...(future === 'managed' ? { places: placesOf(people, ctx) } : {}),
+    ...(future === 'managed' ? { places: placesOf(people, ctx), typicalPlans: TYPICAL.map(({ character }) => planResults([character], ctx, PLAN_TYPICAL_LIVES)) } : {}),
+    plans: planResults(people, ctx, PLAN_LIVES),
     groups: GROUPS.map(([name, test]) => {
       const [a, b] = [first.filter(test), last.filter(test)];
       return { name, start: share(a, inShort), end: share(b, inShort), startCount: a.length / LIVES, endCount: b.length / LIVES };
@@ -246,6 +255,7 @@ const EXAMPLE: Character = {
   place: 'titan', gender: 'woman', age: 46, work: 'office', pay: 1200, partner: true, partnerAge: 49, partnerPay: 1200, children: [], home: 'rent', savings: 3000, matters: ['money'],
 };
 const euros = (v: number) => `${v <= -5 ? '-' : ''}€${n0(Math.abs(Math.round(v / (Math.abs(v) >= 1000 ? 100 : 10)) * (Math.abs(v) >= 1000 ? 100 : 10)))}`;
+const PLAN_NAMES: Record<PlanResult['plan'], string> = { usual: 'As usual', 0: 'Plan: nothing', 25: 'Plan: a quarter', 50: 'Plan: half', 75: 'Plan: three quarters' };
 /** Columns after the first hold numbers, unless `text` says they hold words. */
 const table = (head: string[], rows: string[][], text = false) => [head, head.map((_, i) => (i === 0 || text ? '---' : '---:')), ...rows].map((r) => `| ${r.join(' | ')} |`).join('\n');
 
@@ -293,6 +303,40 @@ const FAMILY_EVENTS: Record<FamilyRateId, [what: string, note: string]> = {
   careStops: ['Care ends a job (once, those with a job)', 'no figure for Romania'],
   maintenance: ['Maintenance is paid (once for each separation with children)', 'single parents who got it: 18% in 2021, 13% on average since 2015 (OECD)'],
 };
+
+/** What a plan for saving leads to, and what a child costs by age. */
+function moneyText(results: Result[], heads: string[], ctx: LifeContext): string {
+  const kept = ctx.numbers['plan.kept'];
+  const usual = ctx.numbers['cost.savedShare'];
+  const cell = (p: PlanResult) => `${p.saved.map(euros).join(' / ')}, ${pct(p.debt)}`;
+  const typical = results.find((r) => r.typicalPlans)!.typicalPlans!;
+  const ages = childByAge(ctx);
+  const sum = (i: number) => ages.reduce((a, c) => a + c.total[i], 0);
+  const whole = (v: number) => `€${n0(v)}`;
+  const range = (v: readonly number[], show: (x: number) => string) => `${show(v[1])} (${show(v[0])} to ${show(v[2])})`;
+  return `## Plans for saving
+
+A plan made in 2026 and kept to until 2040, beside no plan, with the same luck. Of a plan people keep ${kept.mid}% in the middle (one in ten ${kept.low}% or less, one in ten ${kept.high}% or more, cut at 100); without one they save ${usual.mid}% of what is left (${usual.low} to ${usual.high}). Both numbers are speculative (\`plan.kept\`, \`cost.savedShare\`). Each cell: savings in 2040 (one in ten has less than the first amount, half less than the second, nine in ten less than the third; below zero = owed; a home is not in it), then the share of lives that owe money, home loans not counted. Over the lives that reach 2040.
+
+All ${cityPeople(ctx.numbers).people.length} people, ${PLAN_LIVES} lives each:
+
+${table(['', ...heads], PLANS.map((plan, i) => [PLAN_NAMES[plan], ...results.map((r) => cell(r.plans[i]))]))}
+
+The typical people, managed future, ${PLAN_TYPICAL_LIVES} lives each:
+
+${table(['', ...PLANS.map((p) => PLAN_NAMES[p])], TYPICAL.map(({ name }, i) => [name, ...typical[i].map(cell)]))}
+
+## What a child costs by age
+
+A child at home, in euros of 2026, after the state child allowance. The middle, and in brackets with the adult's costs and the child's share both at their low and both at their high value. Every future alike. Not in it: a car, the dearer rent or price of a flat for a family and the change in a parent's pay after a birth (the last two are counted apart in a life). A budget or life abroad changes it.
+
+${table(['Age', "Share of an adult's basic costs", 'A month', 'All these years'], [
+    ...ages.map((c) => [`${c.from} to ${c.to}`, range(c.share, (v) => `${n0(v)}%`), range(c.month, whole), range(c.total, whole)]),
+    ['Birth to 18', '', '', range([sum(0), sum(1), sum(2)], whole)],
+  ])}
+
+From birth to 18 means the ${ages.reduce((a, c) => a + c.to - c.from + 1, 0)} years at the ages 0 to 18. Studies and help to grown children come after and are not in the total.`;
+}
 
 /** Partners, children and parents: what goes in, what happened, and what is known from outside. */
 function familyText(results: Result[], families: Family[], heads: string[], ctx: LifeContext): string {
@@ -511,6 +555,8 @@ ${table(['Age', 'Ill: died per 1,000', 'Not ill: died per 1,000', 'All', 'Publis
 All ages: ${per1000(deathsOf(null, AGES), 'hits')} died per 1,000 a year, against ${per1000(deathsOf(null, AGES), 'expected')} published for the same years.
 
 ${familyText(results, families, heads, ctx)}
+
+${moneyText(results, heads, ctx)}
 
 ## Pensions from abroad
 

@@ -166,6 +166,42 @@ describe('How a life is calculated', () => {
     expect(filled).toHaveTextContent('They change no number, and are gone when you close the page, unless you save this life on your device.');
   });
 
+  it('says how the month is split, what a child costs by age, what a plan for saving does and what a new job gives', () => {
+    setup();
+    const group = (name: string) => within(section()).getByRole('heading', { level: 3, name }).parentElement!;
+    const n = (id: LifeNumberId) => real.find((x) => x.id === id)!;
+
+    const money = group('Where the money goes');
+    expect(money).toHaveTextContent('No published figure was found for hot water and cooking gas, so that part is our own estimate.');
+    expect(n('bill.gas').confidence).toBe('speculative');
+    expect(money).toHaveTextContent('leaves out what savings earn and what a debt costs in interest, the money that moves when a home is bought or sold, and what a separation takes.');
+
+    const children = group('Your children');
+    expect(children).toHaveTextContent('The share grows with age: it is smallest from 0 to 5, larger from 6 to 14 and largest from 15 to 18.');
+    expect(n('cost.child0to5').mid).toBeLessThan(n('cost.child6to14').mid);
+    expect(n('cost.child6to14').mid).toBeLessThan(n('cost.child15to18').mid);
+    expect(children).toHaveTextContent('That share leaves out a bigger home, lost pay and a car.');
+    expect(children).not.toHaveTextContent('A child under 19 adds a share of an adult’s basic costs, after the state child allowance, and takes hours');
+
+    const plan = group('A plan for saving');
+    for (const said of [
+      'none, a quarter, half or three quarters',
+      'The plan is your decision',
+      'People keep only part of a plan',
+      'A larger plan is never taken to make anyone save less',
+      'These numbers are speculative. The studies behind them measured whether people reached a goal',
+      'goes on things beyond the basic costs, which the game does not follow.',
+    ])
+      expect(plan).toHaveTextContent(said);
+    expect(n('plan.kept').confidence).toBe('speculative');
+
+    expect(group('Work, pay and pensions')).toHaveTextContent('many who move earn less than before');
+    // “Many”: more than one in four move to less pay, as the low end of the number says.
+    expect(n('act.raise.pay').low).toBeLessThan(0);
+    expect(n('act.raise.pay').mid).toBeGreaterThan(0);
+    expect(group('The 100 lives')).toHaveTextContent('keep the plan for saving that you have that year.');
+  });
+
   it('says what “And if?” forces, which lives it counts, and that your own luck ahead is not shown', () => {
     setup();
     const andIf = within(section()).getByRole('heading', { level: 3, name: 'And if?' }).parentElement!;
