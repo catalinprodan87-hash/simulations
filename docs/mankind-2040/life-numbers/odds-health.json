@@ -2,456 +2,940 @@
   "numbers": [
     {
       "id": "share.smoking.stopped.woman.high",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 9.5,
+      "mid": 13.5,
+      "high": 18.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-former-smokers-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Women with a university degree, Romania 2019. Former daily smokers at 25-34, 35-44, 45-54, 55-64 and 65-74: 5, 6.4, 10.3, 13.9, 15.4% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019) and averaged over the five ages: 9.3% of all. A further 8.9% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
     },
     {
       "id": "share.smoking.stopped.woman.middle",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 4.4,
+      "mid": 7.5,
+      "high": 10.5,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-former-smokers-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Women with high school or a trade, Romania 2019. Former daily smokers at 25-34, 35-44, 45-54, 55-64 and 65-74: 4.5, 4.6, 4.6, 5.8, 4.5% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019) and averaged over the five ages: 4.4% of all. A further 6.1% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
     },
     {
       "id": "share.smoking.stopped.woman.low",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 3.6,
+      "mid": 6.5,
+      "high": 9.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-former-smokers-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Women with at most ten classes, Romania 2019. Former daily smokers at 25-34, 35-44, 45-54, 55-64 and 65-74: 3.3, 3.9, 4.7, 4.7, 3.8% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019) and averaged over the five ages: 3.6% of all. A further 5.4% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
     },
     {
       "id": "share.smoking.stopped.man.high",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 17.5,
+      "mid": 24.0,
+      "high": 30.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-former-smokers-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with a university degree, Romania 2019. Former daily smokers at 25-34, 35-44, 45-54, 55-64 and 65-74: 12.8, 16, 26.1, 22.5, 36.2% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019) and averaged over the five ages: 17.5% of all. A further 12.7% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
     },
     {
       "id": "share.smoking.stopped.man.middle",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 14.5,
+      "mid": 20.0,
+      "high": 25.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-former-smokers-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with high school or a trade, Romania 2019. Former daily smokers at 25-34, 35-44, 45-54, 55-64 and 65-74: 12.7, 18.5, 21.8, 25.7, 29.3% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019) and averaged over the five ages: 14.5% of all. A further 10.6% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all. Compare: 8% of Romanians called themselves ex-smokers in 2023 (source eurobarometer-tobacco-2023), read in a search extract, not at the source."
     },
     {
       "id": "share.smoking.stopped.man.low",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 12.5,
+      "mid": 16.5,
+      "high": 21.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-former-smokers-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with at most ten classes, Romania 2019. Former daily smokers at 25-34, 35-44, 45-54, 55-64 and 65-74: 10, 15.9, 16.4, 16.9, 37.7% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019) and averaged over the five ages: 12.5% of all. A further 8.4% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
     },
     {
       "id": "share.smoking.daily.woman.high",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 8.0,
+      "mid": 9.0,
+      "high": 11.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-smoking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Women with a university degree, Romania 2019: 8, 8.8, 12.3, 12, 3.7% smoke every day at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-smoking-ro-2019). Average, each age counted the same: 9.0. Over all ages together it is 9.2%, but people with little schooling are much older. Low: the smaller of that figure and the average less 10%, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
     },
     {
       "id": "share.smoking.daily.woman.middle",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 7.5,
+      "mid": 8.5,
+      "high": 10.5,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-smoking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Women with high school or a trade, Romania 2019: 12.3, 9.7, 11, 6.9, 2.6% smoke every day at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-smoking-ro-2019). Average, each age counted the same: 8.5. Over all ages together it is 8.4%, but people with little schooling are much older. Low: the smaller of that figure and the average less 10%, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
     },
     {
       "id": "share.smoking.daily.woman.low",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 6.0,
+      "mid": 11.0,
+      "high": 14.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-smoking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Women with at most ten classes, Romania 2019: 19.2, 13.5, 8.7, 10.2, 3.5% smoke every day at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-smoking-ro-2019). Average, each age counted the same: 11.0. Over all ages together it is 6.2%, but people with little schooling are much older. Low: the smaller of that figure and the average less 10%, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
     },
     {
       "id": "share.smoking.daily.man.high",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 22.5,
+      "mid": 25.0,
+      "high": 31.5,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-smoking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with a university degree, Romania 2019: 30.9, 31.2, 29.5, 21.7, 12.7% smoke every day at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-smoking-ro-2019). Average, each age counted the same: 25.2. Over all ages together it is 27.6%, but people with little schooling are much older. Low: the smaller of that figure and the average less 10%, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
     },
     {
       "id": "share.smoking.daily.man.middle",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 32.0,
+      "mid": 35.5,
+      "high": 44.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-smoking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with high school or a trade, Romania 2019: 43.8, 42.5, 41.4, 30.4, 18.7% smoke every day at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-smoking-ro-2019). Average, each age counted the same: 35.4. Over all ages together it is 34.1%, but people with little schooling are much older. Low: the smaller of that figure and the average less 10%, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
     },
     {
       "id": "share.smoking.daily.man.low",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 24.5,
+      "mid": 39.0,
+      "high": 49.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-smoking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with at most ten classes, Romania 2019: 41.2, 43.2, 46.3, 41.6, 23.5% smoke every day at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-smoking-ro-2019). Average, each age counted the same: 39.2. Over all ages together it is 24.5%, but people with little schooling are much older. Low: the smaller of that figure and the average less 10%, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
     },
     {
       "id": "share.alcohol.heavy.woman.high",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 3.4,
+      "mid": 4.0,
+      "high": 5.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-heavy-drinking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Women with a university degree, Romania 2019: 3.3, 2.3, 4.3, 3.5, 6.8% drink more than 60 g of alcohol on one occasion at least once a week, at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-heavy-drinking-ro-2019). Average, each age counted the same: 4.0. All ages together: 3.1%. 60 g is about a litre and a half of beer. Low: 16% less, as among men in cities, 16.9% against 20.1% in the whole country (source eurostat-ehis-heavy-drinking-cities-ro-2019). High: a quarter more, because people report less than they drink; the size is that found between two surveys of smoking. Few women say this, so the figure rests on few answers."
     },
     {
       "id": "share.alcohol.heavy.woman.middle",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 2.2,
+      "mid": 2.6,
+      "high": 3.3,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-heavy-drinking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Women with high school or a trade, Romania 2019: 1.9, 3.6, 3.1, 2.6, 2% drink more than 60 g of alcohol on one occasion at least once a week, at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-heavy-drinking-ro-2019). Average, each age counted the same: 2.6. All ages together: 2.5%. 60 g is about a litre and a half of beer. Low: 16% less, as among men in cities, 16.9% against 20.1% in the whole country (source eurostat-ehis-heavy-drinking-cities-ro-2019). High: a quarter more, because people report less than they drink; the size is that found between two surveys of smoking. Few women say this, so the figure rests on few answers."
     },
     {
       "id": "share.alcohol.heavy.woman.low",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 3.2,
+      "mid": 3.8,
+      "high": 4.8,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-heavy-drinking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Women with at most ten classes, Romania 2019: 4.3, 2.9, 5.1, 4.1, 2.7% drink more than 60 g of alcohol on one occasion at least once a week, at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-heavy-drinking-ro-2019). Average, each age counted the same: 3.8. All ages together: 2.5%. 60 g is about a litre and a half of beer. Low: 16% less, as among men in cities, 16.9% against 20.1% in the whole country (source eurostat-ehis-heavy-drinking-cities-ro-2019). High: a quarter more, because people report less than they drink; the size is that found between two surveys of smoking. Few women say this, so the figure rests on few answers."
     },
     {
       "id": "share.alcohol.heavy.man.high",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 14.5,
+      "mid": 17.5,
+      "high": 21.5,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-heavy-drinking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with a university degree, Romania 2019: 13.8, 15.1, 18, 22.1, 17.8% drink more than 60 g of alcohol on one occasion at least once a week, at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-heavy-drinking-ro-2019). Average, each age counted the same: 17.4. All ages together: 15.5%. 60 g is about a litre and a half of beer. Low: 16% less, as among men in cities, 16.9% against 20.1% in the whole country (source eurostat-ehis-heavy-drinking-cities-ro-2019). High: a quarter more, because people report less than they drink; the size is that found between two surveys of smoking."
     },
     {
       "id": "share.alcohol.heavy.man.middle",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 19.5,
+      "mid": 23.0,
+      "high": 28.5,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-heavy-drinking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with high school or a trade, Romania 2019: 19.7, 24.5, 26.6, 24.8, 19.2% drink more than 60 g of alcohol on one occasion at least once a week, at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-heavy-drinking-ro-2019). Average, each age counted the same: 23.0. All ages together: 21.5%. 60 g is about a litre and a half of beer. Low: 16% less, as among men in cities, 16.9% against 20.1% in the whole country (source eurostat-ehis-heavy-drinking-cities-ro-2019). High: a quarter more, because people report less than they drink; the size is that found between two surveys of smoking."
     },
     {
       "id": "share.alcohol.heavy.man.low",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 24.5,
+      "mid": 29.5,
+      "high": 37.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-heavy-drinking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with at most ten classes, Romania 2019: 25.6, 33.4, 34.2, 30.5, 23.5% drink more than 60 g of alcohol on one occasion at least once a week, at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-heavy-drinking-ro-2019). Average, each age counted the same: 29.4. All ages together: 19.2%. 60 g is about a litre and a half of beer. Low: 16% less, as among men in cities, 16.9% against 20.1% in the whole country (source eurostat-ehis-heavy-drinking-cities-ro-2019). High: a quarter more, because people report less than they drink; the size is that found between two surveys of smoking."
     },
     {
       "id": "share.sport.often.high",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 11.0,
+      "mid": 19.5,
+      "high": 35.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-sport-ro-2019",
+      "assumption": "a-life-odds-sport-share",
+      "note": "People with a university degree, Romania 2019: 20.2, 17, 9.6, 6.5, 2% do sport or exercise in their free time at least once a week, at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-sport-ro-2019). Average, each age counted the same: 11.1; that is the low value. In another survey 20% of Romanians, not 6.3%, exercise at least once a week (source eurobarometer-sport-2022), read in a search extract, not at the source; it has no figures by education. High: scaled up to it, 20 / 6.3 = 3.17 times. Middle: halfway in proportion, 1.78 times."
     },
     {
       "id": "share.sport.often.middle",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 3.6,
+      "mid": 6.5,
+      "high": 11.5,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-sport-ro-2019",
+      "assumption": "a-life-odds-sport-share",
+      "note": "People with high school or a trade, Romania 2019: 9.7, 4.8, 1.6, 1.2, 0.8% do sport or exercise in their free time at least once a week, at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-sport-ro-2019). Average, each age counted the same: 3.6; that is the low value. In another survey 20% of Romanians, not 6.3%, exercise at least once a week (source eurobarometer-sport-2022), read in a search extract, not at the source; it has no figures by education. High: scaled up to it, 20 / 6.3 = 3.17 times. Middle: halfway in proportion, 1.78 times."
     },
     {
       "id": "share.sport.often.low",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 0.9,
+      "mid": 1.7,
+      "high": 3.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-sport-ro-2019",
+      "assumption": "a-life-odds-sport-share",
+      "note": "People with at most ten classes, Romania 2019: 2.2, 1.8, 0, 0.6, 0.1% do sport or exercise in their free time at least once a week, at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-sport-ro-2019). Average, each age counted the same: 0.9; that is the low value. In another survey 20% of Romanians, not 6.3%, exercise at least once a week (source eurobarometer-sport-2022), read in a search extract, not at the source; it has no figures by education. High: scaled up to it, 20 / 6.3 = 3.17 times. Middle: halfway in proportion, 1.78 times."
     },
     {
       "id": "share.sleep.short.high",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 5,
+      "mid": 6.5,
+      "high": 16,
+      "confidence": "estimate",
+      "source": "secom-sleep-2026",
+      "assumption": "a-life-odds-sleep-share",
+      "note": "People with a university degree. All adults: 7.6% of Romanians sleep under six hours in 2026 and 8.9% a year before, 8.3% on average (source secom-sleep-2026). By education only Italy was found: the odds of six hours or less are 0.81 times those of people with little schooling at the middle level and 0.61 at the highest, age and sex taken into account (source italy-sleep-2020). With Romania's shares at 25-64, 19.8, 60.8 and 19.5% (source eurostat-education-ro-2025), this gives 10.1, 8.3 and 6.4%. Low: 6.5% in all, as in the Netherlands, the UK and the US (source kocevska-sleep-2021). High: one in five, from an online survey of volunteers that asked about less than five hours (source roneuro-sleep-2025). Read in search extracts, not at the source: both Romanian surveys."
     },
     {
       "id": "share.sleep.short.middle",
-      "low": 20,
-      "mid": 20,
+      "low": 6.5,
+      "mid": 8.5,
       "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "confidence": "estimate",
+      "source": "secom-sleep-2026",
+      "assumption": "a-life-odds-sleep-share",
+      "note": "People with high school or a trade. All adults: 7.6% of Romanians sleep under six hours in 2026 and 8.9% a year before, 8.3% on average (source secom-sleep-2026). By education only Italy was found: the odds of six hours or less are 0.81 times those of people with little schooling at the middle level and 0.61 at the highest, age and sex taken into account (source italy-sleep-2020). With Romania's shares at 25-64, 19.8, 60.8 and 19.5% (source eurostat-education-ro-2025), this gives 10.1, 8.3 and 6.4%. Low: 6.5% in all, as in the Netherlands, the UK and the US (source kocevska-sleep-2021). High: one in five, from an online survey of volunteers that asked about less than five hours (source roneuro-sleep-2025). Read in search extracts, not at the source: both Romanian surveys."
     },
     {
       "id": "share.sleep.short.low",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 8,
+      "mid": 10,
+      "high": 23.5,
+      "confidence": "estimate",
+      "source": "secom-sleep-2026",
+      "assumption": "a-life-odds-sleep-share",
+      "note": "People with at most ten classes. All adults: 7.6% of Romanians sleep under six hours in 2026 and 8.9% a year before, 8.3% on average (source secom-sleep-2026). By education only Italy was found: the odds of six hours or less are 0.81 times those of people with little schooling at the middle level and 0.61 at the highest, age and sex taken into account (source italy-sleep-2020). With Romania's shares at 25-64, 19.8, 60.8 and 19.5% (source eurostat-education-ro-2025), this gives 10.1, 8.3 and 6.4%. Low: 6.5% in all, as in the Netherlands, the UK and the US (source kocevska-sleep-2021). High: one in five, from an online survey of volunteers that asked about less than five hours (source roneuro-sleep-2025). Read in search extracts, not at the source: both Romanian surveys."
     },
     {
       "id": "share.mood.low.high",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.0,
+      "mid": 7.0,
+      "high": 21.0,
+      "confidence": "estimate",
+      "source": "eurostat-happy-ro-2022",
+      "assumption": "a-life-odds-mood",
+      "note": "People with a university degree. No survey asks our question. Closest: rarely or never happy in the last four weeks, ages 30-64, Romania: 10.2% in 2018 and 4.2% in 2022 (source eurostat-happy-ro-2022); average 7.2. Compare: 6.2% had at least mild signs of depression in the last two weeks in 2019, average of four age groups from 25 to 64 (source eurostat-ehis-depression-severity-ro-2019). Low: 1.0%, who had the signs doctors count as depression, same ages (source eurostat-ehis-depression-ro-2019). High: 2013, the highest of the three surveys, all ages from 16: 20.8%."
     },
     {
       "id": "share.mood.low.middle",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 2.2,
+      "mid": 12.0,
+      "high": 22.0,
+      "confidence": "estimate",
+      "source": "eurostat-happy-ro-2022",
+      "assumption": "a-life-odds-mood",
+      "note": "People with high school or a trade. No survey asks our question. Closest: rarely or never happy in the last four weeks, ages 30-64, Romania: 13.2% in 2018 and 10.5% in 2022 (source eurostat-happy-ro-2022); average 11.8. Compare: 11.6% had at least mild signs of depression in the last two weeks in 2019, average of four age groups from 25 to 64 (source eurostat-ehis-depression-severity-ro-2019). Low: 2.2%, who had the signs doctors count as depression, same ages (source eurostat-ehis-depression-ro-2019). High: 2013, the highest of the three surveys, all ages from 16: 21.9%."
     },
     {
       "id": "share.mood.low.low",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 3.5,
+      "mid": 20.0,
+      "high": 28.5,
+      "confidence": "estimate",
+      "source": "eurostat-happy-ro-2022",
+      "assumption": "a-life-odds-mood",
+      "note": "People with at most ten classes. No survey asks our question. Closest: rarely or never happy in the last four weeks, ages 30-64, Romania: 18.9% in 2018 and 21.3% in 2022 (source eurostat-happy-ro-2022); average 20.1. Compare: 17.6% had at least mild signs of depression in the last two weeks in 2019, average of four age groups from 25 to 64 (source eurostat-ehis-depression-severity-ro-2019). Low: 3.5%, who had the signs doctors count as depression, same ages (source eurostat-ehis-depression-ro-2019). High: 2013, the highest of the three surveys, all ages from 16: 28.6%."
     },
     {
       "id": "share.lonely.yes.high",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 4.0,
+      "mid": 6,
+      "high": 9,
+      "confidence": "estimate",
+      "source": "eurostat-left-out-ro-2022",
+      "assumption": "a-life-odds-lonely-share",
+      "note": "People with a university degree. How many Romanians are often lonely by education is not published. The gradient is that of people who feel left out of society, Romania 2022: 9.9% with little schooling, 5.8% in the middle, 4.0% with a degree, 6.6% in all (source eurostat-left-out-ro-2022). The level: about 10% lonely most or all of the time, between 6.2% for Europe in a large official survey in 2022, where Romania is among the highest for \"some of the time\" (source eusilc-2022-modules), and 14 to 16% for Romania in an online survey the same year, read from a map (source jrc-loneliness-map-2022). In 2016 it was over 10% (source eqls-loneliness-2019). So 10 / 6.6 times the gradient. Low: the gradient itself. High: 15% in all."
     },
     {
       "id": "share.lonely.yes.middle",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 5.8,
+      "mid": 9,
+      "high": 13,
+      "confidence": "estimate",
+      "source": "eurostat-left-out-ro-2022",
+      "assumption": "a-life-odds-lonely-share",
+      "note": "People with high school or a trade. How many Romanians are often lonely by education is not published. The gradient is that of people who feel left out of society, Romania 2022: 9.9% with little schooling, 5.8% in the middle, 4.0% with a degree, 6.6% in all (source eurostat-left-out-ro-2022). The level: about 10% lonely most or all of the time, between 6.2% for Europe in a large official survey in 2022, where Romania is among the highest for \"some of the time\" (source eusilc-2022-modules), and 14 to 16% for Romania in an online survey the same year, read from a map (source jrc-loneliness-map-2022). In 2016 it was over 10% (source eqls-loneliness-2019). So 10 / 6.6 times the gradient. Low: the gradient itself. High: 15% in all."
     },
     {
       "id": "share.lonely.yes.low",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 9.9,
+      "mid": 15,
+      "high": 22.5,
+      "confidence": "estimate",
+      "source": "eurostat-left-out-ro-2022",
+      "assumption": "a-life-odds-lonely-share",
+      "note": "People with at most ten classes. How many Romanians are often lonely by education is not published. The gradient is that of people who feel left out of society, Romania 2022: 9.9% with little schooling, 5.8% in the middle, 4.0% with a degree, 6.6% in all (source eurostat-left-out-ro-2022). The level: about 10% lonely most or all of the time, between 6.2% for Europe in a large official survey in 2022, where Romania is among the highest for \"some of the time\" (source eusilc-2022-modules), and 14 to 16% for Romania in an online survey the same year, read from a map (source jrc-loneliness-map-2022). In 2016 it was over 10% (source eqls-loneliness-2019). So 10 / 6.6 times the gradient. Low: the gradient itself. High: 15% in all."
     },
     {
       "id": "share.childhood.hard.high",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.6,
+      "mid": 4,
+      "high": 7.5,
+      "confidence": "estimate",
+      "source": "eurostat-childhood-school-ro-2023",
+      "assumption": "a-life-odds-childhood",
+      "note": "People with a university degree, 25-59. Could not get basic school things at about 14: 32.2% of those with little schooling, 8.0% in the middle, 1.6% with a degree, average of 2019 and 2023 (source eurostat-childhood-school-ro-2023); that is hardship in the strict sense and the low value. A bad financial situation at home: about 25% of all, worked out from poverty today, 14.6% of those from a good and 42.1% of those from a bad situation in 2023, 15.6 and 32.7% in 2019 (source eurostat-childhood-poverty-ro-2023), against about 20.3 and 20.5% of all, between the figures for 25-54 and 18-64 (source eurostat-poverty-ro-2023): 21 and 29%. Compare: 21.6% had no meat or fish every day (source eurostat-childhood-meal-ro-2023). Middle: the odds of the three groups raised alike until the total is 25%. High: 35% in all."
     },
     {
       "id": "share.childhood.hard.middle",
-      "low": 20,
+      "low": 8,
       "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "high": 31,
+      "confidence": "estimate",
+      "source": "eurostat-childhood-school-ro-2023",
+      "assumption": "a-life-odds-childhood",
+      "note": "People with high school or a trade, 25-59. Could not get basic school things at about 14: 32.2% of those with little schooling, 8.0% in the middle, 1.6% with a degree, average of 2019 and 2023 (source eurostat-childhood-school-ro-2023); that is hardship in the strict sense and the low value. A bad financial situation at home: about 25% of all, worked out from poverty today, 14.6% of those from a good and 42.1% of those from a bad situation in 2023, 15.6 and 32.7% in 2019 (source eurostat-childhood-poverty-ro-2023), against about 20.3 and 20.5% of all, between the figures for 25-54 and 18-64 (source eurostat-poverty-ro-2023): 21 and 29%. Compare: 21.6% had no meat or fish every day (source eurostat-childhood-meal-ro-2023). Middle: the odds of the three groups raised alike until the total is 25%. High: 35% in all."
     },
     {
       "id": "share.childhood.hard.low",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 32,
+      "mid": 58,
+      "high": 71.5,
+      "confidence": "estimate",
+      "source": "eurostat-childhood-school-ro-2023",
+      "assumption": "a-life-odds-childhood",
+      "note": "People with at most ten classes, 25-59. Could not get basic school things at about 14: 32.2% of those with little schooling, 8.0% in the middle, 1.6% with a degree, average of 2019 and 2023 (source eurostat-childhood-school-ro-2023); that is hardship in the strict sense and the low value. A bad financial situation at home: about 25% of all, worked out from poverty today, 14.6% of those from a good and 42.1% of those from a bad situation in 2023, 15.6 and 32.7% in 2019 (source eurostat-childhood-poverty-ro-2023), against about 20.3 and 20.5% of all, between the figures for 25-54 and 18-64 (source eurostat-poverty-ro-2023): 21 and 29%. Compare: 21.6% had no meat or fish every day (source eurostat-childhood-meal-ro-2023). Middle: the odds of the three groups raised alike until the total is 25%. High: 35% in all."
     },
     {
       "id": "odds.ill.education.middle",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.05,
+      "mid": 1.5,
+      "high": 2.05,
+      "confidence": "estimate",
+      "source": "eurostat-limits-education-ro-2025",
+      "assumption": "a-life-odds-education",
+      "note": "Limited by health for at least six months, Romania, average of 2023 and 2025, degree against high school or trade: 15.7 and 32.4% at 55-64, 49.9 and 56.1% at 65-74 (source eurostat-limits-education-ro-2025). As risks added up to that age: 2.29 and 1.19 times; middle in proportion 1.65. The other answers that go with education explain 1.11 of it, with the shares and risks in this file: 1.65 / 1.11 = 1.5. Low: 1.19 / 1.11. High: 2.29 / 1.11. Villages, where fewer have a degree and more are ill, are not taken out, so the middle may be too high for a city."
     },
     {
       "id": "odds.ill.education.low",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.25,
+      "mid": 1.75,
+      "high": 2.45,
+      "confidence": "estimate",
+      "source": "eurostat-limits-education-ro-2025",
+      "assumption": "a-life-odds-education",
+      "note": "Limited by health for at least six months, Romania, average of 2023 and 2025, degree against at most ten classes: 15.7 and 40.3% at 55-64, 49.9 and 65.9% at 65-74 (source eurostat-limits-education-ro-2025). As risks added up to that age: 3.02 and 1.55 times; middle in proportion 2.16. The other answers that go with education explain 1.24 of it, with the shares and risks in this file: 2.16 / 1.24 = 1.75. Low: 1.55 / 1.24. High: 3.02 / 1.24. Part of it runs the other way: a child who is ill gets less schooling. Villages are not taken out either."
     },
     {
       "id": "odds.ill.smoking.stopped",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.0,
+      "mid": 1.15,
+      "high": 1.3,
+      "confidence": "estimate",
+      "source": "belgium-smoking-disability-2014",
+      "assumption": "a-life-odds-ill",
+      "note": "Belgium: at the same age and education, former smokers are limited 1.17 (men) and 1.15 (women) times as often as people who never smoked (source belgium-smoking-disability-2014). British civil servants, other habits taken into account: 1.06 for those who stopped long ago, 1.46 for those who stopped lately (source whitehall-behaviours-2016). Middle: Belgium, which mixes both. Low: stopped long ago. High: about halfway to stopped lately."
     },
     {
       "id": "odds.ill.smoking.daily",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.2,
+      "mid": 1.4,
+      "high": 1.75,
+      "confidence": "estimate",
+      "source": "whitehall-behaviours-2016",
+      "assumption": "a-life-odds-ill",
+      "note": "New limits, other habits taken into account: 1.26 times in Dijon from 65 up, for people who smoke or stopped lately (source dijon-behaviours-2013); odds 1.80 times among British civil servants who went on smoking (source whitehall-behaviours-2016), about 1.57 times the risk when 18% of never-smokers are limited. Belgium, age and education only: 1.22 to 1.34 times as many limited (source belgium-smoking-disability-2014); smokers die sooner, so the share understates new cases. Middle: 1.4, between 1.26 and 1.57. Low: the Belgian and Dijon results rounded down. High: the odds of the British study."
     },
     {
       "id": "odds.ill.alcohol.heavy",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 0.9,
+      "mid": 1.2,
+      "high": 1.55,
+      "confidence": "estimate",
+      "source": "whitehall-behaviours-2016",
+      "assumption": "a-life-odds-ill",
+      "note": "British civil servants who drank heavily for twenty years: 1.24 times the odds of limits, other habits taken into account, not statistically certain (source whitehall-behaviours-2016). Dijon from 65 up: no firm link (source dijon-behaviours-2013). Czechia, Poland and Russia: people who often drink heavily report limits 0.85 times as often, partly because the ill stop drinking (source hapiee-alcohol-2015). Finland: people who drink much and have passed out from it lose about 2 to 3 of 29 years without a major disease (source ipdwork-alcohol-2022), about 1.45 to 1.6 times the risk by our arithmetic; that is heavier drinking than here. Middle: 1.2. Low and high: the last two, the low rounded up."
     },
     {
       "id": "odds.ill.sport.often",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 0.55,
+      "mid": 0.7,
+      "high": 0.89,
+      "confidence": "estimate",
+      "source": "whitehall-behaviours-2016",
+      "assumption": "a-life-odds-sport",
+      "note": "Inactive against active people, other habits taken into account: 1.76 times the odds of limits among British civil servants, 1.58 with health taken into account too (source whitehall-behaviours-2016), and 1.72 times in Dijon (source dijon-behaviours-2013). Turned round: 0.57, 0.63 and 0.58. Nine studies from 50 up together: 0.51 (source tak-activity-2013). Trials, which draw lots, give less: starting takes off 11% (act.sport.illness). Middle: 0.7, halfway between 0.51 and 0.89, as part of the difference is that people in good health exercise. Low: the studies without a draw. High: only what trials find."
     },
     {
       "id": "odds.ill.sleep.short",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.0,
+      "mid": 1.15,
+      "high": 1.35,
+      "confidence": "estimate",
+      "source": "whitehall-sleep-2022",
+      "assumption": "a-life-odds-ill",
+      "note": "British civil servants of 50 who sleep five hours or less, against seven: 1.20 times the risk of a first chronic disease over 25 years (range 1.06 to 1.35), habits, weight and education taken into account (source whitehall-sleep-2022). Low mood is not taken into account there and goes with short sleep, so the middle is 1.15. Low: no effect of its own. High: the top of the range. That study counts diagnosed diseases, not limits in daily life, and our first level also holds people who sleep six hours, which lowers the ratio."
     },
     {
       "id": "odds.ill.mood.low",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.15,
+      "mid": 1.4,
+      "high": 1.7,
+      "confidence": "estimate",
+      "source": "charls-mood-disability-2022",
+      "assumption": "a-life-odds-ill",
+      "note": "New difficulty with daily activities within four years, China from 45 up: 1.54 times with signs of depression, chronic diseases taken into account (range 1.30 to 1.82) (source charls-mood-disability-2022). Americans of 70 and over: mild limits 1.30 times with moderate and 1.68 times with strong signs (source us-mood-disability-2009). Our answer is wider than the signs these studies count, so the middle is a little lower: 1.4. Low: half of the American moderate result, because illness that has not been noticed also lowers the mood. High: strong signs. Nothing found from Europe with the same question."
     },
     {
       "id": "odds.ill.childhood.hard",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.0,
+      "mid": 1.1,
+      "high": 1.3,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "landos-childhood-2019",
+      "assumption": "a-life-odds-childhood",
+      "note": "What is left of a poor childhood once education is counted. Fourteen European countries from 50 up: women from poor homes still have more limits after education, job and money later in life; for men nothing is left (source landos-childhood-2019). The sizes could not be read there. China: 1.20 times for harder tasks when the father had no schooling, nothing for the other signs (source china-childhood-2017). Seventeen countries: poor as a child but well off later 1.52 times the odds, not statistically certain (0.62 to 3.72) (source life-course-care-2025). Middle: half of the Chinese result, as it holds for women only. Low: men. High: between the last two."
     },
     {
       "id": "odds.ill.debts.yes",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.0,
+      "mid": 1.2,
+      "high": 1.45,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "us-strain-disability-2018",
+      "assumption": "a-life-odds-ill",
+      "note": "Americans from 65 up who lacked money for housing, bills, health care or food: new limits 1.41 (function), 1.46 (walking) and 1.99 (self-care) times the odds within four years, income, education and illness taken into account (source us-strain-disability-2018). Europe: people who can no longer afford a car are 1.13 times as likely to become limited a year later than in their own other years (source eusilc-deprivation-2016). Finland: more new chronic disease after 15 years of heavy debt; the size could not be read (source finland-debt-disease-2016). Middle: 1.2, nearer to the European result, which compares people with themselves. Low: none. High: the American result for walking. No study asks about debt itself and limits."
     },
     {
       "id": "odds.die.education.middle",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.9,
+      "mid": 1.0,
+      "high": 1.1,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-life-expectancy-education-2017",
+      "assumption": "a-life-odds-education",
+      "note": "Years left at 30, degree against high school or trade: men 1.8 more, women 0.8 fewer in Romania, average of 2007 to 2017; 4.2 and 1.5 more in seven countries nearby (source eurostat-life-expectancy-education-2017). Average of the sexes 0.5 and 2.9, halfway 1.7 years. With the death rates of this game that is 1.17 times the deaths. Explained by smoking, drinking, exercise and loneliness: 1.06; by illness: 1.10, both with the numbers in this file. 1.17 / 1.06 / 1.10 = 1.0. Low: Romania alone, 1.05. High: the countries nearby alone, 1.30. The result is one minus the other, so small errors in either weigh a lot."
     },
     {
       "id": "odds.die.education.low",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.2,
+      "mid": 1.4,
+      "high": 1.6,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-life-expectancy-education-2017",
+      "assumption": "a-life-odds-education",
+      "note": "Years left at 30, degree against at most ten classes: men 7.3 and women 1.9 more in Romania, average of 2007 to 2017; 10.5 and 4.5 in seven countries nearby (source eurostat-life-expectancy-education-2017). Average of the sexes 4.6 and 7.5, halfway 6.05 years. With the death rates of this game that is 1.77 times the deaths. Explained by smoking, drinking, exercise and loneliness: 1.11; by illness: 1.15, both with the numbers in this file. 1.77 / 1.11 / 1.15 = 1.4. Low: Romania alone, 1.54. High: the countries nearby alone, 2.05. One number serves both sexes; the gap is larger for men."
     },
     {
       "id": "odds.die.smoking.stopped",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.05,
+      "mid": 1.25,
+      "high": 1.45,
+      "confidence": "estimate",
+      "source": "chances-smoking-2015",
+      "assumption": "a-life-odds-die",
+      "note": "Former against never smokers from 60 up, 22 studies in Europe and the US: 1.3 times the deaths (source chances-smoking-2015). Belgium from 30 up, age and education taken into account: 1.50 for men, 1.09 for women (source belgium-smoking-disability-2014). Taken out: the part that runs through illness, which the game counts apart. With 1.15 times the illness that is 1.03: 1.3 / 1.03 = 1.25. Low and high: the Belgian women and men, treated alike. The longer ago, the less: at 20 years almost nothing is left."
     },
     {
       "id": "odds.die.smoking.daily",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.6,
+      "mid": 2.1,
+      "high": 2.6,
+      "confidence": "estimate",
+      "source": "chances-smoking-2015",
+      "assumption": "a-life-odds-die",
+      "note": "Smokers against never smokers: 2 times the deaths from 60 up, 22 studies in Europe and the US (source chances-smoking-2015). Belgium from 30 up, age and education taken into account: 1.95 (light) and 2.77 (heavy) for men, 1.41 and 2.67 for women (source belgium-smoking-disability-2014). Together about 2.2. Taken out: the part that runs through illness, which the game counts apart. With 1.4 times the illness that is 1.06: 2.2 / 1.06 = 2.1. Low: light smokers, average of both sexes, 1.68 / 1.06. High: heavy smokers among men, 2.77 / 1.06."
     },
     {
       "id": "odds.die.alcohol.heavy",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.0,
+      "mid": 1.25,
+      "high": 1.7,
+      "confidence": "estimate",
+      "source": "spain-binge-2024",
+      "assumption": "a-life-odds-die",
+      "note": "Spain, the same survey question: 1.31 times the deaths for people who drink heavily on one occasion every week, against never; range 0.98 to 1.75; habits, health and the amount drunk taken into account (source spain-binge-2024). More than 40 g a day: 1.57 times in the same study. 107 studies together: 1.19 at 45 to 64 g a day and 1.35 above (source zhao-alcohol-2023). Taken out: the part that runs through illness, which the game counts apart. With 1.2 times the illness that is 1.03: 1.31 / 1.03 = 1.27, rounded to 1.25. Low and high: the range, treated alike. Deaths by accident at younger ages may weigh more than these studies show."
     },
     {
       "id": "odds.die.sport.often",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 0.7,
+      "mid": 0.8,
+      "high": 1.0,
+      "confidence": "estimate",
+      "source": "arem-activity-2015",
+      "assumption": "a-life-odds-die",
+      "note": "Exercise in free time against none, 661,000 people in the US and Europe: 0.80 times the deaths with less than the advised amount, 0.69 with one to two times it; smoking, drinking, weight and education taken into account (source arem-activity-2015). Every week covers both: 0.75. Taken out: the part that runs through illness, which the game counts apart. With 0.7 times the illness that is 0.93: 0.75 / 0.93 = 0.8. Low: 0.65 / 0.93. High: 1.0, as trials find 0.96 (source ballin-2021), and that includes the part through illness. A person who starts in the game gets nothing from this number, only fewer illnesses (act.sport.illness)."
     },
     {
       "id": "odds.die.lonely.yes",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.0,
+      "mid": 1.1,
+      "high": 1.2,
+      "confidence": "estimate",
+      "source": "loneliness-meta-2023",
+      "assumption": "a-life-odds-die",
+      "note": "90 studies together: 1.14 times the deaths for lonely people, range 1.08 to 1.20 (source loneliness-meta-2023). UK, 467,000 people: 1.38 with only age, sex, origin and illness taken into account, and 0.99 once money, habits, mood and own view of health are too (source ukbiobank-loneliness-2017). The game counts education, habits and illness beside it, but not mood. Middle: 1.1, between 0.99 and 1.14, nearer to the second because mood is not counted. Low: none. High: the top of the range. Loneliness does not raise illness in the game, so nothing was taken out for it."
     }
   ],
   "droppedActions": [],
-  "sources": [],
-  "assumptions": []
+  "sources": [
+    {
+      "id": "eurostat-ehis-smoking-ro-2019",
+      "title": "Smoking of tobacco products by sex, age and education: Romania 2014 and 2019 (hlth_ehis_sk1e)",
+      "publisher": "Eurostat",
+      "year": 2024,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_ehis_sk1e/default/table"
+    },
+    {
+      "id": "eurostat-ehis-former-smokers-ro-2019",
+      "title": "Former daily tobacco smokers by sex, age and education: Romania 2019 (hlth_ehis_sk2e)",
+      "publisher": "Eurostat",
+      "year": 2024,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_ehis_sk2e/default/table"
+    },
+    {
+      "id": "eurostat-ehis-heavy-drinking-ro-2019",
+      "title": "Frequency of heavy episodic drinking by sex, age and education: Romania 2014 and 2019 (hlth_ehis_al3e)",
+      "publisher": "Eurostat",
+      "year": 2024,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_ehis_al3e/default/table"
+    },
+    {
+      "id": "eurostat-ehis-heavy-drinking-cities-ro-2019",
+      "title": "Frequency of heavy episodic drinking by sex, age and degree of urbanisation: Romania 2019 (hlth_ehis_al3u)",
+      "publisher": "Eurostat",
+      "year": 2024,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_ehis_al3u/default/table"
+    },
+    {
+      "id": "eurostat-ehis-sport-ro-2019",
+      "title": "Performing (non-work-related) physical activities by sex, age and education: Romania 2014 and 2019 (hlth_ehis_pe3e)",
+      "publisher": "Eurostat",
+      "year": 2024,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_ehis_pe3e/default/table"
+    },
+    {
+      "id": "eurostat-ehis-depression-ro-2019",
+      "title": "Current depressive symptoms by sex, age and education: Romania 2014 and 2019 (hlth_ehis_mh1e)",
+      "publisher": "Eurostat",
+      "year": 2024,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_ehis_mh1e/default/table"
+    },
+    {
+      "id": "eurostat-ehis-depression-severity-ro-2019",
+      "title": "Severity of current depressive symptoms by sex, age and education: Romania 2019 (hlth_ehis_mh2e)",
+      "publisher": "Eurostat",
+      "year": 2024,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_ehis_mh2e/default/table"
+    },
+    {
+      "id": "eurostat-happy-ro-2022",
+      "title": "Persons being happy in the last four weeks by sex, age, education and frequency: Romania 2013, 2018 and 2022 (ilc_pw08)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_pw08/default/table"
+    },
+    {
+      "id": "eurostat-left-out-ro-2022",
+      "title": "Persons feeling left out from society by sex, age and education: Romania 2022 (ilc_pw10)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_pw10/default/table"
+    },
+    {
+      "id": "eurostat-childhood-school-ro-2023",
+      "title": "Persons unable to afford basic school needs when they were around 14, by current age and education: Romania 2019 and 2023 (ilc_igtp08)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_igtp08/default/table"
+    },
+    {
+      "id": "eurostat-childhood-poverty-ro-2023",
+      "title": "At-risk-of-poverty rate of adults of 25 to 59 by the financial situation of their household when they were around 14: Romania 2019 and 2023 (ilc_igtp04)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_igtp04/default/table"
+    },
+    {
+      "id": "eurostat-childhood-meal-ro-2023",
+      "title": "Inability to afford a meal with meat, chicken or fish daily when around 14: Romania 2019 and 2023 (ilc_igtp06)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_igtp06/default/table"
+    },
+    {
+      "id": "eurostat-poverty-ro-2023",
+      "title": "At-risk-of-poverty rate by age and sex: Romania 2019 and 2023 (ilc_li02)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table"
+    },
+    {
+      "id": "eurostat-limits-education-ro-2025",
+      "title": "Level of disability (activity limitation) by sex, age and education: Romania 2023 and 2025 (hlth_silc_07)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/hlth_silc_07/default/table"
+    },
+    {
+      "id": "eurostat-life-expectancy-education-2017",
+      "title": "Life expectancy by age, sex and education: Romania, Bulgaria, Croatia, Estonia, Hungary, Poland, Slovakia and Slovenia, 2007 to 2017 (demo_mlexpecedu)",
+      "publisher": "Eurostat",
+      "year": 2024,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_mlexpecedu/default/table"
+    },
+    {
+      "id": "eurostat-education-ro-2025",
+      "title": "Population by educational attainment level, sex and age: Romania 2025 (edat_lfse_03)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_03/default/table"
+    },
+    {
+      "id": "eurobarometer-tobacco-2023",
+      "title": "Special Eurobarometer 539, attitudes of Europeans towards tobacco: Romania 34% smoke, 8% used to",
+      "publisher": "European Commission, Knowledge for Policy",
+      "year": 2024,
+      "url": "https://knowledge4policy.ec.europa.eu/dataset/k4p-dataset-89185_en"
+    },
+    {
+      "id": "eurobarometer-sport-2022",
+      "title": "Special Eurobarometer 525: 62% of Romanians do no sport, 20% exercise at least once a week",
+      "publisher": "Euronews Romania (reporting the European Commission)",
+      "year": 2022,
+      "url": "https://www.euronews.ro/articole/romania-campioana-europeana-la-sedentarism-62-dintre-romani-nu-practica-niciun-sp"
+    },
+    {
+      "id": "secom-sleep-2026",
+      "title": "A quarter of Romanians cannot afford a healthy way of living: 7.1 hours of sleep on average, 7.6% under six hours (8.9% before)",
+      "publisher": "SmartLiving",
+      "year": 2026,
+      "url": "https://smartliving.ro/studiu-un-sfert-dintre-romani-nu-si-permit-un-stil-de-viata-sanatos/"
+    },
+    {
+      "id": "roneuro-sleep-2025",
+      "title": "One Romanian in five sleeps less than five hours a night (RoNeuro survey of 2,853 people, October 2024 to February 2025)",
+      "publisher": "Ziarul de Iasi",
+      "year": 2025,
+      "url": "https://www.ziaruldeiasi.ro/stiri/nesomnul-natiunii-ce-sa-faci-ca-sa-dormi-bine-un-roman-din-cinci-doarme-sub-5-ore-pe-noapte-stresul-si-tehnologia-principalele-obstacole-declaratii-exclusive-pentru-zdi--1851001.html"
+    },
+    {
+      "id": "italy-sleep-2020",
+      "title": "Sleep dissatisfaction and insufficient sleep duration in the Italian population (3,120 adults, 2019, by education)",
+      "publisher": "Scientific Reports",
+      "year": 2020,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7578786/"
+    },
+    {
+      "id": "kocevska-sleep-2021",
+      "title": "Sleep characteristics across the lifespan in 1.1 million people from the Netherlands, United Kingdom and United States: a systematic review and meta-analysis (6.5% of adults under six hours)",
+      "publisher": "Nature Human Behaviour",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33199855/"
+    },
+    {
+      "id": "eusilc-2022-modules",
+      "title": "Assessment of the implementation of EU-SILC 2022: feeling lonely in the last four weeks (table 25; Romania 26.3% some of the time)",
+      "publisher": "Eurostat",
+      "year": 2025,
+      "url": "https://ec.europa.eu/eurostat/documents/1012329/21554078/EU-SILC_2022_modules_Assessment.pdf/5ad93a81-0c77-a659-454e-25da53fb8eb0?t=1747666593774"
+    },
+    {
+      "id": "jrc-loneliness-map-2022",
+      "title": "Loneliness prevalence in the EU: share feeling lonely most or all of the time by country (EU Loneliness Survey 2022, map)",
+      "publisher": "European Commission, Joint Research Centre",
+      "year": 2023,
+      "url": "https://joint-research-centre.ec.europa.eu/scientific-activities/survey-methods-and-analysis-centre/loneliness/loneliness-prevalence-eu_en"
+    },
+    {
+      "id": "eqls-loneliness-2019",
+      "title": "Peer review on strategies for supporting social inclusion at older age: loneliness in the European Quality of Life Survey 2016 (over 10% often lonely in Romania)",
+      "publisher": "European Commission",
+      "year": 2019,
+      "url": "https://ec.europa.eu/social/BlobServlet?docId=21810&langId=en"
+    },
+    {
+      "id": "chances-smoking-2015",
+      "title": "Smoking and all-cause mortality in older adults: results from the CHANCES consortium (22 cohorts, 489,056 people)",
+      "publisher": "American Journal of Preventive Medicine",
+      "year": 2015,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26188685/"
+    },
+    {
+      "id": "belgium-smoking-disability-2014",
+      "title": "The effect of smoking on the duration of life with and without disability, Belgium 1997-2011",
+      "publisher": "BMC Public Health",
+      "year": 2014,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4223416/"
+    },
+    {
+      "id": "dijon-behaviours-2013",
+      "title": "Unhealthy behaviours and disability in older adults: Three-City Dijon cohort study",
+      "publisher": "BMJ",
+      "year": 2013,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23881930/"
+    },
+    {
+      "id": "whitehall-behaviours-2016",
+      "title": "Trajectories of unhealthy behaviors in midlife and risk of disability at older ages in the Whitehall II cohort study (6,825 people)",
+      "publisher": "Journals of Gerontology: Series A",
+      "year": 2016,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5055647/"
+    },
+    {
+      "id": "hapiee-alcohol-2015",
+      "title": "Alcohol consumption and physical functioning among middle-aged and older adults in Central and Eastern Europe: results from the HAPIEE study",
+      "publisher": "Age and Ageing",
+      "year": 2015,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4255613/"
+    },
+    {
+      "id": "ipdwork-alcohol-2022",
+      "title": "Association of alcohol use with years lived without major chronic diseases: a multicohort study from the IPD-Work consortium and UK Biobank",
+      "publisher": "Lancet Regional Health - Europe",
+      "year": 2022,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9160494/"
+    },
+    {
+      "id": "tak-activity-2013",
+      "title": "Prevention of onset and progression of basic ADL disability by physical activity in community dwelling older adults: a meta-analysis",
+      "publisher": "Ageing Research Reviews",
+      "year": 2013,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23063488/"
+    },
+    {
+      "id": "whitehall-sleep-2022",
+      "title": "Association of sleep duration at age 50, 60, and 70 years with risk of multimorbidity in the UK: 25-year follow-up of the Whitehall II cohort study",
+      "publisher": "PLOS Medicine",
+      "year": 2022,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9578599/"
+    },
+    {
+      "id": "charls-mood-disability-2022",
+      "title": "Associations of depressive symptoms and chronic diseases with activities of daily living among middle-aged and older population in China (10,864 people, four years)",
+      "publisher": "Frontiers in Psychiatry",
+      "year": 2022,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9393545/"
+    },
+    {
+      "id": "us-mood-disability-2009",
+      "title": "Longitudinal association between depressive symptoms and disability burden among older persons (754 people of 70 and over)",
+      "publisher": "Journals of Gerontology: Series A",
+      "year": 2009,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2773818/"
+    },
+    {
+      "id": "landos-childhood-2019",
+      "title": "Childhood socioeconomic circumstances and disability trajectories in older men and women: a European cohort study (SHARE, 14 countries)",
+      "publisher": "European Journal of Public Health",
+      "year": 2019,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6657275/"
+    },
+    {
+      "id": "china-childhood-2017",
+      "title": "Gender, childhood and adult socioeconomic inequalities in functional disability among Chinese older adults",
+      "publisher": "International Journal for Equity in Health",
+      "year": 2017,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5581446/"
+    },
+    {
+      "id": "life-course-care-2025",
+      "title": "Life course socioeconomic position and care dependency in later life: a longitudinal multicohort study from 17 countries",
+      "publisher": "eClinicalMedicine",
+      "year": 2025,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11683273/"
+    },
+    {
+      "id": "us-strain-disability-2018",
+      "title": "Financial strain predicts incident disability in older adults in the National Health and Aging Trends Study (conference abstract)",
+      "publisher": "Innovation in Aging",
+      "year": 2018,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6226844/"
+    },
+    {
+      "id": "eusilc-deprivation-2016",
+      "title": "Material deprivation and health: a longitudinal study (EU-SILC 2008 to 2011, the same people compared over time)",
+      "publisher": "BMC Public Health",
+      "year": 2016,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4977874/"
+    },
+    {
+      "id": "finland-debt-disease-2016",
+      "title": "Over-indebtedness and chronic disease: a linked register-based study of Finnish men and women during 1995-2010",
+      "publisher": "International Journal of Public Health",
+      "year": 2016,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26733074/"
+    },
+    {
+      "id": "spain-binge-2024",
+      "title": "Volume of alcohol intake, heavy episodic drinking, and all-cause mortality in Spain: a longitudinal population-based study",
+      "publisher": "Addictive Behaviors",
+      "year": 2024,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39033565/"
+    },
+    {
+      "id": "zhao-alcohol-2023",
+      "title": "Association between daily alcohol intake and risk of all-cause mortality: a systematic review and meta-analyses (107 cohorts)",
+      "publisher": "JAMA Network Open",
+      "year": 2023,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10066463/"
+    },
+    {
+      "id": "arem-activity-2015",
+      "title": "Leisure time physical activity and mortality: a detailed pooled analysis of the dose-response relationship",
+      "publisher": "JAMA Internal Medicine",
+      "year": 2015,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4451435/"
+    },
+    {
+      "id": "loneliness-meta-2023",
+      "title": "A systematic review and meta-analysis of 90 cohort studies of social isolation, loneliness and mortality",
+      "publisher": "Nature Human Behaviour",
+      "year": 2023,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37337095/"
+    },
+    {
+      "id": "ukbiobank-loneliness-2017",
+      "title": "Contribution of risk factors to excess mortality in isolated and lonely individuals: an analysis of data from the UK Biobank cohort study",
+      "publisher": "Lancet Public Health",
+      "year": 2017,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5463031/"
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "a-life-odds-shares",
+      "theme": "health",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "How many people smoke every day, smoked before, or drink a lot at least once a week is taken from Romania as a whole in 2019, by gender and education. Each age from 25 to 74 counts the same.",
+      "reasoning": "The large European health survey asks the same questions in every country; its last round with results for Romania is 2019 [eurostat-ehis-smoking-ro-2019] [eurostat-ehis-former-smokers-ro-2019] [eurostat-ehis-heavy-drinking-ro-2019]. People with at most ten classes are much older than the others, and old people smoke less; averaged over ages they smoke more than people with a degree, while the published total says the opposite. That is why the five age groups are averaged. The published share of former daily smokers is a share of those who do not smoke every day, not of all: only then do the figures for men and women add up to the figure for both, at every age. It is turned into a share of all here. Bucharest is not published. Men in cities drink heavily less often, 16.9 against 20.1% [eurostat-ehis-heavy-drinking-cities-ro-2019]. People say they smoke and drink less than they do, so the high values lie further away than the low ones. Within an education the answers are taken as independent of each other; in life smoking, drinking and low mood go together, so the lives with several of them are rarer here than in reality."
+    },
+    {
+      "id": "a-life-odds-sport-share",
+      "theme": "health",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "About 20% of people with a degree, 6% of those with high school or a trade and 2% of those with at most ten classes exercise every week.",
+      "reasoning": "Two surveys are far apart. The European health survey finds that 6.3% of Romanians do sport or exercise in their free time at least once a week [eurostat-ehis-sport-ro-2019]; the Eurobarometer finds 20% [eurobarometer-sport-2022]. The first asks how much sport or exercise people do in a typical week, the second how often they exercise or play sport. Nothing says which one a reader has in mind, so the middle lies halfway in proportion. Only the first has figures by education, and they are used for the differences."
+    },
+    {
+      "id": "a-life-odds-sleep-share",
+      "theme": "health",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "About 8% of adults sleep less than six hours, a little more with less schooling.",
+      "reasoning": "No official figure exists. Private Romanian surveys run from 7.6% under six hours to one in five under five hours, by who was asked and how [secom-sleep-2026] [roneuro-sleep-2025]. The lower ones fit the large studies abroad, 6.5% [kocevska-sleep-2021]. The difference by education is that of Italy for six hours or less [italy-sleep-2020]."
+    },
+    {
+      "id": "a-life-odds-mood",
+      "theme": "health",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Having felt low for weeks is taken as rarely or never happy in the last four weeks: 7% of people with a degree, 12% in the middle, 20% with at most ten classes.",
+      "reasoning": "No survey in Romania asks this. Being rarely or never happy [eurostat-happy-ro-2022] and having at least mild signs of depression [eurostat-ehis-depression-severity-ro-2019] give nearly the same shares by education, though they are different surveys. Signs that doctors would count as depression are five to seven times rarer [eurostat-ehis-depression-ro-2019]; Romania reports 4.1% against 7.0% in the EU, and people may not say so to an interviewer. This is an answer about feelings, not an illness and not a diagnosis."
+    },
+    {
+      "id": "a-life-odds-lonely-share",
+      "theme": "health",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "About 10% of adults are often lonely: 6% of people with a degree, 9% in the middle, 15% with at most ten classes.",
+      "reasoning": "The surveys disagree on the level: 14 to 16% for Romania in an online survey [jrc-loneliness-map-2022], over 10% in 2016 [eqls-loneliness-2019], and 6.2% on average in Europe in the official survey of 2022, whose figure for Romania could not be read [eusilc-2022-modules]. The difference by education is that of people who feel left out of society, which is published for Romania [eurostat-left-out-ro-2022]. Feeling left out is not the same as being lonely."
+    },
+    {
+      "id": "a-life-odds-childhood",
+      "theme": "health",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "About a quarter of adults grew up with too little money: 4% of people with a degree, 20% in the middle, 58% with at most ten classes. Once education is counted, it adds about 10% to the risk of a long-lasting illness.",
+      "reasoning": "The share is worked out, not published: the European survey asks about the financial situation at home at about 14, but shows only how poor people are today by their answer [eurostat-childhood-poverty-ro-2023]. The difference by education is that of people who could not get basic school things [eurostat-childhood-school-ro-2023]. Most of what a poor childhood does to health runs through less schooling, worse jobs and habits, and those are counted elsewhere. What is left differs between studies: something for women and nothing for men in Europe [landos-childhood-2019], one sign out of several in China [china-childhood-2017]. All three studies were read in the abstract only. It is one of the weakest numbers here."
+    },
+    {
+      "id": "a-life-odds-ill",
+      "theme": "health",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Each habit or circumstance raises or lowers the yearly risk of a long-lasting illness by the same proportion at every age, with the others already taken into account.",
+      "reasoning": "The studies follow people for four to twenty-five years and count new limits in daily life [whitehall-behaviours-2016] [dijon-behaviours-2013] [charls-mood-disability-2022] or new diseases [whitehall-sleep-2022]. Most were done from 50 up, in other countries; under 45 nothing was found, and few fall ill there in any case. Limits are milder in our question than in most studies, so the true ratios may be nearer to 1. Odds are turned into risks where limits are common. The risks are multiplied; in Dijon three bad habits together gave 2.53 times the risk, close to the 2.7 of the three multiplied [dijon-behaviours-2013]. Whether that holds for low mood, debts, sleep and childhood on top is not known, so the least favourable lives may come out too bad. The game uses the answer given at the start for all the years, as the studies do; people change. A low mood, short sleep and debt can also be early signs of an illness nobody has noticed yet, so the middle values lie below the plain results. Read in the abstract only: [dijon-behaviours-2013], [tak-activity-2013], [charls-mood-disability-2022], [us-mood-disability-2009], [finland-debt-disease-2016]. These are differences between groups, not what would happen to one person who changes."
+    },
+    {
+      "id": "a-life-odds-die",
+      "theme": "health",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Smoking, heavy drinking, exercise and loneliness change the risk of dying in a year beyond what they do through long-lasting illness.",
+      "reasoning": "In the game a person who is ill already dies more often, 2.5 times under 65 and 1.8 times from 65. Someone who smokes falls ill more often, so part of the extra deaths of smokers is there already. That part is worked out with the game's own rates of illness and death: over the deaths from 30 to 85, people with 1.4 times the illness die 1.06 times as often, with 1.15 times 1.03, with 0.7 times 0.93. The ratio from the studies is divided by it. The ratios are kept the same at all ages; at the oldest ages they are probably smaller. Read in the abstract only: [chances-smoking-2015], [spain-binge-2024], [zhao-alcohol-2023], [loneliness-meta-2023], [ukbiobank-loneliness-2017]."
+    },
+    {
+      "id": "a-life-odds-education",
+      "theme": "health",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "A university degree goes with fewer illnesses and a longer life than habits explain. Compared with it, people with at most ten classes have 1.75 times the yearly risk of a long-lasting illness and 1.4 times the risk of dying, and people with high school or a trade 1.5 times and the same.",
+      "reasoning": "Education stands for income, work, housing and care here; none of them is counted on its own. The numbers are what is left of the published difference after the other answers in this list. For illness the difference comes from Romania [eurostat-limits-education-ro-2025]. For deaths Romania's own figures are weak [eurostat-life-expectancy-education-2017]: deaths and people come from two sources that are not joined person by person, the gap for men halved from 2013 to 2014, which real deaths hardly do, and from 65 up people with little schooling seem to live longer than those with a degree, by 1.4 years in 2017. Bulgaria, Croatia, Estonia, Hungary, Poland, Slovakia and Slovenia show a gap about 1.6 times as large; some of their figures may have the same weakness, which can also make the gap too large. The middle is halfway. Because the deaths start from the published gap, a life expectancy by education close to it is no proof that the numbers are right. The gap differs a lot between men and women and one number serves both, so it comes out too large for women: with these numbers and Romania's mix of education the degree brings about 7 more years at 30 for men and 5 for women, against 7.3 and 1.9 published on average from 2007 to 2017."
+    },
+    {
+      "id": "a-life-odds-sport",
+      "theme": "health",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "People who already exercise every week have 0.7 times the risk of a long-lasting illness. Someone who starts in the game gets only the effect that trials find, 11% less.",
+      "reasoning": "The first number describes a group: people who exercise are also those who can, and who look after themselves in other ways [whitehall-behaviours-2016] [tak-activity-2013]. It holds for whoever says at the start that they exercise. The second number, act.sport.illness, is what starting does by itself, and is used only when a person decides to start. Both never count for the same person: the 0.7 already holds the 0.89. For deaths the start counts as well (0.8); a decision to exercise changes them only through illness, because trials find almost no effect on deaths [ballin-2021]."
+    }
+  ]
 }
