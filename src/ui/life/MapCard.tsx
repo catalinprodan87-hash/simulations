@@ -5,20 +5,21 @@ import type { Character, CityThing, LifeContext, LifeView, Names, YearRecord } f
 import { describe } from '../../life/meters';
 import { PLACE_NAMES } from '../../life/numbers';
 import { ConfidenceChip } from '../ConfidenceChip';
-import { futureTone } from '../tone';
+import { worldTone } from '../tone';
+import { worldName } from '../worldName';
 import type { OnMap, ScreenProps } from './Game';
 import { household } from './lifeWords';
 import { MoneyPanel } from './MoneyPanel';
 import { PersonCard } from './PersonCard';
 
-type Props = Pick<ScreenProps, 'simId' | 'sim' | 'future' | 'session' | 'onWhere'> & { opened: OnMap; /** Every year from 2026 to the one on show. */ lived: LifeView[]; records: YearRecord[]; character: Character; names: Names; /** Of the future they live in: with it the reader can plan what to save. */ ctx?: LifeContext; /** Shown in a dialog, which has a title of its own and has the focus already. */ inDialog?: boolean };
+type Props = Pick<ScreenProps, 'simId' | 'sim' | 'future' | 'drawn' | 'session' | 'onWhere'> & { opened: OnMap; /** Every year from 2026 to the one on show. */ lived: LifeView[]; records: YearRecord[]; character: Character; names: Names; /** Of the future they live in: with it the reader can plan what to save. */ ctx?: LifeContext; /** Shown in a dialog, which has a title of its own and has the focus already. */ inDialog?: boolean };
 
 export function MapCard({ opened, lived, records, character, names, inDialog, session, onWhere, ctx, ...rest }: Props) {
   const view = lived[lived.length - 1];
   const Title = inDialog ? 'h4' : 'h2';
   const name = opened === 'home' ? homeName(view) : 'person' in opened ? called(opened.person, view.people, names) : opened.thing.label;
   return (
-    <div className="mapcard" data-tone={inDialog ? futureTone(rest.sim.manifest.futures, rest.future) : undefined}>
+    <div className="mapcard" data-tone={inDialog ? worldTone(rest.sim.manifest.futures, rest.future) : undefined}>
       <Title className="game__h2" tabIndex={-1}>{name}</Title>
       {opened === 'home' ? (
         <>
@@ -30,9 +31,11 @@ export function MapCard({ opened, lived, records, character, names, inDialog, se
   );
 }
 
-function Thing({ thing, simId, sim, future }: Pick<Props, 'simId' | 'sim' | 'future'> & { thing: CityThing }) {
+function Thing({ thing, simId, sim, future: lived, drawn }: Pick<Props, 'simId' | 'sim' | 'future' | 'drawn'> & { thing: CityThing }) {
   const { headline } = thing;
-  const world = sim.manifest.futures.find((f) => f.id === future)?.title ?? future;
+  // In a drawn world: the future whose news were told in that year.
+  const future = drawn ? drawn.told[headline.year - sim.manifest.firstYear].future : lived;
+  const world = worldName(sim.manifest.futures, future);
   return (
     <>
       <p className="mapcard__news"><strong>{headline.title}</strong></p>
@@ -42,7 +45,7 @@ function Thing({ thing, simId, sim, future }: Pick<Props, 'simId' | 'sim' | 'fut
       </p>
       <p className="game__small">A news item of {world}, written to fit that future’s numbers. It stands at an example spot on the map.</p>
       <Link className="game__link" to={`/sim/${simId}/explore?future=${future}&year=${headline.year}&level=bucharest`}>
-        Explore Bucharest in {headline.year}
+        Explore Bucharest in {headline.year}{drawn && ` in ${world}`}
       </Link>
     </>
   );

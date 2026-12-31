@@ -1558,3 +1558,95 @@ button.story-year__when {
   font-weight: 700;
   overflow-wrap: anywhere;
 }
+
+/* ---- the course of a drawn world, on the page of 2040 ---- */
+.course {
+  display: grid;
+  gap: 12px;
+  max-width: 34rem;
+}
+
+.course__years {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.course__year {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--step--1);
+}
+
+.course__year span {
+  min-height: 1.3em;
+  white-space: nowrap;
+}
+
+/* The last year ends with its column, and the one in the middle stands under it. */
+.course__year:last-child {
+  align-items: flex-end;
+}
+
+.course__year:nth-child(8) {
+  align-items: center;
+}
+
+.course__bar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-self: stretch;
+  height: 9rem;
+}
+
+.course__bar i {
+  min-height: 1px;
+  flex-basis: 0;
+  background: var(--tone);
+}
+
+.game .course__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  font-size: var(--step--1);
+  list-style: none;
+}
+
+.elsewhere .course__table {
+  font-size: var(--step--1);
+}
+
+.course__table caption {
+  padding-bottom: 4px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.course__key li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.course__key i {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: var(--tone);
+}
+
+@media (forced-colors: active) {
+  .course__bar i,
+  .course__key i {
+    forced-color-adjust: none;
+  }
+}
+
+.game .year__crises {
+  margin-top: 8px;
+}

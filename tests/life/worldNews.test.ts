@@ -2,8 +2,9 @@ import { readFileSync } from 'node:fs';
 import type { City, CityThingDef, Headline, LifeData, SimulationData } from '../../src/data/schema';
 import { FUTURE_IDS, YEARS, type FutureId } from '../../src/data/years';
 import type { LifeNumberId } from '../../src/life/numbers';
+import { wholeShares } from '../../src/life/shares';
 import { lifeContext } from '../../src/life/world';
-import { cityTold, figuresOf, tellWorld, thingsTold, wholeShares, worldValue, type DrawnWorld } from '../../src/life/worldNews';
+import { cityTold, figuresOf, tellWorld, thingsTold, worldValue, type DrawnWorld } from '../../src/life/worldNews';
 import { pathOf, toldFrom, worldOf, type Weights, type WorldPath } from '../../src/life/worlds';
 import { testLifeData } from './testNumbers';
 
@@ -156,23 +157,43 @@ describe('recessions and energy crises in the news', () => {
   };
   const w = world(CRISES);
 
-  it('are told in the year they begin, with their numbers of this world, and when they have mostly passed', () => {
+  it('are told in the year they begin, with their numbers of this world, and when half of the effect is gone', () => {
     const path = { ...w.path, recession: shock([3], 0.5 ** 0.5), energy: shock([5], 0.5) };
     const told = tellWorld(sim, { ctx: w.ctx, path });
-    const said = told.flatMap((y, i) => y.crises.map((c) => `${2026 + i} ${c.title}`));
-    expect(said).toEqual(['2029 A recession begins', '2031 An energy crisis begins', '2034 The recession of 2029 has mostly passed', '2034 The energy crisis of 2031 has mostly passed']);
+    const said = told.flatMap((y, i) => y.crises.map((c) => `${2026 + i} ${c.title}`)).sort();
+    expect(said).toEqual(['2029 A recession begins', '2031 An energy crisis begins', '2031 Half of what the recession of 2029 did is gone', '2032 Half of what the energy crisis of 2031 did is gone']);
     const [begins] = told[3].crises;
     const unemployment = worldOf(w.ctx, path).unemployment[3];
     expect(begins.blurb).toContain(`Unemployment in the city is ${unemployment.toFixed(1).replace('.0', '')}%.`);
     expect(begins.blurb).toContain('by about 50% of its level and takes about 5% off output per person');
     expect(begins.refs).toContainEqual({ number: 'world.recessionRate' });
-    expect(told[5].crises[0].refs).toContainEqual({ indicator: 'energyPriceIndex', level: 'bucharest' });
+    expect(told[5].crises.find((c) => c.shock === 'energy')!.refs).toContainEqual({ indicator: 'energyPriceIndex', level: 'bucharest' });
   });
 
-  it('are told together when one begins before the last has passed', () => {
+  it('are told together when one begins while the last is still felt', () => {
+    // Within a year of the first half: the second begins in the year in which that would have been told.
     const path = { ...w.path, recession: shock([2, 4], 0.5 ** 0.5), energy: shock([], 0.5) };
     const said = tellWorld(sim, { ctx: w.ctx, path }).flatMap((y, i) => y.crises.map((c) => `${2026 + i} ${c.title}`));
-    expect(said).toEqual(['2028 A recession begins', '2030 Another recession begins before the last has passed', '2036 The recessions of 2028 and 2030 have mostly passed']);
+    expect(said).toEqual(['2028 A recession begins', '2030 Another recession begins', '2032 Half of what the recessions of 2028 and 2030 did is gone']);
+  });
+
+  it('say nothing of an end that does not come before 2040', () => {
+    const path = { ...w.path, recession: shock([9], 0.5 ** (1 / 7)), energy: shock([], 0.5) };
+    expect(tellWorld(sim, { ctx: w.ctx, path }).flatMap((y) => y.crises.map((c) => c.what))).toEqual(['begins']);
+  });
+
+  it('are not told a second time by a written news item', () => {
+    const calmWorld = held(only('fractured'), 0.5);
+    const titles = (path: WorldPath, i: number) => tellWorld(sim, { ...calmWorld, path })[i].headlines.map((h) => h.title);
+    const unemployed = 'Unemployment in the capital climbs to 4.5%';
+    const shrinks = "Romania's economy shrinks for a second year";
+    expect(titles(calmWorld.path, 5)).toContain(unemployed);
+    // The size of the recession is left out here, so that only the words decide.
+    const small = { ...calmWorld.path, recession: { begins: YEARS.map((_, i) => i === 4 || i === 1), left: calm } };
+    expect(titles(small, 5)).not.toContain(unemployed);
+    expect(titles(calmWorld.path, 1)).toContain(shrinks);
+    expect(titles(small, 1)).not.toContain(shrinks);
+    expect(titles({ ...calmWorld.path, energy: { begins: YEARS.map((_, i) => i === 1), left: calm } }, 1)).not.toContain('Heating bills jump as the energy shock hits the city');
   });
 
   it('move the numbers of the country and the city, not of the world', () => {

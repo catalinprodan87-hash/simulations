@@ -336,9 +336,10 @@ export type CityThing = {
 
 /** Everything the map draws for one year. */
 export type MapInput = {
+  /** Whose news and objects these are. */
   future: FutureId;
-  /** The future's colour, see ui/tone.ts. */
-  tone: 1 | 2 | 3;
+  /** The future's colour, or 0 in a drawn world: see ui/tone.ts. */
+  tone: 0 | 1 | 2 | 3;
   year: Year;
   view: LifeView;
   /** The same life without any changes, when it differs in home: drawn as a dashed outline. */

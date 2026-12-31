@@ -6,8 +6,8 @@ import { useEffect, useRef, type RefObject } from 'react';
 import { Link } from 'react-router-dom';
 import { newSeed } from '../../life/luck';
 import { beginLife, updateSession, useSession } from '../../life/session';
-import type { LifeContext } from '../../life/types';
-import type { FutureId, SimulationData } from '../../data/schema';
+import type { LifeContext, WorldId } from '../../life/types';
+import type { SimulationData } from '../../data/schema';
 import { YEARS } from '../../data/schema';
 import { SavedLife } from '../SavedLife';
 import { QuestionScreen } from './QuestionScreen';
@@ -99,7 +99,7 @@ export function Create({ simId, sim, ctx }: Props) {
         sim={sim}
         heading={heading}
         onBack={() => goTo('matters')}
-        onChoose={(future: FutureId) => {
+        onChoose={(future: WorldId) => {
           const character = toCharacter(s.draft);
           if (character) beginLife(simId, { character, seed: newSeed() }, future);
           else goTo(firstOpen(s.draft));

@@ -6,6 +6,8 @@
  *   - an item is left out when a figure in it is more than a tenth away from the same number in this world (FAR). The figures are found by
  *     looking them up in the future's own data for that year, where they came from;
  *   - an item that says the economy shrinks is left out when it grows here that year, and the other way round;
+ *   - an item about a recession or an energy shock is left out in the year in which one of this world's own begins, and the year after: two
+ *     would be told where there is one;
  *   - an item about metro lines is told only when it goes on from the lines that have opened in this world so far.
  * What the figures cannot show, such as a war or a law, is told as it was written.
  */
@@ -17,15 +19,13 @@ import type { LifeContext, Ref } from './types';
 import { city, numbers, percent, plain } from './words';
 import { mixed, shockFactors, toldFrom, type WorldPath } from './worlds';
 
-/** What a recession or an energy crisis is said to do, in the year it begins and the year it has mostly passed. */
-export type Crisis = { shock: 'recession' | 'energy'; what: 'begins' | 'passed'; title: string; blurb: string; refs: Ref[] };
+/** What is said of a recession or an energy crisis, in the year it begins and the year in which half of its effect is gone. */
+export type Crisis = { shock: 'recession' | 'energy'; what: 'begins' | 'half'; title: string; blurb: string; refs: Ref[] };
 export type ToldYear = { /** Whose news these are. */ future: FutureId; headlines: Headline[]; crises: Crisis[] };
 /** What the news and the numbers of a life are read from: the context of a drawn world and its course. */
 export type DrawnWorld = { ctx: LifeContext; path: WorldPath };
 
 const FAR = 0.1;
-/** Below this part of its first-year effect a shock is said to have passed. */
-const PASSED = 0.25;
 
 /** Each series that recessions or energy crises move, by its name in the data. */
 const MOVED = { unemployment: 'unemployment', gdpPerPerson: 'gdpPerPerson', energyPriceIndex: 'energyIndex' } as const;
@@ -80,6 +80,11 @@ export function figuresOf(sim: SimulationData, future: FutureId, h: Headline): s
 
 const GROWS = /\bout of recession\b|\brecovery\b|\beconomy grows\b/i;
 const SHRINKS = /\beconomy shrinks\b|\brecession hits\b/i;
+/** Items that tell of a crisis themselves. */
+const ITS_OWN = {
+  recession: /\beconomy shrinks\b|\brecession\b/i,
+  energy: /\benergy (shock|crisis)\b|\bbills (jump|peak)\b|\benergy prices peak\b/i,
+} as const;
 const METRO = /\bM\d\b|\bmetro (network|lines?)\b/i;
 
 /** Every year of the news of this world. Nothing told of a year depends on what comes after it. */
@@ -103,6 +108,7 @@ export function tellWorld(sim: SimulationData, world: DrawnWorld): ToldYear[] {
         if ((opens ? before : now) !== metro) return false;
         if (opens) opened = now;
       }
+      if ((['recession', 'energy'] as const).some((shock) => (path[shock].begins[i] || path[shock].begins[i - 1]) && ITS_OWN[shock].test(text))) return false;
       if (GROWS.test(text) ? growth <= 0 : SHRINKS.test(text) && growth >= 0) return false;
       return figuresOf(sim, future, h).every((id) => {
         const there = getIndicator(sim, future, h.level, id, year)!.value;
@@ -126,26 +132,25 @@ function crisisIn(sim: SimulationData, world: DrawnWorld, shock: Crisis['shock']
   const year = YEARS[i];
   const [one, more] = NAMES[shock];
   if (begins[i]) {
-    const goesOn = left[i - 1] >= PASSED;
     const value = (indicator: string) => worldValue(sim, world, 'bucharest', indicator, year)!;
     const size = (id: LifeNumberId) => percent(Math.abs(world.ctx.numbers[id].mid));
     return [{
       shock, what: 'begins', refs: SOURCES[shock],
-      title: goesOn ? `Another ${one} begins before the last has passed` : `${shock === 'energy' ? 'An' : 'A'} ${one} begins`,
+      title: `${begins.indexOf(true) < i ? 'Another' : shock === 'energy' ? 'An' : 'A'} ${one} begins`,
       blurb: shock === 'recession'
-        ? `Unemployment in the city is ${percent(value('unemployment'))}. This year the recession raises it by about ${size('world.recessionUnemployment')} of its level and takes about ${size('world.recessionGdp')} off output per person.`
-        : `Energy prices in the city stand at ${plain(value('energyPriceIndex'))}, with 2026 as 100. This year the crisis adds about ${size('world.energyPrice')} to them.`,
+        ? `Unemployment in the city is ${percent(value('unemployment'))}. In this first year the recession raises it by about ${size('world.recessionUnemployment')} of its level and takes about ${size('world.recessionGdp')} off output per person.`
+        : `Energy prices in the city stand at ${plain(value('energyPriceIndex'))}, with 2026 as 100. In this first year the crisis adds about ${size('world.energyPrice')} to them.`,
     }];
   }
-  if (i === 0 || left[i] >= PASSED || left[i - 1] < PASSED) return [];
-  // All that have begun since one had last passed.
-  let from = i - 1;
-  while (from > 0 && left[from - 1] >= PASSED) from--;
-  const years = YEARS.filter((_, k) => k >= from && k < i && begins[k]);
-  const which = years.length === 1 ? `${one} of ${years[0]} has` : `${more} of ${years.slice(0, -1).join(', ')} and ${years[years.length - 1]} have`;
+  // Counted from the last one that began: what there was then, with what was still left of those before.
+  const last = begins.lastIndexOf(true, i);
+  const isHalf = (k: number) => left[k] <= left[last] / 2 + 1e-9;
+  if (last < 0 || !isHalf(i) || isHalf(i - 1)) return [];
+  const years = YEARS.filter((_, k) => begins[k] && k <= last);
+  const which = years.length === 1 ? `${one} of ${years[0]}` : `${more} of ${years.slice(0, -1).join(', ')} and ${years[years.length - 1]}`;
   return [{
-    shock, what: 'passed', refs: SOURCES[shock], title: `The ${which} mostly passed`,
-    blurb: `Less than a quarter of what ${years.length === 1 ? 'it' : 'they'} did to ${shock === 'recession' ? 'jobs and output' : 'energy prices'} is left.`,
+    shock, what: 'half', refs: SOURCES[shock], title: `Half of what the ${which} did is gone`,
+    blurb: `What is left still moves ${shock === 'recession' ? 'unemployment and output per person' : 'energy prices'}, by half as much as in ${YEARS[last]}.`,
   }];
 }
 
@@ -166,12 +171,3 @@ export function cityTold(all: City, told: ToldYear[]): City {
   };
   return { ...all, lines: all.lines.map((l) => (l.opens ? { ...l, opens: l.opens.filter(openings).slice(0, 1).flatMap((o) => FUTURE_IDS.map((future) => ({ ...o, future }))) } : l)) };
 }
-
-/** The shares of a year in whole percent that add up to 100. */
-export function wholeShares(weights: Record<FutureId, number>): Record<FutureId, number> {
-  const whole = Object.fromEntries(FUTURE_IDS.map((f) => [f, Math.floor(100 * weights[f])])) as Record<FutureId, number>;
-  const rest = 100 - FUTURE_IDS.reduce((sum, f) => sum + whole[f], 0);
-  for (const f of [...FUTURE_IDS].sort((a, b) => 100 * weights[b] - whole[b] - (100 * weights[a] - whole[a])).slice(0, rest)) whole[f]++;
-  return whole;
-}
-

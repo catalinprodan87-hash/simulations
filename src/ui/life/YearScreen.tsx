@@ -4,7 +4,7 @@
  */
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { FIRST_YEAR, LAST_YEAR, YEARS, type FutureId, type SimulationData, type Year } from '../../data/schema';
+import { FIRST_YEAR, LAST_YEAR, YEARS, type Year } from '../../data/schema';
 import { getHeadlines } from '../../data/query';
 import { actionTitle } from '../../life/actions';
 import type { Area } from '../../life/areas';
@@ -20,10 +20,11 @@ import { AskSheet } from '../AskSheet';
 import { LEVEL_NAMES } from '../labels';
 import { useMedia } from '../media';
 import { splitSentences } from '../narration';
+import { sharesInWords, worldName, worldTitle } from '../worldName';
 import { AreaBar } from './AreaBar';
 import { AreaPanel } from './AreaPanel';
 import { useSuggestions } from './changeResults';
-import { Events, happenedLines } from './Events';
+import { Events, WhereButton, happenedLines } from './Events';
 import { ReadAloud, Told, useLifeReading } from './ReadAloud';
 import { onMap, type Opened, type ScreenProps, type Shown } from './Game';
 import { LEAST_MAP, LifeSheet } from './LifeSheet';
@@ -80,7 +81,7 @@ const areaOf = (opened?: Opened): Area | undefined =>
 const pageOf = (opened: Opened) =>
   typeof opened === 'string' ? opened : 'area' in opened ? opened.area : 'person' in opened ? opened.person : opened.thing.id;
 
-export function YearScreen({ simId, sim, contexts, life, future, session, heading, client, records, without, opened, asking, show, only, aloud, onClose, onOpen, onPerson, onWhere, onCity, onAndIf, onInsets, onCover }: Props) {
+export function YearScreen({ simId, sim, contexts, life, future, drawn, session, heading, client, records, without, opened, asking, show, only, aloud, onClose, onOpen, onPerson, onWhere, onCity, onAndIf, onInsets, onCover }: Props) {
   const ctx = contexts[future];
   const { year, looking, choices, notes, names, saveFailed, savedElsewhere } = session;
   const shown = looking ?? year;
@@ -88,7 +89,11 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
   const before = records[shown - FIRST_YEAR - 1];
   const { view } = record;
   const lived = useMemo(() => records.slice(0, shown - FIRST_YEAR + 1).map((r) => r.view), [records, shown]);
-  const world = sim.manifest.futures.find((f) => f.id === future)!;
+  const { futures } = sim.manifest;
+  const world = worldTitle(futures, future);
+  const at = shown - FIRST_YEAR;
+  /** A recession or an energy crisis of a drawn world: told beside what happened to the reader. */
+  const crises = drawn?.told[at].crises ?? [];
   const area = areaOf(opened);
 
   const side = useMedia(SIDE_QUERY);
@@ -112,7 +117,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
         `${looking !== undefined ? 'Looking back. ' : ''}${shown}.`,
         ...(shown === FIRST_YEAR
           ? [...splitSentences(who), ...happenedLines({ record, names: read }), ...splitSentences(said)]
-          : happenedLines({ record, before, note: local ? notes[shown - 1] : undefined, names: read })),
+          : [...happenedLines({ record, before, note: local ? notes[shown - 1] : undefined, names: read }), ...crises.map((c) => `${c.title}.`)]),
       ];
     },
     aloud,
@@ -124,6 +129,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
   const after = (lines: number) => (whoRead === undefined ? undefined : whoRead - lines);
   const newsRead = after(splitSentences(who).length);
   const saidRead = after(splitSentences(who).length + happenedLines({ record, names: reading.local ? names : {} }).length);
+  const crisesRead = after(happenedLines({ record, before, note: reading.local ? notes[shown - 1] : undefined, names: reading.local ? names : {} }).length);
   const stillReading = reading.busy;
 
   /** One year on, with this year's choice. Says whether something in the new year turns the life. */
@@ -259,7 +265,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
     lookAt(simId, shown + 1);
   };
 
-  const what = news ? record.events.map((e) => [namesOf(e.who, names), e.text].filter(Boolean).join(': ')).join(' ') : shown === FIRST_YEAR ? 'Nothing has happened yet.' : '';
+  const what = news ? [...record.events.map((e) => [namesOf(e.who, names), e.text].filter(Boolean).join(': ')), ...crises.map((c) => `${c.title}.`)].join(' ') : shown === FIRST_YEAR ? 'Nothing has happened yet.' : '';
   const title = shown === FIRST_YEAR ? 'This is you' : 'What happened';
   // Shown as the month of the Money panel has it.
   const { left } = view.money;
@@ -278,6 +284,16 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
         </>
       ) : (
         <Events record={record} before={before} note={notes[shown - 1]} onWhere={inPanel ? onWhere : undefined} names={names} typedAloud={reading.local} speaking={reading.speaking} />
+      )}
+      {crises.length > 0 && (
+        <ul className="events__list year__crises" role="list" aria-label="In this world">
+          {crises.map((c, k) => (
+            <li key={c.title} className="event">
+              <p><Told text={`${c.title}.`} speaking={crisesRead === undefined ? undefined : crisesRead - k} />{inPanel && ` ${c.blurb}`}</p>
+              {inPanel && <WhereButton about={c.title} onClick={() => onWhere({ title: `${c.title}. ${c.blurb}`, refs: c.refs })} />}
+            </li>
+          ))}
+        </ul>
       )}
       {stopped === shown && looking === undefined && <p className="game__small">Play stopped here. Press Play to go on.</p>}
     </>
@@ -320,7 +336,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
             </button>
           )}
           <h1 className="hud__year" ref={heading} tabIndex={-1}>
-            {shown}<span className="visually-hidden">, {world.title}</span>
+            {shown}<span className="visually-hidden">, {world}</span>
           </h1>
           {only.on ? <BackToGame onBack={only.leave} /> : (
             <>
@@ -336,7 +352,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
                   <span>{plain(view.free)} h free<span className="hud__per"> a week</span></span>
                 </span>
               </p>
-              <p className="hud__world">{world.title}</p>
+              <p className="hud__world">{world}</p>
               <Link className="game__link hud__leave" to={`/sim/${simId}`}>Leave</Link>
             </>
           )}
@@ -381,14 +397,16 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
                     <button type="button" className="game__other" onClick={() => onAndIf()}>And if?</button>
                   </section>
                 )}
-                <CityNews sim={sim} simId={simId} future={future} year={shown} />
+                <CityNews sim={sim} simId={simId} future={future} drawn={drawn} year={shown} />
                 <SaveLife simId={simId} />
                 <p className="game__small year__foot">
-                  This is {world.title}. A possible life, not a prediction or advice. <Link to={`/sim/${simId}/about`}>How this works</Link>
+                  {drawn
+                    ? `This is a drawn world: nobody knows where it goes. In ${shown} its numbers are a mix of the written futures: ${sharesInWords(futures, drawn.path.weights[at])}.`
+                    : `This is ${world}.`} A possible life, not a prediction or advice. <Link to={`/sim/${simId}/about`}>How this works</Link>
                 </p>
               </>
             ) : tapped ? (
-              <MapCard opened={tapped} lived={lived} records={records.slice(0, lived.length)} character={life.character} names={names} session={session} simId={simId} sim={sim} future={future} ctx={ctx} onWhere={onWhere} />
+              <MapCard opened={tapped} lived={lived} records={records.slice(0, lived.length)} character={life.character} names={names} session={session} simId={simId} sim={sim} future={future} drawn={drawn} ctx={ctx} onWhere={onWhere} />
             ) : area && (
               <AreaPanel key={area} area={area} lived={lived} records={records.slice(0, lived.length)} without={without[shown - FIRST_YEAR].view} character={life.character} names={names} session={session}
                 simId={simId} ctx={ctx} onWhere={onWhere} onCity={onCity}
@@ -437,13 +455,22 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
   );
 }
 
-function CityNews({ sim, simId, future, year }: { sim: SimulationData; simId: string; future: FutureId; year: Year }) {
+function CityNews({ sim, simId, future, drawn, year }: Pick<ScreenProps, 'sim' | 'simId' | 'future' | 'drawn'> & { year: Year }) {
   const id = useId();
+  const told = drawn?.told[year - FIRST_YEAR];
+  // Whose news these are, and where Explore goes. In 2026 they are the same everywhere.
+  const from = told ? told.future : (future as Exclude<typeof future, 'drawn'>);
+  const title = worldName(sim.manifest.futures, from);
   return (
     <section aria-labelledby={id}>
       <h2 className="game__h2" id={id}>In the news</h2>
+      {told && year > FIRST_YEAR && (
+        <p className="game__small">
+          News written for {title}: the shares of the futures in this world decide whose are told. What does not fit the numbers of this world is left out.
+        </p>
+      )}
       {(['bucharest', 'romania'] as const).map((level) => {
-        const news = getHeadlines(sim, future, level, year);
+        const news = told ? told.headlines.filter((h) => h.level === level) : getHeadlines(sim, from, level, year);
         return (
           <div key={level} className="news">
             <h3 className="news__where">{LEVEL_NAMES[level]}</h3>
@@ -457,10 +484,10 @@ function CityNews({ sim, simId, future, year }: { sim: SimulationData; simId: st
                 ))}
               </ul>
             ) : (
-              <p className="game__small">No news items for this year.</p>
+              <p className="game__small">{told ? 'No news items that fit this year.' : 'No news items for this year.'}</p>
             )}
-            <Link className="game__link" to={`/sim/${simId}/explore?future=${future}&year=${year}&level=${level}`}>
-              Explore {LEVEL_NAMES[level]} in {year}
+            <Link className="game__link" to={`/sim/${simId}/explore?future=${from}&year=${year}&level=${level}`}>
+              Explore {LEVEL_NAMES[level]} in {year}{told && ` in ${title}`}
             </Link>
           </div>
         );

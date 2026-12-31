@@ -208,7 +208,7 @@ function Details({ id, of, result, under }: { id: ActionId; of: YearOf; result: 
           );
         })}
       </ul>
-      <Sub>In the other futures</Sub>
+      <Sub>{future === 'drawn' ? 'In the three written futures' : 'In the other futures'}</Sub>
       <ul className="change__list">
         {sim.manifest.futures.filter((f) => f.id !== future).map((f) => <InFuture key={f.id} id={id} of={of} future={f.id} />)}
       </ul>

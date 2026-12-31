@@ -1,16 +1,16 @@
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { FUTURE_IDS, type FutureId, type SimulationData, type Year } from '../../../src/data/schema';
+import { FUTURE_IDS, type SimulationData, type Year } from '../../../src/data/schema';
 import { liveTo } from '../../../src/life/engine';
 import type { LivesClient } from '../../../src/life/livesClient';
-import { IF_EVENTS, type AndIf, type IfResult, type LifeContext } from '../../../src/life/types';
+import { IF_EVENTS, type AndIf, type IfResult, type LifeContext, type WorldId } from '../../../src/life/types';
 import { AndIfView, type AndIfProps } from '../../../src/ui/life/AndIf';
 import { TIME_OUT_OF_WORK } from '../../../src/ui/life/lifeWords';
 import { person, testContext, testSim } from '../../life/testNumbers';
 import { makeData } from '../makeData';
 
 const sim = { ...testSim, manifest: makeData().manifest } as SimulationData;
-const contexts = Object.fromEntries(FUTURE_IDS.map((f) => [f, testContext(f)])) as Record<FutureId, LifeContext>;
+const contexts = Object.fromEntries(FUTURE_IDS.map((f) => [f, testContext(f)])) as Record<WorldId, LifeContext>;
 const who = person({ partner: true, partnerPay: 900, parents: { mother: 'unknown' }, matters: ['money', 'family', 'health'] });
 const life = { character: who, seed: 'x' };
 

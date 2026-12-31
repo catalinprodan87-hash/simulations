@@ -4,18 +4,19 @@
  */
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { FIRST_YEAR, LAST_YEAR, type FutureId, type Year } from '../../data/schema';
+import { FIRST_YEAR, FUTURE_IDS, LAST_YEAR, type SimulationData, type Year } from '../../data/schema';
 import { actionTitle } from '../../life/actions';
 import { namesOf } from '../../life/peopleWords';
 import { LITTLE, liveTo } from '../../life/engine';
 import { newSeed } from '../../life/luck';
 import { MATTER_LABELS, describe } from '../../life/meters';
 import { clearSession, lookAt, replayLife, type LifeSession } from '../../life/session';
-import type { Choices, Hundred, Life, LifeContext, LifeView, Matter, Names, YearRecord } from '../../life/types';
+import type { Choices, Hundred, Life, LifeContext, LifeView, Matter, Names, WorldId, YearRecord } from '../../life/types';
 import { numbers } from '../../life/words';
 import { NewLifeSheet } from '../NewLifeSheet';
 import { Sheet } from '../Sheet';
-import { futureTone } from '../tone';
+import { futureTone, worldTone } from '../tone';
+import { worldName } from '../worldName';
 import { CityWay } from './CityView';
 import { Events, WhereButton, happenedLines } from './Events';
 import { futuresRefs, homeRefs, hundredRefs } from './endRefs';
@@ -26,6 +27,7 @@ import { ReadAloud, useLifeReading } from './ReadAloud';
 import { amongTheHundred, inShort, inTheHome, planLine, quietYears, resultWords, sinceStart, whoYouAre, withAndWithout, type Place } from './lifeWords';
 import { meterRefs } from './meterRefs';
 import { livesIn } from './places';
+import { COURSE_LINES, COURSE_REFS, WorldCourse } from './WorldCourse';
 import { NumbersChanged, SaveLife } from './SaveLife';
 
 type Waiting = { hundred?: Hundred; failed: boolean };
@@ -50,13 +52,14 @@ function useHundred({ client, future, life }: Pick<ScreenProps, 'client' | 'futu
 }
 
 export function EndScreen(props: ScreenProps) {
-  const { simId, sim, contexts, life, future, session, heading, records, without, opened, onClose, onPerson, onWhere, onCity, onAndIf, client } = props;
+  const { simId, sim, contexts, life, future, drawn, session, heading, records, without, opened, onClose, onPerson, onWhere, onCity, onAndIf, client } = props;
   const { choices, notes, names } = session;
   const last = { record: records[records.length - 1], before: records[records.length - 2], note: notes[LAST_YEAR - 1] };
   const reading = useLifeReading((local) => [`${LAST_YEAR}.`, ...happenedLines(local ? { ...last, names } : { ...last, note: undefined })], props.aloud);
   const ctx = contexts[future];
   const { futures } = sim.manifest;
-  const mine = futures.find((f) => f.id === future)!;
+  // Where Explore and Compare open: the future of this life, or the one a drawn world is nearest to in 2040.
+  const near = drawn ? FUTURE_IDS.reduce((a, f) => (drawn.path.weights[LAST_YEAR - FIRST_YEAR][f] > drawn.path.weights[LAST_YEAR - FIRST_YEAR][a] ? f : a)) : future;
   const now = records[records.length - 1].view;
   const start = records[0].view;
   const lived = useMemo(() => records.map((r) => r.view), [records]);
@@ -68,7 +71,10 @@ export function EndScreen(props: ScreenProps) {
   const tapped = onMap(opened);
 
   const elsewhere = useMemo(
-    () => futures.map((f) => ({ ...f, records: f.id === future ? records : liveTo(life, contexts[f.id], choices, LAST_YEAR) })),
+    () => [
+      ...(future === 'drawn' ? [{ id: future, title: 'This drawn world', shortTitle: 'This world', records }] : []),
+      ...futures.map((f) => ({ ...f, records: f.id === future ? records : liveTo(life, contexts[f.id], choices, LAST_YEAR) })),
+    ],
     [futures, future, records, life, contexts, choices],
   );
 
@@ -81,7 +87,7 @@ export function EndScreen(props: ScreenProps) {
           <span className="visually-hidden">{LAST_YEAR}.</span> {whoYouAre(now)}
         </h1>
         <p className="end__world">
-          This was {mine.title}. A possible life, not a prediction or advice. <Link to={`/sim/${simId}/about`}>How this works</Link>
+          This was {worldName(futures, future)}. A possible life, not a prediction or advice. <Link to={`/sim/${simId}/about`}>How this works</Link>
         </p>
         <NumbersChanged simId={simId} />
         <CityWay view={now} without={other} onCity={onCity} />
@@ -108,20 +114,27 @@ export function EndScreen(props: ScreenProps) {
         </Part>
 
         <Part id="end-hundred" title="100 lives like yours">
-          <Lives {...waiting} />
+          <Lives {...waiting} drawn={drawn !== undefined} />
           {waiting.hundred && (
             <WhereButton about="100 lives like yours" onClick={() => onWhere({ title: '100 lives like yours', ...hundredRefs(life.character, ctx.numbers) })} />
           )}
         </Part>
 
+        {drawn && (
+          <Part id="end-world" title="The course this world took">
+            <WorldCourse sim={sim} drawn={drawn} />
+            <WhereButton about="The course this world took" onClick={() => onWhere({ title: 'The course this world took', refs: COURSE_REFS, lines: COURSE_LINES })} />
+          </Part>
+        )}
+
         <Part id="end-futures" title={changed ? 'The same choices in each future' : 'The same life in each future'}>
-          <Elsewhere elsewhere={elsewhere} future={future} matters={matters} />
+          <Elsewhere elsewhere={elsewhere} futures={futures} future={future} matters={matters} />
           <WhereButton about="Your 2040 in each future"
             onClick={() => onWhere({ title: 'Your 2040 in each future', everyFuture: true, ...futuresRefs(elsewhere, life.character, changed) })} />
         </Part>
 
         <Part id="end-story" title="Your story">
-          <Story records={records} choices={choices} plans={life.plans} notes={notes} names={names} onYear={(y) => lookAt(simId, y)} />
+          <Story drawn={drawn} records={records} choices={choices} plans={life.plans} notes={notes} names={names} onYear={(y) => lookAt(simId, y)} />
         </Part>
 
         {client && (
@@ -135,8 +148,11 @@ export function EndScreen(props: ScreenProps) {
 
         <Part id="end-next" title="What next?">
           <div className="end__next">
-            <button type="button" className="game__go" onClick={() => replayLife(simId, { ...life, seed: newSeed() }, future)}>
+            <button type="button" className="game__go" onClick={() => replayLife(simId, { ...life, seed: newSeed(), ...(drawn ? { world: life.world ?? life.seed } : {}) }, future)}>
               {changed ? 'Same choices, new luck' : 'Same life, new luck'}
+            </button>
+            <button type="button" className="end__replay" data-tone={0} onClick={() => replayLife(simId, drawn ? { ...life, world: newSeed() } : life, 'drawn')}>
+              Replay in {drawn ? 'another' : 'a'} drawn world
             </button>
             {futures.filter((f) => f.id !== future).map((f) => (
               <button key={f.id} type="button" className="end__replay" data-tone={futureTone(futures, f.id)} onClick={() => replayLife(simId, life, f.id)}>
@@ -145,10 +161,10 @@ export function EndScreen(props: ScreenProps) {
             ))}
             <button type="button" className="game__other" onClick={() => setAsked(true)}>Start a new life</button>
           </div>
-          <p className="game__small">A replay starts in {FIRST_YEAR}. Your changes come along, and each one waits for its year. A replay in another future keeps your luck.</p>
+          <p className="game__small">A replay starts in {FIRST_YEAR}. Your changes come along, and each one waits for its year. A replay in another {drawn ? 'world' : 'future'} keeps your luck{drawn && ', and new luck keeps this world'}.</p>
           <p className="end__links">
-            <Link className="game__link" to={`/sim/${simId}/explore?future=${future}&year=${LAST_YEAR}&level=bucharest`}>Explore {LAST_YEAR} in this future</Link>
-            <Link className="game__link" to={`/sim/${simId}/compare?future=${future}&year=${LAST_YEAR}&level=bucharest`}>Compare the futures</Link>
+            <Link className="game__link" to={`/sim/${simId}/explore?future=${near}&year=${LAST_YEAR}&level=bucharest`}>Explore {LAST_YEAR} in {drawn ? worldName(futures, near) : 'this future'}</Link>
+            <Link className="game__link" to={`/sim/${simId}/compare?future=${near}&year=${LAST_YEAR}&level=bucharest`}>Compare the futures</Link>
             <Link className="game__link" to={`/sim/${simId}`}>{sim.manifest.title} home</Link>
           </p>
         </Part>
@@ -158,7 +174,7 @@ export function EndScreen(props: ScreenProps) {
 
       {tapped && (
         <Sheet title={typeof tapped === 'object' && 'person' in tapped ? `Your people in ${LAST_YEAR}` : `On the map in ${LAST_YEAR}`} onClose={onClose}>
-          <MapCard inDialog opened={tapped} session={session} lived={lived} records={records} character={life.character} names={session.names} simId={simId} sim={sim} future={future} onWhere={onWhere} />
+          <MapCard inDialog opened={tapped} session={session} lived={lived} records={records} character={life.character} names={session.names} simId={simId} sim={sim} future={future} drawn={drawn} onWhere={onWhere} />
         </Sheet>
       )}
     </>
@@ -172,13 +188,14 @@ const Part = ({ id, title, children }: { id: string; title: string; children: Re
   </section>
 );
 
-type StoryProps = { records: YearRecord[]; choices: Choices; plans: Life['plans']; notes: LifeSession['notes']; names: Names; onYear: (year: Year) => void };
+type StoryProps = Pick<ScreenProps, 'drawn'> & { records: YearRecord[]; choices: Choices; plans: Life['plans']; notes: LifeSession['notes']; names: Names; onYear: (year: Year) => void };
 
 /** Year by year. Quiet years in a row are one line that opens into its years. */
-function Story({ records, choices, plans = {}, notes, names, onYear }: StoryProps) {
+function Story({ drawn, records, choices, plans = {}, notes, names, onYear }: StoryProps) {
+  const crises = (year: Year) => drawn?.told[year - FIRST_YEAR].crises ?? [];
   const told = (r: YearRecord) => {
     const { year } = r.view;
-    return year === FIRST_YEAR || r.events.some((e) => e.kind !== 'quiet') || ((choices[year] || plans[year] !== undefined) && year < LAST_YEAR) || notes[year];
+    return year === FIRST_YEAR || crises(year).length > 0 || r.events.some((e) => e.kind !== 'quiet') || ((choices[year] || plans[year] !== undefined) && year < LAST_YEAR) || notes[year];
   };
   const runs: YearRecord[][] = [];
   for (const r of records) {
@@ -207,6 +224,7 @@ function Story({ records, choices, plans = {}, notes, names, onYear }: StoryProp
               </p>
             );
           })}
+          {crises(year).map((c) => <p key={c.title}>{c.title}.</p>)}
           {chose && year < LAST_YEAR && <p className="story-year__mine">You chose: {actionTitle(chose, r.view)}. {became ? `${resultWords(became)}.` : ''}</p>}
           {planned !== undefined && year < LAST_YEAR && <p className="story-year__mine">{planLine(planned)}</p>}
           {wrote && <p className="story-year__mine">You wrote: <q>{wrote}</q></p>}
@@ -277,7 +295,7 @@ const Strip = ({ below, same, above, of }: Place) => (
   </div>
 );
 
-function Lives({ hundred, failed }: Waiting) {
+function Lives({ hundred, failed, drawn }: Waiting & { drawn: boolean }) {
   if (failed) return <p>The 100 lives could not be calculated. The rest of this page does not need them.</p>;
   if (!hundred) return <p className="lives__waiting">Living 100 lives like yours…</p>;
   const { died, counts } = hundred;
@@ -296,7 +314,7 @@ function Lives({ hundred, failed }: Waiting) {
   return (
     <>
       <p>
-        They start as you did, with luck of their own, and make ordinary decisions as often as people do.{' '}
+        They start as you did, {drawn ? 'each with luck and a drawn world of its own' : 'with luck of their own'}, and make ordinary decisions as often as people do.{' '}
         {died === 0 ? 'All 100 are still living in 2040.' : `${died} of the 100 died before the end of 2040. The numbers here are of the other ${living}.`}
       </p>
       {living > 0 && (
@@ -313,15 +331,15 @@ function Lives({ hundred, failed }: Waiting) {
 
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-type There = { id: FutureId; title: string; shortTitle: string; records: ScreenProps['records'] };
+type There = { id: WorldId; title: string; shortTitle: string; records: ScreenProps['records'] };
 
-function Elsewhere({ elsewhere, future, matters }: { elsewhere: There[]; future: FutureId; matters: Matter[] }) {
+function Elsewhere({ elsewhere, futures, future, matters }: { elsewhere: There[]; futures: SimulationData['manifest']['futures']; future: WorldId; matters: Matter[] }) {
   // One line for each choice that some of the futures do not allow.
   const skipped = elsewhere[0].records.flatMap((r, i) => {
     const where = elsewhere.filter((f) => f.records[i].action?.result === 'notPossible');
     if (!where.length) return [];
     const title = actionTitle(where[0].records[i].action!.id, where[0].records[i - 1].view);
-    const places = where.length === elsewhere.length ? 'any of the three futures' : where.map((f) => f.title).join(' and ');
+    const places = where.length === elsewhere.length ? (elsewhere.length > 3 ? 'any of these worlds' : 'any of the three futures') : where.map((f) => (f.id === 'drawn' ? 'this world' : f.title)).join(' and ');
     return [`In ${r.view.year - 1} “${title}” was not possible in ${places}, so it changed nothing there.`];
   });
   return (
@@ -333,8 +351,8 @@ function Elsewhere({ elsewhere, future, matters }: { elsewhere: There[]; future:
             <tr>
               <td />
               {elsewhere.map((f) => (
-                <th key={f.id} scope="col" data-tone={futureTone(elsewhere, f.id)}>
-                  {f.shortTitle}{f.id === future && <small> (this life)</small>}
+                <th key={f.id} scope="col" data-tone={worldTone(futures, f.id)}>
+                  {f.shortTitle}{f.id === future && future !== 'drawn' && <small> (this life)</small>}
                 </th>
               ))}
             </tr>

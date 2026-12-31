@@ -6,7 +6,7 @@ import { liveTo } from '../../src/life/engine';
 import { MODEL, fingerprint, forgetSaved, hasSaved, isSaving, readSaved, rememberNumbers, saveLife, type Saved } from '../../src/life/saved';
 import { beginLife, clearSession, getSession, updateSession } from '../../src/life/session';
 import type { Character, Choices, Life } from '../../src/life/types';
-import { testContext } from './testNumbers';
+import { drawnContext, testContext } from './testNumbers';
 
 const KEY = 'simulations.life.mini';
 const character: Character = {
@@ -67,6 +67,20 @@ describe('a saved life', () => {
     expect(stored().life).toEqual(life);
     expect(readSaved('mini')).toMatchObject({ life, choices: { 2027: 'raise' } });
     for (const bad of [{ 2026: 40 }, { 2026: '50' }, { 2040: 50 }, { 2025: 50 }, 50]) expect(read((x) => (x.life.plans = bad)), JSON.stringify(bad)).toBe('broken');
+  });
+
+  it('can be one in a drawn world, with a seed for that world where it is not that of the life', () => {
+    const drawn = drawnContext({ 'world.drift': 0.8 });
+    rememberNumbers('mini', { ...contexts, drawn });
+    for (const l of [life, { ...life, world: 'another' }]) {
+      beginLife('mini', l, 'drawn');
+      updateSession('mini', { year: 2030 });
+      expect(saveLife('mini', getSession('mini'))).toBe(true);
+      expect(readSaved('mini')).toMatchObject({ future: 'drawn', life: l, year: 2030, numbers: fingerprint(drawn) });
+    }
+    expect(stored().life.world).toBe('another');
+    expect(read((s) => (s.future = 'nowhere'))).toBe('broken');
+    for (const bad of ['', 'x'.repeat(101), 5]) expect(read((s) => (s.life.world = bad)), String(bad)).toBe('broken');
   });
 
   it('is kept for each simulation on its own', () => {
@@ -171,6 +185,17 @@ describe('a saved life', () => {
 });
 
 describe('the fingerprint of the numbers', () => {
+  it('covers what a drawn world is drawn from, and leaves that of a written future as it was', () => {
+    const print = (over = {}) => fingerprint(drawnContext(over));
+    expect(print()).toBe(print());
+    expect(print({ 'world.drift': 0.8 })).not.toBe(print());
+    const ctx = drawnContext();
+    const other = { ...ctx.drawn!, likely: { 'ai-boom': 0.5, fractured: 0.25, managed: 0.25 } };
+    expect(fingerprint({ ...ctx, drawn: other })).not.toBe(fingerprint(ctx));
+    const written = testContext('managed');
+    expect(fingerprint({ ...written, drawn: undefined })).toBe(fingerprint(written));
+  });
+
   const ctx = contexts.fractured;
   it('is the same for the same numbers, whatever their order or their notes', () => {
     const numbers = Object.fromEntries(Object.entries(ctx.numbers).reverse().map(([k, n]) => [k, { ...n, note: 'other words' }]));

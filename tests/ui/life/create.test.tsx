@@ -2,7 +2,6 @@ import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { Create } from '../../../src/ui/life/Create';
-import { drawFuture } from '../../../src/ui/life/FutureChoice';
 import { clearSession, getSession, updateSession } from '../../../src/life/session';
 import { makeData } from '../makeData';
 import { testSim } from '../../life/testNumbers';
@@ -669,22 +668,25 @@ describe('choice of a future', () => {
     expect(title()).toHaveTextContent('What matters most to you?');
   });
 
-  it('lets chance decide by the likelihoods', async () => {
-    const [a, b, c] = sim.manifest.futures;
-    const futures = [
-      { ...a, likelihood: { ...a.likelihood, percent: 40 } },
-      { ...b, likelihood: { ...b.likelihood, percent: 35 } },
-      { ...c, likelihood: { ...c.likelihood, percent: 25 } },
-    ];
-    for (const [r, id] of [[0, a.id], [0.399, a.id], [0.4, b.id], [0.749, b.id], [0.75, c.id], [0.999999, c.id]] as const)
-      expect(drawFuture(futures, () => r)).toBe(id);
-
+  it('offers a world nobody knows first, says how it is drawn and how likely each future is, and begins that life', async () => {
     ready();
-    vi.spyOn(Math, 'random').mockReturnValue(0.99);
     const u = user();
     show();
-    await press(u, 'Let chance decide');
-    expect(getSession(ID).future).toBe(sim.manifest.futures[2].id);
+    const buttons = screen.getAllByRole('button').map((b) => b.textContent!);
+    const at = (part: string) => buttons.findIndex((t) => t.includes(part));
+    const [first] = sim.manifest.futures;
+    expect(at('Nobody knows')).toBeGreaterThan(-1);
+    expect(at('Nobody knows')).toBeLessThan(at(first.title));
+    const nobody = screen.getByRole('button', { name: 'Nobody knows', description: /The world is drawn for this life/ });
+    for (const f of sim.manifest.futures) expect(nobody).toHaveTextContent(`${f.shortTitle} ${f.likelihood.percent}%`);
+    expect(nobody).toHaveTextContent('Every year it moves, mostly by chance, and a recession or an energy crisis can come.');
+    // The written ones stand under a heading of their own, and nothing decides between them any more.
+    const compare = screen.getByRole('heading', { name: 'To compare' });
+    expect(nobody.compareDocumentPosition(compare) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(compare.compareDocumentPosition(screen.getByRole('button', { name: new RegExp(first.title) })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /chance decide/ })).toBeNull();
+    await u.click(nobody);
+    expect(getSession(ID)).toMatchObject({ future: 'drawn', stage: 'year', year: 2026 });
     act(() => clearSession(ID));
   });
 });

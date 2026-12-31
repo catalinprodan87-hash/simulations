@@ -1,10 +1,10 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AREA_NAMES, AREA_OF, type Area } from '../../life/areas';
-import { LAST_YEAR, type FutureId, type SimulationData, type Year } from '../../data/schema';
+import { LAST_YEAR, type SimulationData, type Year } from '../../data/schema';
 import { actionTitle, optionsIn, type ActionOption } from '../../life/actions';
 import type { LivesClient } from '../../life/livesClient';
 import { PLACE_NAMES, isMove, moveId, placeOf, type ActionId } from '../../life/numbers';
-import type { Choices, Life, LifeContext, LifeView, Ref, Suggestion } from '../../life/types';
+import type { Choices, Life, LifeContext, LifeView, Ref, Suggestion, WorldId } from '../../life/types';
 import { numbers, plain } from '../../life/words';
 import { Choose, Legend, NotCounted, OtherChange, SuggestedChange, WhereOf, type YearOf } from './ChangeCard';
 import { questionKey, type Found } from './changeResults';
@@ -19,9 +19,9 @@ export type SuggestionsProps = {
   sim: SimulationData;
   client: LivesClient;
   /** For each future, the same numbers with that future's city. */
-  contexts: Record<FutureId, LifeContext>;
+  contexts: Record<WorldId, LifeContext>;
   life: Life;
-  future: FutureId;
+  future: WorldId;
   /** Choices of the years before this one. */
   choices: Choices;
   year: Year;
