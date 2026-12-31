@@ -91,6 +91,17 @@ describe('a saved life', () => {
     expect(read((s) => (s.life.character.parents = {}))).toMatchObject({ life: { character: { parents: {} } } });
   });
 
+  it('holds what the reader told about the start, and nothing else', () => {
+    const start = { education: 'middle', contract: 'temporary', tenure: 3, partnerEducation: 'high', partnerContract: 'self', partnerIll: false, married: 'no', together: 7, closeness: 'close', smoking: 'stopped', alcohol: 'little', sport: 'often', sleep: 'enough', mood: 'well', lonely: 'no', debts: 1200, help: true, childhood: 'fine', school: ['well', null] };
+    expect(read((s) => (s.life.character.start = start))).toMatchObject({ life: { character: { start } } });
+    // Each part can be missing, and all of it, as in a life saved by version 4.
+    for (const key of Object.keys(start)) expect(read((s) => (s.life.character.start = { [key]: start[key as keyof typeof start] })), key).not.toBe('broken');
+    expect(read((s) => (s.life.character.start = {}))).not.toBe('broken');
+    expect(read((s) => delete s.life.character.start)).not.toBe('broken');
+    for (const bad of [{ education: 'phd' }, { tenure: -1 }, { tenure: 2.5 }, { together: '7' }, { debts: -5 }, { debts: '1200' }, { help: 'yes' }, { school: ['good'] }, { school: Array(6).fill('well') }, { religion: 'x' }, []])
+      expect(read((s) => (s.life.character.start = bad)), JSON.stringify(bad)).toBe('broken');
+  });
+
   it('can do without what was not answered', () => {
     expect(read((s) => {
       for (const k of ['parents', 'ill', 'homePay', 'lastWork']) delete s.life.character[k];
