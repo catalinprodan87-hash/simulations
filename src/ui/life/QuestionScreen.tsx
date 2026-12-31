@@ -1,6 +1,7 @@
 /* One question on one screen. Choosing from a list moves on; typed and multiple answers have a button for that. */
 import { useRef, useState, type FormEvent, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { FIRST_YEAR, type SimulationData } from '../../data/schema';
+import type { Start } from '../../life/factors';
 import { MAX_MATTERS, type LifeContext, type Matter } from '../../life/types';
 import { eur, plain } from '../../life/words';
 import { WhereButton } from './Events';
@@ -8,10 +9,11 @@ import { PLACE_REFS, homePayRanges, placeFacts } from './places';
 import { Summary } from './Summary';
 import { Where } from './Where';
 import {
-  GENDER_OPTIONS, HOME_OPTIONS, HOUSEHOLD_OPTIONS, ILL_OPTIONS, MATTER_OPTIONS, MAX_AGE, MAX_CHILDREN, MAX_CHILD_AGE, MIN_AGE,
-  MAX_PARTNER_AGE, MIN_PARENT_GAP, MIN_PARTNER_AGE, OLDEST_PARENT, PARENTS, PAY_RANGES, SAVINGS_RANGES, WORK_KIND_OPTIONS, WORK_OPTIONS,
-  answered, hasKind, householdOf, oldestChildAt, paysForHome, validAge, validChildAge, validParentAge, validPartnerAge, withHousehold, withPlace,
-  type Draft, type Option, type Parent, type Question, type QuestionId,
+  CHAPTERS, GENDER_OPTIONS, HOME_OPTIONS, HOUSEHOLD_OPTIONS, ILL_OPTIONS, MATTER_OPTIONS, MAX_AGE, MAX_CHILDREN, MAX_CHILD_AGE, MIN_AGE,
+  MAX_PARTNER_AGE, MIN_PARENT_GAP, MIN_PARTNER_AGE, OLDEST_PARENT, PARENTS, PAY_RANGES, SAVINGS_RANGES, SCHOOL_OPTIONS, START_OPTIONS,
+  WORK_KIND_OPTIONS, WORK_OPTIONS, answered, atSchool, chapterOf, hasKind, householdOf, isPick, mostYears, oldestChildAt, paysForHome,
+  validAge, validChildAge, validParentAge, validPartnerAge, validYears, withChildren, withHome, withHousehold, withPlace, withStart, withWork,
+  type Chapter, type Draft, type Option, type Parent, type PickId, type Question, type QuestionId, type SchoolLevel,
 } from './questions';
 
 type Props = {
@@ -19,13 +21,14 @@ type Props = {
   /** The numbers of 2026. */
   ctx: LifeContext;
   question: Question;
+  /** Its place in its chapter, and how many questions the chapter has for this person. */
   number: number;
   total: number;
   draft: Draft;
   heading: RefObject<HTMLHeadingElement>;
   /** Keep what is entered so far, without moving. */
   onDraft: (draft: Draft) => void;
-  /** This question is answered: keep it and move on. */
+  /** This question is answered or skipped: keep that and move on. */
   onAnswer: (draft: Draft) => void;
   /** Open another question to change its answer. */
   onChange: (id: QuestionId) => void;
@@ -34,10 +37,33 @@ type Props = {
   onBack: () => void;
 };
 
+/** Said on every chapter's page, and again where a question is about health, habits or how a couple gets on. */
+export const STAYS = 'It stays on this device, in memory only, unless you choose to save the life.';
+const PRIVATE = new Set<QuestionId>(['health', 'smoking', 'alcohol', 'sport', 'sleep', 'mood', 'lonely', 'partnerIll', 'closeness', 'childhood']);
+
+const SKIP_NOTE = 'If you skip this, the game uses the average of people like you.';
+/** Where a life has to start somewhere, and skipping means more than that. */
+const SKIP_NOTES: Partial<Record<QuestionId, string>> = {
+  debts: 'If you skip this, you start without debts, and your chances use the average of people like you.',
+  partnerIll: 'If you skip this, your partner starts without one.',
+  help: 'If you skip this, the game counts on no help.',
+};
+
 const INCOME_HINT = 'Pay, pension or benefit, and maintenance if you get it.';
 
 function hintFor(id: QuestionId, draft: Draft): string | undefined {
   switch (id) {
+    case 'education': case 'partnerEducation': return 'Only what is finished counts, not what is still going on.';
+    case 'tenure': return `In whole years, from 0 for less than a year to ${mostYears(draft, 'tenure')} at your age.`;
+    case 'debts': return 'Loans from a bank or a shop, credit cards, unpaid bills, and money owed to people you know.';
+    case 'smoking': return 'The numbers are about smoking every day. If you smoke only now and then, skip this.';
+    case 'alcohol': return 'A lot is about six glasses of beer, wine or spirits on one day.';
+    case 'sport': return 'Sport, the gym, cycling or fast walks, in your free time.';
+    case 'mood': return 'Think of the last few weeks.';
+    case 'partnerContract': return 'If your partner does not work, skip this.';
+    case 'together': return `In whole years, from 0 for less than a year to ${mostYears(draft, 'together')} at ${draft.partnerAge === undefined ? 'your age' : 'your ages'}.`;
+    case 'school': return 'Think of how the past year went.';
+    case 'help': return 'Family or friends who could give you money, not only lend it.';
     case 'age': return `From ${MIN_AGE} to ${MAX_AGE}.`;
     case 'pay':
       return draft.work === 'student' ? `${INCOME_HINT} Help from your parents counts too.` : INCOME_HINT;
@@ -60,38 +86,56 @@ const RANGE_NOTES: Partial<Record<QuestionId, string>> = {
   pay: PAY_NOTE,
   partnerPay: PAY_NOTE,
   savings: 'The game uses the middle of your range: €120,000 for over €80,000.',
+  debts: 'The game uses the middle of your range: €40,000 for over €30,000.',
 };
 
-export function QuestionScreen(props: Props) {
-  const { question, number, total, draft, heading, onBack } = props;
-  const hint = hintFor(question.id, draft);
+type BarProps = { count: string; onBack: () => void; /** How many chapters are behind the reader, and how far they are in this one, 0 to 1. */ done: number; part: number };
+export function ProgressBar({ count, onBack, done, part }: BarProps) {
   return (
-    <main className="create">
+    <>
       <div className="create__bar">
         <button type="button" className="create__link" onClick={onBack}>
           Back
         </button>
         <p className="create__count" id="create-count">
-          Question {number} of {total}
+          {count}
         </p>
       </div>
       <div className="create__progress" aria-hidden="true">
-        {Array.from({ length: total }, (_, i) => (
-          <i key={i} className={i < number ? 'is-on' : undefined} />
+        {CHAPTERS.map((c, i) => (
+          <i key={c.id}>
+            <b style={{ width: `${i < done ? 100 : i === done ? Math.round(part * 100) : 0}%` }} />
+          </i>
         ))}
       </div>
+    </>
+  );
+}
+
+export const chapterCount = (c: Chapter) => `Chapter ${CHAPTERS.indexOf(c) + 1} of ${CHAPTERS.length}`;
+
+export function QuestionScreen(props: Props) {
+  const { question, number, total, draft, heading, onBack } = props;
+  const hint = hintFor(question.id, draft);
+  const chapter = chapterOf(question.id);
+  return (
+    <main className="create">
+      <ProgressBar count={chapter ? `${chapterCount(chapter)}, question ${number} of ${total}` : 'Last question'} onBack={onBack}
+        done={chapter ? CHAPTERS.indexOf(chapter) : CHAPTERS.length} part={number / total} />
       <h1 className="create__question" id="create-question" ref={heading} tabIndex={-1} aria-describedby="create-count">
         {question.title}
       </h1>
       {hint && <p className="create__hint">{hint}</p>}
       {RANGE_NOTES[question.id] && <p className="create__note">{RANGE_NOTES[question.id]}</p>}
       <Answer {...props} />
+      {PRIVATE.has(question.id) && <p className="create__note">{STAYS}</p>}
     </main>
   );
 }
 
 function Answer(props: Props) {
   const { question, draft, onAnswer } = props;
+  if (isPick(question.id)) return <PickAnswer {...props} id={question.id} />;
   switch (question.id) {
     case 'gender':
       return (
@@ -106,10 +150,14 @@ function Answer(props: Props) {
     case 'work': return <WorkAnswer {...props} />;
     case 'pay':
       return <Choices options={PAY_RANGES} chosen={draft.pay} onPick={(pay) => onAnswer({ ...draft, pay })} />;
-    case 'household':
+    case 'tenure': case 'together': return <YearsAnswer {...props} id={question.id} />;
+    case 'school': return <SchoolAnswer {...props} />;
+    case 'household': {
+      const now = householdOf(draft);
       return (
-        <Choices options={HOUSEHOLD_OPTIONS} chosen={householdOf(draft)} onPick={(h) => onAnswer(withHousehold(draft, h))} />
+        <Choices options={HOUSEHOLD_OPTIONS} chosen={now === 'parents' ? undefined : now} onPick={(h) => onAnswer(withHousehold(draft, h))} />
       );
+    }
     case 'partnerPay':
       return (
         <Choices options={PAY_RANGES} chosen={draft.partnerPay}
@@ -130,6 +178,7 @@ function Answer(props: Props) {
     case 'parents': return <ParentsAnswer {...props} />;
     case 'partnerAge': return <PartnerAgeAnswer {...props} />;
     case 'matters': return <MattersAnswer {...props} />;
+    default: return null;
   }
 }
 
@@ -139,23 +188,108 @@ const once = (run: () => void) => (e: MouseEvent) => {
 };
 
 type ChoicesProps<T> = {
-  options: Option<T>[];
+  options: readonly Option<T>[];
   chosen: T | undefined;
   onPick: (value: T) => void;
-  grid?: boolean;
+  grid?: boolean | 'three';
   labelledBy?: string;
 };
 
-function Choices<T extends string | number>({ options, chosen, onPick, grid, labelledBy = 'create-question' }: ChoicesProps<T>) {
+function Choices<T extends string | number | boolean>({ options, chosen, onPick, grid, labelledBy = 'create-question' }: ChoicesProps<T>) {
   return (
-    <div className={grid ? 'create__options create__options--grid' : 'create__options'} role="group" aria-labelledby={labelledBy}>
+    <div className={`create__options${grid ? ' create__options--grid' : ''}${grid === 'three' ? ' create__options--three' : ''}`} role="group" aria-labelledby={labelledBy}>
       {options.map((o) => (
-        <button key={o.value} type="button" className="create__option" aria-pressed={chosen === o.value}
+        <button key={o.label} type="button" className="create__option" aria-pressed={chosen === o.value}
           onClick={once(() => onPick(o.value))}>
           {o.label}
         </button>
       ))}
     </div>
+  );
+}
+
+/** Leaves the question without an answer, and says what the game does then. */
+function Skip({ id, draft, onSkip }: { id: keyof Start; draft: Draft; onSkip: () => void }) {
+  return (
+    <>
+      <button type="button" className="create__option create__option--centre create__skip" aria-pressed={answered(draft, id) && draft.start?.[id] === undefined}
+        aria-describedby="create-skip" onClick={once(onSkip)}>
+        Skip
+      </button>
+      <p className="create__note" id="create-skip">
+        {SKIP_NOTES[id] ?? SKIP_NOTE}
+      </p>
+    </>
+  );
+}
+
+/** One of the questions that may be skipped, answered from a list. */
+function PickAnswer({ id, draft, onAnswer }: Props & { id: PickId }) {
+  return (
+    <>
+      <Choices<string | number | boolean> options={START_OPTIONS[id]} chosen={draft.start?.[id]} onPick={(v) => onAnswer(withStart(draft, id, v as never))} />
+      <Skip id={id} draft={draft} onSkip={() => onAnswer(withStart(draft, id, undefined))} />
+    </>
+  );
+}
+
+/** Whole years, in the job or together. */
+function YearsAnswer({ id, draft, onAnswer }: Props & { id: 'tenure' | 'together' }) {
+  const given = draft.start?.[id];
+  const most = mostYears(draft, id);
+  const [text, setText] = useState(given === undefined ? '' : String(given));
+  // An answer that no longer fits, after a change of age, says so at once.
+  const [wrong, setWrong] = useState(given !== undefined && !validYears(given, most));
+  const field = useRef<HTMLInputElement>(null);
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (text !== '' && validYears(Number(text), most)) return onAnswer(withStart(draft, id, Number(text)));
+    setWrong(true);
+    field.current?.focus();
+  };
+  return (
+    <form className="create__form" noValidate onSubmit={submit}>
+      <input ref={field} className="create__number" type="number" inputMode="numeric" min={0} max={most} step={1} value={text}
+        aria-labelledby="create-question" aria-invalid={wrong} aria-describedby={wrong ? 'create-problem' : undefined}
+        onChange={(e) => {
+          setText(e.target.value);
+          setWrong(false);
+        }} />
+      {wrong && <Problem>Enter a whole number of years from 0 to {most}, or skip this.</Problem>}
+      <button type="submit" className="create__go">
+        Continue
+      </button>
+      <Skip id={id} draft={draft} onSkip={() => onAnswer(withStart(draft, id, undefined))} />
+    </form>
+  );
+}
+
+/** How school goes for each child of school age. With one of them, the answer moves on. */
+function SchoolAnswer({ draft, onDraft, onAnswer }: Props) {
+  const children = draft.children ?? [];
+  const pupils = children.flatMap((age, i) => (atSchool(age) ? [{ age, i }] : []));
+  const said = draft.start?.school ?? [];
+  const change = (at: number, level: SchoolLevel) => withStart(draft, 'school', children.map((_, i) => (i === at ? level : (said[i] ?? null))));
+  const pick = (at: number, level: SchoolLevel) => (pupils.length === 1 ? onAnswer(change(at, level)) : onDraft(change(at, level)));
+  const none = !said.some((s) => s !== null);
+  return (
+    <>
+      {pupils.map(({ age, i }) => (
+        <fieldset key={i} className="create__parent">
+          <legend id={`school-${i}`}>{children.length === 1 ? 'Your child' : `Child ${i + 1}`}, aged {age}</legend>
+          <Choices grid="three" labelledBy={`school-${i}`} options={SCHOOL_OPTIONS} chosen={said[i] ?? undefined} onPick={(level) => pick(i, level)} />
+        </fieldset>
+      ))}
+      {pupils.length > 1 && (
+        <>
+          <p className="create__note">A child you leave out counts with the average.</p>
+          <button type="button" className="create__go" onClick={once(() => onAnswer(none ? withStart(draft, 'school', undefined) : draft))}>
+            Continue
+          </button>
+        </>
+      )}
+      <Skip id="school" draft={draft} onSkip={() => onAnswer(withStart(draft, 'school', undefined))} />
+    </>
   );
 }
 
@@ -171,9 +305,7 @@ function WorkAnswer({ draft, onDraft, onAnswer }: Props) {
         options={WORK_OPTIONS}
         chosen={draft.work}
         onPick={(work) => {
-          const next: Draft = { ...draft, work };
-          // The kind of work means something else for each of these.
-          if (work !== draft.work) delete next.lastWork;
+          const next = withWork(draft, work);
           if (!hasKind(work)) return onAnswer(next);
           onDraft(next);
           if (open) kinds.current?.focus();
@@ -246,7 +378,7 @@ const HOME_PAY = {
 
 /** A tenant or someone with a loan is asked the amount on the same screen, and the two are kept together. */
 function HomeAnswer({ ctx, draft, onAnswer }: Props) {
-  const [home, setHome] = useState(draft.home === 'parents' ? undefined : draft.home);
+  const [home, setHome] = useState(draft.home);
   const amounts = useRef<HTMLHeadingElement | null>(null);
   const focusAmounts = useRef(false);
   const ask = paysForHome(home) ? HOME_PAY[home] : undefined;
@@ -262,17 +394,14 @@ function HomeAnswer({ ctx, draft, onAnswer }: Props) {
         options={HOME_OPTIONS}
         chosen={home}
         onPick={(picked) => {
-          if (!paysForHome(picked)) {
-            const next: Draft = { ...draft, home: picked };
-            delete next.homePay;
-            return onAnswer(next);
-          }
+          if (!paysForHome(picked)) return onAnswer(withHome(draft, picked));
           if (picked === home) amounts.current?.focus();
           else focusAmounts.current = true;
           setHome(picked);
         }}
       />
-      {ask && (
+      <p className="create__note">With your parents means without a partner or children of your own there: the game does not know a home with all of them.</p>
+      {ask && home && (
         <>
           <h2
             className="create__sub"
@@ -292,7 +421,7 @@ function HomeAnswer({ ctx, draft, onAnswer }: Props) {
             For the whole home, without bills. The game uses the middle of your range ({lowest}, {highest}), or {ask.typical} if you’d rather not say.
           </p>
           <Choices grid labelledBy="create-amount" options={options} chosen={chosen}
-            onPick={(v) => onAnswer({ ...draft, home, homePay: v === 'unsaid' ? undefined : v })} />
+            onPick={(v) => onAnswer(withHome(draft, home, v === 'unsaid' ? undefined : v))} />
         </>
       )}
     </>
@@ -468,7 +597,7 @@ function ParentsAnswer({ draft, onAnswer }: Props) {
 
 function ChildrenAnswer({ draft, onDraft, onAnswer }: Props) {
   const [rows, setRows] = useState(() =>
-    (draft.children?.length ? draft.children.map(String) : ['']).map((text, key) => ({ key, text })),
+    (draft.children?.length ? draft.children.map(String) : ['']).map((text, key) => ({ key, text, school: draft.start?.school?.[key] ?? null })),
   );
   const [problem, setProblem] = useState<{ key: number; text: string }>();
   const fields = useRef(new Map<number, HTMLInputElement>());
@@ -478,12 +607,10 @@ function ChildrenAnswer({ draft, onDraft, onAnswer }: Props) {
   const keep = (next: typeof rows) => {
     setRows(next);
     setProblem(undefined);
-    const ages = next.filter((r) => r.text !== '').map((r) => Number(r.text)).filter(validChildAge);
-    const d: Draft = { ...draft, children: ages };
-    // An empty list would mean "no children".
-    if (!ages.length) delete d.children;
-    onDraft(d);
+    onDraft(withRows(next.filter((r) => r.text !== '' && validChildAge(Number(r.text)))));
   };
+  // How school goes stays with its child when another line goes or an age changes.
+  const withRows = (all: typeof rows) => withChildren(draft, all.map((r) => ({ age: Number(r.text), school: r.school })));
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -499,7 +626,7 @@ function ChildrenAnswer({ draft, onDraft, onAnswer }: Props) {
         (t) => Number(t) > oldest,
         `A parent has to be at least ${MIN_PARENT_GAP} years older than their oldest child. At your age, ${oldest} is the most.`,
       );
-    if (!found) return onAnswer({ ...draft, children: rows.map((r) => Number(r.text)) });
+    if (!found) return onAnswer(withRows(rows));
     setProblem(found);
     fields.current.get(found.key)?.focus();
   };
@@ -541,7 +668,7 @@ function ChildrenAnswer({ draft, onDraft, onAnswer }: Props) {
         <button type="button" className="create__option create__option--centre"
           onClick={() => {
             added.current = nextKey.current;
-            keep([...rows, { key: nextKey.current++, text: '' }]);
+            keep([...rows, { key: nextKey.current++, text: '', school: null }]);
           }}>
           Add a child
         </button>

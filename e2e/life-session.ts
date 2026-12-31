@@ -47,6 +47,22 @@ export async function begin(page: Page, session: object = {}, seed = 'abc', who:
   );
 }
 
+/** Open one of the screens at the start by its name in STEPS: a question, or a chapter's page. */
+export async function openStep(page: Page, id: string, session: object = {}) {
+  await page.evaluate(
+    async ({ id, session }) => {
+      const s = await import(/* @vite-ignore */ '/simulations/src/life/session.ts' as string);
+      const { STEPS } = await import(/* @vite-ignore */ '/simulations/src/ui/life/questions.ts' as string);
+      s.updateSession('mankind-2040', { stage: 'questions', question: STEPS.indexOf(id), ...session });
+    },
+    { id, session },
+  );
+}
+
+/* The two ways on from a chapter's page. */
+export const START = 'Start this chapter';
+export const SKIP = 'Skip this chapter';
+
 /* The screen of a year: the map, a card, five areas and the way on. Everything else stands in a panel that is asked for. */
 
 export type AreaName = 'Money' | 'Work' | 'Family' | 'Home' | 'You';
