@@ -9,7 +9,8 @@ import { Chances } from '../../../src/ui/life/Chances';
 import { Events, happenedLines } from '../../../src/ui/life/Events';
 import { LastYear } from '../../../src/ui/life/LastYear';
 import { WhyOfYear } from '../../../src/ui/life/Why';
-import { person } from '../../life/testNumbers';
+import { lifePath, seenFrom } from '../../../src/life/worlds';
+import { drawnContext, person } from '../../life/testNumbers';
 import { realContext } from './realNumbers';
 
 const ctx = realContext('fractured');
@@ -147,6 +148,22 @@ describe('"Your chances this year"', () => {
     rerender(<Chances {...of} onWhere={vi.fn()} />);
     expect(odds.mock.calls.length).toBe(calls);
     odds.mockRestore();
+  });
+
+  it('say the same as the meter of work, also in a drawn world, where the screen only knows the years up to now', () => {
+    const drawn = drawnContext();
+    let seen = 0;
+    for (const seed of ['a', 'b', 'c', 'd']) {
+      const who = { ...life, seed };
+      for (const { view } of liveTo(who, drawn, {}, 2039)) {
+        const now = { ...drawn, world: seenFrom(drawn, lifePath(who, drawn)!, view.year - 2026) };
+        const own = engine.oddsNow(who, now, {}, view.year).find((o) => o.id === 'loseJob' || o.id === 'findJob');
+        if (!own) continue;
+        expect(own.why.chance, `${seed} ${view.year}`).toBeCloseTo(own.id === 'loseJob' ? view.work.lossRisk! : view.work.chance!, 9);
+        seen++;
+      }
+    }
+    expect(seen).toBeGreaterThan(30);
   });
 
   it('there are none in 2040, and dying is never among them', () => {
