@@ -14,7 +14,7 @@ import { PLACE_NAMES } from '../../life/numbers';
 import { againFrom, getSession, lookAt, nextYear, updateSession } from '../../life/session';
 import { beforeYear } from '../../life/choices';
 import type { Choices, Life, LifeView, PersonId } from '../../life/types';
-import { eur, isShort, plain } from '../../life/words';
+import { isShort, plain } from '../../life/words';
 import type { Insets } from '../../scene/props';
 import { AskSheet } from '../AskSheet';
 import { LEVEL_NAMES } from '../labels';
@@ -33,7 +33,7 @@ import { Meters } from './Meter';
 import { GoneForGood, NumbersChanged, SaveLife, SaveTrouble } from './SaveLife';
 import { AreaChanges, Suggestions, type SuggestionsProps } from './Suggestions';
 import { YearCard } from './YearCard';
-import { planLine, whoYouAre } from './lifeWords';
+import { monthTable, planLine, whoYouAre } from './lifeWords';
 
 /** What 2026 says of the way on. Where 2026 already holds news (a parent who needs help), only the second sentence. */
 const HOW_IT_GOES = 'Each year you can change something, or just press Play.';
@@ -74,6 +74,7 @@ function useHeight<T extends HTMLElement>(start: number) {
   return [ref, height] as const;
 }
 
+const amount = (v: number) => `€${Math.abs(v).toLocaleString('en-GB')}`;
 const areaOf = (opened?: Opened): Area | undefined =>
   typeof opened !== 'object' ? undefined : 'area' in opened ? opened.area : 'person' in opened ? 'family' : undefined;
 const pageOf = (opened: Opened) =>
@@ -260,7 +261,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
 
   const what = news ? record.events.map((e) => [namesOf(e.who, names), e.text].filter(Boolean).join(': ')).join(' ') : shown === FIRST_YEAR ? 'Nothing has happened yet.' : '';
   const title = shown === FIRST_YEAR ? 'This is you' : 'What happened';
-  // As the sentences and the meters round it, so that the bar and the card say the same.
+  // Shown as the month of the Money panel has it.
   const { left } = view.money;
 
   /** The year in words, on the card and in the panel. There each event says where it comes from. */
@@ -331,7 +332,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
               <p className="hud__where">
                 <strong>You, {view.age} in {view.abroad ? 'western Europe' : PLACE_NAMES[view.home.place]}</strong>
                 <span className="hud__now">
-                  <span>{eur(left)} {isShort(left) ? 'short' : 'left'}<span className="hud__per"> a month</span></span>{' '}
+                  <span>{amount(monthTable(view).left)} {isShort(left) ? 'short' : 'left'}<span className="hud__per"> a month</span></span>{' '}
                   <span>{plain(view.free)} h free<span className="hud__per"> a week</span></span>
                 </span>
               </p>

@@ -19,7 +19,7 @@ export function MoneyYears({ lived }: { lived: LifeView[] }) {
     <>
       <p className="money__key">
         <span><i className="is-income" aria-hidden="true" />Comes in, {euros(now.income)} in {now.year}</span>
-        <span><i className="is-costs" aria-hidden="true" />All basic costs, {euros(now.costs)}</span>
+        <span><i className="is-costs" aria-hidden="true" />All basic costs, {signed(now.costs)}</span>
         <span><i className="is-left" aria-hidden="true" />{now.left < 0 ? 'Short' : 'Left'}, {euros(now.left)}</span>
       </p>
       <Chart rows={rows} />
@@ -28,14 +28,14 @@ export function MoneyYears({ lived }: { lived: LifeView[] }) {
         <summary>The numbers by year</summary>
         <div className="money__scroll" role="region" aria-label="Money by year" tabIndex={0}>
           <table className="money__years">
-            <caption>A month of each year, and savings at its start{rows.some((r) => r.left < 0 || r.savings <= -2.5) ? '. Below zero: short, or owed' : ''}</caption>
+            <caption>A month of each year, and savings at its start{rows.some((r) => r.left < 0 || r.savings <= -2.5) ? '. Below zero: short, or owed' : ''}{rows.some((r) => r.costs < 0) ? '. Costs below zero: grown children pay in more than all of them' : ''}</caption>
             <thead>
               <tr><th scope="col">Year</th><th scope="col">Comes in</th><th scope="col">All basic costs</th><th scope="col">Left</th><th scope="col">Savings</th></tr>
             </thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.year}>
-                  <th scope="row">{r.year}</th><td>{euros(r.income)}</td><td>{euros(r.costs)}</td><td>{signed(r.left)}</td><td>{r.savings <= -2.5 ? '−' : ''}{eur(r.savings)}</td>
+                  <th scope="row">{r.year}</th><td>{euros(r.income)}</td><td>{signed(r.costs)}</td><td>{signed(r.left)}</td><td>{r.savings <= -2.5 ? '−' : ''}{eur(r.savings)}</td>
                 </tr>
               ))}
             </tbody>
@@ -47,7 +47,7 @@ export function MoneyYears({ lived }: { lived: LifeView[] }) {
 }
 
 function Chart({ rows }: { rows: YearRow[] }) {
-  const at = ticks(Math.min(...rows.map((r) => r.left)), Math.max(...rows.flatMap((r) => [r.income, r.costs])));
+  const at = ticks(Math.min(...rows.flatMap((r) => [r.left, r.costs])), Math.max(...rows.flatMap((r) => [r.income, r.costs])));
   const [low, high] = [at[0], at[at.length - 1]];
   const band = WIDE / rows.length;
   const x = (i: number) => (i + 0.5) * band;
@@ -64,7 +64,7 @@ function Chart({ rows }: { rows: YearRow[] }) {
         <path className="is-costs" d={line('costs')} vectorEffect="non-scaling-stroke" />
         {rows.map((r, i) => (
           <rect key={r.year} x={i * band} y="0" width={band} height={TALL} fill="transparent">
-            <title>{`${r.year}: ${euros(r.income)} comes in, ${euros(r.costs)} basic costs, ${euros(r.left)} ${r.left < 0 ? 'short' : 'left'}`}</title>
+            <title>{`${r.year}: ${euros(r.income)} comes in, ${signed(r.costs)} basic costs, ${euros(r.left)} ${r.left < 0 ? 'short' : 'left'}`}</title>
           </rect>
         ))}
       </svg>

@@ -100,7 +100,17 @@ describe('the last year over random lives', () => {
         expect(r.amount % 5 === 0 && r.amount > 0, `${at} ${r.name}`).toBe(true);
       }
     }
-    expect(seen.size).toBe(9);
+    // The tenth line is rarer than these lives: see below.
+    expect(seen.size - +seen.has('Grown children paid in more than all basic costs')).toBe(9);
+  });
+
+  it('grown children who pay in more than the household costs stand on the side the money came from', () => {
+    const flow = { income: 28_000, costs: -850, oneOff: 0, paidBack: 0, saved: 8_000, extras: 20_850, fromSavings: 0, borrowed: 0, without: 0 };
+    expect(flowTable(flow)).toEqual({
+      total: 28_850,
+      from: [{ name: 'Money came in', amount: 28_000 }, { name: 'Grown children paid in more than all basic costs', amount: 850 }],
+      to: [{ name: 'Saved', amount: 8_000 }, { name: 'Spent on other things', amount: 20_850 }],
+    });
   });
 });
 
