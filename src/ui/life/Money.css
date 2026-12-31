@@ -24,6 +24,37 @@
   line-height: 1.2;
 }
 
+/* ---- the parts that look back, folded ---- */
+.money__part--folded + .money__part--folded {
+  margin-top: -28px;
+}
+
+.money__fold {
+  width: 100%;
+  border-bottom: 1px solid var(--soft);
+}
+
+.money__fold > summary {
+  display: list-item;
+  min-height: 48px;
+  margin-left: 1.1em;
+  padding: 12px 0;
+  list-style-position: outside;
+  cursor: pointer;
+}
+
+.money__fold > summary > .money__title {
+  display: inline;
+}
+
+.money__fold[open] {
+  padding-bottom: 20px;
+}
+
+.money__fold[open] > * + * {
+  margin-top: 8px;
+}
+
 /* ---- the month, and the last year ---- */
 .money .money__month {
   max-width: none;

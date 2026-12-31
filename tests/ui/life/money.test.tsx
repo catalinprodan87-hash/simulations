@@ -73,7 +73,7 @@ describe('the month', () => {
     show({ children: [16, 12, 7, 3, 0], pay: 2600, partner: true, partnerPay: 1500 }, { year: 2029 });
     const family = rows(month()).filter(([name]) => name.startsWith('Your child'));
     expect(family.map(([name]) => name)).toEqual(['Your child, 19', 'Your child, 15', 'Your child, 10', 'Your child, 6', 'Your child, 3'].map((n, i) => (i === 0 ? expect.stringMatching(/^Your child, 19/) : n)));
-    expect(part('What your children cost').querySelectorAll('details')).toHaveLength(5);
+    expect(part('What your children cost').querySelectorAll('li details')).toHaveLength(5);
   });
 
   it('with parents: one amount, no bill, and it says so', () => {
@@ -222,7 +222,7 @@ describe('the years', () => {
     const ctx = flatContext({ ...CALM, 'grown.study': 0, 'grown.work19to24': 100, 'grown.homeCost': 10, 'grown.leave19to24': 100 });
     show({ children: [17], pay: 2000 }, { year: 2031 }, { ctx });
     expect(values(month())['Your child, 22']).toBeUndefined();
-    const [line] = part('What your children cost').querySelectorAll('summary');
+    const [line] = part('What your children cost').querySelectorAll('li summary');
     expect(line).toHaveTextContent(/^Your child, 22: nothing in 2031; €[\d,]+ in total for 2026 to 20(27|28|29)$/);
   });
 

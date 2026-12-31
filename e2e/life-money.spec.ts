@@ -18,10 +18,17 @@ const FULL = { age: 45, pay: 2300, partner: true, partnerPay: 1500, children: [1
 const month = (page: Page, year: number) => page.getByRole('table', { name: `Money in a month of ${year}` });
 const openMoney = (page: Page) => page.getByRole('navigation', { name: 'Your life' }).getByRole('button', { name: /^Money/ }).click();
 
+/** The parts that look back are folded at first. */
+async function unfold(page: Page) {
+  for (const part of await page.locator('.money__fold:not([open]) > summary').all()) await expect(part).toBeVisible();
+  while (await page.locator('.money__fold:not([open])').count()) await page.locator('.money__fold:not([open]) > summary').first().click();
+}
+
 /** The panel with everything its caller can give it, in place of the page. */
 async function whole(page: Page) {
   await page.evaluate(async () => (await import(/* @vite-ignore */ '/simulations/tests/ui/life/moneyHarness.tsx' as string)).mount());
   await expect(page.getByRole('heading', { level: 2, name: 'Money' })).toBeVisible();
+  await unfold(page);
 }
 
 /** The panel as long as it is, so that one picture holds all of it. */
@@ -46,7 +53,9 @@ test('in the game: a full house, a month whose bars start at one edge, and its s
   expect(new Set(bars.map((b) => b.left)).size).toBe(1);
   const most = bars.reduce((a, b) => (b.cost > a.cost ? b : a));
   for (const b of bars) expect(Math.abs(b.wide - Math.max(2, (most.wide * b.cost) / most.cost))).toBeLessThan(1);
-  await expect(page.getByRole('region', { name: 'Year by year' })).toBeVisible();
+  await expect(page.locator('.money__chart')).toBeHidden();
+  await unfold(page);
+  await expect(page.locator('.money__chart')).toBeVisible();
   await page.getByRole('region', { name: 'What your children cost' }).getByText(/^Ana/).click();
   await expect(page.getByRole('table', { name: 'Ana' })).toBeVisible();
   await expectTouchTargets(page);

@@ -70,20 +70,20 @@ export function MoneyPanel({ lived, records, character, names, session, onWhere,
         </Part>
       )}
       {flow && (
-        <Part title="The last year" level={level}>
+        <Part title="The last year" level={level} folded>
           <LastYear flow={flow} year={year} />
           {where(`The twelve months before ${year}`, () => lastYearRefs(records, character))}
         </Part>
       )}
       {/* One year is no course of years: 2026 stands in the month above. */}
       {year > FIRST_YEAR && (
-        <Part title="Year by year" level={level}>
+        <Part title="Year by year" level={level} folded>
           <MoneyYears lived={lived} />
           {where(`Money from ${FIRST_YEAR} to ${year}`, () => yearsRefs(records, character))}
         </Part>
       )}
       {children && (
-        <Part title="What your children cost" level={level}>
+        <Part title="What your children cost" level={level} folded>
           <ChildrenCost lived={lived} names={names} />
           {where('What your children cost', () => childrenRefs(records))}
         </Part>
@@ -92,13 +92,15 @@ export function MoneyPanel({ lived, records, character, names, session, onWhere,
   );
 }
 
-function Part({ title, level = 3, children }: { title?: string; level?: 3 | 5; children: ReactNode }) {
+/** The parts that look back are folded, so that what can be decided stays near. */
+function Part({ title, level = 3, folded = false, children }: { title?: string; level?: 3 | 5; folded?: boolean; children: ReactNode }) {
   const id = useId();
   const H = `h${level}` as const;
-  return title === undefined ? <div className="money__part">{children}</div> : (
-    <section className="money__part" aria-labelledby={id}>
-      <H className="money__title" id={id}>{title}</H>
-      {children}
+  if (title === undefined) return <div className="money__part">{children}</div>;
+  const heading = <H className="money__title" id={id}>{title}</H>;
+  return (
+    <section className={folded ? 'money__part money__part--folded' : 'money__part'} aria-labelledby={id}>
+      {folded ? <details className="money__fold"><summary>{heading}</summary>{children}</details> : <>{heading}{children}</>}
     </section>
   );
 }
