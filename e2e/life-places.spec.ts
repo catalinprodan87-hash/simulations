@@ -1,13 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 import { doubleText, expectContrast, expectHeadingsInOrder, expectNoHorizontalScroll, expectNoTextCutOff, expectNothingCovered, expectTouchTargets, watchErrors } from './checks';
-import { live, without3d } from './life-session';
+import { closePanel, live, openArea, panel, without3d } from './life-session';
 import { useRealFonts } from './realFonts';
 
 /* The six neighbourhoods on the real numbers: the question, moving, and the name of the one lived in on every page. */
 
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: typeof name === 'string' });
 const where = (page: Page) => page.locator('.hud__where');
-const suggested = (page: Page) => expect(page.locator('.changes__place')).toHaveAttribute('aria-busy', 'false', { timeout: 30_000 });
 const QUESTION = 8;
 
 const ask = (page: Page, patch: object = {}) =>
@@ -58,8 +57,7 @@ for (const [name, size, big] of [
     await page.setViewportSize(size);
     await live(page, { year: 2028 }, 'abc', { savings: 40_000 });
     if (big) await doubleText(page);
-    await suggested(page);
-    await button(page, /^All other changes/).click();
+    await openArea(page, 'Home');
     const group = page.getByRole('region', { name: 'Move to another neighbourhood' });
     await group.scrollIntoViewIfNeeded();
     await expectNoTextCutOff(page, '.changes__moves');
@@ -78,14 +76,14 @@ for (const [name, size, big] of [
   });
 }
 
-/** What the home on the map opens: the neighbourhood it names, and what housing takes from a month. */
+/** What the home on the map opens: the neighbourhood it names, and what housing takes from a month, under Money. */
 async function homeNow(page: Page) {
   await page.locator('.maplabel[data-kind=home] button').press('Enter');
-  const card = page.locator('.mapcard');
+  const card = panel(page);
   const name = (await card.getByRole('heading', { name: /^Your home in/ }).textContent())!.replace('Your home in ', '');
+  await openArea(page, 'Money');
   const housing = Number((await card.getByRole('row', { name: /^Housing/ }).getByRole('cell').textContent())!.replace(/\D/g, ''));
-  await button(page, /^Back to \d{4}$/).last().click();
-  await expect(card).toHaveCount(0);
+  await closePanel(page);
   return { name, housing };
 }
 
@@ -99,10 +97,7 @@ test('a move: name, map and money change together, and hold when looking back, l
   await expect(map('Berceni')).toBeVisible();
   const before = await homeNow(page);
   expect(before.name).toBe('Berceni');
-  await suggested(page);
-  // Among the suggestions or among all other changes, whichever these lives give.
-  const move = page.getByRole('heading', { name: /^Move to Obor/ });
-  if (!(await move.isVisible())) await button(page, /^All other changes/).click();
+  await openArea(page, 'Home');
   await expect(page.getByText('Not counted: reputation, schools, noise, safety, or leaving friends nearby.').first()).toBeVisible();
   const card = page.locator('.change').filter({ has: page.getByRole('heading', { name: /^Move to Obor/ }) });
   await expect(card).toContainText(/Trip to work: \d+ minutes shorter each way, on average/);
@@ -116,6 +111,7 @@ test('a move: name, map and money change together, and hold when looking back, l
   const after = await homeNow(page);
   expect(after.name).toBe('Obor');
   // Someone alone who gave no rent pays the usual one of the neighbourhood, which the map of the city names.
+  await openArea(page, 'Home');
   await button(page, 'See the map of Bucharest').click();
   const city = page.getByRole('dialog', { name: 'Bucharest in 2028' });
   await city.getByRole('button', { name: /^Obor/ }).click();
@@ -123,6 +119,7 @@ test('a move: name, map and money change together, and hold when looking back, l
   expect(Math.abs(after.housing - usual)).toBeLessThanOrEqual(5);
   expect(after.housing).not.toBe(before.housing);
   await page.keyboard.press('Escape');
+  await closePanel(page);
 
   await button(page, 'Look at 2027').click();
   await expect(where(page)).toContainText('in Berceni');
@@ -174,9 +171,8 @@ test('a move: name, map and money change together, and hold when looking back, l
 
 test('an owner reads what a move does to savings and home together, and what the price in Aviației stands for', async ({ page }) => {
   await live(page, { year: 2027 }, 'abc', { savings: 80_000, home: 'own', place: 'aviatiei' });
-  await suggested(page);
+  await openArea(page, 'Home');
   const card = page.locator('.change').filter({ has: page.getByRole('heading', { name: /^Move to Titan/ }) });
-  if (!(await card.isVisible())) await button(page, /^All other changes/).click();
   const open = card.locator('.change__open');
   if (await open.count()) await open.click();
   await expect(card).toContainText('This result leaves out what you own: on average', { timeout: 30_000 });

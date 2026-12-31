@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
-import { doubleText, expectNoHorizontalScroll, expectNoTextCutOff, expectTouchTargets, snapshot, tabTo, watchErrors } from './checks';
+import { doubleText, expectApart, expectNoHorizontalScroll, expectNoTextCutOff, expectNothingCovered, expectTouchTargets, snapshot, tabTo, watchErrors } from './checks';
 import { useTestLife } from './life-data';
-import { live, without3d } from './life-session';
+import { areaButton, closePanel, freeMap, live, openArea, openYear, panel, suggested, without3d } from './life-session';
 import { useRealFonts } from './realFonts';
 
 const isPhone = (page: Page) => (page.viewportSize()?.width ?? 0) < 768;
@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
   await useTestLife(page);
 });
 
-test('a year with the 3D map: home and its money, a thing in the city, where a number comes from', async ({ page }, info) => {
+test('a year with the 3D map: home, its money, a thing in the city, where a number comes from', async ({ page }, info) => {
   test.setTimeout(120_000);
   const errors = watchErrors(page);
   await live(page, { year: 2036 });
@@ -20,23 +20,35 @@ test('a year with the 3D map: home and its money, a thing in the city, where a n
   await expect(year(page)).toHaveText('2036, Fractured World');
   await expectNoHorizontalScroll(page);
   await expectTouchTargets(page);
+  expect(await freeMap(page), 'the part of the screen that shows the map').toBeGreaterThanOrEqual(0.6);
   await snapshot(page, info, 'year');
 
   const home = page.locator('.maplabel[data-kind=home] button');
   await home.click();
-  await expect(page.getByRole('table', { name: 'Money in a month of 2036' })).toBeVisible();
+  await expect(panel(page).getByRole('heading', { name: 'Home', exact: true })).toBeFocused();
+  await expect(panel(page).getByRole('heading', { name: /^Your home in/ })).toBeVisible();
+  await expect(panel(page)).toContainText(/Housing costs €[\d,]+ a month/);
   await page.keyboard.press('Escape');
   await expect(home).toBeFocused();
+  await openArea(page, 'Money');
+  await expect(page.getByRole('table', { name: 'Money in a month of 2036' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(areaButton(page, 'Money')).toBeFocused();
 
   await page.locator('.maplabel[data-kind=thing] button').first().dispatchEvent('click');
   await expect(page.getByText('It stands at an example spot on the map.')).toBeVisible();
-  await page.getByRole('button', { name: 'Back to 2036' }).click();
+  await closePanel(page);
 
-  await page.getByRole('button', { name: /^Money/ }).click();
+  await openYear(page);
+  const meter = panel(page).getByRole('button', { name: /^Money/ });
+  await meter.click();
   await expect(page.getByRole('dialog', { name: 'Where does this come from?' })).toBeVisible();
   await expectNoTextCutOff(page, '[role=dialog]');
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('button', { name: /^Money/ })).toBeFocused();
+  // It opened over the panel, which is still there.
+  await expect(meter).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'More about 2036' })).toBeFocused();
   expect(errors).toEqual([]);
 });
 
@@ -83,6 +95,7 @@ test('a life with changes: the end compares, a year can be lived again, Back and
   await dialog.getByRole('button', { name: 'Start again from 2030' }).click();
   await expect(year(page)).toBeFocused();
   // Choose the first change on offer.
+  await openYear(page);
   const choose = page.locator('.changes__list').getByRole('button', { name: /^Choose/ }).first();
   await expect(choose).toBeVisible({ timeout: 30_000 });
   await choose.click();
@@ -124,34 +137,61 @@ test('with the keyboard only, from the entry page to 2027', async ({ page }) => 
   await expect(year(page)).toHaveText('2027, Managed Transition');
   await expect(page.getByRole('button', { name: 'Next year' })).toBeFocused();
   await expect(page.getByRole('status').first()).toContainText('2027');
+  // The new year is said in one place only.
+  await expect(page.getByRole('status').filter({ hasText: '2027' })).toHaveCount(1);
   expect(errors).toEqual([]);
 });
 
-test('phone: the sheet grows and shrinks by button and by hand, and leaves its buttons in reach', async ({ page }) => {
+test('phone: the sheet grows and shrinks by button and by hand, closes when pulled down, and leaves the way on in reach', async ({ page }) => {
   test.skip(!isPhone(page), 'the panel stands beside the map on a wide screen');
   await without3d(page);
   await live(page, { year: 2031 });
-  const sheet = page.getByTestId('life-sheet');
-  const next = page.getByRole('button', { name: 'Next year' });
+  const sheet = panel(page);
+  const ways = [page.getByRole('button', { name: 'Next year' }), page.getByRole('button', { name: 'Play', exact: true }), ...(['Money', 'Work', 'Family', 'Home', 'You'] as const).map((a) => areaButton(page, a))];
+  const inReach = async () => {
+    for (const way of ways) await expect(way).toBeInViewport({ ratio: 1 });
+    await expectNothingCovered(page);
+  };
+  await openArea(page, 'Work');
   await expect(sheet).toHaveAttribute('data-snap', 'half');
+  const top = async () => Math.round((await sheet.boundingBox())!.y);
+  const settled = async () => {
+    let last = -1;
+    await expect.poll(async () => last === (last = await top()), { intervals: [120] }).toBe(true);
+  };
+  await settled();
+  await inReach();
   await page.getByRole('button', { name: 'Show more' }).click();
   await expect(sheet).toHaveAttribute('data-snap', 'full');
-  // Never over the year and the meters.
+  // Never over the bar with the year.
   const bar = (await page.locator('.hud').boundingBox())!;
-  await expect.poll(async () => Math.round((await sheet.boundingBox())!.y)).toBe(Math.round(bar.y + bar.height));
+  await expect.poll(top).toBe(Math.round(bar.y + bar.height));
+  await inReach();
   await page.getByRole('button', { name: 'Show less' }).click();
-  await expect(sheet).toHaveAttribute('data-snap', 'peek');
-  await expect(next).toBeInViewport({ ratio: 1 });
-  await page.waitForTimeout(400);
-  const grip = (await page.locator('.lsheet__handle').boundingBox())!;
-  const [x, y] = [grip.x + grip.width / 2, grip.y + 14];
-  await page.mouse.move(x, y);
-  await page.mouse.down();
-  await page.mouse.move(x, y - 120, { steps: 6 });
-  await page.mouse.move(x, 380, { steps: 6 });
-  await page.waitForTimeout(150);
-  await page.mouse.up();
   await expect(sheet).toHaveAttribute('data-snap', 'half');
+  await settled();
+
+  const pull = async (to: number) => {
+    const grip = (await page.locator('.lsheet__handle').boundingBox())!;
+    const [x, y] = [grip.x + grip.width / 2, grip.y + 14];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x, (y + to) / 2, { steps: 6 });
+    await page.mouse.move(x, to, { steps: 6 });
+    await page.waitForTimeout(150);
+    await page.mouse.up();
+  };
+  await pull(bar.y + bar.height + 20);
+  await expect(sheet).toHaveAttribute('data-snap', 'full');
+  await settled();
+  await pull(380);
+  await expect(sheet).toHaveAttribute('data-snap', 'half');
+  await settled();
+  // Pulled all the way down it closes, and the focus is back at what opened it.
+  await pull((await page.locator('.areabar').boundingBox())!.y - 10);
+  await expect(sheet).toHaveCount(0);
+  await expect(areaButton(page, 'Work')).toBeFocused();
+  await inReach();
 });
 
 for (const [name, size, big] of [
@@ -169,10 +209,23 @@ for (const [name, size, big] of [
     await expect(page.getByRole('button', { name: 'Next year' })).toBeInViewport({ ratio: 1 });
     await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeInViewport({ ratio: 1 });
     // Some of the life can be read without scrolling.
-    await expect(page.getByRole('heading', { name: 'What happened' })).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('.yearcard .event, .yearcard .events__did').first()).toBeInViewport();
     await expectNoHorizontalScroll(page);
     await expectNoTextCutOff(page, '.hud__row');
+    await expectNoTextCutOff(page, '.yearcard');
+    await expectNoTextCutOff(page, '.areabar');
+    await expectApart(page, ['.hud', '.yearcard', '.areabar']);
+    await expectNothingCovered(page);
+    await openYear(page);
+    await suggested(page);
+    await expect(panel(page).getByRole('heading', { name: 'What happened' })).toBeInViewport({ ratio: 1 });
     await expectNoTextCutOff(page, '.lsheet');
+    for (const area of ['Money', 'Work', 'Family', 'Home', 'You'] as const) {
+      await openArea(page, area);
+      await expectNoTextCutOff(page, '.lsheet');
+      await expectNoHorizontalScroll(page);
+    }
+    await expect(page.getByRole('button', { name: 'Next year' })).toBeInViewport({ ratio: 1 });
     await page.evaluate(async () => {
       const s = await import(/* @vite-ignore */ '/simulations/src/life/session.ts' as string);
       s.updateSession('mankind-2040', { year: 2040, stage: 'end' });
@@ -188,7 +241,9 @@ test('less motion: the years still pass, without animation', async ({ page }) =>
   await without3d(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await live(page);
+  await openArea(page, 'You');
   if (isPhone(page)) expect(await page.getByTestId('life-sheet').evaluate((e) => getComputedStyle(e).transitionDuration)).toMatch(/^0(\.0+1)?s|^1e-0\ds/);
   await page.getByRole('button', { name: 'Play', exact: true }).click();
   await expect(year(page)).toHaveText(/^2027/);
+  await expect(panel(page)).toHaveCount(0); // Play closed it
 });

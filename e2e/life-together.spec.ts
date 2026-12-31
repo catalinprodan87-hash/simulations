@@ -6,7 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { expectNoHorizontalScroll, expectNoTextCutOff, expectTouchTargets, snapshot, watchErrors } from './checks';
 import { useTestLife } from './life-data';
-import { begin, live, without3d } from './life-session';
+import { begin, closePanel, live, openArea, openYear, without3d } from './life-session';
 import { useRealFonts } from './realFonts';
 
 const KEY = 'simulations.life.mankind-2040';
@@ -28,6 +28,7 @@ test('a saved life with names and changes, opened after the numbers changed: it 
   await useTestLife(page);
   const errors = watchErrors(page);
   await live(page, { year: 2031, choices: { 2027: 'raise' }, notes: { 2030: 'adopt a cat' }, names: NAMES });
+  await openYear(page);
   await button(page, 'Save this life on this device').click();
   await expect(page.getByText(SAVED, { exact: true })).toBeVisible();
   // As if the app had been given other numbers since.
@@ -38,8 +39,12 @@ test('a saved life with names and changes, opened after the numbers changed: it 
   const changed = page.getByText('The app’s numbers have changed since this life was saved, so some years may differ from what you saw.');
   await expect(changed).toBeVisible();
   await expect(changed).toContainText('The names of people who came into it after 2026 were not kept, because others may have come instead.');
+  await openYear(page);
+  await expect(changed).toBeVisible();
+  await openArea(page, 'Family');
   await expect(people(page).locator('[data-person=child1]')).toContainText('Ana');
   await expect(people(page)).not.toContainText(/Later|Other/);
+  await closePanel(page);
   await expect(page.locator('.events__did')).toContainText('adopt a cat');
   await expectNoHorizontalScroll(page);
   await snapshot(page, info, 'together-changed');
@@ -58,6 +63,7 @@ test('the same saved life in two tabs: the one that goes on is saved, the other 
   await useTestLife(page);
   const errors = watchErrors(page);
   await live(page, { year: 2030, names: { child1: 'Ana' } });
+  await openYear(page);
   await button(page, 'Save this life on this device').click();
   await expect(page.getByText(SAVED, { exact: true })).toBeVisible();
 
@@ -72,16 +78,21 @@ test('the same saved life in two tabs: the one that goes on is saved, the other 
   await expect(page.getByText(SAVED, { exact: true })).toBeVisible();
   await button(other, 'Next year').click();
   await expect(year(other)).toHaveText(/^2031/);
+  await openYear(other);
   await expect(other.getByText(SAVED, { exact: true })).toBeVisible();
 
   await expect(page.getByText(LOST)).toBeVisible();
   await expect(page.getByText('A life is already saved on this device. Saving this one replaces it.')).toBeVisible();
   await snapshot(page, info, 'together-tabs');
+  // The one that lost it says so with the panel closed too, on its card.
+  await closePanel(page);
+  await expect(page.locator('.yearcard').getByText(LOST)).toBeVisible();
   for (let i = 0; i < 3; i++) await button(page, 'Next year').click();
   await expect(year(page)).toHaveText(/^2033/);
   expect(await kept(page)).toMatchObject({ year: 2031 });
 
   // Asked again, this one takes its place, and now the other tab says so.
+  await openYear(page);
   await button(page, 'Save this life on this device').click();
   await expect(page.getByText(SAVED, { exact: true })).toBeVisible();
   expect(await kept(page)).toMatchObject({ year: 2033 });
@@ -98,6 +109,7 @@ test('"And if?" in a life with changes: from its own year in the game, and from 
   const errors = watchErrors(page);
   const sheet = page.getByRole('dialog', { name: 'And if?' });
   const ask = async (event: string) => {
+    if (await button(page, 'More about 2031').isVisible()) await openYear(page);
     await button(page, 'And if?').click();
     await sheet.getByRole('combobox', { name: 'In which year' }).selectOption('2035');
     await sheet.getByRole('button', { name: event }).click();
@@ -163,6 +175,7 @@ test('read aloud: names and own words only with a voice of this device, and sile
   await expect.poll(queue).toContain('Ana.');
   expect(await queue()).toContain('In 2027 you wrote: adopt a cat.');
 
+  await openYear(page);
   await page.locator('.aloud__voice summary').click();
   await page.getByRole('combobox', { name: 'Voice' }).selectOption('google-uk');
   await expect.poll(async () => (await queue()).length).toBeGreaterThan(0);
@@ -175,6 +188,7 @@ test('read aloud: names and own words only with a voice of this device, and sile
   expect(online).toContain('2028.');
   expect(online.join(' ')).not.toMatch(/Ana|adopt|wrote/);
 
+  await openYear(page);
   await button(page, 'And if?').click();
   await expect(page.getByRole('dialog', { name: 'And if?' })).toBeVisible();
   await expect.poll(queue).toEqual([]);

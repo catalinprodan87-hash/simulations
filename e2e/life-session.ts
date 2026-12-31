@@ -46,3 +46,46 @@ export async function begin(page: Page, session: object = {}, seed = 'abc', who:
     { session, seed, who, future },
   );
 }
+
+/* The screen of a year: the map, a card, five areas and the way on. Everything else stands in a panel that is asked for. */
+
+export type AreaName = 'Money' | 'Work' | 'Family' | 'Home' | 'You';
+export const AREA_LABELS: AreaName[] = ['Money', 'Work', 'Family', 'Home', 'You'];
+export const areaButton = (page: Page, area: AreaName) => page.getByRole('navigation', { name: 'Your life' }).getByRole('button', { name: new RegExp(`^${area}(,|$)`) });
+export const panel = (page: Page) => page.getByTestId('life-sheet');
+/** The changes of the area that is open. */
+export const areaChanges = (page: Page) => panel(page).getByRole('region', { name: 'What you can change' });
+
+/** Everything about the year: what happened, the meters, the suggestions, own words, "And if?", news and saving. */
+export async function openYear(page: Page) {
+  await page.getByRole('button', { name: /^More about \d{4}$/ }).click();
+  await expect(panel(page).getByRole('heading', { name: 'What matters to you' })).toBeAttached();
+}
+
+export async function openArea(page: Page, area: AreaName) {
+  const button = areaButton(page, area);
+  if ((await button.getAttribute('aria-expanded')) !== 'true') await button.click();
+  await expect(panel(page).getByRole('heading', { level: 2, name: area, exact: true })).toBeAttached();
+}
+
+export async function closePanel(page: Page) {
+  await panel(page).getByRole('button', { name: 'Close', exact: true }).click();
+  await expect(panel(page)).toHaveCount(0);
+}
+
+/** The suggestions of the year have come. The panel of the year has to be open. */
+export const suggested = (page: Page) => expect(page.locator('.changes__place')).toHaveAttribute('aria-busy', 'false', { timeout: 30_000 });
+
+/** How much of the screen shows the map, with nothing of the game over it: tried at points all over it. */
+export const freeMap = (page: Page) =>
+  page.evaluate(() => {
+    let [free, all] = [0, 0];
+    for (let y = 4; y < innerHeight; y += 8) {
+      for (let x = 4; x < innerWidth; x += 8) {
+        all++;
+        const over = document.elementsFromPoint(x, y).some((e) => e.closest('.hud, .game__over > *, .areabar'));
+        if (!over) free++;
+      }
+    }
+    return free / all;
+  });

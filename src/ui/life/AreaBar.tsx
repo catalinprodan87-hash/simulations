@@ -29,10 +29,10 @@ export function AreaBar({ open, chosen, chosenTitle, onArea, children }: Props) 
     <div className="areabar">
       <nav className="areabar__areas" aria-label="Your life">
         {AREAS.map((area) => (
-          <button key={area} type="button" className="areabar__area" data-area={area} data-chosen={marked === area || undefined} aria-expanded={open === area} onClick={() => onArea(area)}>
+          <button key={area} type="button" className="areabar__area" data-area={area} data-chosen={marked === area || undefined} aria-expanded={open === area}
+            aria-label={marked === area ? `${AREA_NAMES[area]}, change chosen: ${chosenTitle}` : undefined} onClick={() => onArea(area)}>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">{SIGNS[area]}</svg>
             <span>{AREA_NAMES[area]}</span>
-            {marked === area && <span className="visually-hidden">, change chosen: {chosenTitle}</span>}
           </button>
         ))}
       </nav>

@@ -1,14 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 import { expectHeadingsInOrder, expectNoHorizontalScroll, expectTouchTargets, watchErrors } from './checks';
 import { useTestLife } from './life-data';
-import { live, without3d } from './life-session';
+import { AREA_LABELS, closePanel, live, openArea, openYear, panel, suggested, without3d } from './life-session';
 import { useRealFonts } from './realFonts';
 
 /* What a life does when a part of the app does not arrive, what it leaves behind, and people at the edges on the real numbers. */
 
 const year = (page: Page) => page.locator('.hud__year');
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: typeof name === 'string' });
-const suggested = (page: Page) => expect(page.locator('.changes__place')).toHaveAttribute('aria-busy', 'false', { timeout: 30_000 });
 
 test('the game does not load: the page says so, and it opens once the connection is back, without a reload', async ({ page }) => {
   let broken = true;
@@ -45,8 +44,10 @@ test('the 3D map does not load: the flat map takes its place, with its buttons',
   await expect(page.locator('.lifemap--flat')).toBeVisible();
   await expect(page.locator('.lifemap canvas')).toHaveCount(0);
   await page.locator('.maplabel[data-kind=home] button').press('Enter');
+  await expect(panel(page).getByRole('heading', { name: /^Your home in/ })).toBeVisible();
+  await openArea(page, 'Money');
   await expect(page.getByRole('table', { name: 'Money in a month of 2036' })).toBeVisible();
-  await button(page, 'Back to 2036').click();
+  await closePanel(page);
   await button(page, 'Next year').click();
   await expect(year(page)).toHaveText(/^2037/);
 });
@@ -57,6 +58,7 @@ test('the background worker does not load: the page counts the 100 lives itself'
   let asked = 0;
   await page.route('**/src/life/livesWorker.ts*', (route) => (asked++, route.abort()));
   await live(page, { year: 2036 });
+  await openYear(page);
   await suggested(page);
   expect(asked).toBeGreaterThan(0);
   await expect(page.locator('.changes__place')).not.toContainText('could not be calculated');
@@ -81,6 +83,7 @@ test('nothing entered is stored or sent unless asked for, and what an older or b
   await button(page, 'Surprise me with a character').click();
   await button(page, 'Choose your future').click();
   await button(page, /^Managed Transition/).click();
+  await openYear(page);
   await suggested(page);
   await button(page, 'Write my own').click();
   await page.getByLabel('What would you change in 2026?').fill('adopt a zebra');
@@ -100,8 +103,7 @@ test('nothing entered is stored or sent unless asked for, and what an older or b
 test('the amounts in a reason why something is not possible can be traced', async ({ page }, info) => {
   await without3d(page);
   await live(page, { year: 2026 });
-  await suggested(page);
-  await button(page, /^All other changes/).click();
+  await openArea(page, 'Home');
   const where = page.locator('.change--no').getByRole('button', { name: /^Where does this come from\? / });
   await expect(where.first()).toBeVisible();
   await where.first().press('Enter');
@@ -161,8 +163,16 @@ for (const { who, future, answers, matters, ends } of EDGES) {
     const sane = () => expect(page.locator('main')).not.toContainText(/NaN|undefined|Infinity|\[object|-\d+ free|could not be calculated/);
     for (let y = 2026; y < 2040; y++) {
       await expect(year(page)).toHaveText(new RegExp(`^${y}`));
-      if (y === 2026 || y === 2039) await suggested(page);
       await sane();
+      if (y === 2026 || y === 2039) {
+        await openYear(page);
+        await suggested(page);
+        await sane();
+        for (const area of AREA_LABELS) {
+          await openArea(page, area);
+          await sane();
+        }
+      }
       await button(page, 'Next year').click();
     }
     await expect(page.locator('.end__title')).toContainText(ends);

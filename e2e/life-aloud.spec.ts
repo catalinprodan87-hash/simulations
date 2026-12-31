@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { doubleText, expectContrast, expectNoHorizontalScroll, expectNoTextCutOff, expectTouchTargets, snapshot, watchErrors } from './checks';
 import { useTestLife } from './life-data';
-import { live, without3d } from './life-session';
+import { areaButton, live, openArea, openYear, panel, without3d } from './life-session';
 import { useRealFonts } from './realFonts';
 
 /* Read aloud in the game. The speech engine is a fake: it keeps what is waiting on window, and the test says what it does. */
@@ -70,6 +70,15 @@ test('the sentence is lit, Next stops the old year, Play waits, and 2040 reads t
   await expectContrast(page);
   await snapshot(page, info, 'life-aloud');
 
+  // The panel of the year says the same words, so the reading goes on there; behind another panel it is silent.
+  await openYear(page);
+  await expect(lit(page)).toHaveCount(1);
+  await expect(panel(page).locator('.sentence--lit')).toHaveCount(1);
+  await openArea(page, 'Work');
+  await expect.poll(() => queued(page)).toEqual([]);
+  await areaButton(page, 'Work').click();
+  await expect.poll(async () => (await queued(page))[0]).toBe('2037.');
+
   // The old year stops at once.
   await page.getByRole('button', { name: 'Next year' }).click();
   await expect(year(page)).toContainText('2038');
@@ -130,10 +139,15 @@ test('the control fits a 320 px screen with text twice the size, and moves nothi
   await expect.poll(() => queued(page)).not.toEqual([]);
   await start(page, 1);
   await expect(lit(page)).toHaveCSS('transition-duration', /^(0s|1e-05s)/); // the app's rule for reduced motion;
-  await page.locator('.aloud__voice summary').click();
-  await expect(page.getByRole('combobox', { name: 'Voice' })).toBeVisible();
   await expectNoHorizontalScroll(page);
-  await expectNoTextCutOff(page, '[data-testid=life-sheet]'); // the meters above it scroll sideways on purpose
+  await expectNoTextCutOff(page, '.yearcard');
   await expectTouchTargets(page);
   await snapshot(page, info, 'life-aloud-320');
+  // While a voice reads, the card keeps its room for the words; the choice of voice stands in the panel.
+  await openYear(page);
+  await page.locator('.aloud__voice summary').click();
+  await expect(page.getByRole('combobox', { name: 'Voice' })).toBeVisible();
+  await expectNoTextCutOff(page, '[data-testid=life-sheet]');
+  await expectNoHorizontalScroll(page);
+  await expectTouchTargets(page);
 });

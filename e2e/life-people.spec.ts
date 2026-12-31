@@ -5,7 +5,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { doubleText, expectContrast, expectHeadingsInOrder, expectNoHorizontalScroll, expectNoTextCutOff, expectTouchTargets, snapshot, watchErrors } from './checks';
 import { useTestLife } from './life-data';
-import { live, without3d } from './life-session';
+import { areaButton, live, openArea, panel, suggested, without3d } from './life-session';
 import { useRealFonts } from './realFonts';
 
 const year = (page: Page) => page.locator('.hud__year');
@@ -79,6 +79,7 @@ test('by keyboard: a partner, a child and parents; a name for the child, on the 
   await go(/^Fractured World/);
 
   await expect(year(page)).toHaveText('2026, Fractured World');
+  await go('Family');
   await expect(list(page).getByRole('button')).toHaveText([/^Your partner38 · Lives with you/, /^Your child, 5Lives with you/, /^Your mother68 · Does not live with you/]);
   const child = list(page).locator('[data-person=child1]');
   await press(page, child);
@@ -92,6 +93,9 @@ test('by keyboard: a partner, a child and parents; a name for the child, on the 
   await page.keyboard.press('Escape');
   await expect(child).toBeFocused();
   await expect(child).toContainText('AnaYour child, 5');
+  // The same card opens from the map, and gives the focus back to it.
+  await page.keyboard.press('Escape');
+  await expect(areaButton(page, 'Family')).toBeFocused();
 
   // Six is the age of school: the sentence is about the child, and their name stands beside it.
   await go('Next year');
@@ -100,12 +104,14 @@ test('by keyboard: a partner, a child and parents; a name for the child, on the 
   await expectTouchTargets(page);
   await snapshot(page, info, 'people-year');
 
+  await go('More about 2027');
   await go('Save this life on this device');
   await expect(page.getByText('Saved on this device', { exact: true })).toBeVisible();
   await page.reload();
   await go('Go on with your saved life');
-  await expect(list(page).locator('[data-person=child1]')).toContainText('AnaYour child, 6');
   await expect(page.locator('.event__who')).toHaveText('Ana');
+  await go('Family');
+  await expect(list(page).locator('[data-person=child1]')).toContainText('AnaYour child, 6');
   expect(errors).toEqual([]);
 });
 
@@ -159,6 +165,7 @@ test('320 px with text at double size: the questions, the list and a card', asyn
   await page.goto('about:blank');
   await live(page, { year: 2030, names: { partner1: 'Maximiliana-Alexandrina' } });
   await doubleText(page);
+  await openArea(page, 'Family');
   await list(page).scrollIntoViewIfNeeded();
   await expectNoHorizontalScroll(page);
   await expectNoTextCutOff(page);
@@ -179,11 +186,14 @@ test('a parent who needs help: the two changes of care, with what they cost, and
   await live(page, { year: 2026 }, 'abc', { parents: { mother: 100 }, children: [] });
   await expect(page.getByText('In this life your mother already needs help every day.').last()).toBeVisible();
   await expect(page.getByText(/Nothing has happened yet/)).toHaveCount(0);
-  await button(page, /^All other changes/).click();
+  await openArea(page, 'Family');
   for (const name of ['Help your mother yourself', 'Pay for daily help for your mother']) {
     const card = page.locator('.change', { has: page.getByRole('heading', { name }) });
     await expect(card).toContainText(/Costs:.*(hours|a month)/);
   }
+  await panel(page).getByRole('button', { name: 'Close' }).click();
+  await button(page, 'More about 2026').click();
+  await suggested(page);
   await button(page, /^Write my own/).click();
   await page.getByLabel('What would you change in 2026?').fill('o ajut pe mama');
   await button(page, 'Continue').click();

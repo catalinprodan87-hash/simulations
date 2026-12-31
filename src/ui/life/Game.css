@@ -447,6 +447,11 @@
   padding: 4px 8px;
 }
 
+/* Stands there empty, so that words put into it are read out; empty it takes no gap. */
+.yearcard__said .year__save:empty {
+  position: absolute;
+}
+
 .yearcard__foot {
   flex: none;
   display: flex;
@@ -1436,6 +1441,13 @@ button.story-year__when {
 }
 
 /* Forced colours drop the fills. */
+/* At four times the size of a computer screen a strip of the map is left: "Map only" stands on it, which shows the rest. */
+@container game (max-height: 300px) {
+  .areabar ~ .game__map :is(.maplabel, .maplabels__more, .maplabels__credit) {
+    visibility: hidden;
+  }
+}
+
 @media (forced-colors: active) {
   .hud__year,
   .end__year {
@@ -1464,8 +1476,8 @@ button.story-year__when {
     background: ButtonText;
   }
 
-  .areabar__area[aria-expanded='true'],
-  .areabar__area[data-chosen] svg {
+  .game .areabar__area[aria-expanded='true'],
+  .game .areabar__area[data-chosen] svg {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;

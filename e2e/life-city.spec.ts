@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { doubleText, expectApart, expectContrast, expectHeadingsInOrder, expectNoHorizontalScroll, expectNoTextCutOff, expectNothingCovered, expectTouchTargets, tabTo, watchErrors } from './checks';
-import { begin, live, without3d } from './life-session';
+import { begin, live, openArea, panel, without3d } from './life-session';
 import { useRealFonts } from './realFonts';
 
 /* The map of the neighbourhood lived in, and the map of the whole city, on the real numbers. */
@@ -43,12 +43,12 @@ test('a map that does not load is said in words, and can be tried again', async 
   for (const [width, height, colorScheme] of [[320, 568, 'dark'], [667, 375, 'dark'], [size.width, size.height, 'light']] as const) {
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ colorScheme });
-    // Nothing of the map before it shows through, and the words are not under the bar or the sheet.
+    // Nothing of the map before it shows through, and the words are not under the bar, the card or the areas.
     await expect(page.locator('.maplabel').filter({ visible: true })).toHaveCount(0);
-    // The sheet moves to its height for the new size first.
+    // The card takes its height for the new size first.
     await expect(async () => {
-      await expectApart(page, ['.game__nomap > p', '.hud', '.lsheet']);
-      await expectApart(page, ['.game__nomap button', '.hud', '.lsheet']);
+      await expectApart(page, ['.game__nomap > p', '.hud', '.yearcard', '.areabar']);
+      await expectApart(page, ['.game__nomap button', '.hud', '.yearcard', '.areabar']);
       await expectNothingCovered(page);
     }).toPass({ timeout: 5000 });
     await expectNoTextCutOff(page, '.game__nomap');
@@ -78,6 +78,8 @@ test('with the keyboard only: the question, the map of the city, a move and the 
 
   await begin(page, { year: 2028 }, 'abc', rich);
   await expect(map(page, 'Titan')).toBeVisible();
+  await tabTo(page, /^Home$/);
+  await page.keyboard.press('Enter');
   const way = button(page, 'See the map of Bucharest');
   await tabTo(page, /^See the map of Bucharest/);
   await page.keyboard.press('Enter');
@@ -96,6 +98,7 @@ test('with the keyboard only: the question, the map of the city, a move and the 
   await tabTo(page, /^See the move to Obor/);
   await page.keyboard.press('Enter');
   await expect(city(page)).toHaveCount(0);
+  await expect(panel(page).getByRole('heading', { level: 2, name: 'Home' })).toBeAttached();
   const card = page.locator('[data-change="move-obor"]');
   await expect.poll(() => card.evaluate((c) => c.contains(document.activeElement)), { timeout: 30_000 }).toBe(true);
   await expect(card).toBeInViewport();
@@ -117,6 +120,7 @@ test('the city that does not load says so, and can be tried again', async ({ pag
   let down = true;
   await page.route('**/city.json', (route) => (down ? route.fulfill({ status: 404 }) : route.continue()));
   await live(page, { year: 2028 }, 'abc', rich);
+  await openArea(page, 'Home');
   await button(page, 'See the map of Bucharest').click();
   await expect(city(page).getByText('The map of Bucharest did not load.')).toBeVisible();
   down = false;
@@ -127,6 +131,7 @@ test('the city that does not load says so, and can be tried again', async ({ pag
 test('where the life without changes went on is said in the year and at the end', async ({ page }) => {
   await live(page, { year: 2030, choices: { 2027: 'move-obor' } }, 'abc', rich);
   const said = page.getByText('Without your changes you would live in Titan.');
+  await openArea(page, 'Home');
   await expect(said).toBeVisible();
   await button(page, 'See the map of Bucharest').click();
   await tap(page, /Titan/);
@@ -152,6 +157,7 @@ for (const [name, size, big] of [
     await page.setViewportSize(size);
     await live(page, { year: 2030, choices: { 2027: 'move-obor' } }, 'abc', rich);
     if (big) await doubleText(page);
+    await openArea(page, 'Home');
     await button(page, 'See the map of Bucharest').click();
     await expect(city(page).getByRole('group', { name: /^Map of Bucharest/ })).toBeVisible();
     const check = async () => {

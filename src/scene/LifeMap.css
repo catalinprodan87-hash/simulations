@@ -343,8 +343,10 @@
 /* A low map, such as the one above the sheet on a phone: two columns, so that a family fits without scrolling. */
 @container map (max-height: 330px) {
   .maplabels__rest {
+    bottom: 46px;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, auto));
+    max-height: calc(100% - 46px);
   }
 
   .maplabels__rest button:nth-child(odd):not(:last-child) {
