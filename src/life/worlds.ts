@@ -132,6 +132,9 @@ function build(ctx: Drawn, weights: readonly Weights[], left: (shock: Shock) => 
   return world;
 }
 
+/** What the shocks of a world do to one series, year by year, as `shocked`; undefined where they do nothing. */
+export const shockFactors = (ctx: Drawn, path: WorldPath, key: Series): number[] | undefined => shocked(ctx, key, (shock) => path[shock].left);
+
 /** The numbers of a world, year by year. */
 export const worldOf = (ctx: Drawn, path: WorldPath): CityWorld => build(ctx, path.weights, (shock) => path[shock].left);
 
