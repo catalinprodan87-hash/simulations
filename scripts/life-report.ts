@@ -475,7 +475,7 @@ In the lives of drawn worlds, an only child costs a month on average, wherever t
 const REAL = {
   arrears: '18.5% of people lived in a household behind with rent, a home loan, bills or instalments in 2025, 15.3% in 2024 (Eurostat ilc_mdes05)',
   toOut: '0.5 to 0.9% of the employed were unemployed a year later, 2022 to 2025; 1.7% in 2020 (Eurostat lfsi_long_a). The model\'s rate of job loss was set from these, so it is no separate check',
-  toWork: '11 to 21% of the unemployed had work a year later, 2022 to 2025 (Eurostat lfsi_long_a)',
+  toWork: 'Two surveys of Romania disagree: 11 to 21% of the unemployed had work a year later, 2022 to 2025 (labour force survey, Eurostat lfsi_long_a), and 35 to 43% (income survey, Eurostat ilc_lvhl30)',
   lone: 'of households with dependent children, 7% have one adult (146,000 of 2,019,000 in 2025, Eurostat lfst_hhnhtych); a parent who lives with their own parents is not counted there',
   apartJob: '11% more divorces where the husband\'s plant closed (Norway, rege-closure-divorce-2007), 13% after a lost job over 12 years (Sweden, eliason-divorce-2012)',
   apartIll: '43% more separations when both partners had a serious physical illness, 22% when only he had, 11% when only she had (Finland, couples of 40 to 70; Metsä-Simola and others, Journal of Epidemiology and Community Health 75, 2021, read in a search extract)',
