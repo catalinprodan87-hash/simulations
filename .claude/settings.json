@@ -50,7 +50,11 @@
       "mcp__plugin_vercel_vercel",
       "mcp__plugin_exa_exa",
       "mcp__plugin_twilio-developer-kit_twilio-docs",
-      "mcp__claude-in-chrome"
+      "mcp__claude-in-chrome",
+      "mcp__Google_Drive",
+      "mcp__Netlify",
+      "mcp__plugin_small-business_gmail",
+      "mcp__plugin_small-business_google-calendar"
     ],
     "ask": [
       "Bash(rm *)",

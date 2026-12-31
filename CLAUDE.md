@@ -16,6 +16,7 @@ In the user's words: "the outcome it's not positive and not negative, it's based
 - If a task would need anything outside these rules, stop and ask.
 
 ## Project
+- Now: **the living game**, releases 4 to 9 (approved 31 Dec 2026; where it differs from every older design, this one counts): docs/superpowers/specs/2026-12-31-your-2040-living-game-design.md. Release 4: docs/superpowers/plans/2026-12-31-your-2040-r4-plan.md
 - Goal since 29 Dec 2026: **Your 2040 is the main feature**, a game-like life you live year by year in 3D Bucharest. Story mode, Explore, Compare, Reality check and How this works stay. Design (where it differs from the older ones, this one counts): docs/superpowers/specs/2026-12-29-your-2040-game-design.md and docs/superpowers/plans/2026-12-29-your-2040-v1-plan.md
 - Design: docs/superpowers/specs/2026-12-01-mankind-2040-design.md
 - Plan: docs/superpowers/plans/2026-12-01-mankind-2040-plan.md
@@ -33,6 +34,11 @@ In the user's words: "the outcome it's not positive and not negative, it's based
 - Before anything is pushed or merged to `main`, run the quick gate yourself: `npm run check` (unit tests, then the build, which also runs the data checks and the type-check, then the browser checks at both sizes; about 6 to 7 minutes in a cloud session). Push to `main` only when it passes. If it fails, fix the cause and run it again; never weaken a test to pass.
 - For each release of Your 2040, test it yourself so the user doesn't have to: `npm run check`, random lives by the thousand (rates, chains, sentences), the one review above, and one look at the new screens at phone and desktop size. Then hand it over, saying what was tested, what could not be, and which Minor findings wait.
 - The full `tester` agent (.claude/agents/tester.md) is slow (it hunts for missing tests and smoke-tests every route). Run it only when the user asks for a full test, or when the app is called finished.
+
+## What needs a question first (agreed 31 Dec 2026)
+- **Without asking:** research, building, tests, and pushes to the working branch.
+- **Ask the user first:** publishing to `main`, anything that costs money, new online services, deleting things Claude did not make, and changes to the project rules or permissions.
+- The repository is private since 31 Dec 2026. GitHub Pages on the free plan serves public repositories only, so the live site is off until the user decides how to host it.
 
 ## Commands
 - `npm run dev`: dev server at http://localhost:5180/simulations/ (also `.claude/launch.json`). Vite allows one dev server per project.

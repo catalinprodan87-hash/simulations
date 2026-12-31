@@ -1,6 +1,6 @@
-# Your 2040, the living game: proposal
+# Your 2040, the living game: design
 
-Status: **draft, waiting for the user's approval** (31 Dec 2026). Nothing here is built. Once approved, it replaces the version table in 2026-12-29-your-2040-game-design.md where the two differ.
+Status: **approved by the user on 31 Dec 2026.** It replaces the version table in 2026-12-29-your-2040-game-design.md; where the two differ, this one counts. Release 4 is being built: docs/superpowers/plans/2026-12-31-your-2040-r4-plan.md.
 
 ## 1. What and why
 **In the user's words:** "a game where you can make decisions every year, decisions which change your future", with events that "pop-up by life probability and character data", where "the starting point it's not the same for everyone", and where "even if the user doesn't make any decisions, the world changes anyway".
