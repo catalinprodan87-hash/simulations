@@ -1,30 +1,31 @@
 /* What a tap on the map opens: a news item, or the home with the money of a month. */
 import { Link } from 'react-router-dom';
 import { called } from '../../life/peopleWords';
-import type { Character, CityThing, LifeView, Names, YearRecord } from '../../life/types';
+import type { Character, CityThing, LifeContext, LifeView, Names, YearRecord } from '../../life/types';
 import { describe } from '../../life/meters';
 import { PLACE_NAMES } from '../../life/numbers';
 import { ConfidenceChip } from '../ConfidenceChip';
+import { futureTone } from '../tone';
 import type { OnMap, ScreenProps } from './Game';
 import { household } from './lifeWords';
 import { MoneyPanel } from './MoneyPanel';
 import { PersonCard } from './PersonCard';
 
-type Props = Pick<ScreenProps, 'simId' | 'sim' | 'future' | 'session' | 'onWhere'> & { opened: OnMap; /** Every year from 2026 to the one on show. */ lived: LifeView[]; records: YearRecord[]; character: Character; names: Names; /** Shown in a dialog, which has a title of its own and has the focus already. */ inDialog?: boolean };
+type Props = Pick<ScreenProps, 'simId' | 'sim' | 'future' | 'session' | 'onWhere'> & { opened: OnMap; /** Every year from 2026 to the one on show. */ lived: LifeView[]; records: YearRecord[]; character: Character; names: Names; /** Of the future they live in: with it the reader can plan what to save. */ ctx?: LifeContext; /** Shown in a dialog, which has a title of its own and has the focus already. */ inDialog?: boolean };
 
-export function MapCard({ opened, lived, records, character, names, inDialog, session, onWhere, ...rest }: Props) {
+export function MapCard({ opened, lived, records, character, names, inDialog, session, onWhere, ctx, ...rest }: Props) {
   const view = lived[lived.length - 1];
   const Title = inDialog ? 'h4' : 'h2';
   const name = opened === 'home' ? homeName(view) : 'person' in opened ? called(opened.person, view.people, names) : opened.thing.label;
   return (
-    <div className="mapcard">
+    <div className="mapcard" data-tone={inDialog ? futureTone(rest.sim.manifest.futures, rest.future) : undefined}>
       <Title className="game__h2" tabIndex={-1}>{name}</Title>
       {opened === 'home' ? (
         <>
           <HomeFacts view={view} />
-          <MoneyPanel {...{ lived, records, character, names, session, onWhere }} />
+          <MoneyPanel {...{ lived, records, character, names, session, onWhere, ctx }} simId={rest.simId} level={inDialog ? 5 : 3} />
         </>
-      ) : 'person' in opened ? <PersonCard simId={rest.simId} id={opened.person} records={records} names={names} /> : <Thing thing={opened.thing} {...rest} />}
+      ) : 'person' in opened ? <PersonCard simId={rest.simId} id={opened.person} records={records} names={names} onWhere={onWhere} /> : <Thing thing={opened.thing} {...rest} />}
     </div>
   );
 }

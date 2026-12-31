@@ -1,8 +1,9 @@
 /* The sentences of the year and 2040 screens: who you are, how a thing changed, and how two lives compare. They state, and never judge. */
+import { FIRST_YEAR } from '../../data/years';
 import { LITTLE } from '../../life/engine';
 import { describe, score } from '../../life/meters';
 import { PLACE_NAMES, type ActionId } from '../../life/numbers';
-import type { Hundred, LifeContext, LifeView, Matter, YearRecord } from '../../life/types';
+import type { Hundred, LifeContext, LifeView, Matter, PersonId, SavePlan, YearRecord } from '../../life/types';
 import { eur, isShort, percent, plain, rounded, theirParents } from '../../life/words';
 import { WORK_PHRASES } from './Summary';
 import { livesIn } from './places';
@@ -205,44 +206,89 @@ export function amongTheHundred(matter: Matter, view: LifeView, hundred: Hundred
   return { text: `${place.below || 'None'} of ${place.of}${who} ${THEY[matter](place.below)[0]}, ${place.same || 'none'} about the same, and ${place.above || 'none'} ${THEY[matter](place.above)[1]}.${matter === 'time' ? ` ${TIME_OUT_OF_WORK}` : ''}`, place };
 }
 
-/** Rounded amounts that still add up: income less housing, energy and basic costs is what is left. */
+/** To €5, as every amount of a month is shown. */
+export const nearest5 = (v: number) => Math.round(v / 5) * 5 + 0;
+
+/**
+ * The amounts rounded to 5 so that they add up to `total`, itself rounded to 5. What the rounding leaves over goes, €5 at a time, to the
+ * amounts it puts right most. Nothing stays nothing, and a cost never falls below zero because of it.
+ */
+export function shareOut(total: number, amounts: readonly number[]): number[] {
+  const shown = amounts.map(nearest5);
+  const real = (i: number) => Math.abs(amounts[i]) > 1e-9;
+  for (let over = total - shown.reduce((a, b) => a + b, 0); over !== 0; ) {
+    const step = Math.sign(over) * 5;
+    const can = shown.map((_, i) => i).filter((i) => real(i) && (amounts[i] < 0 || shown[i] + step >= 0));
+    if (can.length === 0) break;
+    const off = (i: number) => Math.abs(shown[i] + step - amounts[i]);
+    shown[can.reduce((a, b) => (off(b) < off(a) ? b : a))] += step;
+    over -= step;
+  }
+  return shown;
+}
+
+const ENERGY = ['heating', 'electricity', 'gas'] as const;
+const DAILY = ['food', 'building', 'services', 'home', 'culture', 'clothes', 'health'] as const;
+type Lines<K extends string> = Record<K, number>;
+const lines = <K extends string>(keys: readonly K[], shown: number[]) => Object.fromEntries(keys.map((k, i) => [k, shown[i]])) as Lines<K>;
+
+/**
+ * The month as it is shown, the only place where it is rounded: every amount to €5, and all of them add up. Income less housing, energy
+ * and basic costs is what is left; `bills` are the parts of energy and of `rest`, `kids` those of what is paid for the children.
+ */
 export function monthTable(view: LifeView) {
-  const near = (v: number) => Math.round(v / 5) * 5 + 0;
   const { money, household: h, work } = view;
-  const own = near(work.pay);
-  const partner = near(h.partnerPay);
-  const other = near(money.income - work.pay - h.partnerPay);
+  const own = nearest5(work.pay);
+  const partner = nearest5(h.partnerPay);
+  const other = nearest5(money.income - work.pay - h.partnerPay);
   const income = own + partner + other;
-  const home = near(money.home);
-  const energy = near(money.energy);
-  const left = near(money.left);
+  const home = nearest5(money.home);
+  const energy = nearest5(money.energy);
+  const left = nearest5(money.left);
   // Basic costs are an average, so they take what the rounding leaves over.
   const living = income - home - energy - left;
   // The parts of them that are not the household's own, each shown once; `rest` is what is left of basic costs without them.
-  const inside = { children: near(money.childrenCost ?? 0), study: near(money.studyCost ?? 0), help: near(money.helpPaid ?? 0), maintenance: near(money.maintenanceOut ?? 0) };
+  const inside = { children: nearest5(money.childrenCost ?? 0), study: nearest5(money.studyCost ?? 0), help: nearest5(money.helpPaid ?? 0), maintenance: nearest5(money.maintenanceOut ?? 0) };
   const rest = living - inside.children - inside.study - inside.help - inside.maintenance;
-  return { own, partner, other, income, home, energy, living, inside, rest, left };
+  const { bills: b } = money;
+  const bills = b && { ...lines(ENERGY, shareOut(energy, ENERGY.map((k) => b[k]))), ...lines(DAILY, shareOut(rest, DAILY.map((k) => b[k]))) };
+  const paidFor = view.people.filter((p) => p.role === 'child' && Math.abs(p.cost ?? 0) > 1e-9);
+  const kids = lines(paidFor.map((p) => p.id), shareOut(inside.children + inside.study + inside.maintenance, paidFor.map((p) => p.cost!)));
+  return { own, partner, other, income, home, energy, living, inside, rest, left, costs: income - left, bills, kids: kids as Partial<Record<PersonId, number>> };
 }
+
+/** The amount a plan for saving is a part of, as shown: what is left each month once a debt has had its part. */
+export function leftToSave(view: LifeView): { owed: number; rest: number } {
+  const left = Math.max(0, monthTable(view).left);
+  const owed = Math.min(left, nearest5(view.money.saves.back));
+  return { owed, rest: left - owed };
+}
+
+/** What a plan for saving is called in a sentence: "Your plan is to save half." */
+export const PLAN_WORDS: Record<Exclude<SavePlan, 'usual'>, string> = { 0: 'nothing', 25: 'a quarter', 50: 'half', 75: 'three quarters' };
 
 /** What becomes of the money left in the table above it; nothing when none is left. */
 export function whereItGoes(view: LifeView): string | undefined {
-  const { left } = monthTable(view);
-  if (left < 5) return undefined;
-  const { share, known, back } = view.money.saves;
-  const near = (v: number) => Math.round(v / 5) * 5;
+  if (monthTable(view).left < 5) return undefined;
+  const { share, known } = view.money.saves;
+  const { plan = 'usual' } = view.money;
   const money = (v: number) => `€${v.toLocaleString('en-GB')}`;
-  const owed = Math.min(left, near(back));
-  const rest = left - owed;
+  const { owed, rest } = leftToSave(view);
   const pays = owed > 0 ? `about ${money(owed)} pays back what you owe` : '';
   if (rest === 0) return `Of this, ${pays}.`;
-  const saved = near((rest * share) / 100);
+  const saved = nearest5((rest * share) / 100);
   const parts =
     share === 0 ? `nothing is saved and ${pays ? money(rest) : 'all of it'} counts as spent on other things`
     : saved === 0 ? `less than €5 is saved and the rest counts as spent on other things`
     : saved === rest ? `about ${money(saved)} is saved`
     : `about ${money(saved)} is saved and ${money(rest - saved)} counts as spent on other things`;
   const all = pays ? `Of this, ${pays}, ${parts}.` : `Of this, ${parts}.`;
-  return known ? all : `${all} This uses the share in the middle, ${percent(share)}; your own shows after the first year.`;
+  if (plan === 'usual') {
+    if (known) return all;
+    return `${all} This uses the share in the middle, ${percent(share)}; ${view.year === FIRST_YEAR ? 'your own shows after the first year' : 'your own shows once a year without a plan has ended with money left'}.`;
+  }
+  const planned = `${all} Your plan is to save ${PLAN_WORDS[plan]}`;
+  return known ? `${planned}.` : `${planned}, and people keep only part of a plan. This uses the numbers in the middle, ${percent(share)}; your own shows once a year with this plan has ended with money left.`;
 }
 
 /** What "other income" is made of for this person, or nothing when there is none. */

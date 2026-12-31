@@ -1,15 +1,23 @@
 /*
- * What stands first in "Money": the money of a month. The changes of the area follow below it, from the panel itself.
- * This is the one place where the money of a year is drawn; the page of 2040 shows it under the home.
+ * What stands first in "Money": the month line by line, what the reader does with what is left, the last twelve months, and the years.
+ * The changes of the area follow below it, from the panel itself. This is the one place where the money of a year is drawn; the page of
+ * 2040 shows it under the home.
  */
+import { useId, type ReactNode } from 'react';
+import { FIRST_YEAR, LAST_YEAR } from '../../data/years';
 import type { LifeSession } from '../../life/session';
-import type { Character, LifeView, Names, YearRecord } from '../../life/types';
+import type { Character, LifeContext, LifeView, Names, YearRecord } from '../../life/types';
 import { describe } from '../../life/meters';
-import { numbers } from '../../life/words';
 import { WhereButton } from './Events';
-import { monthTable, otherIncome, whereItGoes } from './lifeWords';
-import { moneyRefs } from './meterRefs';
+import { LastYear } from './LastYear';
+import { monthTable, nearest5, otherIncome, whereItGoes } from './lifeWords';
+import { childrenRefs, lastYearRefs, monthRefs, planRefs, yearsRefs, type Traced } from './meterRefs';
+import { euros, childYears } from './moneyParts';
+import { ChildrenCost, MoneyYears } from './MoneyYears';
+import { MonthBars } from './MonthBars';
+import { SavePlan } from './SavePlan';
 import type { WhereAsked } from './Where';
+import './Money.css';
 
 export type MoneyPanelProps = {
   /** Every year from 2026 to the one on show. */
@@ -19,59 +27,78 @@ export type MoneyPanelProps = {
   names: Names;
   session: LifeSession;
   onWhere: (asked: WhereAsked) => void;
+  /** With both of these the reader can plan what to save; without them that part is left out. `ctx` is that of the future they live in. */
+  simId?: string;
+  ctx?: LifeContext;
+  /** The level of the headings inside: one below the title of the panel. */
+  level?: 3 | 5;
 };
 
-export function MoneyPanel({ lived, character, onWhere }: MoneyPanelProps) {
+export function MoneyPanel({ lived, records, character, names, session, onWhere, simId, ctx, level = 3 }: MoneyPanelProps) {
   const view = lived[lived.length - 1];
-  const m = monthTable(view);
-  const traced = moneyRefs(lived, character);
-  const saved = describe('money', view).detail;
-  const parts = [m.own, m.partner, m.other].filter((v) => v !== 0).length;
+  const { year, money } = view;
+  const { flow } = records[records.length - 1];
+  const { left, other } = monthTable(view);
   const goes = whereItGoes(view);
-  const { children, study, help, maintenance } = m.inside;
-  const split = [children, study, help, maintenance].some((v) => v !== 0);
+  const once = nearest5(money.oneOff ?? 0);
+  const plans = simId !== undefined && ctx !== undefined && year < LAST_YEAR;
+  const children = childYears(lived, names).length > 0;
+  const where = (title: string, traced: () => Traced, ...first: string[]) => (
+    <WhereButton about={title} onClick={() => {
+      const { refs, lines } = traced();
+      onWhere({ title, refs, lines: [...first, ...lines] });
+    }} />
+  );
   return (
-    <>
-      {view.abroad && <p>You live abroad: this is the money of your life there.</p>}
-      <table className="month">
-        <caption>Money in a month of {view.year}</caption>
-        <tbody>
-          {parts > 1 && (
-            <>
-              <Row name="Your own income" value={euros(m.own)} />
-              {m.partner !== 0 && <Row name="Your partner’s income" value={euros(m.partner)} />}
-              {m.other !== 0 && <Row name="Other income" value={`${m.other < 0 ? '−' : ''}${euros(m.other)}`} />}
-            </>
-          )}
-          <Row name="Comes in" value={euros(m.income)} sum />
-          <Row name="Housing" value={`−${euros(m.home)}`} />
-          <Row name="Energy" value={`−${euros(m.energy)}`} />
-          <Row name={split ? 'Other basic costs' : 'Basic costs'} value={out(split ? m.rest : m.living)} />
-          {children !== 0 && <Row name={children < 0 ? 'Grown children pay in' : 'Children at home'} value={out(children)} />}
-          {study !== 0 && <Row name="Children who study elsewhere" value={out(study)} />}
-          {help !== 0 && <Row name="A parent’s daily help" value={out(help)} />}
-          {maintenance !== 0 && <Row name="Maintenance you pay" value={out(maintenance)} />}
-          <Row name={m.left < 0 ? 'Short' : 'Left'} value={euros(m.left)} sum />
-        </tbody>
-      </table>
-      {goes && <p>{goes}</p>}
-      {m.other !== 0 && <p className="game__small">{otherIncome(view)}</p>}
-      <p className="game__small">
-        In 2026 euros, rounded to €5. {saved}.{(view.money.oneOff ?? 0) >= 5 ? ` One-off costs this year: ${euros(Math.round((view.money.oneOff ?? 0) / 5) * 5)}, not in the table.` : ''}
-      </p>
-      <WhereButton about="Money in a month" onClick={() => onWhere({ title: `Money in a month of ${view.year}`, refs: [...traced.refs, ...(goes ? numbers('cost.savedShare') : [])], lines: ['What came in during 2026 is what you entered. The numbers below move it from there and set the costs.', ...traced.lines] })} />
-    </>
+    <div className="money">
+      <Part>
+        {view.abroad && <p>You live abroad: this is the money of your life there.</p>}
+        <MonthBars view={view} names={names} />
+        {goes && <p>{goes}</p>}
+        {left < 0 && <p>{money.savings >= 2.5 ? 'What is missing comes out of your savings.' : 'There are no savings to pay for what is missing: people then live on less, and only what is still missing is borrowed.'}</p>}
+        {other !== 0 && <p className="game__small">{otherIncome(view)}</p>}
+        <p className="game__small">
+          {money.bills ? 'What basic costs and energy are for is an average for Bucharest, so your own bills can differ. ' : 'You pay one amount at home, for the home, energy, food and the rest. '}
+          In 2026 euros, rounded to €5. {describe('money', view).detail}.{once > 0 ? ` One-off costs in the twelve months before: ${euros(once)}, not in this table.` : ''}
+        </p>
+        {where(`Money in a month of ${year}`, () => monthRefs(records, character), 'What came in during 2026 is what you entered. The numbers below move it from there and set the costs.')}
+      </Part>
+      {plans && (
+        <Part title="What you do with it" level={level}>
+          <SavePlan simId={simId} view={view} ctx={ctx} session={session} />
+          {where('A plan for saving', () => planRefs(view))}
+        </Part>
+      )}
+      {flow && (
+        <Part title="The last year" level={level}>
+          <LastYear flow={flow} year={year} />
+          {where(`The twelve months before ${year}`, () => lastYearRefs(records, character))}
+        </Part>
+      )}
+      {/* One year is no course of years: 2026 stands in the month above. */}
+      {year > FIRST_YEAR && (
+        <Part title="Year by year" level={level}>
+          <MoneyYears lived={lived} />
+          {where(`Money from ${FIRST_YEAR} to ${year}`, () => yearsRefs(records, character))}
+        </Part>
+      )}
+      {children && (
+        <Part title="What your children cost" level={level}>
+          <ChildrenCost lived={lived} names={names} />
+          {where('What your children cost', () => childrenRefs(records))}
+        </Part>
+      )}
+    </div>
   );
 }
 
-const euros = (v: number) => `€${Math.abs(v).toLocaleString('en-GB')}`;
-
-/** A cost as it leaves the month; one below zero comes in. */
-const out = (v: number) => `${v < 0 ? '+' : '−'}${euros(v)}`;
-
-const Row = ({ name, value, sum }: { name: string; value: string; sum?: boolean }) => (
-  <tr className={sum ? 'month__sum' : undefined}>
-    <th scope="row">{name}</th>
-    <td>{value}</td>
-  </tr>
-);
+function Part({ title, level = 3, children }: { title?: string; level?: 3 | 5; children: ReactNode }) {
+  const id = useId();
+  const H = `h${level}` as const;
+  return title === undefined ? <div className="money__part">{children}</div> : (
+    <section className="money__part" aria-labelledby={id}>
+      <H className="money__title" id={id}>{title}</H>
+      {children}
+    </section>
+  );
+}
