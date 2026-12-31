@@ -4,18 +4,19 @@
  *
  * The first level of a factor is the one the others are compared with (1 time). For every other level there are
  *   share.<factor>.<level>[.<group>]   how many people are in it, in %, for each group named by `given`
- *   odds.<chance>.<factor>.<level>     how many times as likely it then is, with the other factors of that chance already counted
+ *   odds.<chance>.<factor>.<level>     how many times as likely it then is, with the other factors of that chance already counted;
+ *                                      ending in .woman and .man for the pairs of `BY_GENDER`
  */
 export const EDUCATIONS = ['high', 'middle', 'low'] as const;
 export type Education = (typeof EDUCATIONS)[number];
 
-const GROUPS = {
+export const GROUPS = {
   none: [''],
   age: ['.under35', '.35to54', '.55plus'],
   education: ['.high', '.middle', '.low'],
   genderEducation: ['.woman.high', '.woman.middle', '.woman.low', '.man.high', '.man.middle', '.man.low'],
 } as const;
-type Given = keyof typeof GROUPS;
+export type Given = keyof typeof GROUPS;
 
 const factor = <const L extends readonly string[], const G extends Given>(levels: L, given: G, what: string, names: { [K in L[number]]: string }) => ({ levels, given, what, names });
 
@@ -55,11 +56,18 @@ export const CHANCES = {
 } as const satisfies Record<string, { factors: readonly Factor[]; what: string }>;
 export type Chance = keyof typeof CHANCES;
 
+/** The factors whose risk differs so much between women and men that each has a number of their own. For another gender the average of the two counts. */
+export const BY_GENDER = { die: ['education'] } as const satisfies { [C in Chance]?: readonly (typeof CHANCES)[C]['factors'][number][] };
+export const ODDS_GENDERS = ['.woman', '.man'] as const;
+type GenderEnd<C extends Chance, F> = C extends keyof typeof BY_GENDER ? (F extends (typeof BY_GENDER)[C][number] ? (typeof ODDS_GENDERS)[number] : '') : '';
+/** What the ids of a factor of a chance end in. */
+export const oddsEnds = (c: Chance, f: Factor): readonly string[] => ((BY_GENDER as { [C in Chance]?: readonly Factor[] })[c]?.includes(f) ? ODDS_GENDERS : ['']);
+
 export type ShareId = { [F in Factor]: `share.${F}.${Other<F>}${(typeof GROUPS)[(typeof FACTORS)[F]['given']][number]}` }[Factor];
-export type OddsId = { [C in Chance]: { [F in (typeof CHANCES)[C]['factors'][number]]: `odds.${C}.${F}.${Other<F>}` }[(typeof CHANCES)[C]['factors'][number]] }[Chance];
+export type OddsId = { [C in Chance]: { [F in (typeof CHANCES)[C]['factors'][number]]: `odds.${C}.${F}.${Other<F>}${GenderEnd<C, F>}` }[(typeof CHANCES)[C]['factors'][number]] }[Chance];
 
 export const shareId = (f: Factor, level: string, group = '') => `share.${f}.${level}${group}` as ShareId;
-export const oddsId = (c: Chance, f: Factor, level: string) => `odds.${c}.${f}.${level}` as OddsId;
+export const oddsId = (c: Chance, f: Factor, level: string, end = '') => `odds.${c}.${f}.${level}${end}` as OddsId;
 
 const GROUP_WORDS: Record<string, string> = {
   '': 'all adults it is about', '.under35': 'people under 35', '.35to54': 'people of 35 to 54', '.55plus': 'people of 55 and over',
@@ -76,7 +84,7 @@ export const SHARE_NUMBERS = Object.fromEntries(
 ) as Record<ShareId, Spec>;
 
 export const ODDS_NUMBERS = Object.fromEntries(
-  (Object.keys(CHANCES) as Chance[]).flatMap((c) => CHANCES[c].factors.flatMap((f) => others(f).map((l) => [oddsId(c, f, l), { unit: 'times', spread: 'average', what: `Chance of ${CHANCES[c].what} with “${nameOf(f, l)}”, compared with “${nameOf(f, FACTORS[f].levels[0])}”` }]))),
+  (Object.keys(CHANCES) as Chance[]).flatMap((c) => CHANCES[c].factors.flatMap((f) => others(f).flatMap((l) => oddsEnds(c, f).map((end) => [oddsId(c, f, l, end), { unit: 'times', spread: 'average', what: `Chance of ${CHANCES[c].what} with “${nameOf(f, l)}”, compared with “${nameOf(f, FACTORS[f].levels[0])}”${end === '.woman' ? ': women' : end === '.man' ? ': men' : ''}` }])))),
 ) as Record<OddsId, Spec>;
 
 /**
