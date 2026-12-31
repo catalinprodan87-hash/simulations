@@ -126,6 +126,42 @@ describe('the factor', () => {
     expect(factorOf(numbers, 'die', { age: 45, smoking: 'daily' })).toBe(factorOf(numbers, 'die', { age: 45, gender: 'other', smoking: 'daily' }));
   });
 
+  it('years nobody knows, but of which some were seen here, leave only what fits them: a job held for 3 years is no first year', () => {
+    // By hand, at 40 in a job: 58% five years or more, 30% one to four (7.5% for each of the years), 12% less than one.
+    const by = (left: number[]) => (left[0] * 1 + left[1] * 1.8 + left[2] * 3.6) / (left[0] + left[1] + left[2]);
+    const all = by([0.58, 0.3, 0.12]);
+    const job = [0, 1, 2, 3, 4, 5, 20].map((atLeast) => factorOf(numbers, 'loseJob', { age: 40, atLeast }));
+    expect(job).toEqual([1, by([0.58, 0.3, 0]) / all, by([0.58, 0.225, 0]) / all, by([0.58, 0.15, 0]) / all, by([0.58, 0.075, 0]) / all, 1 / all, 1 / all].map((v) => expect.closeTo(v, 9)));
+    expect(job[5]).toBeCloseTo(factorOf(numbers, 'loseJob', { age: 40, tenure: '5plus' }), 12);
+    // A couple under 35: 60% under five years (12% a year), 35% five to fourteen (3.5% a year), 5% more.
+    const two = (left: number[]) => left[0] * 1 + left[1] * 1.6 + left[2] * 2.4;
+    const couple = (atLeast: number) => factorOf(numbers, 'separate', { age: 30, atLeast });
+    expect(couple(2)).toBeCloseTo(two([0.05, 0.35, 0.36]) / 0.76 / two([0.05, 0.35, 0.6]), 9);
+    expect(couple(7)).toBeCloseTo(two([0.05, 0.28, 0]) / 0.33 / two([0.05, 0.35, 0.6]), 9);
+    expect(couple(15)).toBeCloseTo(factorOf(numbers, 'separate', { age: 30, together: '15plus' }), 12);
+    // Whoever knows the years needs no guess, and the other chances have no years.
+    expect(factorOf(numbers, 'loseJob', { age: 40, tenure: 'under1', atLeast: 3 })).toBe(factorOf(numbers, 'loseJob', { age: 40, tenure: 'under1' }));
+    expect(factorOf(numbers, 'ill', at({ education: 'low', atLeast: 3 }))).toBe(factorOf(numbers, 'ill', at({ education: 'low' })));
+  });
+
+  it('it is the average of those whose years are known: over everybody it stays the usual chance, also at the limit', () => {
+    const YEARS = { under1: [0, 1], '1to4': [1, 5], '5plus': [5, 30], under5: [0, 5], '5to14': [5, 15], '15plus': [15, 40] } as const;
+    for (const [chance, f] of [['loseJob', 'tenure'], ['separate', 'together']] as const)
+      for (const [usual, limit] of [[0.02, 0.98], [0.6, 0.98]]) {
+        const people = Array.from({ length: 20_000 }, (_, k) => drawnFrom(`least${k}`, 30, 'woman', chance === 'loseJob')).map((p, k) => {
+          const [from, to] = YEARS[p[f]!];
+          return { p, years: from + Math.floor(luck(`${k}`, 'years', 2026) * (to - from)) };
+        });
+        for (const atLeast of [1, 3, 8]) {
+          const those = people.filter((x) => x.years >= atLeast);
+          const known = those.map(({ p }) => chanceOf(numbers, chance, p, usual, limit));
+          const mean = known.reduce((a, b) => a + b) / known.length;
+          const error = Math.sqrt(known.reduce((sum, v) => sum + (v - mean) ** 2, 0)) / known.length;
+          expect(Math.abs(chanceOf(numbers, chance, { age: 30, gender: 'woman', atLeast }, usual, limit) - mean), `${chance} ${usual} ${atLeast}`).toBeLessThan(4 * error + 1e-9);
+        }
+      }
+  });
+
   it('still says something where the shares know nobody with such an answer', () => {
     const none = testContext('managed', { ...STRONG, 'share.married.no': 0, 'share.debts.yes.high': 0, 'share.debts.yes.middle': 0, 'share.debts.yes.low': 0 }).numbers;
     expect(factorOf(none, 'separate', at({ married: 'no' }))).toBeCloseTo(2.2, 6);
@@ -175,6 +211,11 @@ describe('the factor', () => {
         for (const s of steps) expect(s.ids.length > 0 && s.ids.every((id) => id in numbers), s.factor).toBe(true);
       }
     }
+    // Years that are only partly known are a step too, and none while nothing is.
+    const least = (atLeast: number) => factorSteps(numbers, 'loseJob', { age: 40, education: 'low', atLeast });
+    expect([0, 1, 3, 9].map((y) => least(y).map((s) => s.what))).toEqual([['at most ten classes'], ...['at least one year in the job', 'at least three years in the job', 'five years or more in the job'].map((t) => ['at most ten classes', t])]);
+    expect(factorSteps(numbers, 'separate', { age: 30, atLeast: 6 }).map((s) => s.what)).toEqual(['at least six years together']);
+    expect(least(3).reduce((product, s) => product * s.times, 1)).toBeCloseTo(factorOf(numbers, 'loseJob', { age: 40, education: 'low', atLeast: 3 }), 9);
     const { ids } = factorSteps(numbers, 'die', at({ education: 'low', smoking: 'daily', gender: 'man' }))[1];
     expect(ids).toEqual(['odds.die.smoking.stopped', 'odds.die.smoking.daily', 'share.smoking.stopped.man.low', 'share.smoking.daily.man.low']);
   });

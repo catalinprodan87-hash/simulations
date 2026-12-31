@@ -12,14 +12,33 @@ import type { Gender, LifeNumbers } from './types';
 
 export type Levels = { [F in Factor]?: LevelOf<F> };
 /** `age`: today's, of the person the chance is about. `gender`: left out where it is not known, as for 'other': the average of women and men. */
-export type Known = Levels & { age: number; gender?: Gender };
+/**
+ * `atLeast`: whole years in the job (for losing it) or together (for separating) that are certain where nobody told how many there are:
+ * those lived in the game. Which level it is then is not known, only which ones it can no longer be.
+ */
+export type Known = Levels & { age: number; gender?: Gender; atLeast?: number };
 
 const AGE_GROUPS = GROUPS.age;
 const bandOf = (age: number) => (age < 35 ? 0 : age < 55 ? 1 : 2);
 const GENDERS = ['woman', 'man', 'other'] as const;
 
 /** One factor of one chance: `risks` by level, and by education the share of each level and the average risk of those who did not say. */
-type Part = { factor: Factor; levels: readonly string[]; risks: number[]; shares: number[][]; average: number[] };
+type Part = { factor: Factor; levels: readonly string[]; risks: number[]; shares: number[][]; average: number[]; /** From how many years on only the highest level is left; 0 where levels are not years. */ years: number };
+
+/** The first year of a level told in years, and the first one after it. */
+const YEARS: Partial<Record<string, readonly [from: number, to: number]>> = { under1: [0, 1], '1to4': [1, 5], '5plus': [5, Infinity], under5: [0, 5], '5to14': [5, 15], '15plus': [15, Infinity] };
+/** Our assumption: inside a level every year is as common as the next. So this part of it is left once `atLeast` years are certain. */
+const leftOf = (level: string, atLeast: number): number => {
+  const [from, to] = YEARS[level]!;
+  return to === Infinity || atLeast <= from ? 1 : Math.max(0, to - atLeast) / (to - from);
+};
+const ALL_LEFT = -1;
+/** Which level is known: its place, ALL_LEFT for none, and below that -1 - the years that are certain. */
+const placeOf = ({ factor, levels, years }: Part, known: Known): number => {
+  const level = known[factor];
+  if (level !== undefined) return levels.indexOf(level);
+  return years > 0 && known.atLeast ? ALL_LEFT - Math.min(years, known.atLeast) : ALL_LEFT;
+};
 /** `most`: the largest factor anyone can have. `people`: every kind of person, made only where a chance would pass its limit. */
 type Table = { education: number[]; parts: Part[]; average: number; most: number; neutral: boolean; kept: number[]; people?: Kind[] };
 /** A combination of levels: how common it is, and its factor. */
@@ -65,7 +84,7 @@ function tableOf(numbers: LifeNumbers, chance: Chance, band: number, gender: Gen
   const parts = all.map(({ factor, risks }): Part => {
     const { levels, given } = FACTORS[factor];
     const shares = EDUCATIONS.map((_, e) => (factor === 'education' ? EDUCATIONS.map((__, l) => +(l === e)) : sharesOf(numbers, factor, groupsOf(given, band, gender, e))));
-    return { factor, levels, risks, shares, average: shares.map((of) => of.reduce((sum, v, l) => sum + v * risks[l], 0)) };
+    return { factor, levels, risks, shares, average: shares.map((of) => of.reduce((sum, v, l) => sum + v * risks[l], 0)), years: YEARS[levels[0]] ? Math.max(...levels.map((l) => YEARS[l]![0])) : 0 };
   });
   const education = sharesOf(numbers, 'education', educationGroups(chance, band));
   const average = education.reduce((sum, share, e) => sum + share * parts.reduce((product, p) => product * p.average[e], 1), 0);
@@ -92,15 +111,22 @@ function tableFor(numbers: LifeNumbers, chance: Chance, known: Known): Table {
   return (of[3 * band + GENDERS.indexOf(gender)] ??= tableOf(numbers, chance, band, gender));
 }
 
-/** E[product | known] / E[product]. `levels`: for each factor of the table the place of its level, or -1. */
-function worked({ education, parts, average }: Table, levels: number[]): number {
+/** E[product | known] / E[product]. `places`: what is known of each factor of the table, as placeOf gives it. */
+function worked({ education, parts, average }: Table, places: number[]): number {
   let [sum, weights] = [0, 0];
   education.forEach((share, e) => {
     let [weight, product] = [Math.max(HARDLY, share), 1];
-    parts.forEach(({ risks, shares, average: usual }, k) => {
-      const l = levels[k];
+    parts.forEach(({ levels, risks, shares, average: usual }, k) => {
+      const l = places[k];
       if (l >= 0) weight *= Math.max(HARDLY, shares[e][l]);
-      product *= l >= 0 ? risks[l] : usual[e];
+      if (l >= ALL_LEFT) {
+        product *= l >= 0 ? risks[l] : usual[e];
+        return;
+      }
+      const left = levels.map((level, at) => Math.max(HARDLY, shares[e][at]) * leftOf(level, ALL_LEFT - l));
+      const all = left.reduce((a, b) => a + b);
+      weight *= all;
+      product *= left.reduce((total, v, at) => total + v * risks[at], 0) / all;
     });
     sum += weight * product;
     weights += weight;
@@ -118,11 +144,12 @@ function factorIn(table: Table, known: Known): number {
   if (table.neutral) return 1;
   let key = 0;
   for (let k = 0; k < table.parts.length; k++) {
-    const { factor, levels } = table.parts[k];
-    const level = known[factor];
-    key = key * (levels.length + 1) + (level === undefined ? 0 : levels.indexOf(level) + 1);
+    const part = table.parts[k];
+    const place = placeOf(part, known);
+    // 0 where nothing is known.
+    key = key * (part.levels.length + part.years + 1) + (place >= ALL_LEFT ? place + 1 : part.levels.length + ALL_LEFT - place);
   }
-  return (table.kept[key] ??= worked(table, table.parts.map(({ factor, levels }) => levels.indexOf(known[factor] ?? ''))));
+  return (table.kept[key] ??= worked(table, table.parts.map((part) => placeOf(part, known))));
 }
 
 /** Every kind of person, those with the largest factor first. */
@@ -156,18 +183,32 @@ function shared(table: Table, known: Known, usual: number, limit: number): numbe
     k++;
   }
   const scale = k < people.length ? left / others : 0;
-  const levels = table.parts.map(({ factor, levels: all }) => all.indexOf(known[factor] ?? ''));
+  const places = table.parts.map((part) => placeOf(part, known));
   let [sum, weights] = [0, 0];
   people.forEach((p, n) => {
-    if (levels.some((l, f) => l >= 0 && l !== p.levels[f])) return;
-    sum += p.share * (n < k ? limit : scale * p.factor);
-    weights += p.share;
+    if (places.some((l, f) => l >= 0 && l !== p.levels[f])) return;
+    const share = places.reduce((left, l, f) => (l < ALL_LEFT ? left * leftOf(table.parts[f].levels[p.levels[f]], ALL_LEFT - l) : left), p.share);
+    sum += share * (n < k ? limit : scale * p.factor);
+    weights += share;
   });
   // By the numbers there is nobody like them: what their factor makes of it.
   return weights > 0 ? sum / weights : Math.min(limit, usual * factorIn(table, known));
 }
 
-export type FactorStep = { factor: Factor; level: string; times: number; ids: LifeNumberId[] };
+/** `what`: the level as "Why?" tells it. */
+export type FactorStep = { factor: Factor; what: string; times: number; ids: LifeNumberId[] };
+
+const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen'];
+/** What is known of a factor in words, or nothing. */
+function toldOf(factor: Factor, known: Known): string | undefined {
+  const names = FACTORS[factor].names as Record<string, string>;
+  const level = known[factor];
+  if (level !== undefined) return names[level];
+  if ((factor !== 'tenure' && factor !== 'together') || !known.atLeast) return undefined;
+  const highest = FACTORS[factor].levels[0];
+  if (known.atLeast >= YEARS[highest]![0]) return names[highest];
+  return `at least ${WORDS[known.atLeast]} ${known.atLeast === 1 ? 'year' : 'years'} ${factor === 'tenure' ? 'in the job' : 'together'}`;
+}
 
 /**
  * The same told one answer at a time, in the order of factors.ts: each step is what this answer adds to those before it, so the steps
@@ -178,9 +219,9 @@ export function factorSteps(numbers: LifeNumbers, chance: Chance, known: Known, 
   const so: Known = { age, gender };
   let before = of(so);
   return CHANCES[chance].factors.flatMap((factor: Factor): FactorStep[] => {
-    const level = known[factor];
-    if (level === undefined) return [];
-    Object.assign(so, { [factor]: level });
+    const what = toldOf(factor, known);
+    if (what === undefined) return [];
+    Object.assign(so, known[factor] === undefined ? { atLeast: known.atLeast } : { [factor]: known[factor] });
     const now = of(so);
     const times = before > 0 ? now / before : 1;
     before = now;
@@ -188,6 +229,6 @@ export function factorSteps(numbers: LifeNumbers, chance: Chance, known: Known, 
     const { levels, given } = FACTORS[factor];
     const groups = new Set(e.flatMap((x) => (factor === 'education' ? educationGroups(chance, bandOf(age)) : groupsOf(given, bandOf(age), gender, x))));
     const others = levels.slice(1);
-    return [{ factor, level, times, ids: [...others.flatMap((l) => oddsIds(chance, factor, l, gender)), ...others.flatMap((l) => [...groups].map((g): ShareId => shareId(factor, l, g)))] }];
+    return [{ factor, what, times, ids: [...others.flatMap((l) => oddsIds(chance, factor, l, gender)), ...others.flatMap((l) => [...groups].map((g): ShareId => shareId(factor, l, g)))] }];
   });
 }

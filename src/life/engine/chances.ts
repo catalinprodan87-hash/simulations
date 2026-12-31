@@ -44,7 +44,10 @@ function usualLoss(run: Run, age: number, why: Trail | undefined): number {
 }
 const UNEMPLOYMENT = 'unemployment this year';
 
-/** Losing the job in the coming year. `why`: filled with the steps to it, as in all chances below. */
+/**
+ * Losing the job in the coming year. `why`: filled with the steps to it, as in all chances below. Years in the job that nobody knows are those
+ * of a job of 2026, since every later one began here: at least as many as were lived here (`atLeast`; the same for a partner and a couple).
+ */
 export function lossChance(run: Run, s: State, why?: Trail): number {
   if (s.status !== 'working' || !s.kind) return 0;
   const to = next(s.i);
@@ -55,7 +58,7 @@ export function lossChance(run: Run, s: State, why?: Trail): number {
   const course = s.trained ? Math.max(0, 1 + run.n('act.course.jobLoss') / 100) : 1;
   const unemployment = passOn(run.w.unemployment, to, run.n('jobLoss.unemploymentPass'));
   const tasks = machines(run, to, s.kind);
-  const known: Known = { age: s.age, education: s.education, contract: s.contract, tenure: tenureOf(s.jobYears) };
+  const known: Known = { age: s.age, education: s.education, contract: s.contract, tenure: tenureOf(s.jobYears), atLeast: s.i };
   const chance = oddsOf(run, 'loseJob', known, usual * sector * unemployment * tasks * course, MOST, why, why && ofReader(run, s));
   if (why) {
     stepped(why, 'a finished course in digital skills', course, 'choice', numbers('act.course.jobLoss'));
@@ -70,7 +73,7 @@ export function partnerLossChance(run: Run, s: State, why?: Trail): number {
   if (!s.partner || s.partnerOut || s.partnerRetired || s.partnerStopped || s.partnerPay <= 0) return 0;
   const usual = usualLoss(run, s.partnerAge, why);
   const unemployment = passOn(run.w.unemployment, next(s.i), run.n('jobLoss.unemploymentPass'));
-  const known: Known = { age: s.partnerAge, education: s.partnerEducation, contract: s.partnerContract, tenure: tenureOf(s.partnerJobYears) };
+  const known: Known = { age: s.partnerAge, education: s.partnerEducation, contract: s.partnerContract, tenure: tenureOf(s.partnerJobYears), atLeast: s.i - s.partnerFrom };
   const chance = oddsOf(run, 'loseJob', known, usual * unemployment, MOST, why, ofPartner);
   if (why) stepped(why, UNEMPLOYMENT, unemployment, 'world', [...numbers('jobLoss.unemploymentPass'), ...city('unemployment')]);
   return chance;
@@ -366,7 +369,7 @@ export function separationChance(run: Run, s: State, why?: Trail): number {
   const age = coupleAge(s);
   const usual = run.n(separationId(age)) / 100;
   if (why) usually(why, usual, `couples whose average age is ${age < 40 ? 'under 40' : '40 or more'}`, numbers(separationId(age)));
-  const known: Known = { age: s.age, education: s.education, married: s.married, together: togetherOf(s.coupleYears), closeness: s.closeness, jobless: s.jobless ? 'yes' : 'no', debts: s.debts };
+  const known: Known = { age: s.age, education: s.education, married: s.married, together: togetherOf(s.coupleYears), closeness: s.closeness, jobless: s.jobless ? 'yes' : 'no', debts: s.debts, atLeast: s.i - s.partnerFrom };
   return oddsOf(run, 'separate', known, usual, MOST, why, why && ofReader(run, s));
 }
 

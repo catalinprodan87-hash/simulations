@@ -103,7 +103,7 @@ export type State = {
   education?: Education;
   /** Of today's job, as the reader told: nobody knows it of a job that began in this life. */
   contract?: LevelOf<'contract'>;
-  /** Whole years in today's job, null while nobody knows; and where that comes from. */
+  /** Whole years in today's job, null while nobody knows (a job of 2026: then at least the years lived here, chances.ts); and where that comes from. */
   jobYears: number | null;
   jobFrom: 'you' | 'life' | 'choice';
   extraHours: number;

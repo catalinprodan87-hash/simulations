@@ -15,13 +15,17 @@ import { factorOf, type Known } from '../../src/life/odds';
 import type { Character, Life, LifeContext } from '../../src/life/types';
 import { pathOf } from '../../src/life/worlds';
 import { anyone, choicesOf } from './anyone';
-import { STRONG } from './oddsNumbers';
+import { ODDS, STRONG } from './oddsNumbers';
 import { CALM, drawnContext, flatContext, person, testContext } from './testNumbers';
 
 vi.setConfig({ testTimeout: 60_000 });
 
 type Over = NonNullable<Parameters<typeof flatContext>[0]>;
 const strong = (over: Over = {}) => flatContext({ ...STRONG, ...over });
+/** Odds that make no difference. */
+const NO_ODDS = Object.fromEntries(Object.keys(ODDS).map((id) => [id, 1])) as Over;
+/** So rare that it happens to nobody here, but there is a chance to look at. */
+const RARE = { 'jobLoss.base': 0.001, 'jobLoss.private': 1, 'separation.under40': 0.001, 'separation.over40': 0.001 } as const;
 const quiet = (over: Over = {}) => flatContext({ ...STRONG, ...CALM, ...over });
 const at = (c: Partial<Character>, ctx: LifeContext, seed = 'x', ordinary = false) => {
   const run = newRun(person(c), ctx, seed, ordinary);
@@ -162,6 +166,39 @@ describe('what a life learns', () => {
     }
     // Unknown until a job begins in this life.
     expect(years({}, quiet(), 3).map((s) => s.jobYears)).toEqual([null, null, null, null]);
+  });
+
+  it('years nobody told are at least those lived here, for a job of 2026, a partner\'s and a couple; what begins here is known', () => {
+    const [ctx, plain] = [quiet(RARE), quiet({ ...RARE, ...NO_ODDS })];
+    const { run, s } = at(couple, ctx);
+    const usual = newRun(run.c, plain, 'x', false);
+    const { numbers } = ctx;
+    const jobless = s.jobless ? 'yes' : 'no';
+    for (let i = 0; i <= 7; i++) {
+      expect([s.jobYears, s.partnerJobYears, s.coupleYears]).toEqual([null, null, null]);
+      expect(lossChance(run, s) / lossChance(usual, s)).toBeCloseTo(factorOf(numbers, 'loseJob', { age: s.age, atLeast: i }), 9);
+      expect(partnerLossChance(run, s) / partnerLossChance(usual, s)).toBeCloseTo(factorOf(numbers, 'loseJob', { age: s.partnerAge, atLeast: i }), 9);
+      expect(separationChance(run, s) / separationChance(usual, s)).toBeCloseTo(factorOf(numbers, 'separate', { age: s.age, jobless, debts: s.debts, atLeast: i }), 9);
+      step(run, s, undefined, undefined);
+      // Nothing happens to them here.
+      expect([s.lostJob, s.separated, s.partnerOut]).toEqual([false, false, false]);
+    }
+    // A partner met here has a job of which nobody knows the years; it is then at least as old as the couple, whose years are known.
+    Object.assign(s, { partnerFrom: s.i - 2, coupleYears: 2 });
+    expect(partnerLossChance(run, s) / partnerLossChance(usual, s)).toBeCloseTo(factorOf(numbers, 'loseJob', { age: s.partnerAge, atLeast: 2 }), 9);
+    expect(separationChance(run, s) / separationChance(usual, s)).toBeCloseTo(factorOf(numbers, 'separate', { age: s.age, jobless, debts: s.debts, together: 'under5' }), 9);
+    // A new job of either is in its first year.
+    Object.assign(s, { jobYears: 0, partnerJobYears: 0 });
+    for (const chance of [lossChance, partnerLossChance]) expect(chance(run, s) / chance(usual, s)).toBeCloseTo(factorOf(numbers, 'loseJob', { age: chance === lossChance ? s.age : s.partnerAge, tenure: 'under1' }), 9);
+  });
+
+  it('"Why?" tells the years seen here as what the life showed, not as an answer', () => {
+    const life: Life = { character: person(couple), seed: 'x' };
+    const steps = (id: string, year: Year) => oddsNow(life, quiet(RARE), {}, year).find((o) => o.id === id)!.why.steps.filter((w) => /in the job|together/.test(w.what)).map(({ what, from }) => [what, from]);
+    expect(steps('loseJob', 2026)).toEqual([]);
+    expect(steps('loseJob', 2028)).toEqual([['at least two years in the job', 'life']]);
+    expect(steps('partnerLosesJob', 2034)).toEqual([['five years or more in the job', 'life']]);
+    expect(steps('separate', 2034)).toEqual([['at least eight years together', 'life']]);
   });
 
   it('after years without work the first year in a job is a first year, in which it is easier to lose', () => {

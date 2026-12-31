@@ -3,7 +3,7 @@
  * on the way, so what is told is the calculation itself and never a second one. Only the reader's own life leaves one: nobody reads those
  * of the 100 lives.
  */
-import { FACTORS, type Chance, type Education, type Factor } from '../factors';
+import { type Chance, type Education, type Factor } from '../factors';
 import { chanceOf, factorSteps, type Known } from '../odds';
 import type { Ref, Why, WhyStep } from '../types';
 import { numbers } from '../words';
@@ -37,11 +37,11 @@ type Origin = (factor: Factor) => WhyStep['from'];
 export const ofReader = (run: Run, s: State): Origin => (factor) => {
   switch (factor) {
     case 'education': return s.education === run.c.start?.education ? 'you' : 'life';
-    case 'tenure': return s.jobFrom;
+    case 'tenure': return s.jobYears === null ? 'life' : s.jobFrom;
     case 'sport': return run.c.start?.sport ? 'you' : 'choice';
     case 'debts': return s.debtsFrom;
     case 'jobless': return s.i === 0 ? 'you' : 'life';
-    case 'together': return s.partnerFrom === 0 ? 'you' : 'life';
+    case 'together': return s.partnerFrom === 0 && s.coupleYears !== null ? 'you' : 'life';
     default: return 'you';
   }
 };
@@ -56,7 +56,7 @@ export const schooling = (run: Run, education: Education | undefined): Origin =>
  */
 export function withKnown(run: Run, chance: Chance, known: Known, of: (known: Known) => number, why?: Trail, origin: Origin = told): number {
   if (why) {
-    for (const { factor, level, times, ids } of factorSteps(run.ctx.numbers, chance, known, of)) stepped(why, (FACTORS[factor].names as Record<string, string>)[level], times, origin(factor), numbers(...ids));
+    for (const { factor, what, times, ids } of factorSteps(run.ctx.numbers, chance, known, of)) stepped(why, what, times, origin(factor), numbers(...ids));
   }
   return of(known);
 }
