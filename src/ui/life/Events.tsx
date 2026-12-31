@@ -1,4 +1,4 @@
-/* What happened in a year: what became of last year's change, then every event, all in the same voice. */
+/* What happened in a year: what became of last year's change, then every event, all in the same voice. What luck decided has its "Why?". */
 import { actionTitle } from '../../life/actions';
 import { namesOf } from '../../life/peopleWords';
 import { splitSentences } from '../narration';
@@ -6,6 +6,7 @@ import { sentenceClass } from '../StoryCaption';
 import type { LifeEvent, Names, YearRecord } from '../../life/types';
 import { Told } from './ReadAloud';
 import type { WhereAsked } from './Where';
+import { WhyButton, whyOf } from './Why';
 import { resultWords } from './lifeWords';
 
 type Props = {
@@ -69,23 +70,29 @@ export function Events({ record, before, note, onWhere, names = {}, typedAloud =
         {events.map((e, i) => {
           const who = namesOf(e.who, names);
           const read = who && typedAloud ? from(1) : undefined;
-          return <Event key={i} event={e} who={who} whoSpeaking={read} speaking={from(splitSentences(e.text).length)} onWhere={onWhere} />;
+          return <Event key={i} event={e} who={who} whoSpeaking={read} speaking={from(splitSentences(e.text).length)} year={record.view.year} onWhere={onWhere} />;
         })}
       </ul>
     </div>
   );
 }
 
-type EventProps = { event: LifeEvent; who: string; whoSpeaking?: number; speaking?: number; onWhere: Props['onWhere'] };
+type EventProps = { event: LifeEvent; year: YearRecord['view']['year']; who: string; whoSpeaking?: number; speaking?: number; onWhere: Props['onWhere'] };
 
-function Event({ event, who, whoSpeaking, speaking, onWhere }: EventProps) {
+function Event({ event, year, who, whoSpeaking, speaking, onWhere }: EventProps) {
+  const luck = whyOf(event, year);
   return (
     <li className={`event${event.turning ? ' event--turning' : ''}`}>
       <p>
         {who && <><span className={`event__who ${mark(0, whoSpeaking) ?? ''}`.trim()}>{who}</span>{' '}</>}
         <Told text={event.text} speaking={speaking} />
       </p>
-      {onWhere && event.refs.length > 0 && <WhereButton about={event.text} onClick={() => onWhere({ title: event.text, refs: event.refs })} />}
+      {onWhere && luck.length + event.refs.length > 0 && (
+        <div className="event__ways">
+          {luck.length > 0 && <WhyButton asked={luck} about={event.text} onWhere={onWhere} />}
+          {event.refs.length > 0 && <WhereButton about={event.text} onClick={() => onWhere({ title: event.text, refs: event.refs })} />}
+        </div>
+      )}
     </li>
   );
 }

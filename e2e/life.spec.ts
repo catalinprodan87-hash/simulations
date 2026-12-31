@@ -58,7 +58,7 @@ test('a whole life by pressing Play', async ({ page }, info) => {
   await without3d(page);
   await live(page);
   await expect(page.locator('.lifemap--flat')).toBeVisible();
-  await expect(page.getByText('Nothing has happened yet.', { exact: false }).last()).toBeVisible();
+  await expect(page.locator('.yearcard').getByText('Each year, change something or press Play.')).toBeVisible();
   const play = page.getByRole('button', { name: 'Play', exact: true });
   const last = page.locator('.end__title');
   while (!(await last.isVisible())) {

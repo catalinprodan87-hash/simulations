@@ -416,7 +416,7 @@
   min-height: 0;
   overflow: hidden auto;
   overscroll-behavior: contain;
-  padding: 10px 12px 4px;
+  padding: 10px 12px 3px;
   /* A shadow on the edge where more of the words are; the plain pieces scroll along and cover it at the end. */
   background:
     linear-gradient(to bottom, var(--surface) 40%, transparent) top / 100% 28px local,
@@ -825,6 +825,12 @@
 
 .event + .event {
   margin-top: 8px;
+}
+
+.event__ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
 }
 
 .event p {

@@ -280,7 +280,8 @@ describe('a year', () => {
     expect(year()).toBe(2026);
     expect(screen.getByRole('heading', { name: 'This is you' })).toBeInTheDocument();
     expect(screen.getByText(/^You are 35, work in an office/)).toBeInTheDocument();
-    expect(screen.getByText(/Nothing has happened yet\. Each year you can change something, or just press Play\./)).toBeInTheDocument();
+    expect(screen.getByText('Each year, change something or press Play.')).toBeInTheDocument();
+    expect(screen.getAllByRole('status').some((s) => s.textContent!.includes('Nothing has happened yet.'))).toBe(true);
     // At first the map, the card and the areas: no panel.
     expect(panel()).toBeNull();
     more();

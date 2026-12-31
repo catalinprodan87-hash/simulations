@@ -116,7 +116,7 @@ describe('read aloud in the game', () => {
     press('Read aloud');
     expect(sp.queued()[0]).toBe('2026.');
     expect(sp.queued()[1]).toMatch(/^You are 35,/);
-    expect(sp.queued()).toContain('Nothing has happened yet.');
+    expect(sp.queued().slice(2)).toEqual(['Each year, change something or press Play.']);
     press('Read aloud');
     act(() => void updateSession(ID, { year: 2027, choices: { 2026: 'raise' }, notes: { 2026: 'adopt a cat' } }));
     press('Read aloud');
@@ -153,14 +153,15 @@ describe('read aloud in the game', () => {
       </MemoryRouter>,
     );
     await screen.findByRole('group', { name: /Map of/ }, { timeout: 5000 });
-    expect(screen.queryByText(/Nothing has happened yet/)).toBeNull();
-    expect(screen.getByText('Each year you can change something, or just press Play.')).toBeInTheDocument();
+    // On a phone the card has room for the news, and who you are stands under "More about"; what is read is what is shown.
+    expect(screen.queryByText(/^You are 35/)).toBeNull();
+    expect(screen.getByText('Each year, change something or press Play.')).toBeInTheDocument();
     vi.useFakeTimers();
     press('Read aloud');
     const said = sp.queued();
     const at = said.indexOf('Ileana.');
     expect(said[at + 1]).toBe('In this life your mother already needs help every day.');
-    expect(said.at(-1)).toBe('Each year you can change something, or just press Play.');
+    expect(said.at(-1)).toBe('Each year, change something or press Play.');
     sp.start(at);
     expect(lit()).toEqual(['Ileana']);
     fireEvent.change(screen.getByRole('combobox', { name: 'Voice', hidden: true }), { target: { value: ONLINE.voiceURI } });

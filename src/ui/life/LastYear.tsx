@@ -18,6 +18,7 @@ export function LastYear({ flow, year }: { flow: Flow; year: Year }) {
         {side('Where it came from', from)}
         {side('Where it went', to)}
       </table>
+      {!!flow.fromFamily && <p className="game__small">You said family or friends could help in a bad year: they give when what comes in and your savings are not enough. You do not owe it back.</p>}
       <p className="game__small">
         This is the year that led to {year}, not the month above. Interest on savings and debts, the sale or purchase of a home, and what a
         separation takes are not in it, so your savings can have changed by another amount.
