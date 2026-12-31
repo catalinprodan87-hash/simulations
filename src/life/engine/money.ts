@@ -254,31 +254,46 @@ const real = (run: Run, rate: number) => (1 + rate / 100) / (1 + share(run, 'cos
  * - A shortfall comes out of savings in full. When they are gone, people live on less, down to `cost.leastShare` of basic costs
  *   (`cut` is the most this saves in a year); only what is still missing is borrowed, up to `loan.debtLimit` months
  *   of income. Past it, they go without.
+ * - Whoever said that family or friends could help gets what savings do not cover from them first, up to `support.given` a year, their own
+ *   draw for life. Who said no, or did not say, gets nothing.
  * `income`: below zero when a side business costs money and nothing else comes in. Nobody lends on that, and it is no saving either.
  * `short`: how much less than basic costs they lived on this year.
- * The other parts say where the money came from and went: surplus + fromSavings + borrowed + short = oneOff + paidBack + saved + extras.
- * What savings earn and what a debt costs in interest is in none of them: it is not money of the month.
+ * The other parts say where the money came from and went: surplus + fromSavings + fromFamily + borrowed + short = oneOff + paidBack +
+ * interest + saved + extras. What savings earn and what a debt costs in interest is in none of them, because it is not money of the month,
+ * but for one case: at the limit nobody lends the interest any more, so it is paid, and the debt stands still (`interest`).
  */
 export function savingsAfter(run: Run, savings: number, surplus: number, oneOff: number, cut: number, yearIncome: number, plan: SavePlan = 'usual'): YearMoney {
   const income = Math.max(0, yearIncome);
   const start = savings * (1 + (savings >= 0 ? share(run, 'savings.realReturn') : real(run, run.n('loan.debtRate'))));
   const net = surplus - oneOff;
   const floor = Math.min(savings, 0 - (income / 12) * run.n('loan.debtLimit'));
+  const none = { short: 0, paidBack: 0, interest: 0, saved: 0, extras: 0, fromSavings: 0, fromFamily: 0, borrowed: 0 };
   if (net >= 0) {
     const back = Math.min(Math.max(0, -start), net, income * share(run, 'loan.maxShare'));
     const saved = (net - back) * reallySaved(run, plan);
-    return { savings: Math.max(start < 0 ? floor : 0, start + back + saved), short: 0, paidBack: back, saved, extras: net - back - saved, fromSavings: 0, borrowed: 0 };
+    const after = start + back + saved;
+    // Past the limit even with what they paid: all of it went into interest, and none of the debt is paid back.
+    const stands = start < 0 && after < floor;
+    return { ...none, savings: stands ? floor : after, paidBack: stands ? 0 : back, interest: stands ? back : 0, saved, extras: net - back - saved };
   }
-  const missing = Math.max(0, -net - Math.max(0, start));
+  const gap = Math.max(0, -net - Math.max(0, start));
+  const fromFamily = gap > 0 && run.c.start?.help ? familyGives(run, gap) : 0;
+  const missing = gap - fromFamily;
   const spared = Math.min(missing, cut);
   const borrowed = missing - spared;
-  const after = missing > 0 ? Math.min(0, start) - borrowed : start + net;
+  const after = gap > 0 ? Math.min(0, start) - borrowed : start + net;
   const over = Math.max(0, floor - after);
   // Interest that nobody lends them any more is paid out of what they live on.
   const lent = borrowed - over;
-  return { savings: over > 0 ? floor : after, short: spared + over, paidBack: Math.max(0, -lent), saved: 0, extras: 0, fromSavings: Math.max(0, -net - missing), borrowed: Math.max(0, lent) };
+  return { ...none, savings: over > 0 ? floor : after, short: spared + over, interest: Math.max(0, -lent), fromSavings: Math.max(0, -net - gap), fromFamily, borrowed: Math.max(0, lent) };
 }
-export type YearMoney = Pick<Flow, 'paidBack' | 'saved' | 'extras' | 'fromSavings' | 'borrowed'> & { savings: number; short: number };
+export type YearMoney = Required<Pick<Flow, 'paidBack' | 'interest' | 'saved' | 'extras' | 'fromSavings' | 'fromFamily' | 'borrowed'>> & { savings: number; short: number };
+
+/** What family and friends give in a year for a gap. The most they give has shown itself only once the gap was at least as large. */
+function familyGives(run: Run, gap: number): number {
+  const most = Math.max(0, run.hidden('support.given'));
+  return gap < most ? gap : run.own('support.given');
+}
 
 /**
  * The part really saved of what is left, in %. `usual`: what this person saves without a plan. `kept`: how much of a plan they keep. Both
@@ -331,10 +346,26 @@ export const paidBack = (run: Run, savings: number, left: number, income: number
   Math.min(Math.max(0, -savings / 12), Math.max(0, left), Math.max(0, income) * share(run, 'loan.maxShare'));
 
 /** Monthly payment that pays back `amount` in `years`. */
-export function paymentFor(run: Run, amount: number, years: number): number {
-  const r = run.n('loan.rate') / 1200;
+export function paymentFor(run: Run, amount: number, years: number, rate: 'loan.rate' | 'loan.debtRate' = 'loan.rate'): number {
+  const r = run.n(rate) / 1200;
   const months = years * 12;
   return r > 0 ? (amount * r) / (1 - (1 + r) ** -months) : amount / months;
+}
+
+/** Rule: a debt besides a home loan counts as one that can be paid back when it is gone within five years, as long as consumer loans usually run at most. */
+export const DEBT_YEARS = 5;
+/** They owe more than the money left each month would pay back in that time, interest included: debts they struggle with. */
+const struggles = (run: Run, s: State) => Math.max(0, moneyOf(run, s, s.i).left) < paymentFor(run, -s.savings, DEBT_YEARS, 'loan.debtRate');
+
+/**
+ * What the life itself shows of them, for the chances of the coming year: whether they have debts they struggle with, and whether one of
+ * the couple is out of work. Whoever did not speak of debts and never owes anything stays unknown. Someone who left work to help a parent,
+ * or whom an illness stopped, is not looking for any.
+ */
+export function learn(run: Run, s: State): void {
+  const debts = s.savings < -5 ? (struggles(run, s) ? 'yes' : 'no') : s.debts && 'no';
+  if (debts !== s.debts) Object.assign(s, { debts, debtsFrom: s.i === 0 ? 'you' : 'life' });
+  s.jobless = s.partner && (s.partnerOut || (s.status === 'out' && !s.stopped && !s.leftForCare));
 }
 
 /**

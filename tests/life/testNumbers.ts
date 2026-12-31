@@ -105,3 +105,14 @@ export const person = (over: Partial<Character> = {}): Character => ({
   gender: 'woman', age: 35, work: 'office', pay: 1200, partner: false, partnerPay: 0, children: [], place: 'titan', home: 'rent', savings: 6000,
   matters: ['money', 'work', 'time'], ...over,
 });
+
+/**
+ * The rule up to model 4: a first year with a new employer has `act.raise.newJobRisk` times the risk of losing the job, and nobody told how
+ * long they were in theirs. With these numbers the odds by tenure say the same, so lives made with that rule come out as they were.
+ */
+export const oldTenure = (newJobRisk: readonly [number, number, number]) => ({
+  'odds.loseJob.tenure.under1': [...newJobRisk] as [number, number, number],
+  'share.tenure.under1.under35': [0, 0, 0] as [number, number, number],
+  'share.tenure.under1.35to54': [0, 0, 0] as [number, number, number],
+  'share.tenure.under1.55plus': [0, 0, 0] as [number, number, number],
+});

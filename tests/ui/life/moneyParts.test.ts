@@ -100,8 +100,8 @@ describe('the last year over random lives', () => {
         expect(r.amount % 5 === 0 && r.amount > 0, `${at} ${r.name}`).toBe(true);
       }
     }
-    // The tenth line is rarer than these lives: see below.
-    expect(seen.size - +seen.has('Grown children paid in more than all basic costs')).toBe(9);
+    // The last line is rarer than these lives: see below.
+    expect(seen.size - +seen.has('Grown children paid in more than all basic costs')).toBe(11);
   });
 
   it('grown children who pay in more than the household costs stand on the side the money came from', () => {

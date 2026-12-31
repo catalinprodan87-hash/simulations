@@ -146,9 +146,9 @@ describe("a partner's work", () => {
   });
 
   it('they find work as often as a reader without it', () => {
-    const over = { 'jobFind.year': 50, 'jobFind.later': 20 } satisfies Over;
+    const ctx = calm({ 'jobFind.year': 50, 'jobFind.later': 20, 'act.back.pay': 0 });
     const out = (who: 'reader' | 'partner') =>
-      [1, 2, 4].map((n) => Array.from({ length: 1000 }, (_, k) => live({ ...family, age: 40, partnerAge: 40 }, calm({ ...over, 'act.back.pay': 0 }), { 2026: 'abroad', 2027: 'back' }, 2027 + n, `s${k}`).at(-1)!.view)
+      [1, 2, 4].map((n) => Array.from({ length: 1000 }, (_, k) => live({ ...family, age: 40, partnerAge: 40 }, ctx, { 2026: 'abroad', 2027: 'back' }, 2027 + n, `s${k}`).at(-1)!.view)
         .filter((v) => (who === 'reader' ? v.work.status === 'out' : v.people[0].does === 'out')).length / 1000);
     out('partner').forEach((v, k) => expect(Math.abs(v - 0.5 * 0.8 ** [0, 1, 3][k])).toBeLessThan(0.065));
     out('reader').forEach((v, k) => expect(Math.abs(v - 0.5 * 0.8 ** [0, 1, 3][k])).toBeLessThan(0.065));

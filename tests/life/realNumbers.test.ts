@@ -1,5 +1,6 @@
 // @vitest-environment node
 // The numbers the app really uses: what happens in the simulated lives must be what the numbers say. No share has a target here.
+import { factorOf } from '../../src/life/odds';
 import { describe, expect, it, vi } from 'vitest';
 import { cityPeople, TYPICAL } from '../../scripts/life-people';
 import { RATES, context, emptyRates, liveAll, testActions } from '../../scripts/life-measure';
@@ -40,7 +41,8 @@ describe('the real numbers', () => {
     }
     expect(1000 * deathChance(at({})[0], 'woman', 75)).toBeCloseTo(mid('death.woman70to79'), 10);
     expect(1000 * deathChance(at({})[0], 'man', 50)).toBeCloseTo(mid('death.man45to59'), 10);
-    expect(100 * separationChance(...at({ partner: true, age: 35 }))).toBeCloseTo(mid('separation.under40'), 10);
+    // That neither of the two is out of work is known of everybody; no other answer was given.
+    expect(100 * separationChance(...at({ partner: true, age: 35 }))).toBeCloseTo(mid('separation.under40') * factorOf(today.numbers, 'separate', { age: 35, gender: 'woman', jobless: 'no' }), 10);
   });
 
   it('add up to the published shares of ill people, over the ages of the city', () => {

@@ -7,7 +7,7 @@ import { careHoursId, childCostId, planSaves } from './engine/money';
 import { stateAt } from './engine/run';
 import { FOUR_DAYS, PARENTS, toHelp } from './engine/state';
 import { homeSize, usualPrice, usualRent } from './homes';
-import { shareBelow } from './luck';
+import { quantile, shareBelow } from './luck';
 import { describe } from './meters';
 import { ACTION_IDS, PLACE_NAMES, isMove, placeOf, type ActionId, type LifeNumberId, type PlaceId } from './numbers';
 import type { Choices, Life, LifeContext, LifeView, Person, Ref, SavePlan } from './types';
@@ -81,15 +81,23 @@ function raiseWords(view: LifeView, ctx: LifeContext): string {
  * What a plan for saving comes to for this person, as a part of what is left each month after a debt, in %: for the one in ten who keep
  * least of a plan, the one in the middle, and the one in ten who keep most. What they usually save is their own once it has shown itself
  * (`saves.usual`). How much of a plan they keep is said from the numbers only, unless they live with this very plan and know it.
+ * While neither has shown itself both differ between people, each on its own, so few are at the low end of both: the ends are read from
+ * everyone together.
  */
 export function planOutlook(view: LifeView, ctx: LifeContext, plan: SavePlan): { low: number; middle: number; high: number } {
   const { saves, plan: now } = view.money;
   if (plan === now && saves.known) return { low: saves.share, middle: saves.share, high: saves.share };
   const kept = ctx.numbers['plan.kept'];
   const share = ctx.numbers['cost.savedShare'];
-  const at = (end: 'low' | 'mid' | 'high') => planSaves(plan, saves.usual ?? (plan === 'usual' ? share[end] : share.mid), kept[end]);
-  return { low: at('low'), middle: at('mid'), high: at('high') };
+  const at = (end: 'low' | 'mid' | 'high') => planSaves(plan, saves.usual ?? share[end], kept[end]);
+  const middle = at('mid');
+  if (saves.usual !== undefined || plan === 'usual' || plan === 0) return { low: at('low'), middle, high: at('high') };
+  const all = EVENLY.flatMap((u) => EVENLY.map((v) => planSaves(plan, quantile(share, u), quantile(kept, v)))).sort((a, b) => a - b);
+  const end = (part: number) => all[Math.floor(part * all.length)];
+  return { low: Math.min(middle, end(0.1)), middle, high: Math.max(middle, end(0.9)) };
 }
+/** People spread evenly over a number that differs between them. */
+const EVENLY = Array.from({ length: 80 }, (_, k) => (k + 0.5) / 80);
 
 /** What the card says for good besides its cost: what a choice ends, how far the cost can lie from the middle, what it can give, what is not counted. */
 export function cardNotes(id: ActionId, view: LifeView, ctx: LifeContext): string[] {
@@ -163,13 +171,13 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
       const pay = n('act.switch.pay');
       return said(
         `${outOf('act.switch.works')} manage it within a year; the middle change in pay is ${pay < 0 ? '-' : '+'}${percent(pay)}, and a new job is easier to lose in its first year.`,
-        'act.switch.works', 'act.switch.pay', 'act.raise.newJobRisk',
+        'act.switch.works', 'act.switch.pay', 'odds.loseJob.tenure.under1',
       );
     }
     case 'raise':
       return said(
-        `The risk of losing the job is ${plain(n('act.raise.newJobRisk'))} times as high in the first year${view.work.fourDay || view.work.remote ? ', and the new job is five days a week on site' : ''}.`,
-        'act.raise.works', 'act.raise.pay', 'act.raise.newJobRisk', 'act.raise.hours',
+        `In its first year a new job is lost ${plain(n('odds.loseJob.tenure.under1'))} times as often as one held for five years or more${view.work.fourDay || view.work.remote ? ', and the new job is five days a week on site' : ''}.`,
+        'act.raise.works', 'act.raise.pay', 'odds.loseJob.tenure.under1', 'act.raise.hours',
       );
     case 'fourday':
       return said(`A fifth of your pay, about ${eur(view.work.pay / 5)} a month; ${outOf('act.fourday.works')} who ask get it.`, 'act.fourday.works');

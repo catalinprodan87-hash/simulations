@@ -12,17 +12,18 @@ import { newRun, type Kid } from '../../src/life/engine/state';
 import { start } from '../../src/life/engine/view';
 import { luck, shareBelow } from '../../src/life/luck';
 import type { LifeNumber } from '../../src/data/schema';
-import { SAVE_PLANS, type Bills, type Character, type Flow, type Life, type LifeView, type SavePlan, type YearRecord } from '../../src/life/types';
+import { SAVE_PLANS, type Bills, type Character, type EventKind, type Flow, type Life, type LifeView, type SavePlan, type YearRecord } from '../../src/life/types';
 import { savedWords } from '../../src/life/words';
 import { shortCosts } from '../../src/life/shortCosts';
 import { anyone, choicesOf } from './anyone';
+import { STRONG } from './oddsNumbers';
 import { CALM, flatContext, person, testContext } from './testNumbers';
 
 const LIVES = Number(process.env.LIVES ?? 500);
 type Over = NonNullable<Parameters<typeof flatContext>[0]>;
 /** Children cost more as they grow, so that a wrong age shows. */
 const AGES: Over = { 'cost.child0to5': 20, 'cost.child6to14': 35, 'cost.child15to18': 50 };
-const contexts = Object.fromEntries(FUTURE_IDS.map((f) => [f, testContext(f, AGES)])) as Record<(typeof FUTURE_IDS)[number], ReturnType<typeof testContext>>;
+const contexts = Object.fromEntries(FUTURE_IDS.map((f) => [f, testContext(f, { ...STRONG, ...AGES })])) as Record<(typeof FUTURE_IDS)[number], ReturnType<typeof testContext>>;
 const calm = (over: Over = {}) => flatContext({ ...CALM, ...over });
 const live = (c: Partial<Character>, ctx = calm(), choices = {}, year: Year = 2040, plans?: Life['plans'], seed = 'x') => liveTo({ character: person(c), seed, ...(plans ? { plans } : {}) }, ctx, choices, year);
 const texts = (r: YearRecord) => r.events.map((e) => e.text);
@@ -44,14 +45,18 @@ function each(planned: boolean, check: (r: YearRecord, before: YearRecord | unde
     years.forEach((r, i) => check(r, years[i - 1], life));
   }
 }
+/** What luck brings, always with a "Why?". `action`: trying for a child and none is born. */
+const CHANCE: EventKind[] = ['jobLost', 'jobFound', 'stillOut', 'firstJob', 'partnerJobLost', 'partnerJobFound', 'partnerStillOut', 'ill', 'partnerIll', 'separated', 'metPartner', 'childBorn', 'parentDied', 'parentNeedsHelp', 'partnerDied', 'childStudies'];
+/** Sentences of those kinds that tell what follows from something, and no luck. */
+const FOLLOWS = /^(You begin to look for work|You no longer|You can no longer|After a year of it|The daily help|Your (partner stops|mother still|father still)|In this life|.*still stud)/;
 const must = (ok: boolean, what: string, at: unknown) => {
   if (!ok) throw new Error(`${what}: ${JSON.stringify(at)}`);
 };
 const sum = (list: readonly number[]) => list.reduce((a, b) => a + b, 0);
 const basicsOf = (b: Bills) => sum([b.food, b.home, b.services, b.clothes, b.health, b.culture, b.building]);
 const energyOf = (b: Bills) => sum([b.heating, b.electricity, b.gas]);
-const inOf = (f: Flow) => f.income + f.fromSavings + f.borrowed + f.without;
-const outOf = (f: Flow) => f.costs + f.oneOff + f.paidBack + f.saved + f.extras;
+const inOf = (f: Flow) => f.income + f.fromSavings + (f.fromFamily ?? 0) + f.borrowed + f.without;
+const outOf = (f: Flow) => f.costs + f.oneOff + f.paidBack + (f.interest ?? 0) + f.saved + f.extras;
 
 describe('the bills', () => {
   it('add up to the month', () => {
@@ -160,9 +165,12 @@ describe('what a child costs', () => {
 
 describe('the money of a year', () => {
   it('every euro of the year is somewhere', () => {
-    const used: Record<Exclude<keyof Flow, 'fromFamily'>, number> = { income: 0, costs: 0, oneOff: 0, paidBack: 0, saved: 0, extras: 0, fromSavings: 0, borrowed: 0, without: 0 };
+    const used: Record<keyof Flow, number> = { income: 0, costs: 0, oneOff: 0, paidBack: 0, interest: 0, saved: 0, extras: 0, fromSavings: 0, fromFamily: 0, borrowed: 0, without: 0 };
+    const from = { you: 0, life: 0, world: 0, choice: 0 };
+    const told: Partial<Record<EventKind, number>> = {};
+    let [whys, atLimit] = [0, 0];
     const paysIn = (r: YearRecord) => r.view.people.some((p) => (p.cost ?? 0) < 0);
-    each(true, (year, before) => {
+    each(true, (year, before, life) => {
       const { flow, view } = year;
       must((flow === undefined) === (before === undefined), 'a year without its money', view.year);
       if (!flow) return;
@@ -172,9 +180,32 @@ describe('the money of a year', () => {
         must(v >= 0 || (key === 'costs' && (paysIn(year) || paysIn(before!))), `${key} below zero`, flow);
         used[key] += +(v > 0);
       }
-      must(flow.saved + flow.extras === 0 || flow.fromSavings + flow.borrowed + flow.without === 0, 'saved and short in one year', flow);
+      must(flow.saved + flow.extras === 0 || flow.fromSavings + (flow.fromFamily ?? 0) + flow.borrowed + flow.without === 0, 'saved and short in one year', flow);
+      // Family gives only where the reader said that they could, and before anybody lends.
+      must(!flow.fromFamily || life.character.start?.help === true, 'help that nobody spoke of', flow);
+      must(!(flow.interest && flow.paidBack), 'paid back while the debt stands still', flow);
+      // "Why?" is the chance itself: the usual rate times every step, and no other.
+      for (const { kind, turning, text, why } of year.events) {
+        must(why !== undefined || !CHANCE.includes(kind) || FOLLOWS.test(text) || (kind === 'separated' && !turning), `${kind}: luck without a "Why?"`, text);
+        must(why === undefined || CHANCE.includes(kind) || /You try for a child/.test(text), `${kind}: a "Why?" where nothing was drawn`, text);
+        if (!why) continue;
+        const said = why.steps.reduce((product, step) => product * step.times, why.usual);
+        must(why.usual >= 0 && why.usual <= 100 && why.chance >= 0 && why.chance <= 100, `${kind}: no chance`, why);
+        // A chance ends at its limit, 98 of 100 or all of them; two that are told together each had their own.
+        const both = /all of whom|both in one year/.test(why.who);
+        const limited = said > why.chance && (why.chance >= 98 - 1e-9 || (both && said >= 98 * (why.chance / 100)));
+        if (Math.abs(said - why.chance) >= 0.01) must(limited, `${kind}: the steps are not the chance`, why);
+        atLimit += +limited;
+        whys += 1;
+        must(why.who.length > 0 && why.refs.length > 0 && why.steps.every((step) => step.what.length > 0 && step.refs.length > 0), `${kind}: words or numbers missing`, why);
+        why.steps.forEach((step) => (from[step.from] += 1));
+        told[kind] = (told[kind] ?? 0) + 1;
+      }
     });
     for (const [key, n] of Object.entries(used)) expect(n, key).toBeGreaterThan(20);
+    for (const [key, n] of Object.entries(from)) expect(n, key).toBeGreaterThan(20);
+    for (const kind of CHANCE) expect(told[kind], kind).toBeGreaterThan(5);
+    expect(atLimit / whys).toBeLessThan(0.1);
   }, 120_000);
 
   it('and moves the savings by what it says', () => {
@@ -182,17 +213,59 @@ describe('the money of a year', () => {
     for (const savings of [-3000, -100, 0, 2000, 50_000])
       for (const surplus of [-9000, -300, 0, 500, 9000])
         for (const oneOff of [0, 700]) {
-          const { savings: after, short, paidBack, saved, extras, fromSavings, borrowed } = savingsAfter(run, savings, surplus, oneOff, 1000, 12_000);
+          const { savings: after, short, paidBack, interest, saved, extras, fromSavings, fromFamily, borrowed } = savingsAfter(run, savings, surplus, oneOff, 1000, 12_000);
           const at = JSON.stringify({ savings, surplus, oneOff });
           expect(after, at).toBeCloseTo(savings + paidBack + saved - fromSavings - borrowed, 6);
-          expect(surplus - oneOff + fromSavings + borrowed + short, at).toBeCloseTo(paidBack + saved + extras, 6);
+          expect(surplus - oneOff + fromSavings + fromFamily + borrowed + short, at).toBeCloseTo(paidBack + interest + saved + extras, 6);
+          expect(fromFamily, at).toBe(0);
         }
   });
 
   it('interest that no bank lends any more is paid by going without', () => {
     const run = newRun(person(), calm({ 'loan.debtRate': 10, 'cost.inflation': 0, 'loan.debtLimit': 1 }), 'x', false);
-    // They owe the most that is lent; a year of interest is 100, and 200 are missing.
-    expect(savingsAfter(run, -1000, -200, 0, 0, 12_000)).toEqual({ savings: -1000, short: 300, paidBack: 100, saved: 0, extras: 0, fromSavings: 0, borrowed: 0 });
+    // They owe the most that is lent; a year of interest is 100, and 200 are missing. Nothing of the debt is paid back: it stands still.
+    const none = { short: 0, paidBack: 0, interest: 0, saved: 0, extras: 0, fromSavings: 0, fromFamily: 0, borrowed: 0 };
+    expect(savingsAfter(run, -1000, -200, 0, 0, 12_000)).toEqual({ ...none, savings: -1000, short: 300, interest: 100 });
+    // The same where something is left each year, but not enough for the interest; and with enough for it, only what goes off the debt is paid back.
+    expect(savingsAfter(run, -1000, 60, 0, 0, 12_000)).toEqual({ ...none, savings: -1000, interest: 60 });
+    const enough = savingsAfter(run, -1000, 160, 0, 0, 12_000);
+    expect(enough).toMatchObject({ paidBack: 160, interest: 0 });
+    expect(enough.savings).toBeCloseTo(-940, 8);
+  });
+
+  describe('family or friends who could help', () => {
+    const ctx = calm({ 'loan.debtRate': 0, 'cost.inflation': 0, 'support.given': [500, 600, 700] });
+    const run = (help?: boolean) => newRun(person(help === undefined ? {} : { start: { help } }), ctx, 'x', false);
+    const most = run(true).hidden('support.given');
+
+    it('give what savings do not cover, up to what theirs can, before anything is borrowed or gone without', () => {
+      expect(savingsAfter(run(true), 1000, -1200, 0, 0, 12_000)).toMatchObject({ savings: 0, fromSavings: 1000, fromFamily: 200, borrowed: 0, short: 0 });
+      const more = savingsAfter(run(true), 0, -1000, 0, 100, 12_000);
+      expect(more).toMatchObject({ fromFamily: most, short: 100 });
+      expect(more.borrowed).toBeCloseTo(900 - most, 8);
+      expect(savingsAfter(run(true), 5000, -1000, 0, 0, 12_000).fromFamily).toBe(0);
+    });
+
+    it('and nobody does where the reader said no, or did not say', () => {
+      for (const help of [false, undefined]) expect(savingsAfter(run(help), 0, -1000, 0, 0, 12_000)).toMatchObject({ fromFamily: 0, borrowed: 1000 });
+    });
+
+    it('is one draw for life, in every bad year, and shows itself only where it was all of it', () => {
+      const poor = { work: 'looking', pay: 0, savings: 0, start: { help: true } } as const;
+      const hard = calm({ 'jobFind.year': 0, 'jobFind.later': 0, 'support.given': [500, 600, 700] });
+      const years = live(poor, hard, {}, 2030);
+      const own = newRun(person(poor), hard, 'x', false).own('support.given');
+      expect(years.slice(1).map((y) => y.flow!.fromFamily)).toEqual(Array(4).fill(own));
+      // Told where it begins, with its number.
+      const told = years.map((y) => y.events.filter((e) => e.refs.some((x) => 'number' in x && x.number === 'support.given')).length);
+      expect(told).toEqual([0, 1, 0, 0, 0]);
+      expect(texts(years[1]).join(' ')).toMatch(/family or friends gave you about €\d+/);
+      const little = run(true);
+      savingsAfter(little, 0, -100, 0, 0, 12_000);
+      expect(little.seen.size).toBe(0);
+      savingsAfter(little, 0, -5000, 0, 0, 12_000);
+      expect(little.seen.get('support.given')).toBe(most);
+    });
   });
 
   it('a side business that costs more than comes in is a cost, not an income below zero', () => {
@@ -297,8 +370,19 @@ describe('a plan for saving', () => {
     const first = live(c, ctx, {}, 2026)[0].view;
     expect(planOutlook(first, ctx, 'usual')).toEqual({ low: 0, middle: 6, high: 22 });
     expect(planOutlook(first, ctx, 0)).toEqual({ low: 0, middle: 0, high: 0 });
-    expect(planOutlook(first, ctx, 25)).toEqual({ low: 6, middle: 10, high: 22.5 });
-    expect(planOutlook(first, ctx, 75)).toEqual({ low: 6, middle: 30, high: 67.5 });
+    // Nobody has shown yet what they save as usual, nor what they keep of a plan: of many people with luck of their own, one in ten is
+    // below the low end and one in ten above the high one.
+    const people = Array.from({ length: 6000 }, (_, k) => newRun(person(c), ctx, `outlook${k}`, false));
+    for (const plan of [25, 50, 75] as const) {
+      const { low, middle, high } = planOutlook(first, ctx, plan);
+      const saved = people.map((run) => planSaves(plan, run.hidden('cost.savedShare'), run.hidden('plan.kept')));
+      const part = (of: (v: number) => boolean) => saved.filter(of).length / saved.length;
+      expect(middle).toBe(0.4 * plan);
+      for (const [end, below, upTo] of [[low, 0.1, 0.1], [high, 0.9, 0.9]] as const) {
+        expect(part((v) => v < end - 0.01), `${plan} ${end}`).toBeLessThan(below + 0.02);
+        expect(part((v) => v <= end + 0.01), `${plan} ${end}`).toBeGreaterThan(upTo - 0.02);
+      }
+    }
     const later = live(c, ctx, {}, 2027)[1].view;
     const usual = newRun(person(c), ctx, 'x', false).own('cost.savedShare');
     expect(planOutlook(later, ctx, 'usual')).toEqual({ low: usual, middle: usual, high: usual });

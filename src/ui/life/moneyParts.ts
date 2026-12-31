@@ -83,8 +83,8 @@ const PAID_IN = 'Grown children paid in more than all basic costs';
 
 /** The twelve months before a year, in amounts rounded to 5 that add up on both sides; only what is not zero. */
 export function flowTable(flow: Flow): FlowTable {
-  const from: [string, number][] = [['Money came in', flow.income], [PAID_IN, Math.max(0, -flow.costs)], ['Taken from savings', flow.fromSavings], ['Borrowed', flow.borrowed], ['Basic costs that nobody paid: you went without', flow.without]];
-  const to: [string, number][] = [['All basic costs', Math.max(0, flow.costs)], ['One-off costs', flow.oneOff], ['Debt paid back', flow.paidBack], ['Saved', flow.saved], ['Spent on other things', flow.extras]];
+  const from: [string, number][] = [['Money came in', flow.income], [PAID_IN, Math.max(0, -flow.costs)], ['Taken from savings', flow.fromSavings], ['Given by family or friends', flow.fromFamily ?? 0], ['Borrowed', flow.borrowed], ['Basic costs that nobody paid: you went without', flow.without]];
+  const to: [string, number][] = [['All basic costs', Math.max(0, flow.costs)], ['One-off costs', flow.oneOff], ['Debt paid back', flow.paidBack], ['Interest on what you owe', flow.interest ?? 0], ['Saved', flow.saved], ['Spent on other things', flow.extras]];
   const total = nearest5(to.reduce((sum, [, v]) => sum + v, 0));
   const side = (rows: [string, number][]) => {
     const shown = shareOut(total, rows.map(([, v]) => v));

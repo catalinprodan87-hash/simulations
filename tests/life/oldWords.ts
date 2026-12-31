@@ -7,7 +7,8 @@
  * 4. Between €2.50 and €5 left or short, the sentence says the €5 that the money of the month shows, not "about equal".
  * 5. How long someone looked for work is told in the first year of any search, not only after a job lost in that year.
  * 6. A new job after looking for a better-paid one is compared with what the old job would pay now, not with the pay of the year before;
- *    and a year in which none is found says that pay goes on.
+ *    and a year in which none is found says that pay goes on, unless that job is lost in the same year.
+ * 7. What an event of chance rests on ("Why?") is new, and the risk of a new job has another number behind it (oldTenure in testNumbers.ts).
  */
 import type { Year } from '../../src/data/years';
 import type { LifeEvent, YearRecord } from '../../src/life/types';
@@ -30,7 +31,7 @@ const raise = (text: string, before: number, after: number) => {
   const same = Math.abs(after - before) < 5;
   return text
     .replace(/^You move to a new employer, .*$/, `You move to a new employer, ${same ? 'at about the same pay' : `for ${about(after)} a month, ${eur(after - before)} ${after > before ? 'more' : 'less'} than before`}.`)
-    .replace(/^You look for a better-paid job and find none this year; .*$/, 'You look for a better-paid job and do not get one this year.');
+    .replace(/^You look for a better-paid job and find none(\.$| this year; .*$)/, 'You look for a better-paid job and do not get one this year.');
 };
 
 /** For someone on their own. `payOfMove`: what a new job chosen in a year pays. `little`: the smallest change in money that counts (`little.money`). */
@@ -43,12 +44,14 @@ export function oldWords(years: YearRecord[], little: number, payOfMove?: (year:
   };
   return years.map((r, k) => ({
     ...r,
-    events: r.events.flatMap((e): LifeEvent[] => {
+    events: r.events.map(({ why: _why, ...e }) => ({ ...e, refs: e.refs.map((ref) => ('number' in ref && ref.number === 'odds.loseJob.tenure.under1' ? { number: 'act.raise.newJobRisk' as const } : ref)) })).flatMap((e): LifeEvent[] => {
       if (e.kind === 'debt') return [{ ...e, text: debt(e.text) }];
       if (e.kind === 'action' && k > 0) {
         // Who loses the new job in the same year: the year shows no pay of it any more.
         const lostAgain = r.events.some((x) => x.kind === 'jobLost');
-        return [{ ...e, text: raise(e.text, years[k - 1].view.work.pay, lostAgain && payOfMove ? payOfMove(years[k - 1].view.year) : r.view.work.pay) }];
+        // Its parts in the order of then: the fingerprint is one of the text.
+        const inOrder = e.text.startsWith('You look for a better-paid job') ? { kind: e.kind, text: '', turning: e.turning, refs: e.refs } : e;
+        return [{ ...inOrder, text: raise(e.text, years[k - 1].view.work.pay, lostAgain && payOfMove ? payOfMove(years[k - 1].view.year) : r.view.work.pay) }];
       }
       if (e.kind === 'pensionFrozen') return [{ ...e, text: 'Pensions are not raised this year.' }];
       if (e.kind === 'balance') return r.events.length === 1 ? [{ ...e, kind: 'quiet', turning: false, text: equal(e.text, r.view.money.left) }] : [];

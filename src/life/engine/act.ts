@@ -266,7 +266,7 @@ function whyNotOwn(run: Run, s: State, id: ActionId): No | string | null {
     case 'club':
       return s.club ? 'You already take part in one.' : null;
     case 'sport':
-      return s.sport ? 'You already do this.' : null;
+      return s.sport ? 'You already do this.' : run.c.start?.sport === 'often' ? 'You already exercise every week.' : null;
     case 'check':
       return s.checked ? 'You have already had one, and a second one does not change the numbers.' : null;
     case 'save':
@@ -321,14 +321,14 @@ export function toRent(s: State) {
   Object.assign(s, { tenure: 'rent', spot: 'cheaper', cheaper: false, ownRent: null, balance: 0, payment: 0, size: 1, insulated: false, homeOurs: false });
 }
 
-/** A new full-time job, on site, for the coming year with the higher risk of a new employer. */
-export function newJob(s: State, kind: WorkKind | null, pay: number, extraHours = 0) {
-  Object.assign(s, { status: 'working', kind, pay, extraHours, fourDay: false, remote: false, newJob: true, leftForCare: false, monthsOut: 0, search: 'lost', benefit: 0 });
+/** A new full-time job, on site: the years in it begin at none, and nobody knows its contract. */
+export function newJob(s: State, kind: WorkKind | null, pay: number, extraHours = 0, jobFrom: State['jobFrom'] = 'life') {
+  Object.assign(s, { status: 'working', kind, pay, extraHours, fourDay: false, remote: false, contract: undefined, jobYears: 0, jobFrom, leftForCare: false, monthsOut: 0, search: 'lost', benefit: 0 });
 }
 
 export function changeEmployer(run: Run, s: State) {
   const pay = s.pay * Math.max(0, 1 + quantile(run.ctx.numbers['act.raise.pay'], run.d('raisePay', s.i)) / 100);
-  newJob(s, s.kind, pay, quantile(run.ctx.numbers['act.raise.hours'], run.d('raiseHours', s.i)));
+  newJob(s, s.kind, pay, quantile(run.ctx.numbers['act.raise.hours'], run.d('raiseHours', s.i)), 'choice');
   s.lastMove = s.i;
 }
 
@@ -338,7 +338,7 @@ export function changeKind(run: Run, s: State) {
   const pay = s.pay * Math.max(0, 1 + quantile(run.ctx.numbers['act.switch.pay'], run.d('switchPay', s.i)) / 100);
   const level = payLevel(run, kind, next(s.i), run.c.gender);
   const { low, high } = run.ctx.numbers[`pay.${kind}`];
-  newJob(s, kind, Math.min(high * level, Math.max(low * level, pay)));
+  newJob(s, kind, Math.min(high * level, Math.max(low * level, pay)), 0, 'choice');
   s.trained = false;
   s.least = 1;
   s.lastMove = s.i;
@@ -370,9 +370,12 @@ export function goAbroad(run: Run, s: State) {
   if (!owns(s)) Object.assign(s, { tenure: 'rent', cheaper: false, ownRent: null });
   lookAgain(run, s);
   const found = (key: string) => run.d(key, s.i) < run.n('act.abroad.job') / 100;
-  if (s.status === 'out' && !s.stopped && found('abroadJob')) newJob(s, s.kind, s.pay);
-  if (s.partnerOut && found('partnerAbroadJob')) s.partnerOut = false;
+  if (s.status === 'out' && !s.stopped && found('abroadJob')) newJob(s, s.kind, s.pay, 0, 'choice');
+  if (s.partnerOut && found('partnerAbroadJob')) partnerStarts(s);
 }
+
+/** The partner has a new job. */
+export const partnerStarts = (s: State) => void Object.assign(s, { partnerOut: false, partnerMonthsOut: 0, partnerJobYears: 0, partnerContract: undefined });
 
 export function comeBack(run: Run, s: State) {
   s.oneOff += run.n('act.back.cost');
@@ -387,7 +390,7 @@ export function comeBack(run: Run, s: State) {
 const partnerInWork = (s: State) => s.partner && !s.partnerRetired && !s.partnerStopped && s.partnerPay > 0;
 
 function lookAgain(run: Run, s: State) {
-  Object.assign(s, { fourDay: false, remote: false, side: false, club: false, extraHours: 0, newJob: false, leftForCare: false });
+  Object.assign(s, { fourDay: false, remote: false, side: false, club: false, extraHours: 0, leftForCare: false });
   if (s.status === 'student') startWorkingLife(run, s);
   // No benefit is paid after a move, and the search starts anew.
   if (s.status === 'working' || (s.status === 'out' && !s.stopped)) Object.assign(s, { status: 'out', monthsOut: 0, search: 'new', benefit: 0 });
@@ -452,7 +455,7 @@ export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = d
     }
     case 'raise': {
       if (!lucky('jobChange', 'act.raise.works')) {
-        say(`You look for a better-paid job and find none this year; pay in your old job goes on${monthly(', now', now().own)}.`, 'act.raise.works');
+        // Told in step.ts, once it is known whether the old job goes on.
         return 'failed';
       }
       const old = now().own;
@@ -460,7 +463,7 @@ export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = d
       const pay = now().own;
       const by = pay - old;
       const beside = Math.abs(by) < 5 ? 'about what your old job would pay now' : `${eur(by)} ${by > 0 ? 'more' : 'less'} than your old job would pay now`;
-      say(`You move to a new employer, ${pay < 2.5 ? 'at about the pay of your old job' : `for ${about(pay)} a month, ${beside}`}.`, 'act.raise.works', 'act.raise.pay', 'act.raise.hours', 'act.raise.newJobRisk');
+      say(`You move to a new employer, ${pay < 2.5 ? 'at about the pay of your old job' : `for ${about(pay)} a month, ${beside}`}.`, 'act.raise.works', 'act.raise.pay', 'act.raise.hours', 'odds.loseJob.tenure.under1');
       return 'worked';
     }
     case 'fourday':

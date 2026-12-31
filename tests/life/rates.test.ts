@@ -8,7 +8,7 @@ import { FUTURE_IDS } from '../../src/data/schema';
 import { conceiveChance, lossChance } from '../../src/life/engine/chances';
 import { payGrowth } from '../../src/life/engine/growth';
 import { WORK_KINDS, type Character, type LifeContext } from '../../src/life/types';
-import { TEST_VALUES, flatContext, person, testContext } from './testNumbers';
+import { TEST_VALUES, flatContext, oldTenure, person, testContext } from './testNumbers';
 
 // These play thousands of lives: a busy machine needs longer than the usual 5 seconds.
 vi.setConfig({ testTimeout: 30_000 });
@@ -46,12 +46,12 @@ function rate(c: Character, ctx: LifeContext, ordinary: boolean, count: (before:
 
 describe('rates match the numbers put in', () => {
   it('job loss: the average, by age, and in public work', () => {
-    const lost = (b: State, a: State) => (b.status === 'working' && !b.newJob ? a.lostJob : null);
+    const lost = (b: State, a: State) => (b.status === 'working' && b.jobYears !== 0 ? a.lostJob : null);
     near(...rate(person({ age: 31 }), flatContext(), false, lost), riskOfPrivate / 100, 'private work');
     near(...rate(person({ age: 20 }), flatContext(), false, lost, 9), (riskOfPrivate * mid('jobLoss.under30')) / 100, 'under 30');
     near(...rate(person({ age: 50 }), flatContext(), false, lost, 10), (riskOfPrivate * mid('jobLoss.over50')) / 100, 'over 50');
     near(...rate(person({ work: 'education' }), flatContext(), false, lost), (mid('jobLoss.base') * mid('jobLoss.public')) / 100, 'public');
-    near(...rate(person({ age: 31 }), flatContext(), false, (b, a) => (b.newJob && b.status === 'working' ? a.lostJob : null)), (riskOfPrivate * mid('act.raise.newJobRisk')) / 100, 'new job');
+    near(...rate(person({ age: 31 }), flatContext(oldTenure([1.5, 2, 2.8])), false, (b, a) => (b.jobYears === 0 && b.status === 'working' ? a.lostJob : null)), (riskOfPrivate * 2) / 100, 'new job');
   });
 
   it('job loss rises with unemployment and machines as the numbers say', () => {
@@ -59,7 +59,7 @@ describe('rates match the numbers put in', () => {
     ctx.world.unemployment = ctx.world.unemployment.map((v, i) => (i > 0 ? v * 1.1 : v));
     ctx.world.tasksAutomated = ctx.world.tasksAutomated.map((v, i) => (i > 0 ? v + 10 : v));
     const p = (riskOfPrivate / 100) * (1 + mid('jobLoss.unemploymentPass') / 100) * (1 + (mid('jobLoss.aiPass') / 100) * ((mid('exposure.office') - averageExposure) / 100));
-    near(...rate(person({ age: 31 }), ctx, false, (b, a) => (b.status === 'working' && !b.newJob ? a.lostJob : null)), p, 'job loss');
+    near(...rate(person({ age: 31 }), ctx, false, (b, a) => (b.status === 'working' && b.jobYears !== 0 ? a.lostJob : null)), p, 'job loss');
   });
 
   it('over all kinds of work, job loss is the rate the city\'s unemployment implies, and pay grows as the city does', () => {
@@ -86,7 +86,7 @@ describe('rates match the numbers put in', () => {
 
   it('having work next year is the chance shown', () => {
     const ctx = flatContext({ 'jobLoss.base': 30, 'jobLoss.private': 1, 'illness.30to44': 0 });
-    const [hits, cases] = rate(person({ age: 31 }), ctx, false, (b, a) => (b.status === 'working' && !b.newJob ? a.status === 'working' : null), 10);
+    const [hits, cases] = rate(person({ age: 31 }), ctx, false, (b, a) => (b.status === 'working' && b.jobYears !== 0 ? a.status === 'working' : null), 10);
     const p = 0.3;
     const find = mid('jobFind.year') / 100;
     near(hits, cases, 1 - p * (-find / Math.log(1 - find)), 'work next year');

@@ -12,7 +12,7 @@ import type { LifeNumber } from '../../src/data/schema';
 import type { ActionId, LifeNumberId } from '../../src/life/numbers';
 import type { Character, Choices, CityWorld, LifeContext, YearRecord } from '../../src/life/types';
 import { oldWords } from './oldWords';
-import { TEST_VALUES } from './testNumbers';
+import { TEST_VALUES, oldTenure } from './testNumbers';
 
 type Three = [number, number, number];
 type Old = Omit<Character, 'parents'> & { parentsAlive?: 0 | 1 | 2 };
@@ -28,10 +28,10 @@ const made = read('version2.json') as {
 const { worlds } = read('version1.json') as { worlds: Record<FutureId, CityWorld> };
 
 const NOBODY: Partial<Record<LifeNumberId, Three>> = { 'ordinary.partnerUnder40': [0, 0, 0], 'ordinary.partnerOver40': [0, 0, 0], 'ordinary.partnerOver60': [0, 0, 0] };
-/** Version 2's numbers as they were, and today's test numbers for what is new. */
+/** Version 2's numbers as they were, and today's test numbers for what is new; years in a job count as they did then. */
 const contextOf = (f: FutureId, over: Partial<Record<LifeNumberId, Three>> = {}): LifeContext => ({
   numbers: Object.fromEntries(
-    Object.entries({ ...TEST_VALUES, ...made.numbers, ...over }).map(([id, [low, mid, high]]) => [id, { id, low, mid, high, confidence: 'speculative', assumption: 'a-life-test', note: 'Test value.' }]),
+    Object.entries({ ...TEST_VALUES, ...made.numbers, ...oldTenure(made.numbers['act.raise.newJobRisk']), ...over }).map(([id, [low, mid, high]]) => [id, { id, low, mid, high, confidence: 'speculative', assumption: 'a-life-test', note: 'Test value.' }]),
   ) as unknown as Record<LifeNumberId, LifeNumber>,
   dropped: new Set(),
   world: worlds[f],

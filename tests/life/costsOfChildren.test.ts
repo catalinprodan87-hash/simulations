@@ -156,7 +156,7 @@ describe('what grown children pay in', () => {
       for (const e of events) expect(e.text).not.toMatch(/about €0|than basic costs/);
     }
     const run = newRun(person(three), c, 'x', false);
-    expect(savingsAfter(run, 0, -1000, 0, 0, 12_000)).toEqual({ savings: -1000, short: 0, paidBack: 0, saved: 0, extras: 0, fromSavings: 0, borrowed: 1000 });
+    expect(savingsAfter(run, 0, -1000, 0, 0, 12_000)).toEqual({ savings: -1000, short: 0, paidBack: 0, saved: 0, extras: 0, fromSavings: 0, fromFamily: 0, borrowed: 1000, interest: 0 });
   });
   it('adds up in every life of every future', () => {
     for (let k = 0; k < 150; k++) {

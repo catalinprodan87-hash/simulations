@@ -27,7 +27,7 @@ import { liveTo } from '../../src/life/engine';
 import { LIFE_NUMBER_IDS } from '../../src/life/numbers';
 import type { Character, Choices, CityWorld, LifeContext, YearRecord } from '../../src/life/types';
 import { oldWords } from './oldWords';
-import { TEST_VALUES } from './testNumbers';
+import { TEST_VALUES, oldTenure } from './testNumbers';
 
 type Frozen = {
   numbers: Record<string, [number, number, number]>;
@@ -36,10 +36,11 @@ type Frozen = {
 };
 const v1 = JSON.parse(readFileSync('tests/life/version1.json', 'utf8')) as Frozen;
 
-/** The numbers of version 1 where it had them; what is new takes today's test values, but nobody in Titan travels longer than before. */
+/** The numbers of version 1 where it had them; what is new takes today's test values, but nobody in Titan travels longer than before, and years in a job count as they did then. */
+const then = oldTenure(v1.numbers['act.raise.newJobRisk']) as Record<string, [number, number, number]>;
 const numbers = Object.fromEntries(
   LIFE_NUMBER_IDS.map((id) => {
-    const [low, mid, high] = id === 'commute.titan' ? [0, 0, 0] : (v1.numbers[id === 'price.titan' ? 'home.price' : id] ?? TEST_VALUES[id]);
+    const [low, mid, high] = id === 'commute.titan' ? [0, 0, 0] : (then[id] ?? v1.numbers[id === 'price.titan' ? 'home.price' : id] ?? TEST_VALUES[id]);
     return [id, { id, low, mid, high, confidence: 'speculative', assumption: 'a-life-test', note: 'Test value.' } satisfies LifeNumber];
   }),
 ) as LifeContext['numbers'];

@@ -1,21 +1,22 @@
 /* The start of a life, and what one year of it looks like from outside. */
 import type { LifeView, Person } from '../types';
-import { helpShare, lossChance, workNextYear } from './chances';
-import { billsOf, careCost, childCost, familySize, freeHours, gainedHours, loanToday, moneyOf, ownedShare, owns, paidBack, priceIn, savedPart, usualShown, type Money } from './money';
+import { helpShare, lossChance, studyChance, workNextYear } from './chances';
+import { billsOf, careCost, childCost, familySize, freeHours, gainedHours, learn, loanToday, moneyOf, ownedShare, owns, paidBack, priceIn, savedPart, usualShown, type Money } from './money';
 import { luckyKind, payIn } from './growth';
 import {
-  CHILD_GROWN, OLDEST_PARENT, PARENTS, STAGES, billShown, childrenAtHome, homeWasParents, isKind, motherAge, retireAge, usualPartnerAge, yearOf, type Grown, type Kid, type Parents, type Run, type State, type Which,
+  CHILD_GROWN, OLDEST_PARENT, PARENTS, STAGES, billShown, childrenAtHome, higherOf, homeWasParents, isKind, motherAge, retireAge, usualPartnerAge, yearOf, type Grown, type Kid, type Parents, type Run, type State, type Which,
 } from './state';
 import { grownUp } from './people';
 
 export function start(run: Run): State {
   const { c } = run;
+  const told = c.start ?? {};
   const status = c.work === 'looking' ? 'out' : c.work === 'student' || c.work === 'retired' ? c.work : 'working';
   const kind = isKind(c.work) ? c.work : status === 'out' ? (c.lastWork ?? luckyKind(run, 'kind', 0)) : status === 'student' ? (c.lastWork ?? null) : null;
   const partnerAge = c.partner ? (c.partnerAge ?? usualPartnerAge(run, c.age)) : 0;
   // Numbered from the oldest to the youngest, as they came into the family; the list keeps the order of the answers.
   const order = c.children.map((_, k) => k).sort((a, b) => c.children[b] - c.children[a]);
-  const children = c.children.map((age, k): Kid => ({ n: order.indexOf(k) + 1, born: 0, age, ours: c.partner, ex: 0, owed: false, there: false }));
+  const children = c.children.map((age, k): Kid => ({ n: order.indexOf(k) + 1, born: 0, age, ours: c.partner, ex: 0, owed: false, there: false, theirs: c.partner ? told.partnerEducation : undefined, school: told.school?.[k] ?? undefined }));
   const s: State = {
     i: 0,
     age: c.age,
@@ -37,7 +38,10 @@ export function start(run: Run): State {
     search: 'lost',
     benefit: status === 'out' ? c.pay : 0,
     leftForCare: false,
-    newJob: false,
+    education: told.education,
+    contract: status === 'working' ? told.contract : undefined,
+    jobYears: status === 'working' ? (told.tenure ?? null) : null,
+    jobFrom: 'you',
     extraHours: 0,
     fourDay: false,
     remote: false,
@@ -49,7 +53,7 @@ export function start(run: Run): State {
     partnerN: c.partner ? 1 : 0,
     partnerFrom: 0,
     partnerAge,
-    partnerIll: false,
+    partnerIll: c.partner && told.partnerIll === true,
     partnerStopped: false,
     partnerPay: c.partner ? c.partnerPay : 0,
     partnerLeast: leastOf(run, c.partnerPay),
@@ -58,11 +62,19 @@ export function start(run: Run): State {
     partnerSearch: 'lost',
     partnerBenefit: 0,
     partnerRetired: c.partner && partnerAge >= retireAge(run, 'other', 0),
+    partnerEducation: c.partner ? told.partnerEducation : undefined,
+    partnerContract: c.partner ? told.partnerContract : undefined,
+    partnerJobYears: null,
+    partnerHealthTold: c.partner && told.partnerIll !== undefined,
+    coupleYears: c.partner ? (told.together ?? null) : null,
+    married: c.partner ? told.married : undefined,
+    closeness: c.partner ? told.closeness : undefined,
+    jobless: false,
     partnerYearsThere: 0,
     partnerPensionThere: 0,
     kids: children.filter((k) => k.age < CHILD_GROWN),
     away: [],
-    grown: children.filter((k) => k.age >= CHILD_GROWN).map((k): Grown => ({ ...grownUp(run, k, 0, 'withYou'), assumed: true })),
+    grown: children.filter((k) => k.age >= CHILD_GROWN).map((k): Grown => ({ ...grownUp(run, k, 0, 'withYou', studyChance(run, higherOf(told.education, k.theirs), k.school)), assumed: true })),
     children: c.children.length,
     place: c.place,
     tenure: c.home,
@@ -75,9 +87,13 @@ export function start(run: Run): State {
     size: 1,
     balance: 0,
     payment: 0,
-    savings: c.savings,
+    // What they owe is paid back with what they have saved first, as in every later year.
+    savings: c.savings - (told.debts ?? 0),
     plan: 'usual',
-    owing: c.savings < 0,
+    owing: c.savings - (told.debts ?? 0) < -5,
+    debts: told.debts === undefined ? undefined : 'no',
+    debtsFrom: 'you',
+    givenTo: false,
     short: false,
     ill: c.ill === true,
     sport: false,
@@ -100,6 +116,7 @@ export function start(run: Run): State {
   if (s.tenure === 'loan' || s.tenure === 'own') s.size = familySize(run, s);
   if (s.tenure === 'loan') Object.assign(s, loanToday(run, priceIn(run, s.place, s.size, 0), s.age, c.homePay));
   s.startFree = gainedHours(run, s, 0);
+  learn(run, s);
   return s;
 }
 
@@ -120,6 +137,13 @@ function parentsOf(run: Run): Parents {
 /** The share of the minimum wage that someone's pay today is, at most all of it: less than a full-time minimum stays less. */
 const leastOf = (run: Run, pay: number) => Math.min(1, pay / Math.max(1, run.n('pay.minimum')));
 
+/** Closeness to friends in 2026: in the middle of what is usual, or at its lower or upper end for someone who said whether they are often lonely. */
+const friendsStart = (run: Run) => {
+  const { low, mid, high } = run.ctx.numbers['friends.start'];
+  const lonely = run.c.start?.lonely;
+  return lonely === undefined ? mid : lonely === 'yes' ? low : high;
+};
+
 const level = (v: number) => Math.max(0, Math.min(100, v));
 
 function levels(run: Run, s: State, costs: number): LifeView['levels'] {
@@ -132,7 +156,7 @@ function levels(run: Run, s: State, costs: number): LifeView['levels'] {
     ),
     // The loss of the first years abroad fades.
     friends: level(
-      n('friends.start') +
+      friendsStart(run) +
         n('friends.perFreeHour') * (gainedHours(run, s, i) - s.startFree) +
         n('friends.lonelinessPass') * (w.loneliness[i] - w.loneliness[0]) +
         (s.abroad ? n('friends.abroad') * awayFade : 0) +

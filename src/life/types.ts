@@ -71,7 +71,7 @@ export type Life = { character: Character; seed: string; plans?: Partial<Record<
 /** The adults' own basic costs and the energy a month, by what they are for. */
 export type Bills = Record<'food' | 'home' | 'services' | 'clothes' | 'health' | 'culture' | 'building' | 'heating' | 'electricity' | 'gas', number>;
 
-/** Where the money of the twelve months before this year came from and went: income + fromSavings + borrowed + without = costs + oneOff + paidBack + saved + extras. */
+/** Where the money of the twelve months before this year came from and went: income + fromSavings + fromFamily + borrowed + without = costs + oneOff + paidBack + interest + saved + extras. */
 export type Flow = {
   income: number;
   /** Home, energy and all basic living costs. */
@@ -88,6 +88,8 @@ export type Flow = {
   fromFamily?: number;
   /** What they went without: basic costs that nobody paid. */
   without: number;
+  /** Interest on a debt that is as large as it can get: nobody lends it any more, so it is paid. Left out when none was; on the side the money went to. */
+  interest?: number;
 };
 
 /** At most one action a year, keyed by year. */
@@ -110,7 +112,7 @@ export type Person = {
   does?: 'small' | 'kindergarten' | 'school' | 'student' | 'working' | 'out' | 'retired' | 'home';
   /** Net a month, only for a partner. */
   pay?: number;
-  /** A partner who fell ill during this life, for long. Their health in 2026 is not asked. */
+  /** A partner with a long-lasting illness: since this life began, or in 2026 already when the reader said so. */
   ill?: true;
   /** A parent who needs daily help, and who gives it. */
   needsHelp?: 'you' | 'paid' | 'none';
@@ -235,7 +237,11 @@ export type LifeEvent = {
   refs: Ref[];
   /** Whom the sentence is about, besides the reader. */
   who?: PersonId[];
-  /** For something luck decided: how likely it was, and what made it so. */
+  /**
+   * For something luck decided: how likely it was, and what made it so. For work that was found or not found (`stillOut` too) it is the
+   * chance of finding it within a year. For something that happened to two
+   * at once: the chance of each when they are the same, else that it happens to both, as `who` says.
+   */
   why?: Why;
 };
 

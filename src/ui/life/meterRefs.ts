@@ -185,7 +185,8 @@ export function lastYearRefs(records: YearRecord[], c: Character): Traced {
       ...ids(flow.oneOff > 0 && once !== undefined && once in LIFE_NUMBERS, once as LifeNumberId),
       ...ids(flow.saved + flow.extras > 0, ...savedIds(records[records.length - 2].view.money.plan ?? 'usual')),
       ...ids(flow.fromSavings > 0, 'savings.realReturn'),
-      ...ids(flow.paidBack > 0, 'loan.maxShare', 'loan.debtRate'),
+      ...ids((flow.fromFamily ?? 0) > 0, 'support.given'),
+      ...ids(flow.paidBack > 0 || (flow.interest ?? 0) > 0, 'loan.maxShare', 'loan.debtRate'),
       ...ids(flow.borrowed > 0 || flow.without > 0, 'cost.leastShare', 'loan.debtLimit'),
     ],
   };

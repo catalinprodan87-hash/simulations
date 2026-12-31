@@ -3,12 +3,13 @@
  * parents, who may come to need daily help. (The partner's year is in step.ts, beside the reader's.)
  */
 import type { ActionId, LifeNumberId } from '../numbers';
-import type { PersonId } from '../types';
+import type { PersonId, Why } from '../types';
 import { quantile } from '../luck';
 import { eur, numbers } from '../words';
-import { abroadId, deathIds, helpNowId, needChance, parentRisks } from './chances';
+import { abroadId, deathIds, helpNowId, needStarts, parentDyingChance, studyChance } from './chances';
 import { careHoursId, childCostId, freeHours, kidCost, moneyOf, type Money } from './money';
-import { CHILD_GROWN, OLDEST, PARENTS, STAGES, STUDY_PAID_UNTIL, billShown, childrenAtHome, homeWasParents, ownAbroad, paidFor, studiesAway, toHelp, type Grown, type Kid, type Parent, type Parents, type Run, type Say, type State, type Which } from './state';
+import { CHILD_GROWN, PARENTS, STAGES, STUDY_PAID_UNTIL, billShown, childrenAtHome, higherOf, homeWasParents, ownAbroad, paidFor, studiesAway, toHelp, type Grown, type Kid, type Parent, type Parents, type Run, type Say, type State, type Which } from './state';
+import { because, newTrail, together, type Trail } from './why';
 
 /* ---------------------------------------------------------------- children */
 
@@ -29,13 +30,13 @@ const workId = (age: number, studied: boolean): LifeNumberId => (age < 25 && !st
 
 /**
  * What a child of 19 or over does. Studies last whole years; a child who was already older in 2026 studies when they went on to it at 19
- * and those years are not over.
+ * and those years are not over. `study`: how likely it was that they went on to it.
  */
-export function grownUp(run: Run, kid: Kid, i: number, lives: Grown['lives']): Grown {
-  const { d, n, ctx } = run;
+export function grownUp(run: Run, kid: Kid, i: number, lives: Grown['lives'], study: number): Grown {
+  const { d, ctx } = run;
   const until = CHILD_GROWN + Math.max(1, Math.round(quantile(ctx.numbers['grown.studyYears'], d(luckKey(kid.n, 'StudyYears'), i))));
   const luck = d(luckKey(kid.n, 'Work'), i);
-  const goes = d(luckKey(kid.n, 'Study'), i) < n('grown.study') / 100;
+  const goes = d(luckKey(kid.n, 'Study'), i) < study;
   const studied = goes && kid.age >= until;
   const does = goes && !studied ? 'student' : workOrNot(run, kid.age, studied, luck);
   const paid = does === 'student';
@@ -52,7 +53,7 @@ const HOW_MANY = ['', 'One', 'Two', 'Three', 'Four', 'Five'];
 const howMany = (n: number) => HOW_MANY[n]?.toLowerCase() ?? String(n);
 
 /** The same step of one child, or of two of the same age: told in one sentence, with what it does to the money together. */
-type Step = { kind: Parameters<Say>[0]; age: number; children: number[]; one: string; many: string; ending: string; refs: LifeNumberId[]; costs: number; maintenanceEnds: number; paidIn: boolean };
+type Step = { kind: Parameters<Say>[0]; age: number; children: number[]; one: string; many: string; ending: string; refs: LifeNumberId[]; costs: number; maintenanceEnds: number; paidIn: boolean; whys: Why[] };
 
 /** `all`: how many children there are; `ofAge`: how many of them have this age. */
 function stepText(step: Step, all: number, ofAge: number): string {
@@ -105,7 +106,7 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
 
   const steps: Step[] = [];
   /** One step in the life of one child, in words for one and for several, with what it does to the reader's costs. `ending`: said only where no amount says it. */
-  const tell = (kind: Step['kind'], child: Kid, [one, many]: readonly [string, string], refs: () => LifeNumberId[], change: () => void, ending = '', paidIn = false) => {
+  const tell = (kind: Step['kind'], child: Kid, [one, many]: readonly [string, string], refs: () => LifeNumberId[], change: () => void, ending = '', paidIn = false, why?: Why) => {
     if (!say) return change();
     const month = () => {
       const m = moneyOf(run, s, s.i);
@@ -114,7 +115,7 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
     const before = month();
     change();
     const now = month();
-    const step = { kind, age: child.age, children: [child.n], one, many, ending, refs: refs(), costs: now.costs - before.costs, maintenanceEnds: before.maintenance - now.maintenance, paidIn };
+    const step = { kind, age: child.age, children: [child.n], one, many, ending, refs: refs(), costs: now.costs - before.costs, maintenanceEnds: before.maintenance - now.maintenance, paidIn, whys: why ? [why] : [] };
     const same = steps.find((x) => x.kind === kind && x.age === step.age && x.one === one && x.ending === ending);
     if (!same) return void steps.push(step);
     same.children.push(child.n);
@@ -122,6 +123,7 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
     same.costs += step.costs;
     same.maintenanceEnds += step.maintenanceEnds;
     same.paidIn ||= paidIn;
+    same.whys.push(...step.whys);
   };
   /** A child who works at home and pays in more than they cost: it gets dearer when they leave. */
   const paysIn = (g: Grown) => g.lives === 'withYou' && g.does === 'working' && g.adds < 0;
@@ -167,7 +169,10 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
   for (const k of young) {
     if (k.age < CHILD_GROWN) continue;
     const withYou = s.kids.includes(k);
-    const next = grownUp(run, k, i, withYou ? 'withYou' : 'otherParent');
+    const trail = say && newTrail();
+    // The education of its parents counts, wherever they live now: the higher of the two.
+    const study = studyChance(run, higherOf(s.education, k.theirs), k.school, trail);
+    const next = grownUp(run, k, i, withYou ? 'withYou' : 'otherParent', study);
     const [kind, does, id] = (
       { student: ['childStudies', ['goes on to study', 'go on to study'], 'grown.study'], working: ['childWorks', ['starts work', 'start work'], workId(k.age, false)], out: ['childGrown', ['neither studies nor has paid work', 'neither study nor have paid work'], workId(k.age, false)] } as const
     )[next.does];
@@ -176,10 +181,10 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
       s.kids = s.kids.filter((x) => x !== k);
       s.away = s.away.filter((x) => x !== k);
       s.grown = [...s.grown, next];
-    });
+    }, '', false, next.does === 'student' ? because(trail, study) : undefined);
   }
   const ages = [...s.kids, ...s.away, ...s.grown].map((k) => k.age);
-  for (const step of steps) say!(step.kind, false, stepText(step, all, ages.filter((a) => a === step.age).length), numbers(...step.refs), step.children.map((n): PersonId => `child${n}`));
+  for (const step of steps) say!(step.kind, false, stepText(step, all, ages.filter((a) => a === step.age).length), numbers(...step.refs), step.children.map((n): PersonId => `child${n}`), together(step.whys, `${step.children.length} children of ${step.age} in Bucharest, all of whom go on to study`));
 }
 
 /* ---------------------------------------------------------------- parents */
@@ -195,7 +200,7 @@ const put = (s: State, who: Which, change: Partial<Parent>) => void (s.parents =
 export function giveCare(run: Run, s: State, who: Which): boolean {
   put(s, who, { given: 'you' });
   if (s.status !== 'working' || run.d(`${who}CareStopsWork`, s.i) >= run.n('act.care.stopsWork') / 100) return false;
-  Object.assign(s, { status: 'out', leftForCare: true, newJob: false, fourDay: false, remote: false, extraHours: 0, monthsOut: 0, search: 'new', benefit: 0 });
+  Object.assign(s, { status: 'out', leftForCare: true, fourDay: false, remote: false, extraHours: 0, monthsOut: 0, search: 'new', benefit: 0 });
   return true;
 }
 
@@ -268,18 +273,24 @@ export function parentsAge(run: Run, s: State, i: number, choice: ActionId | und
   const next: Parents = {};
   const gone: Which[] = [];
   /** Those who could start to need help this year, and how likely that was. */
-  const could: { who: Which; chance: number }[] = [];
+  const could: { who: Which; chance: number; trail?: Trail }[] = [];
+  const whys: Why[] = [];
   for (const who of PARENTS) {
     const p = s.parents[who];
     if (!p) continue;
     const g = GENDER[who];
-    const risks = parentRisks(run, g, p.age);
-    if (run.d(`${who}Death`, i) < (p.needs ? risks.needs : risks.others) || p.age + 1 >= OLDEST) {
+    const trail = say && newTrail();
+    const dies = parentDyingChance(run, g, p, trail);
+    if (run.d(`${who}Death`, i) < dies) {
       gone.push(who);
+      if (trail) whys.push(because(trail, dies)!);
       continue;
     }
     next[who] = { ...p, age: p.age + 1 };
-    if (!p.needs) could.push({ who, chance: needChance(run, g, p.age) });
+    if (!p.needs) {
+      const starts = say && newTrail();
+      could.push({ who, chance: needStarts(run, g, p.age, starts), trail: starts });
+    }
   }
   const starts = could.filter(({ who, chance }) => run.d(`${who}Help`, i) < chance).map(({ who }) => who);
   const { force } = run;
@@ -305,11 +316,15 @@ export function parentsAge(run: Run, s: State, i: number, choice: ActionId | und
       const age = before[who]!.age;
       return [deathIds(age)[who === 'mother' ? 0 : 1], 'help.dies', ...(run.c.parents?.[who] === 'unknown' ? [who === 'mother' ? 'parents.motherOlder' as const : 'parents.fatherOlder' as const] : [])];
     }));
-    say?.('parentDied', true, gone.length === 2 ? 'Your mother and your father die in the same year.' : `Your ${gone[0]} dies.`, refs, gone);
+    say?.('parentDied', true, gone.length === 2 ? 'Your mother and your father die in the same year.' : `Your ${gone[0]} dies.`, refs, gone, together(whys, 'a mother and a father of these ages, both in one year'));
     if (say && month && hadHelp.length > 0) helpEnds(run, s, hadHelp, month, say);
     if (month && alone && homeWasParents(run, s)) aloneThere(month.money, moneyOf(run, s, s.i), s, say);
   }
-  for (const who of starts) say?.('parentNeedsHelp', true, `Your ${who} needs help every day from now on.`, numbers(helpNowId(next[who]!.age), 'help.dies'), [who]);
+  const whyNeeds = (who: Which) => {
+    const { trail, chance } = could.find((c) => c.who === who)!;
+    return because(trail, chance);
+  };
+  for (const who of starts) say?.('parentNeedsHelp', true, `Your ${who} needs help every day from now on.`, numbers(helpNowId(next[who]!.age), 'help.dies'), [who], whyNeeds(who));
   if (run.ordinary) return;
   // A year after it began and nothing was chosen: said once.
   for (const who of PARENTS) {

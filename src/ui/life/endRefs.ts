@@ -47,7 +47,7 @@ export function hundredRefs(c: Character, n: LifeNumbers): Traced {
     ...list(works && kinds.some(isPublic), 'jobLoss.public'),
     ...list(works && kinds.some((k) => !isPublic(k)), 'jobLoss.private'),
     ...list(works, ...kinds.map((k) => `exposure.${k}` as const), 'jobLoss.aiPass', 'jobLoss.unemploymentPass'),
-    ...list(works, 'ordinary.jobChange', 'act.raise.newJobRisk', 'ordinary.course', 'act.course.jobLoss'),
+    ...list(works, 'ordinary.jobChange', 'odds.loseJob.tenure.under1', 'ordinary.course', 'act.course.jobLoss'),
     ...list(c.work === 'student', 'student.finishAge', 'jobFind.firstJob'),
     ...list(works, 'jobFind.year', 'jobFind.later'),
     ...list(works && over50, 'jobFind.over50'),

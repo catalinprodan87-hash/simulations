@@ -22,7 +22,7 @@ export function shortCosts(id: ActionId, view: LifeView, ctx: LifeContext): stri
       const pay = n('act.switch.pay');
       return `${pay < 0 ? `${percent(pay)} less pay, ` : 'a new job, '}less secure the first year`;
     }
-    case 'raise': return `job loss ${plain(n('act.raise.newJobRisk'))} times as likely at first`;
+    case 'raise': return 'less secure at first';
     case 'fourday': return `about ${eur(view.work.pay / 5)} of pay a month`;
     case 'remote': return 'less contact with people at work';
     case 'buy': {

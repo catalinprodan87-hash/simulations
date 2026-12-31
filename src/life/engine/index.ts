@@ -221,3 +221,4 @@ function meanChange(m: Matter, without: LifeView[], withIt: LifeView[]): number 
 }
 
 export { andIf, whyNotIf } from './andIf';
+export { oddsNow, type Odds } from './oddsNow';

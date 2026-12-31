@@ -1,11 +1,17 @@
 /* How likely the things nobody chooses are, for this person in the year from i to i + 1. All are shares from 0 to 1. */
 import type { LifeNumberId } from '../numbers';
+import type { Education, LevelOf, Start } from '../factors';
+import { chanceOf, type Known } from '../odds';
 import { WORK_KINDS, type Gender, type LifeContext, type WorkKind } from '../types';
+import { city, numbers } from '../words';
 import { next, passOn } from './money';
-import { byGender, coupleAge, motherAge, waitsForCare, type Run, type Search, type State } from './state';
+import { OLDEST, byGender, coupleAge, motherAge, tenureOf, togetherOf, waitsForCare, type Run, type Search, type State } from './state';
+import { oddsOf, ofPartner, ofReader, schooling, stepped, usually, withKnown, type Trail } from './why';
 
 const PUBLIC: readonly WorkKind[] = ['public', 'education', 'care'];
-const clamp = (p: number, max = 0.98) => Math.max(0, Math.min(max, p));
+/** Nothing but dying and going on to study is ever sure: the most of 100 that luck can bring. */
+const MOST = 0.98;
+const clamp = (p: number, max = MOST) => Math.max(0, Math.min(max, p));
 
 /**
  * How far the exposure of a kind of work is from the average of all kinds, as a share. The city's unemployment and growth already
@@ -28,36 +34,51 @@ const exposures = new WeakMap<LifeContext['numbers'], Record<WorkKind, number>>(
 const machines = (run: Run, i: number, kind: WorkKind) =>
   Math.max(0.01, 1 + (run.n('jobLoss.aiPass') / 100) * extraExposure(run, kind) * ((run.w.tasksAutomated[i] - run.w.tasksAutomated[0]) / 10));
 
-const ageRisk = (run: Run, age: number) => (age < 30 ? run.n('jobLoss.under30') : age >= 50 ? run.n('jobLoss.over50') : 1);
+const ageRiskId = (age: number): LifeNumberId | null => (age < 30 ? 'jobLoss.under30' : age >= 50 ? 'jobLoss.over50' : null);
+/** Losing a job at this age: the usual rate, before anything else is known. */
+function usualLoss(run: Run, age: number, why: Trail | undefined): number {
+  const id = ageRiskId(age);
+  const usual = (run.n('jobLoss.base') / 100) * (id ? run.n(id) : 1);
+  if (why) usually(why, usual, `employees ${age < 30 ? 'under 30' : age < 50 ? 'of 30 to 49' : 'of 50 and over'}`, numbers('jobLoss.base', ...(id ? [id] : [])));
+  return usual;
+}
+const UNEMPLOYMENT = 'unemployment this year';
 
-/** Losing the job in the coming year. */
-export function lossChance(run: Run, s: State): number {
+/** Losing the job in the coming year. `why`: filled with the steps to it, as in all chances below. */
+export function lossChance(run: Run, s: State, why?: Trail): number {
   if (s.status !== 'working' || !s.kind) return 0;
   const to = next(s.i);
-  return clamp(
-    (run.n('jobLoss.base') / 100) *
-      ageRisk(run, s.age) *
-      run.n(PUBLIC.includes(s.kind) ? 'jobLoss.public' : 'jobLoss.private') *
-      passOn(run.w.unemployment, to, run.n('jobLoss.unemploymentPass')) *
-      machines(run, to, s.kind) *
-      (s.trained ? Math.max(0, 1 + run.n('act.course.jobLoss') / 100) : 1) *
-      (s.newJob ? run.n('act.raise.newJobRisk', 1) : 1),
-  );
+  const isPublic = PUBLIC.includes(s.kind);
+  const usual = usualLoss(run, s.age, why);
+  const sector = run.n(isPublic ? 'jobLoss.public' : 'jobLoss.private');
+  if (why) stepped(why, `work ${isPublic ? 'in' : 'outside'} public administration, education or health`, sector, s.kind === run.c.work ? 'you' : 'life', numbers(isPublic ? 'jobLoss.public' : 'jobLoss.private'));
+  const course = s.trained ? Math.max(0, 1 + run.n('act.course.jobLoss') / 100) : 1;
+  const unemployment = passOn(run.w.unemployment, to, run.n('jobLoss.unemploymentPass'));
+  const tasks = machines(run, to, s.kind);
+  const known: Known = { age: s.age, education: s.education, contract: s.contract, tenure: tenureOf(s.jobYears) };
+  const chance = oddsOf(run, 'loseJob', known, usual * sector * unemployment * tasks * course, MOST, why, why && ofReader(run, s));
+  if (why) {
+    stepped(why, 'a finished course in digital skills', course, 'choice', numbers('act.course.jobLoss'));
+    stepped(why, UNEMPLOYMENT, unemployment, 'world', [...numbers('jobLoss.unemploymentPass'), ...city('unemployment')]);
+    stepped(why, 'what machines do in this kind of work', tasks, 'world', [...numbers(`exposure.${s.kind}`, 'jobLoss.aiPass'), ...city('tasksAutomatedShare')]);
+  }
+  return chance;
 }
 
 /** The same for a partner, whose kind of work we don't know: no extra effect of machines. */
-export const partnerLossChance = (run: Run, s: State): number =>
-  !s.partner || s.partnerOut || s.partnerRetired || s.partnerStopped || s.partnerPay <= 0
-    ? 0
-    : clamp(
-        (run.n('jobLoss.base') / 100) *
-          ageRisk(run, s.partnerAge) *
-          passOn(run.w.unemployment, next(s.i), run.n('jobLoss.unemploymentPass')),
-      );
+export function partnerLossChance(run: Run, s: State, why?: Trail): number {
+  if (!s.partner || s.partnerOut || s.partnerRetired || s.partnerStopped || s.partnerPay <= 0) return 0;
+  const usual = usualLoss(run, s.partnerAge, why);
+  const unemployment = passOn(run.w.unemployment, next(s.i), run.n('jobLoss.unemploymentPass'));
+  const known: Known = { age: s.partnerAge, education: s.partnerEducation, contract: s.partnerContract, tenure: tenureOf(s.partnerJobYears) };
+  const chance = oddsOf(run, 'loseJob', known, usual * unemployment, MOST, why, ofPartner);
+  if (why) stepped(why, UNEMPLOYMENT, unemployment, 'world', [...numbers('jobLoss.unemploymentPass'), ...city('unemployment')]);
+  return chance;
+}
 
-type Seeker = Pick<State, 'i' | 'age' | 'stopped' | 'monthsOut' | 'search'>;
+type Seeker = Pick<State, 'i' | 'age' | 'stopped' | 'monthsOut' | 'search' | 'education'>;
 /** The partner's search, in the same shape. */
-export const partnerSeeks = (s: State): Seeker => ({ i: s.i, age: s.partnerAge, stopped: false, monthsOut: s.partnerMonthsOut, search: s.partnerSearch });
+export const partnerSeeks = (s: State): Seeker => ({ i: s.i, age: s.partnerAge, stopped: false, monthsOut: s.partnerMonthsOut, search: s.partnerSearch, education: s.partnerEducation });
 
 /** Which number says how likely it is to find work now. */
 export const findId = (s: { monthsOut: number; search: Search }): LifeNumberId =>
@@ -67,16 +88,27 @@ export const findId = (s: { monthsOut: number; search: Search }): LifeNumberId =
  * Finding work in the coming year: the chance, and when it happens (in years) given their luck v. The chance is the same in every
  * week of the first year without work, and another one in every week after it.
  */
-export function finding(run: Run, s: Seeker): { chance: number; wait: (v: number) => number } {
+export function finding(run: Run, s: Seeker, why?: Trail): { chance: number; wait: (v: number) => number } {
   if (s.stopped) return { chance: 0, wait: () => Infinity };
-  const effects = (s.age >= 50 ? run.n('jobFind.over50') : 1) * passOn(run.w.unemployment, next(s.i), -run.n('jobFind.unemploymentPass'));
-  const pace = (id: LifeNumberId) => -Math.log(1 - clamp((run.n(id) / 100) * effects));
-  const first = pace(findId(s));
-  const later = pace('jobFind.later');
+  const aged = s.age >= 50 ? run.n('jobFind.over50') : 1;
+  const unemployment = passOn(run.w.unemployment, next(s.i), -run.n('jobFind.unemploymentPass'));
   /** The part of the coming year at the first pace. */
   const part = Math.max(0, Math.min(1, 1 - s.monthsOut / 12));
+  const paces = (known: Known, effects: number) => {
+    const of = (id: LifeNumberId) => -Math.log(1 - chanceOf(run.ctx.numbers, 'findJob', known, (run.n(id) / 100) * effects, MOST));
+    return [of(findId(s)), of('jobFind.later')] as const;
+  };
+  const within = ([first, later]: readonly [number, number]) => 1 - Math.exp(-first * part - later * (1 - part));
+  const known: Known = { age: s.age, education: s.education };
+  const [first, later] = paces(known, aged * unemployment);
+  if (why) {
+    // An effect works on the pace of each part of the year, so a step is what it makes of the chance of the whole year.
+    usually(why, within(paces({ age: s.age }, aged)), seekers(s), numbers(findId(s), ...(part < 1 && s.monthsOut < 12 ? (['jobFind.later'] as const) : []), ...(s.age >= 50 ? (['jobFind.over50'] as const) : [])));
+    const before = withKnown(run, 'findJob', known, (k) => within(paces(k, aged)), why, schooling(run, s.education));
+    if (before > 0) stepped(why, UNEMPLOYMENT, within([first, later]) / before, 'world', [...numbers('jobFind.unemploymentPass'), ...city('unemployment')]);
+  }
   return {
-    chance: 1 - Math.exp(-first * part - later * (1 - part)),
+    chance: within([first, later]),
     wait: (v) => {
       const needed = -Math.log(1 - v);
       if (needed <= first * part) return first > 0 ? needed / first : 0;
@@ -84,6 +116,10 @@ export function finding(run: Run, s: Seeker): { chance: number; wait: (v: number
     },
   };
 }
+const seekers = (s: Seeker) => {
+  const of = s.age >= 50 ? ' of 50 and over' : '';
+  return s.monthsOut >= 12 ? `people${of} out of work for a year or more` : s.search === 'first' ? `new graduates${of}` : `people${of} who lost a job`;
+};
 
 /** Chance (%) of having work a year from now; none for someone who looks for none while they help a parent. A job can be lost at any moment of the year and a new one found before its end. */
 export function workNextYear(run: Run, s: State): number | null {
@@ -94,6 +130,7 @@ export function workNextYear(run: Run, s: State): number | null {
   return 100 * (1 - lossChance(run, s) * (1 - again));
 }
 
+const PEOPLE: Record<Gender, string> = { woman: 'women', man: 'men', other: 'people' };
 const byAge = <T extends string>(age: number, bands: readonly [number, T][]): T => bands.find(([below]) => age < below)![1];
 
 export const illnessId = (age: number): LifeNumberId =>
@@ -108,15 +145,50 @@ function illnessRate(run: Pick<Run, 'n'>, g: Gender, age: number): number {
 
 const airRisk = (run: Run, i: number) => (1 + run.n('illness.airPass') / 100) ** ((run.w.pm25[next(i)] - run.w.pm25[0]) / 5);
 
-export function illnessChance(run: Run, s: State): number {
+const AIR = 'fine dust in the air this year';
+const airRefs = () => [...numbers('illness.airPass'), ...city('airQualityPm25')];
+const usualIllness = (run: Run, g: Gender, age: number, why: Trail | undefined): number => {
+  const usual = illnessRate(run, g, age);
+  if (why) usually(why, usual, `${PEOPLE[g]} ${byAge(age, [[30, 'under 30'], [45, 'of 30 to 44'], [60, 'of 45 to 59'], [Infinity, 'of 60 and over']])}`, numbers(illnessId(age), ...(g === 'other' ? [] : (['illness.women'] as const))));
+  return usual;
+};
+
+/** What the reader said of their health and habits. Whether they feel lonely stays as they told it: closeness to friends in this life has a scale of its own. */
+const healthOf = ({ c }: Run, s: State): Known => {
+  const { smoking, alcohol, sport, sleep, mood, childhood, lonely } = c.start ?? NOTHING;
+  return { age: s.age, gender: c.gender, education: s.education, smoking, alcohol, sport: sport ?? (s.sport ? 'little' : undefined), sleep, mood, childhood, lonely, debts: s.debts };
+};
+const NOTHING: Start = {};
+
+/**
+ * Sport that began in this life counts by what studies call its effect, not by the whole difference between people who exercise and
+ * others: the answer of 2026 stays what it was. Who exercises already is not offered it, and who did not say but begins with it did not
+ * exercise before, so nobody has both.
+ */
+export function illnessChance(run: Run, s: State, why?: Trail): number {
   if (s.ill) return 0;
+  const usual = usualIllness(run, run.c.gender, s.age, why);
+  const sport = s.sport ? Math.max(0, 1 + run.n('act.sport.illness') / 100) : 1;
+  const check = s.checked ? Math.max(0, 1 + run.n('act.check.illness') / 100) : 1;
   const air = airRisk(run, s.i);
-  const habits = (s.sport ? Math.max(0, 1 + run.n('act.sport.illness') / 100) : 1) * (s.checked ? Math.max(0, 1 + run.n('act.check.illness') / 100) : 1);
-  return clamp(illnessRate(run, run.c.gender, s.age) * air * habits);
+  const chance = oddsOf(run, 'ill', healthOf(run, s), usual * air * sport * check, MOST, why, why && ofReader(run, s));
+  if (why) {
+    stepped(why, 'running or exercising twice a week', sport, 'choice', numbers('act.sport.illness'));
+    stepped(why, 'a full health check', check, 'choice', numbers('act.check.illness'));
+    stepped(why, AIR, air, 'world', airRefs());
+  }
+  return chance;
 }
 
 /** The same for the partner, whose gender and habits are not known. */
-export const partnerIllnessChance = (run: Run, s: State): number => (s.partner && !s.partnerIll ? clamp(illnessRate(run, 'other', s.partnerAge) * airRisk(run, s.i)) : 0);
+export function partnerIllnessChance(run: Run, s: State, why?: Trail): number {
+  if (!s.partner || s.partnerIll) return 0;
+  const usual = usualIllness(run, 'other', s.partnerAge, why);
+  const air = airRisk(run, s.i);
+  const chance = oddsOf(run, 'ill', { age: s.partnerAge, education: s.partnerEducation }, usual * air, MOST, why);
+  if (why) stepped(why, AIR, air, 'world', airRefs());
+  return chance;
+}
 
 type DeathBand = '18to29' | '30to44' | '45to59' | '60to69' | '70to79' | '80plus' | '90plus';
 const deathBand = (age: number): DeathBand =>
@@ -188,8 +260,32 @@ function split(all: number, p: number, k: number): [first: number, second: numbe
  */
 export function dyingChance(run: Run, s: State): number {
   const risks = deathRisks(run, run.c.gender, s.age);
-  return run.c.ill === undefined ? risks.all : s.ill ? risks.ill : risks.well;
+  const usual = run.c.ill === undefined ? risks.all : s.ill ? risks.ill : risks.well;
+  return chanceOf(run.ctx.numbers, 'die', healthOf(run, s), usual);
 }
+
+/** The same for the partner, of whom only schooling is asked, and for the partner of 2026 whether they are ill. Nobody in the model lives past `OLDEST`. */
+export function partnerDyingChance(run: Run, s: State, why?: Trail): number {
+  const age = s.partnerAge;
+  if (age + 1 >= OLDEST) return atTheEnd(age, why);
+  const all = deathChance(run, 'other', age);
+  if (why) usualDeath(why, 'other', age, all);
+  let health = 1;
+  if (s.partnerHealthTold && all > 0) {
+    health = deathRisks(run, 'other', age)[s.partnerIll ? 'ill' : 'well'] / all;
+    if (why) stepped(why, s.partnerIll ? 'a long-lasting illness' : 'no long-lasting illness', health, s.partnerIll && !run.c.start?.partnerIll ? 'life' : 'you', numbers(...illDeathIds(age)));
+  }
+  return oddsOf(run, 'die', { age, education: s.partnerEducation }, all * health, 1, why);
+}
+
+const DEATH_AGES: Record<DeathBand, string> = { '18to29': '18 to 29', '30to44': '30 to 44', '45to59': '45 to 59', '60to69': '60 to 69', '70to79': '70 to 79', '80plus': '80 to 89', '90plus': '90 and over' };
+/** No luck any more, but where the model stops. */
+function atTheEnd(age: number, why: Trail | undefined): number {
+  if (why) usually(why, 1, `people of ${age}, because no life here goes on past ${OLDEST - 1}`, numbers(...deathIds(age)));
+  return 1;
+}
+const usualDeath = (why: Trail, g: Gender, age: number, all: number) =>
+  usually(why, all, `${PEOPLE[g]} of ${DEATH_AGES[deathBand(age)]}`, numbers(...deathIds(age).filter((_, k) => g === 'other' || (g === 'woman') === (k === 0))));
 
 /** The three published shares of people who need daily help, each at the average age of the people it is about. */
 const HELP_POINTS = [
@@ -229,6 +325,18 @@ export const parentRisks = byGenderAndAge((run, g, age): { all: number; others: 
   return { all, others, needs };
 });
 
+/** A parent's risk of dying in the coming year, by whether they need daily help. */
+export function parentDyingChance(run: Run, g: 'woman' | 'man', { age, needs }: { age: number; needs: boolean }, why?: Trail): number {
+  if (age + 1 >= OLDEST) return atTheEnd(age, why);
+  const risks = parentRisks(run, g, age);
+  const own = needs ? risks.needs : risks.others;
+  if (why) {
+    usualDeath(why, g, age, risks.all);
+    if (risks.all > 0) stepped(why, needs ? 'needs help every day' : 'needs no daily help', own / risks.all, 'life', numbers('help.dies', helpNowId(age)));
+  }
+  return own;
+}
+
 /**
  * Starting to need daily help within a year, for someone who did not need it and lives on. No yearly rate is published. This is the one
  * that turns the share at this age into the share a year older, after more of those who need help than of the others have died. It is a
@@ -241,16 +349,48 @@ export const needChance = byGenderAndAge((run, g, age): number => {
   return left <= 0 ? 0 : clamp((then * (1 - all) - now * (1 - needs)) / left);
 });
 
+/** The same for one parent, with what it rests on. */
+export function needStarts(run: Run, g: 'woman' | 'man', age: number, why?: Trail): number {
+  const chance = needChance(run, g, age);
+  if (why) usually(why, chance, `${PEOPLE[g]} of ${age} who do not need daily help yet`, numbers(helpNowId(age), 'help.dies'));
+  return chance;
+}
+
 export const separationId = (age: number): LifeNumberId => (age < 40 ? 'separation.under40' : 'separation.over40');
-/** The number is per couple, with divorces placed by the ages of women and men together: the couple's average age counts. */
-export const separationChance = (run: Run, s: State) => (s.partner ? clamp(run.n(separationId(coupleAge(s))) / 100) : 0);
+/**
+ * The number is per couple, with divorces placed by the ages of women and men together: the couple's average age counts. Of the two
+ * educations the reader's counts, as in the table; work and debts are those of both, as they were when the year began.
+ */
+export function separationChance(run: Run, s: State, why?: Trail): number {
+  if (!s.partner) return 0;
+  const age = coupleAge(s);
+  const usual = run.n(separationId(age)) / 100;
+  if (why) usually(why, usual, `couples whose average age is ${age < 40 ? 'under 40' : '40 or more'}`, numbers(separationId(age)));
+  const known: Known = { age: s.age, education: s.education, married: s.married, together: togetherOf(s.coupleYears), closeness: s.closeness, jobless: s.jobless ? 'yes' : 'no', debts: s.debts };
+  return oddsOf(run, 'separate', known, usual, MOST, why, why && ofReader(run, s));
+}
+
+/** Our assumption: the rate is that of all people of 19, whose parents are mostly 35 to 54, so it is the schooling of that age that theirs is compared with. */
+const PARENT_AGE = 45;
+/** Going on to study at 19: `education` is that of the parents. */
+export function studyChance(run: Run, education: Education | undefined, school: LevelOf<'school'> | undefined, why?: Trail): number {
+  const usual = run.n('grown.study') / 100;
+  if (why) usually(why, usual, 'people of 19 in Bucharest', numbers('grown.study'));
+  return oddsOf(run, 'study', { age: PARENT_AGE, education, school }, usual, 1, why, schooling(run, education));
+}
 
 const womanBand = (age: number) => (age < 30 ? 'under30' : age < 35 ? '30to34' : age < 40 ? '35to39' : '40to44');
 export const conceiveId = (age: number): LifeNumberId => `conceive.${womanBand(age)}`;
 /** Rule: no births from this age of the mother on; the numbers end there. */
 export const LAST_BIRTH = 45;
 /** Having a child within a year when a couple tries, by the age of the mother. */
-export const conceiveChance = (run: Run, s: State) => (s.partner && motherAge(run, s) < LAST_BIRTH ? clamp(run.n(conceiveId(motherAge(run, s))) / 100) : 0);
+export function conceiveChance(run: Run, s: State, why?: Trail): number {
+  const age = motherAge(run, s);
+  if (!s.partner || age >= LAST_BIRTH) return 0;
+  const chance = clamp(run.n(conceiveId(age)) / 100);
+  if (why) usually(why, chance, `couples who try, with a mother ${age < 30 ? 'under 30' : `of ${age < 35 ? '30 to 34' : age < 40 ? '35 to 39' : '40 to 44'}`}`, numbers(conceiveId(age)));
+  return chance;
+}
 
 const BIRTHS: Record<ReturnType<typeof womanBand>, LifeNumberId> = {
   under30: 'ordinary.birthUnder30', '30to34': 'ordinary.birth30to34', '35to39': 'ordinary.birth35to39', '40to44': 'ordinary.birth40to44',
@@ -268,4 +408,9 @@ export const ordinaryBirth = (run: Run, s: State) =>
 export const partnerId = (age: number): LifeNumberId => (age < 40 ? 'ordinary.partnerUnder40' : age < 60 ? 'ordinary.partnerOver40' : 'ordinary.partnerOver60');
 export const abroadId = (age: number): LifeNumberId => (age < 40 ? 'ordinary.abroadUnder40' : age < 60 ? 'ordinary.abroadOver40' : 'ordinary.abroadOver60');
 /** A single person starting to live with a partner: chance, like separation, for the reader as for the 100 lives. */
-export const partnerChance = (run: Run, s: State) => (s.partner ? 0 : clamp(run.n(partnerId(s.age)) / 100));
+export function partnerChance(run: Run, s: State, why?: Trail): number {
+  if (s.partner) return 0;
+  const chance = clamp(run.n(partnerId(s.age)) / 100);
+  if (why) usually(why, chance, `people without a partner ${s.age < 40 ? 'under 40' : s.age < 60 ? 'of 40 to 59' : 'of 60 and over'}`, numbers(partnerId(s.age)));
+  return chance;
+}

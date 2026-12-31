@@ -5,9 +5,10 @@
  * out from it (see money.ts), so leaving any of them brings back the right amount.
  */
 import { FIRST_YEAR, YEARS, type Year } from '../../data/years';
+import { EDUCATIONS, type Education, type LevelOf } from '../factors';
 import { luckOf, quantile } from '../luck';
 import { LIFE_NUMBERS, type HomeSpot, type LifeNumberId, type PlaceId } from '../numbers';
-import { WORK_KINDS, type Character, type CityWorld, type EventKind, type Gender, type Flow, type IfEvent, type LifeContext, type LifeEvent, type PersonId, type Ref, type SavePlan, type Tenure, type WorkKind } from '../types';
+import { WORK_KINDS, type Character, type CityWorld, type EventKind, type Gender, type Flow, type IfEvent, type LifeContext, type LifeEvent, type PersonId, type Ref, type SavePlan, type Tenure, type Why, type WorkKind } from '../types';
 
 export const LAST = YEARS.length - 1;
 export const yearOf = (i: number): Year => FIRST_YEAR + i;
@@ -42,8 +43,10 @@ export const REMOTE_KINDS: readonly WorkKind[] = ['office', 'tech', 'public', 'e
  * `ex`: pay of the other parent when they live apart and pay maintenance for this child, else 0. `owed`: the reader pays it for them.
  * `ours`: shared with today's partner.
  * `there`: lives abroad while not in the reader's home.
+ * `theirs`: the education of their other parent, and `school` how they do at school, where the reader told; a partner who leaves changes
+ * neither.
  */
-export type Kid = { n: number; born: number; age: number; ours: boolean; ex: number; owed: boolean; there: boolean };
+export type Kid = { n: number; born: number; age: number; ours: boolean; ex: number; owed: boolean; there: boolean; theirs?: Education; school?: LevelOf<'school'> };
 
 /**
  * A child of 19 or over. `until`: the age at which their studies end. `studied`: they have ended them. `luck`: compared with the share who
@@ -95,8 +98,13 @@ export type State = {
   benefit: number;
   /** They left their job to help a parent, and look for no other while they do. */
   leftForCare: boolean;
-  /** First year with a new employer. */
-  newJob: boolean;
+  /** What the reader said, or a degree from the end of their studies; left out while nobody knows. */
+  education?: Education;
+  /** Of today's job, as the reader told: nobody knows it of a job that began in this life. */
+  contract?: LevelOf<'contract'>;
+  /** Whole years in today's job, null while nobody knows; and where that comes from. */
+  jobYears: number | null;
+  jobFrom: 'you' | 'life' | 'choice';
   extraHours: number;
   fourDay: boolean;
   remote: boolean;
@@ -121,6 +129,18 @@ export type State = {
   partnerSearch: Search;
   partnerBenefit: number;
   partnerRetired: boolean;
+  /** The same as for the reader; all of it leaves with a partner, and a new one is unknown. */
+  partnerEducation?: Education;
+  partnerContract?: LevelOf<'contract'>;
+  partnerJobYears: number | null;
+  /** Whether the reader told us of today's partner if they are ill. */
+  partnerHealthTold: boolean;
+  /** Whole years living with today's partner, null while nobody knows. */
+  coupleYears: number | null;
+  married?: LevelOf<'married'>;
+  closeness?: LevelOf<'closeness'>;
+  /** One of the couple is out of work and looks for it, at the start of the year. */
+  jobless: boolean;
   /** The same for today's partner. */
   partnerYearsThere: number;
   partnerPensionThere: number;
@@ -160,6 +180,11 @@ export type State = {
   /** The money of the year just lived, only where somebody reads it. */
   flow?: Flow;
   owing: boolean;
+  /** Debts they struggle with (see `struggles` in money.ts), at the start of the year; left out while nobody knows. And where that comes from. */
+  debts?: LevelOf<'debts'>;
+  debtsFrom: 'you' | 'life';
+  /** Family or friends gave money in the year just lived. */
+  givenTo: boolean;
   /** No money left: living on less than the basic costs. */
   short: boolean;
   ill: boolean;
@@ -290,7 +315,13 @@ export const isKind = (work: string | undefined): work is WorkKind => (WORK_KIND
 
 export type Events = LifeEvent[] | undefined;
 /** Adds a sentence for the reader; left out where nobody reads (the 100 lives). */
-export type Say = (kind: EventKind, turning: boolean, text: string, refs: Ref[], who?: PersonId[]) => void;
+export type Say = (kind: EventKind, turning: boolean, text: string, refs: Ref[], who?: PersonId[], why?: Why) => void;
+
+/** The level of factors.ts for whole years in a job, and for years together. */
+export const tenureOf = (years: number | null): LevelOf<'tenure'> | undefined => (years === null ? undefined : years < 1 ? 'under1' : years < 5 ? '1to4' : '5plus');
+export const togetherOf = (years: number | null): LevelOf<'together'> | undefined => (years === null ? undefined : years < 5 ? 'under5' : years < 15 ? '5to14' : '15plus');
+/** The higher education of two parents; where only one is known, that one. */
+export const higherOf = (a: Education | undefined, b: Education | undefined): Education | undefined => EDUCATIONS.find((e) => e === a || e === b);
 
 /** The usual age of a partner: in a couple the man is `partner.olderMan` years older, on average. For another gender: the same age. */
 export function usualPartnerAge(run: Pick<Run, 'n' | 'c'>, age: number): number {
