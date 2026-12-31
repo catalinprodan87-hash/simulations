@@ -2630,7 +2630,7 @@
       "confidence": "estimate",
       "source": "eurostat-census-education-2021",
       "assumption": "a-life-odds-education",
-      "note": "Bucharest-Ilfov, census 2021: 22.0% at 55 and over, 17.2% at 55 to 74 (source eurostat-census-education-2021). People with a job at that age have it less often, 9.2%, so for losing a job the group of 55 and over is taken a little too close to those with few classes."
+      "note": "Bucharest-Ilfov, census 2021: 22.0% at 55 and over, 17.2% at 55 to 74 (source eurostat-census-education-2021). People with a job at that age have it less often, 9.2%: they have shares of their own, which count for losing a job."
     },
     {
       "id": "share.contract.temporary.high",
@@ -2970,7 +2970,7 @@
       "confidence": "estimate",
       "source": "eurostat-left-out-ro-2022",
       "assumption": "a-life-odds-lonely-share",
-      "note": "People with a university degree. How many Romanians are often lonely by education is not published. The gradient is that of people who feel left out of society, Romania 2022: 9.9% with little schooling, 5.8% in the middle, 4.0% with a degree, 6.6% in all (source eurostat-left-out-ro-2022). The level: about 10% lonely most or all of the time, between 6.2% for Europe in a large official survey in 2022, where Romania is among the highest for \"some of the time\" (source eusilc-2022-modules), and 14 to 16% for Romania in an online survey the same year, read from a map (source jrc-loneliness-map-2022). In 2016 it was over 10% (source eqls-loneliness-2019). So 10 / 6.6 times the gradient. Low: the gradient itself. High: 15% in all."
+      "note": "People with a university degree. How many Romanians are often lonely by education is not published. The gradient is that of people who feel left out of society, Romania 2022: 9.9% with little schooling, 5.8% in the middle, 4.0% with a degree, 6.6% in all (source eurostat-left-out-ro-2022). The level: about 10% lonely most or all of the time, between 6.2% for Europe in a large official survey in 2022, where Romania is among the highest for \"some of the time\" (source eusilc-2022-modules), and 14 to 16% for Romania in an online survey the same year, read from a map (source jrc-loneliness-map-2022). In 2016 it was over 10%, against 7% in the EU (source eqls-loneliness-2019). So 10 / 6.6 times the gradient. Low: the gradient itself. High: 15% in all."
     },
     {
       "id": "share.lonely.yes.middle",
@@ -2980,7 +2980,7 @@
       "confidence": "estimate",
       "source": "eurostat-left-out-ro-2022",
       "assumption": "a-life-odds-lonely-share",
-      "note": "People with high school or a trade. How many Romanians are often lonely by education is not published. The gradient is that of people who feel left out of society, Romania 2022: 9.9% with little schooling, 5.8% in the middle, 4.0% with a degree, 6.6% in all (source eurostat-left-out-ro-2022). The level: about 10% lonely most or all of the time, between 6.2% for Europe in a large official survey in 2022, where Romania is among the highest for \"some of the time\" (source eusilc-2022-modules), and 14 to 16% for Romania in an online survey the same year, read from a map (source jrc-loneliness-map-2022). In 2016 it was over 10% (source eqls-loneliness-2019). So 10 / 6.6 times the gradient. Low: the gradient itself. High: 15% in all."
+      "note": "People with high school or a trade. How many Romanians are often lonely by education is not published. The gradient is that of people who feel left out of society, Romania 2022: 9.9% with little schooling, 5.8% in the middle, 4.0% with a degree, 6.6% in all (source eurostat-left-out-ro-2022). The level: about 10% lonely most or all of the time, between 6.2% for Europe in a large official survey in 2022, where Romania is among the highest for \"some of the time\" (source eusilc-2022-modules), and 14 to 16% for Romania in an online survey the same year, read from a map (source jrc-loneliness-map-2022). In 2016 it was over 10%, against 7% in the EU (source eqls-loneliness-2019). So 10 / 6.6 times the gradient. Low: the gradient itself. High: 15% in all."
     },
     {
       "id": "share.lonely.yes.low",
@@ -2990,7 +2990,7 @@
       "confidence": "estimate",
       "source": "eurostat-left-out-ro-2022",
       "assumption": "a-life-odds-lonely-share",
-      "note": "People with at most ten classes. How many Romanians are often lonely by education is not published. The gradient is that of people who feel left out of society, Romania 2022: 9.9% with little schooling, 5.8% in the middle, 4.0% with a degree, 6.6% in all (source eurostat-left-out-ro-2022). The level: about 10% lonely most or all of the time, between 6.2% for Europe in a large official survey in 2022, where Romania is among the highest for \"some of the time\" (source eusilc-2022-modules), and 14 to 16% for Romania in an online survey the same year, read from a map (source jrc-loneliness-map-2022). In 2016 it was over 10% (source eqls-loneliness-2019). So 10 / 6.6 times the gradient. Low: the gradient itself. High: 15% in all."
+      "note": "People with at most ten classes. How many Romanians are often lonely by education is not published. The gradient is that of people who feel left out of society, Romania 2022: 9.9% with little schooling, 5.8% in the middle, 4.0% with a degree, 6.6% in all (source eurostat-left-out-ro-2022). The level: about 10% lonely most or all of the time, between 6.2% for Europe in a large official survey in 2022, where Romania is among the highest for \"some of the time\" (source eusilc-2022-modules), and 14 to 16% for Romania in an online survey the same year, read from a map (source jrc-loneliness-map-2022). In 2016 it was over 10%, against 7% in the EU (source eqls-loneliness-2019). So 10 / 6.6 times the gradient. Low: the gradient itself. High: 15% in all."
     },
     {
       "id": "share.childhood.hard.high",
@@ -3283,6 +3283,66 @@
       "note": "By the reader’s own education. Out of work and looking at 35 to 54 in Bucharest-Ilfov, census of 2021: 1.4% with a degree, 3.0% with high school or a trade, 5.2% with at most ten classes (source eurostat-census-education-2021). The partner’s part follows who lives with whom, a judgement. A quarter is taken off, a judgement too, because people in a couple are out of work less often than others. Partners: 10% degree, 50% middle, 40% low = 3.7%. (5.2 + 3.7) x 0.75 = 6.7%. High: the survey finds more than twice as many out of work in this group as the census."
     },
     {
+      "id": "share.education.middle.under35.working",
+      "low": 36,
+      "mid": 39.5,
+      "high": 46,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-odds-education-working",
+      "note": "People with work, 20 to 34, Bucharest-Ilfov, census 2021: 35.9% against 41.2% of everybody (source eurostat-census-education-2021). Middle: the share of everybody used here, moved by as much as people with work differ from everybody in the census. Low and high: moved in the same way. It is what the risk of losing a job is measured against."
+    },
+    {
+      "id": "share.education.middle.35to54.working",
+      "low": 40.5,
+      "mid": 45.5,
+      "high": 52,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-odds-education-working",
+      "note": "People with work, 35 to 54, Bucharest-Ilfov, census 2021: 40.4% against 41.7% of everybody (source eurostat-census-education-2021). Middle: the share of everybody used here, moved by as much as people with work differ from everybody in the census. Low and high: moved in the same way. It is what the risk of losing a job is measured against."
+    },
+    {
+      "id": "share.education.middle.55plus.working",
+      "low": 51,
+      "mid": 54,
+      "high": 59,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-odds-education-working",
+      "note": "People with work, 55 and over, Bucharest-Ilfov, census 2021: 51.7% against 51.6% of everybody (source eurostat-census-education-2021). Middle: the share of everybody used here, moved by as much as people with work differ from everybody in the census. Low and high: moved in the same way. It is what the risk of losing a job is measured against."
+    },
+    {
+      "id": "share.education.low.under35.working",
+      "low": 5.5,
+      "mid": 8.5,
+      "high": 10,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-odds-education-working",
+      "note": "People with work, 20 to 34, Bucharest-Ilfov, census 2021: 10.1% against 11.0% of everybody (source eurostat-census-education-2021). Middle: the share of everybody used here, moved by as much as people with work differ from everybody in the census. Low and high: moved in the same way. It is what the risk of losing a job is measured against."
+    },
+    {
+      "id": "share.education.low.35to54.working",
+      "low": 5,
+      "mid": 6,
+      "high": 7,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-odds-education-working",
+      "note": "People with work, 35 to 54, Bucharest-Ilfov, census 2021: 6.9% against 8.3% of everybody (source eurostat-census-education-2021). Middle: the share of everybody used here, moved by as much as people with work differ from everybody in the census. Low and high: moved in the same way. It is what the risk of losing a job is measured against."
+    },
+    {
+      "id": "share.education.low.55plus.working",
+      "low": 7,
+      "mid": 9,
+      "high": 10,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-odds-education-working",
+      "note": "People with work, 55 and over, Bucharest-Ilfov, census 2021: 9.2% against 22.0% of everybody (source eurostat-census-education-2021). Middle: the share of everybody used here, moved by as much as people with work differ from everybody in the census. Low and high: moved in the same way. It is what the risk of losing a job is measured against."
+    },
+    {
       "id": "odds.loseJob.education.middle",
       "low": 1.1,
       "mid": 1.8,
@@ -3364,13 +3424,13 @@
     },
     {
       "id": "odds.ill.education.middle",
-      "low": 1.05,
+      "low": 1.1,
       "mid": 1.5,
       "high": 2.05,
       "confidence": "estimate",
       "source": "eurostat-limits-education-ro-2025",
       "assumption": "a-life-odds-education",
-      "note": "Limited by health for at least six months, Romania, average of 2023 and 2025, degree against high school or trade: 15.7 and 32.4% at 55-64, 49.9 and 56.1% at 65-74 (source eurostat-limits-education-ro-2025). As risks added up to that age: 2.29 and 1.19 times; middle in proportion 1.65. The other answers that go with education explain 1.11 of it, with the shares and risks in this file: 1.65 / 1.11 = 1.5. Low: 1.19 / 1.11. High: 2.29 / 1.11. Villages, where fewer have a degree and more are ill, are not taken out, so the middle may be too high for a city."
+      "note": "Limited by health for at least six months, Romania, average of 2023 and 2025, degree against high school or trade: 15.7 and 32.4% at 55-64, 49.9 and 56.1% at 65-74 (source eurostat-limits-education-ro-2025). As risks added up to that age: 2.29 and 1.19 times; middle in proportion 1.65. The other answers that go with education explain 1.10 of it, with the shares and risks used in this game: 1.65 / 1.10 = 1.5. Low: 1.19 / 1.10. High: 2.29 / 1.10. Villages, where fewer have a degree and more are ill, are not taken out, so the middle may be too high for a city."
     },
     {
       "id": "odds.ill.education.low",
@@ -3380,7 +3440,7 @@
       "confidence": "estimate",
       "source": "eurostat-limits-education-ro-2025",
       "assumption": "a-life-odds-education",
-      "note": "Limited by health for at least six months, Romania, average of 2023 and 2025, degree against at most ten classes: 15.7 and 40.3% at 55-64, 49.9 and 65.9% at 65-74 (source eurostat-limits-education-ro-2025). As risks added up to that age: 3.02 and 1.55 times; middle in proportion 2.16. The other answers that go with education explain 1.24 of it, with the shares and risks in this file: 2.16 / 1.24 = 1.75. Low: 1.55 / 1.24. High: 3.02 / 1.24. Part of it runs the other way: a child who is ill gets less schooling. Villages are not taken out either."
+      "note": "Limited by health for at least six months, Romania, average of 2023 and 2025, degree against at most ten classes: 15.7 and 40.3% at 55-64, 49.9 and 65.9% at 65-74 (source eurostat-limits-education-ro-2025). As risks added up to that age: 3.02 and 1.55 times; middle in proportion 2.16. The other answers that go with education explain 1.22 of it, with the shares and risks used in this game: 2.16 / 1.22 = 1.75, rounded. Low: 1.55 / 1.22. High: 3.02 / 1.22. Part of it runs the other way: a child who is ill gets less schooling. Villages are not taken out either."
     },
     {
       "id": "odds.ill.smoking.stopped",
@@ -3463,24 +3523,44 @@
       "note": "Americans from 65 up who lacked money for housing, bills, health care or food: new limits 1.41 (function), 1.46 (walking) and 1.99 (self-care) times the odds within four years, income, education and illness taken into account (source us-strain-disability-2018). Europe: people who can no longer afford a car are 1.13 times as likely to become limited a year later than in their own other years (source eusilc-deprivation-2016). Finland: more new chronic disease after 15 years of heavy debt; the size could not be read (source finland-debt-disease-2016). Middle: 1.2, nearer to the European result, which compares people with themselves. Low: none. High: the American result for walking. No study asks about debt itself and limits."
     },
     {
-      "id": "odds.die.education.middle",
-      "low": 0.9,
-      "mid": 1,
-      "high": 1.1,
+      "id": "odds.die.education.middle.woman",
+      "low": 0.85,
+      "mid": 0.95,
+      "high": 1.15,
       "confidence": "speculative",
       "source": "eurostat-life-expectancy-education-2017",
       "assumption": "a-life-odds-education",
-      "note": "Years left at 30, degree against high school or trade: men 1.8 more, women 0.8 fewer in Romania, average of 2007 to 2017; 4.2 and 1.5 more in seven countries nearby (source eurostat-life-expectancy-education-2017). Average of the sexes 0.5 and 2.9, halfway 1.7 years. With the death rates of this game that is 1.17 times the deaths. Explained by smoking, drinking, exercise and loneliness: 1.06; by illness: 1.10, both with the numbers in this file. 1.17 / 1.06 / 1.10 = 1.0. Low: Romania alone, 1.05. High: the countries nearby alone, 1.30. The result is one minus the other, so small errors in either weigh a lot."
+      "note": "Women, years left at 30, degree against high school or trade: 0.8 fewer with a degree in Romania, average of 2007 to 2017, and 1.5 more in seven countries nearby (source eurostat-life-expectancy-education-2017). Halfway: 0.35 more, which is 1.03 times the deaths with the death rates of this game. Explained by smoking, drinking, exercise and loneliness: 1.01; by illness: 1.09. 1.03 / 1.01 / 1.09 = 0.95, rounded. Low: Romania alone, 0.93 before the division. High: Estonia, where deaths are joined with the census person by person: 1.24 and 1.27 times (source estonia-linked-deaths-2021), on average 1.14 after the division. That source also shows how the other kind of figures, not joined, made women with this schooling look better off than women with a degree, 0.88 instead of 1.27. So the middle is more likely too low than too high."
     },
     {
-      "id": "odds.die.education.low",
-      "low": 1.2,
-      "mid": 1.4,
+      "id": "odds.die.education.middle.man",
+      "low": 0.95,
+      "mid": 1.05,
+      "high": 1.2,
+      "confidence": "speculative",
+      "source": "eurostat-life-expectancy-education-2017",
+      "assumption": "a-life-odds-education",
+      "note": "Men, years left at 30, degree against high school or trade: 1.8 more with a degree in Romania, average of 2007 to 2017, and 4.2 in seven countries nearby (source eurostat-life-expectancy-education-2017). Halfway: 3.0, which is 1.29 times the deaths with the death rates of this game. Explained by smoking, drinking, exercise and loneliness: 1.13; by illness: 1.10. 1.29 / 1.13 / 1.10 = 1.05, rounded. Low: Romania alone, 1.17 before the division. High: Estonia, deaths joined with the census person by person: 1.48 and 1.55 times (source estonia-linked-deaths-2021), on average 1.22 after the division."
+    },
+    {
+      "id": "odds.die.education.low.woman",
+      "low": 1,
+      "mid": 1.15,
       "high": 1.6,
       "confidence": "speculative",
       "source": "eurostat-life-expectancy-education-2017",
       "assumption": "a-life-odds-education",
-      "note": "Years left at 30, degree against at most ten classes: men 7.3 and women 1.9 more in Romania, average of 2007 to 2017; 10.5 and 4.5 in seven countries nearby (source eurostat-life-expectancy-education-2017). Average of the sexes 4.6 and 7.5, halfway 6.05 years. With the death rates of this game that is 1.77 times the deaths. Explained by smoking, drinking, exercise and loneliness: 1.11; by illness: 1.15, both with the numbers in this file. 1.77 / 1.11 / 1.15 = 1.4. Low: Romania alone, 1.54. High: the countries nearby alone, 2.05. One number serves both sexes; the gap is larger for men."
+      "note": "Women, years left at 30, degree against at most ten classes: 1.9 more with a degree in Romania, average of 2007 to 2017, and 4.5 in seven countries nearby (source eurostat-life-expectancy-education-2017). Halfway: 3.2, which is 1.38 times the deaths with the death rates of this game. Explained by smoking, drinking, exercise and loneliness: 1.05; by illness: 1.14. 1.38 / 1.05 / 1.14 = 1.15. Low: Romania alone, 1.21 before the division. High: Estonia, deaths joined with the census person by person: 1.76 and 1.99 times (source estonia-linked-deaths-2021), on average 1.57 after the division. In towns in Czechia, Poland, Lithuania and Russia women of 45 to 69 with this schooling died 2.2 times as often (source hapiee-education-deaths-2014). So the middle is more likely too low than too high."
+    },
+    {
+      "id": "odds.die.education.low.man",
+      "low": 1.4,
+      "mid": 1.6,
+      "high": 1.8,
+      "confidence": "speculative",
+      "source": "eurostat-life-expectancy-education-2017",
+      "assumption": "a-life-odds-education",
+      "note": "Men, years left at 30, degree against at most ten classes: 7.3 more with a degree in Romania, average of 2007 to 2017, and 10.5 in seven countries nearby (source eurostat-life-expectancy-education-2017). Halfway: 8.9, which is 2.17 times the deaths with the death rates of this game. Explained by smoking, drinking, exercise and loneliness: 1.19; by illness: 1.16. 2.17 / 1.19 / 1.16 = 1.6. Low: Romania alone, 1.90 before the division. High: the countries nearby alone, 2.48. Compare: 2.2 times among men of 45 to 69 in towns in Czechia, Poland, Lithuania and Russia (source hapiee-education-deaths-2014), and 2.06 and 2.26 times in Estonia (source estonia-linked-deaths-2021), both with deaths joined person by person and before the division."
     },
     {
       "id": "odds.die.smoking.stopped",

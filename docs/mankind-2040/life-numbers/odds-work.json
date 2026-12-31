@@ -58,7 +58,67 @@
       "confidence": "estimate",
       "source": "eurostat-census-education-2021",
       "assumption": "a-life-odds-education",
-      "note": "Bucharest-Ilfov, census 2021: 22.0% at 55 and over, 17.2% at 55 to 74 (source eurostat-census-education-2021). People with a job at that age have it less often, 9.2%, so for losing a job the group of 55 and over is taken a little too close to those with few classes."
+      "note": "Bucharest-Ilfov, census 2021: 22.0% at 55 and over, 17.2% at 55 to 74 (source eurostat-census-education-2021). People with a job at that age have it less often, 9.2%: they have shares of their own, which count for losing a job."
+    },
+    {
+      "id": "share.education.middle.under35.working",
+      "low": 36,
+      "mid": 39.5,
+      "high": 46,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-odds-education-working",
+      "note": "People with work, 20 to 34, Bucharest-Ilfov, census 2021: 35.9% against 41.2% of everybody (source eurostat-census-education-2021). Middle: the share of everybody used here, moved by as much as people with work differ from everybody in the census. Low and high: moved in the same way. It is what the risk of losing a job is measured against."
+    },
+    {
+      "id": "share.education.middle.35to54.working",
+      "low": 40.5,
+      "mid": 45.5,
+      "high": 52,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-odds-education-working",
+      "note": "People with work, 35 to 54, Bucharest-Ilfov, census 2021: 40.4% against 41.7% of everybody (source eurostat-census-education-2021). Middle: the share of everybody used here, moved by as much as people with work differ from everybody in the census. Low and high: moved in the same way. It is what the risk of losing a job is measured against."
+    },
+    {
+      "id": "share.education.middle.55plus.working",
+      "low": 51,
+      "mid": 54,
+      "high": 59,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-odds-education-working",
+      "note": "People with work, 55 and over, Bucharest-Ilfov, census 2021: 51.7% against 51.6% of everybody (source eurostat-census-education-2021). Middle: the share of everybody used here, moved by as much as people with work differ from everybody in the census. Low and high: moved in the same way. It is what the risk of losing a job is measured against."
+    },
+    {
+      "id": "share.education.low.under35.working",
+      "low": 5.5,
+      "mid": 8.5,
+      "high": 10,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-odds-education-working",
+      "note": "People with work, 20 to 34, Bucharest-Ilfov, census 2021: 10.1% against 11.0% of everybody (source eurostat-census-education-2021). Middle: the share of everybody used here, moved by as much as people with work differ from everybody in the census. Low and high: moved in the same way. It is what the risk of losing a job is measured against."
+    },
+    {
+      "id": "share.education.low.35to54.working",
+      "low": 5,
+      "mid": 6,
+      "high": 7,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-odds-education-working",
+      "note": "People with work, 35 to 54, Bucharest-Ilfov, census 2021: 6.9% against 8.3% of everybody (source eurostat-census-education-2021). Middle: the share of everybody used here, moved by as much as people with work differ from everybody in the census. Low and high: moved in the same way. It is what the risk of losing a job is measured against."
+    },
+    {
+      "id": "share.education.low.55plus.working",
+      "low": 7,
+      "mid": 9,
+      "high": 10,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-odds-education-working",
+      "note": "People with work, 55 and over, Bucharest-Ilfov, census 2021: 9.2% against 22.0% of everybody (source eurostat-census-education-2021). Middle: the share of everybody used here, moved by as much as people with work differ from everybody in the census. Low and high: moved in the same way. It is what the risk of losing a job is measured against."
     },
     {
       "id": "share.contract.temporary.high",
@@ -372,7 +432,18 @@
         "managed"
       ],
       "text": "Schooling in Bucharest is taken between the census and the labour force survey: about 46 in 100 people under 55 have a degree and 8 in 100 at most ten classes.",
-      "reasoning": "The census of 2021 finds degrees with about 48% of people of 25 to 64 in Bucharest-Ilfov, partly from registers [eurostat-census-education-2021], the survey with 40% [eurostat-education-bucharest-2025]. Neither is clearly right. Under 35 the ages 20 to 34 are used; some of them are still studying. The shares are of all people, not of those at work. From 55 on people at work have much more schooling than all people of that age, so there the chance of losing a job comes out about a tenth too low."
+      "reasoning": "The census of 2021 finds degrees with about 48% of people of 25 to 64 in Bucharest-Ilfov, partly from registers [eurostat-census-education-2021], the survey with 40% [eurostat-education-bucharest-2025]. Neither is clearly right. Under 35 the ages 20 to 34 are used; some of them are still studying. The shares are of all people, not of those at work. People at work have shares of their own."
+    },
+    {
+      "id": "a-life-odds-education-working",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "People with work have more schooling than all people of their age, by as much as the census of 2021 found: from 55 on, 37 in 100 have a degree instead of 25, and 9 at most ten classes instead of 21.",
+      "reasoning": "Of people of 55 and over with work in Bucharest-Ilfov 39.1% have a degree and 9.2% at most ten classes, of everybody of that age 26.5% and 22.0%; at 35 to 54 it is 52.7% and 6.9% against 49.9% and 8.3%, at 20 to 34 53.9% and 10.1% against 47.8% and 11.0% [eurostat-census-education-2021]. The shares of everybody used here lie between the census and the labour force survey, so those of people with work are moved by the same proportion. The rate of losing a job is about people with work, so theirs is the schooling it is measured against; for all other chances it is that of everybody."
     },
     {
       "id": "a-life-odds-contract",

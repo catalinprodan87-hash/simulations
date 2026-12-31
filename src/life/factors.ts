@@ -4,6 +4,7 @@
  *
  * The first level of a factor is the one the others are compared with (1 time). For every other level there are
  *   share.<factor>.<level>[.<group>]   how many people are in it, in %, for each group named by `given`
+ *                                      education also ends in .working: the share among people of that age with work
  *   odds.<chance>.<factor>.<level>     how many times as likely it then is, with the other factors of that chance already counted;
  *                                      ending in .woman and .man for the pairs of `BY_GENDER`
  */
@@ -45,15 +46,19 @@ export type Factor = keyof typeof FACTORS;
 export type LevelOf<F extends Factor> = (typeof FACTORS)[F]['levels'][number];
 type Other<F extends Factor> = (typeof FACTORS)[F]['levels'] extends readonly [string, ...infer R extends string[]] ? R[number] : never;
 
-/** Which factors move which chance. `study`: a child of 19 goes on to study; its education is that of the parents. */
+/**
+ * Which factors move which chance. `study`: a child of 19 goes on to study; its education is that of the parents. `among`: whom the
+ * published rate is about where that is not everybody of an age. Only people with work can lose a job, and from 55 on they have a degree
+ * far more often than the others.
+ */
 export const CHANCES = {
-  loseJob: { factors: ['education', 'contract', 'tenure'], what: 'losing the job' },
+  loseJob: { factors: ['education', 'contract', 'tenure'], what: 'losing the job', among: 'working' },
   findJob: { factors: ['education'], what: 'finding work' },
   ill: { factors: ['education', 'smoking', 'alcohol', 'sport', 'sleep', 'mood', 'childhood', 'debts'], what: 'a new long-lasting illness' },
   die: { factors: ['education', 'smoking', 'alcohol', 'sport', 'lonely'], what: 'dying' },
   separate: { factors: ['education', 'married', 'together', 'closeness', 'jobless', 'debts'], what: 'separating' },
   study: { factors: ['education', 'school'], what: 'going on to study' },
-} as const satisfies Record<string, { factors: readonly Factor[]; what: string }>;
+} as const satisfies Record<string, { factors: readonly Factor[]; what: string; among?: 'working' }>;
 export type Chance = keyof typeof CHANCES;
 
 /** The factors whose risk differs so much between women and men that each has a number of their own. For another gender the average of the two counts. */
@@ -63,7 +68,9 @@ type GenderEnd<C extends Chance, F> = C extends keyof typeof BY_GENDER ? (F exte
 /** What the ids of a factor of a chance end in. */
 export const oddsEnds = (c: Chance, f: Factor): readonly string[] => ((BY_GENDER as { [C in Chance]?: readonly Factor[] })[c]?.includes(f) ? ODDS_GENDERS : ['']);
 
-export type ShareId = { [F in Factor]: `share.${F}.${Other<F>}${(typeof GROUPS)[(typeof FACTORS)[F]['given']][number]}` }[Factor];
+/** What the ids of the education of people with work end in. */
+export const WORKING = '.working';
+export type ShareId = { [F in Factor]: `share.${F}.${Other<F>}${(typeof GROUPS)[(typeof FACTORS)[F]['given']][number]}` }[Factor] | `share.education.${Other<'education'>}${(typeof GROUPS)['age'][number]}${typeof WORKING}`;
 export type OddsId = { [C in Chance]: { [F in (typeof CHANCES)[C]['factors'][number]]: `odds.${C}.${F}.${Other<F>}${GenderEnd<C, F>}` }[(typeof CHANCES)[C]['factors'][number]] }[Chance];
 
 export const shareId = (f: Factor, level: string, group = '') => `share.${f}.${level}${group}` as ShareId;
@@ -79,9 +86,10 @@ type Spec = { unit: string; spread: 'average'; what: string };
 const others = (f: Factor) => FACTORS[f].levels.slice(1) as readonly string[];
 const nameOf = (f: Factor, level: string) => (FACTORS[f].names as Record<string, string>)[level];
 
-export const SHARE_NUMBERS = Object.fromEntries(
-  (Object.keys(FACTORS) as Factor[]).flatMap((f) => others(f).flatMap((l) => GROUPS[FACTORS[f].given].map((g) => [shareId(f, l, g), { unit: '%', spread: 'average', what: `${FACTORS[f].what}, “${nameOf(f, l)}”: share of ${groupWords(g)}` }]))),
-) as Record<ShareId, Spec>;
+export const SHARE_NUMBERS = Object.fromEntries([
+  ...(Object.keys(FACTORS) as Factor[]).flatMap((f) => others(f).flatMap((l) => GROUPS[FACTORS[f].given].map((g) => [shareId(f, l, g), { unit: '%', spread: 'average', what: `${FACTORS[f].what}, “${nameOf(f, l)}”: share of ${groupWords(g)}` }]))),
+  ...others('education').flatMap((l) => GROUPS.age.map((g) => [shareId('education', l, `${g}${WORKING}`), { unit: '%', spread: 'average', what: `${FACTORS.education.what}, “${nameOf('education', l)}”: share of ${groupWords(g)} with work` }])),
+]) as Record<ShareId, Spec>;
 
 export const ODDS_NUMBERS = Object.fromEntries(
   (Object.keys(CHANCES) as Chance[]).flatMap((c) => CHANCES[c].factors.flatMap((f) => others(f).flatMap((l) => oddsEnds(c, f).map((end) => [oddsId(c, f, l, end), { unit: 'times', spread: 'average', what: `Chance of ${CHANCES[c].what} with “${nameOf(f, l)}”, compared with “${nameOf(f, FACTORS[f].levels[0])}”${end === '.woman' ? ': women' : end === '.man' ? ': men' : ''}` }])))),

@@ -2,20 +2,21 @@
  * The answers beyond the first questions for someone made up, drawn from the published shares: education first, which the other shares
  * are given for, then each of the others by itself.
  */
-import { FACTORS, shareId, type Factor, type LevelOf, type Start } from '../../life/factors';
+import { FACTORS, WORKING, shareId, type Factor, type LevelOf, type Start } from '../../life/factors';
 import { illShare } from '../../life/engine/chances';
 import { usualPartnerAge } from '../../life/engine/state';
 import type { Character, LifeContext } from '../../life/types';
 import type { Education } from '../../life/factors';
 import { START_OPTIONS, atSchool, isJob, mostYearsInJob, mostYearsTogether, partnerMayWork } from './questions';
 
-type Who = { gender: Character['gender']; age: number; education?: Education };
+/** `working`: they have a job, and people with one have other schooling than all people of their age. */
+type Who = { gender: Character['gender']; age: number; education?: Education; working?: boolean };
 
 /** The groups of the numbers this person belongs to. For another gender the average of women and men counts. */
-function groupsOf(f: Factor, { gender, age, education = 'middle' }: Who): string[] {
+function groupsOf(f: Factor, { gender, age, education = 'middle', working = false }: Who): string[] {
   switch (FACTORS[f].given) {
     case 'none': return [''];
-    case 'age': return [age < 35 ? '.under35' : age < 55 ? '.35to54' : '.55plus'];
+    case 'age': return [`${age < 35 ? '.under35' : age < 55 ? '.35to54' : '.55plus'}${f === 'education' && working ? WORKING : ''}`];
     case 'education': return [`.${education}`];
     case 'genderEducation': return (gender === 'other' ? ['woman', 'man'] : [gender]).map((g) => `.${g}.${education}`);
   }
@@ -37,7 +38,7 @@ const YEARS = { under1: [0, 0], '1to4': [1, 4], '5plus': [5, Infinity], under5: 
 
 export function drawStart(ctx: LifeContext, person: Omit<Character, 'start' | 'matters'>, random: () => number): Start {
   const { gender, age, children } = person;
-  const education = drawLevel(ctx, 'education', { gender, age }, random);
+  const education = drawLevel(ctx, 'education', { gender, age, working: isJob(person.work) }, random);
   const who: Who = { gender, age, education };
   const draw = <F extends Factor>(f: F, of: Who = who) => drawLevel(ctx, f, of, random);
   const whole = (from: number, to: number) => from + Math.floor(random() * (to - from + 1));
@@ -57,7 +58,7 @@ export function drawStart(ctx: LifeContext, person: Omit<Character, 'start' | 'm
   if (person.partner) {
     const n = (id: keyof LifeContext['numbers']) => ctx.numbers[id].mid;
     const partnerAge = person.partnerAge ?? usualPartnerAge({ n, c: person as Character }, age);
-    const partner: Who = { gender: 'other', age: partnerAge, education: drawLevel(ctx, 'education', { gender: 'other', age: partnerAge }, random) };
+    const partner: Who = { gender: 'other', age: partnerAge, education: drawLevel(ctx, 'education', { gender: 'other', age: partnerAge, working: partnerMayWork(person) }, random) };
     Object.assign(start, {
       partnerEducation: partner.education,
       ...(partnerMayWork(person) ? { partnerContract: draw('contract', partner) } : {}),

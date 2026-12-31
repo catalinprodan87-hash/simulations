@@ -38,6 +38,7 @@ const share = (f: Factor, level: string, group = '') => {
 describe('the answers of someone made up', () => {
   const random = seeded(5);
   const lives = Array.from({ length: N }, () => drawStart(ctx, person, random));
+  const without = Array.from({ length: N }, () => drawStart(ctx, { ...person, work: 'looking', pay: 0 }, random));
   const near = (list: typeof lives, is: (s: (typeof lives)[number]) => boolean, expected: number, what: string) => {
     const got = list.filter(is).length / list.length;
     // Four standard errors: one run in 16,000 would be further off by chance.
@@ -46,7 +47,10 @@ describe('the answers of someone made up', () => {
 
   it('have the shares of 20,000: education by age, the rest by education, gender or age', () => {
     for (const edu of FACTORS.education.levels) {
-      near(lives, (s) => s.education === edu, share('education', edu, '.35to54'), `education ${edu}`);
+      // She and her partner have work: theirs is the schooling of people with work, and that of someone without a job the one of everybody.
+      near(lives, (s) => s.education === edu, share('education', edu, '.35to54.working'), `education ${edu}`);
+      near(lives, (s) => s.partnerEducation === edu, share('education', edu, '.35to54.working'), `partner ${edu}`);
+      near(without, (s) => s.education === edu, share('education', edu, '.35to54'), `education without work ${edu}`);
       const those = lives.filter((s) => s.education === edu);
       for (const f of ['contract', 'sport', 'sleep', 'mood', 'lonely', 'childhood'] as const) {
         for (const l of FACTORS[f].levels) near(those, (s) => s[f] === l, share(f, l, `.${edu}`), `${f} ${l} ${edu}`);

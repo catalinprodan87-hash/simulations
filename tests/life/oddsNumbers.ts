@@ -2,7 +2,7 @@
  * Strong TEST values for the shares and relative risks of factors.ts, by age, gender and education, so that a wrong group, a factor used
  * twice or one left out shows. Not researched and never shown.
  */
-import { FACTORS, GROUPS, shareId, type Factor, type OddsId, type ShareId } from '../../src/life/factors';
+import { FACTORS, GROUPS, WORKING, shareId, type Factor, type OddsId, type ShareId } from '../../src/life/factors';
 import { luck } from '../../src/life/luck';
 import type { Gender } from '../../src/life/types';
 import type { Known } from '../../src/life/odds';
@@ -26,6 +26,7 @@ const SHARES: { [F in Factor]: Record<string, number[]> } = {
   debts: { yes: [5, 11, 20] },
   jobless: { yes: [3, 7, 16] },
 };
+const EDUCATION_AT_WORK = { middle: [47, 45, 45], low: [9, 12, 13] };
 export const ODDS: Record<OddsId, number> = {
   'odds.loseJob.education.middle': 1.5, 'odds.loseJob.education.low': 2.4, 'odds.loseJob.contract.temporary': 3, 'odds.loseJob.contract.self': 1.4, 'odds.loseJob.tenure.1to4': 1.8, 'odds.loseJob.tenure.under1': 3.6,
   'odds.findJob.education.middle': 0.85, 'odds.findJob.education.low': 0.6,
@@ -37,19 +38,21 @@ export const ODDS: Record<OddsId, number> = {
 export const STRONG = {
   ...ODDS,
   ...(Object.fromEntries((Object.keys(SHARES) as Factor[]).flatMap((f) => Object.entries(SHARES[f]).flatMap(([level, by]) => GROUPS[FACTORS[f].given].map((g, k) => [shareId(f, level, g), by[k]])))) as Record<ShareId, number>),
+  // People with work have more schooling than the others, most of all from 55 on.
+  ...(Object.fromEntries(Object.entries(EDUCATION_AT_WORK).flatMap(([level, by]) => GROUPS.age.map((g, k) => [shareId('education', level, `${g}${WORKING}`), by[k]]))) as Record<ShareId, number>),
 };
 
-/** Someone drawn from these shares: education first, then everything else given it. 'other' has the average of women and men. */
-export function drawnFrom(seed: string, age: number, gender: Gender): Known {
+/** Someone drawn from these shares, of everybody or of people with work: education first, then everything else given it. 'other' has the average of women and men. */
+export function drawnFrom(seed: string, age: number, gender: Gender, working = false): Known {
   let n = 0;
   const u = () => luck(seed, `answer${n++}`, 2026);
   const band = age < 35 ? 0 : age < 55 ? 1 : 2;
-  const draw = (f: Factor, groups: number[]) => {
+  const draw = (f: Factor, groups: number[], shares: Record<string, number[]> = SHARES[f]) => {
     let left = 100 * u();
-    for (const [level, by] of Object.entries(SHARES[f])) if ((left -= groups.reduce((sum, g) => sum + by[g], 0) / groups.length) < 0) return level;
+    for (const [level, by] of Object.entries(shares)) if ((left -= groups.reduce((sum, g) => sum + by[g], 0) / groups.length) < 0) return level;
     return FACTORS[f].levels[0];
   };
-  const education = draw('education', [band]);
+  const education = draw('education', [band], working ? EDUCATION_AT_WORK : undefined);
   const e = ['high', 'middle', 'low'].indexOf(education);
   const group = (f: Factor): number[] => {
     const { given } = FACTORS[f];

@@ -22,15 +22,18 @@ const only = (known: Known, keep: (f: Factor, k: number) => boolean): Known =>
 describe('over a population drawn from the shares', () => {
   const PEOPLE = 20_000;
   it.each(AGES.flatMap((age) => GENDERS.map((gender) => [age, gender] as const)))('%i, %s: every chance is the published one on average, whatever part of the answers is known', (age, gender) => {
-    const people = Array.from({ length: PEOPLE }, (_, k) => drawnFrom(`${age}${gender}${k}`, age, gender));
-    const groups: Record<string, Known[]> = {
+    const everybody = Array.from({ length: PEOPLE }, (_, k) => drawnFrom(`${age}${gender}${k}`, age, gender));
+    // The rate of losing a job is about people with work.
+    const working = Array.from({ length: PEOPLE }, (_, k) => drawnFrom(`${age}${gender}${k}`, age, gender, true));
+    const groupsOf = (people: Known[]): Record<string, Known[]> => ({
       'all of it': people,
       'all but education': people.map((p) => only(p, (f) => f !== 'education')),
       'education alone': people.map(({ education }) => ({ age, gender, education })),
       'each skips some': people.map((p, k) => only(p, (_, n) => luck(`${k}`, `skips${n}`, 2026) < 0.5)),
-    };
+    });
+    const [ofAll, ofWorking] = [groupsOf(everybody), groupsOf(working)];
     for (const chance of ALL)
-      for (const [what, group] of Object.entries(groups)) {
+      for (const [what, group] of Object.entries(chance === 'loseJob' ? ofWorking : ofAll)) {
         const values = group.map((p) => factorOf(numbers, chance, p));
         const mean = values.reduce((a, b) => a + b) / PEOPLE;
         // Within 1% of the rate, or within 3 standard errors where these strong numbers make people differ so much that 20,000 draws leave more.
@@ -46,7 +49,7 @@ describe('over a population drawn from the shares', () => {
       const band = age < 35 ? '.under35' : age < 55 ? '.35to54' : '.55plus';
       const p = (f: Factor, level: string, e: string): number => {
         const { given, levels } = FACTORS[f];
-        const groups = given === 'none' ? [''] : given === 'age' ? [band] : given === 'education' ? [`.${e}`] : gender === 'other' ? [`.woman.${e}`, `.man.${e}`] : [`.${gender}.${e}`];
+        const groups = given === 'none' ? [''] : given === 'age' ? [f === 'education' && chance === 'loseJob' ? `${band}.working` : band] : given === 'education' ? [`.${e}`] : gender === 'other' ? [`.woman.${e}`, `.man.${e}`] : [`.${gender}.${e}`];
         const of = (l: string) => groups.reduce((sum, g) => sum + share(`share.${f}.${l}${g}`), 0) / groups.length;
         return level === levels[0] ? 1 - levels.slice(1).reduce((sum, l) => sum + of(l), 0) : of(level);
       };
@@ -144,7 +147,7 @@ describe('the factor', () => {
     let reached = 0;
     for (const chance of ALL)
       for (const [usual, limit] of [[0.02, 1], [0.24, 1], [0.65, 1], [0.6, 0.98], [0.9, 0.98]]) {
-        const people = Array.from({ length: 8000 }, (_, k) => drawnFrom(`limit${k}`, 70, GENDERS[k % 3]));
+        const people = Array.from({ length: 8000 }, (_, k) => drawnFrom(`limit${k}`, 70, GENDERS[k % 3], chance === 'loseJob'));
         for (const known of [people, people.map((p) => only(p, (f) => f !== 'education'))]) {
           const all = known.map((p) => chanceOf(numbers, chance, p, usual, limit));
           expect(all.every((v) => v >= 0 && v <= limit + 1e-12)).toBe(true);

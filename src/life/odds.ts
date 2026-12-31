@@ -6,7 +6,7 @@
  * gender the average is 1, whatever part of them answered. An answer also says something about an education that is not known (Bayes):
  * without that the average would not come back.
  */
-import { CHANCES, EDUCATIONS, FACTORS, GROUPS, oddsEnds, oddsId, shareId, type Chance, type Factor, type Given, type LevelOf, type OddsId, type ShareId } from './factors';
+import { CHANCES, EDUCATIONS, FACTORS, GROUPS, WORKING, oddsEnds, oddsId, shareId, type Chance, type Factor, type Given, type LevelOf, type OddsId, type ShareId } from './factors';
 import type { LifeNumberId } from './numbers';
 import type { Gender, LifeNumbers } from './types';
 
@@ -14,7 +14,7 @@ export type Levels = { [F in Factor]?: LevelOf<F> };
 /** `age`: today's, of the person the chance is about. `gender`: left out where it is not known, as for 'other': the average of women and men. */
 export type Known = Levels & { age: number; gender?: Gender };
 
-export const AGE_GROUPS = GROUPS.age;
+const AGE_GROUPS = GROUPS.age;
 const bandOf = (age: number) => (age < 35 ? 0 : age < 55 ? 1 : 2);
 const GENDERS = ['woman', 'man', 'other'] as const;
 
@@ -40,6 +40,12 @@ const groupsOf = (given: Given, band: number, gender: Gender, e: number): string
 const oddsIds = (chance: Chance, factor: Factor, level: string, gender: Gender): OddsId[] =>
   oddsEnds(chance, factor).filter((end) => end === '' || gender === 'other' || end === `.${gender}`).map((end) => oddsId(chance, factor, level, end));
 
+/** Whose education the rate of a chance is about. */
+const educationGroups = (chance: Chance, band: number): string[] => {
+  const of = CHANCES[chance];
+  return [`${AGE_GROUPS[band]}${'among' in of ? WORKING : ''}`];
+};
+
 /** The share of each level in a group, adding up to 1: the first level is what the others leave. */
 function sharesOf(numbers: LifeNumbers, factor: Factor, groups: string[]): number[] {
   const others = FACTORS[factor].levels.slice(1).map((l) => groups.reduce((sum, g) => sum + (numbers[shareId(factor, l, g)]?.mid ?? 0), 0) / groups.length / 100);
@@ -61,7 +67,7 @@ function tableOf(numbers: LifeNumbers, chance: Chance, band: number, gender: Gen
     const shares = EDUCATIONS.map((_, e) => (factor === 'education' ? EDUCATIONS.map((__, l) => +(l === e)) : sharesOf(numbers, factor, groupsOf(given, band, gender, e))));
     return { factor, levels, risks, shares, average: shares.map((of) => of.reduce((sum, v, l) => sum + v * risks[l], 0)) };
   });
-  const education = sharesOf(numbers, 'education', groupsOf(FACTORS.education.given, band, gender, 0));
+  const education = sharesOf(numbers, 'education', educationGroups(chance, band));
   const average = education.reduce((sum, share, e) => sum + share * parts.reduce((product, p) => product * p.average[e], 1), 0);
   if (average <= 0) return NEUTRAL;
   return { education, parts, average, most: parts.reduce((product, p) => product * Math.max(...p.risks), 1) / average, neutral: false, kept: [1] };
@@ -180,7 +186,7 @@ export function factorSteps(numbers: LifeNumbers, chance: Chance, known: Known, 
     before = now;
     const e = known.education === undefined ? [0, 1, 2] : [EDUCATIONS.indexOf(known.education)];
     const { levels, given } = FACTORS[factor];
-    const groups = new Set(e.flatMap((x) => groupsOf(given, bandOf(age), gender, x)));
+    const groups = new Set(e.flatMap((x) => (factor === 'education' ? educationGroups(chance, bandOf(age)) : groupsOf(given, bandOf(age), gender, x))));
     const others = levels.slice(1);
     return [{ factor, level, times, ids: [...others.flatMap((l) => oddsIds(chance, factor, l, gender)), ...others.flatMap((l) => [...groups].map((g): ShareId => shareId(factor, l, g)))] }];
   });
