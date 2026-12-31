@@ -6,15 +6,17 @@ import { optionsIn } from '../../src/life/actions';
 import { hundred, liveTo, oddsNow } from '../../src/life/engine';
 import { dyingChance, finding, illnessChance, lossChance, partnerDyingChance, partnerIllnessChance, partnerLossChance, separationChance, studyChance } from '../../src/life/engine/chances';
 import { learn } from '../../src/life/engine/money';
+import { stateAt } from '../../src/life/engine/run';
 import { newRun, type State } from '../../src/life/engine/state';
 import { separate, step } from '../../src/life/engine/step';
 import { start } from '../../src/life/engine/view';
 import type { Start } from '../../src/life/factors';
 import { factorOf, type Known } from '../../src/life/odds';
 import type { Character, Life, LifeContext } from '../../src/life/types';
+import { pathOf } from '../../src/life/worlds';
 import { anyone, choicesOf } from './anyone';
 import { STRONG } from './oddsNumbers';
-import { CALM, flatContext, person, testContext } from './testNumbers';
+import { CALM, drawnContext, flatContext, person, testContext } from './testNumbers';
 
 vi.setConfig({ testTimeout: 60_000 });
 
@@ -328,6 +330,25 @@ describe('the odds of the year ahead', () => {
     const c = { ...couple, savings: 0, start: { education: 'low', debts: 4000, help: true, tenure: 0 } } as const;
     const first = oddsNow({ character: person(c), seed: 'a' }, ctx, {}, 2026);
     for (let k = 0; k < 40; k++) expect(oddsNow({ character: person(c), seed: `other${k}` }, ctx, {}, 2026)).toEqual(first);
+  });
+
+  it('give away nothing of a drawn world: they rest on what can be expected of the year, not on what it brings', () => {
+    const drawn = drawnContext({ ...STRONG, 'world.recessionRate': 6, 'world.recessionUnemployment': 80, 'world.recessionYears': 2 });
+    const seeds = Array.from({ length: 400 }, (_, k) => `w${k}`);
+    const begins = (s: string) => pathOf(drawn, s).recession.begins;
+    const calm = seeds.filter((s) => !begins(s).slice(0, 6).some(Boolean));
+    const [hit, spared] = [calm.find((s) => begins(s)[6])!, calm.find((s) => !begins(s)[6])!];
+    const life = (world: string): Life => ({ character: person(couple), seed: 'x', world });
+    // The two have been alike up to 2031; one of them has a recession in 2032.
+    const same = life(hit);
+    const { run, state } = stateAt(same, drawn, {}, 2031);
+    const told = oddsNow(same, drawn, {}, 2031).find((o) => o.id === 'loseJob')!;
+    expect(told.why.chance).toBeCloseTo(100 * lossChance(run.soon!, state), 9);
+    expect(told.why.chance).toBeLessThan(100 * lossChance(run, state) * 0.95);
+    // It is also what the screen of that year says, and the steps multiply up to it.
+    expect(told.why.chance).toBeCloseTo(liveTo(same, drawn, {}, 2031).at(-1)!.view.work.lossRisk!, 9);
+    expect(told.why.steps.reduce((p, x) => p * x.times, told.why.usual)).toBeCloseTo(told.why.chance, 9);
+    for (const year of [2026, 2031] as const) expect(oddsNow(life(hit), drawn, {}, year)).toEqual(oddsNow(life(spared), drawn, {}, year));
   });
 });
 
