@@ -253,7 +253,7 @@ describe('living with parents, and costs that cannot be paid', () => {
   const reasonIn = (c: Partial<Character>, ctx: LifeContext, choices: Choices = {}, year: Year = 2026) => optionsIn({ character: person(c), seed: 'x' }, ctx, choices, year).find((o) => o.id === 'moveOut')!.reason;
 
   it('an adult with their parents pays one amount for everything', () => {
-    const ctx = calm({ 'cost.withParents': 210, 'cost.adult': 400, 'cost.child': 40 });
+    const ctx = calm({ 'cost.withParents': 210, 'cost.adult': 400, 'cost.child0to5': 40 });
     const { money, home } = live({ home: 'parents', age: 24 }, ctx)[0].view;
     expect(money).toMatchObject({ home: 0, energy: 0, living: 210, left: 990 });
     expect(home.cost).toBe(0);

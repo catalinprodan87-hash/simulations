@@ -65,6 +65,19 @@ export function quantile(n: LifeNumber, u: number): number {
   return v;
 }
 
+/** The share (0 to 1) of all people whose value lies below v: the other way round from `quantile`. */
+export function shareBelow(n: LifeNumber, v: number): number {
+  let [from, to] = [0, 1];
+  if (quantile(n, 0) >= v) return 0;
+  if (quantile(n, 1) < v) return 1;
+  for (let k = 0; k < 40; k++) {
+    const u = (from + to) / 2;
+    if (quantile(n, u) < v) from = u;
+    else to = u;
+  }
+  return to;
+}
+
 /** The average of all people, which lies above the middle when the high side is wider. */
 export const average = (n: LifeNumber): number => n.mid + ((n.high - n.mid - (n.mid - n.low)) / Z90) * 0.3989422804;
 

@@ -2,8 +2,12 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { FUTURE_IDS, type FutureId } from '../../src/data/years';
+import { FUTURE_IDS, type FutureId, type Year } from '../../src/data/years';
 import { hundred, liveTo, tryAction } from '../../src/life/engine';
+import { act } from '../../src/life/engine/act';
+import { moneyOf } from '../../src/life/engine/money';
+import { stateAt } from '../../src/life/engine/run';
+import { movePay } from '../../src/life/engine/step';
 import type { LifeNumber } from '../../src/data/schema';
 import type { ActionId, LifeNumberId } from '../../src/life/numbers';
 import type { Character, Choices, CityWorld, LifeContext, YearRecord } from '../../src/life/types';
@@ -40,9 +44,9 @@ const today = ({ parentsAlive, ...c }: Old): Character => ({ ...c, ...(parentsAl
 
 const round = (_: string, v: unknown) => (typeof v === 'number' ? Number(v.toPrecision(10)) : v);
 const print = (x: unknown) => createHash('sha256').update(JSON.stringify(x, round)).digest('hex').slice(0, 16);
-/** What version 2 could show: the list of people is new, and empty for someone who has nobody. */
-function asBefore(years: YearRecord[]) {
-  return oldWords(years, (made.numbers['little.money'] ?? TEST_VALUES['little.money'])[1]).map(({ view: { people, money: { saves: _saves, ...money }, ...view }, ...rest }) => {
+/** What version 2 could show: the list of people is new, and empty for someone who has nobody; so is what the money is for. */
+function asBefore(years: YearRecord[], payOfMove: (year: Year) => number) {
+  return oldWords(years, (made.numbers['little.money'] ?? TEST_VALUES['little.money'])[1], payOfMove).map(({ view: { people, money: { saves: _saves, plan: _plan, bills: _bills, ...money }, ...view }, flow: _flow, ...rest }) => {
     expect(people).toEqual([]);
     expect(money.helpPaid ?? 0).toBe(0);
     expect(money.childrenCost ?? 0).toBe(0);
@@ -55,7 +59,16 @@ function asBefore(years: YearRecord[]) {
 describe('someone without a partner, children or parents who meets nobody', () => {
   it.each(FUTURE_IDS)('%s: lives the life of version 2, number for number and word for word', (f) => {
     const ctx = contextOf(f, NOBODY);
-    for (const { character, seed, choices, lived } of made.alone) expect(print(asBefore(liveTo({ character: today(character), seed }, ctx, choices, 2040))), seed).toBe(lived[f]);
+    for (const { character, seed, choices, lived } of made.alone) {
+      const life = { character: today(character), seed };
+      const payOfMove = (year: Year) => {
+        const { run, state } = stateAt(life, ctx, choices, year);
+        movePay(run, state, state.i, undefined);
+        act(run, state, choices[year]!, undefined);
+        return moneyOf(run, state, state.i + 1).own;
+      };
+      expect(print(asBefore(liveTo(life, ctx, choices, 2040), payOfMove)), seed).toBe(lived[f]);
+    }
   });
 
   it.each(FUTURE_IDS)('%s: has the same 100 lives and the same result of a change', (f) => {

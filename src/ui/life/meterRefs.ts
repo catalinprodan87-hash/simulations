@@ -5,7 +5,7 @@
 import { PLACE_NAMES, type LifeNumberId, type PlaceId } from '../../life/numbers';
 import type { Character, LifeView, Matter, Person, Ref } from '../../life/types';
 import { illnessId } from '../../life/engine/chances';
-import { careHoursId } from '../../life/engine/money';
+import { careHoursId, childCostId } from '../../life/engine/money';
 import { CHILD_GROWN } from '../../life/engine/state';
 import { city, eur, numbers } from '../../life/words';
 import { pensionsFromAbroad } from './lifeWords';
@@ -110,7 +110,7 @@ export function moneyRefs(lived: LifeView[], c: Character): Traced {
       ...home.refs,
       ...ids(!withParents || children.length > 0 || !!view.money.studyCost, 'cost.adult'),
       ...ids((partner && !withParents) || grown('out'), 'cost.secondAdult'),
-      ...ids(children.some((k) => k < CHILD_GROWN), 'cost.child'),
+      ...numbers(...new Set(children.filter((k) => k < CHILD_GROWN).map(childCostId))),
       ...ids(grown('student'), 'grown.studyCost'),
       ...ids(!!view.money.studyCost, 'grown.studyCostAway'),
       ...ids(grown('working'), 'grown.homeCost'),

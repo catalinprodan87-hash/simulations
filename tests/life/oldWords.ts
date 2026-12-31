@@ -6,9 +6,12 @@
  * 3. A year in which pensions are not raised says what that takes from them; before, a sentence of its own said that the income went down.
  * 4. Between €2.50 and €5 left or short, the sentence says the €5 that the money of the month shows, not "about equal".
  * 5. How long someone looked for work is told in the first year of any search, not only after a job lost in that year.
+ * 6. A new job after looking for a better-paid one is compared with what the old job would pay now, not with the pay of the year before;
+ *    and a year in which none is found says that pay goes on.
  */
+import type { Year } from '../../src/data/years';
 import type { LifeEvent, YearRecord } from '../../src/life/types';
-import { city, eur, numbers } from '../../src/life/words';
+import { about, city, eur, numbers } from '../../src/life/words';
 
 const debt = (text: string) =>
   text
@@ -22,8 +25,16 @@ const debt = (text: string) =>
 
 const equal = (text: string, left: number) => (Math.abs(left) < 5 ? text.replace(/you (have|are) about €\d+ (left|short) each month/, 'what comes in and what goes out are about equal') : text);
 
-/** For someone on their own. `little`: the smallest change in money that counts (`little.money`). */
-export function oldWords(years: YearRecord[], little: number): YearRecord[] {
+/** `before`, `after`: their pay in the year before and in this one. */
+const raise = (text: string, before: number, after: number) => {
+  const same = Math.abs(after - before) < 5;
+  return text
+    .replace(/^You move to a new employer, .*$/, `You move to a new employer, ${same ? 'at about the same pay' : `for ${about(after)} a month, ${eur(after - before)} ${after > before ? 'more' : 'less'} than before`}.`)
+    .replace(/^You look for a better-paid job and find none this year; .*$/, 'You look for a better-paid job and do not get one this year.');
+};
+
+/** For someone on their own. `payOfMove`: what a new job chosen in a year pays. `little`: the smallest change in money that counts (`little.money`). */
+export function oldWords(years: YearRecord[], little: number, payOfMove?: (year: Year) => number): YearRecord[] {
   /** The pension fell in a year in which pensions were not raised, by enough to be told. */
   const lost = (r: YearRecord, k: number): LifeEvent[] => {
     const by = k > 0 ? r.view.work.pay - years[k - 1].view.work.pay : 0;
@@ -34,6 +45,11 @@ export function oldWords(years: YearRecord[], little: number): YearRecord[] {
     ...r,
     events: r.events.flatMap((e): LifeEvent[] => {
       if (e.kind === 'debt') return [{ ...e, text: debt(e.text) }];
+      if (e.kind === 'action' && k > 0) {
+        // Who loses the new job in the same year: the year shows no pay of it any more.
+        const lostAgain = r.events.some((x) => x.kind === 'jobLost');
+        return [{ ...e, text: raise(e.text, years[k - 1].view.work.pay, lostAgain && payOfMove ? payOfMove(years[k - 1].view.year) : r.view.work.pay) }];
+      }
       if (e.kind === 'pensionFrozen') return [{ ...e, text: 'Pensions are not raised this year.' }];
       if (e.kind === 'balance') return r.events.length === 1 ? [{ ...e, kind: 'quiet', turning: false, text: equal(e.text, r.view.money.left) }] : [];
       if (e.kind === 'jobFound' && !r.events.some((x) => x.kind === 'jobLost')) return [{ ...e, text: e.text.replace(/ after about (a month|\d+ months)/, '') }];

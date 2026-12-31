@@ -87,6 +87,12 @@ describe('the real numbers', () => {
     }
   });
 
+  it('the bills of a household add up to all of it', () => {
+    const together = (...ids: LifeNumberId[]) => ids.reduce((sum, id) => sum + mid(id), 0);
+    expect(together('bill.food', 'bill.home', 'bill.services', 'bill.clothes', 'bill.health', 'bill.culture', 'bill.building')).toBeCloseTo(100, 8);
+    expect(together('bill.heating', 'bill.electricity', 'bill.gas')).toBeCloseTo(100, 8);
+  });
+
   it('every action can be calculated for the typical people, and its 100 lives add up', () => {
     const people = TYPICAL.map((t) => t.character);
     const tested = testActions(people, context('managed'));

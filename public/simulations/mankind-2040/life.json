@@ -508,13 +508,143 @@
       "note": "The same items for a couple: 3,144 lei against 1,810 for one adult (source fes-basket-2026), so the second adult adds 1,334 lei = 256 euros, 67% of 380. Low: 50%, the usual scale for comparing households."
     },
     {
-      "id": "cost.child",
-      "low": 15,
-      "mid": 40,
-      "high": 51,
+      "id": "cost.child0to5",
+      "low": 12,
+      "mid": 34,
+      "high": 62,
+      "confidence": "speculative",
+      "source": "fes-basket-method-2018",
+      "assumption": "a-life-child-by-age",
+      "note": "Lei a month, averaged over the six years. Food 322: 300 under 2 (a judgement; formula costs 400 to 700, breast milk nothing) (source baby-costs-2026), then 333 = the 409 of a child of 8 to 10 (source fes-basket-2026) x 1,100 / 1,350 kcal, the 1,100 a judgement. Nappies 146: 350 for two and a half years (source baby-costs-2026). Nursery and kindergarten 279: 11% of those under 3 and 78% of those from 3 go (source eurostat-formal-care-ro-2025), a quarter of them to a private one (source bucharest-kindergartens-2025), at 2,200 for 11 months; in the public one half stay all day and pay 385 for food, 10 months (source bucharest-kindergarten-prices-2026). The rest as in cost.child6to14, with only the haircut from services: 365. In all 1,112. Allowance: 719 for two years, 292 for four (source child-allowance-2026) = 434. 678 lei = 130 euros = 34%. Most families pay less and a few pay far more, because of the private places. High: half of the places private, more children in care, clothes, culture and holidays in full = 62%. Low: what families really spent in 2020 (see cost.child6to14), 127 - 83 euros = 12%. Read in a search extract, not at the source: (source baby-costs-2026), (source bucharest-kindergartens-2025), (source bucharest-kindergarten-prices-2026), (source child-allowance-2026)."
+    },
+    {
+      "id": "cost.child6to14",
+      "low": 27,
+      "mid": 50,
+      "high": 72,
       "confidence": "estimate",
       "source": "fes-basket-2026",
-      "note": "Net of the state child allowance. The same items as for adults (source fes-basket-2026): first child 4,335 - 3,144 = 1,191 lei = 228 euros, second child 5,295 - 4,335 = 960 lei = 184 euros, average 206. Allowance from 2 to 18 years in 2026: 292 lei / 5.22 = 56 euros (source child-allowance-2026). 206 - 56 = 150 euros = 39% of the first adult's 380, rounded to 40. Low: 30% on the usual scale for comparing households, 114 - 56 = 58 euros = 15%. High: 66% (250 euros, a first child of school age) - 56 = 194 euros = 51%. Under 2 the allowance is 719 lei; it has not been raised with prices since 2025. Read in a search extract, not at the source: (source child-allowance-2026)."
+      "assumption": "a-life-child-by-age",
+      "note": "The basket is made for children of 8 to 10 and 12 to 14 (source fes-basket-method-2018). Average of the first and the second child, in lei a month (source fes-basket-2026): food 474, half of clothing 168, equipment 43, hygiene 54, services 74, health 34, half of culture 14 and of holidays 29 = 890. School 403: supplies, books, funds and trips 162 and half of a club 38 (source fes-basket-method-2018), raised by 921 / 546; after-school 87 (24% of primary pupils at 6,781 lei a year); half of private lessons 116 (6,234 lei a year, 19% of primary pupils and 64% in grades 5 to 8) (source salvati-school-costs-2025), raised by 14.9% to September 2026 (source eurostat-prices-monthly-2026). In all 1,293 - 292 of allowance (source child-allowance-2026) = 1,001 lei = 192 euros = 50% of 380. High: everything in full, and lessons as often as in Bucharest (60% against 48%) = 72%. Low: what families really spent. In 2020 couples with children spent 2,275 units of buying power a year more for each child than couples without, housing and energy left out (source eurostat-spending-household-type-2020) (source eurostat-spending-parts-household-2020) (source eurostat-households-children-2020), 44% of the 5,214 of a person alone; of 345 euros (cost.adult without the building) that is 151; by age as in Germany (source destatis-child-costs-2018) 157 - 56 = 27%. Read in a search extract, not at the source: (source salvati-school-costs-2025), (source destatis-child-costs-2018), (source child-allowance-2026)."
+    },
+    {
+      "id": "cost.child15to18",
+      "low": 32,
+      "mid": 69,
+      "high": 97,
+      "confidence": "estimate",
+      "source": "fes-basket-2026",
+      "assumption": "a-life-child-by-age",
+      "note": "Lei a month. Food 740, the average of the two adults of the basket (source fes-basket-2026); half of clothing 173, of culture 14 and of holidays 48; equipment 72 and hygiene 90, at a half instead of 0.3 of an adult, as the usual scale does from 14; services 84, health 42. School 397: supplies, books, funds and trips 162, half of a club 38 (source fes-basket-method-2018), half of private lessons 197 (66% of high-school pupils at 6,234 lei a year) (source salvati-school-costs-2025) x 1.149 for prices (source eurostat-prices-monthly-2026). In all 1,659 - 292 of allowance, which goes on after 18 until the end of high school (source allowance-after-18-2026) = 1,367 lei = 262 euros = 69%. High: everything in full, and lessons as often as in Bucharest = 97%. Low: what families really spent in 2020 (see cost.child6to14), by age as in Germany (source destatis-child-costs-2018), 178 - 56 euros = 32%. Check: in Germany a child of 12 to 17 costs 1.4 times as much as one under 6, before allowances; here 318 / 213 = 1.5. Read in a search extract, not at the source: (source salvati-school-costs-2025), (source allowance-after-18-2026), (source destatis-child-costs-2018)."
+    },
+    {
+      "id": "bill.food",
+      "low": 36,
+      "mid": 41,
+      "high": 47,
+      "confidence": "estimate",
+      "source": "fes-basket-2026",
+      "assumption": "a-life-bill-split",
+      "note": "Food 818 of 1,992 lei a month (source fes-basket-2026): 1,810 for the items of cost.adult and 182 (35 euros) for the building = 41.1%. Low: the full basket, 818 / 2,247 = 36%. High: without clothes, culture and holidays, 818 / 1,738 = 47%. Check: 41% of the same costs for couples and 45% for people alone in 2020 (source eurostat-spending-parts-household-2020), without alcohol and tobacco."
+    },
+    {
+      "id": "bill.home",
+      "low": 8,
+      "mid": 16,
+      "high": 19,
+      "confidence": "estimate",
+      "source": "fes-basket-2026",
+      "assumption": "a-life-bill-split",
+      "note": "Furniture, appliances, phone and computer 143, cleaning and hygiene 180: 323 of 1,992 lei (source fes-basket-2026) = 16.2%. Low: 8 to 9% of the same costs in 2020 (source eurostat-spending-parts-household-2020), where hygiene stands under other goods. High: without clothes, culture and holidays, 323 / 1,738 = 19%."
+    },
+    {
+      "id": "bill.services",
+      "low": 15,
+      "mid": 17,
+      "high": 20,
+      "confidence": "estimate",
+      "source": "fes-basket-2026",
+      "assumption": "a-life-bill-split",
+      "note": "332 of 1,992 lei (source fes-basket-2026) = 16.7%. What it holds for one adult, by the itemised basket of 2018 (source fes-basket-method-2018), 217 lei: hairdresser 50, internet and TV 53, a public transport pass 47, a course, hobby or sport 40, a mobile phone plan 27. No car and no taxi. Low: the full basket, 332 / 2,247 = 15%. High: 20% of the same costs for couples in 2020 (source eurostat-spending-parts-household-2020): transport, communications, and other goods and services."
+    },
+    {
+      "id": "bill.clothes",
+      "low": 3,
+      "mid": 6,
+      "high": 11,
+      "confidence": "estimate",
+      "source": "fes-basket-2026",
+      "assumption": "a-life-bill-split",
+      "note": "Half of 245 lei, 122 of 1,992 (source fes-basket-2026) = 6.1%; the other half counts as extras, as in cost.adult. High: the full basket, 245 / 2,247 = 11%. Low: a quarter of the basket, a judgement. Check: 6% for people alone and 8% for couples in 2020 (source eurostat-spending-parts-household-2020)."
+    },
+    {
+      "id": "bill.health",
+      "low": 3,
+      "mid": 4,
+      "high": 9,
+      "confidence": "estimate",
+      "source": "fes-basket-2026",
+      "assumption": "a-life-bill-split",
+      "note": "82 of 1,992 lei (source fes-basket-2026) = 4.1%: a yearly check, the dentist, glasses, a few medicines (source fes-basket-method-2018). It is for people in good health; an illness is counted elsewhere in the model. Low: below the full basket, 82 / 2,247 = 3.6%, a judgement. High: 9% of the same costs in 2020 (source eurostat-spending-parts-household-2020), a group with many pensioners."
+    },
+    {
+      "id": "bill.culture",
+      "low": 4,
+      "mid": 7,
+      "high": 12,
+      "confidence": "estimate",
+      "source": "fes-basket-2026",
+      "assumption": "a-life-bill-split",
+      "note": "Half of culture and education (72) and of holidays (192), 132 of 1,992 lei (source fes-basket-2026) = 6.6%; the other half counts as extras, as in cost.adult. Cinema, theatre, museum, books, one holiday a year and a monthly outing (source fes-basket-method-2018). High: the full basket, 264 / 2,247 = 12%. Low: 4 to 5% of the same costs in 2020 (source eurostat-spending-parts-household-2020), a year of the pandemic."
+    },
+    {
+      "id": "bill.building",
+      "low": 6,
+      "mid": 9,
+      "high": 12,
+      "confidence": "estimate",
+      "source": "fes-basket-2026",
+      "assumption": "a-life-bill-split",
+      "note": "35 euros of 380 (cost.adult) = 9.2%. Low: the basket. Water, cleaning and shared costs were 129 of 477 lei for a family of four (source fes-basket-method-2018); of the 977 lei of 2026 that is 264, and for one adult, 1 / 2.1 on the scale the basket uses, 126 lei = 24 euros = 6%. High: 45 euros, for a block with a lift, more water and a higher fee, a judgement = 12%."
+    },
+    {
+      "id": "bill.heating",
+      "low": 32,
+      "mid": 40,
+      "high": 48,
+      "confidence": "estimate",
+      "source": "bucharest-heating-2026",
+      "assumption": "a-life-bill-split",
+      "note": "168 of 422 lei a month over the year, for two rooms on district heating (source bucharest-heating-2026) = 39.8%. Check: in the basket, electricity is 45% and heating with all gas 55% of the two (source fes-basket-method-2018); here 46 and 54. Low: a warm flat in the middle of a block that needs 30% less, 118 / 372 = 32%. High: a corner or top flat that needs 40% more, 235 / 489 = 48%. Both are judgements. Read in a search extract, not at the source: (source bucharest-heating-2026)."
+    },
+    {
+      "id": "bill.electricity",
+      "low": 40,
+      "mid": 46,
+      "high": 53,
+      "confidence": "estimate",
+      "source": "eurostat-electricity-2026",
+      "assumption": "a-life-bill-split",
+      "note": "130 kWh x 1.49 lei (source eurostat-electricity-2026) = 194 of 422 lei = 46.0%. Low: 100 kWh, 149 / 377 = 40%. High: 170 kWh, 253 / 481 = 53%. The kWh are judgements. Check: 45% in the basket (source fes-basket-method-2018)."
+    },
+    {
+      "id": "bill.gas",
+      "low": 8,
+      "mid": 14,
+      "high": 22,
+      "confidence": "speculative",
+      "assumption": "a-life-bill-split",
+      "note": "About 60 of 422 lei = 14.2%, the app's own estimate in cost.energy. Low: 30 lei, 30 / 392 = 8%. High: 100 lei, 100 / 462 = 22%. No published split of hot water and cooking gas was found; the basket gives heating and gas as one sum (source fes-basket-method-2018)."
+    },
+    {
+      "id": "plan.kept",
+      "low": 5,
+      "mid": 40,
+      "high": 90,
+      "confidence": "speculative",
+      "source": "goal-app-2021",
+      "assumption": "a-life-plan-kept",
+      "note": "How people differ: about the 10th, 50th and 90th of 100. No study gives this share itself. In a savings app about 30% of goals were reached, by their own deadlines (source goal-app-2021). In the Philippines 6 of 62 accounts with a set amount were full after 12 months (source commitment-savings-2006). In a US programme people put in half of what they could, with two dollars added to each of theirs (source ida-demonstration-2002). With 50% added for a full year, two thirds kept all they had pledged; those who did not mostly took money out within three months (source saveusa-2015). Without such a bonus the average should be below a half: this range gives 45%. Middle: 40. 90th: near the whole plan; a plan here covers all the money left and a whole year, which is harder than most goals. 10th: nearly nothing. The share itself cannot pass 100: values drawn above the 90th of 100 must be cut there. Read in a search extract, not at the source: all four."
     },
     {
       "id": "cost.leastShare",
@@ -1959,22 +2089,22 @@
     {
       "id": "act.raise.works",
       "low": 8,
-      "mid": 13,
+      "mid": 15,
       "high": 25,
       "confidence": "speculative",
-      "source": "ecb-job-search-2026",
+      "source": "ecb-job-search-paper-2026",
       "assumption": "a-life-raise-works",
-      "note": "3 to 4% of employed Romanians change job in a year (source eurostat-job-to-job-2025). 13% of Europeans in work search and are six times as likely to move (source ecb-job-search-2026): 4 / (0.87 + 0.13 x 6) x 6 = 14.5%, with 3% it is 11%. Middle: 13."
+      "note": "For someone who looks all year. Two ways. A: in Romania itself, about 4.9% of employed people who search change employer within three months, and 0.4% of the others; read off a chart, 2014 to 2019 (source ecb-job-search-paper-2026). Four times: 1 - 0.951^4 = 18%; 11% if, as in Europe, only six in ten go on searching after each quarter. B: 1% of employed Romanians change job in a quarter in 2025, a rounded figure (source eurostat-job-to-job-2025); if 13% search and move 5.4 times as often, as in the euro area (source ecb-job-search-paper-2026), 1 / (0.87 + 0.13 x 5.4) x 5.4 = 3.4% = 13% in a year, 7 to 19% for the rounding. Middle: 15, between 13 and 18. It was 13, from B alone. Searchers in the euro area reach 10.2% a quarter, 35% a year, in the US 12% in four months, 32% a year; Romania is among the countries with the fewest moves. High: 25, a judgement. Not every move is to better pay: see act.raise.pay."
     },
     {
       "id": "act.raise.pay",
-      "low": -3,
+      "low": -10,
       "mid": 3,
       "high": 20,
       "confidence": "estimate",
       "source": "us-job-switchers-2026",
       "assumption": "a-life-raise-works",
-      "note": "The middle person gains less than the average. Medians, United States 2026: 8% for people who changed employer, 5% for those who stayed (source us-job-switchers-2026) = 3 points. Averages: 2 points in France and Italy (source france-italy-job-moves), 5.9 in Ireland (source ireland-job-switchers-2024), 7.4 at 45-54 and 3.5 at 55-64 in the OECD (source oecd-career-choices-2024). Middle 3 with a long upper end gives an average of about 6. Some accept less pay for other reasons, so the low end is below zero; the ends are a judgement. Read in a search extract, not at the source: (source us-job-switchers-2026) (source france-italy-job-moves) (source ireland-job-switchers-2024) (source oecd-career-choices-2024)."
+      "note": "Against what the old job would have paid. Middle: medians are 8% for people who changed employer and 5% for those who stayed, United States 2026 (source us-job-switchers-2026) = 3 points; about 2 in the euro area, read off a chart (source ecb-job-search-paper-2026). Low: it was -3, which leaves 26% earning less. More do: 28.5% of movers in Germany (source germany-pay-cuts-2010), about 35% in the euro area (same chart), two in five office workers in the US at the end of 2025, by over 10% and the most in ten years (source us-pay-cuts-2025), 47% in France (source france-moves-2024). Their middle, 38%, fits -10 at the 10th of 100. On the chart pay changes spread by 26 points for movers and 20 for stayers, which is mostly misreporting; what is left, 16, puts the 10th at about -13 and the 90th at 27. High: 20 kept. The average is 4%. In the euro area movers gain 7% against stayers, those who had been searching about 3%, a difference that may be chance (source ecb-job-search-paper-2026); 2 points in France and Italy (source france-italy-job-moves), 5.9 in Ireland (source ireland-job-switchers-2024), 7.4 at 45-54 and 3.5 at 55-64 in the OECD (source oecd-career-choices-2024). Read in a search extract, not at the source: all but the ECB paper."
     },
     {
       "id": "act.raise.hours",

@@ -8,7 +8,7 @@ import { FIRST_YEAR, FUTURE_IDS, LAST_YEAR, type FutureId } from '../data/years'
 import { ACTION_IDS, PLACE_IDS } from './numbers';
 import { MAX_WISH } from './readWish';
 import type { LifeSession } from './session';
-import { GENDERS, MATTERS, MAX_MATTERS, TENURES, WORKS, WORK_KINDS, type LifeContext } from './types';
+import { GENDERS, MATTERS, MAX_MATTERS, SAVE_PLANS, TENURES, WORKS, WORK_KINDS, type LifeContext } from './types';
 
 const key = (simId: string) => `simulations.life.${simId}`;
 
@@ -42,7 +42,12 @@ const SavedSchema = z
     numbers: z.string(),
     /** The one it had before, when it was opened with other numbers and has not gone on since. */
     from: z.string().optional(),
-    life: z.strictObject({ seed: z.string().min(1).max(100), character }),
+    life: z.strictObject({
+      seed: z.string().min(1).max(100),
+      character,
+      /** Left out by whoever made none, and in lives saved before there were plans. */
+      plans: z.record(yearKey, z.union([z.literal(SAVE_PLANS), z.literal('usual')])).optional(),
+    }),
     future: z.enum(FUTURE_IDS),
     year: z.number().int().min(FIRST_YEAR).max(LAST_YEAR),
     stage: z.enum(['year', 'end']),
@@ -75,7 +80,7 @@ export const numbersOf = (simId: string, future: FutureId): string | undefined =
  * Raise it when the rules in engine/ change what a life comes to with the same numbers, so that a saved life says that
  * some years may differ. tests/life/saved.test.ts fails when that happens.
  */
-export const MODEL = 3;
+export const MODEL = 4;
 
 /** Short, and the same for the same numbers and rules: the values the model reads, not the words about them. */
 export function fingerprint({ numbers, dropped, world }: LifeContext): string {

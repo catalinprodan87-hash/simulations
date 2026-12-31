@@ -17,7 +17,7 @@ import {
   partnerSeeks, separationChance, separationId,
 } from './chances';
 import { averageGrowth, experience, experienceId, luckyKind, payGrowth, payIn } from './growth';
-import { HABITS, benefitFor, freeHours, moneyOf, ownIncome, owns, partnerIncome, partnerPensionFor, payLoan, pensionFor, priceIn, rentIn, savingsAfter, usedFree, worked } from './money';
+import { HABITS, benefitFor, freeHours, moneyOf, ownIncome, owns, partnerIncome, partnerPensionFor, payLoan, pensionFor, priceIn, rentIn, savedIds, savingsAfter, usedFree, worked } from './money';
 import { decideCare, endUnpaidCare, growUp, parentsAge } from './people';
 import { OLDEST, PARENTS, byGender, childrenAtHome, coupleAge, helped, homeWasParents, luckFor, motherAge, paidFor, retireAge, usualPartnerAge, waitsForCare, yearOf, type Events, type Grown, type Kid, type Run, type Say, type State } from './state';
 
@@ -81,7 +81,7 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
   if (s.partner && !s.partnerRetired && !s.partnerStopped && s.partnerPay > 0) partnerYear = partnerWork(run, s, partnerYear, say);
 
   // 4. The year's money
-  settle(run, s, 12 * month.left + (ownYear - 12 * month.own) + (partnerYear - 12 * month.partner), ownYear + partnerYear + 12 * (month.side + month.support + month.letting), 12 * Math.max(0, month.basics), say);
+  settle(run, s, 12 * month.left + (ownYear - 12 * month.own) + (partnerYear - 12 * month.partner), ownYear + partnerYear + 12 * (month.side + month.support + month.letting), 12 * Math.max(0, month.basics), 12 * (month.home + month.energy + month.living), say);
   if (s.tenure === 'loan') {
     payLoan(run, s);
     if (s.tenure === ('own' as State['tenure'])) say?.('loanPaid', true, 'You pay the last of your home loan, and the flat is yours.', numbers('loan.rate', 'loan.yearsLeft', 'loan.leftToday'));
@@ -116,7 +116,7 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
     haveChild(run, s);
     const change = ownIncome(run, s) - before;
     const pay = s.status === 'working' && Math.abs(change) >= 5 ? `, and your pay goes ${change > 0 ? 'up' : 'down'} by about ${eur(change)} a month` : '';
-    say?.('childBorn', true, `Your child is born${pay}.`, numbers(conceiveId(mother), 'cost.child', 'child.hoursWoman', 'child.hoursMan', 'child.payWoman', 'child.payMan'), [`child${s.children}`]);
+    say?.('childBorn', true, `Your child is born${pay}.`, numbers(conceiveId(mother), 'cost.child0to5', 'child.hoursWoman', 'child.hoursMan', 'child.payWoman', 'child.payMan'), [`child${s.children}`]);
     if (action && did === 'child') action.result = 'worked';
   } else if (did === 'child') say?.('action', false, 'You try for a child, and none is born this year.', numbers(conceiveId(mother)));
   if (met) meetPartner(run, s, i, age, say);
@@ -294,12 +294,21 @@ function partnerWork(run: Run, s: State, year: number, say: Say | undefined): nu
   return paid + 12 * (1 - t - find) * pay;
 }
 
-/** The year's money, from one January to the next. What it says is about that year, not about the month that the new year shows. */
-function settle(run: Run, s: State, surplus: number, income: number, basics: number, say: Say | undefined) {
-  const after = savingsAfter(run, s.savings, surplus, s.oneOff, basics * (1 - run.n('cost.leastShare') / 100), income);
+/**
+ * The year's money, from one January to the next. What it says is about that year, not about the month that the new year shows. `costs`:
+ * the home, energy and all basic costs of the year, which are already out of `surplus`.
+ */
+function settle(run: Run, s: State, surplus: number, income: number, basics: number, costs: number, say: Say | undefined) {
+  const after = savingsAfter(run, s.savings, surplus, s.oneOff, basics * (1 - run.n('cost.leastShare') / 100), income, s.plan);
+  if (say) {
+    const { paidBack, saved, extras, fromSavings, borrowed, short: without } = after;
+    // A side business that costs more than comes in is a cost.
+    const loss = Math.max(0, -(surplus + costs));
+    s.flow = { income: surplus + costs + loss, costs: costs + loss, oneOff: s.oneOff, paidBack, saved, extras, fromSavings, borrowed, without };
+  }
   const hadSavings = s.savings > 0;
   s.savings = after.savings;
-  const refs = numbers('cost.adult', 'cost.savedShare', 'cost.leastShare', 'loan.maxShare', 'loan.debtLimit', 'loan.debtRate');
+  const refs = numbers('cost.adult', ...savedIds(s.plan), 'cost.leastShare', 'loan.maxShare', 'loan.debtLimit', 'loan.debtRate');
   // Amounts under €5 are not worth a sentence.
   const short = after.short >= 60;
   const owing = s.savings < -5;
@@ -519,7 +528,7 @@ function partnerIllness(run: Run, s: State, i: number, say: Say | undefined) {
  * year's inflation: one draw for the whole country, so the reader's and the partner's pension always share it. The rise of 2027 is
  * already law, so no such year comes before 2028.
  */
-function movePay(run: Run, s: State, i: number, say: Say | undefined) {
+export function movePay(run: Run, s: State, i: number, say: Say | undefined) {
   const { n, d, ctx } = run;
   s.level *= 1 + averageGrowth(run, i);
   s.levelAbroad *= 1 + n('act.abroad.payGrowth') / 100;

@@ -57,6 +57,18 @@ describe('a saved life', () => {
     });
   });
 
+  it('comes back with its plans for saving, and one saved before there were plans opens too', () => {
+    const plans = { 2026: 50, 2031: 'usual', 2034: 0 } as const;
+    const s = lived();
+    saveLife('mini', { ...s, life: { ...s.life!, plans } });
+    expect(readSaved('mini')).toMatchObject({ life: { ...life, plans } });
+    // One as version 3 wrote it.
+    saveLife('mini', lived());
+    expect(stored().life).toEqual(life);
+    expect(readSaved('mini')).toMatchObject({ life, choices: { 2027: 'raise' } });
+    for (const bad of [{ 2026: 40 }, { 2026: '50' }, { 2040: 50 }, { 2025: 50 }, 50]) expect(read((x) => (x.life.plans = bad)), JSON.stringify(bad)).toBe('broken');
+  });
+
   it('is kept for each simulation on its own', () => {
     saveLife('mini', lived());
     expect(readSaved('other')).toBeNull();
@@ -198,5 +210,5 @@ it('MODEL is raised when the rules give other results', () => {
   // They say nothing about help for a parent unless one of them needs it.
   expect(JSON.stringify(lived)).toContain('"needsHelp":"you"');
   const print = createHash('sha256').update(JSON.stringify(lived, (_, v: unknown) => (typeof v === 'number' ? Number(v.toPrecision(8)) : v))).digest('hex').slice(0, 16);
-  expect([MODEL, print]).toEqual([3, 'e6eb996471185cc7']);
+  expect([MODEL, print]).toEqual([4, '4015a6d4eadb090b']);
 });

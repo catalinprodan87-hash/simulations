@@ -7,7 +7,7 @@
 import { FIRST_YEAR, YEARS, type Year } from '../../data/years';
 import { luckOf, quantile } from '../luck';
 import { LIFE_NUMBERS, type HomeSpot, type LifeNumberId, type PlaceId } from '../numbers';
-import { WORK_KINDS, type Character, type CityWorld, type EventKind, type Gender, type IfEvent, type LifeContext, type LifeEvent, type PersonId, type Ref, type Tenure, type WorkKind } from '../types';
+import { WORK_KINDS, type Character, type CityWorld, type EventKind, type Gender, type Flow, type IfEvent, type LifeContext, type LifeEvent, type PersonId, type Ref, type SavePlan, type Tenure, type WorkKind } from '../types';
 
 export const LAST = YEARS.length - 1;
 export const yearOf = (i: number): Year => FIRST_YEAR + i;
@@ -155,6 +155,10 @@ export type State = {
   payment: number;
   /** Below zero is debt. */
   savings: number;
+  /** What the reader plans to save of the money left, from this year on: set at the start of each year (see run.ts). The 100 lives go on with it. */
+  plan: SavePlan;
+  /** The money of the year just lived, only where somebody reads it. */
+  flow?: Flow;
   owing: boolean;
   /** No money left: living on less than the basic costs. */
   short: boolean;
@@ -196,9 +200,11 @@ export type Run = {
   force?: Force;
   /** This life's own value of a number. It is asked for only once it takes effect: what it brings, costs or changes is then known. */
   own: (id: LifeNumberId) => number;
+  /** The same value without it counting as known: for a rule in which it may not show itself. */
+  hidden: (id: LifeNumberId) => number;
   /** A draw made once for a whole life, 0 to 1, asked for like `own`. */
   once: (key: OnceKey) => number;
-  /** The values asked for so far, by `own` and `once`. */
+  /** The values asked for so far, by `own` and `once`, and what a plan for saving came to (money.ts). */
   seen: Map<string, number>;
   /** The average; `neutral` stands in for a number that left with a dropped action. */
   n: (id: LifeNumberId, neutral?: number) => number;
@@ -255,6 +261,7 @@ export function newRun(c: Character, ctx: LifeContext, seed: string, ordinary: b
     if (v === undefined) seen.set(key, (v = value()));
     return v;
   };
+  const drawn = (id: LifeNumberId) => (LIFE_NUMBERS[id].spread === 'people' ? quantile(ctx.numbers[id], lucky(id, 0)) : ctx.numbers[id].mid);
   return {
     c,
     ctx,
@@ -263,7 +270,8 @@ export function newRun(c: Character, ctx: LifeContext, seed: string, ordinary: b
     d: (key, i) => lucky(key, FIRST_YEAR + i),
     n: (id, neutral = 0) => middles.get(id) ?? neutral,
     seen,
-    own: (id) => once(id, () => (LIFE_NUMBERS[id].spread === 'people' ? quantile(ctx.numbers[id], lucky(id, 0)) : ctx.numbers[id].mid)),
+    own: (id) => once(id, () => drawn(id)),
+    hidden: (id) => seen.get(id) ?? drawn(id),
     once: (key) => once(key, () => lucky(key, FIRST_YEAR)),
   };
 }

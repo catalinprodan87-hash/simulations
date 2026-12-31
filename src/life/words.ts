@@ -1,6 +1,6 @@
 /* Small helpers for the sentences of a calculated life. */
 import { LIFE_NUMBERS, type LifeNumberId } from './numbers';
-import type { LifeView, Ref } from './types';
+import type { LifeView, Ref, SavePlan } from './types';
 
 /** Rounded so that it reads as a calculation, not as an exact forecast. Keeps the sign, never -0. */
 export function rounded(value: number): number {
@@ -14,13 +14,21 @@ export const eur = (value: number): string => `€${Math.abs(rounded(value)).toL
 
 /**
  * Why money left each month does not become savings of the same size. `share`: the part of it that is saved, in %; `known`: it is this
- * life's own and has shown itself, else it is the one in the middle.
+ * life's own and has shown itself, else it is the one in the middle. `plan`: the plan that holds, and `share` already follows it.
  */
-export function savedWords({ share, known }: { share: number; known: boolean }): string {
+export function savedWords({ share, known }: { share: number; known: boolean }, plan: SavePlan = 'usual'): string {
+  if (plan === 0) return 'You plan to save nothing of what is left each month: it counts as spent on other things.';
+  if (plan !== 'usual') {
+    const plans = `You plan to save ${PART_WORDS[plan]} of what is left each month`;
+    if (!known) return `${plans}. People differ in how much of a plan they keep; in the middle, about ${percent(share)} is really saved, and the rest counts as spent on other things.`;
+    return share === 0 ? `${plans}, and nothing is really saved. It counts as spent on other things.` : `${plans}, and ${share < 0.5 ? 'less than 1%' : `about ${percent(share)}`} is really saved. The rest counts as spent on other things.`;
+  }
   if (!known) return `In the middle, ${percent(share)} of what is left each month is saved, and the rest counts as spent on other things.`;
   const all = 'of what is left each month is saved';
   return share === 0 ? `None ${all}: it counts as spent on other things.` : `${share < 0.5 ? 'Less than 1%' : `About ${percent(share)}`} ${all}, and the rest counts as spent on other things.`;
 }
+
+const PART_WORDS = { 25: 'a quarter', 50: 'half', 75: 'three quarters' } as const;
 
 /** Whether money left is said as "short": by the amount shown, so nobody reads "€0 short". */
 export const isShort = (left: number): boolean => rounded(left) < 0;

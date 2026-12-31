@@ -101,7 +101,20 @@ export const LIFE_NUMBERS = {
   // ---------------------------------------------------------------- costs
   'cost.adult': avg(MONTH, 'Basic living costs of the first adult, without rent, loan and energy'),
   'cost.secondAdult': avg('%', "A second adult's basic costs, as a share of the first's"),
-  'cost.child': avg('%', "A child's basic costs after the state child allowance, as a share of the first adult's"),
+  'cost.child0to5': avg('%', "Basic costs of a child of 0 to 5 after the state child allowance, as a share of the first adult's"),
+  'cost.child6to14': avg('%', "Basic costs of a child of 6 to 14 after the state child allowance, as a share of the first adult's"),
+  'cost.child15to18': avg('%', "Basic costs of a child of 15 to 18 after the state child allowance, as a share of the first adult's"),
+  'bill.food': avg('%', 'Food, as a share of the basic living costs of adults'),
+  'bill.home': avg('%', 'Things for the home and hygiene, as a share of the basic living costs of adults'),
+  'bill.services': avg('%', 'Public transport, phone, internet and TV, haircuts, and a course or sport, as a share of the basic living costs of adults'),
+  'bill.clothes': avg('%', 'Clothes and shoes, as a share of the basic living costs of adults'),
+  'bill.health': avg('%', 'Health, as a share of the basic living costs of adults'),
+  'bill.culture': avg('%', 'Culture, education and holidays, as a share of the basic living costs of adults'),
+  'bill.building': avg('%', 'Water, cleaning and the other charges of the building, as a share of the basic living costs of adults'),
+  'bill.heating': avg('%', 'Heating, as a share of the energy bill'),
+  'bill.electricity': avg('%', 'Electricity, as a share of the energy bill'),
+  'bill.gas': avg('%', 'Hot water and cooking gas, as a share of the energy bill'),
+  'plan.kept': ppl('%', 'Share of what people plan to save that they really save'),
   'cost.leastShare': avg('%', 'What people live on when they have no money left, as a share of the basic living costs'),
   'cost.energy': avg(MONTH, 'Energy bill of a two-room flat in 2026'),
   'cost.ownHome': avg(MONTH, 'Building costs, repairs, tax and insurance of a flat you own'),
@@ -317,7 +330,7 @@ export const LIFE_NUMBER_IDS = Object.keys(LIFE_NUMBERS) as LifeNumberId[];
 /** Moving to another neighbourhood: one action for each. */
 export type MoveId = `move-${PlaceId}`;
 export const moveId = (place: PlaceId): MoveId => `move-${place}`;
-const MOVE_IDS = PLACE_IDS.map(moveId);
+export const MOVE_IDS = PLACE_IDS.map(moveId);
 
 /** What someone can choose. An action the research cannot support is listed in life.json `droppedActions` and never offered. */
 export const ACTION_IDS = [

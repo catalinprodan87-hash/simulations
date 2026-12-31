@@ -1,5 +1,5 @@
 /* What a change costs in a few words, for a closed card. The full sentence, with its sources, is actionCosts. */
-import { flatPrice, helpBill, moveNumbers, partnerWorks, usualRentNow } from './actions';
+import { childBill, flatPrice, helpBill, moveNumbers, partnerWorks, usualRentNow } from './actions';
 import { careHoursId } from './engine/money';
 import { isMove, placeOf, type ActionId, type LifeNumberId } from './numbers';
 import type { LifeContext, LifeView } from './types';
@@ -36,7 +36,10 @@ export function shortCosts(id: ActionId, view: LifeView, ctx: LifeContext): stri
     case 'smaller': return `${money('act.smaller.cost')} and less space`;
     case 'moveOut': return `${money('act.smaller.cost')}, then ${eur(usualRentNow(view, ctx))} a month plus basic costs`;
     case 'insulate': return `${money('act.insulate.cost')}, paid once`;
-    case 'child': return `${eur((n('cost.adult') * n('cost.child')) / 100)} a month, and hours of care`;
+    case 'child': {
+      const { small, same } = childBill(ctx);
+      return `${small} a month${same ? '' : ' at first'}, and hours of care`;
+    }
     case 'together': return hours('act.together.hours', 'free ');
     case 'club': return hours('act.club.hours', 'free ');
     case 'sport': return hours('act.sport.hours', 'free ');

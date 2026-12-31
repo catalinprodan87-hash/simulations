@@ -11,7 +11,7 @@ import type { Character, LifeContext, LifeEvent } from '../../src/life/types';
 import { CALM, flatContext, person, testContext } from './testNumbers';
 
 const calm = (over: Parameters<typeof flatContext>[0] = {}) => flatContext({ ...CALM, ...over });
-const COSTS = { 'cost.adult': 400, 'grown.study': 100, 'grown.studyYears': 9, 'grown.studyCost': 65, 'grown.studyCostAway': 125, 'separation.oneChild': 20, 'separation.twoChildren': 30, 'rent.family': 0, 'cost.child': 40 } as const;
+const COSTS = { 'cost.adult': 400, 'grown.study': 100, 'grown.studyYears': 9, 'grown.studyCost': 65, 'grown.studyCostAway': 125, 'separation.oneChild': 20, 'separation.twoChildren': 30, 'rent.family': 0, 'cost.child0to5': 40, 'cost.child6to14': 40, 'cost.child15to18': 40 } as const;
 
 /** A separation in 2026 of a couple with these children; those named in `away` had moved out before. */
 function part(c: Partial<Character>, ctx: LifeContext, away: number[] = [], change?: (s: State) => void) {
@@ -156,7 +156,7 @@ describe('what grown children pay in', () => {
       for (const e of events) expect(e.text).not.toMatch(/about €0|than basic costs/);
     }
     const run = newRun(person(three), c, 'x', false);
-    expect(savingsAfter(run, 0, -1000, 0, 0, 12_000)).toEqual({ savings: -1000, short: 0 });
+    expect(savingsAfter(run, 0, -1000, 0, 0, 12_000)).toEqual({ savings: -1000, short: 0, paidBack: 0, saved: 0, extras: 0, fromSavings: 0, borrowed: 1000 });
   });
   it('adds up in every life of every future', () => {
     for (let k = 0; k < 150; k++) {
