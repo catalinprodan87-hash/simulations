@@ -1,56 +1,85 @@
 /*
- * One year of the life: the year and the meters over the map, and a panel with what happened, the reader's choice and the
- * city's news. "Next year" goes on by hand; "Play" lets quiet years pass and stops when something turns the life.
+ * One year of the life on the whole screen: the map, a bar over it, a card that says what happened, and below the five areas with
+ * "Next year" and "Play". A panel opens only when it is asked for. "Play" lets quiet years pass and stops when something turns the life.
  */
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { FIRST_YEAR, LAST_YEAR, YEARS, type FutureId, type SimulationData, type Year } from '../../data/schema';
 import { getHeadlines } from '../../data/query';
 import { actionTitle } from '../../life/actions';
+import type { Area } from '../../life/areas';
 import { namesOf } from '../../life/peopleWords';
 import { liveTo } from '../../life/engine';
-import { MATTER_LABELS, describe } from '../../life/meters';
 import { PLACE_NAMES } from '../../life/numbers';
 import { againFrom, getSession, lookAt, nextYear, updateSession } from '../../life/session';
 import { beforeYear } from '../../life/choices';
-import type { Choices, LifeView, Matter } from '../../life/types';
+import type { Choices, LifeView, PersonId } from '../../life/types';
+import { eur, isShort, plain } from '../../life/words';
 import type { Insets } from '../../scene/props';
 import { AskSheet } from '../AskSheet';
 import { LEVEL_NAMES } from '../labels';
 import { useMedia } from '../media';
 import { splitSentences } from '../narration';
+import { AreaBar } from './AreaBar';
+import { AreaPanel } from './AreaPanel';
+import { useSuggestions } from './changeResults';
 import { Events, happenedLines } from './Events';
 import { ReadAloud, Told, useLifeReading } from './ReadAloud';
-import { CityWay } from './CityView';
-import type { ScreenProps, Shown } from './Game';
-import { LifeSheet, rem, type SheetControl } from './LifeSheet';
+import { onMap, type Opened, type ScreenProps, type Shown } from './Game';
+import { LEAST_MAP, LifeSheet } from './LifeSheet';
 import { MapCard } from './MapCard';
-import { People } from './People';
+import { BackToGame, type MapOnly } from './MapOnly';
+import { Meters } from './Meter';
 import { GoneForGood, NumbersChanged, SaveLife } from './SaveLife';
-import { Suggestions } from './Suggestions';
-import { sinceStart, whoYouAre } from './lifeWords';
-import { meterRefs } from './meterRefs';
+import { AreaChanges, Suggestions, type SuggestionsProps } from './Suggestions';
+import { YearCard } from './YearCard';
+import { whoYouAre } from './lifeWords';
 
-/** What the panel says of 2026. Where 2026 already holds news (a parent who needs help), only the second sentence. */
+/** What 2026 says of the way on. Where 2026 already holds news (a parent who needs help), only the second sentence. */
 const HOW_IT_GOES = 'Each year you can change something, or just press Play.';
 const NOTHING_YET = `Nothing has happened yet. ${HOW_IT_GOES}`;
 /** How long a quiet year stays on the screen while the game plays. */
 export const PLAY_MS = 2500;
 /** Beside the map there is a panel; on a phone held upright it is a sheet from below. */
 export const SIDE_QUERY = '(min-width: 768px), (min-width: 560px) and (max-height: 480px)';
-/** On a screen of fewer lines of text than this (large text, or zoomed in), the meters stand in the panel: over the map they would hide it. */
-const FEW_LINES = 22;
+/** Between the card and what stands around it. */
+const GAP = 8;
 
 type Props = ScreenProps & {
   /** "Where does this come from?" or the map of the city is open. */
   asking: boolean;
   /** A move picked on the map of the city. */
   show?: Shown;
+  only: MapOnly;
   onInsets: (insets: Insets) => void;
   onCover: (covered: boolean) => void;
 };
 
-export function YearScreen({ simId, sim, contexts, life, future, session, heading, client, records, without, opened, asking, show, aloud, onClose, onPerson, onWhere, onCity, onAndIf, onInsets, onCover }: Props) {
+/** The height of something on the screen, also when the text grows. */
+function useHeight<T extends HTMLElement>(start: number) {
+  const ref = useRef<T>(null);
+  const [height, setHeight] = useState(start);
+  useLayoutEffect(() => {
+    const el = ref.current!;
+    const read = () => setHeight(el.offsetHeight || start);
+    read();
+    window.addEventListener('resize', read);
+    const watch = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(read);
+    watch?.observe(el);
+    return () => {
+      window.removeEventListener('resize', read);
+      watch?.disconnect();
+    };
+  }, [start]);
+  return [ref, height] as const;
+}
+
+const areaOf = (opened?: Opened): Area | undefined =>
+  typeof opened !== 'object' ? undefined : 'area' in opened ? opened.area : 'person' in opened ? 'family' : undefined;
+const pageOf = (opened: Opened) =>
+  typeof opened === 'string' ? opened : 'area' in opened ? opened.area : 'person' in opened ? opened.person : opened.thing.id;
+
+export function YearScreen({ simId, sim, contexts, life, future, session, heading, client, records, without, opened, asking, show, only, aloud, onClose, onOpen, onPerson, onWhere, onCity, onAndIf, onInsets, onCover }: Props) {
   const ctx = contexts[future];
   const { year, looking, choices, notes, names } = session;
   const shown = looking ?? year;
@@ -59,13 +88,14 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
   const { view } = record;
   const lived = useMemo(() => records.slice(0, shown - FIRST_YEAR + 1).map((r) => r.view), [records, shown]);
   const world = sim.manifest.futures.find((f) => f.id === future)!;
+  const area = areaOf(opened);
 
   const side = useMedia(SIDE_QUERY);
-  const sheet = useRef<SheetControl>(null);
   const [playing, setPlaying] = useState(false);
   /** The year at which Play stopped by itself. */
   const [stopped, setStopped] = useState<Year>();
   const [asked, setAsked] = useState(false);
+  const [folded, setFolded] = useState(false);
 
   const who = shown === FIRST_YEAR ? whoYouAre(view) : '';
   const news = record.events.length > 0;
@@ -81,7 +111,8 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
       ];
     },
     aloud,
-    opened !== undefined,
+    // Only what is on the screen is read: the card, or everything about the year.
+    only.on || (opened !== undefined && opened !== 'year'),
   );
   const whoRead = reading.speaking;
   // In 2026 the news stands between who you are and how it goes on.
@@ -98,10 +129,7 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
     nextYear(simId);
     return turning || next >= LAST_YEAR;
   }, [simId, life, ctx]);
-  const pause = useCallback(() => {
-    setPlaying(false);
-    sheet.current?.back();
-  }, []);
+  const pause = useCallback(() => setPlaying(false), []);
   const clock = useRef<ReturnType<typeof setInterval>>();
   const step = useCallback(() => {
     // Read aloud: the year on show is heard to its end first.
@@ -110,11 +138,12 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
     clearInterval(clock.current);
     setPlaying(false);
     setStopped(getSession(simId).year);
-    sheet.current?.open();
+    // What stopped it is to be seen.
+    setFolded(false);
     return false;
   }, [goOn, simId, stillReading]);
   const play = () => {
-    sheet.current?.small();
+    onClose();
     // While the year is still being read Play waits, so the line that it stopped here goes now.
     setStopped(undefined);
     if (step()) setPlaying(true);
@@ -132,10 +161,15 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
   }, [playing, step, pause]);
 
   // Whatever opens over the life stops the clock.
-  const open = asking || opened !== undefined;
+  const open = asking || opened !== undefined || only.on;
   useEffect(() => {
     if (open && playing) pause();
   }, [open, playing, pause]);
+
+  // The 100 lives of a year are asked for here, once: while it stands still, never while years pass, whatever is opened or closed.
+  const past = useMemo(() => beforeYear(choices, shown), [choices, shown]);
+  const stands = !playing && looking === undefined && shown < LAST_YEAR;
+  const found = useSuggestions({ client, life, choices: past, year: shown }, future, stands);
 
   /** Where the focus goes once the next screen stands. */
   const afterwards = useRef<() => void>();
@@ -144,60 +178,65 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
     afterwards.current = undefined;
   });
 
-  // What a tap on the map opens takes the place of the year in the panel; closing it goes back to what was tapped.
+  /** What opened the panel, to go back to it. */
   const from = useRef<HTMLElement | null>(null);
-  const card = opened !== undefined;
-  /** Whose row of the list was tapped: the list is drawn anew when the card closes, so the row is found again. */
-  const row = useRef<string>();
-  // Before the card takes the focus.
+  const more = useRef<HTMLButtonElement>(null);
+  /** Whose row of the list was tapped: the card of a person goes back to the list. */
+  const [row, setRow] = useState<PersonId>();
+  const isOpen = opened !== undefined;
+  // Before the panel takes the focus. What is opened from inside the panel changes nothing here.
   useLayoutEffect(() => {
-    if (!card) return;
+    if (!opened) {
+      from.current = null;
+      return setRow(undefined);
+    }
     const active = document.activeElement as HTMLElement | null;
-    from.current = active?.closest('.maplabels') ? active : null;
-    sheet.current?.open();
-  }, [card]);
-  const closeCard = () => {
+    if (active?.closest('.maplabels, .areabar')) from.current = active;
+  }, [opened]);
+  const close = () => {
+    const [was, opener] = [opened, from.current];
     onClose();
-    const person = row.current;
-    row.current = undefined;
     afterwards.current = () => {
-      const listed = person && document.querySelector<HTMLElement>(`[data-person="${person}"]`);
-      if (listed) return listed.focus();
-      from.current?.focus({ preventScroll: true });
-      // Tapped on the picture itself, gone, or under the open sheet: the year takes the focus.
-      if (!from.current || document.activeElement !== from.current) heading.current?.focus({ preventScroll: true });
+      if (was === 'year') return (more.current ?? heading.current)?.focus({ preventScroll: true });
+      opener?.focus({ preventScroll: true });
+      if (opener && document.activeElement === opener) return;
+      // Tapped on the picture itself, or gone since: its area takes the focus, or else the year.
+      const button = area && document.querySelector<HTMLElement>(`.areabar [data-area="${area}"]`);
+      (button || heading.current)?.focus({ preventScroll: true });
     };
   };
-
-  // The move picked on the map of the city is shown among the changes.
+  const toList = () => {
+    onOpen({ area: 'family' });
+    afterwards.current = () => document.querySelector<HTMLElement>(`[data-person="${row}"]`)?.focus();
+    setRow(undefined);
+  };
+  const back = row && typeof opened === 'object' && 'person' in opened ? toList : undefined;
+  const escape = useRef<() => void>();
+  escape.current = only.on ? only.leave : isOpen && !asking && !asked ? back ?? close : undefined;
   useEffect(() => {
-    if (show) sheet.current?.open();
-  }, [show]);
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && escape.current?.();
+    document.addEventListener('keydown', key);
+    return () => document.removeEventListener('keydown', key);
+  }, []);
 
   // The map keeps its subject in the part that nothing covers.
-  const hud = useRef<HTMLElement>(null);
-  const [top, setTop] = useState(0);
-  const [low, setLow] = useState(false);
-  useLayoutEffect(() => {
-    const el = hud.current!;
-    const read = () => {
-      setTop(Math.round(el.getBoundingClientRect().height));
-      setLow(window.innerHeight / rem() < FEW_LINES);
-    };
-    read();
-    window.addEventListener('resize', read);
-    // The bar also grows with the text.
-    const watch = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(read);
-    watch?.observe(el);
-    return () => {
-      window.removeEventListener('resize', read);
-      watch?.disconnect();
-    };
-  }, []);
-  const [taken, setTaken] = useState({ left: 0, bottom: 0 });
-  useEffect(() => onInsets({ top, right: 0, ...taken }), [top, taken, onInsets]);
+  const [hud, top] = useHeight<HTMLElement>(0);
+  const [over, room] = useHeight<HTMLDivElement>(window.innerHeight);
+  const [panel, setPanel] = useState({ left: 0, bottom: 0 });
+  const [card, setCard] = useState({ right: 0, height: 0 });
+  useEffect(() => {
+    if (only.on) return onInsets({ top, right: 0, bottom: 0, left: 0 });
+    const below = window.innerHeight - top - room;
+    const taken = isOpen ? panel : side && !folded ? { left: card.right, bottom: 0 } : { left: 0, bottom: card.height + GAP };
+    onInsets({ top, right: 0, left: taken.left, bottom: Math.max(0, below) + taken.bottom });
+  }, [only.on, isOpen, side, folded, top, room, panel, card, onInsets]);
 
-  const past = useMemo(() => beforeYear(choices, shown), [choices, shown]);
+  // On a very low screen the card stands before the whole map: what lies behind it is not for the keyboard then.
+  const hidden = !only.on && !isOpen && !side && !folded && room - card.height < 2 * GAP + LEAST_MAP;
+  const [sheetCovers, setSheetCovers] = useState(false);
+  const covered = isOpen ? sheetCovers : hidden;
+  useEffect(() => onCover(covered), [covered, onCover]);
+
   const chosen = choices[shown];
 
   const startAgain = () => {
@@ -214,65 +253,152 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
     lookAt(simId, shown + 1);
   };
 
-  const meters = (
-    <ul className="meters" aria-label="What matters to you" role="list">
-      {life.character.matters.map((m) => (
-        <Meter key={m} matter={m} view={view} start={records[0].view}
-          onOpen={(title, said) => {
-            const { refs, lines } = meterRefs(m, lived, life.character);
-            onWhere({ title, lines: [...said, ...lines], refs });
-          }} />
-      ))}
-    </ul>
+  const what = news ? record.events.map((e) => [namesOf(e.who, names), e.text].filter(Boolean).join(': ')).join(' ') : shown === FIRST_YEAR ? 'Nothing has happened yet.' : '';
+  const title = shown === FIRST_YEAR ? 'This is you' : 'What happened';
+  // As the sentences and the meters round it, so that the bar and the card say the same.
+  const { left } = view.money;
+
+  /** The year in words, on the card and in the panel. There each event says where it comes from. */
+  const happened = (inPanel: boolean) => (
+    <>
+      {shown === FIRST_YEAR ? (
+        <>
+          <p className="year__who"><Told text={who} speaking={whoRead} /></p>
+          {news && <Events record={record} onWhere={inPanel ? onWhere : undefined} names={names} typedAloud={reading.local} speaking={newsRead} />}
+          <p><Told text={said} speaking={saidRead} /></p>
+          {year === FIRST_YEAR && Object.keys(choices).length + Object.keys(notes).length > 0 && (
+            <p>Your changes from before come along. Each one waits for its year, and you can still change it then.</p>
+          )}
+        </>
+      ) : (
+        <Events record={record} before={before} note={notes[shown - 1]} onWhere={inPanel ? onWhere : undefined} names={names} typedAloud={reading.local} speaking={reading.speaking} />
+      )}
+      {stopped === shown && looking === undefined && <p className="game__small">Play stopped here. Press Play to go on.</p>}
+    </>
   );
 
-  const what = news ? record.events.map((e) => [namesOf(e.who, names), e.text].filter(Boolean).join(': ')).join(' ') : shown === FIRST_YEAR ? 'Nothing has happened yet.' : '';
+  /** The changes of this year; when looking back, what was changed then. */
+  const changes = (list: (of: SuggestionsProps) => ReactNode): ReactNode =>
+    looking !== undefined ? (
+      <section aria-labelledby="year-chose">
+        <h2 className="game__h2" id="year-chose">What you changed in {shown}</h2>
+        <p>{chosen ? `${actionTitle(chosen, view)}.` : 'Nothing.'}{notes[shown] && <> You wrote: <q>{notes[shown]}</q></>}</p>
+        <p className="game__small">You are looking back, so nothing can be changed here.</p>
+      </section>
+    ) : client && list({
+      sim, client, contexts, life, future, choices: past, year: shown, view, chosen, note: notes[shown], found, onAndIf,
+      onWhere: (about, refs) => onWhere({ title: about, refs }),
+      onChoose: (action) => {
+        const { [shown]: _, ...rest } = getSession(simId).choices;
+        updateSession(simId, { choices: action ? { ...rest, [shown]: action } : rest });
+      },
+      onNote: (text) => {
+        const { [shown]: _, ...rest } = getSession(simId).notes;
+        updateSession(simId, { notes: text ? { ...rest, [shown]: text } : rest });
+      },
+    });
+
+  const tapped = onMap(opened);
   return (
     <>
-      <header className={`hud${side ? ' hud--side' : ''}`} ref={hud}>
+      <header className="hud" ref={hud} data-only={only.on || undefined}>
         <div className="hud__row" data-looking={looking !== undefined || undefined}>
-          <button type="button" className="hud__step" aria-label={`Look at ${shown - 1}`} aria-disabled={shown === FIRST_YEAR}
-            onClick={() => {
-              if (shown === FIRST_YEAR) return;
-              setPlaying(false);
-              lookAt(simId, shown - 1);
-            }}>
-            ‹
-          </button>
+          {!only.on && (
+            <button type="button" className="hud__step" aria-label={`Look at ${shown - 1}`} aria-disabled={shown === FIRST_YEAR}
+              onClick={() => {
+                if (shown === FIRST_YEAR) return;
+                setPlaying(false);
+                lookAt(simId, shown - 1);
+              }}>
+              ‹
+            </button>
+          )}
           <h1 className="hud__year" ref={heading} tabIndex={-1}>
             {shown}<span className="visually-hidden">, {world.title}</span>
           </h1>
-          {looking !== undefined && (
-            <button type="button" className="hud__step" aria-label={`Look at ${shown + 1}`} onClick={further}>
-              ›
-            </button>
+          {only.on ? <BackToGame onBack={only.leave} /> : (
+            <>
+              {looking !== undefined && (
+                <button type="button" className="hud__step" aria-label={`Look at ${shown + 1}`} onClick={further}>
+                  ›
+                </button>
+              )}
+              <p className="hud__where">
+                <strong>You, {view.age} in {view.abroad ? 'western Europe' : PLACE_NAMES[view.home.place]}</strong>
+                <span className="hud__now">
+                  <span>{eur(left)} {isShort(left) ? 'short' : 'left'}<span className="hud__per"> a month</span></span>{' '}
+                  <span>{plain(view.free)} h free<span className="hud__per"> a week</span></span>
+                </span>
+              </p>
+              <p className="hud__world">{world.title}</p>
+              <Link className="game__link hud__leave" to={`/sim/${simId}`}>Leave</Link>
+            </>
           )}
-          <p className="hud__where">
-            <strong>{world.title}</strong>
-            <span className="hud__you"><span>You are {view.age}</span>{' '}<span>in {view.abroad ? 'western Europe' : PLACE_NAMES[view.home.place]}</span></span>
-          </p>
-          <Link className="game__link hud__leave" to={`/sim/${simId}`}>Leave</Link>
         </div>
-        <div className="hud__ticks" aria-hidden="true">
-          {YEARS.map((y) => <i key={y} className={y === shown ? 'is-you' : y <= year ? 'is-lived' : undefined} />)}
-        </div>
-        {!low && meters}
+        {!only.on && (
+          <div className="hud__ticks" aria-hidden="true">
+            {YEARS.map((y) => <i key={y} className={y === shown ? 'is-you' : y <= year ? 'is-lived' : undefined} />)}
+          </div>
+        )}
       </header>
-      {/* Said once when the year changes; the words themselves stand in the panel. */}
+      {/* Said once when the year changes; the words themselves stand on the card. */}
       <p className="visually-hidden" role="status" aria-live={reading.on ? 'off' : undefined}>{looking !== undefined ? 'Looking back. ' : ''}{shown}. {what}</p>
 
-      <LifeSheet
-        ref={sheet}
-        side={side}
-        top={top}
-        page={`${shown}/${card}`}
-        onTaken={setTaken}
-        onCover={onCover}
-        onEscape={card ? closeCard : undefined}
-        foot={
-          card ? (
-            <button type="button" className="game__go" onClick={closeCard}>Back to {shown}</button>
-          ) : looking !== undefined ? (
+      <div className="game__over" ref={over}>
+        {!only.on && !isOpen && (
+          <YearCard ref={more} year={shown} title={shown === FIRST_YEAR ? title : `${title} in ${shown}`} folded={folded} onFold={setFolded}
+            onMore={() => onOpen('year')} onTaken={setCard} speaking={reading.speaking} tools={<ReadAloud reading={reading} />}>
+            {happened(false)}
+          </YearCard>
+        )}
+        {!only.on && opened && (
+          <LifeSheet side={side} room={room} page={`${shown}/${pageOf(opened)}`} back={back && { label: 'All your people', onBack: back }} onTaken={setPanel} onCover={setSheetCovers} onClose={close}>
+            {opened === 'year' ? (
+              <>
+                <section aria-labelledby="year-what">
+                  <h2 className="game__h2" id="year-what" tabIndex={-1}>{title}</h2>
+                  <NumbersChanged simId={simId} />
+                  <ReadAloud reading={reading} />
+                  {happened(true)}
+                </section>
+                <section aria-labelledby="year-matters">
+                  <h2 className="game__h2" id="year-matters">What matters to you</h2>
+                  <Meters label="What matters to you" matters={life.character.matters} lived={lived} character={life.character} onWhere={onWhere} />
+                </section>
+                {changes((of) => <Suggestions {...of} />)}
+                {looking === undefined && client && (
+                  <section aria-labelledby="year-andif">
+                    <h2 className="game__h2" id="year-andif">What could happen</h2>
+                    <p>See 100 lives like yours with something happening and without it.</p>
+                    <button type="button" className="game__other" onClick={() => onAndIf()}>And if?</button>
+                  </section>
+                )}
+                <CityNews sim={sim} simId={simId} future={future} year={shown} />
+                <SaveLife simId={simId} />
+                <p className="game__small year__foot">
+                  This is {world.title}. A possible life, not a prediction or advice. <Link to={`/sim/${simId}/about`}>How this works</Link>
+                </p>
+              </>
+            ) : tapped ? (
+              <MapCard opened={tapped} lived={lived} records={records.slice(0, lived.length)} character={life.character} names={names} session={session} simId={simId} sim={sim} future={future} onWhere={onWhere} />
+            ) : area && (
+              <AreaPanel key={area} area={area} lived={lived} records={records.slice(0, lived.length)} without={without[shown - FIRST_YEAR].view} character={life.character} names={names} session={session}
+                onWhere={onWhere} onCity={onCity}
+                onPerson={(id) => {
+                  setRow(id);
+                  onPerson(id);
+                }}>
+                {changes((of) => <AreaChanges {...of} area={area} show={show?.year === shown ? show : undefined} />)}
+              </AreaPanel>
+            )}
+          </LifeSheet>
+        )}
+      </div>
+
+      {!only.on && (
+        <AreaBar open={area} chosen={looking === undefined ? chosen : undefined} chosenTitle={chosen && actionTitle(chosen, view)}
+          onArea={(a) => (a === area ? close() : onOpen({ area: a }))}>
+          {looking !== undefined ? (
             <>
               <button type="button" className="game__go" onClick={() => lookAt(simId, year)}>Back to {year}</button>
               <button type="button" className="game__other" onClick={() => setAsked(true)}>Start again from {shown}</button>
@@ -290,83 +416,9 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
                 {playing ? 'Pause' : 'Play'}
               </button>
             </>
-          )
-        }
-      >
-        {card ? (
-          <MapCard opened={opened} lived={lived} records={records.slice(0, lived.length)} character={life.character} names={session.names} simId={simId} sim={sim} future={future} onWhere={onWhere} />
-        ) : (
-          <>
-            <section aria-labelledby="year-what">
-              <h2 className="game__h2" id="year-what">{shown === FIRST_YEAR ? 'This is you' : 'What happened'}</h2>
-              <NumbersChanged simId={simId} />
-              <ReadAloud reading={reading} />
-              {shown === FIRST_YEAR ? (
-                <>
-                  <p className="year__who"><Told text={who} speaking={whoRead} /></p>
-                  {news && <Events record={record} onWhere={onWhere} names={names} typedAloud={reading.local} speaking={newsRead} />}
-                  <p><Told text={said} speaking={saidRead} /></p>
-                  {year === FIRST_YEAR && Object.keys(choices).length + Object.keys(notes).length > 0 && (
-                    <p>Your changes from before come along. Each one waits for its year, and you can still change it then.</p>
-                  )}
-                </>
-              ) : (
-                <Events record={record} before={before} note={notes[shown - 1]} onWhere={onWhere} names={names} typedAloud={reading.local} speaking={reading.speaking} />
-              )}
-              {stopped === shown && looking === undefined && <p className="game__small">Play stopped here. Press Play to go on.</p>}
-              <CityWay view={view} without={without[shown - FIRST_YEAR].view} onCity={onCity} />
-            </section>
-            {low && meters}
-
-            {looking !== undefined ? (
-              <section aria-labelledby="year-chose">
-                <h2 className="game__h2" id="year-chose">What you changed in {shown}</h2>
-                <p>{chosen ? `${actionTitle(chosen, view)}.` : 'Nothing.'}{notes[shown] && <> You wrote: <q>{notes[shown]}</q></>}</p>
-                <p className="game__small">You are looking back, so nothing can be changed here.</p>
-              </section>
-            ) : playing ? (
-              <p className="game__small">Press Pause to change something in {shown}.</p>
-            ) : (
-              client && (
-                <div className="year__choice">
-                  <Suggestions
-                    sim={sim} client={client} contexts={contexts} life={life} future={future} choices={past} year={shown} view={view}
-                    chosen={chosen} note={notes[shown]} onAndIf={onAndIf} show={show?.year === shown ? show : undefined} onWhere={(title, refs) => onWhere({ title, refs })}
-                    onChoose={(action) => {
-                      const { [shown]: _, ...rest } = getSession(simId).choices;
-                      updateSession(simId, { choices: action ? { ...rest, [shown]: action } : rest });
-                    }}
-                    onNote={(text) => {
-                      const { [shown]: _, ...rest } = getSession(simId).notes;
-                      updateSession(simId, { notes: text ? { ...rest, [shown]: text } : rest });
-                    }}
-                  />
-                </div>
-              )
-            )}
-
-            <People records={records.slice(0, lived.length)} names={names} onPerson={(id) => {
-              row.current = id;
-              onPerson(id);
-            }} />
-
-            {looking === undefined && client && (
-              <section aria-labelledby="year-andif">
-                <h2 className="game__h2" id="year-andif">What could happen</h2>
-                <p>See 100 lives like yours with something happening and without it.</p>
-                <button type="button" className="game__other" onClick={() => onAndIf()}>And if?</button>
-              </section>
-            )}
-
-            <SaveLife simId={simId} />
-
-            <CityNews sim={sim} simId={simId} future={future} year={shown} />
-            <p className="game__small year__foot">
-              A possible life, not a prediction or advice. <Link to={`/sim/${simId}/about`}>How this works</Link>
-            </p>
-          </>
-        )}
-      </LifeSheet>
+          )}
+        </AreaBar>
+      )}
 
       {asked && (
         <AskSheet what={`Start again from ${shown}`} onGo={startAgain} onClose={() => setAsked(false)}>
@@ -374,30 +426,6 @@ export function YearScreen({ simId, sim, contexts, life, future, session, headin
         </AskSheet>
       )}
     </>
-  );
-}
-
-type MeterProps = { matter: Matter; view: LifeView; start: LifeView; onOpen: (title: string, lines: string[]) => void };
-
-function Meter({ matter, view, start, onOpen }: MeterProps) {
-  const { main, detail, level } = describe(matter, view);
-  const first = view.year === start.year;
-  const change = sinceStart(matter, view, start);
-  const name = MATTER_LABELS[matter];
-  return (
-    <li className="meter">
-      <button type="button" onClick={() => onOpen(`${name}: ${main}`, [...(detail ? [`${detail}.`] : []), ...(first ? [] : [`${change}.`]), 'It starts from what you entered for 2026, and these numbers move it.'])}>
-        <span className="meter__name">{name}</span>{' '}
-        <span className="meter__main">{main}</span>{' '}
-        {level !== undefined && (
-          <span className="meter__level" aria-hidden="true">
-            {[0, 1, 2, 3, 4].map((i) => <i key={i} className={i <= level ? 'is-on' : undefined} />)}
-          </span>
-        )}
-        {first ? detail && <span className="meter__more">{detail}</span> : <span className="meter__more">{change}</span>}
-        <span className="visually-hidden">. Where does this come from?</span>
-      </button>
-    </li>
   );
 }
 

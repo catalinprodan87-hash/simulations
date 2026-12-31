@@ -45,7 +45,7 @@ export default function LifeMap(props: LifeMapProps) {
   );
 }
 
-function SceneMap({ place, input, insets, focus, onThing, onHome, onPerson, onLost, onFail }: LifeMapProps & { onLost: () => void; onFail: (e: unknown) => void }) {
+function SceneMap({ place, input, insets, focus, onThing, onHome, onPerson, onArea, onMapOnly, onLost, onFail }: LifeMapProps & { onLost: () => void; onFail: (e: unknown) => void }) {
   const host = useRef<HTMLDivElement>(null);
   const labels = useRef<LabelsHandle>(null);
   const scene = useRef<LifeScene | null>(null);
@@ -59,8 +59,8 @@ function SceneMap({ place, input, insets, focus, onThing, onHome, onPerson, onLo
   const items = useMemo(() => labelItems(year, place.stop), [year, place]);
   const aim = JSON.stringify(focus);
 
-  const now = useRef({ onThing, onHome, onPerson, onLost, onFail, items });
-  now.current = { onThing, onHome, onPerson, onLost, onFail, items };
+  const now = useRef({ onThing, onHome, onPerson, onArea, onLost, onFail, items });
+  now.current = { onThing, onHome, onPerson, onArea, onLost, onFail, items };
   const first = useRef({ dark, still });
 
   useEffect(() => {
@@ -154,7 +154,7 @@ function SceneMap({ place, input, insets, focus, onThing, onHome, onPerson, onLo
     <div className="lifemap" role="group" aria-label={`Map of ${place.name}`} data-tone={input.tone}>
       <p className="visually-hidden">{describeMap(place, year)}</p>
       <div className="lifemap__picture" ref={host} aria-hidden="true" />
-      <MapLabels ref={labels} items={items} attribution={place.attribution} tools={tools} onThing={onThing} onHome={onHome} onPerson={onPerson} />
+      <MapLabels ref={labels} items={items} attribution={place.attribution} tools={tools} onThing={onThing} onHome={onHome} onPerson={onPerson} onArea={onArea} onMapOnly={onMapOnly} />
     </div>
   );
 }

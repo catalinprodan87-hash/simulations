@@ -23,6 +23,30 @@ describe('FlatMap', () => {
     expect(p.onThing).toHaveBeenCalledWith(three[0]);
   });
 
+  it('has a button for you and for the way to work where they open something, and plain words elsewhere', async () => {
+    const p = props();
+    const { rerender } = render(<FlatMap {...p} />);
+    expect(screen.queryByRole('button', { name: /^You, \d+$|to work/ })).toBeNull();
+    const onArea = vi.fn();
+    rerender(<FlatMap {...p} onArea={onArea} />);
+    await userEvent.click(screen.getByRole('button', { name: /^You, \d+$/ }));
+    expect(onArea).toHaveBeenLastCalledWith('you');
+    screen.getByRole('button', { name: /to work/ }).focus();
+    await userEvent.keyboard('{Enter}');
+    expect(onArea).toHaveBeenLastCalledWith('work');
+    expect(onArea).toHaveBeenCalledTimes(2);
+  });
+
+  it('offers the map alone only where that is wanted', async () => {
+    const p = props();
+    const { rerender } = render(<FlatMap {...p} />);
+    expect(screen.queryByRole('button', { name: 'Map only' })).toBeNull();
+    const onMapOnly = vi.fn();
+    rerender(<FlatMap {...p} onMapOnly={onMapOnly} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Map only' }));
+    expect(onMapOnly).toHaveBeenCalledOnce();
+  });
+
   it('offers the objects without room in a list that the keyboard can open and close', async () => {
     const many = Array.from({ length: 30 }, (_, i) => aThing(`t${i}`, { kind: (['cooling', 'club', 'nursery', 'school', 'food'] as const)[i % 5], headline: { title: '', blurb: '', year: 2029 } }));
     const p = props({ things: many });

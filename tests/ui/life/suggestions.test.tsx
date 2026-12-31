@@ -7,7 +7,11 @@ import { createLivesClient, type LivesClient, type TriedAction } from '../../../
 import { beforeYear } from '../../../src/life/choices';
 import type { Choices, LifeContext, Suggestion, Tally } from '../../../src/life/types';
 import { wealthLine } from '../../../src/ui/life/ChangeCard';
-import { Suggestions, type SuggestionsProps } from '../../../src/ui/life/Suggestions';
+import { AREAS, AREA_OF, type Area } from '../../../src/life/areas';
+import { actionTitle, optionsIn } from '../../../src/life/actions';
+import { ACTION_IDS, type ActionId } from '../../../src/life/numbers';
+import { useSuggestions } from '../../../src/ui/life/changeResults';
+import { AreaChanges, Suggestions, type SuggestionsProps } from '../../../src/ui/life/Suggestions';
 import { person, testContext, testLifeData, testSim } from '../../life/testNumbers';
 import { makeData } from '../makeData';
 
@@ -33,23 +37,32 @@ function fake(over: Partial<LivesClient> = {}) {
 const calls = { choose: vi.fn(), note: vi.fn(), where: vi.fn() };
 beforeEach(() => Object.values(calls).forEach((f) => f.mockReset()));
 
-/** Holds the choice and the note, as the year screen does. */
-function Year({ client, start = 2027, future = 'fractured', who = life, show }: { client: LivesClient; start?: Year; future?: FutureId; who?: typeof life; show?: SuggestionsProps['show'] }) {
+/** Holds the choice, the note and what the 100 lives said, as the year screen does; one panel is open at a time. */
+function Year({ client, start = 2027, future = 'fractured', who = life, show }: { client: LivesClient; start?: Year; future?: FutureId; who?: typeof life; show?: { id: ActionId } }) {
   const [year, setYear] = useState<Year>(start);
   const [choices, setChoices] = useState<Choices>({});
   const [notes, setNotes] = useState<Partial<Record<Year, string>>>({});
   const past = beforeYear(choices, year);
   const view = liveTo(who, contexts[future], past, year).at(-1)!.view;
+  const [panel, setPanel] = useState<Area | 'year' | 'none'>('year');
+  const found = useSuggestions({ client, life: who, choices: past, year }, future);
+  const of: SuggestionsProps = {
+    sim, client, contexts, life: who, future, choices: past, year, view, chosen: choices[year], note: notes[year], found,
+    onChoose: (a) => { calls.choose(a); setChoices({ ...choices, [year]: a ?? undefined }); },
+    onNote: (n) => { calls.note(n); setNotes({ ...notes, [year]: n ?? undefined }); },
+    onWhere: calls.where,
+  };
+  const at = show ? AREA_OF[show.id] : panel;
   return (
     <>
       <button onClick={() => setYear((year + 1) as Year)}>Next year</button>
-      <Suggestions sim={sim} client={client} contexts={contexts} life={who} future={future} choices={past} year={year} view={view} chosen={choices[year]} note={notes[year]} show={show}
-        onChoose={(a) => { calls.choose(a); setChoices({ ...choices, [year]: a ?? undefined }); }}
-        onNote={(n) => { calls.note(n); setNotes({ ...notes, [year]: n ?? undefined }); }}
-        onWhere={calls.where} />
+      {(['none', 'year', ...AREAS] as const).map((a) => <button key={a} onClick={() => setPanel(a)}>open {a}</button>)}
+      {at === 'year' ? <Suggestions {...of} /> : at !== 'none' && <AreaChanges {...of} area={at} show={show} />}
     </>
   );
 }
+const open = (panel: Area | 'year' | 'none') => userEvent.click(screen.getByText(`open ${panel}`));
+const inArea = () => screen.getByRole('region', { name: 'What you can change' });
 
 const button = (name: string | RegExp) => screen.getByRole('button', { name });
 const card = (title: string) => screen.getByRole('heading', { name: new RegExp(title) }).closest('li')!;
@@ -101,7 +114,7 @@ describe('the suggestions', () => {
     expect(await screen.findByText('No change clearly helps more lives than it hurts this year.')).toBeInTheDocument();
     expect(button('Chosen: Change nothing')).toBeInTheDocument();
     expect(button('Write my own')).toBeInTheDocument();
-    await userEvent.click(button(/All other changes/));
+    await open('work');
     await userEvent.click(button(/^Look for a better-paid job/));
     await waitFor(() => expect(words(card('better-paid'))).toContain('3 closer36 same61 further'));
   });
@@ -192,30 +205,80 @@ describe('a year that passes quickly', () => {
   });
 });
 
-describe('all other changes', () => {
-  it('lists every action once: the possible ones with a result on demand, the others with the reason', async () => {
+describe('the changes of an area', () => {
+  it('every change stands in exactly one area: the possible ones with a result on demand, the others with the reason', async () => {
     const client = fake();
     render(<Year client={client} />);
     await ready();
-    await userEvent.click(button(/All other changes/));
-    const list = document.getElementById('changes-others')!;
-    expect(within(list).getAllByRole('heading')).toHaveLength(26);
-    expect(words(list)).toContain('Sell your flat and rentNot possible this year: You need to own your home first.');
+    const view = liveTo(life, contexts.fractured, {}, 2027).at(-1)!.view;
+    const options = optionsIn(life, contexts.fractured, {}, 2027);
+    // The numbers of the tests drop no change, so each one there is is looked for.
+    expect(options.map((o) => o.id).sort()).toEqual([...ACTION_IDS].sort());
+    const seen: string[] = [];
+    for (const area of AREAS) {
+      await open(area);
+      const titles = within(inArea()).getAllByRole('heading').map((h) => (h.querySelector('.change__open > span') ?? h).textContent!);
+      const here = options.filter((o) => AREA_OF[o.id] === area && o.id !== 'move-titan').map((o) => actionTitle(o.id, view));
+      expect(titles.filter((name) => name !== 'What you can change' && name !== 'Move to another neighbourhood').sort(), area).toEqual(here.sort());
+      seen.push(...here);
+    }
+    expect(seen).toHaveLength(ACTION_IDS.length - 1);
+    expect(new Set(seen).size).toBe(seen.length);
+
+    await open('home');
+    expect(words(inArea())).toContain('Sell your flat and rentNot possible this year: You need to own your home first.');
     // A reason with a number in it can be traced, one without has nothing to open.
     const no = (title: string) => within(card(title));
     await userEvent.click(no('Buy a flat').getByRole('button', { name: 'Where does this come from? Buy a flat' }));
     expect(calls.where).toHaveBeenLastCalledWith('Buy a flat', expect.arrayContaining([{ number: 'price.titan' }, { number: 'loan.deposit' }]));
     expect(no('Sell your flat').queryByRole('button')).toBeNull();
     expect(client.tryIn).not.toHaveBeenCalled();
-    await userEvent.click(within(list).getByRole('button', { name: /^Start a small business on the side Costs: €2,500 and 12 hours a week$/ }));
+
+    await open('money');
+    await userEvent.click(within(inArea()).getByRole('button', { name: /^Start a small business on the side Costs: €2,500 and 12 hours a week$/ }));
     const side = card('small business');
     await waitFor(() => expect(words(side)).toContain('closer to what matters in 3, about the same in 36, further away in 61.'));
     await userEvent.click(within(side).getByRole('button', { name: /^More about/ }));
     expect(words(side)).toContain('On average about €4,000 less by 2040 in savings and home together, after loans.');
     await userEvent.click(within(side).getByRole('button', { name: /^Choose/ }));
     expect(calls.choose).toHaveBeenLastCalledWith('side');
-    expect(button(/All other changes/)).toHaveTextContent('Chosen: Start a small business on the side');
+    expect(screen.getAllByRole('status').map((el) => el.textContent)).toContain('Start a small business on the side: starts next year.');
     expect(words(side)).toContain('Starts next year');
+    // The panel of the year says so, and where it stands.
+    await open('year');
+    expect(screen.getByText(/^You chose:/)).toHaveTextContent('You chose: Start a small business on the side. It stands under Money.');
+  });
+
+  it('marks a suggested one with its result out of 100, and opening it asks nothing again', async () => {
+    const client = fake();
+    render(<Year client={client} />);
+    await ready();
+    await open('work');
+    const course = button(/^Take an evening course/);
+    expect(course).toHaveTextContent('Suggested Closer to what matters to you in 58 of 100 lives');
+    expect(button(/^Ask for a four-day week/)).not.toHaveTextContent('Suggested');
+    await userEvent.click(course);
+    expect(words(card('evening course'))).toContain('58 closer25 same17 further');
+    expect(client.tryIn).not.toHaveBeenCalled();
+  });
+
+  it('what is possible stands before what is not', async () => {
+    render(<Year client={fake()} />);
+    await open('home');
+    const no = [...inArea().querySelectorAll(':scope > .changes__list > li')].map((li) => li.classList.contains('change--no'));
+    expect(no).toContain(true);
+    expect(no).toEqual([...no].sort((a, b) => Number(a) - Number(b)));
+  });
+
+  it('the 100 lives are asked for once a year, however often a panel is opened', async () => {
+    const client = fake();
+    render(<Year client={client} />);
+    await ready();
+    for (const panel of ['none', 'year', 'money', 'none', 'work', 'year'] as const) await open(panel);
+    expect(button('Chosen: Change nothing')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Take an evening course in digital skills' })).toBeInTheDocument();
+    await new Promise((r) => setTimeout(r, 600));
+    expect(client.suggest).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -223,7 +286,7 @@ describe('moving to another neighbourhood', () => {
   const others = async (who = life) => {
     render(<Year client={fake()} who={who} />);
     await ready();
-    await userEvent.click(button(/All other changes/));
+    await open('home');
     return within(screen.getByRole('region', { name: 'Move to another neighbourhood' }));
   };
 
@@ -264,8 +327,10 @@ describe('moving to another neighbourhood', () => {
     expect(words(move)).toContain('the average trip to work takes');
     await userEvent.click(button(/^Choose: Move to Rahova/));
     expect(calls.choose).toHaveBeenLastCalledWith('move-rahova');
-    await userEvent.click(button(/All other changes/));
-    expect(screen.getAllByRole('heading', { name: /^Move to (Aviației|Obor|Berceni|Drumul Taberei)/ })).toHaveLength(4);
+    // In its area it stands with the other moves, marked.
+    await open('home');
+    expect(screen.getAllByRole('heading', { name: /^Move to (Aviației|Obor|Rahova|Berceni|Drumul Taberei)/ })).toHaveLength(5);
+    expect(button(/^Move to Rahova/)).toHaveTextContent('Suggested Closer to what matters to you in 40 of 100 lives');
   });
 
   it('opens the card of a move picked on the map of the city, with the focus on it, and chooses nothing', async () => {
@@ -360,11 +425,12 @@ describe('the cards about daily help for a parent, and the move abroad', () => {
     render(<Year client={fake({ suggest: vi.fn(async () => suggested) })} who={inNeed} />);
     const care = (await screen.findByRole('heading', { level: 3, name: 'Help your mother yourself' })).closest('li')!;
     expect(words(care)).toContain(`${NOT} hours, its cost and, for a few, the job.`);
-    await userEvent.click(button(/All other changes/));
+    await open('family');
     await userEvent.click(button(/^Pay for daily help for your mother/));
     const paid = words(card('Pay for daily help'));
     expect(paid).toContain(`${NOT} cost and your time.`);
     expect(paid).toMatch(/About one in ten families pay nothing and one in ten €[\d,]+ or more a month; your own bill shows once it begins\./);
+    await open('year');
     await userEvent.click(button('Write my own'));
     await userEvent.type(screen.getByLabelText('What would you change in 2027?'), 'pay for help for my mother{Enter}');
     expect(screen.getByText(/^Understood as:/)).toHaveTextContent('Understood as: Pay for daily help for your mother');
@@ -502,7 +568,12 @@ it('works with the real client and no worker, for a pensioner of 90 without inco
   render(<Year client={client} who={who} />);
   await waitFor(() => expect(document.querySelector('.changes__place')).toHaveAttribute('aria-busy', 'false'), { timeout: 5000 });
   expect(document.body.textContent).not.toMatch(/NaN|undefined|Infinity/);
-  await userEvent.click(button(/All other changes/));
-  expect(within(document.getElementById('changes-others')!).getAllByText(/Not possible this year/).length).toBeGreaterThan(5);
+  let no = 0;
+  for (const area of AREAS) {
+    await open(area);
+    no += within(inArea()).queryAllByText(/Not possible this year|not possible this year/).length;
+    expect(document.body.textContent).not.toMatch(/NaN|undefined|Infinity/);
+  }
+  expect(no).toBeGreaterThan(5);
   client.dispose();
 });

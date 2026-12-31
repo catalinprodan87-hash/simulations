@@ -130,6 +130,8 @@
 /* On the town after dark, a dark label needs an edge to stand out. */
 @media (prefers-color-scheme: dark) {
   .maplabels__more .maplabel__pill,
+  .maplabels__only,
+  .maplabels__tools,
   .maplabel[data-kind='person'] .maplabel__pill,
   .maplabel[data-kind='thing']:not([data-new]) .maplabel__pill {
     border-color: var(--mute);
@@ -182,6 +184,7 @@
 
 .maplabels button:focus-visible .maplabel__pill,
 .maplabels__tools button:focus-visible,
+.maplabels__only:focus-visible,
 .maplabels__rest button:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
@@ -246,15 +249,45 @@
   overflow-wrap: anywhere;
 }
 
-.maplabels__tools {
+.maplabels__corner {
   position: absolute;
   top: 8px;
   right: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.maplabels__only {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: 0 1px 5px rgb(20 19 46 / 0.28);
+  cursor: pointer;
+}
+
+.maplabels__only svg {
+  flex: none;
+}
+
+.maplabels__tools {
   display: grid;
   gap: 1px;
   overflow: hidden;
+  border: 1px solid transparent;
   border-radius: 4px;
-  background: var(--soft);
+  background: var(--soft) border-box;
   box-shadow: 0 1px 5px rgb(20 19 46 / 0.28);
 }
 

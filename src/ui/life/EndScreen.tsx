@@ -19,7 +19,7 @@ import { futureTone } from '../tone';
 import { CityWay } from './CityView';
 import { Events, WhereButton, happenedLines } from './Events';
 import { futuresRefs, homeRefs, hundredRefs } from './endRefs';
-import type { ScreenProps } from './Game';
+import { onMap, type ScreenProps } from './Game';
 import { MapCard } from './MapCard';
 import { People } from './People';
 import { ReadAloud, useLifeReading } from './ReadAloud';
@@ -65,6 +65,7 @@ export function EndScreen(props: ScreenProps) {
   const matters = life.character.matters;
   const waiting = useHundred(props);
   const [asked, setAsked] = useState(false);
+  const tapped = onMap(opened);
 
   const elsewhere = useMemo(
     () => futures.map((f) => ({ ...f, records: f.id === future ? records : liveTo(life, contexts[f.id], choices, LAST_YEAR) })),
@@ -155,9 +156,9 @@ export function EndScreen(props: ScreenProps) {
 
       {asked && <NewLifeSheet simId={simId} session={session} onStart={() => clearSession(simId)} onClose={() => setAsked(false)} />}
 
-      {opened && (
-        <Sheet title={typeof opened === 'object' && 'person' in opened ? `Your people in ${LAST_YEAR}` : `On the map in ${LAST_YEAR}`} onClose={onClose}>
-          <MapCard inDialog opened={opened} lived={lived} records={records} character={life.character} names={session.names} simId={simId} sim={sim} future={future} onWhere={onWhere} />
+      {tapped && (
+        <Sheet title={typeof tapped === 'object' && 'person' in tapped ? `Your people in ${LAST_YEAR}` : `On the map in ${LAST_YEAR}`} onClose={onClose}>
+          <MapCard inDialog opened={tapped} session={session} lived={lived} records={records} character={life.character} names={session.names} simId={simId} sim={sim} future={future} onWhere={onWhere} />
         </Sheet>
       )}
     </>

@@ -25,7 +25,7 @@ it('says so when the map did not load, tries again, and still opens the home', (
   const onAgain = vi.fn();
   render(<MapStage {...({ home: 'obor', failed: true, insets, onHome, onAgain } as unknown as Props)} />);
   expect(screen.getByRole('status')).toHaveTextContent('The map of Obor did not load.');
-  fireEvent.click(screen.getByRole('button', { name: 'Your home and money' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Your home' }));
   expect(onHome).toHaveBeenCalled();
   fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
   expect(onAgain).toHaveBeenCalled();

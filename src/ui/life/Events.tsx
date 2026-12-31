@@ -14,7 +14,8 @@ type Props = {
   before?: YearRecord;
   /** The reader's own words of the year before. */
   note?: string;
-  onWhere: (asked: WhereAsked) => void;
+  /** Left out where only the sentences are wanted, without the way to their sources. */
+  onWhere?: (asked: WhereAsked) => void;
   /** The names the reader gave; shown beside the sentences about those people. */
   names?: Names;
   /** What the reader typed, names and own words, is read aloud too: never with a voice that works online. */
@@ -84,7 +85,7 @@ function Event({ event, who, whoSpeaking, speaking, onWhere }: EventProps) {
         {who && <><span className={`event__who ${mark(0, whoSpeaking) ?? ''}`.trim()}>{who}</span>{' '}</>}
         <Told text={event.text} speaking={speaking} />
       </p>
-      {event.refs.length > 0 && <WhereButton about={event.text} onClick={() => onWhere({ title: event.text, refs: event.refs })} />}
+      {onWhere && event.refs.length > 0 && <WhereButton about={event.text} onClick={() => onWhere({ title: event.text, refs: event.refs })} />}
     </li>
   );
 }
