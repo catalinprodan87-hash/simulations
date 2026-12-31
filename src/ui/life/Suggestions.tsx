@@ -182,10 +182,15 @@ function InArea({ area, show, ...props }: AreaProps) {
   // Nobody moves to where they live already.
   const here = all.filter((o) => AREA_OF[o.id] === area && o.id !== moveId(view.home.place));
   const moves = here.filter((o) => isMove(o.id));
-  const rest = [true, false].flatMap((possible) => here.filter((o) => !isMove(o.id) && o.possible === possible));
+  const [possible, not] = [true, false].map((can) => here.filter((o) => !isMove(o.id) && o.possible === can));
+  const can = here.some((o) => o.possible);
+  // What cannot be done never stands first while something else can.
+  const movesLead = moves.some((o) => o.possible);
   const said = useSaid(key, props);
   const suggested = suggestedIn(found);
   const of: Listed = { ...props, show, suggested };
+  const card = (o: ActionOption) => <Other key={`${key} ${o.id}`} option={o} of={of} />;
+  const moved = moves.length > 0 && <Moves key={key} moves={moves} of={of} />;
 
   // A change picked elsewhere: its card is opened and gets the focus.
   const block = useRef<HTMLElement>(null);
@@ -200,10 +205,24 @@ function InArea({ area, show, ...props }: AreaProps) {
       {props.chosen && AREA_OF[props.chosen] !== area && (
         <p className="changes__elsewhere">You chose: <strong>{actionTitle(props.chosen, view)}</strong>, under {AREA_NAMES[AREA_OF[props.chosen]]}. There is one change a year, so another one takes its place.</p>
       )}
-      <div className="changes__key"><Legend /></div>
-      {rest.length > 0 && <ul className="changes__list">{rest.map((o) => <Other key={`${key} ${o.id}`} option={o} of={of} />)}</ul>}
-      {moves.length > 0 && <Moves key={key} moves={moves} of={of} />}
+      {!can && <p>Nothing here can be changed this year.{here.length > 0 && ' Below is why.'}</p>}
+      {can && <Key />}
+      {possible.length > 0 && <ul className="changes__list">{possible.map(card)}</ul>}
+      {movesLead && moved}
+      {not.length > 0 && <ul className="changes__list">{not.map(card)}</ul>}
+      {!movesLead && moved}
     </section>
+  );
+}
+
+/** What the bars of a result mean. Under "More about" it is always in view; the five areas do not repeat it. */
+function Key() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="changes__key">
+      <button type="button" className="change__link" aria-expanded={open} aria-controls="changes-key" onClick={() => setOpen(!open)}>What do the bars mean?</button>
+      <div id="changes-key" hidden={!open}><Legend /></div>
+    </div>
   );
 }
 

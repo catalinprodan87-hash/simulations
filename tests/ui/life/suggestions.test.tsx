@@ -275,6 +275,34 @@ describe('the changes of an area', () => {
     expect(no).toEqual([...no].sort((a, b) => Number(a) - Number(b)));
   });
 
+  it('Home leads with something possible, and says so when nothing is', async () => {
+    /** The first change on show, and whether it can be done. */
+    const first = () => inArea().querySelector('.change')!.classList.contains('change--no');
+    let none = 0;
+    for (const c of [{}, { savings: 0, pay: 400 }, { home: 'own', savings: 0 }, { savings: 0, pay: 0, work: 'looking', lastWork: 'office' }, { age: 24, home: 'parents', savings: 0 }, { savings: 100, pay: 650, homePay: 325 }] as Parameters<typeof person>[0][]) {
+      const who = { character: person({ matters: ['money', 'work'], ...c }), seed: 'x' };
+      const here = optionsIn(who, contexts.fractured, {}, 2027).filter((o) => AREA_OF[o.id] === 'home' && o.id !== 'move-titan');
+      const { unmount } = render(<Year client={fake()} who={who} />);
+      await open('home');
+      const can = here.some((o) => o.possible);
+      expect(!!within(inArea()).queryByText(/^Nothing here can be changed this year\. Below is why\.$/)).toBe(!can);
+      expect(first()).toBe(!can);
+      if (!can) none++;
+      unmount();
+    }
+    expect(none).toBeGreaterThan(0);
+  });
+
+  it('does not repeat what the bars mean: one tap says it', async () => {
+    render(<Year client={fake()} />);
+    await open('work');
+    expect(screen.getByText(/Out of 100 lives like yours, on average/)).not.toBeVisible();
+    await userEvent.click(button('What do the bars mean?'));
+    expect(screen.getByText(/Out of 100 lives like yours, on average/)).toBeVisible();
+    await open('year');
+    expect(screen.getByText(/Out of 100 lives like yours, on average/)).toBeVisible();
+  });
+
   it('the 100 lives are asked for once a year, however often a panel is opened', async () => {
     const client = fake();
     render(<Year client={client} />);
