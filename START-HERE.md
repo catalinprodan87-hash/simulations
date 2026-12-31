@@ -33,7 +33,7 @@ Run the prompts below in Claude Code, in order. Wait for each one to finish and 
 
 Switch the main session's model with `/model`. Agents use their own model automatically.
 
-Before anything goes to `main`, run the quick gate: `npm run check` (about 6 to 7 minutes in a cloud session). The `tester` agent (Opus, added 4 Dec 2026) is the slow, full test: run it only when asked or before a release (see CLAUDE.md, Finishing work).
+Before anything goes to `main`, run the quick gate: `npm run check` (about 6 to 7 minutes in a cloud session). The `tester` agent (Opus, added 4 Dec 2026) is the slow, full test: run it only when asked or when the app is called finished (see CLAUDE.md, Finishing work).
 
 ---
 

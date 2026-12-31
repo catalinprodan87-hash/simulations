@@ -29,10 +29,10 @@ In the user's words: "the outcome it's not positive and not negative, it's based
 - If a push fails, say so plainly. Never end a session or a turn with unpushed commits without telling the user.
 
 ## Finishing work (always apply)
-- Fix every review finding (Critical, Important and Minor) before proposing or starting the next task. If a finding cannot or should not be fixed, say why and ask the user.
+- One independent review per release (user's rule, 31 Dec 2026), of the rules, the numbers and privacy, never one per task. Critical and Important findings are fixed before the release; Minor ones are listed and fixed in the next release. If a Critical or Important finding cannot or should not be fixed, say why and ask the user.
 - Before anything is pushed or merged to `main`, run the quick gate yourself: `npm run check` (unit tests, then the build, which also runs the data checks and the type-check, then the browser checks at both sizes; about 6 to 7 minutes in a cloud session). Push to `main` only when it passes. If it fails, fix the cause and run it again; never weaken a test to pass.
-- After every version of Your 2040 is built (1 to 4 in the game design), do the full review and testing yourself, so the user doesn't have to: an independent review of the whole version, the full `tester` agent, playing complete lives in the browser at phone and desktop size, and every finding fixed. Only then hand it over, saying what was tested and what could not be.
-- The full `tester` agent (.claude/agents/tester.md) is slow (it hunts for missing tests and smoke-tests every route). Run it only when the user asks for a full test, or before a release (the app is called finished, or a big milestone such as the end of the plan).
+- For each release of Your 2040, test it yourself so the user doesn't have to: `npm run check`, random lives by the thousand (rates, chains, sentences), the one review above, and one look at the new screens at phone and desktop size. Then hand it over, saying what was tested, what could not be, and which Minor findings wait.
+- The full `tester` agent (.claude/agents/tester.md) is slow (it hunts for missing tests and smoke-tests every route). Run it only when the user asks for a full test, or when the app is called finished.
 
 ## Commands
 - `npm run dev`: dev server at http://localhost:5180/simulations/ (also `.claude/launch.json`). Vite allows one dev server per project.
