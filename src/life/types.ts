@@ -253,7 +253,7 @@ export type LifeEvent = {
 
 /** One step from the usual chance to this person's: `times` it goes up (over 1) or down. */
 export type WhyStep = { what: string; times: number; refs: Ref[]; /** 'you': an answer; 'life': what happened in this life; 'world': the year; 'choice': something they chose. */ from: 'you' | 'life' | 'world' | 'choice' };
-/** Shares of 100 people a year: usual x every step = chance, before rounding. `who`: whose usual rate it is, "people of 30 to 44". */
+/** Shares of 100 people a year: usual x every step = chance (unless the chance is held at 98 of 100, the most the model gives). `who`: whose usual rate it is, "people of 30 to 44". */
 export type Why = { usual: number; who: string; refs: Ref[]; steps: WhyStep[]; chance: number };
 
 /** One lived year: how it starts, and what happened on the way into it. */
