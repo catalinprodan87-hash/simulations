@@ -6,7 +6,7 @@ Nothing here is a target. A share that looks odd is a reason to look at a number
 ## Findings
 
 <!-- findings: written by a person, kept by the script -->
-Read on 30 December 2026, for version 3 (partners with their own age, grown children, living parents, care).
+Read on 31 December 2026, for release 4 (costs split, a child by age, a plan for saving).
 
 **Release 4, read on 31 December 2026** (the month split, a child by age, plans for saving, a new job's pay). The tables are counted anew; the findings below this block were written for version 3 and their lives were not followed again by hand.
 

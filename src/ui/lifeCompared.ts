@@ -3,7 +3,7 @@
  * A test compares every row with the report, so after `npm run life:report` a changed figure fails until it is copied here.
  * `what`, `game` (AI boom, fractured, managed) and `known` are the report's own cells; `verdict` is read off them by a person.
  */
-export const REPORT_DATE = '30 December 2026';
+export const REPORT_DATE = '31 December 2026';
 export const PLAYED = 300;
 
 export type Compared = { what: string; game: [string, string, string]; known: string; verdict: string };
@@ -35,7 +35,7 @@ export const COMPARED: Compared[] = [
   },
   {
     what: 'Tenants and people with parents who buy, a year',
-    game: ['1.5%', '1.5%', '1.6%'],
+    game: ['1.5%', '1.4%', '1.6%'],
     known: '2.9% without help from family, 4.2% in all (sales of 2025)',
     verdict: 'Does not fit: fewer buy in the game, because fewer can pay. Those who can pay buy and leave the group, and people who move out of their parents’ home have rent to pay and little saved.',
   },
