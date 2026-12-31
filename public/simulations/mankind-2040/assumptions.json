@@ -856,8 +856,8 @@
       "fractured",
       "managed"
     ],
-    "text": "Of employees who actively look for a better job for a year, about 13% change employer. The new job pays about 3% more in the middle case, about 6% more on average, a few percent less for one in ten, and hours stay the same on average.",
-    "reasoning": "About 1% of employed Romanians change job from one quarter to the next [eurostat-job-to-job-2025], 3 to 4% a year. In Europe 13% of employees search, and they are six times as likely to move [ecb-job-search-2026]. That gives 11 to 15% for searchers. Bucharest is not more mobile than the country: 3.6% of its employed people had been in the job for less than a year in 2025, against 4.7% in Romania [eurostat-new-jobs-2025]. Pay rises on moving by choice are published for other countries [ireland-job-switchers-2024] [oecd-career-choices-2024]; the spread and the change in hours are guesses."
+    "text": "Of employees who actively look for a better job for a year, about 15% change employer. The new job pays about 3% more than the old one would have in the middle case and about 4% more on average. About 38 in 100 earn less, one in ten at least 10% less. Hours stay the same on average.",
+    "reasoning": "In Romania about 5% of employed people who search change employer within three months, read off a chart for 2014 to 2019 [ecb-job-search-paper-2026]: 18% for a full year of searching. The other way, from the 1% who change job in a quarter [eurostat-job-to-job-2025] and the habits of the euro area, gives 13%. Both are far below the euro area, about 35%. Many people stop searching earlier, and for them the share is lower, about 11%. Bucharest is not more mobile than the country: 3.6% of its employed people had been in the job for less than a year in 2025, against 4.7% in Romania [eurostat-new-jobs-2025]. No Romanian figure on pay after a move was found; surveys of job sites ask only what people hope for. In every country studied a large part of the movers earn less, also when they moved by choice, because of place, hours, safety of the job or a mistake. People who search only for pay may do better than the average mover; no study separates them. In Europe fear of losing the job is the stronger motive [ecb-job-search-2026]. The change in hours is a guess."
   },
   {
     "id": "a-life-new-job-risk",
@@ -1023,6 +1023,39 @@
     ],
     "text": "Pay starts about 22% below the average of the kind of work, then grows about 2.6% a year faster than average pay until 30, 0.9% faster between 30 and 44, and 0.2% slower from 45.",
     "reasoning": "The pay surveys of 2002 to 2022 [eurostat-pay-spread-2022] [eurostat-pay-by-age-2022] allow the same generation to be followed instead of comparing young and old in one year, which would mix age with less schooling among older people. This matters: in Russia pay looks flat with age in any single year but grows with experience once generations are separated [chernina-gimpelson-2022]. At least a third of early pay growth in the US came from changing jobs [topel-ward-1992]; the model counts such moves apart, but Romanians change jobs rarely, so half of that third is taken off. The groups are averages, not the same persons: people who stop working early are missing after 50."
+  },
+  {
+    "id": "a-life-bill-split",
+    "theme": "way-of-living",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "The basic costs of adults are split as in the decent-life basket for one adult, and the energy bill as in a two-room flat on district heating. Everyone has the same split. Public transport is in it, a car is not.",
+    "reasoning": "The basket has its own table for one adult in September 2026 [fes-basket-2026], and its items are listed in the study of 2018 [fes-basket-method-2018]. A split of what people really spend gives nearly the same share for food and services, but more for health and less for things for the home [eurostat-spending-parts-household-2020]. That survey is of 2020, a year of the pandemic, for the whole country and with many pensioners, so it only sets the ranges. The split of energy rests on one flat; hot water and cooking gas are the app's own estimate. People with less money spend a larger part on food; the model does not follow that."
+  },
+  {
+    "id": "a-life-child-by-age",
+    "theme": "way-of-living",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "After the state allowance a child of 0 to 5 costs about a third of an adult's basic costs, one of 6 to 14 about half and one of 15 to 18 about two thirds. School costs count in full; private lessons and clubs count half, like clothes, culture and holidays. A quarter of the places in kindergarten are private and paid for.",
+    "reasoning": "Over 0 to 18 this is 49% on average, against 40% before. The old figure came from children of 8 to 10 and 12 to 14 only, the family of the basket [fes-basket-method-2018], and counted half of their school costs. Counting supplies, books, funds and trips in full and adding half of private lessons gives about 10 points more at 6 to 14. From 15 a child eats about as much as an adult and two in three have private lessons [salvati-school-costs-2025]. Small children cost less, because the allowance is 719 lei under 2 and most kindergartens are public. The figures are for one child; a second costs a little less in the basket, which the model leaves out. Private lessons count half because parents can go without them, and because the 683 parents answered online and were not drawn at random, so they may spend more than most. In that survey school costs in Bucharest are a third above the average. On the other side, families spent much less in 2020 than the basket asks for [eurostat-spending-household-type-2020]; that sets the low values. That each household with children has 1.63 of them, and 3.4 where there are three or more, is our own count [eurostat-households-children-2020]. Costs rise with age in Germany too: 679, about 786 and 953 euros a month [destatis-child-costs-2018]. A bigger flat, lost pay and a car are left out. The share of private places in nurseries is taken from kindergartens."
+  },
+  {
+    "id": "a-life-plan-kept",
+    "theme": "wealth-inequality",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Of what people plan to save, half still have 40% or less after a year. One in ten has almost nothing of it, one in ten 90% or more.",
+    "reasoning": "Studies measure whether a goal was reached, not what share of it was saved. About three in ten goals are reached in an app [goal-app-2021], one in ten in a bank account without a bonus [commitment-savings-2006], two in three when half as much again is added at the end of the year [saveusa-2015]. The share between is a guess. Those who set goals had chosen to, so most people would keep less. In all these studies saving still rose: by about a third to double. No study followed Romanians."
   },
   {
     "id": "a-life-illness",
@@ -1429,7 +1462,7 @@
       "managed"
     ],
     "text": "A grown child who lives at home adds to the household what a second adult adds in the decent-life basket, plus about 27 euros of energy and building charges. Parents carry about two thirds of an adult's costs for a student at home, and about one and a quarter for one who has moved out. A child who works pays what an adult who lives with parents pays in this app.",
-    "reasoning": "The home itself costs the same with or without them. Parents must support a child who studies, up to the age of 26, by law [civil-code-499] (read in a search extract, not at the source). Of all students' income 57% comes from parents and about 10% from the state [anosr-income-2025]; the rest is mostly their own pay. About 48% of students work during term [students-working-2026]; in the labour force survey only about 12% of those in education at 20 to 24 do [eurostat-young-learning-work-2025]. A student who has moved out costs them about twice as much, mainly for a place to live (grown.studyCostAway). Both numbers are built from the same basket, so that they can be compared. A survey of students of 2023 [eurostudent-romania-2024] fits the one for those who moved out, but the same sum for those at home gives about 109% in the money of 2023, far above the 65%: students spend on more than basic costs, and what they use at home may be counted too. So 65 may be low. The survey is about the whole country, and about students of every age, some with a job for years. No figures on what parents pay by where the student lives were found for the present round. The step at 19 from 40 to 65%, about 95 euros a month, is made of the state child allowance that ends (56), fees (50), energy that cost.child leaves out (27) and cost.child being one average over all ages while older children cost more (50), less money from the state (33) and the student's own pay (about 53). The share paid by those who work is the app's own assumption for the reader, so that both sides of the same home agree. The only Romanian figure on it is from 2010 [medgyesi-nagy-2019]; it fits the middle, and says nothing about those who give the most. Money put into the household is also spent on the person who puts it in. What several such children pay in is counted in full, also in the few homes where it is more than all the basic costs and helps with the rent. Read in a search extract, not at the source: [anosr-income-2025], [students-working-2026], [eurostudent-romania-2024], [medgyesi-nagy-2019]."
+    "reasoning": "The home itself costs the same with or without them. Parents must support a child who studies, up to the age of 26, by law [civil-code-499] (read in a search extract, not at the source). Of all students' income 57% comes from parents and about 10% from the state [anosr-income-2025]; the rest is mostly their own pay. About 48% of students work during term [students-working-2026]; in the labour force survey only about 12% of those in education at 20 to 24 do [eurostat-young-learning-work-2025]. A student who has moved out costs them about twice as much, mainly for a place to live (grown.studyCostAway). Both numbers are built from the same basket, so that they can be compared. A survey of students of 2023 [eurostudent-romania-2024] fits the one for those who moved out, but the same sum for those at home gives about 109% in the money of 2023, far above the 65%: students spend on more than basic costs, and what they use at home may be counted too. So 65 may be low. The survey is about the whole country, and about students of every age, some with a job for years. No figures on what parents pay by where the student lives were found for the present round. The step at 19 from 69 to 65%, about 15 euros a month less, is made of the state child allowance that ends (56), fees (50), energy that cost.child15to18 leaves out (27) and an adult's basic costs being a little above those of a pupil without school (14), less school costs and private lessons that end (76), money from the state (33) and the student's own pay (about 53). The share paid by those who work is the app's own assumption for the reader, so that both sides of the same home agree. The only Romanian figure on it is from 2010 [medgyesi-nagy-2019]; it fits the middle, and says nothing about those who give the most. Money put into the household is also spent on the person who puts it in. What several such children pay in is counted in full, also in the few homes where it is more than all the basic costs and helps with the rent. Read in a search extract, not at the source: [anosr-income-2025], [students-working-2026], [eurostudent-romania-2024], [medgyesi-nagy-2019]."
   },
   {
     "id": "a-life-grown-idle",
