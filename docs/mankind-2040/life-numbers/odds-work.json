@@ -364,17 +364,6 @@
   ],
   "assumptions": [
     {
-      "id": "a-life-placeholder",
-      "theme": "wealth-inequality",
-      "futures": [
-        "ai-boom",
-        "fractured",
-        "managed"
-      ],
-      "text": "Placeholder: nobody’s odds differ.",
-      "reasoning": "Only until the research of release 5 is in."
-    },
-    {
       "id": "a-life-odds-education",
       "theme": "jobs",
       "futures": [
