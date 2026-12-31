@@ -297,7 +297,7 @@ export function OtherChange({ id, of, under: Heading = 'h4', show, suggested }: 
         <button type="button" className="change__open" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen(!open)}>
           <span>{actionTitle(id, of.view)}</span> <Costs id={id} of={of} /> <Trip id={id} of={of} />
           {suggested && !open && (
-            <span className="change__suggested"><b>Suggested</b> Closer to what matters to you in {suggested.tally.helped} of 100 lives</span>
+            <span className="change__suggested"><b>Suggested</b> Closer to what matters to you in {suggested.tally.helped} of 100 lives, further away in {suggested.tally.hurt}</span>
           )}
           {of.chosen === id && !open && <When />}
         </button>

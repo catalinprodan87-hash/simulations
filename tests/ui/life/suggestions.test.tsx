@@ -247,6 +247,11 @@ describe('the changes of an area', () => {
     // The panel of the year says so, and where it stands.
     await open('year');
     expect(screen.getByText(/^You chose:/)).toHaveTextContent('You chose: Start a small business on the side. It stands under Money.');
+    // Another area says so too, before a change there takes its place; the area it stands in marks it instead.
+    await open('work');
+    expect(screen.getByText(/^You chose:/)).toHaveTextContent('You chose: Start a small business on the side, under Money. There is one change a year, so another one takes its place.');
+    await open('money');
+    expect(screen.queryByText(/^You chose:/)).toBeNull();
   });
 
   it('marks a suggested one with its result out of 100, and opening it asks nothing again', async () => {
@@ -255,7 +260,7 @@ describe('the changes of an area', () => {
     await ready();
     await open('work');
     const course = button(/^Take an evening course/);
-    expect(course).toHaveTextContent('Suggested Closer to what matters to you in 58 of 100 lives');
+    expect(course).toHaveTextContent('Suggested Closer to what matters to you in 58 of 100 lives, further away in 17');
     expect(button(/^Ask for a four-day week/)).not.toHaveTextContent('Suggested');
     await userEvent.click(course);
     expect(words(card('evening course'))).toContain('58 closer25 same17 further');

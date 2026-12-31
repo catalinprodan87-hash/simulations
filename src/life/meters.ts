@@ -58,7 +58,7 @@ export function describe(matter: Matter, view: LifeView): { main: string; detail
     case 'money': {
       const { left, savings } = view.money;
       return {
-        main: `${eur(left)} ${isShort(left) ? 'short' : 'left'} each month`,
+        main: `About ${eur(left)} ${isShort(left) ? 'short' : 'left'} each month`,
         detail: savings < 0 ? `You owe ${eur(savings)}` : savings < 2.5 ? 'Nothing saved' : `${eur(savings)} saved`,
       };
     }

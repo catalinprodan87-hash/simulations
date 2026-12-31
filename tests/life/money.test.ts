@@ -285,6 +285,9 @@ describe('a plan for saving', () => {
     // How much they keep is never told from another plan: a new one shows the middle until it has been lived with.
     expect(saves({ 2026: 50, 2027: 75 }, 2028).slice(1)).toEqual([{ share: 45, known: false, back: 0 }, { share: expect.closeTo(0.75 * kept, 8), known: true, back: 0 }]);
     expect(saves({ 2026: 50, 2027: 75, 2028: 50 }, 2028)[2]).toEqual({ share: expect.closeTo(kept / 2, 8), known: true, back: 0 });
+    // A plan kept in full says only that they can save this much, not how much more they would save as usual.
+    const able = calm({ 'plan.kept': [20, 60, 95], 'cost.savedShare': [30, 31, 32] });
+    expect(live(c, able, {}, 2027, { 2026: 25 })[1].view.money.saves).toEqual({ share: 25, known: true, back: 0 });
     // Nor what they save as usual, while only their plan has shown itself.
     expect(saves({ 2026: 50, 2027: 'usual' })[1]).toEqual({ share: 2, known: false, back: 0 });
   });
@@ -351,7 +354,7 @@ describe('looking for a better-paid job', () => {
     const ctx = calm({ 'act.raise.works': [8, 13, 25], 'act.raise.pay': [-3, 3, 20] });
     const outlook = raiseOutlook(view({ pay: 1500 }), ctx);
     expect(outlook).toEqual({ works: 13, middle: expect.closeTo(45, 8), high: expect.closeTo(300, 8), lower: 26 });
-    expect(cardNotes('raise', view({ pay: 1500 }), ctx)).toEqual(['Of 100 people who look, about 13 find one within a year. Of 100 who do, half get at most €45 a month more, 10 get at least €300 more, and about 26 get less than now.']);
+    expect(cardNotes('raise', view({ pay: 1500 }), ctx)).toEqual(['Of 100 people who look, about 13 find one within a year. Of 100 who do, compared with what their old job would pay, half get at most €45 a month more, 10 get at least €300 more, and about 26 get less.']);
     expect(actionCosts('raise', view(), ctx).refs).toEqual(expect.arrayContaining([{ number: 'act.raise.works' }, { number: 'act.raise.pay' }]));
   });
 

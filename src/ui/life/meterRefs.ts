@@ -162,6 +162,7 @@ export const planRefs = (view: LifeView): Traced => ({
   lines: [
     '“Most people” are 8 of 10: one in ten save less with this plan, and one in ten more.',
     'A plan to save no more than you usually do is counted as kept. Of a larger plan people keep a part, and nobody is counted as saving less than usual because they planned more. Both are our assumptions.',
+    'In the studies, people with a goal saved about a third to double as much as before. Here a plan to save half or three quarters raises what most people save by more than that, so the difference between the plans is the least certain part.',
   ],
   refs: ids(true, 'plan.kept', 'cost.savedShare', ...when<LifeNumberId>(view.money.saves.back > 0, 'loan.maxShare', 'loan.debtRate')),
 });

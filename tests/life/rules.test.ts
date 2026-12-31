@@ -438,7 +438,7 @@ describe('smaller rules', () => {
   it('a few cents missing is not "€0 short"', () => {
     const [{ view }] = live({});
     const left = (v: number) => ({ ...view, abroad: false, money: { ...view.money, left: v } });
-    expect(describeMeter('money', left(-0.3)).main).toBe('€0 left each month');
+    expect(describeMeter('money', left(-0.3)).main).toBe('About €0 left each month');
     expect(describeMeter('money', left(-3)).main).toBe('€5 short each month');
     expect(actionWhy('save', left(-0.3), calm(), 2026).text).toBe('You have about €0 left each month.');
     expect(actionWhy('back', left(-0.3), calm(), 2026).text).toBe('Abroad you have about €0 left each month.');

@@ -50,7 +50,8 @@ export function childBill(ctx: LifeContext): { small: string; school: string; ol
 
 /**
  * What looking for a better-paid job can give this person, from the numbers. Of 100 people who look, `works` find one. Of 100 who find one,
- * half get at most `middle` euros a month more than now, 10 get at least `high` more, and `lower` get less. Below zero: less than now.
+ * half get at most `middle` euros a month more than their old job would pay, 10 get at least `high` more, and `lower` get less. Below zero: less
+ * than that. Pay in the old job goes on moving in that year too, so this is no difference from the pay of today.
  * It follows what the change itself does (`changeEmployer`): five days a week again, no pay under the minimum wage, and abroad only a part
  * of a difference in pay shows.
  */
@@ -71,9 +72,9 @@ export function raiseOutlook(view: LifeView, ctx: LifeContext): { works: number;
 /** The same in two sentences. */
 function raiseWords(view: LifeView, ctx: LifeContext): string {
   const { works, middle, high, lower } = raiseOutlook(view, ctx);
-  const half = Math.abs(middle) < 5 ? 'half get about the same as now or less' : middle > 0 ? `half get at most ${eur(middle)} a month more` : `half get at least ${eur(middle)} a month less`;
+  const half = Math.abs(middle) < 5 ? 'half get about the same or less' : middle > 0 ? `half get at most ${eur(middle)} a month more` : `half get at least ${eur(middle)} a month less`;
   const best = high < 5 ? '' : `, 10 get at least ${eur(high)} more`;
-  return `Of 100 people who look, about ${works} find one within a year. Of 100 who do, ${half}${best}, and ${lower === 0 ? 'none get' : `about ${lower} get`} less than now.`;
+  return `Of 100 people who look, about ${works} find one within a year. Of 100 who do, compared with what their old job would pay, ${half}${best}, and ${lower === 0 ? 'none get' : `about ${lower} get`} less.`;
 }
 
 /**

@@ -197,6 +197,9 @@ function InArea({ area, show, ...props }: AreaProps) {
     <section className="changes" aria-labelledby="area-changes" ref={block}>
       <h3 id="area-changes">What you can change</h3>
       <p className="visually-hidden" role="status">{said}</p>
+      {props.chosen && AREA_OF[props.chosen] !== area && (
+        <p className="changes__elsewhere">You chose: <strong>{actionTitle(props.chosen, view)}</strong>, under {AREA_NAMES[AREA_OF[props.chosen]]}. There is one change a year, so another one takes its place.</p>
+      )}
       <div className="changes__key"><Legend /></div>
       {rest.length > 0 && <ul className="changes__list">{rest.map((o) => <Other key={`${key} ${o.id}`} option={o} of={of} />)}</ul>}
       {moves.length > 0 && <Moves key={key} moves={moves} of={of} />}

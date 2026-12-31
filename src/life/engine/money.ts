@@ -305,8 +305,9 @@ function reallySaved(run: Run, plan: SavePlan): number {
     const usual = run.hidden('cost.savedShare');
     saved = planSaves(plan, usual, run.hidden('plan.kept'));
     run.seen.set(shownAs(plan), saved);
-    // Only the one of the two that decided has shown itself.
-    run.own(saved > usual ? 'plan.kept' : 'cost.savedShare');
+    // Only the one of the two that decided has shown itself. A plan kept in full shows neither: it says no more than that they can save this much.
+    if (saved > usual) run.own('plan.kept');
+    else if (plan > usual) run.own('cost.savedShare');
   }
   return saved / 100;
 }

@@ -75,6 +75,13 @@ export type AndIfProps = {
   onClose: () => void;
 };
 
+/** On the 2040 page the reader's own life stands beside the 100, and these start without any change they made, a plan for saving included. */
+const changedIn = (own: YearRecord[] | undefined, life: Life) => own !== undefined && (own.some((r) => r.action !== undefined) || Object.keys(life.plans ?? {}).length > 0);
+const useStart = (life: Life, own: YearRecord[] | undefined) => {
+  const without = own !== undefined;
+  return useMemo<Life>(() => (without ? { character: life.character, seed: life.seed } : life), [life, without]);
+};
+
 export function AndIfView(props: AndIfProps) {
   const { life, contexts, future, choices, now, own, fill, onClose } = props;
   const ctx = contexts[future];
@@ -86,10 +93,11 @@ export function AndIfView(props: AndIfProps) {
   /** Own words named a year that cannot be asked: said until the reader picks a year. */
   const [picked, setPicked] = useState(false);
   const instead = !picked && fill?.year !== undefined && fill.year !== year && after.length > 0;
-  const changed = own?.some((r) => r.action !== undefined);
+  const changed = changedIn(own, life);
+  const from = useStart(life, own);
   const why = useMemo(
-    () => new Map(after.length === 0 ? [] : IF_EVENTS.map((e) => [e, whyNotIf(life, ctx, choices, now, { event: e, year })])),
-    [after, life, ctx, choices, now, year],
+    () => new Map(after.length === 0 ? [] : IF_EVENTS.map((e) => [e, whyNotIf(from, ctx, choices, now, { event: e, year })])),
+    [after, from, ctx, choices, now, year],
   );
   const listId = useId();
   const yearId = useId();
@@ -160,11 +168,12 @@ type Got = { result: IfResult } | { failed: true } | undefined;
 /** One question's answer. It is a new one for another question, so nothing of an old one can stay. */
 function Answer(props: AndIfProps & { q: AndIf }) {
   const { client, future, life, choices, now, q, own } = props;
+  const from = useStart(life, own);
   const [got, setGot] = useState<Got>();
   const [round, setRound] = useState(0);
   useEffect(() => {
     let live = true;
-    client.andIf(future, life, choices, now, q).then(
+    client.andIf(future, from, choices, now, q).then(
       (result) => live && setGot({ result }),
       (e: unknown) => {
         console.warn(e);
@@ -174,7 +183,7 @@ function Answer(props: AndIfProps & { q: AndIf }) {
     return () => {
       live = false;
     };
-  }, [client, future, life, choices, now, q, round]);
+  }, [client, future, from, choices, now, q, round]);
 
   const id = useId();
   const still = useStill();
@@ -281,7 +290,7 @@ function Result({ result, q, life, lived, now, own, onWhere }: AndIfProps & { q:
           )}
         </>
       )}
-      <button type="button" className="andif__link" onClick={() => onWhere(whereOf(q, result, life, lived, now, own !== undefined && (own.some((r) => r.action !== undefined) || Object.keys(life.plans ?? {}).some((y) => Number(y) > now))))}>
+      <button type="button" className="andif__link" onClick={() => onWhere(whereOf(q, result, life, lived, now, changedIn(own, life)))}>
         Where does this come from?
       </button>
     </>

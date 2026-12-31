@@ -59,7 +59,7 @@ export function MoneyPanel({ lived, records, character, names, session, onWhere,
         {other !== 0 && <p className="game__small">{otherIncome(view)}</p>}
         <p className="game__small">
           {money.bills ? 'What basic costs and energy are for is an average for Bucharest, so your own bills can differ. ' : 'You pay one amount at home, for the home, energy, food and the rest. '}
-          In 2026 euros, rounded to €5. {describe('money', view).detail}.{once > 0 ? ` One-off costs in the twelve months before: ${euros(once)}, not in this table.` : ''}
+          In 2026 euros, rounded to €5. {describe('money', view).detail}.{once > 0 ? ` One-off costs in the twelve months before${flow && nearest5(flow.oneOff) !== once ? ', with what selling, buying or dividing a home cost' : ''}: ${euros(once)}, not in this table.` : ''}
         </p>
         {where(`Money in a month of ${year}`, () => monthRefs(records, character), 'What came in during 2026 is what you entered. The numbers below move it from there and set the costs.')}
       </Part>

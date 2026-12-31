@@ -331,6 +331,20 @@ describe('on the 2040 page', () => {
     expect(health.textContent).toContain('As it wasNo long-lasting illness');
   });
 
+  it('from the page of 2040 the 100 lives have no plan for saving either, while the own life keeps it', async () => {
+    const planned = { ...life, plans: { 2026: 75 as const, 2031: 0 as const } };
+    const client = fake(async () => result({}, 2030));
+    const { unmount } = show(client, { now: 2026, life: planned, own: liveTo(planned, contexts.fractured, {}, 2040) });
+    expect(words()).toContain('The changes you made are not in them');
+    await ask();
+    expect(client.andIf).toHaveBeenCalledWith('fractured', { character: life.character, seed: life.seed }, {}, 2026, { event: 'loseJob', year: 2030 });
+    unmount();
+    // In a year being lived, the plan that stands is part of the life that goes on.
+    show(client, { life: planned });
+    await ask();
+    expect(client.andIf).toHaveBeenLastCalledWith('fractured', planned, {}, 2027, { event: 'loseJob', year: 2030 });
+  });
+
   it('shows the names the reader gave beside the sentences of their own life, and never on someone who comes with the event', async () => {
     const names = { partner1: 'Ana', partner2: 'Radu', mother: 'Elena' };
     const { unmount } = show(fake(async () => result({}, 2030)), { now: 2026, own: records, names });
