@@ -267,7 +267,7 @@ describe('About', () => {
     expect(screen.getByText('Unused report')).not.toBeVisible();
     await user.click(summary);
     expect(screen.getByText('Unused report')).toBeVisible();
-    expect(screen.getByText(/Nobody/)).toBeVisible();
+    expect(screen.getByText(/Nobody, 2021/)).toBeVisible();
     expect(
       screen.getByText('These are not the main source of any number in the futures. They are cited in notes on single numbers, in the reasoning behind the assumptions, or by the numbers behind a calculated life.'),
     ).toBeVisible();

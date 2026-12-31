@@ -19,6 +19,7 @@ import type { Insets } from '../../scene/props';
 import { AskSheet } from '../AskSheet';
 import { LEVEL_NAMES } from '../labels';
 import { useMedia } from '../media';
+import { useSheetOpen } from '../Sheet';
 import { splitSentences } from '../narration';
 import { sharesInWords, worldName, worldTitle } from '../worldName';
 import { AreaBar } from './AreaBar';
@@ -33,12 +34,12 @@ import { BackToGame, type MapOnly } from './MapOnly';
 import { Meters } from './Meter';
 import { GoneForGood, NumbersChanged, SaveLife, SaveTrouble } from './SaveLife';
 import { AreaChanges, Suggestions, type SuggestionsProps } from './Suggestions';
+import { WhyOfYear } from './Why';
 import { YearCard } from './YearCard';
 import { monthTable, planLine, whoYouAre } from './lifeWords';
 
-/** What 2026 says of the way on. Where 2026 already holds news (a parent who needs help), only the second sentence. */
-const HOW_IT_GOES = 'Each year you can change something, or just press Play.';
-const NOTHING_YET = `Nothing has happened yet. ${HOW_IT_GOES}`;
+/** What 2026 says of the way on: short enough for the first card of a phone. */
+const HOW_IT_GOES = 'Each year, change something or press Play.';
 /** How long a quiet year stays on the screen while the game plays. */
 export const PLAY_MS = 2500;
 /** Beside the map there is a panel; on a phone held upright it is a sheet from below. */
@@ -107,16 +108,17 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
     if (saveFailed || savedElsewhere) setFolded(false);
   }, [saveFailed, savedElsewhere]);
 
-  const who = shown === FIRST_YEAR ? whoYouAre(view) : '';
   const news = record.events.length > 0;
-  const said = news ? HOW_IT_GOES : NOTHING_YET;
+  // On a phone the card of 2026 has room for who you are or for its news (a parent who needs help). You have just said who you are, so the
+  // news goes first; the rest stands under "More about".
+  const who = shown === FIRST_YEAR && (side || !news || opened === 'year') ? whoYouAre(view) : '';
   const reading = useLifeReading(
     (local) => {
       const read = local ? names : {};
       return [
         `${looking !== undefined ? 'Looking back. ' : ''}${shown}.`,
         ...(shown === FIRST_YEAR
-          ? [...splitSentences(who), ...happenedLines({ record, names: read }), ...splitSentences(said)]
+          ? [...(who ? splitSentences(who) : []), ...happenedLines({ record, names: read }), HOW_IT_GOES]
           : [...happenedLines({ record, before, note: local ? notes[shown - 1] : undefined, names: read }), ...crises.map((c) => `${c.title}.`)]),
       ];
     },
@@ -127,8 +129,9 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
   const whoRead = reading.speaking;
   // In 2026 the news stands between who you are and how it goes on.
   const after = (lines: number) => (whoRead === undefined ? undefined : whoRead - lines);
-  const newsRead = after(splitSentences(who).length);
-  const saidRead = after(splitSentences(who).length + happenedLines({ record, names: reading.local ? names : {} }).length);
+  const whoLines = who ? splitSentences(who).length : 0;
+  const newsRead = after(whoLines);
+  const saidRead = after(whoLines + happenedLines({ record, names: reading.local ? names : {} }).length);
   const crisesRead = after(happenedLines({ record, before, note: reading.local ? notes[shown - 1] : undefined, names: reading.local ? names : {} }).length);
   const stillReading = reading.busy;
 
@@ -172,7 +175,8 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
   }, [playing, step, pause]);
 
   // Whatever opens over the life stops the clock.
-  const open = asking || opened !== undefined || only.on;
+  const dialog = useSheetOpen();
+  const open = asking || dialog || opened !== undefined || only.on;
   useEffect(() => {
     if (open && playing) pause();
   }, [open, playing, pause]);
@@ -223,7 +227,7 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
   };
   const back = row && typeof opened === 'object' && 'person' in opened ? toList : undefined;
   const escape = useRef<() => void>();
-  escape.current = only.on ? only.leave : isOpen && !asking && !asked ? back ?? close : undefined;
+  escape.current = only.on ? only.leave : isOpen && !asking && !asked && !dialog ? back ?? close : undefined;
   useEffect(() => {
     const key = (e: KeyboardEvent) => e.key === 'Escape' && escape.current?.();
     document.addEventListener('keydown', key);
@@ -275,9 +279,9 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
     <>
       {shown === FIRST_YEAR ? (
         <>
-          <p className="year__who"><Told text={who} speaking={whoRead} /></p>
+          {who && <p className="year__who"><Told text={who} speaking={whoRead} /></p>}
           {news && <Events record={record} onWhere={inPanel ? onWhere : undefined} names={names} typedAloud={reading.local} speaking={newsRead} />}
-          <p><Told text={said} speaking={saidRead} /></p>
+          <p><Told text={HOW_IT_GOES} speaking={saidRead} /></p>
           {year === FIRST_YEAR && Object.keys(choices).length + Object.keys(notes).length + Object.keys(life.plans ?? {}).length > 0 && (
             <p>Your changes from before come along. Each one waits for its year, and you can still change it then.</p>
           )}
@@ -369,7 +373,7 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
       <div className="game__over" ref={over}>
         {!only.on && !isOpen && (
           <YearCard ref={more} year={shown} title={shown === FIRST_YEAR ? title : `${title} in ${shown}`} folded={folded} onFold={setFolded}
-            onMore={() => onOpen('year')} onTaken={setCard} speaking={reading.speaking} tools={<ReadAloud reading={reading} />}>
+            onMore={() => onOpen('year')} onTaken={setCard} speaking={reading.speaking} tools={<ReadAloud reading={reading} />} why={<WhyOfYear record={record} onWhere={onWhere} />}>
             <NumbersChanged simId={simId} />
             {happened(false)}
             <SaveTrouble simId={simId} />

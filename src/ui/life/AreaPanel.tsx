@@ -1,8 +1,9 @@
-/* What an area of the life opens: how it stands this year, then every change that belongs to it. */
+/* What an area of the life opens: how it stands this year, what luck may bring in it, then every change that belongs to it. */
 import type { ReactNode } from 'react';
 import { AREA_NAMES, type Area } from '../../life/areas';
 import type { Character, LifeContext, LifeView, Names, PersonId, YearRecord } from '../../life/types';
 import type { LifeSession } from '../../life/session';
+import { Chances } from './Chances';
 import { CityWay } from './CityView';
 import { WhereButton } from './Events';
 import { monthTable } from './lifeWords';
@@ -35,12 +36,14 @@ type Props = {
 };
 
 export function AreaPanel(props: Props) {
-  const { area, children } = props;
+  const { area, session, ctx, onWhere, children } = props;
   return (
     <>
       <section className="area" aria-labelledby="area-title">
         <h2 className="game__h2" id="area-title" tabIndex={-1}>{AREA_NAMES[area]}</h2>
         <Facts {...props} />
+        {/* Looking back, the year ahead is one that has been lived. */}
+        {session.life && session.looking === undefined && <Chances area={area} life={session.life} ctx={ctx} choices={session.choices} year={session.year} onWhere={onWhere} />}
       </section>
       {children}
     </>

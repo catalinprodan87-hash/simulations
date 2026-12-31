@@ -1,24 +1,26 @@
 /*
  * The balance report of Your 2040: docs/mankind-2040/life-balance.md.
- *   npm run life:report      (one to two minutes)
- * It plays a fixed set of people through the three futures and writes down what happens to them, next to the numbers put in and to
+ *   npm run life:report      (about two minutes on four free cores)
+ * It plays a fixed set of people through drawn worlds and the three written futures and writes down what happens to them, next to the numbers put in and to
  * figures known from outside. No share has a target: a person reads the tables and looks for the cause of what seems wrong.
  * What that person found, and the list of what the model leaves out, stand between marks in the file; the script keeps them.
  */
 import { fork } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { FUTURE_IDS, LAST_YEAR, YEARS, type FutureId } from '../src/data/schema';
+import { FUTURE_IDS, LAST_YEAR, YEARS } from '../src/data/schema';
 import { ACTION_IDS, LIFE_NUMBERS, LIFE_NUMBER_IDS, PLACE_IDS, PLACE_NAMES, SECTOR_PEOPLE, isMove, type ActionId, type LifeNumberId, type PlaceId } from '../src/life/numbers';
 import { newRun } from '../src/life/engine/state';
 import { start, viewOf } from '../src/life/engine/view';
-import { MATTERS, type Character, type LifeContext, type LifeView, type Matter } from '../src/life/types';
+import { MATTERS, type Character, type LifeContext, type LifeView, type Matter, type WorldId } from '../src/life/types';
+import { EDUCATIONS, type Chance, type Education } from '../src/life/factors';
 import { usualPrice } from '../src/life/homes';
 import { MATTER_LABELS } from '../src/life/meters';
 import {
   COST_AGES, PARENT_AGES, PARTNER_BANDS, childYears, emptyFamily, familyMonths, peopleWhoseParentNeedsHelp, type ChildYears, type Family, type FamilyRateId, type ParentAge, type PartnerBand,
 } from './life-family';
-import { TYPICAL, cityPeople } from './life-people';
+import { TYPICAL, answered, cityPeople, surprisePeople } from './life-people';
+import { BANDS, byChances, chainsOf, worldsOf, type Chains, type Count, type Worlds } from './life-report-chains';
 import { PLANS, childByAge, planResults, type PlanResult } from './life-report-money';
 import { AGES, RATES, context, emptyDeaths, emptyRates, liveAll, illRatio, testActions, type AgeId, type Deaths, type Lived, type Rate, type RateId, type Tested } from './life-measure';
 
@@ -27,6 +29,21 @@ const FILE = 'docs/mankind-2040/life-balance.md';
 const FINDINGS = ['<!-- findings: written by a person, kept by the script -->', '<!-- end of findings -->'] as const;
 const LEFT_OUT = ['<!-- left out: written by a person, kept by the script -->', '<!-- end of left out -->'] as const;
 const keptFrom = (old: string, [from, to]: readonly [string, string]) => `${from}\n${old.includes(from) && old.includes(to) ? old.slice(old.indexOf(from) + from.length, old.indexOf(to)).trim() : 'Not written yet.'}\n${to}`;
+/** Drawn worlds, where nobody knows which future comes, are the main case; the three written futures stand beside them. */
+const MAIN: WorldId = 'drawn';
+const IDS: readonly WorldId[] = [MAIN, ...FUTURE_IDS];
+/** Actions are slow to try: by every third person in the main case and every sixth in a written future. */
+const TRIED: Record<WorldId, number> = { drawn: 3, 'ai-boom': 6, fractured: 6, managed: 6 };
+/**
+ * The chances and chains are counted over many more people than the other tables, because each person's answers are drawn once: the
+ * city's people and people as "Surprise me" makes them, their lives each, and how many are asked for the chances of 2026 alone.
+ */
+const CHAIN_PEOPLE = 3000;
+const CHAIN_LIVES = 2;
+const START_PEOPLE = 8000;
+const WORLDS = 2000;
+/** Processes the ranges are shared over. */
+const LEAN_PARTS = 2;
 /** Lives per person for what simply happens; actions are always tried over 100. */
 const LIVES = 30;
 const END = YEARS.length - 1;
@@ -52,7 +69,12 @@ const looking = (v: LifeView) => v.work.status === 'out' && v.work.chance !== 0;
 
 type Group = { name: string; start: number; end: number; startCount: number; endCount: number };
 type Result = {
-  future: FutureId;
+  future: WorldId;
+  chains: Chains;
+  /** Only in the main case. */
+  surprise?: Chains;
+  starts?: { city: Chains; surprise: Chains };
+  worlds?: Worlds;
   rates: Record<RateId, Rate>;
   groups: Group[];
   facts: Record<string, number>;
@@ -62,12 +84,12 @@ type Result = {
   family: Family;
   /** Helping a parent and paying for help, tried by people whose parent already needs it in 2026. */
   care: { people: number; tested: Tested[] };
-  /** In the managed future only: everyone put in each neighbourhood in turn. */
+  /** In the main case only: everyone put in each neighbourhood in turn. */
   places?: Record<PlaceId, { now: AtPlace; then: AtPlace }>;
   typical: { left: number[]; saved: number[]; reached: number; actions: Tested[] }[];
   /** Each plan for saving, over all the people of the city. */
   plans: PlanResult[];
-  /** In the managed future only: the same for each typical person. */
+  /** In the main case only: the same for each typical person. */
   typicalPlans?: PlanResult[][];
 };
 
@@ -186,9 +208,17 @@ function placesOf(people: Character[], ctx: LifeContext): NonNullable<Result['pl
   ) as NonNullable<Result['places']>;
 }
 
-function resultOf(future: FutureId): Result {
+/** The people of the city, with the answers "Surprise me" would draw for them. */
+const played = (ctx: LifeContext, count?: number) => answered(cityPeople(ctx.numbers, count).people, ctx);
+
+function resultOf(future: WorldId): Result {
   const ctx = context(future);
-  const { people } = cityPeople(ctx.numbers);
+  const people = played(ctx);
+  const step = TRIED[future];
+  const tried = people.filter((_, who) => who % step === 0);
+  // Each keeps their number in the whole list, and with it their luck.
+  const tries = (only: readonly ActionId[], choices: Parameters<typeof testActions>[3] = {}, year: Parameters<typeof testActions>[4] = 2026) =>
+    testActions(tried, ctx, only, choices, year, (who) => `report${who * step}`).map((t) => ({ ...t, who: t.who * step }));
   const rates = emptyRates();
   const deaths = emptyDeaths();
   const family = emptyFamily();
@@ -196,16 +226,24 @@ function resultOf(future: FutureId): Result {
   const carers = peopleWhoseParentNeedsHelp(people, ctx, CARERS);
   const [first, last] = [0, END].map((i) => lived.filter((l) => l.views[i]).map((l) => l.views[i]));
   return {
-    future, rates, deaths, facts: factsOf(lived, ctx), pensions: pensionsOf(lived), family,
+    future, chains: chainsOf(played(ctx, CHAIN_PEOPLE), ctx, CHAIN_LIVES),
+    ...(future === MAIN
+      ? {
+          surprise: chainsOf(surprisePeople(ctx, CHAIN_PEOPLE), ctx, CHAIN_LIVES),
+          starts: { city: chainsOf(played(ctx, START_PEOPLE), ctx, 0), surprise: chainsOf(surprisePeople(ctx, START_PEOPLE), ctx, 0) },
+          worlds: worldsOf(ctx, WORLDS),
+        }
+      : {}),
+    rates, deaths, facts: factsOf(lived, ctx), pensions: pensionsOf(lived), family,
     care: { people: carers.length, tested: testActions(carers.map((c) => c.character), ctx, CARE, {}, 2026, (k) => carers[k].seed) },
-    ...(future === 'managed' ? { places: placesOf(people, ctx), typicalPlans: TYPICAL.map(({ character }) => planResults([character], ctx, PLAN_TYPICAL_LIVES)) } : {}),
+    ...(future === MAIN ? { places: placesOf(people, ctx), typicalPlans: TYPICAL.map(({ character }) => planResults([character], ctx, PLAN_TYPICAL_LIVES)) } : {}),
     plans: planResults(people, ctx, PLAN_LIVES),
     groups: GROUPS.map(([name, test]) => {
       const [a, b] = [first.filter(test), last.filter(test)];
       return { name, start: share(a, inShort), end: share(b, inShort), startCount: a.length / LIVES, endCount: b.length / LIVES };
     }),
     // Coming back is only possible for someone abroad: tried in 2029 by those who left in 2026.
-    tested: [...testActions(people, ctx, ACTION_IDS.filter((id) => !CARE.includes(id))), ...testActions(people, ctx, ['back'], { 2026: 'abroad' }, 2029)],
+    tested: [...tries(ACTION_IDS.filter((id) => !CARE.includes(id))), ...tries(['back'], { 2026: 'abroad' }, 2029)],
     typical: TYPICAL.map(({ character }) => {
       const reach = liveAll([character], ctx, 200).filter((l) => l.views[END]).map((l) => l.views[END].money);
       const of = (list: number[]) => [0.1, 0.5, 0.9].map((p) => at(list, p));
@@ -215,18 +253,18 @@ function resultOf(future: FutureId): Result {
 }
 
 type Lean = { id: LifeNumberId; short: [number, number]; saved: [number, number] };
-/** The managed future again, with one number at a time at its low and its high value: which numbers do the results lean on? */
-function leansOf(): { base: { short: number; saved: number }; leans: Lean[] } {
-  const ctx = context('managed');
-  const { people } = cityPeople(ctx.numbers);
+/** The main case again, with one number at a time at its low and its high value: which numbers do the results lean on? */
+function leansOf(part: number): { base: { short: number; saved: number }; leans: Lean[] } {
+  const ctx = context(MAIN);
+  const people = played(ctx);
   const outcome = (numbers: LifeContext['numbers']) => {
-    const last = liveAll(people, { ...ctx, numbers }, 4).flatMap((l) => (l.views[END] ? [l.views[END]] : []));
+    const last = liveAll(people, { ...ctx, numbers }, 2).flatMap((l) => (l.views[END] ? [l.views[END]] : []));
     return { short: share(last, inShort), saved: middle(last.map((v) => v.money.savings)) };
   };
   const base = outcome(ctx.numbers);
   // Left out: numbers that money does not depend on, and those of actions nobody takes unasked.
-  const money = (id: LifeNumberId) => !/^(commute|illness\.now|little|family|friends|learning|safety|level|time|illness\.air|help|parents|act\.(?!course|raise|abroad|back|care\.stopsWork))/.test(id);
-  const leans = LIFE_NUMBER_IDS.filter(money).flatMap((id): Lean[] => {
+  const money = (id: LifeNumberId) => !/^(share|odds\.die|odds\.study|commute|illness\.now|little|family|friends|learning|safety|level|time|illness\.air|help|parents|act\.(?!course|raise|abroad|back|care\.stopsWork))/.test(id);
+  const leans = LIFE_NUMBER_IDS.filter(money).filter((_, k) => k % LEAN_PARTS === part).flatMap((id): Lean[] => {
     const number = ctx.numbers[id];
     if (!number || number.low === number.high) return [];
     // For numbers that differ between people the whole range moves; for averages the value itself.
@@ -239,7 +277,7 @@ function leansOf(): { base: { short: number; saved: number }; leans: Lean[] } {
 
 /* ---------- the text ---------- */
 
-const NAMES: Record<FutureId, string> = { 'ai-boom': 'AI boom', fractured: 'Fractured', managed: 'Managed' };
+const NAMES: Record<WorldId, string> = { drawn: 'Nobody knows', 'ai-boom': 'AI boom', fractured: 'Fractured', managed: 'Managed' };
 const ACTIONS: Record<ActionId, string> = {
   course: 'Evening course', switch: 'Safer kind of work', raise: 'Better-paid job', fourday: 'Four-day week', remote: 'Work from home', buy: 'Buy a flat', sell: 'Sell and rent',
   smaller: 'Cheaper flat', moveOut: "Move out of the parents' home", insulate: 'Insulate the flat', child: 'Try for a child', together: 'Evening for family', club: 'Club', sport: 'Exercise', check: 'Health check',
@@ -322,7 +360,7 @@ All ${cityPeople(ctx.numbers).people.length} people, ${PLAN_LIVES} lives each:
 
 ${table(['', ...heads], PLANS.map((plan, i) => [PLAN_NAMES[plan], ...results.map((r) => cell(r.plans[i]))]))}
 
-The typical people, managed future, ${PLAN_TYPICAL_LIVES} lives each:
+The typical people, drawn worlds, ${PLAN_TYPICAL_LIVES} lives each:
 
 ${table(['', ...PLANS.map((p) => PLAN_NAMES[p])], TYPICAL.map(({ name }, i) => [name, ...typical[i].map(cell)]))}
 
@@ -368,7 +406,7 @@ function familyText(results: Result[], families: Family[], heads: string[], ctx:
 
   return `## Partners, children and parents
 
-The people close to those played, in the same ${LIVES} lives each. All three futures together where none is named; the luck is the same in all three, so three times the cases are not three times the proof.
+The people close to those played, in the same ${LIVES} lives each. All four sets of lives together where none is named; the luck is the same in all of them, so four times the cases are not four times the proof.
 
 ${table(['Event', 'Goes in, of 100', 'Happened', 'Cases', 'The number comes from'], (Object.keys(FAMILY_EVENTS) as FamilyRateId[]).map((id) => {
     const r = add(families.map((f) => f.rates[id]));
@@ -427,12 +465,101 @@ Parents who need help every day died ${n1(illRatio(families.flatMap((f) => Objec
 
 ${table(['The child', 'Adds at home', 'Paid while they study elsewhere', 'Goes out: rents', 'Goes out: owns without a loan'], rents.map((m, i) => [m.step, ...[m.child, m.study, m.out, ownsIt[i].out].map(tens)]))}
 
-In the lives, managed future, an only child costs a month on average, wherever the child lives: ${COST_AGES.map((a) => { const c = results[2].family.childCosts[a]; return `${euros(c.sum / c.cases)} at ${a}`; }).join(', ')}. The dearer rent for a family is not in it.`;
+In the lives of drawn worlds, an only child costs a month on average, wherever the child lives: ${COST_AGES.map((a) => { const c = results[0].family.childCosts[a]; return `${euros(c.sum / c.cases)} at ${a}`; }).join(', ')}. The dearer rent for a family is not in it.`;
+}
+
+/*
+ * Real shares for Romania that the chains are set beside. None of them was used to set a rule of a chain. Eurostat figures were read
+ * from its data service on 31 December 2026; the study from a search extract.
+ */
+const REAL = {
+  arrears: '18.5% of people lived in a household behind with rent, a home loan, bills or instalments in 2025, 15.3% in 2024 (Eurostat ilc_mdes05)',
+  toOut: '0.5 to 0.9% of the employed were unemployed a year later, 2022 to 2025; 1.7% in 2020 (Eurostat lfsi_long_a). The model\'s rate of job loss was set from these, so it is no separate check',
+  toWork: 'Two surveys of Romania disagree: 11 to 21% of the unemployed had work a year later, 2022 to 2025 (labour force survey, Eurostat lfsi_long_a), and 35 to 43% (income survey, Eurostat ilc_lvhl30)',
+  lone: 'of households with dependent children, 7% have one adult (146,000 of 2,019,000 in 2025, Eurostat lfst_hhnhtych); a parent who lives with their own parents is not counted there',
+  apartJob: '11% more divorces where the husband\'s plant closed (Norway, rege-closure-divorce-2007), 13% after a lost job over 12 years (Sweden, eliason-divorce-2012)',
+  apartIll: '43% more separations when both partners had a serious physical illness, 22% when only he had, 11% when only she had (Finland, couples of 40 to 70; Metsä-Simola and others, Journal of Epidemiology and Community Health 75, 2021, read in a search extract)',
+  ill: { high: '9.6%', middle: '17.7%', low: '23.6%' } as Record<Education, string>,
+  /** Years left at 30 in 2017, the last year published (Eurostat demo_mlexpecedu). */
+  years: { man: { high: 46.3, middle: 41.7, low: 39.9 }, woman: { high: 49.0, middle: 50.7, low: 48.1 } },
+  /** Years in which output per person fell, 1996 to 2025 (Eurostat nama_10_pc). */
+  falls: '1997 to 1999, 2009, 2010 and 2020, so every stretch of 14 years from 1996 to 2025 had at least one fall',
+};
+
+const EDUCATION_NAMES: Record<Education, string> = { high: 'University degree', middle: 'High school or a trade', low: 'At most ten classes' };
+const of100 = (c: Count) => pct1((100 * c.hits) / c.cases);
+const CHANCE_NAMES: Record<Chance, string> = { loseJob: 'Losing a job', findJob: 'Finding work', ill: 'A new long illness', die: 'Dying', separate: 'Separating', study: 'A child going on to study' };
+
+/** The chances averaged against the published ones, and what long chains of luck come to beside real shares. */
+function chainsText(results: Result[], ctx: LifeContext): string {
+  const main = results[0];
+  const city = main.chains;
+  const surprise = main.surprise!;
+  const worlds = main.worlds!;
+  const heads = results.map((r) => NAMES[r.future]);
+  /** How many times the published rate the chances come to; '–' where there are too few cases to say. */
+  const times = (x: { cases: number; chance: number; published: number }) => (x.cases >= 50 ? (x.chance / x.published).toFixed(2) : '–');
+  const starts = main.starts!;
+  const averages = ([['atStart', starts.city, starts.surprise], ['lived', city, surprise]] as const).map(([when, a, b]) => table(
+    ['Chance', ...BANDS.map((band) => `City people, ${band}`), ...BANDS.map((band) => `"Surprise me", ${band}`)],
+    (Object.keys(CHANCE_NAMES) as Chance[]).map((c) => [CHANCE_NAMES[c], ...a[when][c].map(times), ...b[when][c].map(times)]),
+  ));
+  const all = [...results.map((r) => r.chains), surprise];
+  const row = (name: string, show: (c: Chains) => string, real: string) => [name, ...all.map(show), real];
+  const apart = (a: 'lostJob' | 'fellIll', b: 'noLostJob' | 'notFellIll') => (c: Chains) => {
+    const r = c.apart[a].chance / c.apart[a].published / (c.apart[b].chance / c.apart[b].published);
+    return Number.isFinite(r) ? `${r.toFixed(2)} times` : '–';
+  };
+  const chains = table(['', ...heads, '"Surprise me", nobody knows', 'Real, Romania unless said'], [
+    row('Owe money beyond a home loan, share of the years 2027 to 2040', (c) => of100(c.owes), REAL.arrears),
+    row('Struggle with debts, the same years', (c) => of100(c.struggles), 'about 6 in 100 at the start, which the answers are drawn from'),
+    row('Live on less than the basic costs, the same years', (c) => of100(c.short), REAL.arrears),
+    row('Owe money three years in a row or more, of lives that reach 2040', (c) => of100(c.longDebt), 'not found'),
+    row('With a job: out of work and looking a year later', (c) => of100(c.toOut), REAL.toOut),
+    row('Out of work: with a job a year later', (c) => of100(c.toWork), REAL.toWork),
+    row('With a job in 2026, under 50: lose it at least once by 2040', (c) => of100(c.lost[0]), 'not found'),
+    row('the same: twice or more', (c) => of100(c.lost[1]), 'not found'),
+    row('the same: three times or more', (c) => of100(c.lost[2]), 'not found'),
+    row('With a child under 18: no partner, 2026', (c) => of100(c.lone.start.alone), REAL.lone),
+    row('With a child under 18: no partner, 2027 to 2040', (c) => of100(c.lone.later.alone), REAL.lone),
+    row('Chance of separating in the three years after a lost job, against other couples (usual rate of the age taken out)', apart('lostJob', 'noLostJob'), REAL.apartJob),
+    row('the same after their own new long illness', apart('fellIll', 'notFellIll'), REAL.apartIll),
+    ...EDUCATIONS.map((e) => row(`Long illness at 45 to 64, ${EDUCATION_NAMES[e].toLowerCase()}, 2027 to 2040`, (c) => of100(c.ill[e]), `${REAL.ill[e]} in 2025 (Eurostat hlth_silc_05, all Romania)`)),
+  ]);
+  const given = EDUCATIONS.map((e) => ({ e, man: byChances(ctx, 'man', e), woman: byChances(ctx, 'woman', e) }));
+  const years = table(['Schooling', 'Men, game', 'Men, published', 'Women, game', 'Women, published', 'Long illness at 45 to 64, game', 'published'], given.map(({ e, man, woman }) => [
+    EDUCATION_NAMES[e], n1(man.years), n1(REAL.years.man[e]), n1(woman.years), n1(REAL.years.woman[e]), pct1((man.ill + woman.ill) / 2), REAL.ill[e],
+  ]));
+  const share = (v: number) => n0((100 * v) / worlds.worlds);
+  return `## Does every chance still average its published rate?
+
+The chances of the lives, added up and divided by the same chances with no answer counted (for dying: by the published rate of the age and gender). 1.00 means the answers and circumstances move people around the published rate and not the rate itself. In drawn worlds; "–" where fewer than 50 cases count. 2026: ${n0(START_PEOPLE)} people of each kind. Lived: ${n0(CHAIN_PEOPLE)} of each, ${CHAIN_LIVES} lives each.
+
+**In 2026,** before anything has happened:
+
+${averages[0]}
+
+**Over all the years lived.** People change as their lives go on: they stay longer in a job and with a partner, fall ill, run into debt, and the unlucky leave the groups.
+
+${averages[1]}
+
+## Chains of luck, beside real shares
+
+What one thing leading to another comes to. ${n0(CHAIN_PEOPLE)} people who resemble the city, with ${CHAIN_LIVES} lives each in every set of worlds, and as many "Surprise me" people in drawn worlds. "Surprise me" spreads ages and work evenly and is no picture of the city. A real figure is rarely the same measure.
+
+${chains}
+
+**By schooling,** worked out from the game's own chances, not from played lives: for someone who told only their schooling and whether they are ill, in the air of 2026. Years left at 30, published for Romania in 2017, the last year; over 2007 to 2017 the gap between a degree and at most ten classes averaged 7.3 years for men and 1.9 for women there. Long illness: the average of women and men in the game, all Romania in 2025 (Eurostat hlth_silc_05). In a played life, who is ill already in 2026 is drawn by age and gender only, whatever their schooling, so the gap there opens only as years pass.
+
+${years}
+
+**Drawn worlds.** Of 100 worlds, ${share(worlds.recession)} have at least one recession from 2027 to 2040, ${share(worlds.falls)} at least one year in which output per person falls, and ${share(worlds.energy)} at least one energy crisis (${worlds.worlds} worlds counted). Real, Romania: output per person fell in ${REAL.falls}.`;
 }
 
 function write(results: Result[], lean: ReturnType<typeof leansOf>, old: string): string {
-  const ctx = context('managed');
-  const { people, leftOut } = cityPeople(ctx.numbers);
+  const ctx = context(MAIN);
+  const { leftOut } = cityPeople(ctx.numbers);
+  const people = played(ctx);
   const f = (key: string, show: (v: number) => string) => results.map((r) => show(r.facts[key]));
   const sum = (id: RateId) => results.reduce((a, r) => ({ cases: a.cases + r.rates[id].cases, expected: a.expected + r.rates[id].expected, hits: a.hits + r.rates[id].hits }), { cases: 0, expected: 0, hits: 0 });
   const some = (test: (c: Character) => boolean) => pct(share(people, test));
@@ -444,10 +571,11 @@ function write(results: Result[], lean: ReturnType<typeof leansOf>, old: string)
   };
   const families = results.map((r) => r.family);
   const byAction = [...new Set(results.flatMap((r) => r.tested.map((t) => t.action)))];
-  const managed = results.find((r) => r.future === 'managed')!;
+  const main = results.find((r) => r.future === MAIN)!;
+  const tried = people.filter((_, who) => who % TRIED[MAIN] === 0);
   const ages: [string, (c: Character) => boolean][] = [['18 to 39', (c) => c.age < 40], ['40 to 64', (c) => c.age >= 40 && c.age < 65], ['65 and over', (c) => c.age >= 65]];
   const top = (key: 'short' | 'saved') => [...lean.leans].sort((a, b) => Math.abs(b[key][1] - b[key][0]) - Math.abs(a[key][1] - a[key][0])).slice(0, 8);
-  const places = managed.places!;
+  const places = main.places!;
   const placeHeads = PLACE_IDS.map((p) => PLACE_NAMES[p]);
   const placeRows = (when: 'now' | 'then'): string[][] => {
     const row = (name: string, show: (a: AtPlace) => string) => [name, ...PLACE_IDS.map((p) => show(places[p][when]))];
@@ -488,7 +616,7 @@ ${keptFrom(old, LEFT_OUT)}
 
 ## Who was played
 
-${people.length} people who together resemble the adults of Bucharest and Ilfov aged 18 to 90, ${LIVES} lives each in every future, making ordinary decisions as often as people do; and ${TYPICAL.length} typical people. The same people and the same luck come back in every run.
+${people.length} people who together resemble the adults of Bucharest and Ilfov aged 18 to 90, ${LIVES} lives each in drawn worlds ("Nobody knows", the main case) and in each written future, making ordinary decisions as often as people do; and ${TYPICAL.length} typical people. The same people and the same luck come back in every run.
 
 ${table(['Trait', 'Share', 'After'], [
     ['Women', some((c) => c.gender === 'woman'), 'Eurostat, 1 January 2025'],
@@ -507,7 +635,11 @@ ${table(['Trait', 'Share', 'After'], [
     ['Savings: middle / average', `${euros(results[0].facts.savedStart)} / ${euros(results[0].facts.savedMeanStart)}`, 'survey of 2026, whole country'],
   ], true)}
 
+The answers beyond the first questions are drawn as "Surprise me" draws them (\`src/ui/life/drawStart.ts\`): schooling by age, the rest from the published shares. No share is published for help from family or friends, so it is yes or no with even odds. The typical people answered none of them, so the average of people like them counts.
+
 Left out: about ${n0(100 * leftOut)}% of adults, aged 25 to 54, who neither work, look for work, study nor are retired. The questions of the app have no answer for them. ${some((c) => c.ill === true)} start with a long-lasting illness, by age and sex as the model reckons it for Romania's cities. Nobody told what they pay for their home, so the usual rent and loan of their neighbourhood count. Pay does not differ by neighbourhood. The typical people all live in Titan.
+
+${chainsText(results, ctx)}
 
 ## Does what happens match what goes in?
 
@@ -545,7 +677,7 @@ ${table(['', ...heads, 'Known'], [
 
 ## Deaths of ill and other people
 
-All three futures together, a year. "Published" is the rate of the same people and years, which holds ill and others together; the model splits it with \`death.illUnder65\` (${ctx.numbers['death.illUnder65'].mid} times) and \`death.ill65plus\` (${ctx.numbers['death.ill65plus'].mid} times).
+All four sets of lives together, a year. "Published" is the rate of the same people and years, which holds ill and others together; the model splits it with \`death.illUnder65\` (${ctx.numbers['death.illUnder65'].mid} times) and \`death.ill65plus\` (${ctx.numbers['death.ill65plus'].mid} times).
 
 ${table(['Age', 'Ill: died per 1,000', 'Not ill: died per 1,000', 'All', 'Published for the same years', 'Ill against not ill of the same age and sex', 'Years counted, ill / not ill'], AGES.map((a) => {
     const [ill, well, all] = [deathsOf('ill', [a]), deathsOf('well', [a]), deathsOf(null, [a])];
@@ -572,7 +704,7 @@ ${table(['', ...heads], [
 
 ## The six neighbourhoods
 
-The same ${people.length} people, all of them put in one neighbourhood after another, with the same luck: what differs comes from the neighbourhood alone. Owners have the flat and the loan of that place whether or not a bank would lend it to them. Managed future; 2040 from ${PLACE_LIVES} lives each, without those abroad then.
+The same ${people.length} people, all of them put in one neighbourhood after another, with the same luck: what differs comes from the neighbourhood alone. Owners have the flat and the loan of that place whether or not a bank would lend it to them. Drawn worlds; 2040 from ${PLACE_LIVES} lives each, without those abroad then.
 
 **2026**
 
@@ -584,15 +716,15 @@ ${table(['', ...placeHeads], placeRows('then'))}
 
 ## Moving to another neighbourhood
 
-Managed future, tried in 2026 as above. Each cell: helped / little / hurt of 100 lives, and in brackets for how many of the people the move is possible.
+Drawn worlds, tried in 2026 as below, by every third person. Each cell: helped / little / hurt of 100 lives, and in brackets for how many of the people the move is possible.
 
 By where they start:
 
-${table(['Move', ...placeHeads.map((p) => `From ${p}`)], moves.map((id) => [ACTIONS[id], ...PLACE_IDS.map((from) => (from === movedTo(id) ? '·' : counted(managed.tested.filter((t) => t.action === id && people[t.who].place === from), people.filter((c) => c.place === from && c.home !== 'parents').length)))]))}
+${table(['Move', ...placeHeads.map((p) => `From ${p}`)], moves.map((id) => [ACTIONS[id], ...PLACE_IDS.map((from) => (from === movedTo(id) ? '·' : counted(main.tested.filter((t) => t.action === id && people[t.who].place === from), tried.filter((c) => c.place === from && c.home !== 'parents').length)))]))}
 
 By renting or owning (nobody who lives with their parents can move):
 
-${table(['Move', ...TENURES.map(([name]) => name)], moves.map((id) => [ACTIONS[id], ...TENURES.map(([, home]) => counted(managed.tested.filter((t) => t.action === id && people[t.who].home === home), people.filter((c) => c.home === home && c.place !== movedTo(id)).length))]))}
+${table(['Move', ...TENURES.map(([name]) => name)], moves.map((id) => [ACTIONS[id], ...TENURES.map(([, home]) => counted(main.tested.filter((t) => t.action === id && people[t.who].home === home), tried.filter((c) => c.home === home && c.place !== movedTo(id)).length))]))}
 
 ## Money
 
@@ -611,36 +743,36 @@ ${table(['', '2026', ...heads.map((h) => `${h}, 2040`)], [
 **Short of money each month**: what comes in is less than housing, energy and basic costs. In brackets: how many of the ${people.length} are in the group.
 Known (Eurostat 2025), none of it the same measure: 23% of people in Romania live in a household that makes ends meet with difficulty or great difficulty, 37% of people over 65 who live alone and 37% of single parents; in the region of Bucharest 22% cannot pay an unexpected bill and 3% are at risk of poverty by the national line.
 
-${table(['', '2026', ...heads.map((h) => `${h}, 2040`)], managed.groups.map((g, i) => [g.name, g.startCount > 0 ? `${pct(g.start)} (${n0(g.startCount)})` : '–', ...results.map((r) => (r.groups[i].endCount >= 1 ? `${pct(r.groups[i].end)} (${n0(r.groups[i].endCount)})` : '–'))]))}
+${table(['', '2026', ...heads.map((h) => `${h}, 2040`)], main.groups.map((g, i) => [g.name, g.startCount > 0 ? `${pct(g.start)} (${n0(g.startCount)})` : '–', ...results.map((r) => (r.groups[i].endCount >= 1 ? `${pct(r.groups[i].end)} (${n0(r.groups[i].endCount)})` : '–'))]))}
 
 Live on less than the basic costs in 2040: ${results.map((r) => `${NAMES[r.future]} ${pct(r.facts.lessThanBasic)}`).join(', ')}. In at least one year: ${results.map((r) => pct(r.facts.everLess)).join(', ')}.
 
 ## Actions
 
-Each action is tried in 2026 by everyone for whom it is possible, over 100 lives, with and without it and with the same luck. "Helped / little / hurt" counts the three things each person picked, as the app shows it. Every pick of three things is equally common. Coming back is tried in 2029 by those who moved abroad in 2026.
+Each action is tried in 2026 by every third person for whom it is possible (every sixth in a written future), over 100 lives, with and without it and with the same luck. "Helped / little / hurt" counts the three things each person picked, as the app shows it. Every pick of three things is equally common. Coming back is tried in 2029 by those who moved abroad in 2026.
 
 ${table(['Action', 'People', ...heads, 'More lives helped than hurt for'], byAction.map((id) => {
     const of = results.map((r) => r.tested.filter((t) => t.action === id));
-    return [ACTIONS[id], n0(of[2].length), ...of.map(three), pct(share(of.flat(), (t) => t.helped > t.hurt))];
+    return [ACTIONS[id], n0(of[0].length), ...of.map(three), pct(share(of.flat(), (t) => t.helped > t.hurt))];
   }))}
 
-For how many of the ${people.length} people does the best action help more lives than it hurts, managed future: ${[1, 5, 10, 20].map((gap) => `by at least ${gap} in 100 for ${pct(share(people.map((_, who) => Math.max(...managed.tested.filter((t) => t.who === who && t.action !== 'back').map((t) => t.helped - t.hurt))), (best) => best >= gap))}`).join(', ')}.
+For how many of the ${tried.length} people who tried does the best action help more lives than it hurts, drawn worlds: ${[1, 5, 10, 20].map((gap) => `by at least ${gap} in 100 for ${pct(share(tried.map((_, k) => Math.max(...main.tested.filter((t) => t.who === k * TRIED[MAIN] && t.action !== 'back').map((t) => t.helped - t.hurt))), (best) => best >= gap))}`).join(', ')}.
 
-What drives it, in the managed future: of 100 lives, how many come closer (+) to each of the nine things and how many end further away (-), whoever picked it. Savings and home: average difference in 2040 in savings and what the home is worth together, less what is owed on it.
+What drives it, in drawn worlds: of 100 lives, how many come closer (+) to each of the nine things and how many end further away (-), whoever picked it. Savings and home: average difference in 2040 in savings and what the home is worth together, less what is owed on it.
 
-${table(['Action', 'What moves', 'Savings and home'], byAction.map((id) => { const of = managed.tested.filter((t) => t.action === id); return [ACTIONS[id], drivers(of), euros(mean(of.map((t) => t.wealth)))]; }), true)}
+${table(['Action', 'What moves', 'Savings and home'], byAction.map((id) => { const of = main.tested.filter((t) => t.action === id); return [ACTIONS[id], drivers(of), euros(mean(of.map((t) => t.wealth)))]; }), true)}
 
-By age, managed future:
+By age, drawn worlds:
 
-${table(['Action', ...ages.map(([name]) => name)], byAction.map((id) => [ACTIONS[id], ...ages.map(([, test]) => three(managed.tested.filter((t) => t.action === id && test(people[t.who]))))]))}
+${table(['Action', ...ages.map(([name]) => name)], byAction.map((id) => [ACTIONS[id], ...ages.map(([, test]) => three(main.tested.filter((t) => t.action === id && test(people[t.who]))))]))}
 
 ## Care for a parent
 
-Helping a parent every week, or paying for daily help, tried in 2026 by ${managed.care.people} people whose parent already needs help every day: the ${people.length} people, taken again and again with other luck until enough of them have one. Over 100 lives, against the same lives in which nothing is chosen for this parent.
+Helping a parent every week, or paying for daily help, tried in 2026 by ${main.care.people} people whose parent already needs help every day: the ${people.length} people, taken again and again with other luck until enough of them have one. Over 100 lives, against the same lives in which nothing is chosen for this parent.
 
-${table(['Choice', 'Possible for', ...heads, 'What moves, managed future', 'Savings and home'], CARE.map((id) => {
+${table(['Choice', 'Possible for', ...heads, 'What moves, drawn worlds', 'Savings and home'], CARE.map((id) => {
     const of = results.map((r) => r.care.tested.filter((t) => t.action === id));
-    return [ACTIONS[id], n0(of[2].length), ...of.map(three), drivers(of[2]), euros(mean(of[2].map((t) => t.wealth)))];
+    return [ACTIONS[id], n0(of[0].length), ...of.map(three), drivers(of[0]), euros(mean(of[0].map((t) => t.wealth)))];
   }), true)}
 
 ## Typical people
@@ -649,13 +781,13 @@ Of 100 lives: how many reach 2040, and what is left each month then (one in ten 
 
 ${table(['', ...heads], TYPICAL.map(({ name }, i) => [name, ...results.map((r) => { const t = r.typical[i]; return `${n0(t.reached)}: ${t.left.map(euros).join(' / ')}`; })]))}
 
-Their actions in the managed future (helped / little / hurt), where at least 5 lives in 100 change:
+Their actions in drawn worlds (helped / little / hurt), where at least 5 lives in 100 change:
 
-${table(['', 'Actions'], TYPICAL.map(({ name }, i) => [name, managed.typical[i].actions.filter((t) => t.helped + t.hurt >= 5).map((t) => `${ACTIONS[t.action]} ${three([t])}`).join('; ') || '–']), true)}
+${table(['', 'Actions'], TYPICAL.map(({ name }, i) => [name, main.typical[i].actions.filter((t) => t.helped + t.hurt >= 5).map((t) => `${ACTIONS[t.action]} ${three([t])}`).join('; ') || '–']), true)}
 
 ## What the results lean on
 
-One number at a time at its low and its high value, all others in the middle, managed future. These are the numbers worth checking first. Fewer lives are played here than above, so only the differences count.
+One number at a time at its low and its high value, all others in the middle, drawn worlds. The shares of the answers, and the relative risks of dying and studying, are left out: money hardly depends on them. These are the numbers worth checking first. Fewer lives are played here than above, so only the differences count.
 
 Short of money in 2040 (${pct1(lean.base.short)} with every number in the middle of its range):
 
@@ -667,12 +799,12 @@ ${table(['Number', 'Low value', 'High value'], top('saved').map((l) => [label(l.
 `;
 }
 
-/* ---------- one process for each future, and one for the ranges ---------- */
+/* ---------- one process for each set of worlds, and two for the ranges ---------- */
 
 const self = fileURLToPath(import.meta.url);
 const part = process.argv[2];
 if (part) {
-  process.send!(part === 'leans' ? leansOf() : resultOf(part as FutureId), () => process.exit(0));
+  process.send!(part.startsWith('leans') ? leansOf(+part.slice(5)) : resultOf(part as WorldId), () => process.exit(0));
 } else {
   const began = Date.now();
   const ask = <T,>(arg: string) => new Promise<T>((done, fail) => {
@@ -680,10 +812,11 @@ if (part) {
     child.once('message', (m) => done(m as T));
     child.once('exit', (code) => code && fail(new Error(`${arg} stopped with code ${code}`)));
   });
-  void Promise.all([...FUTURE_IDS.map((id) => ask<Result>(id)), ask<ReturnType<typeof leansOf>>('leans')] as const).then((all) => {
-    const lean = all.at(-1) as ReturnType<typeof leansOf>;
+  const ranges = Array.from({ length: LEAN_PARTS }, (_, k) => ask<ReturnType<typeof leansOf>>(`leans${k}`));
+  void Promise.all([Promise.all(IDS.map((id) => ask<Result>(id))), Promise.all(ranges)]).then(([results, parts]) => {
+    const lean = { base: parts[0].base, leans: parts.flatMap((p) => p.leans) };
     const old = existsSync(FILE) ? readFileSync(FILE, 'utf8') : '';
-    writeFileSync(FILE, write(all.slice(0, -1) as Result[], lean, old));
+    writeFileSync(FILE, write(results, lean, old));
     console.log(`${FILE} written in ${Math.round((Date.now() - began) / 1000)} seconds, up to ${LAST_YEAR}`);
   });
 }

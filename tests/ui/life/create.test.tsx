@@ -857,6 +857,19 @@ describe('the page of a chapter', () => {
     expect(screen.getByText('2 questions.')).toBeInTheDocument();
   });
 
+  it('says that skipping clears answers, only when there are some that can be skipped', () => {
+    const clears = () => screen.queryByText(/“Skip this chapter” clears/)?.textContent;
+    at('habits');
+    expect(clears()).toBeUndefined();
+    act(() => updateSession(ID, { draft: { ill: true, start: { smoking: 'daily', education: 'low' } } }));
+    expect(clears()).toBe('You have answered 2 questions here that can be skipped. “Skip this chapter” clears those answers too.');
+    act(() => updateSession(ID, { question: step('job'), draft: { work: 'office', start: { education: 'low' } } }));
+    expect(clears()).toBe('You have answered one question here that can be skipped. “Skip this chapter” clears that answer too.');
+    // What the game needs stays, so it is not counted.
+    act(() => updateSession(ID, { draft: { work: 'office' } }));
+    expect(clears()).toBeUndefined();
+  });
+
   it('skipping leaves out what was answered in it before, and starting it asks everything again', async () => {
     const u = at('habits', { ill: true, start: { smoking: 'daily', education: 'low' } });
     await skipChapter(u);

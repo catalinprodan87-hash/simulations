@@ -1,0 +1,46 @@
+/* The chances of the year ahead, folded inside an area. */
+.chances {
+  width: 100%;
+  border-block: 1px solid var(--soft);
+}
+
+.chances > summary {
+  min-height: 48px;
+  margin-left: 1.1em;
+  padding: 10px 0;
+  list-style-position: outside;
+  cursor: pointer;
+}
+
+.chances .chances__title {
+  display: inline;
+  font-size: var(--step-0);
+  line-height: 1.2;
+}
+
+/* What it is about is known before it is opened. */
+.chances__of {
+  display: block;
+}
+
+.chances__small {
+  color: var(--mute);
+  font-size: var(--step--1);
+}
+
+.chances li {
+  padding-top: 12px;
+}
+
+.chances h4 {
+  margin: 0 0 4px;
+  font-size: var(--step-0);
+}
+
+.chances__own {
+  font-weight: 700;
+}
+
+.chances[open] {
+  padding-bottom: 8px;
+}

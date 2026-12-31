@@ -2,7 +2,7 @@
 import type { RefObject } from 'react';
 import { CHANCES, type Chance } from '../../life/factors';
 import { ProgressBar, chapterCount } from './QuestionScreen';
-import { CHAPTERS, isOptional, questionCount, type Chapter, type Draft } from './questions';
+import { CHAPTERS, isOptional, questionCount, said, type Chapter, type Draft } from './questions';
 
 const CHANCE_WORDS: Record<Chance, string> = {
   loseJob: 'losing your job',
@@ -30,6 +30,7 @@ export function ChapterPage({ chapter, draft, heading, onStart, onSkip, onBack }
   const moved = chancesMoved(chapter);
   const { least, most } = questionCount(draft, chapter);
   const canSkip = chapter.questions.some((q) => isOptional(q.id));
+  const clears = chapter.questions.filter((q) => said(draft, q.id)).length;
   return (
     <main className="create">
       <ProgressBar count={chapterCount(chapter)} onBack={onBack} done={CHAPTERS.indexOf(chapter)} part={0} />
@@ -68,6 +69,7 @@ export function ChapterPage({ chapter, draft, heading, onStart, onSkip, onBack }
           </button>
         )}
       </div>
+      {clears > 0 && <p className="create__note">You have answered {clears === 1 ? 'one question' : `${clears} questions`} here that can be skipped. “Skip this chapter” clears {clears === 1 ? 'that answer' : 'those answers'} too.</p>}
       {canSkip && chapter.needs && <p className="create__note">After “Skip this chapter” you are still asked what the game needs.</p>}
     </main>
   );
