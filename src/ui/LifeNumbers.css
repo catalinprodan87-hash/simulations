@@ -59,3 +59,7 @@
   color: var(--mute);
   font-size: var(--step--1);
 }
+
+.lifenum__part {
+  margin: 12px 12px 4px;
+}
