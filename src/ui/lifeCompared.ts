@@ -19,7 +19,7 @@ export const COMPARED: Compared[] = [
   },
   {
     what: 'Deaths a year per 1,000 adults, first year',
-    game: ['12.6', '12.6', '12.6', '12.6'],
+    game: ['12.9', '12.9', '12.9', '12.9'],
     known: '13.5 (Eurostat 2024)',
     verdict: 'A little lower in the game: the rates are those expected for 2033, used from the first year.',
   },
@@ -31,7 +31,7 @@ export const COMPARED: Compared[] = [
   },
   {
     what: 'Out of work, average 2027 to 2040',
-    game: ['2.8%', '3.0%', '3.2%', '2.3%'],
+    game: ['2.9%', '3.0%', '3.3%', '2.4%'],
     known: "the city's own: 3.9%, 4.1%, 4.4%, 3.1%",
     verdict: 'Does not fit: fewer are out of work in the game. The same people grow older together and no new graduates join them.',
   },

@@ -220,10 +220,11 @@ const METHOD: [string, string[]][] = [
     'Where this is weak',
     [
       'The gap in length of life by schooling is probably too small for women, and for men with high school. Romania’s own figures on it are weak.',
-      'How school goes, and what it does to going on to study, rests partly on one study from Switzerland: no Romanian figure by marks was found. In the game more children go on to study than the published share that was put in.',
+      'How school goes, and what it does to going on to study, rests partly on one study from Switzerland: no Romanian figure by marks was found. The share of children who go on to study is our own estimate for Bucharest.',
       'Debts and separation: how much debts raise the chance of parting rests on a few studies from other countries, and how much of it is cause is not known. An illness does not move it at all, though a study from Finland finds it does.',
       'What family and friends give in a bad year is our own estimate: nobody measures it for Romania.',
       'Drawn worlds differ less in unemployment than Bucharest’s own past did.',
+      'A recession in a drawn world moves pay and jobs, but not rents or home prices. In past recessions in Europe rents fell too, but later and by less than output, and the game has no number for that yet.',
       'Some shares are far from real ones: in the game more of those out of work have a job a year later, and fewer owe money than are behind with bills in Romania.',
       'An epidemic, an earthquake and war closer to home are not in the game. They come in a later release.',
     ],
