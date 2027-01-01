@@ -6,7 +6,7 @@ import { PLACE_NAMES } from '../../life/numbers';
 import type { LifeContext } from '../../life/types';
 import { homePayRanges } from './places';
 import {
-  CHAPTERS, PARENTS, PAY_RANGES, SAVINGS_RANGES, START_OPTIONS, WORK_KIND_OPTIONS, about, answered, atSchool, householdOf, isOptional, said,
+  CHAPTERS, PARENTS, PAY_RANGES, SAVINGS_RANGES, START_OPTIONS, TOPIC_WORDS, WORK_KIND_OPTIONS, about, answered, atSchool, householdOf, isOptional, said,
   type Draft, type Household, type Option, type QuestionId,
 } from './questions';
 
@@ -152,6 +152,14 @@ export function Summary({ ctx, draft, onChange }: { ctx: LifeContext; draft: Dra
     }
   };
 
+  /** What they do not want in this life; a made-up person is never asked. */
+  function leftOutPhrase(): ReactNode {
+    const words = (draft.leaveOut ?? []).map((t) => lower(TOPIC_WORDS[t])).join(', ');
+    return words
+      ? <p>Left out of this life: {part('leaveOut', words, `Left out of this life: ${words}`)}.</p>
+      : <p>{part('leaveOut', 'Nothing is left out of this life')}.</p>;
+  }
+
   function homePhrase(): ReactNode {
     const { home, place, homePay } = draft;
     if (home === 'parents') return <>You live {part('home', householdPhrase({ household: 'parents', parents: draft.parents }))}.</>;
@@ -202,6 +210,7 @@ export function Summary({ ctx, draft, onChange }: { ctx: LifeContext; draft: Dra
           </Fragment>
         );
       })}
+      {!draft.surprised && leftOutPhrase()}
     </section>
   );
 }

@@ -79,6 +79,7 @@ test('by keyboard: a partner, a child and parents; a name for the child, on the 
   await snapshot(page, info, 'people-parents');
   await go('Continue');
   await go(SKIP);
+  await go('Nothing to leave out');
   await expect(page.getByRole('region', { name: 'This is you' })).toContainText('Your partner is 38.');
   await expect(page.getByRole('region', { name: 'This is you' })).toContainText('Your mother is living, aged 68. Your father is not living.');
   await go('Money');

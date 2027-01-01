@@ -70,6 +70,7 @@ test('the real numbers: from the questions to 2040 with one change', async ({ pa
   await press(START);
   await press('Good, or enough to get by');
   await press('Yes');
+  await press('Nothing to leave out');
   await asks('What matters most to you?');
   for (const matter of ['Money', 'My work', 'Health', 'Family']) await press(matter);
   await press('Choose your future');

@@ -32,9 +32,9 @@ describe('the list of questions', () => {
       ['household', 'partnerAge', 'partnerPay', 'partnerEducation', 'partnerContract', 'partnerIll', 'together', 'married', 'closeness', 'children', 'school', 'parents'],
       ['childhood', 'help'],
     ]);
-    expect(QUESTIONS).toHaveLength(33);
-    expect(new Set(STEPS).size).toBe(39);
-    expect(QUESTIONS.map((q) => q.id).filter((id) => !isOptional(id))).toEqual(['gender', 'age', 'place', 'home', 'work', 'pay', 'savings', 'household', 'partnerAge', 'partnerPay', 'children', 'matters']);
+    expect(QUESTIONS).toHaveLength(34);
+    expect(new Set(STEPS).size).toBe(40);
+    expect(QUESTIONS.map((q) => q.id).filter((id) => !isOptional(id))).toEqual(['gender', 'age', 'place', 'home', 'work', 'pay', 'savings', 'household', 'partnerAge', 'partnerPay', 'children', 'leaveOut', 'matters']);
   });
 
   it('asks each part of `start`, and offers every level of its factor and no other', () => {

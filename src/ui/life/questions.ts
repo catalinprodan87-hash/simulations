@@ -1,5 +1,6 @@
 /* The character questions: their chapters, their order, their answers, which of them a person gets, and when the answers make a Character. */
 import type { Factor, Start } from '../../life/factors';
+import { TOPICS, type Topic } from '../../life/moments';
 import { MATTERS, MAX_MATTERS, WORKS, WORK_KINDS } from '../../life/types';
 import { OLDEST_PARENT, PARENTS, PARTNER_AGES, type Which } from '../../life/engine/state';
 import type { Character, Gender, Matter, PlaceId, Tenure, Work, WorkKind } from '../../life/types';
@@ -16,7 +17,7 @@ export type Draft = Partial<Character> & {
 
 export type ChapterId = 'you' | 'job' | 'purse' | 'habits' | 'people' | 'past';
 export type QuestionId =
-  | 'gender' | 'age' | 'work' | 'pay' | 'household' | 'partnerAge' | 'partnerPay' | 'children' | 'place' | 'home' | 'savings' | 'health' | 'parents' | 'matters'
+  | 'gender' | 'age' | 'work' | 'pay' | 'household' | 'partnerAge' | 'partnerPay' | 'children' | 'place' | 'home' | 'savings' | 'health' | 'parents' | 'leaveOut' | 'matters'
   | keyof Start;
 export type StepId = ChapterId | QuestionId;
 export type Question = { id: QuestionId; title: string };
@@ -113,11 +114,13 @@ export const CHAPTERS: readonly Chapter[] = [
     ],
   },
 ];
+/** One page after the last chapter, outside all of them: only for a character the reader makes. */
+const LEAVE_OUT: Question = { id: 'leaveOut', title: 'Is there something you do not want in this life?' };
 const LAST: Question = { id: 'matters', title: 'What matters most to you?' };
-export const QUESTIONS: readonly Question[] = [...CHAPTERS.flatMap((c) => c.questions), LAST];
+export const QUESTIONS: readonly Question[] = [...CHAPTERS.flatMap((c) => c.questions), LEAVE_OUT, LAST];
 
 /** Every screen before the choice of a future, in order: each chapter's own page, then its questions. The session keeps the place in this list. */
-export const STEPS: readonly StepId[] = [...CHAPTERS.flatMap((c): StepId[] => [c.id, ...c.questions.map((q) => q.id)]), 'matters'];
+export const STEPS: readonly StepId[] = [...CHAPTERS.flatMap((c): StepId[] => [c.id, ...c.questions.map((q) => q.id)]), 'leaveOut', 'matters'];
 
 export const chapterOf = (id: StepId): Chapter | undefined => CHAPTERS.find((c) => c.id === id || c.questions.some((q) => q.id === id));
 
@@ -295,6 +298,15 @@ export const ILL_OPTIONS: Option<IllAnswer>[] = [
   { value: 'unsaid', label: 'I’d rather not say' },
 ];
 
+export const TOPIC_WORDS: Record<Topic, string> = {
+  otherPeople: 'Another person beside a couple',
+  lowMood: 'Feeling low for a long time',
+  bullying: 'A child who is bullied',
+  drugs: 'A child who uses drugs',
+  teenParent: 'A child who becomes a parent before 20',
+};
+export const TOPIC_OPTIONS: Option<Topic>[] = TOPICS.map((t) => ({ value: t, label: TOPIC_WORDS[t] }));
+
 export const MATTER_NAMES: Record<Matter, string> = {
   money: 'Money',
   work: 'My work',
@@ -432,6 +444,8 @@ function applies(d: Draft, id: QuestionId): boolean {
     case 'partnerContract': return partnerMayWork(d);
     case 'children': return h === 'partnerChildren' || h === 'children' || (h === 'parents' && !!d.children?.length);
     case 'school': return !!d.children?.some(atSchool);
+    // A made-up person leaves nothing out.
+    case 'leaveOut': return !d.surprised;
     default: return true;
   }
 }
@@ -522,6 +536,8 @@ export function answered(d: Draft, id: QuestionId): boolean {
       return ages.every((a) => a === 'unknown' || (validAge(d.age) && validParentAge(a, d.age)));
     }
     case 'matters': return !!d.matters?.length && d.matters.length <= MAX_MATTERS;
+    // Ticks alone do not answer it: going on from it is what leads to the last question.
+    case 'leaveOut': return d.matters !== undefined;
     default: return true;
   }
 }
@@ -558,6 +574,7 @@ export function toCharacter(d: Draft): Character | null {
     ...(paysForHome(d.home) && d.homePay !== undefined ? { homePay: d.homePay } : {}),
     ...(d.ill === undefined ? {} : { ill: d.ill }),
     ...(Object.keys(start).length > 0 ? { start } : {}),
+    ...(!d.surprised && d.leaveOut?.length ? { leaveOut: [...d.leaveOut] } : {}),
     matters: [...d.matters!],
   };
 }
