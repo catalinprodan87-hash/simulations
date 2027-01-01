@@ -117,8 +117,8 @@ describe('the plan', () => {
     show({ pay: 2000 }, { year: 2028 });
     expect(within(part('What you do with it')).getAllByRole('radio').map((r) => (r as HTMLInputElement).value)).toEqual(['usual', '0', '25', '50', '75']);
     expect(plan(/^As usual/)).toBeChecked();
-    expect(plan(/^Nothing €0$/)).not.toBeChecked();
-    expect(plan(/^Half about €[\d,]+ a month, most people between €[\d,]+ and €[\d,]+$/)).not.toBeChecked();
+    expect(plan(/^Nothing €0 €[\d,]+ more a month for extras, €[\d,]+ in all\.$/)).not.toBeChecked();
+    expect(plan(/^Half about €[\d,]+ a month, most people between €[\d,]+ and €[\d,]+ (Gives up €[\d,]+ a month of extras; €[\d,]+ is left for them|€[\d,]+ a month is left for extras)\.$/)).not.toBeChecked();
     fireEvent.click(plan(/^Half/));
     expect(getSession(ID).life!.plans).toEqual({ 2028: 50 });
     expect(plan(/^Half/)).toBeChecked();
@@ -161,6 +161,51 @@ describe('the plan', () => {
     expect(part('What you do with it')).toHaveTextContent(/What you owe is paid back first, about €200 a month\. The amounts are parts of the €[\d,]+ left after that\./);
     expect(screen.getByText(/^Of this, about €200 pays back what you owe/)).toBeInTheDocument();
     expect(screen.getByText(/You owe €2,400\./)).toBeInTheDocument();
+  });
+
+  describe('says what it takes from going out, hobbies and holidays', () => {
+    const option = (name: RegExp) => plan(name).closest('label')!.textContent!.replace(/\s+/g, ' ');
+    const euro = (text: string, before: RegExp) => Number(before.exec(text)![1].replace(',', ''));
+    /** What is left each month for someone with this pay. */
+    const leftOf = (over: Partial<Character>) => liveTo({ character: person(over), seed: 'x' }, calm, {}, 2026)[0].view.money.left;
+    const line = (amount: number) => flatContext({ ...CALM, 'cost.savedShare': [1, 6, 20], 'plan.kept': [5, 40, 90], 'spare.line': amount, 'odds.low.spare.little': 1.4 });
+
+    it('beside what each plan saves, next to saving as usual', () => {
+      show({ pay: 2000 });
+      const usual = euro(option(/^As usual/), /€([\d,]+) a month is left for extras\./);
+      for (const name of [/^A quarter/, /^Half/, /^Three quarters/]) {
+        const text = option(name);
+        // What is given up and what is left add up to what the usual saving leaves.
+        expect(euro(text, /Gives up €([\d,]+) a month of extras/) + euro(text, /€([\d,]+) is left for them\./)).toBe(usual);
+      }
+      const none = option(/^Nothing/);
+      expect(euro(none, /€([\d,]+) in all\./) - euro(none, /€([\d,]+) more a month for extras/)).toBe(usual);
+      expect(part('What you do with it')).toHaveTextContent('Extras are going out, hobbies, holidays and whatever else is not a basic cost. What a plan gives up is compared with saving as usual.');
+    });
+
+    it('says which plans leave so little that low mood begins more often, with the source', () => {
+      const left = leftOf({ pay: 2000 });
+      show({ pay: 2000 }, {}, { ctx: line(left * 0.75) });
+      const said = screen.getByText(/low mood begins/);
+      expect(said).toHaveTextContent(/^For an adult with less than about €[\d,]+ a month for extras, low mood begins about 1\.4 times as often\. With “Three quarters” you would have less than that\.$/);
+      fireEvent.click(screen.getByRole('button', { name: /^Where does this come from\? ?A plan for saving$/ }));
+      const asked = onWhere.mock.lastCall![0];
+      expect(asked.refs).toEqual(expect.arrayContaining([{ number: 'spare.line' }, { number: 'odds.low.spare.little' }]));
+      expect(asked.lines!.join(' ')).toContain('The studies are about people who have little money');
+    });
+
+    it('counts for each adult, and is silent where no plan comes under the line or the reader left low mood out', () => {
+      const two = { pay: 2000, partner: true, partnerPay: 900 };
+      const left = leftOf(two);
+      const { unmount } = show(two, {}, { ctx: line((left / 2) * 0.75) });
+      expect(screen.getByText(/low mood begins/)).toHaveTextContent(/each of you would have less than that\.$/);
+      unmount();
+      const quiet = show({ pay: 2000 }, {}, { ctx: line(10) });
+      expect(screen.queryByText(/low mood/)).toBeNull();
+      quiet.unmount();
+      show({ pay: 2000, leaveOut: ['lowMood'] }, {}, { ctx: line(leftOf({ pay: 2000 }) * 0.75) });
+      expect(screen.queryByText(/low mood/)).toBeNull();
+    });
   });
 
   it('2040 has nothing left to plan', () => {

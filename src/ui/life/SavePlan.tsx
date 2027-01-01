@@ -6,9 +6,9 @@ import { useId } from 'react';
 import { LAST_YEAR } from '../../data/years';
 import { setPlan, type LifeSession } from '../../life/session';
 import { SAVE_PLANS, type LifeContext, type LifeView, type SavePlan as Plan } from '../../life/types';
-import { percent } from '../../life/words';
-import { leftToSave, PLAN_WORDS } from './lifeWords';
-import { euros, laterPlan, planEuros, planEurosWords } from './moneyParts';
+import { eur, percent, plain } from '../../life/words';
+import { and, leftToSave, PLAN_WORDS } from './lifeWords';
+import { euros, laterPlan, planEuros, planEurosWords, planExtras, planExtrasWords, plansWithLittle } from './moneyParts';
 
 const LABELS: Record<Plan, string> = { usual: 'As usual', 0: 'Nothing', 25: 'A quarter', 50: 'Half', 75: 'Three quarters' };
 const OPTIONS: readonly Plan[] = ['usual', ...SAVE_PLANS];
@@ -33,11 +33,14 @@ export function SavePlan({ simId, view, ctx, session }: Props) {
           <span>
             <strong>{LABELS[p]}</strong>{' '}
             {amounts && <span className="money__amount">{planEurosWords(planEuros(view, ctx, p), p)}</span>}
+            {amounts && ' '}
+            {amounts && <span className="money__amount money__extras">{planExtrasWords(planExtras(view, ctx, p), p)}</span>}
           </span>
         </label>
       ))}
     </fieldset>
   );
+  const little = session.life ? plansWithLittle(view, ctx, session.life.character) : [];
   const holds = `It holds until ${later ? `${later.year}, when your plan from before takes over: ${LABELS[later.plan].toLowerCase()}` : `${LAST_YEAR}, or until you change it`}.`;
 
   if (rest < 5) {
@@ -55,6 +58,13 @@ export function SavePlan({ simId, view, ctx, session }: Props) {
   return (
     <>
       {choice(true)}
+      <p>Extras are going out, hobbies, holidays and whatever else is not a basic cost. What a plan gives up is compared with saving as usual.</p>
+      {little.length > 0 && (
+        <p>
+          For an adult with less than about {eur(ctx.numbers['spare.line'].mid)} a month for extras, low mood begins about {plain(ctx.numbers['odds.low.spare.little'].mid)} times as often.
+          {' '}With {little.length === OPTIONS.length ? 'every one of these plans' : and(little.map((p) => `“${LABELS[p]}”`))} {view.household.partner ? 'each of you' : 'you'} would have less than that.
+        </p>
+      )}
       <p>
         {holds} People keep only part of a plan: in the middle, {percent(ctx.numbers['plan.kept'].mid)} of what they plan to save is really saved.
         What is not saved goes on things beyond basic costs, such as repairs, a car or holidays, which the game does not follow.
