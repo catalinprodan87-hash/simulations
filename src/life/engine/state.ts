@@ -140,8 +140,10 @@ export type State = {
   coupleYears: number | null;
   married?: LevelOf<'married'>;
   closeness?: LevelOf<'closeness'>;
-  /** One of the couple is out of work and looks for it, at the start of the year. */
-  jobless: boolean;
+  /** One of the couple is out of work and looks for it, at the start of the year. Undefined while neither of them works or looks for work: nothing is known of how that goes for a couple. */
+  jobless: boolean | undefined;
+  /** Of the year just paid: what is left of its money for more than the basics, a debt and the plan for saving. Null before the first one. */
+  extras: number | null;
   /** The same for today's partner. */
   partnerYearsThere: number;
   partnerPensionThere: number;

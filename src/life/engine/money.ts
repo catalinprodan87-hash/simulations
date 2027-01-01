@@ -360,13 +360,15 @@ const struggles = (run: Run, s: State) => Math.max(0, moneyOf(run, s, s.i).left)
 
 /**
  * What the life itself shows of them, for the chances of the coming year: whether they have debts they struggle with, and whether one of
- * the couple is out of work. Whoever did not speak of debts and never owes anything stays unknown. Someone who left work to help a parent,
+ * the couple is out of work, which says nothing of two people who both stopped working for good. Whoever did not speak of debts and never owes anything stays unknown. Someone who left work to help a parent,
  * or whom an illness stopped, is not looking for any.
  */
 export function learn(run: Run, s: State): void {
   const debts = s.savings < -5 ? (struggles(run, s) ? 'yes' : 'no') : s.debts && 'no';
   if (debts !== s.debts) Object.assign(s, { debts, debtsFrom: s.i === 0 ? 'you' : 'life' });
-  s.jobless = s.partner && (s.partnerOut || (s.status === 'out' && !s.stopped && !s.leftForCare));
+  const looks = s.status === 'out' && !s.stopped && !s.leftForCare;
+  const works = s.status === 'working' || (!s.partnerRetired && !s.partnerStopped && s.partnerPay > 0);
+  s.jobless = !s.partner ? undefined : s.partnerOut || looks || (works ? false : undefined);
 }
 
 /**
@@ -445,5 +447,10 @@ export const gainedHours = (run: Run, s: State, i: number) => freeHours(run, s, 
 
 export const next = (i: number) => Math.min(LAST, i + 1);
 
-/** Whether anything is left for more than the basics: out of the months of the year that has just been paid. Not known until the numbers are in (task 4 of release 6). */
-export const spareOf = (_run: Run, _s: State): LevelOf<'spare'> | undefined => undefined;
+/**
+ * Whether little was left for more than the basics in the year that has just been paid: for each adult of the couple and month under
+ * `spare.line`. It is the money that the year calls extras, after what was paid back and saved, so little is left of a small income and
+ * of a large plan for saving alike. Not known before the first year is paid.
+ */
+export const spareOf = (run: Run, s: State): LevelOf<'spare'> | undefined =>
+  s.extras === null ? undefined : s.extras / 12 / (s.partner ? 2 : 1) < run.n('spare.line') ? 'little' : 'enough';

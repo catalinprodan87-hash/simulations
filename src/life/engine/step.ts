@@ -338,6 +338,7 @@ function settle(run: Run, s: State, surplus: number, income: number, basics: num
   }
   const hadSavings = s.savings > 0;
   s.savings = after.savings;
+  s.extras = after.extras;
   const refs = numbers('cost.adult', ...savedIds(s.plan), 'cost.leastShare', 'loan.maxShare', 'loan.debtLimit', 'loan.debtRate');
   // Amounts under €5 are not worth a sentence. Help that goes on is told in the year in which it begins.
   const given = after.fromFamily >= 5;
