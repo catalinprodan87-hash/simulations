@@ -6,7 +6,7 @@ import { LAST_YEAR, type Year } from '../../data/years';
 import { MOVE_IDS, type ActionId, type LifeNumberId } from '../numbers';
 import type { Choices, EachRow, EachWay, Life, LifeContext, LifeView, Person, PersonId } from '../types';
 import { numbers, rounded } from '../words';
-import { median } from './andIf';
+import { median, ownsHome } from './andIf';
 import { conceiveId, deathIds, partnerId } from './chances';
 import { eachWithAndWithout, wealthOf } from './index';
 import { CHILD_GROWN } from './state';
@@ -51,6 +51,8 @@ export function eachWay(life: Life, ctx: LifeContext, choices: Choices, year: Ye
   row('you', `You live with a partner in ${LAST_YEAR}.`, [partnerId(today.age), 'separation.under40', 'separation.over40'], (v) => end(v).household.partner);
   // Work means nothing to whoever has retired by then.
   row('you', `You have work in ${LAST_YEAR}.`, ['jobLoss.base', 'jobFind.year'], (v) => end(v).work.status === 'working', both.filter((two) => two.every((v) => end(v).work.status !== 'retired')));
+  // Much of what people own is their home, so the amounts below are hard to read without this.
+  row('you', `You own your home in ${LAST_YEAR}.`, ['ordinary.buy'], (v) => ownsHome(end(v)));
   if (anywhere((v) => v.health.mood !== undefined)) row('you', 'You feel low on most days for a year or more.', ['ends.low'], ever((v) => v.health.mood === 'low'));
   const now = new Set(today.people.map((p) => p.id));
   const born = (views: Lived) => end(views).people.some((p) => p.role === 'child' && !now.has(p.id));

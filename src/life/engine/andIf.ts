@@ -107,7 +107,7 @@ const partnerIn = (v: LifeView) => v.people.find((p) => p.role === 'partner');
 const last = (views: LifeView[]) => (views.at(-1)?.year === LAST_YEAR ? views.at(-1) : undefined);
 /** The lives that reach 2040 with it and without it. */
 const reaching = (lives: Two[]) => lives.filter((l) => last(l.with) && last(l.without));
-const ownsHome = (v: LifeView) => v.home.tenure === 'own' || v.home.tenure === 'loan';
+export const ownsHome = (v: LifeView) => v.home.tenure === 'own' || v.home.tenure === 'loan';
 
 function ownedOf(lives: Two[]): IfResult['owned'] {
   const both = reaching(lives);

@@ -40,6 +40,15 @@ describe('100 lives each way', () => {
     expect(middle.owned[0]).toBeLessThan(middle.owned[1]);
   });
 
+  it('says who owns a home: whoever moves abroad without one buys none there, and owns less in the end', () => {
+    const renter: Life = { seed: 'each', character: { ...character, home: 'rent', homePay: 450, savings: 30_000 } };
+    const { rows, lives } = eachWay(renter, contexts.managed, {}, 2026, 'abroad');
+    const r = of(rows, 'you', 'own your home')!;
+    expect(r.without).toBeGreaterThan(r.with);
+    expect(r.of).toBe(lives);
+    expect(r.refs).toEqual(['ordinary.buy'].map((id) => expect.objectContaining({ id })));
+  });
+
   it('leaves out what no life knows yet, and work after retirement', () => {
     const { rows } = eachWay(life, ctx, {}, 2026, 'separate');
     const known = rows.map((r) => r.text).join(' ');

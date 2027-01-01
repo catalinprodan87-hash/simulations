@@ -1307,7 +1307,7 @@
       "fractured",
       "managed"
     ],
-    "text": "Life abroad is one average for western Europe, weighted by where Romanian citizens live: Italy 35%, Germany 26%, Spain 20%, France 5%, Austria 5%, Belgium 4%, the Netherlands 2% and Ireland 2%. The UK is left out because Eurostat has no figures for it after 2019. Basic costs are 1.4 times those in Bucharest. Half of the people who move share a flat and half rent one of their own, so housing costs 1.2 times a two-room flat in Bucharest.",
+    "text": "Life abroad is one average for western Europe, weighted by where Romanian citizens live: Italy 35%, Germany 26%, Spain 20%, France 5%, Austria 5%, Belgium 4%, the Netherlands 2% and Ireland 2%. The UK is left out because Eurostat has no figures for it after 2019. Basic costs are 1.4 times those in Bucharest. Half of the people who move share a flat and half rent one of their own, so housing costs 1.2 times a two-room flat in Bucharest. Nobody in the game buys a home there, so whoever moves and stays owns less in the end than someone who buys one here.",
     "reasoning": "Counts of citizens: [eurostat-romanians-abroad-2025]. Costs: price levels give 1.55 for all household spending and 1.26 for food, which is a large part of basic costs [eurostat-price-levels-2025]. Housing: no count of how Romanians who move are housed was found. In 2024, 42% of citizens of other EU countries in Italy lived in an overcrowded home, 26% in Germany and 10% in Spain [eurostat-crowding-citizenship-2024], so sharing is common but not the rule; half is a judgement. Room prices are mostly from university towns. Couples and families need more room than one person, so for them the figure may be too low."
   },
   {
