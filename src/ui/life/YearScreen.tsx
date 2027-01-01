@@ -339,6 +339,10 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
       },
     });
 
+  // Where there is one row it comes first, on a phone between the two: "Next year" stays where it was either way.
+  const toChosen = picked.length > 0 && (
+    <ChosenButton picked={picked} year={shown} open={opened === 'chosen'} onClick={() => (opened === 'chosen' ? close() : onOpen('chosen'))} />
+  );
   const tapped = onMap(opened);
   return (
     <>
@@ -452,6 +456,7 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
             </>
           ) : (
             <>
+              {side && toChosen}
               <button type="button" className="game__go" onClick={() => {
                 setPlaying(false);
                 setStopped(undefined);
@@ -459,9 +464,7 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
               }}>
                 Next year
               </button>
-              {picked.length > 0 && (
-                <ChosenButton picked={picked} year={shown} open={opened === 'chosen'} onClick={() => (opened === 'chosen' ? close() : onOpen('chosen'))} />
-              )}
+              {!side && toChosen}
               <button type="button" className="game__other game__play" data-playing={playing || undefined} onClick={playing ? pause : play}>
                 {playing ? 'Pause' : 'Play'}
               </button>

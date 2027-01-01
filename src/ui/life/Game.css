@@ -611,11 +611,13 @@
   justify-content: center;
   background: var(--you);
   color: var(--on-you);
+  /* Its longest word stays inside a third of the screen, also in large text. */
+  font-size: min(1em, 5.5cqw);
   line-height: 1.15;
 }
 
 .areabar__chosen small {
-  font-size: var(--step--1);
+  font-size: 0.875em;
   font-weight: 600;
 }
 

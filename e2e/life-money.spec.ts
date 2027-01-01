@@ -128,7 +128,7 @@ test('by keyboard: the plan changes with the arrows, holds from this year on, an
   await expect(page.getByRole('radio', { name: /^Nothing/ })).toBeFocused();
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('ArrowDown');
-  const half = page.getByRole('radio', { name: /^Half about €[\d,]+ a month, most people between €[\d,]+ and €[\d,]+$/ });
+  const half = page.getByRole('radio', { name: /^Half about €[\d,]+ a month, most people between €[\d,]+ and €[\d,]+ (Gives up €[\d,]+ a month of extras; €[\d,]+ is left for them|€[\d,]+ more a month for extras, €[\d,]+ in all|€[\d,]+ a month is left for extras)\.$/ });
   await expect(half).toBeFocused();
   await expect(half).toBeChecked();
   await expect(page.getByText(/^Of this, .* Your plan is to save half, and people keep only part of a plan\./)).toBeVisible();
