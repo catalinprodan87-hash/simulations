@@ -4,24 +4,29 @@
  */
 import type { LifeData, SimulationData, Year } from '../data/schema';
 import { optionsIn } from './actions';
-import { beforeYear, planned } from './choices';
+import { beforeYear, chosenIn, planned } from './choices';
 import type { FromWorker, ToWorker } from './livesWorker';
 import type { ActionId } from './numbers';
 import { answer, best, type Question } from './suggest';
-import type { AndIf, Character, Choices, Hundred, IfResult, Life, LifeContext, Suggestion, Tally, WorldId } from './types';
+import type { AndIf, Character, Choices, EachWay, Hundred, IfResult, Life, LifeContext, Suggestion, Tally, WorldId } from './types';
 import { lifeContext } from './world';
 
 export type TriedAction = { tally: Tally; byMatter: Suggestion['byMatter']; change: number; wealth: number };
 
 /**
  * Results are remembered. When `suggest` moves on to another year (or another life or other earlier choices), questions about the
- * one that was left are dropped: their promises never settle.
+ * one that was left are dropped: their promises never settle. So are questions about changes once other ones are chosen for the year.
+ * What `choices` has for the year itself is chosen already, and a change is tried beside it; choices of later years play no part.
  */
 export interface LivesClient {
   /** The best actions for what matters to this person in this year, at most three; empty when none clearly helps more lives than it hurts. */
   suggest(future: WorldId, life: Life, choices: Choices, year: Year): Promise<Suggestion[]>;
   /** One action over 100 lives, also for another future. */
   tryIn(future: WorldId, life: Life, choices: Choices, year: Year, action: ActionId): Promise<TriedAction>;
+  /** All the changes chosen for the year together, over 100 lives, compared with changing nothing in it. */
+  trySet(future: WorldId, life: Life, choices: Choices, year: Year): Promise<TriedAction>;
+  /** What a large decision changes for everyone close to the reader: the same 100 lives with it and without it. */
+  eachWay(future: WorldId, life: Life, choices: Choices, year: Year, action: ActionId): Promise<EachWay>;
   /** What follows if this happens, over 100 lives going on from `now`. A question about another moment does not drop it; `suggest` does. */
   andIf(future: WorldId, life: Life, choices: Choices, now: Year, q: AndIf): Promise<IfResult>;
   hundred(future: WorldId, character: Character): Promise<Hundred>;
@@ -29,11 +34,13 @@ export interface LivesClient {
   dispose(): void;
 }
 
-type Answer = TriedAction | Hundred | IfResult;
+type Answer = TriedAction | Hundred | IfResult | EachWay;
 type Job = {
   key: string;
   /** The life, earlier choices and year it is about; none for the 100 lives, which are never dropped. */
   moment?: string;
+  /** For a question about changes: what is chosen for that year. */
+  beside?: string;
   question: Question;
   waiting: { resolve: (a: Answer) => void; reject: (e: unknown) => void }[];
 };
@@ -167,12 +174,12 @@ export function createLivesClient(sim: SimulationData, life: LifeData): LivesCli
   }
 
   /** `first`: the reader is waiting for exactly this one. */
-  function ask(question: Question, key: string, moment?: string, first = false): Promise<Answer> {
+  function ask(question: Question, key: string, moment?: string, first = false, beside?: string): Promise<Answer> {
     const value = known.get(key);
     if (value) return Promise.resolve(value);
     return new Promise((resolve, reject) => {
       let job = running?.key === key ? running : queue.find((j) => j.key === key);
-      if (!job) queue.push((job = { key, moment, question, waiting: [] }));
+      if (!job) queue.push((job = { key, moment, beside, question, waiting: [] }));
       if (first && job !== running) queue = [job, ...queue.filter((j) => j !== job)];
       job.waiting.push({ resolve, reject });
       next();
@@ -186,23 +193,39 @@ export function createLivesClient(sim: SimulationData, life: LifeData): LivesCli
     return { l, earlier, moment: JSON.stringify([l, earlier, year]) };
   }
 
-  const tryOne = (future: WorldId, life: Life, choices: Choices, year: Year, action: ActionId, first: boolean) => {
-    const { l, earlier, moment } = about(life, choices, year);
-    return ask({ kind: 'try', future, life: l, choices: earlier, year, action }, `${future} ${action} ${moment}`, moment, first) as Promise<TriedAction>;
+  /** The same for a question about changes, which also depends on what is chosen for the year itself. */
+  function aboutChanges(whole: Life, choices: Choices, year: Year) {
+    const { l, earlier, moment } = about(whole, choices, year);
+    const chosen = chosenIn(choices, year);
+    return { l, moment, beside: chosen.join(' '), upTo: chosen.length > 0 ? { ...earlier, [year]: chosen } : earlier };
+  }
+
+  const askOf = (kind: 'try' | 'eachWay', future: WorldId, life: Life, choices: Choices, year: Year, action: ActionId, first: boolean) => {
+    const { l, moment, beside, upTo } = aboutChanges(life, choices, year);
+    return ask({ kind, future, life: l, choices: upTo, year, action }, `${future} ${kind} ${action} (${beside}) ${moment}`, moment, first, beside);
   };
 
   return {
     suggest: async (future, l, choices, year) => {
-      const possible = optionsIn(l, ctx(future), choices, year).filter((o) => o.possible);
-      const { moment } = about(l, choices, year);
-      const mine = (latest = `${future} ${moment}`);
-      queue = queue.filter((j) => j.moment === undefined || j.moment === moment);
-      const tried = await Promise.all(possible.map(async ({ id }) => ({ id, ...(await tryOne(future, l, choices, year, id, false)) })));
+      const possible = optionsIn(l, ctx(future), choices, year).filter((o) => o.possible && !o.chosen);
+      const { moment, beside } = aboutChanges(l, choices, year);
+      const mine = (latest = `${future} (${beside}) ${moment}`);
+      queue = queue.filter((j) => j.moment === undefined || (j.moment === moment && (j.beside === undefined || j.beside === beside)));
+      const tried = await Promise.all(possible.map(async ({ id }) => ({ id, ...((await askOf('try', future, l, choices, year, id, false)) as TriedAction) })));
       return mine === latest ? best(tried) : never();
     },
     tryIn: async (future, l, choices, year, action) => {
       ctx(future);
-      return tryOne(future, l, choices, year, action, true);
+      return askOf('try', future, l, choices, year, action, true) as Promise<TriedAction>;
+    },
+    trySet: async (future, life, choices, year) => {
+      ctx(future);
+      const { l, moment, beside, upTo } = aboutChanges(life, choices, year);
+      return ask({ kind: 'set', future, life: l, choices: upTo, year }, `${future} set (${beside}) ${moment}`, moment, true, beside) as Promise<TriedAction>;
+    },
+    eachWay: async (future, life, choices, year, action) => {
+      ctx(future);
+      return askOf('eachWay', future, life, choices, year, action, true) as Promise<EachWay>;
     },
     andIf: async (future, life, choices, now, q) => {
       ctx(future);

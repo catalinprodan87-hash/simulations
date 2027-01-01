@@ -17,7 +17,7 @@ import { toCharacter } from '../../../src/ui/life/questions';
 import { anyone, choicesOf, contexts } from '../../life/randomLives';
 import { anInput, thePlace } from '../../scene/helpers';
 
-const LIVES = 60;
+const LIVES = 90;
 const ID = 'mankind-2040';
 
 /** A life with changes, own words in some years, and a name for everyone who is ever part of it. */

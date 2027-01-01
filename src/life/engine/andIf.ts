@@ -3,6 +3,7 @@
  * in that year is changed (`luckFor`, and `parentsAge` for the parents); all other luck stays.
  */
 import { FIRST_YEAR, LAST_YEAR, YEARS, type Year } from '../../data/years';
+import { beforeYear } from '../choices';
 import { score } from '../meters';
 import type { LifeNumberId } from '../numbers';
 import { MATTERS, type AndIf, type Choices, type IfResult, type Life, type LifeContext, type LifeView, type Matter, type Person, type PersonId } from '../types';
@@ -62,7 +63,7 @@ type Two = { before: LifeView; at: LifeView; with: LifeView[]; without: LifeView
 
 export function andIf(life: Life, ctx: LifeContext, choices: Choices, now: Year, q: AndIf): IfResult {
   const { matters } = life.character;
-  const { from, without } = withoutAction(life, ctx, choices, now);
+  const { from, without } = withoutAction(life, ctx, beforeYear(choices, now), now);
   const today = viewOf(from.run, from.state);
   /** The index of the year asked in the lists of views, which begin in the year after `now`. */
   const at = q.year - now - 1;
@@ -161,7 +162,7 @@ function middleOf(m: Matter, lives: Two[], year: Year): NonNullable<IfResult['mi
   });
 }
 
-function median(values: number[]): number | null {
+export function median(values: number[]): number | null {
   if (values.length === 0) return null;
   const v = [...values].sort((a, b) => a - b);
   const half = v.length / 2;
