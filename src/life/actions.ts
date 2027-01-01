@@ -6,6 +6,7 @@ import { levelIn } from './engine/growth';
 import { careHoursId, childCostId, planSaves } from './engine/money';
 import { stateAt } from './engine/run';
 import { FOUR_DAYS, PARENTS, toHelp } from './engine/state';
+import { ageGroup } from './factors';
 import { homeSize, usualPrice, usualRent } from './homes';
 import { quantile, shareBelow } from './luck';
 import { describe } from './meters';
@@ -378,7 +379,7 @@ export function actionWhy(id: ActionId, view: LifeView, ctx: LifeContext, year: 
     case 'marry':
     case 'separate': {
       const years = view.people.find((p) => p.role === 'partner')?.memory?.years;
-      return said(years === undefined ? 'You live with your partner.' : years < 1 ? 'You have lived together for less than a year.' : `You have lived together for ${years} ${years === 1 ? 'year' : 'years'}.`, numbers(id === 'marry' ? 'share.married.no' : 'separation.under40'));
+      return said(years === undefined ? 'You live with your partner.' : years < 1 ? 'You have lived together for less than a year.' : `You have lived together for ${years} ${years === 1 ? 'year' : 'years'}.`, numbers(id === 'marry' ? `share.married.no${ageGroup(view.age)}` : 'separation.under40'));
     }
     case 'child': {
       const mother = view.household.motherAge ?? view.age;

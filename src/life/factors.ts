@@ -6,18 +6,41 @@
  *   share.<factor>.<level>[.<group>]   how many people are in it, in %, for each group named by `given`
  *                                      education also ends in .working: the share among people of that age with work
  *   odds.<chance>.<factor>.<level>     how many times as likely it then is, with the other factors of that chance already counted;
- *                                      ending in .woman and .man for the pairs of `BY_GENDER`
+ *                                      ending in .woman and .man for the pairs of `BY_GENDER`, and a second one in .80plus for
+ *                                      those of `BY_AGE`
  */
 export const EDUCATIONS = ['high', 'middle', 'low'] as const;
 export type Education = (typeof EDUCATIONS)[number];
 
+const AGES = ['.under35', '.35to54', '.55plus'] as const;
+const SCHOOLING = ['.high', '.middle', '.low'] as const;
+const GENDERS = ['.woman', '.man'] as const;
+const each = <const A extends string, const B extends string>(a: readonly A[], b: readonly B[]) => a.flatMap((x) => b.map((y) => `${x}${y}` as `${A}${B}`));
+
 export const GROUPS = {
   none: [''],
-  age: ['.under35', '.35to54', '.55plus'],
-  education: ['.high', '.middle', '.low'],
-  genderEducation: ['.woman.high', '.woman.middle', '.woman.low', '.man.high', '.man.middle', '.man.low'],
+  age: AGES,
+  education: SCHOOLING,
+  genderEducation: each(GENDERS, SCHOOLING),
+  ageEducation: each(AGES, SCHOOLING),
+  ageGenderEducation: each(AGES, each(GENDERS, SCHOOLING)),
 } as const;
 export type Given = keyof typeof GROUPS;
+const bandOf = (age: number) => (age < 35 ? 0 : age < 55 ? 1 : 2);
+export const ageGroup = (age: number) => AGES[bandOf(age)];
+
+/** The groups of `given` that someone belongs to: what the ids of a share end in. For another gender those of women and men, of which the average counts. */
+export function groupsAt(given: Given, { age, gender, education }: { age: number; gender: 'woman' | 'man' | 'other'; education: Education }): string[] {
+  const sexes = gender === 'other' ? GENDERS : [`.${gender}`];
+  switch (given) {
+    case 'none': return [''];
+    case 'age': return [ageGroup(age)];
+    case 'education': return [`.${education}`];
+    case 'genderEducation': return sexes.map((g) => `${g}.${education}`);
+    case 'ageEducation': return [`${ageGroup(age)}.${education}`];
+    case 'ageGenderEducation': return sexes.map((g) => `${ageGroup(age)}${g}.${education}`);
+  }
+}
 
 const factor = <const L extends readonly string[], const G extends Given>(levels: L, given: G, what: string, names: { [K in L[number]]: string }) => ({ levels, given, what, names });
 
@@ -26,14 +49,14 @@ export const FACTORS = {
   // Answers
   education: factor(EDUCATIONS, 'age', 'Education', { high: 'a university degree', middle: 'high school or a trade', low: 'ten classes or fewer at school' }),
   contract: factor(['permanent', 'temporary', 'self'], 'education', 'Contract', { permanent: 'a permanent contract', temporary: 'a temporary contract', self: 'work for themselves or without a contract' }),
-  smoking: factor(['never', 'stopped', 'daily'], 'genderEducation', 'Smoking', { never: 'never smoked', stopped: 'smoked before, or only now and then', daily: 'smoke every day' }),
+  smoking: factor(['never', 'stopped', 'daily'], 'ageGenderEducation', 'Smoking', { never: 'never smoked', stopped: 'smoked before, or only now and then', daily: 'smoke every day' }),
   alcohol: factor(['little', 'heavy'], 'genderEducation', 'Alcohol', { little: 'drink little or nothing', heavy: 'drink a lot at least once a week' }),
-  sport: factor(['little', 'often'], 'education', 'Exercise', { little: 'exercise little', often: 'exercise every week' }),
+  sport: factor(['little', 'often'], 'ageEducation', 'Exercise', { little: 'exercise little', often: 'exercise every week' }),
   sleep: factor(['enough', 'short'], 'education', 'Sleep', { enough: 'sleep six hours or more', short: 'sleep less than six hours' }),
   mood: factor(['well', 'low'], 'education', 'Mood', { well: 'mostly feel well', low: 'rarely felt happy lately' }),
   lonely: factor(['no', 'yes'], 'education', 'Loneliness', { no: 'are seldom lonely', yes: 'are often lonely' }),
   childhood: factor(['fine', 'hard'], 'education', 'Childhood', { fine: 'had enough as a child', hard: 'grew up with too little money' }),
-  married: factor(['yes', 'no'], 'none', 'Married', { yes: 'are married', no: 'live together unmarried' }),
+  married: factor(['yes', 'no'], 'age', 'Married', { yes: 'are married', no: 'live together unmarried' }),
   closeness: factor(['close', 'tense', 'break'], 'none', 'The two of you', { close: 'get on well', tense: 'often argue', break: 'talk about separating' }),
   school: factor(['well', 'middling', 'badly'], 'education', 'School', { well: 'do well at school', middling: 'do so-so at school', badly: 'do badly at school' }),
   // Circumstances the life itself knows once it runs; the first two are also asked
@@ -107,14 +130,20 @@ export type Chance = keyof typeof CHANCES;
 /** The factors whose risk differs so much between women and men that each has a number of their own. For another gender the average of the two counts. */
 export const BY_GENDER = { die: ['education'] } as const satisfies { [C in Chance]?: readonly (typeof CHANCES)[C]['factors'][number][] };
 export const ODDS_GENDERS = ['.woman', '.man'] as const;
-type GenderEnd<C extends Chance, F> = C extends keyof typeof BY_GENDER ? (F extends (typeof BY_GENDER)[C][number] ? (typeof ODDS_GENDERS)[number] : '') : '';
+/** The factors whose risk is another one in old age, from `OLD` on: smokers who live that long die nearly as late as the others. */
+export const BY_AGE = { die: ['smoking'] } as const satisfies { [C in Chance]?: readonly (typeof CHANCES)[C]['factors'][number][] };
+export const OLD = 80;
+export const ODDS_AGES = ['', '.80plus'] as const;
+type Listed<T, C extends Chance, F> = C extends keyof T ? (T[C] extends readonly (infer G)[] ? (F extends G ? true : false) : false) : false;
+type End<C extends Chance, F> = Listed<typeof BY_GENDER, C, F> extends true ? (typeof ODDS_GENDERS)[number] : Listed<typeof BY_AGE, C, F> extends true ? (typeof ODDS_AGES)[number] : '';
+const isIn = (of: { [C in Chance]?: readonly Factor[] }, c: Chance, f: Factor) => of[c]?.includes(f) ?? false;
 /** What the ids of a factor of a chance end in. */
-export const oddsEnds = (c: Chance, f: Factor): readonly string[] => ((BY_GENDER as { [C in Chance]?: readonly Factor[] })[c]?.includes(f) ? ODDS_GENDERS : ['']);
+export const oddsEnds = (c: Chance, f: Factor): readonly string[] => (isIn(BY_GENDER, c, f) ? ODDS_GENDERS : isIn(BY_AGE, c, f) ? ODDS_AGES : ['']);
 
 /** What the ids of the education of people with work end in. */
 export const WORKING = '.working';
 export type ShareId = { [F in Factor]: `share.${F}.${Other<F>}${(typeof GROUPS)[(typeof FACTORS)[F]['given']][number]}` }[Factor] | `share.education.${Other<'education'>}${(typeof GROUPS)['age'][number]}${typeof WORKING}`;
-export type OddsId = { [C in Chance]: { [F in (typeof CHANCES)[C]['factors'][number]]: `odds.${C}.${F}.${Other<F>}${GenderEnd<C, F>}` }[(typeof CHANCES)[C]['factors'][number]] }[Chance];
+export type OddsId = { [C in Chance]: { [F in (typeof CHANCES)[C]['factors'][number]]: `odds.${C}.${F}.${Other<F>}${End<C, F>}` }[(typeof CHANCES)[C]['factors'][number]] }[Chance];
 
 export const shareId = (f: Factor, level: string, group = '') => `share.${f}.${level}${group}` as ShareId;
 export const oddsId = (c: Chance, f: Factor, level: string, end = '') => `odds.${c}.${f}.${level}${end}` as OddsId;
@@ -123,7 +152,14 @@ const GROUP_WORDS: Record<string, string> = {
   '': 'all adults it is about', '.under35': 'people under 35', '.35to54': 'people of 35 to 54', '.55plus': 'people of 55 and over',
   '.high': 'people with a university degree', '.middle': 'people with high school or a trade', '.low': 'people with ten classes or fewer',
 };
-const groupWords = (g: string) => (g.startsWith('.woman') ? `women, ${GROUP_WORDS[g.slice(6)]}` : g.startsWith('.man') ? `men, ${GROUP_WORDS[g.slice(4)]}` : GROUP_WORDS[g]);
+const AGE_WORDS: Record<string, string> = { '.under35': 'under 35', '.35to54': 'at 35 to 54', '.55plus': 'from 55' };
+/** "women, people with a university degree, under 35" */
+function groupWords(g: string): string {
+  const age = AGES.find((a) => g.startsWith(a) && g !== a);
+  const rest = age ? g.slice(age.length) : g;
+  const who = rest.startsWith('.woman') ? `women, ${GROUP_WORDS[rest.slice(6)]}` : rest.startsWith('.man') ? `men, ${GROUP_WORDS[rest.slice(4)]}` : GROUP_WORDS[rest];
+  return age ? `${who}, ${AGE_WORDS[age]}` : who;
+}
 
 type Spec = { unit: string; spread: 'average'; what: string };
 const others = (f: Factor) => FACTORS[f].levels.slice(1) as readonly string[];
@@ -135,7 +171,7 @@ export const SHARE_NUMBERS = Object.fromEntries([
 ]) as Record<ShareId, Spec>;
 
 export const ODDS_NUMBERS = Object.fromEntries(
-  (Object.keys(CHANCES) as Chance[]).flatMap((c) => CHANCES[c].factors.flatMap((f) => others(f).flatMap((l) => oddsEnds(c, f).map((end) => [oddsId(c, f, l, end), { unit: 'times', spread: 'average', what: `Chance of ${CHANCES[c].what} with “${nameOf(f, l)}”, compared with “${nameOf(f, FACTORS[f].levels[0])}”${end === '.woman' ? ': women' : end === '.man' ? ': men' : ''}` }])))),
+  (Object.keys(CHANCES) as Chance[]).flatMap((c) => CHANCES[c].factors.flatMap((f) => others(f).flatMap((l) => oddsEnds(c, f).map((end) => [oddsId(c, f, l, end), { unit: 'times', spread: 'average', what: `Chance of ${CHANCES[c].what} with “${nameOf(f, l)}”, compared with “${nameOf(f, FACTORS[f].levels[0])}”${end === '.woman' ? ': women' : end === '.man' ? ': men' : end === '.80plus' ? ', from 80 years' : oddsEnds(c, f).includes('.80plus') ? ', up to 79 years' : ''}` }])))),
 ) as Record<OddsId, Spec>;
 
 /** What the question offers: a couple that talks about separating is asked about in the life itself. */

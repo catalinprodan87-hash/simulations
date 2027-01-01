@@ -1,6 +1,36 @@
 {
   "numbers": [
     {
+      "id": "share.married.no.under35",
+      "low": 9,
+      "mid": 14,
+      "high": 25,
+      "confidence": "estimate",
+      "source": "eurostat-census-couples-bucharest-2011",
+      "assumption": "a-life-odds-married",
+      "note": "Of couples who live together. Bucharest, census of 2011: 8.6% of couples, 27% at 25-29, 12% at 30-34 and 6% from 35 (source eurostat-census-couples-bucharest-2011): the low value. The numbers for separation take a quarter under 40 and a tenth from 40; with 29% of people in a couple under 40 in 2021 (source eurostat-census-couples-education-2021): 0.29 x 25 + 0.71 x 10 = 14%. High: the census of 2021 found far more, but seems to mix the two up. For now the same share at every age: too low for the young and too high for the old."
+    },
+    {
+      "id": "share.married.no.35to54",
+      "low": 9,
+      "mid": 14,
+      "high": 25,
+      "confidence": "estimate",
+      "source": "eurostat-census-couples-bucharest-2011",
+      "assumption": "a-life-odds-married",
+      "note": "Of couples who live together. Bucharest, census of 2011: 8.6% of couples, 27% at 25-29, 12% at 30-34 and 6% from 35 (source eurostat-census-couples-bucharest-2011): the low value. The numbers for separation take a quarter under 40 and a tenth from 40; with 29% of people in a couple under 40 in 2021 (source eurostat-census-couples-education-2021): 0.29 x 25 + 0.71 x 10 = 14%. High: the census of 2021 found far more, but seems to mix the two up. For now the same share at every age: too low for the young and too high for the old."
+    },
+    {
+      "id": "share.married.no.55plus",
+      "low": 9,
+      "mid": 14,
+      "high": 25,
+      "confidence": "estimate",
+      "source": "eurostat-census-couples-bucharest-2011",
+      "assumption": "a-life-odds-married",
+      "note": "Of couples who live together. Bucharest, census of 2011: 8.6% of couples, 27% at 25-29, 12% at 30-34 and 6% from 35 (source eurostat-census-couples-bucharest-2011): the low value. The numbers for separation take a quarter under 40 and a tenth from 40; with 29% of people in a couple under 40 in 2021 (source eurostat-census-couples-education-2021): 0.29 x 25 + 0.71 x 10 = 14%. High: the census of 2021 found far more, but seems to mix the two up. For now the same share at every age: too low for the young and too high for the old."
+    },
+    {
       "id": "share.closeness.break",
       "low": 0,
       "mid": 0,

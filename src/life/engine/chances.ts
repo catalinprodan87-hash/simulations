@@ -1,7 +1,7 @@
 /* How likely the things nobody chooses are, for this person in the year from i to i + 1. All are shares from 0 to 1. */
 import type { LifeNumberId } from '../numbers';
 import type { Education, LevelOf, Start } from '../factors';
-import { chanceOf, type Known } from '../odds';
+import { chanceOf, dyingOf, illAlready, isPlain, type Dying, type Known } from '../odds';
 import { WORK_KINDS, type Gender, type LifeContext, type WorkKind } from '../types';
 import { city, numbers } from '../words';
 import { next, passOn } from './money';
@@ -234,6 +234,9 @@ export function illShare(run: Pick<Run, 'n' | 'ctx'>, g: Gender, age: number): n
   return shares[at];
 }
 
+/** The same for someone of whom more is known: their schooling and habits make it more or less likely. */
+export const illNow = (run: Pick<Run, 'n' | 'ctx'>, known: Known): number => illAlready(run.ctx.numbers, known, illShare(run, known.gender ?? 'other', known.age));
+
 const illDeathId = (age: number): LifeNumberId => (age < 65 ? 'death.illUnder65' : 'death.ill65plus');
 /** What splits the deaths of an age between ill and well: how much more often the ill die, and the yearly rates that add up to the share of ill people. */
 export const illDeathIds = (age: number): LifeNumberId[] => [
@@ -257,15 +260,20 @@ function split(all: number, p: number, k: number): [first: number, second: numbe
   return k * first <= 1 ? [first, k * first] : [Math.max(0, (all - p) / (1 - p)), 1];
 }
 
-/**
- * The risk of this life. Whoever did not say whether they are ill has the published one all their life, which stands for ill and well
- * together: to raise it once they fall ill would count the illnesses inside it a second time.
- */
-export function dyingChance(run: Run, s: State): number {
-  const risks = deathRisks(run, run.c.gender, s.age);
-  const usual = run.c.ill === undefined ? risks.all : s.ill ? risks.ill : risks.well;
-  return chanceOf(run.ctx.numbers, 'die', healthOf(run, s), usual);
+/** Dying within a year with these answers, for someone ill, someone well, or someone of whom that is not known. */
+export function dyingWith(run: Run, known: Known, ill: boolean | undefined): number {
+  const { numbers } = run.ctx;
+  const g = known.gender ?? 'other';
+  if (isPlain(numbers, known)) return deathRisks(run, g, known.age)[ill === undefined ? 'all' : ill ? 'ill' : 'well'];
+  const dying: Dying = { all: deathChance(run, g, known.age), ill: illShare(run, g, known.age), times: run.n(illDeathId(known.age), 1) };
+  return dyingOf(numbers, known, ill, dying);
 }
+
+/**
+ * The risk of this life. Whoever did not say whether they are ill has the one of ill and well people together all their life: to raise it
+ * once they fall ill would count the illnesses inside it a second time.
+ */
+export const dyingChance = (run: Run, s: State): number => dyingWith(run, healthOf(run, s), run.c.ill === undefined ? undefined : s.ill);
 
 /** The same for the partner, of whom only schooling is asked, and for the partner of 2026 whether they are ill. Nobody in the model lives past `OLDEST`. */
 export function partnerDyingChance(run: Run, s: State, why?: Trail): number {
@@ -273,12 +281,11 @@ export function partnerDyingChance(run: Run, s: State, why?: Trail): number {
   if (age + 1 >= OLDEST) return atTheEnd(age, why);
   const all = deathChance(run, 'other', age);
   if (why) usualDeath(why, 'other', age, all);
-  let health = 1;
-  if (s.partnerHealthTold && all > 0) {
-    health = deathRisks(run, 'other', age)[s.partnerIll ? 'ill' : 'well'] / all;
-    if (why) stepped(why, s.partnerIll ? 'a long-lasting illness' : 'no long-lasting illness', health, s.partnerIll && !run.c.start?.partnerIll ? 'life' : 'you', numbers(...illDeathIds(age)));
+  const ill = s.partnerHealthTold ? s.partnerIll : undefined;
+  if (why && ill !== undefined && all > 0) {
+    stepped(why, ill ? 'a long-lasting illness' : 'no long-lasting illness', dyingWith(run, { age }, ill) / all, ill && !run.c.start?.partnerIll ? 'life' : 'you', numbers(...illDeathIds(age)));
   }
-  return oddsOf(run, 'die', { age, education: s.partnerEducation }, all * health, 1, why);
+  return withKnown(run, 'die', { age, education: s.partnerEducation }, (known) => dyingWith(run, known, ill), why);
 }
 
 const DEATH_AGES: Record<DeathBand, string> = { '18to29': '18 to 29', '30to44': '30 to 44', '45to59': '45 to 59', '60to69': '60 to 69', '70to79': '70 to 79', '80plus': '80 to 89', '90plus': '90 and over' };
@@ -369,7 +376,7 @@ export function separationChance(run: Run, s: State, why?: Trail): number {
   const age = coupleAge(s);
   const usual = run.n(separationId(age)) / 100;
   if (why) usually(why, usual, `couples whose average age is ${age < 40 ? 'under 40' : '40 or more'}`, numbers(separationId(age)));
-  const known: Known = { age: s.age, education: s.education, married: s.married, together: togetherOf(s.coupleYears), closeness: s.closeness, jobless: s.jobless ? 'yes' : 'no', debts: s.debts, atLeast: s.i - s.partnerFrom };
+  const known: Known = { age: s.age, education: s.education, married: s.married, together: togetherOf(s.coupleYears), closeness: s.closeness, jobless: s.jobless === undefined ? undefined : s.jobless ? 'yes' : 'no', debts: s.debts, atLeast: s.i - s.partnerFrom };
   return oddsOf(run, 'separate', known, usual, MOST, why, why && ofReader(run, s));
 }
 
@@ -378,9 +385,9 @@ const PARENT_AGE = 45;
 /** The schooling of the reader and of the child's other parent, as far as told. `two`: there was another parent in the home. */
 export type ParentsSchooling = { own: Education | undefined; other: Education | undefined; two: boolean };
 /**
- * Going on to study at 19. Of two parents the higher schooling counts, so it is compared with the higher one of any two parents: more
- * children have a parent with a degree than there are people with one. Where one parent told theirs, the other's stays open. A child of
- * whom only one parent was ever in this life is compared with the schooling of one.
+ * Going on to study at 19. Of two parents the higher schooling counts. Where one parent told theirs, the other's stays open; where only
+ * one was ever in this life, it is theirs. All are compared with the homes of all children, of one parent and of two, as the rate is
+ * about all of them.
  */
 export function studyChance(run: Run, { own, other, two }: ParentsSchooling, school: LevelOf<'school'> | undefined, why?: Trail): number {
   const usual = run.n('grown.study') / 100;

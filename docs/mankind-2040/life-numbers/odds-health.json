@@ -1,124 +1,364 @@
 {
   "numbers": [
     {
-      "id": "share.smoking.stopped.woman.high",
-      "low": 9.5,
-      "mid": 13.5,
-      "high": 18.0,
+      "id": "share.smoking.stopped.under35.woman.high",
+      "low": 4.5,
+      "mid": 11.0,
+      "high": 17.5,
       "confidence": "estimate",
       "source": "eurostat-ehis-former-smokers-ro-2019",
       "assumption": "a-life-odds-shares",
-      "note": "Women with a university degree, Romania 2019. Former daily smokers at 25-34, 35-44, 45-54, 55-64 and 65-74: 5, 6.4, 10.3, 13.9, 15.4% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019) and averaged over the five ages: 9.3% of all. A further 8.9% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
+      "note": "Women with a university degree, under 35, Romania 2019. Former daily smokers at 25-34: 5% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019): 4.6% of all. Counted for the ages of the group: 18-24 is left out, as nearly nobody has finished a degree by then. A further 13.0% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
     },
     {
-      "id": "share.smoking.stopped.woman.middle",
-      "low": 4.4,
-      "mid": 7.5,
-      "high": 10.5,
+      "id": "share.smoking.stopped.under35.woman.middle",
+      "low": 3.5,
+      "mid": 8.0,
+      "high": 12.5,
       "confidence": "estimate",
       "source": "eurostat-ehis-former-smokers-ro-2019",
       "assumption": "a-life-odds-shares",
-      "note": "Women with high school or a trade, Romania 2019. Former daily smokers at 25-34, 35-44, 45-54, 55-64 and 65-74: 4.5, 4.6, 4.6, 5.8, 4.5% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019) and averaged over the five ages: 4.4% of all. A further 6.1% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
+      "note": "Women with high school or a trade, under 35, Romania 2019. Former daily smokers at 18-24 and 25-34: 3, 4.5% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019): 3.5% of all. Counted for the ages of the group: 7 years for the first, 10 for the second. A further 8.8% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
     },
     {
-      "id": "share.smoking.stopped.woman.low",
-      "low": 3.6,
+      "id": "share.smoking.stopped.under35.woman.low",
+      "low": 2.0,
+      "mid": 6.5,
+      "high": 11.5,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-former-smokers-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Women with at most ten classes, under 35, Romania 2019. Former daily smokers at 18-24 and 25-34: 1.1, 3.3% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019): 2.0% of all. Counted for the ages of the group: 7 years for the first, 10 for the second. A further 9.4% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
+    },
+    {
+      "id": "share.smoking.stopped.under35.man.high",
+      "low": 9.0,
+      "mid": 16.5,
+      "high": 24.5,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-former-smokers-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with a university degree, under 35, Romania 2019. Former daily smokers at 25-34: 12.8% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019): 8.8% of all. Counted for the ages of the group: 18-24 is left out, as nearly nobody has finished a degree by then. A further 15.5% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
+    },
+    {
+      "id": "share.smoking.stopped.under35.man.middle",
+      "low": 6.0,
+      "mid": 13.0,
+      "high": 20.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-former-smokers-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with high school or a trade, under 35, Romania 2019. Former daily smokers at 18-24 and 25-34: 5.7, 12.7% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019): 6.1% of all. Counted for the ages of the group: 7 years for the first, 10 for the second. A further 13.8% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
+    },
+    {
+      "id": "share.smoking.stopped.under35.man.low",
+      "low": 4.5,
+      "mid": 9.0,
+      "high": 13.5,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-former-smokers-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with at most ten classes, under 35, Romania 2019. Former daily smokers at 18-24 and 25-34: 2.6, 10% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019): 4.3% of all. Counted for the ages of the group: 7 years for the first, 10 for the second. A further 9.4% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
+    },
+    {
+      "id": "share.smoking.stopped.35to54.woman.high",
+      "low": 7.5,
+      "mid": 12.0,
+      "high": 17.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-former-smokers-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Women with a university degree, 35 to 54, Romania 2019. Former daily smokers at 35-44 and 45-54: 6.4, 10.3% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019): 7.4% of all. Each counted the same. A further 9.3% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
+    },
+    {
+      "id": "share.smoking.stopped.35to54.woman.middle",
+      "low": 4.0,
+      "mid": 8.0,
+      "high": 12.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-former-smokers-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Women with high school or a trade, 35 to 54, Romania 2019. Former daily smokers at 35-44 and 45-54: 4.6, 4.6% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019): 4.1% of all. Each counted the same. A further 8.1% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
+    },
+    {
+      "id": "share.smoking.stopped.35to54.woman.low",
+      "low": 4.0,
       "mid": 6.5,
       "high": 9.0,
       "confidence": "estimate",
       "source": "eurostat-ehis-former-smokers-ro-2019",
       "assumption": "a-life-odds-shares",
-      "note": "Women with at most ten classes, Romania 2019. Former daily smokers at 25-34, 35-44, 45-54, 55-64 and 65-74: 3.3, 3.9, 4.7, 4.7, 3.8% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019) and averaged over the five ages: 3.6% of all. A further 5.4% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
+      "note": "Women with at most ten classes, 35 to 54, Romania 2019. Former daily smokers at 35-44 and 45-54: 3.9, 4.7% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019): 3.8% of all. Each counted the same. A further 5.2% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
     },
     {
-      "id": "share.smoking.stopped.man.high",
-      "low": 17.5,
-      "mid": 24.0,
+      "id": "share.smoking.stopped.35to54.man.high",
+      "low": 14.5,
+      "mid": 21.5,
+      "high": 28.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-former-smokers-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with a university degree, 35 to 54, Romania 2019. Former daily smokers at 35-44 and 45-54: 16, 26.1% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019): 14.7% of all. Each counted the same. A further 13.2% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
+    },
+    {
+      "id": "share.smoking.stopped.35to54.man.middle",
+      "low": 11.5,
+      "mid": 17.5,
+      "high": 23.5,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-former-smokers-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with high school or a trade, 35 to 54, Romania 2019. Former daily smokers at 35-44 and 45-54: 18.5, 21.8% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019): 11.7% of all. Each counted the same. A further 11.7% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
+    },
+    {
+      "id": "share.smoking.stopped.35to54.man.low",
+      "low": 9.0,
+      "mid": 13.5,
+      "high": 18.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-former-smokers-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with at most ten classes, 35 to 54, Romania 2019. Former daily smokers at 35-44 and 45-54: 15.9, 16.4% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019): 8.9% of all. Each counted the same. A further 8.9% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
+    },
+    {
+      "id": "share.smoking.stopped.55plus.woman.high",
+      "low": 12.5,
+      "mid": 15.5,
+      "high": 18.5,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-former-smokers-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Women with a university degree, from 55, Romania 2019. Former daily smokers at 55-64, 65-74 and 75+: 13.9, 15.4, 10.7% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019): 12.5% of all. Each counted the same. A further 5.9% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
+    },
+    {
+      "id": "share.smoking.stopped.55plus.woman.middle",
+      "low": 5.5,
+      "mid": 7.0,
+      "high": 8.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-former-smokers-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Women with high school or a trade, from 55, Romania 2019. Former daily smokers at 55-64, 65-74 and 75+: 5.8, 4.5, 6.7% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019): 5.4% of all. Each counted the same. A further 2.7% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
+    },
+    {
+      "id": "share.smoking.stopped.55plus.woman.low",
+      "low": 3.5,
+      "mid": 4.5,
+      "high": 5.5,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-former-smokers-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Women with at most ten classes, from 55, Romania 2019. Former daily smokers at 55-64, 65-74 and 75+: 4.7, 3.8, 2% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019): 3.3% of all. Each counted the same. A further 2.4% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
+    },
+    {
+      "id": "share.smoking.stopped.55plus.man.high",
+      "low": 23.5,
+      "mid": 27.0,
+      "high": 31.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-former-smokers-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with a university degree, from 55, Romania 2019. Former daily smokers at 55-64, 65-74 and 75+: 22.5, 36.2, 25.5% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019): 23.6% of all. Each counted the same. A further 7.2% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
+    },
+    {
+      "id": "share.smoking.stopped.55plus.man.middle",
+      "low": 23.5,
+      "mid": 27.5,
+      "high": 31.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-former-smokers-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with high school or a trade, from 55, Romania 2019. Former daily smokers at 55-64, 65-74 and 75+: 25.7, 29.3, 31.7% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019): 23.6% of all. Each counted the same. A further 7.5% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
+    },
+    {
+      "id": "share.smoking.stopped.55plus.man.low",
+      "low": 23.5,
+      "mid": 27.0,
       "high": 30.0,
       "confidence": "estimate",
       "source": "eurostat-ehis-former-smokers-ro-2019",
       "assumption": "a-life-odds-shares",
-      "note": "Men with a university degree, Romania 2019. Former daily smokers at 25-34, 35-44, 45-54, 55-64 and 65-74: 12.8, 16, 26.1, 22.5, 36.2% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019) and averaged over the five ages: 17.5% of all. A further 12.7% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
+      "note": "Men with at most ten classes, from 55, Romania 2019. Former daily smokers at 55-64, 65-74 and 75+: 16.9, 37.7, 33.6% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019): 23.5% of all. Each counted the same. A further 6.6% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
     },
     {
-      "id": "share.smoking.stopped.man.middle",
-      "low": 14.5,
-      "mid": 20.0,
-      "high": 25.0,
-      "confidence": "estimate",
-      "source": "eurostat-ehis-former-smokers-ro-2019",
-      "assumption": "a-life-odds-shares",
-      "note": "Men with high school or a trade, Romania 2019. Former daily smokers at 25-34, 35-44, 45-54, 55-64 and 65-74: 12.7, 18.5, 21.8, 25.7, 29.3% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019) and averaged over the five ages: 14.5% of all. A further 10.6% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all. Compare: 8% of Romanians called themselves ex-smokers in 2023 (source eurobarometer-tobacco-2023), read in a search extract, not at the source."
-    },
-    {
-      "id": "share.smoking.stopped.man.low",
-      "low": 12.5,
-      "mid": 16.5,
-      "high": 21.0,
-      "confidence": "estimate",
-      "source": "eurostat-ehis-former-smokers-ro-2019",
-      "assumption": "a-life-odds-shares",
-      "note": "Men with at most ten classes, Romania 2019. Former daily smokers at 25-34, 35-44, 45-54, 55-64 and 65-74: 10, 15.9, 16.4, 16.9, 37.7% of those who do not smoke every day (source eurostat-ehis-former-smokers-ro-2019). Taken off the daily smokers (source eurostat-ehis-smoking-ro-2019) and averaged over the five ages: 12.5% of all. A further 8.4% smoke now and then. They fit none of the three answers, and some of them smoked every day before, which is not published. Middle: half of them are counted here. Low: none. High: all."
-    },
-    {
-      "id": "share.smoking.daily.woman.high",
-      "low": 8.0,
-      "mid": 9.0,
-      "high": 11.0,
+      "id": "share.smoking.daily.under35.woman.high",
+      "low": 7.0,
+      "mid": 8.0,
+      "high": 10.0,
       "confidence": "estimate",
       "source": "eurostat-ehis-smoking-ro-2019",
       "assumption": "a-life-odds-shares",
-      "note": "Women with a university degree, Romania 2019: 8, 8.8, 12.3, 12, 3.7% smoke every day at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-smoking-ro-2019). Average, each age counted the same: 9.0. Over all ages together it is 9.2%, but people with little schooling are much older. Low: the smaller of that figure and the average less 10%, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
+      "note": "Women with a university degree, under 35, Romania 2019: 8% smoke every day at 25-34 (source eurostat-ehis-smoking-ro-2019). Counted for the ages of the group: 18-24 is left out, as nearly nobody has finished a degree by then. Together 8.0%. Low: 10% less, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
     },
     {
-      "id": "share.smoking.daily.woman.middle",
-      "low": 7.5,
-      "mid": 8.5,
-      "high": 10.5,
+      "id": "share.smoking.daily.under35.woman.middle",
+      "low": 9.5,
+      "mid": 10.5,
+      "high": 13.0,
       "confidence": "estimate",
       "source": "eurostat-ehis-smoking-ro-2019",
       "assumption": "a-life-odds-shares",
-      "note": "Women with high school or a trade, Romania 2019: 12.3, 9.7, 11, 6.9, 2.6% smoke every day at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-smoking-ro-2019). Average, each age counted the same: 8.5. Over all ages together it is 8.4%, but people with little schooling are much older. Low: the smaller of that figure and the average less 10%, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
+      "note": "Women with high school or a trade, under 35, Romania 2019: 7.9, 12.3% smoke every day at 18-24 and 25-34 (source eurostat-ehis-smoking-ro-2019). Counted for the ages of the group: 7 years for the first, 10 for the second. Together 10.5%. Low: 10% less, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
     },
     {
-      "id": "share.smoking.daily.woman.low",
-      "low": 6.0,
+      "id": "share.smoking.daily.under35.woman.low",
+      "low": 13.0,
+      "mid": 14.0,
+      "high": 17.5,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-smoking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Women with at most ten classes, under 35, Romania 2019: 7, 19.2% smoke every day at 18-24 and 25-34 (source eurostat-ehis-smoking-ro-2019). Counted for the ages of the group: 7 years for the first, 10 for the second. Together 14.2%. Low: 10% less, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
+    },
+    {
+      "id": "share.smoking.daily.under35.man.high",
+      "low": 28.0,
+      "mid": 31.0,
+      "high": 38.5,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-smoking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with a university degree, under 35, Romania 2019: 30.9% smoke every day at 25-34 (source eurostat-ehis-smoking-ro-2019). Counted for the ages of the group: 18-24 is left out, as nearly nobody has finished a degree by then. Together 30.9%. Low: 10% less, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
+    },
+    {
+      "id": "share.smoking.daily.under35.man.middle",
+      "low": 31.0,
+      "mid": 34.5,
+      "high": 43.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-smoking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with high school or a trade, under 35, Romania 2019: 21.1, 43.8% smoke every day at 18-24 and 25-34 (source eurostat-ehis-smoking-ro-2019). Counted for the ages of the group: 7 years for the first, 10 for the second. Together 34.5%. Low: 10% less, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
+    },
+    {
+      "id": "share.smoking.daily.under35.man.low",
+      "low": 29.5,
+      "mid": 32.5,
+      "high": 40.5,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-smoking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with at most ten classes, under 35, Romania 2019: 20.1, 41.2% smoke every day at 18-24 and 25-34 (source eurostat-ehis-smoking-ro-2019). Counted for the ages of the group: 7 years for the first, 10 for the second. Together 32.5%. Low: 10% less, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
+    },
+    {
+      "id": "share.smoking.daily.35to54.woman.high",
+      "low": 9.5,
+      "mid": 10.5,
+      "high": 13.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-smoking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Women with a university degree, 35 to 54, Romania 2019: 8.8, 12.3% smoke every day at 35-44 and 45-54 (source eurostat-ehis-smoking-ro-2019). Each counted the same. Together 10.6%. Low: 10% less, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
+    },
+    {
+      "id": "share.smoking.daily.35to54.woman.middle",
+      "low": 9.5,
+      "mid": 10.5,
+      "high": 13.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-smoking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Women with high school or a trade, 35 to 54, Romania 2019: 9.7, 11% smoke every day at 35-44 and 45-54 (source eurostat-ehis-smoking-ro-2019). Each counted the same. Together 10.3%. Low: 10% less, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
+    },
+    {
+      "id": "share.smoking.daily.35to54.woman.low",
+      "low": 10.0,
       "mid": 11.0,
       "high": 14.0,
       "confidence": "estimate",
       "source": "eurostat-ehis-smoking-ro-2019",
       "assumption": "a-life-odds-shares",
-      "note": "Women with at most ten classes, Romania 2019: 19.2, 13.5, 8.7, 10.2, 3.5% smoke every day at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-smoking-ro-2019). Average, each age counted the same: 11.0. Over all ages together it is 6.2%, but people with little schooling are much older. Low: the smaller of that figure and the average less 10%, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
+      "note": "Women with at most ten classes, 35 to 54, Romania 2019: 13.5, 8.7% smoke every day at 35-44 and 45-54 (source eurostat-ehis-smoking-ro-2019). Each counted the same. Together 11.1%. Low: 10% less, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
     },
     {
-      "id": "share.smoking.daily.man.high",
-      "low": 22.5,
-      "mid": 25.0,
-      "high": 31.5,
+      "id": "share.smoking.daily.35to54.man.high",
+      "low": 27.5,
+      "mid": 30.5,
+      "high": 38.0,
       "confidence": "estimate",
       "source": "eurostat-ehis-smoking-ro-2019",
       "assumption": "a-life-odds-shares",
-      "note": "Men with a university degree, Romania 2019: 30.9, 31.2, 29.5, 21.7, 12.7% smoke every day at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-smoking-ro-2019). Average, each age counted the same: 25.2. Over all ages together it is 27.6%, but people with little schooling are much older. Low: the smaller of that figure and the average less 10%, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
+      "note": "Men with a university degree, 35 to 54, Romania 2019: 31.2, 29.5% smoke every day at 35-44 and 45-54 (source eurostat-ehis-smoking-ro-2019). Each counted the same. Together 30.4%. Low: 10% less, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
     },
     {
-      "id": "share.smoking.daily.man.middle",
-      "low": 32.0,
-      "mid": 35.5,
-      "high": 44.0,
+      "id": "share.smoking.daily.35to54.man.middle",
+      "low": 38.0,
+      "mid": 42.0,
+      "high": 52.5,
       "confidence": "estimate",
       "source": "eurostat-ehis-smoking-ro-2019",
       "assumption": "a-life-odds-shares",
-      "note": "Men with high school or a trade, Romania 2019: 43.8, 42.5, 41.4, 30.4, 18.7% smoke every day at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-smoking-ro-2019). Average, each age counted the same: 35.4. Over all ages together it is 34.1%, but people with little schooling are much older. Low: the smaller of that figure and the average less 10%, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
+      "note": "Men with high school or a trade, 35 to 54, Romania 2019: 42.5, 41.4% smoke every day at 35-44 and 45-54 (source eurostat-ehis-smoking-ro-2019). Each counted the same. Together 42.0%. Low: 10% less, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
     },
     {
-      "id": "share.smoking.daily.man.low",
-      "low": 24.5,
-      "mid": 39.0,
-      "high": 49.0,
+      "id": "share.smoking.daily.35to54.man.low",
+      "low": 40.5,
+      "mid": 45.0,
+      "high": 56.0,
       "confidence": "estimate",
       "source": "eurostat-ehis-smoking-ro-2019",
       "assumption": "a-life-odds-shares",
-      "note": "Men with at most ten classes, Romania 2019: 41.2, 43.2, 46.3, 41.6, 23.5% smoke every day at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-smoking-ro-2019). Average, each age counted the same: 39.2. Over all ages together it is 24.5%, but people with little schooling are much older. Low: the smaller of that figure and the average less 10%, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
+      "note": "Men with at most ten classes, 35 to 54, Romania 2019: 43.2, 46.3% smoke every day at 35-44 and 45-54 (source eurostat-ehis-smoking-ro-2019). Each counted the same. Together 44.8%. Low: 10% less, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
+    },
+    {
+      "id": "share.smoking.daily.55plus.woman.high",
+      "low": 5.5,
+      "mid": 6.0,
+      "high": 8.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-smoking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Women with a university degree, from 55, Romania 2019: 12, 3.7, 2.9% smoke every day at 55-64, 65-74 and 75+ (source eurostat-ehis-smoking-ro-2019). Each counted the same. Together 6.2%. Low: 10% less, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
+    },
+    {
+      "id": "share.smoking.daily.55plus.woman.middle",
+      "low": 3.5,
+      "mid": 4.0,
+      "high": 5.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-smoking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Women with high school or a trade, from 55, Romania 2019: 6.9, 2.6, 2.4% smoke every day at 55-64, 65-74 and 75+ (source eurostat-ehis-smoking-ro-2019). Each counted the same. Together 4.0%. Low: 10% less, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
+    },
+    {
+      "id": "share.smoking.daily.55plus.woman.low",
+      "low": 4.5,
+      "mid": 5.0,
+      "high": 6.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-smoking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Women with at most ten classes, from 55, Romania 2019: 10.2, 3.5, 0.7% smoke every day at 55-64, 65-74 and 75+ (source eurostat-ehis-smoking-ro-2019). Each counted the same. Together 4.8%. Low: 10% less, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
+    },
+    {
+      "id": "share.smoking.daily.55plus.man.high",
+      "low": 15.0,
+      "mid": 16.5,
+      "high": 20.5,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-smoking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with a university degree, from 55, Romania 2019: 21.7, 12.7, 15% smoke every day at 55-64, 65-74 and 75+ (source eurostat-ehis-smoking-ro-2019). Each counted the same. Together 16.5%. Low: 10% less, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
+    },
+    {
+      "id": "share.smoking.daily.55plus.man.middle",
+      "low": 17.5,
+      "mid": 19.5,
+      "high": 24.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-smoking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with high school or a trade, from 55, Romania 2019: 30.4, 18.7, 8.7% smoke every day at 55-64, 65-74 and 75+ (source eurostat-ehis-smoking-ro-2019). Each counted the same. Together 19.3%. Low: 10% less, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
+    },
+    {
+      "id": "share.smoking.daily.55plus.man.low",
+      "low": 21.0,
+      "mid": 23.5,
+      "high": 29.5,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-smoking-ro-2019",
+      "assumption": "a-life-odds-shares",
+      "note": "Men with at most ten classes, from 55, Romania 2019: 41.6, 23.5, 5.4% smoke every day at 55-64, 65-74 and 75+ (source eurostat-ehis-smoking-ro-2019). Each counted the same. Together 23.5%. Low: 10% less, as daily smoking fell by 5% from 2014 to 2019. High: a quarter more, because 34% said in another survey in 2023 that they smoke (source eurobarometer-tobacco-2023), read in a search extract, not at the source, against 27.3% here."
     },
     {
       "id": "share.alcohol.heavy.woman.high",
@@ -181,34 +421,94 @@
       "note": "Men with at most ten classes, Romania 2019: 25.6, 33.4, 34.2, 30.5, 23.5% drink more than 60 g of alcohol on one occasion at least once a week, at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-heavy-drinking-ro-2019). Average, each age counted the same: 29.4. All ages together: 19.2%. 60 g is about a litre and a half of beer. Low: 16% less, as among men in cities, 16.9% against 20.1% in the whole country (source eurostat-ehis-heavy-drinking-cities-ro-2019). High: a quarter more, because people report less than they drink; the size is that found between two surveys of smoking."
     },
     {
-      "id": "share.sport.often.high",
-      "low": 11.0,
-      "mid": 19.5,
-      "high": 35.0,
+      "id": "share.sport.often.under35.high",
+      "low": 20.2,
+      "mid": 36.0,
+      "high": 64.0,
       "confidence": "estimate",
       "source": "eurostat-ehis-sport-ro-2019",
       "assumption": "a-life-odds-sport-share",
-      "note": "People with a university degree, Romania 2019: 20.2, 17, 9.6, 6.5, 2% do sport or exercise in their free time at least once a week, at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-sport-ro-2019). Average, each age counted the same: 11.1; that is the low value. In another survey 20% of Romanians, not 6.3%, exercise at least once a week (source eurobarometer-sport-2022), read in a search extract, not at the source; it has no figures by education. High: scaled up to it, 20 / 6.3 = 3.17 times. Middle: halfway in proportion, 1.78 times."
+      "note": "People with a university degree, under 35, Romania 2019: 20.2% do sport or exercise in their free time at least once a week, at 25-34 (source eurostat-ehis-sport-ro-2019). Counted for the ages of the group: 18-24 is left out, as nearly nobody has finished a degree by then. Together 20.2%; that is the low value. In another survey 20% of Romanians, not 6.3%, exercise at least once a week (source eurobarometer-sport-2022), read in a search extract, not at the source; it has no figures by education. High: scaled up to it, 20 / 6.3 = 3.17 times. Middle: halfway in proportion, 1.78 times."
     },
     {
-      "id": "share.sport.often.middle",
-      "low": 3.6,
+      "id": "share.sport.often.under35.middle",
+      "low": 14.1,
+      "mid": 25.0,
+      "high": 45.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-sport-ro-2019",
+      "assumption": "a-life-odds-sport-share",
+      "note": "People with high school or a trade, under 35, Romania 2019: 20.5, 9.7% do sport or exercise in their free time at least once a week, at 18-24 and 25-34 (source eurostat-ehis-sport-ro-2019). Counted for the ages of the group: 7 years for the first, 10 for the second. Together 14.1%; that is the low value. In another survey 20% of Romanians, not 6.3%, exercise at least once a week (source eurobarometer-sport-2022), read in a search extract, not at the source; it has no figures by education. High: scaled up to it, 20 / 6.3 = 3.17 times. Middle: halfway in proportion, 1.78 times."
+    },
+    {
+      "id": "share.sport.often.under35.low",
+      "low": 6.1,
+      "mid": 11.0,
+      "high": 19.5,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-sport-ro-2019",
+      "assumption": "a-life-odds-sport-share",
+      "note": "People with at most ten classes, under 35, Romania 2019: 11.6, 2.2% do sport or exercise in their free time at least once a week, at 18-24 and 25-34 (source eurostat-ehis-sport-ro-2019). Counted for the ages of the group: 7 years for the first, 10 for the second. Together 6.1%; that is the low value. In another survey 20% of Romanians, not 6.3%, exercise at least once a week (source eurobarometer-sport-2022), read in a search extract, not at the source; it has no figures by education. High: scaled up to it, 20 / 6.3 = 3.17 times. Middle: halfway in proportion, 1.78 times."
+    },
+    {
+      "id": "share.sport.often.35to54.high",
+      "low": 13.3,
+      "mid": 23.5,
+      "high": 42.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-sport-ro-2019",
+      "assumption": "a-life-odds-sport-share",
+      "note": "People with a university degree, 35 to 54, Romania 2019: 17, 9.6% do sport or exercise in their free time at least once a week, at 35-44 and 45-54 (source eurostat-ehis-sport-ro-2019). Each counted the same. Together 13.3%; that is the low value. In another survey 20% of Romanians, not 6.3%, exercise at least once a week (source eurobarometer-sport-2022), read in a search extract, not at the source; it has no figures by education. High: scaled up to it, 20 / 6.3 = 3.17 times. Middle: halfway in proportion, 1.78 times."
+    },
+    {
+      "id": "share.sport.often.35to54.middle",
+      "low": 3.2,
+      "mid": 5.5,
+      "high": 10.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-sport-ro-2019",
+      "assumption": "a-life-odds-sport-share",
+      "note": "People with high school or a trade, 35 to 54, Romania 2019: 4.8, 1.6% do sport or exercise in their free time at least once a week, at 35-44 and 45-54 (source eurostat-ehis-sport-ro-2019). Each counted the same. Together 3.2%; that is the low value. In another survey 20% of Romanians, not 6.3%, exercise at least once a week (source eurobarometer-sport-2022), read in a search extract, not at the source; it has no figures by education. High: scaled up to it, 20 / 6.3 = 3.17 times. Middle: halfway in proportion, 1.78 times."
+    },
+    {
+      "id": "share.sport.often.35to54.low",
+      "low": 0.9,
+      "mid": 1.6,
+      "high": 2.9,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-sport-ro-2019",
+      "assumption": "a-life-odds-sport-share",
+      "note": "People with at most ten classes, 35 to 54, Romania 2019: 1.8, 0% do sport or exercise in their free time at least once a week, at 35-44 and 45-54 (source eurostat-ehis-sport-ro-2019). Each counted the same. Together 0.9%; that is the low value. In another survey 20% of Romanians, not 6.3%, exercise at least once a week (source eurobarometer-sport-2022), read in a search extract, not at the source; it has no figures by education. High: scaled up to it, 20 / 6.3 = 3.17 times. Middle: halfway in proportion, 1.78 times."
+    },
+    {
+      "id": "share.sport.often.55plus.high",
+      "low": 3.7,
       "mid": 6.5,
       "high": 11.5,
       "confidence": "estimate",
       "source": "eurostat-ehis-sport-ro-2019",
       "assumption": "a-life-odds-sport-share",
-      "note": "People with high school or a trade, Romania 2019: 9.7, 4.8, 1.6, 1.2, 0.8% do sport or exercise in their free time at least once a week, at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-sport-ro-2019). Average, each age counted the same: 3.6; that is the low value. In another survey 20% of Romanians, not 6.3%, exercise at least once a week (source eurobarometer-sport-2022), read in a search extract, not at the source; it has no figures by education. High: scaled up to it, 20 / 6.3 = 3.17 times. Middle: halfway in proportion, 1.78 times."
+      "note": "People with a university degree, from 55, Romania 2019: 6.5, 2, 2.5% do sport or exercise in their free time at least once a week, at 55-64, 65-74 and 75+ (source eurostat-ehis-sport-ro-2019). Each counted the same. Together 3.7%; that is the low value. In another survey 20% of Romanians, not 6.3%, exercise at least once a week (source eurobarometer-sport-2022), read in a search extract, not at the source; it has no figures by education. High: scaled up to it, 20 / 6.3 = 3.17 times. Middle: halfway in proportion, 1.78 times."
     },
     {
-      "id": "share.sport.often.low",
-      "low": 0.9,
-      "mid": 1.7,
-      "high": 3.0,
+      "id": "share.sport.often.55plus.middle",
+      "low": 0.7,
+      "mid": 1.2,
+      "high": 2.2,
       "confidence": "estimate",
       "source": "eurostat-ehis-sport-ro-2019",
       "assumption": "a-life-odds-sport-share",
-      "note": "People with at most ten classes, Romania 2019: 2.2, 1.8, 0, 0.6, 0.1% do sport or exercise in their free time at least once a week, at 25-34, 35-44, 45-54, 55-64 and 65-74 (source eurostat-ehis-sport-ro-2019). Average, each age counted the same: 0.9; that is the low value. In another survey 20% of Romanians, not 6.3%, exercise at least once a week (source eurobarometer-sport-2022), read in a search extract, not at the source; it has no figures by education. High: scaled up to it, 20 / 6.3 = 3.17 times. Middle: halfway in proportion, 1.78 times."
+      "note": "People with high school or a trade, from 55, Romania 2019: 1.2, 0.8, 0.1% do sport or exercise in their free time at least once a week, at 55-64, 65-74 and 75+ (source eurostat-ehis-sport-ro-2019). Each counted the same. Together 0.7%; that is the low value. In another survey 20% of Romanians, not 6.3%, exercise at least once a week (source eurobarometer-sport-2022), read in a search extract, not at the source; it has no figures by education. High: scaled up to it, 20 / 6.3 = 3.17 times. Middle: halfway in proportion, 1.78 times."
+    },
+    {
+      "id": "share.sport.often.55plus.low",
+      "low": 0.3,
+      "mid": 0.5,
+      "high": 1.0,
+      "confidence": "estimate",
+      "source": "eurostat-ehis-sport-ro-2019",
+      "assumption": "a-life-odds-sport-share",
+      "note": "People with at most ten classes, from 55, Romania 2019: 0.6, 0.1, 0.2% do sport or exercise in their free time at least once a week, at 55-64, 65-74 and 75+ (source eurostat-ehis-sport-ro-2019). Each counted the same. Together 0.3%; that is the low value. In another survey 20% of Romanians, not 6.3%, exercise at least once a week (source eurobarometer-sport-2022), read in a search extract, not at the source; it has no figures by education. High: scaled up to it, 20 / 6.3 = 3.17 times. Middle: halfway in proportion, 1.78 times."
     },
     {
       "id": "share.sleep.short.high",
@@ -478,7 +778,17 @@
       "confidence": "estimate",
       "source": "chances-smoking-2015",
       "assumption": "a-life-odds-die",
-      "note": "Former against never smokers from 60 up, 22 studies in Europe and the US: 1.3 times the deaths (source chances-smoking-2015). Belgium from 30 up, age and education taken into account: 1.50 for men, 1.09 for women (source belgium-smoking-disability-2014). Taken out: the part that runs through illness, which the game counts apart. With 1.15 times the illness that is 1.03: 1.3 / 1.03 = 1.25. Low and high: the Belgian women and men, treated alike. The longer ago, the less: at 20 years almost nothing is left."
+      "note": "Former against never smokers from 60 up, 22 studies in Europe and the US: 1.3 times the deaths (source chances-smoking-2015). Belgium from 30 up, age and education taken into account: 1.50 for men, 1.09 for women (source belgium-smoking-disability-2014). Taken out: the part that runs through illness, which the game counts apart. With 1.15 times the illness that is 1.03: 1.3 / 1.03 = 1.25. Low and high: the Belgian women and men, treated alike. The longer ago, the less: at 20 years almost nothing is left. Up to 79 years; older people have a number of their own."
+    },
+    {
+      "id": "odds.die.smoking.stopped.80plus",
+      "low": 1.0,
+      "mid": 1.1,
+      "high": 1.3,
+      "confidence": "estimate",
+      "source": "calas-smoking-2013",
+      "assumption": "a-life-odds-die",
+      "note": "Former against never smokers in Israel: 1.19 times the deaths at 75 to 84 and 1.05 times at 85 to 94, other habits and health taken into account, neither told apart from 1 for certain (source calas-smoking-2013). British doctors at 75 to 84: 1.03 times for those who stopped at 35 to 44, 1.34 at 45 to 54 and 1.53 at 55 to 64 (source doctors-smoking-2004). Middle: the two Israeli figures together. Low: nothing is left. High: British doctors who stopped in the middle of life."
     },
     {
       "id": "odds.die.smoking.daily",
@@ -488,7 +798,17 @@
       "confidence": "estimate",
       "source": "chances-smoking-2015",
       "assumption": "a-life-odds-die",
-      "note": "Smokers against never smokers: 2 times the deaths from 60 up, 22 studies in Europe and the US (source chances-smoking-2015). Belgium from 30 up, age and education taken into account: 1.95 (light) and 2.77 (heavy) for men, 1.41 and 2.67 for women (source belgium-smoking-disability-2014). Together about 2.2. Taken out: the part that runs through illness, which the game counts apart. With 1.4 times the illness that is 1.06: 2.2 / 1.06 = 2.1. Low: light smokers, average of both sexes, 1.68 / 1.06. High: heavy smokers among men, 2.77 / 1.06."
+      "note": "Smokers against never smokers: 2 times the deaths from 60 up, 22 studies in Europe and the US (source chances-smoking-2015). Belgium from 30 up, age and education taken into account: 1.95 (light) and 2.77 (heavy) for men, 1.41 and 2.67 for women (source belgium-smoking-disability-2014). Together about 2.2. Taken out: the part that runs through illness, which the game counts apart. With 1.4 times the illness that is 1.06: 2.2 / 1.06 = 2.1. Low: light smokers, average of both sexes, 1.68 / 1.06. High: heavy smokers among men, 2.77 / 1.06. Up to 79 years; older people have a number of their own."
+    },
+    {
+      "id": "odds.die.smoking.daily.80plus",
+      "low": 1.0,
+      "mid": 1.4,
+      "high": 2.1,
+      "confidence": "estimate",
+      "source": "calas-smoking-2013",
+      "assumption": "a-life-odds-die",
+      "note": "The studies disagree. Israel: smokers of 75 to 84 die 1.03 times as often as people who never smoked, those of 85 to 94 0.93 times, other habits and health taken into account (source calas-smoking-2013). It also tells of a large study in Hong Kong that found nothing at 85 to 90, and of a review in which the ratio past 80 is the lowest of all ages but still above 1. British doctors: 2.7 times at 65 to 74, 2.2 at 75 to 84, and no figure from 85 (source doctors-smoking-2004). Middle: halfway in proportion between 1 and 2. Low: nothing is left. High: the British doctors, less the part that runs through illness, 2.2 / 1.06."
     },
     {
       "id": "odds.die.alcohol.heavy",
@@ -727,6 +1047,20 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/26188685/"
     },
     {
+      "id": "doctors-smoking-2004",
+      "title": "Mortality in relation to smoking: 50 years' observations on male British doctors",
+      "publisher": "BMJ",
+      "year": 2004,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC437139/"
+    },
+    {
+      "id": "calas-smoking-2013",
+      "title": "Smoking and mortality among persons aged 75-94 (Cohen-Mansfield)",
+      "publisher": "Preventive Medicine",
+      "year": 2013,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3582750/"
+    },
+    {
       "id": "belgium-smoking-disability-2014",
       "title": "The effect of smoking on the duration of life with and without disability, Belgium 1997-2011",
       "publisher": "BMC Public Health",
@@ -876,8 +1210,8 @@
         "fractured",
         "managed"
       ],
-      "text": "How many people smoke every day, smoked before, or drink a lot at least once a week is taken from Romania as a whole in 2019, by gender and education. Each age from 25 to 74 counts the same.",
-      "reasoning": "The large European health survey asks the same questions in every country; its last round with results for Romania is 2019 [eurostat-ehis-smoking-ro-2019] [eurostat-ehis-former-smokers-ro-2019] [eurostat-ehis-heavy-drinking-ro-2019]. People with at most ten classes are much older than the others, and old people smoke less; averaged over ages they smoke more than people with a degree, while the published total says the opposite. That is why the five age groups are averaged. The published share of former daily smokers is a share of those who do not smoke every day, not of all: only then do the figures for men and women add up to the figure for both, at every age. It is turned into a share of all here. Bucharest is not published. Men in cities drink heavily less often, 16.9 against 20.1% [eurostat-ehis-heavy-drinking-cities-ro-2019]. People say they smoke and drink less than they do, so the high values lie further away than the low ones. Within an education the answers are taken as independent of each other; in life smoking, drinking and low mood go together, so the lives with several of them are rarer here than in reality."
+      "text": "How many people smoke every day, smoked before, or drink a lot at least once a week is taken from Romania as a whole in 2019, by gender and education; smoking also by age. For heavy drinking each age from 25 to 74 counts the same.",
+      "reasoning": "The large European health survey asks the same questions in every country; its last round with results for Romania is 2019 [eurostat-ehis-smoking-ro-2019] [eurostat-ehis-former-smokers-ro-2019] [eurostat-ehis-heavy-drinking-ro-2019]. People with at most ten classes are much older than the others, and old people smoke less; averaged over ages they smoke more than people with a degree, while the published total says the opposite. That is why ages are kept apart or averaged. The published share of former daily smokers is a share of those who do not smoke every day, not of all: only then do the figures for men and women add up to the figure for both, at every age. It is turned into a share of all here. Bucharest is not published. Men in cities drink heavily less often, 16.9 against 20.1% [eurostat-ehis-heavy-drinking-cities-ro-2019]. People say they smoke and drink less than they do, so the high values lie further away than the low ones. Within an education the answers are taken as independent of each other; in life smoking, drinking and low mood go together, so the lives with several of them are rarer here than in reality."
     },
     {
       "id": "a-life-odds-sport-share",
@@ -887,8 +1221,8 @@
         "fractured",
         "managed"
       ],
-      "text": "About 20% of people with a degree, 6% of those with high school or a trade and 2% of those with at most ten classes exercise every week.",
-      "reasoning": "Two surveys are far apart. The European health survey finds that 6.3% of Romanians do sport or exercise in their free time at least once a week [eurostat-ehis-sport-ro-2019]; the Eurobarometer finds 20% [eurobarometer-sport-2022]. The first asks how much sport or exercise people do in a typical week, the second how often they exercise or play sport. Nothing says which one a reader has in mind, so the middle lies halfway in proportion. Only the first has figures by education, and they are used for the differences."
+      "text": "How many people exercise every week falls with age and with less schooling: under 35 36% of people with a degree, 25% of those with high school or a trade and 11% of those with at most ten classes; 35 to 54 23.5% of people with a degree, 5.5% of those with high school or a trade and 1.6% of those with at most ten classes; from 55 6.5% of people with a degree, 1.2% of those with high school or a trade and 0.5% of those with at most ten classes.",
+      "reasoning": "Two surveys are far apart. The European health survey finds that 6.3% of Romanians do sport or exercise in their free time at least once a week [eurostat-ehis-sport-ro-2019]; the Eurobarometer finds 20% [eurobarometer-sport-2022]. The first asks how much sport or exercise people do in a typical week, the second how often they exercise or play sport. Nothing says which one a reader has in mind, so the middle lies halfway in proportion. Only the first has figures by age and education together, and they are used for the differences. Some of its groups are small: among people with at most ten classes nearly nobody of 45 or over says so."
     },
     {
       "id": "a-life-odds-sleep-share",
@@ -954,7 +1288,7 @@
         "managed"
       ],
       "text": "Smoking, heavy drinking, exercise and loneliness change the risk of dying in a year beyond what they do through long-lasting illness.",
-      "reasoning": "In the game a person who is ill already dies more often, 2.5 times under 65 and 1.8 times from 65. Someone who smokes falls ill more often, so part of the extra deaths of smokers is there already. That part is worked out with the game's own rates of illness and death: over the deaths from 30 to 85, people with 1.4 times the illness die 1.06 times as often, with 1.15 times 1.03, with 0.7 times 0.93. The ratio from the studies is divided by it. The ratios are kept the same at all ages; at the oldest ages they are probably smaller. Read in the abstract only: [chances-smoking-2015], [spain-binge-2024], [zhao-alcohol-2023], [loneliness-meta-2023], [ukbiobank-loneliness-2017]."
+      "reasoning": "In the game a person who is ill already dies more often, 2.5 times under 65 and 1.8 times from 65. Someone who smokes falls ill more often, so part of the extra deaths of smokers is there already. That part is worked out with the game's own rates of illness and death: over the deaths from 30 to 85, people with 1.4 times the illness die 1.06 times as often, with 1.15 times 1.03, with 0.7 times 0.93. The ratio from the studies is divided by it. The ratios are kept the same at all ages, but for smoking: among the oldest, smokers die only a little sooner than others [calas-smoking-2013], probably because most of those whom smoking kills have died before. Where that begins differs between studies; here it is 80. For the other habits it is probably so as well, and no number was found. Read in the abstract only: [chances-smoking-2015], [spain-binge-2024], [zhao-alcohol-2023], [loneliness-meta-2023], [ukbiobank-loneliness-2017]."
     },
     {
       "id": "a-life-odds-education",
