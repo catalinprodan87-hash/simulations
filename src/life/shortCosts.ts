@@ -40,6 +40,8 @@ export function shortCosts(id: ActionId, view: LifeView, ctx: LifeContext): stri
       const { small, same } = childBill(ctx);
       return `${small} a month${same ? '' : ' at first'}, and hours of care`;
     }
+    case 'marry': return `${money('wedding.cost')}, paid once`;
+    case 'separate': return 'half of what you have together';
     case 'together': return hours('act.together.hours', 'free ');
     case 'club': return hours('act.club.hours', 'free ');
     case 'sport': return hours('act.sport.hours', 'free ');

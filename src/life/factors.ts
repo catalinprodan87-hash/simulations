@@ -34,13 +34,37 @@ export const FACTORS = {
   lonely: factor(['no', 'yes'], 'education', 'Loneliness', { no: 'are seldom lonely', yes: 'are often lonely' }),
   childhood: factor(['fine', 'hard'], 'education', 'Childhood', { fine: 'had enough as a child', hard: 'grew up with too little money' }),
   married: factor(['yes', 'no'], 'none', 'Married', { yes: 'are married', no: 'live together unmarried' }),
-  closeness: factor(['close', 'tense'], 'none', 'The two of you', { close: 'get on well', tense: 'often argue' }),
+  closeness: factor(['close', 'tense', 'break'], 'none', 'The two of you', { close: 'get on well', tense: 'often argue', break: 'talk about separating' }),
   school: factor(['well', 'middling', 'badly'], 'education', 'School', { well: 'do well at school', middling: 'do so-so at school', badly: 'do badly at school' }),
   // Circumstances the life itself knows once it runs; the first two are also asked
   tenure: factor(['5plus', '1to4', 'under1'], 'age', 'Years in the job', { '5plus': 'five years or more in the job', '1to4': 'one to four years in the job', under1: 'less than a year in the job' }),
   together: factor(['15plus', '5to14', 'under5'], 'age', 'Years together', { '15plus': 'fifteen years or more together', '5to14': 'five to fourteen years together', under5: 'less than five years together' }),
   debts: factor(['no', 'yes'], 'education', 'Debts', { no: 'no debts they struggle with', yes: 'debts they struggle with' }),
   jobless: factor(['no', 'yes'], 'education', 'Work of the couple', { no: 'neither of the two is out of work', yes: 'one of the two is out of work' }),
+  // What a life remembers from release 6 on (engine/memory.ts). Of a couple:
+  outside: factor(['no', 'yes'], 'none', 'Someone else', { no: 'nobody else', yes: 'one of the two sees someone else' }),
+  baby: factor(['no', 'yes'], 'age', 'A small child', { no: 'no child under three at home', yes: 'a child under three at home' }),
+  // of the reader:
+  out: factor(['no', 'yes'], 'age', 'Out of work', { no: 'are not looking for work', yes: 'are out of work and look for it' }),
+  parted: factor(['no', 'yes'], 'age', 'A loss', { no: 'lost no partner lately', yes: 'separated or lost their partner in the last two years' }),
+  sick: factor(['no', 'yes'], 'age', 'Illness', { no: 'no long-lasting illness', yes: 'a long-lasting illness' }),
+  spare: factor(['enough', 'little'], 'education', 'Money to spend', { enough: 'money for more than the basics', little: 'hardly any money for more than the basics' }),
+  // of a child at school, besides `school`:
+  home: factor(['calm', 'tense', 'parted'], 'none', 'At home', { calm: 'parents who get on', tense: 'parents who often argue', parted: 'parents who live apart' }),
+  near: factor(['close', 'distant'], 'none', 'You and your child', { close: 'talk easily with a parent', distant: 'find it hard to talk with a parent' }),
+  company: factor(['good', 'bad'], 'none', 'Friends', { good: 'friends who keep out of trouble', bad: 'friends who get into trouble' }),
+  skips: factor(['no', 'yes'], 'none', 'Skipping school', { no: 'seldom skip school', yes: 'often skip school' }),
+  bullied: factor(['no', 'yes'], 'none', 'Bullying', { no: 'are not bullied', yes: 'are bullied at school' }),
+  drugs: factor(['no', 'yes'], 'none', 'Drugs', { no: 'use no drugs', yes: 'used drugs in the last year' }),
+  track: factor(['theory', 'trade'], 'none', 'High school', { theory: 'a high school that leads to university', trade: 'a technical or trade school' }),
+  // What the reader did about it, one of the answers of a moment (moments.ts). The shares say how often people do each of them.
+  care: factor(['letBe', 'talk', 'time', 'counsel'], 'none', 'When a couple argues, what they did', { letBe: 'let it be', talk: 'talk it through', time: 'make time for each other', counsel: 'go to a counsellor together' }),
+  forMarks: factor(['letBe', 'time', 'lessons', 'talkSchool'], 'none', 'When marks fell, what the parents did', { letBe: 'let it be', time: 'help with school themselves', lessons: 'pay for private lessons', talkSchool: 'talk to the teachers' }),
+  forSkips: factor(['letBe', 'time', 'limits', 'talkSchool'], 'none', 'When a child skipped school, what the parents did', { letBe: 'let it be', time: 'spend more time with their child', limits: 'set limits', talkSchool: 'work with the school' }),
+  forCompany: factor(['letBe', 'time', 'limits', 'changeSchool'], 'none', 'When a child was in bad company, what the parents did', { letBe: 'let it be', time: 'spend more time with their child', limits: 'set limits', changeSchool: 'change the school' }),
+  forBullied: factor(['letBe', 'time', 'talkSchool', 'changeSchool'], 'none', 'When a child was bullied, what the parents did', { letBe: 'let it be', time: 'spend more time with their child', talkSchool: 'work with the school', changeSchool: 'change the school' }),
+  forDrugs: factor(['letBe', 'time', 'limits', 'counsel'], 'none', 'When a child used drugs, what the parents did', { letBe: 'let it be', time: 'spend more time with their child', limits: 'set limits', counsel: 'go to a counsellor' }),
+  forQuit: factor(['letBe', 'time', 'talkSchool', 'changeSchool'], 'none', 'When a child wanted to leave school, what the parents did', { letBe: 'leave it to their child', time: 'spend more time with their child', talkSchool: 'work with the school', changeSchool: 'change the school' }),
 } as const;
 export type Factor = keyof typeof FACTORS;
 export type LevelOf<F extends Factor> = (typeof FACTORS)[F]['levels'][number];
@@ -56,8 +80,27 @@ export const CHANCES = {
   findJob: { factors: ['education'], what: 'finding work' },
   ill: { factors: ['education', 'smoking', 'alcohol', 'sport', 'sleep', 'mood', 'childhood', 'debts'], what: 'a new long-lasting illness' },
   die: { factors: ['education', 'smoking', 'alcohol', 'sport', 'lonely'], what: 'dying' },
-  separate: { factors: ['education', 'married', 'together', 'closeness', 'jobless', 'debts'], what: 'separating' },
-  study: { factors: ['education', 'school'], what: 'going on to study' },
+  separate: { factors: ['education', 'married', 'together', 'closeness', 'jobless', 'debts', 'outside'], what: 'separating' },
+  study: { factors: ['education', 'school', 'track'], what: 'going on to study' },
+  // What moves a life's memory (moments.ts). `education` of a child's chances is that of the parents.
+  argue: { factors: ['jobless', 'debts', 'mood', 'baby'], what: 'a couple beginning to argue often' },
+  mend: { factors: ['care'], what: 'a couple getting on better again' },
+  wantBreak: { factors: ['care', 'outside'], what: 'a couple that argues beginning to talk about separating' },
+  partnerMeets: { factors: ['closeness'], what: 'the partner meeting someone else' },
+  low: { factors: ['education', 'out', 'parted', 'sick', 'lonely', 'debts', 'spare', 'closeness'], what: 'beginning to feel low' },
+  marksDown: { factors: ['education', 'home', 'near', 'company', 'skips', 'bullied'], what: 'marks going down' },
+  marksUp: { factors: ['forMarks'], what: 'marks getting better' },
+  skip: { factors: ['education', 'school', 'home', 'company', 'bullied'], what: 'beginning to skip school' },
+  badCompany: { factors: ['school', 'home', 'near'], what: 'getting into bad company' },
+  bully: { factors: ['education', 'near'], what: 'beginning to be bullied' },
+  drug: { factors: ['home', 'near', 'company', 'skips'], what: 'beginning to use drugs' },
+  quit: { factors: ['education', 'school', 'skips'], what: 'wanting to leave school' },
+  teenParent: { factors: ['education', 'school'], what: 'becoming a parent before 20' },
+  stopSkip: { factors: ['forSkips'], what: 'going to school again' },
+  leaveCompany: { factors: ['forCompany'], what: 'leaving bad company' },
+  stopBullied: { factors: ['forBullied'], what: 'bullying coming to an end' },
+  stopDrugs: { factors: ['forDrugs'], what: 'using no drugs any more' },
+  quits: { factors: ['forQuit'], what: 'leaving school after wanting to' },
 } as const satisfies Record<string, { factors: readonly Factor[]; what: string; among?: 'working' }>;
 export type Chance = keyof typeof CHANCES;
 
@@ -95,6 +138,9 @@ export const ODDS_NUMBERS = Object.fromEntries(
   (Object.keys(CHANCES) as Chance[]).flatMap((c) => CHANCES[c].factors.flatMap((f) => others(f).flatMap((l) => oddsEnds(c, f).map((end) => [oddsId(c, f, l, end), { unit: 'times', spread: 'average', what: `Chance of ${CHANCES[c].what} with “${nameOf(f, l)}”, compared with “${nameOf(f, FACTORS[f].levels[0])}”${end === '.woman' ? ': women' : end === '.man' ? ': men' : ''}` }])))),
 ) as Record<OddsId, Spec>;
 
+/** What the question offers: a couple that talks about separating is asked about in the life itself. */
+export const TOLD_CLOSENESS = ['close', 'tense'] as const;
+
 /**
  * What the reader said about themselves beyond the first questions. Everything may be left out: the average of people like them then
  * counts, worked out from what they did say.
@@ -122,8 +168,8 @@ export type Start = {
   /** Whole years living together. */
   together?: number;
   married?: LevelOf<'married'>;
-  closeness?: LevelOf<'closeness'>;
+  closeness?: (typeof TOLD_CLOSENESS)[number];
   /** One for each of `Character.children`, in the same order; null where it was skipped or the child is not at school. */
   school?: (LevelOf<'school'> | null)[];
 };
-export const START_LEVELS = { education: EDUCATIONS, contract: FACTORS.contract.levels, smoking: FACTORS.smoking.levels, alcohol: FACTORS.alcohol.levels, sport: FACTORS.sport.levels, sleep: FACTORS.sleep.levels, mood: FACTORS.mood.levels, lonely: FACTORS.lonely.levels, childhood: FACTORS.childhood.levels, married: FACTORS.married.levels, closeness: FACTORS.closeness.levels, school: FACTORS.school.levels } as const;
+export const START_LEVELS = { education: EDUCATIONS, contract: FACTORS.contract.levels, smoking: FACTORS.smoking.levels, alcohol: FACTORS.alcohol.levels, sport: FACTORS.sport.levels, sleep: FACTORS.sleep.levels, mood: FACTORS.mood.levels, lonely: FACTORS.lonely.levels, childhood: FACTORS.childhood.levels, married: FACTORS.married.levels, closeness: TOLD_CLOSENESS, school: FACTORS.school.levels } as const;

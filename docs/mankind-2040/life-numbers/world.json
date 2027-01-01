@@ -89,6 +89,33 @@
       "source": "eurostat-energy-prices-2025",
       "assumption": "a-life-energy-crisis",
       "note": "EU bills were 39% above 2020 in 2022 and still 27% above it in 2025, after inflation. Without their usual rise of 1.35% a year, the jump of 2022 was about half gone after three years (low). In all 66 cases together bills are 26% higher after one year and still 15 to 19% after five to seven, so half was not gone by then; with petrol, 22% and 14% (source eurostat-energy-prices-2025). World prices of 27 out of 44 raw materials took more than five years to lose half of a jump (source cashin-prices-2000). The middle lies between. High: a judgement. Read in a search extract, not at the source: (source cashin-prices-2000)."
+    },
+    {
+      "id": "world.recessionRents",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "world.recessionHomes",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "world.recessionHomeYears",
+      "low": 4,
+      "mid": 4,
+      "high": 4,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
     }
   ],
   "droppedActions": [],

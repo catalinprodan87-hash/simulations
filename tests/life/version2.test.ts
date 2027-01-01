@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { chosenIn } from '../../src/life/choices';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -64,7 +65,7 @@ describe('someone without a partner, children or parents who meets nobody', () =
       const payOfMove = (year: Year) => {
         const { run, state } = stateAt(life, ctx, choices, year);
         movePay(run, state, state.i, undefined);
-        act(run, state, choices[year]!, undefined);
+        act(run, state, chosenIn(choices, year)[0], undefined);
         return moneyOf(run, state, state.i + 1).own;
       };
       expect(print(asBefore(liveTo(life, ctx, choices, 2040), payOfMove)), seed).toBe(lived[f]);

@@ -6,6 +6,7 @@
  * and rent stay as they are in 2026, because no number says how they move. Losing and finding work there follow the city, for the
  * same reason.
  */
+import type { LevelOf } from '../factors';
 import { FIRST_YEAR } from '../../data/years';
 import { cityRent, homeSize, usualPrice, usualRent } from '../homes';
 import { quantile } from '../luck';
@@ -443,3 +444,6 @@ export const passOn = (series: number[], i: number, pass: number) =>
 export const gainedHours = (run: Run, s: State, i: number) => freeHours(run, s, i, s.status === 'out');
 
 export const next = (i: number) => Math.min(LAST, i + 1);
+
+/** Whether anything is left for more than the basics: out of the months of the year that has just been paid. Not known until the numbers are in (task 4 of release 6). */
+export const spareOf = (_run: Run, _s: State): LevelOf<'spare'> | undefined => undefined;

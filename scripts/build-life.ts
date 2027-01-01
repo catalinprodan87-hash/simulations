@@ -15,7 +15,7 @@ const sim = 'public/simulations/mankind-2040';
 const read = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T;
 const write = (path: string, data: unknown) => writeFileSync(path, `${JSON.stringify(data, null, 2)}\n`);
 
-const parts = ['money', 'people', 'levels', 'places', 'health', 'family', 'help', 'odds-work', 'odds-couple', 'odds-health', 'world'].map((p) => read<Part>(`docs/mankind-2040/life-numbers/${p}.json`));
+const parts = ['money', 'people', 'levels', 'places', 'health', 'family', 'help', 'odds-work', 'odds-couple', 'odds-health', 'world', 'moments-couple', 'moments-child', 'moments-answers'].map((p) => read<Part>(`docs/mankind-2040/life-numbers/${p}.json`));
 
 const numbers = parts.flatMap((p) => p.numbers).sort((a, b) => LIFE_NUMBER_IDS.indexOf(a.id as never) - LIFE_NUMBER_IDS.indexOf(b.id as never));
 // Actions the research dropped before the game knew them are no longer in the game at all.

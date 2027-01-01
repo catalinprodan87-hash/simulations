@@ -22,23 +22,27 @@ const only = (known: Known, keep: (f: Factor, k: number) => boolean): Known =>
 describe('over a population drawn from the shares', () => {
   const PEOPLE = 20_000;
   it.each(AGES.flatMap((age) => GENDERS.map((gender) => [age, gender] as const)))('%i, %s: every chance is the published one on average, whatever part of the answers is known', (age, gender) => {
-    const everybody = Array.from({ length: PEOPLE }, (_, k) => drawnFrom(`${age}${gender}${k}`, age, gender));
-    // The rate of losing a job is about people with work.
-    const working = Array.from({ length: PEOPLE }, (_, k) => drawnFrom(`${age}${gender}${k}`, age, gender, true));
     const groupsOf = (people: Known[]): Record<string, Known[]> => ({
       'all of it': people,
       'all but education': people.map((p) => only(p, (f) => f !== 'education')),
       'education alone': people.map(({ education }) => ({ age, gender, education })),
       'each skips some': people.map((p, k) => only(p, (_, n) => luck(`${k}`, `skips${n}`, 2026) < 0.5)),
     });
-    const [ofAll, ofWorking] = [groupsOf(everybody), groupsOf(working)];
+    const draw = (tag: string, many: number, work?: true) => groupsOf(Array.from({ length: many }, (_, k) => drawnFrom(`${tag}${age}${gender}${k}`, age, gender, work)));
+    /** How far the average is from 1, and how far it may be: 1%, or 3 standard errors where these strong numbers make people differ so much that the draws leave more. */
+    const off = (chance: Chance, group: Known[]) => {
+      const values = group.map((p) => factorOf(numbers, chance, p));
+      const error = Math.sqrt(values.reduce((sum, v) => sum + (v - 1) ** 2, 0)) / values.length;
+      return [Math.abs(values.reduce((x, y) => x + y) / values.length - 1), Math.max(0.01, 3 * error)];
+    };
+    // The rate of losing a job is about people with work.
+    const [ofAll, ofWorking] = [draw('', PEOPLE), draw('', PEOPLE, true)];
     for (const chance of ALL)
       for (const [what, group] of Object.entries(chance === 'loseJob' ? ofWorking : ofAll)) {
-        const values = group.map((p) => factorOf(numbers, chance, p));
-        const mean = values.reduce((a, b) => a + b) / PEOPLE;
-        // Within 1% of the rate, or within 3 standard errors where these strong numbers make people differ so much that 20,000 draws leave more.
-        const error = Math.sqrt(values.reduce((sum, v) => sum + (v - 1) ** 2, 0)) / PEOPLE;
-        expect(Math.abs(mean - 1), `${chance}, ${what}`).toBeLessThan(Math.max(0.01, 3 * error));
+        let [far, allowed] = off(chance, group);
+        // Of some 800 comparisons about two are this far off by luck. Three times as many other people tell luck from a fault.
+        if (far >= allowed) [far, allowed] = off(chance, draw('again', 3 * PEOPLE, chance === 'loseJob' ? true : undefined)[what]);
+        expect(far, `${chance}, ${what}`).toBeLessThan(allowed);
       }
   });
 

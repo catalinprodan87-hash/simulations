@@ -71,7 +71,7 @@ describe('the answers of someone made up', () => {
       near(lives.filter((s) => s.partnerEducation === edu), (s) => s.partnerContract === 'self', share('contract', 'self', `.${edu}`), `partner ${edu}`);
     }
     near(lives, (s) => s.married === 'no', share('married', 'no'), 'married');
-    near(lives, (s) => s.closeness === 'tense', share('closeness', 'tense'), 'closeness');
+    near(lives, (s) => s.closeness === 'tense', share('closeness', 'tense') / (1 - share('closeness', 'break')), 'closeness');
   });
 
   it('have whole years inside the band that was drawn', () => {

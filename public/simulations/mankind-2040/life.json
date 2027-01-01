@@ -3043,6 +3043,15 @@
       "note": "No Romanian figure for how often couples argue. In the United Kingdom 6% said they argue all or most of the time (source relate-argue-2017), and 18% were in a relationship with severe problems (source relate-distress-2016). In Romania 9% of people with a partner had argued about money in the last few weeks, a survey of 600 (source bcr-couples-money-2024). In Norway the study used for odds.separate.closeness.tense takes the most dissatisfied 9.5% (source rosand-dissolution-2014). Middle: halfway between 6 and 18. Read in a search extract, not at the source: (source relate-argue-2017), (source relate-distress-2016), (source bcr-couples-money-2024)."
     },
     {
+      "id": "share.closeness.break",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
       "id": "share.school.middling.high",
       "low": 28,
       "mid": 34,
@@ -3281,6 +3290,411 @@
       "source": "eurostat-census-education-2021",
       "assumption": "a-life-odds-jobless",
       "note": "By the reader’s own education. Out of work and looking at 35 to 54 in Bucharest-Ilfov, census of 2021: 1.4% with a degree, 3.0% with high school or a trade, 5.2% with at most ten classes (source eurostat-census-education-2021). The partner’s part follows who lives with whom, a judgement. A quarter is taken off, a judgement too, because people in a couple are out of work less often than others. Partners: 10% degree, 50% middle, 40% low = 3.7%. (5.2 + 3.7) x 0.75 = 6.7%. High: the survey finds more than twice as many out of work in this group as the census."
+    },
+    {
+      "id": "share.outside.yes",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.baby.yes.under35",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.baby.yes.35to54",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.baby.yes.55plus",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.out.yes.under35",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.out.yes.35to54",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.out.yes.55plus",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.parted.yes.under35",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.parted.yes.35to54",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.parted.yes.55plus",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.sick.yes.under35",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.sick.yes.35to54",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.sick.yes.55plus",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.spare.little.high",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.spare.little.middle",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.spare.little.low",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.home.tense",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.home.parted",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.near.distant",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.company.bad",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.skips.yes",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.bullied.yes",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.drugs.yes",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.track.trade",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.care.talk",
+      "low": 20,
+      "mid": 20,
+      "high": 20,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.care.time",
+      "low": 20,
+      "mid": 20,
+      "high": 20,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.care.counsel",
+      "low": 20,
+      "mid": 20,
+      "high": 20,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.forMarks.time",
+      "low": 20,
+      "mid": 20,
+      "high": 20,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.forMarks.lessons",
+      "low": 20,
+      "mid": 20,
+      "high": 20,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.forMarks.talkSchool",
+      "low": 20,
+      "mid": 20,
+      "high": 20,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.forSkips.time",
+      "low": 20,
+      "mid": 20,
+      "high": 20,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.forSkips.limits",
+      "low": 20,
+      "mid": 20,
+      "high": 20,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.forSkips.talkSchool",
+      "low": 20,
+      "mid": 20,
+      "high": 20,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.forCompany.time",
+      "low": 20,
+      "mid": 20,
+      "high": 20,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.forCompany.limits",
+      "low": 20,
+      "mid": 20,
+      "high": 20,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.forCompany.changeSchool",
+      "low": 20,
+      "mid": 20,
+      "high": 20,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.forBullied.time",
+      "low": 20,
+      "mid": 20,
+      "high": 20,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.forBullied.talkSchool",
+      "low": 20,
+      "mid": 20,
+      "high": 20,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.forBullied.changeSchool",
+      "low": 20,
+      "mid": 20,
+      "high": 20,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.forDrugs.time",
+      "low": 20,
+      "mid": 20,
+      "high": 20,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.forDrugs.limits",
+      "low": 20,
+      "mid": 20,
+      "high": 20,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.forDrugs.counsel",
+      "low": 20,
+      "mid": 20,
+      "high": 20,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.forQuit.time",
+      "low": 20,
+      "mid": 20,
+      "high": 20,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.forQuit.talkSchool",
+      "low": 20,
+      "mid": 20,
+      "high": 20,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "share.forQuit.changeSchool",
+      "low": 20,
+      "mid": 20,
+      "high": 20,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
     },
     {
       "id": "share.education.middle.under35.working",
@@ -3673,6 +4087,15 @@
       "note": "Norway, 18,523 couples expecting a child, parted within three years (source rosand-dissolution-2014). The most dissatisfied tenth of women against all others: 4.2 times as it stands, 2.4 times net of schooling, work, strain, low mood and his answer. When he is as dissatisfied, 1.6 times more. Both together, partly the same thing: about 3. It is about being dissatisfied, not about arguing, and after more than three years it fades, which the number does not show."
     },
     {
+      "id": "odds.separate.closeness.break",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
       "id": "odds.separate.jobless.yes",
       "low": 1.05,
       "mid": 1.25,
@@ -3691,6 +4114,15 @@
       "source": "dwp-families-debt-2004",
       "assumption": "a-life-odds-debts",
       "note": "Net of work, closeness and schooling. In the United Kingdom families with any arrears were twice as likely to split up, but arrears on credit alone mattered little (source dwp-families-debt-2004); arrears on rent or mortgage raise the risk also net of how tight money feels (source coulter-thomas-2019). How much is an effect is not known: money trouble and leaving can come from the same cause. In Norway one lasting strain, money among them, goes with 1.1 to 1.2 times (source rosand-dissolution-2014). Middle: a third of the way from 1 to 2. Read in a search extract, not at the source: (source dwp-families-debt-2004), (source coulter-thomas-2019)."
+    },
+    {
+      "id": "odds.separate.outside.yes",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
     },
     {
       "id": "odds.study.education.middle",
@@ -3733,6 +4165,726 @@
       "note": "Net of the parents’ education. No Romanian figure by marks was found. In Switzerland 1% of the weakest quarter of readers at 15 finish university by 25 and 39% of the best quarter (source oecd-equity-2018); many places at Romanian universities and post-secondary schools are open to anyone who has finished, so much more than that. With the numbers here 19 in 100 of those who do badly go on to study. Read in a search extract, not at the source: (source oecd-equity-2018)."
     },
     {
+      "id": "odds.study.track.trade",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.argue.jobless.yes",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.argue.debts.yes",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.argue.mood.low",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.argue.baby.yes",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.mend.care.talk",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.mend.care.time",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.mend.care.counsel",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.wantBreak.care.talk",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.wantBreak.care.time",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.wantBreak.care.counsel",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.wantBreak.outside.yes",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.partnerMeets.closeness.tense",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.partnerMeets.closeness.break",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.low.education.middle",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.low.education.low",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.low.out.yes",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.low.parted.yes",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.low.sick.yes",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.low.lonely.yes",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.low.debts.yes",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.low.spare.little",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.low.closeness.tense",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.low.closeness.break",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.marksDown.education.middle",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.marksDown.education.low",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.marksDown.home.tense",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.marksDown.home.parted",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.marksDown.near.distant",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.marksDown.company.bad",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.marksDown.skips.yes",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.marksDown.bullied.yes",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.marksUp.forMarks.time",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.marksUp.forMarks.lessons",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.marksUp.forMarks.talkSchool",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.skip.education.middle",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.skip.education.low",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.skip.school.middling",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.skip.school.badly",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.skip.home.tense",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.skip.home.parted",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.skip.company.bad",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.skip.bullied.yes",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.badCompany.school.middling",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.badCompany.school.badly",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.badCompany.home.tense",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.badCompany.home.parted",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.badCompany.near.distant",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.bully.education.middle",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.bully.education.low",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.bully.near.distant",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.drug.home.tense",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.drug.home.parted",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.drug.near.distant",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.drug.company.bad",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.drug.skips.yes",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.quit.education.middle",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.quit.education.low",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.quit.school.middling",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.quit.school.badly",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.quit.skips.yes",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.teenParent.education.middle",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.teenParent.education.low",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.teenParent.school.middling",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.teenParent.school.badly",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.stopSkip.forSkips.time",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.stopSkip.forSkips.limits",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.stopSkip.forSkips.talkSchool",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.leaveCompany.forCompany.time",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.leaveCompany.forCompany.limits",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.leaveCompany.forCompany.changeSchool",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.stopBullied.forBullied.time",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.stopBullied.forBullied.talkSchool",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.stopBullied.forBullied.changeSchool",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.stopDrugs.forDrugs.time",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.stopDrugs.forDrugs.limits",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.stopDrugs.forDrugs.counsel",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.quits.forQuit.time",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.quits.forQuit.talkSchool",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "odds.quits.forQuit.changeSchool",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
       "id": "support.given",
       "low": 300,
       "mid": 1000,
@@ -3741,6 +4893,258 @@
       "source": "ymm-family-money-2025",
       "assumption": "a-life-family-help",
       "note": "In an ordinary year, 55% of Romanians of 18 to 35 get money from their family, usually up to 5,000 lei, and 22% get more than 1,000 euros (source ymm-family-money-2025): so the middle one of those helped is taken to get about 800. With a job loss US parents gave 5,257 dollars, against 4,236 for parents without a new grandchild, the nearest to an ordinary case (source mcgarry-family-money-2012), 1.24 times as much: 800 x 1.24 = about 1,000. High: a little under 5,000 euros, which 59% of households in Hungary, 55% in Croatia and 60% in the euro area say they could get from friends or relatives in an emergency (source hfcs-2023-tables). Low: a judgement, a few hundred euros. No figure for a bad year in Romania was found. Read in a search extract, not at the source: (source ymm-family-money-2025) (source mcgarry-family-money-2012)."
+    },
+    {
+      "id": "ends.tense",
+      "low": 50,
+      "mid": 50,
+      "high": 50,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "ends.break",
+      "low": 50,
+      "mid": 50,
+      "high": 50,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "ends.outside",
+      "low": 50,
+      "mid": 50,
+      "high": 50,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "ends.low",
+      "low": 50,
+      "mid": 50,
+      "high": 50,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "ends.marks",
+      "low": 50,
+      "mid": 50,
+      "high": 50,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "ends.near",
+      "low": 50,
+      "mid": 50,
+      "high": 50,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "ends.company",
+      "low": 50,
+      "mid": 50,
+      "high": 50,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "ends.skips",
+      "low": 50,
+      "mid": 50,
+      "high": 50,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "ends.bullied",
+      "low": 50,
+      "mid": 50,
+      "high": 50,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "ends.drugs",
+      "low": 50,
+      "mid": 50,
+      "high": 50,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "moment.someoneInterested",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "moment.wedUnder35",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "moment.wed35to54",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "moment.wed55plus",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "moment.newFriends",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "moment.firstLove",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "moment.wantsToQuit",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "moment.quits",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "moment.teenParent",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "answer.time.hours",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "answer.counsel.hours",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "answer.counsel.cost",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "answer.lessons.cost",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "answer.school.hours",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "wedding.cost",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "grown.workLeft",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "grown.studyWithBaby",
+      "low": 1,
+      "mid": 1,
+      "high": 1,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "spare.line",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
     },
     {
       "id": "world.drift",
@@ -3793,6 +5197,33 @@
       "note": "Unemployment, compared with years without a recession: the highest point is 43% above, and it takes until about eight years after the start to fall to half of that; in new members six, in all countries since 1995 seven. In Romania the rise from 7.1 to 9.1% of 2009 to 2011 was half gone in 2016 (source ameco-autumn-2026). Low: in the US unemployment falls by a tenth of its level each year once a recovery begins (source hall-kudlyak-2020), which halves a rise of 35% in about a year and a half; with the climb before it, three years. High: GDP per person does not come back; the gap is as wide after eight years as after one, as others found (source cerra-saxena-2008). Read in a search extract, not at the source: (source hall-kudlyak-2020) (source cerra-saxena-2008)."
     },
     {
+      "id": "world.recessionRents",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "world.recessionHomes",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
+      "id": "world.recessionHomeYears",
+      "low": 4,
+      "mid": 4,
+      "high": 4,
+      "confidence": "speculative",
+      "assumption": "a-life-placeholder",
+      "note": "Placeholder until the research is in."
+    },
+    {
       "id": "world.energyRate",
       "low": 4,
       "mid": 8,
@@ -3823,5 +5254,14 @@
       "note": "EU bills were 39% above 2020 in 2022 and still 27% above it in 2025, after inflation. Without their usual rise of 1.35% a year, the jump of 2022 was about half gone after three years (low). In all 66 cases together bills are 26% higher after one year and still 15 to 19% after five to seven, so half was not gone by then; with petrol, 22% and 14% (source eurostat-energy-prices-2025). World prices of 27 out of 44 raw materials took more than five years to lose half of a jump (source cashin-prices-2000). The middle lies between. High: a judgement. Read in a search extract, not at the source: (source cashin-prices-2000)."
     }
   ],
-  "droppedActions": []
+  "droppedActions": [
+    {
+      "id": "marry",
+      "reason": "Being built."
+    },
+    {
+      "id": "separate",
+      "reason": "Being built."
+    }
+  ]
 }

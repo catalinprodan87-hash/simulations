@@ -114,7 +114,7 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
   const met = !partnerAtStart && happens('partner', chances.met);
   const diesAt = run.ordinary && d('death', i) < dyingChance(run, s);
   const partnerDies = partnerAtStart && happens('partnerDeath', chances.partnerDies);
-  const separates = partnerAtStart && !partnerDies && happens('separation', chances.separates);
+  const separates = partnerAtStart && !partnerDies && (did === 'separate' || happens('separation', chances.separates));
   // What happens to someone who dies or leaves in this year is not told.
   const partnerFallsIll = partnerAtStart && !partnerDies && !separates && happens('partnerIllness', chances.partnerIll);
   const ill = happens('illness', chances.ill);
@@ -150,7 +150,8 @@ export function step(run: Run, s: State, choice: ActionId | undefined, ev: Event
     s.kids = s.kids.map(notOurs);
     s.grown = s.grown.map(notOurs);
   }
-  if (separates) separate(run, s, couple, say, whyOf('separates'));
+  if (separates) separate(run, s, couple, say, did === 'separate' ? undefined : whyOf('separates'));
+  if (action && did === 'separate' && separates) action.result = 'worked';
   if (partnerFallsIll) partnerIllness(run, s, i, say, whyOf('partnerIll'));
   if (ill) fallIll(run, s, i, age, say, whyOf('ill'));
   if (diesAt) s.alive = false;

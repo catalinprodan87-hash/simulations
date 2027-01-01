@@ -109,7 +109,7 @@ export const numbersOf = (simId: string, future: WorldId): string | undefined =>
  * Raise it when the rules in engine/ change what a life comes to with the same numbers, so that a saved life says that
  * some years may differ. tests/life/saved.test.ts fails when that happens.
  */
-export const MODEL = 5;
+export const MODEL = 6;
 
 /** Short, and the same for the same numbers and rules: the values the model reads, not the words about them. */
 export function fingerprint({ numbers, dropped, world, drawn }: LifeContext): string {

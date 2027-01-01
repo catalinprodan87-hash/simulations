@@ -9,7 +9,7 @@ const moves = Object.fromEntries(PLACE_IDS.map((place) => [moveId(place), 'home'
 export const AREA_OF: Record<ActionId, Area> = {
   save: 'money', side: 'money',
   course: 'work', switch: 'work', raise: 'work', fourday: 'work', remote: 'work',
-  child: 'family', together: 'family', care: 'family', payCare: 'family',
+  child: 'family', marry: 'family', separate: 'family', together: 'family', care: 'family', payCare: 'family',
   buy: 'home', sell: 'home', smaller: 'home', moveOut: 'home', insulate: 'home', abroad: 'home', back: 'home', ...moves,
   club: 'you', sport: 'you', check: 'you', hobby: 'you',
 };

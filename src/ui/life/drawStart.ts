@@ -80,7 +80,7 @@ export function drawStart(ctx: LifeContext, person: Omit<Character, 'start' | 'm
       partnerIll: random() < illShare({ ctx, n }, 'other', partnerAge),
       together: drawYears('together', mostYearsTogether({ age, partnerAge })),
       married: draw('married'),
-      closeness: draw('closeness'),
+      closeness: drawLevel(ctx, 'closeness', who, random, (l) => l !== 'break') === 'tense' ? 'tense' : 'close',
     } satisfies Start);
   }
   // How children do at school goes by the schooling of their parents: the higher one of two.

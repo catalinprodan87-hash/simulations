@@ -1,6 +1,6 @@
 /* The life model: one life year by year, 100 lives like it, and what an action changes over 100 lives. */
 import { FIRST_YEAR, LAST_YEAR, type Year } from '../../data/years';
-import { beforeYear, planned } from '../choices';
+import { beforeYear, chosenIn, planned } from '../choices';
 import { score } from '../meters';
 import type { ActionId, LifeNumberId } from '../numbers';
 import { MATTERS, type AndIf, type Character, type Choices, type Hundred, type Life, type LifeContext, type LifeEvent, type LifeView, type Matter, type Tally, type YearRecord } from '../types';
@@ -46,7 +46,7 @@ function lived(life: Life, ctx: LifeContext, choices: Choices, year: Year, force
   const out: YearRecord[] = [{ view: viewOf(run, s), events: today }];
   while (s.i < Math.min(LAST, year - FIRST_YEAR)) {
     const events: LifeEvent[] = [];
-    const action = step(run, s, choices[yearOf(s.i)], events);
+    const action = step(run, s, chosenIn(choices, yearOf(s.i))[0], events);
     holdPlan(life, s);
     out.push({ view: viewOf(run, s), events, ...(s.flow ? { flow: s.flow } : {}), ...(action ? { action } : {}) });
   }

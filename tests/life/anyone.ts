@@ -2,7 +2,7 @@
 import { optionsIn } from '../../src/life/actions';
 import { luck } from '../../src/life/luck';
 import { ACTION_IDS, PLACE_IDS } from '../../src/life/numbers';
-import { EDUCATIONS, FACTORS, type Factor, type LevelOf, type Start } from '../../src/life/factors';
+import { EDUCATIONS, FACTORS, START_LEVELS, type Factor, type LevelOf, type Start } from '../../src/life/factors';
 import { GENDERS, MATTERS, TENURES, WORK_KINDS, type Character, type Choices, type Life, type LifeContext } from '../../src/life/types';
 
 /** What someone may tell about the start; nothing for one in four, and each question skipped now and then. */
@@ -34,7 +34,7 @@ export function tells(seed: string, c: Pick<Character, 'age' | 'work' | 'partner
     answer('partnerIll', u() < 0.2);
     answer('together', Math.floor(u() * Math.min(50, c.age - 17)));
     answer('married', level('married'));
-    answer('closeness', level('closeness'));
+    answer('closeness', pick(START_LEVELS.closeness));
   }
   if (c.children.length > 0) answer('school', c.children.map(() => (u() < 0.7 ? level('school') : null)));
   return all;

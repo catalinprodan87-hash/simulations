@@ -1,9 +1,10 @@
 /* The shapes shared by the life model, the screens and the map. The model's own state stays inside src/life/engine. */
 import type { FutureId, LifeNumber, Year } from '../data/schema';
-import type { Start } from './factors';
+import type { LevelOf, Start } from './factors';
+import type { Answers, AskKey, MomentId, Topic } from './moments';
 import type { ActionId, HomeSpot, LifeNumberId, PlaceId, ThingKind } from './numbers';
 
-export type { ActionId, HomeSpot, LifeNumberId, PlaceId, ThingKind };
+export type { ActionId, Answers, AskKey, HomeSpot, LifeNumberId, MomentId, PlaceId, ThingKind, Topic };
 
 export const GENDERS = ['woman', 'man', 'other'] as const;
 export type Gender = (typeof GENDERS)[number];
@@ -53,6 +54,8 @@ export type Character = {
   ill?: boolean;
   /** What they said beyond the first questions; each part may be missing. */
   start?: Start;
+  /** What the reader does not want to meet in this life. It never happens then, and the results say so. */
+  leaveOut?: Topic[];
   /** One to five, in the order picked. */
   matters: Matter[];
 };
@@ -70,6 +73,8 @@ export type Life = {
   character: Character;
   seed: string;
   plans?: Partial<Record<Year, SavePlan>>;
+  /** What the reader answered when something asked for a decision, by the year in which it was asked. It works on the way out of that year, like a choice. */
+  answers?: Partial<Record<Year, Answers>>;
   /** The luck of a drawn world, where it is not the one that comes with `seed`: the same person in another world. A written future ignores it. */
   world?: string;
 };
@@ -98,8 +103,8 @@ export type Flow = {
   interest?: number;
 };
 
-/** At most one action a year, keyed by year. */
-export type Choices = Partial<Record<Year, ActionId>>;
+/** What was chosen in each year: one change, or several in the order in which they were chosen (see `chosenIn`). Time and money set the limit. */
+export type Choices = Partial<Record<Year, ActionId | readonly ActionId[]>>;
 
 /** Numbered in the order in which they enter the life, from 1 (children of 2026 from the oldest to the youngest). A number is never given twice. */
 export type PersonId = `partner${number}` | `child${number}` | 'mother' | 'father';
@@ -133,6 +138,27 @@ export type Person = {
    * needs daily help today (the last two drawn by luck).
    */
   assumed?: ('age' | 'does' | 'needsHelp')[];
+  /** What this life knows of a partner or a child; each part is left out while nobody knows, and is shown in words only. */
+  memory?: PersonMemory;
+};
+
+/** Of the partner: `closeness`, `outside`, `married`, `years` together, `care`. Of a child at school: the others. */
+export type PersonMemory = {
+  closeness?: LevelOf<'closeness'>;
+  outside?: LevelOf<'outside'>;
+  married?: LevelOf<'married'>;
+  years?: number;
+  school?: LevelOf<'school'>;
+  near?: LevelOf<'near'>;
+  company?: LevelOf<'company'>;
+  skips?: LevelOf<'skips'>;
+  bullied?: LevelOf<'bullied'>;
+  drugs?: LevelOf<'drugs'>;
+  track?: LevelOf<'track'>;
+  /** They left school without finishing it. */
+  leftSchool?: true;
+  /** They have a baby of their own; `withYou`: it lives in the reader's home. */
+  baby?: 'withYou' | 'elsewhere';
 };
 
 /** What the numbers of one year look like from outside the model: plain data for screens, map and tests. */
@@ -218,7 +244,8 @@ export type LifeView = {
   free: number;
   /** The same, with a full-time week counted for someone out of work or too ill to work: those hours are no gain. Left out when equal to `free`. */
   freeAsIfWorking?: number;
-  health: { ill: boolean };
+  /** `mood`: left out while nobody knows. */
+  health: { ill: boolean; mood?: LevelOf<'mood'> };
   /** 0 to 100, shown to the reader only as words. */
   levels: { family: number; friends: number; learning: number; safety: number };
   /** Everyone living who is part of this life: the partner, the children from the oldest to the youngest, the mother, the father. */
@@ -230,12 +257,14 @@ export type Ref = { number: LifeNumberId } | { indicator: string; level: 'romani
 
 export const EVENT_KINDS = [
   'jobLost', 'jobFound', 'stillOut', 'partnerJobLost', 'partnerJobFound', 'partnerStillOut', 'partnerRetired', 'pensionFrozen', 'firstJob', 'retired', 'ill', 'stoppedWork', 'separated', 'metPartner', 'childBorn',
-  'parentDied', 'parentsHome', 'partnerDied', 'childGrown', 'partnerIll', 'schoolStage', 'childStudies', 'childWorks', 'childLeaves', 'childAbroad', 'parentNeedsHelp', 'loanPaid', 'rentJump', 'sideClosed', 'debt', 'balance', 'action', 'income', 'quiet',
+  'parentDied', 'parentsHome', 'partnerDied', 'childGrown', 'partnerIll', 'schoolStage', 'childStudies', 'childWorks', 'childLeaves', 'childAbroad', 'parentNeedsHelp', 'loanPaid', 'rentJump', 'sideClosed', 'debt', 'balance', 'moment', 'action', 'income', 'quiet',
 ] as const;
 export type EventKind = (typeof EVENT_KINDS)[number];
 
 export type LifeEvent = {
   kind: EventKind;
+  /** Which one, for kind 'moment'. */
+  moment?: MomentId;
   /** One plain sentence to the reader ("You lose your job."). */
   text: string;
   /** Play pauses here. */
@@ -256,6 +285,11 @@ export type WhyStep = { what: string; times: number; refs: Ref[]; /** 'you': an 
 /** Shares of 100 people a year: usual x every step = chance (unless the chance is held at 98 of 100, the most the model gives). `who`: whose usual rate it is, "people of 30 to 44". */
 export type Why = { usual: number; who: string; refs: Ref[]; steps: WhyStep[]; chance: number };
 
+/** A decision that this year asks for: the answers are those of the moment (moments/), less the ones in `not`. */
+export type Ask = { key: AskKey; moment: MomentId; /** The child or the partner it is about. */ who?: PersonId; /** Answers that are not possible now, with the reason. */ not?: Partial<Record<string, string>> };
+/** What became of a change that was chosen. */
+export type Done = { id: ActionId; result: 'worked' | 'failed' | 'notPossible' };
+
 /** One lived year: how it starts, and what happened on the way into it. */
 export type YearRecord = {
   view: LifeView;
@@ -263,8 +297,12 @@ export type YearRecord = {
   events: LifeEvent[];
   /** The money of the twelve months that led into this year; none in 2026. */
   flow?: Flow;
-  /** What became of the action chosen the year before. */
-  action?: { id: ActionId; result: 'worked' | 'failed' | 'notPossible' };
+  /** What became of the change chosen the year before; with several, of the first one. */
+  action?: Done;
+  /** With several changes: what became of the others, in their order. */
+  also?: Done[];
+  /** What this year asks the reader to decide; left out when nothing does. */
+  asks?: Ask[];
 };
 
 /** One of the written futures, or a world drawn for each life between them. */
@@ -396,4 +434,16 @@ export type IfResult = {
    * the lives that reach it in both. `without`: in how many of the same lives it holds without the event, where that can be asked.
    */
   after: { text: string; count: number; of?: number; without?: number; refs: Ref[] }[];
+};
+
+/** One thing that happened, or how somebody stands in 2040, counted over the same 100 lives with the decision and without it. */
+export type EachRow = { who: PersonId | 'you'; text: string; with: number; without: number; /** Of how many lives each, where not of all: a child has to be there in both. */ of: number; refs: Ref[] };
+/** "100 lives each way": what a large decision changes for everyone close to the reader. It says what happened and never which way is right. */
+export type EachWay = {
+  action: ActionId;
+  /** Lives that reach 2040 in both. */
+  lives: number;
+  /** The middle life in 2040: money left a month, and what they own. */
+  middle: { left: [withIt: number, without: number]; owned: [withIt: number, without: number] };
+  rows: EachRow[];
 };

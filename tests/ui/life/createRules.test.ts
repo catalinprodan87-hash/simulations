@@ -45,7 +45,7 @@ describe('the list of questions', () => {
     }
     // Every factor that is asked stands with its chapter, so that its page says what it moves.
     const told = CHAPTERS.flatMap((c) => c.factors);
-    expect([...told].sort()).toEqual(Object.keys(FACTORS).filter((f) => f !== 'jobless').sort());
+    expect([...told].sort()).toEqual(Object.keys(FACTORS).filter((f) => f in START_LEVELS || f === 'tenure' || f === 'together' || f === 'debts').sort());
     for (const c of CHAPTERS) if (c.factors.length) expect(chancesMoved(c).length, c.id).toBeGreaterThan(0);
   });
 

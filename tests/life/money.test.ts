@@ -186,7 +186,7 @@ describe('the money of a year', () => {
       must(!(flow.interest && flow.paidBack), 'paid back while the debt stands still', flow);
       // "Why?" is the chance itself: the usual rate times every step, and no other.
       for (const { kind, turning, text, why } of year.events) {
-        must(why !== undefined || !CHANCE.includes(kind) || FOLLOWS.test(text) || (kind === 'separated' && !turning), `${kind}: luck without a "Why?"`, text);
+        must(why !== undefined || !CHANCE.includes(kind) || FOLLOWS.test(text) || (kind === 'separated' && (!turning || [year.action, ...(year.also ?? [])].some((a) => a?.id === 'separate'))), `${kind}: luck without a "Why?"`, text);
         must(why === undefined || CHANCE.includes(kind) || /You try for a child/.test(text), `${kind}: a "Why?" where nothing was drawn`, text);
         if (!why) continue;
         const said = why.steps.reduce((product, step) => product * step.times, why.usual);

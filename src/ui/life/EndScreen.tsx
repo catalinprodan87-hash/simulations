@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from
 import { Link } from 'react-router-dom';
 import { FIRST_YEAR, FUTURE_IDS, LAST_YEAR, type SimulationData, type Year } from '../../data/schema';
 import { actionTitle } from '../../life/actions';
+import { chosenIn } from '../../life/choices';
 import { namesOf } from '../../life/peopleWords';
 import { LITTLE, liveTo } from '../../life/engine';
 import { newSeed } from '../../life/luck';
@@ -206,7 +207,7 @@ function Story({ drawn, records, choices, plans = {}, notes, names, onYear }: St
   const line = (r: YearRecord) => {
     const { year } = r.view;
     const became = records[year - FIRST_YEAR + 1]?.action;
-    const [chose, planned, wrote] = [choices[year], plans[year], notes[year]];
+    const [chose, planned, wrote] = [chosenIn(choices, year)[0], plans[year], notes[year]];
     return (
       <li key={year} className="story-year">
         {year === LAST_YEAR ? <span className="story-year__when">{year}</span> : (

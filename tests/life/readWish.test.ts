@@ -13,6 +13,8 @@ const understood: Record<ActionId, string[]> = {
   smaller: ['Move to a cheaper flat nearby', 'move to a smaller apartment', 'find a cheaper place', 'ma mut intr-un apartament mai ieftin', 'o chirie mai mică'],
   moveOut: ['Move out to a rented flat', 'move out', "move out of my parents' house", 'move out of my family home', 'rent a flat', 'rent my own place', 'get my own place', 'vreau să mă mut de la părinți', 'sa plec de la parinti', 'sa inchiriez un apartament', 'sa ma mut in chirie'],
   insulate: ['insulate my flat', 'better insulation', 'izolez apartamentul', 'anveloparea blocului', 'termoizolație'],
+  marry: ['get married', 'marry my partner', 'vreau să mă căsătoresc', 'sa ne casatorim'],
+  separate: ['get a divorce', 'leave my husband', 'separate from my partner', 'vreau să divorțez', 'sa ma despart'],
   child: ['have a baby', 'have another child', 'Try for a child', 'we want kids', 'start a family', 'become a mother', 'să facem un copil', 'vreau copii', 'vreau să devin tată', 'inca un copil'],
   together: ['spend more time with my family', 'Keep one evening a week for family', 'visit my parents more often', 'time for my kids', 'mai mult timp cu familia', 'sa petrec timp cu copiii', 'sa-mi vizitez parintii mai des'],
   club: ['join a book club', 'Join a neighbourhood club', 'volunteer at a shelter', 'join a choir', 'sa fac voluntariat', 'mă înscriu într-un club', 'voluntar la ong'],
@@ -50,7 +52,7 @@ const notUnderstood = {
     'move to Berceni and have a baby', 'sell the flat and move to Obor', 'buy a flat in Berceni', 'cumpar un apartament in Drumul Taberei', 'move to a cheaper flat in Rahova', 'vreau să mă mut în Berceni sau în Germania',
   ],
   'the game has no such change': [
-    'get a dog', 'adopt a cat', 'adoptez un caine', 'quit my job', 'retire', 'get married', 'divorce', 'win the lottery', 'travel the world', 'nu stiu', 'learn German',
+    'get a dog', 'adopt a cat', 'adoptez un caine', 'quit my job', 'retire', 'divorce', 'win the lottery', 'travel the world', 'nu stiu', 'learn German',
     'go to university', 'ask for a raise', 'find a job', 'a second job', 'make new friends', 'stop smoking', 'sa ma las de fumat', 'plant a tree', 'vreau sa ma mut', 'I want to have my own house', 'have my own place', 'inchiriez apartamentul', 'vreau să închiriez garsoniera', 'move out of the city', 'move out of Bucharest', 'rent a car', 'inchiriez o masina', 'rent out my flat',
   ],
   'one word is the same, the meaning is not': [

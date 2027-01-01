@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } fro
 import { loadPlace } from '../../data/load';
 import { FIRST_YEAR, type Place, type Year } from '../../data/schema';
 import type { Area } from '../../life/areas';
-import { unchanged } from '../../life/choices';
+import { chosenIn, unchanged } from '../../life/choices';
 import { createLivesClient, type LivesClient } from '../../life/livesClient';
 import { liveTo } from '../../life/engine';
 import { isMove, placeOf, type MoveId, type PlaceId } from '../../life/numbers';
@@ -148,7 +148,7 @@ export function Game({ simId, sim, bundle, contexts: loaded, life, future, sessi
   const pictured = useRef(input);
   if (map.place?.id === home) pictured.current = input;
   // The map of a chosen move is fetched ahead of the year it is for.
-  const next = choices[year];
+  const next = chosenIn(choices, year)[0];
   useEffect(() => {
     if (next && isMove(next)) loadPlace(simId, placeOf(next)).catch(() => {});
   }, [simId, next]);

@@ -1,3 +1,4 @@
+import { CHANCES } from '../../src/life/factors';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { readFileSync } from 'node:fs';
@@ -398,7 +399,8 @@ describe('How a life is calculated', () => {
     const user = setup();
     await user.click(open());
     const odds = (await within(section()).findByText(/^How much likelier things are in each group \(\d+\)$/)).closest('details')!;
-    expect([...odds.querySelectorAll('h4')].map((h) => h.textContent)).toEqual(['Losing the job', 'Finding work', 'A new long-lasting illness', 'Dying', 'Separating', 'Going on to study']);
+    expect([...odds.querySelectorAll('h4')].map((h) => h.textContent).slice(0, 6)).toEqual(['Losing the job', 'Finding work', 'A new long-lasting illness', 'Dying', 'Separating', 'Going on to study']);
+    expect(odds.querySelectorAll('h4').length).toBe(Object.keys(CHANCES).length);
     const shares = within(section()).getByText(/^How many people are in each group \(\d+\)$/).closest('details')!;
     expect([...shares.querySelectorAll('h4')].map((h) => h.textContent).slice(0, 3)).toEqual(['Education', 'Contract', 'Smoking']);
     expect(shares.querySelectorAll('h4').length).toBeGreaterThan(10);

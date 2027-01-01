@@ -280,7 +280,7 @@ function leansOf(part: number): { base: { short: number; saved: number }; leans:
 const NAMES: Record<WorldId, string> = { drawn: 'Nobody knows', 'ai-boom': 'AI boom', fractured: 'Fractured', managed: 'Managed' };
 const ACTIONS: Record<ActionId, string> = {
   course: 'Evening course', switch: 'Safer kind of work', raise: 'Better-paid job', fourday: 'Four-day week', remote: 'Work from home', buy: 'Buy a flat', sell: 'Sell and rent',
-  smaller: 'Cheaper flat', moveOut: "Move out of the parents' home", insulate: 'Insulate the flat', child: 'Try for a child', together: 'Evening for family', club: 'Club', sport: 'Exercise', check: 'Health check',
+  smaller: 'Cheaper flat', moveOut: "Move out of the parents' home", insulate: 'Insulate the flat', child: 'Try for a child', marry: 'Marry', separate: 'Separate', together: 'Evening for family', club: 'Club', sport: 'Exercise', check: 'Health check',
   save: 'Budget', side: 'Side business', hobby: 'Hobby course', abroad: 'Move abroad', back: 'Come back', care: 'Help a parent', payCare: "Pay for a parent's help",
   'move-aviatiei': 'Move to Aviației', 'move-obor': 'Move to Obor', 'move-titan': 'Move to Titan', 'move-berceni': 'Move to Berceni', 'move-rahova': 'Move to Rahova', 'move-drumul-taberei': 'Move to Drumul Taberei',
 };
@@ -488,7 +488,7 @@ const REAL = {
 
 const EDUCATION_NAMES: Record<Education, string> = { high: 'University degree', middle: 'High school or a trade', low: 'At most ten classes' };
 const of100 = (c: Count) => pct1((100 * c.hits) / c.cases);
-const CHANCE_NAMES: Record<Chance, string> = { loseJob: 'Losing a job', findJob: 'Finding work', ill: 'A new long illness', die: 'Dying', separate: 'Separating', study: 'A child going on to study' };
+const CHANCE_NAMES: Record<Chance, string> = { loseJob: 'Losing a job', findJob: 'Finding work', ill: 'A new long illness', die: 'Dying', separate: 'Separating', study: 'A child going on to study', argue: 'A couple beginning to argue', mend: 'A couple getting on again', wantBreak: 'Speaking of separating', partnerMeets: 'The partner meeting someone else', low: 'Beginning to feel low', marksDown: 'Marks going down', marksUp: 'Marks getting better', skip: 'Beginning to skip school', badCompany: 'Getting into bad company', bully: 'Beginning to be bullied', drug: 'Beginning to use drugs', quit: 'Wanting to leave school', teenParent: 'A parent before 20', stopSkip: 'Going to school again', leaveCompany: 'Leaving bad company', stopBullied: 'Bullying ending', stopDrugs: 'Using no drugs any more', quits: 'Leaving school after wanting to' };
 
 /** The chances averaged against the published ones, and what long chains of luck come to beside real shares. */
 function chainsText(results: Result[], ctx: LifeContext): string {

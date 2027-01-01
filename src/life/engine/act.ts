@@ -21,7 +21,7 @@ export const KIND_WORDS: Record<WorkKind, string> = {
 };
 
 /** Money an action costs, paid once. What a move to another neighbourhood costs is worked out by `whyNotMove` and `movePlan`. */
-const COSTS: Partial<Record<ActionId, LifeNumberId>> = {
+const COSTS: Partial<Record<ActionId, LifeNumberId>> = { marry: 'wedding.cost',
   course: 'act.course.cost', insulate: 'act.insulate.cost', check: 'act.check.cost', side: 'act.side.cost',
   hobby: 'act.hobby.cost', abroad: 'act.abroad.cost', smaller: 'act.smaller.cost', moveOut: 'act.smaller.cost', back: 'act.back.cost',
 };
@@ -263,6 +263,11 @@ function whyNotOwn(run: Run, s: State, id: ActionId): No | string | null {
       if (gender === 'woman') return 'In this model it needs an age under 45.';
       return `In this model a child needs a mother under 45, and ${gender === 'man' ? `your partner ${counted} ${s.partnerAge}` : 'for the two of you the average of your ages counts'}.`;
     }
+    case 'marry':
+      if (!s.partner) return 'This is for two people who live together.';
+      return s.married === 'yes' ? 'You two are married.' : null;
+    case 'separate':
+      return s.partner ? null : 'You have no partner.';
     case 'club':
       return s.club ? 'You already take part in one.' : null;
     case 'sport':
@@ -534,6 +539,10 @@ export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = d
       say(`${what} and still do it a year later.`, `act.${id}.keepsUp`, id === 'club' ? 'act.club.friends' : id === 'together' ? 'act.together.family' : 'act.sport.illness');
       return 'worked';
     }
+    case 'marry':
+      s.married = 'yes';
+      ev?.push({ kind: 'action', text: `You and your partner marry, for about ${eur(n('wedding.cost'))} after what the guests give.`, turning: false, refs: numbers('wedding.cost'), who: [`partner${s.partnerN}`] });
+      return 'worked';
     case 'check':
       s.checked = true;
       say(`You have a full health check for about ${eur(n('act.check.cost'))}.`, 'act.check.cost', 'act.check.illness');
@@ -592,6 +601,7 @@ export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = d
       if (partnerWorked) aboutPartner('Your partner leaves their job there and looks for work here.', 'jobFind.year');
       return 'worked';
     }
+    case 'separate':
     case 'child':
       return 'failed';
     case 'care':

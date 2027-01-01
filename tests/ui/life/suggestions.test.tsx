@@ -1,3 +1,4 @@
+import { chosenIn } from '../../../src/life/choices';
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
@@ -47,7 +48,7 @@ function Year({ client, start = 2027, future = 'fractured', who = life, show }: 
   const [panel, setPanel] = useState<Area | 'year' | 'none'>('year');
   const found = useSuggestions({ client, life: who, choices: past, year }, future);
   const of: SuggestionsProps = {
-    sim, client, contexts, life: who, future, choices: past, year, view, chosen: choices[year], note: notes[year], found,
+    sim, client, contexts, life: who, future, choices: past, year, view, chosen: chosenIn(choices, year)[0], note: notes[year], found,
     onChoose: (a) => { calls.choose(a); setChoices({ ...choices, [year]: a ?? undefined }); },
     onNote: (n) => { calls.note(n); setNotes({ ...notes, [year]: n ?? undefined }); },
     onWhere: calls.where,

@@ -330,12 +330,46 @@ export const LIFE_NUMBERS = {
   ...ODDS_NUMBERS,
   'support.given': ppl('€ a year', 'What family and friends give in a bad year to someone who can count on them'),
 
+  // ---------------------------------------------------------------- moments with the people close to you (moments/)
+  // How fast a state ends. Its share (share.…) and this together give how often it begins.
+  'ends.tense': avg(YEARLY, 'Couples who often argue and get on well again a year later'),
+  'ends.break': avg(YEARLY, 'Couples who talked about separating, are still together a year later and no longer do'),
+  'ends.outside': avg(YEARLY, 'Relationships beside a couple that are over a year later'),
+  'ends.low': avg(YEARLY, 'People who felt low and mostly feel well a year later'),
+  'ends.marks': avg(YEARLY, 'Pupils who do badly at school and do better a year later'),
+  'ends.near': avg(YEARLY, 'Teenagers who found it hard to talk with a parent and no longer do a year later'),
+  'ends.company': avg(YEARLY, 'Teenagers with friends who get into trouble who have left them a year later'),
+  'ends.skips': avg(YEARLY, 'Pupils who often skipped school and no longer do a year later'),
+  'ends.bullied': avg(YEARLY, 'Pupils who were bullied and no longer are a year later'),
+  'ends.drugs': avg(YEARLY, 'Teenagers who used drugs in the last year and did not in the next'),
+  'moment.someoneInterested': avg(YEARLY, 'People in a couple to whom somebody else shows interest'),
+  'moment.wedUnder35': avg(YEARLY, 'Unmarried couples who marry, under 35'),
+  'moment.wed35to54': avg(YEARLY, 'Unmarried couples who marry, 35 to 54'),
+  'moment.wed55plus': avg(YEARLY, 'Unmarried couples who marry, 55 and over'),
+  'moment.newFriends': avg(YEARLY, 'Children at school who make new close friends'),
+  'moment.firstLove': avg(YEARLY, 'Teenagers who fall in love for the first time, of those who have not yet'),
+  'moment.wantsToQuit': avg(YEARLY, 'Pupils of 15 to 18 who want to leave school without finishing it'),
+  'moment.quits': avg('%', 'Of those who want to leave school, the share who do so within a year'),
+  'moment.teenParent': avg(YEARLY, 'Young people of 15 to 19 who become a parent, girls and boys together'),
+  'answer.time.hours': avg(HOURS, 'Time kept for a partner or a child'),
+  'answer.counsel.hours': avg(HOURS, 'Time with a counsellor, the way there counted, over a year'),
+  'answer.counsel.cost': avg('€', 'Price of some months with a couples counsellor in Bucharest'),
+  'answer.lessons.cost': avg(MONTH, 'Price of private lessons for a pupil in Bucharest, over the whole year'),
+  'answer.school.hours': avg(HOURS, 'Time for staying in touch with a school, over a year'),
+  'wedding.cost': avg('€', 'What a wedding costs a couple in Bucharest, less what the guests give'),
+  'grown.workLeft': avg('%', 'People of 19 to 24 who left school early and have work'),
+  'grown.studyWithBaby': avg('times', 'Going on to study with a child of their own, compared with others'),
+  'spare.line': avg(MONTH, 'Money for each adult beyond basic costs under which going out, hobbies and holidays are given up'),
+
   // ---------------------------------------------------------------- the world drawn for each life
   'world.drift': avg('steps', 'How far a world typically moves in a year between the written futures (0.7 steps = the odds of one future against another double or halve)'),
   'world.recessionRate': avg(YEARLY, 'Chance that a recession begins'),
   'world.recessionUnemployment': avg('%', 'Rise in unemployment in the first year of a recession, as a share of its level'),
   'world.recessionGdp': avg('%', 'Fall in GDP per person in the first year of a recession, compared with where it would have been'),
   'world.recessionYears': avg('years', 'Years until half of the effect of a recession is gone'),
+  'world.recessionRents': avg('%', 'Fall in rents after a recession at its lowest, compared with where they would have been'),
+  'world.recessionHomes': avg('%', 'Fall in home prices after a recession at its lowest, compared with where they would have been'),
+  'world.recessionHomeYears': avg('years', 'Years from the start of a recession to the lowest rents and home prices'),
   'world.energyRate': avg(YEARLY, 'Chance that an energy crisis begins'),
   'world.energyPrice': avg('%', 'Rise in energy prices in the first year of an energy crisis'),
   'world.energyYears': avg('years', 'Years until half of the effect of an energy crisis is gone'),
@@ -352,7 +386,7 @@ export const MOVE_IDS = PLACE_IDS.map(moveId);
 /** What someone can choose. An action the research cannot support is listed in life.json `droppedActions` and never offered. */
 export const ACTION_IDS = [
   'course', 'switch', 'raise', 'fourday', 'remote', 'buy', 'sell', 'smaller', 'moveOut', 'insulate', 'child',
-  'together', 'club', 'sport', 'check', 'save', 'side', 'abroad', 'back', 'hobby', 'care', 'payCare', ...MOVE_IDS,
+  'together', 'club', 'sport', 'check', 'save', 'side', 'abroad', 'back', 'hobby', 'care', 'payCare', 'marry', 'separate', ...MOVE_IDS,
 ] as const;
 export type ActionId = (typeof ACTION_IDS)[number];
 

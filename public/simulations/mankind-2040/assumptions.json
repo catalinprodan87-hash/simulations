@@ -1936,5 +1936,16 @@
     ],
     "text": "Energy crises come as often as in EU countries since 1997, raise household bills by 20% above inflation at once, and are half gone after six years. Caps and subsidies like those of 2021 to 2025 are part of the figure.",
     "reasoning": "Counted in consumer prices for electricity, gas, heating and other fuels, divided by all prices [eurostat-energy-prices-2025]. One in three of the counted cases is 2021 or 2022, and in small or newly freed markets a rise can come from ending a fixed price, as in Romania in 2002, 2018 and July 2025, not from a crisis. Yearly household prices before 1996 were not found, so 1973 and 1979 only confirm how often. The oil shock of 2026 is already in the starting year, so it is not drawn. The written futures hold their own price rises (Fractured World: +21% in 2027 and +44% in 2031); their average is not counted twice."
+  },
+  {
+    "id": "a-life-placeholder",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "A placeholder until the research is in.",
+    "reasoning": "Neutral: it changes nothing in a life."
   }
 ]

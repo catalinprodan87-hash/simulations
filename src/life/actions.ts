@@ -132,6 +132,8 @@ export function actionTitle(id: ActionId, view: LifeView): string {
     case 'moveOut': return 'Move out to a rented flat';
     case 'insulate': return 'Insulate your flat';
     case 'child': return 'Try for a child';
+    case 'marry': return 'Marry your partner';
+    case 'separate': return 'Separate from your partner';
     case 'together': return view.abroad ? 'Call family one evening a week' : 'Keep one evening a week for family';
     case 'club': return 'Join a neighbourhood club';
     case 'sport': return 'Run or exercise twice a week';
@@ -208,6 +210,10 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
         'cost.adult', 'cost.child0to5', 'cost.child6to14', 'cost.child15to18', 'child.hoursWoman', 'child.hoursMan', 'child.payWoman', 'child.payMan',
       );
     }
+    case 'marry':
+      return said(`About ${eur(n('wedding.cost'))} for the wedding, after what the guests give.`, 'wedding.cost');
+    case 'separate':
+      return said('What you have together is shared, the home too, and the children live mostly with one of you.', 'separation.childrenStayWoman');
     case 'together':
       return said(`About ${plain(n('act.together.hours'))} hours a week of your free time for as long as you do it; ${outOf('act.together.keepsUp')} still do after a year.`, 'act.together.hours', 'act.together.keepsUp', 'act.habit.keepsLater');
     case 'club':
@@ -369,6 +375,11 @@ export function actionWhy(id: ActionId, view: LifeView, ctx: LifeContext, year: 
     }
     case 'insulate':
       return said(`Your energy bill is about ${eur(view.money.energy)} a month.`, numbers('cost.energy'), city('energyPriceIndex'));
+    case 'marry':
+    case 'separate': {
+      const years = view.people.find((p) => p.role === 'partner')?.memory?.years;
+      return said(years === undefined ? 'You live with your partner.' : years < 1 ? 'You have lived together for less than a year.' : `You have lived together for ${years} ${years === 1 ? 'year' : 'years'}.`, numbers(id === 'marry' ? 'share.married.no' : 'separation.under40'));
+    }
     case 'child': {
       const mother = view.household.motherAge ?? view.age;
       const conceive = conceiveId(mother);

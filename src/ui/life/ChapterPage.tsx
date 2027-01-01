@@ -4,7 +4,7 @@ import { CHANCES, type Chance } from '../../life/factors';
 import { ProgressBar, chapterCount } from './QuestionScreen';
 import { CHAPTERS, isOptional, questionCount, said, type Chapter, type Draft } from './questions';
 
-const CHANCE_WORDS: Record<Chance, string> = {
+const CHANCE_WORDS: Partial<Record<Chance, string>> = {
   loseJob: 'losing your job',
   findJob: 'finding work when you have none',
   ill: 'getting a long-lasting illness',
@@ -15,7 +15,7 @@ const CHANCE_WORDS: Record<Chance, string> = {
 
 /** The chances the answers of this chapter move, from the table the game itself uses. */
 export const chancesMoved = ({ factors }: Chapter): string[] =>
-  (Object.keys(CHANCES) as Chance[]).filter((c) => factors.some((f) => (CHANCES[c].factors as readonly string[]).includes(f))).map((c) => CHANCE_WORDS[c]);
+  (Object.keys(CHANCES) as Chance[]).filter((c) => factors.some((f) => (CHANCES[c].factors as readonly string[]).includes(f))).flatMap((c) => CHANCE_WORDS[c] ?? []);
 
 type Props = {
   chapter: Chapter;

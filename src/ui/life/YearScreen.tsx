@@ -12,7 +12,7 @@ import { namesOf } from '../../life/peopleWords';
 import { liveTo } from '../../life/engine';
 import { PLACE_NAMES } from '../../life/numbers';
 import { againFrom, getSession, lookAt, nextYear, updateSession } from '../../life/session';
-import { beforeYear } from '../../life/choices';
+import { beforeYear, chosenIn } from '../../life/choices';
 import type { Choices, Life, LifeView, PersonId } from '../../life/types';
 import { isShort, plain } from '../../life/words';
 import type { Insets } from '../../scene/props';
@@ -252,7 +252,7 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
   const covered = isOpen ? sheetCovers : hidden;
   useEffect(() => onCover(covered), [covered, onCover]);
 
-  const chosen = choices[shown];
+  const chosen = chosenIn(choices, shown)[0];
   const plan = life.plans?.[shown];
 
   const startAgain = () => {
@@ -526,7 +526,7 @@ function Again({ simId, year, until, choices, plans = {}, notes, views }: AgainP
           <ul>
             {lost.map((y) => (
               <li key={y}>
-                {y}: {[choices[y] && actionTitle(choices[y], views(y)), plans[y] !== undefined && planLine(plans[y]!).slice(0, -1), notes[y] && `“${notes[y]}”`].filter(Boolean).join(', ')}
+                {y}: {[...chosenIn(choices, y).map((id) => actionTitle(id, views(y))), plans[y] !== undefined && planLine(plans[y]!).slice(0, -1), notes[y] && `“${notes[y]}”`].filter(Boolean).join(', ')}
                 {y > until && ' (still waiting for its year)'}
               </li>
             ))}

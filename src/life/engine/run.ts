@@ -1,4 +1,5 @@
 import { FIRST_YEAR, type Year } from '../../data/years';
+import { chosenIn } from '../choices';
 import type { Choices, Life, LifeContext } from '../types';
 import { LAST, newRun, yearOf, type Run, type State } from './state';
 import { step } from './step';
@@ -14,7 +15,7 @@ export function stateAt(life: Life, ctx: LifeContext, choices: Choices, year: Ye
   const s = start(run);
   holdPlan(life, s);
   while (s.i < Math.min(LAST, year - FIRST_YEAR)) {
-    step(run, s, choices[yearOf(s.i)], undefined);
+    step(run, s, chosenIn(choices, yearOf(s.i))[0], undefined);
     holdPlan(life, s);
   }
   return { run, state: s };

@@ -164,6 +164,16 @@ const PHRASES: Record<Exclude<ActionId, MoveId>, RegExp[]> = {
     word('(?:izolez|izolam) ', any('termic', 'peretii', 'blocul', CASA)),
     /\b(?:izolatie termica|izolatia (?:casei|apartamentului|blocului)|termoizol\w*|anvelop\w*|reabilitare termica)\b/,
   ],
+  marry: [
+    /\b(?:get|getting|be) married\b(?! life)/,
+    /\bmarry (?:my|him|her|them|each other)\b/,
+    /\b(?:ma casatoresc|ne casatorim|sa ne casatorim|sa ma casatoresc|facem nunta|sa facem nunta)\b/,
+  ],
+  separate: [
+    /\b(?:get|getting) (?:a )?divorced?\b/,
+    /\b(?:divorce|leave|break up with|split up with|separate from) (?:my )?(?:husband|wife|partner|boyfriend|girlfriend)\b/,
+    /\b(?:divortez|divortam|ma despart|ne despartim|sa divortez|sa divortam|sa ma despart|sa ne despartim)\b/,
+  ],
   child: [
     word('(?:have|want|having|make|making|try for|trying for) (?:a|an|another|one more|our first|our second|a first|a second|a third|more) (?:baby|child|kid|kids|children)', END),
     word('(?:have|want|having) (?:kids|children)', END),
