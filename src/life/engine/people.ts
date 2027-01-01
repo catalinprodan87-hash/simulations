@@ -268,7 +268,7 @@ function aloneThere(before: Money, now: Money, s: State, say: Say | undefined) {
 }
 
 /** A year of the parents: who dies, who starts to need help every day, and what became of that need. */
-export function parentsAge(run: Run, s: State, i: number, choice: ActionId | undefined, say: Say | undefined) {
+export function parentsAge(run: Run, s: State, i: number, chosen: readonly ActionId[], say: Say | undefined) {
   if (!s.parents.mother && !s.parents.father) return;
   const next: Parents = {};
   const gone: Which[] = [];
@@ -331,7 +331,7 @@ export function parentsAge(run: Run, s: State, i: number, choice: ActionId | und
   // A year after it began and nothing was chosen: said once.
   for (const who of PARENTS) {
     const p = s.parents[who];
-    if (!p || !before[who]?.needs || p.given !== 'none' || p.told || choice === 'care' || choice === 'payCare') continue;
+    if (!p || !before[who]?.needs || p.given !== 'none' || p.told || chosen.includes('care') || chosen.includes('payCare')) continue;
     put(s, who, { told: true });
     say?.('parentNeedsHelp', false, `Your ${who} still needs help every day; none is given or paid for in this life, and no figure was found for what follows from that.`, [], [who]);
   }

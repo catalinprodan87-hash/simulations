@@ -21,9 +21,9 @@ export const KIND_WORDS: Record<WorkKind, string> = {
 };
 
 /** Money an action costs, paid once. What a move to another neighbourhood costs is worked out by `whyNotMove` and `movePlan`. */
-const COSTS: Partial<Record<ActionId, LifeNumberId>> = { marry: 'wedding.cost',
+const COSTS: Partial<Record<ActionId, LifeNumberId>> = {
   course: 'act.course.cost', insulate: 'act.insulate.cost', check: 'act.check.cost', side: 'act.side.cost',
-  hobby: 'act.hobby.cost', abroad: 'act.abroad.cost', smaller: 'act.smaller.cost', moveOut: 'act.smaller.cost', back: 'act.back.cost',
+  hobby: 'act.hobby.cost', abroad: 'act.abroad.cost', smaller: 'act.smaller.cost', moveOut: 'act.smaller.cost', back: 'act.back.cost', marry: 'wedding.cost',
 };
 /** Hours a week an action takes. A course and a side business make free time less; the others are a use of it. Helping a parent is not here: see `whyNot`. */
 const HOURS: Partial<Record<ActionId, LifeNumberId>> = {
@@ -32,6 +32,43 @@ const HOURS: Partial<Record<ActionId, LifeNumberId>> = {
 };
 /** Only for the year in which they begin: helping a parent counts from its start (see `freeHours`). */
 const lessFree = (id: ActionId) => id === 'course' || id === 'side';
+/** What it costs once and the hours a week it takes, for the further changes of a year (chosen.ts); 0 where it takes none. */
+export const costOf = (run: Run, id: ActionId): number => (COSTS[id] ? run.n(COSTS[id]) : 0);
+export const hoursOf = (run: Run, id: ActionId): number => (HOURS[id] ? run.n(HOURS[id]) : 0);
+
+/** What a title depends on: out of work, living abroad, the neighbourhood of the home, and whom help for a parent is for. */
+export type TitleAbout = { out: boolean; abroad: boolean; place: PlaceId; parent: string };
+export function titleWords(id: ActionId, { out, abroad, place, parent }: TitleAbout): string {
+  if (isMove(id)) return `Move to ${PLACE_NAMES[placeOf(id)]}`;
+  switch (id) {
+    case 'course': return 'Take an evening course in digital skills';
+    case 'switch': return out ? 'Look for work that machines can do less of' : 'Move to work that machines can do less of';
+    case 'raise': return 'Look for a better-paid job';
+    case 'fourday': return 'Ask for a four-day week';
+    case 'remote': return 'Ask to work from home';
+    case 'buy': return 'Buy a flat';
+    case 'sell': return 'Sell your flat and rent';
+    case 'smaller': return `Move to a cheaper flat in ${PLACE_NAMES[place]}`;
+    case 'moveOut': return 'Move out to a rented flat';
+    case 'insulate': return 'Insulate your flat';
+    case 'child': return 'Try for a child';
+    case 'marry': return 'Marry your partner';
+    case 'separate': return 'Separate from your partner';
+    case 'together': return abroad ? 'Call family one evening a week' : 'Keep one evening a week for family';
+    case 'club': return 'Join a neighbourhood club';
+    case 'sport': return 'Run or exercise twice a week';
+    case 'check': return 'Get a full health check';
+    case 'save': return 'Keep a budget';
+    case 'side': return 'Start a small business on the side';
+    case 'abroad': return 'Move to western Europe';
+    case 'back': return 'Move back to Bucharest';
+    case 'hobby': return 'Take a hobby course';
+    case 'care': return `Help your ${parent} yourself`;
+    case 'payCare': return `Pay for daily help for your ${parent}`;
+  }
+}
+export const titleOf = (id: ActionId, run: Run, s: State): string =>
+  titleWords(id, { out: s.status === 'out', abroad: s.abroad, place: s.place, parent: (id === 'care' || id === 'payCare' ? whomToHelp(run, s, id) : undefined) ?? 'parent' });
 
 export type BuyPlan = { price: number; deposit: number; fees: number; loan: number; payment: number };
 
@@ -267,7 +304,7 @@ function whyNotOwn(run: Run, s: State, id: ActionId): No | string | null {
       if (!s.partner) return 'This is for two people who live together.';
       return s.married === 'yes' ? 'You two are married.' : null;
     case 'separate':
-      return s.partner ? null : 'You have no partner.';
+      return s.partner ? null : 'You live with no partner.';
     case 'club':
       return s.club ? 'You already take part in one.' : null;
     case 'sport':
@@ -368,15 +405,20 @@ export function buy(run: Run, s: State, plan: BuyPlan): void {
  * with the chance `act.abroad.job`, paid from arrival; the others look for one like people who lost theirs.
  */
 export function goAbroad(run: Run, s: State) {
+  arriveAbroad(run, s);
+  const found = (key: string) => run.d(key, s.i) < run.n('act.abroad.job') / 100;
+  if (s.status === 'out' && !s.stopped && found('abroadJob')) newJob(s, s.kind, s.pay, 0, 'choice');
+  if (s.partnerOut && found('partnerAbroadJob')) partnerStarts(s);
+}
+
+/** The part of it that is certain: the move, and the work left behind. */
+export function arriveAbroad(run: Run, s: State) {
   s.oneOff += run.n('act.abroad.cost');
   s.abroad = true;
   s.yearsAbroad = 0;
   stopCaring(s);
   if (!owns(s)) Object.assign(s, { tenure: 'rent', cheaper: false, ownRent: null });
   lookAgain(run, s);
-  const found = (key: string) => run.d(key, s.i) < run.n('act.abroad.job') / 100;
-  if (s.status === 'out' && !s.stopped && found('abroadJob')) newJob(s, s.kind, s.pay, 0, 'choice');
-  if (s.partnerOut && found('partnerAbroadJob')) partnerStarts(s);
 }
 
 /** The partner has a new job. */
@@ -541,7 +583,7 @@ export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = d
     }
     case 'marry':
       s.married = 'yes';
-      ev?.push({ kind: 'action', text: `You and your partner marry, for about ${eur(n('wedding.cost'))} after what the guests give.`, turning: false, refs: numbers('wedding.cost'), who: [`partner${s.partnerN}`] });
+      ev?.push({ kind: 'action', text: `You and your partner marry${n('wedding.cost') < 2.5 ? '' : `, for about ${eur(n('wedding.cost'))} after what the guests give`}.`, turning: false, refs: numbers('wedding.cost'), who: [`partner${s.partnerN}`] });
       return 'worked';
     case 'check':
       s.checked = true;

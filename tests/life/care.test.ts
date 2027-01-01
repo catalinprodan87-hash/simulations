@@ -335,7 +335,7 @@ describe('paying for help on their own bill', () => {
     const results = Array.from({ length: 60 }, (_, k) => k).filter((k) => inNeed(bill(some, `h${k}`).s)).map((k) => {
       const { s: known, cost, left } = bill(some, `h${k}`);
       const { run, s } = at(some, ctx, `h${k}`);
-      const { result } = step(run, s, 'payCare', undefined)!;
+      const [{ result }] = step(run, s, 'payCare', undefined);
       expect(result).toBe(canPayFor(known, left, cost) ? 'worked' : 'failed');
       if (result === 'failed') expect(s.parents.mother!.given).toBe('none');
       return result;

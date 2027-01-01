@@ -514,16 +514,7 @@
       "note": "Placeholder until the research is in."
     }
   ],
-  "droppedActions": [
-    {
-      "id": "marry",
-      "reason": "Being built."
-    },
-    {
-      "id": "separate",
-      "reason": "Being built."
-    }
-  ],
+  "droppedActions": [],
   "sources": [],
   "assumptions": [
     {
