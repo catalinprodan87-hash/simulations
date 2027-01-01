@@ -106,8 +106,12 @@ export function wrongs(c: Character, before: YearRecord, year: YearRecord, stopp
   }
 
   // Hours of care by the youngest child at home. Without a free hour before, the death of a parent who was helped can be what opens them.
+  // A small grandchild at home takes half the hours of a small child, more than a child of 17 does: then none open up at 18.
+  const grandchild = (v: LifeView) => v.people.filter((x) => x.memory?.baby === 'withYou').length;
   const youngest = (v: LifeView) => Math.min(99, ...v.people.filter((x) => x.role === 'child' && x.lives === 'withYou').map((x) => x.age));
-  if ([7, 18].includes(youngest(b)) && youngest(a) === youngest(b) - 1 && a.free >= 1 && b.free >= 5 && !has('parentDied')) must(/turns? (7|18), and you have about \d+ more free hours?/.test(all), 'hours that open up, untold');
+  if ([7, 18].includes(youngest(b)) && !(youngest(b) === 18 && grandchild(b) > 0) && youngest(a) === youngest(b) - 1 && a.free >= 1 && b.free >= 5 && !has('parentDied')) must(/turns? (7|18), and you have about \d+ more free hours?/.test(all), 'hours that open up, untold');
+
+  if (grandchild(b) > grandchild(a)) must(/has a baby\. Both live with you/.test(all), 'a grandchild at home, untold');
 
   must(new Set(texts).size === texts.length, 'the same sentence twice');
   return out;

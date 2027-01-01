@@ -10,7 +10,10 @@ import { actionWhy } from '../../src/life/actions';
 import { ifInLife, liveTo } from '../../src/life/engine';
 import { luck } from '../../src/life/luck';
 import { IF_EVENTS, type AndIf, type Life, type LifeContext, type YearRecord } from '../../src/life/types';
+import { answered } from './answered';
+import { MEMORY } from './memoryNumbers';
 import { anyone, choicesOf, contexts, wrongs } from './randomLives';
+import { testContext } from './testNumbers';
 
 const LIVES = Number(process.env.LIVES ?? 300);
 
@@ -41,6 +44,21 @@ it(`${LIVES} random lives: every sentence agrees with its year, and nothing chan
     check(found, life, ctx, lived, JSON.stringify(choices));
   }
   expect(years).toBe(14 * LIVES);
+  expect(said(found)).toEqual([]);
+}, 600_000);
+
+it(`${LIVES / 2} random lives with answers to what they ask, with much happening: the same holds`, () => {
+  const found: Found = new Map();
+  let answers = 0;
+  for (let k = 0; k < LIVES / 2; k++) {
+    const first = { character: anyone(`asked${k}`), seed: `asked${k}` };
+    const ctx = k % 2 ? contexts[FUTURE_IDS[k % 3]] : testContext(FUTURE_IDS[k % 3], MEMORY);
+    const choices = choicesOf(first, ctx);
+    const { life, lived } = answered(first, ctx, choices);
+    answers += Object.values(life.answers ?? {}).flatMap((a) => Object.keys(a!)).length;
+    check(found, life, ctx, lived, JSON.stringify([choices, life.answers]));
+  }
+  expect(answers).toBeGreaterThan(LIVES / 2);
   expect(said(found)).toEqual([]);
 }, 600_000);
 

@@ -50,5 +50,14 @@ describe('the moments', () => {
     }
   });
 
+  it('a text for where they came from is for a level that the same way back can begin at', () => {
+    for (const m of MOMENTS) for (const [level, text] of Object.entries(m.saysFrom ?? {})) {
+      if (m.how.kind !== 'ends') throw new Error(`${m.id} does not end anything`);
+      expect(FACTORS[m.how.remembers].levels.slice(1)).toContain(level);
+      expect(text).not.toBe(m.says);
+      expect(text).toMatch(/\.$/);
+    }
+  });
+
   it('can be found by id', () => expect(momentOf('bullied').topic).toBe('bullying'));
 });

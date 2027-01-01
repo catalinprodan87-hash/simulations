@@ -5,9 +5,10 @@
 import type { ActionId, LifeNumberId } from '../numbers';
 import type { PersonId, Why } from '../types';
 import { quantile } from '../luck';
+import { saying } from '../moments';
 import { eur, numbers } from '../words';
 import { abroadId, deathIds, helpNowId, leftBy, needStarts, parentDyingChance, studyChance } from './chances';
-import { careHoursId, childCostId, freeHours, kidCost, moneyOf, type Money } from './money';
+import { babyHere, careHoursId, childCostId, freeHours, kidCost, moneyOf, type Money } from './money';
 import { CHILD_GROWN, PARENTS, STAGES, STUDY_PAID_UNTIL, billShown, childrenAtHome, homeWasParents, ownAbroad, paidFor, studiesAway, toHelp, type Grown, type Kid, type Parent, type Parents, type Run, type Say, type State, type Which } from './state';
 import { because, newTrail, together, unsureOf, type Trail } from './why';
 
@@ -88,6 +89,7 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
   if (s.kids.length + s.away.length + s.grown.length === 0) return;
   const older = <T extends Kid>(k: T): T => ({ ...k, age: k.age + 1 });
   const freeBefore = say ? freeHours(run, s, s.i) : 0;
+  const babies = say ? [...s.kids, ...s.grown].filter((k) => babyHere(s, k)).map((k) => k.n) : [];
   s.kids = s.kids.map(older);
   s.away = s.away.map(older);
   s.grown = s.grown.map(older);
@@ -205,6 +207,43 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
   }
   const ages = [...s.kids, ...s.away, ...s.grown].map((k) => k.age);
   for (const step of steps) say!(step.kind, false, stepText(step, all, ages.filter((a) => a === step.age).length), numbers(...step.refs), step.children.map((n): PersonId => `child${n}`), together(step.whys, `${step.children.length} children of ${step.age} in Bucharest, all of whom go on to study`));
+  if (say) tellBabies(run, s, babies, say);
+}
+
+/** The children of the reader's children: a birth, and what a grandchild in the reader's home changes as it grows or moves out. `before`: whose baby lived here when the year began. */
+function tellBabies(run: Run, s: State, before: readonly number[], say: Say) {
+  const all = [...s.kids, ...s.away, ...s.grown];
+  const parents = all.filter((k) => k.baby);
+  if (parents.length === 0) return;
+  const names = all.map((k) => ({ id: `child${k.n}`, role: 'child', age: k.age }));
+  const tell = (text: string, refs: LifeNumberId[], of: readonly Kid[]) => say('schoolStage', false, saying(text, names, `child${of[0].n}`), numbers(...refs), of.map((k): PersonId => `child${k.n}`));
+  /** The free hours that are more, or fewer, than if these babies were as given. */
+  const hours = (of: readonly Kid[], baby: (k: Kid) => Kid['baby']) => {
+    const as = <T extends Kid>(k: T): T => (of.includes(k) ? { ...k, baby: baby(k) } : k);
+    return Math.round(freeHours(run, s, s.i) - freeHours(run, { ...s, kids: s.kids.map(as), grown: s.grown.map(as) }, s.i));
+  };
+  const inHours = (by: number) => (Math.abs(by) < 1 ? '' : `you have about ${Math.abs(by)} ${by > 0 ? 'more' : 'fewer'} free ${Math.abs(by) === 1 ? 'hour' : 'hours'} a week`);
+  const inCosts = (by: number) => (Math.abs(by) < 5 ? '' : `your costs go ${by > 0 ? 'up' : 'down'} by about ${eur(by)} a month`);
+  const both = (...parts: string[]) => parts.filter(Boolean).join(', and ');
+  for (const k of parents) {
+    if (k.baby!.born !== s.i) continue;
+    const here = babyHere(s, k);
+    const changes = here ? both(inCosts(kidCost(run, s, 0)), inHours(hours([k], () => undefined))) : '';
+    tell(`{child} has a baby. ${here ? `Both live with you${changes && `: ${changes}`}` : 'The young parents and the other family look after it'}.`, here ? ['cost.adult', childCostId(0), 'child.hoursWoman', 'child.hoursMan'] : ['moment.teenParent'], [k]);
+  }
+  for (const age of [6, 7]) {
+    const now = parents.filter((k) => babyHere(s, k) && s.i - k.baby!.born === age);
+    if (now.length === 0) continue;
+    const changes = age === 6 ? inCosts(now.length * (kidCost(run, s, 6) - kidCost(run, s, 5))) : inHours(hours(now, (k) => ({ ...k.baby!, born: k.baby!.born + 1 })));
+    const whose = now.length === 1 ? 'Your grandchild' : `${HOW_MANY[now.length] ?? now.length} of your grandchildren`;
+    if (changes) tell(`${whose} ${now.length === 1 ? 'turns' : 'turn'} ${age}, and ${changes}.`, age === 6 ? ['cost.adult', childCostId(5), childCostId(6)] : ['child.hoursWoman', 'child.hoursMan'], now);
+  }
+  for (const k of s.grown) {
+    if (!before.includes(k.n) || babyHere(s, k)) continue;
+    const stayed = { ...s, grown: s.grown.map((g) => (g === k ? { ...g, lives: 'withYou' as const } : g)) };
+    const changes = inHours(Math.round(freeHours(run, s, s.i) - freeHours(run, stayed, s.i)));
+    if (changes) tell(`The baby of {child} moves out too, and ${changes}.`, ['child.hoursWoman', 'child.hoursMan'], [k]);
+  }
 }
 
 /* ---------------------------------------------------------------- parents */

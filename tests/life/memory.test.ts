@@ -10,10 +10,10 @@ import { newRun, type State } from '../../src/life/engine/state';
 import { step } from '../../src/life/engine/step';
 import { start } from '../../src/life/engine/view';
 import { schoolingOf } from '../../src/life/engine/chances';
-import { luck } from '../../src/life/luck';
 import { MOMENTS, TOPICS, askKey, momentOf, saying, type Answers, type AskKey, type MomentId } from '../../src/life/moments';
 import { chanceOf, shareIn, type Known } from '../../src/life/odds';
 import type { Ask, Character, Life, LifeContext, LifeEvent, YearRecord } from '../../src/life/types';
+import { answered as inFull } from './answered';
 import { anyone, choicesOf } from './anyone';
 import { ENDS, MEMORY, MOMENT_RATES, NO_CIRCUMSTANCES } from './memoryNumbers';
 import { CALM, flatContext, person, testContext } from './testNumbers';
@@ -158,22 +158,7 @@ const lifeOf = (seed: string, over: Partial<Character> = {}): Life => {
   const start = c.start?.school ? { ...c.start, school: c.start.school.map((l, k) => (c.children[k] >= 6 && c.children[k] <= 18 ? l : null)) } : c.start;
   return { character: { ...c, ...(start ? { start } : {}), ...over }, seed };
 };
-/** Somebody who answers now and then, each answer that is possible as likely as another. */
-function answered(life: Life, context: LifeContext): { life: Life; lived: YearRecord[] } {
-  const answers: Partial<Record<number, Answers>> = {};
-  const choices = choicesOf(life, context);
-  let now = life;
-  for (let y = 2027; y < 2040; y++) {
-    const asks = liveTo(now, context, choices, y as never).at(-1)!.asks;
-    for (const ask of asks ?? []) {
-      const can = momentOf(ask.moment).asks!.answers.filter((a) => !ask.not?.[a.id]);
-      const u = luck(life.seed, `says ${ask.key}`, y);
-      if (u < 0.8) answers[y] = { ...answers[y], [ask.key]: can[Math.floor((u / 0.8) * can.length)].id };
-    }
-    now = { ...life, answers };
-  }
-  return { life: now, lived: liveTo(now, context, choices, 2040) };
-}
+const answered = (life: Life, context: LifeContext) => inFull(life, context, choicesOf(life, context));
 const all = Array.from({ length: 150 }, (_, k) => answered(lifeOf(`r${k}`), ctx));
 const momentsOf = (r: YearRecord) => r.events.filter((e) => e.kind === 'moment');
 
@@ -432,6 +417,14 @@ describe('a child', () => {
     const { run } = at;
     expect(childCost(run, here, moneyOf(run, here, here.i), here.kids[0])).toBeGreaterThan(childCost(run, away, moneyOf(run, away, away.i), away.kids[0]));
     expect(freeHours(run, here, here.i)).toBeLessThan(freeHours(run, away, away.i));
+    // Both are told, with what they change.
+    const told = (answer?: string) => {
+      const events: LifeEvent[] = [];
+      next(at, answer, events);
+      return events.map((e) => e.text).find((t) => t.includes('has a baby'));
+    };
+    expect(told()).toBe('Your child has a baby. The young parents and the other family look after it.');
+    expect(told('helpBaby')).toMatch(/^Your child has a baby\. Both live with you: your costs go up by about €\d+ a month, and you have about \d+ fewer free hours a week\.$/);
     // It happens once.
     step(run, here, [], undefined);
     expect(here.asks).toEqual([]);
