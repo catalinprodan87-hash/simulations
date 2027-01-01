@@ -5,7 +5,7 @@ import { newRun } from '../../src/life/engine/state';
 import { PLACE_IDS, SECTOR_PEOPLE } from '../../src/life/numbers';
 import type { LifeNumberId } from '../../src/life/numbers';
 import type { LifeNumbers } from '../../src/life/types';
-import { cityPeople } from '../../scripts/life-people';
+import { answered, cityPeople } from '../../scripts/life-people';
 import { context, emptyDeaths, illRatio, liveAll, type Cell } from '../../scripts/life-measure';
 
 const ctx = context('managed');
@@ -45,6 +45,21 @@ describe('the people the report plays', () => {
     const dear = set(ctx.numbers, { 'price.obor': 10_000_000 });
     expect(cityPeople(dear).people.filter((p) => p.place === 'obor' && p.home === 'loan')).toEqual([]);
     expect(cityPeople(dear).people.some((p) => p.place !== 'obor' && p.home === 'loan')).toBe(true);
+  });
+
+  it('have the schooling their work and pay were drawn with', () => {
+    const city = cityPeople(ctx.numbers);
+    const told = answered(city, ctx);
+    told.forEach((p, k) => {
+      expect(p.start!.education).toBe(city.schooling[k].education);
+      expect(p.start!.partnerEducation).toBe(city.schooling[k].partnerEducation);
+      expect(p.start!.partnerEducation !== undefined).toBe(p.partner);
+    });
+    const pay = (education: string) => {
+      const of = told.filter((p) => !['looking', 'student', 'retired'].includes(p.work) && p.start!.education === education);
+      return of.reduce((sum, p) => sum + p.pay, 0) / of.length;
+    };
+    expect(pay('high')).toBeGreaterThan(1.4 * pay('middle'));
   });
 });
 

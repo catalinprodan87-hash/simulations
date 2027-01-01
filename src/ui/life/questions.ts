@@ -172,6 +172,9 @@ export const PAY_RANGES: Option<number>[] = [
   { value: 3650, label: '€2,800 to €4,500' },
   { value: 5500, label: 'Over €4,500' },
 ];
+const PAY_STARTS = [500, 800, 1200, 1800, 2800, 4500];
+/** The value stored for the range that an amount falls in. */
+export const payRange = (amount: number): number => PAY_RANGES[amount <= 0 ? 0 : 1 + PAY_STARTS.filter((from) => amount >= from).length].value;
 
 const EDUCATION_OPTIONS: Option<NonNullable<Start['education']>>[] = [
   { value: 'high', label: 'A university degree' },

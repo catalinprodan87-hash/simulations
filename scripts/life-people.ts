@@ -6,12 +6,13 @@
  * the same people come out every time and small groups are neither missing nor doubled by chance.
  */
 import { deathChance, illShare } from '../src/life/engine/chances';
-import { drawStart, illChance } from '../src/ui/life/drawStart';
+import { drawStart, illChance, type Schooling } from '../src/ui/life/drawStart';
+import { kindAt, payFor, pensionFor, schoolingAt, schoolingShares } from '../src/ui/life/drawWork';
 import { randomCharacter } from '../src/ui/life/randomCharacter';
 import { newRun, type Run } from '../src/life/engine/state';
 import { luck, quantile } from '../src/life/luck';
 import { PLACE_IDS, SECTOR_PEOPLE, type PlaceId } from '../src/life/numbers';
-import { MATTERS, WORK_KINDS, type Character, type Gender, type LifeContext, type LifeNumbers, type Matter, type Tenure, type WorkKind } from '../src/life/types';
+import { MATTERS, type Character, type Gender, type LifeContext, type LifeNumbers, type Matter, type Tenure } from '../src/life/types';
 
 type Sex = 'man' | 'woman';
 
@@ -42,8 +43,6 @@ const EMPLOYED: Record<Sex, number[]> = {
 };
 /** Out of work and looking, for each 100 with a job: 3 in the app's data for 2026, and more under 25. */
 const LOOKING = [10, 8, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 0, 0, 0, 0, 0];
-/** Share of jobs by kind of work, % (assumption a-life-pay-bucharest). */
-export const JOBS: Record<WorkKind, number> = { office: 22, tech: 12, trades: 15, transport: 7, care: 6, education: 5, services: 26, public: 7 };
 /**
  * Of people who do not live with their parents, % who rent: households in Bucharest are 85% owners in the 2021 census (cens_21hhct_r3),
  * spread by age as the share of people who do not own is spread in Romania (ilc_lvps05).
@@ -51,8 +50,6 @@ export const JOBS: Record<WorkKind, number> = { office: 22, tech: 12, trades: 15
 const RENTS = [80, 70, 45, 40, 24, 18, 13, 10, 7, 6, 5, 5, 5, 5, 5];
 /** Of owners, % who still pay a loan. Own estimate: about 550,000 loans in the country (bnr-mortgage-holders-2024), more in the capital. */
 const LOANS = [0, 20, 35, 40, 35, 28, 18, 12, 6, 2, 0, 0, 0, 0, 0];
-/** Net old-age pension in Bucharest: 3,582 lei before 4% deductions in the third quarter of 2026, at 5.22 lei per euro. The spread is an own estimate. */
-const PENSION = { low: 390, mid: 640, high: 1050 };
 /** Months the household could live on savings: a survey of 2026 has 25% without any, 23% under one, 22% one to three, one in seven over six. */
 const SAVED: readonly [share: number, months: number][] = [[25, 0], [48, 1], [70, 3], [86, 6], [96, 24], [100, 120]];
 /** Women's age at a birth: 29 on average today (eurostat-mother-age-ro), men about three years more. Children per person: own estimate, about 1.3. */
@@ -80,19 +77,13 @@ export function livingShare(run: Run, who: 'mother' | 'father', childAge: number
 const band = (age: number) => Math.min(14, Math.floor((age - 15) / 5));
 const pick = <T,>(u: number, table: readonly (readonly [number, T])[]): T => table.find(([to]) => 100 * u < to)?.[1] ?? table[table.length - 1][1];
 
-/** Pay at this age compared with the average of the kind of work, from the model's own numbers for starting pay and experience. */
-export function payAtAge(numbers: LifeNumbers, age: number): number {
-  const by = (id: 'pay.growthUnder30' | 'pay.growth30to44' | 'pay.growth45plus', years: number) => (1 + numbers[id].mid / 100) ** Math.max(0, years);
-  return (
-    (1 + numbers['pay.starter'].mid / 100) *
-    by('pay.growthUnder30', Math.min(age, 30) - 23) * by('pay.growth30to44', Math.min(age, 45) - 30) * by('pay.growth45plus', age - 45)
-  );
-}
-
 const roundTo = (v: number, step: number) => Math.round(v / step) * step;
 
-/** Adults without a job who neither look for one, nor study, nor are retired: the questions of the app have no answer for them, so they are left out. */
-export function cityPeople(numbers: LifeNumbers, count = 300): { people: Character[]; leftOut: number } {
+/**
+ * Adults without a job who neither look for one, nor study, nor are retired: the questions of the app have no answer for them, so they are
+ * left out. `schooling`: of each of the people, which their work and pay go with.
+ */
+export function cityPeople(numbers: LifeNumbers, count = 300): { people: Character[]; schooling: Schooling[]; leftOut: number } {
   // Every trait gets its own mixed order of the same evenly spaced values.
   const spread = (key: string, n: number): number[] => {
     const order = Array.from({ length: n }, (_, k) => k).sort((a, b) => luck(`p${a}`, key, 0) - luck(`p${b}`, key, 0));
@@ -113,7 +104,7 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
   );
   const total = cells.reduce((sum, c) => sum + c.weight, 0);
   const leftOut = 1 - total / cells.reduce((sum, c) => sum + c.all, 0);
-  const keys = ['partner', 'work', 'kind', 'pay', 'partnerWork', 'partnerKind', 'partnerPay', 'home', 'loan', 'saved', 'children', 'parents', 'matters', 'place', 'partnerGap', 'mother', 'father', 'motherAge', 'fatherGap'] as const;
+  const keys = ['partner', 'work', 'kind', 'pay', 'partnerWork', 'partnerKind', 'partnerPay', 'home', 'loan', 'saved', 'children', 'parents', 'matters', 'place', 'schooling', 'partnerSchooling', 'partnerGap', 'mother', 'father', 'motherAge', 'fatherGap'] as const;
   const traits = Object.fromEntries(keys.map((k) => [k, spread(k, count)])) as Record<(typeof keys)[number], number[]>;
   const sectors = PLACE_IDS.reduce((sum, p) => sum + SECTOR_PEOPLE[p], 0);
   const placeAt = (u: number): PlaceId => {
@@ -124,14 +115,7 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
   const model = newRun(TYPICAL[0].character, { numbers } as LifeContext, 'shares', true);
   /** A value around an average, at place u among people. */
   const around = (u: number, middle: number, sd: number) => Math.round(quantile({ ...numbers['pay.office'], low: middle - 1.2816 * sd, mid: middle, high: middle + 1.2816 * sd }, u));
-  const kindAt = (u: number): WorkKind => {
-    let sum = 0;
-    return WORK_KINDS.find((k) => (sum += JOBS[k]) > 100 * u) ?? 'services';
-  };
-  const gap = numbers['pay.womenGap'].mid / 100;
-  const payOf = (kind: WorkKind, sex: Sex, age: number, u: number) =>
-    Math.max(numbers['pay.minimum'].mid, quantile(numbers[`pay.${kind}`], u) * payAtAge(numbers, age) * (sex === 'woman' ? (2 * (1 - gap)) / (2 - gap) : 2 / (2 - gap)));
-  const pension = (u: number, sex: Sex) => quantile({ ...numbers['pay.office'], ...PENSION }, u) * (sex === 'woman' ? 0.9 : 1.13);
+  const schooling: Schooling[] = [];
 
   /** People without a partner so far, each counted as the share of lone parents at their age. */
   const singles: Record<Sex, number> = { man: 0, woman: 0 };
@@ -150,10 +134,11 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
     const jobAndLooking = job * (1 + LOOKING[b] / 100);
     const rank = 100 * u('work') * (age >= 25 && age < 55 ? jobAndLooking / 100 : 1);
     const status = rank < job ? 'working' : rank < jobAndLooking ? 'looking' : age < 25 ? 'student' : 'retired';
-    const kind = kindAt(u('kind'));
+    const who = { age, gender: sex, education: schoolingAt(schoolingShares(numbers, age, status === 'working'), u('schooling')) };
+    const kind = kindAt(numbers, who, u('kind'));
     const pay =
-      status === 'working' ? payOf(kind, sex, age, u('pay'))
-      : status === 'retired' ? pension(u('pay'), sex)
+      status === 'working' ? payFor(numbers, kind, who, u('pay'))
+      : status === 'retired' ? pensionFor(numbers, who, u('pay'))
       : status === 'looking' ? (u('pay') < 0.4 ? numbers['pay.benefit'].mid : 0)
       : 250 * 2 * u('pay');
 
@@ -161,7 +146,9 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
     const other: Sex = sex === 'man' ? 'woman' : 'man';
     const partnerAge = Math.max(18, Math.min(100, age + (sex === 'woman' ? 1 : -1) * around(u('partnerGap'), numbers['partner.olderMan'].mid, SPREAD.couple)));
     const theirs = 100 * u('partnerWork') < EMPLOYED[other][band(partnerAge)];
-    const partnerPay = !partner ? 0 : theirs ? payOf(kindAt(u('partnerKind')), other, partnerAge, u('partnerPay')) : partnerAge >= 55 ? pension(u('partnerPay'), other) : 0;
+    const them = { age: partnerAge, gender: other, education: schoolingAt(schoolingShares(numbers, partnerAge, theirs), u('partnerSchooling')) };
+    const partnerPay = !partner ? 0 : theirs ? payFor(numbers, kindAt(numbers, them, u('partnerKind')), them, u('partnerPay')) : partnerAge >= 55 ? pensionFor(numbers, them, u('partnerPay')) : 0;
+    schooling.push({ education: who.education, ...(partner ? { partnerEducation: them.education } : {}) });
 
     // Children were born around their parent's 26th to 34th birthday. The app asks about those who live at home, up to 25: from 19 on
     // as many are still there as the model's own yearly rate of leaving gives.
@@ -212,7 +199,7 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
       pay: roundTo(pay, 10), partner, ...(partner ? { partnerAge } : {}), partnerPay: roundTo(partnerPay, 10), children, parents: living, home, savings: roundTo(savings, 100), ill, matters: threes[m],
     };
   });
-  return { people, leftOut };
+  return { people, schooling, leftOut };
 }
 
 /** A source of random numbers that gives the same ones in every run. */
@@ -222,14 +209,15 @@ function fixed(seed: string): () => number {
 }
 
 /**
- * The answers beyond the first questions, drawn for each person the way "Surprise me" draws them: education by age, the rest from the
- * published shares. The first answers stay as they are, so these people still resemble the city; only who of them is ill goes by the
- * answers too, with as many ill as before: one each time the chances of those before add up to another whole one.
+ * The answers beyond the first questions, drawn for each person the way "Surprise me" draws them: education as their work and pay were
+ * drawn with it, the rest from the published shares. The first answers stay as they are, so these people still resemble the city; only
+ * who of them is ill goes by the answers too, with as many ill as before: one each time the chances of those before add up to another
+ * whole one.
  */
-export const answered = (people: readonly Character[], ctx: LifeContext): Character[] => {
+export const answered = ({ people, schooling }: Pick<ReturnType<typeof cityPeople>, 'people' | 'schooling'>, ctx: LifeContext): Character[] => {
   const sick: Record<Character['gender'], number> = { woman: 0, man: 0, other: 0 };
   return people.map((c, k) => {
-    const start = drawStart(ctx, c, fixed(`answers${k}`));
+    const start = drawStart(ctx, c, fixed(`answers${k}`), schooling[k]);
     const before = sick[c.gender];
     sick[c.gender] += illChance(ctx, c, start);
     return { ...c, ill: Math.round(sick[c.gender]) > Math.round(before), start };

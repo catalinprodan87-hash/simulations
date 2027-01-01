@@ -209,7 +209,7 @@ function placesOf(people: Character[], ctx: LifeContext): NonNullable<Result['pl
 }
 
 /** The people of the city, with the answers "Surprise me" would draw for them. */
-const played = (ctx: LifeContext, count?: number) => answered(cityPeople(ctx.numbers, count).people, ctx);
+const played = (ctx: LifeContext, count?: number) => answered(cityPeople(ctx.numbers, count), ctx);
 
 function resultOf(future: WorldId): Result {
   const ctx = context(future);
@@ -635,7 +635,7 @@ ${table(['Trait', 'Share', 'After'], [
     ['Savings: middle / average', `${euros(results[0].facts.savedStart)} / ${euros(results[0].facts.savedMeanStart)}`, 'survey of 2026, whole country'],
   ], true)}
 
-The answers beyond the first questions are drawn as "Surprise me" draws them (\`src/ui/life/drawStart.ts\`): schooling by age, the rest from the published shares. No share is published for help from family or friends, so it is yes or no with even odds. The typical people answered none of them, so the average of people like them counts.
+The answers beyond the first questions are drawn as "Surprise me" draws them (\`src/ui/life/drawStart.ts\`): schooling by age, the rest from the published shares. Kinds of work and pay go with schooling as they do in Romania (\`src/ui/life/drawWork.ts\`), while each kind of work keeps its published pay over everybody. Savings do not go with schooling, and the two of a couple have theirs apart from each other. No share is published for help from family or friends, so it is yes or no with even odds. The typical people answered none of them, so the average of people like them counts.
 
 Left out: about ${n0(100 * leftOut)}% of adults, aged 25 to 54, who neither work, look for work, study nor are retired. The questions of the app have no answer for them. ${some((c) => c.ill === true)} start with a long-lasting illness, by age and sex as the model reckons it for Romania's cities. Nobody told what they pay for their home, so the usual rent and loan of their neighbourhood count. Pay does not differ by neighbourhood. The typical people all live in Titan.
 
