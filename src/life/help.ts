@@ -1,6 +1,7 @@
 /*
- * The Romanian help lines a moment can name (`help` in moments/). A number is here only if its operator gives it on a page of its own,
- * read on 1 January 2027 in a search extract, not at the source: look at every number and its hours again before each release.
+ * The Romanian help lines a moment can name (`help` in moments/). A number is here only if its operator gives it on a page of its own.
+ * 116 111, 0800 500 333 and the two of depreHUB were read on those pages on 1 January 2027: look at every number and its hours again before each release.
+ * The state's drugs line, 0800 870 070, was left out on that day: its page (www.ana.gov.ro) could not be reached, and it answers only in office hours.
  */
 import type { HelpId } from './moments';
 
@@ -24,12 +25,11 @@ export const HELP: Record<HelpId, HelpLine> = {
     source: 'https://anes.gov.ro/asistenta-pentru-victime/call-center/',
   },
   drugs: {
-    name: 'The national drugs line (TelVerde Antidrog)',
-    // The page writes it 0 800 8 700 700: a Romanian number has ten digits, and the first ten of these are 0800 870 070, as the police and the news write it.
-    number: '0800 870 070',
-    what: 'Free advice for anyone with a question about drugs, and for their family.',
-    hours: 'Monday to Friday, 8:00 to 16:00',
-    source: 'http://www.ana.gov.ro/telverde.php',
+    name: 'depreHUB ANtiDROG',
+    number: '0374 456 444',
+    what: 'Psychologists give free advice about drugs, also to family and friends.',
+    hours: 'Every day, day and night',
+    source: 'https://deprehub.ro/helpline/',
   },
   mood: {
     name: 'depreHUB',

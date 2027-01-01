@@ -135,7 +135,7 @@ describe('the card', () => {
     const { life, year: y, record } = find(asksFor('usesDrugs'), { children: [15] });
     await live(life, { year: y });
     fireEvent.click(way(record.asks![0]));
-    expect(within(panel()!).getByRole('link', { name: /0800 870 070/ })).toHaveAttribute('href', 'tel:0800870070');
+    expect(within(panel()!).getByRole('link', { name: /0374 456 444/ })).toHaveAttribute('href', 'tel:0374456444');
     cleanup();
     const low = find((r) => r.events.some((e) => e.moment === 'feelLow'));
     render(<Events record={low.record} />);
