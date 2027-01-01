@@ -1704,7 +1704,7 @@
       "managed"
     ],
     "text": "About one couple in seven in Bucharest lives together unmarried, and such couples part about 2.5 times as often as married ones of the same length and closeness.",
-    "reasoning": "The share is the one behind the yearly rates of parting in the life model, so that the rates and the split use the same people: a quarter under 40 and a tenth over 40. The census of 2011 found fewer [eurostat-census-couples-bucharest-2011]. By age it is about 31% under 35, 13% at 35 to 54 and 7% from 55: the census by age, raised as much as the numbers behind the rates of parting are above it. Raw differences between countries run from 1.5 to 6 times [gonalons-pons-gangl-2021] [musick-michelmore-2018] [liefbroer-unions-2006]. Marrying is not taken to be the only cause: people who marry differ, which is right for what someone brings along and for weddings that nobody decided. For one that the reader decides only the part that marrying itself does counts."
+    "reasoning": "The share is the one behind the yearly rates of parting in the life model, so that the rates and the split use the same people: a quarter under 40 and a tenth over 40. The census of 2011 found fewer [eurostat-census-couples-bucharest-2011]. By age it is about 31% under 35, 13% at 35 to 54 and 7% from 55: the census by age, raised as much as the numbers behind the rates of parting are above it. Raw differences between countries run from 1.5 to 6 times [gonalons-pons-gangl-2021] [musick-michelmore-2018] [liefbroer-unions-2006]. Marrying is not taken to be the only cause: people who marry differ, and so the gap has two parts that multiply: who marries, which counts from the year in which a wedding comes up, whatever the two then do, and marrying itself, which counts from the wedding."
   },
   {
     "id": "a-life-marry-effect",
@@ -1714,8 +1714,8 @@
       "fractured",
       "managed"
     ],
-    "text": "A couple that decides to marry separates about 1.5 times less often than if it stayed unmarried. The rest of the gap between married and unmarried couples is who marries.",
-    "reasoning": "Studies from several countries run from nothing [ifs-marriage-stability-2010] [impicciatore-billari-2012] to 2.3 times [jalovaara-kulu-2018], and nobody can be made to marry by lot, so the middle of that is a judgement. None is about Romania. In the game a decided wedding leaves a couple in the group of the unmarried and adds only this; “Not now” changes nothing."
+    "text": "A couple that marries separates about 1.5 times less often than if it stayed unmarried. The rest of the gap between married and unmarried couples is who marries.",
+    "reasoning": "Studies from several countries run from nothing [ifs-marriage-stability-2010] [impicciatore-billari-2012] to 2.3 times [jalovaara-kulu-2018], and nobody can be made to marry by lot, so the middle of that is a judgement. None is about Romania. In the game couples come to speak of a wedding as often as couples marry, and that shows that they are of the kind that marries. Whether they then marry changes only this number."
   },
   {
     "id": "a-life-odds-closeness",
@@ -1747,7 +1747,7 @@
       "fractured",
       "managed"
     ],
-    "text": "About six people in a hundred have debts besides a home loan that they struggle with, more of them with less schooling. Such debts make parting about 1.3 times as likely.",
+    "text": "About six people in a hundred have debts besides a home loan that they struggle with, more of them with less schooling. Such debts make parting about 1.25 times as likely, and about 1.35 times with the arguments that they start.",
     "reasoning": "Built from the share of borrowers who call their loans a heavy burden [eurostat-loan-burden-ro-2025] and a rough share of borrowers. By schooling nothing was found; the differences follow poverty. British families in arrears split up twice as often [dwp-families-debt-2004], but arrears on credit alone mattered little, and part of the link is that couples in trouble also get into debt. Because debts also begin inside a life, only about a third of the difference is used."
   },
   {

@@ -76,7 +76,7 @@ export function start(run: Run): State {
     ofUs: undefined,
     beliefs: undefined,
     owesWedding: false,
-    choseWedding: undefined,
+    weds: c.partner && told.married ? told.married === 'yes' : undefined,
     spare: undefined,
     answers: undefined,
     partedAt: null,

@@ -20,7 +20,7 @@ import {
 import { judge, type Judged } from './chosen';
 import { averageGrowth, experience, experienceId, luckyKind, payGrowth, payIn } from './growth';
 import { HABITS, benefitFor, freeHours, learn, moneyOf, ownIncome, owns, partnerIncome, partnerPensionFor, payLoan, pensionFor, priceIn, rentIn, savedIds, savingsAfter, spareOf, usedFree, worked } from './money';
-import { answerTo, askAndTell, asksToMarry, leaves, marries, rememberChildren, rememberStart, rememberYou, takeAnswers } from './memory';
+import { askAndTell, asksToMarry, leaves, marries, rememberChildren, rememberStart, rememberYou, takeAnswers } from './memory';
 import { weddingId } from '../odds';
 import { decideCare, endUnpaidCare, growUp, parentsAge, weddingCost } from './people';
 import { NOTHING_KNOWN, PARENTS, byGender, childrenAtHome, coupleAge, helped, homeWasParents, luckFor, motherAge, paidFor, retireAge, usualPartnerAge, waitsForCare, yearOf, type Events, type Grown, type Kid, type Run, type Say, type State } from './state';
@@ -83,7 +83,7 @@ export function step(run: Run, s: State, choice: ActionId | readonly ActionId[] 
   if (run.ordinary) ordinaryYear(run, s, did);
   if (s.asks.length > 0) takeAnswers(run, s);
   const ends = leaves(s);
-  if (wedding && !ends && !did.includes('separate') && s.partner && s.married === 'no') marry(run, s, ev, wedding, answerTo(s, 'wedding') === 'marry');
+  if (wedding && !ends && !did.includes('separate') && s.partner && s.married === 'no') marry(run, s, ev, wedding);
 
   // 3. Work
   const month = moneyOf(run, s, i + 1);
@@ -219,7 +219,12 @@ function ordinaryYear(run: Run, s: State, did: readonly ActionId[]) {
   // Those who married as they moved in together pay for it now.
   if (s.owesWedding) Object.assign(s, { owesWedding: false, oneOff: s.oneOff + n(weddingCost(run, s)) });
   // In the year in which the reader was asked it goes by the answer, and nobody marries on the way out.
-  if (free('marry') && s.partner && s.married === 'no' && !asksToMarry(s) && !leaves(s) && !did.includes('separate') && d('wedding', i) < n(weddingId(s.age)) / 100) marry(run, s, undefined, weddingCost(run, s), false);
+  const comes = s.partner && !run.ctx.dropped.has('marry') && !asksToMarry(s) && !leaves(s) && !did.includes('separate') && d('wedding', i) < n(weddingId(s.age)) / 100;
+  // It comes too for those who have married already because they chose to: unseen, it shows who they are.
+  if (comes && (s.married === 'no' || s.weds === false)) {
+    s.weds = true;
+    if (s.married === 'no') marry(run, s, undefined, weddingCost(run, s));
+  }
   if (s.abroad) {
     if (free('back') && !did.includes('abroad') && d('ordinaryBack', i) < n('act.abroad.returns') / 100) comeBack(run, s);
   } else if (free('abroad') && !did.includes('back') && d('ordinaryAbroad', i) < n(abroadId(s.age)) / 100) {
@@ -394,7 +399,7 @@ function tellMoney(s: State, after: ReturnType<typeof savingsAfter>, { given, sh
 }
 
 /** What nobody knows of a new partner: a partner who leaves takes their answers along. */
-const UNKNOWN_PARTNER = { partnerEducation: undefined, partnerContract: undefined, partnerJobYears: null, partnerHealthTold: false, coupleYears: null, married: undefined, choseWedding: undefined, closeness: undefined, outside: undefined, ofUs: undefined } satisfies Partial<State>;
+const UNKNOWN_PARTNER = { partnerEducation: undefined, partnerContract: undefined, partnerJobYears: null, partnerHealthTold: false, coupleYears: null, married: undefined, weds: undefined, closeness: undefined, outside: undefined, ofUs: undefined } satisfies Partial<State>;
 
 /**
  * A new partner has the usual age for a partner of someone the reader's age, has worked in Romania so far, and brings no children of
@@ -411,7 +416,7 @@ function meetPartner(run: Run, s: State, i: number, age: number, say: Say | unde
   const retired = partnerAge >= retireAge(run, 'other', s.i);
   const out = !retired && d('partnerOut', i) >= n('ordinary.partnerWorks') / 100;
   const pay = payIn(run, kind, s.i, d('partnerPlace', i));
-  Object.assign(s, { partner: true, partnerN: s.partnerN + 1, partnerFrom: s.i, partnerAge, partnerIll: false, partnerStopped: false, ownMoney: s.savings, partnerPay: pay, partnerLeast: 1, partnerRetired: retired, partnerOut: out, partnerMonthsOut: out ? 12 : 0, partnerSearch: 'new', partnerBenefit: 0, partnerYearsThere: 0, partnerPensionThere: 0, ...UNKNOWN_PARTNER, coupleYears: 0, married: 'no' });
+  Object.assign(s, { partner: true, partnerN: s.partnerN + 1, partnerFrom: s.i, partnerAge, partnerIll: false, partnerStopped: false, ownMoney: s.savings, partnerPay: pay, partnerLeast: 1, partnerRetired: retired, partnerOut: out, partnerMonthsOut: out ? 12 : 0, partnerSearch: 'new', partnerBenefit: 0, partnerYearsThere: 0, partnerPensionThere: 0, ...UNKNOWN_PARTNER, coupleYears: 0, married: 'no', weds: false });
   if (retired) s.partnerPay = partnerPensionFor(run, s);
   const theirs = homeWasParents(run, s);
   const stays = s.tenure === 'parents' && (theirs || whyNotMoveOut(run, s) !== null);

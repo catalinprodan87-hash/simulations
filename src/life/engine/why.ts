@@ -42,7 +42,7 @@ export const ofReader = (run: Run, s: State): Origin => (factor) => {
     case 'jobless': return s.i === 0 ? 'you' : 'life';
     case 'together': return s.partnerFrom === 0 && s.coupleYears !== null ? 'you' : 'life';
     case 'closeness': return s.partnerFrom === 0 && s.closeness === run.c.start?.closeness ? 'you' : 'life';
-    case 'married': return s.partnerFrom === 0 && (s.choseWedding ?? s.married) === run.c.start?.married ? 'you' : 'life';
+    case 'married': return s.partnerFrom === 0 && run.c.start?.married !== undefined ? 'you' : 'life';
     case 'mood': return s.mood === run.c.start?.mood ? 'you' : 'life';
     case 'sick': return run.c.ill ? 'you' : 'life';
     case 'outside': case 'out': case 'parted': case 'spare': case 'baby': return 'life';

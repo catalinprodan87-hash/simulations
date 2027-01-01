@@ -6,7 +6,8 @@ import { hundred, liveTo, tryAction } from '../../src/life/engine';
 import { act } from '../../src/life/engine/act';
 import { rememberStart } from '../../src/life/engine/memory';
 import { childCost, freeHours, moneyOf } from '../../src/life/engine/money';
-import { newRun, type State } from '../../src/life/engine/state';
+import { newRun, type Run, type State } from '../../src/life/engine/state';
+import type { Trail } from '../../src/life/engine/why';
 import { step } from '../../src/life/engine/step';
 import { start } from '../../src/life/engine/view';
 import { illShare, schoolingOf, separationChance } from '../../src/life/engine/chances';
@@ -507,33 +508,101 @@ describe('a wedding', () => {
     expect(full).toBeGreaterThan(20);
   });
 
-  it('that is decided moves the chance of parting by what marrying itself does, and by no more', () => {
-    const context = only({ ...ALL_WED, 'odds.separate.married.no': 3, 'act.marry.effect': 1.5, 'separation.under40': 2, 'separation.over40': 1 });
-    const at = met({ savings: 90_000 }, context);
-    const chance = (s: State) => separationChance(at.run, s);
+  // Marrying itself 1.5 times, and who marries the rest of the 3.
+  const GAP = { ...ALL_WED, 'odds.separate.married.no': 3, 'act.marry.effect': 1.5, 'separation.under40': 2, 'separation.over40': 1 } as const;
+  const gap = only(GAP);
+  const begin = (over: Partial<Character>, context: LifeContext, seed = 'c', ordinary = false) => {
+    const run = newRun(person({ ...couple, ...over }), context, seed, ordinary);
+    return { run, s: start(run) };
+  };
+  const with_ = (married: 'yes' | 'no' | undefined) => ({ start: { closeness: 'close', married } }) as Partial<Character>;
+  /** How much less likely they are to part than the same couple unmarried, of whom nothing has shown that they come to marry. */
+  const less = (run: Run, s: State) => {
+    const plain = begin(with_('no'), run.ctx).s;
+    return separationChance(run, { ...s, married: 'no', weds: false, closeness: 'close', coupleYears: plain.coupleYears }) / separationChance(run, s);
+  };
+
+  it('that is asked about shows who they are, whatever is answered; only marrying adds the rest, and the same with an answer and without', () => {
+    const at = met({ savings: 90_000 }, gap);
+    // From the question on.
+    expect([at.s.married, less(at.run, at.s)]).toEqual(['no', expect.closeTo(2, 9)]);
     const [open, no, yes] = [undefined, 'letBe', 'marry'].map((a) => next(at, a));
-    expect([open, no, yes].map((s) => [s.partner, s.married])).toEqual([[true, 'yes'], [true, 'no'], [true, 'yes']]);
-    // Nobody decided it: who marries is part of it, as in the published difference.
-    expect(chance(no) / chance(open)).toBeCloseTo(3, 9);
-    expect(chance(no) / chance(yes)).toBeCloseTo(1.5, 9);
-    // The change does the same, also where nobody told whether they are married.
-    for (const married of ['no', undefined] as const) {
-      const run = newRun(person({ ...couple, start: { closeness: 'close', married } }), context, 'c', false);
-      const s = start(run);
-      const before = separationChance(run, s);
-      act(run, s, 'marry', undefined);
-      expect([s.married, before / separationChance(run, s)]).toEqual(['yes', expect.closeTo(1.5, 9)]);
-      const trail = { usual: 0, who: '', refs: [], steps: [] };
-      separationChance(run, s, trail);
-      expect(trail.steps.at(-1)).toMatchObject({ what: 'marrying', from: 'choice', refs: [{ number: 'act.marry.effect' }] });
+    expect([open, no, yes].map((s) => [s.partner, s.married, less(at.run, s)])).toEqual([[true, 'yes', expect.closeTo(3, 9)], [true, 'no', expect.closeTo(2, 9)], [true, 'yes', expect.closeTo(3, 9)]]);
+    expect(separationChance(at.run, yes)).toBe(separationChance(at.run, open));
+    expect(separationChance(at.run, no) / separationChance(at.run, yes)).toBeCloseTo(1.5, 9);
+    // Later all the same: then the rest is added.
+    act(at.run, no, 'marry', undefined);
+    expect(less(at.run, no)).toBeCloseTo(3, 9);
+  });
+
+  it('that is chosen without the question adds only what marrying itself does, until the question would have come', () => {
+    const never = only({ ...GAP, 'moment.wedUnder35': 0, 'moment.wed35to54': 0, 'moment.wed55plus': 0 });
+    const { run, s } = begin(with_('no'), never);
+    step(run, s, ['marry'], undefined);
+    expect([s.married, less(run, s)]).toEqual(['yes', expect.closeTo(1.5, 9)]);
+    // The same lives with and without the change: one that is asked, and marries without an answer, catches up in the year of the question.
+    for (const ordinary of [false, true]) {
+      let came = 0;
+      for (let k = 0; k < 60; k++) {
+        const context = only({ ...GAP, 'moment.wedUnder35': 15, 'moment.wed35to54': 15, 'moment.wed55plus': 15, 'separation.under40': 0.001, 'separation.over40': 0.001 });
+        const [a, b] = [begin(with_('no'), context, `t${k}`, ordinary), begin(with_('no'), context, `t${k}`, ordinary)];
+        for (let y = 0; y < 10; y++) {
+          const events: LifeEvent[] = [];
+          step(a.run, a.s, y === 0 ? ['marry'] : [], events);
+          step(b.run, b.s, [], undefined);
+          expect(a.s.weds, `${k} ${y}`).toBe(b.s.weds);
+          // Nobody asks the married, and nobody is told.
+          expect([a.s.asks.some((q) => q.key === 'wedding'), events.some((e) => e.moment === 'wedding')]).toEqual([false, false]);
+          came += +(y === 9 && a.s.weds === true);
+          expect(separationChance(b.run, b.s) / separationChance(a.run, a.s)).toBeCloseTo(b.s.married === 'yes' ? 1 : 1.5, 9);
+        }
+      }
+      expect(came).toBeGreaterThan(30);
     }
-    // With an effect of 1 a wedding that is decided changes nothing.
-    const none = only({ 'odds.separate.married.no': 3, 'act.marry.effect': 1, 'separation.under40': 2 });
-    const run = newRun(person(couple), none, 'c', false);
-    const s = start(run);
+  });
+
+  it('before this life, and one of couples of whom nobody told, count as the published gap says', () => {
+    const [yes, no] = [begin(with_('yes'), gap), begin(with_('no'), gap)];
+    expect(less(yes.run, yes.s)).toBeCloseTo(3, 9);
+    expect(less(no.run, no.s)).toBe(1);
+    // Not told: the average of both, and with a wedding never less than of a couple known to be married.
+    for (const age of [30, 50]) {
+      for (const effect of [1.2, 2.9]) {
+        const context = only({ ...GAP, 'act.marry.effect': effect });
+        const { run, s } = begin({ ...with_(undefined), age, partnerAge: age }, context);
+        const before = separationChance(run, s);
+        act(run, s, 'marry', undefined);
+        const known = begin({ ...with_('yes'), age, partnerAge: age }, context);
+        expect([s.married, separationChance(run, s)]).toEqual(['yes', expect.closeTo(Math.max(before / effect, separationChance(known.run, known.s)), 12)]);
+      }
+    }
+    // Marrying itself cannot make more than the whole gap.
+    const small = only({ ...GAP, 'odds.separate.married.no': 1.2 });
+    const { run, s } = begin(with_('no'), small);
     const before = separationChance(run, s);
     act(run, s, 'marry', undefined);
-    expect(separationChance(run, s)).toBeCloseTo(before, 12);
+    expect(before / separationChance(run, s)).toBeCloseTo(1.2, 9);
+  });
+
+  it('is told in two steps by "Why?": that they came to marry, and marrying', () => {
+    const at = met({ savings: 90_000 }, gap);
+    const steps = (s: State, run = at.run) => {
+      const trail: Trail = { usual: 0, who: '', refs: [], steps: [] };
+      const chance = separationChance(run, s, trail);
+      expect((trail.usual / 100) * trail.steps.reduce((p, x) => p * x.times, 1)).toBeCloseTo(chance, 12);
+      return trail.steps.map((x) => [x.what, x.from]);
+    };
+    const WHO = ['a couple that comes to marry, also before the wedding', 'life'];
+    expect(steps(at.s)).toEqual(expect.arrayContaining([['live together unmarried', 'you'], WHO]));
+    expect(steps(next(at, 'letBe')).map(([w]) => w)).not.toContain('marrying');
+    expect(steps(next(at, 'marry')).slice(-2)).toEqual([WHO, ['marrying', 'life']]);
+    expect(steps(next(at, 'marry')).map(([w]) => w)).toContain('lived together unmarried until then');
+    const { run, s } = begin(with_('no'), gap);
+    act(run, s, 'marry', undefined);
+    expect(steps(s).at(-1)).toEqual(['marrying', 'life']);
+    expect(steps(s)).not.toContainEqual(WHO);
+    const told = begin(with_('yes'), gap);
+    expect(steps(told.s, told.run)).toContainEqual(['are married', 'you']);
   });
 });
 

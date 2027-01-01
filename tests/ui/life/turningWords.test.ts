@@ -69,17 +69,18 @@ describe('what an answer takes', () => {
     expect(of('argueMore', 'talk')).toBe('no hours or money in the game');
     expect(of('argueMore', 'leave')).toContain('half of what you have together');
   });
-  it('is the wedding they can pay for, and what it changes is what the game counts for one that is decided', () => {
+  it('is the wedding they can pay for, and what it changes is what the game counts', () => {
     const marry = MOMENTS.find((m) => m.id === 'wedding')!.asks!.answers.find((a) => a.id === 'marry')!;
     expect(takes(marry, { ...view, wedding: 'townHall' }, ctx).text).toMatch(/^€[\d,]+ for a small wedding at the town hall$/);
     expect(takes(marry, { ...view, wedding: undefined }, ctx).text).not.toContain('town hall');
     const { text, refs } = knownOf('wedding', 'marry', ctx);
     const n = (id: 'act.marry.effect' | 'odds.separate.married.no') => ctx.numbers[id].mid;
     expect(text).toContain(`separate about ${n('odds.separate.married.no')} times as often`);
-    expect(text).toContain(`for a wedding you decide the game counts about ${n('act.marry.effect')} times`);
+    expect(text).toContain(`about ${n('act.marry.effect')} times of that down to marrying itself, and the rest to who marries`);
+    expect(knownOf('wedding', 'letBe', ctx).text).toMatch(/^This changes no chance in the game/);
     expect(refs).toContainEqual({ number: 'act.marry.effect' });
     const none = { ...ctx, numbers: { ...ctx.numbers, 'act.marry.effect': { ...ctx.numbers['act.marry.effect'], mid: 1 } } };
-    expect(knownOf('wedding', 'marry', none).text).toMatch(/so a wedding you decide changes no chance\.$/);
+    expect(knownOf('wedding', 'marry', none).text).toMatch(/down to who marries, not to marrying\.$/);
   });
 });
 

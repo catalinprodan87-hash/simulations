@@ -379,7 +379,10 @@ function settle(run: Run, s: State): void {
       s.outside = draw(CHAINS.outside, 'outsideNow', s.ofUs?.outside, you, older);
       s.partnerSees = partnersDoing(run, s.i);
     }
-    s.married ??= run.d('marriedNow', s.i) < unmarriedShare(run.ctx.numbers, s.age, togetherOf(s.coupleYears)) ? 'no' : 'yes';
+    if (s.married === undefined) {
+      s.weds = run.d('marriedNow', s.i) >= unmarriedShare(run.ctx.numbers, s.age, togetherOf(s.coupleYears));
+      s.married = s.weds ? 'yes' : 'no';
+    }
     s.ofUs = undefined;
   }
   if (!leavesOut(run.c, CHAINS.mood.topic)) s.mood ??= draw(CHAINS.mood, 'moodNow', s.beliefs?.mood, you, +(run.c.start?.lonely !== undefined));
@@ -465,12 +468,13 @@ export function rememberYou(run: Run, s: State, was: Before, i: number, tells: b
         beliefs.outside = undefined;
       } else if (!run.ordinary && s.outside !== 'yes') plain(run, out, 'someoneInterested', 'someoneInterested', i, run.n('moment.someoneInterested') / 100, 'moment.someoneInterested', 'people in a couple', tells, { who, key: 'someoneInterested' });
     }
-    // The 100 lives marry at this rate (step.ts); the reader is asked.
-    if (!run.ordinary && s.married === 'no') plain(run, out, 'wedding', 'wedding', i, run.n(weddingId(age)) / 100, weddingId(age), `unmarried couples ${OF_AGE(age)}`, tells, { who, key: 'wedding' });
+    // The 100 lives marry at this rate (step.ts); the reader is asked. That it comes shows who they are, also where they have married already.
+    if (!run.ordinary && s.married === 'yes' && s.weds === false) s.weds = run.d('wedding', i) < run.n(weddingId(age)) / 100;
+    if (!run.ordinary && s.married === 'no' && plain(run, out, 'wedding', 'wedding', i, run.n(weddingId(age)) / 100, weddingId(age), `unmarried couples ${OF_AGE(age)}`, tells, { who, key: 'wedding' })) s.weds = true;
     s.ofUs = beliefs.closeness || beliefs.outside ? beliefs : undefined;
   }
   // Some couples marry as they move in together. In the 100 lives they are married from the first day, and pay for it in the year after; the reader is asked.
-  if (s.partner && s.partnerN !== was.partnerN && plain(run, out, 'wedding', 'wedAtOnce', i, run.n('moment.wedAtOnce') / 100, 'moment.wedAtOnce', 'new couples', tells, { who: `partner${s.partnerN}`, key: 'wedding' }) && run.ordinary) Object.assign(s, { married: 'yes', owesWedding: true });
+  if (s.partner && s.partnerN !== was.partnerN && plain(run, out, 'wedding', 'wedAtOnce', i, run.n('moment.wedAtOnce') / 100, 'moment.wedAtOnce', 'new couples', tells, { who: `partner${s.partnerN}`, key: 'wedding' })) Object.assign(s, run.ordinary ? { weds: true, married: 'yes', owesWedding: true } : { weds: true });
   const mood = levelIn(CHAINS.mood, was.mood);
   if (!leavesOut(run.c, CHAINS.mood.topic) && !quiet(CHAINS.mood, mood, 0, lonely)) {
     // It weighs on the one who finds out that the other sees someone; of the one who does nothing was found, and as long as nobody knows it cannot.

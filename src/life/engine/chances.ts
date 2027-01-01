@@ -391,17 +391,26 @@ export function separationChance(run: Run, s: State, why?: Trail): number {
   const age = coupleAge(s);
   const usual = run.n(separationId(age)) / 100;
   if (why) usually(why, usual, `couples whose average age is ${age < 40 ? 'under 40' : '40 or more'}`, numbers(separationId(age)));
-  // Who marries is part of why married couples part less often. So a wedding that the reader decided leaves them in the group they were in,
-  // and only what marrying itself does is added. Of a wedding nobody decided, as in the 100 lives, the whole difference counts.
-  const decided = s.choseWedding;
-  const effect = decided ? 1 / Math.max(0.1, run.n('act.marry.effect', 1)) : 1;
-  const known: Known = { age: s.age, education: s.education, married: decided === undefined ? s.married : decided === 'unknown' ? undefined : decided, together: togetherOf(s.coupleYears), closeness: s.closeness, outside: s.outside, jobless: s.jobless === undefined ? undefined : s.jobless ? 'yes' : 'no', debts: s.debts, atLeast: s.i - s.partnerFrom };
-  const chance = withBeliefs(run, 'separate', known, unsureOf('separate', s.ofUs), (k) => chanceOf(run.ctx.numbers, 'separate', k, usual, MOST), why, why && ofReader(run, s));
-  if (why && decided) {
-    for (const step of why.steps) if (step.what === FACTORS.married.names.no) step.what = 'lived together unmarried until then';
-    stepped(why, 'marrying', effect, 'choice', numbers('act.marry.effect'));
+  const known: Known = { age: s.age, education: s.education, together: togetherOf(s.coupleYears), closeness: s.closeness, outside: s.outside, jobless: s.jobless === undefined ? undefined : s.jobless ? 'yes' : 'no', debts: s.debts, atLeast: s.i - s.partnerFrom };
+  const of = (married: LevelOf<'married'> | undefined, trail?: Trail) =>
+    withBeliefs(run, 'separate', { ...known, married }, unsureOf('separate', s.ofUs), (k) => chanceOf(run.ctx.numbers, 'separate', k, usual, MOST), trail, trail && ofReader(run, s));
+  // Married couples part less often for two reasons, which multiply to the published gap: who marries, and marrying itself. The first
+  // counts from the year in which a wedding comes, whatever they then do, and the second from the wedding.
+  const { married, weds } = s;
+  const before = s.partnerFrom === 0 && run.c.start?.married === 'yes';
+  if (married === undefined || (married === 'no' && !weds) || (married === 'yes' && weds && (before || !why))) return of(married, why);
+  const [yes, no] = [of('yes'), of('no')];
+  // Marrying itself cannot do more than the whole gap.
+  const effect = yes > 0 ? Math.min(Math.max(0.1, run.n('act.marry.effect', 1)), no / yes) : 1;
+  const base = of(weds === undefined ? undefined : 'no', why);
+  // Of a couple of whom nobody told: no less than of one known to be married.
+  const chance = weds === undefined ? Math.max(base / effect, yes) : married === 'no' ? yes * effect : weds ? yes : no / effect;
+  if (why && base > 0) {
+    if (married === 'yes') for (const step of why.steps) if (step.what === FACTORS.married.names.no) step.what = 'lived together unmarried until then';
+    if (weds) stepped(why, 'a couple that comes to marry, also before the wedding', (yes * effect) / no, 'life', numbers('odds.separate.married.no', 'act.marry.effect'));
+    if (married === 'yes') stepped(why, 'marrying', weds === undefined ? chance / base : 1 / effect, 'life', numbers('act.marry.effect'));
   }
-  return chance * effect;
+  return chance;
 }
 
 /** Our assumption: the rate is that of all people of 19, whose parents are mostly 35 to 54, so it is the schooling of that age that theirs is compared with. */

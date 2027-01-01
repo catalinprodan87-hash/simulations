@@ -464,10 +464,8 @@ export type Outcome = 'worked' | 'failed';
 /** Hours for a sentence: whole ones, since they are drawn from a wide spread, and never none. */
 const wholeHours = (hours: number) => (hours < 1.5 ? '1 hour' : `${Math.round(hours)} hours`);
 
-/** They marry. `decided`: the reader chose or answered it; else it happens as often as couples marry. */
-export function marry(run: Run, s: State, ev: Events, wedding: WeddingCost, decided: boolean): void {
+export function marry(run: Run, s: State, ev: Events, wedding: WeddingCost): void {
   const cost = run.n(wedding);
-  s.choseWedding = decided ? (s.married ?? 'unknown') : undefined;
   s.married = 'yes';
   s.oneOff += cost;
   const price = cost < 2.5 ? '' : `, for about ${eur(cost)}${wedding === 'wedding.cost' ? ' after what the guests give' : ''}`;
@@ -599,7 +597,7 @@ export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = d
       return 'worked';
     }
     case 'marry':
-      marry(run, s, ev, deal.wedding!, true);
+      marry(run, s, ev, deal.wedding!);
       return 'worked';
     case 'check':
       s.checked = true;

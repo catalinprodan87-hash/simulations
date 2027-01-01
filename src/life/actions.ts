@@ -123,11 +123,11 @@ export function planOutlook(view: LifeView, ctx: LifeContext, plan: SavePlan): {
 /** People spread evenly over a number that differs between them. */
 const EVENLY = Array.from({ length: 80 }, (_, k) => (k + 0.5) / 80);
 
-/** What a wedding that is decided changes, and how much larger the gap between married and unmarried couples is. */
+/** What marrying itself changes, and how much larger the gap between married and unmarried couples is. */
 export function marryWords({ numbers }: LifeContext): string {
   const [effect, gap] = [numbers['act.marry.effect']?.mid ?? 1, numbers['odds.separate.married.no']?.mid ?? 1];
   const all = `Couples who live together unmarried separate about ${plain(gap)} times as often as married ones of the same kind`;
-  return effect < 1.05 ? `${all}; the game puts that down to who marries, so a wedding you decide changes no chance.` : `${all}; part of that is who marries, and for a wedding you decide the game counts about ${plain(effect)} times.`;
+  return effect < 1.05 ? `${all}; the game puts that down to who marries, not to marrying.` : `${all}; the game puts about ${plain(effect)} times of that down to marrying itself, and the rest to who marries.`;
 }
 
 /** What the card says for good besides its cost: what a choice ends, how far the cost can lie from the middle, what it can give, what is not counted. */
