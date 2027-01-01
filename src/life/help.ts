@@ -25,7 +25,7 @@ export const HELP: Record<HelpId, HelpLine> = {
     source: 'https://anes.gov.ro/asistenta-pentru-victime/call-center/',
   },
   drugs: {
-    name: 'depreHUB ANtiDROG',
+    name: 'Helpline ANtiDROG of depreHUB',
     number: '0374 456 444',
     what: 'Psychologists give free advice about drugs, also to family and friends.',
     hours: 'Every day, day and night',
