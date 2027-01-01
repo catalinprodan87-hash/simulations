@@ -17,6 +17,8 @@ type Props = {
   tools: ReactNode;
   /** "Why?", where luck decided something this year. */
   why?: ReactNode;
+  /** The ways to what this year asks the reader to decide. */
+  asks?: ReactNode;
   children: ReactNode;
 };
 
@@ -24,7 +26,7 @@ const Arrow = ({ up }: { up: boolean }) => (
   <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d={up ? 'M2.5 11 8 5.5l5.5 5.5' : 'M2.5 5 8 10.5 13.5 5'} fill="none" stroke="currentColor" strokeWidth="2.4" /></svg>
 );
 
-export const YearCard = forwardRef<HTMLButtonElement, Props>(function YearCard({ year, title, folded, onFold, onMore, onTaken, speaking, tools, why, children }, more) {
+export const YearCard = forwardRef<HTMLButtonElement, Props>(function YearCard({ year, title, folded, onFold, onMore, onTaken, speaking, tools, why, asks, children }, more) {
   const box = useRef<HTMLElement>(null);
   const said = useRef<HTMLDivElement>(null);
   const fold = useRef<HTMLButtonElement>(null);
@@ -65,6 +67,7 @@ export const YearCard = forwardRef<HTMLButtonElement, Props>(function YearCard({
         <>
           <h2 className="visually-hidden" id="card-title">{title}</h2>
           <div className="yearcard__said" ref={said}>{children}</div>
+          {asks}
           <div className="yearcard__foot">
             {tools}
             {why}

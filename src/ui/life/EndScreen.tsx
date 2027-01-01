@@ -27,6 +27,7 @@ import { ReadAloud, useLifeReading } from './ReadAloud';
 import { amongTheHundred, inShort, inTheHome, planLine, quietYears, sinceStart, whoYouAre, withAndWithout, type Place } from './lifeWords';
 import { meterRefs } from './meterRefs';
 import { livesIn } from './places';
+import { decidedIn, decidedWords } from './turningWords';
 import { COURSE_LINES, COURSE_REFS, WorldCourse } from './WorldCourse';
 import { NumbersChanged, SaveLife } from './SaveLife';
 
@@ -54,7 +55,7 @@ function useHundred({ client, future, life }: Pick<ScreenProps, 'client' | 'futu
 export function EndScreen(props: ScreenProps) {
   const { simId, sim, contexts, life, future, drawn, session, heading, records, without, opened, onClose, onPerson, onWhere, onCity, onAndIf, client } = props;
   const { choices, notes, names } = session;
-  const last = { record: records[records.length - 1], before: records[records.length - 2], note: notes[LAST_YEAR - 1] };
+  const last = { record: records[records.length - 1], before: records[records.length - 2], decided: decidedIn(records[records.length - 2], life.answers?.[LAST_YEAR - 1]), note: notes[LAST_YEAR - 1] };
   const reading = useLifeReading((local) => [`${LAST_YEAR}.`, ...happenedLines(local ? { ...last, names } : { ...last, note: undefined })], props.aloud);
   const ctx = contexts[future];
   const { futures } = sim.manifest;
@@ -134,7 +135,7 @@ export function EndScreen(props: ScreenProps) {
         </Part>
 
         <Part id="end-story" title="Your story">
-          <Story drawn={drawn} records={records} plans={life.plans} notes={notes} names={names} onYear={(y) => lookAt(simId, y)} />
+          <Story drawn={drawn} records={records} plans={life.plans} answers={life.answers} notes={notes} names={names} onYear={(y) => lookAt(simId, y)} />
         </Part>
 
         {client && (
@@ -188,10 +189,10 @@ const Part = ({ id, title, children }: { id: string; title: string; children: Re
   </section>
 );
 
-type StoryProps = Pick<ScreenProps, 'drawn'> & { records: YearRecord[]; plans: Life['plans']; notes: LifeSession['notes']; names: Names; onYear: (year: Year) => void };
+type StoryProps = Pick<ScreenProps, 'drawn'> & { records: YearRecord[]; plans: Life['plans']; answers: Life['answers']; notes: LifeSession['notes']; names: Names; onYear: (year: Year) => void };
 
 /** Year by year. Quiet years in a row are one line that opens into its years. */
-function Story({ drawn, records, plans = {}, notes, names, onYear }: StoryProps) {
+function Story({ drawn, records, plans = {}, answers = {}, notes, names, onYear }: StoryProps) {
   const crises = (year: Year) => drawn?.told[year - FIRST_YEAR].crises ?? [];
   /** What was chosen in a year stands in the record of the next one, with what became of it. */
   const chose = (year: Year) => toldOf(records[year - FIRST_YEAR + 1], records[year - FIRST_YEAR].view);
@@ -227,6 +228,7 @@ function Story({ drawn, records, plans = {}, notes, names, onYear }: StoryProps)
           })}
           {crises(year).map((c) => <p key={c.title}>{c.title}.</p>)}
           {mine.length > 0 && <p className="story-year__mine"><Did told={mine} lead="You chose: " /></p>}
+          {decidedIn(r, answers[year]).map((d) => <p key={d.key} className="story-year__mine">You decided {decidedWords(d)}.</p>)}
           {planned !== undefined && year < LAST_YEAR && <p className="story-year__mine">{planLine(planned)}</p>}
           {wrote && <p className="story-year__mine">You wrote: <q>{wrote}</q></p>}
         </div>

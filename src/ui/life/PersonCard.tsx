@@ -5,6 +5,7 @@ import { getSession, updateSession } from '../../life/session';
 import type { Names, PersonId, YearRecord } from '../../life/types';
 import { eur } from '../../life/words';
 import { WhereButton } from './Events';
+import { memoryWords } from './memoryWords';
 import { childrenRefs } from './meterRefs';
 import { childYears, euros, totalWords } from './moneyParts';
 import type { WhereAsked } from './Where';
@@ -34,6 +35,7 @@ export function PersonCard({ simId, id, records, names, onWhere }: Props) {
         person.pay !== undefined && person.pay >= 2.5 ? `Brings in about ${eur(person.pay)} a month` : undefined,
         illWords(person),
         helpWords(person)?.replace(/\.$/, ''),
+        ...memoryWords(id, records).map((m) => m.text),
       ]
     : [`Your ${roleOf(id)}`, goneWords(gone!)];
   const filled = person && assumedWords(person);

@@ -39,6 +39,8 @@ import { AreaChanges, Suggestions, type SuggestionsProps } from './Suggestions';
 import { WhyOfYear } from './Why';
 import { YearCard } from './YearCard';
 import { monthTable, planLine, whoYouAre } from './lifeWords';
+import { AskButtons, TurningPoint } from './TurningPoint';
+import { askLines, decidedIn, keptAnswers, stillOpen, tellAsk, toDecide } from './turningWords';
 import { yearNow, type Picked } from './yearNow';
 
 /** What 2026 says of the way on: short enough for the first card of a phone. */
@@ -83,7 +85,7 @@ const amount = (v: number) => `€${Math.abs(v).toLocaleString('en-GB')}`;
 const areaOf = (opened?: Opened): Area | undefined =>
   typeof opened !== 'object' ? undefined : 'area' in opened ? opened.area : 'person' in opened ? 'family' : undefined;
 const pageOf = (opened: Opened) =>
-  typeof opened === 'string' ? opened : 'area' in opened ? opened.area : 'person' in opened ? opened.person : opened.thing.id;
+  typeof opened === 'string' ? opened : 'area' in opened ? opened.area : 'person' in opened ? opened.person : 'ask' in opened ? opened.ask : opened.thing.id;
 
 export function YearScreen({ simId, sim, contexts, life, future, drawn, session, heading, client, records, without, opened, asking, show, only, aloud, onClose, onOpen, onPerson, onWhere, onCity, onAndIf, onInsets, onCover }: Props) {
   const ctx = contexts[future];
@@ -99,6 +101,9 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
   /** A recession or an energy crisis of a drawn world: told beside what happened to the reader. */
   const crises = drawn?.told[at].crises ?? [];
   const area = areaOf(opened);
+  const answers = life.answers?.[shown];
+  const ask = typeof opened === 'object' && 'ask' in opened ? record.asks?.find((a) => a.key === opened.ask) : undefined;
+  const decided = before && decidedIn(before, life.answers?.[before.view.year]);
 
   const side = useMedia(SIDE_QUERY);
   const [playing, setPlaying] = useState(false);
@@ -111,6 +116,11 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
     if (saveFailed || savedElsewhere) setFolded(false);
   }, [saveFailed, savedElsewhere]);
 
+  // So is what the year asks: the way to it stands on the open card.
+  useEffect(() => {
+    if (record.asks) setFolded(false);
+  }, [shown]);
+
   const news = record.events.length > 0;
   // On a phone the card of 2026 has room for who you are or for its news (a parent who needs help). You have just said who you are, so the
   // news goes first; the rest stands under "More about".
@@ -118,16 +128,17 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
   const reading = useLifeReading(
     (local) => {
       const read = local ? names : {};
+      if (ask) return [`${shown}.`, ...askLines(tellAsk(ask, record, ctx), read)];
       return [
         `${looking !== undefined ? 'Looking back. ' : ''}${shown}.`,
         ...(shown === FIRST_YEAR
           ? [...(who ? splitSentences(who) : []), ...happenedLines({ record, names: read }), HOW_IT_GOES]
-          : [...happenedLines({ record, before, note: local ? notes[shown - 1] : undefined, names: read }), ...crises.map((c) => `${c.title}.`)]),
+          : [...happenedLines({ record, before, decided, note: local ? notes[shown - 1] : undefined, names: read }), ...crises.map((c) => `${c.title}.`), ...(looking === undefined ? toDecide(record) : [])]),
       ];
     },
     aloud,
     // Only what is on the screen is read: the card, or everything about the year.
-    only.on || (opened !== undefined && opened !== 'year'),
+    only.on || (opened !== undefined && opened !== 'year' && !ask),
   );
   const whoRead = reading.speaking;
   // In 2026 the news stands between who you are and how it goes on.
@@ -135,7 +146,7 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
   const whoLines = who ? splitSentences(who).length : 0;
   const newsRead = after(whoLines);
   const saidRead = after(whoLines + happenedLines({ record, names: reading.local ? names : {} }).length);
-  const crisesRead = after(happenedLines({ record, before, note: reading.local ? notes[shown - 1] : undefined, names: reading.local ? names : {} }).length);
+  const crisesRead = after(happenedLines({ record, before, decided, note: reading.local ? notes[shown - 1] : undefined, names: reading.local ? names : {} }).length);
   const stillReading = reading.busy;
 
   /** One year on, with this year's choice. Says whether something in the new year turns the life. */
@@ -222,6 +233,8 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
     onClose();
     afterwards.current = () => {
       if (was === 'year') return (more.current ?? heading.current)?.focus({ preventScroll: true });
+      const decision = typeof was === 'object' && 'ask' in was && document.querySelector<HTMLElement>(`.yearcard [data-ask="${was.ask}"]`);
+      if (decision) return decision.focus({ preventScroll: true });
       opener?.focus({ preventScroll: true });
       if (opener && document.activeElement === opener) return;
       // Tapped on the picture itself, or gone since: its area takes the focus, or else the year.
@@ -277,7 +290,7 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
     lookAt(simId, shown + 1);
   };
 
-  const what = news ? [...record.events.map((e) => [namesOf(e.who, names), e.text].filter(Boolean).join(': ')), ...crises.map((c) => `${c.title}.`)].join(' ') : shown === FIRST_YEAR ? 'Nothing has happened yet.' : '';
+  const what = news ? [...record.events.map((e) => [namesOf(e.who, names), e.text].filter(Boolean).join(': ')), ...crises.map((c) => `${c.title}.`), ...(looking === undefined ? toDecide(record) : [])].join(' ') : shown === FIRST_YEAR ? 'Nothing has happened yet.' : '';
   const title = shown === FIRST_YEAR ? 'This is you' : 'What happened';
   // Shown as the month of the Money panel has it.
   const { left } = view.money;
@@ -293,9 +306,10 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
           {year === FIRST_YEAR && Object.keys(choices).length + Object.keys(notes).length + Object.keys(life.plans ?? {}).length > 0 && (
             <p>Your changes from before come along. Each one waits for its year, and you can still change it then.</p>
           )}
+          {year === FIRST_YEAR && Object.keys(life.answers ?? {}).length > 0 && <p>Your answers come along too. Each one counts only if the same year asks the same again.</p>}
         </>
       ) : (
-        <Events record={record} before={before} note={notes[shown - 1]} onWhere={inPanel ? onWhere : undefined} names={names} typedAloud={reading.local} speaking={reading.speaking} />
+        <Events record={record} before={before} decided={decided} note={notes[shown - 1]} onWhere={inPanel ? onWhere : undefined} names={names} typedAloud={reading.local} speaking={reading.speaking} />
       )}
       {crises.length > 0 && (
         <ul className="events__list year__crises" role="list" aria-label="In this world">
@@ -343,6 +357,8 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
   const toChosen = picked.length > 0 && (
     <ChosenButton picked={picked} year={shown} open={opened === 'chosen'} onClick={() => (opened === 'chosen' ? close() : onOpen('chosen'))} />
   );
+  const toAsks = record.asks && <AskButtons record={record} answers={answers} past={looking !== undefined} onAsk={(key) => onOpen({ ask: key })} />;
+  const undecided = looking === undefined ? stillOpen(record, answers) : '';
   const tapped = onMap(opened);
   return (
     <>
@@ -392,7 +408,7 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
       <div className="game__over" ref={over}>
         {!only.on && !isOpen && (
           <YearCard ref={more} year={shown} title={shown === FIRST_YEAR ? title : `${title} in ${shown}`} folded={folded} onFold={setFolded}
-            onMore={() => onOpen('year')} onTaken={setCard} speaking={reading.speaking} tools={<ReadAloud reading={reading} />} why={<WhyOfYear record={record} onWhere={onWhere} />}>
+            onMore={() => onOpen('year')} onTaken={setCard} speaking={reading.speaking} tools={<ReadAloud reading={reading} />} why={<WhyOfYear record={record} onWhere={onWhere} />} asks={toAsks}>
             <NumbersChanged simId={simId} />
             {happened(false)}
             <SaveTrouble simId={simId} />
@@ -407,6 +423,7 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
                   <NumbersChanged simId={simId} />
                   <ReadAloud reading={reading} />
                   {happened(true)}
+                  {toAsks}
                 </section>
                 <section aria-labelledby="year-matters">
                   <h2 className="game__h2" id="year-matters">What matters to you</h2>
@@ -428,6 +445,9 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
                     : `This is ${world}.`} A possible life, not a prediction or advice. <Link to={`/sim/${simId}/about`}>How this works</Link>
                 </p>
               </>
+            ) : ask ? (
+              <TurningPoint key={ask.key} simId={simId} ask={ask} record={record} answers={answers} ctx={ctx} names={names} past={looking !== undefined} onWhere={onWhere} onAsk={(key) => onOpen({ ask: key })}
+                tools={<ReadAloud reading={reading} />} speaking={reading.speaking} typedAloud={reading.local} />
             ) : opened === 'chosen' ? (
               changes((of) => <Chosen of={of} />)
             ) : tapped ? (
@@ -456,8 +476,9 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
             </>
           ) : (
             <>
+              {undecided && <p className="areabar__open" id="still-open">{undecided}</p>}
               {side && toChosen}
-              <button type="button" className="game__go" onClick={() => {
+              <button type="button" className="game__go" aria-describedby={undecided ? 'still-open' : undefined} onClick={() => {
                 setPlaying(false);
                 setStopped(undefined);
                 goOn();
@@ -465,7 +486,7 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
                 Next year
               </button>
               {!side && toChosen}
-              <button type="button" className="game__other game__play" data-playing={playing || undefined} onClick={playing ? pause : play}>
+              <button type="button" className="game__other game__play" data-playing={playing || undefined} aria-describedby={undecided ? 'still-open' : undefined} onClick={playing ? pause : play}>
                 {playing ? 'Pause' : 'Play'}
               </button>
             </>
@@ -475,7 +496,7 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
 
       {asked && (
         <AskSheet what={`Start again from ${shown}`} onGo={startAgain} onClose={() => setAsked(false)}>
-          <Again simId={simId} year={shown} until={year} choices={choices} plans={life.plans} notes={notes} views={(y) => records[Math.min(y, year) - FIRST_YEAR].view} />
+          <Again simId={simId} year={shown} until={year} choices={choices} plans={life.plans} answers={life.answers} notes={notes} views={(y) => records[Math.min(y, year) - FIRST_YEAR].view} />
         </AskSheet>
       )}
     </>
@@ -540,14 +561,15 @@ type AgainProps = {
   until: Year;
   choices: Choices;
   plans: Life['plans'];
+  answers: Life['answers'];
   notes: Partial<Record<Year, string>>;
   /** The life in a year, or, for a year still to come, as it is now. */
   views: (y: Year) => LifeView;
 };
 
 /** What is lost by starting again: all that was chosen or written from that year on. */
-function Again({ simId, year, until, choices, plans = {}, notes, views }: AgainProps) {
-  const lost = YEARS.filter((y) => y >= year && (choices[y] || plans[y] !== undefined || notes[y]));
+function Again({ simId, year, until, choices, plans = {}, answers = {}, notes, views }: AgainProps) {
+  const lost = YEARS.filter((y) => y >= year && (choices[y] || plans[y] !== undefined || answers[y] || notes[y]));
   return (
     <>
       <p>Everything after {year} is lived again. The luck of this life stays the same.</p>
@@ -559,7 +581,7 @@ function Again({ simId, year, until, choices, plans = {}, notes, views }: AgainP
           <ul>
             {lost.map((y) => (
               <li key={y}>
-                {y}: {[...chosenIn(choices, y).map((id) => actionTitle(id, views(y))), plans[y] !== undefined && planLine(plans[y]!).slice(0, -1), notes[y] && `“${notes[y]}”`].filter(Boolean).join(', ')}
+                {y}: {[...chosenIn(choices, y).map((id) => actionTitle(id, views(y))), plans[y] !== undefined && planLine(plans[y]!).slice(0, -1), ...keptAnswers(answers[y], views(y)).map((d) => `decided ${d}`), notes[y] && `“${notes[y]}”`].filter(Boolean).join(', ')}
                 {y > until && ' (still waiting for its year)'}
               </li>
             ))}
