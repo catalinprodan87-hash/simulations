@@ -96,6 +96,10 @@ button.turn__title .turn__mark {
   padding-bottom: 10px;
 }
 
+.game .turn__words p:first-child {
+  margin-top: 0;
+}
+
 .turn__words p + p {
   margin-top: 4px;
 }

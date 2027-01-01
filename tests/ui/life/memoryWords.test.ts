@@ -28,7 +28,9 @@ describe('the two of you', () => {
   it('says who sees someone else: the partner whom the reader found out about, or the reader', () => {
     expect(said('partner1', [{}, { outside: 'yes' }], { 2027: [event('partnerMetSomeone', 'partner1')] })).toEqual(['Your partner sees someone else, since 2027']);
     expect(said('partner1', [{}, { outside: 'yes' }])).toEqual(['You see someone else, since 2027']);
-    expect(said('partner1', [{}, { outside: 'yes' }, { outside: 'no' }])).toEqual(['There is nobody else any more, since 2028']);
+    expect(said('partner1', [{}, { outside: 'yes' }, { outside: 'no' }])).toEqual(['You no longer see someone else, since 2028']);
+    expect(said('partner1', [{}, { outside: 'yes' }, { outside: 'no' }], { 2027: [event('partnerMetSomeone', 'partner1')] })).toEqual(['Your partner no longer sees someone else, since 2028']);
+    expect(said('partner1', [{ outside: 'no' }])).toEqual([]);
   });
   it('says a wedding and the years together on the card, not in the list', () => {
     const all = memoryWords('partner1', years('partner1', [{ married: 'no', years: 0 }, { married: 'yes', years: 1 }]));

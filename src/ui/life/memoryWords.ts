@@ -36,12 +36,13 @@ export function memoryWords(id: PersonId, records: readonly YearRecord[]): Remem
       const year = held('closeness');
       say(`You and your partner get on well${year === undefined ? '' : ` again, since ${year}`}`);
     }
-    if (outside === 'yes') {
-      const year = held('outside');
-      const theirs = records.some((r) => r.view.year === year && r.events.some((e) => e.moment === 'partnerMetSomeone'));
-      say(`${theirs ? 'Your partner sees' : 'You see'} someone else${sinceWords(year)}`);
+    if (outside) {
+      // Whose it is, or was, shows in the last year in which it began: the reader found out about their partner, or chose it.
+      const began = records.filter((r, i) => of(r).outside === 'yes' && (i === 0 || of(records[i - 1]).outside !== 'yes')).pop();
+      const theirs = began?.events.some((e) => e.moment === 'partnerMetSomeone');
+      if (outside === 'yes') say(`${theirs ? 'Your partner sees' : 'You see'} someone else${sinceWords(held('outside'))}`);
+      else if (began) say(`${theirs ? 'Your partner no longer sees' : 'You no longer see'} someone else${sinceWords(held('outside'))}`);
     }
-    if (outside === 'no' && held('outside') !== undefined) say(`There is nobody else any more${sinceWords(held('outside'))}`);
     if (married) say(married === 'yes' ? `You are married${sinceWords(held('married'))}` : 'You live together unmarried', false);
     if (years !== undefined) say(years < 1 ? 'You have lived together for less than a year' : `You have lived together for ${years} ${years === 1 ? 'year' : 'years'}`, false);
     return out;

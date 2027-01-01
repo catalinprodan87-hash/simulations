@@ -3,6 +3,9 @@ import { CHANCES, FACTORS, oddsId, type Chance } from '../../../src/life/factors
 import { MOMENTS, type MomentId } from '../../../src/life/moments';
 import type { Ask, LifeView, Person, YearRecord } from '../../../src/life/types';
 import { FOUND, answerIn, answerWhere, askLines, askTitle, decidedIn, keptAnswers, knownOf, stillOpen, takes, tellAsk, toDecide, withoutAnswer } from '../../../src/ui/life/turningWords';
+import { anyone } from '../../life/anyone';
+import { liveTo } from '../../../src/life/engine';
+import { memoryWords, moodWords } from '../../../src/ui/life/memoryWords';
 import { realContext } from './realNumbers';
 
 const ctx = realContext();
@@ -95,3 +98,27 @@ describe('an answer', () => {
     expect(lines).toContain('Not possible: Its places go by the marks.');
   });
 });
+
+it('over many lives with the numbers of the app, every sentence is whole, and no year asks more than two things', () => {
+  const said = new Set<string>();
+  let asked = 0;
+  for (let k = 0; k < 250; k++) {
+    const records = liveTo({ character: anyone(`w${k}`), seed: `w${k}` }, ctx, {}, 2040);
+    records.forEach((r, i) => {
+      const so = records.slice(0, i + 1);
+      for (const p of r.view.people) for (const m of memoryWords(p.id, so)) said.add(m.text);
+      const mood = moodWords(so);
+      if (mood) said.add(mood.text);
+      for (const ask of r.asks ?? []) {
+        asked++;
+        expect(tellAsk(ask, r, ctx).event, `${ask.key} in ${r.view.year}`).toBeDefined();
+        for (const line of askLines(tellAsk(ask, r, ctx))) said.add(line);
+      }
+      if (r.asks) said.add(stillOpen(r, undefined));
+      expect(r.asks?.length ?? 0).toBeLessThan(3);
+    });
+  }
+  expect(asked).toBeGreaterThan(50);
+  for (const text of said) expect(text).toMatch(/^[A-Z][^{}]*$/);
+  for (const text of said) expect(text).not.toMatch(/undefined|NaN|  |\.\.|suicid|self-harm/i);
+}, 20_000);
