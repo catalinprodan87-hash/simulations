@@ -22,7 +22,7 @@ import { averageGrowth, experience, experienceId, luckyKind, payGrowth, payIn } 
 import { HABITS, benefitFor, freeHours, learn, moneyOf, ownIncome, owns, partnerIncome, partnerPensionFor, payLoan, pensionFor, priceIn, rentIn, savedIds, savingsAfter, spareOf, usedFree, worked } from './money';
 import { askAndTell, leaves, marries, rememberChildren, rememberStart, rememberYou, takeAnswers, weddingId } from './memory';
 import { decideCare, endUnpaidCare, growUp, parentsAge } from './people';
-import { PARENTS, byGender, childrenAtHome, coupleAge, helped, homeWasParents, luckFor, motherAge, paidFor, retireAge, usualPartnerAge, waitsForCare, yearOf, type Events, type Grown, type Kid, type Run, type Say, type State } from './state';
+import { NOTHING_KNOWN, PARENTS, byGender, childrenAtHome, coupleAge, helped, homeWasParents, luckFor, motherAge, paidFor, retireAge, usualPartnerAge, waitsForCare, yearOf, type Events, type Grown, type Kid, type Run, type Say, type State } from './state';
 import { because, newTrail } from './why';
 
 const partnerOf = (s: State): PersonId => `partner${s.partnerN}`;
@@ -294,8 +294,8 @@ function findWork(run: Run, s: State, another: boolean, sameYear: boolean, month
 function partnerWork(run: Run, s: State, year: number, say: Say | undefined): number {
   const { d } = run;
   const { i } = s;
-  const seeks = numbers(findId(partnerSeeks(s)), ...(s.partnerAge >= 50 ? (['jobFind.over50'] as const) : []));
-  const refs = [...numbers('jobLoss.base', s.partnerOut ? findId(partnerSeeks(s)) : 'jobFind.year'), ...city('unemployment')];
+  const seeks = say ? numbers(findId(partnerSeeks(s)), ...(s.partnerAge >= 50 ? (['jobFind.over50'] as const) : [])) : [];
+  const refs = say ? [...numbers('jobLoss.base', s.partnerOut ? findId(partnerSeeks(s)) : 'jobFind.year'), ...city('unemployment')] : [];
   const change = () => {
     s.partnerPay *= Math.max(0, 1 + quantile(run.ctx.numbers['jobFind.payChange'], d('partnerFindPay', i)) / 100);
   };
@@ -362,24 +362,29 @@ function settle(run: Run, s: State, surplus: number, income: number, basics: num
   }
   const hadSavings = s.savings > 0;
   s.savings = after.savings;
-  const refs = numbers('cost.adult', ...savedIds(s.plan), 'cost.leastShare', 'loan.maxShare', 'loan.debtLimit', 'loan.debtRate');
   // Amounts under €5 are not worth a sentence. Help that goes on is told in the year in which it begins.
   const given = after.fromFamily >= 5;
-  if (given && !s.givenTo) say?.('debt', false, `Over the last year ${hadSavings ? 'your savings did not last' : 'what came in was not enough'}, and family or friends gave you about ${eur(after.fromFamily)}.`, numbers('support.given'));
-  s.givenTo = given;
   const short = after.short >= 60;
   const owing = s.savings < -5;
+  if (say) tellMoney(s, after, { given, short, owing, hadSavings }, basics, say);
+  s.givenTo = given;
+  s.owing = owing;
+  s.short = short;
+}
+
+/** What the year's money came to, where it is news. The 100 lives tell nothing. */
+function tellMoney(s: State, after: ReturnType<typeof savingsAfter>, { given, short, owing, hadSavings }: Record<'given' | 'short' | 'owing' | 'hadSavings', boolean>, basics: number, say: Say): void {
+  const refs = numbers('cost.adult', ...savedIds(s.plan), 'cost.leastShare', 'loan.maxShare', 'loan.debtLimit', 'loan.debtRate');
+  if (given && !s.givenTo) say('debt', false, `Over the last year ${hadSavings ? 'your savings did not last' : 'what came in was not enough'}, and family or friends gave you about ${eur(after.fromFamily)}.`, numbers('support.given'));
   if (short && !s.short) {
     // When more is missing than the basic costs, bills stay unpaid too: the money left each month shows by how much.
     const less = after.short > basics + 60 ? `nothing was left for basic costs${basics >= 60 ? ` of about ${eur(basics / 12)} a month` : ''}` : `you lived on about ${eur(after.short / 12)} a month less than basic costs`;
-    say?.('debt', true, `Over the last year ${hadSavings ? 'your savings ran out' : 'what came in was not enough'}: ${less}${owing && !s.owing ? `, and you now owe about ${eur(s.savings)}` : ''}.`, refs);
+    say('debt', true, `Over the last year ${hadSavings ? 'your savings ran out' : 'what came in was not enough'}: ${less}${owing && !s.owing ? `, and you now owe about ${eur(s.savings)}` : ''}.`, refs);
   } else if (owing && !s.owing) {
-    say?.('debt', true, `${hadSavings ? 'Over the last year your savings ran out, and you' : 'You'} now owe about ${eur(s.savings)}.`, refs);
+    say('debt', true, `${hadSavings ? 'Over the last year your savings ran out, and you' : 'You'} now owe about ${eur(s.savings)}.`, refs);
   } else if (!owing && s.owing) {
-    say?.('debt', true, 'You have paid back what you owed.', refs);
+    say('debt', true, 'You have paid back what you owed.', refs);
   }
-  s.owing = owing;
-  s.short = short;
 }
 
 /** What nobody knows of a new partner: a partner who leaves takes their answers along. */
@@ -419,7 +424,7 @@ function haveChild(run: Run, s: State) {
   if (s.status !== 'retired' && !s.stopped && s.status !== 'student') s.pay *= byGender(run.c.gender, woman, man);
   if (!s.partnerRetired && !s.partnerStopped) s.partnerPay *= byGender(run.c.gender, man, woman);
   s.children++;
-  s.kids = [...s.kids, { n: s.children, born: s.i, age: 0, ours: true, ex: 0, owed: false, there: false, two: true, theirs: s.partnerEducation, school: undefined }];
+  s.kids = [...s.kids, { n: s.children, born: s.i, age: 0, ours: true, ex: 0, owed: false, there: false, two: true, theirs: s.partnerEducation, ...NOTHING_KNOWN }];
   s.childBorn = true;
 }
 

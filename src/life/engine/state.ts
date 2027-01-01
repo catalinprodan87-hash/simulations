@@ -53,6 +53,12 @@ export type KidMemory = { [F in Exclude<Remembered, 'closeness' | 'outside' | 'm
   beliefs?: Beliefs; track?: LevelOf<'track'>; chooses?: boolean; wants?: boolean; expects?: boolean; left?: { luck: number }; loved?: boolean; baby?: { born: number; home: boolean }; lost?: boolean; schoolLived?: boolean;
 };
 
+/** What nobody knows yet. Every child has all the same fields from the start: copying them is then a few times as fast, and the 100 lives do it all the time. */
+export const NOTHING_KNOWN: KidMemory = {
+  school: undefined, near: undefined, company: undefined, skips: undefined, bullied: undefined, drugs: undefined, beliefs: undefined, track: undefined, chooses: undefined, wants: undefined, expects: undefined,
+  left: undefined, loved: undefined, baby: undefined, lost: undefined, schoolLived: undefined,
+};
+
 /**
  * A child under 19. `n`: the number in their id. `born`: the year (index) in which they entered this life, 0 for the children of 2026.
  * `ex`: pay of the other parent when they live apart and pay maintenance for this child, else 0. `owed`: the reader pays it for them.
@@ -340,11 +346,13 @@ export function newRun(c: Character, ctx: LifeContext, seed: string, ordinary: b
   };
   if (!path) return run;
   const inWorld = (w: CityWorld): Run => ({ ...run, ctx: { ...ctx, world: w }, w, path });
-  return { ...inWorld(worldOf(ctx, path)), soon: inWorld(soonOf(ctx, path)) };
+  // Most of the 100 lives never ask for the coming year before it comes.
+  let soon: Run | undefined;
+  return { ...inWorld(worldOf(ctx, path)), get soon() { return (soon ??= inWorld(soonOf(ctx, path))); } };
 }
 
 /** The run to ask for a chance of the coming year that is shown before that year comes. A year itself is lived with the run as it is. */
-export const beforehand = (run: Run, s: Pick<State, 'i'>): Run => (run.soon && s.i < LAST ? run.soon : run);
+export const beforehand = (run: Run, s: Pick<State, 'i'>): Run => ((s.i < LAST && run.soon) || run);
 
 /** The value for a woman, a man, or the average of the two for another gender. */
 export const byGender = (g: Gender, woman: number, man: number) => (g === 'woman' ? woman : g === 'man' ? man : (woman + man) / 2);

@@ -1,6 +1,6 @@
 /* How likely the things nobody chooses are, for this person in the year from i to i + 1. All are shares from 0 to 1. */
 import type { LifeNumberId } from '../numbers';
-import type { Education, LevelOf, Start } from '../factors';
+import { EDUCATIONS, type Education, type LevelOf, type Start } from '../factors';
 import { chanceOf, type Known } from '../odds';
 import { WORK_KINDS, type Gender, type LifeContext, type WorkKind } from '../types';
 import { city, numbers } from '../words';
@@ -398,11 +398,13 @@ export function studyChance(run: Run, parents: ParentsSchooling, school: LevelOf
 export type Studying = { track?: LevelOf<'track'>; unsure?: readonly Unsure[]; baby?: boolean; stayed?: number; /** How they do at school is no longer what the reader told. */ schoolLived?: boolean };
 /** The share of pupils who have left school after so many of those years. */
 export const leftBy = (run: Run, years: number): number => 1 - (1 - (run.n('moment.wantsToQuit') * run.n('moment.quits')) / 10_000) ** years;
-/** The same schooling as the odds take it: see `Known.ofTwo`. */
+/** The same schooling as the odds take it: see `Known.ofTwo`. One object for each, as the 100 lives ask for it for every child in every year. */
 export function schoolingOf({ own, other, two }: ParentsSchooling): Known {
+  const key = (own === undefined ? 0 : 1 + EDUCATIONS.indexOf(own)) + 4 * ((other === undefined ? 0 : 1 + EDUCATIONS.indexOf(other)) + 4 * +two);
   const education = higherOf(own, other);
-  return !two || (own !== undefined && other !== undefined) ? { age: PARENT_AGE, education, ...(two ? { ofTwo: true } : {}) } : { age: PARENT_AGE, ofTwo: education ?? true };
+  return (schoolings[key] ??= !two ? { age: PARENT_AGE, education } : own !== undefined && other !== undefined ? { age: PARENT_AGE, education, ofTwo: true } : { age: PARENT_AGE, ofTwo: education ?? true });
 }
+const schoolings: Known[] = [];
 
 const womanBand = (age: number) => (age < 30 ? 'under30' : age < 35 ? '30to34' : age < 40 ? '35to39' : '40to44');
 export const conceiveId = (age: number): LifeNumberId => `conceive.${womanBand(age)}`;

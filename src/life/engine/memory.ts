@@ -17,7 +17,7 @@ import { chanceOf, factorOf, kindsIn, mostOf, shareIn, type Known } from '../odd
 import type { Ask, Character, LifeContext, PersonId, Ref, Why } from '../types';
 import { numbers } from '../words';
 import { schoolingOf, separationId } from './chances';
-import { LAST, coupleAge, type Beliefs, type Events, type Kid, type Run, type State } from './state';
+import { LAST, coupleAge, type Beliefs, type Events, type Kid, type KidMemory, type Run, type State } from './state';
 import { because, newTrail, ofReader, schooling, unsureOf, usually, withBeliefs, type Origin, type Trail, type Unsure } from './why';
 
 const MOST = 0.98;
@@ -52,6 +52,7 @@ const CHAINS = Object.fromEntries(
 ) as Record<Remembered, Chain>;
 
 const OF_CHILD = ['school', 'near', 'company', 'skips', 'bullied', 'drugs'] as const;
+const CHILD_CHAINS = OF_CHILD.map((what) => CHAINS[what]);
 /** Whoever has left school has none of it any more. */
 const AT_SCHOOL: readonly Remembered[] = ['school', 'skips', 'bullied'];
 /** The youngest age at which anything of a child is remembered. */
@@ -63,8 +64,10 @@ const inAges = ({ ages }: Chain, age: number) => ages === undefined || (age >= a
 /* ---------------------------------------------------------------- how often a step is taken */
 
 /** `shares`: how many people are in each level. `down[year][k]`: how often someone of whom nothing else is known takes the step from level k, in each year since this life began to remember it. `up[l]`: how often someone leaves level l. */
-type Flows = { shares: number[]; down: number[][]; up: number[]; /** What has been worked out for a year, a step and what is known: 100 lives ask for the same again and again. */ kept: number[][] };
-const flows = new WeakMap<LifeContext['numbers'], Flows[]>();
+type Flows = { shares: number[]; down: number[][]; /** The most that `down` can be for anybody, whatever is known of them. */ most: number[][]; up: number[]; /** What is known, for each year and step. */ kept: number[][] };
+/** Of one group, worked out once: the flows by `more` and by what is remembered, and the chances of the two moments that have a rate of their own. */
+type FlowsOfGroup = { flows: Flows[][]; quit: number[]; teenParent: number[] };
+const flows = new WeakMap<LifeContext['numbers'], FlowsOfGroup[]>();
 /** The age that parts the two published rates of separating. */
 const OLDER = 40;
 const isRemembered = (f: Factor): f is Remembered => (REMEMBERED as readonly Factor[]).includes(f);
@@ -75,14 +78,24 @@ const isRemembered = (f: Factor): f is Remembered => (REMEMBERED as readonly Fac
  * group. `more`: what else the steps go by. Of a couple: 1 where the separation rate of older couples is theirs. Of the reader's mood: 1
  * where they told whether they are lonely. Of a child: for how many years nothing of what comes only with the teens is remembered yet.
  */
-function flowsOf(run: Run, chain: Chain, group: Known, more = 0): Flows {
-  const { numbers: all } = run.ctx;
-  const { age, education, ofTwo } = group;
-  let kept = flows.get(all);
-  if (!kept) flows.set(all, (kept = []));
-  const two = ofTwo === undefined ? 0 : ofTwo === true ? 1 : 2 + EDUCATIONS.indexOf(ofTwo);
-  const key = chain.at + 9 * ((age < 35 ? 0 : age < 55 ? 1 : 2) + 3 * ((education === undefined ? 0 : 1 + EDUCATIONS.indexOf(education)) + 4 * (two + 5 * more)));
-  return (kept[key] ??= workedOut(run, chain, group, more));
+const flowsOf = (run: Run, chain: Chain, group: Known, more = 0): Flows => flowIn(groupFlows(run, group), run, chain, group, more);
+const flowIn = (of: FlowsOfGroup, run: Run, chain: Chain, group: Known, more: number): Flows => ((of.flows[more] ??= [])[chain.at] ??= workedOut(run, chain, group, more));
+function groupFlows(run: Run, { age, education, ofTwo }: Known): FlowsOfGroup {
+  let kept = flows.get(run.ctx.numbers);
+  if (!kept) flows.set(run.ctx.numbers, (kept = []));
+  return (kept[(age < 35 ? 0 : age < 55 ? 1 : 2) + 3 * ((education === undefined ? 0 : 1 + EDUCATIONS.indexOf(education)) + 4 * twoOf(ofTwo))] ??= { flows: [], quit: [], teenParent: [] });
+}
+const twoOf = (ofTwo: Known['ofTwo']) => (ofTwo === undefined ? 0 : ofTwo === true ? 1 : 2 + EDUCATIONS.indexOf(ofTwo));
+
+const BEHIND = Object.fromEntries(Object.entries(CHANCES).map(([chance, { factors }]) => [chance, factors.map((factor: Factor) => ({ factor, levels: FACTORS[factor].levels as readonly string[] }))])) as Record<Chance, { factor: Factor; levels: readonly string[] }[]>;
+/** `chanceOf`, with what has been worked out kept in `kept`, which is for one age band, chance and rate: 100 lives ask for the same again and again. */
+function chanceFor(run: Run, chance: Chance, known: Known, usual: number, kept: number[]): number {
+  let key = twoOf(known.ofTwo);
+  for (const { factor, levels } of BEHIND[chance]) {
+    const level = known[factor];
+    key = 5 * key + (level === undefined ? 0 : 1 + levels.indexOf(level));
+  }
+  return (kept[key] ??= chanceOf(run.ctx.numbers, chance, known, usual, MOST));
 }
 
 function workedOut(run: Run, chain: Chain, group: Known, more: number): Flows {
@@ -104,7 +117,7 @@ function workedOut(run: Run, chain: Chain, group: Known, more: number): Flows {
     // What never ends does not begin either, or in the end everybody would be in it.
     return left[k] <= 0 || ends[k + 1] <= 0 ? 0 : Math.max(0, Math.min(1, (before + left[k + 1] * ends[k + 1] - should) / left[k]));
   });
-  if (!main) return { shares: ofGroup, down: [begins], up: ends, kept: [] };
+  if (!main) return { shares: ofGroup, down: [begins], most: [begins], up: ends, kept: [] };
   // How fast what stands behind the chance changes itself, as far as this life remembers it.
   const speeds = behind.filter(isRemembered).map((f) => Math.min(1, run.n(CHAINS[f].up[1]!.ends) / 100 / Math.max(0.01, shareIn(all, f, bare(group))[0])));
   const anew = speeds.length > 0 ? speeds.reduce((a, b) => a + b, 0) / speeds.length : 0;
@@ -118,7 +131,9 @@ function workedOut(run: Run, chain: Chain, group: Known, more: number): Flows {
   const first = chain.ages && more > 0 ? alike(kinds, behind, (f) => !silent(f) && !late(f)) : undefined;
   const people = [...new Map(known.map((k, n) => [k, { share: k.share, factor: k.factor, young: first ? first[n].factor : k.factor, like: lasting[n] }])).values()];
   const means = meansOfOthers(people, shares, begins.map((b, k) => (down[k].chance === main ? b : 0)), ends, anew, chain.ages ? more : 0);
-  return { shares: ofGroup, down: means.map((mean) => begins.map((b, k) => (down[k].chance === main ? b / mean[k] : b))), up: ends, kept: [] };
+  const usual = means.map((mean) => begins.map((b, k) => (down[k].chance === main ? b / mean[k] : b)));
+  const most = usual.map((by) => by.map((b, k) => (down[k].chance ? b * mostOf(all, down[k].chance, group) * A_HAIR : b)));
+  return { shares: ofGroup, down: usual, most, up: ends, kept: [] };
 }
 
 /** Of every kind the group of those who are the same in these factors: how common it is, and its average factor. */
@@ -186,17 +201,18 @@ const unsureIn = (chance: Chance, { beliefs, home }: Pick<Whose, 'beliefs' | 'ho
 const bare = ({ age, ofTwo }: Known): Known => ({ age, ...(ofTwo === undefined ? {} : { ofTwo: true }) });
 const tellsSchooling = ({ education, ofTwo }: Known) => education !== undefined || typeof ofTwo === 'string';
 
-const yearOfMemory = ({ down }: Flows, { i, since }: Whose): number => Math.min(down.length - 1, i - since);
+const yearOfMemory = ({ down }: Flows, { i, since }: Pick<Whose, 'i' | 'since'>): number => Math.min(down.length - 1, i - since);
+/** Most luck is far from both ends, for anybody at all: then nothing happens, and nothing else needs to be worked out. */
+function isQuiet(flow: Flows, top: number, u: number, years: number, level: number): boolean {
+  return u >= flow.up[level] && (level === top || 1 - u > flow.most[Math.min(flow.most.length - 1, years)][level]);
+}
 /** How likely the step down from level k is for someone of whom this is known. */
 function falling(run: Run, chain: Chain, k: number, who: Whose, known: Known): number {
   const { chance } = chain.down[k];
   const flow = flowsOf(run, chain, tellsSchooling(known) ? who.group : bare(who.group), who.more);
   const year = yearOfMemory(flow, who);
   const usual = flow.down[year][k];
-  if (chance === undefined || usual === 0) return usual;
-  let key = known.ofTwo === undefined ? 0 : known.ofTwo === true ? 1 : 2 + EDUCATIONS.indexOf(known.ofTwo);
-  for (const f of CHANCES[chance].factors as readonly Factor[]) key = 4 * key + (known[f] === undefined ? 0 : 1 + (FACTORS[f].levels as readonly string[]).indexOf(known[f]));
-  return ((flow.kept[2 * year + k] ??= [])[key] ??= chanceOf(run.ctx.numbers, chance, known, usual, MOST));
+  return chance === undefined || usual === 0 ? usual : chanceFor(run, chance, known, usual, (flow.kept[2 * year + k] ??= []));
 }
 /** The same for this person, over what is only believed of them. */
 function fallsFor(run: Run, chain: Chain, k: number, who: Whose): number {
@@ -223,12 +239,8 @@ function move(run: Run, chain: Chain, key: string, i: number, held: Held, who: W
   if (level !== undefined) {
     const up = level === 0 ? 0 : rising(run, chain, level, who, answer);
     if (u < up) return { level: level - 1, from: level, moment: chain.up[level]!.moment, ...(tells ? { why: whyUp(run, chain, level, who, answer) } : {}) };
-    const usual = level === top ? 0 : flow.down[yearOfMemory(flow, who)][level];
-    if (usual === 0) return { level };
-    // Most luck is too low for anybody at all: then nothing needs to be calculated.
-    const { chance } = chain.down[level];
-    if (chance && 1 - u > part * usual * mostOf(run.ctx.numbers, chance, who.known) * A_HAIR) return { level };
-    if (u < 1 - Math.min(1 - up, part * fallsFor(run, chain, level, who))) return { level };
+    const most = level === top ? 0 : part * flow.most[yearOfMemory(flow, who)][level];
+    if (most === 0 || 1 - u > most || u < 1 - Math.min(1 - up, part * fallsFor(run, chain, level, who))) return { level };
     return { level: level + 1, from: level, moment: chain.down[level].moment, ...(tells ? { why: whyDown(run, chain, [level], who, held, part) } : {}) };
   }
   if (flow.up.every((e) => e === 0)) return held;
@@ -347,6 +359,8 @@ const partnersDoing = (run: Run, i: number) => run.d('outsideWho', i) < 0.5;
 
 /** Of the 100 lives: what the reader does not know is drawn, as often as their life believes it. */
 function settle(run: Run, s: State): void {
+  const couple = !s.partner || (s.closeness !== undefined && s.married !== undefined && (s.outside !== undefined || leavesOut(run.c, CHAINS.outside.topic)));
+  if (couple && (s.mood !== undefined || leavesOut(run.c, CHAINS.mood.topic)) && !s.kids.some(unknownYet) && !s.away.some(unknownYet)) return;
   const draw = (chain: Chain, key: string, belief: readonly number[] | undefined, group: Known, more = 0) => {
     let u = run.d(key, s.i);
     return chain.levels[Math.max(0, (belief ?? flowsOf(run, chain, group, more).shares).findIndex((p) => (u -= p) < 0))] as never;
@@ -364,20 +378,23 @@ function settle(run: Run, s: State): void {
   }
   if (!leavesOut(run.c, CHAINS.mood.topic)) s.mood ??= draw(CHAINS.mood, 'moodNow', s.beliefs?.mood, you, +(run.c.start?.lonely !== undefined));
   s.beliefs = undefined;
-  // After the first year all of it is known, but for what comes with the age.
-  const unknown = (k: Kid) => OF_CHILD.some((what) => k[what] === undefined && inAges(CHAINS[what], k.age));
   const ofChild = (k: Kid): Kid => {
-    if (k.age < FIRST_AGE || !unknown(k)) return k;
     const next: Kid = { ...k, beliefs: undefined };
     for (const what of OF_CHILD) {
       const chain = CHAINS[what];
-      if (k[what] !== undefined || !inAges(chain, k.age) || (k.left && AT_SCHOOL.includes(what)) || leavesOut(run.c, chain.topic)) continue;
+      if (k[what] !== undefined || !inAges(chain, k.age) || what === 'drugs' || leavesOut(run.c, chain.topic)) continue;
       next[what] = draw(chain, childKey(k.n, `${what}Now`), k.beliefs?.[what], schoolingOf({ own: s.education, other: k.theirs, two: k.two }));
     }
     return next;
   };
-  if (s.kids.length > 0) s.kids = s.kids.map(ofChild);
-  if (s.away.length > 0) s.away = s.away.map(ofChild);
+  if (s.kids.some(unknownYet)) s.kids = s.kids.map(ofChild);
+  if (s.away.some(unknownYet)) s.away = s.away.map(ofChild);
+}
+/** After the first year of the 100 lives all of it is known, but for what comes with the age. */
+function unknownYet(k: Kid): boolean {
+  if (k.age < FIRST_AGE || k.left) return false;
+  for (const chain of CHILD_CHAINS) if (chain !== CHAINS.drugs && k[chain.what as 'school'] === undefined && inAges(chain, k.age)) return true;
+  return false;
 }
 
 /** The names of a child's luck, made once: 100 lives ask for them thousands of times. */
@@ -409,19 +426,26 @@ function plain(run: Run, out: Happened[], id: MomentId, luck: string, i: number,
 export function rememberYou(run: Run, s: State, was: Before, i: number, tells: boolean): Happened[] {
   const out: Happened[] = [];
   s.wedding = false;
+  const lonely = +(run.c.start?.lonely !== undefined);
   const origin = tells ? ofReader(run, { ...s, ...was, i }) : choice;
   const { age, education, debts, closeness, older } = was;
   const group: Known = { age, education };
+  const of = groupFlows(run, group);
+  /** Nothing happens to it this year, whatever else is known. */
+  const quiet = (chain: Chain, now: number | undefined, since: number, more: number) => now !== undefined && isQuiet(flowIn(of, run, chain, group, more), chain.levels.length - 1, run.d(chain.what, i), i - since, now);
   if (s.partner && was.partner && s.partnerN === was.partnerN) {
     const who: PersonId = `partner${s.partnerN}`;
     const care = asLevel(s, 'care', ['talkOfBreak', 'partnerMetSomeone', 'argueMore']);
-    const us: Whose = {
-      known: { ...group, jobless: was.jobless === undefined ? undefined : was.jobless ? 'yes' : 'no', debts, mood: was.mood, baby: was.baby ? 'yes' : 'no', closeness, outside: was.outside, care: care?.care },
+    let whose: Whose | undefined;
+    const us = () => (whose ??= {
+      known: { age, education, jobless: was.jobless === undefined ? undefined : was.jobless ? 'yes' : 'no', debts, mood: was.mood, baby: was.baby ? 'yes' : 'no', closeness, outside: was.outside, care: care?.care },
       beliefs: was.ofUs || was.beliefs ? { ...was.ofUs, ...was.beliefs } : undefined, group, more: older, origin, i, since: s.partnerFrom,
-    };
+    });
     const beliefs: Beliefs = {};
     const ofUs = (what: 'closeness' | 'outside', part: number) => {
-      const moved = move(run, CHAINS[what], what, i, { level: levelIn(CHAINS[what], was[what]), belief: was.ofUs?.[what] }, us, care, part, tells);
+      const level = levelIn(CHAINS[what], was[what]);
+      if (!care && quiet(CHAINS[what], level, s.partnerFrom, older)) return was[what] as never;
+      const moved = move(run, CHAINS[what], what, i, { level, belief: was.ofUs?.[what] }, us(), care, part, tells);
       if (moved.moment) out.push({ moment: moved.moment, from: moved.from, who, why: moved.why, ...(moved.moment.asks ? { key: moved.moment.id } : {}) });
       if (moved.belief) beliefs[what] = moved.belief;
       return nameIn(CHAINS[what], moved);
@@ -441,14 +465,15 @@ export function rememberYou(run: Run, s: State, was: Before, i: number, tells: b
     if (!run.ordinary && s.married === 'no' && plain(run, out, 'wedding', 'wedding', i, run.n(weddingId(age)) / 100, weddingId(age), `unmarried couples ${WEDDING_AGES(age)}`, tells, { who, key: 'wedding' })) s.wedding = true;
     s.ofUs = beliefs.closeness || beliefs.outside ? beliefs : undefined;
   }
-  if (!leavesOut(run.c, CHAINS.mood.topic)) {
+  const mood = levelIn(CHAINS.mood, was.mood);
+  if (!leavesOut(run.c, CHAINS.mood.topic) && !quiet(CHAINS.mood, mood, 0, lonely)) {
     // It weighs on the one who finds out that the other sees someone; of the one who does nothing was found, and as long as nobody knows it cannot.
     const foundOut = !was.partner || leavesOut(run.c, CHAINS.outside.topic) ? undefined : was.outside === 'yes' && was.partnerSees ? 'yes' : 'no';
     const you: Whose = {
-      known: { ...group, out: was.out ? 'yes' : 'no', parted: yesNo(was.parted), sick: yesNo(was.sick), lonely: run.c.start?.lonely, debts, spare: was.spare, closeness: was.partner ? closeness : undefined, outside: foundOut },
-      beliefs: was.ofUs?.closeness && { closeness: was.ofUs.closeness }, group, more: +(run.c.start?.lonely !== undefined), origin, i, since: 0,
+      known: { age, education, out: was.out ? 'yes' : 'no', parted: yesNo(was.parted), sick: yesNo(was.sick), lonely: run.c.start?.lonely, debts, spare: was.spare, closeness: was.partner ? closeness : undefined, outside: foundOut },
+      beliefs: was.ofUs?.closeness && { closeness: was.ofUs.closeness }, group, more: lonely, origin, i, since: 0,
     };
-    const moved = move(run, CHAINS.mood, 'mood', i, { level: levelIn(CHAINS.mood, was.mood), belief: was.beliefs?.mood }, you, undefined, 1, tells);
+    const moved = move(run, CHAINS.mood, 'mood', i, { level: mood, belief: was.beliefs?.mood }, you, undefined, 1, tells);
     if (moved.moment) out.push({ moment: moved.moment, from: moved.from, why: moved.why });
     s.mood = nameIn(CHAINS.mood, moved);
     s.beliefs = moved.belief && { mood: moved.belief };
@@ -461,7 +486,7 @@ export function rememberYou(run: Run, s: State, was: Before, i: number, tells: b
 /** The year of every child under 19, before they get a year older: `growUp` then goes by what it brought. Those who live with their other parent have the same moments. */
 export function rememberChildren(run: Run, s: State, was: Before, i: number, tells: boolean): Happened[] {
   const out: Happened[] = [];
-  if (s.grown.some((g) => g.expects)) s.grown = s.grown.map((g) => (g.expects ? { ...g, ...born(s, g, g.lives === 'withYou') } : g));
+  if (s.grown.some((g) => g.expects)) s.grown = s.grown.map((g) => (g.expects ? { ...g, expects: undefined, baby: babyOf(s, g, g.lives === 'withYou') } : g));
   const year = (home: boolean) => (k: Kid): Kid => (k.age < FIRST_MOMENT - 1 ? k : childsYear(run, s, was, i, k, home, out, tells));
   if (s.kids.length > 0) s.kids = s.kids.map(year(true));
   if (s.away.length > 0) s.away = s.away.map(year(false));
@@ -469,82 +494,113 @@ export function rememberChildren(run: Run, s: State, was: Before, i: number, tel
 }
 const FIRST_MOMENT = Math.min(...MOMENTS.flatMap((m) => (m.ages ? [m.ages[0]] : [])));
 
+/** From which age on something can have to be decided that changes this life. */
+const FIRST_DECISION = Math.min(...(['whichSchool', 'wantsToQuit', 'teenParent'] as const).map((id) => momentOf(id).ages![0]));
+
 /** The baby they expected is there. Nobody knows how often parents take it in, so without an answer it lives with the young parents and the other family. */
-const born = (s: State, k: Kid, home: boolean) => ({ expects: undefined, baby: { born: s.i, home: home && answerTo(s, askKey('teenParent', k.n)) === 'helpBaby' } });
+const babyOf = (s: State, k: Kid, home: boolean) => ({ born: s.i, home: home && answerTo(s, askKey('teenParent', k.n)) === 'helpBaby' });
 
 function childsYear(run: Run, s: State, was: Before, i: number, k: Kid, atHome: boolean, out: Happened[], tells: boolean): Kid {
   const age = k.age + 1;
-  const about = { who: `child${k.n}` as PersonId };
-  const next: Kid = { ...k, beliefs: undefined };
-  const who = ofChild(run, was, k, i, atHome);
+  // Copied only where something changes: in the 100 lives most years change nothing here.
+  let next: Kid = k.beliefs ? { ...k, beliefs: undefined } : k;
+  const change = <F extends keyof KidMemory>(what: F, to: Kid[F]) => {
+    if (next === k) next = { ...k };
+    next[what] = to;
+  };
+  /** Nobody reads the moments of the 100 lives. */
+  const tell = (happened: Omit<Happened, 'who'>) => void (run.ordinary || out.push({ ...happened, who: `child${k.n}` }));
+  const group = schoolingOf({ own: was.education, other: k.theirs, two: k.two });
+  const kept = groupFlows(run, group);
+  let whose: ReturnType<typeof ofChild> | undefined;
+  const who = () => (whose ??= ofChild(run, was, k, i, atHome, group));
 
-  const beliefs: Beliefs = {};
-  for (const what of OF_CHILD) {
-    const chain = CHAINS[what];
+  let beliefs: Beliefs | undefined;
+  for (const chain of CHILD_CHAINS) {
+    const what = chain.what as (typeof OF_CHILD)[number];
     if (k.left && AT_SCHOOL.includes(what)) continue;
+    // Drugs make nothing else in the model more likely, so the 100 lives go without.
+    if (run.ordinary && what === 'drugs') continue;
     if (!inAges(chain, age)) {
       // How they did at school still counts at 19, for what comes after it.
-      if (what !== 'school') next[what] = undefined;
-      else if (k.beliefs?.school) beliefs.school = k.beliefs.school;
+      if (what !== 'school') { if (k[what] !== undefined) change(what, undefined); }
+      else if (k.beliefs?.school) (beliefs ??= {}).school = k.beliefs.school;
       continue;
     }
     // In the year in which they come to the first age of it, nobody knows yet.
     if (!inAges(chain, k.age) || leavesOut(run.c, chain.topic)) continue;
-    const { id, asks } = chain.down[0].moment;
     const since = Math.max(0, i - (k.age - chain.ages![0]));
-    const answer = asks?.factor && asLevel(s, asks.factor, [askKey(id, k.n)]);
-    const moved = move(run, chain, childKey(k.n, what), i, { level: levelIn(chain, k[what]), belief: k.beliefs?.[what] }, { ...who, since, more: Math.max(0, TEENS - (k.age - (i - since))) }, answer, 1, tells);
+    const answer = s.asks.length > 0 ? answerAbout(s, chain, k.n) : undefined;
+    const more = Math.max(0, TEENS - (k.age - (i - since)));
+    const level = levelIn(chain, k[what]);
+    if (level !== undefined && !answer && isQuiet(flowIn(kept, run, chain, group, more), chain.levels.length - 1, run.d(childKey(k.n, what), i), i - since, level)) continue;
+    const moved = move(run, chain, childKey(k.n, what), i, { level, belief: k.beliefs?.[what] }, { ...who(), since, more }, answer, 1, tells);
     if (moved.moment) {
-      out.push({ moment: moved.moment, from: moved.from, ...about, why: moved.why, ...(moved.moment.asks ? { key: askKey(moved.moment.id, k.n) } : {}) });
-      if (what === 'school') next.schoolLived = true;
+      tell({ moment: moved.moment, from: moved.from, why: moved.why, ...(moved.moment.asks ? { key: askKey(moved.moment.id, k.n) } : {}) });
+      change(what, nameIn(chain, moved));
+      if (what === 'school') change('schoolLived', true);
     }
-    next[what] = nameIn(chain, moved);
-    if (moved.belief) beliefs[what] = moved.belief;
+    if (moved.belief) (beliefs ??= {})[what] = moved.belief;
   }
-  if (Object.keys(beliefs).length > 0) next.beliefs = beliefs;
+  if (beliefs) change('beliefs', beliefs);
+  if (run.ordinary && age < FIRST_DECISION) return next;
 
   // What was open at the start of the year.
   if (k.chooses) {
     const said = answerTo(s, askKey('whichSchool', k.n));
-    Object.assign(next, { chooses: undefined, track: said === 'theory' || said === 'trade' ? said : run.d(childKey(k.n, 'track'), i) < tradeShare(run, k, who.group) ? 'trade' : 'theory' });
+    change('chooses', undefined);
+    change('track', said === 'theory' || said === 'trade' ? said : run.d(childKey(k.n, 'track'), i) < tradeShare(run, k, group) ? 'trade' : 'theory');
   }
-  if (k.expects) Object.assign(next, born(s, k, atHome));
+  if (k.expects) {
+    change('expects', undefined);
+    change('baby', babyOf(s, k, atHome));
+  }
   if (k.wants) {
-    next.wants = undefined;
     const quits = quitting(run, asLevel(s, 'forQuit', [askKey('wantsToQuit', k.n)]) ?? { age });
     const leaves = run.d(childKey(k.n, 'quits'), i) < quits.chance;
-    if (leaves) Object.assign(next, { left: { luck: run.d(childKey(k.n, 'workLeft'), i) }, skips: undefined, bullied: undefined, track: undefined });
-    out.push({ moment: momentOf(leaves ? 'quitsSchool' : 'staysAtSchool'), ...about, why: tells ? quits.why(leaves) : undefined });
+    change('wants', undefined);
+    if (leaves) {
+      change('left', { luck: run.d(childKey(k.n, 'workLeft'), i) });
+      for (const gone of ['skips', 'bullied', 'track'] as const) change(gone, undefined);
+    }
+    tell({ moment: momentOf(leaves ? 'quitsSchool' : 'staysAtSchool'), why: tells ? quits.why(leaves) : undefined });
   }
 
   // What begins now.
   const aged = (id: MomentId) => age >= momentOf(id).ages![0] && age <= momentOf(id).ages![1];
   /** A moment with a rate of its own that the chance `of` moves. */
-  const rated = (id: 'wantsToQuit' | 'teenParent', of: Chance, rate: LifeNumberId, group: string): boolean => {
+  const rated = (id: 'wantsToQuit' | 'teenParent', of: 'quit' | 'teenParent', rate: LifeNumberId, among: string): boolean => {
+    if (!aged(id)) return false;
     const usual = run.n(rate) / 100;
     const u = run.d(childKey(k.n, id), i);
-    if (!aged(id) || u > usual * mostOf(run.ctx.numbers, of, who.known) * A_HAIR) return false;
-    const chance = (why?: Trail) => withBeliefs(run, of, who.known, unsureIn(of, who), (x) => chanceOf(run.ctx.numbers, of, x, usual, MOST), why, who.origin);
+    if (u > usual * mostOf(run.ctx.numbers, of, group) * A_HAIR) return false;
+    const { known, origin } = who();
+    const chance = (why?: Trail) => withBeliefs(run, of, known, unsureIn(of, who()), (x) => chanceFor(run, of, x, usual, kept[of]), why, origin);
     const p = chance();
     if (u >= p) return false;
     const trail = tells ? newTrail() : undefined;
-    if (trail) usually(trail, usual, group, numbers(rate));
+    if (trail) usually(trail, usual, among, numbers(rate));
     if (trail) chance(trail);
-    out.push({ moment: momentOf(id), ...about, key: askKey(id, k.n), why: because(trail, p), ...(id === 'teenParent' && !atHome ? { not: { helpBaby: 'Your child lives with their other parent.' } } : {}) });
+    tell({ moment: momentOf(id), key: askKey(id, k.n), why: because(trail, p), ...(id === 'teenParent' && !atHome ? { not: { helpBaby: 'Your child lives with their other parent.' } } : {}) });
     return true;
   };
-  if (!next.left && !next.wants && rated('wantsToQuit', 'quit', 'moment.wantsToQuit', 'pupils of 15 to 18')) next.wants = true;
-  if (!next.baby && !leavesOut(run.c, 'teenParent') && rated('teenParent', 'teenParent', 'moment.teenParent', 'young people of 15 to 19')) next.expects = true;
+  if (!next.left && !next.wants && rated('wantsToQuit', 'quit', 'moment.wantsToQuit', 'pupils of 15 to 18')) change('wants', true);
+  if (!next.baby && !leavesOut(run.c, 'teenParent') && rated('teenParent', 'teenParent', 'moment.teenParent', 'young people of 15 to 19')) change('expects', true);
   if (aged('whichSchool')) {
-    next.chooses = true;
+    change('chooses', true);
     // The exam after eight classes is that of schools in Romania.
-    if (!(atHome ? s.abroad : k.there)) out.push({ moment: momentOf('whichSchool'), ...about, key: askKey('whichSchool', k.n), refs: numbers('share.track.trade'), ...(next.school === 'badly' ? { not: { theory: 'Its places go by the marks in the exam, and your child does badly at school.' } } : {}) });
+    if (!(atHome ? s.abroad : k.there)) tell({ moment: momentOf('whichSchool'), key: askKey('whichSchool', k.n), refs: numbers('share.track.trade'), ...(next.school === 'badly' ? { not: { theory: 'Its places go by the marks in the exam, and your child does badly at school.' } } : {}) });
   }
   // These two change nothing in the model, so the 100 lives go without.
   if (run.ordinary) return next;
-  if (!next.left && aged('newFriends')) plain(run, out, 'newFriends', childKey(k.n, 'newFriends'), i, run.n('moment.newFriends') / 100, 'moment.newFriends', 'children at school', tells, about);
-  if (!k.loved && aged('firstLove') && plain(run, out, 'firstLove', childKey(k.n, 'firstLove'), i, (notInLoveYet(run, k, i) * run.n('moment.firstLove')) / 100, 'moment.firstLove', 'teenagers of whom nobody knows that they have been in love', tells, about)) next.loved = true;
+  if (!next.left && aged('newFriends')) plain(run, out, 'newFriends', childKey(k.n, 'newFriends'), i, run.n('moment.newFriends') / 100, 'moment.newFriends', 'children at school', tells, { who: `child${k.n}` });
+  if (!k.loved && aged('firstLove') && plain(run, out, 'firstLove', childKey(k.n, 'firstLove'), i, (notInLoveYet(run, k, i) * run.n('moment.firstLove')) / 100, 'moment.firstLove', 'teenagers of whom nobody knows that they have been in love', tells, { who: `child${k.n}` })) change('loved', true);
   return next;
+}
+
+/** What the reader did about what had begun in this child's life. */
+function answerAbout(s: State, { down: [{ moment }] }: Chain, n: number): Known | undefined {
+  return moment.asks?.factor && asLevel(s, moment.asks.factor, [askKey(moment.id, n)]);
 }
 
 /** Somebody who was in the middle of these years in 2026 may have been in love before: how likely it is that they have not, after every year here without a word of it. */
@@ -557,8 +613,7 @@ function notInLoveYet(run: Run, k: Kid, i: number): number {
 }
 
 /** What a child's chances go by. Schooling is that of the parents. */
-function ofChild(run: Run, was: Before, k: Kid, i: number, atHome: boolean): Omit<Whose, 'since' | 'more'> {
-  const group = schoolingOf({ own: was.education, other: k.theirs, two: k.two });
+function ofChild(run: Run, was: Before, k: Kid, i: number, atHome: boolean, group: Known): Omit<Whose, 'since' | 'more'> {
   // How their parents get on. Whoever lives with one of the two, with a new partner or without, has parents who live apart, unless one died.
   const both = atHome && k.two && k.ours && was.partner;
   const shares = both && was.closeness === undefined ? (was.ofUs?.closeness ?? flowsOf(run, CHAINS.closeness, { age: was.age, education: was.education }, was.older).shares) : undefined;

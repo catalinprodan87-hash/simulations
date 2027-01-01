@@ -25,14 +25,15 @@ function luckKey(n: number, what: 'StudyYears' | 'Work' | 'Study' | 'HomeCost' |
  * Work or not, for a grown child who does not study. Each child has one luck for life, so nobody goes in and out of work by the year. Who
  * has ended their studies has work as often as people of 25 to 29, at any age.
  */
-export const workOrNot = (run: Run, g: Pick<Kid, 'age' | 'left'> & Partial<Pick<Grown, 'studied' | 'luck' | 'stayed'>>) => ((g.left?.luck ?? g.luck!) < workShare(run, g) ? 'working' : 'out');
+export const workOrNot = (run: Run, g: Worker) => ((g.left?.luck ?? g.luck!) < workShare(run, g) ? 'working' : 'out');
+type Worker = Pick<Kid, 'age' | 'left'> & Partial<Pick<Grown, 'studied' | 'luck' | 'stayed'>>;
 /**
  * The share who have work. Who left school without finishing it has a share of their own, which from 25 on moves as that of the others does.
  * They are part of everybody too, so whoever was seen to stay at school has work a little more often than everybody.
  */
-function workShare(run: Run, { age, studied = false, left, stayed = 0 }: Parameters<typeof workOrNot>[1]): number {
+function workShare(run: Run, { age, studied = false, left, stayed = 0 }: Worker): number {
   const all = run.n(workId(age, studied)) / 100;
-  if (!left && stayed === 0) return all;
+  if (!left && (stayed === 0 || run.n('moment.quits') === 0)) return all;
   const young = run.n('grown.work19to24') / 100;
   const ofLeft = young > 0 ? ((run.n('grown.workLeft') / 100) * all) / young : all;
   // Measured at 19 to 24. Before that our assumption: none at 15, as a contract is legal from 16 on, and from there evenly up to it at 19.
