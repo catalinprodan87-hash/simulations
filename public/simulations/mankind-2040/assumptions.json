@@ -1947,5 +1947,115 @@
     ],
     "text": "A placeholder until the research is in.",
     "reasoning": "Neutral: it changes nothing in a life."
+  },
+  {
+    "id": "a-life-answer-shares",
+    "theme": "way-of-living",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "How often parents do each thing about a child’s trouble comes from a few surveys, most of them American, and from judgement. None was found for Romania except for private lessons.",
+    "reasoning": "Parents often do several things at once; the game counts the one that weighs most, so the shares found are made smaller until they fit together. Parents who only talk with their child, the most common answer in the surveys [johnson-parents-bullying-2019] [curtis-parents-2019], have no answer of their own: half of them are counted with those who keep more time for the child and half with those who let it be. What people say they would do is more than what they do. One share is used for rich and poor and for all ages, although lessons depend on money [salvati-school-costs-2025]. The low and high of each share are for that share alone; they do not add up. These shares only decide what other families in the 100 lives do and how large the average answer is."
+  },
+  {
+    "id": "a-life-answer-marks",
+    "theme": "education",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Private lessons make it about 1.15 times as likely, and staying in touch with the teachers about 1.1 times as likely, that a child who does badly at school does better a year later. Helping at home yourself changes nothing that could be shown.",
+    "reasoning": "Trials measure points in a test, not who stops doing badly. They are turned into a chance as if 45 in 100 got better by themselves; with fewer, the same effect would be a little larger. Lessons at school three times a week do more [nickow-tutoring-2024] than one lesson a week, so a German trial with weak teenagers [anger-online-tutoring-2025] counts twice. What programmes reach with staff and reminders [bergman-chan-2021] is halved for a parent alone. Help with homework goes with lower marks [homework-meta-2024], but need comes first and help second, so no harm is assumed."
+  },
+  {
+    "id": "a-life-answer-skips",
+    "theme": "education",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "When a parent works with the school, a child who skips classes goes back about 1.2 times as often within a year; with limits at home about 1.1 times. More time together changes nothing that could be shown.",
+    "reasoning": "Contact between school and family is the best tested of these answers [strelitz-attendance-2026], with small effects. The trials asked schools to reach parents [avvisati-parents-2014] [rogers-feller-2018]; that a parent who goes there alone changes as much is an assumption. Large programmes [maynard-truancy-2012] count for half. No study of limits or time alone was found; the value for limits rests on programmes that had such agreements among other things."
+  },
+  {
+    "id": "a-life-answer-company",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Nothing a parent does was found to move a teenager away from friends in trouble reliably: more time together about 1.05 times as often within a year, limits and another school no change.",
+    "reasoning": "Programmes for families worked for those who took part [van-ryzin-checkup-2012], but another reading of the same trial saw nothing [van-ryzin-dishion-2012]. Forbidding friends was followed by more contact with them [keijsers-forbidden-2012]. Another school helped some boys at high risk in one reading [deming-crime-2011] and not in another [crimesolutions-lottery]. Where the findings point both ways the value stays at 1 with a wide range."
+  },
+  {
+    "id": "a-life-answer-bullied",
+    "theme": "education",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "When a parent works with the school, or the child changes school, bullying ends about 1.1 times as often within a year as when nothing is done. Some children are bullied more afterwards.",
+    "reasoning": "Programmes for a whole school do a little [gaffney-bullying-2021]; talks about one case help for weeks and not for a year [van-der-ploeg-support-2016] [targeted-bullying-2025]. A change of school helped young children who were bullied all the time and hardly the older ones [tenhunen-schools-2024]. Time with a parent may ease what bullying does to a child; whether it ends it is another question, and no study of that was found."
+  },
+  {
+    "id": "a-life-answer-drugs",
+    "theme": "health",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "A counsellor makes it about 1.3 times as likely that a teenager who used drugs with friends uses none a year later, limits about 1.1 times. More time together changes nothing that could be shown.",
+    "reasoning": "Trials with counsellors range from no difference [winters-leitten-2007] to four times as many who stopped [winters-brief-2014]. They took teenagers picked out as having a problem, who agreed to take part, and the largest effect comes from a small group. Half of their average is used, because a free centre is not a trial and most of those in the game use little. What is known of limits [addhealth-cannabis-stop] [lac-crano-2009] is only going together, so half of it counts. The studies are turned into a chance as if 30 in 100 stopped by themselves: of US teenagers who used cannabis 19% had not in the year after [addhealth-cannabis-stop], and those who only tried it stop more often."
+  },
+  {
+    "id": "a-life-answer-quit",
+    "theme": "education",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "When a parent works with the school, about 0.85 times as many of the children who want to leave do so; after a change of school about 1.1 times as many. More time together changes nothing that could be shown.",
+    "reasoning": "In a French trial meetings of parents with the head of the school cut leaving by two fifths [goux-dreams-2013], in others programmes did less [tanner-smith-wilson-2013]. Half is used, because a child who already wants to leave is further on than the pupils in those trials. A change of school goes with leaving more often [stamp-mobility-2022], partly because trouble comes before both, so half counts. A change to a school with a trade may work the other way; that could not be told apart."
+  },
+  {
+    "id": "a-life-answer-costs",
+    "theme": "way-of-living",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Time for a child is one evening of about 3 hours a week, staying in touch with the school about 15 hours a year, and private lessons in Bucharest about 120 euros a month over the whole year.",
+    "reasoning": "The evening is the same as for time with the family elsewhere in the game. School rules foresee a meeting with the class teacher each month [rofuip-parents-2024]. The price of lessons comes from what parents said they paid at the end of 2024 [salvati-school-costs-2025], raised for the capital but not for the rise in prices since, and from prices asked in 2026 [bugetul-lessons-2026]. Lessons stop in the summer; the cost is spread over 12 months."
+  },
+  {
+    "id": "a-life-young-parent-studies",
+    "theme": "education",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Somebody of 19 who has a child goes on to study about 0.6 times as often as others with the same marks and parents, also with help at home.",
+    "reasoning": "Young parents differ from others before the child is born, so raw gaps are too large [holmlund-teen-2005]; comparisons of sisters and brothers range from almost nothing [heiland-teen-2019] to a lasting gap [johansen-early-parents-2020]. The value lies between the first and the studies that only count family background [hofferth-teen-schooling-2001]. One number is used for mothers and fathers, because the gap is only slightly smaller for men. What help from grandparents changes was not found."
+  },
+  {
+    "id": "a-life-early-leavers-work",
+    "theme": "jobs",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "57 in 100 people of 19 to 24 in Bucharest who left school early have work.",
+    "reasoning": "The census finds many more people in work than the labour force survey; the value is halfway, as for the other young people in the game. The survey’s figure for the country is raised by as much as people with little schooling have work more often in Bucharest [eurostat-low-education-work-region-2025]; the few figures for cities do not show such a gap [eurostat-early-leavers-cities-2025]. At 15 to 17 fewer have work, because of the age at which one may work and the years of school that are required; the same number is used if a child leaves that early."
   }
 ]
