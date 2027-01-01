@@ -2,375 +2,869 @@
   "numbers": [
     {
       "id": "share.forMarks.time",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 12,
+      "mid": 25,
+      "high": 40,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "the74-learning-heroes-2025",
+      "assumption": "a-life-answer-shares",
+      "note": "No count of what parents do when marks fall was found. Three things parents do, set beside each other: lessons 60 (share of pupils in Bucharest who take them) (source salvati-school-costs-2025), talk to the teacher 57 (US parents who know their child is behind) (source the74-learning-heroes-2025), help at home about 50, a judgement. 15 in 100 are taken to do nothing; the other 85 are split in that proportion: 50 / 167 x 85 = 25. It counts the one answer that weighs most; parents often do several things. Read in a search extract, not at the source."
     },
     {
       "id": "share.forMarks.lessons",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 18,
+      "mid": 30,
+      "high": 45,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "salvati-school-costs-2025",
+      "assumption": "a-life-answer-shares",
+      "note": "60% of pupils in Bucharest take private lessons, 48% in the country (source salvati-school-costs-2025); in 2026 again almost 60% in Bucharest and the large cities (source salvati-online-2026). With 57 in 100 who talk to the teacher and about 50 who help at home, and 15 who do nothing: 60 / 167 x 85 = 30. Low: many had lessons already before the marks fell. Families with little money pay for lessons about half as often (35% against 65%); the game uses one share for all. It counts the one answer that weighs most; parents often do several things. Read in a search extract, not at the source."
     },
     {
       "id": "share.forMarks.talkSchool",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 15,
+      "mid": 30,
+      "high": 45,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "the74-learning-heroes-2025",
+      "assumption": "a-life-answer-shares",
+      "note": "57% of US parents who know that their child is behind talk to the teacher about it, 47% of all parents (source the74-learning-heroes-2025). With 60 in 100 who pay for lessons and about 50 who help at home, and 15 who do nothing: 57 / 167 x 85 = 29. No figure for Romania was found. It counts the one answer that weighs most; parents often do several things. Read in a search extract, not at the source."
     },
     {
       "id": "share.forSkips.time",
-      "low": 20,
+      "low": 8,
       "mid": 20,
-      "high": 20,
+      "high": 35,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "curtis-parents-2019",
+      "assumption": "a-life-answer-shares",
+      "note": "No count of what parents do about skipped classes was found. A judgement from what parents say about other trouble: of US parents 45% would first talk if their child used cannabis (source curtis-parents-2019); half of those who mainly talk are taken to keep more time for the child, half to leave it at the talk. It counts the one answer that weighs most; parents often do several things. Read in a search extract, not at the source."
     },
     {
       "id": "share.forSkips.limits",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 12,
+      "mid": 25,
+      "high": 40,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "curtis-parents-2019",
+      "assumption": "a-life-answer-shares",
+      "note": "No count of what parents do about skipped classes was found. US parents would punish first if their child got drunk in 30% of cases and if it used cannabis in 18% (source curtis-parents-2019): halfway 24. It counts the one answer that weighs most; parents often do several things. Read in a search extract, not at the source."
     },
     {
       "id": "share.forSkips.talkSchool",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 15,
+      "mid": 35,
+      "high": 55,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "goux-dreams-2013",
+      "assumption": "a-life-answer-shares",
+      "note": "No count of what parents do about skipped classes was found. 57% of US parents who know that their child is behind talk to the teacher (source the74-learning-heroes-2025), and here the school itself has called. In a French trial 52% of the parents invited by the head of the school came to a meeting (source goux-dreams-2013). Less than both, because only the answer that weighs most counts. Read in a search extract, not at the source: (source the74-learning-heroes-2025)."
     },
     {
       "id": "share.forCompany.time",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 12,
+      "mid": 30,
+      "high": 45,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "curtis-parents-2019",
+      "assumption": "a-life-answer-shares",
+      "note": "No count of what parents do about bad company was found. A judgement: most parents first talk with their child, as with bullying (source johnson-parents-bullying-2019) and with cannabis (source curtis-parents-2019); about half of those are taken to keep more time for the child. It counts the one answer that weighs most; parents often do several things. Read in a search extract, not at the source."
     },
     {
       "id": "share.forCompany.limits",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 10,
+      "mid": 25,
+      "high": 45,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "curtis-parents-2019",
+      "assumption": "a-life-answer-shares",
+      "note": "No count of what parents do about bad company was found. US parents would punish first if their child got drunk in 30% of cases and if it used cannabis in 18% (source curtis-parents-2019): halfway 24. It counts the one answer that weighs most; parents often do several things. Read in a search extract, not at the source."
     },
     {
       "id": "share.forCompany.changeSchool",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 1,
+      "mid": 4,
+      "high": 10,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "deseret-safety-2022",
+      "assumption": "a-life-answer-shares",
+      "note": "No count was found. 13% of US parents say they once moved a child to another school because of worries about safety, whatever the year and the reason (source deseret-safety-2022). For one reason and one year a third of that is taken, a judgement. Read in a search extract, not at the source."
     },
     {
       "id": "share.forBullied.time",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 10,
+      "mid": 25,
+      "high": 40,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "johnson-parents-bullying-2019",
+      "assumption": "a-life-answer-shares",
+      "note": "In a study of 1,117 US parents of bullied pupils in middle and high school, 72% only talked with their child, 23% also went to the school and 5% dealt with it themselves (source johnson-parents-bullying-2019). Parents of younger children go to the school far more often. After the school and another school, 51 in 100 are left; half of them are taken to keep more time for the child, a judgement. It counts the one answer that weighs most; parents often do several things. Read in a search extract, not at the source."
     },
     {
       "id": "share.forBullied.talkSchool",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 23,
+      "mid": 45,
+      "high": 70,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "johnson-parents-bullying-2019",
+      "assumption": "a-life-answer-shares",
+      "note": "23% of 1,117 US parents of bullied pupils in middle and high school (source johnson-parents-bullying-2019): the low value. 70% of parents of bullied younger children, most of them around 8, talked to the teacher, in a small group of adoptive families (source goldberg-adoptive-bullying-2020): the high value. The game asks about pupils of 7 to 18: halfway. No figure for Romania was found. Read in a search extract, not at the source: (source johnson-parents-bullying-2019)."
     },
     {
       "id": "share.forBullied.changeSchool",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 1,
+      "mid": 4,
+      "high": 10,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "deseret-safety-2022",
+      "assumption": "a-life-answer-shares",
+      "note": "No count was found. 13% of US parents say they once moved a child to another school because of worries about safety, whatever the year and the reason (source deseret-safety-2022). For one reason and one year a third of that is taken, a judgement. Among US families who did change school, a third name bullying as a reason (source edchoice-switch-2026). Read in a search extract, not at the source."
     },
     {
       "id": "share.forDrugs.time",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 10,
+      "mid": 25,
+      "high": 45,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "curtis-parents-2019",
+      "assumption": "a-life-answer-shares",
+      "note": "45% of 975 US parents said they would first talk if their child had used cannabis (source curtis-parents-2019). Half of them are taken to keep more time for the child, half to leave it at the talk, a judgement. It counts the one answer that weighs most; parents often do several things. Read in a search extract, not at the source."
     },
     {
       "id": "share.forDrugs.limits",
-      "low": 20,
+      "low": 10,
       "mid": 20,
-      "high": 20,
+      "high": 35,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "curtis-parents-2019",
+      "assumption": "a-life-answer-shares",
+      "note": "Of 975 US parents 18% said they would first punish if their child had used cannabis, 14% if it had used other drugs, 30% if it got drunk (source curtis-parents-2019). It counts the one answer that weighs most; parents often do several things. Read in a search extract, not at the source."
     },
     {
       "id": "share.forDrugs.counsel",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 2,
+      "mid": 8,
+      "high": 16,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "curtis-parents-2019",
+      "assumption": "a-life-answer-shares",
+      "note": "Of 975 US parents 16% said they would first look for help if their child had used cannabis, and about 60% if they saw a serious problem (source curtis-parents-2019). That is what people say, not what they do; half is taken, a judgement. No count of families at the centres in Bucharest was found. Read in a search extract, not at the source."
     },
     {
       "id": "share.forQuit.time",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 10,
+      "mid": 25,
+      "high": 40,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "curtis-parents-2019",
+      "assumption": "a-life-answer-shares",
+      "note": "No count of what parents do when a child wants to leave school was found. A judgement, as for skipped classes: most parents first talk, and about half of those are taken to keep more time for the child (source curtis-parents-2019). It counts the one answer that weighs most; parents often do several things. Read in a search extract, not at the source."
     },
     {
       "id": "share.forQuit.talkSchool",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 15,
+      "mid": 35,
+      "high": 55,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "goux-dreams-2013",
+      "assumption": "a-life-answer-shares",
+      "note": "No count was found for parents whose child wants to leave. In a French trial 52% of the parents of pupils at risk came when the head of the school called and invited them (source goux-dreams-2013). Parents who have to take the first step, and for whom it is the answer that weighs most: about two thirds of that, a judgement."
     },
     {
       "id": "share.forQuit.changeSchool",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 2,
+      "mid": 8,
+      "high": 15,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "assumption": "a-life-answer-shares",
+      "note": "No count was found. A change from high school to a trade school is a usual way out for pupils who do badly, so twice as many as with bullying are taken, a judgement with no figure behind it."
     },
     {
       "id": "odds.marksUp.forMarks.time",
-      "low": 1,
+      "low": 0.85,
       "mid": 1,
-      "high": 1,
+      "high": 1.2,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "homework-meta-2024",
+      "assumption": "a-life-answer-marks",
+      "note": "No effect could be shown, so it stays at 1. Studies that follow pupils find that more help with homework goes with slightly lower marks, mostly because those who need it get it (source hill-tyson-2009) (source homework-meta-2024). In trials, parents who teach their own child change less than teachers do (source nickow-tutoring-2024), and those children were mostly young. Read in a search extract, not at the source."
     },
     {
       "id": "odds.marksUp.forMarks.lessons",
       "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "mid": 1.15,
+      "high": 1.3,
+      "confidence": "estimate",
+      "source": "anger-online-tutoring-2025",
+      "assumption": "a-life-answer-marks",
+      "note": "Three findings, in standard deviations. 89 trials of tutoring: 0.29, most for young pupils and for three or more lessons a week at school (source nickow-tutoring-2024). A German trial with weak pupils of 14 to 16: 0.06 for all who were offered lessons, 0.14 for those who had none before (source anger-online-tutoring-2025). Turned into a chance with 45 in 100 ending by themselves. 1.29, 1.06 and 1.14 times; the middle is their average. Low: 8,510 German pupils with and without private lessons did not differ (source guill-tutoring-2021). Read at the source: only (source anger-online-tutoring-2025)."
     },
     {
       "id": "odds.marksUp.forMarks.talkSchool",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.1,
+      "high": 1.25,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "bergman-chan-2021",
+      "assumption": "a-life-answer-marks",
+      "note": "In a US trial parents were told every week about missing work and marks: pupils in high school failed 26 to 39% fewer courses, younger ones no fewer (source bergman-chan-2021). Over the school years about 15% fewer stay behind: of 55 in 100 that is 47, so 53 instead of 45 get better, 1.18 times. Half of it for a parent who keeps in touch without such a service: 1.1. In a French trial with three meetings for parents behaviour improved (source avvisati-parents-2014). Read in a search extract, not at the source."
     },
     {
       "id": "odds.stopSkip.forSkips.time",
-      "low": 1,
+      "low": 0.9,
       "mid": 1,
-      "high": 1,
+      "high": 1.25,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "assumption": "a-life-answer-skips",
+      "note": "No study was found of what more time together changes once a child skips school, so it stays at 1. The range is what would not surprise."
     },
     {
       "id": "odds.stopSkip.forSkips.limits",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.9,
+      "mid": 1.1,
+      "high": 1.35,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "maynard-truancy-2012",
+      "assumption": "a-life-answer-skips",
+      "note": "No study of limits set by parents alone was found. Programmes for pupils who skip school, agreements with consequences among them, raised attendance by 0.47 standard deviations, no kind more than another (source maynard-truancy-2012). Turned into a chance with 45 in 100 ending by themselves. 1.46 times. Half for a parent without a programme, 1.2, and half again because few of the programmes were about limits: 1.1. Low: stricter control can also push a teenager away. Read in a search extract, not at the source."
     },
     {
       "id": "odds.stopSkip.forSkips.talkSchool",
       "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "mid": 1.2,
+      "high": 1.45,
+      "confidence": "estimate",
+      "source": "avvisati-parents-2014",
+      "assumption": "a-life-answer-skips",
+      "note": "Three findings. A French trial: three meetings of parents with the school cut truancy by a quarter (source avvisati-parents-2014). A US trial: letters to parents cut long absence by a tenth (source rogers-feller-2018). Trials and comparisons of programmes for pupils who skip school: 0.47 standard deviations (source maynard-truancy-2012), of which half is counted. Turned into a chance with 45 in 100 ending by themselves. 1.31, 1.12 and 1.21 times; the middle is their average. A review of 61 trials in 2026 also finds contact between school and family the most reliable, with small effects (source strelitz-attendance-2026). Read in a search extract, not at the source."
     },
     {
       "id": "odds.leaveCompany.forCompany.time",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.95,
+      "mid": 1.05,
+      "high": 1.35,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "van-ryzin-checkup-2012",
+      "assumption": "a-life-answer-company",
+      "note": "No study of time together alone was found. One US trial of a family programme in school, two readings. Families who took part: 0.77 standard deviations less contact with friends in trouble at 15, and two in five of those offered it took part, so 0.32 for all (source van-ryzin-checkup-2012): 1.32 times. Courses of contact over the years: no effect (source van-ryzin-dishion-2012): 1. Average 1.15, and half of it for parents without a programme: 1.07."
     },
     {
       "id": "odds.leaveCompany.forCompany.limits",
-      "low": 1,
+      "low": 0.75,
       "mid": 1,
-      "high": 1,
+      "high": 1.35,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "keijsers-forbidden-2012",
+      "assumption": "a-life-answer-company",
+      "note": "The findings point both ways, so it stays at 1. Dutch parents who forbade friends saw more contact with friends in trouble later, not less; other control made no difference (source keijsers-forbidden-2012). Boys in trouble with the law: a change in control was followed by hardly any change in their friends (source vaughan-monitoring-2022). A US family programme that also taught rules worked for those who took part (source van-ryzin-checkup-2012). Read in a search extract, not at the source: the first two."
     },
     {
       "id": "odds.leaveCompany.forCompany.changeSchool",
-      "low": 1,
+      "low": 0.7,
       "mid": 1,
-      "high": 1,
+      "high": 1.6,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "deming-crime-2011",
+      "assumption": "a-life-answer-company",
+      "note": "The findings point both ways, so it stays at 1. In a US city boys at high risk who won a place at the school of their choice were later arrested about half as often (source deming-crime-2011); a second look at the same lottery found no reliable difference (source crimesolutions-lottery). Old friends are out of the classroom but still in the city, and who the new ones will be is not known. Read in a search extract, not at the source."
     },
     {
       "id": "odds.stopBullied.forBullied.time",
-      "low": 1,
+      "low": 0.9,
       "mid": 1,
-      "high": 1,
+      "high": 1.25,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "davis-nixon-bullying",
+      "assumption": "a-life-answer-bullied",
+      "note": "No study was found in which more time with a parent ended bullying at school, so it stays at 1. Of bullied US pupils who told an adult at home, 37% say that it got better and 16% that it got worse (source davis-nixon-bullying); in the game the parent knows already, whatever the answer. Read in a search extract, not at the source."
     },
     {
       "id": "odds.stopBullied.forBullied.talkSchool",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.85,
+      "mid": 1.1,
+      "high": 1.35,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gaffney-bullying-2021",
+      "assumption": "a-life-answer-bullied",
+      "note": "Three findings. Trials of programmes for the whole school: 1.24 times the odds of not being bullied (source gaffney-bullying-2021), 1.12 times as likely. Talks by the school about one case: better for some weeks, no difference after a year (source van-der-ploeg-support-2016) (source targeted-bullying-2025): 1. English pupils whose parents had reported it were almost twice as likely to be free of it two years later (source lsype-bullying-2010), which is only going together, so half of it: about 1.2. Average: 1.1. Low: of US pupils who told an adult at school 38% say it got better and 27% that it got worse (source davis-nixon-bullying). Read in a search extract, not at the source."
     },
     {
       "id": "odds.stopBullied.forBullied.changeSchool",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.75,
+      "mid": 1.1,
+      "high": 1.6,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "tenhunen-schools-2024",
+      "assumption": "a-life-answer-bullied",
+      "note": "Finland, 58,700 pupils: those bullied almost all the time in primary school were bullied less after a change of school than those who stayed; in middle school there was little or no difference, and newcomers as a group are bullied slightly more often (source tenhunen-schools-2024). In England a change of school went with being bullied (source lsype-bullying-2010). The size could not be read, so a small gain for the young ones only is a judgement. Read in a search extract, not at the source."
     },
     {
       "id": "odds.stopDrugs.forDrugs.time",
-      "low": 1,
+      "low": 0.85,
       "mid": 1,
-      "high": 1,
+      "high": 1.2,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "addhealth-cannabis-stop",
+      "assumption": "a-life-answer-drugs",
+      "note": "No effect could be shown, so it stays at 1. Among US teenagers who used cannabis, those closer to their mother had stopped no more often after one year or after six (source addhealth-cannabis-stop)."
     },
     {
       "id": "odds.stopDrugs.forDrugs.limits",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.9,
+      "mid": 1.1,
+      "high": 1.3,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "addhealth-cannabis-stop",
+      "assumption": "a-life-answer-drugs",
+      "note": "Among US teenagers who used cannabis, those with more control at home had stopped hardly more often after a year (1.08 times the odds for one step, within chance), clearly more often after six years (source addhealth-cannabis-stop). Over 17 studies more control goes with a little less use later, a correlation of 0.10 (source lac-crano-2009). Turned into a chance with 30 in 100 stopping by themselves. 1.05 and 1.27 times. Only going together, so half of each: 1.03 and 1.13; the middle lies between, rounded."
     },
     {
       "id": "odds.stopDrugs.forDrugs.counsel",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.3,
+      "high": 2,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "winters-brief-2014",
+      "assumption": "a-life-answer-drugs",
+      "note": "Three findings. A US trial in schools: of teenagers who had two talks with a counsellor and one with a parent, 56% had used no cannabis in the last three months a year later, 12.5% of the others (source winters-brief-2014): 2.6 times with 30 in 100 stopping by themselves. An earlier small trial: no difference after six months (source winters-leitten-2007): 1. Family therapy against nothing: 0.59 standard deviations (source tanner-smith-2013): 1.85 times. Together about 1.7. Half of it, because these were users picked out as having a problem and treated by a programme, while the game asks about use with friends: 1.3. Read in a search extract, not at the source: (source winters-leitten-2007)."
     },
     {
       "id": "odds.quits.forQuit.time",
-      "low": 1,
+      "low": 0.8,
       "mid": 1,
-      "high": 1,
+      "high": 1.15,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "blondal-dropout-2009",
+      "assumption": "a-life-answer-quit",
+      "note": "No study was found of what more time together changes once a child wants to leave school, so it stays at 1. In Iceland how parents treat their child went with leaving school more than how much they took part in it (source blondal-dropout-2009), which is only going together. Read in a search extract, not at the source."
     },
     {
       "id": "odds.quits.forQuit.talkSchool",
-      "low": 1,
-      "mid": 1,
+      "low": 0.6,
+      "mid": 0.85,
       "high": 1,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "goux-dreams-2013",
+      "assumption": "a-life-answer-quit",
+      "note": "Under 1 means that fewer leave. A French trial: the head of the school invited the parents of weak pupils to two meetings about what comes next; 5% instead of 9% had left a year later, 0.57 times, and the gap held after two years (source goux-dreams-2013). 24 trials of all kinds of programmes: odds 1.34 times better (source tanner-smith-wilson-2013), 0.84 times as many who leave. Together about 0.7. Half of it, because here the parent and not the school begins, and the child already wants to leave: 0.83. Read in a search extract, not at the source: (source tanner-smith-wilson-2013)."
     },
     {
       "id": "odds.quits.forQuit.changeSchool",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.8,
+      "mid": 1.1,
+      "high": 1.5,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "stamp-mobility-2022",
+      "assumption": "a-life-answer-quit",
+      "note": "Over 1 means that more leave. In poor schools in Quebec pupils who had changed school during the school year had 3.6 times the odds to leave within months, those who changed in the summer 1.2 times, within chance (source stamp-mobility-2022). In Chicago moves in the last four years made no clear difference (source herbers-mobility-2013). Who changes often has other trouble, so half of each counts: 1.3, 1.05 and 1, on average 1.1. Low: in a French trial pupils who found a shorter trade course left less often (source goux-dreams-2013). Read in a search extract, not at the source: (source stamp-mobility-2022)."
     },
     {
       "id": "answer.time.hours",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 2,
+      "mid": 3,
+      "high": 5,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "salvati-online-2026",
+      "assumption": "a-life-answer-costs",
+      "note": "One evening a week of about 3 hours, as elsewhere in the game for an evening with the family: free time on a weekday is 4 h 24 min (source ins-free-time-2025). For a child with school work: pupils with private lessons spend 2 to 4 hours a week on them (source salvati-online-2026), and help at home is taken to ask as much. High: every evening after work for three quarters of an hour. It is a use of free time. Read in a search extract, not at the source."
     },
     {
       "id": "answer.lessons.cost",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 50,
+      "mid": 120,
+      "high": 260,
+      "confidence": "estimate",
+      "source": "salvati-school-costs-2025",
+      "assumption": "a-life-answer-costs",
+      "note": "Two ways, at 5.22 lei per euro (source ecb-euro-rates-2026). Parents who pay for lessons spent 6,234 lei a year at the end of 2024 (source salvati-school-costs-2025); in large cities prices are 30 to 50% higher (source brig-lessons-2026), here 30%: 8,104 lei / 12 = 129 euros. By price: 120 to 200 lei a lesson in Bucharest (source bugetul-lessons-2026), 160 x 36 weeks / 12 = 92 euros for one subject. Middle: between them, nearer the survey, because many pupils have two subjects. Low: one subject in a small group, 75 x 36 / 12 = 43, or one cheap teacher. High: three subjects. Before the exam some families pay far more. Read in a search extract, not at the source."
     },
     {
       "id": "answer.school.hours",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 0.1,
+      "mid": 0.3,
+      "high": 0.6,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "rofuip-parents-2024",
+      "assumption": "a-life-answer-costs",
+      "note": "The class teacher sees parents once a month, as a rule one family at a time (source rofuip-parents-2024). 10 months x 1.5 hours with the way there = 15 hours a year, 0.3 a week. Low: three meetings of 2 hours a year, as in a French trial (source avvisati-parents-2014). High: twice a month and calls in between. Read in a search extract, not at the source."
     },
     {
       "id": "grown.workLeft",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 30,
+      "mid": 57,
+      "high": 72,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-early-leavers-work",
+      "note": "Two counts that do not agree. Census 2021, Bucharest-Ilfov, 20 to 24, at most ten classes: 8,940 in work of 12,508 = 71.5% (source eurostat-census-education-2021): the high value. Labour force survey, Romania, people of 18 to 24 who left school early, average 2022 to 2025: 33% have work (source eurostat-early-leavers-work-ro-2025). People of 25 to 54 with as little schooling have work 1.3 times as often here as in the country, 64% against 49% (source eurostat-low-education-work-region-2025): 33 x 1.3 = 43. Middle: halfway, as for the others of 19 to 24. Low: the cities alone in 2024, 1.5 of 5.0 = 30%, a small sample (source eurostat-early-leavers-cities-2025)."
     },
     {
       "id": "grown.studyWithBaby",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.3,
+      "mid": 0.6,
+      "high": 0.95,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "hofferth-teen-schooling-2001",
+      "assumption": "a-life-young-parent-studies",
+      "note": "No Romanian figure was found. US women with a child before 20 had 0.14 to 0.29 times the odds to go on studying of women who had children late, with family background counted (source hofferth-teen-schooling-2001): where 65 in 100 go on, 0.32 to 0.54 times as many. Middle of these: 0.43. US comparisons of sisters and twins find almost nothing, a tenth of a school year (source heiland-teen-2019): close to 1. Danish comparisons of siblings do find less schooling, for fathers nearly as much less as for mothers (source johansen-early-parents-2020). Halfway between 0.43 and nearly 1, as a ratio, is 0.64; a little lower, because young parents catch up in later years and the game asks once, at 19. Read in a search extract, not at the source."
     }
   ],
   "droppedActions": [],
-  "sources": [],
-  "assumptions": []
+  "sources": [
+    {
+      "id": "the74-learning-heroes-2025",
+      "title": "Parents are beginning to grasp the reality of grade inflation (Learning Heroes survey: 57% of parents who know that their child is behind talk to the teacher, 47% of all)",
+      "publisher": "The 74",
+      "year": 2025,
+      "url": "https://www.the74million.org/article/parents-are-beginning-to-grasp-the-reality-of-grade-inflation-new-data-shows/"
+    },
+    {
+      "id": "salvati-online-2026",
+      "title": "Survey on how many hours children spend online (42% take private lessons, almost 60% in Bucharest and large cities, 2 to 4 hours a week)",
+      "publisher": "Salvați Copiii România",
+      "year": 2026,
+      "url": "https://www.salvaticopiii.ro/sites/ro/files/2026-05/Sondaj_cate_ore_petrec_copiii_pe_internet.pdf"
+    },
+    {
+      "id": "curtis-parents-2019",
+      "title": "Parental identification and response to adolescent substance use and substance use disorders (975 US parents, 2014)",
+      "publisher": "Curtis et al. / Drugs: Education, Prevention and Policy",
+      "year": 2019,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6474408/table/T4"
+    },
+    {
+      "id": "johnson-parents-bullying-2019",
+      "title": "Parental responses to bullying: understanding the role of school policies and practices (1,117 US parents)",
+      "publisher": "Johnson, Waasdorp, Gaias and Bradshaw / Journal of Educational Psychology",
+      "year": 2019,
+      "url": "https://www.ojp.gov/ncjrs/virtual-library/abstracts/parental-responses-bullying-understanding-role-school-policies-and"
+    },
+    {
+      "id": "goldberg-adoptive-bullying-2020",
+      "title": "Community characteristics, victimization, and psychological adjustment among school-aged adopted children (what parents of bullied children did; 136 US families)",
+      "publisher": "Goldberg and Garcia / Frontiers in Psychology",
+      "year": 2020,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7076132/"
+    },
+    {
+      "id": "deseret-safety-2022",
+      "title": "Back to school: 13% of US parents have moved a child to a new school because of safety concerns",
+      "publisher": "Deseret News",
+      "year": 2022,
+      "url": "https://www.deseret.com/2022/9/2/23329158/back-to-school-safety-shootings-covid"
+    },
+    {
+      "id": "edchoice-switch-2026",
+      "title": "The public, parents and K-12 education, June 2026 polling (bullying is a reason for 33% of families who changed school)",
+      "publisher": "EdChoice / Morning Consult",
+      "year": 2026,
+      "url": "https://www.edchoice.org/research/the-public-parents-and-k-12-education-june-2026-polling/"
+    },
+    {
+      "id": "goux-dreams-2013",
+      "title": "Adjusting your dreams? The effect of school and peers on dropout behaviour (trial in 37 French middle schools)",
+      "publisher": "Goux, Gurgand and Maurin / IZA Discussion Paper 7948",
+      "year": 2013,
+      "url": "https://docs.iza.org/dp7948.pdf"
+    },
+    {
+      "id": "hill-tyson-2009",
+      "title": "Parental involvement in middle school: a meta-analytic assessment of the strategies that promote achievement",
+      "publisher": "Hill and Tyson / Developmental Psychology",
+      "year": 2009,
+      "url": "https://www.apa.org/news/press/releases/2009/05/education-goals"
+    },
+    {
+      "id": "homework-meta-2024",
+      "title": "Parental involvement in homework and achievement: a three-level meta-analysis (a weak negative relation overall)",
+      "publisher": "Psicothema",
+      "year": 2024,
+      "url": "https://www.psicothema.com/pdf/4826.pdf"
+    },
+    {
+      "id": "nickow-tutoring-2024",
+      "title": "The promise of tutoring for PreK-12 learning: a systematic review and meta-analysis of the experimental evidence (89 trials)",
+      "publisher": "Nickow, Oreopoulos and Quan / American Educational Research Journal",
+      "year": 2024,
+      "url": "https://journals.sagepub.com/doi/10.3102/00028312231208687"
+    },
+    {
+      "id": "anger-online-tutoring-2025",
+      "title": "Online tutoring, school performance, and school-to-work transitions: evidence from a randomized controlled trial (839 weak pupils, Germany)",
+      "publisher": "Anger et al. / IZA Discussion Paper 18307",
+      "year": 2025,
+      "url": "https://docs.iza.org/dp18307.pdf"
+    },
+    {
+      "id": "guill-tutoring-2021",
+      "title": "Private tutoring and school marks: 8,510 German pupils in grade 8",
+      "publisher": "Guill, Ömeroğulları and Köller / European Journal of Psychology of Education",
+      "year": 2021,
+      "url": "https://link.springer.com/article/10.1007/s10212-021-00581-x"
+    },
+    {
+      "id": "bergman-chan-2021",
+      "title": "Sending text messages to parents to improve student achievement in middle and high schools (trial in 22 schools, West Virginia)",
+      "publisher": "Bergman and Chan / J-PAL",
+      "year": 2021,
+      "url": "https://www.povertyactionlab.org/node/2353"
+    },
+    {
+      "id": "avvisati-parents-2014",
+      "title": "Awareness campaigns for parents of middle school students in France (trial: three meetings, a quarter less truancy)",
+      "publisher": "Avvisati, Gurgand, Guyon and Maurin / J-PAL",
+      "year": 2014,
+      "url": "https://www.povertyactionlab.org/evaluation/awareness-campaigns-parents-middle-school-students-france"
+    },
+    {
+      "id": "maynard-truancy-2012",
+      "title": "Indicated truancy interventions: effects on school attendance among chronic truant students",
+      "publisher": "Maynard et al. / Campbell Systematic Reviews",
+      "year": 2012,
+      "url": "https://ideas.repec.org/a/wly/camsys/v8y2012i1p1-84.html"
+    },
+    {
+      "id": "rogers-feller-2018",
+      "title": "Reducing student absences at scale by targeting parents’ misbeliefs (trial with 28,080 pupils)",
+      "publisher": "Rogers and Feller / Harvard Kennedy School",
+      "year": 2018,
+      "url": "https://www.hks.harvard.edu/publications/reducing-student-absences-scale-targeting-parents-misbeliefs"
+    },
+    {
+      "id": "strelitz-attendance-2026",
+      "title": "Interventions to improve school attendance: a systematic review and meta-analysis of randomised controlled trials (61 studies; press release)",
+      "publisher": "Strelitz et al. / King’s College London",
+      "year": 2026,
+      "url": "https://www.kcl.ac.uk/news/how-can-we-improve-school-attendance"
+    },
+    {
+      "id": "van-ryzin-checkup-2012",
+      "title": "Engaging parents in the Family Check-Up in middle school: effects on family conflict and problem behavior through the high school transition",
+      "publisher": "Van Ryzin, Stormshak and Dishion / Journal of Adolescent Health",
+      "year": 2012,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360879"
+    },
+    {
+      "id": "van-ryzin-dishion-2012",
+      "title": "The impact of a family-centered intervention on the ecology of adolescent antisocial behavior",
+      "publisher": "Van Ryzin and Dishion / Development and Psychopathology",
+      "year": 2012,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3395237"
+    },
+    {
+      "id": "keijsers-forbidden-2012",
+      "title": "Forbidden friends as forbidden fruit: parental supervision of friendships, contact with deviant peers, and adolescent delinquency (497 Dutch families, three years)",
+      "publisher": "Keijsers et al. / Child Development",
+      "year": 2012,
+      "url": "https://research-portal.uu.nl/en/publications/forbidden-friends-as-forbidden-fruit-parental-supervision-of-frie/"
+    },
+    {
+      "id": "vaughan-monitoring-2022",
+      "title": "Parental monitoring and peer delinquency: 1,095 justice-involved boys followed for three years",
+      "publisher": "Vaughan et al. / Journal of Adolescence",
+      "year": 2022,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35570409/"
+    },
+    {
+      "id": "deming-crime-2011",
+      "title": "Better schools, less crime? (school places drawn by lot in Charlotte)",
+      "publisher": "Deming / Quarterly Journal of Economics",
+      "year": 2011,
+      "url": "https://dash.harvard.edu/bitstream/1/12308135/1/Deming_BSLC_QJE.pdf"
+    },
+    {
+      "id": "crimesolutions-lottery",
+      "title": "Public school choice lottery, Charlotte-Mecklenburg: no significant differences in arrests",
+      "publisher": "CrimeSolutions, US National Institute of Justice",
+      "year": 2012,
+      "url": "https://crimesolutions.ojp.gov/ratedprograms/public-school-choice-lottery-charlotte-mecklenburg-nc-school-district"
+    },
+    {
+      "id": "davis-nixon-bullying",
+      "title": "What students say about bullying (what happened after telling an adult at school or at home)",
+      "publisher": "Davis and Nixon / ASCD Educational Leadership",
+      "year": 2011,
+      "url": "https://www.ascd.org/el/articles/what-students-say-about-bullying"
+    },
+    {
+      "id": "gaffney-bullying-2021",
+      "title": "Effectiveness of school-based programs to reduce bullying perpetration and victimization: an updated systematic review",
+      "publisher": "Gaffney, Ttofi and Farrington / Campbell Systematic Reviews",
+      "year": 2021,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8356322/"
+    },
+    {
+      "id": "van-der-ploeg-support-2016",
+      "title": "The support group approach in the Dutch KiVa anti-bullying programme (38 bullied pupils and 571 like them)",
+      "publisher": "Van der Ploeg, Steglich and Veenstra / Educational Research",
+      "year": 2016,
+      "url": "https://eric.ed.gov/?id=EJ1110348"
+    },
+    {
+      "id": "targeted-bullying-2025",
+      "title": "Talks with pupils who bully: what changes for those they bullied, soon after and later",
+      "publisher": "Journal of Youth and Adolescence",
+      "year": 2025,
+      "url": "https://link.springer.com/article/10.1007/s10964-025-02173-0"
+    },
+    {
+      "id": "lsype-bullying-2010",
+      "title": "Reducing bullying amongst the worst affected (England, pupils followed from 14 to 16; on the study by Green, Collingwood and Ross)",
+      "publisher": "UK Department for Education",
+      "year": 2010,
+      "url": "https://dera.ioe.ac.uk/10364/1/Reducing_Bullying_Amongst_the_Worst_Affected.pdf"
+    },
+    {
+      "id": "tenhunen-schools-2024",
+      "title": "Can changing schools help peer-victimized students escape their plight? A mixed-methods study (58,799 Finnish pupils)",
+      "publisher": "Tenhunen, Kuusiaho and Salmivalli / International Journal of Behavioral Development",
+      "year": 2024,
+      "url": "https://jyx.jyu.fi/jyx/Record/jyx_123456789_97677"
+    },
+    {
+      "id": "addhealth-cannabis-stop",
+      "title": "A prospective study of marijuana use change and cessation among adolescents (Add Health, US)",
+      "publisher": "Pollard et al. / Drug and Alcohol Dependence",
+      "year": 2014,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4252517"
+    },
+    {
+      "id": "lac-crano-2009",
+      "title": "Monitoring matters: meta-analytic review reveals the reliable linkage of parental monitoring with adolescent marijuana use",
+      "publisher": "Lac and Crano / Perspectives on Psychological Science",
+      "year": 2009,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4465376"
+    },
+    {
+      "id": "winters-brief-2014",
+      "title": "Brief intervention for drug-abusing adolescents in a school setting: results after 12 months",
+      "publisher": "Winters et al. / PubMed Central",
+      "year": 2014,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4075470"
+    },
+    {
+      "id": "winters-leitten-2007",
+      "title": "Brief intervention for drug-abusing adolescents in a school setting (79 pupils, six months)",
+      "publisher": "Winters and Leitten / Psychology of Addictive Behaviors",
+      "year": 2007,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17563146"
+    },
+    {
+      "id": "tanner-smith-2013",
+      "title": "The comparative effectiveness of outpatient treatment for adolescent substance abuse: a meta-analysis",
+      "publisher": "Tanner-Smith, Wilson and Lipsey / Journal of Substance Abuse Treatment",
+      "year": 2013,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3477300"
+    },
+    {
+      "id": "blondal-dropout-2009",
+      "title": "Parenting style, parental involvement and school dropout among 427 Icelandic youth followed over time",
+      "publisher": "Blondal and Adalbjarnardottir / The Journal of Educational Research",
+      "year": 2009,
+      "url": "https://www.proquest.com/docview/213148748"
+    },
+    {
+      "id": "tanner-smith-wilson-2013",
+      "title": "A meta-analysis of the effects of dropout prevention programs on school absenteeism (24 trials on leaving school: odds ratio 1.34)",
+      "publisher": "Tanner-Smith and Wilson / Prevention Science",
+      "year": 2013,
+      "url": "https://link.springer.com/doi/10.1007/s11121-012-0330-1"
+    },
+    {
+      "id": "stamp-mobility-2022",
+      "title": "School mobility and high school dropout: seasonal and developmental timing matters (545 pupils, Quebec)",
+      "publisher": "Stamp et al. / Frontiers in Education",
+      "year": 2022,
+      "url": "https://www.frontiersin.org/articles/10.3389/feduc.2022.887617/full"
+    },
+    {
+      "id": "herbers-mobility-2013",
+      "title": "School mobility and developmental outcomes in young adulthood (1,410 pupils, Chicago)",
+      "publisher": "Herbers, Reynolds and Chen / Development and Psychopathology",
+      "year": 2013,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4139923"
+    },
+    {
+      "id": "brig-lessons-2026",
+      "title": "What private lessons cost in 2026 (30 to 50% more in Bucharest and large cities)",
+      "publisher": "Brig.ro",
+      "year": 2026,
+      "url": "https://brig.ro/cat-costa/meditatii"
+    },
+    {
+      "id": "bugetul-lessons-2026",
+      "title": "What a private lesson for the national exams costs (Bucharest: 120 to 200 lei; 60 to 80 in a small group)",
+      "publisher": "Bugetul.ro",
+      "year": 2026,
+      "url": "https://www.bugetul.ro/cat-mai-costa-o-sedinta-de-meditatii-pentru-evaluarea-nationala-sau-bacalaureat-tarifele-cele-mai-mari-sunt-pentru-probe/"
+    },
+    {
+      "id": "rofuip-parents-2024",
+      "title": "Consultation on the rules for schools in 2024: the class teacher meets parents once a month, as a rule one family at a time",
+      "publisher": "Edupedu.ro",
+      "year": 2024,
+      "url": "https://www.edupedu.ro/wp-content/uploads/2024/06/Contributii-consultare-publica-ROFUIP-si-statutul-elevului.pdf"
+    },
+    {
+      "id": "eurostat-early-leavers-work-ro-2025",
+      "title": "Early leavers from education and training by labour status: Romania 2022 to 2025 (edat_lfse_14)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_14/default/table"
+    },
+    {
+      "id": "eurostat-early-leavers-cities-2025",
+      "title": "Early leavers from education and training by degree of urbanisation and labour status: Romania 2021 to 2025 (edat_lfse_30)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_30/default/table"
+    },
+    {
+      "id": "eurostat-low-education-work-region-2025",
+      "title": "Employment rates by education, age, citizenship and region: Bucharest-Ilfov and Romania 2021 to 2025 (lfst_r_lfe2emprtn)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2emprtn/default/table"
+    },
+    {
+      "id": "hofferth-teen-schooling-2001",
+      "title": "The effects of early childbearing on schooling over time",
+      "publisher": "Hofferth, Reid and Mott / Family Planning Perspectives (Guttmacher)",
+      "year": 2001,
+      "url": "https://www.guttmacher.org/node/13640"
+    },
+    {
+      "id": "johansen-early-parents-2020",
+      "title": "Long-term consequences of early parenthood (Danish registers, parents before 21 compared with their siblings)",
+      "publisher": "Johansen, Nielsen and Verner / Journal of Marriage and Family",
+      "year": 2020,
+      "url": "https://www.vive.dk/en/publications/long-term-consequences-of-early-parenthood-4xkn91xr/"
+    },
+    {
+      "id": "holmlund-teen-2005",
+      "title": "Estimating long-term consequences of teenage childbearing: an examination of the siblings approach (Sweden)",
+      "publisher": "Holmlund / Journal of Human Resources",
+      "year": 2005,
+      "url": "https://ideas.repec.org/a/uwp/jhriss/v40y2005i2p716-743.html"
+    },
+    {
+      "id": "heiland-teen-2019",
+      "title": "Estimating the educational consequences of teenage childbearing: identification, heterogeneous effects and the value of biological relationship information (Add Health, US)",
+      "publisher": "Heiland, Korenman and Smith / Economics and Human Biology",
+      "year": 2019,
+      "url": "https://ideas.repec.org/a/eee/ehbiol/v33y2019icp15-28.html"
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "a-life-answer-shares",
+      "theme": "way-of-living",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "How often parents do each thing about a child’s trouble comes from a few surveys, most of them American, and from judgement. None was found for Romania except for private lessons.",
+      "reasoning": "Parents often do several things at once; the game counts the one that weighs most, so the shares found are made smaller until they fit together. Parents who only talk with their child, the most common answer in the surveys [johnson-parents-bullying-2019] [curtis-parents-2019], have no answer of their own: half of them are counted with those who keep more time for the child and half with those who let it be. What people say they would do is more than what they do. One share is used for rich and poor and for all ages, although lessons depend on money [salvati-school-costs-2025]. The low and high of each share are for that share alone; they do not add up. These shares only decide what other families in the 100 lives do and how large the average answer is."
+    },
+    {
+      "id": "a-life-answer-marks",
+      "theme": "education",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Private lessons make it about 1.15 times as likely, and staying in touch with the teachers about 1.1 times as likely, that a child who does badly at school does better a year later. Helping at home yourself changes nothing that could be shown.",
+      "reasoning": "Trials measure points in a test, not who stops doing badly. They are turned into a chance as if 45 in 100 got better by themselves; with fewer, the same effect would be a little larger. Lessons at school three times a week do more [nickow-tutoring-2024] than one lesson a week, so a German trial with weak teenagers [anger-online-tutoring-2025] counts twice. What programmes reach with staff and reminders [bergman-chan-2021] is halved for a parent alone. Help with homework goes with lower marks [homework-meta-2024], but need comes first and help second, so no harm is assumed."
+    },
+    {
+      "id": "a-life-answer-skips",
+      "theme": "education",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "When a parent works with the school, a child who skips classes goes back about 1.2 times as often within a year; with limits at home about 1.1 times. More time together changes nothing that could be shown.",
+      "reasoning": "Contact between school and family is the best tested of these answers [strelitz-attendance-2026], with small effects. The trials asked schools to reach parents [avvisati-parents-2014] [rogers-feller-2018]; that a parent who goes there alone changes as much is an assumption. Large programmes [maynard-truancy-2012] count for half. No study of limits or time alone was found; the value for limits rests on programmes that had such agreements among other things."
+    },
+    {
+      "id": "a-life-answer-company",
+      "theme": "social-life",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Nothing a parent does was found to move a teenager away from friends in trouble reliably: more time together about 1.05 times as often within a year, limits and another school no change.",
+      "reasoning": "Programmes for families worked for those who took part [van-ryzin-checkup-2012], but another reading of the same trial saw nothing [van-ryzin-dishion-2012]. Forbidding friends was followed by more contact with them [keijsers-forbidden-2012]. Another school helped some boys at high risk in one reading [deming-crime-2011] and not in another [crimesolutions-lottery]. Where the findings point both ways the value stays at 1 with a wide range."
+    },
+    {
+      "id": "a-life-answer-bullied",
+      "theme": "education",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "When a parent works with the school, or the child changes school, bullying ends about 1.1 times as often within a year as when nothing is done. Some children are bullied more afterwards.",
+      "reasoning": "Programmes for a whole school do a little [gaffney-bullying-2021]; talks about one case help for weeks and not for a year [van-der-ploeg-support-2016] [targeted-bullying-2025]. A change of school helped young children who were bullied all the time and hardly the older ones [tenhunen-schools-2024]. Time with a parent may ease what bullying does to a child; whether it ends it is another question, and no study of that was found."
+    },
+    {
+      "id": "a-life-answer-drugs",
+      "theme": "health",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "A counsellor makes it about 1.3 times as likely that a teenager who used drugs with friends uses none a year later, limits about 1.1 times. More time together changes nothing that could be shown.",
+      "reasoning": "Trials with counsellors range from no difference [winters-leitten-2007] to four times as many who stopped [winters-brief-2014]. They took teenagers picked out as having a problem, who agreed to take part, and the largest effect comes from a small group. Half of their average is used, because a free centre is not a trial and most of those in the game use little. What is known of limits [addhealth-cannabis-stop] [lac-crano-2009] is only going together, so half of it counts. The studies are turned into a chance as if 30 in 100 stopped by themselves: of US teenagers who used cannabis 19% had not in the year after [addhealth-cannabis-stop], and those who only tried it stop more often."
+    },
+    {
+      "id": "a-life-answer-quit",
+      "theme": "education",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "When a parent works with the school, about 0.85 times as many of the children who want to leave do so; after a change of school about 1.1 times as many. More time together changes nothing that could be shown.",
+      "reasoning": "In a French trial meetings of parents with the head of the school cut leaving by two fifths [goux-dreams-2013], in others programmes did less [tanner-smith-wilson-2013]. Half is used, because a child who already wants to leave is further on than the pupils in those trials. A change of school goes with leaving more often [stamp-mobility-2022], partly because trouble comes before both, so half counts. A change to a school with a trade may work the other way; that could not be told apart."
+    },
+    {
+      "id": "a-life-answer-costs",
+      "theme": "way-of-living",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Time for a child is one evening of about 3 hours a week, staying in touch with the school about 15 hours a year, and private lessons in Bucharest about 120 euros a month over the whole year.",
+      "reasoning": "The evening is the same as for time with the family elsewhere in the game. School rules foresee a meeting with the class teacher each month [rofuip-parents-2024]. The price of lessons comes from what parents said they paid at the end of 2024 [salvati-school-costs-2025], raised for the capital but not for the rise in prices since, and from prices asked in 2026 [bugetul-lessons-2026]. Lessons stop in the summer; the cost is spread over 12 months."
+    },
+    {
+      "id": "a-life-young-parent-studies",
+      "theme": "education",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "Somebody of 19 who has a child goes on to study about 0.6 times as often as others with the same marks and parents, also with help at home.",
+      "reasoning": "Young parents differ from others before the child is born, so raw gaps are too large [holmlund-teen-2005]; comparisons of sisters and brothers range from almost nothing [heiland-teen-2019] to a lasting gap [johansen-early-parents-2020]. The value lies between the first and the studies that only count family background [hofferth-teen-schooling-2001]. One number is used for mothers and fathers, because the gap is only slightly smaller for men. What help from grandparents changes was not found."
+    },
+    {
+      "id": "a-life-early-leavers-work",
+      "theme": "jobs",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "57 in 100 people of 19 to 24 in Bucharest who left school early have work.",
+      "reasoning": "The census finds many more people in work than the labour force survey; the value is halfway, as for the other young people in the game. The survey’s figure for the country is raised by as much as people with little schooling have work more often in Bucharest [eurostat-low-education-work-region-2025]; the few figures for cities do not show such a gap [eurostat-early-leavers-cities-2025]. At 15 to 17 fewer have work, because of the age at which one may work and the years of school that are required; the same number is used if a child leaves that early."
+    }
+  ]
 }
