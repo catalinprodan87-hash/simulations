@@ -7,7 +7,7 @@ import type { Year } from '../../data/years';
 import type { LifeEvent, Ref, Why, YearRecord } from '../../life/types';
 import { Sheet } from '../Sheet';
 import type { WhereAsked } from './Where';
-import { aboutEvent, barOf, stepWords, tellWhy, type WhyAbout, type WhyGroup } from './whyWords';
+import { aboutEvent, barOf, largestOf, SHOWN, stepWords, tellWhy, type WhyAbout, type WhyGroup } from './whyWords';
 import './Why.css';
 
 export type WhyAsked = {
@@ -64,6 +64,16 @@ export function WhyBody({ asked: { why, about, year, ahead }, onWhere }: { asked
   const names: Record<WhyGroup['from'], string> = {
     you: about.partner ? 'What you told about your partner' : 'What you told', life: 'This life so far', world: ahead ? 'The year ahead' : `The year ${year}`, choice: 'What you chose',
   };
+  // Of a long list the five largest stand first; the others, and the smaller things together, wait behind "Show all".
+  const steps = told.groups.flatMap((g) => g.steps);
+  const count = steps.length + (told.rest ? 1 : 0);
+  const first = count > SHOWN ? largestOf(steps) : new Set(steps);
+  const groups = (wanted: boolean) => told.groups.map(({ from, steps: of }) => {
+    const here = of.filter((s) => first.has(s) === wanted);
+    if (count > SHOWN) here.sort((a, b) => Math.abs(Math.log(b.times)) - Math.abs(Math.log(a.times)));
+    return here.length > 0 && <Group key={from} name={names[from]}>{here.map((s, i) => row(i, capital(s.what), s.times, s.refs, from === 'world'))}</Group>;
+  });
+  const rest = told.rest && <Group name="The rest">{row(0, 'Smaller things together', told.rest.times, told.rest.refs)}</Group>;
   return (
     <div className="whysheet">
       <h4 className="whysheet__what">{chance}</h4>
@@ -75,11 +85,15 @@ export function WhyBody({ asked: { why, about, year, ahead }, onWhere }: { asked
       {all.length > 0 && (
         <>
           <p className="whysheet__small" aria-hidden="true">Bars to the left of the line: less likely. To the right: more likely.</p>
-          {told.groups.map(({ from, steps }) => (
-            <Group key={from} name={names[from]}>{steps.map((s, i) => row(i, capital(s.what), s.times, s.refs, from === 'world'))}</Group>
-          ))}
-          {told.rest && <Group name="The rest">{row(0, 'Smaller things together', told.rest.times, told.rest.refs)}</Group>}
-          {told.all && <p><strong>{told.all}</strong></p>}
+          {groups(true)}
+          {count > SHOWN ? (
+            <details className="whysheet__more">
+              <summary>Show all {count} <span className="whysheet__small">({count - first.size} more)</span></summary>
+              {groups(false)}
+              {rest}
+            </details>
+          ) : rest}
+          {told.all && <p><strong>{count > SHOWN ? told.all.replace('All together', `All ${count} together`) : told.all}</strong></p>}
           {told.held && <p>{told.held}</p>}
           <p className="whysheet__small">The steps are multiplied with each other. Open one to see where it comes from. They say what goes together in groups of people, not what caused this.</p>
         </>

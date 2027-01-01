@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { CHANCES } from '../src/life/factors';
 import { expectNoHorizontalScroll, expectTouchTargets, snapshot, watchErrors } from './checks';
 
 test('how this works: opens from the entry screen, sections work, links are safe, no sideways scroll', async ({ page }, testInfo) => {
@@ -141,6 +142,7 @@ test('how this works: the example of your odds and the split lists of shares rea
     await page.emulateMedia({ colorScheme: scheme });
     await page.goto('./#/sim/mankind-2040/about');
     await page.reload();
+    await page.locator('#about-part-odds > summary').click();
     await page.getByRole('button', { name: 'Show an example with real numbers' }).click();
     const odds = page.getByRole('heading', { level: 3, name: 'Your odds' }).locator('..');
     await expect(odds).toContainText(/Of 1,000 people of 45 to 59, \d+ fall ill for long in a year\./);
@@ -153,14 +155,53 @@ test('how this works: the example of your odds and the split lists of shares rea
     await page.getByRole('button', { name: 'Show the numbers behind a life' }).click();
     const group = page.locator('.lifenum__group', { hasText: 'How much likelier things are in each group' });
     await group.locator(':scope > summary').click();
-    await expect(group.getByRole('heading', { level: 4 })).toHaveCount(6);
+    await expect(group.getByRole('heading', { level: 4 })).toHaveCount(Object.keys(CHANCES).length);
     await expectNoHorizontalScroll(page);
     await group.scrollIntoViewIfNeeded();
     await snapshot(page, testInfo, `about-numbers-${scheme}`);
+    await page.locator('#about-part-weakest > summary').click();
     await page.getByRole('heading', { level: 3, name: 'Where this is weak' }).scrollIntoViewIfNeeded();
     await snapshot(page, testInfo, `about-weak-${scheme}`);
+    await page.locator('#about-part-compared > summary').click();
     await page.getByRole('heading', { level: 2, name: 'Compared with real figures' }).scrollIntoViewIfNeeded();
     await snapshot(page, testInfo, `about-compared-${scheme}`);
   }
+  expect(errors).toEqual([]);
+});
+
+test('how this works: each topic is one line with the rest folded, and a link opens its part, light and dark', async ({ page }, testInfo) => {
+  const errors = watchErrors(page);
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto('./#/sim/mankind-2040/about');
+    await page.reload();
+    await expect(page.getByRole('heading', { level: 2, name: 'How a life is calculated' })).toBeVisible();
+    await expect(page.locator('details.about__more[open]')).toHaveCount(0);
+    // The three parts about the life game were 17,417 pixels on a phone before their topics were folded.
+    if (testInfo.project.name === 'phone') {
+      const height = await page.evaluate(() => ['about-life', 'about-left', 'about-compared'].reduce((sum, id) => sum + document.querySelector(`[aria-labelledby="${id}"]`)!.getBoundingClientRect().height, 0));
+      expect(height).toBeLessThan(17_417 / 2);
+    }
+    await expectTouchTargets(page);
+    await expectNoHorizontalScroll(page);
+    await snapshot(page, testInfo, `about-folded-${scheme}`);
+    await page.getByRole('link', { name: 'weak', exact: true }).click();
+    const weak = page.locator('#about-part-weakest');
+    await expect(weak.locator(':scope > summary')).toBeFocused();
+    await expect(weak.getByText(/numbers about couples and about answers/)).toBeVisible();
+    await page.screenshot({ path: testInfo.outputPath(`about-part-${scheme}-${testInfo.project.name}.png`) });
+    // By keyboard it folds again and opens.
+    await page.keyboard.press('Enter');
+    await expect(weak).not.toHaveAttribute('open', '');
+    await page.keyboard.press('Enter');
+    await expect(weak).toHaveAttribute('open', '');
+  }
+  // From elsewhere, straight into a part.
+  await page.goto('./#/sim/mankind-2040');
+  await page.goto('./#/sim/mankind-2040/about?part=answers');
+  await expect(page.locator('#about-part-answers > summary')).toBeFocused();
+  await expect(page.locator('#about-part-answers > summary')).toBeInViewport();
+  await expect(page.locator('#about-part-answers')).toContainText('effects of answers on a chance');
+  await expectNoHorizontalScroll(page);
   expect(errors).toEqual([]);
 });

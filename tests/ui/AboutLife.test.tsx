@@ -42,9 +42,9 @@ function data() {
   return d;
 }
 
-const setup = () => {
+const setup = (address = '/') => {
   render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={[address]}>
       <About id="mini" data={data()} />
     </MemoryRouter>,
   );
@@ -52,6 +52,12 @@ const setup = () => {
 };
 const section = () => screen.getByRole('heading', { level: 2, name: 'How a life is calculated' }).closest('section')!;
 const open = () => within(section()).getByRole('button', { name: 'Show the numbers behind a life' });
+
+const group = (name: string) => within(section()).getByRole('heading', { level: 3, name }).parentElement!;
+const fold = (name: string) => group(name).querySelector('details')!;
+/** The real numbers of the app, behind the load. */
+const realNumbers = () => load.mockResolvedValue({ life: { numbers: real, droppedActions: [] } } as unknown as LifeBundle);
+const byId = (id: string) => real.find((x) => x.id === id)!;
 
 beforeEach(() => {
   load.mockReset();
@@ -120,7 +126,6 @@ describe('How a life is calculated', () => {
 
   it('says what is followed for the people close to you, what is luck, what you decide and what is filled in', () => {
     setup();
-    const group = (name: string) => within(section()).getByRole('heading', { level: 3, name }).parentElement!;
     const n = (id: LifeNumberId) => real.find((x) => x.id === id)!;
     const mid = (id: LifeNumberId) => n(id).mid;
 
@@ -172,7 +177,6 @@ describe('How a life is calculated', () => {
 
   it('says how the month is split, what a child costs by age, what a plan for saving does and what a new job gives', () => {
     setup();
-    const group = (name: string) => within(section()).getByRole('heading', { level: 3, name }).parentElement!;
     const n = (id: LifeNumberId) => real.find((x) => x.id === id)!;
 
     const money = group('Where the money goes');
@@ -208,7 +212,6 @@ describe('How a life is calculated', () => {
 
   it('says how your odds are made, what a skipped answer counts as, how a world is drawn, where the answers stay and what is weak', () => {
     setup();
-    const group = (name: string) => within(section()).getByRole('heading', { level: 3, name }).parentElement!;
     const mid = (id: LifeNumberId) => real.find((x) => x.id === id)!.mid;
     for (const [name, said] of [
       ['Your odds', 'starts from a published rate for people of your age, and of your gender where it is published'],
@@ -266,7 +269,7 @@ describe('How a life is calculated', () => {
     const user = setup();
     const left = screen.getByRole('heading', { level: 2, name: 'What a life leaves out' }).closest('section')!;
     expect(within(left).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
-      'Money', 'Work', 'Home', 'Family and health', 'The city and the future',
+      'Left out on purpose', 'Money', 'Work', 'Home', 'Family and health', 'The city and the future',
       'What is not asked', 'Chances that are the same for everyone, though in life they differ',
     ]);
     expect(left).toHaveTextContent('Your ethnicity, religion and politics are not asked, and no chance differs by them.');
@@ -274,6 +277,9 @@ describe('How a life is calculated', () => {
     expect(left).not.toHaveTextContent('Education, contacts');
     expect(left).not.toHaveTextContent('Your education, contacts');
     expect(left).not.toHaveTextContent('Mental health is not counted apart');
+    // Each line stands folded under its own heading, and shows once its part is opened.
+    expect(within(left).getByText('Where you work: the trip is the average from your neighbourhood.')).not.toBeVisible();
+    for (const summary of left.querySelectorAll('.about__more > summary')) await user.click(summary);
     for (const line of [
       'Other neighbourhoods: there are six, and a home anywhere else is counted as in the one you choose.',
       'Where you work: the trip is the average from your neighbourhood.',
@@ -313,8 +319,9 @@ describe('How a life is calculated', () => {
     expect(more).toBeVisible();
   });
 
-  it('compares the played people with published figures, also where they do not fit', () => {
-    setup();
+  it('compares the played people with published figures, also where they do not fit', async () => {
+    const user = setup();
+    await user.click(screen.getByText('The figures side by side'));
     const compared = screen.getByRole('heading', { level: 2, name: 'Compared with real figures' }).closest('section')!;
     expect(compared).toHaveTextContent(`${PLAYED} people who together resemble the adults of Bucharest and Ilfov`);
     expect(compared).toHaveTextContent(`Counted on ${REPORT_DATE}`);
@@ -326,6 +333,71 @@ describe('How a life is calculated', () => {
       expect(rows[i]).toHaveTextContent(`Known: ${c.known}`);
       expect(rows[i]).toHaveTextContent(c.verdict);
     });
+  });
+
+  it('shows one plain line for each topic and folds the rest', () => {
+    setup();
+    const folds = document.querySelectorAll<HTMLDetailsElement>('.about__more');
+    expect(folds.length).toBeGreaterThan(30);
+    for (const d of folds) expect(d.open, d.id).toBe(false);
+    for (const heading of document.querySelectorAll('.about__group h3')) expect(heading.nextElementSibling!.textContent!.length, heading.textContent!).toBeLessThan(100);
+    expect(fold('Your partner').querySelector('summary')).toHaveTextContent('More: Your partner');
+  });
+
+  it('opens the part that a link leads into, and puts the focus on it', async () => {
+    const user = setup('/?part=partner');
+    expect(fold('Your partner').open).toBe(true);
+    expect(fold('Your children').open).toBe(false);
+    expect(fold('Your partner').querySelector('summary')).toHaveFocus();
+    await user.click(within(section()).getByRole('link', { name: 'weak' }));
+    expect(fold('Where this is weak').open).toBe(true);
+    expect(fold('Where this is weak').querySelector('summary')).toHaveFocus();
+    await user.click(within(section()).getByRole('link', { name: 'left out on purpose' }));
+    expect(screen.getByText(/^Suicide and harming yourself are never told/)).toBeVisible();
+  });
+
+  it('says how moments, memory, answers, left out topics, several changes and the 100 lives each way work', () => {
+    setup();
+    for (const [name, said] of [
+      ['Moments and memory', 'Each of these changes at most once a year, by one step.'],
+      ['Moments and memory', 'The share of people in each state stays the one in the numbers below'],
+      ['Moments and memory', 'What you did not tell, and no moment has shown, is not known.'],
+      ['Your answers', 'A year asks at most two things'],
+      ['Your answers', 'none is marked as the right one'],
+      ['Topics you can leave out', 'the results say what was left out'],
+      ['Several changes in a year', 'with the money and the free hours that the earlier ones leave'],
+      ['100 lives each way', 'Neither way is called better.'],
+      ['Where this is weak', 'American studies'],
+      ['Where this is weak', 'run by others, not by this app'],
+      ['Where this is weak', 'home prices fell by about half after 2008, far more than here'],
+      ['Your children', 'A teenager can have a baby.'],
+    ])
+      expect(group(name)).toHaveTextContent(said);
+    expect(screen.getByText(/0800 500 333/)).toBeInTheDocument();
+    expect(document.body).toHaveTextContent('grandchildren, except a baby that your teenage child has.');
+    expect(document.body).not.toHaveTextContent('nothing about how they do there');
+    expect(document.body).not.toHaveTextContent('big repairs or a wedding');
+  });
+
+  it('reads the numbers of the new parts from the app’s own, once they are opened', async () => {
+    realNumbers();
+    const user = setup();
+    for (const name of ['A world for each life', 'Your answers', 'Where this is weak', 'Your children']) await user.click(fold(name).querySelector('summary')!);
+    await within(section()).findByText(
+      `home prices are about ${byId('world.recessionHomes').mid}% lower and rents about ${byId('world.recessionRents').mid}% lower at their lowest, about ${byId('world.recessionHomeYears').mid} years after it begins`,
+      { exact: false },
+    );
+    const effects = real.filter((n) => /^odds\.[^.]+\.(care|for[A-Z])/.test(n.id));
+    expect(effects.length).toBeGreaterThan(15);
+    const small = effects.filter((n) => Math.abs(n.mid - 1) < 0.1001).length;
+    expect(small / effects.length).toBeGreaterThan(0.5);
+    expect(group('Your answers')).toHaveTextContent(`The numbers hold ${effects.length} effects of answers on a chance. ${small} of them change it by a tenth or less`);
+    expect(group('Your answers')).toHaveTextContent(`The largest makes it ${Math.max(...effects.map((n) => n.mid))} times as likely.`);
+    const said = /Of the (\d+) numbers about couples and about answers, (\d+) are speculative\./.exec(group('Where this is weak').textContent!)!;
+    // "Most" of them, as the line beside it says.
+    expect(Number(said[2]) / Number(said[1])).toBeGreaterThan(0.5);
+    expect(byId('moment.teenParent').mid).toBe(0.42);
+    expect(group('Your children')).toHaveTextContent('In a year this happens to about 1 in 250 young people of 15 to 19.');
   });
 
   it('loads the numbers only when the reader asks for them', async () => {

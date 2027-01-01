@@ -34,7 +34,9 @@ async function lived(page: Page, wanted: 'luck' | 'death') {
       for (const { view, events } of records) {
         const luck = events.filter((e: { why?: { steps: unknown[] } }) => (e.why?.steps.length ?? 0) > 1);
         const deaths = luck.filter((e: { kind: string }) => DEATH.includes(e.kind));
-        const hit = wanted === 'death' ? deaths[0] : deaths.length === 0 && luck.length === 1 ? luck[0] : undefined;
+        // The card asks about everything luck decided in the year, but for a death: one thing only, or none beside the death.
+        const others = events.filter((e: { kind: string; why?: unknown }) => e.why && !DEATH.includes(e.kind));
+        const hit = wanted === 'death' ? (others.length === 0 ? deaths[0] : undefined) : deaths.length === 0 && luck.length === 1 && others.length === 1 ? luck[0] : undefined;
         if (hit && view.year > 2027) return { seed: `w${k}`, year: view.year as number, text: hit.text as string };
       }
     }
@@ -58,14 +60,24 @@ test('from the card, by keyboard: how likely it was, a step and its source, and 
   await button.focus();
   await page.keyboard.press('Enter');
   await expect(why(page)).toContainText(text);
-  await expect(why(page).getByText(/^Usually about [\d,]+ of 10+,?0* .+\.$/)).toBeVisible();
-  await expect(why(page).getByText(new RegExp(`^For .+ like .+ in ${year}: (also )?about [\\d,]+ of [\\d,]+\\.$`))).toBeVisible();
+  await expect(why(page).getByText(/^Usually about (a third of|[\d,]+ (of|in) [\d,]+) .+\.$/)).toBeVisible();
+  await expect(why(page).getByText(new RegExp(`^For .+ like .+ in ${year}: (also )?about (a third|[\\d,]+ (of|in) [\\d,]+)\\.$`))).toBeVisible();
   await expect(why(page).getByText(/^Luck decided: /)).toBeAttached();
   await expectTouchTargets(page);
   await expectNoHorizontalScroll(page);
   await expectHeadingsInOrder(page);
   await expectContrast(page);
   await page.screenshot({ path: info.outputPath(`why-${info.project.name}.png`) });
+
+  // A long list starts with the five largest steps; "Show all" opens the rest by keyboard, and the product is of all.
+  const more = why(page).locator('.whysheet__more > summary');
+  if (await more.count()) {
+    await expect(why(page).locator('.whysheet__step:visible')).toHaveCount(5);
+    await more.focus();
+    await page.keyboard.press('Enter');
+    await expect(why(page).getByText(/^All \d+ together: /)).toBeAttached();
+    await expectTouchTargets(page);
+  }
 
   // Every bar starts at the line in the middle, up to the right and down to the left.
   const bars = await why(page).locator('.whysheet__bar').evaluateAll((all) => all.map((e) => {
@@ -138,7 +150,7 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(fold.getByText(/in the year ahead: /).first()).toBeHidden();
       expect(await fold.locator('summary').textContent()).not.toMatch(/\d/);
       await fold.locator('summary').click();
-      await expect(fold.getByText(/like you in the year ahead: about [\d,]+ of [\d,]+\.$/).first()).toBeVisible();
+      await expect(fold.getByText(/like you in the year ahead: about (a third|[\d,]+ (of|in) [\d,]+)\.$/).first()).toBeVisible();
       await expectTouchTargets(page);
       const button = fold.getByRole('button', { name: `Why? ${name}` });
       await button.click();

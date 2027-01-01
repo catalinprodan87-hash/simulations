@@ -41,8 +41,8 @@ describe('"Why?"', () => {
     const why = screen.getByRole('button', { name: /^Why\?/ });
     expect(why).toHaveAccessibleName('Why? You and your partner separate.');
     await userEvent.click(why);
-    expect(within(dialog()).getByText('Usually about 1 of 100 couples whose average age is under 40 in a year.')).toBeInTheDocument();
-    expect(within(dialog()).getByText('For couples like you in 2031: about 2 of 100.')).toBeInTheDocument();
+    expect(within(dialog()).getByText('Usually about 10 in 1,000 couples whose average age is under 40 in a year.')).toBeInTheDocument();
+    expect(within(dialog()).getByText('For couples like you in 2031: about 23 in 1,000.')).toBeInTheDocument();
     expect(within(dialog()).getByText(/^Luck decided: /)).toBeInTheDocument();
     await userEvent.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).toBeNull();
@@ -64,7 +64,21 @@ describe('"Why?"', () => {
     await userEvent.click(within(dialog()).getByRole('button', { name: /^Often argue/ }));
     expect(where).toHaveBeenLastCalledWith({ title: 'The chance of separating. Often argue', refs: [ref('odds.separate.closeness.tense')], lines: ['More likely: 2.4 times.', expect.stringMatching(/compare one group of people with another/)] });
     await userEvent.click(within(dialog()).getByRole('button', { name: /The usual chance$/ }));
-    expect(where).toHaveBeenLastCalledWith({ title: 'Usually about 1 of 100 couples whose average age is under 40 in a year.', refs: WHY.refs });
+    expect(where).toHaveBeenLastCalledWith({ title: 'Usually about 10 in 1,000 couples whose average age is under 40 in a year.', refs: WHY.refs });
+  });
+
+  it('of many steps shows the five largest first and the rest behind "Show all"; the product is still of all of them', async () => {
+    const times = [1.1, 3, 0.9, 0.25, 1.5, 1.2, 0.5, 1.004];
+    const many: Why = { ...WHY, chance: times.reduce((p, t) => p * t, 1), steps: times.map((t, i) => ({ what: `step ${i}`, times: t, refs: [], from: 'you' as const })) };
+    render(<Events record={record(event('separated', 'You and your partner separate.', many))} onWhere={where} />);
+    await userEvent.click(screen.getByRole('button', { name: /^Why\?/ }));
+    const shown = () => within(dialog()).getAllByRole('button').filter((b) => b.className === 'whysheet__step' && !b.closest('details:not([open])'));
+    // Largest first: 0.25, 3, 0.5, 1.5, 1.2.
+    expect(shown().map((b) => /^Step (\d)/.exec(b.textContent!)![1])).toEqual(['3', '1', '6', '4', '5']);
+    expect(within(dialog()).getByText(/^All 7 together: /)).toBeInTheDocument();
+    await userEvent.click(within(dialog()).getByText(/^Show all 7/));
+    expect(shown()).toHaveLength(7);
+    expect(within(dialog()).getByText(/^All 7 together: /)).toBeInTheDocument();
   });
 
   it('on the card: one button for the year, each thing under its own sentence, and nothing about a death', async () => {
@@ -80,7 +94,7 @@ describe('"Why?"', () => {
     render(<Events record={record(DIES)} onWhere={where} />);
     expect(screen.queryByRole('button', { name: /^Why/ })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'How likely was this? Your mother dies.' }));
-    expect(within(dialog()).getByText('For people like your mother in 2031: about 2 of 100.')).toBeInTheDocument();
+    expect(within(dialog()).getByText('For people like your mother in 2031: about 23 in 1,000.')).toBeInTheDocument();
     expect(within(dialog()).getByText('When someone dies is chance. Nothing you chose in this life changed it.')).toBeInTheDocument();
     expect(text(dialog())).not.toMatch(/Luck/);
   });
@@ -132,8 +146,8 @@ describe('"Your chances this year"', () => {
   it('tell a group and its usual rate, and the same steps on tap', async () => {
     show('family');
     await userEvent.click(screen.getByText('Your chances this year'));
-    expect(screen.getByText(/^For couples like you in the year ahead: about \d+ of 1?,?\d+\.$/)).toBeVisible();
-    expect(screen.getByText(/^Usually about \d+ of [\d,]+ couples whose average age is under 40 in a year\.$/)).toBeVisible();
+    expect(screen.getByText(/^For couples like you in the year ahead: about \d+ (of|in) 1?,?\d+\.$/)).toBeVisible();
+    expect(screen.getByText(/^Usually about \d+ (of|in) [\d,]+ couples whose average age is under 40 in a year\.$/)).toBeVisible();
     await userEvent.click(screen.getByRole('button', { name: 'Why? Separating' }));
     expect(within(dialog()).getByRole('button', { name: /^Often argue ?\. ?More likely: / })).toBeInTheDocument();
     expect(within(dialog()).getByText(/^Luck decides: /)).toBeInTheDocument();

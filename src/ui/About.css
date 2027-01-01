@@ -145,3 +145,32 @@
 .about__compared p {
   margin: 0 0 4px;
 }
+
+/* A folded part under its one plain line: as light as a link, so that many of them stay short. */
+.about__more > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  min-width: 44px;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.about__more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.about__more > summary::before {
+  content: '\25B8';
+  content: '\25B8' / '';
+}
+
+.about__more[open] > summary::before {
+  content: '\25BE';
+  content: '\25BE' / '';
+}

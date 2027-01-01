@@ -142,6 +142,17 @@
   border-radius: 4px 0 0 4px;
 }
 
+.whysheet__more {
+  width: 100%;
+}
+
+.whysheet__more > summary {
+  min-height: 44px;
+  padding: 10px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .whysheet__luck {
   padding: 8px 12px;
   border: 2px solid var(--soft);

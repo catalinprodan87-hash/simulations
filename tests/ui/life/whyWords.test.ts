@@ -1,7 +1,7 @@
 // "Why?" in words: the numbers shown must be honest on their own and fit each other after rounding.
 import { liveTo, oddsNow } from '../../../src/life/engine';
 import type { Why, WhyStep } from '../../../src/life/types';
-import { aboutEvent, aboutOdds, barOf, countsOf, stepWords, tellWhy, timesOf } from '../../../src/ui/life/whyWords';
+import { aboutEvent, aboutOdds, barOf, countsOf, largestOf, shareWords, stepWords, tellWhy, timesOf } from '../../../src/ui/life/whyWords';
 import { anyone, choicesOf } from '../../life/anyone';
 import { realContext } from './realNumbers';
 
@@ -25,6 +25,42 @@ describe('counted in people', () => {
   });
 });
 
+describe('words for a share', () => {
+  it('of 100 from 2%, and "1 in" or "in" below it', () => {
+    expect(shareWords(2)).toEqual(['2 of 100']);
+    expect(shareWords(1.99)).toEqual(['1 in 50']);
+    expect(shareWords(1)).toEqual(['1 in 100']);
+    expect(shareWords(0.5)).toEqual(['1 in 200']);
+    expect(shareWords(0.3)).toEqual(['3 in 1,000']);
+    expect(shareWords(0.004)).toEqual(['1 in 25,000']);
+    // Where "in 1,000" would be off by more than a tenth: "1 in" a round number.
+    expect(shareWords(0.17)).toEqual(['1 in 590']);
+    expect(shareWords(0.072)).toEqual(['1 in 1,400']);
+    expect(shareWords(0)).toEqual(['0 of 100']);
+  });
+  it('shares told together are told the same way', () => {
+    expect(shareWords(0.5, 1)).toEqual(['1 in 200', '1 in 100']);
+    expect(shareWords(0.5, 0.6)).toEqual(['5 in 1,000', '6 in 1,000']);
+    expect(shareWords(1, 40)).toEqual(['1 in 100', '40 of 100']);
+    expect(shareWords(1, 2.4)).toEqual(['10 in 1,000', '24 in 1,000']);
+    expect(shareWords(0.17, 0.51)).toEqual(['1 in 590', '1 in 200']);
+    expect(shareWords(3, 6)).toEqual(['3 of 100', '6 of 100']);
+  });
+  it('about a third where it is near one', () => {
+    expect([31.4, 31.6, 100 / 3, 34.4, 34.6].map((v) => shareWords(v)[0])).toEqual(['31 of 100', 'a third', 'a third', 'a third', '35 of 100']);
+    expect(tellWhy(why(33, [step('a', 1.5)]), job, 'in 2031').usual).toBe('Usually about a third of employees of 30 to 49 in a year.');
+    expect(tellWhy(why(33, [step('a', 1.01)]), job, 'in 2031').own).toBe('For people like you in 2031: also about a third.');
+  });
+});
+
+describe('of many steps', () => {
+  it('the five that change the chance most, up or down', () => {
+    const steps = [1.1, 3, 0.9, 0.25, 1.5, 1.2, 0.5].map((times) => ({ times }));
+    expect([...largestOf(steps)].map((s) => s.times)).toEqual([0.25, 3, 0.5, 1.5, 1.2]);
+    expect(largestOf(steps.slice(0, 3)).size).toBe(3);
+  });
+});
+
 describe('a step', () => {
   it('says up or down in words, with its number', () => {
     expect(stepWords(2.419)).toBe('More likely: 2.4 times');
@@ -44,8 +80,8 @@ describe('a step', () => {
 describe('told', () => {
   it('usual, own, the steps by where they come from, and all of them together', () => {
     const told = tellWhy(why(1, [step('unemployment this year', 1.2, 'world'), step('often argue', 2.4), step('a course', 0.7, 'choice')]), job, 'in 2031');
-    expect(told.usual).toBe('Usually about 1 of 100 employees of 30 to 49 in a year.');
-    expect(told.own).toBe('For people like you in 2031: about 2 of 100.');
+    expect(told.usual).toBe('Usually about 1 in 100 employees of 30 to 49 in a year.');
+    expect(told.own).toBe('For people like you in 2031: about 1 in 50.');
     expect(told.groups.map((g) => g.from)).toEqual(['you', 'world', 'choice']);
     expect(told.all).toBe('All together: 2 times the usual chance.');
     expect(told.held).toBeUndefined();
@@ -66,7 +102,7 @@ describe('told', () => {
   });
   it('two at once, and where the model stops', () => {
     expect(tellWhy(why(0.03, [], { who: 'a mother and a father of these ages, both in one year' }), aboutEvent({ kind: 'parentDied', who: ['mother', 'father'] }), 'in 2031').usual)
-      .toBe('Usually about 3 of 10,000, for a mother and a father of these ages, both in one year.');
+      .toBe('Usually about 1 in 3,300, for a mother and a father of these ages, both in one year.');
     expect(tellWhy(why(100, [], { who: 'people of 109, because no life here goes on past 109' }), aboutEvent({ kind: 'parentDied', who: ['mother'] }), 'in 2031')).toEqual({ usual: 'No life here goes on past 109.', groups: [] });
   });
 });

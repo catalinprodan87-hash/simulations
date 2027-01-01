@@ -76,7 +76,27 @@ export function countsOf(...shares: number[]): { of: number; counts: number[] } 
   return SCALES.map(at).find(good) ?? at(SCALES[SCALES.length - 1]);
 }
 const many = (v: number) => v.toLocaleString('en-GB');
-const ofMany = (count: number, scale: number) => `${many(count)} of ${many(scale)}`;
+/** Below this share, in %, a chance is said as "1 in 200" or "3 in 1,000"; from `LARGE` on always "of 100". */
+const [SMALL, LARGE] = [2, 10];
+/** Whether "k in 1,000" stands close enough to a share: within a tenth of it. */
+const ofThousand = (share: number) => Math.round(share * 10) >= 1 && Math.abs(Math.round(share * 10) / (share * 10) - 1) <= 0.1;
+/**
+ * Shares of 100 in words a reader can picture, without "about": "2 of 100", "a third", "1 in 200", "3 in 1,000", "1 in 590". Small ones
+ * told together are told the same way, so that they can be compared.
+ */
+export function shareWords(...shares: number[]): string[] {
+  const { of: scale, counts } = countsOf(...shares);
+  const plain = (i: number) => (scale === 100 && counts[i] >= 32 && counts[i] <= 34 ? 'a third' : `${many(counts[i])} of ${many(scale)}`);
+  if (shares.every((s) => s <= 0 || s >= SMALL)) return shares.map((_, i) => plain(i));
+  const small = shares.filter((s) => s > 0 && s < LARGE);
+  const thousands = small.every(ofThousand);
+  const even = thousands && small.every((s) => 1000 % Math.round(s * 10) === 0);
+  return shares.map((s) => {
+    if (s <= 0 || s >= LARGE) return shareWords(s)[0];
+    if (even) return `1 in ${many(1000 / Math.round(s * 10))}`;
+    return thousands ? `${many(Math.round(s * 10))} in 1,000` : `1 in ${many(Number((100 / s).toPrecision(2)))}`;
+  });
+}
 
 /** "2.4", "1.35", "0.67": as many digits as leave the product of the steps where it belongs. */
 export const timesOf = (times: number): string => String(Number(times >= 10 ? times.toFixed(0) : times >= 2 ? times.toFixed(1) : times >= 0.1 ? times.toFixed(2) : times.toPrecision(2)));
@@ -107,11 +127,13 @@ export function tellWhy({ usual, who, steps, chance }: Why, { like, per }: WhyAb
   const [group, because] = who.split(', because ');
   if (because) return { usual: `${because.replace(/^./, (c) => c.toUpperCase())}.`, groups: [] };
 
-  const { of: scale, counts: [first, now] } = countsOf(usual, chance);
+  const [first, now] = shareWords(usual, chance);
+  // "a third of people", but "2 of 100 people".
+  const firstOf = first === 'a third' ? 'a third of' : first;
   // Two or more things at once: a named few are no group to count in, and what is named says when.
   const usualSaid = /^(a|an|\d+) /.test(group)
-    ? `Usually about ${ofMany(first, scale)}, for ${group}.`
-    : `Usually about ${ofMany(first, scale)} ${group}${per ? ` ${per}` : ''}.`;
+    ? `Usually about ${first}, for ${group}.`
+    : `Usually about ${firstOf} ${group}${per ? ` ${per}` : ''}.`;
 
   const shown = steps.filter((s) => !isPlain(s.times));
   const small = steps.filter((s) => isPlain(s.times));
@@ -121,13 +143,19 @@ export function tellWhy({ usual, who, steps, chance }: Why, { like, per }: WhyAb
   const total = usual > 0 ? chance / usual : 1;
   return {
     usual: usualSaid,
-    own: shown.length === 0 && !rest ? undefined : `For ${like} ${when}: ${now === first ? 'also ' : ''}about ${ofMany(now, scale)}.`,
+    own: shown.length === 0 && !rest ? undefined : `For ${like} ${when}: ${now === first ? 'also ' : ''}about ${now}.`,
     groups: ORDER.map((from) => ({ from, steps: shown.filter((s) => s.from === from) })).filter((g) => g.steps.length > 0),
     ...(rest ? { rest } : {}),
     ...(shown.length + (rest ? 1 : 0) > 1 ? { all: isPlain(total) ? 'All together: the same as the usual chance.' : `All together: ${timesOf(total)} times the usual chance.` } : {}),
-    ...(product > chance * 1.005 ? { held: `The game counts no such chance as sure, so it stops at ${ofMany(now, scale)}.` } : {}),
+    ...(product > chance * 1.005 ? { held: `The game counts no such chance as sure, so it stops at ${now}.` } : {}),
   };
 }
+
+/** A list of steps longer than this shows only the largest ones until asked. */
+export const SHOWN = 5;
+/** The steps that change the chance most, up or down. */
+export const largestOf = <T extends { times: number }>(steps: readonly T[], most = SHOWN): Set<T> =>
+  new Set([...steps].sort((a, b) => Math.abs(Math.log(b.times)) - Math.abs(Math.log(a.times))).slice(0, most));
 
 /** A bar this many times up, or down, fills its side. What is twice as likely and what is half as likely are equally long. */
 const FULL = 4;
