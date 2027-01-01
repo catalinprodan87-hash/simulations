@@ -158,6 +158,10 @@ export type State = {
   closeness?: LevelOf<'closeness'>;
   outside?: LevelOf<'outside'>;
   ofUs?: Beliefs;
+  /** Of `outside`: it is the partner who sees someone, and the reader knows. */
+  partnerSees?: boolean;
+  /** They spoke of getting married this year. */
+  wedding?: boolean;
   /** How the reader feels, in the same way. Left out for good where the reader does not want to meet it. */
   mood?: LevelOf<'mood'>;
   beliefs?: Beliefs;

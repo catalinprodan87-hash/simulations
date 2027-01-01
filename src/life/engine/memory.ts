@@ -315,7 +315,8 @@ export function takeAnswers(run: Run, s: State): void {
     if (answer?.cost && id !== 'marry') s.oneOff += run.n(answer.cost) * (answer.paid === 'monthly' ? 12 : 1);
   }
 }
-export const marries = (s: State): boolean => answerTo(s, 'wedding') === 'marry';
+/** They spoke of it, and nobody said "not now". The rate is that of weddings, so without an answer there is one. */
+export const marries = (s: State): boolean => s.wedding === true && answerTo(s, 'wedding') !== 'letBe';
 /** They end it: a possible answer to most questions about the two of them. */
 export const leaves = (s: State): boolean => s.asks.some((a) => answerTo(s, a.key) === 'leave');
 
@@ -325,12 +326,12 @@ export const weddingId = (age: number): LifeNumberId => (age < 35 ? 'moment.wedU
 /* ---------------------------------------------------------------- the year */
 
 /** What the year began with: every chance here goes by it, as separating goes by work and debts. */
-export type Before = Pick<State, 'age' | 'education' | 'closeness' | 'outside' | 'ofUs' | 'mood' | 'beliefs' | 'partner' | 'partnerN' | 'jobless' | 'debts' | 'spare'> & { older: number; out: boolean; parted?: boolean; sick?: boolean; baby: boolean };
+export type Before = Pick<State, 'age' | 'education' | 'closeness' | 'outside' | 'partnerSees' | 'ofUs' | 'mood' | 'beliefs' | 'partner' | 'partnerN' | 'jobless' | 'debts' | 'spare'> & { older: number; out: boolean; parted?: boolean; sick?: boolean; baby: boolean };
 export function rememberStart(run: Run, s: State): Before {
   if (run.ordinary) settle(run, s);
-  const { age, education, closeness, outside, ofUs, mood, beliefs, partner, partnerN, jobless, debts, spare } = s;
+  const { age, education, closeness, outside, partnerSees, ofUs, mood, beliefs, partner, partnerN, jobless, debts, spare } = s;
   return {
-    age, education, closeness, outside, ofUs, mood, beliefs, partner, partnerN, jobless, debts, spare,
+    age, education, closeness, outside, partnerSees, ofUs, mood, beliefs, partner, partnerN, jobless, debts, spare,
     older: +(partner && coupleAge(s) >= OLDER),
     out: s.status === 'out' && !s.stopped && !s.leftForCare,
     // Nobody asked about the years before 2026: of someone alone it is known after two years here.
@@ -340,6 +341,9 @@ export function rememberStart(run: Run, s: State): Before {
     baby: s.kids.some((k) => k.age < 3),
   };
 }
+
+/** In the 100 lives it is as often the reader as the partner who sees someone: our assumption. */
+const partnersDoing = (run: Run, i: number) => run.d('outsideWho', i) < 0.5;
 
 /** Of the 100 lives: what the reader does not know is drawn, as often as their life believes it. */
 function settle(run: Run, s: State): void {
@@ -351,7 +355,11 @@ function settle(run: Run, s: State): void {
   if (s.partner) {
     const older = +(coupleAge(s) >= OLDER);
     s.closeness ??= draw(CHAINS.closeness, 'closenessNow', s.ofUs?.closeness, you, older);
-    if (!leavesOut(run.c, CHAINS.outside.topic)) s.outside ??= draw(CHAINS.outside, 'outsideNow', s.ofUs?.outside, you, older);
+    if (s.outside === undefined && !leavesOut(run.c, CHAINS.outside.topic)) {
+      s.outside = draw(CHAINS.outside, 'outsideNow', s.ofUs?.outside, you, older);
+      s.partnerSees = partnersDoing(run, s.i);
+    }
+    s.married ??= 100 * run.d('marriedNow', s.i) < run.n('share.married.no') ? 'no' : 'yes';
     s.ofUs = undefined;
   }
   if (!leavesOut(run.c, CHAINS.mood.topic)) s.mood ??= draw(CHAINS.mood, 'moodNow', s.beliefs?.mood, you, +(run.c.start?.lonely !== undefined));
@@ -400,6 +408,7 @@ function plain(run: Run, out: Happened[], id: MomentId, luck: string, i: number,
 /** The reader's year: how they feel, and how they and their partner get on. Called once it is settled who is still there. */
 export function rememberYou(run: Run, s: State, was: Before, i: number, tells: boolean): Happened[] {
   const out: Happened[] = [];
+  s.wedding = false;
   const origin = tells ? ofReader(run, { ...s, ...was, i }) : choice;
   const { age, education, debts, closeness, older } = was;
   const group: Known = { age, education };
@@ -421,19 +430,23 @@ export function rememberYou(run: Run, s: State, was: Before, i: number, tells: b
     if (!leavesOut(run.c, CHAINS.outside.topic)) {
       // Half of it is the partner's: whether the reader sees someone is theirs to decide. In the 100 lives people do as often as they do.
       s.outside = ofUs('outside', run.ordinary ? 1 : 0.5);
+      if (s.outside === 'yes' && was.outside !== 'yes') s.partnerSees = !run.ordinary || partnersDoing(run, i);
       if (answerTo(s, 'someoneInterested') === 'see') {
+        if (s.outside !== 'yes') s.partnerSees = false;
         s.outside = 'yes';
         beliefs.outside = undefined;
       } else if (!run.ordinary && s.outside !== 'yes') plain(run, out, 'someoneInterested', 'someoneInterested', i, run.n('moment.someoneInterested') / 100, 'moment.someoneInterested', 'people in a couple', tells, { who, key: 'someoneInterested' });
     }
     // The 100 lives marry at this rate (step.ts); the reader is asked.
-    if (!run.ordinary && s.married === 'no') plain(run, out, 'wedding', 'wedding', i, run.n(weddingId(age)) / 100, weddingId(age), `unmarried couples ${WEDDING_AGES(age)}`, tells, { who, key: 'wedding' });
+    if (!run.ordinary && s.married === 'no' && plain(run, out, 'wedding', 'wedding', i, run.n(weddingId(age)) / 100, weddingId(age), `unmarried couples ${WEDDING_AGES(age)}`, tells, { who, key: 'wedding' })) s.wedding = true;
     s.ofUs = beliefs.closeness || beliefs.outside ? beliefs : undefined;
   }
   if (!leavesOut(run.c, CHAINS.mood.topic)) {
+    // It weighs on the one who finds out that the other sees someone; of the one who does nothing was found, and as long as nobody knows it cannot.
+    const foundOut = !was.partner || leavesOut(run.c, CHAINS.outside.topic) ? undefined : was.outside === 'yes' && was.partnerSees ? 'yes' : 'no';
     const you: Whose = {
-      known: { ...group, out: was.out ? 'yes' : 'no', parted: yesNo(was.parted), sick: yesNo(was.sick), lonely: run.c.start?.lonely, debts, spare: was.spare, closeness: was.partner ? closeness : undefined },
-      beliefs: was.ofUs, group, more: +(run.c.start?.lonely !== undefined), origin, i, since: 0,
+      known: { ...group, out: was.out ? 'yes' : 'no', parted: yesNo(was.parted), sick: yesNo(was.sick), lonely: run.c.start?.lonely, debts, spare: was.spare, closeness: was.partner ? closeness : undefined, outside: foundOut },
+      beliefs: was.ofUs?.closeness && { closeness: was.ofUs.closeness }, group, more: +(run.c.start?.lonely !== undefined), origin, i, since: 0,
     };
     const moved = move(run, CHAINS.mood, 'mood', i, { level: levelIn(CHAINS.mood, was.mood), belief: was.beliefs?.mood }, you, undefined, 1, tells);
     if (moved.moment) out.push({ moment: moved.moment, from: moved.from, why: moved.why });

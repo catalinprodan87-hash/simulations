@@ -11,7 +11,7 @@ import { LAST, PARENTS, newRun, yearOf, type Force, type Parents, type Run, type
 import { holdPlan, stateAt } from './run';
 import { step } from './step';
 import { start, viewOf } from './view';
-import { whyNot } from './act';
+import { judge, whyNotAfter } from './chosen';
 
 const LIVES = 100;
 
@@ -46,9 +46,9 @@ function lived(life: Life, ctx: LifeContext, choices: Choices, year: Year, force
   const out: YearRecord[] = [{ view: viewOf(run, s), events: today }];
   while (s.i < Math.min(LAST, year - FIRST_YEAR)) {
     const events: LifeEvent[] = [];
-    const action = step(run, s, chosenIn(choices, yearOf(s.i))[0], events);
+    const [action, ...also] = step(run, s, chosenIn(choices, yearOf(s.i)), events);
     holdPlan(life, s);
-    out.push({ view: viewOf(run, s), events, ...(s.flow ? { flow: s.flow } : {}), ...(action ? { action } : {}), ...(s.asks.length > 0 ? { asks: [...s.asks] } : {}) });
+    out.push({ view: viewOf(run, s), events, ...(s.flow ? { flow: s.flow } : {}), ...(action ? { action } : {}), ...(also.length > 0 ? { also } : {}), ...(s.asks.length > 0 ? { asks: [...s.asks] } : {}) });
   }
   return out;
 }
@@ -105,28 +105,32 @@ const settled = ({ mother, father }: Parents): Parents => ({ ...(mother ? { moth
 /** The same from the life itself, for checks. */
 export const aheadOf = (life: Life, ctx: LifeContext, choices: Choices, year: Year, k: number) => oneOf({ life, ctx, ...stateAt(life, ctx, choices, year) }, k);
 
-/** That life to 2040, one view a year for as long as it lasts. */
-export function ahead(from: From, k: number, action: ActionId | undefined, force?: Force): LifeView[] {
+/** That life to 2040, one view a year for as long as it lasts. `chosen`: what they change in its first year. */
+export function ahead(from: From, k: number, chosen: ActionId | readonly ActionId[] | undefined, force?: Force): LifeView[] {
   const { run, state: s } = oneOf(from, k);
   run.force = force;
   const first = s.i;
   const views: LifeView[] = [];
   while (s.alive && s.i < LAST) {
-    step(run, s, s.i === first ? action : undefined, undefined);
+    step(run, s, s.i === first ? chosen : undefined, undefined);
     if (s.alive) views.push(viewOf(run, s));
   }
   return views;
 }
 
+type Without = { key: string; ctx: LifeContext; from: From; /** What is chosen in the year, and holds in all of these lives. */ beside: readonly ActionId[]; possible: (id: ActionId) => boolean; without: LifeView[][] };
 /** The same 100 pasts and futures without the action; kept for the next action of the same person and year. */
-let kept: { key: string; ctx: LifeContext; from: From; possible: (id: ActionId) => boolean; without: LifeView[][] } | undefined;
+let kept: Without | undefined;
 
-export function withoutAction(life: Life, ctx: LifeContext, choices: Choices, year: Year) {
-  const key = JSON.stringify([planned(life, year), beforeYear(choices, year), year]);
+/** The changes that `choices` has for the year itself are made in all of them: what is tried is tried beside those. */
+export function withoutAction(life: Life, ctx: LifeContext, choices: Choices, year: Year): Without {
+  const beside = chosenIn(choices, year);
+  const key = JSON.stringify([planned(life, year), beforeYear(choices, year), year, beside]);
   if (kept?.key === key && kept.ctx === ctx) return kept;
   const from: From = { life, ctx, ...stateAt(life, ctx, choices, year) };
-  const without = Array.from({ length: LIVES }, (_, k) => ahead(from, k, undefined));
-  kept = { key, ctx, from, possible: (id) => whyNot(from.run, from.state, id) === null, without };
+  const without = Array.from({ length: LIVES }, (_, k) => ahead(from, k, beside));
+  const before = judge(from.run, from.state, beside).after();
+  kept = { key, ctx, from, beside, possible: (id) => whyNotAfter(from.run, from.state, before, id) === null, without };
   return kept;
 }
 
@@ -176,18 +180,35 @@ export function compare(ctx: LifeContext, a: LifeView[], b: LifeView[], matters:
 /**
  * The reader's life up to `year`, then 100 ways it can go on, each with and without the action and with the same luck. They are the same
  * person: what the reader's life has already shown of them stays, and what has not happened yet differs from life to life.
- * For every chosen thing the average over the years left is compared; see LITTLE for what counts as a change.
+ * For every chosen thing the average over the years left is compared; see LITTLE for what counts as a change. Whatever else is chosen for
+ * the year is made in both.
  */
 export function pairs(life: Life, ctx: LifeContext, choices: Choices, year: Year, action: ActionId, matters: readonly Matter[]): Pair[] {
-  const { from, possible, without } = withoutAction(life, ctx, choices, year);
-  const can = possible(action);
-  return without.map((a, k) => compare(ctx, a, can ? ahead(from, k, action) : a, matters));
+  return eachWithAndWithout(life, ctx, choices, year, action).map(([b, a]) => compare(ctx, a, b, matters));
+}
+
+/** The 100 lives with the change and without it. One already chosen keeps its place in the order of the year; one that is not possible changes nothing. */
+export function eachWithAndWithout(life: Life, ctx: LifeContext, choices: Choices, year: Year, action: ActionId): [withIt: LifeView[], without: LifeView[]][] {
+  const chosen = chosenIn(choices, year);
+  const placed = chosen.includes(action);
+  const { from, beside, possible, without } = withoutAction(life, ctx, placed ? { ...choices, [year]: chosen.filter((id) => id !== action) } : choices, year);
+  const all = placed ? chosen : [...beside, action];
+  const can = placed ? judge(from.run, from.state, chosen).changes.some((c) => c.id === action && !c.no) : possible(action);
+  return without.map((a, k) => [can ? ahead(from, k, all) : a, a]);
 }
 
 /** `pairs`, counted for everything this person chose. */
 export function tryAction(life: Life, ctx: LifeContext, choices: Choices, year: Year, action: ActionId): Tried {
   const { matters } = life.character;
   return tallied(pairs(life, ctx, choices, year, action, matters), matters);
+}
+
+/** All the changes chosen for a year together, compared with the same lives in which that year changes nothing. */
+export function trySet(life: Life, ctx: LifeContext, choices: Choices, year: Year): Tried {
+  const { matters } = life.character;
+  const chosen = chosenIn(choices, year);
+  const { from, without } = withoutAction(life, ctx, beforeYear(choices, year), year);
+  return tallied(without.map((a, k) => compare(ctx, a, chosen.length > 0 ? ahead(from, k, chosen) : a, matters)), matters);
 }
 
 /** Pairs of lives, counted over the things that matter. */
@@ -223,3 +244,4 @@ function meanChange(m: Matter, without: LifeView[], withIt: LifeView[]): number 
 
 export { andIf, whyNotIf } from './andIf';
 export { oddsNow, type Odds } from './oddsNow';
+export { LARGE, eachWay, isLarge } from './eachWay';

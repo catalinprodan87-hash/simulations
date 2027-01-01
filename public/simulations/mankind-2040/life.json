@@ -3030,7 +3030,7 @@
       "confidence": "estimate",
       "source": "eurostat-census-couples-bucharest-2011",
       "assumption": "a-life-odds-married",
-      "note": "Of couples who live together. Bucharest, census of 2011: 8.6% of couples, 27% at 25-29, 12% at 30-34 and 6% from 35 (source eurostat-census-couples-bucharest-2011): the low value. The numbers for separation take a quarter under 40 and a tenth from 40; with 29% of people in a couple under 40 in 2021 (source eurostat-census-couples-education-2021): 0.29 x 25 + 0.71 x 10 = 14%. High: the census of 2021 found far more, but seems to mix the two up. One share for all ages: too low for the young and too high for the old."
+      "note": "Of couples who live together. Bucharest, census of 2011: 9.1% of people in couples, 21.4% under 35, 7.3% at 35 to 54 and 3.5% from 55 (source eurostat-census-couples-bucharest-2011): the low value. The numbers for separation take a quarter under 40 and a tenth from 40; with 29% of people in a couple under 40 in 2021 (source eurostat-census-couples-education-2021): 0.29 x 25 + 0.71 x 10 = 14%. High: the census of 2021 found far more, but seems to mix the two up. By age the same gives 31% under 35 (21 to 50), 13% at 35 to 54 (7 to 30) and 7% from 55 (3.5 to 17); written out at the end of moments-couple.json."
     },
     {
       "id": "share.closeness.tense",
@@ -3040,16 +3040,17 @@
       "confidence": "speculative",
       "source": "relate-argue-2017",
       "assumption": "a-life-odds-closeness",
-      "note": "No Romanian figure for how often couples argue. In the United Kingdom 6% said they argue all or most of the time (source relate-argue-2017), and 18% were in a relationship with severe problems (source relate-distress-2016). In Romania 9% of people with a partner had argued about money in the last few weeks, a survey of 600 (source bcr-couples-money-2024). In Norway the study used for odds.separate.closeness.tense takes the most dissatisfied 9.5% (source rosand-dissolution-2014). Middle: halfway between 6 and 18. Read in a search extract, not at the source: (source relate-argue-2017), (source relate-distress-2016), (source bcr-couples-money-2024)."
+      "note": "No Romanian figure for how often couples argue. In the United Kingdom 6% said they argue all or most of the time (source relate-argue-2017), and 18% were in a relationship with severe problems (source relate-distress-2016). In Romania 9% of people with a partner had argued about money in the last few weeks, a survey of 600 (source bcr-couples-money-2024). In Norway the study used for odds.separate.closeness.tense takes the most dissatisfied 9.5% (source rosand-dissolution-2014). Middle: halfway between 6 and 18. With the 3% who talk about separating (share.closeness.break) it makes 15% in trouble; in a Romanian survey 18% of people with a partner were not happy with it (source ro-couple-satisfaction). Read in a search extract, not at the source: (source relate-argue-2017), (source relate-distress-2016), (source bcr-couples-money-2024), (source ro-couple-satisfaction)."
     },
     {
       "id": "share.closeness.break",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 1,
+      "mid": 3,
+      "high": 6,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "hawkins-ideation-2017",
+      "assumption": "a-life-closeness-memory",
+      "note": "Of couples who live together, on top of those who often argue. No Romanian figure. Of 3,000 married Americans of 25 to 50, 25% had thought of divorce in the last six months, 45% of them seriously and for long: 11% of all (source hawkins-ideation-2017). About 40% of those with such thoughts had told the partner: 0.11 x 0.4 = 4.5%. Older couples think of it less, so 3%. In Czechia about 15% had lately thought of parting (source ggs-breakup-plans-2023). With those who often argue it makes 15%; in a Romanian survey 18% of people with a partner were not happy with it (source ro-couple-satisfaction). The 40% was read in a search extract. Read in a search extract, not at the source: (source ggs-breakup-plans-2023), (source ro-couple-satisfaction)."
     },
     {
       "id": "share.school.middling.high",
@@ -3293,156 +3294,172 @@
     },
     {
       "id": "share.outside.yes",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 2,
+      "mid": 4.5,
+      "high": 9,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "labrecque-whisman-2017",
+      "assumption": "a-life-someone-else",
+      "note": "Couples in which one of the two sees someone else in a given year, hidden or not. In the United States 3.0% of married people a year (source labrecque-whisman-2017) and 2.3% in another survey (source whisman-infidelity-2007). Two partners, less the couples where both do: about 4.5%. High: women told a computer 6.1% and an interviewer 1.1% (source whisman-snyder-2007). For Romania only figures over a whole marriage were found. Check: 4.5% and 55% ending give 0.045 x 0.55 / 0.955 = 2.6% of couples in which it begins each year, half of them by the partner: 1.3%."
     },
     {
       "id": "share.baby.yes.under35",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 24,
+      "mid": 32,
+      "high": 40,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-births-mother-age-region",
+      "assumption": "a-life-recent-shares",
+      "note": "Of people of this age in a couple, Bucharest-Ilfov, worked out. About 64,000 children under three in 2025 (source eurostat-population-bucharest-2025); less brothers and sisters and parents who live alone, about 52,000 couples. Spread over age by the mother’s age at birth in 2024 (source eurostat-births-mother-age-region), with fathers taken to be about three years older, and set against the people in a couple in the census of 2021 (source eurostat-census-family-region-2021): 32%."
     },
     {
       "id": "share.baby.yes.35to54",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 8,
+      "mid": 10.5,
+      "high": 14,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-births-mother-age-region",
+      "assumption": "a-life-recent-shares",
+      "note": "Of people of this age in a couple, Bucharest-Ilfov, worked out. About 64,000 children under three in 2025 (source eurostat-population-bucharest-2025); less brothers and sisters and parents who live alone, about 52,000 couples. Spread over age by the mother’s age at birth in 2024 (source eurostat-births-mother-age-region), with fathers taken to be about three years older, and set against the people in a couple in the census of 2021 (source eurostat-census-family-region-2021): 10.5%."
     },
     {
       "id": "share.baby.yes.55plus",
       "low": 0,
-      "mid": 0,
-      "high": 0,
+      "mid": 0.1,
+      "high": 1,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-births-mother-age-region",
+      "assumption": "a-life-recent-shares",
+      "note": "Of people of this age in a couple, Bucharest-Ilfov, worked out. About 64,000 children under three in 2025 (source eurostat-population-bucharest-2025); less brothers and sisters and parents who live alone, about 52,000 couples. Spread over age by the mother’s age at birth in 2024 (source eurostat-births-mother-age-region), with fathers taken to be about three years older, and set against the people in a couple in the census of 2021 (source eurostat-census-family-region-2021): 0.1%."
     },
     {
       "id": "share.out.yes.under35",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.5,
+      "mid": 2.3,
+      "high": 4,
+      "confidence": "estimate",
+      "source": "eurostat-census-activity-2021",
+      "assumption": "a-life-recent-shares",
+      "note": "Of everybody of 18 to 34, with or without work, Bucharest-Ilfov. Census 2021: 1.6% of 20 to 34 looked for work (source eurostat-census-activity-2021); the labour force survey gives nearer 2.9% (source eurostat-regional-unemployment-2025). Halfway."
     },
     {
       "id": "share.out.yes.35to54",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.3,
+      "mid": 2,
+      "high": 3,
+      "confidence": "estimate",
+      "source": "eurostat-census-activity-2021",
+      "assumption": "a-life-recent-shares",
+      "note": "Of everybody of 35 to 54, Bucharest-Ilfov. Census 2021: 2.0% (source eurostat-census-activity-2021); labour force survey, 35 to 44: about 2.1% (source eurostat-regional-unemployment-2025)."
     },
     {
       "id": "share.out.yes.55plus",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 0.2,
+      "mid": 0.4,
+      "high": 1,
+      "confidence": "estimate",
+      "source": "eurostat-census-activity-2021",
+      "assumption": "a-life-recent-shares",
+      "note": "Of everybody of 55 and over, most of them retired, Bucharest-Ilfov. Census 2021: 0.3% (source eurostat-census-activity-2021), a little more because the labour force survey finds more people looking than the census."
     },
     {
       "id": "share.parted.yes.under35",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 0.7,
+      "mid": 1.1,
+      "high": 2,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-census-family-region-2021",
+      "assumption": "a-life-recent-shares",
+      "note": "Worked out, not measured. 38% of this age live in a couple (source eurostat-census-family-region-2021). Of them 1.4% a year separate (separation.under40) and hardly any lose a partner by death: 2 years x 0.38 x 1.45% = 1.1%."
     },
     {
       "id": "share.parted.yes.35to54",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 0.9,
+      "mid": 1.4,
+      "high": 2.3,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-census-family-region-2021",
+      "assumption": "a-life-recent-shares",
+      "note": "Worked out, not measured. 63% of this age live in a couple (source eurostat-census-family-region-2021). Of them about 0.8% a year separate (separation.under40, separation.over40) and about 0.35% lose the partner by death (the death rates of this model): 2 x 0.63 x 1.15% = 1.4%."
     },
     {
       "id": "share.parted.yes.55plus",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 2,
+      "mid": 2.9,
+      "high": 4,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-census-family-region-2021",
+      "assumption": "a-life-recent-shares",
+      "note": "Worked out, not measured. 52% of this age live in a couple (source eurostat-census-family-region-2021). Of them 0.6% a year separate (separation.over40) and about 2.2% lose the partner by death (the death rates of this model, for a partner of about the same age): 2 x 0.52 x 2.8% = 2.9%."
     },
     {
       "id": "share.sick.yes.under35",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.5,
+      "mid": 2,
+      "high": 3.5,
+      "confidence": "estimate",
+      "source": "eurostat-population-bucharest-2025",
+      "assumption": "a-life-recent-shares",
+      "note": "The share that the yearly illness rates of this model add up to, so that shares and lives fit: 2.2% at 25 to 34, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025)."
     },
     {
       "id": "share.sick.yes.35to54",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 5,
+      "mid": 7,
+      "high": 11,
+      "confidence": "estimate",
+      "source": "eurostat-population-bucharest-2025",
+      "assumption": "a-life-recent-shares",
+      "note": "The share that the yearly illness rates of this model add up to, so that shares and lives fit: 3.5% at 35 to 44 and 11% at 45 to 54, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025)."
     },
     {
       "id": "share.sick.yes.55plus",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 38,
+      "mid": 48,
+      "high": 58,
+      "confidence": "estimate",
+      "source": "eurostat-population-bucharest-2025",
+      "assumption": "a-life-recent-shares",
+      "note": "The share that the yearly illness rates of this model add up to, so that shares and lives fit: 27% at 55 to 64, 55% at 65 to 74 and 72% from 75, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025)."
     },
     {
       "id": "share.spare.little.high",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 2,
+      "mid": 3,
+      "high": 7,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-deprivation-education-ro",
+      "assumption": "a-life-spare-line",
+      "note": "Hardly any money for a treat or an outing. In Romania 4.6% of people of 25 to 59 with a degree lacked several things most people take for granted, average 2023 to 2025 (source eurostat-deprivation-education-ro). Spending a little on oneself each week was out of reach for 20.6% of everybody in 2025 (source eurostat-pocket-money-ro), 0.79 times as many. Bucharest-Ilfov has 0.6 to 0.8 times the country’s rate (source eurostat-deprivation-region-ro), partly because more people there have a degree; with the same schooling 0.85 is taken, a guess: 4.6 x 0.79 x 0.85 = 3%."
     },
     {
       "id": "share.spare.little.middle",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 10,
+      "mid": 15,
+      "high": 23,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-deprivation-education-ro",
+      "assumption": "a-life-spare-line",
+      "note": "Hardly any money for a treat or an outing. In Romania 22.5% of people of 25 to 59 with high school or a trade lacked several things most people take for granted, average 2023 to 2025 (source eurostat-deprivation-education-ro). Spending a little on oneself each week was out of reach for 20.6% of everybody in 2025 (source eurostat-pocket-money-ro), 0.79 times as many. Bucharest-Ilfov has 0.6 to 0.8 times the country’s rate (source eurostat-deprivation-region-ro), partly because more people there have a degree; with the same schooling 0.85 is taken, a guess: 22.5 x 0.79 x 0.85 = 15%."
     },
     {
       "id": "share.spare.little.low",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 28,
+      "mid": 38,
+      "high": 55,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-deprivation-education-ro",
+      "assumption": "a-life-spare-line",
+      "note": "Hardly any money for a treat or an outing. In Romania 56.9% of people of 25 to 59 with at most ten classes lacked several things most people take for granted, average 2023 to 2025 (source eurostat-deprivation-education-ro). Spending a little on oneself each week was out of reach for 20.6% of everybody in 2025 (source eurostat-pocket-money-ro), 0.79 times as many. Bucharest-Ilfov has 0.6 to 0.8 times the country’s rate (source eurostat-deprivation-region-ro), partly because more people there have a degree; with the same schooling 0.85 is taken, a guess: 56.9 x 0.79 x 0.85 = 38%."
     },
     {
       "id": "share.home.tense",
-      "low": 5,
-      "mid": 10,
-      "high": 16,
+      "low": 6,
+      "mid": 12,
+      "high": 20,
       "confidence": "speculative",
       "assumption": "a-life-child-home",
-      "note": "Children whose parents live together and often argue. Parents who live together are 82 of 100 here (share.home.parted) and about one couple in eight often argues (share.closeness.tense, 12): 0.82 x 12 = 10. Arguing couples are taken to have children as often as the others. It only sets the average: the life itself knows how the couple gets on. If the share of couples changes, this one has to follow."
+      "note": "Children whose parents live together and often argue or speak of separating. Parents who live together are 82 of 100 here (share.home.parted); about 12 in 100 couples often argue (share.closeness.tense) and 3 more speak of separating (share.closeness.break): 0.82 x 15 = 12. Such couples are taken to have children as often as the others. It only sets the average: the life itself knows how the couple gets on. If the shares of couples change, this one has to follow."
     },
     {
       "id": "share.home.parted",
@@ -3516,30 +3533,32 @@
     },
     {
       "id": "share.care.talk",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 25,
+      "mid": 45,
+      "high": 60,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "hawkins-ideation-2017",
+      "assumption": "a-life-couple-answers",
+      "note": "Of couples in trouble, what they mainly do. Of Americans who had lately thought of divorce (source hawkins-ideation-2017) about 40% had told the partner, 20% more or less and 40% not: 40 and a quarter of the 20. No Romanian figure. The 40, 20 and 40 were read in a search extract; the study’s summary was read."
     },
     {
       "id": "share.care.time",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 5,
+      "mid": 15,
+      "high": 30,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "assumption": "a-life-couple-answers",
+      "note": "No figure was found for how often couples answer trouble with more time together. A guess, below talking because it asks for hours. With talking and a counsellor it leaves 36% who let it be."
     },
     {
       "id": "share.care.counsel",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 1,
+      "mid": 4,
+      "high": 10,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-ehis-psychologist-ro-2019",
+      "assumption": "a-life-couple-answers",
+      "note": "Two ways that disagree. In Romania 0.9% of people saw a psychologist or therapist in a year, for any reason (source eurostat-ehis-psychologist-ro-2019). If a third of them came because of their couple, and the 15% of couples in trouble are who comes, that is 2% of those. In a Romanian survey of 2021 about 14% said they had ever been to couples therapy (source ro-couples-therapy-2021); who was asked is not known, probably people who follow the topic. If half had ever been in trouble, for about three years, that is nearly 10% a year. Between the two: 4%. Read in a search extract, not at the source: (source ro-couples-therapy-2021)."
     },
     {
       "id": "share.forMarks.time",
@@ -4102,22 +4121,23 @@
     },
     {
       "id": "odds.separate.closeness.tense",
-      "low": 1.8,
-      "mid": 3,
-      "high": 4.5,
-      "confidence": "estimate",
+      "low": 1.4,
+      "mid": 2.2,
+      "high": 3.5,
+      "confidence": "speculative",
       "source": "rosand-dissolution-2014",
       "assumption": "a-life-odds-closeness",
-      "note": "Norway, 18,523 couples expecting a child, parted within three years (source rosand-dissolution-2014). The most dissatisfied tenth of women against all others: 4.2 times as it stands, 2.4 times net of schooling, work, strain, low mood and his answer. When he is as dissatisfied, 1.6 times more. Both together, partly the same thing: about 3. It is about being dissatisfied, not about arguing, and after more than three years it fades, which the number does not show."
+      "note": "For each year in which the couple often argues; those who talk about separating have their own number. Norway, 18,523 couples expecting a child, parted within three years (source rosand-dissolution-2014): the most dissatisfied tenth of women against all others 4.2 times as it stands, 2.4 times net of schooling, work, strain, low mood and his answer; both partners together about 3. In those three years some couples get on again and some go on to talk of parting. Worked through with ends.tense 30%, ends.break 45%, 12% and 3% of couples and 9 times for talk of parting, 2.2 times a year gives back 3.0 times over three years for the two groups together. Check against the yearly rates: 0.85 x 1 + 0.12 x 2.2 + 0.03 x 9 = 1.38; under 40 1.4 / 1.38 gives 1.0% of couples who get on, 2.2% and 9.1%; from 40 0.6 / 1.38 gives 0.43%, 0.95% and 3.9%; weighted with the shares they add up to 1.4 and 0.6% again. It is about being dissatisfied, not about arguing."
     },
     {
       "id": "odds.separate.closeness.break",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 4,
+      "mid": 9,
+      "high": 16,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "booth-instability-1985",
+      "assumption": "a-life-closeness-memory",
+      "note": "Within three years couples high on a scale of thoughts and talk of divorce parted nine times as often as couples low on it, United States 1980 to 1983 (source booth-instability-1985). Here 9 times in one year comes to 5.9 times over three, because nearly half of such couples stop talking of it; the rest of the nine times is taken as other things these couples have in common. It gives 5.4% a year in the average couple of Bucharest. In the United States about 5% of people with serious thoughts of divorce had parted a year later (source hawkins-ideation-2017), and couples in therapy for severe trouble about 6% a year over five years (source baucom-therapy-2015). The sum is in the note of odds.separate.closeness.tense. The 5% was read in a search extract, not at the source. Read in a search extract, not at the source: (source booth-instability-1985)."
     },
     {
       "id": "odds.separate.jobless.yes",
@@ -4141,12 +4161,13 @@
     },
     {
       "id": "odds.separate.outside.yes",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.4,
+      "mid": 2,
+      "high": 3.8,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "demaris-extramarital-2013",
+      "assumption": "a-life-someone-else",
+      "note": "Married Americans followed from 1980 to 1997: after an affair that caused trouble the marriage broke up 3.8 times as often, 2.4 times net of who they were, 1.7 times net of how they got on afterwards too (source demaris-extramarital-2013). In the game an affair also raises talk of parting, which has its own number, so between 1.7 and 2.4. Partings were still more common two years later net of satisfaction in another survey (source labrecque-whisman-2020). Affairs that stayed hidden or caused no trouble are not in the study, so it may be too high for the average one. Check: 4.5% of couples x 2 raise the average by 4.5%, which is taken off the others."
     },
     {
       "id": "odds.study.education.middle",
@@ -4201,209 +4222,240 @@
     {
       "id": "odds.argue.jobless.yes",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.4,
+      "high": 2,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "kamp-dush-conflict-2012",
+      "assumption": "a-life-argue-causes",
+      "note": "Over 20 years, couples with a husband out of work were more often in the group that is unhappy and argues a lot (source kamp-dush-conflict-2012). Panels in Britain and Germany find that couples grow less happy after a job is lost, without a size that could be read. 1.4 is a judgement."
     },
     {
       "id": "odds.argue.debts.yes",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.4,
+      "high": 2.2,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "dew-debt-conflict-2007",
+      "assumption": "a-life-argue-causes",
+      "note": "American couples whose debts grew argued more some years later, also net of income and low mood (source dew-debt-conflict-2007). No size that could be turned into times was found. 1.4 is a judgement, the same as for lost work. Read in a search extract, not at the source: (source dew-debt-conflict-2007)."
     },
     {
       "id": "odds.argue.mood.low",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.1,
+      "mid": 1.5,
+      "high": 2.2,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "whisman-uebelacker-2009",
+      "assumption": "a-life-argue-causes",
+      "note": "Low mood foretells more trouble in the couple two years later, and the other way round (source whisman-uebelacker-2009). People with depression separate 2.0 times as often (source bulloch-marital-2009); that is near the upper end because other causes are in it. 1.5 is a judgement."
     },
     {
       "id": "odds.argue.baby.yes",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.3,
+      "high": 1.8,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "doss-parenthood-2009",
+      "assumption": "a-life-argue-causes",
+      "note": "Followed for eight years, American couples got on worse quite suddenly after a birth, a small to medium change that lasted; couples without children slid slowly (source doss-parenthood-2009). Over many studies the fall is small, and similar among newlyweds without a child (source mitnick-parenthood-2009). A shift of a fifth of a standard deviation turns 5% who begin to argue into 7.4%, 1.5 times; part of it is the slide that comes anyway: 1.3."
     },
     {
       "id": "odds.mend.care.talk",
-      "low": 1,
+      "low": 0.85,
       "mid": 1,
-      "high": 1,
+      "high": 1.2,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "assumption": "a-life-couple-answers",
+      "note": "No study was found that compares couples who talk it through with those who let it be and takes off who they are. It stays 1: not known, not “no use”."
     },
     {
       "id": "odds.mend.care.time",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.9,
+      "mid": 1.1,
+      "high": 1.35,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "hawkins-acf-2022",
+      "assumption": "a-life-couple-answers",
+      "note": "No trial of time together alone. Courses in which couples learn to keep time and talk change how they get on by 0.11 (source hawkins-acf-2022) to 0.24 of a standard deviation (source hawkins-marriage-education-2008). 0.11 turns 30% who get on again into 34%: 1.1 times."
     },
     {
       "id": "odds.mend.care.counsel",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.3,
+      "high": 1.7,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "shadish-baldwin-2005",
+      "assumption": "a-life-couple-answers",
+      "note": "Against no treatment, drawn by lot, so net of who goes: 0.59 of a standard deviation over 30 trials, with signs that weak results were left out (source shadish-baldwin-2005); 0.40 to 0.47 for a programme over the internet (source ourrelationship-2023). Without help couples hardly change in those months (source roddy-couple-therapy-2020). For everyday practice and a whole year half of 0.45 is taken: it turns 30% who get on again into 38%, 1.3 times. High: the full 0.45, 47%."
     },
     {
       "id": "odds.wantBreak.care.talk",
-      "low": 1,
+      "low": 0.8,
       "mid": 1,
-      "high": 1,
+      "high": 1.25,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "assumption": "a-life-couple-answers",
+      "note": "Nothing found that is net of who talks. Talking may end a quarrel or bring up the parting. It stays 1: not known."
     },
     {
       "id": "odds.wantBreak.care.time",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.8,
+      "mid": 0.95,
+      "high": 1.1,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "hawkins-acf-2022",
+      "assumption": "a-life-couple-answers",
+      "note": "From the same small effect as on getting on again (source hawkins-acf-2022), halved because a large American trial of courses for couples changed how they got on a little but not how many stayed together after 30 months (source mdrc-healthy-marriage-2014). Read in a search extract, not at the source: (source mdrc-healthy-marriage-2014)."
     },
     {
       "id": "odds.wantBreak.care.counsel",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.65,
+      "mid": 0.85,
+      "high": 1.1,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "shadish-baldwin-2005",
+      "assumption": "a-life-couple-answers",
+      "note": "The same shift as for getting on again would turn 12% a year who begin to talk of parting into 8%, 0.66 times (source shadish-baldwin-2005). But whether couples stay together changed little in the one large trial, of courses, not of counselling (source mdrc-healthy-marriage-2014): half of it, 0.85. Counselling can also bring the decision to part. Read in a search extract, not at the source: (source mdrc-healthy-marriage-2014)."
     },
     {
       "id": "odds.wantBreak.outside.yes",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.2,
+      "mid": 2,
+      "high": 4,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "demaris-extramarital-2013",
+      "assumption": "a-life-someone-else",
+      "note": "No study of talk of parting after an affair was found. Taken from the separations: 2.4 times net of who the couples were and 1.7 net of how they got on afterwards (source demaris-extramarital-2013), so a good part of the harm goes through how they get on. 2, with a wide range."
     },
     {
       "id": "odds.partnerMeets.closeness.tense",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.1,
+      "mid": 1.8,
+      "high": 3.5,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "whisman-discovery-2016",
+      "assumption": "a-life-someone-else",
+      "note": "Of Americans who got on worse than most, 7.3% found out about an affair of the partner in the last year (source whisman-discovery-2016), against 2 to 3% of everybody having one (source labrecque-whisman-2017): about 2.5 to 3 times. But the affair is itself a reason for getting on badly, so a good part is taken off."
     },
     {
       "id": "odds.partnerMeets.closeness.break",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.2,
+      "mid": 2.5,
+      "high": 6,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "whisman-discovery-2016",
+      "assumption": "a-life-someone-else",
+      "note": "No figure for couples who talk of parting. Above the number for couples who often argue, from the same study (source whisman-discovery-2016)."
     },
     {
       "id": "odds.low.education.middle",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.05,
+      "mid": 1.6,
+      "high": 1.9,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "lorant-depression-2003",
+      "assumption": "a-life-low-schooling",
+      "note": "Set so that the gap between the schooling groups comes out, net of what the other causes of low mood already carry. Share of mood low: 7, 12 and 20% by schooling, 11% of all. Out of work, debts, little money, illness and loneliness together, by how common they are in each group, make it begin 1.18 times as often with high school or a trade and 1.49 times with at most ten classes as with a degree; on their own they give 9.6, 11.0 and 13.3%. Check with this number, the overall onset and one ending rate of 40%: 6.5, 11.4 and 19.1%, 10.5% of all. High: nothing taken off for the other causes. Cohorts find that little schooling makes depression begin only 1.24 times as often but last 2.06 times as long (source lorant-depression-2003); the game has one ending rate, so the longer time is put into the beginning."
     },
     {
       "id": "odds.low.education.low",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.2,
+      "mid": 2.4,
+      "high": 3.3,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "lorant-depression-2003",
+      "assumption": "a-life-low-schooling",
+      "note": "Set so that the gap between the schooling groups comes out, net of what the other causes of low mood already carry. Share of mood low: 7, 12 and 20% by schooling, 11% of all. Out of work, debts, little money, illness and loneliness together, by how common they are in each group, make it begin 1.18 times as often with high school or a trade and 1.49 times with at most ten classes as with a degree; on their own they give 9.6, 11.0 and 13.3%. Check with this number, the overall onset and one ending rate of 40%: 6.5, 11.4 and 19.1%, 10.5% of all. High: nothing taken off for the other causes. Low: only how often it begins. Cohorts find that little schooling makes depression begin only 1.24 times as often but last 2.06 times as long (source lorant-depression-2003); the game has one ending rate, so the longer time is put into the beginning."
     },
     {
       "id": "odds.low.out.yes",
       "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "mid": 1.3,
+      "high": 2,
+      "confidence": "estimate",
+      "source": "kim-unemployment-2016",
+      "assumption": "a-life-low-onset",
+      "note": "Studies that follow people over time: 1.19 times, more when asked within a year (source kim-unemployment-2016). In Britain being out of work did not make a common mental disorder begin but made it last, 1.9 times, while money trouble, which has its own numbers here, did make it begin (source weich-lewis-1998). A little above 1.19, because here it is the year itself."
     },
     {
       "id": "odds.low.parted.yes",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.3,
+      "mid": 2,
+      "high": 4,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "bulloch-marital-2009",
+      "assumption": "a-life-low-onset",
+      "note": "Two years after separating or losing a partner, together. Separated or divorced people begin a depression 1.3 times as often, however long ago it was (source bulloch-marital-2009). After a partner’s death 19 to 25% are depressed from the second to the twelfth month and 11 to 15% in the second year (source kristiansen-widowhood-2019), roughly twice what is usual. In the very month the risk is far higher, which a yearly step cannot show."
     },
     {
       "id": "odds.low.sick.yes",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.3,
+      "mid": 1.7,
+      "high": 2.2,
+      "confidence": "estimate",
+      "source": "patten-conditions-2001",
+      "assumption": "a-life-low-onset",
+      "note": "Canada, followed from one survey to the next: a long-lasting illness about doubles new depression (source patten-conditions-2001). Less for what loneliness, money and schooling already carry: 1.7."
     },
     {
       "id": "odds.low.lonely.yes",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.6,
+      "mid": 2,
+      "high": 3.3,
+      "confidence": "estimate",
+      "source": "mann-loneliness-2022",
+      "assumption": "a-life-low-onset",
+      "note": "Cohort studies of people who were not depressed at the start: 2.33 times (1.62 to 3.34) for those who were often lonely, net of several other things (source mann-loneliness-2022). A little less, because the studies were not net of all the others here and the first signs of low mood also make lonely."
     },
     {
       "id": "odds.low.debts.yes",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.05,
+      "mid": 1.6,
+      "high": 3.4,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "nemesis-debts-2021",
+      "assumption": "a-life-low-onset",
+      "note": "Netherlands, followed for three years, net of income, work and health: new mental disorders 3.4 times as often where debts were very hard to repay and 1.03 times where they were hard (source nemesis-debts-2021). The group here holds both, most of them taken to be the second: 1.6. It is about depression, anxiety and addiction together."
     },
     {
       "id": "odds.low.spare.little",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.1,
+      "mid": 1.4,
+      "high": 1.7,
+      "confidence": "estimate",
+      "source": "weich-lewis-1998",
+      "assumption": "a-life-low-onset",
+      "note": "Britain, a year later: money trouble made a common mental disorder begin 1.57 times as often (source weich-lewis-1998); hardship at the moment counts, earlier hardship does not (source butterworth-hardship-2009). A little less, because debts are counted apart. The studies are about people without money; for people who save hard it may be too high."
     },
     {
       "id": "odds.low.closeness.tense",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.3,
+      "mid": 2,
+      "high": 2.7,
+      "confidence": "estimate",
+      "source": "whisman-bruce-1999",
+      "assumption": "a-life-low-onset",
+      "note": "Married Americans who were dissatisfied began a depression 2.7 times as often within a year, net of who they were and of earlier depression (source whisman-bruce-1999). Here couples who often argue and couples who talk of parting together: (12 x 2 + 3 x 3.5) / 15 = 2.3 times. Less than 2.7, because money and loneliness are counted apart."
     },
     {
       "id": "odds.low.closeness.break",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.8,
+      "mid": 3.5,
+      "high": 6,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "whisman-bruce-1999",
+      "assumption": "a-life-low-onset",
+      "note": "Above the number for couples who often argue, so that both together stay near the 2.7 times found for dissatisfied couples (source whisman-bruce-1999). After a stressful event the odds of a depression in that very month are 5.6 times as high, about a third of it not caused by the event (source kendler-events-1999); over a year less."
+    },
+    {
+      "id": "odds.low.outside.yes",
+      "low": 1,
+      "mid": 2.2,
+      "high": 4.8,
+      "confidence": "speculative",
+      "source": "whisman-affair-2016",
+      "assumption": "a-life-low-onset",
+      "note": "Only for whoever finds out that their partner sees someone else. Of 227 Americans in unhappy couples, those who found out in the last year had 4.85 times the odds of a depression in that year, with how well the couple gets on counted already (source whisman-affair-2016); chance alone leaves room from 1.1 to 21.7, and which came first is not known. So half of it, as a ratio: 2.2. Nothing was found for the one who has the affair."
     },
     {
       "id": "odds.marksDown.education.middle",
@@ -4973,39 +5025,43 @@
     },
     {
       "id": "ends.tense",
-      "low": 50,
-      "mid": 50,
-      "high": 50,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 18,
+      "mid": 30,
+      "high": 40,
+      "confidence": "estimate",
+      "source": "hawkins-ideation-2017",
+      "assumption": "a-life-closeness-memory",
+      "note": "Of Americans who had thoughts of divorce 31% had none a year later (source hawkins-ideation-2017). Without help 18 to 21% of people in couples in distress were out of it after six months, about 35% a year; lower: 62% of unhappy spouses who stayed were happy after five years, about 18% a year, a study it cites (source barton-waitlist-2021). Check of how often arguing begins: 0.12 x 0.30 / 0.88 = 4.1% of couples a year; with the couples that separate or go on to talk of parting 4.6%."
     },
     {
       "id": "ends.break",
-      "low": 50,
-      "mid": 50,
-      "high": 50,
+      "low": 30,
+      "mid": 45,
+      "high": 60,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "hawkins-ideation-2017",
+      "assumption": "a-life-closeness-memory",
+      "note": "Of Americans with thoughts of divorce about half had changed after a year, most of them to fewer or milder ones, and 31% had none (source hawkins-ideation-2017). Check of how often talk of parting begins, among couples who often argue: 0.03 x (0.45 + 0.55 x 0.054) / (0.12 x 0.987) = 12% a year. The rule p x e / (1 - p) gives 1.4% of all couples; it has to be divided by the 12% who argue, or the share of 3% is lost."
     },
     {
       "id": "ends.outside",
-      "low": 50,
-      "mid": 50,
-      "high": 50,
+      "low": 35,
+      "mid": 55,
+      "high": 80,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "doherty-concurrency-2009",
+      "assumption": "a-life-someone-else",
+      "note": "No study of how long affairs of people in a couple last was found. Of American men with two partners at a time a third had the overlap for less than a month, a fifth for one to three months and a quarter for more than a year (source doherty-concurrency-2009). With yearly steps nothing can last less than a year, so short ones count for a whole one: 55% are over a year later."
     },
     {
       "id": "ends.low",
-      "low": 50,
-      "mid": 50,
-      "high": 50,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 25,
+      "mid": 40,
+      "high": 55,
+      "confidence": "estimate",
+      "source": "whiteford-remission-2013",
+      "assumption": "a-life-low-onset",
+      "note": "Without treatment 53% of depressions are over within a year (source whiteford-remission-2013). In the Dutch cohort 44% of people with a mental disorder had one after three years (source nemesis-debts-2021), as if 24% a year got over it. Between the two: 40%. Check of how often it begins, with 11% of adults feeling low (share.mood.low over schooling and age): 0.11 x 0.40 / 0.89 = 5% a year. Because the risk is not the same for all, lives settle at 10.5%, half a point under."
     },
     {
       "id": "ends.marks",
@@ -5069,39 +5125,42 @@
     },
     {
       "id": "moment.someoneInterested",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 4,
+      "mid": 13,
+      "high": 33,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "assumption": "a-life-someone-else",
+      "note": "No yearly figure was found. Tied to how often an affair begins: share.outside.yes and ends.outside give 2.6% of couples a year, half of them by the reader, 1.3%. If one in ten people to whom someone shows interest begins something, it happens to 13% a year. Low and high: one in three, and one in 25."
     },
     {
       "id": "moment.wedUnder35",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 12,
+      "mid": 21,
+      "high": 35,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-first-marriages-ro",
+      "assumption": "a-life-wed-rates",
+      "note": "Marriages by age in Romania in 2024 (source eurostat-first-marriages-ro), with second marriages (source eurostat-marriages-previous-status-ro) put mostly from 35 on. Bucharest-Ilfov is taken to have about 11,600 of 101,442, a little older than the country. Set against unmarried couples there, from the people in couples of 2021 (source eurostat-census-family-region-2021) and the shares of unmarried couples by age behind share.married.no: 7,200 marriages to 26,000 couples, 28%. A quarter less, because some marry without having lived together."
     },
     {
       "id": "moment.wed35to54",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 5,
+      "mid": 9,
+      "high": 16,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-first-marriages-ro",
+      "assumption": "a-life-wed-rates",
+      "note": "Marriages by age in Romania in 2024 (source eurostat-first-marriages-ro), with second marriages (source eurostat-marriages-previous-status-ro) put mostly from 35 on. Bucharest-Ilfov is taken to have about 11,600 of 101,442, a little older than the country. Set against unmarried couples there, from the people in couples of 2021 (source eurostat-census-family-region-2021) and the shares of unmarried couples by age behind share.married.no: 3,700 marriages to 31,000 couples, 12%. A quarter less, because some marry without having lived together."
     },
     {
       "id": "moment.wed55plus",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 1.5,
+      "mid": 4.5,
+      "high": 8,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-first-marriages-ro",
+      "assumption": "a-life-wed-rates",
+      "note": "Marriages by age in Romania in 2024 (source eurostat-first-marriages-ro), with second marriages (source eurostat-marriages-previous-status-ro) put mostly from 35 on. Bucharest-Ilfov is taken to have about 11,600 of 101,442, a little older than the country. Set against unmarried couples there, from the people in couples of 2021 (source eurostat-census-family-region-2021) and the shares of unmarried couples by age behind share.married.no: 700 marriages to 11,600 couples, 6%. A quarter less, because some marry without having lived together."
     },
     {
       "id": "moment.newFriends",
@@ -5165,21 +5224,22 @@
     },
     {
       "id": "answer.counsel.hours",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 0.25,
+      "mid": 0.5,
+      "high": 0.9,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "assumption": "a-life-counsel-price",
+      "note": "Hours a week over a whole year. About 11 meetings of an hour, with an hour and a quarter for the way there and back: 25 hours / 52 = 0.5."
     },
     {
       "id": "answer.counsel.cost",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 380,
+      "mid": 740,
+      "high": 1500,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "profit-couple-therapy-price",
+      "assumption": "a-life-counsel-price",
+      "note": "A meeting for two costs 250 to 500 lei and more in Bucharest (source profit-couple-therapy-price), long ones 400 to 600 (source bugetul-couple-therapy-2026). 11 x 350 lei / 5.22 = 740 euros. Low: 8 x 250. High: 16 x 500. Read in a search extract, not at the source: (source profit-couple-therapy-price), (source bugetul-couple-therapy-2026)."
     },
     {
       "id": "answer.lessons.cost",
@@ -5203,12 +5263,13 @@
     },
     {
       "id": "wedding.cost",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 300,
+      "mid": 3500,
+      "high": 15000,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "wallstreet-wedding-2026",
+      "assumption": "a-life-wedding-cost",
+      "note": "A wedding for 100 guests starts at 15,000 euros and averages up to 40,000 (source wallstreet-wedding-2026); others put it at 25,000 to 30,000 in Bucharest: 27,000. Guests give 2,600 lei a couple in one survey (source puterea-wedding-gift-2026), nearer 2,000 in other papers: 50 x 2,300 lei / 5.22 = 22,000 euros. Left to pay: 5,000. Many marry only at the town hall with a dinner, about 1,000. With six in ten having a party, a guess: 3,400, rounded up. Read in a search extract, not at the source: (source wallstreet-wedding-2026), (source puterea-wedding-gift-2026)."
     },
     {
       "id": "grown.workLeft",
@@ -5232,12 +5293,13 @@
     },
     {
       "id": "spare.line",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 10,
+      "mid": 25,
+      "high": 75,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "fes-basket-2026",
+      "assumption": "a-life-spare-line",
+      "note": "The Romanian basket for a decent life has 264 lei a month for one adult’s culture, outings and holidays (source fes-basket-2026). Half of it is already in the basic costs of this model (cost.adult); the other half, 132 lei / 5.22 = 25 euros, has to come from what is left. Under that, part of it is given up. Low: almost nothing left. High: the whole 264 lei and half as much again."
     },
     {
       "id": "world.drift",
@@ -5347,14 +5409,5 @@
       "note": "EU bills were 39% above 2020 in 2022 and still 27% above it in 2025, after inflation. Without their usual rise of 1.35% a year, the jump of 2022 was about half gone after three years (low). In all 66 cases together bills are 26% higher after one year and still 15 to 19% after five to seven, so half was not gone by then; with petrol, 22% and 14% (source eurostat-energy-prices-2025). World prices of 27 out of 44 raw materials took more than five years to lose half of a jump (source cashin-prices-2000). The middle lies between. High: a judgement. Read in a search extract, not at the source: (source cashin-prices-2000)."
     }
   ],
-  "droppedActions": [
-    {
-      "id": "marry",
-      "reason": "Being built."
-    },
-    {
-      "id": "separate",
-      "reason": "Being built."
-    }
-  ]
+  "droppedActions": []
 }

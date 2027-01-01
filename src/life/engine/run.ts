@@ -15,7 +15,7 @@ export function stateAt(life: Life, ctx: LifeContext, choices: Choices, year: Ye
   const s = start(run);
   holdPlan(life, s);
   while (s.i < Math.min(LAST, year - FIRST_YEAR)) {
-    step(run, s, chosenIn(choices, yearOf(s.i))[0], undefined);
+    step(run, s, chosenIn(choices, yearOf(s.i)), undefined);
     holdPlan(life, s);
   }
   return { run, state: s };

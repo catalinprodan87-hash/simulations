@@ -87,7 +87,7 @@ export const CHANCES = {
   mend: { factors: ['care'], what: 'a couple getting on better again' },
   wantBreak: { factors: ['care', 'outside'], what: 'a couple that argues beginning to talk about separating' },
   partnerMeets: { factors: ['closeness'], what: 'the partner meeting someone else' },
-  low: { factors: ['education', 'out', 'parted', 'sick', 'lonely', 'debts', 'spare', 'closeness'], what: 'beginning to feel low' },
+  low: { factors: ['education', 'out', 'parted', 'sick', 'lonely', 'debts', 'spare', 'closeness', 'outside'], what: 'beginning to feel low' },
   marksDown: { factors: ['education', 'home', 'near', 'company', 'skips', 'bullied'], what: 'marks going down' },
   marksUp: { factors: ['forMarks'], what: 'marks getting better' },
   skip: { factors: ['education', 'school', 'home', 'company', 'bullied'], what: 'beginning to skip school' },
