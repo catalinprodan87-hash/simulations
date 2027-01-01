@@ -24,8 +24,9 @@ const indexOf = (id: StepId) => STEPS.indexOf(id);
 /** The first question without an answer; a chapter that has not been started begins with its own page. */
 function firstOpen(d: Draft): StepId {
   const open = asked(d).find((q) => !answered(d, q.id))?.id;
-  if (!open || open === 'matters') return 'matters';
-  const chapter = chapterOf(open)!;
+  const chapter = open && chapterOf(open);
+  // The two pages after the chapters belong to none.
+  if (!chapter) return open ?? 'matters';
   const first = asked(d).find((q) => chapterOf(q.id) === chapter)!.id;
   return first === open && !d.matters ? chapter.id : open;
 }

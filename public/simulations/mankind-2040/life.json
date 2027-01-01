@@ -3437,75 +3437,82 @@
     },
     {
       "id": "share.home.tense",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 5,
+      "mid": 10,
+      "high": 16,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "assumption": "a-life-child-home",
+      "note": "Children whose parents live together and often argue. Parents who live together are 82 of 100 here (share.home.parted) and about one couple in eight often argues (share.closeness.tense, 12): 0.82 x 12 = 10. Arguing couples are taken to have children as often as the others. It only sets the average: the life itself knows how the couple gets on. If the share of couples changes, this one has to follow."
     },
     {
       "id": "share.home.parted",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 10,
+      "mid": 18,
+      "high": 31.5,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-census-family-2021",
+      "assumption": "a-life-child-home",
+      "note": "Children who live with one parent. Bucharest, census 2021: 70,964 of 225,522 children under 15 who live with a parent live with a lone one, 31.5% (source eurostat-census-family-2021): the high value, because couples registered at two addresses, unmarried fathers and widowed parents are in it. The rates of parting in this model give about 14% for a child of 12 (nine years at 1.4%, three at 0.6%). Middle: 18, nearer to those, with children born to a lone parent added. It only sets the average: the life itself knows where the parents live."
     },
     {
       "id": "share.near.distant",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 12,
+      "mid": 20,
+      "high": 29,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "hbsc-parents-2022",
+      "assumption": "a-life-child-near",
+      "note": "Teenagers who find it hard to talk with this one parent about what worries them. In 44 countries in 2022, 17% found it hard with their mother and 29% with their father (source hbsc-parents-2022): 23% for a parent of either gender. In Romania in 2018 about 10% found it hard with their mother (source hbsc-romania-2018); no Romanian figure for fathers was found. Taking the same gap of 12 points: 16%. Middle: 20, between the two, because the years from 15 to 18 are harder than the 11 to 15 of the survey. Low: Romanian mothers; high: fathers everywhere. Read in a search extract, not at the source: (source hbsc-parents-2022), (source hbsc-romania-2018)."
     },
     {
       "id": "share.company.bad",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 5,
+      "mid": 10,
+      "high": 20,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "edinburgh-youth-crime-2001",
+      "assumption": "a-life-child-trouble",
+      "note": "Teenagers whose friends often get into trouble. No Romanian figure was found. In Edinburgh 7.3% of pupils of 12 said most of their friends had been in trouble with the police and 32.5% said some had (source edinburgh-youth-crime-2001). Trouble with the police is a narrower thing and 12 is a low age, so more than 7: 10, a judgement. Read in a search extract, not at the source: (source edinburgh-youth-crime-2001)."
     },
     {
       "id": "share.skips.yes",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 5,
+      "mid": 9,
+      "high": 18,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "pisa-2025-romania",
+      "assumption": "a-life-child-trouble",
+      "note": "“Often” is meant as several days or many classes a month. In Romania in 2025, 33% of pupils of 15 had skipped at least one whole day in two weeks and 39% a class (source pisa-2025-romania); 7.8% had at some time missed more than three months (source oecd-absence-romania-2026). How many skipped three times or more was not found for Romania. Taken as a quarter of the 33: 8; a little more for those who skip only classes, a little less because pupils of 12 to 14 skip less: 9. High: half of the 33. Read in a search extract, not at the source: (source pisa-2025-romania), (source oecd-absence-romania-2026)."
     },
     {
       "id": "share.bullied.yes",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 9,
+      "mid": 14,
+      "high": 25,
+      "confidence": "estimate",
+      "source": "hbsc-bullying-romania-2022",
+      "assumption": "a-life-child-bullied",
+      "note": "In Romania in 2022, 13%, 16% and 11% of boys and 10%, 14% and 9% of girls of 11, 13 and 15 were bullied two or three times a month or more: 12% on average (source hbsc-bullying-romania-2022). The wider question of PISA (any of several acts, a few times a month) gives 21% at 15 in 2025 (source pisa-2025-romania) and 24 to 26% in 2022 (source pisa-2022-romania): the high value. Middle: 14, because parents learn of it when it is more than single acts. The same share is used from 7 to 18, though it falls after 13. Read in a search extract, not at the source: (source hbsc-bullying-romania-2022), (source pisa-2025-romania), (source pisa-2022-romania)."
     },
     {
       "id": "share.drugs.yes",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 3.5,
+      "mid": 6,
+      "high": 11,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "espad-romania-2024",
+      "assumption": "a-life-child-drugs",
+      "note": "Used an illegal drug in the last year, 14 to 18. Of pupils of 16 in Romania 6.2% had ever used one in 2024, half of the 13% in Europe (source espad-romania-2024). In the last year: no Romanian figure was found; three quarters of those who ever did, as is usual at that age: 4.7%. Bucharest has the most users of all regions, and use rises from 14 to 18: 6, a judgement. High: twice the country. Read in a search extract, not at the source: (source espad-romania-2024)."
     },
     {
       "id": "share.track.trade",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 25,
+      "mid": 36,
+      "high": 43.5,
+      "confidence": "estimate",
+      "source": "eurostat-vocational-bucharest-2024",
+      "assumption": "a-life-child-track",
+      "note": "Bucharest-Ilfov, pupils of 15 to 18 in 2024: 43.5% in vocational programmes, 56.5% in general ones (source eurostat-vocational-bucharest-2024): the high value. The statistics count schools of art, sport, teaching and theology as vocational; they teach no trade in the sense meant here. About one pupil in six or seven of the vocational ones: 43.5 - 7 = 36. Of the first choices in Bucharest in 2026 only 7% were technical or professional (source bucharest-high-school-choice-2026); places go by marks, so many who want the other kind end here. Low: a quarter. Read in a search extract, not at the source: (source bucharest-high-school-choice-2026)."
     },
     {
       "id": "share.care.talk",
@@ -3536,165 +3543,182 @@
     },
     {
       "id": "share.forMarks.time",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 12,
+      "mid": 25,
+      "high": 40,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "the74-learning-heroes-2025",
+      "assumption": "a-life-answer-shares",
+      "note": "No count of what parents do when marks fall was found. Three things parents do, set beside each other: lessons 60 (share of pupils in Bucharest who take them) (source salvati-school-costs-2025), talk to the teacher 57 (US parents who know their child is behind) (source the74-learning-heroes-2025), help at home about 50, a judgement. 15 in 100 are taken to do nothing; the other 85 are split in that proportion: 50 / 167 x 85 = 25. It counts the one answer that weighs most; parents often do several things. Read in a search extract, not at the source."
     },
     {
       "id": "share.forMarks.lessons",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 18,
+      "mid": 30,
+      "high": 45,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "salvati-school-costs-2025",
+      "assumption": "a-life-answer-shares",
+      "note": "60% of pupils in Bucharest take private lessons, 48% in the country (source salvati-school-costs-2025); in 2026 again almost 60% in Bucharest and the large cities (source salvati-online-2026). With 57 in 100 who talk to the teacher and about 50 who help at home, and 15 who do nothing: 60 / 167 x 85 = 30. Low: many had lessons already before the marks fell. Families with little money pay for lessons about half as often (35% against 65%); the game uses one share for all. It counts the one answer that weighs most; parents often do several things. Read in a search extract, not at the source."
     },
     {
       "id": "share.forMarks.talkSchool",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 15,
+      "mid": 30,
+      "high": 45,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "the74-learning-heroes-2025",
+      "assumption": "a-life-answer-shares",
+      "note": "57% of US parents who know that their child is behind talk to the teacher about it, 47% of all parents (source the74-learning-heroes-2025). With 60 in 100 who pay for lessons and about 50 who help at home, and 15 who do nothing: 57 / 167 x 85 = 29. No figure for Romania was found. It counts the one answer that weighs most; parents often do several things. Read in a search extract, not at the source."
     },
     {
       "id": "share.forSkips.time",
-      "low": 20,
+      "low": 8,
       "mid": 20,
-      "high": 20,
+      "high": 35,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "curtis-parents-2019",
+      "assumption": "a-life-answer-shares",
+      "note": "No count of what parents do about skipped classes was found. A judgement from what parents say about other trouble: of US parents 45% would first talk if their child used cannabis (source curtis-parents-2019); half of those who mainly talk are taken to keep more time for the child, half to leave it at the talk. It counts the one answer that weighs most; parents often do several things. Read in a search extract, not at the source."
     },
     {
       "id": "share.forSkips.limits",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 12,
+      "mid": 25,
+      "high": 40,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "curtis-parents-2019",
+      "assumption": "a-life-answer-shares",
+      "note": "No count of what parents do about skipped classes was found. US parents would punish first if their child got drunk in 30% of cases and if it used cannabis in 18% (source curtis-parents-2019): halfway 24. It counts the one answer that weighs most; parents often do several things. Read in a search extract, not at the source."
     },
     {
       "id": "share.forSkips.talkSchool",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 15,
+      "mid": 35,
+      "high": 55,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "goux-dreams-2013",
+      "assumption": "a-life-answer-shares",
+      "note": "No count of what parents do about skipped classes was found. 57% of US parents who know that their child is behind talk to the teacher (source the74-learning-heroes-2025), and here the school itself has called. In a French trial 52% of the parents invited by the head of the school came to a meeting (source goux-dreams-2013). Less than both, because only the answer that weighs most counts. Read in a search extract, not at the source: (source the74-learning-heroes-2025)."
     },
     {
       "id": "share.forCompany.time",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 12,
+      "mid": 30,
+      "high": 45,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "curtis-parents-2019",
+      "assumption": "a-life-answer-shares",
+      "note": "No count of what parents do about bad company was found. A judgement: most parents first talk with their child, as with bullying (source johnson-parents-bullying-2019) and with cannabis (source curtis-parents-2019); about half of those are taken to keep more time for the child. It counts the one answer that weighs most; parents often do several things. Read in a search extract, not at the source."
     },
     {
       "id": "share.forCompany.limits",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 10,
+      "mid": 25,
+      "high": 45,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "curtis-parents-2019",
+      "assumption": "a-life-answer-shares",
+      "note": "No count of what parents do about bad company was found. US parents would punish first if their child got drunk in 30% of cases and if it used cannabis in 18% (source curtis-parents-2019): halfway 24. It counts the one answer that weighs most; parents often do several things. Read in a search extract, not at the source."
     },
     {
       "id": "share.forCompany.changeSchool",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 1,
+      "mid": 4,
+      "high": 10,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "deseret-safety-2022",
+      "assumption": "a-life-answer-shares",
+      "note": "No count was found. 13% of US parents say they once moved a child to another school because of worries about safety, whatever the year and the reason (source deseret-safety-2022). For one reason and one year a third of that is taken, a judgement. Read in a search extract, not at the source."
     },
     {
       "id": "share.forBullied.time",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 10,
+      "mid": 25,
+      "high": 40,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "johnson-parents-bullying-2019",
+      "assumption": "a-life-answer-shares",
+      "note": "In a study of 1,117 US parents of bullied pupils in middle and high school, 72% only talked with their child, 23% also went to the school and 5% dealt with it themselves (source johnson-parents-bullying-2019). Parents of younger children go to the school far more often. After the school and another school, 51 in 100 are left; half of them are taken to keep more time for the child, a judgement. It counts the one answer that weighs most; parents often do several things. Read in a search extract, not at the source."
     },
     {
       "id": "share.forBullied.talkSchool",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 23,
+      "mid": 45,
+      "high": 70,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "johnson-parents-bullying-2019",
+      "assumption": "a-life-answer-shares",
+      "note": "23% of 1,117 US parents of bullied pupils in middle and high school (source johnson-parents-bullying-2019): the low value. 70% of parents of bullied younger children, most of them around 8, talked to the teacher, in a small group of adoptive families (source goldberg-adoptive-bullying-2020): the high value. The game asks about pupils of 7 to 18: halfway. No figure for Romania was found. Read in a search extract, not at the source: (source johnson-parents-bullying-2019)."
     },
     {
       "id": "share.forBullied.changeSchool",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 1,
+      "mid": 4,
+      "high": 10,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "deseret-safety-2022",
+      "assumption": "a-life-answer-shares",
+      "note": "No count was found. 13% of US parents say they once moved a child to another school because of worries about safety, whatever the year and the reason (source deseret-safety-2022). For one reason and one year a third of that is taken, a judgement. Among US families who did change school, a third name bullying as a reason (source edchoice-switch-2026). Read in a search extract, not at the source."
     },
     {
       "id": "share.forDrugs.time",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 10,
+      "mid": 25,
+      "high": 45,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "curtis-parents-2019",
+      "assumption": "a-life-answer-shares",
+      "note": "45% of 975 US parents said they would first talk if their child had used cannabis (source curtis-parents-2019). Half of them are taken to keep more time for the child, half to leave it at the talk, a judgement. It counts the one answer that weighs most; parents often do several things. Read in a search extract, not at the source."
     },
     {
       "id": "share.forDrugs.limits",
-      "low": 20,
+      "low": 10,
       "mid": 20,
-      "high": 20,
+      "high": 35,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "curtis-parents-2019",
+      "assumption": "a-life-answer-shares",
+      "note": "Of 975 US parents 18% said they would first punish if their child had used cannabis, 14% if it had used other drugs, 30% if it got drunk (source curtis-parents-2019). It counts the one answer that weighs most; parents often do several things. Read in a search extract, not at the source."
     },
     {
       "id": "share.forDrugs.counsel",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 2,
+      "mid": 8,
+      "high": 16,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "curtis-parents-2019",
+      "assumption": "a-life-answer-shares",
+      "note": "Of 975 US parents 16% said they would first look for help if their child had used cannabis, and about 60% if they saw a serious problem (source curtis-parents-2019). That is what people say, not what they do; half is taken, a judgement. No count of families at the centres in Bucharest was found. Read in a search extract, not at the source."
     },
     {
       "id": "share.forQuit.time",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 10,
+      "mid": 25,
+      "high": 40,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "curtis-parents-2019",
+      "assumption": "a-life-answer-shares",
+      "note": "No count of what parents do when a child wants to leave school was found. A judgement, as for skipped classes: most parents first talk, and about half of those are taken to keep more time for the child (source curtis-parents-2019). It counts the one answer that weighs most; parents often do several things. Read in a search extract, not at the source."
     },
     {
       "id": "share.forQuit.talkSchool",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 15,
+      "mid": 35,
+      "high": 55,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "goux-dreams-2013",
+      "assumption": "a-life-answer-shares",
+      "note": "No count was found for parents whose child wants to leave. In a French trial 52% of the parents of pupils at risk came when the head of the school called and invited them (source goux-dreams-2013). Parents who have to take the first step, and for whom it is the answer that weighs most: about two thirds of that, a judgement."
     },
     {
       "id": "share.forQuit.changeSchool",
-      "low": 20,
-      "mid": 20,
-      "high": 20,
+      "low": 2,
+      "mid": 8,
+      "high": 15,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "assumption": "a-life-answer-shares",
+      "note": "No count was found. A change from high school to a trade school is a usual way out for pupils who do badly, so twice as many as with bullying are taken, a judgement with no figure behind it."
     },
     {
       "id": "share.education.middle.under35.working",
@@ -4166,12 +4190,13 @@
     },
     {
       "id": "odds.study.track.trade",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.45,
+      "mid": 0.7,
+      "high": 0.9,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "bac-tracks-2026",
+      "assumption": "a-life-child-track",
+      "note": "Going on to study after a technical or trade school, net of the parents' schooling and of how school goes. Of the pupils of 2026 who sat the baccalaureate, 62.1% from technological and 90.6% from theoretical high schools passed (source bac-tracks-2026): 0.69 times. Fewer from technical schools sit it at all, and marks explain part of the gap; a post-secondary school asks for no baccalaureate. Romanian pupils in vocational programmes expect to stop short of university 1.5 times as often, other things equal (source track-expectations-romania-2026). The two pull in opposite directions: 0.7 is kept. Read in a search extract, not at the source: (source bac-tracks-2026), (source track-expectations-romania-2026)."
     },
     {
       "id": "odds.argue.jobless.yes",
@@ -4382,507 +4407,559 @@
     },
     {
       "id": "odds.marksDown.education.middle",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.8,
+      "mid": 3.1,
+      "high": 4.5,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "pisa-2022-romania",
+      "assumption": "a-life-child-marks",
+      "note": "What keeps each group where it is. 7% of children of parents with a degree and 19% of those with high school or a trade do badly (share.school.badly, (source pisa-2022-romania)). With the same chance to get better again, the yearly chance to begin goes like p / (100 - p): 7/93 = 0.075, 19/81 = 0.235, so 3.1 times. This is the whole of the difference, not what is left after the shares: it has to be used with one share for all children, never with the share of a group, or the schooling counts twice. Low and high: the gaps at the ends of those shares. Read in a search extract, not at the source: (source pisa-2022-romania)."
     },
     {
       "id": "odds.marksDown.education.low",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 3.5,
+      "mid": 8.9,
+      "high": 14,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "pisa-2022-romania",
+      "assumption": "a-life-child-marks",
+      "note": "What keeps each group where it is. 7% of children of parents with a degree and 40% of those whose parents have at most ten classes do badly (share.school.badly, (source pisa-2022-romania)). p / (100 - p): 7/93 = 0.075, 40/60 = 0.667, so 8.9 times. This is the whole of the difference, not what is left after the shares: it has to be used with one share for all children, never with the share of a group, or the schooling counts twice. Checked with 600,000 made-up children from 7 to 19: 6, 18 and 38 in 100 do badly. Read in a search extract, not at the source: (source pisa-2022-romania)."
     },
     {
       "id": "odds.marksDown.home.tense",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.25,
+      "high": 1.7,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "assumption": "a-life-child-marks",
+      "note": "Net of the parents' schooling. No study was found that follows marks by how much parents argue. Taken as large as for parents who live apart, because the quarrel is a good part of what goes with a separation. A judgement."
     },
     {
       "id": "odds.marksDown.home.parted",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.25,
+      "high": 1.6,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "nilsen-divorce-marks-2020",
+      "assumption": "a-life-child-marks",
+      "note": "In Norway pupils with parents who live apart have somewhat lower marks, and the gap keeps four fifths of its size once the parents' schooling is counted; where the parents have little schooling there is none (source nilsen-divorce-marks-2020). Leaving school without finishing is 1.72 times as likely, net of schooling and income (source nilsen-separation-dropout-2024); marks differ less than that. 1.25, a judgement."
     },
     {
       "id": "odds.marksDown.near.distant",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.25,
+      "high": 1.7,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gubbels-dropout-2019",
+      "assumption": "a-life-child-marks",
+      "note": "Little support from parents goes with leaving school early: correlation 0.18, about 1.9 times (source gubbels-dropout-2019). Two thirds of that in logarithms is 1.5; part of it runs the other way, from bad marks to silence at home, so half again: 1.25."
     },
     {
       "id": "odds.marksDown.company.bad",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.4,
+      "high": 2.2,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gubbels-dropout-2019",
+      "assumption": "a-life-child-marks",
+      "note": "Friends who skip school or get into trouble go with absence from school: correlation 0.23, about 2.3 times (source gubbels-dropout-2019). Nothing was found for marks alone. Half of it in logarithms is 1.5, and skipping has a number of its own here: 1.4."
     },
     {
       "id": "odds.marksDown.skips.yes",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.2,
+      "mid": 1.8,
+      "high": 2.6,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gubbels-dropout-2019",
+      "assumption": "a-life-child-marks",
+      "note": "Bad marks and absence go together: correlation 0.23, about 2.4 times (source gubbels-dropout-2019). Two thirds of that in logarithms: 1.8. It runs in both directions, so the same size is used for odds.skip.school.badly."
     },
     {
       "id": "odds.marksDown.bullied.yes",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.1,
+      "mid": 1.2,
+      "high": 1.35,
+      "confidence": "estimate",
+      "source": "schoeler-bullying-2018",
+      "assumption": "a-life-child-marks",
+      "note": "The best evidence of this list: 16 studies with twins, the same children over time or matched children find marks lower by 0.10 of their spread (0.06 to 0.13) (source schoeler-bullying-2018). As a ratio: e to the power of 0.10 x 1.81 = 1.2."
     },
     {
       "id": "odds.marksUp.forMarks.time",
-      "low": 1,
+      "low": 0.85,
       "mid": 1,
-      "high": 1,
+      "high": 1.2,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "homework-meta-2024",
+      "assumption": "a-life-answer-marks",
+      "note": "No effect could be shown, so it stays at 1. Studies that follow pupils find that more help with homework goes with slightly lower marks, mostly because those who need it get it (source hill-tyson-2009) (source homework-meta-2024). In trials, parents who teach their own child change less than teachers do (source nickow-tutoring-2024), and those children were mostly young. Read in a search extract, not at the source."
     },
     {
       "id": "odds.marksUp.forMarks.lessons",
       "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "mid": 1.15,
+      "high": 1.3,
+      "confidence": "estimate",
+      "source": "anger-online-tutoring-2025",
+      "assumption": "a-life-answer-marks",
+      "note": "Three findings, in standard deviations. 89 trials of tutoring: 0.29, most for young pupils and for three or more lessons a week at school (source nickow-tutoring-2024). A German trial with weak pupils of 14 to 16: 0.06 for all who were offered lessons, 0.14 for those who had none before (source anger-online-tutoring-2025). Turned into a chance with 45 in 100 ending by themselves. 1.29, 1.06 and 1.14 times; the middle is their average. Low: 8,510 German pupils with and without private lessons did not differ (source guill-tutoring-2021). Read at the source: only (source anger-online-tutoring-2025)."
     },
     {
       "id": "odds.marksUp.forMarks.talkSchool",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.1,
+      "high": 1.25,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "bergman-chan-2021",
+      "assumption": "a-life-answer-marks",
+      "note": "In a US trial parents were told every week about missing work and marks: pupils in high school failed 26 to 39% fewer courses, younger ones no fewer (source bergman-chan-2021). Over the school years about 15% fewer stay behind: of 55 in 100 that is 47, so 53 instead of 45 get better, 1.18 times. Half of it for a parent who keeps in touch without such a service: 1.1. In a French trial with three meetings for parents behaviour improved (source avvisati-parents-2014). Read in a search extract, not at the source."
     },
     {
       "id": "odds.skip.education.middle",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.2,
+      "high": 1.5,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gubbels-dropout-2019",
+      "assumption": "a-life-child-trouble",
+      "note": "Halfway to the 1.45 of odds.skip.education.low."
     },
     {
       "id": "odds.skip.education.low",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.45,
+      "high": 2.2,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gubbels-dropout-2019",
+      "assumption": "a-life-child-trouble",
+      "note": "Little schooling of the parents goes with absence: correlation 0.155, about 1.8 times (source gubbels-dropout-2019). Of the difference seen, two thirds in logarithms are kept as net, the part that stayed in a Norwegian study of leaving school (2.16 raw, 1.72 net) (source nilsen-separation-dropout-2024): 1.45."
     },
     {
       "id": "odds.skip.school.middling",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.35,
+      "high": 1.8,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gubbels-dropout-2019",
+      "assumption": "a-life-child-trouble",
+      "note": "Halfway to the 1.8 of odds.skip.school.badly."
     },
     {
       "id": "odds.skip.school.badly",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.2,
+      "mid": 1.8,
+      "high": 2.8,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gubbels-dropout-2019",
+      "assumption": "a-life-child-trouble",
+      "note": "Bad marks go with absence: correlation 0.23, about 2.4 times (source gubbels-dropout-2019). Of the difference seen, two thirds in logarithms are kept as net, the part that stayed in a Norwegian study of leaving school (2.16 raw, 1.72 net) (source nilsen-separation-dropout-2024): 1.8."
     },
     {
       "id": "odds.skip.home.tense",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.4,
+      "high": 2.1,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gubbels-dropout-2019",
+      "assumption": "a-life-child-trouble",
+      "note": "A family that does not work well together goes with absence: correlation 0.15, about 1.75 times, and hardly surer than nothing at all (source gubbels-dropout-2019). Of the difference seen, two thirds in logarithms are kept as net, the part that stayed in a Norwegian study of leaving school (2.16 raw, 1.72 net) (source nilsen-separation-dropout-2024): 1.45, rounded down."
     },
     {
       "id": "odds.skip.home.parted",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.2,
+      "mid": 1.6,
+      "high": 2.2,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gubbels-dropout-2019",
+      "assumption": "a-life-child-trouble",
+      "note": "Not living with both parents goes with absence: correlation 0.19, about 2 times (source gubbels-dropout-2019). Of the difference seen, two thirds in logarithms are kept as net, the part that stayed in a Norwegian study of leaving school (2.16 raw, 1.72 net) (source nilsen-separation-dropout-2024): 1.6."
     },
     {
       "id": "odds.skip.company.bad",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.3,
+      "mid": 1.8,
+      "high": 3,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gubbels-dropout-2019",
+      "assumption": "a-life-child-trouble",
+      "note": "Friends who skip school or get into trouble: correlation 0.23, about 2.3 times, found in six studies of leaving school (source gubbels-dropout-2019). Of the difference seen, two thirds in logarithms are kept as net, the part that stayed in a Norwegian study of leaving school (2.16 raw, 1.72 net) (source nilsen-separation-dropout-2024): 1.8. Part of it is choosing friends who do the same."
     },
     {
       "id": "odds.skip.bullied.yes",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.3,
+      "high": 1.8,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "pisa-bullying-truancy-2026",
+      "assumption": "a-life-child-trouble",
+      "note": "In 69 countries pupils who are bullied skip school more often (source pisa-bullying-truancy-2026); in five countries of Latin America 1.76 times, other things equal (source romo-bullying-latin-america-2016). Five studies in Western countries find nothing (correlation 0.01) (source gubbels-dropout-2019). Between the two: 1.3."
     },
     {
       "id": "odds.badCompany.school.middling",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.35,
+      "high": 1.8,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gubbels-dropout-2019",
+      "assumption": "a-life-child-trouble",
+      "note": "Halfway to the 1.8 of odds.badCompany.school.badly."
     },
     {
       "id": "odds.badCompany.school.badly",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.8,
+      "high": 3,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gubbels-dropout-2019",
+      "assumption": "a-life-child-trouble",
+      "note": "No study that follows pupils by their marks into other friends was read. Marks and friends who get into trouble both go with leaving school and absence at a correlation of 0.23 to 0.32 (source gubbels-dropout-2019); the 1.8 of skipping school is used here too. A judgement."
     },
     {
       "id": "odds.badCompany.home.tense",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.4,
+      "high": 2,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "assumption": "a-life-child-trouble",
+      "note": "No figure for the friends of children whose parents argue was found. Taken as large as for parents who live apart. A judgement."
     },
     {
       "id": "odds.badCompany.home.parted",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.4,
+      "high": 1.9,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "burt-divorce-delinquency-2008",
+      "assumption": "a-life-child-trouble",
+      "note": "Behaviour that gets into trouble differs by 0.23 to 0.33 of its spread between children of parents who live apart and others, also among adopted children (source burt-divorce-delinquency-2008): 1.5 to 1.8 times. Two thirds in logarithms: 1.3 to 1.5. The friends are taken to follow the behaviour."
     },
     {
       "id": "odds.badCompany.near.distant",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.5,
+      "high": 2.3,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gubbels-dropout-2019",
+      "assumption": "a-life-child-trouble",
+      "note": "Little support from parents goes with absence and leaving school at a correlation of 0.18, about 1.9 times (source gubbels-dropout-2019). Two thirds in logarithms: 1.55. For friends alone no number was read: 1.5, a judgement."
     },
     {
       "id": "odds.bully.education.middle",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.95,
+      "mid": 1.1,
+      "high": 1.3,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "tippett-wolke-bullying-2014",
+      "assumption": "a-life-child-bullied",
+      "note": "A third of the way to odds.bully.education.low: the gap is at the bottom, not in the middle."
     },
     {
       "id": "odds.bully.education.low",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 1.1,
+      "mid": 1.3,
+      "high": 1.6,
+      "confidence": "estimate",
+      "source": "tippett-wolke-bullying-2014",
+      "assumption": "a-life-child-bullied",
+      "note": "In 28 studies pupils from poorer homes are bullied 1.40 times as often (1.24 to 1.58) and those from better-off homes 0.95 times (source tippett-wolke-bullying-2014): 1.47 between the two ends. Two thirds of that in logarithms, for what is not the schooling: 1.3."
     },
     {
       "id": "odds.bully.near.distant",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.1,
+      "mid": 1.35,
+      "high": 1.8,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "bullying-parents-2024",
+      "assumption": "a-life-child-bullied",
+      "note": "In 158 studies coldness and withdrawal of parents go with being bullied at correlations of 0.12 to 0.21, warmth and talk with less of it at 0.06 to 0.16 (source bullying-parents-2024): 1.25 to 2.2 times, in the middle 1.6. Two thirds in logarithms: 1.35. Children who are bullied may also fall silent at home."
     },
     {
       "id": "odds.drug.home.tense",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.25,
+      "high": 1.8,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "assumption": "a-life-child-drugs",
+      "note": "No number was found for parents who argue. Less than for parents who live apart. A judgement."
     },
     {
       "id": "odds.drug.home.parted",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.1,
+      "mid": 1.4,
+      "high": 2,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "mccutcheon-separation-drugs-2018",
+      "assumption": "a-life-child-drugs",
+      "note": "Parents who live apart go with an earlier beginning, 1.19 to 2.34 times by substance and age, with the parents' own drinking taken into account (source mccutcheon-separation-drugs-2018). The families of that study carry more risk than others; the lower half is taken: 1.4."
     },
     {
       "id": "odds.drug.near.distant",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.25,
+      "high": 1.8,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "henry-truancy-drugs-2009",
+      "assumption": "a-life-child-drugs",
+      "note": "In a study of five years parents' affection and oversight are counted beside skipping school (source henry-truancy-drugs-2009), but no size was read for them. Most of it goes through the friends, who have a number of their own: 1.25, a judgement."
     },
     {
       "id": "odds.drug.company.bad",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.7,
+      "mid": 3,
+      "high": 5,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "black-drugs-friends-2024",
+      "assumption": "a-life-child-drugs",
+      "note": "In Australia pupils whose friends smoke go on to several substances 4.2 times as often (1.95 and more), family and behaviour counted (source black-drugs-friends-2024). Friends who get into trouble are not all friends who use drugs, and part of it is choosing friends who do the same: 3."
     },
     {
       "id": "odds.drug.skips.yes",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.2,
+      "mid": 1.7,
+      "high": 2.5,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "henry-truancy-drugs-2009",
+      "assumption": "a-life-child-drugs",
+      "note": "Skipping school is followed by a first use within half a year also when marks, friends, behaviour and parents are counted (source henry-truancy-drugs-2009); the size was not read. In Australia pupils who had skipped school said 2.1 times as often that their use had grown (source leung-drugs-truancy-2022). Less than that, as friends are counted here: 1.7."
     },
     {
       "id": "odds.quit.education.middle",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.8,
+      "mid": 3,
+      "high": 5,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-parents-education-2021",
+      "assumption": "a-life-child-leaving",
+      "note": "Net of marks and skipping. Of Romanians of 25 to 34, 1.3% have at most ten classes if a parent has a degree and 4.6% if the parents have high school or a trade (source eurostat-parents-education-2021): 3.5 times with marks in it. Set so that, with the marks and skipping of the group counted, 1.4 and 5.4 in 100 leave here."
     },
     {
       "id": "odds.quit.education.low",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 6,
+      "mid": 18,
+      "high": 30,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-parents-education-2021",
+      "assumption": "a-life-child-leaving",
+      "note": "Net of marks and skipping. Of Romanians of 25 to 34, 50% have at most ten classes if their parents have no more, 1.3% if a parent has a degree (source eurostat-parents-education-2021). Most of the first grew up in villages: with the shares of parents in Bucharest (45.5, 47 and 7.5) these rates would give 6.5% in all, more than Romania's cities have. So 36 to 40 in 100 in the city, and 18 times the wish to leave, with marks and skipping counted on top. In Western countries the gap is far smaller, about 2 times (source gubbels-dropout-2019): the low value leans to it."
     },
     {
       "id": "odds.quit.school.middling",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.2,
+      "mid": 1.7,
+      "high": 2.3,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gubbels-dropout-2019",
+      "assumption": "a-life-child-leaving",
+      "note": "Halfway to odds.quit.school.badly, in logarithms a little less."
     },
     {
       "id": "odds.quit.school.badly",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 2,
+      "mid": 3.5,
+      "high": 6,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gubbels-dropout-2019",
+      "assumption": "a-life-child-leaving",
+      "note": "Marks are what foretells leaving school best: correlation 0.32 for low marks and 0.35 for repeating a year (source gubbels-dropout-2019), 3.4 to 3.8 times between the weaker and the better half. The weakest seventh against the best half is further apart; two thirds are kept as net of the parents' schooling. The two corrections about cancel: 3.5."
     },
     {
       "id": "odds.quit.skips.yes",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.3,
+      "mid": 2,
+      "high": 3.5,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gubbels-dropout-2019",
+      "assumption": "a-life-child-leaving",
+      "note": "No number for skipping alone was read. Behaviour that breaks rules goes with leaving school at a correlation of 0.24 and friends who skip at 0.23 (source gubbels-dropout-2019): 2.3 to 2.5 times. Skipping is nearer to leaving than those, and marks are counted beside it: 2."
     },
     {
       "id": "odds.teenParent.education.middle",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.2,
+      "mid": 1.8,
+      "high": 2.8,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "vaisanen-teenage-births-2014",
+      "assumption": "a-life-child-parent",
+      "note": "In Finland girls from the families of senior staff had a child as a teenager 53 to 69% less often than those of manual workers (source vaisanen-teenage-births-2014): 2.1 to 3.2 times. Net of marks: 1.8."
     },
     {
       "id": "odds.teenParent.education.low",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.8,
+      "mid": 3.5,
+      "high": 8,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "vaisanen-teenage-births-2014",
+      "assumption": "a-life-child-parent",
+      "note": "Nothing was found by the parents' schooling for Romania. Three quarters of the mothers of 15 to 19 in Romania have at most ten classes themselves (source eurostat-births-education-ro-2024), though at that age many others have no more yet. In Finland the gap between manual workers and senior staff is 2.1 to 3.2 times (source vaisanen-teenage-births-2014), and parents with at most ten classes are further down than manual workers. Net of marks: 3.5, a judgement; it may well be larger."
     },
     {
       "id": "odds.teenParent.school.middling",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.4,
+      "high": 2,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gigante-young-mothers-2004",
+      "assumption": "a-life-child-parent",
+      "note": "Halfway to odds.teenParent.school.badly."
     },
     {
       "id": "odds.teenParent.school.badly",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 1.3,
+      "mid": 2.2,
+      "high": 4,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gigante-young-mothers-2004",
+      "assumption": "a-life-child-parent",
+      "note": "In Brazil girls who had repeated one of the first four years had twice the risk of a child before 19 (source gigante-young-mothers-2004). No European figure by marks was found. Against pupils who do well, a little more than 2. Used for girls and boys alike."
     },
     {
       "id": "odds.stopSkip.forSkips.time",
-      "low": 1,
+      "low": 0.9,
       "mid": 1,
-      "high": 1,
+      "high": 1.25,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "assumption": "a-life-answer-skips",
+      "note": "No study was found of what more time together changes once a child skips school, so it stays at 1. The range is what would not surprise."
     },
     {
       "id": "odds.stopSkip.forSkips.limits",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.9,
+      "mid": 1.1,
+      "high": 1.35,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "maynard-truancy-2012",
+      "assumption": "a-life-answer-skips",
+      "note": "No study of limits set by parents alone was found. Programmes for pupils who skip school, agreements with consequences among them, raised attendance by 0.47 standard deviations, no kind more than another (source maynard-truancy-2012). Turned into a chance with 45 in 100 ending by themselves. 1.46 times. Half for a parent without a programme, 1.2, and half again because few of the programmes were about limits: 1.1. Low: stricter control can also push a teenager away. Read in a search extract, not at the source."
     },
     {
       "id": "odds.stopSkip.forSkips.talkSchool",
       "low": 1,
-      "mid": 1,
-      "high": 1,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "mid": 1.2,
+      "high": 1.45,
+      "confidence": "estimate",
+      "source": "avvisati-parents-2014",
+      "assumption": "a-life-answer-skips",
+      "note": "Three findings. A French trial: three meetings of parents with the school cut truancy by a quarter (source avvisati-parents-2014). A US trial: letters to parents cut long absence by a tenth (source rogers-feller-2018). Trials and comparisons of programmes for pupils who skip school: 0.47 standard deviations (source maynard-truancy-2012), of which half is counted. Turned into a chance with 45 in 100 ending by themselves. 1.31, 1.12 and 1.21 times; the middle is their average. A review of 61 trials in 2026 also finds contact between school and family the most reliable, with small effects (source strelitz-attendance-2026). Read in a search extract, not at the source."
     },
     {
       "id": "odds.leaveCompany.forCompany.time",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.95,
+      "mid": 1.05,
+      "high": 1.35,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "van-ryzin-checkup-2012",
+      "assumption": "a-life-answer-company",
+      "note": "No study of time together alone was found. One US trial of a family programme in school, two readings. Families who took part: 0.77 standard deviations less contact with friends in trouble at 15, and two in five of those offered it took part, so 0.32 for all (source van-ryzin-checkup-2012): 1.32 times. Courses of contact over the years: no effect (source van-ryzin-dishion-2012): 1. Average 1.15, and half of it for parents without a programme: 1.07."
     },
     {
       "id": "odds.leaveCompany.forCompany.limits",
-      "low": 1,
+      "low": 0.75,
       "mid": 1,
-      "high": 1,
+      "high": 1.35,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "keijsers-forbidden-2012",
+      "assumption": "a-life-answer-company",
+      "note": "The findings point both ways, so it stays at 1. Dutch parents who forbade friends saw more contact with friends in trouble later, not less; other control made no difference (source keijsers-forbidden-2012). Boys in trouble with the law: a change in control was followed by hardly any change in their friends (source vaughan-monitoring-2022). A US family programme that also taught rules worked for those who took part (source van-ryzin-checkup-2012). Read in a search extract, not at the source: the first two."
     },
     {
       "id": "odds.leaveCompany.forCompany.changeSchool",
-      "low": 1,
+      "low": 0.7,
       "mid": 1,
-      "high": 1,
+      "high": 1.6,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "deming-crime-2011",
+      "assumption": "a-life-answer-company",
+      "note": "The findings point both ways, so it stays at 1. In a US city boys at high risk who won a place at the school of their choice were later arrested about half as often (source deming-crime-2011); a second look at the same lottery found no reliable difference (source crimesolutions-lottery). Old friends are out of the classroom but still in the city, and who the new ones will be is not known. Read in a search extract, not at the source."
     },
     {
       "id": "odds.stopBullied.forBullied.time",
-      "low": 1,
+      "low": 0.9,
       "mid": 1,
-      "high": 1,
+      "high": 1.25,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "davis-nixon-bullying",
+      "assumption": "a-life-answer-bullied",
+      "note": "No study was found in which more time with a parent ended bullying at school, so it stays at 1. Of bullied US pupils who told an adult at home, 37% say that it got better and 16% that it got worse (source davis-nixon-bullying); in the game the parent knows already, whatever the answer. Read in a search extract, not at the source."
     },
     {
       "id": "odds.stopBullied.forBullied.talkSchool",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.85,
+      "mid": 1.1,
+      "high": 1.35,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "gaffney-bullying-2021",
+      "assumption": "a-life-answer-bullied",
+      "note": "Three findings. Trials of programmes for the whole school: 1.24 times the odds of not being bullied (source gaffney-bullying-2021), 1.12 times as likely. Talks by the school about one case: better for some weeks, no difference after a year (source van-der-ploeg-support-2016) (source targeted-bullying-2025): 1. English pupils whose parents had reported it were almost twice as likely to be free of it two years later (source lsype-bullying-2010), which is only going together, so half of it: about 1.2. Average: 1.1. Low: of US pupils who told an adult at school 38% say it got better and 27% that it got worse (source davis-nixon-bullying). Read in a search extract, not at the source."
     },
     {
       "id": "odds.stopBullied.forBullied.changeSchool",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.75,
+      "mid": 1.1,
+      "high": 1.6,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "tenhunen-schools-2024",
+      "assumption": "a-life-answer-bullied",
+      "note": "Finland, 58,700 pupils: those bullied almost all the time in primary school were bullied less after a change of school than those who stayed; in middle school there was little or no difference, and newcomers as a group are bullied slightly more often (source tenhunen-schools-2024). In England a change of school went with being bullied (source lsype-bullying-2010). The size could not be read, so a small gain for the young ones only is a judgement. Read in a search extract, not at the source."
     },
     {
       "id": "odds.stopDrugs.forDrugs.time",
-      "low": 1,
+      "low": 0.85,
       "mid": 1,
-      "high": 1,
+      "high": 1.2,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "addhealth-cannabis-stop",
+      "assumption": "a-life-answer-drugs",
+      "note": "No effect could be shown, so it stays at 1. Among US teenagers who used cannabis, those closer to their mother had stopped no more often after one year or after six (source addhealth-cannabis-stop)."
     },
     {
       "id": "odds.stopDrugs.forDrugs.limits",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.9,
+      "mid": 1.1,
+      "high": 1.3,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "addhealth-cannabis-stop",
+      "assumption": "a-life-answer-drugs",
+      "note": "Among US teenagers who used cannabis, those with more control at home had stopped hardly more often after a year (1.08 times the odds for one step, within chance), clearly more often after six years (source addhealth-cannabis-stop). Over 17 studies more control goes with a little less use later, a correlation of 0.10 (source lac-crano-2009). Turned into a chance with 30 in 100 stopping by themselves. 1.05 and 1.27 times. Only going together, so half of each: 1.03 and 1.13; the middle lies between, rounded."
     },
     {
       "id": "odds.stopDrugs.forDrugs.counsel",
       "low": 1,
-      "mid": 1,
-      "high": 1,
+      "mid": 1.3,
+      "high": 2,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "winters-brief-2014",
+      "assumption": "a-life-answer-drugs",
+      "note": "Three findings. A US trial in schools: of teenagers who had two talks with a counsellor and one with a parent, 56% had used no cannabis in the last three months a year later, 12.5% of the others (source winters-brief-2014): 2.6 times with 30 in 100 stopping by themselves. An earlier small trial: no difference after six months (source winters-leitten-2007): 1. Family therapy against nothing: 0.59 standard deviations (source tanner-smith-2013): 1.85 times. Together about 1.7. Half of it, because these were users picked out as having a problem and treated by a programme, while the game asks about use with friends: 1.3. Read in a search extract, not at the source: (source winters-leitten-2007)."
     },
     {
       "id": "odds.quits.forQuit.time",
-      "low": 1,
+      "low": 0.8,
       "mid": 1,
-      "high": 1,
+      "high": 1.15,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "blondal-dropout-2009",
+      "assumption": "a-life-answer-quit",
+      "note": "No study was found of what more time together changes once a child wants to leave school, so it stays at 1. In Iceland how parents treat their child went with leaving school more than how much they took part in it (source blondal-dropout-2009), which is only going together. Read in a search extract, not at the source."
     },
     {
       "id": "odds.quits.forQuit.talkSchool",
-      "low": 1,
-      "mid": 1,
+      "low": 0.6,
+      "mid": 0.85,
       "high": 1,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "goux-dreams-2013",
+      "assumption": "a-life-answer-quit",
+      "note": "Under 1 means that fewer leave. A French trial: the head of the school invited the parents of weak pupils to two meetings about what comes next; 5% instead of 9% had left a year later, 0.57 times, and the gap held after two years (source goux-dreams-2013). 24 trials of all kinds of programmes: odds 1.34 times better (source tanner-smith-wilson-2013), 0.84 times as many who leave. Together about 0.7. Half of it, because here the parent and not the school begins, and the child already wants to leave: 0.83. Read in a search extract, not at the source: (source tanner-smith-wilson-2013)."
     },
     {
       "id": "odds.quits.forQuit.changeSchool",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.8,
+      "mid": 1.1,
+      "high": 1.5,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "stamp-mobility-2022",
+      "assumption": "a-life-answer-quit",
+      "note": "Over 1 means that more leave. In poor schools in Quebec pupils who had changed school during the school year had 3.6 times the odds to leave within months, those who changed in the summer 1.2 times, within chance (source stamp-mobility-2022). In Chicago moves in the last four years made no clear difference (source herbers-mobility-2013). Who changes often has other trouble, so half of each counts: 1.3, 1.05 and 1, on average 1.1. Low: in a French trial pupils who found a shorter trade course left less often (source goux-dreams-2013). Read in a search extract, not at the source: (source stamp-mobility-2022)."
     },
     {
       "id": "support.given",
@@ -4932,57 +5009,63 @@
     },
     {
       "id": "ends.marks",
-      "low": 50,
-      "mid": 50,
+      "low": 25,
+      "mid": 35,
       "high": 50,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "georgetown-weakest-quarter-2019",
+      "assumption": "a-life-child-memory",
+      "note": "A share p and a year-to-year correlation r give who is still there a year later (two normal variables, the lowest p in both years). For p = 15: r 0.80 gives 39 in 100 who are out of it, 0.85 gives 34, 0.90 gives 28. Marks over a whole year are steadier than one test. Seen from further away: most of the weakest quarter in mathematics at 16 are still in it two years later (source georgetown-weakest-quarter-2019). With 35 a year and 15%: 0.15 x 35 / 0.85 = 6.2% of the others begin to do badly each year. Read in a search extract, not at the source: (source georgetown-weakest-quarter-2019)."
     },
     {
       "id": "ends.near",
-      "low": 50,
-      "mid": 50,
-      "high": 50,
+      "low": 28,
+      "mid": 40,
+      "high": 55,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "talking-stability-2016",
+      "assumption": "a-life-child-memory",
+      "note": "A share p and a year-to-year correlation r give who is still there a year later (two normal variables, the lowest p in both years). How openly pupils of 15 to 18 talk with their mother goes together from one year to the next at r = 0.75 (source talking-stability-2016). For p = 20: 40 in 100 are out of it a year later. Low: r near 0.9, without the errors of asking; high: r 0.5. With the 20% here, 0.20 x 40 / 0.80 = 10% of the others begin each year. Read in a search extract, not at the source: (source talking-stability-2016)."
     },
     {
       "id": "ends.company",
-      "low": 50,
-      "mid": 50,
-      "high": 50,
+      "low": 40,
+      "mid": 55,
+      "high": 73,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "deviant-friends-change-2016",
+      "assumption": "a-life-child-memory",
+      "note": "A share p and a year-to-year correlation r give who is still there a year later (two normal variables, the lowest p in both years). Having friends who get into trouble goes together from one school year to the next at r = 0.25 to 0.47 at 12 (source deviant-friends-change-2016); for p = 10 that is 69 to 81 in 100 out of it. Older pupils change less, and errors of asking make it look looser than it is: r 0.7 gives 53. Fewer than half of close friendships last a year (source friendships-stability-2025), but a whole circle changes more slowly than one friend. With 55 and 10%: 0.10 x 55 / 0.90 = 6.1% begin each year. Read in a search extract, not at the source: (source deviant-friends-change-2016)."
     },
     {
       "id": "ends.skips",
-      "low": 50,
-      "mid": 50,
-      "high": 50,
+      "low": 18,
+      "mid": 40,
+      "high": 60,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "steinhausen-truancy-2008",
+      "assumption": "a-life-child-memory",
+      "note": "Of 41 pupils in Zurich who skipped school at 14, 56% still did three years later and two more in part (source steinhausen-truancy-2008). If nobody came back to it that would be 16% a year who stop; with coming and going it is more. In England skipping in one year tends to go on in the next (source truancy-years-england-2010). A correlation of 0.7 to 0.8 and 9% give 45 to 55. Middle: 40. With 9%: 0.09 x 40 / 0.91 = 4.0% begin each year. Read in a search extract, not at the source: (source truancy-years-england-2010)."
     },
     {
       "id": "ends.bullied",
-      "low": 50,
-      "mid": 50,
-      "high": 50,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 33,
+      "mid": 45,
+      "high": 58,
+      "confidence": "estimate",
+      "source": "zych-bullying-roles-2020",
+      "assumption": "a-life-child-memory",
+      "note": "Of pupils of 11 to 17 who were bullied, 48% were still bullied a year later and 41% had nothing to do with it any more; the others bullied, in part while being bullied (source zych-bullying-roles-2020): 41 to 52% are out of it. Middle: 45. With 14%: 0.14 x 45 / 0.86 = 7.3% begin each year. Read in a search extract, not at the source: (source zych-bullying-roles-2020)."
     },
     {
       "id": "ends.drugs",
-      "low": 50,
-      "mid": 50,
-      "high": 50,
+      "low": 25,
+      "mid": 38,
+      "high": 55,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "barrington-trimis-cannabis-2020",
+      "assumption": "a-life-child-memory",
+      "note": "In Los Angeles pupils who had once or twice used the most common illegal drug were 57 points more likely than others to use it in the half years of the next year (source barrington-trimis-cannabis-2020): about 60 to 65% go on and 35 to 40% stop. Drugs are harder to get in Bucharest, and use there is rarer: up to 55. Those who use often stop less: down to 25. With 6%: 0.06 x 38 / 0.94 = 2.4% begin each year."
     },
     {
       "id": "moment.someoneInterested",
@@ -5022,57 +5105,63 @@
     },
     {
       "id": "moment.newFriends",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 10,
+      "mid": 30,
+      "high": 60,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "friendships-stability-2025",
+      "assumption": "a-life-child-firsts",
+      "note": "Fewer than half of close friendships at school last from one year to the next (source friendships-stability-2025), so most children find at least one new friend each year. What is told here is more: a new circle that fills the evenings. How often that happens was not found; about every third year, a judgement."
     },
     {
       "id": "moment.firstLove",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 10,
+      "mid": 18,
+      "high": 30,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "add-health-first-love",
+      "assumption": "a-life-child-firsts",
+      "note": "In the USA a quarter had had a first relationship at 12, half at 15 and more than 80% before 18 (source add-health-first-love). Of those without one: 1 - (50/75)^(1/3) = 13% a year from 12 to 15, 1 - (20/50)^(1/3) = 26% from 15 to 18: 19 on average, a little less for a country with later and fewer first relationships: 18. No Romanian figure was found. Read in a search extract, not at the source: (source add-health-first-love)."
     },
     {
       "id": "moment.wantsToQuit",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 3,
+      "mid": 6,
+      "high": 12,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-early-leavers-bucharest-2025",
+      "assumption": "a-life-child-leaving",
+      "note": "How many pupils seriously want to leave is not known for Romania. In Switzerland the wish foretells leaving within a year (source tree-quit-2022); in Norway 4 to 5% leave in the first year alone (source norway-first-year-leavers-2019). What is known is how many leave: see moment.quits. 6% a year want to, a judgement; about one pupil in six does at some time from 15 to 18. Only the product of the two numbers is held by data, 1.2 to 2.2% a year: a lower wish goes with a higher share who leave. Read in a search extract, not at the source: (source tree-quit-2022), (source norway-first-year-leavers-2019)."
     },
     {
       "id": "moment.quits",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 13,
+      "mid": 27,
+      "high": 50,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "eurostat-early-leavers-bucharest-2025",
+      "assumption": "a-life-child-leaving",
+      "note": "Set so that 6% x 27% = 1.6% a year leave. Check against the published early leavers of 18 to 24: 7.9% in Bucharest-Ilfov in 2025, 6.6% in 2024 and 7.9% in 2021 (source eurostat-early-leavers-bucharest-2025), 4.6% in Romania's cities in 2025 and 3.3 to 5.0% in 2021 to 2024 (source eurostat-early-leavers-cities-2025); about 6% for the city. Four years from 15 to 18: 1 - (1 - 0.0162)^4 = 6.3%; with the groups of this file, in 600,000 made-up children, 5.9%. By the parents' schooling 1.4, 5.4 and 36 in 100 (degree, high school or a trade, at most ten classes), against 1.3, 4.6 and 50 in the whole country (source eurostat-parents-education-2021). Everybody who leaves does so from 15 on here, also those who in truth never began high school."
     },
     {
       "id": "moment.teenParent",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 0.3,
+      "mid": 0.42,
+      "high": 0.65,
+      "confidence": "estimate",
+      "source": "eurostat-births-bucharest-2024",
+      "assumption": "a-life-child-parent",
+      "note": "Bucharest had 380 births to girls of 15 to 19 in 2023 and 339 in 2024, 9.7 and 8.3 for each 1,000 (source eurostat-births-bucharest-2024); in Romania 74.5% of such births are a first child (source eurostat-birth-order-ro): 6.7 girls in 1,000 become a mother each year. Boys: a quarter of that, between 1,300 fathers for 4,700 mothers under 20 in Sweden (source sweden-young-parents-2010) and a smaller share where partners are further apart in age; in England a third of the fathers are under 20 (source phe-young-fathers-2016). (6.7 + 1.7) / 2 = 4.2 in 1,000. Check over the five years from 15 to 19, in 600,000 made-up children: 2.1% become a parent, as 3.3% of girls and 0.8% of boys do by the arithmetic above; by the parents' schooling 1.2, 2.4 and 5.3%. Low: the fall goes on. High: the rate of Bucharest-Ilfov with a third for boys. It is the average of the five years; at 19 it is seven times as likely as at 15. Read in a search extract, not at the source: (source sweden-young-parents-2010), (source phe-young-fathers-2016)."
     },
     {
       "id": "answer.time.hours",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 2,
+      "mid": 3,
+      "high": 5,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "salvati-online-2026",
+      "assumption": "a-life-answer-costs",
+      "note": "One evening a week of about 3 hours, as elsewhere in the game for an evening with the family: free time on a weekday is 4 h 24 min (source ins-free-time-2025). For a child with school work: pupils with private lessons spend 2 to 4 hours a week on them (source salvati-online-2026), and help at home is taken to ask as much. High: every evening after work for three quarters of an hour. It is a use of free time. Read in a search extract, not at the source."
     },
     {
       "id": "answer.counsel.hours",
@@ -5094,21 +5183,23 @@
     },
     {
       "id": "answer.lessons.cost",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 50,
+      "mid": 120,
+      "high": 260,
+      "confidence": "estimate",
+      "source": "salvati-school-costs-2025",
+      "assumption": "a-life-answer-costs",
+      "note": "Two ways, at 5.22 lei per euro (source ecb-euro-rates-2026). Parents who pay for lessons spent 6,234 lei a year at the end of 2024 (source salvati-school-costs-2025); in large cities prices are 30 to 50% higher (source brig-lessons-2026), here 30%: 8,104 lei / 12 = 129 euros. By price: 120 to 200 lei a lesson in Bucharest (source bugetul-lessons-2026), 160 x 36 weeks / 12 = 92 euros for one subject. Middle: between them, nearer the survey, because many pupils have two subjects. Low: one subject in a small group, 75 x 36 / 12 = 43, or one cheap teacher. High: three subjects. Before the exam some families pay far more. Read in a search extract, not at the source."
     },
     {
       "id": "answer.school.hours",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
+      "low": 0.1,
+      "mid": 0.3,
+      "high": 0.6,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "rofuip-parents-2024",
+      "assumption": "a-life-answer-costs",
+      "note": "The class teacher sees parents once a month, as a rule one family at a time (source rofuip-parents-2024). 10 months x 1.5 hours with the way there = 15 hours a year, 0.3 a week. Low: three meetings of 2 hours a year, as in a French trial (source avvisati-parents-2014). High: twice a month and calls in between. Read in a search extract, not at the source."
     },
     {
       "id": "wedding.cost",
@@ -5121,21 +5212,23 @@
     },
     {
       "id": "grown.workLeft",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 30,
+      "mid": 57,
+      "high": 72,
+      "confidence": "estimate",
+      "source": "eurostat-census-education-2021",
+      "assumption": "a-life-early-leavers-work",
+      "note": "Two counts that do not agree. Census 2021, Bucharest-Ilfov, 20 to 24, at most ten classes: 8,940 in work of 12,508 = 71.5% (source eurostat-census-education-2021): the high value. Labour force survey, Romania, people of 18 to 24 who left school early, average 2022 to 2025: 33% have work (source eurostat-early-leavers-work-ro-2025). People of 25 to 54 with as little schooling have work 1.3 times as often here as in the country, 64% against 49% (source eurostat-low-education-work-region-2025): 33 x 1.3 = 43. Middle: halfway, as for the others of 19 to 24. Low: the cities alone in 2024, 1.5 of 5.0 = 30%, a small sample (source eurostat-early-leavers-cities-2025)."
     },
     {
       "id": "grown.studyWithBaby",
-      "low": 1,
-      "mid": 1,
-      "high": 1,
+      "low": 0.3,
+      "mid": 0.6,
+      "high": 0.95,
       "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "source": "hofferth-teen-schooling-2001",
+      "assumption": "a-life-young-parent-studies",
+      "note": "No Romanian figure was found. US women with a child before 20 had 0.14 to 0.29 times the odds to go on studying of women who had children late, with family background counted (source hofferth-teen-schooling-2001): where 65 in 100 go on, 0.32 to 0.54 times as many. Middle of these: 0.43. US comparisons of sisters and twins find almost nothing, a tenth of a school year (source heiland-teen-2019): close to 1. Danish comparisons of siblings do find less schooling, for fathers nearly as much less as for mothers (source johansen-early-parents-2020). Halfway between 0.43 and nearly 1, as a ratio, is 0.64; a little lower, because young parents catch up in later years and the game asks once, at 19. Read in a search extract, not at the source."
     },
     {
       "id": "spare.line",

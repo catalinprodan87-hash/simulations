@@ -155,6 +155,7 @@ for (const { who, future, answers, matters, ends } of EDGES) {
         await button(page, 'Continue').click();
       }
     }
+    await button(page, 'Nothing to leave out').click();
     // Nothing that matters chosen: there is nothing to aim for, so no life yet.
     await expect(button(page, 'Choose your future')).toBeDisabled();
     for (const m of matters) await button(page, m).click();
