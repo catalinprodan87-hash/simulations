@@ -1,7 +1,8 @@
 /* Below the map: the five areas of a life, and the way on. */
 import type { ReactNode } from 'react';
 import { AREAS, AREA_NAMES, AREA_OF, type Area } from '../../life/areas';
-import type { ActionId } from '../../life/numbers';
+import { and } from './lifeWords';
+import type { Picked } from './yearNow';
 
 /** Drawn with the same line as everything else on the page. */
 const SIGNS: Record<Area, ReactNode> = {
@@ -14,9 +15,8 @@ const SIGNS: Record<Area, ReactNode> = {
 
 type Props = {
   open?: Area;
-  /** The change chosen for next year, and its name. */
-  chosen?: ActionId;
-  chosenTitle?: string;
+  /** The changes chosen for the year. */
+  chosen: readonly Picked[];
   /** A plan for saving made this year, in words. */
   plan?: string;
   /** A tap on the open area closes it. */
@@ -25,8 +25,9 @@ type Props = {
   children: ReactNode;
 };
 
-export function AreaBar({ open, chosen, chosenTitle, plan, onArea, children }: Props) {
-  const made = (area: Area) => [chosen && AREA_OF[chosen] === area && `change chosen: ${chosenTitle}`, area === 'money' && plan].filter(Boolean).join(', ');
+export function AreaBar({ open, chosen, plan, onArea, children }: Props) {
+  const titles = (area: Area) => chosen.filter((p) => AREA_OF[p.id] === area).map((p) => p.title);
+  const made = (area: Area) => [titles(area).length > 0 && `change${titles(area).length > 1 ? 's' : ''} chosen: ${and(titles(area))}`, area === 'money' && plan].filter(Boolean).join(', ');
   return (
     <div className="areabar">
       <nav className="areabar__areas" aria-label="Your life">

@@ -20,15 +20,15 @@ vi.mock('../../../src/ui/life/Suggestions', () => ({
   Suggestions: (p: SuggestionsProps) => (
     <section aria-label={`Changes in ${p.year}`}>
       <p>before: {Object.keys(p.choices).join(' ') || 'none'}</p>
-      <button type="button" aria-pressed={p.chosen === 'raise'} onClick={() => p.onChoose('raise')}>Better job</button>
-      <button type="button" onClick={() => p.onChoose(null)}>Nothing</button>
+      <button type="button" aria-pressed={p.chosen.includes('raise')} onClick={() => p.onChoose('raise')}>Better job</button>
+      <button type="button" onClick={() => p.onNothing()}>Nothing</button>
       <button type="button" onClick={() => p.onNote('adopt a cat')}>Write</button>
     </section>
   ),
   AreaChanges: (p: Parameters<typeof AreaChanges>[0]) => (
     <section aria-label={`Changes in ${p.area}`}>
       {p.show && <p>asked for: {p.show.id}</p>}
-      <button type="button" aria-pressed={p.chosen === 'raise'} onClick={() => p.onChoose('raise')}>Better job</button>
+      <button type="button" aria-pressed={p.chosen.includes('raise')} onClick={() => p.onChoose('raise')}>Better job</button>
     </section>
   ),
 }));
@@ -537,8 +537,8 @@ describe('looking back', () => {
     more();
     expect(screen.queryByRole('region', { name: /^Changes in/ })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Next year' })).toBeNull();
-    const chose = within(screen.getByRole('region', { name: 'What you changed in 2029' }));
-    expect(chose.getByText(/Look for a better-paid job\./)).toHaveTextContent('adopt a cat');
+    // With what became of it, which the next year says.
+    expect(screen.getByRole('region', { name: 'What you changed in 2029' })).toHaveTextContent(/Look for a better-paid job\. It (worked|did not work)\..*adopt a cat/);
     press('Look at 2028');
     expect(year()).toBe(2028);
     press('Back to 2030');
@@ -1007,7 +1007,7 @@ describe('2040', () => {
     // every year is there once, also the quiet ones inside their line
     const years = screen.getByRole('region', { name: 'Your story' }).querySelectorAll('.story-year__when');
     expect([...years].map((y) => Number(y.textContent!.slice(-4)))).toEqual(Array.from({ length: 15 }, (_, i) => 2026 + i));
-    expect(story.getByText(/^You chose: Look for a better-paid job\. It (worked|did not work)\.$/)).toBeInTheDocument();
+    expect(story.getByText('Look for a better-paid job').closest('p')).toHaveTextContent(/^You chose: Look for a better-paid job\. It (worked|did not work)\.$/);
     expect(story.getByText('adopt a cat')).toBeInTheDocument();
     press('Look at 2030');
     expect(year()).toBe(2030);

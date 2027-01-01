@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadCity } from '../../data/load';
 import { FIRST_YEAR, FUTURE_IDS, LAST_YEAR, type City, type Year } from '../../data/schema';
 import { optionsIn } from '../../life/actions';
-import { beforeYear } from '../../life/choices';
+import { chosenIn } from '../../life/choices';
 import { PLACE_NAMES, moveId, type MoveId, type PlaceId } from '../../life/numbers';
 import type { LifeView } from '../../life/types';
 import { eur, plain } from '../../life/words';
@@ -120,7 +120,7 @@ function PlaceNow({ place, contexts, life, future, session, year, view, withoutP
   const { choices } = session;
   const here = place === view.home.place;
   const option = useMemo(
-    () => (choosing && year < LAST_YEAR && !here ? optionsIn(life, ctx, beforeYear(choices, year), year).find((o) => o.id === moveId(place)) : undefined),
+    () => (choosing && year < LAST_YEAR && !here ? optionsIn(life, ctx, choices, year).find((o) => o.id === moveId(place)) : undefined),
     [choosing, year, here, life, ctx, choices, place],
   );
   const role = here ? (view.abroad ? 'You lived here before you moved abroad.' : 'You live here.') : place === withoutPlace ? 'Without your changes you would live here.' : undefined;
@@ -138,9 +138,9 @@ function PlaceNow({ place, contexts, life, future, session, year, view, withoutP
         average rent in {year} is {eur(ctx.world.rent[i])} a month and the trip takes {plain(ctx.world.commuteMinutes[i])} minutes.
       </p>
       <WhereButton about={name} onClick={() => onWhere({ title: `${name} in ${year}`, refs: placeRefs(place) })} />
-      {option && (option.possible ? (
+      {option && (option.possible || option.chosen ? (
         <div className="cityplace__move">
-          <p>{choices[year] === option.id ? `You chose to move to ${name}.` : `You can move to ${name} this year. Nothing is chosen yet.`}</p>
+          <p>{option.chosen ? `You chose to move to ${name}.${option.possible ? '' : ` As things stand it is not possible: ${option.reason}`}` : `You can move to ${name} this year. ${chosenIn(choices, year).length > 0 ? 'It would be one more change.' : 'Nothing is chosen yet.'}`}</p>
           <button type="button" className="game__other" onClick={() => onMove(moveId(place))}>See the move to {name}</button>
         </div>
       ) : (

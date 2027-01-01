@@ -604,6 +604,21 @@
   padding-inline: 8px;
 }
 
+.game .areabar__chosen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--you);
+  color: var(--on-you);
+  line-height: 1.15;
+}
+
+.areabar__chosen small {
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
 @media (hover: hover) {
   .areabar__area:not([aria-expanded='true']):hover,
   .yearcard__line:hover,

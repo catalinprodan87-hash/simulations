@@ -31,9 +31,9 @@ import './Game.css';
 
 /** What was tapped on the map. */
 export type OnMap = { thing: CityThing } | { person: PersonId } | 'home';
-/** What the panel shows: one of those, one of the five areas, or everything about the year. While a year is lived its home stands in the area. */
-export type Opened = OnMap | { area: Area } | 'year';
-export const onMap = (opened?: Opened): OnMap | undefined => (opened === undefined || opened === 'year' || (typeof opened === 'object' && 'area' in opened) ? undefined : opened);
+/** What the panel shows: one of those, one of the five areas, everything about the year, or what is chosen for it. While a year is lived its home stands in the area. */
+export type Opened = OnMap | { area: Area } | 'year' | 'chosen';
+export const onMap = (opened?: Opened): OnMap | undefined => (opened === undefined || opened === 'year' || opened === 'chosen' || (typeof opened === 'object' && 'area' in opened) ? undefined : opened);
 
 export type ScreenProps = Loaded & {
   simId: string;
@@ -148,9 +148,9 @@ export function Game({ simId, sim, bundle, contexts: loaded, life, future, sessi
   const pictured = useRef(input);
   if (map.place?.id === home) pictured.current = input;
   // The map of a chosen move is fetched ahead of the year it is for.
-  const next = chosenIn(choices, year)[0];
+  const next = chosenIn(choices, year).find(isMove);
   useEffect(() => {
-    if (next && isMove(next)) loadPlace(simId, placeOf(next)).catch(() => {});
+    if (next) loadPlace(simId, placeOf(next)).catch(() => {});
   }, [simId, next]);
 
   const [city, setCity] = useState(false);
