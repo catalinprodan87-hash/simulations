@@ -1704,7 +1704,7 @@
       "managed"
     ],
     "text": "About one couple in seven in Bucharest lives together unmarried, and such couples part about 2.5 times as often as married ones of the same length and closeness.",
-    "reasoning": "The share is the one behind the yearly rates of parting in the life model, so that the rates and the split use the same people: a quarter under 40 and a tenth over 40. The census of 2011 found fewer [eurostat-census-couples-bucharest-2011]. One share is used at every age, so for couples over 40 the married come out slightly safer than they should. Raw differences between countries run from 1.5 to 6 times [gonalons-pons-gangl-2021] [musick-michelmore-2018] [liefbroer-unions-2006]. Marrying is not taken to be the cause: people who marry differ, which is right for what someone brings along."
+    "reasoning": "The share is the one behind the yearly rates of parting in the life model, so that the rates and the split use the same people: a quarter under 40 and a tenth over 40. The census of 2011 found fewer [eurostat-census-couples-bucharest-2011]. By age it is about 31% under 35, 13% at 35 to 54 and 7% from 55; where one share is used at every age, it is too low for the young and too high for the old. Raw differences between countries run from 1.5 to 6 times [gonalons-pons-gangl-2021] [musick-michelmore-2018] [liefbroer-unions-2006]. Marrying is not taken to be the cause: people who marry differ, which is right for what someone brings along."
   },
   {
     "id": "a-life-odds-closeness",
@@ -1714,8 +1714,8 @@
       "fractured",
       "managed"
     ],
-    "text": "About one couple in eight often argues, and such a couple parts about three times as often in a year as one that gets on well.",
-    "reasoning": "How many is a judgement between two British figures [relate-argue-2017] [relate-distress-2016], both read in a search extract; none was found for Romania. The risk comes from couples in Norway, asked in pregnancy and followed for three years, by how dissatisfied they were [rosand-dissolution-2014]. Arguing and being dissatisfied are taken as the same thing. Many couples who part did not argue much before, and most who argue stay together."
+    "text": "About one couple in eight often argues. In a year in which it does, such a couple parts about 2.2 times as often as one that gets on well; over three years, with those who go on to talk about separating, it is about three times.",
+    "reasoning": "How many is a judgement between two British figures [relate-argue-2017] [relate-distress-2016], both read in a search extract; in a Romanian survey 18% were not happy with their couple [ro-couple-satisfaction], also read in an extract. The risk comes from couples in Norway, asked in pregnancy and followed for three years, by how dissatisfied they were [rosand-dissolution-2014]. Because arguing now begins and ends inside a life, the three times over three years were turned into a number for each year. Arguing and being dissatisfied are taken as the same thing. Many couples who part did not argue much before, and most who argue stay together."
   },
   {
     "id": "a-life-odds-together",
@@ -1947,6 +1947,127 @@
     ],
     "text": "A placeholder until the research is in.",
     "reasoning": "Neutral: it changes nothing in a life."
+  },
+  {
+    "id": "a-life-closeness-memory",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "At any time about 12 in 100 couples often argue and 3 talk about separating. Each year about 30 in 100 of the first get on well again, and 45 in 100 of the second stop talking of it. Couples who talk about separating part about nine times as often in a year as couples who get on well, and still most of them stay together that year.",
+    "reasoning": "The shares are judgements from American, British and Czech figures, checked against one Romanian survey in which 18% were not happy with their couple. How fast trouble ends comes from a study of Americans asked twice, a year apart [hawkins-ideation-2017], and from couples waiting for help [barton-waitlist-2021]. The nine times comes from the early 1980s [booth-instability-1985] and is about three years. Together the numbers give the yearly rate of parting of this model back: 0.83% over all ages is 0.6% of couples who get on, 1.3% of those who often argue and 5.4% of those who talk about it. Nothing of this kind was found for Romania."
+  },
+  {
+    "id": "a-life-couple-answers",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "When a couple is in trouble, about 45 in 100 mainly talk it through, 15 make more time, 4 see a counsellor and the rest let it be. A counsellor makes getting on again about 1.3 times as likely in that year. What talking changes is not known, so it counts as no change.",
+    "reasoning": "Only counselling has been tried out by lot. The trials show a clear gain in how couples get on [shadish-baldwin-2005], mostly among couples who came for help, with trained staff and over some months. Half of it is used for an ordinary counsellor and a whole year. Whether more couples stay together is much less certain [mdrc-healthy-marriage-2014]. How often couples in Romania do each of these things was not found; that few see a psychologist is measured [eurostat-ehis-psychologist-ro-2019], and a survey with more couples in therapy does not say who was asked [ro-couples-therapy-2021]."
+  },
+  {
+    "id": "a-life-someone-else",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "In about 4 or 5 of 100 couples one of the two sees someone else in a given year; a little more than half of this is over a year later. It makes parting about twice as likely in a year, and it begins more often where a couple does not get on.",
+    "reasoning": "The figures are American surveys, where people say less to an interviewer than to a computer [whisman-snyder-2007]. None was found for a year in Romania. The effect on parting comes from affairs that caused trouble in the marriage [demaris-extramarital-2013]; the ones nobody found out about are missing. It is not known how much an affair causes a break-up and how much both come from a couple that was already ending. In the game the partner’s affair is found out at once, so a reader hears of it more often than people do in life. How often someone else shows interest is a guess."
+  },
+  {
+    "id": "a-life-argue-causes",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "A couple begins to argue often about 1.4 times as easily while one of the two is out of work or while debts press, 1.5 times while one feels low, and 1.3 times with a child under three.",
+    "reasoning": "That each of these makes couples get on worse is shown by studies that follow couples over years [kamp-dush-conflict-2012] [doss-parenthood-2009] [whisman-uebelacker-2009]. How many times more often arguing begins is not given in any of them in a form that could be used. The sizes are judgements between 1 and about 2, and every range starts at or near 1."
+  },
+  {
+    "id": "a-life-recent-shares",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Under 35 about 1 in 3 people in a couple has a child under three at home, at 35 to 54 about 1 in 10. About 2 in 100 adults under 55 are out of work and looking. Between 1 and 3 in 100 separated or lost their partner in the last two years. A long-lasting illness has 2 in 100 people under 35, 7 at 35 to 54 and 48 from 55.",
+    "reasoning": "Worked out from people by age, births by the mother’s age, the census of 2021 and the yearly rates this model already uses, so that the shares and the lives fit each other. They only say what an average person is like; each life then has its own circumstances. The numbers of 2021 to 2025 are used for 2026."
+  },
+  {
+    "id": "a-life-low-onset",
+    "theme": "health",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Feeling low most of the time begins for about 5 in 100 adults a year and is over a year later for 40 in 100. It begins about twice as often after losing a partner, when often lonely or when a couple argues a lot, 1.7 times with a long-lasting illness, 1.6 times with debts that press, 1.4 times with hardly any money beyond the basics and 1.3 times when out of work.",
+    "reasoning": "The sizes come from studies that follow people over time in Britain, the Netherlands, Canada, Australia and the United States, mostly about depression as doctors define it. The share of people who feel low in this model is about rarely having felt happy, which is milder and more common. Most sizes were lowered a little where the study did not take off the other causes. Several causes at once still multiply, which may be too much for a few people with everything at once. None of it is Romanian."
+  },
+  {
+    "id": "a-life-low-schooling",
+    "theme": "health",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "With the same work, money, health and company, feeling low begins 1.6 times as often with high school or a trade and 2.4 times with at most ten classes as with a degree.",
+    "reasoning": "Set so that the shares who feel low by schooling stay what they were measured to be, after taking off what being out of work, debts, little money, illness and loneliness already carry. Studies say that people with little schooling fall ill only a little more often and stay ill longer [lorant-depression-2003]. The game uses one speed of getting better for everybody, so the longer time is counted as beginning more often. The share at any time comes out right; for people with little schooling the number of separate low times is too high and each is too short."
+  },
+  {
+    "id": "a-life-wed-rates",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Of unmarried couples who live together about 21 in 100 marry in a year under 35, 9 at 35 to 54 and 4 or 5 from 55.",
+    "reasoning": "Marriages are counted, but not for the city by age and not by whether the two lived together before. The number of unmarried couples is the weak part: the census of 2011 found few, later ones mix them with others. If there are twice as many, the rates are half as high. Couples who speak of marrying and then do not are not counted anywhere, so the moment comes as often as weddings do, which is less often than the talk about it."
+  },
+  {
+    "id": "a-life-wedding-cost",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "A wedding costs a couple in Bucharest about 3,500 euros of its own after the guests’ gifts.",
+    "reasoning": "Prices and gifts come from newspapers in 2025 and 2026, read in search extracts. How many have a large party and how many only go to the town hall was not found; six in ten with a party is a guess. Help from parents and godparents is not counted. Some couples are left with more than they spent, some with a loan."
+  },
+  {
+    "id": "a-life-counsel-price",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "Some months with a couples counsellor in Bucharest come to about 740 euros and 25 hours, the way there included.",
+    "reasoning": "Eleven meetings is a judgement for some months of counselling. Prices are from newspapers, read in search extracts, for private practice. Free or cheaper help exists but is not in the price. The same hours are used for advice about a child and drugs, which is free."
+  },
+  {
+    "id": "a-life-spare-line",
+    "theme": "wealth-inequality",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "An adult with less than about 25 euros a month left after the basic costs gives up most outings, hobbies and holidays. About 3 in 100 people with a degree, 15 with high school or a trade and 38 with at most ten classes are in that place.",
+    "reasoning": "The line is the half of culture and holidays in the basket for a decent life that the basic costs of this model leave out [fes-basket-2026]. The shares come from another question, who says they cannot afford to spend a little on themselves, by schooling only through a wider measure of going without [eurostat-deprivation-education-ro]. The two need not pick out the same people. Someone who saves hard falls under the line by choice; the studies of low mood are about people who have no choice."
   },
   {
     "id": "a-life-child-memory",

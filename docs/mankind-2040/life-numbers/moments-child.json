@@ -2,12 +2,12 @@
   "numbers": [
     {
       "id": "share.home.tense",
-      "low": 5,
-      "mid": 10,
-      "high": 16,
+      "low": 6,
+      "mid": 12,
+      "high": 20,
       "confidence": "speculative",
       "assumption": "a-life-child-home",
-      "note": "Children whose parents live together and often argue. Parents who live together are 82 of 100 here (share.home.parted) and about one couple in eight often argues (share.closeness.tense, 12): 0.82 x 12 = 10. Arguing couples are taken to have children as often as the others. It only sets the average: the life itself knows how the couple gets on. If the share of couples changes, this one has to follow."
+      "note": "Children whose parents live together and often argue or speak of separating. Parents who live together are 82 of 100 here (share.home.parted); about 12 in 100 couples often argue (share.closeness.tense) and 3 more speak of separating (share.closeness.break): 0.82 x 15 = 12. Such couples are taken to have children as often as the others. It only sets the average: the life itself knows how the couple gets on. If the shares of couples change, this one has to follow."
     },
     {
       "id": "share.home.parted",

@@ -8,7 +8,7 @@
       "confidence": "estimate",
       "source": "eurostat-census-couples-bucharest-2011",
       "assumption": "a-life-odds-married",
-      "note": "Of couples who live together. Bucharest, census of 2011: 8.6% of couples, 27% at 25-29, 12% at 30-34 and 6% from 35 (source eurostat-census-couples-bucharest-2011): the low value. The numbers for separation take a quarter under 40 and a tenth from 40; with 29% of people in a couple under 40 in 2021 (source eurostat-census-couples-education-2021): 0.29 x 25 + 0.71 x 10 = 14%. High: the census of 2021 found far more, but seems to mix the two up. One share for all ages: too low for the young and too high for the old."
+      "note": "Of couples who live together. Bucharest, census of 2011: 9.1% of people in couples, 21.4% under 35, 7.3% at 35 to 54 and 3.5% from 55 (source eurostat-census-couples-bucharest-2011): the low value. The numbers for separation take a quarter under 40 and a tenth from 40; with 29% of people in a couple under 40 in 2021 (source eurostat-census-couples-education-2021): 0.29 x 25 + 0.71 x 10 = 14%. High: the census of 2021 found far more, but seems to mix the two up. By age the same gives 31% under 35 (21 to 50), 13% at 35 to 54 (7 to 30) and 7% from 55 (3.5 to 17); written out at the end of moments-couple.json."
     },
     {
       "id": "share.closeness.tense",
@@ -18,7 +18,7 @@
       "confidence": "speculative",
       "source": "relate-argue-2017",
       "assumption": "a-life-odds-closeness",
-      "note": "No Romanian figure for how often couples argue. In the United Kingdom 6% said they argue all or most of the time (source relate-argue-2017), and 18% were in a relationship with severe problems (source relate-distress-2016). In Romania 9% of people with a partner had argued about money in the last few weeks, a survey of 600 (source bcr-couples-money-2024). In Norway the study used for odds.separate.closeness.tense takes the most dissatisfied 9.5% (source rosand-dissolution-2014). Middle: halfway between 6 and 18. Read in a search extract, not at the source: (source relate-argue-2017), (source relate-distress-2016), (source bcr-couples-money-2024)."
+      "note": "No Romanian figure for how often couples argue. In the United Kingdom 6% said they argue all or most of the time (source relate-argue-2017), and 18% were in a relationship with severe problems (source relate-distress-2016). In Romania 9% of people with a partner had argued about money in the last few weeks, a survey of 600 (source bcr-couples-money-2024). In Norway the study used for odds.separate.closeness.tense takes the most dissatisfied 9.5% (source rosand-dissolution-2014). Middle: halfway between 6 and 18. With the 3% who talk about separating (share.closeness.break) it makes 15% in trouble; in a Romanian survey 18% of people with a partner were not happy with it (source ro-couple-satisfaction). Read in a search extract, not at the source: (source relate-argue-2017), (source relate-distress-2016), (source bcr-couples-money-2024), (source ro-couple-satisfaction)."
     },
     {
       "id": "share.school.middling.high",
@@ -252,13 +252,13 @@
     },
     {
       "id": "odds.separate.closeness.tense",
-      "low": 1.8,
-      "mid": 3,
-      "high": 4.5,
-      "confidence": "estimate",
+      "low": 1.4,
+      "mid": 2.2,
+      "high": 3.5,
+      "confidence": "speculative",
       "source": "rosand-dissolution-2014",
       "assumption": "a-life-odds-closeness",
-      "note": "Norway, 18,523 couples expecting a child, parted within three years (source rosand-dissolution-2014). The most dissatisfied tenth of women against all others: 4.2 times as it stands, 2.4 times net of schooling, work, strain, low mood and his answer. When he is as dissatisfied, 1.6 times more. Both together, partly the same thing: about 3. It is about being dissatisfied, not about arguing, and after more than three years it fades, which the number does not show."
+      "note": "For each year in which the couple often argues; those who talk about separating have their own number. Norway, 18,523 couples expecting a child, parted within three years (source rosand-dissolution-2014): the most dissatisfied tenth of women against all others 4.2 times as it stands, 2.4 times net of schooling, work, strain, low mood and his answer; both partners together about 3. In those three years some couples get on again and some go on to talk of parting. Worked through with ends.tense 30%, ends.break 45%, 12% and 3% of couples and 9 times for talk of parting, 2.2 times a year gives back 3.0 times over three years for the two groups together. Check against the yearly rates: 0.85 x 1 + 0.12 x 2.2 + 0.03 x 9 = 1.38; under 40 1.4 / 1.38 gives 1.0% of couples who get on, 2.2% and 9.1%; from 40 0.6 / 1.38 gives 0.43%, 0.95% and 3.9%; weighted with the shares they add up to 1.4 and 0.6% again. It is about being dissatisfied, not about arguing."
     },
     {
       "id": "odds.separate.jobless.yes",
@@ -530,7 +530,7 @@
         "managed"
       ],
       "text": "About one couple in seven in Bucharest lives together unmarried, and such couples part about 2.5 times as often as married ones of the same length and closeness.",
-      "reasoning": "The share is the one behind the yearly rates of parting in the life model, so that the rates and the split use the same people: a quarter under 40 and a tenth over 40. The census of 2011 found fewer [eurostat-census-couples-bucharest-2011]. One share is used at every age, so for couples over 40 the married come out slightly safer than they should. Raw differences between countries run from 1.5 to 6 times [gonalons-pons-gangl-2021] [musick-michelmore-2018] [liefbroer-unions-2006]. Marrying is not taken to be the cause: people who marry differ, which is right for what someone brings along."
+      "reasoning": "The share is the one behind the yearly rates of parting in the life model, so that the rates and the split use the same people: a quarter under 40 and a tenth over 40. The census of 2011 found fewer [eurostat-census-couples-bucharest-2011]. By age it is about 31% under 35, 13% at 35 to 54 and 7% from 55; where one share is used at every age, it is too low for the young and too high for the old. Raw differences between countries run from 1.5 to 6 times [gonalons-pons-gangl-2021] [musick-michelmore-2018] [liefbroer-unions-2006]. Marrying is not taken to be the cause: people who marry differ, which is right for what someone brings along."
     },
     {
       "id": "a-life-odds-closeness",
@@ -540,8 +540,8 @@
         "fractured",
         "managed"
       ],
-      "text": "About one couple in eight often argues, and such a couple parts about three times as often in a year as one that gets on well.",
-      "reasoning": "How many is a judgement between two British figures [relate-argue-2017] [relate-distress-2016], both read in a search extract; none was found for Romania. The risk comes from couples in Norway, asked in pregnancy and followed for three years, by how dissatisfied they were [rosand-dissolution-2014]. Arguing and being dissatisfied are taken as the same thing. Many couples who part did not argue much before, and most who argue stay together."
+      "text": "About one couple in eight often argues. In a year in which it does, such a couple parts about 2.2 times as often as one that gets on well; over three years, with those who go on to talk about separating, it is about three times.",
+      "reasoning": "How many is a judgement between two British figures [relate-argue-2017] [relate-distress-2016], both read in a search extract; in a Romanian survey 18% were not happy with their couple [ro-couple-satisfaction], also read in an extract. The risk comes from couples in Norway, asked in pregnancy and followed for three years, by how dissatisfied they were [rosand-dissolution-2014]. Because arguing now begins and ends inside a life, the three times over three years were turned into a number for each year. Arguing and being dissatisfied are taken as the same thing. Many couples who part did not argue much before, and most who argue stay together."
     },
     {
       "id": "a-life-odds-together",
