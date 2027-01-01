@@ -2,7 +2,7 @@
 import { useRef, useState, type FormEvent, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { FIRST_YEAR, type SimulationData } from '../../data/schema';
 import type { Start } from '../../life/factors';
-import { MAX_MATTERS, type LifeContext, type Matter } from '../../life/types';
+import { MAX_MATTERS, type LifeContext, type Matter, type Topic } from '../../life/types';
 import { eur, plain } from '../../life/words';
 import { WhereButton } from './Events';
 import { PLACE_REFS, homePayRanges, placeFacts } from './places';
@@ -11,6 +11,7 @@ import { Where } from './Where';
 import {
   CHAPTERS, GENDER_OPTIONS, HOME_OPTIONS, HOUSEHOLD_OPTIONS, ILL_OPTIONS, MATTER_OPTIONS, MAX_AGE, MAX_CHILDREN, MAX_CHILD_AGE, MIN_AGE,
   MAX_PARTNER_AGE, MIN_PARENT_GAP, MIN_PARTNER_AGE, OLDEST_PARENT, PARENTS, PAY_RANGES, SAVINGS_RANGES, SCHOOL_OPTIONS, START_OPTIONS,
+  TOPIC_OPTIONS,
   WORK_KIND_OPTIONS, WORK_OPTIONS, answered, atSchool, chapterOf, hasKind, householdOf, isPick, mostYears, oldestChildAt, paysForHome,
   validAge, validChildAge, validParentAge, validPartnerAge, validYears, withChildren, withHome, withHousehold, withPlace, withStart, withWork,
   type Chapter, type Draft, type Option, type Parent, type PickId, type Question, type QuestionId, type SchoolLevel,
@@ -73,6 +74,7 @@ function hintFor(id: QuestionId, draft: Draft): string | undefined {
         ? 'If you don’t know, the game takes your own age.'
         : 'If you don’t know, the game uses the usual difference in age between partners.';
     case 'parents': return 'Age today. Leave it empty if you don’t know it: the game then uses the usual age. If you’d rather not say, the game leaves your parents out.';
+    case 'leaveOut': return 'What you leave out never happens in the game. The results say what was left out.';
     case 'matters': return 'Pick up to five. Each year, suggestions aim for these.';
     default: return undefined;
   }
@@ -116,9 +118,10 @@ export function QuestionScreen(props: Props) {
   const { question, number, total, draft, heading, onBack } = props;
   const hint = hintFor(question.id, draft);
   const chapter = chapterOf(question.id);
+  const outside = question.id === 'leaveOut' ? 'One more page' : 'Last question';
   return (
     <main className="create">
-      <ProgressBar count={chapter ? `${chapterCount(chapter)}, question ${number} of ${total}` : 'Last question'} onBack={onBack}
+      <ProgressBar count={chapter ? `${chapterCount(chapter)}, question ${number} of ${total}` : outside} onBack={onBack}
         done={chapter ? CHAPTERS.indexOf(chapter) : CHAPTERS.length} part={number / total} />
       <h1 className="create__question" id="create-question" ref={heading} tabIndex={-1} aria-describedby="create-count">
         {question.title}
@@ -175,6 +178,7 @@ function Answer(props: Props) {
       return <Choices options={SAVINGS_RANGES} chosen={draft.savings} onPick={(savings) => onAnswer({ ...draft, savings })} />;
     case 'parents': return <ParentsAnswer {...props} />;
     case 'partnerAge': return <PartnerAgeAnswer {...props} />;
+    case 'leaveOut': return <LeaveOutAnswer {...props} />;
     case 'matters': return <MattersAnswer {...props} />;
     default: return null;
   }
@@ -676,6 +680,27 @@ function ChildrenAnswer({ draft, onDraft, onAnswer }: Props) {
         Continue
       </button>
     </form>
+  );
+}
+
+function LeaveOutAnswer({ draft, onDraft, onAnswer }: Props) {
+  const ticked = draft.leaveOut ?? [];
+  // Kept in the order of the list, whatever the order of ticking.
+  const toggle = (topic: Topic) => onDraft({ ...draft, leaveOut: TOPIC_OPTIONS.map((o) => o.value).filter((t) => (t === topic) !== ticked.includes(t)) });
+  return (
+    <>
+      <div className="create__options" role="group" aria-labelledby="create-question">
+        {TOPIC_OPTIONS.map((o) => (
+          <label key={o.value} className="create__check">
+            <input type="checkbox" checked={ticked.includes(o.value)} onChange={() => toggle(o.value)} />
+            {o.label}
+          </label>
+        ))}
+      </div>
+      <button type="button" className="create__go" onClick={once(() => onAnswer(draft))}>
+        {ticked.length > 0 ? 'Leave these out' : 'Nothing to leave out'}
+      </button>
+    </>
   );
 }
 

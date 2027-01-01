@@ -5,7 +5,7 @@ import { Create } from '../../../src/ui/life/Create';
 import { clearSession, getSession, updateSession } from '../../../src/life/session';
 import { makeData } from '../makeData';
 import { testSim } from '../../life/testNumbers';
-import { STEPS, type StepId } from '../../../src/ui/life/questions';
+import { STEPS, steps, type StepId } from '../../../src/ui/life/questions';
 import { realContext } from './realNumbers';
 
 const ID = 'mankind-2040';
@@ -23,8 +23,10 @@ const show = () =>
 const user = () => userEvent.setup();
 type User = ReturnType<typeof user>;
 const press = (u: User, name: string | RegExp) => u.click(screen.getByRole('button', { name }));
+/** The page between the last chapter and the summary. */
+const leaveNothing = (u: User) => press(u, 'Nothing to leave out');
 const title = () => screen.getByRole('heading', { level: 1 });
-const progress = () => screen.getByText(/^(Chapter \d of 6|Last question)/).textContent;
+const progress = () => screen.getByText(/^(Chapter \d of 6|One more page|Last question)/).textContent;
 const step = (id: StepId) => STEPS.indexOf(id);
 const begin = (u: User) => press(u, 'Start this chapter');
 const skipChapter = (u: User) => press(u, 'Skip this chapter');
@@ -144,13 +146,15 @@ describe('paths', () => {
     await tap('On my own');
     expect(title()).toHaveTextContent('Your past and support');
     await tap('Skip this chapter');
+    expect(progress()).toBe('One more page');
+    await tap('Nothing to leave out');
     expect([title().textContent, progress()]).toEqual(['What matters most to you?', 'Last question']);
     await tap('Money');
     const you = screen.getByRole('region', { name: 'This is you' });
     expect(you).toHaveTextContent('Skipped, the average of people like you: education, contract, years in the job.');
     expect(you).toHaveTextContent('Debts besides a home loan: Skipped. You start without any, and your chances use the average of people like you.');
     await tap('Choose your future');
-    expect(taps).toBe(17);
+    expect(taps).toBe(18);
     await press(u, /Fractured/);
     expect(getSession(ID).life!.character).toEqual({
       gender: 'woman', age: 40, work: 'office', pay: 1500, partner: false, partnerPay: 0, children: [], place: 'titan', home: 'own', savings: 6000, matters: ['money'],
@@ -204,6 +208,7 @@ describe('paths', () => {
     await begin(u);
     await reply(u, 'How was money at home when you were about 14?', 'Bad, there was often too little');
     await reply(u, 'Could family or friends help you with money in a bad year?', 'Yes');
+    await leaveNothing(u);
     await finish(u);
     const s = getSession(ID);
     expect([s.stage, s.future]).toEqual(['year', 'fractured']);
@@ -226,6 +231,7 @@ describe('paths', () => {
     expect(title()).toHaveTextContent('Are your parents living?');
     await parents(u);
     await skipChapter(u);
+    await leaveNothing(u);
     await finish(u);
     expect(getSession(ID).life!.character).toMatchObject({ partner: false, children: [], parents: { mother: 'unknown', father: 'unknown' }, homePay: 475 });
   });
@@ -248,6 +254,7 @@ describe('paths', () => {
     }
     await press(u, 'I’d rather not say');
     await skipChapter(u);
+    await leaveNothing(u);
     await finish(u);
     const c = getSession(ID).life!.character;
     expect(c).toMatchObject({ partner: true, partnerPay: 0, children: [] });
@@ -338,6 +345,7 @@ describe('paths', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('at least one of them is living');
     await parents(u, [true, false]);
     await skipChapter(u);
+    await leaveNothing(u);
     expect(screen.getByRole('link', { name: 'with your mother, change' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /are a student \(for health and care\)/ })).toBeInTheDocument();
     await finish(u);
@@ -684,6 +692,7 @@ describe('order on the last question', () => {
     show();
     await parents(u);
     await skipChapter(u);
+    await leaveNothing(u);
     expect(summaryFirst()).toBe(false);
     expect(
       before(screen.getByRole('button', { name: 'Choose your future' }), screen.getByRole('region', { name: 'This is you' })),
@@ -1004,5 +1013,81 @@ describe('choice of a future', () => {
     await u.click(nobody);
     expect(getSession(ID)).toMatchObject({ future: 'drawn', stage: 'year', year: 2026 });
     act(() => clearSession(ID));
+  });
+});
+
+describe('what to leave out', () => {
+  const HEAD = 'Is there something you do not want in this life?';
+  const boxes = () => screen.getAllByRole('checkbox');
+  const box = (name: string) => screen.getByRole('checkbox', { name });
+  const at = (draft: object = {}, id: StepId = 'leaveOut') => {
+    updateSession(ID, { stage: 'questions', question: step(id), draft: { ...DONE, ...draft } });
+    const u = user();
+    show();
+    return u;
+  };
+
+  it('comes after the last question of the last chapter, with five boxes, none ticked', async () => {
+    const u = at({}, 'help');
+    await press(u, 'Yes');
+    expect([title().textContent, screen.getByText('One more page').textContent]).toEqual([HEAD, 'One more page']);
+    expect(screen.getByText('What you leave out never happens in the game. The results say what was left out.')).toBeInTheDocument();
+    expect(boxes().map((b) => [b.closest('label')!.textContent, (b as HTMLInputElement).checked])).toEqual(
+      ['Another person beside a couple', 'Feeling low for a long time', 'A child who is bullied', 'A child who uses drugs', 'A child who becomes a parent before 20']
+        .map((text) => [text, false]),
+    );
+    expect(screen.getByRole('group', { name: HEAD })).toBeInTheDocument();
+  });
+
+  it('is still shown once when the last chapter is skipped, and the button says what it does', async () => {
+    const u = at({}, 'past');
+    await skipChapter(u);
+    expect(title()).toHaveTextContent(HEAD);
+    await press(u, 'Nothing to leave out');
+    expect(title()).toHaveTextContent('What matters most to you?');
+    expect(screen.getByRole('region', { name: 'This is you' })).toHaveTextContent('Nothing is left out of this life.');
+  });
+
+  it('keeps the ticks on the way back, lists them in the summary and writes them to the character', async () => {
+    const u = at();
+    await u.click(screen.getByText('A child who uses drugs'));
+    await u.click(box('Another person beside a couple'));
+    await press(u, 'Back');
+    expect(title()).not.toHaveTextContent(HEAD);
+    await press(u, 'Yes');
+    expect([box('Another person beside a couple'), box('A child who uses drugs'), box('A child who is bullied')].map((b) => (b as HTMLInputElement).checked))
+      .toEqual([true, true, false]);
+    await press(u, 'Leave these out');
+    const you = screen.getByRole('region', { name: 'This is you' });
+    expect(you).toHaveTextContent('Left out of this life: another person beside a couple, a child who uses drugs.');
+    await press(u, 'Money');
+    await press(u, 'Choose your future');
+    await press(u, /Fractured/);
+    expect(getSession(ID).life!.character.leaveOut).toEqual(['otherPeople', 'drugs']);
+  });
+
+  it('is changed from the summary, and with nothing ticked the character has no such field', async () => {
+    const u = at({ leaveOut: ['lowMood'], matters: ['money'] }, 'matters');
+    await u.click(screen.getByRole('link', { name: 'Left out of this life: feeling low for a long time, change' }));
+    expect(title()).toHaveTextContent(HEAD);
+    expect(title()).toHaveFocus();
+    await u.click(box('Feeling low for a long time'));
+    await press(u, 'Nothing to leave out');
+    expect(title()).toHaveTextContent('What matters most to you?');
+    await u.click(screen.getByRole('link', { name: 'Nothing is left out of this life, change' }));
+    await press(u, 'Back');
+    await press(u, 'Choose your future');
+    await press(u, /Fractured/);
+    expect(getSession(ID).life!.character).not.toHaveProperty('leaveOut');
+  });
+
+  it('a made-up person gets none, and no page', async () => {
+    const u = user();
+    show();
+    await press(u, 'Surprise me with a character');
+    expect(screen.getByRole('region', { name: 'This is you' })).not.toHaveTextContent(/left out/i);
+    await press(u, 'Back');
+    expect(title()).not.toHaveTextContent(HEAD);
+    expect(steps(getSession(ID).draft)).not.toContain('leaveOut');
   });
 });

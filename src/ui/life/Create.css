@@ -208,6 +208,39 @@
   color: var(--on-you);
 }
 
+/* Several may be ticked: the whole row is the box's label. */
+.create__check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--surface);
+  line-height: 1.25;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.create__check:hover {
+  background: color-mix(in srgb, var(--ink) 8%, var(--surface));
+}
+
+.create__check:has(:checked) {
+  background: var(--you);
+  border-color: var(--you);
+  color: var(--on-you);
+}
+
+.create__check input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--on-you);
+}
+
 /* The fill alone is hard to tell from white for some eyes: a tick in dark ink says it too. Its room is always kept,
    so choosing never moves the words. */
 .create__options .create__option {
@@ -446,6 +479,18 @@
     background: Highlight;
     border-color: Highlight;
     color: HighlightText;
+  }
+
+  /* The box keeps its own tick; the row needs no fill. */
+  .create__check:has(:checked) {
+    forced-color-adjust: none;
+    background: Canvas;
+    border-color: Highlight;
+    color: CanvasText;
+  }
+
+  .create__check input {
+    accent-color: Highlight;
   }
 
   .create__band {
