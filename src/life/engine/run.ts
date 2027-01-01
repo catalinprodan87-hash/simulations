@@ -6,8 +6,8 @@ import { step } from './step';
 import { lifePath } from '../worlds';
 import { start } from './view';
 
-/** What they plan to save from the year that begins now, when they said so; else the plan before goes on. A plan of a year works on the way out of it, like a choice. */
-export const holdPlan = ({ plans }: Life, s: State): void => void (s.plan = plans?.[yearOf(s.i)] ?? s.plan);
+/** What they plan to save from the year that begins now, when they said so; else the plan before goes on. A plan of a year works on the way out of it, like a choice, and so does what they answered in it. */
+export const holdPlan = ({ plans, answers }: Life, s: State): void => void Object.assign(s, { plan: plans?.[yearOf(s.i)] ?? s.plan, answers: answers?.[yearOf(s.i)] });
 
 /** The state of the reader's life at the start of a year, for asking what is possible. */
 export function stateAt(life: Life, ctx: LifeContext, choices: Choices, year: Year): { run: Run; state: State } {

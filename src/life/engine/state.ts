@@ -5,11 +5,12 @@
  * out from it (see money.ts), so leaving any of them brings back the right amount.
  */
 import { FIRST_YEAR, YEARS, type Year } from '../../data/years';
-import { EDUCATIONS, type Education, type LevelOf } from '../factors';
+import { EDUCATIONS, type Education, type Factor, type LevelOf } from '../factors';
 import { luckOf, quantile } from '../luck';
+import type { Answers, Remembered } from '../moments';
 import { LIFE_NUMBERS, type HomeSpot, type LifeNumberId, type PlaceId } from '../numbers';
 import { pathOf, soonOf, worldOf, type WorldPath } from '../worlds';
-import { WORK_KINDS, type Character, type CityWorld, type EventKind, type Gender, type Flow, type IfEvent, type LifeContext, type LifeEvent, type PersonId, type Ref, type SavePlan, type Tenure, type Why, type WorkKind } from '../types';
+import { WORK_KINDS, type Ask, type Character, type CityWorld, type EventKind, type Gender, type Flow, type IfEvent, type LifeContext, type LifeEvent, type PersonId, type Ref, type SavePlan, type Tenure, type Why, type WorkKind } from '../types';
 
 export const LAST = YEARS.length - 1;
 export const yearOf = (i: number): Year => FIRST_YEAR + i;
@@ -39,23 +40,37 @@ export const FOUR_DAYS = 0.8;
 /** Of the kinds of work, the ones that can be done from home. */
 export const REMOTE_KINDS: readonly WorkKind[] = ['office', 'tech', 'public', 'education'];
 
+/** What a life believes of something nobody knows: how likely each level of the factor is now. Left out where that is still the share of people like them. */
+export type Beliefs = Partial<Record<Factor, readonly number[]>>;
+
+/**
+ * What a life remembers of a child at school (memory.ts); each level is left out while nobody knows it. `track`: the high school.
+ * `chooses`, `wants`, `expects`: a high school is to be chosen, they want to leave school, a baby is on the way: decided on the way out of
+ * the year. `left`: they left school without finishing it; `luck` is then their luck in finding work, for life. `loved`: the first love has
+ * been told. `baby`: their own; `home`: it lives in the reader's home while they do. `lost`: their other parent died.
+ */
+export type KidMemory = { [F in Exclude<Remembered, 'closeness' | 'outside' | 'mood'>]?: LevelOf<F> } & {
+  beliefs?: Beliefs; track?: LevelOf<'track'>; chooses?: boolean; wants?: boolean; expects?: boolean; left?: { luck: number }; loved?: boolean; baby?: { born: number; home: boolean }; lost?: boolean; schoolLived?: boolean;
+};
+
 /**
  * A child under 19. `n`: the number in their id. `born`: the year (index) in which they entered this life, 0 for the children of 2026.
  * `ex`: pay of the other parent when they live apart and pay maintenance for this child, else 0. `owed`: the reader pays it for them.
  * `ours`: shared with today's partner.
  * `there`: lives abroad while not in the reader's home.
- * `theirs`: the education of their other parent, and `school` how they do at school, where the reader told; a partner who leaves changes
+ * `theirs`: the education of their other parent, and `school` how they do at school, where anybody knows; a partner who leaves changes
  * neither. `two`: another parent was in the home when the child came into this life.
  */
-export type Kid = { n: number; born: number; age: number; ours: boolean; ex: number; owed: boolean; there: boolean; two: boolean; theirs?: Education; school?: LevelOf<'school'> };
+export type Kid = { n: number; born: number; age: number; ours: boolean; ex: number; owed: boolean; there: boolean; two: boolean; theirs?: Education } & KidMemory;
 
 /**
  * A child of 19 or over. `until`: the age at which their studies end. `studied`: they have ended them. `luck`: compared with the share who
  * have work, one number for their whole life. `adds`: what they add to the costs at home while they work, as a share of the first adult's.
+ * `stayed`: the years from 15 to 18 in which this life saw them stay at school.
  * `other`: the other parent pays for them, not the reader: they come from that home, or it was settled so at a separation. `assumed`: what they do was drawn for 2026, not lived.
  */
 export type Grown = Kid & {
-  lives: 'withYou' | 'otherParent' | 'own'; does: 'student' | 'working' | 'out'; until: number; studied: boolean; luck: number; adds: number; other: boolean; assumed: boolean;
+  lives: 'withYou' | 'otherParent' | 'own'; does: 'student' | 'working' | 'out'; until: number; studied: boolean; luck: number; adds: number; other: boolean; assumed: boolean; stayed?: number;
 };
 /** Children of an age and occupation for whom a parent living apart pays. */
 export const paidFor = (g: Pick<Grown, 'age' | 'does'>) => g.does === 'student' && g.age < STUDY_PAID_UNTIL;
@@ -139,7 +154,20 @@ export type State = {
   /** Whole years living with today's partner, null while nobody knows. */
   coupleYears: number | null;
   married?: LevelOf<'married'>;
+  /** How the two get on and whether one of them sees someone else, where the reader told or this life showed it; and what it believes where neither did. */
   closeness?: LevelOf<'closeness'>;
+  outside?: LevelOf<'outside'>;
+  ofUs?: Beliefs;
+  /** How the reader feels, in the same way. Left out for good where the reader does not want to meet it. */
+  mood?: LevelOf<'mood'>;
+  beliefs?: Beliefs;
+  /** The year (index) in which they lost a partner, by death or separation; null as long as it has not happened here. */
+  partedAt: number | null;
+  /** Whether anything was left for more than the basics in the year that was paid last. */
+  spare?: LevelOf<'spare'>;
+  /** What this year asks the reader to decide, and what they answered: both work on the way out of it. */
+  asks: readonly Ask[];
+  answers?: Answers;
   /** One of the couple is out of work and looks for it, at the start of the year. */
   jobless: boolean;
   /** The same for today's partner. */

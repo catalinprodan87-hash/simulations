@@ -56,10 +56,12 @@ export type Moment = {
     | { kind: 'rate'; rate: readonly LifeNumberId[]; chance?: Chance }
     | { kind: 'follows' };
   /**
-   * One or two sentences. `{child}`: "Your child", or "Your child of 14" where there are several. `{partner}`: "your partner".
+   * One or two sentences. `{child}`: "Your child", or "Your child of 14" where there are several. `{partner}`: "your partner". `saying` fills them in.
    * At the start of a sentence a capital comes by itself. Nobody's pronoun is assumed.
    */
   says: string;
+  /** What it says instead where it starts from this level: of two steps in the same direction. */
+  saysFrom?: Partial<Record<string, string>>;
   /** Play stops here and the reader decides. Left out for an ordinary moment. */
   asks?: { question: string; answers: readonly Answer[]; /** Whose levels the answers are. */ factor?: AnswerFactor };
   /** A Romanian help line that fits (help.ts). */

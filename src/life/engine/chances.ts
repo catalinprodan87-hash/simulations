@@ -6,7 +6,7 @@ import { WORK_KINDS, type Gender, type LifeContext, type WorkKind } from '../typ
 import { city, numbers } from '../words';
 import { next, passOn } from './money';
 import { OLDEST, byGender, coupleAge, higherOf, motherAge, tenureOf, togetherOf, waitsForCare, type Run, type Search, type State } from './state';
-import { oddsOf, ofPartner, ofReader, schooling, stepped, usually, withKnown, type Trail } from './why';
+import { oddsOf, ofPartner, ofReader, schooling, stepped, unsureOf, usually, withBeliefs, withKnown, type Trail, type Unsure } from './why';
 
 const PUBLIC: readonly WorkKind[] = ['public', 'education', 'care'];
 /** Nothing but dying and going on to study is ever sure: the most of 100 that luck can bring. */
@@ -156,10 +156,10 @@ const usualIllness = (run: Run, g: Gender, age: number, why: Trail | undefined):
   return usual;
 };
 
-/** What the reader said of their health and habits. Whether they feel lonely stays as they told it: closeness to friends in this life has a scale of its own. */
+/** What the reader said of their health and habits; their mood is what the life knows of it now (memory.ts). Whether they feel lonely stays as they told it: closeness to friends in this life has a scale of its own. */
 const healthOf = ({ c }: Run, s: State): Known => {
-  const { smoking, alcohol, sport, sleep, mood, childhood, lonely } = c.start ?? NOTHING;
-  return { age: s.age, gender: c.gender, education: s.education, smoking, alcohol, sport, sleep, mood, childhood, lonely, debts: s.debts };
+  const { smoking, alcohol, sport, sleep, childhood, lonely } = c.start ?? NOTHING;
+  return { age: s.age, gender: c.gender, education: s.education, smoking, alcohol, sport, sleep, mood: s.mood, childhood, lonely, debts: s.debts };
 };
 const NOTHING: Start = {};
 
@@ -174,7 +174,7 @@ export function illnessChance(run: Run, s: State, why?: Trail): number {
   const sport = s.sport ? Math.max(0, 1 + run.n('act.sport.illness') / 100) : 1;
   const check = s.checked ? Math.max(0, 1 + run.n('act.check.illness') / 100) : 1;
   const air = airRisk(run, s.i);
-  const chance = oddsOf(run, 'ill', healthOf(run, s), usual * air * sport * check, MOST, why, why && ofReader(run, s));
+  const chance = withBeliefs(run, 'ill', healthOf(run, s), unsureOf('ill', s.beliefs), (k) => chanceOf(run.ctx.numbers, 'ill', k, usual * air * sport * check, MOST), why, why && ofReader(run, s));
   if (why) {
     stepped(why, 'running or exercising twice a week', sport, 'choice', numbers('act.sport.illness'));
     stepped(why, 'a full health check', check, 'choice', numbers('act.check.illness'));
@@ -362,19 +362,19 @@ export function needStarts(run: Run, g: 'woman' | 'man', age: number, why?: Trai
 export const separationId = (age: number): LifeNumberId => (age < 40 ? 'separation.under40' : 'separation.over40');
 /**
  * The number is per couple, with divorces placed by the ages of women and men together: the couple's average age counts. Of the two
- * educations the reader's counts, as in the table; work and debts are those of both, as they were when the year began.
+ * educations the reader's counts, as in the table; work, debts and how the two get on are as they were when the year began.
  */
 export function separationChance(run: Run, s: State, why?: Trail): number {
   if (!s.partner) return 0;
   const age = coupleAge(s);
   const usual = run.n(separationId(age)) / 100;
   if (why) usually(why, usual, `couples whose average age is ${age < 40 ? 'under 40' : '40 or more'}`, numbers(separationId(age)));
-  const known: Known = { age: s.age, education: s.education, married: s.married, together: togetherOf(s.coupleYears), closeness: s.closeness, jobless: s.jobless ? 'yes' : 'no', debts: s.debts, atLeast: s.i - s.partnerFrom };
-  return oddsOf(run, 'separate', known, usual, MOST, why, why && ofReader(run, s));
+  const known: Known = { age: s.age, education: s.education, married: s.married, together: togetherOf(s.coupleYears), closeness: s.closeness, outside: s.outside, jobless: s.jobless ? 'yes' : 'no', debts: s.debts, atLeast: s.i - s.partnerFrom };
+  return withBeliefs(run, 'separate', known, unsureOf('separate', s.ofUs), (k) => chanceOf(run.ctx.numbers, 'separate', k, usual, MOST), why, why && ofReader(run, s));
 }
 
 /** Our assumption: the rate is that of all people of 19, whose parents are mostly 35 to 54, so it is the schooling of that age that theirs is compared with. */
-const PARENT_AGE = 45;
+export const PARENT_AGE = 45;
 /** The schooling of the reader and of the child's other parent, as far as told. `two`: there was another parent in the home. */
 export type ParentsSchooling = { own: Education | undefined; other: Education | undefined; two: boolean };
 /**
@@ -382,13 +382,26 @@ export type ParentsSchooling = { own: Education | undefined; other: Education | 
  * children have a parent with a degree than there are people with one. Where one parent told theirs, the other's stays open. A child of
  * whom only one parent was ever in this life is compared with the schooling of one.
  */
-export function studyChance(run: Run, { own, other, two }: ParentsSchooling, school: LevelOf<'school'> | undefined, why?: Trail): number {
+export function studyChance(run: Run, parents: ParentsSchooling, school: LevelOf<'school'> | undefined, why?: Trail, more: Studying = {}): number {
+  const { track, unsure = [], baby, stayed = 0 } = more;
   const usual = run.n('grown.study') / 100;
   if (why) usually(why, usual, 'people of 19 in Bucharest', numbers('grown.study'));
+  // The published share holds those who left school too, and they do not study: whoever was seen to stay does a little more often.
+  const stays = 1 / Math.max(0.5, 1 - leftBy(run, stayed));
+  if (why) stepped(why, 'stayed at school to the end', stays, 'life', numbers('moment.wantsToQuit', 'moment.quits'));
+  const withBaby = baby ? run.n('grown.studyWithBaby', 1) : 1;
+  const chance = withBeliefs(run, 'study', { ...schoolingOf(parents), school, track }, unsure, (k) => chanceOf(run.ctx.numbers, 'study', k, usual * stays * withBaby, 1), why, (factor) => (factor === 'track' ? 'life' : factor === 'school' && more.schoolLived ? 'life' : schooling(run, higherOf(parents.own, parents.other))(factor)));
+  if (why) stepped(why, 'a child of their own', withBaby, 'life', numbers('grown.studyWithBaby'));
+  return chance;
+}
+/** What else the life has seen of a child before they turned 19. `stayed`: the years from 15 to 18 in which they could have left school here. */
+export type Studying = { track?: LevelOf<'track'>; unsure?: readonly Unsure[]; baby?: boolean; stayed?: number; /** How they do at school is no longer what the reader told. */ schoolLived?: boolean };
+/** The share of pupils who have left school after so many of those years. */
+export const leftBy = (run: Run, years: number): number => 1 - (1 - (run.n('moment.wantsToQuit') * run.n('moment.quits')) / 10_000) ** years;
+/** The same schooling as the odds take it: see `Known.ofTwo`. */
+export function schoolingOf({ own, other, two }: ParentsSchooling): Known {
   const education = higherOf(own, other);
-  const told = own !== undefined && other !== undefined;
-  const known: Known = !two || told ? { age: PARENT_AGE, education, school, ...(two ? { ofTwo: true } : {}) } : { age: PARENT_AGE, school, ofTwo: education ?? true };
-  return oddsOf(run, 'study', known, usual, 1, why, schooling(run, education));
+  return !two || (own !== undefined && other !== undefined) ? { age: PARENT_AGE, education, ...(two ? { ofTwo: true } : {}) } : { age: PARENT_AGE, ofTwo: education ?? true };
 }
 
 const womanBand = (age: number) => (age < 30 ? 'under30' : age < 35 ? '30to34' : age < 40 ? '35to39' : '40to44');

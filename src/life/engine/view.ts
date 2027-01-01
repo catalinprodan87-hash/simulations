@@ -1,12 +1,13 @@
 /* The start of a life, and what one year of it looks like from outside. */
-import type { LifeView, Person } from '../types';
+import type { LifeView, Person, PersonMemory } from '../types';
 import { helpShare, lossChance, studyChance, workNextYear } from './chances';
-import { billsOf, careCost, childCost, familySize, freeHours, gainedHours, learn, loanToday, moneyOf, ownedShare, owns, paidBack, priceIn, savedPart, usualShown, type Money } from './money';
+import { babyHere, billsOf, careCost, childCost, familySize, freeHours, gainedHours, learn, loanToday, moneyOf, ownedShare, owns, paidBack, priceIn, savedPart, usualShown, type Money } from './money';
 import { luckyKind, payIn } from './growth';
 import {
   CHILD_GROWN, OLDEST_PARENT, PARENTS, STAGES, beforehand, billShown, childrenAtHome, homeWasParents, isKind, motherAge, retireAge, usualPartnerAge, yearOf, type Grown, type Kid, type Parents, type Run, type State, type Which,
 } from './state';
-import { grownUp } from './people';
+import { grownUp, workOrNot } from './people';
+import { leavesOut } from './memory';
 
 export function start(run: Run): State {
   const { c } = run;
@@ -69,6 +70,9 @@ export function start(run: Run): State {
     coupleYears: c.partner ? (told.together ?? null) : null,
     married: c.partner ? told.married : undefined,
     closeness: c.partner ? told.closeness : undefined,
+    mood: leavesOut(c, 'lowMood') ? undefined : told.mood,
+    partedAt: null,
+    asks: [],
     jobless: false,
     partnerYearsThere: 0,
     partnerPensionThere: 0,
@@ -187,6 +191,20 @@ const parts = (m: Money): Partial<LifeView['money']> =>
     }).filter(([, v]) => Math.abs(v) > 1e-9),
   );
 
+const known = (of: PersonMemory): Pick<Person, 'memory'> => {
+  const memory = Object.fromEntries(Object.entries(of).filter(([, v]) => v !== undefined)) as PersonMemory;
+  return Object.keys(memory).length > 0 ? { memory } : {};
+};
+/** What is known of a child: of school only while they go there, of the high school also afterwards. */
+function knownOf(s: State, k: Kid | Grown): Pick<Person, 'memory'> {
+  const { near, company, skips, bullied, drugs, track, left, baby } = k;
+  const grown = 'lives' in k;
+  return known({
+    ...(grown || left ? {} : { school: k.school, skips, bullied }), ...(grown ? {} : { near, company, drugs }), track, leftSchool: left ? true : undefined,
+    baby: baby ? (babyHere(s, k) ? 'withYou' : 'elsewhere') : undefined,
+  });
+}
+
 const stage = (age: number) => (age < STAGES[0].age ? 'small' : age < STAGES[1].age ? 'kindergarten' : 'school');
 
 /** Everyone close to the reader who lives, in the order of `LifeView.people`. */
@@ -201,13 +219,16 @@ export function peopleOf(run: Run, s: State, m: Money): Person[] {
       ...(s.partnerIll ? { ill: true as const } : {}),
       ...entered(s.partnerFrom),
       ...(s.partnerFrom === 0 && c.partnerAge === undefined ? { assumed: ['age' as const] } : {}),
+      ...known({ closeness: s.closeness, outside: s.outside, married: s.married, years: s.coupleYears ?? undefined }),
     });
   }
   if (s.kids.length + s.away.length + s.grown.length > 0) {
-    const child = (k: Kid, lives: Person['lives'], does: Person['does']): Person => ({ id: `child${k.n}`, role: 'child', age: k.age, lives, does, ...(run.ordinary ? {} : { cost: childCost(run, s, m, k) }), ...entered(k.born) });
+    const child = (k: Kid, lives: Person['lives'], does: Person['does']): Person => ({ id: `child${k.n}`, role: 'child', age: k.age, lives, does, ...(run.ordinary ? {} : { cost: childCost(run, s, m, k) }), ...entered(k.born), ...knownOf(s, k) });
+    /** Who has left school works or looks for work from then on. */
+    const does = (k: Kid) => (k.left ? workOrNot(run, k) : stage(k.age));
     const children = [
-      ...s.kids.map((k) => child(k, 'withYou', stage(k.age))),
-      ...s.away.map((k) => child(k, 'otherParent', stage(k.age))),
+      ...s.kids.map((k) => child(k, 'withYou', does(k))),
+      ...s.away.map((k) => child(k, 'otherParent', does(k))),
       ...s.grown.map((g) => ({ ...child(g, g.lives === 'own' && g.there ? 'abroad' : g.lives, g.does), ...(g.assumed ? { assumed: ['does' as const] } : {}) })),
     ];
     // Of the same age: in the order of their numbers.
@@ -280,7 +301,7 @@ export function viewOf(run: Run, s: State): LifeView {
     money: { income: m.income, home: m.home, energy: m.energy, living: m.living, left: m.left, savings: s.savings, oneOff: s.oneOff + s.dealFees, saves: { ...savedPart(run, s.plan), back: paidBack(run, s.savings, m.left, m.income), ...(usual === undefined ? {} : { usual }) }, plan: s.plan, ...(bills ? { bills } : {}), ...parts(m) },
     free,
     ...(s.status === 'out' ? { freeAsIfWorking: gainedHours(run, s, s.i) } : {}),
-    health: { ill: s.ill },
+    health: { ill: s.ill, ...(s.mood ? { mood: s.mood } : {}) },
     levels: levels(run, s, costs),
     people: peopleOf(run, s, m),
   };
