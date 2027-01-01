@@ -373,7 +373,7 @@ function settle(run: Run, s: State): void {
       s.outside = draw(CHAINS.outside, 'outsideNow', s.ofUs?.outside, you, older);
       s.partnerSees = partnersDoing(run, s.i);
     }
-    s.married ??= 100 * run.d('marriedNow', s.i) < run.n('share.married.no') ? 'no' : 'yes';
+    s.married ??= run.d('marriedNow', s.i) < shareIn(run.ctx.numbers, 'married', { age: s.age })[1] ? 'no' : 'yes';
     s.ofUs = undefined;
   }
   if (!leavesOut(run.c, CHAINS.mood.topic)) s.mood ??= draw(CHAINS.mood, 'moodNow', s.beliefs?.mood, you, +(run.c.start?.lonely !== undefined));

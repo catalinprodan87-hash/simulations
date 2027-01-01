@@ -2,8 +2,8 @@
  * Strong TEST values for the shares and relative risks of factors.ts, by age, gender and education, so that a wrong group, a factor used
  * twice or one left out shows. Not researched and never shown.
  */
-import { FACTORS, GROUPS, ODDS_NUMBERS, WORKING, shareId, type Factor, type OddsId, type ShareId } from '../../src/life/factors';
-import { luck } from '../../src/life/luck';
+import { FACTORS, GROUPS, ODDS_NUMBERS, WORKING, shareId, type Chance, type Factor, type OddsId, type ShareId } from '../../src/life/factors';
+import { luckOf } from '../../src/life/luck';
 import type { Gender } from '../../src/life/types';
 import type { Known } from '../../src/life/odds';
 
@@ -11,14 +11,18 @@ import type { Known } from '../../src/life/odds';
 const SHARES: { [F in Factor]: Record<string, number[]> } = {
   education: { middle: [50, 48, 52], low: [12, 17, 30] },
   contract: { temporary: [3, 8, 15], self: [8, 12, 30] },
-  smoking: { stopped: [18, 14, 8, 24, 22, 20], daily: [14, 20, 16, 22, 34, 44] },
+  // Under 35, 35 to 54 and from 55; in each women and then men, by schooling.
+  smoking: {
+    stopped: [10, 8, 5, 12, 10, 9, 18, 14, 8, 24, 22, 20, 22, 12, 6, 38, 36, 34],
+    daily: [9, 18, 25, 28, 38, 46, 14, 20, 16, 22, 34, 44, 6, 9, 7, 15, 20, 26],
+  },
   alcohol: { heavy: [4, 6, 5, 22, 32, 40] },
-  sport: { often: [30, 14, 5] },
+  sport: { often: [45, 28, 12, 30, 14, 5, 12, 4, 1] },
   sleep: { short: [6, 10, 16] },
   mood: { low: [4, 7, 13] },
   lonely: { yes: [6, 10, 18] },
   childhood: { hard: [12, 28, 55] },
-  married: { no: [18] },
+  married: { no: [40, 18, 7] },
   closeness: { tense: [15], break: [2] },
   school: { middling: [20, 35, 42], badly: [4, 12, 30] },
   tenure: { '1to4': [48, 30, 18], under1: [28, 12, 6] },
@@ -54,7 +58,7 @@ export const ODDS: Record<OddsId, number> = {
   'odds.loseJob.education.middle': 1.5, 'odds.loseJob.education.low': 2.4, 'odds.loseJob.contract.temporary': 3, 'odds.loseJob.contract.self': 1.4, 'odds.loseJob.tenure.1to4': 1.8, 'odds.loseJob.tenure.under1': 3.6,
   'odds.findJob.education.middle': 0.85, 'odds.findJob.education.low': 0.6,
   'odds.ill.education.middle': 1.3, 'odds.ill.education.low': 1.8, 'odds.ill.smoking.stopped': 1.2, 'odds.ill.smoking.daily': 1.6, 'odds.ill.alcohol.heavy': 1.25, 'odds.ill.sport.often': 0.75, 'odds.ill.sleep.short': 1.3, 'odds.ill.mood.low': 1.7, 'odds.ill.childhood.hard': 1.25, 'odds.ill.debts.yes': 1.3,
-  'odds.die.education.middle.woman': 1.2, 'odds.die.education.middle.man': 1.6, 'odds.die.education.low.woman': 1.5, 'odds.die.education.low.man': 2.5, 'odds.die.smoking.stopped': 1.3, 'odds.die.smoking.daily': 2.3, 'odds.die.alcohol.heavy': 1.4, 'odds.die.sport.often': 0.7, 'odds.die.lonely.yes': 1.3,
+  'odds.die.education.middle.woman': 1.2, 'odds.die.education.middle.man': 1.6, 'odds.die.education.low.woman': 1.5, 'odds.die.education.low.man': 2.5, 'odds.die.smoking.stopped': 1.3, 'odds.die.smoking.daily': 2.3, 'odds.die.smoking.stopped.80plus': 1.1, 'odds.die.smoking.daily.80plus': 1.5, 'odds.die.alcohol.heavy': 1.4, 'odds.die.sport.often': 0.7, 'odds.die.lonely.yes': 1.3,
   'odds.separate.education.middle': 1.1, 'odds.separate.education.low': 1.3, 'odds.separate.married.no': 2.2, 'odds.separate.together.5to14': 1.6, 'odds.separate.together.under5': 2.4, 'odds.separate.closeness.tense': 2.6, 'odds.separate.jobless.yes': 1.6, 'odds.separate.debts.yes': 1.4,
   'odds.study.education.middle': 0.6, 'odds.study.education.low': 0.25, 'odds.study.school.middling': 0.6, 'odds.study.school.badly': 0.2, 'odds.study.track.trade': 0.5,
 };
@@ -65,22 +69,49 @@ export const STRONG = {
   ...(Object.fromEntries(Object.entries(EDUCATION_AT_WORK).flatMap(([level, by]) => GROUPS.age.map((g, k) => [shareId('education', level, `${g}${WORKING}`), by[k]]))) as Record<ShareId, number>),
 };
 
-/** Someone drawn from these shares, of everybody or of people with work: education first, then everything else given it. 'other' has the average of women and men. */
-export function drawnFrom(seed: string, age: number, gender: Gender, working = false): Known {
-  let n = 0;
-  const u = () => luck(seed, `answer${n++}`, 2026);
-  const band = age < 35 ? 0 : age < 55 ? 1 : 2;
-  const draw = (f: Factor, groups: number[], shares: Record<string, number[]> = SHARES[f]) => {
-    let left = 100 * u();
-    for (const [level, by] of Object.entries(shares)) if ((left -= groups.reduce((sum, g) => sum + by[g], 0) / groups.length) < 0) return level;
-    return FACTORS[f].levels[0];
-  };
-  const education = draw('education', [band], working ? EDUCATION_AT_WORK : undefined);
-  const e = ['high', 'middle', 'low'].indexOf(education);
+/** Someone drawn from these shares, of everybody or of people with work: education first, then everything else given it. 'other' has the average of women and men. `asked`: only these answers. */
+export function drawnFrom(seed: string, age: number, gender: Gender, working = false, asked?: readonly Factor[]): Known {
+  const education = draw(seed, 'education', [bandOf(age)], working ? EDUCATION_AT_WORK : undefined) as Education;
+  return answersOf(seed, age, gender, education, asked);
+}
+
+const EDUCATIONS = ['high', 'middle', 'low'] as const;
+type Education = (typeof EDUCATIONS)[number];
+const ALL_FACTORS = Object.keys(FACTORS) as Factor[];
+const bandOf = (age: number) => (age < 35 ? 0 : age < 55 ? 1 : 2);
+function draw(seed: string, f: Factor, groups: number[], shares: Record<string, number[]> = SHARES[f]): string {
+  let left = 100 * luckOf(seed)(`answer ${f}`, 2026);
+  for (const [level, by] of Object.entries(shares)) if ((left -= groups.reduce((sum, g) => sum + by[g], 0) / groups.length) < 0) return level;
+  return FACTORS[f].levels[0];
+}
+
+/** The answers of someone with this schooling, or about a child of parents with it. */
+function answersOf(seed: string, age: number, gender: Gender, education: Education, asked: readonly Factor[] = ALL_FACTORS): Known {
+  const [band, e] = [bandOf(age), EDUCATIONS.indexOf(education)];
+  const byGender = (from: number) => (gender === 'other' ? [from + e, from + 3 + e] : [from + e + (gender === 'man' ? 3 : 0)]);
   const group = (f: Factor): number[] => {
-    const { given } = FACTORS[f];
-    return given === 'none' ? [0] : given === 'age' ? [band] : given === 'education' ? [e] : gender === 'other' ? [e, 3 + e] : [e + (gender === 'man' ? 3 : 0)];
+    switch (FACTORS[f].given) {
+      case 'none': return [0];
+      case 'age': return [band];
+      case 'education': return [e];
+      case 'ageEducation': return [3 * band + e];
+      case 'genderEducation': return byGender(0);
+      case 'ageGenderEducation': return byGender(6 * band);
+    }
   };
-  const others = (Object.keys(FACTORS) as Factor[]).filter((f) => f !== 'education');
-  return { age, gender, education, ...Object.fromEntries(others.map((f) => [f, draw(f, group(f))])) } as Known;
+  const others = asked.filter((f) => f !== 'education');
+  return { age, gender, education, ...Object.fromEntries(others.map((f) => [f, draw(seed, f, group(f))])) } as Known;
+}
+
+/** The chances that are about a child: "education" is that of the parents. */
+export const OF_CHILDREN: readonly Chance[] = ['study', 'marksDown', 'skip', 'bully', 'quit', 'teenParent'];
+/** The higher schooling of the two. */
+export const higher = (a: Education, b: Education): Education => EDUCATIONS.find((e) => e === a || e === b)!;
+/** A child drawn from these shares, with one parent as often as STRONG says or with two, drawn apart from each other. `told`: the schooling of one parent, of the two or the only one. */
+export function childFrom(seed: string, age: number, gender: Gender, asked?: readonly Factor[]): { known: Known; told: Known } {
+  const [a, b] = ['a', 'b'].map((who) => draw(`${who}${seed}`, 'education', [bandOf(age)]) as Education);
+  const one = 100 * luckOf(seed)('one parent', 2026) < STRONG['share.home.parted'];
+  const all = answersOf(seed, age, gender, one ? a : higher(a, b), asked);
+  const { education: _, ...rest } = all;
+  return one ? { known: all, told: all } : { known: { ...all, ofTwo: true }, told: { ...rest, ofTwo: a } };
 }

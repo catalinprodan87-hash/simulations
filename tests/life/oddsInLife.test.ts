@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { Year } from '../../src/data/years';
 import { optionsIn } from '../../src/life/actions';
 import { hundred, liveTo, oddsNow } from '../../src/life/engine';
-import { dyingChance, finding, illnessChance, lossChance, partnerDyingChance, partnerIllnessChance, partnerLossChance, separationChance, studyChance } from '../../src/life/engine/chances';
+import { dyingChance, finding, illNow, illnessChance, lossChance, partnerDyingChance, partnerIllnessChance, partnerLossChance, separationChance, studyChance } from '../../src/life/engine/chances';
 import { learn } from '../../src/life/engine/money';
 import { stateAt } from '../../src/life/engine/run';
 import { newRun, type State } from '../../src/life/engine/state';
@@ -54,7 +54,11 @@ describe('each chance has its factor, once', () => {
     const of = (chance: Parameters<typeof factorOf>[1], known: Partial<Known>) => factorOf(numbers, chance, { age: 36, ...known });
     expect(times(({ run, s }) => partnerLossChance(run, s), { partnerEducation: 'low', partnerContract: 'temporary', education: 'high', contract: 'self', tenure: 9 }, couple)).toBeCloseTo(of('loseJob', { education: 'low', contract: 'temporary' }), 9);
     expect(times(({ run, s }) => partnerIllnessChance(run, s), { partnerEducation: 'low', education: 'high', smoking: 'daily' }, couple)).toBeCloseTo(of('ill', { education: 'low' }), 9);
-    expect(times(({ run, s }) => partnerDyingChance(run, s), { partnerEducation: 'high', smoking: 'daily' }, couple)).toBeCloseTo(of('die', { education: 'high' }), 9);
+    const dies = times(({ run, s }) => partnerDyingChance(run, s), { partnerEducation: 'high', smoking: 'daily' }, couple);
+    expect(dies).toBe(times(({ run, s }) => partnerDyingChance(run, s), { partnerEducation: 'high' }, couple));
+    // A little lower than by schooling alone: with a degree they are also less often ill (oddsDying.test.ts).
+    expect(dies / of('die', { education: 'high' })).toBeLessThan(1);
+    expect(dies / of('die', { education: 'high' })).toBeGreaterThan(0.85);
   });
 
   it('finding work: on the pace, so that the chance stays one', () => {
@@ -68,7 +72,19 @@ describe('each chance has its factor, once', () => {
     const ill: Start = { education: 'middle', smoking: 'daily', alcohol: 'heavy', sport: 'little', sleep: 'short', mood: 'low', childhood: 'hard' };
     for (const gender of ['woman', 'man', 'other'] as const) {
       expect(times(({ run, s }) => illnessChance(run, s), { ...ill, lonely: 'yes' }, { gender })).toBeCloseTo(factorOf(numbers, 'ill', { age: 35, gender, ...ill } as Known), 9);
-      expect(times(({ run, s }) => dyingChance(run, s), { ...ill, lonely: 'yes' }, { gender })).toBeCloseTo(factorOf(numbers, 'die', { age: 35, gender, education: 'middle', smoking: 'daily', alcohol: 'heavy', sport: 'little', lonely: 'yes' }), 9);
+      const told: Start = { ...ill, lonely: 'yes' };
+      const dies = (sick: boolean | undefined) => {
+        const x = at({ gender, start: told, ...(sick === undefined ? {} : { ill: sick }) }, strong());
+        return dyingChance(x.run, x.s);
+      };
+      // Once by these answers: where illness is told, it is that much more than somebody as ill with none of them.
+      const fine: Start = { education: 'middle', smoking: 'never', alcohol: 'little', sport: 'little', lonely: 'no' };
+      const y = at({ gender, start: fine, ill: true }, strong());
+      expect(dies(true) / dyingChance(y.run, y.s)).toBeCloseTo(ODDS['odds.die.smoking.daily'] * ODDS['odds.die.alcohol.heavy'] * ODDS['odds.die.lonely.yes'], 9);
+      // Where it is not told, it is as likely as with these answers.
+      const sick = illNow(y.run, { age: 35, gender, ...told } as Known);
+      expect(dies(undefined)).toBeCloseTo(sick * dies(true)! + (1 - sick) * dies(false)!, 12);
+      expect(sick).toBeGreaterThan(illNow(y.run, { age: 35, gender }));
     }
   });
 
@@ -107,6 +123,23 @@ describe('each chance has its factor, once', () => {
     expect(chance(x)).toBeCloseTo(usual * f('separate', { ...known, jobless: 'yes' }), 9);
     x.s.debts = 'yes';
     expect(chance(x)).toBeCloseTo(usual * f('separate', { ...known, jobless: 'yes', debts: 'yes' }), 9);
+  });
+
+  it('separating: a couple of whom neither works or looks for work is not known to have or lack work', () => {
+    const retired = { ...couple, work: 'retired', age: 70, partnerAge: 70 } as const;
+    const both = at(retired, strong());
+    expect([both.s.partnerRetired, both.s.jobless]).toEqual([true, undefined]);
+    const usual = numbers['separation.over40'].mid / 100;
+    expect(separationChance(both.run, both.s)).toBeCloseTo(usual * factorOf(numbers, 'separate', { age: 70 }), 12);
+    // One of them works, or looks: known again.
+    expect(at({ ...retired, partnerAge: 50 }, strong()).s.jobless).toBe(false);
+    expect(at({ ...retired, age: 50, work: 'office' }, strong()).s.jobless).toBe(false);
+    expect(at({ ...retired, age: 50, work: 'looking', pay: 0 }, strong()).s.jobless).toBe(true);
+    // Somebody on their own is no couple.
+    expect(at({}, strong()).s.jobless).toBe(undefined);
+    Object.assign(both.s, { status: 'out', stopped: true });
+    learn(both.run, both.s);
+    expect(both.s.jobless).toBe(undefined);
   });
 
   it('a child who goes on to study: the higher education of the two parents, and how they do at school', () => {

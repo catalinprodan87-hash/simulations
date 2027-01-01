@@ -7,8 +7,9 @@ import { describe, expect, it } from 'vitest';
 import { FUTURE_IDS, type Year } from '../../src/data/years';
 import { actionCosts, cardNotes, optionsIn, planOutlook, raiseOutlook } from '../../src/life/actions';
 import { ahead, liveTo, withoutAction } from '../../src/life/engine';
-import { childCostId, moneyOf, planSaves, savingsAfter } from '../../src/life/engine/money';
+import { childCostId, moneyOf, planSaves, savingsAfter, spareOf } from '../../src/life/engine/money';
 import { newRun, type Kid } from '../../src/life/engine/state';
+import { step } from '../../src/life/engine/step';
 import { start } from '../../src/life/engine/view';
 import { luck, shareBelow } from '../../src/life/luck';
 import type { LifeNumber } from '../../src/data/schema';
@@ -148,7 +149,7 @@ describe('what a child costs', () => {
     expect(at(15).view.money.living - at(14).view.money.living).toBeCloseTo(60, 8);
     // Two of the same age at once, and less where it gets cheaper.
     expect(texts(live({ age: 38, pay: 2500, children: [5, 5] }, ctx, {}, 2027)[1])).toEqual(['Your children reach the age of school, and your costs go up by about €120 a month.']);
-    expect(texts(live({ age: 38, pay: 2500, children: [14, 9] }, calm({ 'cost.adult': 400, 'cost.child6to14': 40, 'cost.child15to18': 30 }), {}, 2027)[1])).toEqual(['One of your children reaches the age of high school, and your costs go down by about €40 a month.']);
+    expect(texts(live({ age: 38, pay: 2500, children: [14, 9] }, calm({ 'cost.adult': 400, 'cost.child6to14': 40, 'cost.child15to18': 30 }), {}, 2027)[1])).toEqual(['One of your children reaches the age of high school, and your costs go down by about €40 a month.', 'Your child of 15 sits the exam after eight classes and has to choose a high school.']);
     // Under €5, and at 18, where the cost stays the same, there is nothing to say.
     expect(texts(live({ age: 38, pay: 2500, children: [5] }, calm({ 'cost.adult': 400, 'cost.child0to5': 40, 'cost.child6to14': 41 }), {}, 2027)[1])).toEqual(['Your child reaches the age of school.']);
     expect(texts(live({ age: 45, pay: 2500, children: [17] }, calm(AGES), {}, 2027)[1]).join()).toMatch(/^Your child turns 18, and you have about \d+ more free hours a week, because no hours of care are counted from that age on\.$/);
@@ -418,6 +419,45 @@ describe('a plan for saving', () => {
     expect(all.flat().every((v) => v.money.plan === 75)).toBe(true);
     expect(views({ ...life, plans: { 2027: 75 } })).toEqual(all);
     expect(views({ ...life, plans: {} })).not.toEqual(all);
+  });
+});
+
+describe('whether little is left for more than the basics', () => {
+  const told = (c: Partial<Character>, line: number, plan?: SavePlan) => {
+    const run = newRun(person(c), calm({ 'spare.line': line }), 'x', false);
+    const s = start(run);
+    if (plan !== undefined) s.plan = plan;
+    const first = spareOf(run, s);
+    step(run, s, undefined, undefined);
+    return { run, s, first, now: spareOf(run, s) };
+  };
+
+  it('is the extras of the year just paid, for each adult and month, and not known before one is', () => {
+    for (const c of [{ pay: 1200 }, { pay: 3000, partner: true, partnerPay: 1500, partnerAge: 36 }] as Partial<Character>[]) {
+      const { s, first } = told(c, 0);
+      expect(first).toBeUndefined();
+      const [, year] = live(c, calm({ 'spare.line': 0 }), {}, 2027);
+      expect(s.extras).toBeCloseTo(year.flow!.extras, 8);
+      const each = s.extras! / 12 / (c.partner ? 2 : 1);
+      expect(each).toBeGreaterThan(50);
+      expect([told(c, each - 1).now, told(c, each + 1).now]).toEqual(['enough', 'little']);
+    }
+  });
+
+  it('is little for a small income, and for a large plan for saving too', () => {
+    const line = 60;
+    expect([told({ pay: 500, savings: 0 }, line).now, told({ pay: 500, savings: 20_000 }, line).now]).toEqual(['little', 'little']);
+    const { s } = told({ pay: 1200 }, line, 0);
+    const between = s.extras! / 12 - 1;
+    expect(told({ pay: 1200 }, between, 0).now).toBe('enough');
+    expect(told({ pay: 1200 }, between, 75).now).toBe('little');
+  });
+
+  it('shows nothing that the life has not shown', () => {
+    const { run, s } = told({ pay: 1200 }, 60);
+    const before = [...run.seen.entries()];
+    spareOf(run, s);
+    expect([...run.seen.entries()]).toEqual(before);
   });
 });
 

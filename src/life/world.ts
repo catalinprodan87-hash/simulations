@@ -18,7 +18,7 @@ export const WORLD_INDICATORS = {
   pm25: ['airQualityPm25', 'bucharest'],
   loneliness: ['lonelinessShare', 'bucharest'],
   birthsPerWoman: ['birthsPerWoman', 'bucharest'],
-} as const satisfies Record<Exclude<keyof CityWorld, 'future'>, readonly [string, Level]>;
+} as const satisfies Record<Exclude<keyof CityWorld, 'future' | 'recessions'>, readonly [string, Level]>;
 
 /** Throws, naming the indicator, level and first missing year, when the data is incomplete. */
 export function cityWorld(sim: SimulationData, future: FutureId): CityWorld {

@@ -15,7 +15,7 @@ type Props = { sim: SimulationData; drawn: Drawn };
 
 /** What moves a drawn world, for "Where does this come from?". */
 export const COURSE_REFS: Ref[] = [
-  ...numbers('world.drift', 'world.recessionRate', 'world.recessionUnemployment', 'world.recessionGdp', 'world.recessionYears', 'world.energyRate', 'world.energyPrice', 'world.energyYears', 'pay.growthPass'),
+  ...numbers('world.drift', 'world.recessionRate', 'world.recessionUnemployment', 'world.recessionGdp', 'world.recessionYears', 'world.recessionRents', 'world.recessionHomes', 'world.recessionHomeYears', 'world.energyRate', 'world.energyPrice', 'world.energyYears', 'pay.growthPass'),
   ...city('unemployment', 'gdpPerPerson', 'avgRentEur', 'energyPriceIndex'),
 ];
 export const COURSE_LINES = [

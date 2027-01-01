@@ -6,7 +6,7 @@
  * the same people come out every time and small groups are neither missing nor doubled by chance.
  */
 import { deathChance, illShare } from '../src/life/engine/chances';
-import { drawStart } from '../src/ui/life/drawStart';
+import { drawStart, illChance } from '../src/ui/life/drawStart';
 import { randomCharacter } from '../src/ui/life/randomCharacter';
 import { newRun, type Run } from '../src/life/engine/state';
 import { luck, quantile } from '../src/life/luck';
@@ -223,10 +223,18 @@ function fixed(seed: string): () => number {
 
 /**
  * The answers beyond the first questions, drawn for each person the way "Surprise me" draws them: education by age, the rest from the
- * published shares. The first answers stay as they are, so these people still resemble the city.
+ * published shares. The first answers stay as they are, so these people still resemble the city; only who of them is ill goes by the
+ * answers too, with as many ill as before: one each time the chances of those before add up to another whole one.
  */
-export const answered = (people: readonly Character[], ctx: LifeContext): Character[] =>
-  people.map((c, k) => ({ ...c, start: drawStart(ctx, c, fixed(`answers${k}`)) }));
+export const answered = (people: readonly Character[], ctx: LifeContext): Character[] => {
+  const sick: Record<Character['gender'], number> = { woman: 0, man: 0, other: 0 };
+  return people.map((c, k) => {
+    const start = drawStart(ctx, c, fixed(`answers${k}`));
+    const before = sick[c.gender];
+    sick[c.gender] += illChance(ctx, c, start);
+    return { ...c, ill: Math.round(sick[c.gender]) > Math.round(before), start };
+  });
+};
 
 /** People as "Surprise me" makes them: the same in every run. Their ages and work are only a spread to start from, not a picture of the city. */
 export const surprisePeople = (ctx: LifeContext, count: number): Character[] => Array.from({ length: count }, (_, k) => randomCharacter(ctx, fixed(`surprise${k}`)));

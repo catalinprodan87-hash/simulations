@@ -6,7 +6,7 @@
  * gender the average is 1, whatever part of them answered. An answer also says something about an education that is not known (Bayes):
  * without that the average would not come back.
  */
-import { CHANCES, EDUCATIONS, FACTORS, GROUPS, WORKING, oddsEnds, oddsId, shareId, type Chance, type Factor, type Given, type LevelOf, type OddsId, type ShareId } from './factors';
+import { CHANCES, EDUCATIONS, FACTORS, ODDS_AGES, OLD, WORKING, ageGroup, groupsAt, oddsEnds, oddsId, shareId, type Chance, type Factor, type LevelOf, type OddsId, type ShareId } from './factors';
 import type { Education } from './factors';
 import type { LifeNumberId } from './numbers';
 import type { Gender, LifeNumbers } from './types';
@@ -16,13 +16,15 @@ export type Levels = { [F in Factor]?: LevelOf<F> };
 /**
  * `atLeast`: whole years in the job (for losing it) or together (for separating) that are certain where nobody told how many there are:
  * those lived in the game. Which level it is then is not known, only which ones it can no longer be.
- * `ofTwo`: the schooling is that of two parents, of whom the higher one counts (going on to study). `true` where both told theirs or
+ * `ofTwo`, for the chances of a child: there are two parents, of whom the higher schooling counts. `true` where both told theirs or
  * neither did: "education" is then the higher one. A level: that of the one parent who told, while the other's is not known.
+ * Left out: one parent, and "education" is theirs.
  */
 export type Known = Levels & { age: number; gender?: Gender; atLeast?: number; ofTwo?: true | Education };
 
-const AGE_GROUPS = GROUPS.age;
-const bandOf = (age: number) => (age < 35 ? 0 : age < 55 ? 1 : 2);
+/** The ages at which a table is another one: those of the shares, and from `OLD` on. Each is told by its first year. */
+const BANDS = [0, 35, 55, OLD] as const;
+const bandOf = (age: number) => (age < 35 ? 0 : age < 55 ? 1 : age < OLD ? 2 : 3);
 const GENDERS = ['woman', 'man', 'other'] as const;
 
 /** One factor of one chance: `risks` by level, and by education the share of each level and the average risk of those who did not say. */
@@ -42,7 +44,7 @@ const placeOf = ({ factor, levels, years }: Part, known: Known): number => {
   if (level !== undefined) return levels.indexOf(level);
   return years > 0 && known.atLeast ? ALL_LEFT - Math.min(years, known.atLeast) : ALL_LEFT;
 };
-/** `education`: the hub, the share of each schooling; `each` that of one person, where the hub is the higher one of two. `most`: the largest factor anyone can have. `people`: every kind of person, made only where a chance would pass its limit. */
+/** `education`: the hub, the share of each schooling; `each` that of one person, where the hub is that of the parents of a child. `most`: the largest factor anyone can have. `people`: every kind of person, made only where a chance would pass its limit. */
 type Table = { each: number[]; education: number[]; parts: Part[]; average: number; most: number; neutral: boolean; kept: number[]; people?: Kind[] };
 /** A combination of levels: how common it is, and its factor. */
 type Kind = { education: number; levels: number[]; share: number; factor: number };
@@ -50,22 +52,19 @@ type Kind = { education: number; levels: number[]; share: number; factor: number
 /** So that an answer that nobody gives, by the numbers, still leaves something to divide by. */
 const HARDLY = 1e-12;
 
-const groupsOf = (given: Given, band: number, gender: Gender, e: number): string[] => {
-  const education = GROUPS.education[e];
-  if (given === 'none') return [''];
-  if (given === 'age') return [AGE_GROUPS[band]];
-  if (given === 'education') return [education];
-  return gender === 'other' ? [`.woman${education}`, `.man${education}`] : [`.${gender}${education}`];
-};
+const groupsOf = (factor: Factor, band: number, gender: Gender, e: number): string[] => groupsAt(FACTORS[factor].given, { age: BANDS[band], gender, education: EDUCATIONS[e] });
 
-/** The ids of a relative risk: one, or for a factor given by gender that of the person's own, and both where the average of the two counts. */
-const oddsIds = (chance: Chance, factor: Factor, level: string, gender: Gender): OddsId[] =>
-  oddsEnds(chance, factor).filter((end) => end === '' || gender === 'other' || end === `.${gender}`).map((end) => oddsId(chance, factor, level, end));
+/** The ids of a relative risk: one, that of the age where old people have their own; for a factor given by gender that of the person's own, and both where the average of the two counts. */
+function oddsIds(chance: Chance, factor: Factor, level: string, gender: Gender, band: number): OddsId[] {
+  const ends = oddsEnds(chance, factor);
+  const own = ends === ODDS_AGES ? [ODDS_AGES[BANDS[band] >= OLD ? 1 : 0]] : ends.filter((end) => end === '' || gender === 'other' || end === `.${gender}`);
+  return own.map((end) => oddsId(chance, factor, level, end));
+}
 
 /** Whose education the rate of a chance is about. */
 const educationGroups = (chance: Chance, band: number): string[] => {
   const of = CHANCES[chance];
-  return [`${AGE_GROUPS[band]}${'among' in of ? WORKING : ''}`];
+  return [`${ageGroup(BANDS[band])}${'among' in of ? WORKING : ''}`];
 };
 
 /** The share of each level in a group, adding up to 1: the first level is what the others leave. */
@@ -86,21 +85,34 @@ function higherOfTwo(shares: readonly number[], one?: number): number[] {
   return shares.map((v, e) => (one === undefined ? from(e) ** 2 - from(e + 1) ** 2 : e < one ? v : e === one ? from(e) : 0));
 }
 
-function tableOf(numbers: LifeNumbers, chance: Chance, band: number, gender: Gender, two: boolean): Table {
+/** The chances that are about a child, whose "education" is that of the parents. */
+const OF_CHILDREN: readonly Chance[] = ['study', 'marksDown', 'skip', 'bully', 'quit', 'teenParent'];
+/**
+ * The schooling in the homes of all children together: of one parent, or the higher one of two. The published rates are about all
+ * children, so homes of both kinds share one average: a child with one parent who has a degree is as likely to study as one of whose
+ * two parents the higher schooling is a degree, and homes with two more often have one.
+ */
+function atHome(numbers: LifeNumbers, each: readonly number[]): number[] {
+  const one = (numbers['share.home.parted']?.mid ?? 0) / 100;
+  return higherOfTwo(each).map((two, e) => one * each[e] + (1 - one) * two);
+}
+
+/** `plain`: also where no answer moves the chance. */
+function tableOf(numbers: LifeNumbers, chance: Chance, band: number, gender: Gender, plain = false): Table {
   const risksOf = (factor: Factor) =>
     FACTORS[factor].levels.map((l, k) => {
-      const ids = k === 0 ? [] : oddsIds(chance, factor, l, gender);
+      const ids = k === 0 ? [] : oddsIds(chance, factor, l, gender, band);
       return ids.length === 0 ? 1 : ids.reduce((sum, id) => sum + (numbers[id]?.mid ?? 1), 0) / ids.length;
     });
   const all = CHANCES[chance].factors.map((factor) => ({ factor, risks: risksOf(factor) }));
-  if (all.every(({ risks }) => risks.every((r) => r === 1))) return NEUTRAL;
+  if (!plain && all.every(({ risks }) => risks.every((r) => r === 1))) return NEUTRAL;
   const parts = all.map(({ factor, risks }): Part => {
-    const { levels, given } = FACTORS[factor];
-    const shares = EDUCATIONS.map((_, e) => (factor === 'education' ? EDUCATIONS.map((__, l) => +(l === e)) : sharesOf(numbers, factor, groupsOf(given, band, gender, e))));
+    const { levels } = FACTORS[factor];
+    const shares = EDUCATIONS.map((_, e) => (factor === 'education' ? EDUCATIONS.map((__, l) => +(l === e)) : sharesOf(numbers, factor, groupsOf(factor, band, gender, e))));
     return { factor, levels, risks, shares, average: shares.map((of) => of.reduce((sum, v, l) => sum + v * risks[l], 0)), years: YEARS[levels[0]] ? Math.max(...levels.map((l) => YEARS[l]![0])) : 0 };
   });
   const each = sharesOf(numbers, 'education', educationGroups(chance, band));
-  const education = two ? higherOfTwo(each) : each;
+  const education = OF_CHILDREN.includes(chance) ? atHome(numbers, each) : each;
   const average = education.reduce((sum, share, e) => sum + share * parts.reduce((product, p) => product * p.average[e], 1), 0);
   if (average <= 0) return NEUTRAL;
   return { each, education, parts, average, most: parts.reduce((product, p) => product * Math.max(...p.risks), 1) / average, neutral: false, kept: [1] };
@@ -122,8 +134,7 @@ function tableFor(numbers: LifeNumbers, chance: Chance, known: Known): Table {
   const of = (last.of[chance] ??= []);
   const band = bandOf(known.age);
   const gender = known.gender ?? 'other';
-  const two = known.ofTwo !== undefined;
-  return (of[3 * band + GENDERS.indexOf(gender) + (two ? 9 : 0)] ??= tableOf(numbers, chance, band, gender, two));
+  return (of[GENDERS.length * band + GENDERS.indexOf(gender)] ??= tableOf(numbers, chance, band, gender));
 }
 
 /** E[product | known] / E[product]. `places`: what is known of each factor of the table, as placeOf gives it. */
@@ -149,7 +160,7 @@ function worked({ education, parts, average }: Table, places: number[], hub = ed
   return sum / weights / average;
 }
 
-/** The hub for someone of whose two parents only one told their schooling; the usual one for everybody else. */
+/** The hub for a child of whose two parents only one told their schooling; the usual one for everybody else. */
 const hubOf = ({ each, education }: Table, { ofTwo }: Known) => (ofTwo === undefined || ofTwo === true ? education : higherOfTwo(each, EDUCATIONS.indexOf(ofTwo)));
 
 /**
@@ -214,6 +225,129 @@ function shared(table: Table, known: Known, usual: number, limit: number): numbe
   return weights > 0 ? sum / weights : Math.min(limit, usual * factorIn(table, known));
 }
 
+/*
+ * Illness and dying together. Habits and schooling raise both, so whoever is ill more often smokes, and a ratio for the ill and one for
+ * smoking, each multiplied with the published rate, come to more deaths than are published. Here every kind of person is counted with
+ * the illness they are likely to have, and the deaths of all kinds, ill and well, add up to the published rate.
+ */
+/** Of people of one age and gender: the share who die in a year, the share who are ill, and how many times as often the ill die. */
+export type Dying = { all: number; ill: number; times: number };
+/** Everybody by the answers that move illness or dying: how common each kind is, and its factor for both. */
+type Kinds = { factors: Factor[]; all: { levels: number[]; share: number; ill: number; die: number }[] };
+
+function kindsOf(numbers: LifeNumbers, band: number, gender: Gender): Kinds {
+  const [ill, die] = (['ill', 'die'] as const).map((chance) => tableOf(numbers, chance, band, gender, true));
+  const factors = [...new Set([...ill.parts, ...die.parts].map((p) => p.factor))];
+  const parts = factors.map((f) => [ill, die].map((t) => t.parts.find((p) => p.factor === f)));
+  const all = ill.education.flatMap((of, e) =>
+    parts.reduce<Kinds['all']>((kinds, [i, d]) => {
+      const { factor, shares, levels } = (i ?? d)!;
+      // So rare that it changes no average, and somebody like them can still be looked up.
+      return kinds.flatMap((k) => levels.flatMap((_, l) => (factor === 'education' && l !== e ? [] : [{ levels: [...k.levels, l], share: k.share * Math.max(HARDLY, shares[e][l]), ill: k.ill * (i?.risks[l] ?? 1), die: k.die * (d?.risks[l] ?? 1) }])));
+    }, [{ levels: [], share: Math.max(HARDLY, of), ill: 1 / ill.average, die: 1 / die.average }]),
+  );
+  return { factors, all };
+}
+
+/** Kept for each set of numbers, by gender and then by age or age band. */
+type ByGender<T> = Record<Gender, T[]>;
+type Kept<T> = WeakMap<LifeNumbers, ByGender<T>>;
+function keptFor<T>(all: Kept<T>, numbers: LifeNumbers, gender: Gender, at: number, make: () => T): T {
+  let of = all.get(numbers);
+  if (!of) all.set(numbers, (of = { woman: [], man: [], other: [] }));
+  return (of[gender][at] ??= make());
+}
+const kindsKept: Kept<Kinds> = new WeakMap();
+const kindsFor = (numbers: LifeNumbers, { age, gender = 'other' }: Known) => keptFor(kindsKept, numbers, gender, bandOf(age), () => kindsOf(numbers, bandOf(age), gender));
+
+/**
+ * The share of a kind who are ill at an age at which a share `ill` of all are: 1 - e^(by x their factor). Their risk adds up over the years
+ * as everybody's does, times their factor, and `by` is such that over everybody it comes to the published share.
+ */
+function illnessBy({ all }: Kinds, ill: number): number {
+  if (ill <= 0) return 0;
+  if (ill >= 1) return -Infinity;
+  let by = Math.log(1 - ill);
+  for (let k = 0; k < 50; k++) {
+    let [over, slope] = [ill - 1, 0];
+    for (const p of all) {
+      const well = p.share * Math.exp(by * p.ill);
+      over += well;
+      slope += well * p.ill;
+    }
+    const step = over / slope;
+    by -= step;
+    if (Math.abs(step) < 1e-13) break;
+  }
+  return by;
+}
+const illKept: Kept<number> = new WeakMap();
+const illnessAt = (numbers: LifeNumbers, known: Known, ill: number) => keptFor(illKept, numbers, known.gender ?? 'other', known.age, () => illnessBy(kindsFor(numbers, known), ill));
+
+/** Whether no answer moves illness or dying at this age. */
+export const isPlain = (numbers: LifeNumbers, known: Known): boolean => tableFor(numbers, 'ill', known).neutral && tableFor(numbers, 'die', known).neutral;
+
+/** What `of` comes to on average over everybody of whom this is known. */
+function averageOf({ factors, all }: Kinds, known: Known, of: (kind: Kinds['all'][number]) => { weight: number; value: number }): number {
+  const places = factors.map((f) => (known[f] === undefined ? -1 : (FACTORS[f].levels as readonly string[]).indexOf(known[f])));
+  let [sum, weights] = [0, 0];
+  for (const kind of all) {
+    if (!places.every((l, k) => l < 0 || l === kind.levels[k])) continue;
+    const { weight, value } = of(kind);
+    sum += weight * value;
+    weights += weight;
+  }
+  return weights > 0 ? sum / weights : 0;
+}
+
+/** How likely someone of whom this is known has a long-lasting illness already, where a share `ill` of their age and gender does. The share has to be the one of these `numbers`. */
+export function illAlready(numbers: LifeNumbers, known: Known, ill: number): number {
+  if (tableFor(numbers, 'ill', known).neutral) return ill;
+  const by = illnessAt(numbers, known, ill);
+  return averageOf(kindsFor(numbers, known), known, (k) => ({ weight: k.share, value: 1 - Math.exp(by * k.ill) }));
+}
+
+/** Dying at one age: `scale` times the factors, and sure from `sure` on. `kept`: by what is known. */
+type Deaths = { scale: number; sure: number; kept: Map<string, number> };
+const deathsKept: Kept<Deaths> = new WeakMap();
+function deathsAt({ all }: Kinds, by: number, dying: Dying): Deaths {
+  const cells = all.flatMap((k) => {
+    const well = Math.exp(by * k.ill);
+    return [{ weight: k.share * well, risk: k.die }, { weight: k.share * (1 - well), risk: dying.times * k.die }];
+  }).sort((a, b) => b.risk - a.risk);
+  // Nobody dies more than surely: the others then carry the rest of the rate.
+  let [left, others, k] = [dying.all, cells.reduce((sum, c) => sum + c.weight * c.risk, 0), 0];
+  while (k < cells.length && left * cells[k].risk > others) {
+    left -= cells[k].weight;
+    others -= cells[k].weight * cells[k].risk;
+    k++;
+  }
+  return { scale: k < cells.length && others > 0 ? Math.max(0, left) / others : 0, sure: k > 0 ? cells[k - 1].risk : Infinity, kept: new Map() };
+}
+
+/**
+ * Dying within a year for someone of whom this is known. `ill`: whether they are, or undefined where nobody told: then it is as likely
+ * as with these answers. Being ill also says something about the answers that are not known. All of `dying` has to be of these `numbers`.
+ */
+export function dyingOf(numbers: LifeNumbers, known: Known, ill: boolean | undefined, dying: Dying): number {
+  const kinds = kindsFor(numbers, known);
+  const by = illnessAt(numbers, known, dying.ill);
+  const { scale, sure, kept } = keptFor(deathsKept, numbers, known.gender ?? 'other', known.age, () => deathsAt(kinds, by, dying));
+  let key = `${ill}`;
+  for (const f of kinds.factors) key += `,${known[f]}`;
+  let chance = kept.get(key);
+  if (chance === undefined) {
+    const of = (risk: number) => (risk >= sure ? 1 : scale * risk);
+    chance = averageOf(kinds, known, (k) => {
+      const sick = ill === undefined ? 1 - Math.exp(by * k.ill) : +ill;
+      const weight = ill === undefined ? k.share : k.share * (ill ? 1 - Math.exp(by * k.ill) : Math.exp(by * k.ill));
+      return { weight, value: sick * of(dying.times * k.die) + (1 - sick) * of(k.die) };
+    });
+    kept.set(key, chance);
+  }
+  return chance;
+}
+
 /** `what`: the level as "Why?" tells it. */
 export type FactorStep = { factor: Factor; what: string; times: number; ids: LifeNumberId[] };
 
@@ -254,21 +388,21 @@ export function factorSteps(numbers: LifeNumbers, chance: Chance, known: Known, 
     const times = before > 0 ? now / before : 1;
     before = now;
     const e = known.education === undefined ? [0, 1, 2] : [EDUCATIONS.indexOf(known.education)];
-    const { levels, given } = FACTORS[factor];
-    const groups = new Set(e.flatMap((x) => (factor === 'education' ? educationGroups(chance, bandOf(age)) : groupsOf(given, bandOf(age), gender, x))));
+    const { levels } = FACTORS[factor];
+    const groups = new Set(e.flatMap((x) => (factor === 'education' ? educationGroups(chance, bandOf(age)) : groupsOf(factor, bandOf(age), gender, x))));
     const others = levels.slice(1);
-    return [{ factor, what, times, ids: [...others.flatMap((l) => oddsIds(chance, factor, l, gender)), ...others.flatMap((l) => [...groups].map((g): ShareId => shareId(factor, l, g)))] }];
+    return [{ factor, what, times, ids: [...others.flatMap((l) => oddsIds(chance, factor, l, gender, bandOf(age))), ...others.flatMap((l) => [...groups].map((g): ShareId => shareId(factor, l, g)))] }];
   });
 }
 
 /* ---------------------------------------------------------------- for what a life remembers (engine/memory.ts) */
 
-/** The share of each level of a factor among people of whom this is known: what a life goes by while nobody knows better. Only age, gender and schooling count. */
+/** The share of each level of a factor among people of whom this is known: what a life goes by while nobody knows better. Only age, gender and schooling count. Of a child's marks the schooling is that of the homes, as in the chances of a child. */
 export function shareIn(numbers: LifeNumbers, factor: Factor, { age, gender = 'other', education, ofTwo }: Known): number[] {
   const band = bandOf(age);
-  const each = sharesOf(numbers, 'education', [AGE_GROUPS[band]]);
-  const hub = education !== undefined ? EDUCATIONS.map((e) => +(e === education)) : ofTwo === undefined ? each : higherOfTwo(each, ofTwo === true ? undefined : EDUCATIONS.indexOf(ofTwo));
-  const by = hub.map((_, e) => sharesOf(numbers, factor, groupsOf(FACTORS[factor].given, band, gender, e)));
+  const each = sharesOf(numbers, 'education', [ageGroup(age)]);
+  const hub = education !== undefined ? EDUCATIONS.map((e) => +(e === education)) : factor !== 'school' ? each : typeof ofTwo === 'string' ? higherOfTwo(each, EDUCATIONS.indexOf(ofTwo)) : atHome(numbers, each);
+  const by = hub.map((_, e) => sharesOf(numbers, factor, groupsOf(factor, band, gender, e)));
   return FACTORS[factor].levels.map((_, l) => hub.reduce((sum, share, e) => sum + share * by[e][l], 0));
 }
 

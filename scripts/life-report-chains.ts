@@ -3,7 +3,7 @@
  * chains of luck come to, beside real shares for Romania. It only counts: nothing here judges a result or changes a rule.
  */
 import { CHANCES, EDUCATIONS, type Chance, type Education } from '../src/life/factors';
-import { deathChance, deathRisks, dyingChance, finding, illShare, illnessChance, lossChance, separationChance, studyChance } from '../src/life/engine/chances';
+import { deathChance, dyingChance, dyingWith, finding, illShare, illnessChance, lossChance, separationChance, studyChance } from '../src/life/engine/chances';
 import { CHILD_GROWN, LAST, newRun, type Run, type State } from '../src/life/engine/state';
 import { step } from '../src/life/engine/step';
 import { start } from '../src/life/engine/view';
@@ -160,9 +160,7 @@ export function byChances(ctx: LifeContext, gender: 'woman' | 'man', education: 
   for (let age = 16; age < 30; age++) ill += (1 - ill) * chanceOf(ctx.numbers, 'ill', known(age), usual(age));
   let [alive, years, middleAged, middleIll] = [1, 0, 0, 0];
   for (let age = 30; age < 109 && alive > 1e-6; age++) {
-    const risks = deathRisks(run, gender, age);
-    const well = chanceOf(ctx.numbers, 'die', known(age), risks.well);
-    const sick = chanceOf(ctx.numbers, 'die', known(age), risks.ill);
+    const [well, sick] = [false, true].map((is) => dyingWith(run, known(age), is));
     if (age >= 45 && age < 65) {
       middleAged += alive;
       middleIll += alive * ill;

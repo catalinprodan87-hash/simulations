@@ -8,7 +8,7 @@ import { beginLife, clearSession, getSession, updateSession } from '../../src/li
 import type { Start } from '../../src/life/factors';
 import type { Character, Choices, Life, LifeContext, Person } from '../../src/life/types';
 import { STRONG } from './oddsNumbers';
-import { TEST_VALUES, drawnContext, oldTenure, testContext } from './testNumbers';
+import { drawnContext, oldTenure, testContext } from './testNumbers';
 
 const KEY = 'simulations.life.mini';
 const character: Character = {
@@ -289,6 +289,6 @@ it('MODEL is raised when the rules give other results', () => {
 });
 
 it('with odds that make no difference and nothing told, lives come out as with the rules of model 4', () => {
-  const old = Object.fromEntries(FUTURE_IDS.map((f) => [f, testContext(f, oldTenure(TEST_VALUES['act.raise.newJobRisk']))])) as Record<FutureId, LifeContext>;
+  const old = Object.fromEntries(FUTURE_IDS.map((f) => [f, testContext(f, oldTenure([1.5, 2, 2.8]))])) as Record<FutureId, LifeContext>;
   expect(printOf(old, [], false)).toBe('4015a6d4eadb090b');
 });

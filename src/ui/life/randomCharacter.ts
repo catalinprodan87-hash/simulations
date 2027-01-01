@@ -4,10 +4,9 @@
  * answers beyond the first questions (drawStart.ts) follow published shares.
  */
 import { MATTERS, WORK_KINDS } from '../../life/types';
-import { illShare } from '../../life/engine/chances';
 import { PLACE_IDS, SECTOR_PEOPLE } from '../../life/numbers';
 import type { Character, LifeContext, Tenure, Work } from '../../life/types';
-import { drawStart } from './drawStart';
+import { drawStart, illChance } from './drawStart';
 import { homePayRanges } from './places';
 import { MAX_AGE, MAX_CHILD_AGE, MIN_AGE, hasKind, paysForHome } from './questions';
 
@@ -75,7 +74,6 @@ export function randomCharacter(ctx: LifeContext, random: () => number = Math.ra
     const fits = (home === 'rent' ? RENTS : LOAN_PAYMENTS).map((at) => ranges[at]).filter((v) => v <= most);
     return fits.length ? pick(fits) : ranges[0];
   };
-  const ill = chance(illShare({ ctx, n: (id) => ctx.numbers[id].mid }, gender, age));
 
   const left = [...MATTERS];
   const matters = Array.from({ length: whole(2, 4) }, () => left.splice(whole(0, left.length - 1), 1)[0]);
@@ -93,8 +91,8 @@ export function randomCharacter(ctx: LifeContext, random: () => number = Math.ra
     place,
     home,
     ...(paysForHome(home) ? { homePay: amount() } : {}),
-    ill,
     savings: age < 25 ? pick([0, 0, 1000, 6000]) : pick([0, 1000, 6000, 20000, 55000, 120000]),
   };
-  return { ...person, start: drawStart(ctx, person, random), matters };
+  const start = drawStart(ctx, person, random);
+  return { ...person, ill: chance(illChance(ctx, person, start)), start, matters };
 }

@@ -51,8 +51,8 @@ class Shares {
     return [...this.rows].filter(([key, { is, expected, spread }]) => !but.some((b) => key.startsWith(b)) && Math.abs(is - expected) > errors * Math.sqrt(spread)).map(([key, { is, expected, cases }]) => `${key}: ${((100 * is) / cases).toFixed(2)}% of ${cases}, published ${((100 * expected) / cases).toFixed(2)}%`);
   }
   get(key: string) {
-    const { is, expected, cases } = this.rows.get(key)!;
-    return { is: (100 * is) / cases, published: (100 * expected) / cases };
+    const { is, expected, spread, cases } = this.rows.get(key)!;
+    return { is: (100 * is) / cases, published: (100 * expected) / cases, error: (100 * Math.sqrt(spread)) / cases };
   }
   get size() {
     return this.rows.size;
@@ -107,9 +107,14 @@ describe('the published shares', () => {
     const EDUCATION = ['high', 'middle', 'low'] as const;
     const shares = cohort(fits, false, (k) => ({ age: 36, start: { education: EDUCATION[k % 3] } }), (s) => `.${s.education}`);
     for (const e of EDUCATION) for (const y of [1, 5, 10, 14]) {
-      const { is, published } = shares.get(`mood.low.${e} ${y}`);
-      expect(Math.abs(is - published), `${e} ${y}: ${is} ${published}`).toBeLessThan(1.5);
+      const { is, published, error } = shares.get(`mood.low.${e} ${y}`);
+      expect(Math.abs(is - published), `${e} ${y}: ${is} ${published}`).toBeLessThan(3 * error);
     }
+    // And not by leaving them where they began: the same lives with odds of 1 come together.
+    const even = cohort(flatContext({ ...MEMORY, ...NO_CIRCUMSTANCES, 'odds.low.education.middle': 1, 'odds.low.education.low': 1 }), false, (k) => ({ age: 36, start: { education: EDUCATION[k % 3] } }), (s) => `.${s.education}`);
+    const apart = (of: Shares, y: number) => of.get(`mood.low.low ${y}`).is - of.get(`mood.low.high ${y}`).is;
+    expect(apart(shares, 14)).toBeGreaterThan(6);
+    expect(apart(even, 14)).toBeLessThan(4);
   });
 
   it('leave the separation rate of all couples where it is published', () => {

@@ -2,7 +2,8 @@
 import { FACTORS, shareId, type Factor, type ShareId } from '../../../src/life/factors';
 import type { Character, LifeContext } from '../../../src/life/types';
 import { higherOf } from '../../../src/life/engine/state';
-import { drawLevel, drawStart } from '../../../src/ui/life/drawStart';
+import { illNow, illShare } from '../../../src/life/engine/chances';
+import { drawLevel, drawStart, illChance } from '../../../src/ui/life/drawStart';
 import { randomCharacter } from '../../../src/ui/life/randomCharacter';
 import { START_OPTIONS } from '../../../src/ui/life/questions';
 import { realContext } from './realNumbers';
@@ -53,7 +54,7 @@ describe('the answers of someone made up', () => {
     expect(Math.abs(got - expected), `${what}: ${got} for ${expected}`).toBeLessThan(4 * Math.sqrt((expected * (1 - expected)) / list.length));
   };
 
-  it('have the shares of 20,000: education by age, the rest by education, gender or age', () => {
+  it('have the shares of 20,000: education by age, the rest by age, education or gender', () => {
     for (const edu of FACTORS.education.levels) {
       // She and her partner have work: theirs is the schooling of people with work. Those without make up the rest of everybody: 87.9% of this age have work.
       near(lives, (s) => s.education === edu, share('education', edu, '.35to54.working'), `education ${edu}`);
@@ -62,15 +63,17 @@ describe('the answers of someone made up', () => {
       expect(Math.abs(rest - share('education', edu, '.35to54'))).toBeGreaterThan(0.01);
       near(without, (s) => s.education === edu, rest, `education without work ${edu}`);
       const those = lives.filter((s) => s.education === edu);
-      for (const f of ['contract', 'sport', 'sleep', 'mood', 'lonely', 'childhood'] as const) {
+      for (const f of ['contract', 'sleep', 'mood', 'lonely', 'childhood'] as const) {
         for (const l of FACTORS[f].levels) near(those, (s) => s[f] === l, share(f, l, `.${edu}`), `${f} ${l} ${edu}`);
       }
-      for (const f of ['smoking', 'alcohol'] as const) for (const l of FACTORS[f].levels) near(those, (s) => s[f] === l, share(f, l, `.woman.${edu}`), `${f} ${l} ${edu}`);
+      for (const l of FACTORS.sport.levels) near(those, (s) => s.sport === l, share('sport', l, `.35to54.${edu}`), `sport ${l} ${edu}`);
+      for (const l of FACTORS.alcohol.levels) near(those, (s) => s.alcohol === l, share('alcohol', l, `.woman.${edu}`), `alcohol ${l} ${edu}`);
+      for (const l of FACTORS.smoking.levels) near(those, (s) => s.smoking === l, share('smoking', l, `.35to54.woman.${edu}`), `smoking ${l} ${edu}`);
       near(those, (s) => s.debts! > 0, share('debts', 'yes', `.${edu}`), `debts ${edu}`);
       near(lives.filter((s) => higherOf(s.education, s.partnerEducation) === edu), (s) => s.school![0] === 'badly', share('school', 'badly', `.${edu}`), `school, higher of the two ${edu}`);
       near(lives.filter((s) => s.partnerEducation === edu), (s) => s.partnerContract === 'self', share('contract', 'self', `.${edu}`), `partner ${edu}`);
     }
-    near(lives, (s) => s.married === 'no', share('married', 'no'), 'married');
+    near(lives, (s) => s.married === 'no', share('married', 'no', '.35to54'), 'married');
     near(lives, (s) => s.closeness === 'tense', share('closeness', 'tense') / (1 - share('closeness', 'break')), 'closeness');
   });
 
@@ -102,8 +105,32 @@ describe('the answers of someone made up', () => {
 
   it('count another gender as the average of women and men', () => {
     const of = (gender: Character['gender']) => Array.from({ length: N }, () => drawLevel(ctx, 'smoking', { gender, age: 40, education: 'high' }, random)).filter((l) => l === 'daily').length / N;
-    const middle = (share('smoking', 'daily', '.woman.high') + share('smoking', 'daily', '.man.high')) / 2;
+    const middle = (share('smoking', 'daily', '.35to54.woman.high') + share('smoking', 'daily', '.35to54.man.high')) / 2;
     expect(Math.abs(of('other') - middle)).toBeLessThan(0.015);
+  });
+
+  it('go with how ill someone is: more with little schooling, of all together as many as the years of the model give', () => {
+    const usual = (age: number, gender: Character['gender']) => illShare({ ctx: real, n: (id) => real.numbers[id].mid }, gender, age);
+    const old = { ...person, age: 60, gender: 'man', partnerAge: 62 } as const;
+    // Without work asked, schooling has the shares of everybody of the age.
+    const people = Array.from({ length: N }, () => {
+      const education = drawLevel(real, 'education', { gender: 'man', age: 60 }, random);
+      const start = { ...drawStart(real, old, random), education };
+      for (const f of ['smoking', 'alcohol', 'sport', 'sleep', 'mood', 'lonely', 'childhood'] as const) Object.assign(start, { [f]: drawLevel(real, f, { gender: 'man', age: 60, education }, random) });
+      start.debts = +(drawLevel(real, 'debts', { gender: 'man', age: 60, education }, random) === 'yes');
+      return { start, ill: illChance(real, old, start) };
+    });
+    const mean = (list: number[]) => list.reduce((a, b) => a + b, 0) / list.length;
+    expect(Math.abs(mean(people.map((p) => p.ill)) - usual(60, 'man'))).toBeLessThan(0.005);
+    const by = (education: string) => mean(people.filter((p) => p.start.education === education).map((p) => p.ill));
+    expect(by('low')).toBeGreaterThan(by('high') + 0.05);
+    // A partner's by theirs alone.
+    const partners = (education: string) => people.filter((p) => p.start.partnerEducation === education);
+    const sick = (education: string) => mean(partners(education).map((p) => +p.start.partnerIll!));
+    for (const education of ['high', 'middle', 'low'] as const) {
+      const expected = illNow({ ctx: real, n: (id) => real.numbers[id].mid }, { age: 62, education });
+      expect(Math.abs(sick(education) - expected), education).toBeLessThan(4 * Math.sqrt((expected * (1 - expected)) / partners(education).length));
+    }
   });
 
   it('stand in the character, with the real numbers too', () => {

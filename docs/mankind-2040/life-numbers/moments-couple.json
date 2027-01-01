@@ -1,6 +1,36 @@
 {
   "numbers": [
     {
+      "id": "share.married.no.under35",
+      "low": 21,
+      "mid": 31,
+      "high": 50,
+      "confidence": "speculative",
+      "source": "eurostat-census-couples-bucharest-2011",
+      "assumption": "a-life-odds-married",
+      "note": "Of people in a couple under 35. Bucharest, census of 2011: 21.4% (source eurostat-census-couples-bucharest-2011), the low value; times 1.45, as much as the quarter under 40 behind the separation rates is above the census."
+    },
+    {
+      "id": "share.married.no.35to54",
+      "low": 7,
+      "mid": 13,
+      "high": 30,
+      "confidence": "speculative",
+      "source": "eurostat-census-couples-bucharest-2011",
+      "assumption": "a-life-odds-married",
+      "note": "Of people in a couple of 35 to 54. Bucharest, census of 2011: 7.3% (source eurostat-census-couples-bucharest-2011), the low value; times 1.45 up to 39 and 1.98 from 40, as much as the numbers behind the separation rates are above the census."
+    },
+    {
+      "id": "share.married.no.55plus",
+      "low": 3.5,
+      "mid": 7,
+      "high": 17,
+      "confidence": "speculative",
+      "source": "eurostat-census-couples-bucharest-2011",
+      "assumption": "a-life-odds-married",
+      "note": "Of people in a couple of 55 and over. Bucharest, census of 2011: 3.5% (source eurostat-census-couples-bucharest-2011), the low value; times 1.98. Over all ages the three give 0.17 x 31 + 0.49 x 13 + 0.34 x 7 = 14%, the one share used before."
+    },
+    {
       "id": "share.closeness.break",
       "low": 1,
       "mid": 3,
@@ -896,17 +926,6 @@
   ],
   "assumptions": [
     {
-      "id": "a-life-placeholder",
-      "theme": "social-life",
-      "futures": [
-        "ai-boom",
-        "fractured",
-        "managed"
-      ],
-      "text": "A placeholder until the research is in.",
-      "reasoning": "Neutral: it changes nothing in a life."
-    },
-    {
       "id": "a-life-closeness-memory",
       "theme": "social-life",
       "futures": [
@@ -1026,38 +1045,6 @@
       ],
       "text": "An adult with less than about 25 euros a month left after the basic costs gives up most outings, hobbies and holidays. About 3 in 100 people with a degree, 15 with high school or a trade and 38 with at most ten classes are in that place.",
       "reasoning": "The line is the half of culture and holidays in the basket for a decent life that the basic costs of this model leave out [fes-basket-2026]. The shares come from another question, who says they cannot afford to spend a little on themselves, by schooling only through a wider measure of going without [eurostat-deprivation-education-ro]. The two need not pick out the same people. Someone who saves hard falls under the line by choice; the studies of low mood are about people who have no choice."
-    }
-  ],
-  "whenMarriedGoesByAge": [
-    {
-      "id": "share.married.no.under35",
-      "low": 21,
-      "mid": 31,
-      "high": 50,
-      "confidence": "speculative",
-      "source": "eurostat-census-couples-bucharest-2011",
-      "assumption": "a-life-odds-married",
-      "note": "Of people in a couple under 35. Bucharest, census of 2011: 21.4% (source eurostat-census-couples-bucharest-2011), the low value; times 1.45, as much as the quarter under 40 behind the separation rates is above the census."
-    },
-    {
-      "id": "share.married.no.35to54",
-      "low": 7,
-      "mid": 13,
-      "high": 30,
-      "confidence": "speculative",
-      "source": "eurostat-census-couples-bucharest-2011",
-      "assumption": "a-life-odds-married",
-      "note": "Of people in a couple of 35 to 54. Bucharest, census of 2011: 7.3% (source eurostat-census-couples-bucharest-2011), the low value; times 1.45 up to 39 and 1.98 from 40, as much as the numbers behind the separation rates are above the census."
-    },
-    {
-      "id": "share.married.no.55plus",
-      "low": 3.5,
-      "mid": 7,
-      "high": 17,
-      "confidence": "speculative",
-      "source": "eurostat-census-couples-bucharest-2011",
-      "assumption": "a-life-odds-married",
-      "note": "Of people in a couple of 55 and over. Bucharest, census of 2011: 3.5% (source eurostat-census-couples-bucharest-2011), the low value; times 1.98. Over all ages the three give 0.17 x 31 + 0.49 x 13 + 0.34 x 7 = 14%, the one share used before."
     }
   ]
 }

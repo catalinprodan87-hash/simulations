@@ -2,8 +2,8 @@
  * The answers beyond the first questions for someone made up, drawn from the published shares: education first, which the other shares
  * are given for, then each of the others by itself.
  */
-import { FACTORS, WORKING, shareId, type Factor, type LevelOf, type Start } from '../../life/factors';
-import { illShare } from '../../life/engine/chances';
+import { FACTORS, GROUPS, WORKING, ageGroup, groupsAt, shareId, type Factor, type LevelOf, type Start } from '../../life/factors';
+import { illNow } from '../../life/engine/chances';
 import { higherOf, usualPartnerAge } from '../../life/engine/state';
 import type { Character, LifeContext } from '../../life/types';
 import type { Education } from '../../life/factors';
@@ -12,8 +12,6 @@ import { START_OPTIONS, atSchool, isJob, mostYearsInJob, mostYearsTogether, part
 /** `working`: whether they have a job, where that is known: people with one have more schooling than all people of their age, the others less. */
 type Who = { gender: Character['gender']; age: number; education?: Education; working?: boolean };
 
-const AGES = ['.under35', '.35to54', '.55plus'] as const;
-const bandOf = (age: number) => (age < 35 ? 0 : age < 55 ? 1 : 2);
 /**
  * People with work of all people by age, from the same table as the shares of schooling: census of 2021 for Bucharest-Ilfov
  * (eurostat-census-education-2021), 20 to 34, 35 to 54, and 55 and over. It only serves to find the schooling of those without work.
@@ -21,31 +19,27 @@ const bandOf = (age: number) => (age < 35 ? 0 : age < 55 ? 1 : 2);
 const AT_WORK = [0.816, 0.879, 0.246] as const;
 /** A share among people with work, or among the others: what is left of everybody once those with work are taken out. */
 function schoolingShare(ctx: LifeContext, level: Education, age: number, working: boolean): number {
-  const band = bandOf(age);
-  const [everybody, atWork] = ['', WORKING].map((end) => ctx.numbers[shareId('education', level, `${AGES[band]}${end}`)].mid);
-  return working ? atWork : Math.max(0, (everybody - AT_WORK[band] * atWork) / (1 - AT_WORK[band]));
-}
-
-/** The groups of the numbers this person belongs to. For another gender the average of women and men counts. */
-function groupsOf(f: Factor, { gender, age, education = 'middle' }: Who): string[] {
-  switch (FACTORS[f].given) {
-    case 'none': return [''];
-    case 'age': return [AGES[bandOf(age)]];
-    case 'education': return [`.${education}`];
-    case 'genderEducation': return (gender === 'other' ? ['woman', 'man'] : [gender]).map((g) => `.${g}.${education}`);
-  }
+  const atWorkHere = AT_WORK[GROUPS.age.indexOf(ageGroup(age))];
+  const [everybody, atWork] = ['', WORKING].map((end) => ctx.numbers[shareId('education', level, `${ageGroup(age)}${end}`)].mid);
+  return working ? atWork : Math.max(0, (everybody - atWorkHere * atWork) / (1 - atWorkHere));
 }
 
 /** One level of a factor, as likely as its share. `possible`: levels this person cannot be in are left out. */
 export function drawLevel<F extends Factor>(ctx: LifeContext, f: F, who: Who, random: () => number, possible: (level: LevelOf<F>) => boolean = () => true): LevelOf<F> {
   const levels = FACTORS[f].levels as readonly LevelOf<F>[];
-  const groups = groupsOf(f, who);
+  const groups = groupsAt(FACTORS[f].given, { education: 'middle', ...who });
   const { working } = who;
   const others = levels.slice(1).map((l) => f === 'education' && working !== undefined ? schoolingShare(ctx, l as Education, who.age, working) : groups.reduce((sum, g) => sum + ctx.numbers[shareId(f, l, g)].mid, 0) / groups.length);
   const shares = [Math.max(0, 100 - others.reduce((a, b) => a + b, 0)), ...others].map((share, i) => (possible(levels[i]) ? share : 0));
   let at = random() * shares.reduce((a, b) => a + b, 0);
   const drawn = shares.findIndex((share) => (at -= share) < 0);
   return levels[drawn] ?? levels.find(possible)!;
+}
+
+/** How likely this person has a long-lasting illness, with the schooling and habits drawn for them. A debt drawn here stands for one they struggle with. */
+export function illChance(ctx: LifeContext, { gender, age }: Who, { education, smoking, alcohol, sport, sleep, mood, lonely, childhood, debts }: Start): number {
+  const known = { age, gender, education, smoking, alcohol, sport, sleep, mood, lonely, childhood, debts: debts ? 'yes' : 'no' } as const;
+  return illNow({ ctx, n: (id) => ctx.numbers[id].mid }, known);
 }
 
 /** From how many years to how many, for each level told in years. */
@@ -77,7 +71,8 @@ export function drawStart(ctx: LifeContext, person: Omit<Character, 'start' | 'm
     Object.assign(start, {
       partnerEducation: partner.education,
       ...(partnerMayWork(person) ? { partnerContract: draw('contract', partner) } : {}),
-      partnerIll: random() < illShare({ ctx, n }, 'other', partnerAge),
+      // Schooling goes with how long people stay well.
+      partnerIll: random() < illNow({ ctx, n }, { age: partnerAge, education: partner.education }),
       together: drawYears('together', mostYearsTogether({ age, partnerAge })),
       married: draw('married'),
       closeness: drawLevel(ctx, 'closeness', who, random, (l) => l !== 'break') === 'tense' ? 'tense' : 'close',

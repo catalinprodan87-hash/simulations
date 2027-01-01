@@ -1,16 +1,6 @@
 {
   "numbers": [
     {
-      "id": "share.married.no",
-      "low": 9,
-      "mid": 14,
-      "high": 25,
-      "confidence": "estimate",
-      "source": "eurostat-census-couples-bucharest-2011",
-      "assumption": "a-life-odds-married",
-      "note": "Of couples who live together. Bucharest, census of 2011: 9.1% of people in couples, 21.4% under 35, 7.3% at 35 to 54 and 3.5% from 55 (source eurostat-census-couples-bucharest-2011): the low value. The numbers for separation take a quarter under 40 and a tenth from 40; with 29% of people in a couple under 40 in 2021 (source eurostat-census-couples-education-2021): 0.29 x 25 + 0.71 x 10 = 14%. High: the census of 2021 found far more, but seems to mix the two up. By age the same gives 31% under 35 (21 to 50), 13% at 35 to 54 (7 to 30) and 7% from 55 (3.5 to 17); written out at the end of moments-couple.json."
-    },
-    {
       "id": "share.closeness.tense",
       "low": 6,
       "mid": 12,
@@ -530,7 +520,7 @@
         "managed"
       ],
       "text": "About one couple in seven in Bucharest lives together unmarried, and such couples part about 2.5 times as often as married ones of the same length and closeness.",
-      "reasoning": "The share is the one behind the yearly rates of parting in the life model, so that the rates and the split use the same people: a quarter under 40 and a tenth over 40. The census of 2011 found fewer [eurostat-census-couples-bucharest-2011]. By age it is about 31% under 35, 13% at 35 to 54 and 7% from 55; where one share is used at every age, it is too low for the young and too high for the old. Raw differences between countries run from 1.5 to 6 times [gonalons-pons-gangl-2021] [musick-michelmore-2018] [liefbroer-unions-2006]. Marrying is not taken to be the cause: people who marry differ, which is right for what someone brings along."
+      "reasoning": "The share is the one behind the yearly rates of parting in the life model, so that the rates and the split use the same people: a quarter under 40 and a tenth over 40. The census of 2011 found fewer [eurostat-census-couples-bucharest-2011]. By age it is about 31% under 35, 13% at 35 to 54 and 7% from 55: the census by age, raised as much as the numbers behind the rates of parting are above it. Raw differences between countries run from 1.5 to 6 times [gonalons-pons-gangl-2021] [musick-michelmore-2018] [liefbroer-unions-2006]. Marrying is not taken to be the cause: people who marry differ, which is right for what someone brings along."
     },
     {
       "id": "a-life-odds-closeness",
@@ -607,7 +597,7 @@
         "managed"
       ],
       "text": "Of children in Bucharest who do well at school about 87 in 100 go on to study, of those who do badly about 19. With the same results, a child of parents without a degree does so 0.55 to 0.8 times as often as one with a parent who has a degree.",
-      "reasoning": "The four numbers were set together, so that with the shares all children give the 65 in 100 of grown.study and no group goes above 100. The country’s own gap by parents is far larger, 85, 26 and 4 in 100 [eurostat-parents-education-2021], but it is about villages too, about degrees and not about starting, and school results are inside it. Studying after a post-secondary school is counted as studying. No follow-up of Romanian pupils by marks and parents was found."
+      "reasoning": "The four numbers were set together, so that with the shares all children give the 65 in 100 of grown.study and no group goes above 100. The country’s own gap by parents is far larger, 85, 26 and 4 in 100 [eurostat-parents-education-2021], but it is about villages too, about degrees and not about starting, and school results are inside it. Studying after a post-secondary school is counted as studying. No follow-up of Romanian pupils by marks and parents was found. Children with one parent and with two share one average: the schooling of the only parent, or the higher of two drawn apart from each other, by how many live with each (share.home.parted). So a child of one parent with a degree is as likely to study as one of two parents who both have one."
     }
   ]
 }
