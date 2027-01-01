@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { andIf, hundred, tryAction } from '../../src/life/engine';
+import { andIf, eachWay, hundred, tryAction, trySet } from '../../src/life/engine';
 import { createLivesClient } from '../../src/life/livesClient';
 import { answer, suggest, type Question } from '../../src/life/suggest';
 import type { AndIf, Life, LifeContext } from '../../src/life/types';
@@ -105,8 +105,8 @@ describe('asking', () => {
     const once = asked.length;
     await client.suggest('fractured', life, {}, 2027);
     await client.tryIn('fractured', { ...life }, {}, 2027, 'raise');
-    // A choice of this year or a later one is not part of the question.
-    await client.suggest('fractured', life, { 2027: 'raise', 2030: 'club' }, 2027);
+    // A choice of a later year is not part of the question.
+    await client.suggest('fractured', life, { 2030: 'club' }, 2027);
     // Nor is a plan for saving of a later year; one of this year is.
     await client.suggest('fractured', { ...life, plans: { 2030: 50 } }, {}, 2027);
     expect(asked).toHaveLength(once);
@@ -120,6 +120,37 @@ describe('asking', () => {
     await client.hundred('fractured', life.character);
     await client.hundred('fractured', { ...life.character });
     expect(asked).toHaveLength(once + 6);
+  });
+
+  it('asks beside what is chosen for the year, in its order, about one change, the whole set and each way', async () => {
+    const client = make();
+    await client.tryIn('fractured', life, {}, 2027, 'raise');
+    const { asked } = FakeWorker.made[0];
+    const beside = { 2027: ['check', 'save'], 2030: 'club' } as const;
+    const [one, set, each] = await Promise.all([client.tryIn('fractured', life, beside, 2027, 'raise'), client.trySet('fractured', life, beside, 2027), client.eachWay('fractured', life, beside, 2027, 'raise')]);
+    expect(asked.slice(1).map((q) => q.kind).sort()).toEqual(['eachWay', 'set', 'try']);
+    // Nothing of a later year is sent along.
+    for (const q of asked.slice(1)) expect(q).toMatchObject({ choices: { 2027: ['check', 'save'] } });
+    for (const q of asked) expect(JSON.stringify(q)).not.toContain('2030');
+    expect(one).toEqual(tryAction(life, ctx, beside, 2027, 'raise'));
+    expect(set).toEqual(trySet(life, ctx, beside, 2027));
+    expect(each).toEqual(eachWay(life, ctx, beside, 2027, 'raise'));
+    expect(asked).toHaveLength(4);
+    await Promise.all([client.tryIn('fractured', life, beside, 2027, 'raise'), client.trySet('fractured', life, beside, 2027), client.eachWay('fractured', life, beside, 2027, 'raise')]);
+    expect(asked).toHaveLength(4);
+    // "And if?" follows the life as it is so far, whatever is chosen for the year.
+    await client.andIf('fractured', life, {}, 2027, { event: 'ill', year: 2028 });
+    await client.andIf('fractured', life, beside, 2027, { event: 'ill', year: 2028 });
+    expect(asked).toHaveLength(5);
+  });
+
+  it('drops what was asked beside other changes of the year', async () => {
+    const client = make();
+    const before = client.suggest('fractured', life, {}, 2027);
+    await pause(0);
+    const now = client.suggest('fractured', life, { 2027: 'check' }, 2027);
+    expect(await settled(before)).toBe('waiting');
+    expect((await now).map((s) => s.id)).not.toContain('check');
   });
 
   it('remembers what follows from an event, by event, year, moment and life', async () => {

@@ -71,6 +71,30 @@ describe('a saved life', () => {
     for (const bad of [{ 2026: 40 }, { 2026: '50' }, { 2040: 50 }, { 2025: 50 }, 50]) expect(read((x) => (x.life.plans = bad)), JSON.stringify(bad)).toBe('broken');
   });
 
+  it('comes back with several changes a year, its answers and what is left out', () => {
+    const answers = { 2028: { argueMore: 'time' }, 2030: { 'marksFall/child1': 'lessons', 'marksFall/child2': 'talkSchool' } } as const;
+    const s = lived();
+    const own: Life = { ...life, answers, character: { ...character, leaveOut: ['drugs', 'bullying'] } };
+    saveLife('mini', { ...s, life: own, choices: { 2027: ['raise', 'check'], 2030: 'club' } });
+    expect(readSaved('mini')).toMatchObject({ life: own, choices: { 2027: ['raise', 'check'], 2030: 'club' } });
+    for (const bad of [['raise', 'raise'], [], ['raise', 'fly']]) expect(read((x) => (x.choices[2027] = bad)), JSON.stringify(bad)).toBe('broken');
+    for (const bad of [
+      { 2040: { argueMore: 'time' } }, { 2028: { argueMore: 'fly' } }, { 2028: { flies: 'time' } }, { 2028: { 'argueMore/child1': 'time' } }, { 2028: { marksFall: 'talkSchool' } }, { 2028: { 'marksFall/child0': 'talkSchool' } },
+      // An answer of another moment.
+      { 2028: { argueMore: 'talkSchool' } },
+    ])
+      expect(read((x) => (x.life.answers = bad)), JSON.stringify(bad)).toBe('broken');
+    for (const bad of [['drugs', 'drugs'], ['weather']]) expect(read((x) => (x.life.character.leaveOut = bad)), JSON.stringify(bad)).toBe('broken');
+  });
+
+  it('is not one whose start no answer could have given', () => {
+    // 34 years old, with a partner of 30: at most 18 years in a job, 16 together, and the highest debts the question has.
+    const most = { tenure: 18, together: 16, debts: 40_000 };
+    expect(read((x) => Object.assign(x.life.character, { partnerAge: 30, start: most }))).toMatchObject({ life: { character: { start: most } } });
+    for (const bad of [{ tenure: 19 }, { together: 17 }, { debts: 40_001 }])
+      expect(read((x) => Object.assign(x.life.character, { partnerAge: 30, start: bad })), JSON.stringify(bad)).toBe('broken');
+  });
+
   it('can be one in a drawn world, with a seed for that world where it is not that of the life', () => {
     const drawn = drawnContext({ 'world.drift': 0.8 });
     rememberNumbers('mini', { ...contexts, drawn });

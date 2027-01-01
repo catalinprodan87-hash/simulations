@@ -6,6 +6,7 @@
 import { z } from 'zod';
 import { FIRST_YEAR, FUTURE_IDS, LAST_YEAR } from '../data/years';
 import { START_LEVELS } from './factors';
+import { ANSWER_IDS, MOMENTS, TOPICS } from './moments';
 import { ACTION_IDS, PLACE_IDS } from './numbers';
 import { MAX_WISH } from './readWish';
 import type { LifeSession } from './session';
@@ -17,6 +18,9 @@ const money = z.number().nonnegative();
 const parentAge = z.union([z.number().int().min(0).max(130), z.literal('unknown')]);
 const level = <F extends keyof typeof START_LEVELS>(f: F) => z.enum(START_LEVELS[f]).optional();
 const years = z.number().int().min(0).max(80).optional();
+const once = (list: readonly unknown[]) => new Set(list).size === list.length;
+/** The most the question offers: "Over €30,000" is stored as this. */
+const MOST_DEBTS = 40_000;
 /** What the reader told about the start, each part only when they answered it. */
 const start = z.strictObject({
   education: level('education'),
@@ -34,11 +38,13 @@ const start = z.strictObject({
   sleep: level('sleep'),
   mood: level('mood'),
   lonely: level('lonely'),
-  debts: money.optional(),
+  debts: money.max(MOST_DEBTS).optional(),
   help: z.boolean().optional(),
   school: z.array(z.enum(START_LEVELS.school).nullable()).max(5).optional(),
   childhood: level('childhood'),
 });
+/** The youngest age for a first job, and for living with a partner, as the questions take them. */
+const [FIRST_JOB, FIRST_COUPLE] = [16, 14];
 const character = z.strictObject({
   gender: z.enum(GENDERS),
   age: z.number().int().min(18).max(90),
@@ -57,10 +63,21 @@ const character = z.strictObject({
   ill: z.boolean().optional(),
   matters: z.array(z.enum(MATTERS)).min(1).max(MAX_MATTERS),
   start: start.optional(),
-});
+  leaveOut: z.array(z.enum(TOPICS)).refine(once).optional(),
+}).refine(({ age, partnerAge = age, start: told = {} }) => (told.tenure ?? 0) <= Math.max(0, age - FIRST_JOB) && (told.together ?? 0) <= Math.max(0, Math.min(age, partnerAge) - FIRST_COUPLE));
 
 /** 2026 to 2039: the years in which something can be chosen or written. */
 const yearKey = z.string().regex(/^20(2[6-9]|3\d)$/);
+/** One change, or several in the order in which they were chosen. */
+const changes = z.union([z.enum(ACTION_IDS), z.array(z.enum(ACTION_IDS)).min(1).refine(once)]);
+/** What a decision is kept under, with the answers it has: "argueMore", and for a child "marksFall/child2". */
+const ASKED = new Map(MOMENTS.flatMap((m) => (m.asks ? [[m.id as string, { ofChild: m.about === 'child', answers: m.asks.answers.map((a) => a.id) }] as const] : [])));
+const answers = z.record(z.string(), z.enum(ANSWER_IDS)).refine((said) =>
+  Object.entries(said).every(([key, answer]) => {
+    const [, moment, child] = /^([a-zA-Z]+)(\/child[1-9]\d?)?$/.exec(key) ?? [];
+    const asked = ASKED.get(moment);
+    return asked !== undefined && asked.ofChild === (child !== undefined) && asked.answers.includes(answer);
+  }));
 const SavedSchema = z
   .strictObject({
     v: z.literal(1),
@@ -73,6 +90,8 @@ const SavedSchema = z
       character,
       /** Left out by whoever made none, and in lives saved before there were plans. */
       plans: z.record(yearKey, z.union([z.literal(SAVE_PLANS), z.literal('usual')])).optional(),
+      /** What the reader decided when a year asked; left out by whoever decided nothing, and in lives saved before release 6. */
+      answers: z.record(yearKey, answers).optional(),
       /** The luck of a drawn world, where it is not that of the seed. */
       world: z.string().min(1).max(100).optional(),
     }),
@@ -80,7 +99,7 @@ const SavedSchema = z
     future: z.enum([...FUTURE_IDS, 'drawn']),
     year: z.number().int().min(FIRST_YEAR).max(LAST_YEAR),
     stage: z.enum(['year', 'end']),
-    choices: z.record(yearKey, z.enum(ACTION_IDS)),
+    choices: z.record(yearKey, changes),
     notes: z.record(yearKey, z.string().max(MAX_WISH)),
     names: z.record(z.string().regex(/^(mother|father|(partner|child)[1-9]\d?)$/), z.string().max(24)),
   })

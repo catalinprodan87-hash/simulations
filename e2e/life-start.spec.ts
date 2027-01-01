@@ -11,6 +11,8 @@ const button = (page: Page, name: string | RegExp) => page.getByRole('button', {
 const title = (page: Page) => page.getByRole('heading', { level: 1 });
 const you = (page: Page) => page.getByRole('region', { name: 'This is you' });
 
+const LEAVE = 'Is there something you do not want in this life?';
+
 const FULL = {
   gender: 'woman', age: 41, work: 'office', pay: 1500, partner: true, partnerAge: 43, partnerPay: 1000, children: [5, 9, 15], parents: { mother: 68 }, place: 'titan', home: 'rent',
   homePay: 475, savings: 6000, ill: false, matters: ['money', 'family'],
@@ -65,7 +67,7 @@ test('320 px with text at double size: every screen fits', async ({ page }, info
   }
 });
 
-test('by keyboard, with everything skipped: the summary says so, one answer is changed there, and Back finds everything as it was', async ({ page }) => {
+test('by keyboard, with everything skipped: the summary says so, answers are changed there, and Back finds everything as it was', async ({ page }, info) => {
   test.setTimeout(60_000);
   const errors = watchErrors(page);
   await page.goto('./#/sim/mankind-2040');
@@ -88,6 +90,9 @@ test('by keyboard, with everything skipped: the summary says so, one answer is c
     await go(/^Skip this chapter/);
     for (const a of answers) await go(a);
   }
+  await expect(title(page)).toHaveText(LEAVE);
+  await expect(title(page)).toBeFocused();
+  await go(/^Nothing to leave out/);
   await expect(title(page)).toHaveText('What matters most to you?');
   await expect(title(page)).toBeFocused();
   await expect(you(page)).toContainText('Skipped, the average of people like you: smoking, alcohol, exercise, sleep, how often you felt happy, loneliness.');
@@ -99,6 +104,23 @@ test('by keyboard, with everything skipped: the summary says so, one answer is c
   await go(/^Every week/);
   await expect(title(page)).toHaveText('What matters most to you?');
   await expect(you(page)).toContainText('You exercise every week.');
+
+  // Nothing was left out; one thing is, after all, by Tab and Space.
+  await go(/^Nothing is left out of this life, change/);
+  await expect(title(page)).toHaveText(LEAVE);
+  for (let i = 0; i < 4; i++) await page.keyboard.press('Tab');
+  await expect(page.getByRole('checkbox', { name: 'A child who uses drugs' })).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(page.getByRole('checkbox', { name: 'A child who uses drugs' })).toBeChecked();
+  await expectTouchTargets(page);
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme });
+    await expectContrast(page);
+    await snapshot(page, info, `leave-ticked-${colorScheme}`);
+  }
+  await page.emulateMedia({ colorScheme: 'light' });
+  await go(/^Leave these out/);
+  await expect(you(page)).toContainText('Left out of this life: a child who uses drugs.');
 
   // The browser's Back leaves the game; coming back finds the same screen.
   await page.goBack();
@@ -139,14 +161,16 @@ test('a full run: every question answered, with nothing of it in the address, th
   taps += 2;
   await tap('Continue');
   await tap(START); await tap('Bad, there was often too little'); await tap('No');
+  await expect(title(page)).toHaveText(LEAVE);
+  await tap('Nothing to leave out');
   await expect(title(page)).toHaveText('What matters most to you?');
   await expect(you(page)).not.toContainText(/Skipped|Not said|Still to answer|undefined/);
   await snapshot(page, info, 'full');
   await tap('Money');
   await tap('Choose your future');
   seen.delete('Your 2040');
-  // Six pages of chapters, 32 questions and the last one.
-  expect([seen.size, taps]).toEqual([39, 44]);
+  // Six pages of chapters, 32 questions, what to leave out and the last one.
+  expect([seen.size, taps]).toEqual([40, 45]);
 
   expect(page.url()).toBe(address);
   expect(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie, JSON.stringify(history.state)])).toEqual([0, 0, '', expect.not.stringMatching(/smok|tense|draft/)]);

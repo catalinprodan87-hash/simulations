@@ -165,14 +165,17 @@ const PHRASES: Record<Exclude<ActionId, MoveId>, RegExp[]> = {
     /\b(?:izolatie termica|izolatia (?:casei|apartamentului|blocului)|termoizol\w*|anvelop\w*|reabilitare termica)\b/,
   ],
   marry: [
-    /\b(?:get|getting|be) married\b(?! life)/,
-    /\bmarry (?:my|him|her|them|each other)\b/,
-    /\b(?:ma casatoresc|ne casatorim|sa ne casatorim|sa ma casatoresc|facem nunta|sa facem nunta)\b/,
+    /(?:^|\b(?:i|we|to|lets|will|should|and) )(?:get|getting|be) married\b(?! life)/,
+    /\bmarry (?:my (?:partner|girlfriend|boyfriend|fiancee?)|him|her|them|each other)\b/,
+    /^(?:(?:i|we) (?:want to |will |would like to |plan to )?)?marry$/,
+    /\b(?:ma marit|ma insor|sa ma marit|sa ma insor|ma casatoresc|ne casatorim|sa ne casatorim|sa ma casatoresc|facem nunta|sa facem nunta)\b/,
   ],
   separate: [
-    /\b(?:get|getting) (?:a )?divorced?\b/,
-    /\b(?:divorce|leave|break up with|split up with|separate from) (?:my )?(?:husband|wife|partner|boyfriend|girlfriend)\b/,
-    /\b(?:divortez|divortam|ma despart|ne despartim|sa divortez|sa divortam|sa ma despart|sa ne despartim)\b/,
+    /(?:^|\b(?:i|we|to|lets|will|should|and) )(?:get|getting) (?:a )?divorced?\b/,
+    /\b(?:want|file for|filing for) (?:a )?divorce\b/,
+    /\b(?:divorce|leave|break up with|split up with|separate from) (?:my )?(?:husband|wife|partner|boyfriend|girlfriend)\b(?! (?:alone|at|in|to|a|the|some|with)\b)/,
+    /^(?:(?:i|we) (?:want to |will |would like to |plan to )?)?(?:separate|divorce|split up|break up)$/,
+    /\b(?:divortez|divortam|ma separ|ne separam|ma despart|ne despartim|sa divortez|sa divortam|sa ma despart|sa ne despartim)\b/,
   ],
   child: [
     word('(?:have|want|having|make|making|try for|trying for) (?:a|an|another|one more|our first|our second|a first|a second|a third|more) (?:baby|child|kid|kids|children)', END),

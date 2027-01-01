@@ -38,7 +38,7 @@ describe('the 100 lives after some years', () => {
           for (const n of [0, 1, 2, 3, 4, 50, 99]) {
             const { run, state } = aheadOf(life, ctx, choices, year, n);
             expect(whyNot(run, state, o.id)?.text, `${future} o${k} ${year} ${o.id} life ${n}`).toBeUndefined();
-            expect(step(run, state, o.id, undefined)?.result, o.id).not.toBe('notPossible');
+            expect(step(run, state, o.id, undefined)[0].result, o.id).not.toBe('notPossible');
           }
         }
       }
