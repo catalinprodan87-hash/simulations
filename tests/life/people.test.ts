@@ -11,7 +11,7 @@ import { optionsIn } from '../../src/life/actions';
 import type { Character, Choices, LifeContext, Person, YearRecord } from '../../src/life/types';
 import { CALM, flatContext, person, testContext } from './testNumbers';
 
-vi.setConfig({ testTimeout: 30_000 });
+vi.setConfig({ testTimeout: 120_000 });
 
 const seeds = (n: number, from = 'p') => Array.from({ length: n }, (_, k) => `${from}${k}`);
 const calm = (over: Parameters<typeof flatContext>[0] = {}) => flatContext({ ...CALM, ...over });

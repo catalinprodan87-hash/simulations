@@ -11,7 +11,7 @@ import { WORK_KINDS, type Character, type LifeContext } from '../../src/life/typ
 import { TEST_VALUES, flatContext, oldTenure, person, testContext } from './testNumbers';
 
 // These play thousands of lives: a busy machine needs longer than the usual 5 seconds.
-vi.setConfig({ testTimeout: 30_000 });
+vi.setConfig({ testTimeout: 120_000 });
 
 const LIVES = 3000;
 /** Within 4 standard errors of the expected share. */

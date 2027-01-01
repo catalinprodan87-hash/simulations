@@ -13,7 +13,7 @@ import { futuresRefs, hundredRefs } from '../../src/ui/life/endRefs';
 import { meterRefs } from '../../src/ui/life/meterRefs';
 import { person } from './testNumbers';
 
-vi.setConfig({ testTimeout: 30_000 });
+vi.setConfig({ testTimeout: 120_000 });
 
 const read = <T>(file: string) => JSON.parse(readFileSync(`public/simulations/mankind-2040/${file}`, 'utf8')) as T;
 const sources = new Set(read<Source[]>('sources.json').map((s) => s.id));

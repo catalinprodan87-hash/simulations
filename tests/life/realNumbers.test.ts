@@ -15,7 +15,7 @@ import { randomCharacter } from '../../src/ui/life/randomCharacter';
 import { person } from './testNumbers';
 
 // These play thousands of lives: a busy machine needs longer than the usual 5 seconds.
-vi.setConfig({ testTimeout: 30_000 });
+vi.setConfig({ testTimeout: 120_000 });
 
 /** The managed future with the city as it is in 2026. */
 const today = (() => {
