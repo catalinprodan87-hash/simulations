@@ -46,7 +46,7 @@ describe('100 lives each way', () => {
     const r = of(rows, 'you', 'own your home')!;
     expect(r.without).toBeGreaterThan(r.with);
     expect(r.of).toBe(lives);
-    expect(r.refs).toEqual(['ordinary.buy'].map((id) => expect.objectContaining({ id })));
+    expect(r.refs).toEqual([{ number: 'ordinary.buy' }]);
   });
 
   it('leaves out what no life knows yet, and work after retirement', () => {
