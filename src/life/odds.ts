@@ -351,8 +351,10 @@ export function dyingOf(numbers: LifeNumbers, known: Known, ill: boolean | undef
 /** `what`: the level as "Why?" tells it. */
 export type FactorStep = { factor: Factor; what: string; times: number; ids: LifeNumberId[] };
 
+/** The chances of a child, behind which stands the schooling of the parents. */
+const OF_PARENTS: ReadonlySet<Chance> = new Set(['study', 'marksDown', 'skip', 'bully', 'quit', 'teenParent']);
 const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen'];
-/** The schooling behind going on to study is that of the parents. */
+/** That schooling in words. */
 function parentsTold({ education, ofTwo }: Known): string | undefined {
   const { names } = FACTORS.education;
   if (education === undefined) return ofTwo === undefined || ofTwo === true ? undefined : `a parent with ${names[ofTwo]}`;
@@ -360,7 +362,7 @@ function parentsTold({ education, ofTwo }: Known): string | undefined {
 }
 /** What is known of a factor in words, or nothing. */
 function toldOf(chance: Chance, factor: Factor, known: Known): string | undefined {
-  if (chance === 'study' && factor === 'education') return parentsTold(known);
+  if (factor === 'education' && OF_PARENTS.has(chance)) return parentsTold(known);
   const names = FACTORS[factor].names as Record<string, string>;
   const level = known[factor];
   if (level !== undefined) return names[level];
@@ -392,3 +394,23 @@ export function factorSteps(numbers: LifeNumbers, chance: Chance, known: Known, 
     return [{ factor, what, times, ids: [...others.flatMap((l) => oddsIds(chance, factor, l, gender, bandOf(age))), ...others.flatMap((l) => [...groups].map((g): ShareId => shareId(factor, l, g)))] }];
   });
 }
+
+/* ---------------------------------------------------------------- for what a life remembers (engine/memory.ts) */
+
+/** The share of each level of a factor among people of whom this is known: what a life goes by while nobody knows better. Only age, gender and schooling count. Of a child's marks the schooling is that of the homes, as in the chances of a child. */
+export function shareIn(numbers: LifeNumbers, factor: Factor, { age, gender = 'other', education, ofTwo }: Known): number[] {
+  const band = bandOf(age);
+  const each = sharesOf(numbers, 'education', [ageGroup(age)]);
+  const hub = education !== undefined ? EDUCATIONS.map((e) => +(e === education)) : factor !== 'school' ? each : typeof ofTwo === 'string' ? higherOfTwo(each, EDUCATIONS.indexOf(ofTwo)) : atHome(numbers, each);
+  const by = hub.map((_, e) => sharesOf(numbers, factor, groupsOf(factor, band, gender, e)));
+  return FACTORS[factor].levels.map((_, l) => hub.reduce((sum, share, e) => sum + share * by[e][l], 0));
+}
+
+/** The kinds of people behind a chance: how common each is, its factor, and its place in the levels of every factor of the chance, in their order. */
+export function kindsIn(numbers: LifeNumbers, chance: Chance, known: Known): readonly { share: number; factor: number; levels: readonly number[] }[] {
+  const table = tableFor(numbers, chance, known);
+  return table.neutral ? [{ share: 1, factor: 1, levels: [] }] : (table.people ??= peopleOf(table));
+}
+
+/** The largest factor anyone can have: luck beyond it needs no calculation. */
+export const mostOf = (numbers: LifeNumbers, chance: Chance, known: Known): number => tableFor(numbers, chance, known).most;

@@ -145,11 +145,11 @@ describe('what a child costs', () => {
     const at = (age: number) => years[age - 4];
     expect(texts(at(6))).toEqual(['Your child reaches the age of school, and your costs go up by about €60 a month.']);
     expect(at(6).events[0].refs).toEqual([{ number: 'cost.adult' }, { number: 'cost.child0to5' }, { number: 'cost.child6to14' }]);
-    expect(texts(at(15))).toEqual(['Your child reaches the age of high school, and your costs go up by about €60 a month.']);
+    expect(texts(at(15))).toEqual(['Your child reaches the age of high school, and your costs go up by about €60 a month.', 'Your child sits the exam after eight classes and has to choose a high school.']);
     expect(at(15).view.money.living - at(14).view.money.living).toBeCloseTo(60, 8);
     // Two of the same age at once, and less where it gets cheaper.
     expect(texts(live({ age: 38, pay: 2500, children: [5, 5] }, ctx, {}, 2027)[1])).toEqual(['Your children reach the age of school, and your costs go up by about €120 a month.']);
-    expect(texts(live({ age: 38, pay: 2500, children: [14, 9] }, calm({ 'cost.adult': 400, 'cost.child6to14': 40, 'cost.child15to18': 30 }), {}, 2027)[1])).toEqual(['One of your children reaches the age of high school, and your costs go down by about €40 a month.']);
+    expect(texts(live({ age: 38, pay: 2500, children: [14, 9] }, calm({ 'cost.adult': 400, 'cost.child6to14': 40, 'cost.child15to18': 30 }), {}, 2027)[1])).toEqual(['One of your children reaches the age of high school, and your costs go down by about €40 a month.', 'Your child of 15 sits the exam after eight classes and has to choose a high school.']);
     // Under €5, and at 18, where the cost stays the same, there is nothing to say.
     expect(texts(live({ age: 38, pay: 2500, children: [5] }, calm({ 'cost.adult': 400, 'cost.child0to5': 40, 'cost.child6to14': 41 }), {}, 2027)[1])).toEqual(['Your child reaches the age of school.']);
     expect(texts(live({ age: 45, pay: 2500, children: [17] }, calm(AGES), {}, 2027)[1]).join()).toMatch(/^Your child turns 18, and you have about \d+ more free hours a week, because no hours of care are counted from that age on\.$/);

@@ -154,6 +154,12 @@ function grownCost(run: Run, s: State, g: Grown): number {
   return run.n('cost.adult') * by * (by >= 0 ? lessBy(run, s) : 1);
 }
 
+/** What a baby of their child adds while the two live with the reader: as much as a child of their own at that age. */
+const babyCost = (run: Run, s: State, k: Kid | Grown) => (babyHere(s, k) ? kidCost(run, s, s.i - k.baby!.born) : 0);
+/** They have a baby, and both live with the reader. */
+export const babyHere = (s: State, k: Kid | Grown): boolean => k.baby?.home === true && ('lives' in k ? k.lives === 'withYou' : s.kids.includes(k));
+const smallBaby = (s: State) => (k: Kid | Grown) => babyHere(s, k) && s.i - k.baby!.born < 7;
+
 /** What a child who studies in a home of their own costs. */
 const studyAway = (run: Run) => run.n('cost.adult') * share(run, 'grown.studyCostAway');
 
@@ -165,7 +171,7 @@ export function childCost(run: Run, s: State, m: Money, child: Kid | Grown): num
   const grown = 'lives' in child ? child : undefined;
   const home = grown ? (grown.lives === 'withYou' ? grownCost(run, s, grown) : 0) : s.kids.includes(child) ? kidCost(run, s, child.age) : 0;
   const owed = child.owed && !(grown && ownAbroad(grown)) ? (m.living - m.basics - m.study - m.help) / owedNow(s) : 0;
-  return home + owed + (grown && studiesAway(grown) ? studyAway(run) : 0);
+  return home + babyCost(run, s, child) + owed + (grown && studiesAway(grown) ? studyAway(run) : 0);
 }
 
 export const careHoursId = (works: boolean) => (works ? 'act.care.hoursJob' : 'act.care.hoursNoJob');
@@ -206,9 +212,9 @@ export function moneyOf(run: Run, s: State, i: number): Money {
   const adults = withParents ? run.n('cost.withParents') * (s.partner ? 2 : 1) : run.n('cost.adult') * (1 + (s.partner ? share(run, 'cost.secondAdult') : 0));
   const less = lessBy(run, s);
   let [children, study] = [0, 0];
-  for (const k of s.kids) children += kidCost(run, s, k.age);
+  for (const k of s.kids) children += kidCost(run, s, k.age) + babyCost(run, s, k);
   for (const g of s.grown) {
-    if (g.lives === 'withYou') children += grownCost(run, s, g);
+    if (g.lives === 'withYou') children += grownCost(run, s, g) + babyCost(run, s, g);
     else if (studiesAway(g)) study += studyAway(run);
   }
   const basics = adults * less + children;
@@ -426,10 +432,12 @@ export function freeHours(run: Run, s: State, i: number, asIfWorking = false): n
   }
   if (s.side) busy += n('act.side.hours');
   if (helped(s, 'you') > 0) busy += careHours(run, s.status === 'working' || asIfWorking);
-  if (s.kids.length > 0) {
-    const care = byGender(g, n('child.hoursWoman'), n('child.hoursMan'));
-    if (s.kids.some((k) => k.age < 7)) busy += care;
-    else if (s.kids.some((k) => k.age < 18)) busy += care * share(run, 'child.olderShare');
+  const care = byGender(g, n('child.hoursWoman'), n('child.hoursMan'));
+  if (s.kids.some((k) => k.age < 7)) busy += care;
+  // Our assumption: the care of a grandchild is shared, half and half, with its young parent.
+  else if (s.kids.some(smallBaby(s)) || s.grown.some(smallBaby(s))) busy += care / 2;
+  else if (s.kids.length > 0) {
+    if (s.kids.some((k) => k.age < 18)) busy += care * share(run, 'child.olderShare');
   }
   return Math.max(0, 168 - busy);
 }

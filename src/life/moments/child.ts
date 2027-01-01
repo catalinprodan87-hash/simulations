@@ -1,7 +1,7 @@
 import type { Answer, Moment } from './types';
 
-const letBe: Answer = { id: 'letBe', title: 'Let it be', what: 'You do nothing about it for now.' };
-const time: Answer = { id: 'time', title: 'Spend more time together', what: 'You keep time in the week for your child.', hours: 'answer.time.hours' };
+const letBe: Answer = { id: 'letBe', title: 'Let it be', what: 'You say what you think about it and change nothing else for now.' };
+const time: Answer = { id: 'time', title: 'Talk more and spend more time together', what: 'You talk with your child about it and keep time in the week for the two of you.', hours: 'answer.time.hours' };
 const limits: Answer = { id: 'limits', title: 'Set limits', what: 'You agree when to be home, with whom and what follows when that is not kept.' };
 const talkSchool: Answer = { id: 'talkSchool', title: 'Talk to the school', what: 'You go to the teachers and the school counsellor and stay in touch with them.', hours: 'answer.school.hours' };
 const changeSchool: Answer = { id: 'changeSchool', title: 'Change the school', what: 'Your child goes to another school in the city.' };
@@ -13,7 +13,7 @@ export const CHILD: readonly Moment[] = [
   {
     id: 'marksFall', about: 'child', ages: AT_SCHOOL,
     how: { kind: 'begins', remembers: 'school', level: 'badly', ends: 'ends.marks', chance: 'marksDown' },
-    says: "{child}'s marks at school go down.",
+    says: '{child} gets worse marks at school than before.',
     asks: {
       question: 'What do you do?', factor: 'forMarks',
       answers: [letBe, { ...time, title: 'Help with school yourself', what: 'You sit down with your child and the school work every week.' }, { id: 'lessons', title: 'Pay for private lessons', what: 'A teacher helps your child every week during the school year.', cost: 'answer.lessons.cost', paid: 'monthly' }, { ...talkSchool, title: 'Talk to the teachers' }],
@@ -22,7 +22,7 @@ export const CHILD: readonly Moment[] = [
   {
     id: 'marksRise', about: 'child', ages: AT_SCHOOL,
     how: { kind: 'ends', remembers: 'school', level: 'badly', ends: 'ends.marks', chance: 'marksUp' },
-    says: "{child}'s marks at school get better.",
+    says: '{child} gets better marks at school than before.',
   },
   {
     id: 'newFriends', about: 'child', ages: [6, 18],

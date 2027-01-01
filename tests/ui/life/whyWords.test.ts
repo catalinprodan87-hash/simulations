@@ -85,7 +85,9 @@ describe('over many real lives', () => {
       const { counts: [a, b] } = countsOf(w.usual, w.chance);
       const shown = told.groups.flatMap((g) => g.steps).reduce((p, s) => p * Number(timesOf(s.times)), told.rest ? Number(timesOf(told.rest.times)) : 1);
       expect(Math.abs((a * shown) / b - 1), `${at}: ${all} ${shown}`).toBeLessThan(0.2);
-      if (told.all && !told.all.includes('the same')) expect(Math.abs(shown / Number(/together: ([\d.]+)/.exec(told.all)![1]) - 1), at).toBeLessThan(0.04);
+      // A low mood goes by nine circumstances: then the rounding of all of them together may come to more.
+      const rounding = told.groups.flatMap((g) => g.steps).reduce((sum, { times: t }) => sum + (t >= 10 ? 0.5 : t >= 2 ? 0.05 : 0.005) / t, 0);
+      if (told.all && !told.all.includes('the same')) expect(Math.abs(shown / Number(/together: ([\d.]+)/.exec(told.all)![1]) - 1), at).toBeLessThan(Math.max(0.04, rounding));
     };
     for (let k = 0; k < 150; k++) {
       const life = { character: anyone(`w${k}`), seed: `w${k}` };

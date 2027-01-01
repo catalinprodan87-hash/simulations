@@ -276,7 +276,7 @@ describe('what a life learns', () => {
     const unknown = { partnerEducation: undefined, partnerContract: undefined, partnerJobYears: null, partnerHealthTold: false, married: undefined, closeness: undefined };
     expect(s).toMatchObject({ partner: false, partnerIll: false, coupleYears: null, ...unknown });
     for (let i = 0; i < 3 && !s.partner; i++) step(run, s, undefined, undefined);
-    expect(s).toMatchObject({ partner: true, partnerIll: false, coupleYears: 0, ...unknown });
+    expect(s).toMatchObject({ partner: true, partnerIll: false, coupleYears: 0, ...unknown, married: 'no' });
     step(run, s, undefined, undefined);
     expect(s.coupleYears).toBe(1);
   });

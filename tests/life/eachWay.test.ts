@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { LARGE, eachWay, hundred, trySet, tryAction } from '../../src/life/engine';
 import type { Choices, EachRow, Life } from '../../src/life/types';
+import { MEMORY } from './memoryNumbers';
 import { contexts } from './randomLives';
 import { person, testContext } from './testNumbers';
 
@@ -46,6 +47,20 @@ describe('100 lives each way', () => {
     const old = eachWay({ ...life, character: person({ age: 70, work: 'retired', partner: true, partnerAge: 70, parents: {}, children: [] }) }, ctx, {}, 2026, 'abroad');
     expect(of(old.rows, 'you', 'have work')).toBeUndefined();
     expect(of(old.rows, 'partner1', 'has work')).toBeUndefined();
+  });
+
+  it('counts moods, arguments, marks and leaving school once lives know them, and nothing of what was left out', () => {
+    const much = testContext('managed', MEMORY);
+    const { rows, lives } = eachWay(life, much, {}, 2026, 'separate');
+    for (const [who, text] of [['you', 'You feel low'], ['partner1', 'You two often argue'], ['child1', 'does badly at school'], ['child1', 'leaves school']] as const) {
+      const r = of(rows, who, text)!;
+      expect(r.without, text).toBeGreaterThan(0);
+      expect(r.without, text).toBeLessThan(lives);
+    }
+    // Whoever has parted argues with nobody, and feels low more often, by the test numbers.
+    expect(of(rows, 'partner1', 'You two often argue')!.with).toBe(0);
+    expect(of(rows, 'you', 'You feel low')!.with).toBeGreaterThan(of(rows, 'you', 'You feel low')!.without);
+    expect(of(eachWay({ ...life, character: { ...character, leaveOut: ['lowMood'] } }, much, {}, 2026, 'separate').rows, 'you', 'You feel low')).toBeUndefined();
   });
 
   it('shows no difference for a change that is not possible', () => {

@@ -48,7 +48,7 @@ function lived(life: Life, ctx: LifeContext, choices: Choices, year: Year, force
     const events: LifeEvent[] = [];
     const [action, ...also] = step(run, s, chosenIn(choices, yearOf(s.i)), events);
     holdPlan(life, s);
-    out.push({ view: viewOf(run, s), events, ...(s.flow ? { flow: s.flow } : {}), ...(action ? { action } : {}), ...(also.length > 0 ? { also } : {}) });
+    out.push({ view: viewOf(run, s), events, ...(s.flow ? { flow: s.flow } : {}), ...(action ? { action } : {}), ...(also.length > 0 ? { also } : {}), ...(s.asks.length > 0 ? { asks: [...s.asks] } : {}) });
   }
   return out;
 }

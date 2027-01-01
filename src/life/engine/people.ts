@@ -5,11 +5,12 @@
 import type { ActionId, LifeNumberId } from '../numbers';
 import type { PersonId, Why } from '../types';
 import { quantile } from '../luck';
+import { saying } from '../moments';
 import { eur, numbers } from '../words';
-import { abroadId, deathIds, helpNowId, needStarts, parentDyingChance, studyChance } from './chances';
-import { careHoursId, childCostId, freeHours, kidCost, moneyOf, type Money } from './money';
+import { abroadId, deathIds, helpNowId, leftBy, needStarts, parentDyingChance, studyChance } from './chances';
+import { babyHere, careHoursId, childCostId, freeHours, kidCost, moneyOf, type Money } from './money';
 import { CHILD_GROWN, PARENTS, STAGES, STUDY_PAID_UNTIL, billShown, childrenAtHome, homeWasParents, ownAbroad, paidFor, studiesAway, toHelp, type Grown, type Kid, type Parent, type Parents, type Run, type Say, type State, type Which } from './state';
-import { because, newTrail, together, type Trail } from './why';
+import { because, newTrail, together, unsureOf, type Trail } from './why';
 
 /* ---------------------------------------------------------------- children */
 
@@ -25,23 +26,38 @@ function luckKey(n: number, what: 'StudyYears' | 'Work' | 'Study' | 'HomeCost' |
  * Work or not, for a grown child who does not study. Each child has one luck for life, so nobody goes in and out of work by the year. Who
  * has ended their studies has work as often as people of 25 to 29, at any age.
  */
-const workOrNot = (run: Run, age: number, studied: boolean, luck: number) => (luck < run.n(workId(age, studied)) / 100 ? 'working' : 'out');
+export const workOrNot = (run: Run, g: Worker) => ((g.left?.luck ?? g.luck!) < workShare(run, g) ? 'working' : 'out');
+type Worker = Pick<Kid, 'age' | 'left'> & Partial<Pick<Grown, 'studied' | 'luck' | 'stayed'>>;
+/**
+ * The share who have work. Who left school without finishing it has a share of their own, which from 25 on moves as that of the others does.
+ * They are part of everybody too, so whoever was seen to stay at school has work a little more often than everybody.
+ */
+function workShare(run: Run, { age, studied = false, left, stayed = 0 }: Worker): number {
+  const all = run.n(workId(age, studied)) / 100;
+  if (!left && (stayed === 0 || run.n('moment.quits') === 0)) return all;
+  const young = run.n('grown.work19to24') / 100;
+  const ofLeft = young > 0 ? ((run.n('grown.workLeft') / 100) * all) / young : all;
+  // Measured at 19 to 24. Before that our assumption: none at 15, as a contract is legal from 16 on, and from there evenly up to it at 19.
+  if (left) return ofLeft * Math.max(0, Math.min(1, (age - 15) / (CHILD_GROWN - 15)));
+  const share = Math.min(0.5, leftBy(run, stayed) / (age < 25 && !studied ? Math.max(0.01, 1 - run.n('grown.study') / 100) : 1));
+  return Math.min(1, (all - share * ofLeft) / (1 - share));
+}
 const workId = (age: number, studied: boolean): LifeNumberId => (age < 25 && !studied ? 'grown.work19to24' : 'grown.work25to29');
 
 /**
  * What a child of 19 or over does. Studies last whole years; a child who was already older in 2026 studies when they went on to it at 19
- * and those years are not over. `study`: how likely it was that they went on to it.
+ * and those years are not over. `study`: how likely it was that they went on to it. `stayed`: see `Grown`.
  */
-export function grownUp(run: Run, kid: Kid, i: number, lives: Grown['lives'], study: number): Grown {
+export function grownUp(run: Run, kid: Kid, i: number, lives: Grown['lives'], study: number, stayed = 0): Grown {
   const { d, ctx } = run;
   const until = CHILD_GROWN + Math.max(1, Math.round(quantile(ctx.numbers['grown.studyYears'], d(luckKey(kid.n, 'StudyYears'), i))));
   const luck = d(luckKey(kid.n, 'Work'), i);
   const goes = d(luckKey(kid.n, 'Study'), i) < study;
   const studied = goes && kid.age >= until;
-  const does = goes && !studied ? 'student' : workOrNot(run, kid.age, studied, luck);
+  const does = goes && !studied ? 'student' : workOrNot(run, { age: kid.age, left: kid.left, studied, luck, stayed });
   const paid = does === 'student';
   const adds = quantile(ctx.numbers['grown.homeCost'], d(luckKey(kid.n, 'HomeCost'), i)) / 100;
-  return { ...kid, ex: paid ? kid.ex : 0, owed: paid && kid.owed, lives, until, studied, luck, adds, does, other: lives === 'otherParent', assumed: false };
+  return { ...kid, ex: paid ? kid.ex : 0, owed: paid && kid.owed, lives, until, studied, luck, adds, does, other: lives === 'otherParent', assumed: false, stayed };
 }
 
 const COST_IDS = { student: 'grown.studyCost', working: 'grown.homeCost', out: 'cost.secondAdult' } as const;
@@ -73,6 +89,7 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
   if (s.kids.length + s.away.length + s.grown.length === 0) return;
   const older = <T extends Kid>(k: T): T => ({ ...k, age: k.age + 1 });
   const freeBefore = say ? freeHours(run, s, s.i) : 0;
+  const babies = say ? [...s.kids, ...s.grown].filter((k) => babyHere(s, k)).map((k) => k.n) : [];
   s.kids = s.kids.map(older);
   s.away = s.away.map(older);
   s.grown = s.grown.map(older);
@@ -134,7 +151,7 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
     const age = g.age - 1;
     const maintained = (g.owed || g.ex > 0) && !ownAbroad(g) ? MAINTENANCE : [];
     if (g.does === 'student' && g.age >= g.until) {
-      const next: Grown = { ...g, does: workOrNot(run, g.age, true, g.luck), studied: true, ex: 0, owed: false, assumed: false };
+      const next: Grown = { ...g, does: workOrNot(run, { ...g, studied: true }), studied: true, ex: 0, owed: false, assumed: false };
       tell(next.does === 'working' ? 'childWorks' : 'childGrown', g, next.does === 'working' ? ['ends their studies and starts work', 'end their studies and start work'] : ['ends their studies and has no paid work', 'end their studies and have no paid work'], () => ['grown.studyYears', workId(g.age, true), ...maintained, ...costIds(g), ...costIds(next)], () => swap(next));
       g = next;
     } else if (g.does === 'student' && !paidFor(g) && (g.owed || g.ex > 0)) {
@@ -142,7 +159,7 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
       if (ownAbroad(g)) swap(next);
       else tell('childStudies', g, [all === 1 ? `still studies at ${STUDY_PAID_UNTIL}` : 'still studies', 'still study'], () => MAINTENANCE, () => swap(next), ', and maintenance for them ends');
       g = next;
-    } else if (g.does !== 'student' && workOrNot(run, g.age, g.studied, g.luck) !== g.does) {
+    } else if (g.does !== 'student' && workOrNot(run, g) !== g.does) {
       // The share who have work is another one from 25 on.
       const next: Grown = { ...g, does: g.does === 'out' ? 'working' : 'out', assumed: false };
       tell(next.does === 'working' ? 'childWorks' : 'childGrown', g, next.does === 'working' ? ['finds work', 'find work'] : ['no longer has paid work', 'no longer have paid work'], () => [workId(g.age, g.studied), ...costIds(g), ...costIds(next)], () => swap(next));
@@ -167,13 +184,18 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
   }
 
   for (const k of young) {
-    if (k.age < CHILD_GROWN) continue;
+    if (k.age < CHILD_GROWN) {
+      if (k.left && workOrNot(run, k) === 'working' && workOrNot(run, { ...k, age: k.age - 1 }) === 'out') tell('childWorks', k, ['starts work', 'start work'], () => ['grown.workLeft'], () => undefined);
+      continue;
+    }
     const withYou = s.kids.includes(k);
     const trail = say && newTrail();
     // The education of its parents counts, wherever they live now: the higher of the two.
-    const study = studyChance(run, { own: s.education, other: k.theirs, two: k.two }, k.school, trail);
-    const next = grownUp(run, k, i, withYou ? 'withYou' : 'otherParent', study);
-    const [kind, does, id] = (
+    // The years from 15 to 18 that were lived here. Whoever left school does not go on to study.
+    const stayed = k.left ? 0 : Math.min(CHILD_GROWN - 15, s.i - 1);
+    const study = k.left ? 0 : studyChance(run, { own: s.education, other: k.theirs, two: k.two }, k.school, trail, { track: k.track, unsure: unsureOf('study', k.beliefs), baby: k.baby !== undefined || k.expects, stayed, schoolLived: k.schoolLived });
+    const next = grownUp(run, k, i, withYou ? 'withYou' : 'otherParent', study, stayed);
+    const [kind, does, id] = k.left ? (next.does === 'working' ? (['childWorks', ['is grown up now and has work', 'are grown up now and have work'], 'grown.workLeft'] as const) : (['childGrown', ['is grown up now and has no paid work', 'are grown up now and have no paid work'], 'grown.workLeft'] as const)) : (
       { student: ['childStudies', ['goes on to study', 'go on to study'], 'grown.study'], working: ['childWorks', ['starts work', 'start work'], workId(k.age, false)], out: ['childGrown', ['neither studies nor has paid work', 'neither study nor have paid work'], workId(k.age, false)] } as const
     )[next.does];
     const old: LifeNumberId[] = [...(withYou ? (['cost.child15to18'] as const) : []), ...(k.owed || k.ex > 0 ? MAINTENANCE : [])];
@@ -185,6 +207,43 @@ export function growUp(run: Run, s: State, i: number, say: Say | undefined) {
   }
   const ages = [...s.kids, ...s.away, ...s.grown].map((k) => k.age);
   for (const step of steps) say!(step.kind, false, stepText(step, all, ages.filter((a) => a === step.age).length), numbers(...step.refs), step.children.map((n): PersonId => `child${n}`), together(step.whys, `${step.children.length} children of ${step.age} in Bucharest, all of whom go on to study`));
+  if (say) tellBabies(run, s, babies, say);
+}
+
+/** The children of the reader's children: a birth, and what a grandchild in the reader's home changes as it grows or moves out. `before`: whose baby lived here when the year began. */
+function tellBabies(run: Run, s: State, before: readonly number[], say: Say) {
+  const all = [...s.kids, ...s.away, ...s.grown];
+  const parents = all.filter((k) => k.baby);
+  if (parents.length === 0) return;
+  const names = all.map((k) => ({ id: `child${k.n}`, role: 'child', age: k.age }));
+  const tell = (text: string, refs: LifeNumberId[], of: readonly Kid[]) => say('schoolStage', false, saying(text, names, `child${of[0].n}`), numbers(...refs), of.map((k): PersonId => `child${k.n}`));
+  /** The free hours that are more, or fewer, than if these babies were as given. */
+  const hours = (of: readonly Kid[], baby: (k: Kid) => Kid['baby']) => {
+    const as = <T extends Kid>(k: T): T => (of.includes(k) ? { ...k, baby: baby(k) } : k);
+    return Math.round(freeHours(run, s, s.i) - freeHours(run, { ...s, kids: s.kids.map(as), grown: s.grown.map(as) }, s.i));
+  };
+  const inHours = (by: number) => (Math.abs(by) < 1 ? '' : `you have about ${Math.abs(by)} ${by > 0 ? 'more' : 'fewer'} free ${Math.abs(by) === 1 ? 'hour' : 'hours'} a week`);
+  const inCosts = (by: number) => (Math.abs(by) < 5 ? '' : `your costs go ${by > 0 ? 'up' : 'down'} by about ${eur(by)} a month`);
+  const both = (...parts: string[]) => parts.filter(Boolean).join(', and ');
+  for (const k of parents) {
+    if (k.baby!.born !== s.i) continue;
+    const here = babyHere(s, k);
+    const changes = here ? both(inCosts(kidCost(run, s, 0)), inHours(hours([k], () => undefined))) : '';
+    tell(`{child} has a baby. ${here ? `Both live with you${changes && `: ${changes}`}` : 'The young parents and the other family look after it'}.`, here ? ['cost.adult', childCostId(0), 'child.hoursWoman', 'child.hoursMan'] : ['moment.teenParent'], [k]);
+  }
+  for (const age of [6, 7]) {
+    const now = parents.filter((k) => babyHere(s, k) && s.i - k.baby!.born === age);
+    if (now.length === 0) continue;
+    const changes = age === 6 ? inCosts(now.length * (kidCost(run, s, 6) - kidCost(run, s, 5))) : inHours(hours(now, (k) => ({ ...k.baby!, born: k.baby!.born + 1 })));
+    const whose = now.length === 1 ? 'Your grandchild' : `${HOW_MANY[now.length] ?? now.length} of your grandchildren`;
+    if (changes) tell(`${whose} ${now.length === 1 ? 'turns' : 'turn'} ${age}, and ${changes}.`, age === 6 ? ['cost.adult', childCostId(5), childCostId(6)] : ['child.hoursWoman', 'child.hoursMan'], now);
+  }
+  for (const k of s.grown) {
+    if (!before.includes(k.n) || babyHere(s, k)) continue;
+    const stayed = { ...s, grown: s.grown.map((g) => (g === k ? { ...g, lives: 'withYou' as const } : g)) };
+    const changes = inHours(Math.round(freeHours(run, s, s.i) - freeHours(run, stayed, s.i)));
+    if (changes) tell(`The baby of {child} moves out too, and ${changes}.`, ['child.hoursWoman', 'child.hoursMan'], [k]);
+  }
 }
 
 /* ---------------------------------------------------------------- parents */

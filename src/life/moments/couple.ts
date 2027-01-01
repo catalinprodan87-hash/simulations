@@ -17,6 +17,7 @@ export const COUPLE: readonly Moment[] = [
     id: 'getOnAgain', about: 'couple',
     how: { kind: 'ends', remembers: 'closeness', level: 'tense', ends: 'ends.tense', chance: 'mend' },
     says: 'You and {partner} argue less and get on well again.',
+    saysFrom: { break: 'You and {partner} no longer speak of separating, but you still argue often.' },
   },
   {
     id: 'talkOfBreak', about: 'couple',

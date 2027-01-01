@@ -3,6 +3,7 @@
  * only rounded, in a way that leaves them fitting each other: usual, steps and the chance they lead to.
  */
 import type { Odds } from '../../life/engine';
+import { momentOf, type MomentId } from '../../life/moments';
 import type { EventKind, LifeEvent, Ref, Why, WhyStep } from '../../life/types';
 
 export type WhyAbout = {
@@ -39,10 +40,23 @@ const OF_EVENTS: Partial<Record<EventKind, WhyAbout>> = {
   parentNeedsHelp: { what: 'starting to need help every day', like: 'people like them', per: 'in a year' },
   partnerDied: { ...DIE, like: THEM, partner: true },
 };
+/** Of the moments: `MomentId` by `MomentId`, so that a new one cannot go without words. */
+const OF_MOMENTS: Record<MomentId, string> = {
+  argueMore: 'beginning to argue often', getOnAgain: 'getting on better again', talkOfBreak: 'beginning to talk about separating', someoneInterested: 'someone else showing interest',
+  partnerMetSomeone: 'a partner meeting someone else', outsideEnds: 'it ending with someone else', wedding: 'speaking of getting married',
+  marksFall: 'marks going down', marksRise: 'marks getting better', newFriends: 'making new friends', firstLove: 'being in love for the first time',
+  skipsSchool: 'beginning to skip school', backAtSchool: 'going to school again', badCompany: 'getting into bad company', leavesCompany: 'leaving bad company',
+  growsDistant: 'beginning to tell a parent less', closeAgain: 'talking with a parent again', bullied: 'beginning to be bullied', bullyingEnds: 'bullying coming to an end',
+  usesDrugs: 'beginning to use drugs', stopsDrugs: 'using no drugs any more', wantsToQuit: 'wanting to leave school', quitsSchool: 'leaving school after wanting to',
+  staysAtSchool: 'staying at school after wanting to leave', whichSchool: 'choosing a high school', teenParent: 'becoming a parent before 20',
+  feelLow: 'beginning to feel low', feelBetter: 'feeling better again',
+};
+const LIKE = { you: YOU, couple: 'couples like you', child: 'children like yours' } as const;
 const OF_ODDS: Record<Odds['id'], WhyAbout> = { loseJob: LOSE, findJob: FIND, ill: ILL, separate: SEPARATE, partnerLosesJob: of(LOSE, THEM) };
 
 export const aboutOdds = (id: Odds['id']): WhyAbout => OF_ODDS[id];
-export function aboutEvent({ kind, who = [] }: Pick<LifeEvent, 'kind' | 'who'>): WhyAbout {
+export function aboutEvent({ kind, who = [], moment }: Pick<LifeEvent, 'kind' | 'who' | 'moment'>): WhyAbout {
+  if (kind === 'moment' && moment) return { what: OF_MOMENTS[moment], like: LIKE[momentOf(moment).about], per: 'in a year' };
   const parent = who.length === 1 && (who[0] === 'mother' || who[0] === 'father') ? `people like your ${who[0]}` : undefined;
   if (kind === 'parentDied') return { ...DIE, like: parent ?? 'people like your parents' };
   const about = OF_EVENTS[kind] ?? { what: 'this', like: YOU };
