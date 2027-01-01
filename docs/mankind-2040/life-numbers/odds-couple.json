@@ -1,6 +1,16 @@
 {
   "numbers": [
     {
+      "id": "couple.sameSchooling",
+      "low": 50,
+      "mid": 65,
+      "high": 80,
+      "confidence": "estimate",
+      "source": "edupedu-marriages-schooling-2018",
+      "assumption": "a-life-couple-schooling",
+      "note": "The part of couples who have the same of our three levels of schooling for being alike; the others find each other as if by lot, and some of them have the same by chance. Marriages in Romania in 2018 from the national institute of statistics (source edupedu-marriages-schooling-2018): both a bachelor's degree over 16,500, both high school over 34,000, she a degree and he high school over 6,500, he a degree and she high school 3,300. So 84% of these had the same, where 54% would by chance: (84 - 54) / (100 - 54) = 65%. Trade schools, master's degrees and little schooling are not in it, as the whole table could not be read. Check, for the whole country: in 20% of homes with children no parent has more than ten classes, average 2020 to 2025 (source eurostat-children-parents-education-ro), and about 20% of people of 35 to 44 have no more; by lot it would be 7% of homes, with 65% it is 15%, with all couples alike 20%. People with little schooling have more children, which is part of the rest. Low and high: a judgement. Read in a search extract, not at the source: (source edupedu-marriages-schooling-2018)."
+    },
+    {
       "id": "share.closeness.tense",
       "low": 6,
       "mid": 12,
@@ -508,9 +518,34 @@
       "publisher": "OECD",
       "year": 2018,
       "url": "https://www.oecd.org/en/publications/equity-in-education_9789264073234-en.html"
+    },
+    {
+      "id": "edupedu-marriages-schooling-2018",
+      "title": "Education in the marriages of 2018: the schooling of brides and grooms and who married whom (in Romanian)",
+      "publisher": "Edupedu, from the National Institute of Statistics",
+      "year": 2019,
+      "url": "https://www.edupedu.ro/educatia-in-casatoriile-din-2018-nivelul-de-studii-al-mirilor-si-cine-cu-cine-s-a-casatorit/"
+    },
+    {
+      "id": "eurostat-children-parents-education-ro",
+      "title": "Children under 18 by educational attainment level of their parents: Romania (ilc_lvps25)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvps25/default/table"
     }
   ],
   "assumptions": [
+    {
+      "id": "a-life-couple-schooling",
+      "theme": "social-life",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "In 65 of 100 couples both have the same schooling because they are alike. The other 35 are as mixed as if drawn by lot, so some of them have the same too.",
+      "reasoning": "From who married whom in Romania in 2018 [edupedu-marriages-schooling-2018], where only the marriages between people with a degree and with high school could be read, in a search extract. One number for all three levels: in most countries couples are most alike at the top and at the bottom, which is left out. Couples in Bucharest are taken to be as alike as in the country, and those who live together unmarried as those who marry. It counts for the homes of children, for people made up, and for what the game expects of a partner whose schooling nobody told."
+    },
     {
       "id": "a-life-odds-married",
       "theme": "social-life",
@@ -597,7 +632,7 @@
         "managed"
       ],
       "text": "Of children in Bucharest who do well at school about 87 in 100 go on to study, of those who do badly about 19. With the same results, a child of parents without a degree does so 0.55 to 0.8 times as often as one with a parent who has a degree.",
-      "reasoning": "The four numbers were set together, so that with the shares all children give the 65 in 100 of grown.study and no group goes above 100. The country’s own gap by parents is far larger, 85, 26 and 4 in 100 [eurostat-parents-education-2021], but it is about villages too, about degrees and not about starting, and school results are inside it. Studying after a post-secondary school is counted as studying. No follow-up of Romanian pupils by marks and parents was found. Children with one parent and with two share one average: the schooling of the only parent, or the higher of two drawn apart from each other, by how many live with each (share.home.parted). So a child of one parent with a degree is as likely to study as one of two parents who both have one."
+      "reasoning": "The four numbers were set together, so that with the shares all children give the 65 in 100 of grown.study and no group goes above 100. The country’s own gap by parents is far larger, 85, 26 and 4 in 100 [eurostat-parents-education-2021], but it is about villages too, about degrees and not about starting, and school results are inside it. Studying after a post-secondary school is counted as studying. No follow-up of Romanian pupils by marks and parents was found. Children with one parent and with two share one average: the schooling of the only parent, or the higher of two, who are as often alike as couples are (couple.sameSchooling), by how many live with each (share.home.parted). So a child of one parent with a degree is as likely to study as one of two parents who both have one."
     }
   ]
 }

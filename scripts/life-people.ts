@@ -7,7 +7,7 @@
  */
 import { deathChance, illShare } from '../src/life/engine/chances';
 import { drawStart, illChance, type Schooling } from '../src/ui/life/drawStart';
-import { kindAt, payFor, pensionFor, schoolingAt, schoolingShares } from '../src/ui/life/drawWork';
+import { kindAt, partnerPlace, payFor, pensionFor, schoolingAt, schoolingShares } from '../src/ui/life/drawWork';
 import { randomCharacter } from '../src/ui/life/randomCharacter';
 import { newRun, type Run } from '../src/life/engine/state';
 import { luck, quantile } from '../src/life/luck';
@@ -104,7 +104,7 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
   );
   const total = cells.reduce((sum, c) => sum + c.weight, 0);
   const leftOut = 1 - total / cells.reduce((sum, c) => sum + c.all, 0);
-  const keys = ['partner', 'work', 'kind', 'pay', 'partnerWork', 'partnerKind', 'partnerPay', 'home', 'loan', 'saved', 'children', 'parents', 'matters', 'place', 'schooling', 'partnerSchooling', 'partnerGap', 'mother', 'father', 'motherAge', 'fatherGap'] as const;
+  const keys = ['partner', 'work', 'kind', 'pay', 'partnerWork', 'partnerKind', 'partnerPay', 'home', 'loan', 'saved', 'children', 'parents', 'matters', 'place', 'schooling', 'sameSchooling', 'partnerSchooling', 'partnerGap', 'mother', 'father', 'motherAge', 'fatherGap'] as const;
   const traits = Object.fromEntries(keys.map((k) => [k, spread(k, count)])) as Record<(typeof keys)[number], number[]>;
   const sectors = PLACE_IDS.reduce((sum, p) => sum + SECTOR_PEOPLE[p], 0);
   const placeAt = (u: number): PlaceId => {
@@ -146,7 +146,7 @@ export function cityPeople(numbers: LifeNumbers, count = 300): { people: Charact
     const other: Sex = sex === 'man' ? 'woman' : 'man';
     const partnerAge = Math.max(18, Math.min(100, age + (sex === 'woman' ? 1 : -1) * around(u('partnerGap'), numbers['partner.olderMan'].mid, SPREAD.couple)));
     const theirs = 100 * u('partnerWork') < EMPLOYED[other][band(partnerAge)];
-    const them = { age: partnerAge, gender: other, education: schoolingAt(schoolingShares(numbers, partnerAge, theirs), u('partnerSchooling')) };
+    const them = { age: partnerAge, gender: other, education: schoolingAt(schoolingShares(numbers, partnerAge, theirs), partnerPlace(numbers, u('schooling'), u('sameSchooling'), u('partnerSchooling'))) };
     const partnerPay = !partner ? 0 : theirs ? payFor(numbers, kindAt(numbers, them, u('partnerKind')), them, u('partnerPay')) : partnerAge >= 55 ? pensionFor(numbers, them, u('partnerPay')) : 0;
     schooling.push({ education: who.education, ...(partner ? { partnerEducation: them.education } : {}) });
 

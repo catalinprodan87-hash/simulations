@@ -54,6 +54,10 @@ describe('each chance has its factor, once', () => {
     const of = (chance: Parameters<typeof factorOf>[1], known: Partial<Known>) => factorOf(numbers, chance, { age: 36, ...known });
     expect(times(({ run, s }) => partnerLossChance(run, s), { partnerEducation: 'low', partnerContract: 'temporary', education: 'high', contract: 'self', tenure: 9 }, couple)).toBeCloseTo(of('loseJob', { education: 'low', contract: 'temporary' }), 9);
     expect(times(({ run, s }) => partnerIllnessChance(run, s), { partnerEducation: 'low', education: 'high', smoking: 'daily' }, couple)).toBeCloseTo(of('ill', { education: 'low' }), 9);
+    // Where nobody told theirs, the reader's says something about it.
+    expect(times(({ run, s }) => partnerIllnessChance(run, s), { education: 'low', smoking: 'daily' }, couple)).toBeCloseTo(of('ill', { livesWith: 'low' }), 9);
+    expect(of('ill', { livesWith: 'low' })).toBeGreaterThan(1.02);
+    expect(of('ill', { livesWith: 'low' })).toBeLessThan(of('ill', { education: 'low' }));
     const dies = times(({ run, s }) => partnerDyingChance(run, s), { partnerEducation: 'high', smoking: 'daily' }, couple);
     expect(dies).toBe(times(({ run, s }) => partnerDyingChance(run, s), { partnerEducation: 'high' }, couple));
     // A little lower than by schooling alone: with a degree they are also less often ill (oddsDying.test.ts).

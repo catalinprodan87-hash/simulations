@@ -5,6 +5,7 @@
  */
 import type { LifeNumber } from '../../data/schema';
 import { EDUCATIONS, GROUPS, WORKING, ageGroup, shareId, type Education } from '../../life/factors';
+import { alikeIn } from '../../life/odds';
 import { normal, quantile, shareBelow } from '../../life/luck';
 import { WORK_KINDS, type Gender, type LifeNumbers, type WorkKind } from '../../life/types';
 
@@ -74,6 +75,12 @@ function together(numbers: LifeNumbers, age: number): Record<WorkKind, number[]>
 
 /** The level at place u (0 to 1) of these shares. */
 export const schoolingAt = (shares: readonly number[], u: number): Education => EDUCATIONS[shares.findIndex((_, e) => u < shares.slice(0, e + 1).reduce((a, b) => a + b, 0))] ?? 'middle';
+
+/**
+ * The place (0 to 1) of a partner in the schooling of their age: some couples are alike and share one place, the others are drawn apart
+ * (`couple.sameSchooling`). Both keep the shares of their own age and work. `same`: the luck of being alike.
+ */
+export const partnerPlace = (numbers: LifeNumbers, own: number, same: number, apart: number): number => (same < alikeIn(numbers) ? own : apart);
 
 /** The kind of work at place u (0 to 1) among people of this age and schooling. */
 export function kindAt(numbers: LifeNumbers, { age, education }: { age: number; education: Education }, u: number): WorkKind {

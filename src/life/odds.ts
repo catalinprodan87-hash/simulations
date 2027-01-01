@@ -19,8 +19,9 @@ export type Levels = { [F in Factor]?: LevelOf<F> };
  * `ofTwo`, for the chances of a child: there are two parents, of whom the higher schooling counts. `true` where both told theirs or
  * neither did: "education" is then the higher one. A level: that of the one parent who told, while the other's is not known.
  * Left out: one parent, and "education" is theirs.
+ * `livesWith`, for the chances of a partner of whom no schooling was told: that of the one they live with. Couples are often alike, so it says something about theirs.
  */
-export type Known = Levels & { age: number; gender?: Gender; atLeast?: number; ofTwo?: true | Education };
+export type Known = Levels & { age: number; gender?: Gender; atLeast?: number; ofTwo?: true | Education; livesWith?: Education };
 
 /** The ages at which a table is another one: those of the shares, and from `OLD` on. Each is told by its first year. */
 const BANDS = [0, 35, 55, OLD] as const;
@@ -44,8 +45,8 @@ const placeOf = ({ factor, levels, years }: Part, known: Known): number => {
   if (level !== undefined) return levels.indexOf(level);
   return years > 0 && known.atLeast ? ALL_LEFT - Math.min(years, known.atLeast) : ALL_LEFT;
 };
-/** `education`: the hub, the share of each schooling; `each` that of one person, where the hub is that of the parents of a child. `most`: the largest factor anyone can have. `people`: every kind of person, made only where a chance would pass its limit. */
-type Table = { each: number[]; education: number[]; parts: Part[]; average: number; most: number; neutral: boolean; kept: number[]; people?: Kind[]; tie?: Tie };
+/** `education`: the hub, the share of each schooling; `each` that of one person, where the hub is that of the parents of a child. `alike`: see `ofOther`. `most`: the largest factor anyone can have. `people`: every kind of person, made only where a chance would pass its limit. */
+type Table = { each: number[]; alike: number; education: number[]; parts: Part[]; average: number; most: number; neutral: boolean; kept: number[]; people?: Kind[]; tie?: Tie };
 /** Two parts that go together, `parts[a]` and `parts[b]`: how many times as common each pair of their levels is as it would be if neither said anything about the other. */
 type Tie = { a: number; b: number; times: number[][] };
 /** A combination of levels: how common it is, and its factor. */
@@ -77,14 +78,16 @@ function sharesOf(numbers: LifeNumbers, factor: Factor, groups: string[]): numbe
   return all.map((v) => v / total);
 }
 
-/**
- * The higher schooling of two people, where each has these shares. The two are drawn apart from each other, as everywhere in the game
- * ("Surprise me", drawStart.ts); real couples resemble each other more. `one`: the place of what one of them has, where it is known.
- */
-function higherOfTwo(shares: readonly number[], one?: number): number[] {
-  const from = (e: number) => shares.slice(e).reduce((a, b) => a + b, 0);
+/** The part (0 to 1) of all couples who have the same schooling for being alike; the others are drawn apart from each other, and some of them have the same by chance. */
+export const alikeIn = (numbers: LifeNumbers): number => (numbers['couple.sameSchooling']?.mid ?? 0) / 100;
+/** The schooling of the other one of a couple, where one has `one` (its place) and each has these shares. Over all couples both keep their shares. */
+const ofOther = (shares: readonly number[], alike: number, one: number): number[] => shares.map((v, e) => (e === one ? alike : 0) + (1 - alike) * v);
+/** The higher schooling of two in a couple, where each has these shares. `one`: the place of what one of them has, where it is known. */
+function higherOfTwo(shares: readonly number[], alike: number, one?: number): number[] {
+  if (one === undefined) return shares.reduce((all, v, k) => higherOfTwo(shares, alike, k).map((w, e) => all[e] + v * w), shares.map(() => 0));
   // EDUCATIONS runs from the highest to the lowest.
-  return shares.map((v, e) => (one === undefined ? from(e) ** 2 - from(e + 1) ** 2 : e < one ? v : e === one ? from(e) : 0));
+  const other = ofOther(shares, alike, one);
+  return other.map((v, e) => (e < one ? v : e === one ? other.slice(e).reduce((a, b) => a + b, 0) : 0));
 }
 
 /** The chances that are about a child, whose "education" is that of the parents. */
@@ -96,7 +99,7 @@ const OF_CHILDREN: readonly Chance[] = ['study', 'marksDown', 'skip', 'bully', '
  */
 function atHome(numbers: LifeNumbers, each: readonly number[]): number[] {
   const one = (numbers['share.home.parted']?.mid ?? 0) / 100;
-  return higherOfTwo(each).map((two, e) => one * each[e] + (1 - one) * two);
+  return higherOfTwo(each, alikeIn(numbers)).map((two, e) => one * each[e] + (1 - one) * two);
 }
 
 /** How often an unmarried couple marries. */
@@ -157,10 +160,10 @@ function tableOf(numbers: LifeNumbers, chance: Chance, band: number, gender: Gen
   const tie = tieOf(numbers, band, parts);
   const average = education.reduce((sum, share, e) => sum + share * parts.reduce((product, p, k) => (k === tie?.a || k === tie?.b ? product : product * p.average[e]), tie ? tied(parts, tie, e, [ALL_LEFT, ALL_LEFT])[1] : 1), 0);
   if (average <= 0) return NEUTRAL;
-  return { each, education, parts, average, most: parts.reduce((product, p) => product * Math.max(...p.risks), 1) / average, neutral: false, kept: [1], tie };
+  return { each, alike: alikeIn(numbers), education, parts, average, most: parts.reduce((product, p) => product * Math.max(...p.risks), 1) / average, neutral: false, kept: [1], tie };
 }
 /** Where nothing makes a difference. */
-const NEUTRAL: Table = { each: [], education: [], parts: [], average: 1, most: 1, neutral: true, kept: [] };
+const NEUTRAL: Table = { each: [], alike: 0, education: [], parts: [], average: 1, most: 1, neutral: true, kept: [] };
 
 /** For each set of numbers a table for every chance, age band and gender, made once: 100 lives ask for a factor in every year. */
 type Tables = Partial<Record<Chance, Table[]>>;
@@ -208,8 +211,9 @@ function worked({ education, parts, average, tie }: Table, places: number[], hub
   return sum / weights / average;
 }
 
-/** The hub for a child of whose two parents only one told their schooling; the usual one for everybody else. */
-const hubOf = ({ each, education }: Table, { ofTwo }: Known) => (ofTwo === undefined || ofTwo === true ? education : higherOfTwo(each, EDUCATIONS.indexOf(ofTwo)));
+/** The hub for a child of whose two parents only one told their schooling, and for a partner of whom only that of the other one is known; the usual one for everybody else. */
+const hubOf = ({ each, alike, education }: Table, { ofTwo, livesWith }: Known) =>
+  livesWith !== undefined ? ofOther(each, alike, EDUCATIONS.indexOf(livesWith)) : ofTwo === undefined || ofTwo === true ? education : higherOfTwo(each, alike, EDUCATIONS.indexOf(ofTwo));
 
 /**
  * How many times as likely `chance` is for someone of whom this is known as for everybody of their age and gender. Only the factors of
@@ -219,7 +223,8 @@ export const factorOf = (numbers: LifeNumbers, chance: Chance, known: Known): nu
 
 function factorIn(table: Table, known: Known): number {
   if (table.neutral) return 1;
-  let key = known.ofTwo === undefined || known.ofTwo === true ? 0 : 1 + EDUCATIONS.indexOf(known.ofTwo);
+  // No chance goes by both.
+  let key = known.livesWith !== undefined ? 4 + EDUCATIONS.indexOf(known.livesWith) : known.ofTwo === undefined || known.ofTwo === true ? 0 : 1 + EDUCATIONS.indexOf(known.ofTwo);
   for (let k = 0; k < table.parts.length; k++) {
     const part = table.parts[k];
     const place = placeOf(part, known);
@@ -336,13 +341,22 @@ const illnessAt = (numbers: LifeNumbers, known: Known, ill: number) => keptFor(i
 /** Whether no answer moves illness or dying at this age. */
 export const isPlain = (numbers: LifeNumbers, known: Known): boolean => tableFor(numbers, 'ill', known).neutral && tableFor(numbers, 'die', known).neutral;
 
-/** What `of` comes to on average over everybody of whom this is known. */
-function averageOf({ factors, all }: Kinds, known: Known, of: (kind: Kinds['all'][number]) => { weight: number; value: number }): number {
+/** How many times as common each schooling is for someone who lives with this one as for everybody of their age. */
+function byPartner(numbers: LifeNumbers, { age, education, livesWith }: Known): number[] | undefined {
+  if (livesWith === undefined || education !== undefined) return undefined;
+  const each = sharesOf(numbers, 'education', [ageGroup(age)]);
+  return ofOther(each, alikeIn(numbers), EDUCATIONS.indexOf(livesWith)).map((v, e) => v / Math.max(HARDLY, each[e]));
+}
+
+/** What `of` comes to on average over everybody of whom this is known. `times`: how many times as common each schooling is among them. */
+function averageOf({ factors, all }: Kinds, known: Known, of: (kind: Kinds['all'][number]) => { weight: number; value: number }, times?: readonly number[]): number {
   const places = factors.map((f) => (known[f] === undefined ? -1 : (FACTORS[f].levels as readonly string[]).indexOf(known[f])));
+  const at = factors.indexOf('education');
   let [sum, weights] = [0, 0];
   for (const kind of all) {
     if (!places.every((l, k) => l < 0 || l === kind.levels[k])) continue;
-    const { weight, value } = of(kind);
+    const { weight: usual, value } = of(kind);
+    const weight = times && at >= 0 ? usual * times[kind.levels[at]] : usual;
     sum += weight * value;
     weights += weight;
   }
@@ -353,7 +367,7 @@ function averageOf({ factors, all }: Kinds, known: Known, of: (kind: Kinds['all'
 export function illAlready(numbers: LifeNumbers, known: Known, ill: number): number {
   if (tableFor(numbers, 'ill', known).neutral) return ill;
   const by = illnessAt(numbers, known, ill);
-  return averageOf(kindsFor(numbers, known), known, (k) => ({ weight: k.share, value: 1 - Math.exp(by * k.ill) }));
+  return averageOf(kindsFor(numbers, known), known, (k) => ({ weight: k.share, value: 1 - Math.exp(by * k.ill) }), byPartner(numbers, known));
 }
 
 /** Dying at one age: `scale` times the factors, and sure from `sure` on. `kept`: by what is known. */
@@ -382,7 +396,7 @@ export function dyingOf(numbers: LifeNumbers, known: Known, ill: boolean | undef
   const kinds = kindsFor(numbers, known);
   const by = illnessAt(numbers, known, dying.ill);
   const { scale, sure, kept } = keptFor(deathsKept, numbers, known.gender ?? 'other', known.age, () => deathsAt(kinds, by, dying));
-  let key = `${ill}`;
+  let key = `${ill},${known.livesWith}`;
   for (const f of kinds.factors) key += `,${known[f]}`;
   let chance = kept.get(key);
   if (chance === undefined) {
@@ -391,7 +405,7 @@ export function dyingOf(numbers: LifeNumbers, known: Known, ill: boolean | undef
       const sick = ill === undefined ? 1 - Math.exp(by * k.ill) : +ill;
       const weight = ill === undefined ? k.share : k.share * (ill ? 1 - Math.exp(by * k.ill) : Math.exp(by * k.ill));
       return { weight, value: sick * of(dying.times * k.die) + (1 - sick) * of(k.die) };
-    });
+    }, byPartner(numbers, known));
     kept.set(key, chance);
   }
   return chance;
@@ -415,6 +429,7 @@ function toldOf(chance: Chance, factor: Factor, known: Known): string | undefine
   const names = FACTORS[factor].names as Record<string, string>;
   const level = known[factor];
   if (level !== undefined) return names[level];
+  if (factor === 'education' && known.livesWith) return `living with someone with ${names[known.livesWith]}`;
   if ((factor !== 'tenure' && factor !== 'together') || !known.atLeast) return undefined;
   const highest = FACTORS[factor].levels[0];
   if (known.atLeast >= YEARS[highest]![0]) return names[highest];
@@ -432,7 +447,7 @@ export function factorSteps(numbers: LifeNumbers, chance: Chance, known: Known, 
   return CHANCES[chance].factors.flatMap((factor: Factor): FactorStep[] => {
     const what = toldOf(chance, factor, known);
     if (what === undefined) return [];
-    Object.assign(so, known[factor] === undefined ? (factor === 'education' ? { ofTwo: known.ofTwo } : { atLeast: known.atLeast }) : { [factor]: known[factor] });
+    Object.assign(so, known[factor] === undefined ? (factor === 'education' ? { ofTwo: known.ofTwo, livesWith: known.livesWith } : { atLeast: known.atLeast }) : { [factor]: known[factor] });
     const now = of(so);
     const times = before > 0 ? now / before : 1;
     before = now;
@@ -440,7 +455,8 @@ export function factorSteps(numbers: LifeNumbers, chance: Chance, known: Known, 
     const { levels } = FACTORS[factor];
     const groups = new Set(e.flatMap((x) => (factor === 'education' ? educationGroups(chance, bandOf(age)) : groupsOf(factor, bandOf(age), gender, x))));
     const others = levels.slice(1);
-    return [{ factor, what, times, ids: [...others.flatMap((l) => oddsIds(chance, factor, l, gender, bandOf(age))), ...others.flatMap((l) => [...groups].map((g): ShareId => shareId(factor, l, g)))] }];
+    const couple: LifeNumberId[] = factor === 'education' && known.education === undefined ? ['couple.sameSchooling'] : [];
+    return [{ factor, what, times, ids: [...couple, ...others.flatMap((l) => oddsIds(chance, factor, l, gender, bandOf(age))), ...others.flatMap((l) => [...groups].map((g): ShareId => shareId(factor, l, g)))] }];
   });
 }
 
@@ -450,7 +466,7 @@ export function factorSteps(numbers: LifeNumbers, chance: Chance, known: Known, 
 export function shareIn(numbers: LifeNumbers, factor: Factor, { age, gender = 'other', education, ofTwo }: Known): number[] {
   const band = bandOf(age);
   const each = sharesOf(numbers, 'education', [ageGroup(age)]);
-  const hub = education !== undefined ? EDUCATIONS.map((e) => +(e === education)) : factor !== 'school' ? each : typeof ofTwo === 'string' ? higherOfTwo(each, EDUCATIONS.indexOf(ofTwo)) : atHome(numbers, each);
+  const hub = education !== undefined ? EDUCATIONS.map((e) => +(e === education)) : factor !== 'school' ? each : typeof ofTwo === 'string' ? higherOfTwo(each, alikeIn(numbers), EDUCATIONS.indexOf(ofTwo)) : atHome(numbers, each);
   const by = hub.map((_, e) => sharesOf(numbers, factor, groupsOf(factor, band, gender, e)));
   return FACTORS[factor].levels.map((_, l) => hub.reduce((sum, share, e) => sum + share * by[e][l], 0));
 }

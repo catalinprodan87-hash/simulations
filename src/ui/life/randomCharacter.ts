@@ -6,7 +6,7 @@
 import { MATTERS } from '../../life/types';
 import { PLACE_IDS, SECTOR_PEOPLE } from '../../life/numbers';
 import type { Character, LifeContext, Tenure, Work } from '../../life/types';
-import { drawLevel, drawStart, illChance, partnerAgeOf, type Schooling } from './drawStart';
+import { drawLevel, drawPartnersSchooling, drawStart, illChance, partnerAgeOf, type Schooling } from './drawStart';
 import { kindAt, payFor, pensionFor } from './drawWork';
 import { homePayRanges } from './places';
 import { MAX_AGE, MAX_CHILD_AGE, MIN_AGE, hasKind, payRange, paysForHome } from './questions';
@@ -28,7 +28,8 @@ export function randomCharacter(ctx: LifeContext, random: () => number = Math.ra
   const age = whole(MIN_AGE, MAX_AGE);
 
   const status = age >= 67 || (age >= 60 && chance(0.6)) ? 'retired' : age <= 27 && chance(0.35) ? 'student' : chance(0.07) ? 'looking' : 'working';
-  const education = drawLevel(ctx, 'education', { gender, age, working: status === 'working' }, random);
+  const schooled = random();
+  const education = drawLevel(ctx, 'education', { gender, age, working: status === 'working' }, () => schooled);
   const kind = kindAt(ctx.numbers, { age, education }, random());
   const work: Work = status === 'working' ? kind : status;
 
@@ -70,7 +71,7 @@ export function randomCharacter(ctx: LifeContext, random: () => number = Math.ra
   const partnerAge = partnerAgeOf(ctx, { gender, age });
   // One in six has nothing coming in. From 65 on it is a pension, as in `partnerMayWork`.
   const partnerWorks = age < 65 && chance(5 / 6);
-  const schooling: Schooling = { education, ...(partner ? { partnerEducation: drawLevel(ctx, 'education', { gender: 'other', age: partnerAge, working: partnerWorks }, random) } : {}) };
+  const schooling: Schooling = { education, ...(partner ? { partnerEducation: drawPartnersSchooling(ctx, schooled, { gender: 'other', age: partnerAge, working: partnerWorks }, random) } : {}) };
   const partnerIncome = () => {
     const who = { age: partnerAge, gender: 'other', education: schooling.partnerEducation! } as const;
     if (partnerWorks) return payFor(ctx.numbers, kindAt(ctx.numbers, who, random()), who, random());

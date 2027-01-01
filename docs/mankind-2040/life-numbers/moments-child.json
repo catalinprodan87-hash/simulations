@@ -548,13 +548,13 @@
     },
     {
       "id": "moment.wantsToQuit",
-      "low": 1.5,
-      "mid": 3,
-      "high": 6,
+      "low": 2.4,
+      "mid": 4.75,
+      "high": 9.5,
       "confidence": "speculative",
       "source": "eurostat-early-leavers-bucharest-2025",
       "assumption": "a-life-child-leaving",
-      "note": "A fitted number. How many pupils seriously want to leave is not known for Romania. In Switzerland the wish foretells leaving within a year (source tree-quit-2022); in Norway 4 to 5% leave in the first year alone (source norway-first-year-leavers-2019). What is known is how many leave, by the parents’ schooling: see moment.quits. Set so that, with moment.quits and the odds of odds.quit, 1.4, 5.4 and 36 to 40 in 100 leave (a parent with a degree, high school or a trade, at most ten classes). It was 6% before, fitted to parents of whom 45.5, 47 and 7.5% have these three, as single people do. A child counts by the higher schooling of two, and the couples of this game are drawn apart from each other: of its homes about 67, 31 and 2%. The same 6% then made two to three times as many leave in the first two groups. About one pupil in ten now wants to at some time from 15 to 18. Only the product with moment.quits is held by data. Low and high: half and twice, as before. Read in a search extract, not at the source: (source tree-quit-2022), (source norway-first-year-leavers-2019)."
+      "note": "A fitted number. How many pupils seriously want to leave is not known for Romania. In Switzerland the wish foretells leaving within a year (source tree-quit-2022); in Norway 4 to 5% leave in the first year alone (source norway-first-year-leavers-2019). What is known is how many leave, by the parents’ schooling: see moment.quits. Set so that, with moment.quits and the odds of odds.quit, 1.4, 5.4 and 36 to 40 in 100 leave (a parent with a degree, high school or a trade, at most ten classes). Who is at home decides what this has to be, because it is the average of all children: a child counts by the higher schooling of two, couples are as alike as couple.sameSchooling says, and so about 53, 42 and 5% of homes have these three. With 6%, as it was before, the groups came out too high; if couples were drawn apart from each other it would have to be 3%. About one pupil in six wants to at some time from 15 to 18. Only the product with moment.quits is held by data. Low and high: half and twice, as before. Read in a search extract, not at the source: (source tree-quit-2022), (source norway-first-year-leavers-2019)."
     },
     {
       "id": "moment.quits",
@@ -564,7 +564,7 @@
       "confidence": "speculative",
       "source": "eurostat-early-leavers-bucharest-2025",
       "assumption": "a-life-child-leaving",
-      "note": "A judgement: of those who want to leave, about a quarter do within the year. With moment.wantsToQuit 3% x 27% = 0.8% a year for the average home of this game. By the parents’ schooling 1.4, 5.4 and 36 to 40 in 100 leave by 19 (degree, high school or a trade, at most ten classes), against 1.3, 4.6 and 50 in the whole country (source eurostat-parents-education-2021), where most of the last group grew up in villages. In all about 2.6 in 100 in the game’s city, fewer than published: of people of 18 to 24, 7.9% in Bucharest-Ilfov in 2025, 6.6% in 2024 and 7.9% in 2021 (source eurostat-early-leavers-bucharest-2025), 4.6% in Romania's cities in 2025 and 3.3 to 5.0% in 2021 to 2024 (source eurostat-early-leavers-cities-2025). The gap is in the homes, not in the groups: couples in the game are drawn apart from each other, so homes where nobody has more than ten classes are 1 to 2 in 100. If 45.5, 47 and 7.5% of homes had these three, the same groups would give 6.0. The groups are kept right, because the chance a reader sees goes by them. Everybody who leaves does so from 15 on here, also those who in truth never began high school."
+      "note": "A judgement: of those who want to leave, about a quarter do within the year. With moment.wantsToQuit 4.75% x 27% = 1.3% a year for the average home of this game. By the parents’ schooling 1.4, 5.4 and 36 to 40 in 100 leave by 19 (degree, high school or a trade, at most ten classes), against 1.3, 4.6 and 50 in the whole country (source eurostat-parents-education-2021), where most of the last group grew up in villages. In all about 3.8 in 100 in the game’s city, as in Romania’s cities but fewer than published for the region: of people of 18 to 24, 7.9% in Bucharest-Ilfov in 2025, 6.6% in 2024 and 7.9% in 2021 (source eurostat-early-leavers-bucharest-2025), 4.6% in Romania's cities in 2025 and 3.3 to 5.0% in 2021 to 2024 (source eurostat-early-leavers-cities-2025). If 45.5, 47 and 7.5% of homes had these three, as of single adults, the same groups would give 6.0: here 4% of homes have nobody with more than ten classes. Left out are that people with little schooling have more children, and young people who came to the city after leaving school elsewhere. The groups are kept right and the total follows, because the chance a reader sees goes by the groups. Everybody who leaves does so from 15 on here, also those who in truth never began high school."
     },
     {
       "id": "moment.teenParent",
@@ -1007,7 +1007,7 @@
         "managed"
       ],
       "text": "Of pupils with a parent who has a degree 1 to 2 in 100 leave school without finishing it, with high school or a trade 5 to 6, and where nobody at home has more than ten classes 36 to 40. Of those who want to leave in a year a good quarter do.",
-      "reasoning": "How many leave is published by the parents’ schooling for the whole country [eurostat-parents-education-2021], and in all for the region and for Romania’s cities [eurostat-early-leavers-bucharest-2025] [eurostat-early-leavers-cities-2025]. The game follows the first. Its couples are drawn apart from each other, so there are fewer homes with little schooling than in truth, and in all only about 3 in 100 leave where 5 to 8 are published. How many want to leave is not published: only the product of wanting and leaving is held by data. The gap by the parents’ schooling is far larger in Romania than in the studies from Western countries [gubbels-dropout-2019]; in the city it is taken to be smaller than in the country."
+      "reasoning": "How many leave is published by the parents’ schooling for the whole country [eurostat-parents-education-2021], and in all for the region and for Romania’s cities [eurostat-early-leavers-bucharest-2025] [eurostat-early-leavers-cities-2025]. The game follows the first. In all about 4 in 100 leave, as in Romania’s cities, where 7 to 8 are published for the region: people with little schooling have more children than the game gives them, and some of the young people there came after leaving school elsewhere. How many want to leave is not published: only the product of wanting and leaving is held by data. The gap by the parents’ schooling is far larger in Romania than in the studies from Western countries [gubbels-dropout-2019]; in the city it is taken to be smaller than in the country."
     },
     {
       "id": "a-life-child-parent",

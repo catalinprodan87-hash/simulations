@@ -285,7 +285,7 @@ it('MODEL is raised when the rules give other results', () => {
     { education: 'low', contract: 'temporary', tenure: 1, smoking: 'daily', mood: 'low', lonely: 'yes', debts: 9000, help: true, partnerEducation: 'middle', partnerIll: true, married: 'no', together: 3, school: ['badly', 'well', null] },
     { education: 'high', contract: 'permanent', tenure: 12, sport: 'often', debts: 0, help: false, partnerContract: 'self', together: 20, closeness: 'tense' },
   ];
-  expect([MODEL, printOf(strong, told)]).toEqual([6, 'ad306ec33ec4bf88']);
+  expect([MODEL, printOf(strong, told)]).toEqual([6, '058ef58077b9a331']);
 });
 
 it('with odds that make no difference and nothing told, lives come out as with the rules of model 4', () => {

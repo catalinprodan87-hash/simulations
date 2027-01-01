@@ -1685,6 +1685,17 @@
     "reasoning": "In Romania the unemployed with little schooling are not out of work longer than those with a degree [eurostat-long-unemployment-education-ro-2025]. Schooling protects against losing a job much more than it helps to find one, as in the United States [cairo-cajner-2018]. The survey does not see who gives up looking, which is more common with little schooling, so the numbers are a little below 1; by how much is a judgement."
   },
   {
+    "id": "a-life-couple-schooling",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "In 65 of 100 couples both have the same schooling because they are alike. The other 35 are as mixed as if drawn by lot, so some of them have the same too.",
+    "reasoning": "From who married whom in Romania in 2018 [edupedu-marriages-schooling-2018], where only the marriages between people with a degree and with high school could be read, in a search extract. One number for all three levels: in most countries couples are most alike at the top and at the bottom, which is left out. Couples in Bucharest are taken to be as alike as in the country, and those who live together unmarried as those who marry. It counts for the homes of children, for people made up, and for what the game expects of a partner whose schooling nobody told."
+  },
+  {
     "id": "a-life-odds-married",
     "theme": "social-life",
     "futures": [
@@ -1770,7 +1781,7 @@
       "managed"
     ],
     "text": "Of children in Bucharest who do well at school about 87 in 100 go on to study, of those who do badly about 19. With the same results, a child of parents without a degree does so 0.55 to 0.8 times as often as one with a parent who has a degree.",
-    "reasoning": "The four numbers were set together, so that with the shares all children give the 65 in 100 of grown.study and no group goes above 100. The country’s own gap by parents is far larger, 85, 26 and 4 in 100 [eurostat-parents-education-2021], but it is about villages too, about degrees and not about starting, and school results are inside it. Studying after a post-secondary school is counted as studying. No follow-up of Romanian pupils by marks and parents was found. Children with one parent and with two share one average: the schooling of the only parent, or the higher of two drawn apart from each other, by how many live with each (share.home.parted). So a child of one parent with a degree is as likely to study as one of two parents who both have one."
+    "reasoning": "The four numbers were set together, so that with the shares all children give the 65 in 100 of grown.study and no group goes above 100. The country’s own gap by parents is far larger, 85, 26 and 4 in 100 [eurostat-parents-education-2021], but it is about villages too, about degrees and not about starting, and school results are inside it. Studying after a post-secondary school is counted as studying. No follow-up of Romanian pupils by marks and parents was found. Children with one parent and with two share one average: the schooling of the only parent, or the higher of two, who are as often alike as couples are (couple.sameSchooling), by how many live with each (share.home.parted). So a child of one parent with a degree is as likely to study as one of two parents who both have one."
   },
   {
     "id": "a-life-odds-shares",
@@ -2155,7 +2166,7 @@
       "managed"
     ],
     "text": "Of pupils with a parent who has a degree 1 to 2 in 100 leave school without finishing it, with high school or a trade 5 to 6, and where nobody at home has more than ten classes 36 to 40. Of those who want to leave in a year a good quarter do.",
-    "reasoning": "How many leave is published by the parents’ schooling for the whole country [eurostat-parents-education-2021], and in all for the region and for Romania’s cities [eurostat-early-leavers-bucharest-2025] [eurostat-early-leavers-cities-2025]. The game follows the first. Its couples are drawn apart from each other, so there are fewer homes with little schooling than in truth, and in all only about 3 in 100 leave where 5 to 8 are published. How many want to leave is not published: only the product of wanting and leaving is held by data. The gap by the parents’ schooling is far larger in Romania than in the studies from Western countries [gubbels-dropout-2019]; in the city it is taken to be smaller than in the country."
+    "reasoning": "How many leave is published by the parents’ schooling for the whole country [eurostat-parents-education-2021], and in all for the region and for Romania’s cities [eurostat-early-leavers-bucharest-2025] [eurostat-early-leavers-cities-2025]. The game follows the first. In all about 4 in 100 leave, as in Romania’s cities, where 7 to 8 are published for the region: people with little schooling have more children than the game gives them, and some of the young people there came after leaving school elsewhere. How many want to leave is not published: only the product of wanting and leaving is held by data. The gap by the parents’ schooling is far larger in Romania than in the studies from Western countries [gubbels-dropout-2019]; in the city it is taken to be smaller than in the country."
   },
   {
     "id": "a-life-child-parent",
