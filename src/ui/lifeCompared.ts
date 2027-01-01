@@ -67,19 +67,19 @@ export const COMPARED: Compared[] = [
   },
   {
     what: 'Children who leave school without finishing it',
-    game: ['4.4%', '4.4%', '4.4%', '4.4%'],
+    game: ['4.2%', '4.2%', '4.2%', '4.2%'],
     known: '7.9% in 2025, 6.6% in 2024 in Bucharest-Ilfov, 4.6% in all cities in 2025 (people of 18 to 24)',
     verdict: 'Lower in the game than in the region, and near the share of all Romanian cities. A part comes from the homes: few children in the game have only parents with little schooling. The rest is not explained.',
   },
   {
     what: 'Children who leave school so, no parent with more than ten classes',
-    game: ['33%', '33%', '33%', '33%'],
+    game: ['35%', '35%', '35%', '35%'],
     known: '50% in all Romania (people of 25 to 34)',
     verdict: 'Lower in the game on purpose: the published figure holds villages too, and 36% was aimed at as a judgement for the city. It rests on about 70 families.',
   },
   {
     what: 'People of 30 to 64 who feel low on most days',
-    game: ['10.6%', '10.5%', '10.8%', '10.5%'],
+    game: ['10.6%', '10.5%', '10.7%', '10.5%'],
     known: '10.6% are rarely or never happy: Romania, 2018 and 2022, with the schooling of the city',
     verdict: 'The same, but not a separate check, as the chances were set from this survey, and its question is not quite the same. From 75 the game has fewer who feel low than the survey.',
   },

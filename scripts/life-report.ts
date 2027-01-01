@@ -288,8 +288,9 @@ function leansOf(part: number): { base: { short: number; saved: number }; leans:
   };
   const base = outcome(ctx.numbers);
   // Left out: numbers that money does not depend on or hardly, those of actions nobody takes unasked, and of answers, which these lives do not give.
+  // Those of illness, dying, separating and children were tried on 1 January 2027: none moved the share short of money by more than 0.8 points or the savings by more than €500.
   const money = (id: LifeNumberId) =>
-    !/^(share|odds\.(?!loseJob|findJob|ill\.|separate)|ends|moment|answer|spare|commute|illness\.now|little|family|friends|learning|safety|level|time|illness\.air|help|parents|grown|student|wedding|act\.(?!course|raise|abroad|back|care\.stopsWork))/.test(id);
+    !/^(share|odds|ends|moment|answer|spare|commute|illness|death|separation|conceive|child|partner|little|family|friends|learning|safety|level|time|help|parents|grown|student|wedding|act\.(?!course|raise|abroad|back|care\.stopsWork))/.test(id);
   const leans = LIFE_NUMBER_IDS.filter(money).filter((_, k) => k % LEAN_PARTS === part).flatMap((id): Lean[] => {
     const number = ctx.numbers[id];
     if (!number || number.low === number.high) return [];
@@ -800,7 +801,7 @@ ${table(['', 'Actions'], TYPICAL.map(({ name }, i) => [name, main.typical[i].act
 
 ## What the results lean on
 
-One number at a time at its low and its high value, all others in the middle, drawn worlds. The shares of the answers, and the relative risks of everything but work, illness and separating, are left out, and so is what grown children do: money hardly depends on them. These are the numbers worth checking first. Fewer lives are played here than above, so only the differences count.
+One number at a time at its low and its high value, all others in the middle, drawn worlds. The shares of the answers and all relative risks are left out, and so are the numbers of illness, dying, separating and children: tried one by one on 1 January 2027, none of these last moved the share short of money by more than 0.8 points or the savings by more than €500. These are the numbers worth checking first. Fewer lives are played here than above, so only the differences count.
 
 Short of money in 2040 (${pct1(lean.base.short)} with every number in the middle of its range):
 
