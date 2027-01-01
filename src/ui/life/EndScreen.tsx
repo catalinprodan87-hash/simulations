@@ -5,27 +5,26 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { FIRST_YEAR, FUTURE_IDS, LAST_YEAR, type SimulationData, type Year } from '../../data/schema';
-import { actionTitle } from '../../life/actions';
-import { chosenIn } from '../../life/choices';
 import { namesOf } from '../../life/peopleWords';
 import { LITTLE, liveTo } from '../../life/engine';
 import { newSeed } from '../../life/luck';
 import { MATTER_LABELS, describe } from '../../life/meters';
 import { clearSession, lookAt, replayLife, type LifeSession } from '../../life/session';
-import type { Choices, Hundred, Life, LifeContext, LifeView, Matter, Names, WorldId, YearRecord } from '../../life/types';
+import type { Hundred, Life, LifeContext, LifeView, Matter, Names, WorldId, YearRecord } from '../../life/types';
 import { numbers } from '../../life/words';
 import { NewLifeSheet } from '../NewLifeSheet';
 import { Sheet } from '../Sheet';
 import { futureTone, worldTone } from '../tone';
 import { worldName } from '../worldName';
 import { CityWay } from './CityView';
+import { Did, doneOf, toldOf } from './Did';
 import { Events, WhereButton, happenedLines } from './Events';
 import { futuresRefs, homeRefs, hundredRefs } from './endRefs';
 import { onMap, type ScreenProps } from './Game';
 import { MapCard } from './MapCard';
 import { People } from './People';
 import { ReadAloud, useLifeReading } from './ReadAloud';
-import { amongTheHundred, inShort, inTheHome, planLine, quietYears, resultWords, sinceStart, whoYouAre, withAndWithout, type Place } from './lifeWords';
+import { amongTheHundred, inShort, inTheHome, planLine, quietYears, sinceStart, whoYouAre, withAndWithout, type Place } from './lifeWords';
 import { meterRefs } from './meterRefs';
 import { livesIn } from './places';
 import { COURSE_LINES, COURSE_REFS, WorldCourse } from './WorldCourse';
@@ -135,7 +134,7 @@ export function EndScreen(props: ScreenProps) {
         </Part>
 
         <Part id="end-story" title="Your story">
-          <Story drawn={drawn} records={records} choices={choices} plans={life.plans} notes={notes} names={names} onYear={(y) => lookAt(simId, y)} />
+          <Story drawn={drawn} records={records} plans={life.plans} notes={notes} names={names} onYear={(y) => lookAt(simId, y)} />
         </Part>
 
         {client && (
@@ -189,14 +188,16 @@ const Part = ({ id, title, children }: { id: string; title: string; children: Re
   </section>
 );
 
-type StoryProps = Pick<ScreenProps, 'drawn'> & { records: YearRecord[]; choices: Choices; plans: Life['plans']; notes: LifeSession['notes']; names: Names; onYear: (year: Year) => void };
+type StoryProps = Pick<ScreenProps, 'drawn'> & { records: YearRecord[]; plans: Life['plans']; notes: LifeSession['notes']; names: Names; onYear: (year: Year) => void };
 
 /** Year by year. Quiet years in a row are one line that opens into its years. */
-function Story({ drawn, records, choices, plans = {}, notes, names, onYear }: StoryProps) {
+function Story({ drawn, records, plans = {}, notes, names, onYear }: StoryProps) {
   const crises = (year: Year) => drawn?.told[year - FIRST_YEAR].crises ?? [];
+  /** What was chosen in a year stands in the record of the next one, with what became of it. */
+  const chose = (year: Year) => toldOf(records[year - FIRST_YEAR + 1], records[year - FIRST_YEAR].view);
   const told = (r: YearRecord) => {
     const { year } = r.view;
-    return year === FIRST_YEAR || crises(year).length > 0 || r.events.some((e) => e.kind !== 'quiet') || ((choices[year] || plans[year] !== undefined) && year < LAST_YEAR) || notes[year];
+    return year === FIRST_YEAR || crises(year).length > 0 || r.events.some((e) => e.kind !== 'quiet') || ((chose(year).length > 0 || plans[year] !== undefined) && year < LAST_YEAR) || notes[year];
   };
   const runs: YearRecord[][] = [];
   for (const r of records) {
@@ -206,8 +207,7 @@ function Story({ drawn, records, choices, plans = {}, notes, names, onYear }: St
   }
   const line = (r: YearRecord) => {
     const { year } = r.view;
-    const became = records[year - FIRST_YEAR + 1]?.action;
-    const [chose, planned, wrote] = [chosenIn(choices, year)[0], plans[year], notes[year]];
+    const [mine, planned, wrote] = [chose(year), plans[year], notes[year]];
     return (
       <li key={year} className="story-year">
         {year === LAST_YEAR ? <span className="story-year__when">{year}</span> : (
@@ -226,7 +226,7 @@ function Story({ drawn, records, choices, plans = {}, notes, names, onYear }: St
             );
           })}
           {crises(year).map((c) => <p key={c.title}>{c.title}.</p>)}
-          {chose && year < LAST_YEAR && <p className="story-year__mine">You chose: {actionTitle(chose, r.view)}. {became ? `${resultWords(became)}.` : ''}</p>}
+          {mine.length > 0 && <p className="story-year__mine"><Did told={mine} lead="You chose: " /></p>}
           {planned !== undefined && year < LAST_YEAR && <p className="story-year__mine">{planLine(planned)}</p>}
           {wrote && <p className="story-year__mine">You wrote: <q>{wrote}</q></p>}
         </div>
@@ -337,11 +337,13 @@ type There = { id: WorldId; title: string; shortTitle: string; records: ScreenPr
 function Elsewhere({ elsewhere, futures, future, matters }: { elsewhere: There[]; futures: SimulationData['manifest']['futures']; future: WorldId; matters: Matter[] }) {
   // One line for each choice that some of the futures do not allow.
   const skipped = elsewhere[0].records.flatMap((r, i) => {
-    const where = elsewhere.filter((f) => f.records[i].action?.result === 'notPossible');
-    if (!where.length) return [];
-    const title = actionTitle(where[0].records[i].action!.id, where[0].records[i - 1].view);
-    const places = where.length === elsewhere.length ? (elsewhere.length > 3 ? 'any of these worlds' : 'any of the three futures') : where.map((f) => (f.id === 'drawn' ? 'this world' : f.title)).join(' and ');
-    return [`In ${r.view.year - 1} “${title}” was not possible in ${places}, so it changed nothing there.`];
+    return doneOf(r).flatMap(({ id }) => {
+      const where = elsewhere.filter((f) => doneOf(f.records[i]).some((d) => d.id === id && d.result === 'notPossible'));
+      if (!where.length) return [];
+      const { title } = toldOf(where[0].records[i], where[0].records[i - 1].view).find((d) => d.id === id)!;
+      const places = where.length === elsewhere.length ? (elsewhere.length > 3 ? 'any of these worlds' : 'any of the three futures') : where.map((f) => (f.id === 'drawn' ? 'this world' : f.title)).join(' and ');
+      return [`In ${r.view.year - 1} “${title}” was not possible in ${places}, so it changed nothing there.`];
+    });
   });
   return (
     <>

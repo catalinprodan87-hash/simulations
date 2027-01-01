@@ -1,13 +1,12 @@
 /* What happened in a year: what became of last year's change, then every event, all in the same voice. What luck decided has its "Why?". */
-import { actionTitle } from '../../life/actions';
 import { namesOf } from '../../life/peopleWords';
 import { splitSentences } from '../narration';
 import { sentenceClass } from '../StoryCaption';
 import type { LifeEvent, Names, YearRecord } from '../../life/types';
+import { Did, leadOf, toldOf } from './Did';
 import { Told } from './ReadAloud';
 import type { WhereAsked } from './Where';
 import { WhyButton, whyOf } from './Why';
-import { resultWords } from './lifeWords';
 
 type Props = {
   record: YearRecord;
@@ -27,9 +26,10 @@ type Props = {
 
 /** What read aloud says of a year, sentence by sentence, in the order it stands below. `note` and `names` are what the reader typed: given only when it may be read. */
 export function happenedLines({ record, before, note, names = {} }: Pick<Props, 'record' | 'before' | 'note' | 'names'>): string[] {
-  const { action, events } = record;
+  const { events } = record;
+  const told = toldOf(record, before?.view);
   return [
-    ...(action && before ? [`Your change in ${before.view.year}: ${actionTitle(action.id, before.view)}.`, `${resultWords(action)}.`] : []),
+    ...told.flatMap(({ title, result }, i) => [`${i === 0 ? leadOf(told, before!.view.year) : ''}${title}.`, `${result}.`]),
     ...(note ? [`In ${record.view.year - 1} you wrote: ${note}.`, 'The numbers stay as they are.'] : []),
     ...events.flatMap((e) => {
       const who = namesOf(e.who, names);
@@ -42,7 +42,8 @@ export function happenedLines({ record, before, note, names = {} }: Pick<Props, 
 const mark = (i: number, speaking?: number) => (speaking === undefined ? undefined : sentenceClass(i, speaking));
 
 export function Events({ record, before, note, onWhere, names = {}, typedAloud = false, speaking }: Props) {
-  const { action, events } = record;
+  const { events } = record;
+  const told = toldOf(record, before?.view);
   /** The place of each part's first sentence among all that is read. */
   let at = 0;
   const from = (sentences: number) => {
@@ -50,16 +51,11 @@ export function Events({ record, before, note, onWhere, names = {}, typedAloud =
     at += sentences;
     return speaking === undefined ? undefined : speaking - first;
   };
-  const did = action && before ? from(2) : undefined;
+  const did = told.length > 0 ? from(2 * told.length) : undefined;
   const wrote = note && typedAloud ? from(2) : undefined;
   return (
     <div className="events">
-      {action && before && (
-        <p className="events__did">
-          <span className={mark(0, did)}>Your change in {before.view.year}: <strong>{actionTitle(action.id, before.view)}</strong>.</span>{' '}
-          <span className={mark(1, did)}>{resultWords(action)}.</span>
-        </p>
-      )}
+      {told.length > 0 && <p className="events__did"><Did told={told} lead={leadOf(told, before!.view.year)} mark={(i) => mark(i, did)} /></p>}
       {note && (
         <p className="events__did">
           <span className={mark(0, wrote)}>In {record.view.year - 1} you wrote: <q>{note}</q>.</span>{' '}

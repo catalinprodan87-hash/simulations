@@ -1,4 +1,6 @@
 /* The question before a whole life is lost. */
+import { YEARS } from '../data/years';
+import { chosenIn } from '../life/choices';
 import { hasSaved, isSaving } from '../life/saved';
 import type { LifeSession } from '../life/session';
 import { AskSheet, NOT_SAVED } from './AskSheet';
@@ -8,7 +10,7 @@ type Props = { simId: string; session: LifeSession; onStart: () => void; onClose
 export function NewLifeSheet({ simId, session, onStart, onClose }: Props) {
   // Starting a new life never touches what is saved: it says whether this life is there, and what stays.
   const kept = isSaving(simId) && !session.saveFailed;
-  const changes = Object.keys(session.choices).length;
+  const changes = YEARS.reduce((n, y) => n + chosenIn(session.choices, y).length, 0);
   const lost = [
     'your character',
     session.stage === 'end' ? `the story of your life up to ${session.year}` : `the years up to ${session.year}`,
