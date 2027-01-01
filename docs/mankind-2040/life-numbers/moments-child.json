@@ -91,23 +91,23 @@
     },
     {
       "id": "odds.marksDown.education.middle",
-      "low": 1.8,
-      "mid": 3.1,
-      "high": 4.5,
+      "low": 1.5,
+      "mid": 2.1,
+      "high": 2.7,
       "confidence": "speculative",
       "source": "pisa-2022-romania",
       "assumption": "a-life-child-marks",
-      "note": "What keeps each group where it is. 7% of children of parents with a degree and 19% of those with high school or a trade do badly (share.school.badly, (source pisa-2022-romania)). With the same chance to get better again, the yearly chance to begin goes like p / (100 - p): 7/93 = 0.075, 19/81 = 0.235, so 3.1 times. This is the whole of the difference, not what is left after the shares: it has to be used with one share for all children, never with the share of a group, or the schooling counts twice. Low and high: the gaps at the ends of those shares. Read in a search extract, not at the source: (source pisa-2022-romania)."
+      "note": "What keeps each group where it is. Marks fall in two steps, from well to so-so and from so-so to badly, and this counts at each of them, so it is the ratio of one step. By the shares of share.school, how many more children are on the lower side of a step: with a degree 34/59 and 7/34, with high school or a trade 45/36 and 19/45. So 2.2 times at the first step and 2.05 at the second: 2.1 (source pisa-2022-romania). This is the whole of the difference, not what is left after the shares: it has to be used with one share for all children, never with the share of a group, or the schooling counts twice. Low and high: the gaps at the ends of the shares of those who do badly, 1.8 and 4.5 times over both steps, brought to one step in the same way (to the power of 0.66). Read in a search extract, not at the source: (source pisa-2022-romania)."
     },
     {
       "id": "odds.marksDown.education.low",
-      "low": 3.5,
-      "mid": 8.9,
-      "high": 14,
+      "low": 2.4,
+      "mid": 4.6,
+      "high": 6.3,
       "confidence": "speculative",
       "source": "pisa-2022-romania",
       "assumption": "a-life-child-marks",
-      "note": "What keeps each group where it is. 7% of children of parents with a degree and 40% of those whose parents have at most ten classes do badly (share.school.badly, (source pisa-2022-romania)). p / (100 - p): 7/93 = 0.075, 40/60 = 0.667, so 8.9 times. This is the whole of the difference, not what is left after the shares: it has to be used with one share for all children, never with the share of a group, or the schooling counts twice. Checked with 600,000 made-up children from 7 to 19: 6, 18 and 38 in 100 do badly. Read in a search extract, not at the source: (source pisa-2022-romania)."
+      "note": "What keeps each group where it is. Marks fall in two steps, from well to so-so and from so-so to badly, and this counts at each of them, so it is the ratio of one step. By the shares of share.school, how many more children are on the lower side of a step: with a degree 34/59 and 7/34, with at most ten classes 44/16 and 40/44. So 4.8 times at the first step and 4.4 at the second: 4.6 (source pisa-2022-romania). This is the whole of the difference, not what is left after the shares: it has to be used with one share for all children, never with the share of a group, or the schooling counts twice. Low and high: the gaps at the ends of the shares of those who do badly, 3.5 and 14 times over both steps, brought to one step in the same way (to the power of 0.7). Read in a search extract, not at the source: (source pisa-2022-romania)."
     },
     {
       "id": "odds.marksDown.home.tense",
