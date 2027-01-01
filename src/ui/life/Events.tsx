@@ -12,6 +12,9 @@ import type { WhereAsked } from './Where';
 import { WhyButton, whyOf } from './Why';
 import { decidedWords, type Decided } from './turningWords';
 
+/** What turns the life or asks for a decision stands first: on a phone the card shows only the first lines. The rest keeps its order. */
+export const newsOf = ({ events }: Pick<YearRecord, 'events'>): LifeEvent[] => [...events.filter((e) => e.turning), ...events.filter((e) => !e.turning)];
+
 type Props = {
   record: YearRecord;
   /** The year before it, for the name of what was chosen then. */
@@ -32,7 +35,7 @@ type Props = {
 
 /** What read aloud says of a year, sentence by sentence, in the order it stands below. `note` and `names` are what the reader typed: given only when it may be read. */
 export function happenedLines({ record, before, decided = [], note, names = {} }: Pick<Props, 'record' | 'before' | 'decided' | 'note' | 'names'>): string[] {
-  const { events } = record;
+  const events = newsOf(record);
   const told = toldOf(record, before?.view);
   return [
     ...told.flatMap(({ title, result }, i) => [`${i === 0 ? leadOf(told, before!.view.year) : ''}${title}.`, `${result}.`]),
@@ -51,7 +54,7 @@ const decidedLine = (d: Decided, { view }: YearRecord) => `In ${view.year - 1} y
 const mark = (i: number, speaking?: number) => (speaking === undefined ? undefined : sentenceClass(i, speaking));
 
 export function Events({ record, before, decided = [], note, onWhere, names = {}, typedAloud = false, speaking }: Props) {
-  const { events } = record;
+  const events = newsOf(record);
   const told = toldOf(record, before?.view);
   /** The place of each part's first sentence among all that is read. */
   let at = 0;

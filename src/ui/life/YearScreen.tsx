@@ -27,7 +27,7 @@ import { AreaPanel } from './AreaPanel';
 import { useSuggestions } from './changeResults';
 import { Chosen, countOf } from './Chosen';
 import { Did, toldOf } from './Did';
-import { Events, WhereButton, happenedLines } from './Events';
+import { Events, WhereButton, happenedLines, newsOf } from './Events';
 import { ReadAloud, Told, useLifeReading } from './ReadAloud';
 import { onMap, type Opened, type ScreenProps, type Shown } from './Game';
 import { LEAST_MAP, LifeSheet } from './LifeSheet';
@@ -290,7 +290,7 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
     lookAt(simId, shown + 1);
   };
 
-  const what = news ? [...record.events.map((e) => [namesOf(e.who, names), e.text].filter(Boolean).join(': ')), ...crises.map((c) => `${c.title}.`), ...(looking === undefined ? toDecide(record) : [])].join(' ') : shown === FIRST_YEAR ? 'Nothing has happened yet.' : '';
+  const what = news ? [...newsOf(record).map((e) => [namesOf(e.who, names), e.text].filter(Boolean).join(': ')), ...crises.map((c) => `${c.title}.`), ...(looking === undefined ? toDecide(record) : [])].join(' ') : shown === FIRST_YEAR ? 'Nothing has happened yet.' : '';
   const title = shown === FIRST_YEAR ? 'This is you' : 'What happened';
   // Shown as the month of the Money panel has it.
   const { left } = view.money;

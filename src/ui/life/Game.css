@@ -1286,7 +1286,8 @@ button.story-year__when {
   .yearcard {
     bottom: 12px;
     left: 12px;
-    width: min(23rem, 44cqw);
+    /* Wide enough for the four buttons of its foot in one row. */
+    width: min(24.5rem, 44cqw);
     max-height: calc(100% - 24px);
   }
 
