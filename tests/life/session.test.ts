@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fingerprint, isSaving, readSaved, rememberNumbers, type Saved } from '../../src/life/saved';
-import { againFrom, beginLife, clearSession, forgetLife, getSession, keepLife, lifeInProgress, lookAt, nextYear, openSaved, replayLife, setPlan, settleNames, updateSession, useSession } from '../../src/life/session';
+import { addChange, againFrom, beginLife, clearSession, forgetLife, getSession, keepLife, lifeInProgress, lookAt, nextYear, openSaved, replayLife, setAnswer, setPlan, settleNames, takeBack, updateSession, useSession } from '../../src/life/session';
 import { liveTo } from '../../src/life/engine';
 import type { Choices, Life, LifeView, PersonId } from '../../src/life/types';
 import { person, testContext } from './testNumbers';
@@ -42,6 +42,51 @@ describe('the life in memory', () => {
     expect(getSession('mini').life!.world).toBe('w2');
     againFrom('mini', 2026, []);
     expect(getSession('mini').life).toEqual({ ...life, world: 'w2' });
+  });
+
+  it('keeps the changes of a year in the order in which they were chosen', () => {
+    beginLife('mini', life, 'managed');
+    const now = () => getSession('mini').choices;
+    addChange('mini', 2026, 'check');
+    expect(now()).toEqual({ 2026: 'check' });
+    addChange('mini', 2026, 'save');
+    addChange('mini', 2026, 'raise');
+    addChange('mini', 2026, 'save');
+    expect(now()).toEqual({ 2026: ['check', 'save', 'raise'] });
+    takeBack('mini', 2026, 'save');
+    takeBack('mini', 2026, 'check');
+    expect(now()).toEqual({ 2026: 'raise' });
+    takeBack('mini', 2026, 'raise');
+    expect(now()).toEqual({});
+    // A year that is over stays as it was lived, and in 2040 nothing is chosen any more.
+    updateSession('mini', { year: 2030, choices: { 2027: 'course' } });
+    addChange('mini', 2027, 'check');
+    takeBack('mini', 2027, 'course');
+    addChange('mini', 2040, 'check');
+    expect(now()).toEqual({ 2027: 'course' });
+  });
+
+  it('keeps what the reader decided until the year is lived again, and not for another life', () => {
+    beginLife('mini', life, 'managed');
+    const said = () => getSession('mini').life!.answers;
+    setAnswer('mini', 2026, 'argueMore', 'time');
+    setAnswer('mini', 2026, 'argueMore', 'counsel');
+    setPlan('mini', 2026, 50);
+    expect(getSession('mini').life).toMatchObject({ plans: { 2026: 50 }, answers: { 2026: { argueMore: 'counsel' } } });
+    updateSession('mini', { year: 2028 });
+    setAnswer('mini', 2026, 'argueMore', 'time');
+    setAnswer('mini', 2028, 'argueMore', 'time');
+    expect(said()).toEqual({ 2026: { argueMore: 'counsel' }, 2028: { argueMore: 'time' } });
+    const { life: lived } = getSession('mini');
+    againFrom('mini', 2027, []);
+    expect(said()).toEqual({ 2026: { argueMore: 'counsel' } });
+    setAnswer('mini', 2027, 'argueMore', 'time');
+    setAnswer('mini', 2027, 'argueMore');
+    expect(said()).toEqual({ 2026: { argueMore: 'counsel' } });
+    replayLife('mini', lived!, 'managed');
+    expect(said()).toEqual(lived!.answers);
+    beginLife('mini', lived!, 'managed');
+    expect(getSession('mini').life).toEqual(life);
   });
 
   it('tells screens about changes', () => {
