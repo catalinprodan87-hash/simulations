@@ -1,5 +1,5 @@
 /* What the Money panel draws and says beside the month itself (`monthTable`): the lines of the month, the last year, the years and each child. */
-import type { Flow, LifeContext, LifeView, Names, Person, PersonId, SavePlan } from '../../life/types';
+import { SAVE_PLANS, type Character, type Flow, type LifeContext, type LifeView, type Names, type Person, type PersonId, type SavePlan } from '../../life/types';
 import { planOutlook } from '../../life/actions';
 import { called } from '../../life/peopleWords';
 import type { Year } from '../../data/years';
@@ -74,6 +74,30 @@ export function planEurosWords({ low, middle, high }: PlanEuros, plan: SavePlan)
   if (plan === 0) return '€0';
   const about = middle === 0 ? 'less than €5 a month' : `about ${euros(middle)} a month`;
   return low === high ? about : `${about}, most people between ${euros(low)} and ${euros(high)}`;
+}
+
+/** What a plan leaves a month for going out, hobbies and holidays, and how much more or less (below zero) that is than saving as usual leaves. */
+export function planExtras(view: LifeView, ctx: LifeContext, plan: SavePlan): { left: number; more: number } {
+  const { rest } = leftToSave(view);
+  const left = rest - planEuros(view, ctx, plan).middle;
+  return { left, more: left - (rest - planEuros(view, ctx, 'usual').middle) };
+}
+
+/** "Gives up €45 a month of extras; €140 is left for them." */
+export function planExtrasWords({ left, more }: { left: number; more: number }, plan: SavePlan): string {
+  if (plan === 'usual' || more === 0) return left < 5 ? 'Nothing is left for extras.' : `${euros(left)} a month is left for extras.`;
+  if (more > 0) return `${euros(more)} more a month for extras, ${euros(left)} in all.`;
+  return `Gives up ${euros(more)} a month of extras; ${left < 5 ? 'nothing' : euros(left)} is left for them.`;
+}
+
+/**
+ * The plans that leave each adult less than `spare.line` a month for extras: the same line at which the model lets low mood begin more often.
+ * None when that number says it does not, or when the reader left low mood out of this life.
+ */
+export function plansWithLittle(view: LifeView, ctx: LifeContext, { leaveOut }: Character): SavePlan[] {
+  if (ctx.numbers['odds.low.spare.little'].mid <= 1 || leaveOut?.includes('lowMood') || leftToSave(view).rest < 5) return [];
+  const adults = view.household.partner ? 2 : 1;
+  return (['usual', ...SAVE_PLANS] as const).filter((p) => planExtras(view, ctx, p).left / adults < ctx.numbers['spare.line'].mid);
 }
 
 export type FlowTable = { total: number; from: { name: string; amount: number }[]; to: { name: string; amount: number }[] };

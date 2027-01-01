@@ -4,7 +4,7 @@ import { actionCosts, actionTitle, actionWhy, type ActionOption } from '../../li
 import { isMove, type ActionId } from '../../life/numbers';
 import type { Ref } from '../../life/types';
 import { MAX_WISH, readIf, readWish, soundsLikeHarm, tidy } from '../../life/readWish';
-import { Costs, NotCounted, Notes, OwnersMoney, ResultOf, Trip, WhereOf, type YearOf } from './ChangeCard';
+import { Costs, NotCounted, Notes, OwnersMoney, ResultOf, Trip, WhereOf, forChange, type YearOf } from './ChangeCard';
 import { useTried } from './changeResults';
 
 /** 112 is the emergency number. depreHUB: free, confidential, day and night, as findahelpline.com lists it (seen in a web search, 29 Dec 2026). */
@@ -56,6 +56,11 @@ export function OwnWords({ of, options, note, onNote }: Props) {
       return of.onAndIf(asked);
     }
     const id = readWish(words, of.view.home.place);
+    // Chosen already: that is said, and nothing is asked twice.
+    if (id && of.chosen.includes(id)) {
+      setText('');
+      return setReply({ kind: 'chosen', id });
+    }
     // A change the research could not support is not among the options: for that one there is no data.
     if (id && options.some((o) => o.id === id)) return setReply({ kind: 'understood', id, text: words });
     keep(words, id ? 'The numbers stay the same, because the game has no data to calculate this.' : 'The numbers stay the same: the game did not recognise this as something it can calculate.');
@@ -77,7 +82,7 @@ export function OwnWords({ of, options, note, onNote }: Props) {
       <div ref={answer} tabIndex={-1} className="own__reply">
         {reply?.kind === 'harm' && <Help />}
         {reply?.kind === 'understood' && (
-          <Understood id={reply.id} of={of} {...options.find((o) => o.id === reply.id)}
+          <Understood id={reply.id} of={forChange(of, reply.id)} {...options.find((o) => o.id === reply.id)}
             onYes={() => {
               of.onChoose(reply.id);
               setText('');
@@ -85,7 +90,7 @@ export function OwnWords({ of, options, note, onNote }: Props) {
             }}
             onNo={(why) => keep(reply.text, why)} />
         )}
-        {reply?.kind === 'chosen' && of.chosen === reply.id && <p><strong>{actionTitle(reply.id, of.view)}</strong>: chosen, starts next year.</p>}
+        {reply?.kind === 'chosen' && of.chosen.includes(reply.id) && <p><strong>{actionTitle(reply.id, forChange(of, reply.id).view)}</strong>: chosen, starts next year.</p>}
         {reply?.kind === 'replace' && (
           <>
             <p>There is one note a year. For {of.year} you wrote: “{note}”. The new one would take its place: “{reply.text}”.</p>

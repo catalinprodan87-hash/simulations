@@ -12,7 +12,7 @@ import { WhereButton } from './Events';
 import { LastYear } from './LastYear';
 import { monthTable, nearest5, otherIncome, whereItGoes } from './lifeWords';
 import { childrenRefs, lastYearRefs, monthRefs, planRefs, yearsRefs, type Traced } from './meterRefs';
-import { euros, childYears } from './moneyParts';
+import { euros, childYears, plansWithLittle } from './moneyParts';
 import { ChildrenCost, MoneyYears } from './MoneyYears';
 import { MonthBars } from './MonthBars';
 import { SavePlan } from './SavePlan';
@@ -66,7 +66,7 @@ export function MoneyPanel({ lived, records, character, names, session, onWhere,
       {plans && (
         <Part title="What you do with it" level={level}>
           <SavePlan simId={simId} view={view} ctx={ctx} session={session} />
-          {where('A plan for saving', () => planRefs(view))}
+          {where('A plan for saving', () => planRefs(view, plansWithLittle(view, ctx, character).length > 0))}
         </Part>
       )}
       {flow && (

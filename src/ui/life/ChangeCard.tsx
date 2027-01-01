@@ -1,8 +1,8 @@
 /* One change the reader can make: what it costs and how 100 lives went with and without it, and more on demand. */
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { FutureId } from '../../data/schema';
-import { actionCosts, actionTitle, actionWhy, cardNotes, optionsIn } from '../../life/actions';
-import { LITTLE } from '../../life/engine';
+import { actionCosts, actionTitle, actionWhy, cardNotes, optionsIn, type ActionOption } from '../../life/actions';
+import { LITTLE, isLarge } from '../../life/engine';
 import { MATTER_LABELS } from '../../life/meters';
 import { isMove, placeOf, type ActionId } from '../../life/numbers';
 import type { Ref, Suggestion, Tally } from '../../life/types';
@@ -10,12 +10,18 @@ import { shortCosts } from '../../life/shortCosts';
 import { eur, numbers } from '../../life/words';
 import { futureTone } from '../tone';
 import { useTried, type Answered } from './changeResults';
+import { EachWayOf } from './EachWay';
+import { and } from './lifeWords';
 import { partlyTheBuilding, tripAfterMove } from './places';
 import type { SuggestionsProps } from './Suggestions';
+import { viewFor } from './yearNow';
 
 /** What a card needs to know about the year. */
 export type YearOf = Omit<SuggestionsProps, 'found' | 'note' | 'onNote'>;
 type TallyOf = Omit<Suggestion, 'id'>;
+
+/** The same year as one change finds it: after the ones chosen before it, or after all of them. Everything a card says of costs is read from it. */
+export const forChange = (of: YearOf, id: ActionId): YearOf => ({ ...of, view: viewFor(of.now, id) });
 
 const PARTS = [
   ['helped', 'closer'],
@@ -229,24 +235,41 @@ export function Choose({ title, chosen, onChoose }: { title: string; chosen: boo
   );
 }
 
-const When = () => <span className="change__when">Starts next year</span>;
+/** `no`: it was chosen and something has changed since, so it cannot be made any more. */
+const When = ({ no }: { no?: boolean }) => <span className="change__when">{no ? 'Chosen, but not possible as things stand' : 'Starts next year'}</span>;
+
+/** What else is chosen for the year: every result is counted beside it. */
+function Beside({ id, of }: { id: ActionId; of: YearOf }) {
+  const others = of.now.picked.filter((p) => p.id !== id);
+  return others.length === 0 ? null : <p className="change__small">Counted beside {and(others.map((p) => `“${p.title}”`))}.</p>;
+}
+
+/** Why a chosen change cannot be made after all: said where it stands, with the way to take it back. */
+export const NotAnyMore = ({ id, of, option }: { id: ActionId; of: YearOf; option: ActionOption }) => (
+  <>
+    <p>Not possible as things stand: {option.reason} {option.saving} Next year it would change nothing.</p>
+    <WhereOf id={id} of={of} refs={option.reasonRefs} />
+  </>
+);
 
 function Body({ id, of, under, answer, again }: { id: ActionId; of: YearOf; under: Title; answer: Answered<TallyOf>; again?: () => void }) {
   const [more, setMore] = useState(false);
   const moreId = useId();
-  const chosen = of.chosen === id;
+  const chosen = of.chosen.includes(id);
   const title = actionTitle(id, of.view);
   const result = answer && 'value' in answer ? answer.value : undefined;
   return (
     <>
       <ResultOf answer={answer} again={again} />
+      <Beside id={id} of={of} />
       {result && <OwnersMoney id={id} of={of} wealth={result.wealth} />}
+      {isLarge(id) && <EachWayOf id={id} title={title} of={of} />}
       <div className="change__buttons">
-        <Choose title={title} chosen={chosen} onChoose={() => of.onChoose(chosen ? null : id)} />
+        <Choose title={title} chosen={chosen} onChoose={() => (chosen ? of.onTakeBack(id) : of.onChoose(id))} />
         <button type="button" className="change__link" aria-expanded={more && !!result} aria-controls={moreId} disabled={!result} onClick={() => setMore(!more)}>
           {more ? 'Less' : 'More'} <span className="visually-hidden">about: {title}</span>
         </button>
-        {chosen && <When />}
+        {chosen && <><When /> <span className="change__small">Press again to take it back.</span></>}
       </div>
       <div id={moreId} className="change__more" hidden={!more || !result}>
         {more && result && <Details id={id} of={of} result={result} under={under} />}
@@ -255,25 +278,43 @@ function Body({ id, of, under, answer, again }: { id: ActionId; of: YearOf; unde
   );
 }
 
-/** A suggestion: its name, what it costs and its result; the rest is under More. */
-export function SuggestedChange({ suggestion, of }: { suggestion: Suggestion; of: YearOf }) {
-  const { id } = suggestion;
+/** A chosen change that cannot be made after all: the reason in place of a result. */
+function Stuck({ id, of, option }: { id: ActionId; of: YearOf; option: ActionOption }) {
   return (
-    <li className="change" data-chosen={of.chosen === id} data-change={id}>
+    <>
+      <NotAnyMore id={id} of={of} option={option} />
+      <div className="change__buttons">
+        <Choose title={actionTitle(id, of.view)} chosen onChoose={() => of.onTakeBack(id)} />
+        <span className="change__small">Press again to take it back.</span>
+      </div>
+    </>
+  );
+}
+
+const stuck = (o?: ActionOption) => o !== undefined && !o.possible;
+
+/** A suggestion: its name, what it costs and its result; the rest is under More. `counting`: all the changes are being tried again, this one with them. */
+export function SuggestedChange({ id, of: year, counting }: { id: ActionId; of: YearOf; counting: boolean }) {
+  const of = forChange(year, id);
+  const option = of.now.options.find((o) => o.id === id);
+  const [answer, again] = useTried(of, of.future, id, !stuck(option) && (!counting || of.chosen.includes(id)));
+  return (
+    <li className="change" data-chosen={of.chosen.includes(id)} data-change={id}>
       <h3 className="change__title" tabIndex={-1}>{actionTitle(id, of.view)}</h3>
       <div className="change__body">
         <p><Costs id={id} of={of} /></p>
         <Trip id={id} of={of} />
         {isMove(id) && <NotCounted />}
         <Notes id={id} of={of} />
-        <Body id={id} of={of} under="h3" answer={{ value: suggestion }} />
+        {option && stuck(option) ? <Stuck id={id} of={of} option={option} /> : <Body id={id} of={of} under="h3" answer={answer} again={again} />}
       </div>
     </li>
   );
 }
 
 type OtherProps = {
-  id: ActionId;
+  /** Possible, or chosen already. */
+  option: ActionOption;
   of: YearOf;
   under?: Title;
   /** Picked elsewhere: open it. */
@@ -283,30 +324,33 @@ type OtherProps = {
 };
 
 /** One change of an area: its name and cost, and tried on the 100 lives when it is opened. */
-export function OtherChange({ id, of, under: Heading = 'h4', show, suggested }: OtherProps) {
+export function OtherChange({ option, of: year, under: Heading = 'h4', show, suggested }: OtherProps) {
+  const { id } = option;
+  const of = forChange(year, id);
+  const no = !option.possible;
+  const chosen = of.chosen.includes(id);
   const [open, setOpen] = useState(!!show);
   useEffect(() => {
     if (show) setOpen(true);
   }, [show]);
   const bodyId = useId();
-  const [tried, again] = useTried(of, of.future, id, open && !suggested);
-  const answer = suggested ? { value: suggested } : tried;
+  const [answer, again] = useTried(of, of.future, id, open && !no);
   return (
-    <li className="change" data-chosen={of.chosen === id} data-change={id}>
+    <li className="change" data-chosen={chosen} data-change={id}>
       <Heading className="change__title">
         <button type="button" className="change__open" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen(!open)}>
           <span>{actionTitle(id, of.view)}</span> <Costs id={id} of={of} /> <Trip id={id} of={of} />
           {suggested && !open && (
             <span className="change__suggested"><b>Suggested</b> Closer to what matters to you in {suggested.tally.helped} of 100 lives, further away in {suggested.tally.hurt}</span>
           )}
-          {of.chosen === id && !open && <When />}
+          {chosen && (!open || no) && <When no={no} />}
         </button>
       </Heading>
       <div id={bodyId} className="change__body" hidden={!open}>
         {open && (
           <>
             <Notes id={id} of={of} />
-            <Body id={id} of={of} under={Heading} answer={answer} again={again} />
+            {no ? <Stuck id={id} of={of} option={option} /> : <Body id={id} of={of} under={Heading} answer={answer} again={again} />}
           </>
         )}
       </div>

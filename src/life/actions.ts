@@ -147,6 +147,24 @@ export function cardNotes(id: ActionId, view: LifeView, ctx: LifeContext): strin
 export const actionTitle = (id: ActionId, view: LifeView): string =>
   titleWords(id, { out: view.work.status === 'out', abroad: view.abroad, place: view.home.place, parent: id === 'care' || id === 'payCare' ? needsHelp(view, id) : 'parent' });
 
+/**
+ * What the changes of one year are called, in their order: whoever has chosen to help one parent helps the other one next, and abroad
+ * some have another name. One that was not possible (`no`) leaves the others as they are.
+ */
+export function actionTitles(changes: readonly { id: ActionId; no?: boolean }[], view: LifeView): string[] {
+  let now = view;
+  return changes.map(({ id, no }) => {
+    const title = actionTitle(id, now);
+    if (no) return title;
+    if (id === 'abroad' || id === 'back') now = { ...now, abroad: id === 'abroad' };
+    if (id === 'care' || id === 'payCare') {
+      const parent = parentFor(now, id);
+      now = { ...now, people: now.people.map((p) => (p === parent ? { ...p, needsHelp: id === 'care' ? 'you' : 'paid', helpCost: id === 'care' ? p.helpCost : (p.helpCost ?? 0) } : p)) };
+    }
+    return title;
+  });
+}
+
 /** A partner whose work a move ends. */
 export const partnerWorks = (view: LifeView): boolean => view.people.some((p) => p.role === 'partner' && p.does === 'working');
 /** ", your job and your partner's here": the work that a move abroad or back leaves behind. */

@@ -11,7 +11,7 @@ import type { Area } from '../../life/areas';
 import { namesOf } from '../../life/peopleWords';
 import { liveTo } from '../../life/engine';
 import { PLACE_NAMES } from '../../life/numbers';
-import { againFrom, getSession, lookAt, nextYear, updateSession } from '../../life/session';
+import { addChange, againFrom, getSession, lookAt, nextYear, takeBack, updateSession } from '../../life/session';
 import { beforeYear, chosenIn } from '../../life/choices';
 import type { Choices, Life, LifeView, PersonId } from '../../life/types';
 import { isShort, plain } from '../../life/words';
@@ -25,6 +25,8 @@ import { sharesInWords, worldName, worldTitle } from '../worldName';
 import { AreaBar } from './AreaBar';
 import { AreaPanel } from './AreaPanel';
 import { useSuggestions } from './changeResults';
+import { Chosen, countOf } from './Chosen';
+import { Did, toldOf } from './Did';
 import { Events, WhereButton, happenedLines } from './Events';
 import { ReadAloud, Told, useLifeReading } from './ReadAloud';
 import { onMap, type Opened, type ScreenProps, type Shown } from './Game';
@@ -37,6 +39,7 @@ import { AreaChanges, Suggestions, type SuggestionsProps } from './Suggestions';
 import { WhyOfYear } from './Why';
 import { YearCard } from './YearCard';
 import { monthTable, planLine, whoYouAre } from './lifeWords';
+import { yearNow, type Picked } from './yearNow';
 
 /** What 2026 says of the way on: short enough for the first card of a phone. */
 const HOW_IT_GOES = 'Each year, change something or press Play.';
@@ -182,9 +185,15 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
   }, [open, playing, pause]);
 
   // The 100 lives of a year are asked for here, once: while it stands still, never while years pass, whatever is opened or closed.
-  const past = useMemo(() => beforeYear(choices, shown), [choices, shown]);
+  // What is chosen for the year itself is part of the question.
+  const chosen = chosenIn(choices, shown);
+  const upTo = useMemo(() => ({ ...beforeYear(choices, shown), ...(chosen.length > 0 ? { [shown]: chosen } : {}) }), [choices, shown]);
   const stands = !playing && looking === undefined && shown < LAST_YEAR;
-  const found = useSuggestions({ client, life, choices: past, year: shown }, future, stands);
+  const found = useSuggestions({ client, life, choices: upTo, year: shown }, future, stands);
+  // Judged when something is chosen or a panel asks for it, never while years only pass.
+  const choosing = looking === undefined && shown < LAST_YEAR && (chosen.length > 0 || opened !== undefined);
+  const now = useMemo(() => (choosing ? yearNow(life, ctx, upTo, shown) : undefined), [choosing, life, ctx, upTo, shown]);
+  const picked = now?.picked ?? [];
 
   /** Where the focus goes once the next screen stands. */
   const afterwards = useRef<() => void>();
@@ -252,7 +261,6 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
   const covered = isOpen ? sheetCovers : hidden;
   useEffect(() => onCover(covered), [covered, onCover]);
 
-  const chosen = chosenIn(choices, shown)[0];
   const plan = life.plans?.[shown];
 
   const startAgain = () => {
@@ -303,20 +311,27 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
     </>
   );
 
+  /** What was changed in a year already lived, and what became of it: the record of the next year says it. */
+  const mine = looking === undefined ? [] : toldOf(records[shown - FIRST_YEAR + 1], view);
   /** The changes of this year; when looking back, what was changed then. */
   const changes = (list: (of: SuggestionsProps) => ReactNode): ReactNode =>
     looking !== undefined ? (
       <section aria-labelledby="year-chose">
         <h2 className="game__h2" id="year-chose">What you changed in {shown}</h2>
-        <p>{chosen ? `${actionTitle(chosen, view)}.` : plan === undefined && 'Nothing.'}{plan !== undefined && ` ${planLine(plan)}`}{notes[shown] && <> You wrote: <q>{notes[shown]}</q></>}</p>
+        <p>{mine.length > 0 ? <Did told={mine} /> : plan === undefined && 'Nothing.'}{plan !== undefined && ` ${planLine(plan)}`}{notes[shown] && <> You wrote: <q>{notes[shown]}</q></>}</p>
         <p className="game__small">You are looking back, so nothing can be changed here.</p>
       </section>
-    ) : client && list({
-      sim, client, contexts, life, future, choices: past, year: shown, view, chosen, note: notes[shown], found, onAndIf,
+    ) : client && now && list({
+      sim, client, contexts, life, future, choices: upTo, year: shown, view, chosen, now, names, note: notes[shown], found, onAndIf,
       onWhere: (about, refs) => onWhere({ title: about, refs }),
-      onChoose: (action) => {
+      onChoose: (action, instead) => {
+        if (instead) takeBack(simId, shown, instead);
+        addChange(simId, shown, action);
+      },
+      onTakeBack: (action) => takeBack(simId, shown, action),
+      onNothing: () => {
         const { [shown]: _, ...rest } = getSession(simId).choices;
-        updateSession(simId, { choices: action ? { ...rest, [shown]: action } : rest });
+        updateSession(simId, { choices: rest });
       },
       onNote: (text) => {
         const { [shown]: _, ...rest } = getSession(simId).notes;
@@ -324,6 +339,10 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
       },
     });
 
+  // Where there is one row it comes first, on a phone between the two: "Next year" stays where it was either way.
+  const toChosen = picked.length > 0 && (
+    <ChosenButton picked={picked} year={shown} open={opened === 'chosen'} onClick={() => (opened === 'chosen' ? close() : onOpen('chosen'))} />
+  );
   const tapped = onMap(opened);
   return (
     <>
@@ -409,6 +428,8 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
                     : `This is ${world}.`} A possible life, not a prediction or advice. <Link to={`/sim/${simId}/about`}>How this works</Link>
                 </p>
               </>
+            ) : opened === 'chosen' ? (
+              changes((of) => <Chosen of={of} />)
             ) : tapped ? (
               <MapCard opened={tapped} lived={lived} records={records.slice(0, lived.length)} character={life.character} names={names} session={session} simId={simId} sim={sim} future={future} drawn={drawn} ctx={ctx} onWhere={onWhere} />
             ) : area && (
@@ -426,7 +447,7 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
       </div>
 
       {!only.on && (
-        <AreaBar open={area} chosen={looking === undefined ? chosen : undefined} chosenTitle={chosen && actionTitle(chosen, view)} plan={looking === undefined && plan !== undefined ? planLine(plan).slice(0, -1) : undefined}
+        <AreaBar open={area} chosen={picked} plan={looking === undefined && plan !== undefined ? planLine(plan).slice(0, -1) : undefined}
           onArea={(a) => (a === area ? close() : onOpen({ area: a }))}>
           {looking !== undefined ? (
             <>
@@ -435,6 +456,7 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
             </>
           ) : (
             <>
+              {side && toChosen}
               <button type="button" className="game__go" onClick={() => {
                 setPlaying(false);
                 setStopped(undefined);
@@ -442,6 +464,7 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
               }}>
                 Next year
               </button>
+              {!side && toChosen}
               <button type="button" className="game__other game__play" data-playing={playing || undefined} onClick={playing ? pause : play}>
                 {playing ? 'Pause' : 'Play'}
               </button>
@@ -456,6 +479,16 @@ export function YearScreen({ simId, sim, contexts, life, future, drawn, session,
         </AskSheet>
       )}
     </>
+  );
+}
+
+/** What is chosen for the year, always in reach beside "Next year": how many changes, and when one of them cannot be made any more. */
+function ChosenButton({ picked, year, open, onClick }: { picked: Picked[]; year: Year; open: boolean; onClick: () => void }) {
+  const { all, no } = countOf(picked);
+  return (
+    <button type="button" className="game__other areabar__chosen" aria-expanded={open} aria-label={`${all} in ${year}${no && `, ${no}`}`} onClick={onClick}>
+      {all}{no && <small>{no}</small>}
+    </button>
   );
 }
 

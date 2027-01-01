@@ -8,6 +8,7 @@ import { illnessId } from '../../life/engine/chances';
 import { careHoursId, childCostId, savedIds } from '../../life/engine/money';
 import { CHILD_GROWN } from '../../life/engine/state';
 import { city, eur, numbers } from '../../life/words';
+import { doneOf } from './Did';
 import { pensionsFromAbroad } from './lifeWords';
 
 export type Traced = { refs: Ref[]; lines: string[] };
@@ -130,7 +131,12 @@ export function moneyRefs(lived: LifeView[], c: Character): Traced {
 const BILLS: LifeNumberId[] = ['bill.food', 'bill.building', 'bill.services', 'bill.home', 'bill.culture', 'bill.clothes', 'bill.health', 'bill.heating', 'bill.electricity', 'bill.gas'];
 const views = (records: YearRecord[]) => records.map((r) => r.view);
 /** A change that worked, and how things stood when it had. */
-const did = (records: YearRecord[], id: ActionId) => records.filter((r) => r.action?.id === id && r.action.result === 'worked').pop()?.view;
+const did = (records: YearRecord[], id: ActionId) => records.filter((r) => doneOf(r).some((d) => d.id === id && d.result === 'worked')).pop()?.view;
+/** What a change costs once, where that has a number of its own. */
+const onceId = (id: ActionId): LifeNumberId | undefined => {
+  const cost = isMove(id) || id === 'moveOut' ? 'act.smaller.cost' : id === 'marry' ? 'wedding.cost' : `act.${id}.cost`;
+  return cost in LIFE_NUMBERS ? (cost as LifeNumberId) : undefined;
+};
 
 /** A month line by line, as the Money panel shows it: also what each bill is a share of, a budget, an insulated flat, and what becomes of the money left. */
 export function monthRefs(records: YearRecord[], c: Character): Traced {
@@ -157,24 +163,25 @@ export function monthRefs(records: YearRecord[], c: Character): Traced {
   };
 }
 
-/** What a plan for saving comes to, before it is chosen. */
-export const planRefs = (view: LifeView): Traced => ({
+/** What a plan for saving comes to, before it is chosen. `littleLeft`: one of them leaves so little for extras that low mood is spoken of. */
+export const planRefs = (view: LifeView, littleLeft = false): Traced => ({
   lines: [
     '“Most people” are 8 of 10: one in ten save less with this plan, and one in ten more.',
     'A plan to save no more than you usually do is counted as kept. Of a larger plan people keep a part, and nobody is counted as saving less than usual because they planned more. Both are our assumptions.',
     'In the studies, people with a goal saved about a third to double as much as before. Here a plan to save half or three quarters raises what most people save by more than that, so the difference between the plans is the least certain part.',
+    ...when(littleLeft, 'The studies are about people who have little money. For people who save much by choice, the number for low mood may be too high.'),
   ],
-  refs: ids(true, 'plan.kept', 'cost.savedShare', ...when<LifeNumberId>(view.money.saves.back > 0, 'loan.maxShare', 'loan.debtRate')),
+  refs: ids(true, 'plan.kept', 'cost.savedShare', ...when<LifeNumberId>(view.money.saves.back > 0, 'loan.maxShare', 'loan.debtRate'), ...when<LifeNumberId>(littleLeft, 'spare.line', 'odds.low.spare.little')),
 });
 
 /** The twelve months before the year on show: the months at both ends of them, and what became of the money. */
 export function lastYearRefs(records: YearRecord[], c: Character): Traced {
   const now = records[records.length - 1];
   const before = records.slice(0, -1);
-  const { flow, action } = now;
+  const { flow } = now;
   if (!flow || before.length === 0) return { refs: [], lines: [] };
   const [a, b] = [monthRefs(before, c), monthRefs(records, c)];
-  const once = action && (isMove(action.id) ? 'act.smaller.cost' : `act.${action.id}.cost`);
+  const once = doneOf(now).filter((d) => d.result !== 'notPossible').flatMap((d) => onceId(d.id) ?? []);
   return {
     lines: [
       'The months of a year are counted one by one, with what changed during it, such as a job lost or found. The numbers below are those behind the month before it and the month after it.',
@@ -182,7 +189,7 @@ export function lastYearRefs(records: YearRecord[], c: Character): Traced {
     ],
     refs: [
       ...a.refs, ...b.refs,
-      ...ids(flow.oneOff > 0 && once !== undefined && once in LIFE_NUMBERS, once as LifeNumberId),
+      ...ids(flow.oneOff > 0, ...once),
       ...ids(flow.saved + flow.extras > 0, ...savedIds(records[records.length - 2].view.money.plan ?? 'usual')),
       ...ids(flow.fromSavings > 0, 'savings.realReturn'),
       ...ids((flow.fromFamily ?? 0) > 0, 'support.given'),

@@ -1,6 +1,6 @@
 import { liveTo } from '../../../src/life/engine';
-import { MATTERS, type Character, type Choices, type LifeView, type Ref } from '../../../src/life/types';
-import { meterRefs, moneyRefs } from '../../../src/ui/life/meterRefs';
+import { MATTERS, type ActionId, type Character, type Choices, type LifeView, type Ref } from '../../../src/life/types';
+import { lastYearRefs, meterRefs, moneyRefs, monthRefs } from '../../../src/ui/life/meterRefs';
 import { CALM, person, testContext } from '../../life/testNumbers';
 
 const ctx = testContext('managed');
@@ -155,4 +155,17 @@ it('every meter of every life can be traced, to numbers that exist', () => {
       }
     }
   }
+});
+
+it('several changes in a year: each one counts, also one that was not the first', () => {
+  const c = person({ home: 'own', savings: 60_000 });
+  const records = (ids: readonly ActionId[]) => liveTo({ character: c, seed: 'several' }, ctx, { 2026: ids }, 2027);
+  const both = records(['check', 'insulate']);
+  expect(both[1].also).toEqual([{ id: 'insulate', result: 'worked' }]);
+  expect(ids(monthRefs(both, c).refs)).toContain('act.insulate.energy');
+  expect(ids(lastYearRefs(both, c).refs)).toEqual(expect.arrayContaining(['act.check.cost', 'act.insulate.cost']));
+  // A wedding is paid too.
+  const couple = person({ partner: true, partnerPay: 900, savings: 60_000 });
+  const wed = liveTo({ character: couple, seed: 'several' }, ctx, { 2026: ['check', 'marry'] }, 2027);
+  if (wed[1].also?.[0].result === 'worked') expect(ids(lastYearRefs(wed, couple).refs)).toEqual(expect.arrayContaining(['act.check.cost', 'wedding.cost']));
 });

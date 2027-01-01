@@ -1,7 +1,7 @@
 import { chosenIn } from '../../../src/life/choices';
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { FUTURE_IDS, type FutureId, type SimulationData, type Year } from '../../../src/data/schema';
 import { liveTo } from '../../../src/life/engine';
 import { createLivesClient, type LivesClient, type TriedAction } from '../../../src/life/livesClient';
@@ -11,6 +11,7 @@ import { wealthLine } from '../../../src/ui/life/ChangeCard';
 import { AREAS, AREA_OF, type Area } from '../../../src/life/areas';
 import { actionTitle, optionsIn } from '../../../src/life/actions';
 import { ACTION_IDS, type ActionId } from '../../../src/life/numbers';
+import { yearNow } from '../../../src/ui/life/yearNow';
 import { useSuggestions } from '../../../src/ui/life/changeResults';
 import { AreaChanges, Suggestions, type SuggestionsProps } from '../../../src/ui/life/Suggestions';
 import { person, testContext, testLifeData, testSim } from '../../life/testNumbers';
@@ -35,10 +36,10 @@ function fake(over: Partial<LivesClient> = {}) {
   } as unknown as LivesClient & { suggest: ReturnType<typeof vi.fn>; tryIn: ReturnType<typeof vi.fn> };
 }
 
-const calls = { choose: vi.fn(), note: vi.fn(), where: vi.fn() };
+const calls = { choose: vi.fn(), back: vi.fn(), nothing: vi.fn(), note: vi.fn(), where: vi.fn() };
 beforeEach(() => Object.values(calls).forEach((f) => f.mockReset()));
 
-/** Holds the choice, the note and what the 100 lives said, as the year screen does; one panel is open at a time. */
+/** Holds the choices, the note and what the 100 lives said, as the year screen does; one panel is open at a time. */
 function Year({ client, start = 2027, future = 'fractured', who = life, show }: { client: LivesClient; start?: Year; future?: FutureId; who?: typeof life; show?: { id: ActionId } }) {
   const [year, setYear] = useState<Year>(start);
   const [choices, setChoices] = useState<Choices>({});
@@ -46,10 +47,16 @@ function Year({ client, start = 2027, future = 'fractured', who = life, show }: 
   const past = beforeYear(choices, year);
   const view = liveTo(who, contexts[future], past, year).at(-1)!.view;
   const [panel, setPanel] = useState<Area | 'year' | 'none'>('year');
-  const found = useSuggestions({ client, life: who, choices: past, year }, future);
+  const chosen = chosenIn(choices, year);
+  const upTo = chosen.length > 0 ? { ...past, [year]: chosen } : past;
+  const now = useMemo(() => yearNow(who, contexts[future], upTo, year), [who, future, choices, year]);
+  const found = useSuggestions({ client, life: who, choices: upTo, year }, future);
+  const set = (ids: readonly ActionId[]) => setChoices({ ...choices, [year]: ids.length > 0 ? ids : undefined });
   const of: SuggestionsProps = {
-    sim, client, contexts, life: who, future, choices: past, year, view, chosen: chosenIn(choices, year)[0], note: notes[year], found,
-    onChoose: (a) => { calls.choose(a); setChoices({ ...choices, [year]: a ?? undefined }); },
+    sim, client, contexts, life: who, future, choices: upTo, year, view, chosen, now, note: notes[year], found,
+    onChoose: (a, instead) => { calls.choose(a); set([...chosen.filter((id) => id !== instead), a]); },
+    onTakeBack: (a) => { calls.back(a); set(chosen.filter((id) => id !== a)); },
+    onNothing: () => { calls.nothing(); set([]); },
     onNote: (n) => { calls.note(n); setNotes({ ...notes, [year]: n ?? undefined }); },
     onWhere: calls.where,
   };
@@ -138,11 +145,12 @@ describe('the suggestions', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Take an evening course in digital skills: starts next year.');
     expect(button('Choose: Change nothing')).toHaveAttribute('aria-pressed', 'false');
     await userEvent.click(button(/^Chosen: Take an evening course/));
-    expect(calls.choose).toHaveBeenLastCalledWith(null);
+    expect(calls.back).toHaveBeenLastCalledWith('course');
     expect(button('Chosen: Change nothing')).toBeInTheDocument();
     await userEvent.click(button(/^Choose: Look for a better/));
     await userEvent.click(button('Choose: Change nothing'));
-    expect(calls.choose).toHaveBeenLastCalledWith(null);
+    expect(calls.nothing).toHaveBeenCalledTimes(1);
+    expect(button('Chosen: Change nothing')).toBeInTheDocument();
   });
 
   it('opening a card shows each chosen thing, the other futures and the sources', async () => {
@@ -247,12 +255,13 @@ describe('the changes of an area', () => {
     expect(words(side)).toContain('Starts next year');
     // The panel of the year says so, and where it stands.
     await open('year');
-    expect(screen.getByText(/^You chose:/)).toHaveTextContent('You chose: Start a small business on the side. It stands under Money.');
-    // Another area says so too, before a change there takes its place; the area it stands in marks it instead.
+    const named = 'Chosen for 2027: Start a small business on the side, under Money.';
+    expect(screen.getByText(/^Chosen for 2027:/)).toHaveTextContent(named);
+    // Another area says so too; the area it stands in marks it instead.
     await open('work');
-    expect(screen.getByText(/^You chose:/)).toHaveTextContent('You chose: Start a small business on the side, under Money. There is one change a year, so another one takes its place.');
+    expect(screen.getByText(/^Chosen for 2027:/)).toHaveTextContent(named);
     await open('money');
-    expect(screen.queryByText(/^You chose:/)).toBeNull();
+    expect(screen.queryByText(/^Chosen for 2027:/)).toBeNull();
   });
 
   it('marks a suggested one with its result out of 100, and opening it asks nothing again', async () => {
@@ -364,7 +373,8 @@ describe('moving to another neighbourhood', () => {
     // In its area it stands with the other moves, marked.
     await open('home');
     expect(screen.getAllByRole('heading', { name: /^Move to (Aviației|Obor|Rahova|Berceni|Drumul Taberei)/ })).toHaveLength(5);
-    expect(button(/^Move to Rahova/)).toHaveTextContent('Suggested Closer to what matters to you in 40 of 100 lives');
+    // What is suggested is counted again beside it.
+    await waitFor(() => expect(button(/^Move to Rahova/)).toHaveTextContent('Suggested Closer to what matters to you in 40 of 100 lives'));
   });
 
   it('opens the card of a move picked on the map of the city, with the focus on it, and chooses nothing', async () => {

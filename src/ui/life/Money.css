@@ -149,6 +149,11 @@
   font-size: 0.9375rem;
 }
 
+.money__extras {
+  display: block;
+  color: var(--mute);
+}
+
 /* ---- the years ---- */
 .money__key {
   display: flex;

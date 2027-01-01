@@ -169,6 +169,10 @@
   padding: 0 12px 10px;
 }
 
+.change--no .change__choose {
+  margin: 0 12px 12px;
+}
+
 /* In line with the reason, and room for its focus ring. */
 .change--no .change__link {
   margin: -4px 12px 6px;

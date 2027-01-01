@@ -1,0 +1,70 @@
+/* What is chosen for the year, in its order. The cards, results and buttons look as in Suggestions.css. */
+.chosen > h2:focus {
+  outline: none;
+}
+
+.changes .chosen__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: chosen;
+  border-bottom: 2px solid var(--soft);
+}
+
+.chosen__one {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 0 12px 44px;
+  border-top: 2px solid var(--soft);
+  counter-increment: chosen;
+}
+
+/* Yellow is you, as on every chosen card. */
+.chosen__one::before {
+  content: counter(chosen);
+  position: absolute;
+  top: 12px;
+  left: 0;
+  min-width: 32px;
+  padding: 4px 0;
+  border-radius: 6px;
+  background: var(--you);
+  color: var(--on-you);
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+}
+
+.chosen__one > strong {
+  font-size: 1.0625rem;
+  line-height: 1.25;
+}
+
+.chosen__one .change__choose {
+  margin-top: 4px;
+}
+
+.chosen__together {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.changes .chosen__together > :is(h3, h4) {
+  line-height: 1.25;
+}
+
+.changes .chosen__together > h3 {
+  font-size: var(--step-1);
+}
+
+.changes .chosen__together > h4 {
+  margin-top: 8px;
+  font-size: var(--step-0);
+}
