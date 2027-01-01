@@ -15,7 +15,7 @@ import type { EachWay, LifeContext } from '../src/life/types';
 import { pathOf, worldOf, type WorldPath } from '../src/life/worlds';
 import { ASKED_KINDS, type AskedAll, type Answered } from './life-answers';
 import { illRatio, type Cell, type Rate } from './life-measure';
-import { ADULT_AGES, COUPLES, COUPLE_AGES, FIRST_YEARS, PUPIL_AGES, type Memory } from './life-memory';
+import { ADULT_AGES, COUPLES, COUPLE_AGES, FIRST_YEARS, MOOD_AGES, PUPIL_AGES, type Memory } from './life-memory';
 import { TYPICAL } from './life-people';
 import { ACTIONS, EDUCATION_NAMES, at, euros, mean, middle, n0, n1, pct, pct1, table } from './life-report-words';
 
@@ -80,10 +80,10 @@ export function recessionsOf(ctx: LifeContext, count: number): Recessions {
 
 export type Speed = { name: string; hundred: number; suggest: number; actions: number; eachWay: number; large: ActionId | undefined };
 const TIMED = ['Student of 20, with parents', 'IT couple of 33, rents', 'Nurse of 38, two children, home loan', 'Lone mother of 36, shop work, rents', 'Retired couple of 69, own'];
-/** Milliseconds of work of the processor, the middle of five tries after a first one that does not count. Each try has luck of its own, so nothing is kept from the one before. */
+/** Milliseconds of work of the processor, the middle of three tries after a first one that does not count. Each try has luck of its own, so nothing is kept from the one before. */
 export function speedOf(ctx: LifeContext): Speed[] {
   const time = (of: (k: number) => unknown) => {
-    const took = Array.from({ length: 6 }, (_, k) => {
+    const took = Array.from({ length: 4 }, (_, k) => {
       const from = process.cpuUsage();
       of(k);
       return process.cpuUsage(from).user / 1000;
@@ -135,10 +135,10 @@ const compared = (all: readonly Of6[], ctx: LifeContext) => {
   return table(['', ...all.map((a) => a.name), 'Known'], [
     ['Couples under 40 who separate, a year', ...each((m) => pct1(got(m.apart.all['under 40']))), `${ctx.numbers['separation.under40'].mid}%, worked out from the divorces of Bucharest in 2024`],
     ['Unmarried couples under 35 who marry, a year', ...each((m) => pct(got(m.weddings['under 35']))), `about ${ctx.numbers['moment.wedUnder35'].mid}%, worked out from the weddings of 2024`],
-    ['Children who leave school without finishing it', ...each((m) => pct1(got(plus(Object.values(m.left))))), '7.9% in 2025, 6.6% in 2024 (people of 18 to 24, Bucharest-Ilfov)'],
-    ['the same, where neither parent has more than ten classes', ...each((m) => pct(got(m.left.low))), '50% in all Romania (people of 25 to 34)'],
+    ['Children who leave school without finishing it', ...each((m) => pct1(got(plus(Object.values(m.left))))), '7.9% in 2025, 6.6% in 2024 in Bucharest-Ilfov, 4.6% in all cities in 2025 (people of 18 to 24)'],
+    ['Children who leave school so, no parent with more than ten classes', ...each((m) => pct(got(m.left.low))), '50% in all Romania (people of 25 to 34)'],
     ['Young people of 15 to 19 who have a first child, per 1,000 a year', ...each((m) => n1(10 * got(m.births))), `${n1(10 * ctx.numbers['moment.teenParent'].mid)}, worked out from 8.3 births per 1,000 girls in Bucharest in 2024`],
-    ['People of 30 to 64 who feel low on most days', ...each((m) => pct1(got(m.low30to64))), 'rarely or never happy in Romania: 12% in 2018, 8% in 2022, with the schooling of the city'],
+    ['People of 30 to 64 who feel low on most days', ...each((m) => pct1(got(m.low30to64))), `${pct1(meant(all[0].memory.low30to64))} are rarely or never happy: Romania, 2018 and 2022, with the schooling of the city`],
     ['People of 25 to 59 with hardly any money beyond the basics', ...each((m) => pct(got(m.littleAll))), '21% cannot spend a little on themselves each week (all Romania, 2025)'],
   ]);
 };
@@ -199,12 +199,12 @@ function childrenText(m: Memory, ctx: LifeContext): string {
   const homes = (shares: readonly number[]) => shares.map((v) => pct(100 * v)).join(' / ');
   return `### Children
 
-Schooling of the parents is the higher of two. Of the years of the children played, ${homes(all.map((v) => v / mean(all) / 3))} have a parent with a degree / with high school or a trade / with at most ten classes; of single people of 35 to 54 in the city it is ${homes(city)}. The played parents have a partner more often, each drawn apart from the other, so few children have two parents with little schooling.
+Schooling of the parents is the higher of two. Of the years of the children played, ${homes(all.map((v) => v / mean(all) / 3))} have a parent with a degree / with high school or a trade / with at most ten classes; of single people of 35 to 54 in the city it is ${homes(city)}. A couple counts with the higher of the two, so fewer homes than people have little schooling.
 
 ${table(['', 'Game', 'Published or put in', 'Game against it', 'Cases', 'Where it comes from'], [
     ...EDUCATIONS.map((e) => put(`Does badly at school, parents with ${by(e)}`, school(e, 'badly'), 'results of the exam after eight classes, 2026, spread over schooling by a judgement (`en8-bucharest-2026`, `salvati-exam-2026`)')),
     ...EDUCATIONS.map((e) => put(`Does so-so, parents with ${by(e)}`, school(e, 'middling'), 'the same')),
-    row('Leaves school without finishing it, all', kids(m.left), 7.25, '7.9% in 2025, 6.6% in 2024', 'people of 18 to 24, Bucharest-Ilfov (`eurostat-early-leavers-bucharest-2025`)'),
+    row('Leaves school without finishing it, all', kids(m.left), 7.25, '7.9% in 2025, 6.6% in 2024', 'people of 18 to 24, Bucharest-Ilfov (`eurostat-early-leavers-bucharest-2025`); 4.6% in all cities of Romania in 2025 (`eurostat-early-leavers-cities-2025`)'),
     ['the same, if the parents had the schooling of single people of 35 to 54 in the city', pct1(byHome(m.left, city)), 'the same', against(byHome(m.left, city), 7.25), '', 'the three rows below, weighted'],
     ...EDUCATIONS.map((e) => row(`the same, parents with ${by(e)}`, m.left[e], parseFloat(ROMANIA.left[e]), ROMANIA.left[e], 'people of 25 to 34 in all Romania with at most ten classes, villages too (`eurostat-parents-education-2021`)')),
     put('Goes on to study at 19, all', kids(m.studies), 'own estimate for Bucharest (`grown.study`)'),
@@ -225,7 +225,11 @@ function moodText(m: Memory): string {
 
 ${table(['Schooling', ...ADULT_AGES, 'Known, 30 to 64'], EDUCATIONS.map((e) => [by(e), ...ADULT_AGES.map((a) => `${n1(got(m.low[a][e]))} / ${n1(meant(m.low[a][e]))}`), HAPPY[e]]))}
 
-All of 30 to 64: ${pct1(got(m.low30to64))} in the game, ${pct1(meant(m.low30to64))} put in for the same people. The known figures, weighted with the schooling of people of 35 to 54 in the city (45.5 / 47 / 7.5), make 12.3% in 2018 and 8.4% in 2022.
+By finer ages, beside the same table for people of the same schooling (the average of 2018 and 2022):
+
+${table(['Age', 'Game', 'Known, same schooling', 'Game against it', 'Years counted'], [
+    ...MOOD_AGES.map((a) => [a, m.lowByAge[a]] as const), ['30 to 64', m.low30to64] as const,
+  ].map(([a, r]) => [a, pct1(got(r)), pct1(meant(r)), against(got(r), meant(r)), n0(r.cases)]))}
 
 ${table(['Schooling', 'Hardly any money beyond the basics: feel low', 'More than that: feel low', 'Times', 'Years counted'], EDUCATIONS.map((e) => {
     const [little, enough] = [m.lowBySpare.little[e], m.lowBySpare.enough[e]];
@@ -264,7 +268,7 @@ function answersText(answers: readonly Answered[]): string {
       return [text, ...counts.map((c) => n0(c)), `±${n0(byLuck(counts[base], a.lives))}`, words.join('; ') || 'no difference to be seen'];
     });
     const saved = ['Savings in 2040, the middle', ...a.saved.map(euros), '', ''];
-    return `**${a.family}.** ${momentOf(a.moment).says.replaceAll('{child}', 'The child').replaceAll('{partner}', 'the partner')}
+    return `**${a.family}.** ${momentOf(a.moment).says.replaceAll('{child}', 'the child').replaceAll('{partner}', 'the partner').replace(/^./, (c) => c.toUpperCase())}
 
 ${table(['Of 1,000 lives', ...a.arms.map(title), 'Luck alone', `Against "${title('letBe')}"`], [...said, saved])}`;
   };
@@ -296,9 +300,10 @@ ${all.map(one).join('\n\n')}`;
 }
 
 function recessionsText(r: Recessions, ctx: LifeContext, worlds: number): string {
-  const fall = (v: number) => pct1(-v);
+  const fall = (v: number) => pct1(Math.abs(v));
   const lowest = (list: readonly number[]) => {
     const least = Math.min(...list);
+    if (least >= 0) return 'never lower on average';
     const k = list.indexOf(least);
     return `${fall(least)}, ${k === 0 ? 'in its first year' : `${k} years later`}`;
   };

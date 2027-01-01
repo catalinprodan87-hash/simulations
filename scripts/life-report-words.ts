@@ -16,9 +16,9 @@ export const pct = (v: number) => (Number.isFinite(v) ? `${n0(v)}%` : '–');
 export const pct1 = (v: number) => (Number.isFinite(v) ? `${v.toFixed(1)}%` : '–');
 export const euros = (v: number) => `${v <= -5 ? '-' : ''}€${n0(Math.abs(Math.round(v / (Math.abs(v) >= 1000 ? 100 : 10)) * (Math.abs(v) >= 1000 ? 100 : 10)))}`;
 export const EDUCATION_NAMES: Record<Education, string> = { high: 'University degree', middle: 'High school or a trade', low: 'At most ten classes' };
-/** Columns after the first hold numbers, unless `text` says they hold words. */
-export const table = (head: string[], rows: string[][], text = false) => [head, head.map((_, i) => (i === 0 || text ? '---' : '---:')), ...rows].map((r) => `| ${r.join(' | ')} |`).join('\n');
-
+/** Columns after the first hold numbers, unless `text` says they hold words, or a cell is a whole sentence. */
+export const table = (head: string[], rows: string[][], text = false) =>
+  [head, head.map((_, i) => (i === 0 || text || rows.some((r) => r[i].length > 60) ? '---' : '---:')), ...rows].map((r) => `| ${r.join(' | ')} |`).join('\n');
 
 export const share = <T,>(list: readonly T[], test: (x: T) => boolean) => (list.length === 0 ? NaN : (100 * list.filter(test).length) / list.length);
 export const mean = (list: readonly number[]) => list.reduce((a, b) => a + b, 0) / Math.max(1, list.length);

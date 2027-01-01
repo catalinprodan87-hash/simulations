@@ -16,9 +16,9 @@ describe('the figures compared on How this works', () => {
     expect(cells(what)).toEqual([...game, known]);
   });
 
-  it('shows five to seven rows, home buying, unemployment and care among them', () => {
+  it('shows five to seven rows and up to six of release 6, home buying, unemployment and care among them', () => {
     expect(COMPARED.length).toBeGreaterThanOrEqual(5);
-    expect(COMPARED.length).toBeLessThanOrEqual(7);
+    expect(COMPARED.length).toBeLessThanOrEqual(13);
     const rows = COMPARED.map((c) => c.what).join(' ');
     expect(rows).toContain('Out of work');
     expect(rows).toContain('who buy');

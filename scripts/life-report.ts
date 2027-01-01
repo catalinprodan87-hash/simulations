@@ -38,8 +38,8 @@ const keptFrom = (old: string, [from, to]: readonly [string, string]) => `${from
 /** Drawn worlds, where nobody knows which future comes, are the main case; the three written futures stand beside them. */
 const MAIN: WorldId = 'drawn';
 const IDS: readonly WorldId[] = [MAIN, ...FUTURE_IDS];
-/** Actions are slow to try: by every third person in the main case and every sixth in a written future. */
-const TRIED: Record<WorldId, number> = { drawn: 3, 'ai-boom': 6, fractured: 6, managed: 6 };
+/** Actions are slow to try: by every fourth person in the main case and every eighth in a written future. */
+const TRIED: Record<WorldId, number> = { drawn: 4, 'ai-boom': 8, fractured: 8, managed: 8 };
 /**
  * The chances and chains are counted over many more people than the other tables, because each person's answers are drawn once: the
  * city's people and people as "Surprise me" makes them, their lives each, and how many are asked for the chances of 2026 alone.
@@ -289,7 +289,7 @@ function leansOf(part: number): { base: { short: number; saved: number }; leans:
   const base = outcome(ctx.numbers);
   // Left out: numbers that money does not depend on or hardly, those of actions nobody takes unasked, and of answers, which these lives do not give.
   const money = (id: LifeNumberId) =>
-    !/^(share|odds\.(?!loseJob|findJob|ill\.|separate)|ends|moment|answer|spare|commute|illness\.now|little|family|friends|learning|safety|level|time|illness\.air|help|parents|act\.(?!course|raise|abroad|back|care\.stopsWork))/.test(id);
+    !/^(share|odds\.(?!loseJob|findJob|ill\.|separate)|ends|moment|answer|spare|commute|illness\.now|little|family|friends|learning|safety|level|time|illness\.air|help|parents|grown|student|wedding|act\.(?!course|raise|abroad|back|care\.stopsWork))/.test(id);
   const leans = LIFE_NUMBER_IDS.filter(money).filter((_, k) => k % LEAN_PARTS === part).flatMap((id): Lean[] => {
     const number = ctx.numbers[id];
     if (!number || number.low === number.high) return [];
@@ -729,7 +729,7 @@ ${table(['', ...placeHeads], placeRows('then'))}
 
 ## Moving to another neighbourhood
 
-Drawn worlds, tried in 2026 as below, by every third person. Each cell: helped / little / hurt of 100 lives, and in brackets for how many of the people the move is possible.
+Drawn worlds, tried in 2026 as below, by every fourth person. Each cell: helped / little / hurt of 100 lives, and in brackets for how many of the people the move is possible.
 
 By where they start:
 
@@ -762,7 +762,7 @@ Live on less than the basic costs in 2040: ${results.map((r) => `${NAMES[r.futur
 
 ## Actions
 
-Each action is tried in 2026 by every third person for whom it is possible (every sixth in a written future), over 100 lives, with and without it and with the same luck. "Helped / little / hurt" counts the three things each person picked, as the app shows it. Every pick of three things is equally common. Coming back is tried in 2029 by those who moved abroad in 2026.
+Each action is tried in 2026 by every fourth person for whom it is possible (every eighth in a written future), over 100 lives, with and without it and with the same luck. "Helped / little / hurt" counts the three things each person picked, as the app shows it. Every pick of three things is equally common. Coming back is tried in 2029 by those who moved abroad in 2026.
 
 ${table(['Action', 'People', ...heads, 'More lives helped than hurt for'], byAction.map((id) => {
     const of = results.map((r) => r.tested.filter((t) => t.action === id));
@@ -800,7 +800,7 @@ ${table(['', 'Actions'], TYPICAL.map(({ name }, i) => [name, main.typical[i].act
 
 ## What the results lean on
 
-One number at a time at its low and its high value, all others in the middle, drawn worlds. The shares of the answers, and the relative risks of everything but work, illness and separating, are left out: money hardly depends on them. These are the numbers worth checking first. Fewer lives are played here than above, so only the differences count.
+One number at a time at its low and its high value, all others in the middle, drawn worlds. The shares of the answers, and the relative risks of everything but work, illness and separating, are left out, and so is what grown children do: money hardly depends on them. These are the numbers worth checking first. Fewer lives are played here than above, so only the differences count.
 
 Short of money in 2040 (${pct1(lean.base.short)} with every number in the middle of its range):
 
@@ -817,7 +817,10 @@ ${table(['Number', 'Low value', 'High value'], top('saved').map((l) => [label(l.
 const self = fileURLToPath(import.meta.url);
 const part = process.argv[2];
 if (part) {
-  process.send!(part.startsWith('leans') ? leansOf(+part.slice(5)) : part === 'release6' ? release6() : part === 'speed' ? speedOf(context(MAIN)) : resultOf(part as WorldId), () => process.exit(0));
+  const result = part.startsWith('leans') ? leansOf(+part.slice(5)) : part === 'release6' ? release6() : part === 'speed' ? speedOf(context(MAIN)) : resultOf(part as WorldId);
+  // The whole should stay under four minutes: this tells which part takes them.
+  console.log(`${part}: ${Math.round(process.cpuUsage().user / 1e6)} seconds of work`);
+  process.send!(result, () => process.exit(0));
 } else {
   const began = Date.now();
   const ask = <T,>(arg: string) => new Promise<T>((done, fail) => {
