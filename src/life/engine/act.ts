@@ -218,6 +218,13 @@ const only = (yes: boolean, id: LifeNumberId): LifeNumberId[] => (yes ? [id] : [
 
 export type No = { text: string; /** Why the money left each month has not become savings; not part of the news of a year. */ saving?: string; /** The numbers behind that. */ savingRefs?: Ref[]; refs: Ref[] };
 
+/** Why they cannot pay for what `cost` says, once or in each month of a year: their savings and what a year leaves are less. Null when they can. */
+export function whyNotPaid(run: Run, s: State, cost: LifeNumberId, left = moneyOf(run, s, s.i).left, paid: 'once' | 'monthly' = 'once'): No | null {
+  const once = paid === 'once';
+  if (canPayFor(s, left, run.n(cost) / (once ? 12 : 1))) return null;
+  return { text: `It costs about ${eur(run.n(cost))}${once ? '' : ' a month'}, more than your savings and what you have left in a year.`, ...whySaved(run, s), refs: numbers(cost) };
+}
+
 /** Why this action is not possible for this person now, in one sentence with the numbers behind it, or null when it is. */
 export function whyNot(run: Run, s: State, id: ActionId): No | null {
   if (run.ctx.dropped.has(id)) return { text: 'There is no usable data for this choice, so it is not calculated.', refs: [] };
@@ -244,8 +251,7 @@ export function whyNot(run: Run, s: State, id: ActionId): No | null {
   // Going back needs no savings: what is missing becomes debt. Moving out was judged above, with the rent paid.
   if (cost && id !== 'back' && id !== 'moveOut') {
     // A cheaper flat is paid in the year that already has the lower rent.
-    const have = s.savings + Math.max(0, 12 * moneyOf(run, id === 'smaller' ? { ...s, cheaper: true } : s, s.i).left);
-    if (have < run.n(cost)) return { text: `It costs about ${eur(run.n(cost))}, more than your savings and what you have left in a year.`, ...whySaved(run, s), refs: numbers(cost) };
+    return whyNotPaid(run, s, cost, moneyOf(run, id === 'smaller' ? { ...s, cheaper: true } : s, s.i).left);
   }
   return null;
 }

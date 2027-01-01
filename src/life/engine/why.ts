@@ -80,7 +80,7 @@ export const unsureOf = (chance: Chance, beliefs: Partial<Record<Factor, readonl
   beliefs === undefined ? NOTHING : (CHANCES[chance].factors as readonly Factor[]).flatMap((factor) => (beliefs[factor] ? [{ factor, shares: beliefs[factor], what: `no sign so far of ${SIGNS[factor]}` }] : []));
 const NOTHING: Unsure[] = [];
 const SIGNS: Partial<Record<Factor, string>> = {
-  closeness: 'arguing often', outside: 'someone else', mood: 'feeling low', school: 'falling marks', near: 'finding it hard to talk', company: 'bad company', skips: 'skipping school', bullied: 'bullying', drugs: 'drugs',
+  closeness: 'arguing often', outside: 'someone else', sick: 'a long-lasting illness', mood: 'feeling low', school: 'falling marks', near: 'finding it hard to talk', company: 'bad company', skips: 'skipping school', bullied: 'bullying', drugs: 'drugs',
 };
 
 /** The chance over everything that it could be, each as likely as the life believes. */

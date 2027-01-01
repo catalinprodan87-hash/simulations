@@ -72,63 +72,63 @@
     },
     {
       "id": "share.together.5to14.under35",
-      "low": 36,
-      "mid": 43,
-      "high": 49,
+      "low": 28.2,
+      "mid": 45,
+      "high": 56.5,
       "confidence": "speculative",
-      "source": "eurostat-marriage-ro",
+      "source": "eurostat-census-family-region-2021",
       "assumption": "a-life-odds-together",
-      "note": "No count of years together exists. Worked out by following 60,000 people: they move in together about a year and a half before the mean age of a first marriage in their time (22.4 for women and 25.6 for men in 1990, 28.4 and 31.5 in 2024) (source eurostat-marriage-ro), spread by 5.5 years, part at the rates of separation.under40 and separation.over40 (a little more often in the first years), and start again with someone at the rates of ordinary.partner. At 20 to 34: 55% under five years, 43% five to fourteen, 2% longer."
+      "note": "No count of years together exists. Worked out from the yearly rates of this model: couples begin at the rates of ordinary.partner from 18, part at those of separation.under40 and separation.over40, and the longest together make up the rest of the people who live in a couple at each age in the 2021 census (source eurostat-census-family-region-2021). So the shares and the couples who begin in a life follow the same rates. Low and high: with the low and the high rates of meeting someone. At 18 to 34: 54.8% under five years, 45% five to fourteen, 0.2% longer. The same from ages at first marriage instead (source eurostat-marriage-ro): 55, 43 and 2%."
     },
     {
       "id": "share.together.5to14.35to54",
-      "low": 28,
-      "mid": 33,
-      "high": 38,
+      "low": 30.1,
+      "mid": 38.2,
+      "high": 46.7,
       "confidence": "speculative",
-      "source": "eurostat-marriage-ro",
+      "source": "eurostat-census-family-region-2021",
       "assumption": "a-life-odds-together",
-      "note": "No count of years together exists. Worked out by following 60,000 people: they move in together about a year and a half before the mean age of a first marriage in their time (22.4 for women and 25.6 for men in 1990, 28.4 and 31.5 in 2024) (source eurostat-marriage-ro), spread by 5.5 years, part at the rates of separation.under40 and separation.over40 (a little more often in the first years), and start again with someone at the rates of ordinary.partner. At 35 to 54: 8 to 9% under five years, 33% five to fourteen, 58% longer."
+      "note": "No count of years together exists. Worked out from the yearly rates of this model: couples begin at the rates of ordinary.partner from 18, part at those of separation.under40 and separation.over40, and the longest together make up the rest of the people who live in a couple at each age in the 2021 census (source eurostat-census-family-region-2021). So the shares and the couples who begin in a life follow the same rates. Low and high: with the low and the high rates of meeting someone. At 35 to 54: 11.8% under five years, 38.2% five to fourteen, 50% longer. The same from ages at first marriage instead (source eurostat-marriage-ro): 8 to 9, 33 and 58%."
     },
     {
       "id": "share.together.5to14.55plus",
-      "low": 2,
-      "mid": 4,
-      "high": 8,
+      "low": 5.8,
+      "mid": 8,
+      "high": 11.3,
       "confidence": "speculative",
-      "source": "eurostat-marriage-ro",
+      "source": "eurostat-census-family-region-2021",
       "assumption": "a-life-odds-together",
-      "note": "No count of years together exists. Worked out by following 60,000 people: they move in together about a year and a half before the mean age of a first marriage in their time (22.4 for women and 25.6 for men in 1990, 28.4 and 31.5 in 2024) (source eurostat-marriage-ro), spread by 5.5 years, part at the rates of separation.under40 and separation.over40 (a little more often in the first years), and start again with someone at the rates of ordinary.partner. From 55: 2.4%. A little more is taken, because people who lost a partner to death and start again are counted roughly."
+      "note": "No count of years together exists. Worked out from the yearly rates of this model: couples begin at the rates of ordinary.partner from 18, part at those of separation.under40 and separation.over40, and the longest together make up the rest of the people who live in a couple at each age in the 2021 census (source eurostat-census-family-region-2021). So the shares and the couples who begin in a life follow the same rates. Low and high: with the low and the high rates of meeting someone. From 55: 3.5% under five years, 8% five to fourteen, 88.5% longer. The same from ages at first marriage instead (source eurostat-marriage-ro): 1.1, 2.4 and 96.5%, which counts those who lost a partner to death and start again only roughly."
     },
     {
       "id": "share.together.under5.under35",
-      "low": 48,
-      "mid": 55,
-      "high": 61,
+      "low": 41.5,
+      "mid": 54.8,
+      "high": 71.8,
       "confidence": "speculative",
-      "source": "eurostat-marriage-ro",
+      "source": "eurostat-census-family-region-2021",
       "assumption": "a-life-odds-together",
-      "note": "No count of years together exists. Worked out by following 60,000 people: they move in together about a year and a half before the mean age of a first marriage in their time (22.4 for women and 25.6 for men in 1990, 28.4 and 31.5 in 2024) (source eurostat-marriage-ro), spread by 5.5 years, part at the rates of separation.under40 and separation.over40 (a little more often in the first years), and start again with someone at the rates of ordinary.partner. At 20 to 34: 50 to 61% when they move in three years or no time before the wedding."
+      "note": "No count of years together exists. Worked out from the yearly rates of this model: couples begin at the rates of ordinary.partner from 18, part at those of separation.under40 and separation.over40, and the longest together make up the rest of the people who live in a couple at each age in the 2021 census (source eurostat-census-family-region-2021). So the shares and the couples who begin in a life follow the same rates. Low and high: with the low and the high rates of meeting someone. At 18 to 34: 54.8% under five years, 45% five to fourteen, 0.2% longer. The same from ages at first marriage instead (source eurostat-marriage-ro): 55, 43 and 2%."
     },
     {
       "id": "share.together.under5.35to54",
-      "low": 6,
-      "mid": 9,
-      "high": 13,
+      "low": 8.5,
+      "mid": 11.8,
+      "high": 17.1,
       "confidence": "speculative",
-      "source": "eurostat-marriage-ro",
+      "source": "eurostat-census-family-region-2021",
       "assumption": "a-life-odds-together",
-      "note": "No count of years together exists. Worked out by following 60,000 people: they move in together about a year and a half before the mean age of a first marriage in their time (22.4 for women and 25.6 for men in 1990, 28.4 and 31.5 in 2024) (source eurostat-marriage-ro), spread by 5.5 years, part at the rates of separation.under40 and separation.over40 (a little more often in the first years), and start again with someone at the rates of ordinary.partner. At 35 to 54: 7 to 9%."
+      "note": "No count of years together exists. Worked out from the yearly rates of this model: couples begin at the rates of ordinary.partner from 18, part at those of separation.under40 and separation.over40, and the longest together make up the rest of the people who live in a couple at each age in the 2021 census (source eurostat-census-family-region-2021). So the shares and the couples who begin in a life follow the same rates. Low and high: with the low and the high rates of meeting someone. At 35 to 54: 11.8% under five years, 38.2% five to fourteen, 50% longer. The same from ages at first marriage instead (source eurostat-marriage-ro): 8 to 9, 33 and 58%."
     },
     {
       "id": "share.together.under5.55plus",
-      "low": 0.5,
-      "mid": 1.5,
-      "high": 4,
+      "low": 2.5,
+      "mid": 3.5,
+      "high": 5,
       "confidence": "speculative",
-      "source": "eurostat-marriage-ro",
+      "source": "eurostat-census-family-region-2021",
       "assumption": "a-life-odds-together",
-      "note": "No count of years together exists. Worked out by following 60,000 people: they move in together about a year and a half before the mean age of a first marriage in their time (22.4 for women and 25.6 for men in 1990, 28.4 and 31.5 in 2024) (source eurostat-marriage-ro), spread by 5.5 years, part at the rates of separation.under40 and separation.over40 (a little more often in the first years), and start again with someone at the rates of ordinary.partner. From 55: 1.1%."
+      "note": "No count of years together exists. Worked out from the yearly rates of this model: couples begin at the rates of ordinary.partner from 18, part at those of separation.under40 and separation.over40, and the longest together make up the rest of the people who live in a couple at each age in the 2021 census (source eurostat-census-family-region-2021). So the shares and the couples who begin in a life follow the same rates. Low and high: with the low and the high rates of meeting someone. From 55: 3.5% under five years, 8% five to fourteen, 88.5% longer. The same from ages at first marriage instead (source eurostat-marriage-ro): 1.1, 2.4 and 96.5%, which counts those who lost a partner to death and start again only roughly."
     },
     {
       "id": "share.debts.yes.high",
@@ -541,8 +541,8 @@
         "fractured",
         "managed"
       ],
-      "text": "Under 35 more than half of the couples have lived together for less than five years; from 55 nearly all for fifteen or more. Newer couples part up to 1.8 times as often as those of fifteen years, at the same age.",
-      "reasoning": "No Romanian count of years together was found. The shares come from ages at first marriage [eurostat-marriage-ro] and the rates of parting and meeting that the life model uses. The risk comes from Romanian divorces by length of marriage [eurostat-divorce-duration-ro]. The low and high of each share are for that share alone; they do not add up. Age and length go together so closely that the split between them is a judgement: half to each."
+      "text": "Under 35 more than half of the couples have lived together for less than five years; from 55 about nine in ten have for fifteen or more. Newer couples part up to 1.8 times as often as those of fifteen years, at the same age.",
+      "reasoning": "No Romanian count of years together was found. The shares come from the rates of parting and meeting that the life model uses, and from how many people live in a couple at each age [eurostat-census-family-region-2021]; ages at first marriage give nearly the same [eurostat-marriage-ro], with fewer new couples from 35. The risk comes from Romanian divorces by length of marriage [eurostat-divorce-duration-ro]. The low and high of each share are for that share alone; they do not add up. Age and length go together so closely that the split between them is a judgement: half to each."
     },
     {
       "id": "a-life-odds-debts",

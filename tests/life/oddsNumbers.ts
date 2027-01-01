@@ -69,6 +69,20 @@ export const STRONG = {
   ...(Object.fromEntries(Object.entries(EDUCATION_AT_WORK).flatMap(([level, by]) => GROUPS.age.map((g, k) => [shareId('education', level, `${g}${WORKING}`), by[k]]))) as Record<ShareId, number>),
 };
 
+/** Weddings in %, as a couple moves in together and then each year, by age: TEST values too. */
+export const WEDDINGS = { 'moment.wedAtOnce': 20, 'moment.wedUnder35': 20, 'moment.wed35to54': 10, 'moment.wed55plus': 5 } as const;
+/**
+ * How many of 100 couples with these years together are unmarried. Counted by hand, without odds.ts: of couples in their first five
+ * years those whom no wedding has reached yet, and among the others as many as are missing from the share of all.
+ */
+export function unmarriedWith(together: string, band: number): number {
+  const [no, first] = [SHARES.married.no[band], SHARES.together.under5[band]];
+  const yearly = [WEDDINGS['moment.wedUnder35'], WEDDINGS['moment.wed35to54'], WEDDINGS['moment.wed55plus']][band];
+  let [left, sum] = [100 - WEDDINGS['moment.wedAtOnce'], 0];
+  for (let year = 0; year < 5; year++, left -= (left * yearly) / 100) sum += left / 5;
+  return together === 'under5' ? sum : (100 * no - first * sum) / (100 - first);
+}
+
 /** Someone drawn from these shares, of everybody or of people with work: education first, then everything else given it. 'other' has the average of women and men. `asked`: only these answers. */
 export function drawnFrom(seed: string, age: number, gender: Gender, working = false, asked?: readonly Factor[]): Known {
   const education = draw(seed, 'education', [bandOf(age)], working ? EDUCATION_AT_WORK : undefined) as Education;
@@ -100,7 +114,10 @@ function answersOf(seed: string, age: number, gender: Gender, education: Educati
     }
   };
   const others = asked.filter((f) => f !== 'education');
-  return { age, gender, education, ...Object.fromEntries(others.map((f) => [f, draw(seed, f, group(f))])) } as Known;
+  const drawn: Partial<Record<Factor, string>> = Object.fromEntries(others.map((f) => [f, draw(seed, f, group(f))]));
+  // The two go together: newer couples are more often unmarried.
+  if (drawn.married && drawn.together) drawn.married = draw(seed, 'married', [0], { no: [unmarriedWith(drawn.together, band)] });
+  return { age, gender, education, ...drawn } as Known;
 }
 
 /** The chances that are about a child: "education" is that of the parents. */

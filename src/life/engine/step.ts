@@ -20,7 +20,8 @@ import {
 import { judge, type Judged } from './chosen';
 import { averageGrowth, experience, experienceId, luckyKind, payGrowth, payIn } from './growth';
 import { HABITS, benefitFor, freeHours, learn, moneyOf, ownIncome, owns, partnerIncome, partnerPensionFor, payLoan, pensionFor, priceIn, rentIn, savedIds, savingsAfter, spareOf, usedFree, worked } from './money';
-import { askAndTell, leaves, marries, rememberChildren, rememberStart, rememberYou, takeAnswers, weddingId } from './memory';
+import { askAndTell, leaves, marries, rememberChildren, rememberStart, rememberYou, takeAnswers } from './memory';
+import { weddingId } from '../odds';
 import { decideCare, endUnpaidCare, growUp, parentsAge } from './people';
 import { NOTHING_KNOWN, PARENTS, byGender, childrenAtHome, coupleAge, helped, homeWasParents, luckFor, motherAge, paidFor, retireAge, usualPartnerAge, waitsForCare, yearOf, type Events, type Grown, type Kid, type Run, type Say, type State } from './state';
 import { because, newTrail } from './why';
@@ -81,7 +82,7 @@ export function step(run: Run, s: State, choice: ActionId | readonly ActionId[] 
   if (run.ordinary) ordinaryYear(run, s, did);
   if (s.asks.length > 0) takeAnswers(run, s);
   const ends = leaves(s);
-  if (marries(s) && !ends && !did.includes('separate') && s.partner && s.married === 'no') act(run, s, 'marry', ev);
+  if (marries(s) && !ends && !did.includes('separate') && s.partner && (run.ordinary || s.married === 'no')) act(run, s, 'marry', ev);
 
   // 3. Work
   const month = moneyOf(run, s, i + 1);
@@ -395,7 +396,7 @@ const UNKNOWN_PARTNER = { partnerEducation: undefined, partnerContract: undefine
  * A new partner has the usual age for a partner of someone the reader's age, has worked in Romania so far, and brings no children of
  * their own in this version. As many as `ordinary.partnerWorks` have work, with pay drawn over the range of a kind of work; the others
  * find it as often as people who have been without it for a year or more. Past retirement age they have a pension. The two are not
- * married: this life saw them begin.
+ * married yet; some marry at once (memory.ts).
  * Someone who lives with their parents moves into a rented flat with them when the two pass the test of moving out by choice; else the
  * partner comes to live in the parents' home. In a home that was the parents' they stay.
  */

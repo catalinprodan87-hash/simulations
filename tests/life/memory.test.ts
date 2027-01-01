@@ -9,8 +9,9 @@ import { childCost, freeHours, moneyOf } from '../../src/life/engine/money';
 import { newRun, type State } from '../../src/life/engine/state';
 import { step } from '../../src/life/engine/step';
 import { start } from '../../src/life/engine/view';
-import { schoolingOf } from '../../src/life/engine/chances';
+import { illShare, schoolingOf } from '../../src/life/engine/chances';
 import { MOMENTS, TOPICS, askKey, momentOf, saying, type Answers, type AskKey, type MomentId } from '../../src/life/moments';
+import type { LifeNumberId } from '../../src/life/numbers';
 import { chanceOf, shareIn, type Known } from '../../src/life/odds';
 import type { Ask, Character, Life, LifeContext, LifeEvent, YearRecord } from '../../src/life/types';
 import { answered as inFull } from './answered';
@@ -161,6 +162,26 @@ const lifeOf = (seed: string, over: Partial<Character> = {}): Life => {
 const answered = (life: Life, context: LifeContext) => inFull(life, context, choicesOf(life, context));
 const all = Array.from({ length: 150 }, (_, k) => answered(lifeOf(`r${k}`), ctx));
 const momentsOf = (r: YearRecord) => r.events.filter((e) => e.kind === 'moment');
+
+describe('an illness', () => {
+  it('makes feeling low more likely, its absence less, and not knowing comes to the average of the two', () => {
+    const context = only({ 'share.mood.low.high': 20, 'share.mood.low.middle': 20, 'share.mood.low.low': 20, 'ends.low': 50, 'share.sick.yes.55plus': 50, 'odds.low.sick.yes': 3 });
+    const low = (ill: boolean | undefined) => {
+      let many = 0;
+      for (let k = 0; k < 12_000; k++) {
+        const run = newRun(person({ age: 66, work: 'retired', start: { mood: 'well' }, ...(ill === undefined ? {} : { ill }) }), context, `i${k}`, false);
+        const s = start(run);
+        step(run, s, undefined, undefined);
+        many += +(s.mood === 'low');
+      }
+      return many / 12_000;
+    };
+    const [ill, well, unknown] = [low(true), low(false), low(undefined)];
+    expect(ill / well).toBeGreaterThan(2);
+    const p = illShare(newRun(person(), context, 'x', true), 'woman', 66);
+    expect(Math.abs(unknown - (p * ill + (1 - p) * well))).toBeLessThan(0.005);
+  });
+});
 
 describe('random lives', () => {
   it('meet every moment', () => {
@@ -324,6 +345,32 @@ describe('an answer', () => {
     expect(asked({ partner: true, partnerPay: 900 }, context, 'wedding', 'w0')).toBeUndefined();
   });
 
+  it('new couples marry at once as often as the number says, and the others later: the reader is asked, the 100 lives do it and pay for it', () => {
+    const context = only({ 'ordinary.partnerUnder40': 60, 'moment.wedAtOnce': 30 });
+    const met = { asks: 0, married: 0, all: 0 };
+    for (let k = 0; k < 1500; k++) {
+      for (const ordinary of [true, false]) {
+        const run = newRun(person({ age: 28, savings: 50_000 }), context, `n${k}`, ordinary);
+        const s = start(run);
+        step(run, s, undefined, undefined);
+        if (!s.partner) continue;
+        if (!ordinary) {
+          expect(s.married).toBe('no');
+          met.asks += +s.asks.some((a) => a.key === 'wedding');
+          continue;
+        }
+        met.all++;
+        met.married += +(s.married === 'yes');
+        const was = s.married;
+        const events: LifeEvent[] = [];
+        step(run, s, undefined, events);
+        expect([s.married, s.flow!.oneOff >= context.numbers['wedding.cost'].mid]).toEqual([was, was === 'yes']);
+      }
+    }
+    expect(met.all).toBeGreaterThan(700);
+    for (const n of [met.asks, met.married]) expect(Math.abs(n / met.all - 0.3)).toBeLessThan(3 * Math.sqrt((0.3 * 0.7) / met.all));
+  });
+
   it('only to see someone makes it the reader who does, and it does not weigh on their own mood', () => {
     const context = only({ 'moment.someoneInterested': 60, 'ends.low': 30, 'share.mood.low.middle': 20, 'odds.low.outside.yes': 3 });
     const at = Array.from({ length: 20 }, (_, k) => asked(couple, context, 'someoneInterested', `o${k}`)).find(Boolean)!;
@@ -341,6 +388,27 @@ describe('an answer', () => {
       expect(at.ask.not?.theory !== undefined).toBe(school === 'badly');
       expect(next(at, 'theory').kids[0].track).toBe(track);
       expect(next(at, 'trade').kids[0].track).toBe('trade');
+    }
+  });
+
+  it('that costs more than they have is not possible, with the reason, as a change they choose is', () => {
+    const poor = { savings: 0, pay: 300 };
+    const cases: [Partial<Character>, LifeContext, MomentId, string, LifeNumberId, string][] = [
+      [{ children: [8], start: { school: ['well'] } }, only({ ...MEMORY, 'ends.marks': 30 }), 'marksFall', 'lessons', 'answer.lessons.cost', ' a month'],
+      [couple, argues, 'argueMore', 'counsel', 'answer.counsel.cost', ''],
+      [couple, only({ 'moment.wedUnder35': 50, 'moment.wed35to54': 50, 'moment.wed55plus': 50 }), 'wedding', 'marry', 'wedding.cost', ''],
+    ];
+    for (const [who, context, moment, answer, cost, often] of cases) {
+      const met = (over: Partial<Character>) => Array.from({ length: 60 }, (_, k) => asked({ ...who, ...over }, context, moment, `d${k}`)).find(Boolean)!;
+      const rich = met({ savings: 90_000 });
+      expect(rich.ask.not?.[answer], answer).toBeUndefined();
+      const at = met({ ...poor, partnerPay: 0 });
+      expect(at.ask.not?.[answer], answer).toMatch(new RegExp(`^It costs about €[\\d,]+${often}, more than your savings and what you have left in a year\\.$`));
+      // Chosen all the same, it costs nothing and changes nothing. Nobody marries then either.
+      const paid = (a: string | undefined) => next(at, a, []).flow!.oneOff;
+      expect(paid(answer)).toBe(paid(undefined));
+      if (answer === 'marry') expect([next(at, answer).married, next(at, undefined).married]).toEqual(['no', 'no']);
+      expect(context.numbers[cost].mid).toBeGreaterThan(0);
     }
   });
 

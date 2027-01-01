@@ -5,12 +5,12 @@ import { CHANCES, FACTORS, type Chance, type Factor } from '../../src/life/facto
 import { luck } from '../../src/life/luck';
 import { chanceOf, factorOf, factorSteps, type Known } from '../../src/life/odds';
 import type { Gender, LifeNumbers } from '../../src/life/types';
-import { ODDS, OF_CHILDREN, STRONG, childFrom, drawnFrom, higher } from './oddsNumbers';
+import { ODDS, OF_CHILDREN, STRONG, WEDDINGS, childFrom, drawnFrom, higher, unmarriedWith } from './oddsNumbers';
 import { testContext } from './testNumbers';
 
 vi.setConfig({ testTimeout: 60_000 });
 
-const { numbers } = testContext('managed', STRONG);
+const { numbers } = testContext('managed', { ...STRONG, ...WEDDINGS });
 const ALL = Object.keys(CHANCES) as Chance[];
 const GENDERS: Gender[] = ['woman', 'man', 'other'];
 const AGES = [28, 45, 70];
@@ -50,7 +50,13 @@ describe('over everybody', () => {
           const f = asked[k];
           if (!f) return weight * factorOf(numbers, chance, known);
           if (f === 'education') return walk(k + 1, weight, { ...known, education });
-          return FACTORS[f].levels.reduce((sum, level) => sum + walk(k + 1, weight * p(f, level, education), { ...known, [f]: level }), 0);
+          // The years together go with being married or not: how common they are among these couples.
+          const among = (level: string) => {
+            if (f !== 'together' || !known.married) return 1;
+            const no = unmarriedWith(level, AGES.indexOf(age)) / 100;
+            return (known.married === 'no' ? no : 1 - no) / p('married', known.married, education);
+          };
+          return FACTORS[f].levels.reduce((sum, level) => sum + walk(k + 1, weight * p(f, level, education) * among(level), { ...known, [f]: level }), 0);
         };
         total += walk(0, home.part * home.by[levels.indexOf(education)], { age, gender, ...home.known });
       }
@@ -125,7 +131,9 @@ describe('the factor', () => {
     expect(job).toEqual([1, by([0.58, 0.3, 0]) / all, by([0.58, 0.225, 0]) / all, by([0.58, 0.15, 0]) / all, by([0.58, 0.075, 0]) / all, 1 / all, 1 / all].map((v) => expect.closeTo(v, 9)));
     expect(job[5]).toBeCloseTo(factorOf(numbers, 'loseJob', { age: 40, tenure: '5plus' }), 12);
     // A couple under 35: 60% under five years (12% a year), 35% five to fourteen (3.5% a year), 5% more.
-    const two = (left: number[]) => left[0] * 1 + left[1] * 1.6 + left[2] * 2.4;
+    // Unmarried ones part 2.2 times as often, and there are more of them in the first five years.
+    const lifted = (level: string) => 1 + (1.2 * unmarriedWith(level, 0)) / 100;
+    const two = (left: number[]) => left[0] * 1 * lifted('15plus') + left[1] * 1.6 * lifted('5to14') + left[2] * 2.4 * lifted('under5');
     const couple = (atLeast: number) => factorOf(numbers, 'separate', { age: 30, atLeast });
     expect(couple(2)).toBeCloseTo(two([0.05, 0.35, 0.36]) / 0.76 / two([0.05, 0.35, 0.6]), 9);
     expect(couple(7)).toBeCloseTo(two([0.05, 0.28, 0]) / 0.33 / two([0.05, 0.35, 0.6]), 9);

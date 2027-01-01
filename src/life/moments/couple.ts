@@ -53,7 +53,7 @@ export const COUPLE: readonly Moment[] = [
   },
   {
     id: 'wedding', about: 'couple',
-    how: { kind: 'rate', rate: ['moment.wedUnder35', 'moment.wed35to54', 'moment.wed55plus'] },
+    how: { kind: 'rate', rate: ['moment.wedAtOnce', 'moment.wedUnder35', 'moment.wed35to54', 'moment.wed55plus'] },
     says: 'You and {partner} speak of getting married.',
     asks: {
       question: 'Do you marry?',
