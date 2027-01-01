@@ -329,8 +329,9 @@ describe('what a life learns', () => {
       expect([level(99, { debts: 6000 }), level(101, { debts: 6000 })]).toEqual(['yes', 'no']);
       // What they have saved pays it first; and who owes nothing has none.
       expect([level(1, { debts: 6000 }, 6000), level(1, { debts: 0 }), level(-50, { debts: 0 })]).toEqual(['no', 'no', 'no']);
-      // Unknown for whoever did not say and owes nothing.
+      // Unknown in 2026 for whoever did not say and owes nothing. A year later the life itself shows that they have none.
       expect(level(-50, undefined)).toBe(undefined);
+      expect(years({ savings: 20_000 }, ctx, 2).map((s) => s.debts)).toEqual([undefined, 'no', 'no']);
     });
 
     it('begin with a debt they cannot pay back and end when it is gone', () => {

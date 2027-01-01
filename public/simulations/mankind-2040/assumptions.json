@@ -1714,8 +1714,8 @@
       "fractured",
       "managed"
     ],
-    "text": "Under 35 more than half of the couples have lived together for less than five years; from 55 nearly all for fifteen or more. Newer couples part up to 1.8 times as often as those of fifteen years, at the same age.",
-    "reasoning": "No Romanian count of years together was found. The shares come from ages at first marriage [eurostat-marriage-ro] and the rates of parting and meeting that the life model uses. The risk comes from Romanian divorces by length of marriage [eurostat-divorce-duration-ro]. The low and high of each share are for that share alone; they do not add up. Age and length go together so closely that the split between them is a judgement: half to each."
+    "text": "Under 35 more than half of the couples have lived together for less than five years; from 55 about nine in ten have for fifteen or more. Newer couples part up to 1.8 times as often as those of fifteen years, at the same age.",
+    "reasoning": "No Romanian count of years together was found. The shares come from the rates of parting and meeting that the life model uses, and from how many people live in a couple at each age [eurostat-census-family-region-2021]; ages at first marriage give nearly the same [eurostat-marriage-ro], with fewer new couples from 35. The risk comes from Romanian divorces by length of marriage [eurostat-divorce-duration-ro]. The low and high of each share are for that share alone; they do not add up. Age and length go together so closely that the split between them is a judgement: half to each."
   },
   {
     "id": "a-life-odds-debts",
@@ -2013,6 +2013,17 @@
     ],
     "text": "Of unmarried couples who live together about 21 in 100 marry in a year under 35, 9 at 35 to 54 and 4 or 5 from 55.",
     "reasoning": "Marriages are counted, but not for the city by age and not by whether the two lived together before. The number of unmarried couples is the weak part: the census of 2011 found few, later ones mix them with others. If there are twice as many, the rates are half as high. Couples who speak of marrying and then do not are not counted anywhere, so the moment comes as often as weddings do, which is less often than the talk about it."
+  },
+  {
+    "id": "a-life-wed-at-once",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "About 22 in 100 new couples marry as they move in together. The others begin unmarried.",
+    "reasoning": "No figure was found for Bucharest or for recent years. The last survey, of 2005, found 62 in 100 in the whole country, falling from 79 in the 1980s, while in Bulgaria it was down to 18 [hoem-first-unions-2009]. The share here follows from a guess already behind the yearly wedding rates, that a quarter of weddings are of couples who had not lived together. Check: with it and those rates, couples who begin, marry, part and die as in this model are unmarried in about 30 of 100 cases under 35, 14 at 35 to 54 and 7 from 55, near the shares used for couples of today. If more marry at once, fewer couples are unmarried."
   },
   {
     "id": "a-life-wedding-cost",

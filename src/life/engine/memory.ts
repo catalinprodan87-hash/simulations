@@ -13,11 +13,12 @@
 import { CHANCES, EDUCATIONS, FACTORS, shareId, type Chance, type Factor } from '../factors';
 import type { LifeNumberId } from '../numbers';
 import { MOMENTS, askKey, momentOf, saying, type Answer, type AnswerFactor, type AnswerId, type AskKey, type Moment, type MomentId, type Remembered, type Topic } from '../moments';
-import { chanceOf, factorOf, kindsIn, mostOf, shareIn, type Known } from '../odds';
+import { chanceOf, factorOf, kindsIn, mostOf, shareIn, unmarriedShare, weddingId, type Known } from '../odds';
 import type { Ask, Character, LifeContext, PersonId, Ref, Why } from '../types';
 import { numbers } from '../words';
-import { schoolingOf, separationId } from './chances';
-import { LAST, coupleAge, type Beliefs, type Events, type Kid, type KidMemory, type Run, type State } from './state';
+import { whyNotPaid } from './act';
+import { illShare, schoolingOf, separationId } from './chances';
+import { LAST, coupleAge, togetherOf, type Beliefs, type Events, type Kid, type KidMemory, type Run, type State } from './state';
 import { because, newTrail, ofReader, schooling, unsureOf, usually, withBeliefs, type Origin, type Trail, type Unsure } from './why';
 
 const MOST = 0.98;
@@ -327,13 +328,10 @@ export function takeAnswers(run: Run, s: State): void {
     if (answer?.cost && id !== 'marry') s.oneOff += run.n(answer.cost) * (answer.paid === 'monthly' ? 12 : 1);
   }
 }
-/** They spoke of it, and nobody said "not now". The rate is that of weddings, so without an answer there is one. */
-export const marries = (s: State): boolean => s.wedding === true && answerTo(s, 'wedding') !== 'letBe';
+/** They spoke of it, and nobody said "not now". The rate is that of weddings, so without an answer there is one, unless they cannot pay for it. */
+export const marries = (s: State): boolean => s.wedding === true && answerTo(s, 'wedding') !== 'letBe' && !s.asks.some((a) => a.key === 'wedding' && a.not?.marry);
 /** They end it: a possible answer to most questions about the two of them. */
 export const leaves = (s: State): boolean => s.asks.some((a) => answerTo(s, a.key) === 'leave');
-
-/** How often an unmarried couple marries. */
-export const weddingId = (age: number): LifeNumberId => (age < 35 ? 'moment.wedUnder35' : age < 55 ? 'moment.wed35to54' : 'moment.wed55plus');
 
 /* ---------------------------------------------------------------- the year */
 
@@ -348,7 +346,7 @@ export function rememberStart(run: Run, s: State): Before {
     out: s.status === 'out' && !s.stopped && !s.leftForCare,
     // Nobody asked about the years before 2026: of someone alone it is known after two years here.
     parted: s.partedAt !== null && s.i - s.partedAt < 2 ? true : partner || s.i >= 2 ? false : undefined,
-    // Nor is it known of someone who did not say whether they are ill.
+    // Nor is it known of someone who did not say whether they are ill, until an illness begins here.
     sick: s.ill ? true : run.c.ill === undefined ? undefined : false,
     baby: s.kids.some((k) => k.age < 3),
   };
@@ -373,7 +371,7 @@ function settle(run: Run, s: State): void {
       s.outside = draw(CHAINS.outside, 'outsideNow', s.ofUs?.outside, you, older);
       s.partnerSees = partnersDoing(run, s.i);
     }
-    s.married ??= run.d('marriedNow', s.i) < shareIn(run.ctx.numbers, 'married', { age: s.age })[1] ? 'no' : 'yes';
+    s.married ??= run.d('marriedNow', s.i) < unmarriedShare(run.ctx.numbers, s.age, togetherOf(s.coupleYears)) ? 'no' : 'yes';
     s.ofUs = undefined;
   }
   if (!leavesOut(run.c, CHAINS.mood.topic)) s.mood ??= draw(CHAINS.mood, 'moodNow', s.beliefs?.mood, you, +(run.c.start?.lonely !== undefined));
@@ -465,13 +463,20 @@ export function rememberYou(run: Run, s: State, was: Before, i: number, tells: b
     if (!run.ordinary && s.married === 'no' && plain(run, out, 'wedding', 'wedding', i, run.n(weddingId(age)) / 100, weddingId(age), `unmarried couples ${WEDDING_AGES(age)}`, tells, { who, key: 'wedding' })) s.wedding = true;
     s.ofUs = beliefs.closeness || beliefs.outside ? beliefs : undefined;
   }
+  // Some couples marry as they move in together. In the 100 lives they are married from the first day, and pay for it in the year after; the reader is asked.
+  if (s.partner && s.partnerN !== was.partnerN && plain(run, out, 'wedding', 'wedAtOnce', i, run.n('moment.wedAtOnce') / 100, 'moment.wedAtOnce', 'new couples', tells, { who: `partner${s.partnerN}`, key: 'wedding' })) {
+    s.wedding = true;
+    if (run.ordinary) s.married = 'yes';
+  }
   const mood = levelIn(CHAINS.mood, was.mood);
   if (!leavesOut(run.c, CHAINS.mood.topic) && !quiet(CHAINS.mood, mood, 0, lonely)) {
     // It weighs on the one who finds out that the other sees someone; of the one who does nothing was found, and as long as nobody knows it cannot.
     const foundOut = !was.partner || leavesOut(run.c, CHAINS.outside.topic) ? undefined : was.outside === 'yes' && was.partnerSees ? 'yes' : 'no';
+    // Of someone who did not say whether they are ill: as likely as it was for others of their age in 2026. What begins in this life is known.
+    const illBefore = was.sick === undefined ? illShare(run, run.c.gender, run.c.age) : undefined;
     const you: Whose = {
       known: { age, education, out: was.out ? 'yes' : 'no', parted: yesNo(was.parted), sick: yesNo(was.sick), lonely: run.c.start?.lonely, debts, spare: was.spare, closeness: was.partner ? closeness : undefined, outside: foundOut },
-      beliefs: was.ofUs?.closeness && { closeness: was.ofUs.closeness }, group, more: lonely, origin, i, since: 0,
+      beliefs: was.ofUs?.closeness || illBefore !== undefined ? { closeness: was.ofUs?.closeness, sick: illBefore === undefined ? undefined : [1 - illBefore, illBefore] } : undefined, group, more: lonely, origin, i, since: 0,
     };
     const moved = move(run, CHAINS.mood, 'mood', i, { level: mood, belief: was.beliefs?.mood }, you, undefined, 1, tells);
     if (moved.moment) out.push({ moment: moved.moment, from: moved.from, why: moved.why });
@@ -663,7 +668,10 @@ export function askAndTell(run: Run, s: State, all: readonly Happened[], ev: Eve
   // The last year has no way out, so it asks for nothing.
   const can = run.ordinary || s.i >= LAST ? [] : all.filter((h) => h.key && (h.moment.about !== 'couple' || s.partner)).sort((a, b) => FIRST.indexOf(a.moment.id) - FIRST.indexOf(b.moment.id));
   const care = can.find((h) => h.moment.asks!.factor === 'care');
-  s.asks = can.length === 0 ? NO_ASKS : can.filter((h) => h === care || h.moment.asks!.factor !== 'care').slice(0, MOST_ASKS).map(({ key, moment, who, not }): Ask => ({ key: key!, moment: moment.id, ...(who ? { who } : {}), ...(not ? { not } : {}) }));
+  s.asks = can.length === 0 ? NO_ASKS : can.filter((h) => h === care || h.moment.asks!.factor !== 'care').slice(0, MOST_ASKS).map(({ key, moment, who, not }): Ask => {
+    const no = { ...tooDear(run, s, moment), ...not };
+    return { key: key!, moment: moment.id, ...(who ? { who } : {}), ...(Object.keys(no).length > 0 ? { not: no } : {}) };
+  });
   if (!ev) return;
   if (all.length === 0) return;
   const people = [...s.kids, ...s.away, ...s.grown].map(({ n, age }) => ({ n, id: `child${n}`, role: 'child', age })).sort((a, b) => a.n - b.n);
@@ -676,3 +684,9 @@ export function askAndTell(run: Run, s: State, all: readonly Happened[], ev: Eve
   }
 }
 const NO_ASKS: readonly Ask[] = [];
+/** The answers they cannot pay for, with the reason: the same test as for a change they choose. */
+const tooDear = (run: Run, s: State, moment: Moment): Ask['not'] =>
+  Object.fromEntries(moment.asks!.answers.flatMap(({ id, cost, paid }) => {
+    const no = cost && whyNotPaid(run, s, cost, undefined, paid);
+    return no ? [[id, no.text]] : [];
+  }));

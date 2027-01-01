@@ -45,7 +45,9 @@ const placeOf = ({ factor, levels, years }: Part, known: Known): number => {
   return years > 0 && known.atLeast ? ALL_LEFT - Math.min(years, known.atLeast) : ALL_LEFT;
 };
 /** `education`: the hub, the share of each schooling; `each` that of one person, where the hub is that of the parents of a child. `most`: the largest factor anyone can have. `people`: every kind of person, made only where a chance would pass its limit. */
-type Table = { each: number[]; education: number[]; parts: Part[]; average: number; most: number; neutral: boolean; kept: number[]; people?: Kind[] };
+type Table = { each: number[]; education: number[]; parts: Part[]; average: number; most: number; neutral: boolean; kept: number[]; people?: Kind[]; tie?: Tie };
+/** Two parts that go together, `parts[a]` and `parts[b]`: how many times as common each pair of their levels is as it would be if neither said anything about the other. */
+type Tie = { a: number; b: number; times: number[][] };
 /** A combination of levels: how common it is, and its factor. */
 type Kind = { education: number; levels: number[]; share: number; factor: number };
 
@@ -97,6 +99,45 @@ function atHome(numbers: LifeNumbers, each: readonly number[]): number[] {
   return higherOfTwo(each).map((two, e) => one * each[e] + (1 - one) * two);
 }
 
+/** How often an unmarried couple marries. */
+export const weddingId = (age: number): LifeNumberId => (age < 35 ? 'moment.wedUnder35' : age < 55 ? 'moment.wed35to54' : 'moment.wed55plus');
+/**
+ * How many couples are unmarried among those under five years together, and among the others. Some marry as they move in together, the
+ * others at the rates of weddings, and over all couples of an age it comes to the published share. Taken apart, the two would count as
+ * if they had nothing to do with each other, and couples in their first years, who are often both, would lift the rate for everybody.
+ */
+function unmarriedBy(numbers: LifeNumbers, age: number, no: number, under5: number): [under5: number, others: number] {
+  const [atOnce, yearly] = (['moment.wedAtOnce', weddingId(age)] as const).map((id) => numbers[id] && numbers[id].mid / 100);
+  if (atOnce === undefined || yearly === undefined || under5 <= 0 || under5 >= 1) return [no, no];
+  const still = ((1 - atOnce) * [0, 1, 2, 3, 4].reduce((sum, years) => sum + (1 - yearly) ** years, 0)) / 5;
+  // No fewer than none and no more than all of the others can be unmarried.
+  const first = Math.min(no / under5, Math.max((no - (1 - under5)) / under5, still));
+  return [first, (no - under5 * first) / (1 - under5)];
+}
+function tieOf(numbers: LifeNumbers, band: number, parts: readonly Part[]): Tie | undefined {
+  const [a, b] = (['married', 'together'] as const).map((f) => parts.findIndex((p) => p.factor === f));
+  if (a < 0 || b < 0) return undefined;
+  const [no, first] = [parts[a].shares[0][1], parts[b].levels.indexOf('under5')];
+  if (no <= 0 || no >= 1) return undefined;
+  const [early, later] = unmarriedBy(numbers, BANDS[band], no, parts[b].shares[0][first]);
+  const by = parts[b].levels.map((_, t) => (t === first ? early : later));
+  return { a, b, times: [by.map((p) => (1 - p) / (1 - no)), by.map((p) => p / no)] };
+}
+/** How common each level of a part still is for someone of whom this is known. */
+const openTo = ({ levels, shares }: Part, e: number, place: number): number[] =>
+  levels.map((level, l) => (place >= 0 ? (l === place ? Math.max(HARDLY, shares[e][l]) : 0) : place === ALL_LEFT ? shares[e][l] : Math.max(HARDLY, shares[e][l]) * leftOf(level, ALL_LEFT - place)));
+/** Of two parts that go together: how common what is known of them is, and their average risk. */
+function tied(parts: readonly Part[], { a, b, times }: Tie, e: number, [atA, atB]: readonly [number, number]): [weight: number, risk: number] {
+  const [ofA, ofB] = [openTo(parts[a], e, atA), openTo(parts[b], e, atB)];
+  let [all, risk] = [0, 0];
+  ofA.forEach((x, k) => ofB.forEach((y, l) => {
+    const weight = x * y * Math.max(HARDLY, times[k][l]);
+    all += weight;
+    risk += weight * parts[a].risks[k] * parts[b].risks[l];
+  }));
+  return [all, risk / all];
+}
+
 /** `plain`: also where no answer moves the chance. */
 function tableOf(numbers: LifeNumbers, chance: Chance, band: number, gender: Gender, plain = false): Table {
   const risksOf = (factor: Factor) =>
@@ -113,9 +154,10 @@ function tableOf(numbers: LifeNumbers, chance: Chance, band: number, gender: Gen
   });
   const each = sharesOf(numbers, 'education', educationGroups(chance, band));
   const education = OF_CHILDREN.includes(chance) ? atHome(numbers, each) : each;
-  const average = education.reduce((sum, share, e) => sum + share * parts.reduce((product, p) => product * p.average[e], 1), 0);
+  const tie = tieOf(numbers, band, parts);
+  const average = education.reduce((sum, share, e) => sum + share * parts.reduce((product, p, k) => (k === tie?.a || k === tie?.b ? product : product * p.average[e]), tie ? tied(parts, tie, e, [ALL_LEFT, ALL_LEFT])[1] : 1), 0);
   if (average <= 0) return NEUTRAL;
-  return { each, education, parts, average, most: parts.reduce((product, p) => product * Math.max(...p.risks), 1) / average, neutral: false, kept: [1] };
+  return { each, education, parts, average, most: parts.reduce((product, p) => product * Math.max(...p.risks), 1) / average, neutral: false, kept: [1], tie };
 }
 /** Where nothing makes a difference. */
 const NEUTRAL: Table = { each: [], education: [], parts: [], average: 1, most: 1, neutral: true, kept: [] };
@@ -138,11 +180,17 @@ function tableFor(numbers: LifeNumbers, chance: Chance, known: Known): Table {
 }
 
 /** E[product | known] / E[product]. `places`: what is known of each factor of the table, as placeOf gives it. */
-function worked({ education, parts, average }: Table, places: number[], hub = education): number {
+function worked({ education, parts, average, tie }: Table, places: number[], hub = education): number {
   let [sum, weights] = [0, 0];
   hub.forEach((share, e) => {
     let [weight, product] = [Math.max(HARDLY, share), 1];
+    if (tie) {
+      const [common, risk] = tied(parts, tie, e, [places[tie.a], places[tie.b]]);
+      weight *= common;
+      product = risk;
+    }
     parts.forEach(({ levels, risks, shares, average: usual }, k) => {
+      if (k === tie?.a || k === tie?.b) return;
       const l = places[k];
       if (l >= 0) weight *= Math.max(HARDLY, shares[e][l]);
       if (l >= ALL_LEFT) {
@@ -182,10 +230,11 @@ function factorIn(table: Table, known: Known): number {
 }
 
 /** Every kind of person, those with the largest factor first. */
-function peopleOf({ education, parts, average }: Table): Kind[] {
+function peopleOf({ education, parts, average, tie }: Table): Kind[] {
   const all = education.flatMap((of, e) =>
     parts.reduce<Kind[]>((kinds, { risks, shares }) => kinds.flatMap((k) => risks.map((risk, l) => ({ ...k, levels: [...k.levels, l], share: k.share * shares[e][l], factor: k.factor * risk }))), [{ education: e, levels: [], share: of, factor: 1 / average }]),
   );
+  if (tie) for (const k of all) k.share *= tie.times[k.levels[tie.a]][k.levels[tie.b]];
   return all.filter((k) => k.share > 0).sort((a, b) => b.factor - a.factor);
 }
 
@@ -404,6 +453,14 @@ export function shareIn(numbers: LifeNumbers, factor: Factor, { age, gender = 'o
   const hub = education !== undefined ? EDUCATIONS.map((e) => +(e === education)) : factor !== 'school' ? each : typeof ofTwo === 'string' ? higherOfTwo(each, EDUCATIONS.indexOf(ofTwo)) : atHome(numbers, each);
   const by = hub.map((_, e) => sharesOf(numbers, factor, groupsOf(factor, band, gender, e)));
   return FACTORS[factor].levels.map((_, l) => hub.reduce((sum, share, e) => sum + share * by[e][l], 0));
+}
+
+/** The share of unmarried couples of this age, where it is known how long they live together. */
+export function unmarriedShare(numbers: LifeNumbers, age: number, together: LevelOf<'together'> | undefined): number {
+  const no = shareIn(numbers, 'married', { age })[1];
+  if (together === undefined) return no;
+  const levels = shareIn(numbers, 'together', { age });
+  return unmarriedBy(numbers, age, no, levels[FACTORS.together.levels.indexOf('under5')])[together === 'under5' ? 0 : 1];
 }
 
 /** The kinds of people behind a chance: how common each is, its factor, and its place in the levels of every factor of the chance, in their order. */

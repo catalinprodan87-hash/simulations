@@ -342,6 +342,7 @@ export const LIFE_NUMBERS = {
   'ends.bullied': avg(YEARLY, 'Pupils who were bullied and no longer are a year later'),
   'ends.drugs': avg(YEARLY, 'Teenagers who used drugs in the last year and did not in the next'),
   'moment.someoneInterested': avg(YEARLY, 'People in a couple to whom somebody else shows interest'),
+  'moment.wedAtOnce': avg('%', 'New couples who marry as they move in together'),
   'moment.wedUnder35': avg(YEARLY, 'Unmarried couples who marry, under 35'),
   'moment.wed35to54': avg(YEARLY, 'Unmarried couples who marry, 35 to 54'),
   'moment.wed55plus': avg(YEARLY, 'Unmarried couples who marry, 55 and over'),

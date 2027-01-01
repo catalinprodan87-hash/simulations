@@ -5,12 +5,12 @@ import { CHANCES, FACTORS, type Chance, type Factor } from '../../src/life/facto
 import { luckOf } from '../../src/life/luck';
 import { chanceOf, factorOf, type Known } from '../../src/life/odds';
 import type { Gender } from '../../src/life/types';
-import { OF_CHILDREN, STRONG, childFrom, drawnFrom } from './oddsNumbers';
+import { OF_CHILDREN, STRONG, WEDDINGS, childFrom, drawnFrom } from './oddsNumbers';
 import { testContext } from './testNumbers';
 
 vi.setConfig({ testTimeout: 60_000 });
 
-const { numbers } = testContext('managed', STRONG);
+const { numbers } = testContext('managed', { ...STRONG, ...WEDDINGS });
 const ALL = Object.keys(CHANCES) as Chance[];
 const GENDERS: Gender[] = ['woman', 'man', 'other'];
 const AGES = [28, 45, 70];

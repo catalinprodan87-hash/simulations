@@ -537,6 +537,16 @@
       "note": "No yearly figure was found. Tied to how often an affair begins: share.outside.yes and ends.outside give 2.6% of couples a year, half of them by the reader, 1.3%. If one in ten people to whom someone shows interest begins something, it happens to 13% a year. Low and high: one in three, and one in 25."
     },
     {
+      "id": "moment.wedAtOnce",
+      "low": 10,
+      "mid": 22,
+      "high": 62,
+      "confidence": "speculative",
+      "source": "hoem-first-unions-2009",
+      "assumption": "a-life-wed-at-once",
+      "note": "Of couples who move in together, those who marry as they do. Worked out from the yearly wedding rates here, which already take a quarter of all weddings to be of couples who had not lived together: when couples begin, marry, part and die at the rates of this model, 22% of new couples marrying at once make a quarter of weddings. High: 62%, women in Romania in 1996 to 2005, of whom 56 in 100 had married directly by 35 and 35 had begun by living together (source hoem-first-unions-2009); in 1980 to 1989 it was 79%. Low: a guess below the 18% of Bulgaria in 1999 to 2003 (same source)."
+    },
+    {
       "id": "moment.wedUnder35",
       "low": 12,
       "mid": 21,
@@ -922,6 +932,13 @@
       "publisher": "Family Process",
       "year": 2016,
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4919212/"
+    },
+    {
+      "id": "hoem-first-unions-2009",
+      "title": "Traces of the Second Demographic Transition in Four Selected Countries in Central and Eastern Europe: Union Formation as a Demographic Manifestation",
+      "publisher": "European Journal of Population",
+      "year": 2009,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720586/"
     }
   ],
   "assumptions": [
@@ -1012,6 +1029,17 @@
       ],
       "text": "Of unmarried couples who live together about 21 in 100 marry in a year under 35, 9 at 35 to 54 and 4 or 5 from 55.",
       "reasoning": "Marriages are counted, but not for the city by age and not by whether the two lived together before. The number of unmarried couples is the weak part: the census of 2011 found few, later ones mix them with others. If there are twice as many, the rates are half as high. Couples who speak of marrying and then do not are not counted anywhere, so the moment comes as often as weddings do, which is less often than the talk about it."
+    },
+    {
+      "id": "a-life-wed-at-once",
+      "theme": "social-life",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "About 22 in 100 new couples marry as they move in together. The others begin unmarried.",
+      "reasoning": "No figure was found for Bucharest or for recent years. The last survey, of 2005, found 62 in 100 in the whole country, falling from 79 in the 1980s, while in Bulgaria it was down to 18 [hoem-first-unions-2009]. The share here follows from a guess already behind the yearly wedding rates, that a quarter of weddings are of couples who had not lived together. Check: with it and those rates, couples who begin, marry, part and die as in this model are unmarried in about 30 of 100 cases under 35, 14 at 35 to 54 and 7 from 55, near the shares used for couples of today. If more marry at once, fewer couples are unmarried."
     },
     {
       "id": "a-life-wedding-cost",

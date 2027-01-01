@@ -802,5 +802,6 @@
   { "id": "doctors-smoking-2004", "title": "Mortality in relation to smoking: 50 years' observations on male British doctors", "publisher": "BMJ", "year": 2004, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC437139/" },
   { "id": "calas-smoking-2013", "title": "Smoking and mortality among persons aged 75-94 (Cohen-Mansfield)", "publisher": "Preventive Medicine", "year": 2013, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3582750/" },
   { "id": "eurostat-rents-hicp-2025", "title": "Consumer prices, yearly index: actual rentals for housing (CP041) and all items (CP00), 1996 to 2025 (prc_hicp_aind)", "publisher": "Eurostat", "year": 2026, "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table" },
-  { "id": "eurostat-house-prices-deflated-2026", "title": "House price index, deflated, yearly data, 2000 to 2025 (tipsho10)", "publisher": "Eurostat", "year": 2026, "url": "https://ec.europa.eu/eurostat/databrowser/view/tipsho10/default/table" }
+  { "id": "eurostat-house-prices-deflated-2026", "title": "House price index, deflated, yearly data, 2000 to 2025 (tipsho10)", "publisher": "Eurostat", "year": 2026, "url": "https://ec.europa.eu/eurostat/databrowser/view/tipsho10/default/table" },
+  { "id": "hoem-first-unions-2009", "title": "Traces of the Second Demographic Transition in Four Selected Countries in Central and Eastern Europe: Union Formation as a Demographic Manifestation", "publisher": "European Journal of Population", "year": 2009, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720586/" }
 ]

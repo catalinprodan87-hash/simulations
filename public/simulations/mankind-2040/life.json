@@ -3484,63 +3484,63 @@
     },
     {
       "id": "share.together.5to14.under35",
-      "low": 36,
-      "mid": 43,
-      "high": 49,
+      "low": 28.2,
+      "mid": 45,
+      "high": 56.5,
       "confidence": "speculative",
-      "source": "eurostat-marriage-ro",
+      "source": "eurostat-census-family-region-2021",
       "assumption": "a-life-odds-together",
-      "note": "No count of years together exists. Worked out by following 60,000 people: they move in together about a year and a half before the mean age of a first marriage in their time (22.4 for women and 25.6 for men in 1990, 28.4 and 31.5 in 2024) (source eurostat-marriage-ro), spread by 5.5 years, part at the rates of separation.under40 and separation.over40 (a little more often in the first years), and start again with someone at the rates of ordinary.partner. At 20 to 34: 55% under five years, 43% five to fourteen, 2% longer."
+      "note": "No count of years together exists. Worked out from the yearly rates of this model: couples begin at the rates of ordinary.partner from 18, part at those of separation.under40 and separation.over40, and the longest together make up the rest of the people who live in a couple at each age in the 2021 census (source eurostat-census-family-region-2021). So the shares and the couples who begin in a life follow the same rates. Low and high: with the low and the high rates of meeting someone. At 18 to 34: 54.8% under five years, 45% five to fourteen, 0.2% longer. The same from ages at first marriage instead (source eurostat-marriage-ro): 55, 43 and 2%."
     },
     {
       "id": "share.together.5to14.35to54",
-      "low": 28,
-      "mid": 33,
-      "high": 38,
+      "low": 30.1,
+      "mid": 38.2,
+      "high": 46.7,
       "confidence": "speculative",
-      "source": "eurostat-marriage-ro",
+      "source": "eurostat-census-family-region-2021",
       "assumption": "a-life-odds-together",
-      "note": "No count of years together exists. Worked out by following 60,000 people: they move in together about a year and a half before the mean age of a first marriage in their time (22.4 for women and 25.6 for men in 1990, 28.4 and 31.5 in 2024) (source eurostat-marriage-ro), spread by 5.5 years, part at the rates of separation.under40 and separation.over40 (a little more often in the first years), and start again with someone at the rates of ordinary.partner. At 35 to 54: 8 to 9% under five years, 33% five to fourteen, 58% longer."
+      "note": "No count of years together exists. Worked out from the yearly rates of this model: couples begin at the rates of ordinary.partner from 18, part at those of separation.under40 and separation.over40, and the longest together make up the rest of the people who live in a couple at each age in the 2021 census (source eurostat-census-family-region-2021). So the shares and the couples who begin in a life follow the same rates. Low and high: with the low and the high rates of meeting someone. At 35 to 54: 11.8% under five years, 38.2% five to fourteen, 50% longer. The same from ages at first marriage instead (source eurostat-marriage-ro): 8 to 9, 33 and 58%."
     },
     {
       "id": "share.together.5to14.55plus",
-      "low": 2,
-      "mid": 4,
-      "high": 8,
+      "low": 5.8,
+      "mid": 8,
+      "high": 11.3,
       "confidence": "speculative",
-      "source": "eurostat-marriage-ro",
+      "source": "eurostat-census-family-region-2021",
       "assumption": "a-life-odds-together",
-      "note": "No count of years together exists. Worked out by following 60,000 people: they move in together about a year and a half before the mean age of a first marriage in their time (22.4 for women and 25.6 for men in 1990, 28.4 and 31.5 in 2024) (source eurostat-marriage-ro), spread by 5.5 years, part at the rates of separation.under40 and separation.over40 (a little more often in the first years), and start again with someone at the rates of ordinary.partner. From 55: 2.4%. A little more is taken, because people who lost a partner to death and start again are counted roughly."
+      "note": "No count of years together exists. Worked out from the yearly rates of this model: couples begin at the rates of ordinary.partner from 18, part at those of separation.under40 and separation.over40, and the longest together make up the rest of the people who live in a couple at each age in the 2021 census (source eurostat-census-family-region-2021). So the shares and the couples who begin in a life follow the same rates. Low and high: with the low and the high rates of meeting someone. From 55: 3.5% under five years, 8% five to fourteen, 88.5% longer. The same from ages at first marriage instead (source eurostat-marriage-ro): 1.1, 2.4 and 96.5%, which counts those who lost a partner to death and start again only roughly."
     },
     {
       "id": "share.together.under5.under35",
-      "low": 48,
-      "mid": 55,
-      "high": 61,
+      "low": 41.5,
+      "mid": 54.8,
+      "high": 71.8,
       "confidence": "speculative",
-      "source": "eurostat-marriage-ro",
+      "source": "eurostat-census-family-region-2021",
       "assumption": "a-life-odds-together",
-      "note": "No count of years together exists. Worked out by following 60,000 people: they move in together about a year and a half before the mean age of a first marriage in their time (22.4 for women and 25.6 for men in 1990, 28.4 and 31.5 in 2024) (source eurostat-marriage-ro), spread by 5.5 years, part at the rates of separation.under40 and separation.over40 (a little more often in the first years), and start again with someone at the rates of ordinary.partner. At 20 to 34: 50 to 61% when they move in three years or no time before the wedding."
+      "note": "No count of years together exists. Worked out from the yearly rates of this model: couples begin at the rates of ordinary.partner from 18, part at those of separation.under40 and separation.over40, and the longest together make up the rest of the people who live in a couple at each age in the 2021 census (source eurostat-census-family-region-2021). So the shares and the couples who begin in a life follow the same rates. Low and high: with the low and the high rates of meeting someone. At 18 to 34: 54.8% under five years, 45% five to fourteen, 0.2% longer. The same from ages at first marriage instead (source eurostat-marriage-ro): 55, 43 and 2%."
     },
     {
       "id": "share.together.under5.35to54",
-      "low": 6,
-      "mid": 9,
-      "high": 13,
+      "low": 8.5,
+      "mid": 11.8,
+      "high": 17.1,
       "confidence": "speculative",
-      "source": "eurostat-marriage-ro",
+      "source": "eurostat-census-family-region-2021",
       "assumption": "a-life-odds-together",
-      "note": "No count of years together exists. Worked out by following 60,000 people: they move in together about a year and a half before the mean age of a first marriage in their time (22.4 for women and 25.6 for men in 1990, 28.4 and 31.5 in 2024) (source eurostat-marriage-ro), spread by 5.5 years, part at the rates of separation.under40 and separation.over40 (a little more often in the first years), and start again with someone at the rates of ordinary.partner. At 35 to 54: 7 to 9%."
+      "note": "No count of years together exists. Worked out from the yearly rates of this model: couples begin at the rates of ordinary.partner from 18, part at those of separation.under40 and separation.over40, and the longest together make up the rest of the people who live in a couple at each age in the 2021 census (source eurostat-census-family-region-2021). So the shares and the couples who begin in a life follow the same rates. Low and high: with the low and the high rates of meeting someone. At 35 to 54: 11.8% under five years, 38.2% five to fourteen, 50% longer. The same from ages at first marriage instead (source eurostat-marriage-ro): 8 to 9, 33 and 58%."
     },
     {
       "id": "share.together.under5.55plus",
-      "low": 0.5,
-      "mid": 1.5,
-      "high": 4,
+      "low": 2.5,
+      "mid": 3.5,
+      "high": 5,
       "confidence": "speculative",
-      "source": "eurostat-marriage-ro",
+      "source": "eurostat-census-family-region-2021",
       "assumption": "a-life-odds-together",
-      "note": "No count of years together exists. Worked out by following 60,000 people: they move in together about a year and a half before the mean age of a first marriage in their time (22.4 for women and 25.6 for men in 1990, 28.4 and 31.5 in 2024) (source eurostat-marriage-ro), spread by 5.5 years, part at the rates of separation.under40 and separation.over40 (a little more often in the first years), and start again with someone at the rates of ordinary.partner. From 55: 1.1%."
+      "note": "No count of years together exists. Worked out from the yearly rates of this model: couples begin at the rates of ordinary.partner from 18, part at those of separation.under40 and separation.over40, and the longest together make up the rest of the people who live in a couple at each age in the 2021 census (source eurostat-census-family-region-2021). So the shares and the couples who begin in a life follow the same rates. Low and high: with the low and the high rates of meeting someone. From 55: 3.5% under five years, 8% five to fourteen, 88.5% longer. The same from ages at first marriage instead (source eurostat-marriage-ro): 1.1, 2.4 and 96.5%, which counts those who lost a partner to death and start again only roughly."
     },
     {
       "id": "share.debts.yes.high",
@@ -4789,23 +4789,23 @@
     },
     {
       "id": "odds.marksDown.education.middle",
-      "low": 1.8,
-      "mid": 3.1,
-      "high": 4.5,
+      "low": 1.5,
+      "mid": 2.1,
+      "high": 2.7,
       "confidence": "speculative",
       "source": "pisa-2022-romania",
       "assumption": "a-life-child-marks",
-      "note": "What keeps each group where it is. 7% of children of parents with a degree and 19% of those with high school or a trade do badly (share.school.badly, (source pisa-2022-romania)). With the same chance to get better again, the yearly chance to begin goes like p / (100 - p): 7/93 = 0.075, 19/81 = 0.235, so 3.1 times. This is the whole of the difference, not what is left after the shares: it has to be used with one share for all children, never with the share of a group, or the schooling counts twice. Low and high: the gaps at the ends of those shares. Read in a search extract, not at the source: (source pisa-2022-romania)."
+      "note": "What keeps each group where it is. Marks fall in two steps, from well to so-so and from so-so to badly, and this counts at each of them, so it is the ratio of one step. By the shares of share.school, how many more children are on the lower side of a step: with a degree 34/59 and 7/34, with high school or a trade 45/36 and 19/45. So 2.2 times at the first step and 2.05 at the second: 2.1 (source pisa-2022-romania). This is the whole of the difference, not what is left after the shares: it has to be used with one share for all children, never with the share of a group, or the schooling counts twice. Low and high: the gaps at the ends of the shares of those who do badly, 1.8 and 4.5 times over both steps, brought to one step in the same way (to the power of 0.66). Read in a search extract, not at the source: (source pisa-2022-romania)."
     },
     {
       "id": "odds.marksDown.education.low",
-      "low": 3.5,
-      "mid": 8.9,
-      "high": 14,
+      "low": 2.4,
+      "mid": 4.6,
+      "high": 6.3,
       "confidence": "speculative",
       "source": "pisa-2022-romania",
       "assumption": "a-life-child-marks",
-      "note": "What keeps each group where it is. 7% of children of parents with a degree and 40% of those whose parents have at most ten classes do badly (share.school.badly, (source pisa-2022-romania)). p / (100 - p): 7/93 = 0.075, 40/60 = 0.667, so 8.9 times. This is the whole of the difference, not what is left after the shares: it has to be used with one share for all children, never with the share of a group, or the schooling counts twice. Checked with 600,000 made-up children from 7 to 19: 6, 18 and 38 in 100 do badly. Read in a search extract, not at the source: (source pisa-2022-romania)."
+      "note": "What keeps each group where it is. Marks fall in two steps, from well to so-so and from so-so to badly, and this counts at each of them, so it is the ratio of one step. By the shares of share.school, how many more children are on the lower side of a step: with a degree 34/59 and 7/34, with at most ten classes 44/16 and 40/44. So 4.8 times at the first step and 4.4 at the second: 4.6 (source pisa-2022-romania). This is the whole of the difference, not what is left after the shares: it has to be used with one share for all children, never with the share of a group, or the schooling counts twice. Low and high: the gaps at the ends of the shares of those who do badly, 3.5 and 14 times over both steps, brought to one step in the same way (to the power of 0.7). Read in a search extract, not at the source: (source pisa-2022-romania)."
     },
     {
       "id": "odds.marksDown.home.tense",
@@ -5461,6 +5461,16 @@
       "confidence": "speculative",
       "assumption": "a-life-someone-else",
       "note": "No yearly figure was found. Tied to how often an affair begins: share.outside.yes and ends.outside give 2.6% of couples a year, half of them by the reader, 1.3%. If one in ten people to whom someone shows interest begins something, it happens to 13% a year. Low and high: one in three, and one in 25."
+    },
+    {
+      "id": "moment.wedAtOnce",
+      "low": 10,
+      "mid": 22,
+      "high": 62,
+      "confidence": "speculative",
+      "source": "hoem-first-unions-2009",
+      "assumption": "a-life-wed-at-once",
+      "note": "Of couples who move in together, those who marry as they do. Worked out from the yearly wedding rates here, which already take a quarter of all weddings to be of couples who had not lived together: when couples begin, marry, part and die at the rates of this model, 22% of new couples marrying at once make a quarter of weddings. High: 62%, women in Romania in 1996 to 2005, of whom 56 in 100 had married directly by 35 and 35 had begun by living together (source hoem-first-unions-2009); in 1980 to 1989 it was 79%. Low: a guess below the 18% of Bulgaria in 1999 to 2003 (same source)."
     },
     {
       "id": "moment.wedUnder35",
