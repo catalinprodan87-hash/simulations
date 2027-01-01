@@ -92,30 +92,33 @@
     },
     {
       "id": "world.recessionRents",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 3,
+      "mid": 5,
+      "high": 10,
+      "confidence": "estimate",
+      "source": "eurostat-rents-hicp-2025",
+      "assumption": "a-life-recession",
+      "note": "Real rents (the rent part of consumer prices divided by all consumer prices) in the 27 EU countries and the UK, 81 recessions from 1996 to 2025, compared with years without a recession in the same country: 1.0% lower in the first year, then 2.7, 5.0, 6.1, 5.2, 4.0, 1.6 and 0.7% (source eurostat-rents-hicp-2025). The fall that fits these years best is 4.8%. Low: old member states, 2.8%. High: new member states 11.6%; Romania after 2009 about 10 to 15%. Against the year before, and not against where they would have been, rents were 3.4% lower at most. The sum of the later recessions is not in it: the game draws those by themselves."
     },
     {
       "id": "world.recessionHomes",
-      "low": 0,
-      "mid": 0,
-      "high": 0,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "low": 10,
+      "mid": 20,
+      "high": 27,
+      "confidence": "estimate",
+      "source": "eurostat-house-prices-deflated-2026",
+      "assumption": "a-life-recession",
+      "note": "Real prices of homes in the same countries, 77 recessions from 2000 to 2025, compared with years without a recession in the same country: 6.6% lower in the first year, then 11.4, 13.9, 18.3, 18.9 and 17.4%, and about half of that back after nine years (source eurostat-house-prices-deflated-2026). The fall that fits these years best is 21.8%; the lowest year of the average is 18.9%. Low: without the recessions of 2008 and 2009, 9.9%. High: new member states, or without 2020, 26%; Romania lost 53% from 2008 to 2013. Against the year before, prices were 7.0% lower at most, because they usually rise."
     },
     {
       "id": "world.recessionHomeYears",
-      "low": 4,
+      "low": 3,
       "mid": 4,
-      "high": 4,
-      "confidence": "speculative",
-      "assumption": "a-life-placeholder",
-      "note": "Placeholder until the research is in."
+      "high": 6,
+      "confidence": "estimate",
+      "source": "eurostat-house-prices-deflated-2026",
+      "assumption": "a-life-recession",
+      "note": "The lowest rents come three years after the year in which the recession began, the lowest home prices four years after it (source eurostat-rents-hicp-2025) (source eurostat-house-prices-deflated-2026). Without the recessions of 2020, which are too recent to show it, home prices are lowest six years after. From the lowest point half of the fall comes back in about as many years: of the shapes tried, four years down and four years for half of the way back fits both series best. Low: rents. High: home prices without 2020."
     }
   ],
   "droppedActions": [],
@@ -196,6 +199,20 @@
       "publisher": "European Central Bank",
       "year": 2026,
       "url": "https://www.ecb.europa.eu/home/pdf/research/hfcn/HFCS_Statistical_Tables_Wave_2023_October_2026.pdf"
+    },
+    {
+      "id": "eurostat-rents-hicp-2025",
+      "title": "Consumer prices, yearly index: actual rentals for housing (CP041) and all items (CP00), 1996 to 2025 (prc_hicp_aind)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table"
+    },
+    {
+      "id": "eurostat-house-prices-deflated-2026",
+      "title": "House price index, deflated, yearly data, 2000 to 2025 (tipsho10)",
+      "publisher": "Eurostat",
+      "year": 2026,
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/tipsho10/default/table"
     }
   ],
   "assumptions": [
@@ -229,8 +246,8 @@
         "fractured",
         "managed"
       ],
-      "text": "Recessions come as often, as deep and as long as in Romania and the EU since the 1970s. All have the same size, begin in any year with the same chance and fade by half in seven years, for unemployment and for GDP per person.",
-      "reasoning": "Counted in yearly figures for 28 countries [ameco-autumn-2026]; the years of leaving communism before 1995 are left out for new members (1994 for Romania). The effect is measured against years without a recession in the same country, with the growth of the two years before and the last change in the series held equal. Two simplifications matter. Unemployment climbs for two years and then stays high, while the game starts at the top and fades. And one half-life serves both series, though GDP per person hardly comes back. The written futures contain recessions of their own (Fractured World in 2027 and 2031); their average is not counted twice, but a world close to that future can have both. With 9.5% a year, GDP per person falls by more than 0.5% in 13.5% of the years in drawn worlds, against 13.2% in EU countries and 15.6% in Romania. 25 of the 118 recessions began in 2020, so an epidemic drawn on its own would need a lower rate here, about 7.8%. The link between energy crises and recessions is left out."
+      "text": "Recessions come as often, as deep and as long as in Romania and the EU since the 1970s. All have the same size, begin in any year with the same chance and fade by half in seven years, for unemployment and for GDP per person. Rents and home prices fall more slowly, are lowest after about four years, and then come back half of the way in four more.",
+      "reasoning": "Counted in yearly figures for 28 countries [ameco-autumn-2026]; the years of leaving communism before 1995 are left out for new members (1994 for Romania). The effect is measured against years without a recession in the same country, with the growth of the two years before and the last change in the series held equal. Two simplifications matter. Unemployment climbs for two years and then stays high, while the game starts at the top and fades. And one half-life serves unemployment and GDP per person, though GDP per person hardly comes back. The written futures contain recessions of their own (Fractured World in 2027 and 2031); their average is not counted twice, but a world close to that future can have both. With 9.5% a year, GDP per person falls by more than 0.5% in 13.5% of the years in drawn worlds, against 13.2% in EU countries and 15.6% in Romania. 25 of the 118 recessions began in 2020, so an epidemic drawn on its own would need a lower rate here, about 7.8%. The link between energy crises and recessions is left out. Rents [eurostat-rents-hicp-2025] and home prices [eurostat-house-prices-deflated-2026] are measured in the same way and against all consumer prices, from 1996 and 2000 on. What counts is the gap to where they would have been, not to the year before: home prices rise in most years, so a small fall is a large gap. The gap shrinks when later recessions are counted apart, as here; against the steady growth of each country rents are 7.5% lower at their lowest. Most of the fall in home prices comes from 2008 and 2009, when credit had run far ahead. In the game home prices follow the rents of the written futures, and recessions move the two apart from each other."
     },
     {
       "id": "a-life-energy-crisis",

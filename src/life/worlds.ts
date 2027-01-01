@@ -28,7 +28,7 @@ export type WorldPath = {
 };
 
 type Drawn = Pick<LifeContext, 'numbers' | 'world' | 'drawn'>;
-type Series = Exclude<keyof CityWorld, 'future'>;
+type Series = Exclude<keyof CityWorld, 'future' | 'recessions'>;
 const mid = (ctx: Drawn, id: LifeNumberId) => ctx.numbers[id]?.mid ?? 0;
 
 const drawnFrom = (weights: Weights, u: number): FutureId => {
@@ -102,41 +102,69 @@ const EFFECTS: Partial<Record<Series, { shock: Shock; by: (ctx: Drawn) => number
   energyIndex: { shock: 'energy', by: (ctx) => mid(ctx, 'world.energyPrice') / 100 },
 };
 
+/**
+ * Rents and prices of homes do not fall at once: the whole effect is there this many years after the recession began, and it then
+ * comes back, half of it in as many years again. k: years since the beginning.
+ */
+function delayed(ctx: Drawn): number[] {
+  const most = mid(ctx, 'world.recessionHomeYears');
+  return YEARS.map((_, k) => (k <= most ? (k + 1) / (most + 1) : 0.5 ** ((k - most) / most)));
+}
+/** What is known of the shocks in each year: how much there is of one, and whether a recession began in year j as seen from year i; where that is not known, its chance. */
+type Shown = { left: (shock: Shock) => number[]; began: (j: number, i: number) => number };
+const shownBy = (path: WorldPath): Shown => ({ left: (shock) => path[shock].left, began: (j) => +path.recession.begins[j] });
+
+/** What the recessions do to rents or homes, year by year, more or less than in the average world; undefined where they do nothing. */
+function fallen(ctx: Drawn, id: 'world.recessionRents' | 'world.recessionHomes', { began }: Shown): number[] | undefined {
+  // A fall, whichever sign the data gives it.
+  const by = Math.abs(mid(ctx, id)) / 100;
+  if (!by) return undefined;
+  const [usual, effect] = [rate(ctx, 'recession'), delayed(ctx)];
+  return YEARS.map((_, i) => {
+    let more = 0;
+    for (let j = 1; j <= i; j++) more += (began(j, i) - usual) * effect[i - j];
+    return 1 - by * more;
+  });
+}
+
 /** The average of the futures' values by these shares; where all have the same value, that value itself. */
 export function mixed(weights: Weights, value: (f: FutureId) => number): number {
   const [a, b, c] = [value('ai-boom'), value('fractured'), value('managed')];
   return a === b && b === c ? a : weights['ai-boom'] * a + weights.fractured * b + weights.managed * c;
 }
 
-/** What the shocks of year i, more or fewer than in the average world, do to a series: 1.1 is 10% more. `left` gives how much of one there is. */
-function shocked(ctx: Drawn, key: Series, left: (shock: Shock) => number[]): number[] | undefined {
+/** What the shocks of year i, more or fewer than in the average world, do to a series: 1.1 is 10% more. */
+function shocked(ctx: Drawn, key: Series, shown: Shown): number[] | undefined {
+  if (key === 'rent') return fallen(ctx, 'world.recessionRents', shown);
   const effect = EFFECTS[key];
   const by = effect?.by(ctx);
   if (!effect || !by) return undefined;
   const usual = usually(ctx, effect.shock);
-  return left(effect.shock).map((l, i) => 1 + by * (l - usual[i]));
+  return shown.left(effect.shock).map((l, i) => 1 + by * (l - usual[i]));
 }
 
-function build(ctx: Drawn, weights: readonly Weights[], left: (shock: Shock) => number[]): CityWorld {
+function build(ctx: Drawn, weights: readonly Weights[], shown: Shown): CityWorld {
   const { futures } = ctx.drawn!;
   const world = { future: 'drawn' } as CityWorld;
   for (const key of SERIES) {
     const [a, b, c] = [futures['ai-boom'][key], futures.fractured[key], futures.managed[key]];
-    const factors = shocked(ctx, key, left);
+    const factors = shocked(ctx, key, shown);
     world[key] = a.map((v, i) => {
       const w = weights[i];
       const value = v === b[i] && v === c[i] ? v : w['ai-boom'] * v + w.fractured * b[i] + w.managed * c[i];
       return factors ? value * factors[i] : value;
     });
   }
-  return world;
+  const [rents, homes] = (['world.recessionRents', 'world.recessionHomes'] as const).map((id) => fallen(ctx, id, shown));
+  const none = YEARS.map(() => 1);
+  return rents || homes ? { ...world, recessions: { rents: rents ?? none, homes: homes ?? none } } : world;
 }
 
 /** What the shocks of a world do to one series, year by year, as `shocked`; undefined where they do nothing. */
-export const shockFactors = (ctx: Drawn, path: WorldPath, key: Series): number[] | undefined => shocked(ctx, key, (shock) => path[shock].left);
+export const shockFactors = (ctx: Drawn, path: WorldPath, key: Series): number[] | undefined => shocked(ctx, key, shownBy(path));
 
 /** The numbers of a world, year by year. */
-export const worldOf = (ctx: Drawn, path: WorldPath): CityWorld => build(ctx, path.weights, (shock) => path[shock].left);
+export const worldOf = (ctx: Drawn, path: WorldPath): CityWorld => build(ctx, path.weights, shownBy(path));
 
 /** What can be expected of a shock k years after there was this much of it: what stays, and the new ones that usually come. */
 function expected(ctx: Drawn, shock: Shock, left: number, k: number): number {
@@ -148,11 +176,17 @@ function expected(ctx: Drawn, shock: Shock, left: number, k: number): number {
 
 /** The world as someone sees it in year i: that far as it was, and then what can be expected on average. */
 export const seenFrom = (ctx: Drawn, path: WorldPath, i: number): CityWorld =>
-  build(ctx, path.weights.map((w, k) => (k <= i ? w : path.weights[i])), (shock) => path[shock].left.map((l, k) => (k <= i ? l : expected(ctx, shock, path[shock].left[i], k - i))));
+  build(ctx, path.weights.map((w, k) => (k <= i ? w : path.weights[i])), {
+    left: (shock) => path[shock].left.map((l, k) => (k <= i ? l : expected(ctx, shock, path[shock].left[i], k - i))),
+    began: (j) => (j <= i ? +path.recession.begins[j] : rate(ctx, 'recession')),
+  });
 
 /** Each year as it could be expected one year before: what is told about "the next year" while it has not come. */
 export const soonOf = (ctx: Drawn, path: WorldPath): CityWorld =>
-  build(ctx, path.weights.map((w, k) => (k === 0 ? w : path.weights[k - 1])), (shock) => path[shock].left.map((l, k) => (k === 0 ? l : expected(ctx, shock, path[shock].left[k - 1], 1))));
+  build(ctx, path.weights.map((w, k) => (k === 0 ? w : path.weights[k - 1])), {
+    left: (shock) => path[shock].left.map((l, k) => (k === 0 ? l : expected(ctx, shock, path[shock].left[k - 1], 1))),
+    began: (j, i) => (j < i ? +path.recession.begins[j] : rate(ctx, 'recession')),
+  });
 
 /** The average of all worlds: `LifeContext.world` where the world is drawn. */
 export const averageWorld = (drawn: NonNullable<LifeContext['drawn']>): CityWorld => {

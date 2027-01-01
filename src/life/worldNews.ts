@@ -28,7 +28,7 @@ export type DrawnWorld = { ctx: LifeContext; path: WorldPath };
 const FAR = 0.1;
 
 /** Each series that recessions or energy crises move, by its name in the data. */
-const MOVED = { unemployment: 'unemployment', gdpPerPerson: 'gdpPerPerson', energyPriceIndex: 'energyIndex' } as const;
+const MOVED = { unemployment: 'unemployment', gdpPerPerson: 'gdpPerPerson', energyPriceIndex: 'energyIndex', avgRentEur: 'rent' } as const;
 
 /** A city or country number in this world; undefined where one of the futures has none. */
 export function worldValue(sim: SimulationData, { ctx, path }: DrawnWorld, level: Level, indicator: string, year: Year): number | undefined {
@@ -122,10 +122,18 @@ export function tellWorld(sim: SimulationData, world: DrawnWorld): ToldYear[] {
 }
 
 const SOURCES = {
-  recession: [...numbers('world.recessionRate', 'world.recessionUnemployment', 'world.recessionGdp', 'world.recessionYears'), ...city('unemployment', 'gdpPerPerson')],
+  recession: [...numbers('world.recessionRate', 'world.recessionUnemployment', 'world.recessionGdp', 'world.recessionYears', 'world.recessionRents', 'world.recessionHomes', 'world.recessionHomeYears'), ...city('unemployment', 'gdpPerPerson')],
   energy: [...numbers('world.energyRate', 'world.energyPrice', 'world.energyYears'), ...city('energyPriceIndex')],
 } as const satisfies Record<Crisis['shock'], Ref[]>;
 const NAMES = { recession: ['recession', 'recessions'], energy: ['energy crisis', 'energy crises'] } as const;
+
+/** Rents and prices of homes follow later than work and pay. */
+function later({ numbers: n }: LifeContext): string {
+  const [rents, homes] = [n['world.recessionRents'], n['world.recessionHomes']].map(({ mid }) => Math.abs(mid));
+  const years = Math.round(n['world.recessionHomeYears'].mid);
+  if (!rents && !homes) return '';
+  return ` Rents and home prices follow more slowly: ${years < 2 ? 'a year' : `about ${plain(years)} years`} later, at their lowest, rents are about ${percent(rents)} and home prices about ${percent(homes)} below where they would have been.`;
+}
 
 function crisisIn(sim: SimulationData, world: DrawnWorld, shock: Crisis['shock'], i: number): Crisis[] {
   const { begins, left } = world.path[shock];
@@ -138,7 +146,7 @@ function crisisIn(sim: SimulationData, world: DrawnWorld, shock: Crisis['shock']
       shock, what: 'begins', refs: SOURCES[shock],
       title: `${begins.indexOf(true) < i ? 'Another' : shock === 'energy' ? 'An' : 'A'} ${one} begins`,
       blurb: shock === 'recession'
-        ? `Unemployment in the city is ${percent(value('unemployment'))}. In this first year the recession raises it by about ${size('world.recessionUnemployment')} of its level and takes about ${size('world.recessionGdp')} off output per person.`
+        ? `Unemployment in the city is ${percent(value('unemployment'))}. In this first year the recession raises it by about ${size('world.recessionUnemployment')} of its level and takes about ${size('world.recessionGdp')} off output per person.${later(world.ctx)}`
         : `Energy prices in the city stand at ${plain(value('energyPriceIndex'))}, with 2026 as 100. In this first year the crisis adds about ${size('world.energyPrice')} to them.`,
     }];
   }

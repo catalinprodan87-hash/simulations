@@ -224,7 +224,7 @@ const METHOD: [string, string[]][] = [
       'Debts and separation: how much debts raise the chance of parting rests on a few studies from other countries, and how much of it is cause is not known. An illness does not move it at all, though a study from Finland finds it does.',
       'What family and friends give in a bad year is our own estimate: nobody measures it for Romania.',
       'Drawn worlds differ less in unemployment than Bucharest’s own past did.',
-      'A recession in a drawn world moves pay and jobs, but not rents or home prices. In past recessions in Europe rents fell too, but later and by less than output, and the game has no number for that yet.',
+      'In a drawn world every recession has the same size, and rents and home prices fall after it as they did on average in Europe. In Romania home prices fell by about half after 2008, far more than here.',
       'Some shares are far from real ones: in the game more of those out of work have a job a year later, and fewer owe money than are behind with bills in Romania.',
       'An epidemic, an earthquake and war closer to home are not in the game. They come in a later release.',
     ],

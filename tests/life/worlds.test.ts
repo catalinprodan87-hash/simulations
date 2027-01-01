@@ -4,6 +4,7 @@ import { hundred, liveTo, tryAction } from '../../src/life/engine';
 import { andIf } from '../../src/life/engine/andIf';
 import { lossChance } from '../../src/life/engine/chances';
 import { levelIn } from '../../src/life/engine/growth';
+import { usualPrice, usualRent } from '../../src/life/homes';
 import { stateAt } from '../../src/life/engine/run';
 import { newRun } from '../../src/life/engine/state';
 import { start } from '../../src/life/engine/view';
@@ -18,7 +19,7 @@ type Over = Parameters<typeof testLifeData>[0];
 const drawn = (over: Over = {}): LifeContext => lifeContext(sim, testLifeData(over), 'drawn');
 
 const DRIFT = { 'world.drift': 0.5 } as const;
-const CRISES = { 'world.recessionRate': 12, 'world.recessionUnemployment': 50, 'world.recessionGdp': -5, 'world.recessionYears': 2, 'world.energyRate': 8, 'world.energyPrice': 40, 'world.energyYears': 1.5 } as const;
+const CRISES = { 'world.recessionRate': 12, 'world.recessionUnemployment': 50, 'world.recessionGdp': -5, 'world.recessionYears': 2, 'world.energyRate': 8, 'world.energyPrice': 40, 'world.energyYears': 1.5, 'world.recessionRents': 8, 'world.recessionHomes': 25, 'world.recessionHomeYears': 4 } as const;
 const SEEDS = 6000;
 const paths = (ctx: LifeContext, n = SEEDS) => Array.from({ length: n }, (_, k) => pathOf(ctx, `w${k}`));
 /** The average of many worlds, and how far chance alone can move it: four standard errors. */
@@ -129,16 +130,56 @@ describe('recessions and energy crises', () => {
     expect(twice.recession.left[4]).toBeCloseTo(1 + 0.5 ** 0.5, 12);
   });
 
-  it('raise unemployment and energy prices and lower output by what the numbers say, and touch nothing else', () => {
+  it('raise unemployment and energy prices and lower output, rents and home prices by what the numbers say, and touch nothing else', () => {
     const all = paths(ctx);
     const hit = all.find((p) => p.recession.begins[3])!;
-    const calm = { ...hit, recession: { ...hit.recession, left: hit.recession.left.map((l, i) => (i === 3 ? l - 1 : l)) } };
+    const calm = { ...hit, recession: { begins: hit.recession.begins.map((b, i) => b && i !== 3), left: hit.recession.left.map((l, i) => (i === 3 ? l - 1 : l)) } };
     const [a, b] = [worldOf(ctx, calm), worldOf(ctx, hit)];
     expect((b.unemployment[3] - a.unemployment[3]) / ctx.world.unemployment[3]).toBeCloseTo(0.5, 10);
     expect((b.gdpPerPerson[3] - a.gdpPerPerson[3]) / ctx.world.gdpPerPerson[3]).toBeCloseTo(-0.05, 10);
-    expect({ ...b, unemployment: 0, gdpPerPerson: 0 }).toEqual({ ...a, unemployment: 0, gdpPerPerson: 0 });
+    expect(b.rent[3] / a.rent[3]).toBeLessThan(1);
+    const others = (w: typeof a) => ({ ...w, unemployment: 0, gdpPerPerson: 0, rent: 0, recessions: 0 });
+    expect(others(b)).toEqual(others(a));
     // The sign in the data does not matter: it is a fall.
-    expect(worldOf(drawn({ ...CRISES, 'world.recessionGdp': 5 }), hit)).toEqual(b);
+    expect(worldOf(drawn({ ...CRISES, 'world.recessionGdp': 5, 'world.recessionRents': -8, 'world.recessionHomes': -25 }), hit)).toEqual(b);
+  });
+
+  it('lower rents and home prices step by step for some years, and then let half of it come back in as many', () => {
+    const begins = (at: number[]) => ({ begins: YEARS.map((_, i) => at.includes(i)), left: YEARS.map(() => 0) });
+    const still = drawn({ ...CRISES, 'home.priceFollowsRent': 80 });
+    const path = pathOf(still, 'x');
+    const [none, one, two] = [[], [2], [2, 5]].map((at) => worldOf(still, { ...path, recession: begins(at) }));
+    const shape = [0, 0, 0.2, 0.4, 0.6, 0.8, 1, 0.5 ** 0.25, 0.5 ** 0.5, 0.5 ** 0.75, 0.5, 0.5 ** 1.25, 0.5 ** 1.5, 0.5 ** 1.75, 0.25];
+    YEARS.forEach((year, i) => {
+      // What a recession does is counted from the written futures, which hold the average of them already.
+      const share = (w: typeof one, of: 'rents' | 'homes') => none.recessions![of][i] - w.recessions![of][i];
+      expect(share(one, 'rents'), `rents ${year}`).toBeCloseTo(0.08 * shape[i], 12);
+      expect(share(one, 'homes'), `homes ${year}`).toBeCloseTo(0.25 * shape[i], 12);
+      expect(share(two, 'homes'), `both ${year}`).toBeCloseTo(0.25 * (shape[i] + (shape[i - 3] ?? 0)), 12);
+      const [at, of] = [{ ...still, world: one }, { ...still, world: none }];
+      expect(usualRent(at, 'titan', year) / usualRent(of, 'titan', year)).toBeCloseTo(one.recessions!.rents[i] / none.recessions!.rents[i], 12);
+      // A price falls by its own number, and not once more with the rents.
+      expect(usualPrice(at, 'titan', year) / usualPrice(of, 'titan', year)).toBeCloseTo(one.recessions!.homes[i] / none.recessions!.homes[i], 12);
+    });
+  });
+
+  it('leave home prices on average where the futures have them', () => {
+    const shaken = drawn({ ...DRIFT, ...CRISES });
+    const worlds = paths(shaken).map((p) => worldOf(shaken, p));
+    for (const year of YEARS) {
+      const { at, off } = mean(worlds.map((world) => usualPrice({ ...shaken, world }, 'titan', year)));
+      expect(Math.abs(at - usualPrice(shaken, 'titan', year)), `${year}`).toBeLessThan(off + 1e-6 * at);
+    }
+  });
+
+  it('leave rents and homes alone without numbers for them, and in the written futures', () => {
+    const no = drawn({ ...CRISES, 'world.recessionRents': 0, 'world.recessionHomes': 0 });
+    for (const p of paths(no, 20)) {
+      expect(worldOf(no, p).recessions).toBeUndefined();
+      expect(worldOf(no, p).rent).toEqual(no.world.rent);
+    }
+    expect(testContext('fractured', CRISES).world).toEqual(testContext('fractured').world);
+    expect(ctx.world.recessions).toBeUndefined();
   });
 
   it('move pay and jobs through the rules that read them', () => {
@@ -223,7 +264,12 @@ describe('what is told before it happens', () => {
       expect(Math.abs(at - own.weights[until][f])).toBeLessThan(off);
     }
     const seen = seenFrom(ctx, own, until);
-    for (const key of ['unemployment', 'energyIndex', 'gdpPerPerson'] as const)
+    const homes = all.map((p) => worldOf(ctx, p).recessions!.homes);
+    for (const i of [7, 10, 14]) {
+      const { at, off } = mean(homes.map((h) => h[i]));
+      expect(Math.abs(at - seen.recessions!.homes[i]), `homes ${2026 + i}`).toBeLessThan(off);
+    }
+    for (const key of ['unemployment', 'energyIndex', 'gdpPerPerson', 'rent'] as const)
       for (const i of [7, 10, 14]) {
         const { at, off } = mean(all.map((p) => worldOf(ctx, p)[key][i]));
         expect(Math.abs(at - seen[key][i]), `${key} ${2026 + i}`).toBeLessThan(off);
@@ -256,6 +302,8 @@ describe('what is told before it happens', () => {
     expect(view.view.work.lossRisk).toBeLessThan(100 * lossChance(run, state) * 0.95);
     // Of what can be expected a new recession is part, by its chance.
     expect(soonOf(rare, pathOf(rare, hit)).unemployment[6]).toBeCloseTo(seenFrom(rare, pathOf(rare, hit), 5).unemployment[6], 10);
+    expect(soonOf(rare, pathOf(rare, hit)).recessions!.homes[6]).toBeCloseTo(seenFrom(rare, pathOf(rare, hit), 5).recessions!.homes[6], 10);
+    expect(soonOf(rare, pathOf(rare, hit)).rent[6]).toBeGreaterThan(worldOf(rare, pathOf(rare, hit)).rent[6]);
   });
 });
 

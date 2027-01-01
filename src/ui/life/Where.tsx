@@ -46,7 +46,7 @@ export function Where({ title, refs, lines = [], everyFuture, sim, numbers, futu
             {own && (
               <p className="lifenum__meta">
                 This world is drawn. In {year} its numbers are a mix of the three written futures: {sharesInWords(sim.manifest.futures, own.path.weights[year - FIRST_YEAR])}.
-                What recessions and energy crises do to unemployment, output per person and energy prices comes on top.
+                What recessions and energy crises do to unemployment, output per person, rents, home prices and energy prices comes on top.
               </p>
             )}
           </>

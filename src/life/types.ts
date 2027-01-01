@@ -321,6 +321,8 @@ export type CityWorld = {
   pm25: number[];
   loneliness: number[];
   birthsPerWoman: number[];
+  /** Only in a drawn world: what its recessions do to rents (already in `rent`) and to the prices of homes, 0.9 for 10% less. */
+  recessions?: { rents: number[]; homes: number[] };
 };
 
 export type LifeNumbers = Record<LifeNumberId, LifeNumber>;
