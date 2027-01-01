@@ -94,9 +94,10 @@ const METHOD: Topic[] = [
     short: 'Some moments ask what you do. Most answers change the chances only a little.',
     figures: ofAnswers,
     lines: [
-      'A year asks at most two things, by a fixed order of ours of how much hangs on them. The rest comes as plain news and counts as not answered. Questions about how you two get on share one set of answers, so only one of them is asked.',
+      'A year asks at most two things, by a fixed order of ours of how much hangs on them; a wedding always has its place. The rest comes as plain news and counts as not answered. Questions about how you two get on share one set of answers, so only one of them is asked.',
       'No answer is held back because it is unwise, and none is marked as the right one. Some answers cost free hours or money.',
-      'Not answering counts as what people usually do. “Let it be” is an answer of its own.',
+      'Not answering counts as what people usually do. “Let it be” is an answer of its own. If someone else shows interest in you, not answering counts as keeping your distance.',
+      'Without an answer about getting married you marry. That wedding counts with the whole gap between married and unmarried couples, and part of the gap is who marries. One that you decide counts only with what marrying itself is taken to do.',
       'An effect of 1 means that none was found, not that there is none.',
     ],
   },

@@ -40,7 +40,8 @@ export function shortCosts(id: ActionId, view: LifeView, ctx: LifeContext): stri
       const { small, same } = childBill(ctx);
       return `${small} a month${same ? '' : ' at first'}, and hours of care`;
     }
-    case 'marry': return n('wedding.cost') < 2.5 ? 'nothing in the middle, after what the guests give' : `${money('wedding.cost')}, paid once`;
+    case 'marry': if (view.wedding === 'townHall') return `${money('wedding.townHall')} for a small wedding at the town hall`;
+      return n('wedding.cost') < 2.5 ? 'nothing in the middle, after what the guests give' : `${money('wedding.cost')}, paid once`;
     case 'separate': {
       const theirs = view.people.find((p) => p.role === 'partner')?.pay ?? 0;
       return `half of what you have together${theirs < 2.5 ? '' : `, and your partner's ${eur(theirs)} a month`}`;

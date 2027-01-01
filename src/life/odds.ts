@@ -91,7 +91,7 @@ function higherOfTwo(shares: readonly number[], alike: number, one?: number): nu
 }
 
 /** The chances that are about a child, whose "education" is that of the parents. */
-const OF_CHILDREN: readonly Chance[] = ['study', 'marksDown', 'skip', 'bully', 'quit', 'teenParent'];
+const OF_CHILDREN: readonly Chance[] = ['study', 'marksDown', 'skip', 'bully', 'quit', 'quits', 'teenParent'];
 /**
  * The schooling in the homes of all children together: of one parent, or the higher one of two. The published rates are about all
  * children, so homes of both kinds share one average: a child with one parent who has a degree is as likely to study as one of whose
@@ -255,6 +255,29 @@ export function chanceOf(numbers: LifeNumbers, chance: Chance, known: Known, usu
   return usual * table.most <= limit ? usual * factorIn(table, known) : shared(table, known, usual, limit);
 }
 
+/** How common each schooling is, or that of the parents, among those to whom `chance` happened and of whom this is known. Nothing where no answer moves it. */
+function schoolingAfter(numbers: LifeNumbers, chance: Chance, known: Known): number[] | undefined {
+  if (known.education !== undefined) return EDUCATIONS.map((e) => +(e === known.education));
+  const table = tableFor(numbers, chance, known);
+  if (table.neutral) return undefined;
+  const of = hubOf(table, known).map((share, e) => share * table.parts.reduce((product, p) => product * p.average[e], 1));
+  const all = of.reduce((a, b) => a + b);
+  return of.map((v) => v / all);
+}
+/**
+ * The chance of `then` for somebody to whom `first` happened, where of all of those it comes to a share `usual`. Schooling moves both, so
+ * those to whom the first happened have another schooling than everybody, and the rate is about them.
+ */
+export function chanceAfter(numbers: LifeNumbers, first: Chance, then: Chance, known: Known, usual: number, limit = 1): number {
+  const everyone = schoolingAfter(numbers, first, { age: known.age });
+  const theirs = schoolingAfter(numbers, first, known);
+  const { ofTwo, ...rest } = known;
+  const at = (e: number): Known => ({ ...rest, education: EDUCATIONS[e], ...(ofTwo === undefined ? {} : { ofTwo: true as const }) });
+  if (!everyone || !theirs) return chanceOf(numbers, then, known, usual, limit);
+  const average = everyone.reduce((sum, share, e) => sum + share * factorOf(numbers, then, { age: known.age, education: EDUCATIONS[e] }), 0);
+  return theirs.reduce((sum, share, e) => (share > 0 ? sum + share * chanceOf(numbers, then, at(e), usual / average, limit) : sum), 0);
+}
+
 /** The surplus of those who would pass the limit, shared over the others. */
 function shared(table: Table, known: Known, usual: number, limit: number): number {
   const people = (table.people ??= peopleOf(table));
@@ -415,7 +438,7 @@ export function dyingOf(numbers: LifeNumbers, known: Known, ill: boolean | undef
 export type FactorStep = { factor: Factor; what: string; times: number; ids: LifeNumberId[] };
 
 /** The chances of a child, behind which stands the schooling of the parents. */
-const OF_PARENTS: ReadonlySet<Chance> = new Set(['study', 'marksDown', 'skip', 'bully', 'quit', 'teenParent']);
+const OF_PARENTS: ReadonlySet<Chance> = new Set(['study', 'marksDown', 'skip', 'bully', 'quit', 'quits', 'teenParent']);
 const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen'];
 /** That schooling in words. */
 function parentsTold({ education, ofTwo }: Known): string | undefined {

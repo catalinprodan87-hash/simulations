@@ -146,6 +146,23 @@ describe('marrying and separating', () => {
     expect(actionCosts('marry', yearSoFar(couple(), free, {}, 2026).view, free).text).not.toContain('€0');
   });
 
+  it('who cannot pay for the usual wedding can marry at the town hall, and the card, the short words and the year say so', () => {
+    const poor = couple({ savings: 0, pay: 300, partnerPay: 0, partnerAge: 40 });
+    expect(asked(poor, [], 'marry').possible).toBe(true);
+    const { view } = yearSoFar(poor, calm, {}, 2026);
+    expect(view.wedding).toBe('townHall');
+    expect(actionCosts('marry', view, calm).text).toBe('About €1,000 for a small wedding at the town hall. The usual one, about €4,000 after what the guests give, is more than you can pay. What you cannot pay of it is owed.');
+    expect(shortCosts('marry', view, calm)).toBe('€1,000 for a small wedding at the town hall');
+    const y = after(poor, ['marry']);
+    expect([y.action, y.flow!.oneOff]).toEqual([{ id: 'marry', result: 'worked' }, 1000]);
+    expect(y.events.find((e) => e.text.includes('marry'))!.text).toBe('You and your partner marry at the town hall, for about €1,000.');
+    expect(yearSoFar(couple(), calm, {}, 2026).view).not.toHaveProperty('wedding');
+    // What an earlier change of the year takes counts here too.
+    const between = couple({ savings: 4100, pay: 0, work: 'looking', lastWork: 'office', partnerPay: 0 });
+    expect(after(between, ['marry']).flow!.oneOff).toBe(4000);
+    expect(after(between, ['hobby', 'marry']).flow!.oneOff).toBe(1400);
+  });
+
   it('a chosen separation is no luck: it always happens, has no "Why?", and shares as any other does', () => {
     const l = couple({ children: [8], home: 'own' });
     const y = after(l, ['separate']);

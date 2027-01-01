@@ -12,7 +12,7 @@ import { aroundAverage, quantile } from '../luck';
 import type { ActionId } from '../numbers';
 import type { Done, PersonId, Ref, Why } from '../types';
 import { about, city, eur, isShort, monthly, numbers, percent } from '../words';
-import { KIND_WORDS, act, buy, buyPlan, changeEmployer, changeKind, comeBack, finishCourse, goAbroad, newJob, partnerStarts, startWorkingLife, titleOf, toRent, whyNot, whyNotMoveOut } from './act';
+import { KIND_WORDS, act, buy, buyPlan, changeEmployer, changeKind, comeBack, finishCourse, goAbroad, marry, newJob, partnerStarts, startWorkingLife, titleOf, toRent, whyNot, whyNotMoveOut } from './act';
 import {
   abroadId, conceiveChance, conceiveId, deathIds, dyingChance, findId, finding, illDeathIds, illnessChance, illnessId, lossChance, ordinaryBirth, partnerChance, partnerDyingChance, partnerId, partnerIllnessChance, partnerLossChance,
   partnerSeeks, separationChance, separationId,
@@ -20,9 +20,9 @@ import {
 import { judge, type Judged } from './chosen';
 import { averageGrowth, experience, experienceId, luckyKind, payGrowth, payIn } from './growth';
 import { HABITS, benefitFor, freeHours, learn, moneyOf, ownIncome, owns, partnerIncome, partnerPensionFor, payLoan, pensionFor, priceIn, rentIn, savedIds, savingsAfter, spareOf, usedFree, worked } from './money';
-import { askAndTell, leaves, marries, rememberChildren, rememberStart, rememberYou, takeAnswers } from './memory';
+import { answerTo, askAndTell, asksToMarry, leaves, marries, rememberChildren, rememberStart, rememberYou, takeAnswers } from './memory';
 import { weddingId } from '../odds';
-import { decideCare, endUnpaidCare, growUp, parentsAge } from './people';
+import { decideCare, endUnpaidCare, growUp, parentsAge, weddingCost } from './people';
 import { NOTHING_KNOWN, PARENTS, byGender, childrenAtHome, coupleAge, helped, homeWasParents, luckFor, motherAge, paidFor, retireAge, usualPartnerAge, waitsForCare, yearOf, type Events, type Grown, type Kid, type Run, type Say, type State } from './state';
 import { because, newTrail } from './why';
 
@@ -39,6 +39,7 @@ export function step(run: Run, s: State, choice: ActionId | readonly ActionId[] 
   // What the reader chose is judged, and a home deal worked out, as they saw it: before pay moves and before last year's course ends.
   const chosen: readonly ActionId[] = choice === undefined ? NOTHING : typeof choice === 'string' ? [choice] : choice;
   const judged: readonly Judged[] = chosen.length > 0 ? judge(run, s, chosen).changes : NOTHING;
+  const wedding = marries(s) ? weddingCost(run, s) : undefined;
   const titles = say && judged.map(({ id, no }, k) => (no && k > 0 ? titleOf(id, run, s) : ''));
   s.oneOff = 0;
   s.dealFees = 0;
@@ -82,7 +83,7 @@ export function step(run: Run, s: State, choice: ActionId | readonly ActionId[] 
   if (run.ordinary) ordinaryYear(run, s, did);
   if (s.asks.length > 0) takeAnswers(run, s);
   const ends = leaves(s);
-  if (marries(s) && !ends && !did.includes('separate') && s.partner && (run.ordinary || s.married === 'no')) act(run, s, 'marry', ev);
+  if (wedding && !ends && !did.includes('separate') && s.partner && s.married === 'no') marry(run, s, ev, wedding, answerTo(s, 'wedding') === 'marry');
 
   // 3. Work
   const month = moneyOf(run, s, i + 1);
@@ -215,7 +216,10 @@ function ordinaryYear(run: Run, s: State, did: readonly ActionId[]) {
   }
   // The rate is that of adults with their parents who could pay for a rented flat; none is known for a home whose parents have died.
   if (free('moveOut') && s.tenure === 'parents' && !homeWasParents(run, s) && d('leaveParents', i) < n('ordinary.leaveParents') / 100 && whyNot(run, s, 'moveOut') === null) act(run, s, 'moveOut', undefined);
-  if (free('marry') && s.partner && s.married === 'no' && d('wedding', i) < n(weddingId(s.age)) / 100) act(run, s, 'marry', undefined);
+  // Those who married as they moved in together pay for it now.
+  if (s.owesWedding) Object.assign(s, { owesWedding: false, oneOff: s.oneOff + n(weddingCost(run, s)) });
+  // In the year in which the reader was asked it goes by the answer, and nobody marries on the way out.
+  if (free('marry') && s.partner && s.married === 'no' && !asksToMarry(s) && !leaves(s) && !did.includes('separate') && d('wedding', i) < n(weddingId(s.age)) / 100) marry(run, s, undefined, weddingCost(run, s), false);
   if (s.abroad) {
     if (free('back') && !did.includes('abroad') && d('ordinaryBack', i) < n('act.abroad.returns') / 100) comeBack(run, s);
   } else if (free('abroad') && !did.includes('back') && d('ordinaryAbroad', i) < n(abroadId(s.age)) / 100) {
@@ -390,7 +394,7 @@ function tellMoney(s: State, after: ReturnType<typeof savingsAfter>, { given, sh
 }
 
 /** What nobody knows of a new partner: a partner who leaves takes their answers along. */
-const UNKNOWN_PARTNER = { partnerEducation: undefined, partnerContract: undefined, partnerJobYears: null, partnerHealthTold: false, coupleYears: null, married: undefined, closeness: undefined, outside: undefined, ofUs: undefined } satisfies Partial<State>;
+const UNKNOWN_PARTNER = { partnerEducation: undefined, partnerContract: undefined, partnerJobYears: null, partnerHealthTold: false, coupleYears: null, married: undefined, choseWedding: undefined, closeness: undefined, outside: undefined, ofUs: undefined } satisfies Partial<State>;
 
 /**
  * A new partner has the usual age for a partner of someone the reader's age, has worked in Romania so far, and brings no children of

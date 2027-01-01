@@ -13,7 +13,7 @@
 import { CHANCES, EDUCATIONS, FACTORS, GROUPS, ageGroup, shareId, type Chance, type Factor } from '../factors';
 import type { LifeNumberId } from '../numbers';
 import { MOMENTS, askKey, momentOf, saying, type Answer, type AnswerFactor, type AnswerId, type AskKey, type Moment, type MomentId, type Remembered, type Topic } from '../moments';
-import { chanceOf, factorOf, kindsIn, mostOf, shareIn, unmarriedShare, weddingId, type Known } from '../odds';
+import { chanceAfter, chanceOf, factorOf, kindsIn, mostOf, shareIn, unmarriedShare, weddingId, type Known } from '../odds';
 import type { Ask, Character, LifeContext, PersonId, Ref, Why } from '../types';
 import { numbers } from '../words';
 import { whyNotPaid } from './act';
@@ -332,11 +332,12 @@ export function takeAnswers(run: Run, s: State): void {
     const answer: Answer | undefined = momentOf(moment).asks!.answers.find((a) => a.id === id);
     if (answer?.hours) s.onceHours += run.n(answer.hours);
     // A wedding is paid where it takes place (act.ts).
-    if (answer?.cost && id !== 'marry') s.oneOff += run.n(answer.cost) * (answer.paid === 'monthly' ? 12 : 1);
+    if (answer?.cost) s.oneOff += run.n(answer.cost) * (answer.paid === 'monthly' ? 12 : 1);
   }
 }
-/** They spoke of it, and nobody said "not now". The rate is that of weddings, so without an answer there is one, unless they cannot pay for it. */
-export const marries = (s: State): boolean => s.wedding === true && answerTo(s, 'wedding') !== 'letBe' && !s.asks.some((a) => a.key === 'wedding' && a.not?.marry);
+/** The reader was asked, and did not say "not now". The rate is that of weddings, so without an answer there is one. */
+export const marries = (s: State): boolean => asksToMarry(s) && answerTo(s, 'wedding') !== 'letBe';
+export const asksToMarry = (s: State): boolean => s.asks.some((a) => a.key === 'wedding');
 /** They end it: a possible answer to most questions about the two of them. */
 export const leaves = (s: State): boolean => s.asks.some((a) => answerTo(s, a.key) === 'leave');
 
@@ -429,7 +430,6 @@ function plain(run: Run, out: Happened[], id: MomentId, luck: string, i: number,
 /** The reader's year: how they feel, and how they and their partner get on. Called once it is settled who is still there. */
 export function rememberYou(run: Run, s: State, was: Before, i: number, tells: boolean): Happened[] {
   const out: Happened[] = [];
-  s.wedding = false;
   const lonely = +(run.c.start?.lonely !== undefined);
   const origin = tells ? ofReader(run, { ...s, ...was, i }) : choice;
   const { age, education, debts, closeness, older } = was;
@@ -466,14 +466,11 @@ export function rememberYou(run: Run, s: State, was: Before, i: number, tells: b
       } else if (!run.ordinary && s.outside !== 'yes') plain(run, out, 'someoneInterested', 'someoneInterested', i, run.n('moment.someoneInterested') / 100, 'moment.someoneInterested', 'people in a couple', tells, { who, key: 'someoneInterested' });
     }
     // The 100 lives marry at this rate (step.ts); the reader is asked.
-    if (!run.ordinary && s.married === 'no' && plain(run, out, 'wedding', 'wedding', i, run.n(weddingId(age)) / 100, weddingId(age), `unmarried couples ${OF_AGE(age)}`, tells, { who, key: 'wedding' })) s.wedding = true;
+    if (!run.ordinary && s.married === 'no') plain(run, out, 'wedding', 'wedding', i, run.n(weddingId(age)) / 100, weddingId(age), `unmarried couples ${OF_AGE(age)}`, tells, { who, key: 'wedding' });
     s.ofUs = beliefs.closeness || beliefs.outside ? beliefs : undefined;
   }
   // Some couples marry as they move in together. In the 100 lives they are married from the first day, and pay for it in the year after; the reader is asked.
-  if (s.partner && s.partnerN !== was.partnerN && plain(run, out, 'wedding', 'wedAtOnce', i, run.n('moment.wedAtOnce') / 100, 'moment.wedAtOnce', 'new couples', tells, { who: `partner${s.partnerN}`, key: 'wedding' })) {
-    s.wedding = true;
-    if (run.ordinary) s.married = 'yes';
-  }
+  if (s.partner && s.partnerN !== was.partnerN && plain(run, out, 'wedding', 'wedAtOnce', i, run.n('moment.wedAtOnce') / 100, 'moment.wedAtOnce', 'new couples', tells, { who: `partner${s.partnerN}`, key: 'wedding' }) && run.ordinary) Object.assign(s, { married: 'yes', owesWedding: true });
   const mood = levelIn(CHAINS.mood, was.mood);
   if (!leavesOut(run.c, CHAINS.mood.topic) && !quiet(CHAINS.mood, mood, 0, lonely)) {
     // It weighs on the one who finds out that the other sees someone; of the one who does nothing was found, and as long as nobody knows it cannot.
@@ -567,7 +564,7 @@ function childsYear(run: Run, s: State, was: Before, i: number, k: Kid, atHome: 
     change('baby', babyOf(s, k, atHome));
   }
   if (k.wants) {
-    const quits = quitting(run, asLevel(s, 'forQuit', [askKey('wantsToQuit', k.n)]) ?? { age });
+    const quits = quitting(run, group, asLevel(s, 'forQuit', [askKey('wantsToQuit', k.n)]));
     const leaves = run.d(childKey(k.n, 'quits'), i) < quits.chance;
     change('wants', undefined);
     if (leaves) {
@@ -623,13 +620,16 @@ function notInLoveYet(run: Run, k: Kid, i: number): number {
   return still > 0 ? still / (still + 1 - not ** before) : 0;
 }
 
+/** Where the schooling of a child's parents is known from. */
+const parentsOrigin = (run: Run, { education, ofTwo }: Known): Origin => schooling(run, education ?? (typeof ofTwo === 'string' ? ofTwo : undefined));
+
 /** What a child's chances go by. Schooling is that of the parents. */
 function ofChild(run: Run, was: Before, k: Kid, i: number, atHome: boolean, group: Known): Omit<Whose, 'since' | 'more'> {
   // How their parents get on. Whoever lives with one of the two, with a new partner or without, has parents who live apart, unless one died.
   const both = atHome && k.two && k.ours && was.partner;
   const shares = both && was.closeness === undefined ? (was.ofUs?.closeness ?? flowsOf(run, CHAINS.closeness, { age: was.age, education: was.education }, was.older).shares) : undefined;
   const home = k.lost || shares ? undefined : !both ? 'parted' : was.closeness === 'close' ? 'calm' : 'tense';
-  const parents = schooling(run, group.education ?? (typeof group.ofTwo === 'string' ? group.ofTwo : undefined));
+  const parents = parentsOrigin(run, group);
   return {
     known: { ...group, home, school: k.school, near: k.near, company: k.company, skips: k.skips, bullied: k.bullied },
     beliefs: k.beliefs, group, i,
@@ -646,17 +646,26 @@ function tradeShare(run: Run, { school }: Kid, group: Known): number {
   return school === 'badly' ? 1 : Math.max(0, (all - badly) / (1 - badly));
 }
 
-/** Of someone who wanted to leave school: whether they do. `answer`: what their parents did. */
-function quitting(run: Run, answer: Known): { chance: number; why: (leaves: boolean) => Why } {
+/** Of someone who wanted to leave school: whether they do. `group`: the schooling of their parents. `answer`: what those did. */
+function quitting(run: Run, group: Known, answer: Known | undefined): { chance: number; why: (leaves: boolean) => Why } {
   const usual = run.n('moment.quits') / 100;
-  const chance = (trail?: Trail) => withBeliefs(run, 'quits', answer, [], (x) => chanceOf(run.ctx.numbers, 'quits', x, usual, MOST), trail, choice);
+  const parents = parentsOrigin(run, group);
+  const origin: Origin = (f) => (f === 'education' ? parents(f) : 'choice');
+  const chance = (trail?: Trail) => withBeliefs(run, 'quits', { ...group, forQuit: answer?.forQuit }, [], (x) => chanceAfter(run.ctx.numbers, 'quit', 'quits', x, usual, MOST), trail, origin);
   const p = chance();
   const why = (leaves: boolean): Why => {
     const trail = newTrail();
     usually(trail, leaves ? usual : 1 - usual, 'pupils who want to leave school', numbers('moment.quits'));
     chance(trail);
-    // There is one step at most, the answer.
-    if (!leaves) trail.steps = trail.steps.map((x) => ({ ...x, times: (1 - p) / (1 - usual) }));
+    // Each step as it moves staying.
+    let now = usual;
+    if (!leaves) {
+      trail.steps = trail.steps.map((x) => {
+        const before = now;
+        now *= x.times;
+        return { ...x, times: (1 - now) / (1 - before) };
+      });
+    }
     return because(trail, leaves ? p : 1 - p)!;
   };
   return { chance: p, why };
@@ -668,13 +677,19 @@ function quitting(run: Run, answer: Known): { chance: number; why: (leaves: bool
 const FIRST: readonly MomentId[] = ['talkOfBreak', 'teenParent', 'wantsToQuit', 'partnerMetSomeone', 'usesDrugs', 'badCompany', 'skipsSchool', 'bullied', 'whichSchool', 'argueMore', 'marksFall', 'wedding', 'someoneInterested'];
 const MOST_ASKS = 2;
 
-/** The year's questions, two at most, and its events. Questions about how the two get on share their answers, so of these there is one. */
+/**
+ * The year's questions, two at most, and its events. Questions about how the two get on share their answers, so of these there is one.
+ * A wedding always has its place: of anything else that is not asked the average goes on, but without the question there is no wedding.
+ */
 export function askAndTell(run: Run, s: State, all: readonly Happened[], ev: Events): void {
   s.answers = undefined;
   // The last year has no way out, so it asks for nothing.
   const can = run.ordinary || s.i >= LAST ? [] : all.filter((h) => h.key && (h.moment.about !== 'couple' || s.partner)).sort((a, b) => FIRST.indexOf(a.moment.id) - FIRST.indexOf(b.moment.id));
   const care = can.find((h) => h.moment.asks!.factor === 'care');
-  s.asks = can.length === 0 ? NO_ASKS : can.filter((h) => h === care || h.moment.asks!.factor !== 'care').slice(0, MOST_ASKS).map(({ key, moment, who, not }): Ask => {
+  const isWedding = (h: Happened) => h.key === 'wedding';
+  const open = can.filter((h) => h === care || h.moment.asks!.factor !== 'care');
+  const asked = [...open.filter(isWedding), ...open.filter((h) => !isWedding(h))].slice(0, MOST_ASKS);
+  s.asks = can.length === 0 ? NO_ASKS : open.filter((h) => asked.includes(h)).map(({ key, moment, who, not }): Ask => {
     const no = { ...tooDear(run, s, moment), ...not };
     return { key: key!, moment: moment.id, ...(who ? { who } : {}), ...(Object.keys(no).length > 0 ? { not: no } : {}) };
   });

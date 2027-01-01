@@ -2262,6 +2262,16 @@
       "note": "Volunteering cut loneliness by 0.41 standard deviations in a trial with lonely older people (source heal-hoa-volunteering-2024). Half, for people who are mostly not lonely: 0.205 x 20 = 4.1 points. Randomised trials against loneliness average 0.198 (source masi-loneliness-2011), 4.0 points. Low and high person: 4 - 7.7 = -4 and 4 + 7.7 = 12. Read in a search extract, not at the source."
     },
     {
+      "id": "act.marry.effect",
+      "low": 1,
+      "mid": 1.5,
+      "high": 2.3,
+      "confidence": "speculative",
+      "source": "jalovaara-kulu-2018",
+      "assumption": "a-life-marry-effect",
+      "note": "Used for a wedding that the reader decides; any other goes by odds.separate.married.no, 2.5 times. Studies do not agree how much of that is marrying itself. Low: nothing. In the United Kingdom 27% of unmarried and 9% of married parents had parted when the child was five, and once the differences between the two groups were counted almost nothing was left (source ifs-marriage-stability-2010); in Italy the longer life of some marriages was mainly who chooses them (source impicciatore-billari-2012). High: in Finland the risk was 56% lower after the wedding, also net of what the study could not see, 1 / 0.44 = 2.3, which the authors put down in good part to committed couples marrying (source jalovaara-kulu-2018). In the Netherlands registered partners who turned theirs into a marriage parted far less often, net of who did (source chen-van-ours-2020), so 1 is not the middle. Middle: as far from one end as from the other, 1.5, the square root of 2.3. Read in a search extract, not at the source: (source ifs-marriage-stability-2010), (source jalovaara-kulu-2018), (source chen-van-ours-2020)."
+    },
+    {
       "id": "act.sport.hours",
       "low": 1.5,
       "mid": 2.5,
@@ -3230,7 +3240,7 @@
       "confidence": "estimate",
       "source": "eurostat-happy-ro-2022",
       "assumption": "a-life-odds-mood",
-      "note": "People with a university degree, under 35. No survey asks our question. Closest: rarely or never happy in the last four weeks, Romania: 8.1% in 2018 and 1.8% in 2022 (source eurostat-happy-ro-2022); the average of the two. Level and differences by age come from this one table, whose age groups are 18 to 24 and 25 to 34, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025). Low: 0.0%, who had the signs doctors count as depression in 2019, same ages (source eurostat-ehis-depression-ro-2019), put a little above nothing. High: 2013, the highest of the three surveys. People of different ages in the same years, not the same people getting older."
+      "note": "People with a university degree, under 35. No survey asks our question. Closest: rarely or never happy in the last four weeks, Romania: 8.1% in 2018 and 1.8% in 2022 (source eurostat-happy-ro-2022); the average of the two. Level and differences by age come from this one table, whose age groups are 16 to 24 and 25 to 34, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025). Low: 0.0%, who had the signs doctors count as depression in 2019, same ages (source eurostat-ehis-depression-ro-2019), put a little above nothing. High: 2013, the highest of the three surveys. People of different ages in the same years, not the same people getting older."
     },
     {
       "id": "share.mood.low.under35.middle",
@@ -3240,7 +3250,7 @@
       "confidence": "estimate",
       "source": "eurostat-happy-ro-2022",
       "assumption": "a-life-odds-mood",
-      "note": "People with high school or a trade, under 35. No survey asks our question. Closest: rarely or never happy in the last four weeks, Romania: 10.9% in 2018 and 5.8% in 2022 (source eurostat-happy-ro-2022); the average of the two. Level and differences by age come from this one table, whose age groups are 18 to 24 and 25 to 34, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025). Low: 0.4%, who had the signs doctors count as depression in 2019, same ages (source eurostat-ehis-depression-ro-2019). High: 2013, the highest of the three surveys. People of different ages in the same years, not the same people getting older."
+      "note": "People with high school or a trade, under 35. No survey asks our question. Closest: rarely or never happy in the last four weeks, Romania: 10.9% in 2018 and 5.8% in 2022 (source eurostat-happy-ro-2022); the average of the two. Level and differences by age come from this one table, whose age groups are 16 to 24 and 25 to 34, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025). Low: 0.4%, who had the signs doctors count as depression in 2019, same ages (source eurostat-ehis-depression-ro-2019). High: 2013, the highest of the three surveys. People of different ages in the same years, not the same people getting older."
     },
     {
       "id": "share.mood.low.under35.low",
@@ -3250,7 +3260,7 @@
       "confidence": "estimate",
       "source": "eurostat-happy-ro-2022",
       "assumption": "a-life-odds-mood",
-      "note": "People with at most ten classes, under 35. No survey asks our question. Closest: rarely or never happy in the last four weeks, Romania: 10.0% in 2018 and 9.3% in 2022 (source eurostat-happy-ro-2022); the average of the two. Level and differences by age come from this one table, whose age groups are 18 to 24 and 25 to 34, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025). Low: 2.1%, who had the signs doctors count as depression in 2019, same ages (source eurostat-ehis-depression-ro-2019). High: 2013, the highest of the three surveys. People of different ages in the same years, not the same people getting older."
+      "note": "People with at most ten classes, under 35. No survey asks our question. Closest: rarely or never happy in the last four weeks, Romania: 10.0% in 2018 and 9.3% in 2022 (source eurostat-happy-ro-2022); the average of the two. Level and differences by age come from this one table, whose age groups are 16 to 24 and 25 to 34, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025). Low: 2.1%, who had the signs doctors count as depression in 2019, same ages (source eurostat-ehis-depression-ro-2019). High: 2013, the highest of the three surveys. People of different ages in the same years, not the same people getting older."
     },
     {
       "id": "share.mood.low.35to54.high",
@@ -5166,23 +5176,23 @@
     },
     {
       "id": "odds.quit.education.middle",
-      "low": 1.8,
-      "mid": 3,
-      "high": 5,
+      "low": 1.3,
+      "mid": 1.73,
+      "high": 2.2,
       "confidence": "speculative",
       "source": "eurostat-parents-education-2021",
       "assumption": "a-life-child-leaving",
-      "note": "Net of marks and skipping. Of Romanians of 25 to 34, 1.3% have at most ten classes if a parent has a degree and 4.6% if the parents have high school or a trade (source eurostat-parents-education-2021): 3.5 times with marks in it. Aimed at here: 1.4 and 5.4 in 100, as yearly rates 3.9 times. Marks carry 1.27 of it (by share.school and odds.quit.school the average is 1.41 with a degree and 1.79 here) and skipping 1.02, so 3.9 / 1.30 = 3.0 is left. Leaving follows wanting to leave, and only the wish goes by schooling, so unlike marks it counts once."
+      "note": "Net of marks and skipping. Of Romanians of 25 to 34, 1.3% have at most ten classes if a parent has a degree and 4.6% if the parents have high school or a trade (source eurostat-parents-education-2021): 3.5 times with marks in it. Aimed at here: 1.4 and 5.4 in 100, as yearly rates 3.9 times. Marks carry 1.27 of it (by share.school and odds.quit.school the average is 1.41 with a degree and 1.79 here) and skipping 1.02, so 3.9 / 1.30 = 3.0 is left. That is split in equal parts between wanting to leave and leaving once it is wanted, as no study was found that tells them apart: the square root of 3 in each (odds.quits.education.middle)."
     },
     {
       "id": "odds.quit.education.low",
-      "low": 6,
-      "mid": 18,
-      "high": 30,
+      "low": 2.4,
+      "mid": 4.24,
+      "high": 5.5,
       "confidence": "speculative",
       "source": "eurostat-parents-education-2021",
       "assumption": "a-life-child-leaving",
-      "note": "Net of marks and skipping. Of Romanians of 25 to 34, 50% have at most ten classes if their parents have no more, 1.3% if a parent has a degree (source eurostat-parents-education-2021). Most of the first grew up in villages, and how many leave in the city is not published by parents: 36 to 40 in 100 is a judgement. As yearly rates 32 to 36 times those with a degree. Marks carry 1.64 of it (by share.school and odds.quit.school the average is 1.41 with a degree and 2.31 here) and skipping 1.05, so 18 to 21 is left. The lower end is taken: in the lives of this game it gives 36 to 37. High: the 50% of the whole country, 53 / 1.72 = 31, rounded. In Western countries the gap is far smaller, about 2 times (source gubbels-dropout-2019): the low value leans to it. Leaving follows wanting to leave, and only the wish goes by schooling, so it counts once."
+      "note": "Net of marks and skipping. Of Romanians of 25 to 34, 50% have at most ten classes if their parents have no more, 1.3% if a parent has a degree (source eurostat-parents-education-2021). Most of the first grew up in villages, and how many leave in the city is not published by parents: 36 to 40 in 100 is a judgement. As yearly rates 32 to 36 times those with a degree. Marks carry 1.64 of it (by share.school and odds.quit.school the average is 1.41 with a degree and 2.31 here) and skipping 1.05, so 18 to 21 is left. The lower end is taken: in the lives of this game it gives 36 to 37. High: the 50% of the whole country, 53 / 1.72 = 31, rounded. In Western countries the gap is far smaller, about 2 times (source gubbels-dropout-2019): the low value leans to it. These 18 are split in equal parts between wanting to leave and leaving once it is wanted: the square root of 18 in each (odds.quits.education.low). Low and high: the roots of 6 and 30."
     },
     {
       "id": "odds.quit.school.middling",
@@ -5374,6 +5384,26 @@
       "note": "Three findings. A US trial in schools: of teenagers who had two talks with a counsellor and one with a parent, 56% had used no cannabis in the last three months a year later, 12.5% of the others (source winters-brief-2014): 2.6 times with 30 in 100 stopping by themselves. An earlier small trial: no difference after six months (source winters-leitten-2007): 1. Family therapy against nothing: 0.59 standard deviations (source tanner-smith-2013): 1.85 times. Together about 1.7. Half of it, because these were users picked out as having a problem and treated by a programme, while the game asks about use with friends: 1.3. Read in a search extract, not at the source: (source winters-leitten-2007)."
     },
     {
+      "id": "odds.quits.education.middle",
+      "low": 1.3,
+      "mid": 1.73,
+      "high": 2.2,
+      "confidence": "speculative",
+      "source": "eurostat-parents-education-2021",
+      "assumption": "a-life-child-leaving",
+      "note": "Of those who want to leave school, how much more often they do than with a parent who has a degree. Half of the gap in leaving, 3.0 times net of marks and skipping, on a scale of multiplying: the square root of 3. The other half is in odds.quit.education.middle, where the 3.0 comes from (source eurostat-parents-education-2021). Only the two together are held by data."
+    },
+    {
+      "id": "odds.quits.education.low",
+      "low": 2.4,
+      "mid": 4.24,
+      "high": 5.5,
+      "confidence": "speculative",
+      "source": "eurostat-parents-education-2021",
+      "assumption": "a-life-child-leaving",
+      "note": "Of those who want to leave school, how much more often they do than with a parent who has a degree. Half of the gap in leaving, 18 times net of marks and skipping, on a scale of multiplying: the square root of 18. The other half is in odds.quit.education.low, where the 18 comes from (source eurostat-parents-education-2021). Only the two together are held by data."
+    },
+    {
       "id": "odds.quits.forQuit.time",
       "low": 0.8,
       "mid": 1,
@@ -5530,7 +5560,7 @@
       "high": 33,
       "confidence": "speculative",
       "assumption": "a-life-someone-else",
-      "note": "No yearly figure was found. Tied to how often an affair begins: share.outside.yes and ends.outside give 2.6% of couples a year, half of them by the reader, 1.3%. If one in ten people to whom someone shows interest begins something, it happens to 13% a year. Low and high: one in three, and one in 25."
+      "note": "No yearly figure was found. Tied to how often an affair begins: share.outside.yes and ends.outside give 2.6% of couples a year, half of them by the reader, 1.3%. If one in ten people to whom someone shows interest begins something, it happens to 13% a year. Low and high: one in three, and one in 25. So it comes about once in 7 to 8 years of a couple, and how often is set by this one guess."
     },
     {
       "id": "moment.wedAtOnce",
@@ -5600,7 +5630,7 @@
       "confidence": "speculative",
       "source": "eurostat-early-leavers-bucharest-2025",
       "assumption": "a-life-child-leaving",
-      "note": "A fitted number. How many pupils seriously want to leave is not known for Romania. In Switzerland the wish foretells leaving within a year (source tree-quit-2022); in Norway 4 to 5% leave in the first year alone (source norway-first-year-leavers-2019). What is known is how many leave, by the parents’ schooling: see moment.quits. Set so that, with moment.quits and the odds of odds.quit, 1.4, 5.4 and 36 to 40 in 100 leave (a parent with a degree, high school or a trade, at most ten classes). Who is at home decides what this has to be, because it is the average of all children: a child counts by the higher schooling of two, couples are as alike as couple.sameSchooling says, and so about 53, 42 and 5% of homes have these three. With 6%, as it was before, the groups came out too high; if couples were drawn apart from each other it would have to be 3%. About one pupil in six wants to at some time from 15 to 18. Only the product with moment.quits is held by data. Low and high: half and twice, as before. Read in a search extract, not at the source: (source tree-quit-2022), (source norway-first-year-leavers-2019)."
+      "note": "A fitted number. How many pupils seriously want to leave is not known for Romania. In Switzerland the wish foretells leaving within a year (source tree-quit-2022); in Norway 4 to 5% leave in the first year alone (source norway-first-year-leavers-2019). What is known is how many leave, by the parents’ schooling: see moment.quits. Set so that, with moment.quits and the odds of odds.quit, 1.4, 5.4 and 36 to 40 in 100 leave (a parent with a degree, high school or a trade, at most ten classes). Who is at home decides what this has to be, because it is the average of all children: a child counts by the higher schooling of two, couples are as alike as couple.sameSchooling says, and so about 53, 42 and 5% of homes have these three. With 6%, as it was before, the groups came out too high; if couples were drawn apart from each other it would have to be 3%. About one pupil in six wants to at some time from 15 to 18: 10 in 100 with a parent who has a degree, 20 with high school or a trade, 55 with at most ten classes. Only the product with moment.quits is held by data. Low and high: half and twice, as before. Read in a search extract, not at the source: (source tree-quit-2022), (source norway-first-year-leavers-2019)."
     },
     {
       "id": "moment.quits",
@@ -5610,7 +5640,7 @@
       "confidence": "speculative",
       "source": "eurostat-early-leavers-bucharest-2025",
       "assumption": "a-life-child-leaving",
-      "note": "A judgement: of those who want to leave, about a quarter do within the year. With moment.wantsToQuit 4.75% x 27% = 1.3% a year for the average home of this game. By the parents’ schooling 1.4, 5.4 and 36 to 40 in 100 leave by 19 (degree, high school or a trade, at most ten classes), against 1.3, 4.6 and 50 in the whole country (source eurostat-parents-education-2021), where most of the last group grew up in villages. In all about 3.8 in 100 in the game’s city, as in Romania’s cities but fewer than published for the region: of people of 18 to 24, 7.9% in Bucharest-Ilfov in 2025, 6.6% in 2024 and 7.9% in 2021 (source eurostat-early-leavers-bucharest-2025), 4.6% in Romania's cities in 2025 and 3.3 to 5.0% in 2021 to 2024 (source eurostat-early-leavers-cities-2025). If 45.5, 47 and 7.5% of homes had these three, as of single adults, the same groups would give 6.0: here 4% of homes have nobody with more than ten classes. Left out are that people with little schooling have more children, and young people who came to the city after leaving school elsewhere. The groups are kept right and the total follows, because the chance a reader sees goes by the groups. Everybody who leaves does so from 15 on here, also those who in truth never began high school."
+      "note": "A judgement: of those who want to leave, about a quarter do within the year: 13 in 100 with a parent who has a degree, 23 with high school or a trade, 56 with at most ten classes. With moment.wantsToQuit 4.75% x 27% = 1.3% a year for the average home of this game. By the parents’ schooling 1.4, 5.4 and 36 to 40 in 100 leave by 19 (degree, high school or a trade, at most ten classes), against 1.3, 4.6 and 50 in the whole country (source eurostat-parents-education-2021), where most of the last group grew up in villages. In all about 3.8 in 100 in the game’s city, as in Romania’s cities but fewer than published for the region: of people of 18 to 24, 7.9% in Bucharest-Ilfov in 2025, 6.6% in 2024 and 7.9% in 2021 (source eurostat-early-leavers-bucharest-2025), 4.6% in Romania's cities in 2025 and 3.3 to 5.0% in 2021 to 2024 (source eurostat-early-leavers-cities-2025). If 45.5, 47 and 7.5% of homes had these three, as of single adults, the same groups would give 6.0: here 4% of homes have nobody with more than ten classes. Left out are that people with little schooling have more children, and young people who came to the city after leaving school elsewhere. The groups are kept right and the total follows, because the chance a reader sees goes by the groups. Everybody who leaves does so from 15 on here, also those who in truth never began high school."
     },
     {
       "id": "moment.teenParent",
@@ -5679,7 +5709,17 @@
       "confidence": "speculative",
       "source": "wallstreet-wedding-2026",
       "assumption": "a-life-wedding-cost",
-      "note": "A wedding for 100 guests starts at 15,000 euros and averages up to 40,000 (source wallstreet-wedding-2026); others put it at 25,000 to 30,000 in Bucharest: 27,000. Guests give 2,600 lei a couple in one survey (source puterea-wedding-gift-2026), nearer 2,000 in other papers: 50 x 2,300 lei / 5.22 = 22,000 euros. Left to pay: 5,000. Many marry only at the town hall with a dinner, about 1,000. With six in ten having a party, a guess: 3,400, rounded up. Read in a search extract, not at the source: (source wallstreet-wedding-2026), (source puterea-wedding-gift-2026)."
+      "note": "A wedding for 100 guests starts at 15,000 euros and averages up to 40,000 (source wallstreet-wedding-2026); others put it at 25,000 to 30,000 in Bucharest: 27,000. Guests give 2,600 lei a couple in one survey (source puterea-wedding-gift-2026), nearer 2,000 in other papers: 50 x 2,300 lei / 5.22 = 22,000 euros. Left to pay: 5,000. Many marry only at the town hall with a dinner, about 1,000 (wedding.townHall). With six in ten having a party, a guess: 3,400, rounded up. Read in a search extract, not at the source: (source wallstreet-wedding-2026), (source puterea-wedding-gift-2026)."
+    },
+    {
+      "id": "wedding.townHall",
+      "low": 300,
+      "mid": 1000,
+      "high": 2500,
+      "confidence": "speculative",
+      "source": "capital-wedding-papers-2026",
+      "assumption": "a-life-wedding-cost",
+      "note": "The ceremony at the town hall with a dinner for the closest people, as in the 1,000 behind wedding.cost: a guess. The medical papers cost 150 to 300 lei for each of the two in 2026 (source capital-wedding-papers-2026), about 90 euros together. That leaves 900 for clothes, rings and a dinner for about 15. Low: the papers, rings and a meal at home. High: a restaurant with 30 guests. What these give is not counted. Couples who cannot pay for the usual wedding marry for this. Read in a search extract, not at the source: (source capital-wedding-papers-2026)."
     },
     {
       "id": "grown.workLeft",

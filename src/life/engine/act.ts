@@ -6,7 +6,7 @@ import { about, city, eur, isShort, monthly, numbers, plain, savedWords } from '
 import { LAST_BIRTH } from './chances';
 import { luckyKind, payLevel } from './growth';
 import { careCost, careHours, careHoursId, familySize, freeHours, moneyOf, next, owns, paymentFor, priceIn, rentIn, savedIds, savedPart, usedFree } from './money';
-import { canPayFor, giveCare, payForCare, stopCaring, whomToHelp } from './people';
+import { canPayFor, giveCare, payForCare, stopCaring, weddingCost, whomToHelp, type WeddingCost } from './people';
 import { AGAIN_AFTER, PARENTS, REMOTE_KINDS, billShown, childrenAtHome, helped, homeWasParents, motherAge, type Events, type Run, type State } from './state';
 
 export const KIND_WORDS: Record<WorkKind, string> = {
@@ -20,10 +20,10 @@ export const KIND_WORDS: Record<WorkKind, string> = {
   public: 'public administration',
 };
 
-/** Money an action costs, paid once. What a move to another neighbourhood costs is worked out by `whyNotMove` and `movePlan`. */
+/** Money an action costs, paid once. A wedding costs what `weddingCost` says. What a move to another neighbourhood costs is worked out by `whyNotMove` and `movePlan`. */
 const COSTS: Partial<Record<ActionId, LifeNumberId>> = {
   course: 'act.course.cost', insulate: 'act.insulate.cost', check: 'act.check.cost', side: 'act.side.cost',
-  hobby: 'act.hobby.cost', abroad: 'act.abroad.cost', smaller: 'act.smaller.cost', moveOut: 'act.smaller.cost', back: 'act.back.cost', marry: 'wedding.cost',
+  hobby: 'act.hobby.cost', abroad: 'act.abroad.cost', smaller: 'act.smaller.cost', moveOut: 'act.smaller.cost', back: 'act.back.cost',
 };
 /** Hours a week an action takes. A course and a side business make free time less; the others are a use of it. Helping a parent is not here: see `whyNot`. */
 const HOURS: Partial<Record<ActionId, LifeNumberId>> = {
@@ -126,15 +126,16 @@ export function movePlan(run: Run, s: State, to: PlaceId): MovePlan | string {
 }
 
 /** What is sold and what is bought when someone moves, sells or buys. */
-export type Deal = { sale?: ReturnType<typeof saleOf>; buy?: BuyPlan };
+export type Deal = { sale?: ReturnType<typeof saleOf>; buy?: BuyPlan; /** How they marry, by what they can pay. */ wedding?: WeddingCost };
 
-/** The home deal an action stands for, for someone who can do it; nothing for every other action. */
+/** The home deal an action stands for, or the wedding, for someone who can do it; nothing for every other action. */
 export function dealFor(run: Run, s: State, id: ActionId): Deal {
   if (id === 'sell') return { sale: saleOf(run, s) };
   if (id === 'buy') {
     const buy = buyPlan(run, s);
     return typeof buy === 'string' ? {} : { buy };
   }
+  if (id === 'marry') return { wedding: weddingCost(run, s) };
   const plan = isMove(id) && owns(s) ? movePlan(run, s, placeOf(id)) : {};
   return typeof plan === 'string' ? {} : plan;
 }
@@ -463,6 +464,16 @@ export type Outcome = 'worked' | 'failed';
 /** Hours for a sentence: whole ones, since they are drawn from a wide spread, and never none. */
 const wholeHours = (hours: number) => (hours < 1.5 ? '1 hour' : `${Math.round(hours)} hours`);
 
+/** They marry. `decided`: the reader chose or answered it; else it happens as often as couples marry. */
+export function marry(run: Run, s: State, ev: Events, wedding: WeddingCost, decided: boolean): void {
+  const cost = run.n(wedding);
+  s.choseWedding = decided ? (s.married ?? 'unknown') : undefined;
+  s.married = 'yes';
+  s.oneOff += cost;
+  const price = cost < 2.5 ? '' : `, for about ${eur(cost)}${wedding === 'wedding.cost' ? ' after what the guests give' : ''}`;
+  ev?.push({ kind: 'action', text: `You and your partner marry${wedding === 'wedding.cost' ? '' : ' at the town hall'}${price}.`, turning: false, refs: numbers(...(wedding === 'wedding.cost' ? [] : (['wedding.cost'] as const)), wedding), who: [`partner${s.partnerN}`] });
+}
+
 /** Do it; a home is sold and bought as `deal` says. 'child' and looking for another kind of work while out of work are drawn with the year's luck in step.ts. */
 export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = dealFor(run, s, id)): Outcome {
   const { n } = run;
@@ -588,8 +599,7 @@ export function act(run: Run, s: State, id: ActionId, ev: Events, deal: Deal = d
       return 'worked';
     }
     case 'marry':
-      s.married = 'yes';
-      ev?.push({ kind: 'action', text: `You and your partner marry${n('wedding.cost') < 2.5 ? '' : `, for about ${eur(n('wedding.cost'))} after what the guests give`}.`, turning: false, refs: numbers('wedding.cost'), who: [`partner${s.partnerN}`] });
+      marry(run, s, ev, deal.wedding!, true);
       return 'worked';
     case 'check':
       s.checked = true;

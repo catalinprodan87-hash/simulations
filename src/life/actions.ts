@@ -123,6 +123,13 @@ export function planOutlook(view: LifeView, ctx: LifeContext, plan: SavePlan): {
 /** People spread evenly over a number that differs between them. */
 const EVENLY = Array.from({ length: 80 }, (_, k) => (k + 0.5) / 80);
 
+/** What a wedding that is decided changes, and how much larger the gap between married and unmarried couples is. */
+export function marryWords({ numbers }: LifeContext): string {
+  const [effect, gap] = [numbers['act.marry.effect']?.mid ?? 1, numbers['odds.separate.married.no']?.mid ?? 1];
+  const all = `Couples who live together unmarried separate about ${plain(gap)} times as often as married ones of the same kind`;
+  return effect < 1.05 ? `${all}; the game puts that down to who marries, so a wedding you decide changes no chance.` : `${all}; part of that is who marries, and for a wedding you decide the game counts about ${plain(effect)} times.`;
+}
+
 /** What the card says for good besides its cost: what a choice ends, how far the cost can lie from the middle, what it can give, what is not counted. */
 export function cardNotes(id: ActionId, view: LifeView, ctx: LifeContext): string[] {
   const not = 'Not counted: what the help means to your parent and to you. The numbers hold only its';
@@ -132,7 +139,7 @@ export function cardNotes(id: ActionId, view: LifeView, ctx: LifeContext): strin
       return until.length > 0 ? [`The help you give your ${until.join(' and your ')} yourself ends when you move.`] : [];
     }
     case 'raise': return [raiseWords(view, ctx)];
-    case 'marry': return [`What it changes here: couples who live together unmarried separate about ${plain(ctx.numbers['odds.separate.married.no']?.mid ?? 1)} times as often as married ones of the same kind. Who marries is part of that, and no more than this is counted.`];
+    case 'marry': return [marryWords(ctx), 'Besides its cost, no more than this is counted.'];
     case 'separate': return ['Not counted: what it means to each of you. The numbers hold the money, the home, the children and the chances that follow.'];
     case 'care': return [`${not} hours, its cost and, for a few, the job.`];
     case 'payCare': {
@@ -228,6 +235,7 @@ export function actionCosts(id: ActionId, view: LifeView, ctx: LifeContext): Sai
       );
     }
     case 'marry':
+      if (view.wedding === 'townHall') return said(`About ${eur(n('wedding.townHall'))} for a small wedding at the town hall. The usual one, about ${eur(n('wedding.cost'))} after what the guests give, is more than you can pay. What you cannot pay of it is owed.`, 'wedding.townHall', 'wedding.cost');
       return said(n('wedding.cost') < 2.5 ? 'In the middle, what the guests give covers the wedding.' : `About ${eur(n('wedding.cost'))} for the wedding, after what the guests give.`, 'wedding.cost');
     case 'separate':
     {

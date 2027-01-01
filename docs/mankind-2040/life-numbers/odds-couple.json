@@ -231,6 +231,16 @@
       "note": "Net of years together, closeness, work and debts. 6 times in 29 countries of Europe and the United States, without knowing the years together (source gonalons-pons-gangl-2021); 2.0 to 5.1 times among parents in six countries, net of the years since the birth (source musick-michelmore-2018); 1.5 to 5 times in 16 countries (source liefbroer-unions-2006). In Romania unmarried couples are among the more stable (source zilincikova-2018). The rates separation.under40 and over40 are built with 3 times; part of that is that unmarried couples are newer and less close, so 2.5. Read in a search extract, not at the source: (source liefbroer-unions-2006), (source zilincikova-2018)."
     },
     {
+      "id": "act.marry.effect",
+      "low": 1,
+      "mid": 1.5,
+      "high": 2.3,
+      "confidence": "speculative",
+      "source": "jalovaara-kulu-2018",
+      "assumption": "a-life-marry-effect",
+      "note": "Used for a wedding that the reader decides; any other goes by odds.separate.married.no, 2.5 times. Studies do not agree how much of that is marrying itself. Low: nothing. In the United Kingdom 27% of unmarried and 9% of married parents had parted when the child was five, and once the differences between the two groups were counted almost nothing was left (source ifs-marriage-stability-2010); in Italy the longer life of some marriages was mainly who chooses them (source impicciatore-billari-2012). High: in Finland the risk was 56% lower after the wedding, also net of what the study could not see, 1 / 0.44 = 2.3, which the authors put down in good part to committed couples marrying (source jalovaara-kulu-2018). In the Netherlands registered partners who turned theirs into a marriage parted far less often, net of who did (source chen-van-ours-2020), so 1 is not the middle. Middle: as far from one end as from the other, 1.5, the square root of 2.3. Read in a search extract, not at the source: (source ifs-marriage-stability-2010), (source jalovaara-kulu-2018), (source chen-van-ours-2020)."
+    },
+    {
       "id": "odds.separate.together.5to14",
       "low": 1.1,
       "mid": 1.5,
@@ -532,6 +542,34 @@
       "publisher": "Eurostat",
       "year": 2026,
       "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvps25/default/table"
+    },
+    {
+      "id": "jalovaara-kulu-2018",
+      "title": "Separation Risk over Union Duration: An Immediate Itch? (Finland)",
+      "publisher": "Jalovaara and Kulu / European Sociological Review",
+      "year": 2018,
+      "url": "https://academic.oup.com/esr/article/34/5/486/5049597"
+    },
+    {
+      "id": "ifs-marriage-stability-2010",
+      "title": "Cohabitation, marriage and relationship stability (Briefing Note 107, United Kingdom)",
+      "publisher": "Goodman and Greaves / Institute for Fiscal Studies",
+      "year": 2010,
+      "url": "https://ifs.org.uk/publications/5184"
+    },
+    {
+      "id": "impicciatore-billari-2012",
+      "title": "Secularization, Union Formation Practices, and Marital Stability: Evidence from Italy",
+      "publisher": "Impicciatore and Billari / European Journal of Population",
+      "year": 2012,
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3371187/"
+    },
+    {
+      "id": "chen-van-ours-2020",
+      "title": "Symbolism matters: the effect of same-sex marriage legalization on partnership stability (Netherlands)",
+      "publisher": "Chen and van Ours / Journal of Economic Behavior and Organization",
+      "year": 2020,
+      "url": "https://repub.eur.nl/pub/132553"
     }
   ],
   "assumptions": [
@@ -555,7 +593,18 @@
         "managed"
       ],
       "text": "About one couple in seven in Bucharest lives together unmarried, and such couples part about 2.5 times as often as married ones of the same length and closeness.",
-      "reasoning": "The share is the one behind the yearly rates of parting in the life model, so that the rates and the split use the same people: a quarter under 40 and a tenth over 40. The census of 2011 found fewer [eurostat-census-couples-bucharest-2011]. By age it is about 31% under 35, 13% at 35 to 54 and 7% from 55: the census by age, raised as much as the numbers behind the rates of parting are above it. Raw differences between countries run from 1.5 to 6 times [gonalons-pons-gangl-2021] [musick-michelmore-2018] [liefbroer-unions-2006]. Marrying is not taken to be the cause: people who marry differ, which is right for what someone brings along."
+      "reasoning": "The share is the one behind the yearly rates of parting in the life model, so that the rates and the split use the same people: a quarter under 40 and a tenth over 40. The census of 2011 found fewer [eurostat-census-couples-bucharest-2011]. By age it is about 31% under 35, 13% at 35 to 54 and 7% from 55: the census by age, raised as much as the numbers behind the rates of parting are above it. Raw differences between countries run from 1.5 to 6 times [gonalons-pons-gangl-2021] [musick-michelmore-2018] [liefbroer-unions-2006]. Marrying is not taken to be the only cause: people who marry differ, which is right for what someone brings along and for weddings that nobody decided. For one that the reader decides only the part that marrying itself does counts."
+    },
+    {
+      "id": "a-life-marry-effect",
+      "theme": "social-life",
+      "futures": [
+        "ai-boom",
+        "fractured",
+        "managed"
+      ],
+      "text": "A couple that decides to marry separates about 1.5 times less often than if it stayed unmarried. The rest of the gap between married and unmarried couples is who marries.",
+      "reasoning": "Studies from several countries run from nothing [ifs-marriage-stability-2010] [impicciatore-billari-2012] to 2.3 times [jalovaara-kulu-2018], and nobody can be made to marry by lot, so the middle of that is a judgement. None is about Romania. In the game a decided wedding leaves a couple in the group of the unmarried and adds only this; “Not now” changes nothing."
     },
     {
       "id": "a-life-odds-closeness",

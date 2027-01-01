@@ -2,9 +2,11 @@
  * The changes of one year, judged one after another in the order in which they were chosen: each with the money, the hours and the home
  * that the earlier ones leave. Only what is certain of an earlier change counts for the next one: what it costs, the hours it takes and
  * the home it brings. Whether a search for work or a request to the employer succeeds is not known yet, so nothing is built on it.
+ * What was answered to the questions of the year is set aside before all of them, in the same way.
  */
 import { isMove, type ActionId } from '../numbers';
 import { act, arriveAbroad, comeBack, costOf, dealFor, hoursOf, titleOf, whyNot, type Deal, type No } from './act';
+import { answerTo, leaves, takeAnswers } from './memory';
 import { freeHours, moneyOf, usedFree } from './money';
 import { payForCare, whomToHelp } from './people';
 import type { OnceKey, Run, State, Which } from './state';
@@ -22,6 +24,18 @@ const forParent = (id: ActionId): id is 'care' | 'payCare' => id === 'care' || i
 function unseen(run: Run): Run {
   const middle: Run['own'] = (id) => run.seen.get(id) ?? run.ctx.numbers[id]?.mid ?? 0;
   return { ...run, own: middle, hidden: middle, once: (key: OnceKey) => run.seen.get(key) ?? 0.5, ...(run.soon ? { soon: unseen(run.soon) } : {}) };
+}
+
+/** The year once the answers given to its questions are set aside: their hours, their money, a wedding. */
+function afterAnswers(run: Run, s: State): Before {
+  if (!s.asks.some((a) => answerTo(s, a.key))) return { run, s, done: [] };
+  const now: State = { ...s, oneOff: 0 };
+  // The wedding is the one that the question showed, whatever the other answer costs.
+  const deal = dealFor(run, s, 'marry');
+  takeAnswers(run, now);
+  const asked = unseen(run);
+  if (answerTo(s, 'wedding') === 'marry' && !leaves(s)) act(asked, now, 'marry', undefined, deal);
+  return { run: asked, s: { ...now, savings: s.savings - now.oneOff, oneOff: s.oneOff }, done: [] };
 }
 
 /** The year once this possible change is chosen too. */
@@ -96,13 +110,24 @@ const named = (earlier: readonly Earlier[], reason: string) => {
   return `In the same year you chose to ${titles.length < 2 ? titles[0] : `${titles.slice(0, -1).join(', to ')} and to ${titles[titles.length - 1]}`}. ${reason}`;
 };
 
+/** Why `id` is not possible in the year that begins with `s`, whatever else is chosen for it. `first`: that year after the answers. A reason that comes from an answer says so. */
+function whyNotAtAll(s: State, first: Before, id: ActionId): No | null {
+  const no = whyNot(first.run, first.s, id);
+  if (first.s === s) return no;
+  const before = whyNot(first.run, s, id);
+  if (before) return before;
+  const against = leaves(s) ? clash('separate', id) : null;
+  if (against) return { text: `You answered this year that you two separate. ${against}`, refs: [] };
+  return no && { ...no, text: `After what you answered this year, ${lower(no.text)}` };
+}
+
 /** Why `id` is not possible after the changes of `before`. A reason that comes from one of those names it. */
-function whyNotNext(first: Before, before: Before, id: ActionId): No | null {
+function whyNotNext(s: State, first: Before, before: Before, id: ActionId): No | null {
   const { done } = before;
+  if (done.length === 0 || (leaves(s) && clash('separate', id))) return whyNotAtAll(s, first, id);
   const no = whyNot(before.run, before.s, id);
-  if (done.length === 0) return no;
   if (done.some((e) => e.id === id)) return { text: 'You chose this for this year already.', refs: [] };
-  if (no && whyNot(unseen(first.run), first.s, id)?.text === no.text) return no;
+  if (no && whyNot(unseen(first.run), first.s, id)?.text === no.text) return whyNotAtAll(s, first, id);
   const against = done.find((e) => clash(e.id, id));
   if (against) return { text: named([against], clash(against.id, id)!), refs: [] };
   if (!no) {
@@ -125,7 +150,7 @@ function without(first: Before, done: readonly Earlier[], left: Earlier): Before
 
 /** The changes chosen for the year that begins with `s`, each judged after the possible ones before it. `after`: the year with all of those. */
 export function judge(run: Run, s: State, chosen: readonly ActionId[]): { changes: Judged[]; after: () => Before } {
-  const first: Before = { run, s, done: [] };
+  const first = afterAnswers(run, s);
   const changes: Judged[] = [];
   let before = first;
   /** What it leaves is worked out only when something is asked after it. */
@@ -137,7 +162,7 @@ export function judge(run: Run, s: State, chosen: readonly ActionId[]): { change
   };
   for (const id of chosen) {
     const now = after();
-    const no = whyNotNext(first, now, id);
+    const no = whyNotNext(s, first, now, id);
     last = { id, no, ...(no ? {} : { deal: dealFor(now.run, now.s, id) }) };
     changes.push(last);
   }
@@ -145,7 +170,7 @@ export function judge(run: Run, s: State, chosen: readonly ActionId[]): { change
 }
 
 /** Why one more change is not possible after these, which were chosen for the year that begins with `s`. */
-export const whyNotAfter = (run: Run, s: State, before: Before, id: ActionId): No | null => whyNotNext({ run, s, done: [] }, before, id);
+export const whyNotAfter = (run: Run, s: State, before: Before, id: ActionId): No | null => whyNotNext(s, afterAnswers(run, s), before, id);
 
 /** What the changes chosen so far leave: savings with what is left in a year, in euros, and free hours a week. Never below nothing. */
 export function leftBy({ run, s }: Before): { money: number; hours: number } {

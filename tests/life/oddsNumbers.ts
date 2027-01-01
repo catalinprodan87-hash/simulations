@@ -122,7 +122,7 @@ function answersOf(seed: string, age: number, gender: Gender, education: Educati
 }
 
 /** The chances that are about a child: "education" is that of the parents. */
-export const OF_CHILDREN: readonly Chance[] = ['study', 'marksDown', 'skip', 'bully', 'quit', 'teenParent'];
+export const OF_CHILDREN: readonly Chance[] = ['study', 'marksDown', 'skip', 'bully', 'quit', 'quits', 'teenParent'];
 /** The higher schooling of the two. */
 export const higher = (a: Education, b: Education): Education => EDUCATIONS.find((e) => e === a || e === b)!;
 /** Whether the two of a couple have the same schooling for being alike. */

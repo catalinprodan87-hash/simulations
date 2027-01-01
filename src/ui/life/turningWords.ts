@@ -2,7 +2,7 @@
  * A turning point in words: what is asked, what each answer takes, and what is known of what it changes. No answer is called better than
  * another: where studies found little or nothing, it says so, and every number in a sentence is the one the model uses.
  */
-import { actionCosts, cardNotes } from '../../life/actions';
+import { actionCosts, cardNotes, marryWords } from '../../life/actions';
 import { CHANCES, FACTORS, oddsId, shareId, type Chance } from '../../life/factors';
 import { momentOf, saying, type Answer, type AnswerId, type Answers, type AskKey, type MomentId } from '../../life/moments';
 import type { LifeNumberId } from '../../life/numbers';
@@ -161,7 +161,7 @@ function other(moment: MomentId, id: AnswerId, ctx: LifeContext): Said {
   const n = (x: LifeNumberId) => ctx.numbers[x]?.mid ?? 0;
   switch (id) {
     case 'leave': return { text: 'The game counts what changes in money, home and time, and where children under 18 live; what it means to each of you is not counted.', refs: [] };
-    case 'marry': return { text: `Couples who live together unmarried separate about ${timesOf(n('odds.separate.married.no'))} times as often as married ones of the same kind; who marries is part of that.`, refs: numbers('odds.separate.married.no') };
+    case 'marry': return { text: marryWords(ctx), refs: numbers('act.marry.effect', 'odds.separate.married.no') };
     case 'keepAway': return { text: 'This changes no chance in the game.', refs: [] };
     case 'see': return { text: `Couples of whom one sees someone else separate about ${timesOf(n('odds.separate.outside.yes'))} times as often as others.`, refs: numbers('odds.separate.outside.yes', 'odds.wantBreak.outside.yes') };
     case 'theory': return { text: 'Its pupils go on to study more often than those of trade schools, also with the same marks and the same schooling of their parents.', refs: numbers('odds.study.track.trade') };

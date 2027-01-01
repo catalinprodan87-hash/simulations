@@ -6,7 +6,7 @@ import { luckyKind, payIn } from './growth';
 import {
   CHILD_GROWN, NOTHING_KNOWN, OLDEST_PARENT, PARENTS, STAGES, beforehand, billShown, childrenAtHome, homeWasParents, isKind, motherAge, retireAge, usualPartnerAge, yearOf, type Grown, type Kid, type Parents, type Run, type State, type Which,
 } from './state';
-import { grownUp, workOrNot } from './people';
+import { grownUp, weddingCost, workOrNot } from './people';
 import { leavesOut } from './memory';
 
 export function start(run: Run): State {
@@ -75,7 +75,8 @@ export function start(run: Run): State {
     partnerSees: undefined,
     ofUs: undefined,
     beliefs: undefined,
-    wedding: false,
+    owesWedding: false,
+    choseWedding: undefined,
     spare: undefined,
     answers: undefined,
     partedAt: null,
@@ -312,5 +313,6 @@ export function viewOf(run: Run, s: State): LifeView {
     health: { ill: s.ill, ...(s.mood ? { mood: s.mood } : {}) },
     levels: levels(run, s, costs),
     people: peopleOf(run, s, m),
+    ...(!run.ordinary && s.partner && s.married !== 'yes' && weddingCost(run, s, m.left) === 'wedding.townHall' ? { wedding: 'townHall' as const } : {}),
   };
 }
