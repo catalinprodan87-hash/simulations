@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHANCES, FACTORS, oddsEnds, oddsId, shareId } from '../../src/life/factors';
+import { CHANCES, FACTORS, GROUPS, oddsEnds, oddsId, shareId } from '../../src/life/factors';
 import { LIFE_NUMBER_IDS } from '../../src/life/numbers';
 import { ANSWER_IDS, MOMENTS, MOMENT_IDS, TOPICS, momentOf } from '../../src/life/moments';
 
@@ -16,7 +16,7 @@ describe('the moments', () => {
       const { remembers, level, ends } = m.how;
       expect(FACTORS[remembers].levels).toContain(level);
       expect(numbers.has(ends)).toBe(true);
-      for (const g of FACTORS[remembers].given === 'none' ? [''] : ['.high', '.middle', '.low']) expect(numbers.has(shareId(remembers, level, g))).toBe(true);
+      for (const g of GROUPS[FACTORS[remembers].given]) expect(numbers.has(shareId(remembers, level, g))).toBe(true);
       // What begins can end, and what ends has begun.
       const other = m.how.kind === 'begins' ? 'ends' : 'begins';
       if (level !== 'break') expect(MOMENTS.some((x) => x.how.kind === other && 'remembers' in x.how && x.how.remembers === remembers), m.id).toBe(true);

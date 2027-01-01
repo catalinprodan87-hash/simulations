@@ -19,7 +19,7 @@ const SHARES: { [F in Factor]: Record<string, number[]> } = {
   alcohol: { heavy: [4, 6, 5, 22, 32, 40] },
   sport: { often: [45, 28, 12, 30, 14, 5, 12, 4, 1] },
   sleep: { short: [6, 10, 16] },
-  mood: { low: [4, 7, 13] },
+  mood: { low: [2, 4, 7, 4, 7, 13, 9, 14, 24] },
   lonely: { yes: [6, 10, 18] },
   childhood: { hard: [12, 28, 55] },
   married: { no: [40, 18, 7] },

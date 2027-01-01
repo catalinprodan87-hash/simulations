@@ -81,8 +81,12 @@ function cohort(ctx: LifeContext, ordinary: boolean, of: (k: number) => Partial<
 }
 const family = (k: number): Partial<Character> => ({ age: 30 + (k % 30), ...((k * 7) % 50 < 9 ? {} : { partner: true, partnerPay: 900, partnerAge: 30 + (k % 30) }), children: [(k % 16) + 1] });
 
+/** Who feels low, by schooling: the same at every age. */
+const lowMood = (by: readonly number[]) => Object.fromEntries(['under35', '35to54', '55plus'].flatMap((age) => ['high', 'middle', 'low'].map((e, k) => [`share.mood.low.${age}.${e}`, by[k]])));
+
 describe('the published shares', () => {
-  const ctx = flatContext({ ...MEMORY, ...NO_CIRCUMSTANCES });
+  // These people pass 35 and 55 on the way, where the share of low moods jumps in the numbers and grows in the lives: that has a test of its own.
+  const ctx = flatContext({ ...MEMORY, ...NO_CIRCUMSTANCES, ...lowMood([4, 7, 13]) });
 
   it('stay in every year within 3 standard errors, in the 100 lives, where everything is known', () => {
     const shares = cohort(ctx, true, family);
@@ -116,6 +120,21 @@ describe('the published shares', () => {
     const apart = (of: Shares, y: number) => of.get(`mood.low.low ${y}`).is - of.get(`mood.low.high ${y}`).is;
     expect(apart(shares, 14)).toBeGreaterThan(6);
     expect(apart(even, 14)).toBeLessThan(4);
+  });
+
+  it('of low moods go by age: each age keeps its own, and who gets older comes to that of the older within four years', () => {
+    const aged = flatContext({ ...MEMORY, ...NO_CIRCUMSTANCES });
+    const from = (age: number) => cohort(aged, true, () => ({ age }));
+    const at = (of: Shares, y: number) => of.get(`mood.low ${y}`);
+    // The last ones stop before the pension: these people all earn the same, so all at once have little left, which says something about a schooling nobody told.
+    for (const [age, years] of [[20, [1, 7, 14]], [38, [1, 7, 14]], [55, [1, 4, 8]]] as const) {
+      const shares = from(age);
+      for (const y of years) expect(Math.abs(at(shares, y).is - at(shares, y).published), `${age}, year ${y}`).toBeLessThan(3 * at(shares, y).error);
+    }
+    const older = from(50);
+    expect(at(older, 5).published).toBeGreaterThan(1.8 * at(older, 4).published);
+    expect(at(older, 5).is).toBeLessThan(at(older, 5).published - 3 * at(older, 5).error);
+    for (const y of [10, 14]) expect(Math.abs(at(older, y).is - at(older, y).published), `50, year ${y}`).toBeLessThan(3 * at(older, y).error);
   });
 
   it('leave the separation rate of all couples where it is published', () => {
@@ -165,7 +184,7 @@ const momentsOf = (r: YearRecord) => r.events.filter((e) => e.kind === 'moment')
 
 describe('an illness', () => {
   it('makes feeling low more likely, its absence less, and not knowing comes to the average of the two', () => {
-    const context = only({ 'share.mood.low.high': 20, 'share.mood.low.middle': 20, 'share.mood.low.low': 20, 'ends.low': 50, 'share.sick.yes.55plus': 50, 'odds.low.sick.yes': 3 });
+    const context = only({ ...lowMood([20, 20, 20]), 'ends.low': 50, 'share.sick.yes.55plus': 50, 'odds.low.sick.yes': 3 });
     const low = (ill: boolean | undefined) => {
       let many = 0;
       for (let k = 0; k < 12_000; k++) {
@@ -372,7 +391,7 @@ describe('an answer', () => {
   });
 
   it('only to see someone makes it the reader who does, and it does not weigh on their own mood', () => {
-    const context = only({ 'moment.someoneInterested': 60, 'ends.low': 30, 'share.mood.low.middle': 20, 'odds.low.outside.yes': 3 });
+    const context = only({ 'moment.someoneInterested': 60, 'ends.low': 30, ...lowMood([20, 20, 20]), 'odds.low.outside.yes': 3 });
     const at = Array.from({ length: 20 }, (_, k) => asked(couple, context, 'someoneInterested', `o${k}`)).find(Boolean)!;
     expect(next(at, undefined).outside).not.toBe('yes');
     const sees = next(at, 'see');

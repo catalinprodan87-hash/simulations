@@ -63,10 +63,10 @@ describe('the answers of someone made up', () => {
       expect(Math.abs(rest - share('education', edu, '.35to54'))).toBeGreaterThan(0.01);
       near(without, (s) => s.education === edu, rest, `education without work ${edu}`);
       const those = lives.filter((s) => s.education === edu);
-      for (const f of ['contract', 'sleep', 'mood', 'lonely', 'childhood'] as const) {
+      for (const f of ['contract', 'sleep', 'lonely', 'childhood'] as const) {
         for (const l of FACTORS[f].levels) near(those, (s) => s[f] === l, share(f, l, `.${edu}`), `${f} ${l} ${edu}`);
       }
-      for (const l of FACTORS.sport.levels) near(those, (s) => s.sport === l, share('sport', l, `.35to54.${edu}`), `sport ${l} ${edu}`);
+      for (const f of ['sport', 'mood'] as const) for (const l of FACTORS[f].levels) near(those, (s) => s[f] === l, share(f, l, `.35to54.${edu}`), `${f} ${l} ${edu}`);
       for (const l of FACTORS.alcohol.levels) near(those, (s) => s.alcohol === l, share('alcohol', l, `.woman.${edu}`), `alcohol ${l} ${edu}`);
       for (const l of FACTORS.smoking.levels) near(those, (s) => s.smoking === l, share('smoking', l, `.35to54.woman.${edu}`), `smoking ${l} ${edu}`);
       near(those, (s) => s.debts! > 0, share('debts', 'yes', `.${edu}`), `debts ${edu}`);
