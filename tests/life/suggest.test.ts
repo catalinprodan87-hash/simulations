@@ -81,7 +81,7 @@ describe('suggest', () => {
       expect(got.length).toBeLessThanOrEqual(3);
       expect(typeof (got[0]?.wealth ?? 0)).toBe('number');
     }
-  }, 30_000);
+  }, 120_000);
 
   it('a tenant in the dearest neighbourhood gets one move, and it is the one that saves most', () => {
     const life = { character: person({ age: 45, place: 'aviatiei', pay: 1800, savings: 8000, matters: ['money'] }), seed: 'x' };
@@ -90,7 +90,7 @@ describe('suggest', () => {
     expect(moves.map((m) => m.tally.helped).filter((n) => n === 100)).toHaveLength(4);
     expect([...moves].sort((a, b) => b.change - a.change)[0].id).toBe('move-rahova');
     expect(suggest(life, ctx, {}, 2026).filter((x) => isMove(x.id)).map((x) => x.id)).toEqual(['move-rahova']);
-  }, 30_000);
+  }, 120_000);
 
   it('gives nothing when no action changes anything', () => {
     expect(suggest({ character: person(), seed: 'x' }, ctx, {}, 2040)).toEqual([]);

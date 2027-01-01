@@ -134,4 +134,4 @@ it('over many lives with the numbers of the app, every sentence is whole, and no
   expect(asked).toBeGreaterThan(50);
   for (const text of said) expect(text).toMatch(/^[A-Z][^{}]*$/);
   for (const text of said) expect(text).not.toMatch(/undefined|NaN|  |\.\.|suicid|self-harm/i);
-}, 20_000);
+}, 120_000);

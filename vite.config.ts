@@ -12,6 +12,12 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./tests/setup.ts'],
-    include: ['tests/**/*.test.{ts,tsx}'],
+    // Only there to stop a test that hangs. GitHub's machine, which runs them before each release, takes about three times as long as a cloud session.
+    testTimeout: 60_000,
+    // Tests that time something run after all others, one at a time.
+    projects: [
+      { extends: true, test: { name: 'all', include: ['tests/**/*.test.{ts,tsx}'], exclude: ['tests/alone/**'], sequence: { groupOrder: 0 } } },
+      { extends: true, test: { name: 'alone', include: ['tests/alone/**/*.test.ts'], fileParallelism: false, sequence: { groupOrder: 1 } } },
+    ],
   },
 });
