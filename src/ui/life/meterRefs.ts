@@ -134,7 +134,7 @@ const views = (records: YearRecord[]) => records.map((r) => r.view);
 const did = (records: YearRecord[], id: ActionId) => records.filter((r) => doneOf(r).some((d) => d.id === id && d.result === 'worked')).pop()?.view;
 /** What a change costs once, where that has a number of its own. */
 const onceId = (id: ActionId): LifeNumberId | undefined => {
-  const cost = isMove(id) || id === 'moveOut' ? 'act.smaller.cost' : id === 'marry' ? 'wedding.cost' : `act.${id}.cost`;
+  const cost = isMove(id) || id === 'moveOut' ? 'act.smaller.cost' : `act.${id}.cost`;
   return cost in LIFE_NUMBERS ? (cost as LifeNumberId) : undefined;
 };
 
@@ -182,6 +182,8 @@ export function lastYearRefs(records: YearRecord[], c: Character): Traced {
   if (!flow || before.length === 0) return { refs: [], lines: [] };
   const [a, b] = [monthRefs(before, c), monthRefs(records, c)];
   const once = doneOf(now).filter((d) => d.result !== 'notPossible').flatMap((d) => onceId(d.id) ?? []);
+  // A wedding, chosen or answered: which one it was stands beside it.
+  const wedding = now.events.flatMap((e) => e.refs).flatMap((r) => ('number' in r && r.number.startsWith('wedding.') ? [r.number] : []));
   return {
     lines: [
       'The months of a year are counted one by one, with what changed during it, such as a job lost or found. The numbers below are those behind the month before it and the month after it.',
@@ -189,7 +191,7 @@ export function lastYearRefs(records: YearRecord[], c: Character): Traced {
     ],
     refs: [
       ...a.refs, ...b.refs,
-      ...ids(flow.oneOff > 0, ...once),
+      ...ids(flow.oneOff > 0, ...once, ...wedding),
       ...ids(flow.saved + flow.extras > 0, ...savedIds(records[records.length - 2].view.money.plan ?? 'usual')),
       ...ids(flow.fromSavings > 0, 'savings.realReturn'),
       ...ids((flow.fromFamily ?? 0) > 0, 'support.given'),

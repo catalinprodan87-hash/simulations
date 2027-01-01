@@ -166,8 +166,10 @@ export type State = {
   ofUs?: Beliefs;
   /** Of `outside`: it is the partner who sees someone, and the reader knows. */
   partnerSees?: boolean;
-  /** They spoke of getting married this year. */
-  wedding?: boolean;
+  /** A couple of the 100 lives that married as they moved in together: the wedding is paid in the year after. */
+  owesWedding?: boolean;
+  /** The reader decided their wedding: what was known of them until then. Of the chance of parting only what marrying itself does then counts (chances.ts). */
+  choseWedding?: LevelOf<'married'> | 'unknown';
   /** How the reader feels, in the same way. Left out for good where the reader does not want to meet it. */
   mood?: LevelOf<'mood'>;
   beliefs?: Beliefs;

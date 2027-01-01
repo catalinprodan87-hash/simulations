@@ -1704,7 +1704,18 @@
       "managed"
     ],
     "text": "About one couple in seven in Bucharest lives together unmarried, and such couples part about 2.5 times as often as married ones of the same length and closeness.",
-    "reasoning": "The share is the one behind the yearly rates of parting in the life model, so that the rates and the split use the same people: a quarter under 40 and a tenth over 40. The census of 2011 found fewer [eurostat-census-couples-bucharest-2011]. By age it is about 31% under 35, 13% at 35 to 54 and 7% from 55: the census by age, raised as much as the numbers behind the rates of parting are above it. Raw differences between countries run from 1.5 to 6 times [gonalons-pons-gangl-2021] [musick-michelmore-2018] [liefbroer-unions-2006]. Marrying is not taken to be the cause: people who marry differ, which is right for what someone brings along."
+    "reasoning": "The share is the one behind the yearly rates of parting in the life model, so that the rates and the split use the same people: a quarter under 40 and a tenth over 40. The census of 2011 found fewer [eurostat-census-couples-bucharest-2011]. By age it is about 31% under 35, 13% at 35 to 54 and 7% from 55: the census by age, raised as much as the numbers behind the rates of parting are above it. Raw differences between countries run from 1.5 to 6 times [gonalons-pons-gangl-2021] [musick-michelmore-2018] [liefbroer-unions-2006]. Marrying is not taken to be the only cause: people who marry differ, which is right for what someone brings along and for weddings that nobody decided. For one that the reader decides only the part that marrying itself does counts."
+  },
+  {
+    "id": "a-life-marry-effect",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "A couple that decides to marry separates about 1.5 times less often than if it stayed unmarried. The rest of the gap between married and unmarried couples is who marries.",
+    "reasoning": "Studies from several countries run from nothing [ifs-marriage-stability-2010] [impicciatore-billari-2012] to 2.3 times [jalovaara-kulu-2018], and nobody can be made to marry by lot, so the middle of that is a judgement. None is about Romania. In the game a decided wedding leaves a couple in the group of the unmarried and adds only this; “Not now” changes nothing."
   },
   {
     "id": "a-life-odds-closeness",
@@ -2044,8 +2055,8 @@
       "fractured",
       "managed"
     ],
-    "text": "A wedding costs a couple in Bucharest about 3,500 euros of its own after the guests’ gifts.",
-    "reasoning": "Prices and gifts come from newspapers in 2025 and 2026, read in search extracts. How many have a large party and how many only go to the town hall was not found; six in ten with a party is a guess. Help from parents and godparents is not counted. Some couples are left with more than they spent, some with a loan."
+    "text": "A wedding costs a couple in Bucharest about 3,500 euros of its own after the guests’ gifts. Who cannot pay that marries at the town hall for about 1,000.",
+    "reasoning": "Prices and gifts come from newspapers in 2025 and 2026, read in search extracts. How many have a large party and how many only go to the town hall was not found; six in ten with a party is a guess. Help from parents and godparents is not counted. Some couples are left with more than they spent, some with a loan. Nobody in the game is kept from marrying by the cost, in the life of the reader and in the 100 lives alike: what is missing of the 1,000 is owed."
   },
   {
     "id": "a-life-counsel-price",
@@ -2166,7 +2177,7 @@
       "managed"
     ],
     "text": "Of pupils with a parent who has a degree 1 to 2 in 100 leave school without finishing it, with high school or a trade 5 to 6, and where nobody at home has more than ten classes 36 to 40. Of those who want to leave in a year a good quarter do.",
-    "reasoning": "How many leave is published by the parents’ schooling for the whole country [eurostat-parents-education-2021], and in all for the region and for Romania’s cities [eurostat-early-leavers-bucharest-2025] [eurostat-early-leavers-cities-2025]. The game follows the first. In all about 4 in 100 leave, as in Romania’s cities, where 7 to 8 are published for the region: people with little schooling have more children than the game gives them, and some of the young people there came after leaving school elsewhere. How many want to leave is not published: only the product of wanting and leaving is held by data. The gap by the parents’ schooling is far larger in Romania than in the studies from Western countries [gubbels-dropout-2019]; in the city it is taken to be smaller than in the country."
+    "reasoning": "How many leave is published by the parents’ schooling for the whole country [eurostat-parents-education-2021], and in all for the region and for Romania’s cities [eurostat-early-leavers-bucharest-2025] [eurostat-early-leavers-cities-2025]. The game follows the first. In all about 4 in 100 leave, as in Romania’s cities, where 7 to 8 are published for the region: people with little schooling have more children than the game gives them, and some of the young people there came after leaving school elsewhere. How many want to leave is not published: only the product of wanting and leaving is held by data. So the gap by the parents’ schooling is split in equal parts between the two, which is an assumption. The gap by the parents’ schooling is far larger in Romania than in the studies from Western countries [gubbels-dropout-2019]; in the city it is taken to be smaller than in the country."
   },
   {
     "id": "a-life-child-parent",

@@ -1,6 +1,6 @@
 /* How likely the things nobody chooses are, for this person in the year from i to i + 1. All are shares from 0 to 1. */
 import type { LifeNumberId } from '../numbers';
-import { EDUCATIONS, type Education, type LevelOf, type Start } from '../factors';
+import { EDUCATIONS, FACTORS, type Education, type LevelOf, type Start } from '../factors';
 import { chanceOf, dyingOf, illAlready, isPlain, type Dying, type Known } from '../odds';
 import { WORK_KINDS, type Gender, type LifeContext, type WorkKind } from '../types';
 import { city, numbers } from '../words';
@@ -391,8 +391,17 @@ export function separationChance(run: Run, s: State, why?: Trail): number {
   const age = coupleAge(s);
   const usual = run.n(separationId(age)) / 100;
   if (why) usually(why, usual, `couples whose average age is ${age < 40 ? 'under 40' : '40 or more'}`, numbers(separationId(age)));
-  const known: Known = { age: s.age, education: s.education, married: s.married, together: togetherOf(s.coupleYears), closeness: s.closeness, outside: s.outside, jobless: s.jobless === undefined ? undefined : s.jobless ? 'yes' : 'no', debts: s.debts, atLeast: s.i - s.partnerFrom };
-  return withBeliefs(run, 'separate', known, unsureOf('separate', s.ofUs), (k) => chanceOf(run.ctx.numbers, 'separate', k, usual, MOST), why, why && ofReader(run, s));
+  // Who marries is part of why married couples part less often. So a wedding that the reader decided leaves them in the group they were in,
+  // and only what marrying itself does is added. Of a wedding nobody decided, as in the 100 lives, the whole difference counts.
+  const decided = s.choseWedding;
+  const effect = decided ? 1 / Math.max(0.1, run.n('act.marry.effect', 1)) : 1;
+  const known: Known = { age: s.age, education: s.education, married: decided === undefined ? s.married : decided === 'unknown' ? undefined : decided, together: togetherOf(s.coupleYears), closeness: s.closeness, outside: s.outside, jobless: s.jobless === undefined ? undefined : s.jobless ? 'yes' : 'no', debts: s.debts, atLeast: s.i - s.partnerFrom };
+  const chance = withBeliefs(run, 'separate', known, unsureOf('separate', s.ofUs), (k) => chanceOf(run.ctx.numbers, 'separate', k, usual, MOST), why, why && ofReader(run, s));
+  if (why && decided) {
+    for (const step of why.steps) if (step.what === FACTORS.married.names.no) step.what = 'lived together unmarried until then';
+    stepped(why, 'marrying', effect, 'choice', numbers('act.marry.effect'));
+  }
+  return chance * effect;
 }
 
 /** Our assumption: the rate is that of all people of 19, whose parents are mostly 35 to 54, so it is the schooling of that age that theirs is compared with. */

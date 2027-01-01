@@ -9,10 +9,11 @@ import { childCost, freeHours, moneyOf } from '../../src/life/engine/money';
 import { newRun, type State } from '../../src/life/engine/state';
 import { step } from '../../src/life/engine/step';
 import { start } from '../../src/life/engine/view';
-import { illShare, schoolingOf } from '../../src/life/engine/chances';
+import { illShare, schoolingOf, separationChance } from '../../src/life/engine/chances';
 import { MOMENTS, TOPICS, askKey, momentOf, saying, type Answers, type AskKey, type MomentId } from '../../src/life/moments';
-import type { LifeNumberId } from '../../src/life/numbers';
-import { chanceOf, shareIn, type Known } from '../../src/life/odds';
+import type { ActionId, LifeNumberId } from '../../src/life/numbers';
+import { judge, leftBy } from '../../src/life/engine/chosen';
+import { chanceAfter, chanceOf, kindsIn, shareIn, type Known } from '../../src/life/odds';
 import type { Ask, Character, Life, LifeContext, LifeEvent, YearRecord } from '../../src/life/types';
 import { answered as inFull } from './answered';
 import { anyone, choicesOf } from './anyone';
@@ -415,7 +416,6 @@ describe('an answer', () => {
     const cases: [Partial<Character>, LifeContext, MomentId, string, LifeNumberId, string][] = [
       [{ children: [8], start: { school: ['well'] } }, only({ ...MEMORY, 'ends.marks': 30 }), 'marksFall', 'lessons', 'answer.lessons.cost', ' a month'],
       [couple, argues, 'argueMore', 'counsel', 'answer.counsel.cost', ''],
-      [couple, only({ 'moment.wedUnder35': 50, 'moment.wed35to54': 50, 'moment.wed55plus': 50 }), 'wedding', 'marry', 'wedding.cost', ''],
     ];
     for (const [who, context, moment, answer, cost, often] of cases) {
       const met = (over: Partial<Character>) => Array.from({ length: 60 }, (_, k) => asked({ ...who, ...over }, context, moment, `d${k}`)).find(Boolean)!;
@@ -423,10 +423,9 @@ describe('an answer', () => {
       expect(rich.ask.not?.[answer], answer).toBeUndefined();
       const at = met({ ...poor, partnerPay: 0 });
       expect(at.ask.not?.[answer], answer).toMatch(new RegExp(`^It costs about €[\\d,]+${often}, more than your savings and what you have left in a year\\.$`));
-      // Chosen all the same, it costs nothing and changes nothing. Nobody marries then either.
+      // Chosen all the same, it costs nothing and changes nothing.
       const paid = (a: string | undefined) => next(at, a, []).flow!.oneOff;
       expect(paid(answer)).toBe(paid(undefined));
-      if (answer === 'marry') expect([next(at, answer).married, next(at, undefined).married]).toEqual(['no', 'no']);
       expect(context.numbers[cost].mid).toBeGreaterThan(0);
     }
   });
@@ -437,6 +436,137 @@ describe('an answer', () => {
     s.answers = { argueMore: 'leave', wedding: 'marry' };
     step(run, s, [], undefined);
     expect([s.partner, s.married]).toEqual([true, 'no']);
+  });
+});
+
+/* ---------------------------------------------------------------- weddings */
+
+describe('a wedding', () => {
+  const ALL_WED = { 'moment.wedUnder35': 50, 'moment.wed35to54': 50, 'moment.wed55plus': 50 } as const;
+  const weds = only(ALL_WED);
+  const townHall = weds.numbers['wedding.townHall'].mid;
+  const met = (over: Partial<Character>, context = weds) => Array.from({ length: 60 }, (_, k) => asked({ ...couple, ...over }, context, 'wedding', `d${k}`)).find(Boolean)!;
+  const poor = { savings: 0, pay: 300, partnerPay: 0 };
+  const told = (events: LifeEvent[]) => events.find((e) => e.text.startsWith('You and your partner marry'))?.text;
+
+  it('is never refused for its cost: who cannot pay for the usual one marries at the town hall, and the year says which it was', () => {
+    for (const [over, cost, text] of [
+      [{ savings: 90_000 }, weds.numbers['wedding.cost'].mid, 'You and your partner marry, for about €4,000 after what the guests give.'],
+      [poor, townHall, 'You and your partner marry at the town hall, for about €1,000.'],
+    ] as const) {
+      const at = met(over);
+      expect(at.ask.not?.marry).toBeUndefined();
+      for (const answer of [undefined, 'marry']) {
+        const events: LifeEvent[] = [];
+        const s = next(at, answer, events);
+        expect([s.married, s.flow!.oneOff, told(events)]).toEqual(['yes', cost, text]);
+      }
+    }
+    // The 100 lives go by the same rule.
+    for (let k = 0; k < 20; k++) {
+      const run = newRun(person({ ...couple, ...poor }), only({ ...ALL_WED, 'moment.wedUnder35': 100, 'moment.wed35to54': 100 }), `h${k}`, true);
+      const s = start(run);
+      step(run, s, [], []);
+      expect([s.married, s.flow!.oneOff]).toEqual(['yes', townHall]);
+    }
+  });
+
+  it('is paid once in the 100 lives too, whoever asked for it', () => {
+    const context = only({ 'moment.wedUnder35': 100, 'moment.wed35to54': 100, 'moment.wed55plus': 100 });
+    const { run, s } = met({ savings: 90_000 }, context);
+    const cost = context.numbers['wedding.cost'].mid;
+    for (const [answer, chosen, paid, married] of [[undefined, [], cost, 'yes'], ['marry', [], cost, 'yes'], ['marry', ['marry'], cost, 'yes'], [undefined, ['marry'], cost, 'yes'], ['letBe', [], 0, 'no']] as const) {
+      const other = newRun(run.c, context, 'other', true, run.seen);
+      const to = { ...copy(s), ...(answer ? { answers: { wedding: answer } as Answers } : {}) };
+      step(other, to, chosen, []);
+      expect([to.flow!.oneOff, to.married], `${answer} ${chosen}`).toEqual([paid, married]);
+    }
+  });
+
+  it('never comes to a reader who was not asked, whatever else the year asks', () => {
+    const context = flatContext({ ...MEMORY, ...ALL_WED, 'moment.someoneInterested': 60 });
+    let [weddings, full] = [0, 0];
+    for (let k = 0; k < 400; k++) {
+      const run = newRun(person({ age: 38, savings: 20_000, ...couple, children: [13, 15], start: { closeness: 'tense', married: 'no' } }), context, `u${k}`, false);
+      const s = start(run);
+      while (s.i < 12 && s.alive) {
+        const [before, asks] = [s.married, s.asks];
+        const events: LifeEvent[] = [];
+        step(run, s, [], events);
+        if (before === 'no' && s.married === 'yes') {
+          weddings++;
+          full += +(asks.length === 2);
+          expect(asks.map((a) => a.key)).toContain('wedding');
+        }
+        expect(s.asks.length).toBeLessThanOrEqual(2);
+        // Who speaks of it is asked: without the question there would be no wedding, and the rate is that of weddings.
+        if (s.i < 14 && events.some((e) => e.moment === 'wedding')) expect(s.asks.map((a) => a.key)).toContain('wedding');
+      }
+    }
+    expect(weddings).toBeGreaterThan(100);
+    expect(full).toBeGreaterThan(20);
+  });
+
+  it('that is decided moves the chance of parting by what marrying itself does, and by no more', () => {
+    const context = only({ ...ALL_WED, 'odds.separate.married.no': 3, 'act.marry.effect': 1.5, 'separation.under40': 2, 'separation.over40': 1 });
+    const at = met({ savings: 90_000 }, context);
+    const chance = (s: State) => separationChance(at.run, s);
+    const [open, no, yes] = [undefined, 'letBe', 'marry'].map((a) => next(at, a));
+    expect([open, no, yes].map((s) => [s.partner, s.married])).toEqual([[true, 'yes'], [true, 'no'], [true, 'yes']]);
+    // Nobody decided it: who marries is part of it, as in the published difference.
+    expect(chance(no) / chance(open)).toBeCloseTo(3, 9);
+    expect(chance(no) / chance(yes)).toBeCloseTo(1.5, 9);
+    // The change does the same, also where nobody told whether they are married.
+    for (const married of ['no', undefined] as const) {
+      const run = newRun(person({ ...couple, start: { closeness: 'close', married } }), context, 'c', false);
+      const s = start(run);
+      const before = separationChance(run, s);
+      act(run, s, 'marry', undefined);
+      expect([s.married, before / separationChance(run, s)]).toEqual(['yes', expect.closeTo(1.5, 9)]);
+      const trail = { usual: 0, who: '', refs: [], steps: [] };
+      separationChance(run, s, trail);
+      expect(trail.steps.at(-1)).toMatchObject({ what: 'marrying', from: 'choice', refs: [{ number: 'act.marry.effect' }] });
+    }
+    // With an effect of 1 a wedding that is decided changes nothing.
+    const none = only({ 'odds.separate.married.no': 3, 'act.marry.effect': 1, 'separation.under40': 2 });
+    const run = newRun(person(couple), none, 'c', false);
+    const s = start(run);
+    const before = separationChance(run, s);
+    act(run, s, 'marry', undefined);
+    expect(separationChance(run, s)).toBeCloseTo(before, 12);
+  });
+});
+
+/* ---------------------------------------------------------------- answers and changes of one year */
+
+describe('an answer and a change in the same year', () => {
+  const at = (() => {
+    const found = Array.from({ length: 60 }, (_, k) => asked({ ...couple, age: 30, savings: 60_000, pay: 900, partnerPay: 0 }, only({ ...MEMORY, 'ends.tense': 40, 'ends.break': 0, 'ends.outside': 0, 'separation.under40': 0, 'separation.over40': 0, 'moment.wedUnder35': 0, 'moment.wed35to54': 0, 'moment.wed55plus': 0 }), 'argueMore', `b${k}`)).find(Boolean)!;
+    return found;
+  })();
+  const judged = (answer: string | undefined, id: ActionId) => judge(at.run, { ...copy(at.s), answers: answer ? ({ argueMore: answer } as Answers) : undefined }, [id]).changes[0].no;
+
+  it('to part leaves no room for what parting does not go with, and says so', () => {
+    for (const id of ['marry', 'child', 'abroad'] as const) expect(judged('leave', id)?.text, id).toMatch(/^You answered this year that you two separate\. /);
+    expect(judged('leave', 'check')).toEqual(judged(undefined, 'check'));
+    const to = { ...copy(at.s), answers: { argueMore: 'leave' } as Answers };
+    const events: LifeEvent[] = [];
+    const done = step(at.run, to, ['marry'], events);
+    expect([to.partner, done, to.flow!.oneOff]).toEqual([false, [{ id: 'marry', result: 'notPossible' }], 0]);
+    expect(events.some((e) => e.text.startsWith('You and your partner marry'))).toBe(false);
+  });
+
+  it('takes its hours and its money before the changes are judged', () => {
+    const left = (answer: string | undefined) => leftBy(judge(at.run, { ...copy(at.s), savings: 9000, answers: answer ? ({ argueMore: answer } as Answers) : undefined }, []).after());
+    const [nothing, counsel, time] = [left(undefined), left('counsel'), left('time')];
+    const n = (id: LifeNumberId) => at.run.n(id);
+    expect(nothing.money - counsel.money).toBeCloseTo(n('answer.counsel.cost'), 6);
+    expect(nothing.hours - counsel.hours).toBeCloseTo(n('answer.counsel.hours'), 6);
+    expect(nothing.hours - time.hours).toBeCloseTo(n('answer.time.hours'), 6);
+    // Enough for the check or for the counsellor, not for both: the reason says what took the rest.
+    const s = { ...copy(at.s), savings: 700, pay: 0, answers: { argueMore: 'counsel' } as Answers };
+    expect(judge(at.run, { ...s, answers: undefined }, ['check']).changes[0].no).toBeNull();
+    expect(judge(at.run, s, ['check']).changes[0].no?.text).toMatch(/^After what you answered this year, it costs about /);
   });
 });
 
@@ -457,6 +587,25 @@ describe('a child', () => {
       trade += +(kid.track === 'trade');
     }
     expect(Math.abs(trade / all_ - 0.4)).toBeLessThan(3.5 * Math.sqrt(0.24 / all_));
+  });
+
+  it('with less schooling at home wants to leave school more often and then does so more often: the two together make the gap', () => {
+    const context = only({ 'moment.wantsToQuit': 5, 'moment.quits': 27, 'odds.quit.education.middle': 1.7, 'odds.quits.education.middle': 1.7, 'odds.quit.education.low': 4, 'odds.quits.education.low': 4 });
+    const { numbers } = context;
+    const wish = (e: 'high' | 'middle' | 'low') => chanceOf(numbers, 'quit', { age: 45, education: e, ofTwo: true }, 0.05);
+    const leaves = (known: Partial<Known>) => chanceAfter(numbers, 'quit', 'quits', { age: 45, ...known }, 0.27, 0.98);
+    for (const [e, times] of [['middle', 1.7], ['low', 4]] as const) {
+      expect(wish(e) / wish('high')).toBeCloseTo(times, 9);
+      expect(leaves({ education: e, ofTwo: true }) / leaves({ education: 'high', ofTwo: true })).toBeCloseTo(times, 9);
+    }
+    // Of everybody who wants to leave, as many do as the number says, though more of them have little schooling at home than of all children.
+    expect(leaves({ ofTwo: true })).toBeCloseTo(0.27, 9);
+    const of = (['high', 'middle', 'low'] as const).map((e, k) => ({ wants: kindsIn(numbers, 'quit', { age: 45 }).filter((p) => p.levels[0] === k).reduce((sum, p) => sum + p.share * p.factor, 0), then: leaves({ education: e, ofTwo: true }) }));
+    expect(of.reduce((sum, x) => sum + x.wants * x.then, 0) / of.reduce((sum, x) => sum + x.wants, 0)).toBeCloseTo(0.27, 9);
+    // One parent told theirs: between that schooling alone and a higher one of the other.
+    const one = leaves({ ofTwo: 'low' });
+    expect(one).toBeLessThan(leaves({ education: 'low', ofTwo: true }));
+    expect(one).toBeGreaterThan(leaves({ education: 'high', ofTwo: true }));
   });
 
   it('who leaves school works from 16 on at the earliest, does not study, and has work as often as such young people do at 19', () => {

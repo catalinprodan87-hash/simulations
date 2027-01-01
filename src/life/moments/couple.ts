@@ -58,7 +58,7 @@ export const COUPLE: readonly Moment[] = [
     asks: {
       question: 'Do you marry?',
       answers: [
-        { id: 'marry', title: 'Marry', what: 'You marry this year.', cost: 'wedding.cost', paid: 'once' },
+        { id: 'marry', title: 'Marry', what: 'You marry this year.' },
         { id: 'letBe', title: 'Not now', what: 'You stay together as you are.' },
       ],
     },

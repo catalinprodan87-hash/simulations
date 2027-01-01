@@ -55,7 +55,7 @@ export function Chosen({ of }: { of: YearOf }) {
           <p>
             <strong>Left for more changes this year:</strong> {left.money < 0 ? `no money, about ${eur(left.money)} owed` : `about ${eur(left.money)}`} and {plain(Math.max(0, left.hours))} free hours a week.
           </p>
-          <p className="change__small">The money is your savings with what is left in a year, after these changes.</p>
+          <p className="change__small">The money is your savings with what is left in a year, after these changes and what you answered this year.</p>
           {picked.length > 1 && <Together of={of} />}
         </>
       )}

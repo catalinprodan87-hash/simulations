@@ -273,6 +273,10 @@ export const whomToHelp = (run: Run, s: State, id: 'care' | 'payCare'): Which | 
 /** Whether savings and a year's money left, before this help, are enough for a year of it: asked of their own bill when it begins and each year after. */
 export const canPayFor = (s: State, monthLeft: number, monthCost: number) => s.savings + Math.max(0, 12 * monthLeft) >= 12 * monthCost;
 
+/** What their wedding costs: the usual one, or, when that is more than they can pay, a small one at the town hall. Nobody is kept from marrying by its cost. */
+export const weddingCost = (run: Run, s: State, monthLeft = moneyOf(run, s, s.i).left): WeddingCost => (canPayFor(s, monthLeft, run.n('wedding.cost') / 12) ? 'wedding.cost' : 'wedding.townHall');
+export type WeddingCost = 'wedding.cost' | 'wedding.townHall';
+
 /** Paid help ends when it can no longer be paid for; for two parents, the father's first. The parent then stays without it until the reader chooses again. `began`: for whom it began this year, and was paid for a year. */
 export function endUnpaidCare(run: Run, s: State, began: (who: Which) => boolean, say: Say | undefined) {
   for (const who of [...PARENTS].reverse()) {

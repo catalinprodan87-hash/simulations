@@ -122,7 +122,7 @@ export const CHILD: readonly Moment[] = [
     asks: {
       question: 'What do you do?',
       answers: [
-        { id: 'helpBaby', title: 'Help with the baby', what: 'The baby lives with you, you share the care, and your child can go on with school.' },
+        { id: 'helpBaby', title: 'Help with the baby', what: 'The baby lives with you, and you share the care.' },
         { id: 'letBe', title: 'Leave it to them', what: 'The young parents and the other family look after the baby.' },
       ],
     },

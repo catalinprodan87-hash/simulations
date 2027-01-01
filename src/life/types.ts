@@ -250,6 +250,8 @@ export type LifeView = {
   levels: { family: number; friends: number; learning: number; safety: number };
   /** Everyone living who is part of this life: the partner, the children from the oldest to the youngest, the mother, the father. */
   people: Person[];
+  /** They cannot pay for the usual wedding: if they marry, it is at the town hall. Left out in the 100 lives. */
+  wedding?: 'townHall';
 };
 
 /** Where a sentence or a result comes from, for "where does this come from?". */

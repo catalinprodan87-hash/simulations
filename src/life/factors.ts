@@ -123,7 +123,7 @@ export const CHANCES = {
   leaveCompany: { factors: ['forCompany'], what: 'leaving bad company' },
   stopBullied: { factors: ['forBullied'], what: 'bullying coming to an end' },
   stopDrugs: { factors: ['forDrugs'], what: 'using no drugs any more' },
-  quits: { factors: ['forQuit'], what: 'leaving school after wanting to' },
+  quits: { factors: ['education', 'forQuit'], what: 'leaving school after wanting to' },
 } as const satisfies Record<string, { factors: readonly Factor[]; what: string; among?: 'working' }>;
 export type Chance = keyof typeof CHANCES;
 

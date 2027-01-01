@@ -548,7 +548,7 @@
       "confidence": "estimate",
       "source": "eurostat-happy-ro-2022",
       "assumption": "a-life-odds-mood",
-      "note": "People with a university degree, under 35. No survey asks our question. Closest: rarely or never happy in the last four weeks, Romania: 8.1% in 2018 and 1.8% in 2022 (source eurostat-happy-ro-2022); the average of the two. Level and differences by age come from this one table, whose age groups are 18 to 24 and 25 to 34, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025). Low: 0.0%, who had the signs doctors count as depression in 2019, same ages (source eurostat-ehis-depression-ro-2019), put a little above nothing. High: 2013, the highest of the three surveys. People of different ages in the same years, not the same people getting older."
+      "note": "People with a university degree, under 35. No survey asks our question. Closest: rarely or never happy in the last four weeks, Romania: 8.1% in 2018 and 1.8% in 2022 (source eurostat-happy-ro-2022); the average of the two. Level and differences by age come from this one table, whose age groups are 16 to 24 and 25 to 34, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025). Low: 0.0%, who had the signs doctors count as depression in 2019, same ages (source eurostat-ehis-depression-ro-2019), put a little above nothing. High: 2013, the highest of the three surveys. People of different ages in the same years, not the same people getting older."
     },
     {
       "id": "share.mood.low.under35.middle",
@@ -558,7 +558,7 @@
       "confidence": "estimate",
       "source": "eurostat-happy-ro-2022",
       "assumption": "a-life-odds-mood",
-      "note": "People with high school or a trade, under 35. No survey asks our question. Closest: rarely or never happy in the last four weeks, Romania: 10.9% in 2018 and 5.8% in 2022 (source eurostat-happy-ro-2022); the average of the two. Level and differences by age come from this one table, whose age groups are 18 to 24 and 25 to 34, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025). Low: 0.4%, who had the signs doctors count as depression in 2019, same ages (source eurostat-ehis-depression-ro-2019). High: 2013, the highest of the three surveys. People of different ages in the same years, not the same people getting older."
+      "note": "People with high school or a trade, under 35. No survey asks our question. Closest: rarely or never happy in the last four weeks, Romania: 10.9% in 2018 and 5.8% in 2022 (source eurostat-happy-ro-2022); the average of the two. Level and differences by age come from this one table, whose age groups are 16 to 24 and 25 to 34, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025). Low: 0.4%, who had the signs doctors count as depression in 2019, same ages (source eurostat-ehis-depression-ro-2019). High: 2013, the highest of the three surveys. People of different ages in the same years, not the same people getting older."
     },
     {
       "id": "share.mood.low.under35.low",
@@ -568,7 +568,7 @@
       "confidence": "estimate",
       "source": "eurostat-happy-ro-2022",
       "assumption": "a-life-odds-mood",
-      "note": "People with at most ten classes, under 35. No survey asks our question. Closest: rarely or never happy in the last four weeks, Romania: 10.0% in 2018 and 9.3% in 2022 (source eurostat-happy-ro-2022); the average of the two. Level and differences by age come from this one table, whose age groups are 18 to 24 and 25 to 34, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025). Low: 2.1%, who had the signs doctors count as depression in 2019, same ages (source eurostat-ehis-depression-ro-2019). High: 2013, the highest of the three surveys. People of different ages in the same years, not the same people getting older."
+      "note": "People with at most ten classes, under 35. No survey asks our question. Closest: rarely or never happy in the last four weeks, Romania: 10.0% in 2018 and 9.3% in 2022 (source eurostat-happy-ro-2022); the average of the two. Level and differences by age come from this one table, whose age groups are 16 to 24 and 25 to 34, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025). Low: 2.1%, who had the signs doctors count as depression in 2019, same ages (source eurostat-ehis-depression-ro-2019). High: 2013, the highest of the three surveys. People of different ages in the same years, not the same people getting older."
     },
     {
       "id": "share.mood.low.35to54.high",
