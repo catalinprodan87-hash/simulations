@@ -7,7 +7,7 @@ import { illNow } from '../../life/engine/chances';
 import { higherOf, usualPartnerAge } from '../../life/engine/state';
 import type { Character, LifeContext } from '../../life/types';
 import type { Education } from '../../life/factors';
-import { schoolingShares } from './drawWork';
+import { partnerPlace, schoolingShares } from './drawWork';
 import { START_OPTIONS, atSchool, isJob, mostYearsInJob, mostYearsTogether, partnerMayWork } from './questions';
 
 /** `working`: whether they have a job, where that is known: people with one have more schooling than all people of their age, the others less. */
@@ -42,10 +42,14 @@ export type Schooling = Required<Pick<Start, 'education'>> & Pick<Start, 'partne
 export const partnerAgeOf = (ctx: LifeContext, person: Pick<Character, 'gender' | 'age' | 'partnerAge'>): number =>
   person.partnerAge ?? usualPartnerAge({ n: (id) => ctx.numbers[id].mid, c: person as Character }, person.age);
 
+/** `own`: the place (0 to 1) that the schooling of the other one was drawn with. */
+export const drawPartnersSchooling = (ctx: LifeContext, own: number, who: Who, random: () => number): Education =>
+  drawLevel(ctx, 'education', who, () => partnerPlace(ctx.numbers, own, random(), random()));
+
 function drawSchooling(ctx: LifeContext, person: Person, random: () => number): Schooling {
-  const of = (who: Who) => drawLevel(ctx, 'education', who, random);
-  const education = of({ gender: person.gender, age: person.age, working: isJob(person.work) });
-  return person.partner ? { education, partnerEducation: of({ gender: 'other', age: partnerAgeOf(ctx, person), working: partnerMayWork(person) }) } : { education };
+  const own = random();
+  const education = drawLevel(ctx, 'education', { gender: person.gender, age: person.age, working: isJob(person.work) }, () => own);
+  return person.partner ? { education, partnerEducation: drawPartnersSchooling(ctx, own, { gender: 'other', age: partnerAgeOf(ctx, person), working: partnerMayWork(person) }, random) } : { education };
 }
 
 /** `schooling`: left out, it goes by age and by whether they work, not by their pay. */

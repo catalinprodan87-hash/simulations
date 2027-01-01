@@ -10,7 +10,7 @@
  * them, and after each year that showed no sign of it a little less. So those who know and those who do not add up to the published share.
  * Nobody reads the 100 lives one by one: there it is drawn at once, and every chance is that of the life itself.
  */
-import { CHANCES, EDUCATIONS, FACTORS, shareId, type Chance, type Factor } from '../factors';
+import { CHANCES, EDUCATIONS, FACTORS, GROUPS, ageGroup, shareId, type Chance, type Factor } from '../factors';
 import type { LifeNumberId } from '../numbers';
 import { MOMENTS, askKey, momentOf, saying, type Answer, type AnswerFactor, type AnswerId, type AskKey, type Moment, type MomentId, type Remembered, type Topic } from '../moments';
 import { chanceOf, factorOf, kindsIn, mostOf, shareIn, unmarriedShare, weddingId, type Known } from '../odds';
@@ -273,7 +273,14 @@ const WHO: Record<Remembered, readonly [all: string, ...levels: string[]]> = {
   bullied: ['pupils', 'pupils who are not bullied', 'pupils who are bullied'],
   drugs: ['teenagers', 'teenagers who use no drugs', 'teenagers who used drugs in the last year'],
 };
-const shareIds = ({ what, levels }: Chain): LifeNumberId[] => levels.slice(1).flatMap((l) => (FACTORS[what].given === 'education' ? ['.high', '.middle', '.low'] : ['']).map((g) => shareId(what, l, g)));
+const shareIds = ({ what, levels }: Chain, age: number): LifeNumberId[] => {
+  const { given } = FACTORS[what];
+  return levels.slice(1).flatMap((l) => GROUPS[given].filter((g) => given !== 'ageEducation' || g.startsWith(ageGroup(age))).map((g) => shareId(what, l, g)));
+};
+
+/** How many feel low goes by age, so the people it is told about are those of an age. */
+const whoOf = ({ what }: Chain, age: number, at: number) => (what === 'mood' ? WHO.mood[at].replace('people', `people ${OF_AGE(age)}`) : WHO[what][at]);
+const OF_AGE = (age: number) => (age < 35 ? 'under 35' : age < 55 ? 'of 35 to 54' : 'of 55 and over');
 
 /** Why it began. `from`: every level from which the same moment leads on; where the level was not known, its chance is that of all of them. */
 function whyDown(run: Run, chain: Chain, from: readonly number[], who: Whose, { level, belief }: Held, part: number): Why {
@@ -284,7 +291,7 @@ function whyDown(run: Run, chain: Chain, from: readonly number[], who: Whose, { 
     return part * from.reduce((sum, k) => sum + (level === undefined ? (by ?? shares)[k] : 1) * falling(run, chain, k, who, known), 0);
   };
   const { chance } = chain.down[from[0]];
-  usually(trail, of()(bare(who.known)), WHO[chain.what][level === undefined ? 0 : 1 + level], numbers(chain.up[from[0] + 1]!.ends, ...shareIds(chain)));
+  usually(trail, of()(bare(who.known)), whoOf(chain, who.known.age, level === undefined ? 0 : 1 + level), numbers(chain.up[from[0] + 1]!.ends, ...shareIds(chain, who.known.age)));
   const unsure = chance ? unsureIn(chance, who) : [];
   const usual = chance ? withBeliefs(run, chance, who.known, unsure, of(), trail, who.origin) : of()(who.known);
   if (level !== undefined || !belief) return because(trail, usual)!;
@@ -409,7 +416,6 @@ export type Happened = { moment: Moment; from?: number; who?: PersonId; key?: As
 const levelIn = (chain: Chain, name: string | undefined): number | undefined => (name === undefined ? undefined : chain.levels.indexOf(name));
 const nameIn = (chain: Chain, { level }: Held) => (level === undefined ? undefined : chain.levels[level]) as never;
 const yesNo = (v: boolean | undefined) => (v === undefined ? undefined : v ? 'yes' : 'no');
-const WEDDING_AGES = (age: number) => (age < 35 ? 'under 35' : age < 55 ? 'of 35 to 54' : 'of 55 and over');
 
 /** A moment with a rate of its own (0 to 1) that nothing makes more or less likely. */
 function plain(run: Run, out: Happened[], id: MomentId, luck: string, i: number, p: number, rate: LifeNumberId, group: string, tells: boolean, about: Pick<Happened, 'who' | 'key'>): boolean {
@@ -460,7 +466,7 @@ export function rememberYou(run: Run, s: State, was: Before, i: number, tells: b
       } else if (!run.ordinary && s.outside !== 'yes') plain(run, out, 'someoneInterested', 'someoneInterested', i, run.n('moment.someoneInterested') / 100, 'moment.someoneInterested', 'people in a couple', tells, { who, key: 'someoneInterested' });
     }
     // The 100 lives marry at this rate (step.ts); the reader is asked.
-    if (!run.ordinary && s.married === 'no' && plain(run, out, 'wedding', 'wedding', i, run.n(weddingId(age)) / 100, weddingId(age), `unmarried couples ${WEDDING_AGES(age)}`, tells, { who, key: 'wedding' })) s.wedding = true;
+    if (!run.ordinary && s.married === 'no' && plain(run, out, 'wedding', 'wedding', i, run.n(weddingId(age)) / 100, weddingId(age), `unmarried couples ${OF_AGE(age)}`, tells, { who, key: 'wedding' })) s.wedding = true;
     s.ofUs = beliefs.closeness || beliefs.outside ? beliefs : undefined;
   }
   // Some couples marry as they move in together. In the 100 lives they are married from the first day, and pay for it in the year after; the reader is asked.

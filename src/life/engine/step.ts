@@ -295,14 +295,14 @@ function findWork(run: Run, s: State, another: boolean, sameYear: boolean, month
 function partnerWork(run: Run, s: State, year: number, say: Say | undefined): number {
   const { d } = run;
   const { i } = s;
-  const seeks = say ? numbers(findId(partnerSeeks(s)), ...(s.partnerAge >= 50 ? (['jobFind.over50'] as const) : [])) : [];
-  const refs = say ? [...numbers('jobLoss.base', s.partnerOut ? findId(partnerSeeks(s)) : 'jobFind.year'), ...city('unemployment')] : [];
+  const seeks = say ? numbers(findId(partnerSeeks(run, s)), ...(s.partnerAge >= 50 ? (['jobFind.over50'] as const) : [])) : [];
+  const refs = say ? [...numbers('jobLoss.base', s.partnerOut ? findId(partnerSeeks(run, s)) : 'jobFind.year'), ...city('unemployment')] : [];
   const change = () => {
     s.partnerPay *= Math.max(0, 1 + quantile(run.ctx.numbers['jobFind.payChange'], d('partnerFindPay', i)) / 100);
   };
   if (s.partnerOut) {
     const trail = say && newTrail();
-    const { chance, wait } = finding(run, partnerSeeks(s), trail);
+    const { chance, wait } = finding(run, partnerSeeks(run, s), trail);
     const find = wait(d('partnerFind', i));
     const months = 12 * Math.min(1, find);
     const paid = benefitMonths(run, s.partnerMonthsOut, months) * s.partnerBenefit;
@@ -333,7 +333,7 @@ function partnerWork(run: Run, s: State, year: number, say: Say | undefined): nu
   const before = partnerIncome(run, s);
   worked(run, s, true, before, t);
   Object.assign(s, { partnerOut: true, partnerMonthsOut: 0, partnerSearch: 'lost', partnerBenefit: benefitFor(run, s, before) });
-  const find = finding(run, partnerSeeks(s)).wait(d('partnerFind', i));
+  const find = finding(run, partnerSeeks(run, s)).wait(d('partnerFind', i));
   const months = 12 * Math.min(1 - t, find);
   const paid = 12 * t * before + benefitMonths(run, 0, months) * s.partnerBenefit;
   if (find > 1 - t) {

@@ -3,7 +3,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { CHANCES, FACTORS, type Chance, type Factor } from '../../src/life/factors';
 import { luck } from '../../src/life/luck';
-import { chanceOf, factorOf, factorSteps, type Known } from '../../src/life/odds';
+import { chanceOf, dyingOf, factorOf, factorSteps, type Known } from '../../src/life/odds';
 import type { Gender, LifeNumbers } from '../../src/life/types';
 import { ODDS, OF_CHILDREN, STRONG, WEDDINGS, childFrom, drawnFrom, higher, unmarriedWith } from './oddsNumbers';
 import { testContext } from './testNumbers';
@@ -41,7 +41,7 @@ describe('over everybody', () => {
       const homes: { part: number; known: Partial<Known>; by: number[] }[] = OF_CHILDREN.includes(chance)
         ? [
             { part: share('share.home.parted'), known: {}, by: alone },
-            { part: 1 - share('share.home.parted'), known: { ofTwo: true }, by: levels.map((e) => alone.reduce((sum, a, j) => sum + alone.reduce((s, b, k) => s + (higher(levels[j], levels[k]) === e ? a * b : 0), 0), 0)) },
+            { part: 1 - share('share.home.parted'), known: { ofTwo: true }, by: levels.map((e, l) => share('couple.sameSchooling') * alone[l] + (1 - share('couple.sameSchooling')) * alone.reduce((sum, a, j) => sum + alone.reduce((s, b, k) => s + (higher(levels[j], levels[k]) === e ? a * b : 0), 0), 0)) },
           ]
         : [{ part: 1, known: {}, by: alone }];
       let total = 0;
@@ -68,6 +68,44 @@ describe('over everybody', () => {
           const { factors } = CHANCES[chance];
           for (const asked of [factors, factors.slice(1), factors.slice(0, 2), factors.slice(-1)]) expect(everybody(chance, asked, age, gender), `${chance} ${asked}`).toBeCloseTo(1, 9);
         }
+  });
+});
+
+describe('a partner of whom only the schooling of the other one is known', () => {
+  const like = numbers['couple.sameSchooling'].mid / 100;
+  const { levels } = FACTORS.education;
+  const sharesAt = (age: number, work: string) => {
+    const [middle, low] = levels.slice(1).map((l) => numbers[`share.education.${l}.${age < 35 ? 'under35' : age < 55 ? '35to54' : '55plus'}${work}` as keyof LifeNumbers].mid / 100);
+    return [1 - middle - low, middle, low];
+  };
+  /** Theirs is the same for a part of all couples, and anybody's for the others. */
+  const theirs = (shares: number[], own: number) => shares.map((v, e) => like * +(e === own) + (1 - like) * v);
+
+  it('is somewhere between the two: as alike as the number says, and over all couples the chance stays the published one', () => {
+    for (const chance of ['loseJob', 'findJob', 'ill', 'die'] as const) for (const age of AGES) {
+      const shares = sharesAt(age, chance === 'loseJob' ? '.working' : '');
+      const of = (known: Partial<Known>) => factorOf(numbers, chance, { age, ...known });
+      const by = levels.map((livesWith) => of({ livesWith }));
+      levels.forEach((_, own) => expect(by[own], `${chance} ${age} ${own}`).toBeCloseTo(theirs(shares, own).reduce((sum, v, e) => sum + v * of({ education: levels[e] }), 0), 9));
+      expect(shares.reduce((sum, v, own) => sum + v * by[own], 0)).toBeCloseTo(1, 9);
+      expect(new Set(by.map((v) => v.toFixed(6))).size).toBe(3);
+      // What is known of them counts alone.
+      if (chance !== 'loseJob') expect(chanceOf(numbers, chance, { age, livesWith: 'low' }, 0.9, 0.95)).toBeLessThanOrEqual(0.95);
+    }
+  });
+
+  it('the same for dying, where illness counts too', () => {
+    const dying = { all: 0.02, ill: 0.3, times: 3 };
+    for (const ill of [undefined, true, false]) {
+      const of = (known: Partial<Known>) => dyingOf(numbers, { age: 70, ...known }, ill, dying);
+      const shares = sharesAt(70, '');
+      const by = levels.map((livesWith) => of({ livesWith }));
+      expect(by[2]).toBeGreaterThan(by[0]);
+      if (ill === undefined) {
+        levels.forEach((_, own) => expect(by[own]).toBeCloseTo(theirs(shares, own).reduce((sum, v, e) => sum + v * of({ education: levels[e] }), 0), 9));
+        expect(shares.reduce((sum, v, own) => sum + v * by[own], 0)).toBeCloseTo(0.02, 9);
+      }
+    }
   });
 });
 

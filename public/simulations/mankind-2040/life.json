@@ -3223,34 +3223,94 @@
       "note": "People with at most ten classes. All adults: 7.6% of Romanians sleep under six hours in 2026 and 8.9% a year before, 8.3% on average (source secom-sleep-2026). By education only Italy was found: the odds of six hours or less are 0.81 times those of people with little schooling at the middle level and 0.61 at the highest, age and sex taken into account (source italy-sleep-2020). With Romania's shares at 25-64, 19.8, 60.8 and 19.5% (source eurostat-education-ro-2025), this gives 10.1, 8.3 and 6.4%. Low: 6.5% in all, as in the Netherlands, the UK and the US (source kocevska-sleep-2021). High: one in five, from an online survey of volunteers that asked about less than five hours (source roneuro-sleep-2025). Read in search extracts, not at the source: both Romanian surveys."
     },
     {
-      "id": "share.mood.low.high",
-      "low": 1,
-      "mid": 7,
-      "high": 21,
+      "id": "share.mood.low.under35.high",
+      "low": 0.1,
+      "mid": 5,
+      "high": 18.9,
       "confidence": "estimate",
       "source": "eurostat-happy-ro-2022",
       "assumption": "a-life-odds-mood",
-      "note": "People with a university degree. No survey asks our question. Closest: rarely or never happy in the last four weeks, ages 30-64, Romania: 10.2% in 2018 and 4.2% in 2022 (source eurostat-happy-ro-2022); average 7.2. Compare: 6.2% had at least mild signs of depression in the last two weeks in 2019, average of four age groups from 25 to 64 (source eurostat-ehis-depression-severity-ro-2019). Low: 1.0%, who had the signs doctors count as depression, same ages (source eurostat-ehis-depression-ro-2019). High: 2013, the highest of the three surveys, all ages from 16: 20.8%."
+      "note": "People with a university degree, under 35. No survey asks our question. Closest: rarely or never happy in the last four weeks, Romania: 8.1% in 2018 and 1.8% in 2022 (source eurostat-happy-ro-2022); the average of the two. Level and differences by age come from this one table, whose age groups are 18 to 24 and 25 to 34, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025). Low: 0.0%, who had the signs doctors count as depression in 2019, same ages (source eurostat-ehis-depression-ro-2019), put a little above nothing. High: 2013, the highest of the three surveys. People of different ages in the same years, not the same people getting older."
     },
     {
-      "id": "share.mood.low.middle",
+      "id": "share.mood.low.under35.middle",
+      "low": 0.4,
+      "mid": 8.3,
+      "high": 17.1,
+      "confidence": "estimate",
+      "source": "eurostat-happy-ro-2022",
+      "assumption": "a-life-odds-mood",
+      "note": "People with high school or a trade, under 35. No survey asks our question. Closest: rarely or never happy in the last four weeks, Romania: 10.9% in 2018 and 5.8% in 2022 (source eurostat-happy-ro-2022); the average of the two. Level and differences by age come from this one table, whose age groups are 18 to 24 and 25 to 34, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025). Low: 0.4%, who had the signs doctors count as depression in 2019, same ages (source eurostat-ehis-depression-ro-2019). High: 2013, the highest of the three surveys. People of different ages in the same years, not the same people getting older."
+    },
+    {
+      "id": "share.mood.low.under35.low",
+      "low": 2.1,
+      "mid": 9.7,
+      "high": 24.7,
+      "confidence": "estimate",
+      "source": "eurostat-happy-ro-2022",
+      "assumption": "a-life-odds-mood",
+      "note": "People with at most ten classes, under 35. No survey asks our question. Closest: rarely or never happy in the last four weeks, Romania: 10.0% in 2018 and 9.3% in 2022 (source eurostat-happy-ro-2022); the average of the two. Level and differences by age come from this one table, whose age groups are 18 to 24 and 25 to 34, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025). Low: 2.1%, who had the signs doctors count as depression in 2019, same ages (source eurostat-ehis-depression-ro-2019). High: 2013, the highest of the three surveys. People of different ages in the same years, not the same people getting older."
+    },
+    {
+      "id": "share.mood.low.35to54.high",
+      "low": 0.6,
+      "mid": 7.1,
+      "high": 18.1,
+      "confidence": "estimate",
+      "source": "eurostat-happy-ro-2022",
+      "assumption": "a-life-odds-mood",
+      "note": "People with a university degree, 35 to 54. No survey asks our question. Closest: rarely or never happy in the last four weeks, Romania: 10.2% in 2018 and 3.9% in 2022 (source eurostat-happy-ro-2022); the average of the two. Level and differences by age come from this one table, whose age groups are 35 to 49 and, for those of 50 to 54, 50 to 64, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025). Low: 0.6%, who had the signs doctors count as depression in 2019, same ages (source eurostat-ehis-depression-ro-2019). High: 2013, the highest of the three surveys. People of different ages in the same years, not the same people getting older."
+    },
+    {
+      "id": "share.mood.low.35to54.middle",
       "low": 2.2,
-      "mid": 12,
-      "high": 22,
+      "mid": 11.1,
+      "high": 22.1,
       "confidence": "estimate",
       "source": "eurostat-happy-ro-2022",
       "assumption": "a-life-odds-mood",
-      "note": "People with high school or a trade. No survey asks our question. Closest: rarely or never happy in the last four weeks, ages 30-64, Romania: 13.2% in 2018 and 10.5% in 2022 (source eurostat-happy-ro-2022); average 11.8. Compare: 11.6% had at least mild signs of depression in the last two weeks in 2019, average of four age groups from 25 to 64 (source eurostat-ehis-depression-severity-ro-2019). Low: 2.2%, who had the signs doctors count as depression, same ages (source eurostat-ehis-depression-ro-2019). High: 2013, the highest of the three surveys, all ages from 16: 21.9%."
+      "note": "People with high school or a trade, 35 to 54. No survey asks our question. Closest: rarely or never happy in the last four weeks, Romania: 13.0% in 2018 and 9.2% in 2022 (source eurostat-happy-ro-2022); the average of the two. Level and differences by age come from this one table, whose age groups are 35 to 49 and, for those of 50 to 54, 50 to 64, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025). Low: 2.2%, who had the signs doctors count as depression in 2019, same ages (source eurostat-ehis-depression-ro-2019). High: 2013, the highest of the three surveys. People of different ages in the same years, not the same people getting older."
     },
     {
-      "id": "share.mood.low.low",
-      "low": 3.5,
-      "mid": 20,
-      "high": 28.5,
+      "id": "share.mood.low.35to54.low",
+      "low": 3.3,
+      "mid": 20.7,
+      "high": 27,
       "confidence": "estimate",
       "source": "eurostat-happy-ro-2022",
       "assumption": "a-life-odds-mood",
-      "note": "People with at most ten classes. No survey asks our question. Closest: rarely or never happy in the last four weeks, ages 30-64, Romania: 18.9% in 2018 and 21.3% in 2022 (source eurostat-happy-ro-2022); average 20.1. Compare: 17.6% had at least mild signs of depression in the last two weeks in 2019, average of four age groups from 25 to 64 (source eurostat-ehis-depression-severity-ro-2019). Low: 3.5%, who had the signs doctors count as depression, same ages (source eurostat-ehis-depression-ro-2019). High: 2013, the highest of the three surveys, all ages from 16: 28.6%."
+      "note": "People with at most ten classes, 35 to 54. No survey asks our question. Closest: rarely or never happy in the last four weeks, Romania: 20.8% in 2018 and 20.7% in 2022 (source eurostat-happy-ro-2022); the average of the two. Level and differences by age come from this one table, whose age groups are 35 to 49 and, for those of 50 to 54, 50 to 64, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025). Low: 3.3%, who had the signs doctors count as depression in 2019, same ages (source eurostat-ehis-depression-ro-2019). High: 2013, the highest of the three surveys. People of different ages in the same years, not the same people getting older."
+    },
+    {
+      "id": "share.mood.low.55plus.high",
+      "low": 6.8,
+      "mid": 14.2,
+      "high": 27.8,
+      "confidence": "estimate",
+      "source": "eurostat-happy-ro-2022",
+      "assumption": "a-life-odds-mood",
+      "note": "People with a university degree, 55 and over. No survey asks our question. Closest: rarely or never happy in the last four weeks, Romania: 12.8% in 2018 and 15.5% in 2022 (source eurostat-happy-ro-2022); the average of the two. Level and differences by age come from this one table, whose age groups are 50 to 64, 65 to 74 and 75 and over, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025). Low: 6.8%, who had the signs doctors count as depression in 2019, same ages (source eurostat-ehis-depression-ro-2019). High: 2013, the highest of the three surveys. People of different ages in the same years, not the same people getting older."
+    },
+    {
+      "id": "share.mood.low.55plus.middle",
+      "low": 7.1,
+      "mid": 18.3,
+      "high": 25.4,
+      "confidence": "estimate",
+      "source": "eurostat-happy-ro-2022",
+      "assumption": "a-life-odds-mood",
+      "note": "People with high school or a trade, 55 and over. No survey asks our question. Closest: rarely or never happy in the last four weeks, Romania: 18.1% in 2018 and 18.4% in 2022 (source eurostat-happy-ro-2022); the average of the two. Level and differences by age come from this one table, whose age groups are 50 to 64, 65 to 74 and 75 and over, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025). Low: 7.1%, who had the signs doctors count as depression in 2019, same ages (source eurostat-ehis-depression-ro-2019). High: 2013, the highest of the three surveys. People of different ages in the same years, not the same people getting older."
+    },
+    {
+      "id": "share.mood.low.55plus.low",
+      "low": 9.6,
+      "mid": 24.9,
+      "high": 31.1,
+      "confidence": "estimate",
+      "source": "eurostat-happy-ro-2022",
+      "assumption": "a-life-odds-mood",
+      "note": "People with at most ten classes, 55 and over. No survey asks our question. Closest: rarely or never happy in the last four weeks, Romania: 21.8% in 2018 and 27.9% in 2022 (source eurostat-happy-ro-2022); the average of the two. Level and differences by age come from this one table, whose age groups are 50 to 64, 65 to 74 and 75 and over, weighted with the people of each age in Bucharest-Ilfov in 2025 (source eurostat-population-bucharest-2025). Low: 9.6%, who had the signs doctors count as depression in 2019, same ages (source eurostat-ehis-depression-ro-2019). High: 2013, the highest of the three surveys. People of different ages in the same years, not the same people getting older."
     },
     {
       "id": "share.lonely.yes.high",
@@ -4680,22 +4740,22 @@
     {
       "id": "odds.low.education.middle",
       "low": 1.05,
-      "mid": 1.6,
-      "high": 1.9,
+      "mid": 1.4,
+      "high": 1.65,
       "confidence": "speculative",
       "source": "lorant-depression-2003",
       "assumption": "a-life-low-schooling",
-      "note": "Set so that the gap between the schooling groups comes out, net of what the other causes of low mood already carry. Share of mood low: 7, 12 and 20% by schooling, 11% of all. Out of work, debts, little money, illness and loneliness together, by how common they are in each group, make it begin 1.18 times as often with high school or a trade and 1.49 times with at most ten classes as with a degree; on their own they give 9.6, 11.0 and 13.3%. Check with this number, the overall onset and one ending rate of 40%: 6.5, 11.4 and 19.1%, 10.5% of all. High: nothing taken off for the other causes. Cohorts find that little schooling makes depression begin only 1.24 times as often but last 2.06 times as long (source lorant-depression-2003); the game has one ending rate, so the longer time is put into the beginning."
+      "note": "Set so that the gap between the schooling groups comes out, net of what the other causes of low mood already carry. By share.mood.low, which goes by age and schooling, the odds of feeling low with high school or a trade are 1.7, 1.6 and 1.35 times those with a degree (under 35, 35 to 54, from 55), 1.55 on average over the ages of the city. Out of work, debts, little money, illness and loneliness together, by how common they are in each group, make it begin 1.18 times as often: 1.3 is left. A little more is needed, because whoever it comes to easily is more often in it already: 1.4. One number for all ages, so the gap comes out a little too small under 55 and too large from 55. High: nothing taken off for the other causes. Cohorts find that little schooling makes depression begin only 1.24 times as often but last 2.06 times as long (source lorant-depression-2003); the game has one ending rate, so the longer time is put into the beginning."
     },
     {
       "id": "odds.low.education.low",
       "low": 1.2,
-      "mid": 2.4,
-      "high": 3.3,
+      "mid": 1.8,
+      "high": 2.7,
       "confidence": "speculative",
       "source": "lorant-depression-2003",
       "assumption": "a-life-low-schooling",
-      "note": "Set so that the gap between the schooling groups comes out, net of what the other causes of low mood already carry. Share of mood low: 7, 12 and 20% by schooling, 11% of all. Out of work, debts, little money, illness and loneliness together, by how common they are in each group, make it begin 1.18 times as often with high school or a trade and 1.49 times with at most ten classes as with a degree; on their own they give 9.6, 11.0 and 13.3%. Check with this number, the overall onset and one ending rate of 40%: 6.5, 11.4 and 19.1%, 10.5% of all. High: nothing taken off for the other causes. Low: only how often it begins. Cohorts find that little schooling makes depression begin only 1.24 times as often but last 2.06 times as long (source lorant-depression-2003); the game has one ending rate, so the longer time is put into the beginning."
+      "note": "Set so that the gap between the schooling groups comes out, net of what the other causes of low mood already carry. By share.mood.low, which goes by age and schooling, the odds of feeling low with at most ten classes are 2.0, 3.4 and 2.0 times those with a degree (under 35, 35 to 54, from 55), 2.5 on average over the ages of the city. Out of work, debts, little money, illness and loneliness together, by how common they are in each group, make it begin 1.49 times as often: 1.7 is left. A little more is needed, because whoever it comes to easily is more often in it already: 1.8. One number for all ages, so the gap comes out a little too small at 35 to 54 and too large at other ages. High: nothing taken off for the other causes. Low: only how often it begins. Cohorts find that little schooling makes depression begin only 1.24 times as often but last 2.06 times as long (source lorant-depression-2003); the game has one ending rate, so the longer time is put into the beginning."
     },
     {
       "id": "odds.low.out.yes",
@@ -5112,7 +5172,7 @@
       "confidence": "speculative",
       "source": "eurostat-parents-education-2021",
       "assumption": "a-life-child-leaving",
-      "note": "Net of marks and skipping. Of Romanians of 25 to 34, 1.3% have at most ten classes if a parent has a degree and 4.6% if the parents have high school or a trade (source eurostat-parents-education-2021): 3.5 times with marks in it. Set so that, with the marks and skipping of the group counted, 1.4 and 5.4 in 100 leave here."
+      "note": "Net of marks and skipping. Of Romanians of 25 to 34, 1.3% have at most ten classes if a parent has a degree and 4.6% if the parents have high school or a trade (source eurostat-parents-education-2021): 3.5 times with marks in it. Aimed at here: 1.4 and 5.4 in 100, as yearly rates 3.9 times. Marks carry 1.27 of it (by share.school and odds.quit.school the average is 1.41 with a degree and 1.79 here) and skipping 1.02, so 3.9 / 1.30 = 3.0 is left. Leaving follows wanting to leave, and only the wish goes by schooling, so unlike marks it counts once."
     },
     {
       "id": "odds.quit.education.low",
@@ -5122,7 +5182,7 @@
       "confidence": "speculative",
       "source": "eurostat-parents-education-2021",
       "assumption": "a-life-child-leaving",
-      "note": "Net of marks and skipping. Of Romanians of 25 to 34, 50% have at most ten classes if their parents have no more, 1.3% if a parent has a degree (source eurostat-parents-education-2021). Most of the first grew up in villages: with the shares of parents in Bucharest (45.5, 47 and 7.5) these rates would give 6.5% in all, more than Romania's cities have. So 36 to 40 in 100 in the city, and 18 times the wish to leave, with marks and skipping counted on top. In Western countries the gap is far smaller, about 2 times (source gubbels-dropout-2019): the low value leans to it."
+      "note": "Net of marks and skipping. Of Romanians of 25 to 34, 50% have at most ten classes if their parents have no more, 1.3% if a parent has a degree (source eurostat-parents-education-2021). Most of the first grew up in villages, and how many leave in the city is not published by parents: 36 to 40 in 100 is a judgement. As yearly rates 32 to 36 times those with a degree. Marks carry 1.64 of it (by share.school and odds.quit.school the average is 1.41 with a degree and 2.31 here) and skipping 1.05, so 18 to 21 is left. The lower end is taken: in the lives of this game it gives 36 to 37. High: the 50% of the whole country, 53 / 1.72 = 31, rounded. In Western countries the gap is far smaller, about 2 times (source gubbels-dropout-2019): the low value leans to it. Leaving follows wanting to leave, and only the wish goes by schooling, so it counts once."
     },
     {
       "id": "odds.quit.school.middling",
@@ -5344,6 +5404,16 @@
       "note": "Over 1 means that more leave. In poor schools in Quebec pupils who had changed school during the school year had 3.6 times the odds to leave within months, those who changed in the summer 1.2 times, within chance (source stamp-mobility-2022). In Chicago moves in the last four years made no clear difference (source herbers-mobility-2013). Who changes often has other trouble, so half of each counts: 1.3, 1.05 and 1, on average 1.1. Low: in a French trial pupils who found a shorter trade course left less often (source goux-dreams-2013). Read in a search extract, not at the source: (source stamp-mobility-2022)."
     },
     {
+      "id": "couple.sameSchooling",
+      "low": 50,
+      "mid": 65,
+      "high": 80,
+      "confidence": "estimate",
+      "source": "edupedu-marriages-schooling-2018",
+      "assumption": "a-life-couple-schooling",
+      "note": "The part of couples who have the same of our three levels of schooling for being alike; the others find each other as if by lot, and some of them have the same by chance. Marriages in Romania in 2018 from the national institute of statistics (source edupedu-marriages-schooling-2018): both a bachelor's degree over 16,500, both high school over 34,000, she a degree and he high school over 6,500, he a degree and she high school 3,300. So 84% of these had the same, where 54% would by chance: (84 - 54) / (100 - 54) = 65%. Trade schools, master's degrees and little schooling are not in it, as the whole table could not be read. Check, for the whole country: in 20% of homes with children no parent has more than ten classes, average 2020 to 2025 (source eurostat-children-parents-education-ro), and about 20% of people of 35 to 44 have no more; by lot it would be 7% of homes, with 65% it is 15%, with all couples alike 20%. People with little schooling have more children, which is part of the rest. Low and high: a judgement. Read in a search extract, not at the source: (source edupedu-marriages-schooling-2018)."
+    },
+    {
       "id": "support.given",
       "low": 300,
       "mid": 1000,
@@ -5391,7 +5461,7 @@
       "confidence": "estimate",
       "source": "whiteford-remission-2013",
       "assumption": "a-life-low-onset",
-      "note": "Without treatment 53% of depressions are over within a year (source whiteford-remission-2013). In the Dutch cohort 44% of people with a mental disorder had one after three years (source nemesis-debts-2021), as if 24% a year got over it. Between the two: 40%. Check of how often it begins, with 11% of adults feeling low (share.mood.low over schooling and age): 0.11 x 0.40 / 0.89 = 5% a year. Because the risk is not the same for all, lives settle at 10.5%, half a point under."
+      "note": "Without treatment 53% of depressions are over within a year (source whiteford-remission-2013). In the Dutch cohort 44% of people with a mental disorder had one after three years (source nemesis-debts-2021), as if 24% a year got over it. Between the two: 40%. The same at every age: that older patients get over a depression more slowly is known, but no figure for people who only feel low was found. The shares at each age do not hang on it, only how long a low time lasts. Check of how often it begins, by share.mood.low: 8% of people under 35, 10% at 35 to 54 and 19% from 55 feel low, so 3, 4 and 9 in 100 of the others begin to each year."
     },
     {
       "id": "ends.marks",
@@ -5524,13 +5594,13 @@
     },
     {
       "id": "moment.wantsToQuit",
-      "low": 3,
-      "mid": 6,
-      "high": 12,
+      "low": 2.4,
+      "mid": 4.75,
+      "high": 9.5,
       "confidence": "speculative",
       "source": "eurostat-early-leavers-bucharest-2025",
       "assumption": "a-life-child-leaving",
-      "note": "How many pupils seriously want to leave is not known for Romania. In Switzerland the wish foretells leaving within a year (source tree-quit-2022); in Norway 4 to 5% leave in the first year alone (source norway-first-year-leavers-2019). What is known is how many leave: see moment.quits. 6% a year want to, a judgement; about one pupil in six does at some time from 15 to 18. Only the product of the two numbers is held by data, 1.2 to 2.2% a year: a lower wish goes with a higher share who leave. Read in a search extract, not at the source: (source tree-quit-2022), (source norway-first-year-leavers-2019)."
+      "note": "A fitted number. How many pupils seriously want to leave is not known for Romania. In Switzerland the wish foretells leaving within a year (source tree-quit-2022); in Norway 4 to 5% leave in the first year alone (source norway-first-year-leavers-2019). What is known is how many leave, by the parents’ schooling: see moment.quits. Set so that, with moment.quits and the odds of odds.quit, 1.4, 5.4 and 36 to 40 in 100 leave (a parent with a degree, high school or a trade, at most ten classes). Who is at home decides what this has to be, because it is the average of all children: a child counts by the higher schooling of two, couples are as alike as couple.sameSchooling says, and so about 53, 42 and 5% of homes have these three. With 6%, as it was before, the groups came out too high; if couples were drawn apart from each other it would have to be 3%. About one pupil in six wants to at some time from 15 to 18. Only the product with moment.quits is held by data. Low and high: half and twice, as before. Read in a search extract, not at the source: (source tree-quit-2022), (source norway-first-year-leavers-2019)."
     },
     {
       "id": "moment.quits",
@@ -5540,7 +5610,7 @@
       "confidence": "speculative",
       "source": "eurostat-early-leavers-bucharest-2025",
       "assumption": "a-life-child-leaving",
-      "note": "Set so that 6% x 27% = 1.6% a year leave. Check against the published early leavers of 18 to 24: 7.9% in Bucharest-Ilfov in 2025, 6.6% in 2024 and 7.9% in 2021 (source eurostat-early-leavers-bucharest-2025), 4.6% in Romania's cities in 2025 and 3.3 to 5.0% in 2021 to 2024 (source eurostat-early-leavers-cities-2025); about 6% for the city. Four years from 15 to 18: 1 - (1 - 0.0162)^4 = 6.3%; with the groups of this file, in 600,000 made-up children, 5.9%. By the parents' schooling 1.4, 5.4 and 36 in 100 (degree, high school or a trade, at most ten classes), against 1.3, 4.6 and 50 in the whole country (source eurostat-parents-education-2021). Everybody who leaves does so from 15 on here, also those who in truth never began high school."
+      "note": "A judgement: of those who want to leave, about a quarter do within the year. With moment.wantsToQuit 4.75% x 27% = 1.3% a year for the average home of this game. By the parents’ schooling 1.4, 5.4 and 36 to 40 in 100 leave by 19 (degree, high school or a trade, at most ten classes), against 1.3, 4.6 and 50 in the whole country (source eurostat-parents-education-2021), where most of the last group grew up in villages. In all about 3.8 in 100 in the game’s city, as in Romania’s cities but fewer than published for the region: of people of 18 to 24, 7.9% in Bucharest-Ilfov in 2025, 6.6% in 2024 and 7.9% in 2021 (source eurostat-early-leavers-bucharest-2025), 4.6% in Romania's cities in 2025 and 3.3 to 5.0% in 2021 to 2024 (source eurostat-early-leavers-cities-2025). If 45.5, 47 and 7.5% of homes had these three, as of single adults, the same groups would give 6.0: here 4% of homes have nobody with more than ten classes. Left out are that people with little schooling have more children, and young people who came to the city after leaving school elsewhere. The groups are kept right and the total follows, because the chance a reader sees goes by the groups. Everybody who leaves does so from 15 on here, also those who in truth never began high school."
     },
     {
       "id": "moment.teenParent",

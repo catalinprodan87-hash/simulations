@@ -1685,6 +1685,17 @@
     "reasoning": "In Romania the unemployed with little schooling are not out of work longer than those with a degree [eurostat-long-unemployment-education-ro-2025]. Schooling protects against losing a job much more than it helps to find one, as in the United States [cairo-cajner-2018]. The survey does not see who gives up looking, which is more common with little schooling, so the numbers are a little below 1; by how much is a judgement."
   },
   {
+    "id": "a-life-couple-schooling",
+    "theme": "social-life",
+    "futures": [
+      "ai-boom",
+      "fractured",
+      "managed"
+    ],
+    "text": "In 65 of 100 couples both have the same schooling because they are alike. The other 35 are as mixed as if drawn by lot, so some of them have the same too.",
+    "reasoning": "From who married whom in Romania in 2018 [edupedu-marriages-schooling-2018], where only the marriages between people with a degree and with high school could be read, in a search extract. One number for all three levels: in most countries couples are most alike at the top and at the bottom, which is left out. Couples in Bucharest are taken to be as alike as in the country, and those who live together unmarried as those who marry. It counts for the homes of children, for people made up, and for what the game expects of a partner whose schooling nobody told."
+  },
+  {
     "id": "a-life-odds-married",
     "theme": "social-life",
     "futures": [
@@ -1770,7 +1781,7 @@
       "managed"
     ],
     "text": "Of children in Bucharest who do well at school about 87 in 100 go on to study, of those who do badly about 19. With the same results, a child of parents without a degree does so 0.55 to 0.8 times as often as one with a parent who has a degree.",
-    "reasoning": "The four numbers were set together, so that with the shares all children give the 65 in 100 of grown.study and no group goes above 100. The country’s own gap by parents is far larger, 85, 26 and 4 in 100 [eurostat-parents-education-2021], but it is about villages too, about degrees and not about starting, and school results are inside it. Studying after a post-secondary school is counted as studying. No follow-up of Romanian pupils by marks and parents was found. Children with one parent and with two share one average: the schooling of the only parent, or the higher of two drawn apart from each other, by how many live with each (share.home.parted). So a child of one parent with a degree is as likely to study as one of two parents who both have one."
+    "reasoning": "The four numbers were set together, so that with the shares all children give the 65 in 100 of grown.study and no group goes above 100. The country’s own gap by parents is far larger, 85, 26 and 4 in 100 [eurostat-parents-education-2021], but it is about villages too, about degrees and not about starting, and school results are inside it. Studying after a post-secondary school is counted as studying. No follow-up of Romanian pupils by marks and parents was found. Children with one parent and with two share one average: the schooling of the only parent, or the higher of two, who are as often alike as couples are (couple.sameSchooling), by how many live with each (share.home.parted). So a child of one parent with a degree is as likely to study as one of two parents who both have one."
   },
   {
     "id": "a-life-odds-shares",
@@ -1813,8 +1824,8 @@
       "fractured",
       "managed"
     ],
-    "text": "Having felt low for weeks is taken as rarely or never happy in the last four weeks: 7% of people with a degree, 12% in the middle, 20% with at most ten classes.",
-    "reasoning": "No survey in Romania asks this. Being rarely or never happy [eurostat-happy-ro-2022] and having at least mild signs of depression [eurostat-ehis-depression-severity-ro-2019] give nearly the same shares by education, though they are different surveys. Signs that doctors would count as depression are five to seven times rarer [eurostat-ehis-depression-ro-2019]; Romania reports 4.1% against 7.0% in the EU, and people may not say so to an interviewer. This is an answer about feelings, not an illness and not a diagnosis."
+    "text": "Having felt low for weeks is taken as rarely or never happy in the last four weeks: of people under 35 it is 5 to 10 in 100, at 35 to 54 7 to 21 and from 55 14 to 25, the fewest with a degree and the most with at most ten classes.",
+    "reasoning": "No survey in Romania asks this. Being rarely or never happy [eurostat-happy-ro-2022] is the nearest, and it is published by age and education together. Having at least mild signs of depression [eurostat-ehis-depression-severity-ro-2019] gives nearly the same shares from 35 to 54, but rises faster with age: 5% at 25 to 34, 22% at 55 to 64, 30% at 65 to 74 and 56% from 75, against 9, 16, 20 and 27% who are rarely or never happy. Its questions also ask about sleep, tiredness and appetite, which illness and age change by themselves, so its rise with age is not used. Both are pictures of one time: whether the old of today were as often unhappy when they were young is not known, and the game takes it that who gets older becomes like the older people of today. Signs that doctors would count as depression are several times rarer [eurostat-ehis-depression-ro-2019]; Romania reports 4.1% against 7.0% in the EU, and people may not say so to an interviewer. This is an answer about feelings, not an illness and not a diagnosis."
   },
   {
     "id": "a-life-odds-lonely-share",
@@ -1989,7 +2000,7 @@
       "fractured",
       "managed"
     ],
-    "text": "Feeling low most of the time begins for about 5 in 100 adults a year and is over a year later for 40 in 100. It begins about twice as often after losing a partner, when often lonely or when a couple argues a lot, 1.7 times with a long-lasting illness, 1.6 times with debts that press, 1.4 times with hardly any money beyond the basics and 1.3 times when out of work.",
+    "text": "Feeling low most of the time begins for about 3 in 100 people under 35 a year, 4 at 35 to 54 and 9 from 55, and is over a year later for 40 in 100. It begins about twice as often after losing a partner, when often lonely or when a couple argues a lot, 1.7 times with a long-lasting illness, 1.6 times with debts that press, 1.4 times with hardly any money beyond the basics and 1.3 times when out of work.",
     "reasoning": "The sizes come from studies that follow people over time in Britain, the Netherlands, Canada, Australia and the United States, mostly about depression as doctors define it. The share of people who feel low in this model is about rarely having felt happy, which is milder and more common. Most sizes were lowered a little where the study did not take off the other causes. Several causes at once still multiply, which may be too much for a few people with everything at once. None of it is Romanian."
   },
   {
@@ -2000,7 +2011,7 @@
       "fractured",
       "managed"
     ],
-    "text": "With the same work, money, health and company, feeling low begins 1.6 times as often with high school or a trade and 2.4 times with at most ten classes as with a degree.",
+    "text": "With the same work, money, health and company, feeling low begins 1.4 times as often with high school or a trade and 1.8 times with at most ten classes as with a degree.",
     "reasoning": "Set so that the shares who feel low by schooling stay what they were measured to be, after taking off what being out of work, debts, little money, illness and loneliness already carry. Studies say that people with little schooling fall ill only a little more often and stay ill longer [lorant-depression-2003]. The game uses one speed of getting better for everybody, so the longer time is counted as beginning more often. The share at any time comes out right; for people with little schooling the number of separate low times is too high and each is too short."
   },
   {
@@ -2154,8 +2165,8 @@
       "fractured",
       "managed"
     ],
-    "text": "About six in a hundred pupils of Bucharest leave school without finishing it. One in six wants to at some time from 15 to 18, and of those who want to in a year a good quarter do.",
-    "reasoning": "How many leave is published for the region and for Romania’s cities [eurostat-early-leavers-bucharest-2025] [eurostat-early-leavers-cities-2025], and by the parents’ schooling for the whole country [eurostat-parents-education-2021]. How many want to is not: only the product of wanting and leaving is held by data. The gap by the parents’ schooling is far larger in Romania than in the studies from Western countries [gubbels-dropout-2019]; in the city it is taken to be smaller than in the country."
+    "text": "Of pupils with a parent who has a degree 1 to 2 in 100 leave school without finishing it, with high school or a trade 5 to 6, and where nobody at home has more than ten classes 36 to 40. Of those who want to leave in a year a good quarter do.",
+    "reasoning": "How many leave is published by the parents’ schooling for the whole country [eurostat-parents-education-2021], and in all for the region and for Romania’s cities [eurostat-early-leavers-bucharest-2025] [eurostat-early-leavers-cities-2025]. The game follows the first. In all about 4 in 100 leave, as in Romania’s cities, where 7 to 8 are published for the region: people with little schooling have more children than the game gives them, and some of the young people there came after leaving school elsewhere. How many want to leave is not published: only the product of wanting and leaving is held by data. The gap by the parents’ schooling is far larger in Romania than in the studies from Western countries [gubbels-dropout-2019]; in the city it is taken to be smaller than in the country."
   },
   {
     "id": "a-life-child-parent",

@@ -6,7 +6,7 @@ import { WORK_KINDS, type Gender, type LifeContext, type WorkKind } from '../typ
 import { city, numbers } from '../words';
 import { next, passOn } from './money';
 import { OLDEST, byGender, coupleAge, higherOf, motherAge, tenureOf, togetherOf, waitsForCare, type Run, type Search, type State } from './state';
-import { oddsOf, ofPartner, ofReader, schooling, stepped, unsureOf, usually, withBeliefs, withKnown, type Trail, type Unsure } from './why';
+import { oddsOf, ofPartner, ofReader, schooling, stepped, unsureOf, usually, withBeliefs, withKnown, type Origin, type Trail, type Unsure } from './why';
 
 const PUBLIC: readonly WorkKind[] = ['public', 'education', 'care'];
 /** Nothing but dying and going on to study is ever sure: the most of 100 that luck can bring. */
@@ -68,20 +68,35 @@ export function lossChance(run: Run, s: State, why?: Trail): number {
   return chance;
 }
 
+/**
+ * The schooling of a partner, or where nobody told it that of the reader, which says something about it (odds.ts). Of the partner of
+ * 2026 it is the one the reader told: a degree finished since says nothing about them.
+ */
+function partnersSchooling(run: Run, s: State): Pick<Known, 'education' | 'livesWith'> {
+  const { partnerEducation: education } = s;
+  return education === undefined ? { livesWith: s.partnerFrom === 0 ? run.c.start?.education : s.education } : { education };
+}
+
+/** Where that comes from: a degree finished in this life was not told. */
+const partnersOrigin = (run: Run, s: State): Origin => {
+  const { education, livesWith } = partnersSchooling(run, s);
+  return (factor) => (factor === 'education' ? schooling(run, education ?? livesWith)(factor) : ofPartner(factor));
+};
+
 /** The same for a partner, whose kind of work we don't know: no extra effect of machines. */
 export function partnerLossChance(run: Run, s: State, why?: Trail): number {
   if (!s.partner || s.partnerOut || s.partnerRetired || s.partnerStopped || s.partnerPay <= 0) return 0;
   const usual = usualLoss(run, s.partnerAge, why);
   const unemployment = passOn(run.w.unemployment, next(s.i), run.n('jobLoss.unemploymentPass'));
-  const known: Known = { age: s.partnerAge, education: s.partnerEducation, contract: s.partnerContract, tenure: tenureOf(s.partnerJobYears), atLeast: s.i - s.partnerFrom };
-  const chance = oddsOf(run, 'loseJob', known, usual * unemployment, MOST, why, ofPartner);
+  const known: Known = { age: s.partnerAge, ...partnersSchooling(run, s), contract: s.partnerContract, tenure: tenureOf(s.partnerJobYears), atLeast: s.i - s.partnerFrom };
+  const chance = oddsOf(run, 'loseJob', known, usual * unemployment, MOST, why, why && partnersOrigin(run, s));
   if (why) stepped(why, UNEMPLOYMENT, unemployment, 'world', [...numbers('jobLoss.unemploymentPass'), ...city('unemployment')]);
   return chance;
 }
 
-type Seeker = Pick<State, 'i' | 'age' | 'stopped' | 'monthsOut' | 'search' | 'education'>;
+type Seeker = Pick<State, 'i' | 'age' | 'stopped' | 'monthsOut' | 'search'> & Pick<Known, 'education' | 'livesWith'>;
 /** The partner's search, in the same shape. */
-export const partnerSeeks = (s: State): Seeker => ({ i: s.i, age: s.partnerAge, stopped: false, monthsOut: s.partnerMonthsOut, search: s.partnerSearch, education: s.partnerEducation });
+export const partnerSeeks = (run: Run, s: State): Seeker => ({ i: s.i, age: s.partnerAge, stopped: false, monthsOut: s.partnerMonthsOut, search: s.partnerSearch, ...partnersSchooling(run, s) });
 
 /** Which number says how likely it is to find work now. */
 export const findId = (s: { monthsOut: number; search: Search }): LifeNumberId =>
@@ -102,12 +117,12 @@ export function finding(run: Run, s: Seeker, why?: Trail): { chance: number; wai
     return [of(findId(s)), of('jobFind.later')] as const;
   };
   const within = ([first, later]: readonly [number, number]) => 1 - Math.exp(-first * part - later * (1 - part));
-  const known: Known = { age: s.age, education: s.education };
+  const known: Known = { age: s.age, education: s.education, livesWith: s.livesWith };
   const [first, later] = paces(known, aged * unemployment);
   if (why) {
     // An effect works on the pace of each part of the year, so a step is what it makes of the chance of the whole year.
     usually(why, within(paces({ age: s.age }, aged)), seekers(s), numbers(findId(s), ...(part < 1 && s.monthsOut < 12 ? (['jobFind.later'] as const) : []), ...(s.age >= 50 ? (['jobFind.over50'] as const) : [])));
-    const before = withKnown(run, 'findJob', known, (k) => within(paces(k, aged)), why, schooling(run, s.education));
+    const before = withKnown(run, 'findJob', known, (k) => within(paces(k, aged)), why, schooling(run, s.education ?? s.livesWith));
     if (before > 0) stepped(why, UNEMPLOYMENT, within([first, later]) / before, 'world', [...numbers('jobFind.unemploymentPass'), ...city('unemployment')]);
   }
   return {
@@ -188,7 +203,7 @@ export function partnerIllnessChance(run: Run, s: State, why?: Trail): number {
   if (!s.partner || s.partnerIll) return 0;
   const usual = usualIllness(run, 'other', s.partnerAge, why);
   const air = airRisk(run, s.i);
-  const chance = oddsOf(run, 'ill', { age: s.partnerAge, education: s.partnerEducation }, usual * air, MOST, why);
+  const chance = oddsOf(run, 'ill', { age: s.partnerAge, ...partnersSchooling(run, s) }, usual * air, MOST, why, why && partnersOrigin(run, s));
   if (why) stepped(why, AIR, air, 'world', airRefs());
   return chance;
 }
@@ -285,7 +300,7 @@ export function partnerDyingChance(run: Run, s: State, why?: Trail): number {
   if (why && ill !== undefined && all > 0) {
     stepped(why, ill ? 'a long-lasting illness' : 'no long-lasting illness', dyingWith(run, { age }, ill) / all, ill && !run.c.start?.partnerIll ? 'life' : 'you', numbers(...illDeathIds(age)));
   }
-  return withKnown(run, 'die', { age, education: s.partnerEducation }, (known) => dyingWith(run, known, ill), why);
+  return withKnown(run, 'die', { age, ...partnersSchooling(run, s) }, (known) => dyingWith(run, known, ill), why, why && partnersOrigin(run, s));
 }
 
 const DEATH_AGES: Record<DeathBand, string> = { '18to29': '18 to 29', '30to44': '30 to 44', '45to59': '45 to 59', '60to69': '60 to 69', '70to79': '70 to 79', '80plus': '80 to 89', '90plus': '90 and over' };

@@ -327,6 +327,7 @@ export const LIFE_NUMBERS = {
   // ---------------------------------------------------------------- what makes odds differ between people (factors.ts)
   ...SHARE_NUMBERS,
   ...ODDS_NUMBERS,
+  'couple.sameSchooling': avg('%', 'Couples who have the same schooling for being alike, and not by chance'),
   'support.given': ppl('€ a year', 'What family and friends give in a bad year to someone who can count on them'),
 
   // ---------------------------------------------------------------- moments with the people close to you (moments/)

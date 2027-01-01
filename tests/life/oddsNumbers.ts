@@ -19,7 +19,7 @@ const SHARES: { [F in Factor]: Record<string, number[]> } = {
   alcohol: { heavy: [4, 6, 5, 22, 32, 40] },
   sport: { often: [45, 28, 12, 30, 14, 5, 12, 4, 1] },
   sleep: { short: [6, 10, 16] },
-  mood: { low: [4, 7, 13] },
+  mood: { low: [2, 4, 7, 4, 7, 13, 9, 14, 24] },
   lonely: { yes: [6, 10, 18] },
   childhood: { hard: [12, 28, 55] },
   married: { no: [40, 18, 7] },
@@ -64,6 +64,7 @@ export const ODDS: Record<OddsId, number> = {
 };
 export const STRONG = {
   ...ODDS,
+  'couple.sameSchooling': 45,
   ...(Object.fromEntries((Object.keys(SHARES) as Factor[]).flatMap((f) => Object.entries(SHARES[f]).flatMap(([level, by]) => GROUPS[FACTORS[f].given].map((g, k) => [shareId(f, level, g), by[k]])))) as Record<ShareId, number>),
   // People with work have more schooling than the others, most of all from 55 on.
   ...(Object.fromEntries(Object.entries(EDUCATION_AT_WORK).flatMap(([level, by]) => GROUPS.age.map((g, k) => [shareId('education', level, `${g}${WORKING}`), by[k]]))) as Record<ShareId, number>),
@@ -124,9 +125,12 @@ function answersOf(seed: string, age: number, gender: Gender, education: Educati
 export const OF_CHILDREN: readonly Chance[] = ['study', 'marksDown', 'skip', 'bully', 'quit', 'teenParent'];
 /** The higher schooling of the two. */
 export const higher = (a: Education, b: Education): Education => EDUCATIONS.find((e) => e === a || e === b)!;
-/** A child drawn from these shares, with one parent as often as STRONG says or with two, drawn apart from each other. `told`: the schooling of one parent, of the two or the only one. */
+/** Whether the two of a couple have the same schooling for being alike. */
+export const alikeBy = (seed: string) => 100 * luckOf(seed)('alike', 2026) < STRONG['couple.sameSchooling'];
+/** A child drawn from these shares, with one parent as often as STRONG says or with two: some couples are alike, the others drawn apart from each other. `told`: the schooling of one parent, of the two or the only one. */
 export function childFrom(seed: string, age: number, gender: Gender, asked?: readonly Factor[]): { known: Known; told: Known } {
-  const [a, b] = ['a', 'b'].map((who) => draw(`${who}${seed}`, 'education', [bandOf(age)]) as Education);
+  const [a, other] = ['a', 'b'].map((who) => draw(`${who}${seed}`, 'education', [bandOf(age)]) as Education);
+  const b = alikeBy(seed) ? a : other;
   const one = 100 * luckOf(seed)('one parent', 2026) < STRONG['share.home.parted'];
   const all = answersOf(seed, age, gender, one ? a : higher(a, b), asked);
   const { education: _, ...rest } = all;

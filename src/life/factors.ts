@@ -53,7 +53,7 @@ export const FACTORS = {
   alcohol: factor(['little', 'heavy'], 'genderEducation', 'Alcohol', { little: 'drink little or nothing', heavy: 'drink a lot at least once a week' }),
   sport: factor(['little', 'often'], 'ageEducation', 'Exercise', { little: 'exercise little', often: 'exercise every week' }),
   sleep: factor(['enough', 'short'], 'education', 'Sleep', { enough: 'sleep six hours or more', short: 'sleep less than six hours' }),
-  mood: factor(['well', 'low'], 'education', 'Mood', { well: 'mostly feel well', low: 'rarely felt happy lately' }),
+  mood: factor(['well', 'low'], 'ageEducation', 'Mood', { well: 'mostly feel well', low: 'rarely felt happy lately' }),
   lonely: factor(['no', 'yes'], 'education', 'Loneliness', { no: 'are seldom lonely', yes: 'are often lonely' }),
   childhood: factor(['fine', 'hard'], 'education', 'Childhood', { fine: 'had enough as a child', hard: 'grew up with too little money' }),
   married: factor(['yes', 'no'], 'age', 'Married', { yes: 'are married', no: 'live together unmarried' }),

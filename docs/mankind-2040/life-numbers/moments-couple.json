@@ -380,22 +380,22 @@
     {
       "id": "odds.low.education.middle",
       "low": 1.05,
-      "mid": 1.6,
-      "high": 1.9,
+      "mid": 1.4,
+      "high": 1.65,
       "confidence": "speculative",
       "source": "lorant-depression-2003",
       "assumption": "a-life-low-schooling",
-      "note": "Set so that the gap between the schooling groups comes out, net of what the other causes of low mood already carry. Share of mood low: 7, 12 and 20% by schooling, 11% of all. Out of work, debts, little money, illness and loneliness together, by how common they are in each group, make it begin 1.18 times as often with high school or a trade and 1.49 times with at most ten classes as with a degree; on their own they give 9.6, 11.0 and 13.3%. Check with this number, the overall onset and one ending rate of 40%: 6.5, 11.4 and 19.1%, 10.5% of all. High: nothing taken off for the other causes. Cohorts find that little schooling makes depression begin only 1.24 times as often but last 2.06 times as long (source lorant-depression-2003); the game has one ending rate, so the longer time is put into the beginning."
+      "note": "Set so that the gap between the schooling groups comes out, net of what the other causes of low mood already carry. By share.mood.low, which goes by age and schooling, the odds of feeling low with high school or a trade are 1.7, 1.6 and 1.35 times those with a degree (under 35, 35 to 54, from 55), 1.55 on average over the ages of the city. Out of work, debts, little money, illness and loneliness together, by how common they are in each group, make it begin 1.18 times as often: 1.3 is left. A little more is needed, because whoever it comes to easily is more often in it already: 1.4. One number for all ages, so the gap comes out a little too small under 55 and too large from 55. High: nothing taken off for the other causes. Cohorts find that little schooling makes depression begin only 1.24 times as often but last 2.06 times as long (source lorant-depression-2003); the game has one ending rate, so the longer time is put into the beginning."
     },
     {
       "id": "odds.low.education.low",
       "low": 1.2,
-      "mid": 2.4,
-      "high": 3.3,
+      "mid": 1.8,
+      "high": 2.7,
       "confidence": "speculative",
       "source": "lorant-depression-2003",
       "assumption": "a-life-low-schooling",
-      "note": "Set so that the gap between the schooling groups comes out, net of what the other causes of low mood already carry. Share of mood low: 7, 12 and 20% by schooling, 11% of all. Out of work, debts, little money, illness and loneliness together, by how common they are in each group, make it begin 1.18 times as often with high school or a trade and 1.49 times with at most ten classes as with a degree; on their own they give 9.6, 11.0 and 13.3%. Check with this number, the overall onset and one ending rate of 40%: 6.5, 11.4 and 19.1%, 10.5% of all. High: nothing taken off for the other causes. Low: only how often it begins. Cohorts find that little schooling makes depression begin only 1.24 times as often but last 2.06 times as long (source lorant-depression-2003); the game has one ending rate, so the longer time is put into the beginning."
+      "note": "Set so that the gap between the schooling groups comes out, net of what the other causes of low mood already carry. By share.mood.low, which goes by age and schooling, the odds of feeling low with at most ten classes are 2.0, 3.4 and 2.0 times those with a degree (under 35, 35 to 54, from 55), 2.5 on average over the ages of the city. Out of work, debts, little money, illness and loneliness together, by how common they are in each group, make it begin 1.49 times as often: 1.7 is left. A little more is needed, because whoever it comes to easily is more often in it already: 1.8. One number for all ages, so the gap comes out a little too small at 35 to 54 and too large at other ages. High: nothing taken off for the other causes. Low: only how often it begins. Cohorts find that little schooling makes depression begin only 1.24 times as often but last 2.06 times as long (source lorant-depression-2003); the game has one ending rate, so the longer time is put into the beginning."
     },
     {
       "id": "odds.low.out.yes",
@@ -525,7 +525,7 @@
       "confidence": "estimate",
       "source": "whiteford-remission-2013",
       "assumption": "a-life-low-onset",
-      "note": "Without treatment 53% of depressions are over within a year (source whiteford-remission-2013). In the Dutch cohort 44% of people with a mental disorder had one after three years (source nemesis-debts-2021), as if 24% a year got over it. Between the two: 40%. Check of how often it begins, with 11% of adults feeling low (share.mood.low over schooling and age): 0.11 x 0.40 / 0.89 = 5% a year. Because the risk is not the same for all, lives settle at 10.5%, half a point under."
+      "note": "Without treatment 53% of depressions are over within a year (source whiteford-remission-2013). In the Dutch cohort 44% of people with a mental disorder had one after three years (source nemesis-debts-2021), as if 24% a year got over it. Between the two: 40%. The same at every age: that older patients get over a depression more slowly is known, but no figure for people who only feel low was found. The shares at each age do not hang on it, only how long a low time lasts. Check of how often it begins, by share.mood.low: 8% of people under 35, 10% at 35 to 54 and 19% from 55 feel low, so 3, 4 and 9 in 100 of the others begin to each year."
     },
     {
       "id": "moment.someoneInterested",
@@ -1005,7 +1005,7 @@
         "fractured",
         "managed"
       ],
-      "text": "Feeling low most of the time begins for about 5 in 100 adults a year and is over a year later for 40 in 100. It begins about twice as often after losing a partner, when often lonely or when a couple argues a lot, 1.7 times with a long-lasting illness, 1.6 times with debts that press, 1.4 times with hardly any money beyond the basics and 1.3 times when out of work.",
+      "text": "Feeling low most of the time begins for about 3 in 100 people under 35 a year, 4 at 35 to 54 and 9 from 55, and is over a year later for 40 in 100. It begins about twice as often after losing a partner, when often lonely or when a couple argues a lot, 1.7 times with a long-lasting illness, 1.6 times with debts that press, 1.4 times with hardly any money beyond the basics and 1.3 times when out of work.",
       "reasoning": "The sizes come from studies that follow people over time in Britain, the Netherlands, Canada, Australia and the United States, mostly about depression as doctors define it. The share of people who feel low in this model is about rarely having felt happy, which is milder and more common. Most sizes were lowered a little where the study did not take off the other causes. Several causes at once still multiply, which may be too much for a few people with everything at once. None of it is Romanian."
     },
     {
@@ -1016,7 +1016,7 @@
         "fractured",
         "managed"
       ],
-      "text": "With the same work, money, health and company, feeling low begins 1.6 times as often with high school or a trade and 2.4 times with at most ten classes as with a degree.",
+      "text": "With the same work, money, health and company, feeling low begins 1.4 times as often with high school or a trade and 1.8 times with at most ten classes as with a degree.",
       "reasoning": "Set so that the shares who feel low by schooling stay what they were measured to be, after taking off what being out of work, debts, little money, illness and loneliness already carry. Studies say that people with little schooling fall ill only a little more often and stay ill longer [lorant-depression-2003]. The game uses one speed of getting better for everybody, so the longer time is counted as beginning more often. The share at any time comes out right; for people with little schooling the number of separate low times is too high and each is too short."
     },
     {
