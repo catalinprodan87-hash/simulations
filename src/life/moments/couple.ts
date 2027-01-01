@@ -4,7 +4,7 @@ const letBe: Answer = { id: 'letBe', title: 'Let it be', what: 'You do nothing a
 const talk: Answer = { id: 'talk', title: 'Talk it through', what: 'You two talk about what is wrong, more than once.' };
 const time: Answer = { id: 'time', title: 'Make time for each other', what: 'You keep time in the week for the two of you.', hours: 'answer.time.hours' };
 const counsel: Answer = { id: 'counsel', title: 'Go to a counsellor together', what: 'You two see a couples counsellor for some months.', hours: 'answer.counsel.hours', cost: 'answer.counsel.cost', paid: 'once' };
-const leave: Answer = { id: 'leave', title: 'Separate', what: 'You end it. What you have together is shared, and the children live mostly with one of you.' };
+const leave: Answer = { id: 'leave', title: 'Separate', what: 'You end it. What you have together is shared, and children you have live mostly with one of you.' };
 
 export const COUPLE: readonly Moment[] = [
   {
@@ -12,6 +12,7 @@ export const COUPLE: readonly Moment[] = [
     how: { kind: 'begins', remembers: 'closeness', level: 'tense', ends: 'ends.tense', chance: 'argue' },
     says: 'You and {partner} argue more often than before.',
     asks: { question: 'What do you do?', factor: 'care', answers: [letBe, talk, time, counsel, leave] },
+    help: 'violence',
   },
   {
     id: 'getOnAgain', about: 'couple',
@@ -24,6 +25,7 @@ export const COUPLE: readonly Moment[] = [
     how: { kind: 'begins', remembers: 'closeness', level: 'break', ends: 'ends.break', chance: 'wantBreak' },
     says: '{partner} says that it cannot go on like this and speaks of separating.',
     asks: { question: 'What do you do?', factor: 'care', answers: [letBe, talk, time, counsel, leave] },
+    help: 'violence',
   },
   {
     id: 'someoneInterested', about: 'couple', topic: 'otherPeople',

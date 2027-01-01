@@ -1,17 +1,23 @@
 /* What happened in a year: what became of last year's change, then every event, all in the same voice. What luck decided has its "Why?". */
+import { Fragment } from 'react';
+import { momentOf } from '../../life/moments';
 import { namesOf } from '../../life/peopleWords';
 import { splitSentences } from '../narration';
 import { sentenceClass } from '../StoryCaption';
 import type { LifeEvent, Names, YearRecord } from '../../life/types';
 import { Did, leadOf, toldOf } from './Did';
+import { HelpLine } from './HelpLine';
 import { Told } from './ReadAloud';
 import type { WhereAsked } from './Where';
 import { WhyButton, whyOf } from './Why';
+import { decidedWords, type Decided } from './turningWords';
 
 type Props = {
   record: YearRecord;
   /** The year before it, for the name of what was chosen then. */
   before?: YearRecord;
+  /** What was decided in the year before. */
+  decided?: readonly Decided[];
   /** The reader's own words of the year before. */
   note?: string;
   /** Left out where only the sentences are wanted, without the way to their sources. */
@@ -25,11 +31,12 @@ type Props = {
 };
 
 /** What read aloud says of a year, sentence by sentence, in the order it stands below. `note` and `names` are what the reader typed: given only when it may be read. */
-export function happenedLines({ record, before, note, names = {} }: Pick<Props, 'record' | 'before' | 'note' | 'names'>): string[] {
+export function happenedLines({ record, before, decided = [], note, names = {} }: Pick<Props, 'record' | 'before' | 'decided' | 'note' | 'names'>): string[] {
   const { events } = record;
   const told = toldOf(record, before?.view);
   return [
     ...told.flatMap(({ title, result }, i) => [`${i === 0 ? leadOf(told, before!.view.year) : ''}${title}.`, `${result}.`]),
+    ...decided.map((d) => decidedLine(d, record)),
     ...(note ? [`In ${record.view.year - 1} you wrote: ${note}.`, 'The numbers stay as they are.'] : []),
     ...events.flatMap((e) => {
       const who = namesOf(e.who, names);
@@ -38,10 +45,12 @@ export function happenedLines({ record, before, note, names = {} }: Pick<Props, 
   ];
 }
 
+const decidedLine = (d: Decided, { view }: YearRecord) => `In ${view.year - 1} you decided ${decidedWords(d)}.`;
+
 /** Marked only while it is read: a sentence fades between its colours, which must not happen when the theme changes. */
 const mark = (i: number, speaking?: number) => (speaking === undefined ? undefined : sentenceClass(i, speaking));
 
-export function Events({ record, before, note, onWhere, names = {}, typedAloud = false, speaking }: Props) {
+export function Events({ record, before, decided = [], note, onWhere, names = {}, typedAloud = false, speaking }: Props) {
   const { events } = record;
   const told = toldOf(record, before?.view);
   /** The place of each part's first sentence among all that is read. */
@@ -52,10 +61,16 @@ export function Events({ record, before, note, onWhere, names = {}, typedAloud =
     return speaking === undefined ? undefined : speaking - first;
   };
   const did = told.length > 0 ? from(2 * told.length) : undefined;
+  const said = decided.length > 0 ? from(decided.length) : undefined;
   const wrote = note && typedAloud ? from(2) : undefined;
   return (
     <div className="events">
       {told.length > 0 && <p className="events__did"><Did told={told} lead={leadOf(told, before!.view.year)} mark={(i) => mark(i, did)} /></p>}
+      {decided.length > 0 && (
+        <p className="events__did">
+          {decided.map((d, i) => <Fragment key={d.key}>{i > 0 && ' '}<span className={mark(i, said)}>{decidedLine(d, record)}</span></Fragment>)}
+        </p>
+      )}
       {note && (
         <p className="events__did">
           <span className={mark(0, wrote)}>In {record.view.year - 1} you wrote: <q>{note}</q>.</span>{' '}
@@ -77,6 +92,8 @@ type EventProps = { event: LifeEvent; year: YearRecord['view']['year']; who: str
 
 function Event({ event, year, who, whoSpeaking, speaking, onWhere }: EventProps) {
   const luck = whyOf(event, year);
+  // On the card of the year a question has its line behind it, beside its answers.
+  const help = event.moment && (onWhere || !event.turning) ? momentOf(event.moment).help : undefined;
   return (
     <li className={`event${event.turning ? ' event--turning' : ''}`}>
       <p>
@@ -89,6 +106,7 @@ function Event({ event, year, who, whoSpeaking, speaking, onWhere }: EventProps)
           {event.refs.length > 0 && <WhereButton about={event.text} onClick={() => onWhere({ title: event.text, refs: event.refs })} />}
         </div>
       )}
+      {help && <HelpLine id={help} />}
     </li>
   );
 }

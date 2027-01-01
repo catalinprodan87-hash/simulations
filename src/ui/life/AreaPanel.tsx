@@ -11,6 +11,7 @@ import { HomeFacts, homeName } from './MapCard';
 import { Meters } from './Meter';
 import { meterRefs } from './meterRefs';
 import { MoneyPanel } from './MoneyPanel';
+import { MoodLine } from './MoodLine';
 import { People } from './People';
 import { WORK_PHRASES } from './Summary';
 import type { WhereAsked } from './Where';
@@ -82,7 +83,12 @@ function Facts({ area, lived, records, without, character, names, session, simId
       );
     }
     case 'you':
-      return <Meters label="How you are" matters={['health', 'time', 'family', 'friends']} {...meters} />;
+      return (
+        <>
+          <Meters label="How you are" matters={['health', 'time', 'family', 'friends']} {...meters} />
+          <MoodLine records={records} />
+        </>
+      );
   }
 }
 

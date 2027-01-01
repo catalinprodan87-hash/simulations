@@ -7,6 +7,7 @@ import { loadPlace } from '../../data/load';
 import { FIRST_YEAR, type Place, type Year } from '../../data/schema';
 import type { Area } from '../../life/areas';
 import { chosenIn, unchanged } from '../../life/choices';
+import type { AskKey } from '../../life/moments';
 import { createLivesClient, type LivesClient } from '../../life/livesClient';
 import { liveTo } from '../../life/engine';
 import { isMove, placeOf, type MoveId, type PlaceId } from '../../life/numbers';
@@ -31,9 +32,9 @@ import './Game.css';
 
 /** What was tapped on the map. */
 export type OnMap = { thing: CityThing } | { person: PersonId } | 'home';
-/** What the panel shows: one of those, one of the five areas, everything about the year, or what is chosen for it. While a year is lived its home stands in the area. */
-export type Opened = OnMap | { area: Area } | 'year' | 'chosen';
-export const onMap = (opened?: Opened): OnMap | undefined => (opened === undefined || opened === 'year' || opened === 'chosen' || (typeof opened === 'object' && 'area' in opened) ? undefined : opened);
+/** What the panel shows: one of those, one of the five areas, a decision, everything about the year, or what is chosen for it. While a year is lived its home stands in the area. */
+export type Opened = OnMap | { area: Area } | { ask: AskKey } | 'year' | 'chosen';
+export const onMap = (opened?: Opened): OnMap | undefined => (opened === undefined || opened === 'year' || opened === 'chosen' || (typeof opened === 'object' && ('area' in opened || 'ask' in opened)) ? undefined : opened);
 
 export type ScreenProps = Loaded & {
   simId: string;
@@ -111,8 +112,8 @@ export function Game({ simId, sim, bundle, contexts: loaded, life, future, sessi
   }, [sim, ctx, seed, world]);
   // What the screens read of a drawn world: as it was up to the year on show, and after it only what can be expected.
   const contexts = useMemo(() => (drawn ? { ...loaded, drawn: { ...ctx, world: seenFrom(ctx, drawn.path, shown - FIRST_YEAR) } } : loaded), [loaded, drawn, ctx, shown]);
-  // A plan for saving is a change like any other once a year has gone by with it.
-  const changed = records.some((r) => r.action) || Object.keys(life.plans ?? {}).some((y) => Number(y) < year);
+  // A plan for saving and an answer are changes like any other once a year has gone by with them.
+  const changed = records.some((r) => r.action) || Object.keys({ ...life.plans, ...life.answers }).some((y) => Number(y) < year);
   const without = useMemo(() => (changed ? liveTo(unchanged(life), ctx, {}, year) : records), [changed, life, ctx, year, records]);
 
   const [opened, setOpened] = useState<Opened>();
