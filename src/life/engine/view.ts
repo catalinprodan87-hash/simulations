@@ -185,25 +185,36 @@ function levels(run: Run, s: State, costs: number): LifeView['levels'] {
   };
 }
 
+/*
+ * These two are made for every year of every one of the 100 lives, thousands of times for one answer on the screen, so they are written
+ * as plain loops: lists of entries made and thrown away took a tenth of the time.
+ */
 /** What is in the month besides pay, only where there is some. */
-const parts = (m: Money): Partial<LifeView['money']> =>
-  Object.fromEntries(
-    Object.entries({
-      side: m.side,
-      maintenanceIn: m.maintenance,
-      parentsHelp: m.support - m.maintenance,
-      letting: m.letting,
-      maintenanceOut: m.living - m.basics - m.help - m.study,
-      helpPaid: m.help,
-      childrenCost: m.children,
-      studyCost: m.study,
-    }).filter(([, v]) => Math.abs(v) > 1e-9),
-  );
+function parts(m: Money): Partial<LifeView['money']> {
+  const some: Partial<LifeView['money']> = {};
+  const add = (key: 'side' | 'maintenanceIn' | 'parentsHelp' | 'letting' | 'maintenanceOut' | 'helpPaid' | 'childrenCost' | 'studyCost', v: number) => void (Math.abs(v) > 1e-9 && (some[key] = v));
+  add('side', m.side);
+  add('maintenanceIn', m.maintenance);
+  add('parentsHelp', m.support - m.maintenance);
+  add('letting', m.letting);
+  add('maintenanceOut', m.living - m.basics - m.help - m.study);
+  add('helpPaid', m.help);
+  add('childrenCost', m.children);
+  add('studyCost', m.study);
+  return some;
+}
 
-const known = (of: PersonMemory): Pick<Person, 'memory'> => {
-  const memory = Object.fromEntries(Object.entries(of).filter(([, v]) => v !== undefined)) as PersonMemory;
-  return Object.keys(memory).length > 0 ? { memory } : {};
-};
+function known(of: PersonMemory): Pick<Person, 'memory'> {
+  const memory: Record<string, unknown> = {};
+  let any = false;
+  for (const key in of) {
+    const v = of[key as keyof PersonMemory];
+    if (v === undefined) continue;
+    memory[key] = v;
+    any = true;
+  }
+  return any ? { memory: memory as PersonMemory } : {};
+}
 /** What is known of a child: of school only while they go there, of the high school also afterwards. */
 function knownOf(s: State, k: Kid | Grown): Pick<Person, 'memory'> {
   const { near, company, skips, bullied, drugs, track, left, baby } = k;
