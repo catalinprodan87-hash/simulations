@@ -125,7 +125,7 @@ Each of these is real. It is left out because no usable number was found, becaus
 | 18 to 29 / 30 to 44 / 45 to 59 / 60 and over | 15% / 29% / 27% / 29% | Eurostat, 1 January 2025 |
 | With a job / looking / studying / retired | 64% / 2% / 6% / 28% | Eurostat labour survey, 2025 |
 | Living with a partner | 53% | Census 2021 |
-| Own / pay a loan / rent / with parents | 64% / 9% / 16% / 10% | Census 2021; loans are an own estimate |
+| Own / pay a loan / rent / with parents | 64% / 10% / 16% / 10% | Census 2021; loans are an own estimate |
 | Couples with a child under 19 | 39% | own estimate; census 42% with one under 25 |
 | Women of 30 to 49 without a partner who live with a child under 19 | 33% | census 27 to 45%, by age, children of any age |
 | Living with a child of 19 to 25 | 6% | own estimate, with the app's own rate of leaving home |
@@ -133,9 +133,9 @@ Each of these is real. It is left out because no usable number was found, becaus
 | With a living mother / father, at 18 to 44 | 92% / 73% | own estimate, from death rates; no figure for Romania was found |
 | the same at 45 to 64 | 53% / 25% | the same; at 45 to 49 in the United States 74% / 55%, at 60 to 64 30% / 13% (2014) |
 | Average pay of those who work | €1,400 | the app's pay numbers; INS has €1,398 |
-| Savings: middle / average | €700 / €2,500 | survey of 2026, whole country |
+| Savings: middle / average | €700 / €3,000 | survey of 2026, whole country |
 
-The answers beyond the first questions are drawn as "Surprise me" draws them (`src/ui/life/drawStart.ts`): schooling by age, the rest from the published shares. No share is published for help from family or friends, so it is yes or no with even odds. The typical people answered none of them, so the average of people like them counts.
+The answers beyond the first questions are drawn as "Surprise me" draws them (`src/ui/life/drawStart.ts`): schooling by age, the rest from the published shares. Kinds of work and pay go with schooling as they do in Romania (`src/ui/life/drawWork.ts`), while each kind of work keeps its published pay over everybody. Savings do not go with schooling, and the two of a couple have theirs apart from each other. No share is published for help from family or friends, so it is yes or no with even odds. The typical people answered none of them, so the average of people like them counts.
 
 Left out: about 5% of adults, aged 25 to 54, who neither work, look for work, study nor are retired. The questions of the app have no answer for them. 22% start with a long-lasting illness, by age and sex as the model reckons it for Romania's cities. Nobody told what they pay for their home, so the usual rent and loan of their neighbourhood count. Pay does not differ by neighbourhood. The typical people all live in Titan.
 
@@ -147,23 +147,23 @@ The chances of the lives, added up and divided by the same chances with no answe
 
 | Chance | City people, under 35 | City people, 35 to 54 | City people, 55 and over | "Surprise me", under 35 | "Surprise me", 35 to 54 | "Surprise me", 55 and over |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Losing a job | 1.03 | 1.01 | 1.00 | 1.07 | 1.00 | 0.98 |
-| Finding work | 0.98 | 0.97 | – | 0.99 | 0.98 | 0.99 |
-| A new long illness | 1.00 | 0.96 | 1.00 | 0.99 | 0.99 | 0.98 |
-| Dying | 1.00 | 0.98 | 1.03 | 1.00 | 1.02 | 1.02 |
-| Separating | 1.01 | 0.99 | 0.99 | 0.98 | 1.01 | 0.99 |
-| A child going on to study | – | 1.01 | – | – | 1.04 | 0.93 |
+| Losing a job | 1.04 | 1.02 | 1.02 | 1.06 | 1.01 | 1.02 |
+| Finding work | 0.98 | 0.98 | – | 0.98 | 0.98 | 0.99 |
+| A new long illness | 1.00 | 0.96 | 0.92 | 1.00 | 0.97 | 0.93 |
+| Dying | 1.00 | 0.98 | 1.01 | 1.00 | 1.00 | 1.02 |
+| Separating | 0.80 | 0.79 | 0.80 | 0.80 | 0.80 | 0.80 |
+| A child going on to study | – | 0.99 | – | – | 0.97 | – |
 
 **Over all the years lived.** People change as their lives go on: they stay longer in a job and with a partner, fall ill, run into debt, and the unlucky leave the groups.
 
 | Chance | City people, under 35 | City people, 35 to 54 | City people, 55 and over | "Surprise me", under 35 | "Surprise me", 35 to 54 | "Surprise me", 55 and over |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Losing a job | 0.89 | 1.06 | 1.03 | 0.90 | 1.07 | 1.08 |
-| Finding work | 1.02 | 0.98 | 1.01 | 1.01 | 0.98 | 1.01 |
-| A new long illness | 0.96 | 0.97 | 0.92 | 0.94 | 0.97 | 0.92 |
-| Dying | 1.01 | 0.97 | 0.94 | 0.98 | 1.01 | 0.94 |
-| Separating | 0.94 | 1.04 | 1.00 | 0.94 | 1.01 | 0.98 |
-| A child going on to study | – | 0.99 | 0.96 | – | 1.02 | 1.01 |
+| Losing a job | 0.88 | 1.06 | 1.03 | 0.89 | 1.05 | 1.06 |
+| Finding work | 1.02 | 0.99 | 1.02 | 1.01 | 0.98 | 1.00 |
+| A new long illness | 0.95 | 0.95 | 0.89 | 0.93 | 0.97 | 0.90 |
+| Dying | 1.02 | 0.96 | 0.95 | 0.96 | 0.98 | 0.95 |
+| Separating | 0.96 | 0.99 | 0.96 | 0.88 | 0.98 | 0.98 |
+| A child going on to study | – | 1.01 | 1.06 | – | 0.99 | 0.94 |
 
 ## Chains of luck, beside real shares
 
@@ -171,32 +171,295 @@ What one thing leading to another comes to. 3,000 people who resemble the city, 
 
 |  | Nobody knows | AI boom | Fractured | Managed | "Surprise me", nobody knows | Real, Romania unless said |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Owe money beyond a home loan, share of the years 2027 to 2040 | 7.4% | 6.8% | 9.1% | 6.8% | 6.2% | 18.5% of people lived in a household behind with rent, a home loan, bills or instalments in 2025, 15.3% in 2024 (Eurostat ilc_mdes05) |
-| Struggle with debts, the same years | 6.3% | 5.7% | 8.0% | 5.8% | 5.4% | about 6 in 100 at the start, which the answers are drawn from |
-| Live on less than the basic costs, the same years | 8.7% | 7.5% | 11.3% | 7.8% | 7.3% | 18.5% of people lived in a household behind with rent, a home loan, bills or instalments in 2025, 15.3% in 2024 (Eurostat ilc_mdes05) |
-| Owe money three years in a row or more, of lives that reach 2040 | 10.5% | 9.6% | 12.6% | 9.5% | 9.1% | not found |
-| With a job: out of work and looking a year later | 1.0% | 1.0% | 1.0% | 0.8% | 0.9% | 0.5 to 0.9% of the employed were unemployed a year later, 2022 to 2025; 1.7% in 2020 (Eurostat lfsi_long_a). The model's rate of job loss was set from these, so it is no separate check |
-| Out of work: with a job a year later | 40.3% | 38.9% | 37.6% | 43.6% | 44.6% | Two surveys of Romania disagree: 11 to 21% of the unemployed had work a year later, 2022 to 2025 (labour force survey, Eurostat lfsi_long_a), and 35 to 43% (income survey, Eurostat ilc_lvhl30) |
-| With a job in 2026, under 50: lose it at least once by 2040 | 16.9% | 17.4% | 17.3% | 15.1% | 15.5% | not found |
-| the same: twice or more | 2.5% | 2.5% | 2.5% | 1.8% | 2.1% | not found |
-| the same: three times or more | 0.1% | 0.1% | 0.1% | 0.1% | 0.1% | not found |
-| With a child under 18: no partner, 2026 | 16.7% | 16.7% | 16.7% | 16.7% | 40.7% | of households with dependent children, 7% have one adult (146,000 of 2,019,000 in 2025, Eurostat lfst_hhnhtych); a parent who lives with their own parents is not counted there |
-| With a child under 18: no partner, 2027 to 2040 | 10.6% | 10.6% | 10.6% | 10.5% | 22.5% | of households with dependent children, 7% have one adult (146,000 of 2,019,000 in 2025, Eurostat lfst_hhnhtych); a parent who lives with their own parents is not counted there |
-| Chance of separating in the three years after a lost job, against other couples (usual rate of the age taken out) | 1.16 times | 1.15 times | 1.16 times | 1.15 times | 1.11 times | 11% more divorces where the husband's plant closed (Norway, rege-closure-divorce-2007), 13% after a lost job over 12 years (Sweden, eliason-divorce-2012) |
-| the same after their own new long illness | 1.02 times | 1.02 times | 1.02 times | 1.02 times | 0.96 times | 43% more separations when both partners had a serious physical illness, 22% when only he had, 11% when only she had (Finland, couples of 40 to 70; Metsä-Simola and others, Journal of Epidemiology and Community Health 75, 2021, read in a search extract) |
-| Long illness at 45 to 64, university degree, 2027 to 2040 | 15.2% | 15.3% | 15.3% | 15.1% | 15.1% | 9.6% in 2025 (Eurostat hlth_silc_05, all Romania) |
-| Long illness at 45 to 64, high school or a trade, 2027 to 2040 | 19.8% | 19.7% | 19.9% | 19.5% | 22.2% | 17.7% in 2025 (Eurostat hlth_silc_05, all Romania) |
-| Long illness at 45 to 64, at most ten classes, 2027 to 2040 | 25.4% | 25.2% | 25.5% | 25.0% | 23.7% | 23.6% in 2025 (Eurostat hlth_silc_05, all Romania) |
+| Owe money beyond a home loan, share of the years 2027 to 2040 | 7.4% | 6.6% | 9.0% | 6.7% | 8.7% | 18.5% of people lived in a household behind with rent, a home loan, bills or instalments in 2025, 15.3% in 2024 (Eurostat ilc_mdes05) |
+| Struggle with debts, the same years | 6.2% | 5.4% | 7.7% | 5.5% | 7.6% | about 6 in 100 at the start, which the answers are drawn from |
+| Live on less than the basic costs, the same years | 8.5% | 7.2% | 11.2% | 7.4% | 9.7% | 18.5% of people lived in a household behind with rent, a home loan, bills or instalments in 2025, 15.3% in 2024 (Eurostat ilc_mdes05) |
+| Owe money three years in a row or more, of lives that reach 2040 | 10.8% | 9.9% | 12.6% | 9.9% | 13.0% | not found |
+| With a job: out of work and looking a year later | 1.0% | 1.0% | 1.0% | 0.8% | 1.0% | 0.5 to 0.9% of the employed were unemployed a year later, 2022 to 2025; 1.7% in 2020 (Eurostat lfsi_long_a). The model's rate of job loss was set from these, so it is no separate check |
+| Out of work: with a job a year later | 39.9% | 39.9% | 38.2% | 44.0% | 45.8% | Two surveys of Romania disagree: 11 to 21% of the unemployed had work a year later, 2022 to 2025 (labour force survey, Eurostat lfsi_long_a), and 35 to 43% (income survey, Eurostat ilc_lvhl30) |
+| With a job in 2026, under 50: lose it at least once by 2040 | 16.3% | 16.6% | 16.8% | 14.5% | 16.6% | not found |
+| the same: twice or more | 2.1% | 2.1% | 2.2% | 1.7% | 2.3% | not found |
+| the same: three times or more | 0.0% | 0.0% | 0.0% | 0.0% | 0.1% | not found |
+| With a child under 18: no partner, 2026 | 16.7% | 16.7% | 16.7% | 16.7% | 43.6% | of households with dependent children, 7% have one adult (146,000 of 2,019,000 in 2025, Eurostat lfst_hhnhtych); a parent who lives with their own parents is not counted there |
+| With a child under 18: no partner, 2027 to 2040 | 10.5% | 10.5% | 10.5% | 10.4% | 24.7% | of households with dependent children, 7% have one adult (146,000 of 2,019,000 in 2025, Eurostat lfst_hhnhtych); a parent who lives with their own parents is not counted there |
+| Chance of separating in the three years after a lost job, against other couples (usual rate of the age taken out) | 1.27 times | 1.25 times | 1.27 times | 1.20 times | 1.30 times | 11% more divorces where the husband's plant closed (Norway, rege-closure-divorce-2007), 13% after a lost job over 12 years (Sweden, eliason-divorce-2012) |
+| the same after their own new long illness | 1.13 times | 1.13 times | 1.14 times | 1.15 times | 1.01 times | 43% more separations when both partners had a serious physical illness, 22% when only he had, 11% when only she had (Finland, couples of 40 to 70; Metsä-Simola and others, Journal of Epidemiology and Community Health 75, 2021, read in a search extract) |
+| Long illness at 45 to 64, university degree, 2027 to 2040 | 11.7% | 11.7% | 11.9% | 11.3% | 13.3% | 9.6% in 2025 (Eurostat hlth_silc_05, all Romania) |
+| Long illness at 45 to 64, high school or a trade, 2027 to 2040 | 21.9% | 21.8% | 22.0% | 21.5% | 21.6% | 17.7% in 2025 (Eurostat hlth_silc_05, all Romania) |
+| Long illness at 45 to 64, at most ten classes, 2027 to 2040 | 26.0% | 26.0% | 26.3% | 25.8% | 25.9% | 23.6% in 2025 (Eurostat hlth_silc_05, all Romania) |
 
-**By schooling,** worked out from the game's own chances, not from played lives: for someone who told only their schooling and whether they are ill, in the air of 2026. Years left at 30, published for Romania in 2017, the last year; over 2007 to 2017 the gap between a degree and at most ten classes averaged 7.3 years for men and 1.9 for women there. Long illness: the average of women and men in the game, all Romania in 2025 (Eurostat hlth_silc_05). In a played life, who is ill already in 2026 is drawn by age and gender only, whatever their schooling, so the gap there opens only as years pass.
+**By schooling,** worked out from the game's own chances, not from played lives: for someone who told only their schooling and whether they are ill, in the air of 2026. Years left at 30, published for Romania in 2017, the last year; over 2007 to 2017 the gap between a degree and at most ten classes averaged 7.3 years for men and 1.9 for women there. Long illness: the average of women and men in the game, all Romania in 2025 (Eurostat hlth_silc_05). In a played life, who is ill already in 2026 is drawn by age, gender, schooling and habits.
 
 | Schooling | Men, game | Men, published | Women, game | Women, published | Long illness at 45 to 64, game | published |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| University degree | 49.6 | 46.3 | 53.1 | 49.0 | 13.9% | 9.6% |
-| High school or a trade | 46.4 | 41.7 | 52.6 | 50.7 | 21.1% | 17.7% |
-| At most ten classes | 40.4 | 39.9 | 49.8 | 48.1 | 25.4% | 23.6% |
+| University degree | 49.2 | 46.3 | 52.9 | 49.0 | 13.9% | 9.6% |
+| High school or a trade | 46.6 | 41.7 | 52.6 | 50.7 | 21.2% | 17.7% |
+| At most ten classes | 40.6 | 39.9 | 50.1 | 48.1 | 25.3% | 23.6% |
 
 **Drawn worlds.** Of 100 worlds, 76 have at least one recession from 2027 to 2040, 88 at least one year in which output per person falls, and 68 at least one energy crisis (2000 worlds counted). Real, Romania: output per person fell in 1997 to 1999, 2009, 2010 and 2020, so every stretch of 14 years from 1996 to 2025 had at least one fall.
+
+## Release 6: you, your partner, your child
+
+8,000 people who resemble the city, 2 lives each, making ordinary decisions; those with a child of 5 to 14 in 2026 live 8 lives, of which only the children are counted beyond the first 2, because there are few. Drawn worlds where no other is named. "Game against it" is the game's figure divided by the published or put in one. Most figures of this part were put in from studies of other countries or are judgements, so a match says that the game keeps its own numbers and not that they are right for Bucharest.
+
+|  | Nobody knows | AI boom | Fractured | Managed | Known |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Couples under 40 who separate, a year | 1.3% | 1.3% | 1.3% | 1.3% | 1.4%, worked out from the divorces of Bucharest in 2024 |
+| Unmarried couples under 35 who marry, a year | 23% | 23% | 23% | 23% | about 21%, worked out from the weddings of 2024 |
+| Children who leave school without finishing it | 5.4% | 5.4% | 5.4% | 5.4% | 7.9% in 2025, 6.6% in 2024 (people of 18 to 24, Bucharest-Ilfov) |
+| the same, where neither parent has more than ten classes | 56% | 56% | 56% | 56% | 50% in all Romania (people of 25 to 34) |
+| Young people of 15 to 19 who have a first child, per 1,000 a year | 3.4 | 3.4 | 3.4 | 3.4 | 4.2, worked out from 8.3 births per 1,000 girls in Bucharest in 2024 |
+| People of 30 to 64 who feel low on most days | 10.0% | 9.9% | 10.1% | 9.9% | rarely or never happy in Romania: 12% in 2018, 8% in 2022, with the schooling of the city |
+| People of 25 to 59 with hardly any money beyond the basics | 12% | 11% | 15% | 11% | 21% cannot spend a little on themselves each week (all Romania, 2025) |
+
+### Couples
+
+**Separations,** of 100 couples a year, by the average age of the two. "Chance" is the game's own chance of these couples, which wavers less than what happened.
+
+| Couples | under 40: happened | chance | published | 40 and over: happened | chance | published | Years counted |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All couples | 1.32% | 1.39% | 1.4% * | 0.53% | 0.56% | 0.6% * | 113,049 |
+| Get on well | 0.89% | 0.98% | not published | 0.38% | 0.41% | not published | 95,612 |
+| Often argue | 2.02% | 2.17% | not published | 0.88% | 0.91% | not published | 12,699 |
+| Speak of separating | 9.59% | 8.96% | not published | 3.78% | 3.87% | not published | 2,650 |
+| Married | 1.00% | 1.02% | 0.94% divorce * | 0.46% | 0.47% | 0.48% divorce * | 98,853 |
+| Not married | 2.45% | 2.71% | not published | 1.20% | 1.40% | not published | 14,196 |
+| With a child under three | 1.16% | 1.36% | not published | 0.37% | 0.61% | not published | 8,726 |
+| Without one | 1.38% | 1.40% | not published | 0.54% | 0.56% | not published | 104,323 |
+
+\* Worked out from 2,117 divorces in Bucharest in 2024 (`ins-divorce-bucharest-2024`), set against its married couples in the census, and a judgement for the unmarried ones. The game's rates were set from them, so they are no separate check.
+
+**One kind of couple against another,** how many times as often they part:
+
+|  | Game | Known | The line between them |
+| --- | --- | --- | --- |
+| Often argue, against all others, within three years | 2.1 times | 4.2 times as it stands, 2.4 net of schooling, work and strain: the most dissatisfied tenth of women, Norway (`rosand-dissolution-2014`) | The number put in is near the net one, because the game counts work, debts and illness apart. Arguing often is not the same as being dissatisfied. |
+| Speak of separating, against those who get on well, within three years | 6.9 times | 9 times: high against low on a scale of thoughts and talk of divorce, United States 1980 to 1983 (`booth-instability-1985`) | The same measure only in part: in the game such talk ends within a year for nearly half of them. |
+| Not married, against married, of the same age, in a year | 2.5 times | 6 times in 29 countries without the years together (`gonalons-pons-gangl-2021`); 2.0 to 5.1 times among parents in six (`musick-michelmore-2018`); 1.5 to 5 times in 16 (`liefbroer-unions-2006`) | In the range of the last two, under the first. |
+| With a child under three, against without, of the same age, in a year | 0.8 times | not found | A small child moves only how often a couple begins to argue, 1.3 times (`odds.argue.baby.yes`), and is not among what moves separating itself. |
+
+**How couples are,** 2027 to 2040:
+
+| Of 100 couples | Game | Published or put in | Game against it | Years counted | Where it comes from |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Often argue | 11.4% | 12.0% | 0.95 times | 109,711 | judgement between 6% and 18% in the United Kingdom (`relate-argue-2017`, `relate-distress-2016`); no Romanian figure |
+| Speak of separating | 2.6% | 3.0% | 0.88 times | 109,711 | judgement from a US study (`hawkins-ideation-2017`); no Romanian figure |
+| One of them sees someone else | 4.5% | 4.5% | 1.00 times | 109,711 | US surveys (`labrecque-whisman-2017`, `whisman-infidelity-2007`); no Romanian figure |
+| Unmarried, under 35 | 26.0% | 31.0% | 0.84 times | 12,020 | census 2011, Bucharest: 21.4%, raised as the separation rates are (`eurostat-census-couples-bucharest-2011`) |
+| Unmarried, 35 to 54 | 12.5% | 13.0% | 0.96 times | 52,190 | census 2011, Bucharest: 7.3%, raised as the separation rates are (`eurostat-census-couples-bucharest-2011`) |
+| Unmarried, 55 and over | 8.9% | 7.0% | 1.27 times | 47,692 | census 2011, Bucharest: 3.5%, raised as the separation rates are (`eurostat-census-couples-bucharest-2011`) |
+
+**Weddings:**
+
+|  | Game | Published or put in | Game against it | Cases | Where it comes from |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Of 100 unmarried couples a year, under 35 | 23.0% | 21.0% | 1.10 times | 3,356 | weddings of 2024 by age, a quarter less for those who had not lived together (`eurostat-first-marriages-ro`) |
+| Of 100 unmarried couples a year, 35 to 54 | 9.1% | 9.0% | 1.01 times | 6,479 | weddings of 2024 by age, a quarter less for those who had not lived together (`eurostat-first-marriages-ro`) |
+| Of 100 unmarried couples a year, 55 and over | 4.4% | 4.5% | 0.99 times | 3,897 | weddings of 2024 by age, a quarter less for those who had not lived together (`eurostat-first-marriages-ro`) |
+| Of 100 new couples, marry as they move in | 21.4% | 22.0% | 0.97 times | 2,191 | worked out (`hoem-first-unions-2009`) |
+| People who marry, per 1,000 adults a year, 2027 to 2031 | 11.7 | 12.3 | 0.95 times | 76,866 | about 11,600 weddings of 101,442 in Romania in 2024 are taken to be here, 1.88 million adults |
+
+### Children
+
+Schooling of the parents is the higher of two. Of the years of the children played, 73% / 26% / 1% have a parent with a degree / with high school or a trade / with at most ten classes; of single people of 35 to 54 in the city it is 46% / 47% / 8%. The played parents have a partner more often, each drawn apart from the other, so few children have two parents with little schooling.
+
+|  | Game | Published or put in | Game against it | Cases | Where it comes from |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Does badly at school, parents with university degree | 6.8% | 7.0% | 0.97 times | 89,357 | results of the exam after eight classes, 2026, spread over schooling by a judgement (`en8-bucharest-2026`, `salvati-exam-2026`) |
+| Does badly at school, parents with high school or a trade | 20.5% | 18.9% | 1.08 times | 32,300 | results of the exam after eight classes, 2026, spread over schooling by a judgement (`en8-bucharest-2026`, `salvati-exam-2026`) |
+| Does badly at school, parents with at most ten classes | 40.9% | 38.9% | 1.05 times | 1,367 | results of the exam after eight classes, 2026, spread over schooling by a judgement (`en8-bucharest-2026`, `salvati-exam-2026`) |
+| Does so-so, parents with university degree | 33.9% | 34.0% | 1.00 times | 89,357 | the same |
+| Does so-so, parents with high school or a trade | 43.7% | 45.0% | 0.97 times | 32,300 | the same |
+| Does so-so, parents with at most ten classes | 41.0% | 43.8% | 0.94 times | 1,367 | the same |
+| Leaves school without finishing it, all | 5.4% | 7.9% in 2025, 6.6% in 2024 | 0.74 times | 10,979 | people of 18 to 24, Bucharest-Ilfov (`eurostat-early-leavers-bucharest-2025`) |
+| the same, if the parents had the schooling of single people of 35 to 54 in the city | 10.3% | the same | 1.42 times |  | the three rows below, weighted |
+| the same, parents with university degree | 2.7% | 1.3% | 2.10 times | 7,868 | people of 25 to 34 in all Romania with at most ten classes, villages too (`eurostat-parents-education-2021`) |
+| the same, parents with high school or a trade | 10.4% | 4.6% | 2.27 times | 2,996 | people of 25 to 34 in all Romania with at most ten classes, villages too (`eurostat-parents-education-2021`) |
+| the same, parents with at most ten classes | 55.7% | 50% | 1.11 times | 115 | people of 25 to 34 in all Romania with at most ten classes, villages too (`eurostat-parents-education-2021`) |
+| Goes on to study at 19, all | 68.4% | 65.0% | 1.05 times | 10,979 | own estimate for Bucharest (`grown.study`) |
+| the same, parents with university degree | 76.9% | 85% have a degree | another measure | 7,868 | people of 25 to 34 in all Romania (`eurostat-parents-education-2021`); in the game other studies count too |
+| the same, parents with high school or a trade | 48.4% | 26% have a degree | another measure | 2,996 | people of 25 to 34 in all Romania (`eurostat-parents-education-2021`); in the game other studies count too |
+| the same, parents with at most ten classes | 13.9% | 4% have a degree | another measure | 115 | people of 25 to 34 in all Romania (`eurostat-parents-education-2021`); in the game other studies count too |
+| Has a first child at 15 to 19, per 1,000 a year, 2027 to 2031, girls and boys | 3.4 | 4.2 | 0.82 times | 22,912 | 8.3 births per 1,000 girls in Bucharest in 2024, 9.7 in 2023; 74.5% are first children; boys a quarter as often, a judgement (`eurostat-births-bucharest-2024`) |
+| the same, parents with university degree | 2.8 | not found | – | 15,768 |  |
+| the same, parents with high school or a trade | 4.9 | not found | – | 6,887 |  |
+| the same, parents with at most ten classes | 3.9 | not found | – | 257 |  |
+| Is bullied, 7 to 10 | 13.9% | 14.0% | 1.00 times | 25,462 | the share at 11 to 15, used at all ages |
+| Is bullied, 11 to 15 | 13.9% | 14.0% | 1.00 times | 57,017 | 12% at 11, 13 and 15, two or three times a month or more, Romania 2022 (`hbsc-bullying-romania-2022`); 21% by a wider question at 15 in 2025 (`pisa-2025-romania`) |
+| Is bullied, 16 to 18 | 13.7% | 14.0% | 0.98 times | 38,506 | the share at 11 to 15, used at all ages |
+| Is bullied, all | 13.9% | 14.0% | 0.99 times | 120,985 | the same |
+| Often skips school, 12 to 18 | 8.9% | 9.0% | 0.99 times | 74,909 | judgement; 33% of pupils of 15 skipped a whole day in two weeks (`pisa-2025-romania`) |
+
+### Low mood and money for more than the basics
+
+**Feel low on most days,** of 100, 2027 to 2040. Game / put in, by age and schooling. Known for Romania, the closest question: rarely or never happy in the last four weeks, 30 to 64 (`eurostat-happy-ro-2022`).
+
+| Schooling | under 35 | 35 to 54 | 55 and over | Known, 30 to 64 |
+| --- | ---: | ---: | ---: | ---: |
+| University degree | 8.6 / 7.0 | 7.4 / 7.0 | 6.2 / 7.0 | 10.2% in 2018, 4.2% in 2022 |
+| High school or a trade | 13.4 / 12.0 | 12.3 / 12.0 | 12.0 / 12.0 | 13.2%; 10.5% |
+| At most ten classes | 20.7 / 20.0 | 19.7 / 20.0 | 21.7 / 20.0 | 18.9%; 21.3% |
+
+All of 30 to 64: 10.0% in the game, 10.1% put in for the same people. The known figures, weighted with the schooling of people of 35 to 54 in the city (45.5 / 47 / 7.5), make 12.3% in 2018 and 8.4% in 2022.
+
+| Schooling | Hardly any money beyond the basics: feel low | More than that: feel low | Times | Years counted |
+| --- | ---: | ---: | ---: | ---: |
+| University degree | 11.7% | 6.8% | 1.7 | 7,708 / 80,407 |
+| High school or a trade | 17.8% | 11.0% | 1.6 | 16,938 / 74,871 |
+| At most ten classes | 26.7% | 18.1% | 1.5 | 7,426 / 13,689 |
+
+Known: in Britain money trouble made a common mental disorder begin 1.57 times as often a year later, much else counted (`weich-lewis-1998`); how many more feel low among people without money was not found for Romania. In the game the same people are more often out of work, ill or in debt too, and a large plan for saving counts like little money.
+
+**Hardly any money beyond the basics:** under `spare.line` a month for each adult, people of 25 to 59 who do not study.
+
+| Schooling | Game | Put in, Bucharest | Game against it | Years counted | Known, all Romania: lacked several things most people take for granted, 2023 to 2025 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| University degree | 8.8% | 3.0% | 2.93 times | 64,424 | 4.6% (`eurostat-deprivation-education-ro`) |
+| High school or a trade | 15.4% | 15.0% | 1.02 times | 50,076 | 22.5% (`eurostat-deprivation-education-ro`) |
+| At most ten classes | 22.7% | 38.0% | 0.60 times | 8,356 | 56.9% (`eurostat-deprivation-education-ro`) |
+| All | 12.4% | 10.3% | 1.21 times | 122,856 | 20.6% of everybody could not spend a little on themselves each week, 2025 (`eurostat-pocket-money-ro`) |
+
+### What answers change
+
+The same 1,000 lives with each answer and the same luck: 50 lives of this family in which the question comes up by 2031, and from that year on 20 ways each can go to 2040. "No answer" is what people do, as often as they do it. "Luck alone" is how far two sets of 1,000 lives with other luck lie apart in 19 of 20 cases, without any answer. Because the luck is the same here, a smaller difference shows too: it comes from the answer, but nobody would notice it among so many lives with luck of their own. Separating as an answer is counted below, each way.
+
+**Nurse of 38, two children, home loan.** You and the partner argue more often than before.
+
+| Of 1,000 lives | No answer | Let it be | Talk it through | Make time for each other | Go to a counsellor together | Luck alone | Against "Let it be" |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| They get on well a year later | 303 | 296 | 296 | 328 | 396 | ±41 | Make time for each other: +32 (less than luck); Go to a counsellor together: +100 |
+| They speak of separating at some time | 332 | 333 | 333 | 324 | 303 | ±42 | Make time for each other: -9 (less than luck); Go to a counsellor together: -30 (less than luck) |
+| The two live together in 2040 | 866 | 866 | 866 | 870 | 870 | ±30 | no difference to be seen |
+| The nurse feels low for a year or more | 500 | 502 | 502 | 497 | 489 | ±45 | Make time for each other: -5 (less than luck); Go to a counsellor together: -13 (less than luck) |
+| Savings in 2040, the middle | €13,700 | €13,700 | €13,700 | €13,700 | €13,600 |  |  |
+
+**Nurse of 38, two children, home loan.** You learn that The child is bullied at school.
+
+| Of 1,000 lives | No answer | Let it be | Talk more and spend more time together | Talk to the school | Change the school | Luck alone | Against "Let it be" |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| The child is no longer bullied a year later | 467 | 444 | 444 | 495 | 495 | ±44 | Talk to the school: +51; Change the school: +51 |
+| The child is bullied three years later | 234 | 240 | 240 | 228 | 228 | ±38 | Talk to the school: -12 (less than luck); Change the school: -12 (less than luck) |
+| The child does badly at school three years later | 103 | 103 | 103 | 103 | 103 | ±27 | no difference to be seen |
+| Savings in 2040, the middle | €18,800 | €18,800 | €18,800 | €18,800 | €18,800 |  |  |
+
+**Driver of 41, one child, owns.** The child gets worse marks at school than before.
+
+| Of 1,000 lives | No answer | Let it be | Help with school yourself | Pay for private lessons | Talk to the teachers | Luck alone | Against "Let it be" |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Better marks a year later | 331 | 309 | 309 | 350 | 338 | ±41 | Pay for private lessons: +41 (less than luck); Talk to the teachers: +29 (less than luck) |
+| The child does badly at school three years later | 178 | 181 | 181 | 172 | 177 | ±34 | Pay for private lessons: -9 (less than luck) |
+| The child leaves school without finishing it | 62 | 63 | 63 | 62 | 62 | ±22 | no difference to be seen |
+| The child goes on to study | 598 | 595 | 595 | 601 | 598 | ±44 | Pay for private lessons: +6 (less than luck) |
+| Savings in 2040, the middle | €16,700 | €16,700 | €16,700 | €16,700 | €16,700 |  |  |
+
+**Teacher of 47, owns.** The school tells you that The child has been skipping classes for weeks.
+
+| Of 1,000 lives | No answer | Let it be | Talk more and spend more time together | Set limits | Talk to the school | Luck alone | Against "Let it be" |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| The child goes to school every day again a year later | 279 | 246 | 246 | 279 | 302 | ±39 | Set limits: +33 (less than luck); Talk to the school: +56 |
+| The child leaves school without finishing it | 38 | 38 | 38 | 38 | 38 | ±17 | no difference to be seen |
+| The child goes on to study | 605 | 605 | 605 | 605 | 606 | ±44 | no difference to be seen |
+| Savings in 2040, the middle | €23,700 | €23,700 | €23,700 | €23,700 | €23,700 |  |  |
+
+**Lone mother of 36 with ten classes at school, a child of 14, rents.** The child wants to leave school without finishing it.
+
+| Of 1,000 lives | No answer | Leave it to your child | Talk more and spend more time together | Talk to the school | Change the school | Luck alone | Against "Leave it to your child" |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| The child leaves school within the year | 240 | 254 | 254 | 207 | 283 | ±39 | Talk to the school: -47; Change the school: +29 (less than luck) |
+| The child leaves school without finishing it | 560 | 570 | 570 | 540 | 585 | ±44 | Talk to the school: -30 (less than luck); Change the school: +15 (less than luck) |
+| The child goes on to study | 115 | 113 | 113 | 122 | 110 | ±28 | Talk to the school: +9 (less than luck) |
+| Savings in 2040, the middle | -€4,200 | -€4,200 | -€4,200 | -€4,100 | -€4,200 |  |  |
+
+**Unmarried couple of 28 and 29, office and shop work, rents.** You and the partner speak of getting married.
+
+| Of 1,000 lives | No answer | Marry | Not now | Luck alone | Against "Not now" |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| They are married a year later | 994 | 994 | 214 | ±37 | Marry: +780 |
+| The two live together in 2040 | 882 | 882 | 833 | ±33 | Marry: +49 |
+| They owe money in 2040 | 49 | 49 | 61 | ±21 | Marry: -12 (less than luck) |
+| Savings in 2040, the middle | €9,100 | €9,100 | €9,000 |  |  |
+
+### 100 lives each way
+
+What the app shows before a large decision, for three typical families, as an example. The same 100 lives with it and without it, in drawn worlds. In 100 lives luck alone moves a count by up to 14 where the luck is not the same; here it is. Trying for a child works in part of the lives only, and both ways a child can come later.
+
+**Nurse of 38, two children, home loan: separate** in 2026, 93 lives that reach 2040 both ways
+
+|  | With it | Without it | Of |
+| --- | ---: | ---: | ---: |
+| Left a month in 2040, the middle | €400 | €1,800 |  |
+| Savings and home in 2040, the middle | €24,000 | €185,000 |  |
+| You live with a partner in 2040. | 25 | 84 | 93 |
+| You own your home in 2040. | 30 | 90 | 93 |
+| You feel low on most days for a year or more. | 59 | 47 | 93 |
+| A child is born to you by 2040. | 2 | 9 | 93 |
+| You and your partner live together in 2040. | 0 | 82 | 93 |
+| You two often argue, or speak of separating, for a year or more. | 0 | 46 | 93 |
+| Your child of 9 lives mostly with their other parent for a year or more. | 19 | 3 | 93 |
+| Your child of 9 does badly at school for a year or more. | 42 | 37 | 93 |
+| Your child of 4 lives mostly with their other parent for a year or more. | 19 | 3 | 93 |
+| Your child of 4 does badly at school for a year or more. | 43 | 35 | 93 |
+
+Another 11 rows differ by fewer than 5 lives.
+
+**IT couple of 33, rents: try for a child** in 2026, 94 lives that reach 2040 both ways
+
+|  | With it | Without it | Of |
+| --- | ---: | ---: | ---: |
+| Left a month in 2040, the middle | €3,500 | €3,700 |  |
+| Savings and home in 2040, the middle | €112,000 | €115,000 |  |
+| A child is born to you by 2040. | 88 | 82 | 94 |
+
+Another 13 rows differ by fewer than 5 lives.
+
+**Driver of 41, one child, owns: move abroad** in 2026, 92 lives that reach 2040 both ways
+
+|  | With it | Without it | Of |
+| --- | ---: | ---: | ---: |
+| Left a month in 2040, the middle | €2,400 | €2,300 |  |
+| Savings and home in 2040, the middle | €189,000 | €189,000 |  |
+| You have work in 2040. | 82 | 88 | 92 |
+| Your child of 11 lives abroad in 2040. | 22 | 9 | 92 |
+
+Another 14 rows differ by fewer than 5 lives.
+
+### Recessions, rents and homes
+
+2,000 drawn worlds, 2,678 recessions, 747 worlds with exactly one. Prices are those of a two-room flat in Titan, without inflation.
+
+| How far down | Rents, game | Rents, real | Homes, game | Homes, real |
+| --- | --- | --- | --- | --- |
+| At the lowest, against the same world without the recession | 4.9%, 4 years later | 5% put in; 6.1%, three years later (81 recessions, EU and United Kingdom) | 18.1%, 4 years later | 20% put in; 18.9%, four years later (77 recessions) |
+| At the lowest, against the year before it | -0.8%, in its first year | 3.4% at most | 11.0%, 4 years later | 7.0% at most |
+| The largest fall from any year to a later one: nine in ten worlds have more than / half / one in ten | 0.0% / 2.7% / 9.4% | Romania after 2009: about 10 to 15% | 0.2% / 7.0% / 23.2% | Romania, 2008 to 2013: 53% |
+
+Real: `eurostat-rents-hicp-2025`, `eurostat-house-prices-deflated-2026`. The game's numbers were set from them.
+
+### How often a life is asked something
+
+1,200 lives of the reader's own kind, in drawn worlds, in which nothing is chosen or answered, 2027 to 2039: the last year asks nothing. Put in: two questions a year at most; the most in any year here is 2.
+
+|  | Questions a year | Moments a year | Years with no question | with one | with two | Years with no moment | Years without any news | Years counted |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Everyone | 0.19 | 0.45 | 84% | 14% | 3% | 70% | 48% | 15,600 |
+| With a partner and a child under 19 | 0.68 | 1.71 | 48% | 36% | 16% | 20% | 11% | 1,885 |
+| With a child under 19, no partner | 0.62 | 1.72 | 51% | 36% | 13% | 20% | 10% | 471 |
+| With a partner, no child under 19 | 0.21 | 0.34 | 80% | 19% | 1% | 70% | 46% | 6,636 |
+| Neither | 0.00 | 0.11 | 100% | 0% | 0% | 89% | 64% | 6,608 |
+
+In the thirteen years one life in ten is asked 0 / 1 / 6 questions or fewer / half / nine in ten; 39% of lives are never asked anything. The longest stretch of years without a question: 3 / 9 / 13. Another 118 moments that could have asked something came in years that already had their questions, 0.04 for each question asked.
+
+### Time
+
+Milliseconds of work of the processor on the machine that made this report, other work going on, so these change from one report to the next. A phone is slower. All suggestions: every change that is possible, each over 100 lives.
+
+|  | 100 lives | All suggestions | Changes tried | 100 lives each way | For |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Student of 20, with parents | 55 | 341 | 6 | – | – |
+| IT couple of 33, rents | 49 | 1,105 | 23 | 91 | Try for a child |
+| Nurse of 38, two children, home loan | 95 | 1,335 | 21 | 123 | Try for a child |
+| Lone mother of 36, shop work, rents | 36 | 614 | 13 | 91 | Move to Obor |
+| Retired couple of 69, own | 21 | 308 | 14 | 41 | Move abroad |
 
 ## Does what happens match what goes in?
 
@@ -204,40 +467,40 @@ A year of a life, per 100. "Goes in" is the chance the numbers give these people
 
 | Event | Goes in | Happened | Years counted |
 | --- | ---: | ---: | ---: |
-| Loses the job (people with a job) | 1.4 | 1.3 | 308,268 |
-| Falls ill for long (people who are not) | 1.6 | 1.5 | 347,700 |
-| Dies | 1.5 | 1.6 | 459,325 |
-| Separates (couples) | 0.8 | 0.7 | 255,087 |
-| Starts living with a partner (single people) | 2.5 | 2.5 | 204,238 |
-| Has a child (couples under 45) | 7.2 | 7.2 | 100,525 |
+| Loses the job (people with a job) | 1.4 | 1.4 | 307,898 |
+| Falls ill for long (people who are not) | 1.6 | 1.5 | 348,952 |
+| Dies | 1.6 | 1.6 | 459,300 |
+| Separates (couples) | 0.8 | 0.7 | 254,853 |
+| Starts living with a partner (single people) | 2.5 | 2.5 | 204,447 |
+| Has a child (couples under 45) | 7.2 | 7.3 | 100,493 |
 
 Against figures the model was not given in this form:
 
 |  | Nobody knows | AI boom | Fractured | Managed | Known |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Births a year per 1,000 women of 20 to 44, first five years | 44 | 45 | 43 | 46 | 44 (Eurostat 2024) |
-| Deaths a year per 1,000 adults, first year | 12.9 | 12.9 | 12.9 | 12.9 | 13.5 (Eurostat 2024) |
-| Out of work, average 2027 to 2040 | 2.9% | 3.0% | 3.3% | 2.4% | the city's own: 3.9%, 4.1%, 4.4%, 3.1% |
-| The same without today's students | 2.5% | 2.6% | 2.8% | 2.1% | the same |
+| Births a year per 1,000 women of 20 to 44, first five years | 44 | 44 | 42 | 45 | 44 (Eurostat 2024) |
+| Deaths a year per 1,000 adults, first year | 12.1 | 12.1 | 12.1 | 12.1 | 13.5 (Eurostat 2024) |
+| Out of work, average 2027 to 2040 | 3.0% | 3.2% | 3.3% | 2.4% | the city's own: 3.9%, 4.1%, 4.4%, 3.1% |
+| The same without today's students | 2.6% | 2.8% | 2.9% | 2.1% | the same |
 | Students with work one to three years after they finish | 91% | 90% | 89% | 94% | 92% in the region, 86% in Romania (2022 to 2025) |
-| With a long illness in 2040, at 55 to 64 | 25% | 24% | 25% | 24% | Romania's cities: 36% in 2023, 22% in 2025 |
-| at 65 to 74 | 48% | 48% | 49% | 47% | 63%; 48% |
-| at 75 to 84 | 64% | 64% | 65% | 63% | 87%; 64% |
-| at 85 and over | 75% | 75% | 76% | 75% | not published apart |
+| With a long illness in 2040, at 55 to 64 | 23% | 23% | 23% | 22% | Romania's cities: 36% in 2023, 22% in 2025 |
+| at 65 to 74 | 46% | 46% | 47% | 45% | 63%; 48% |
+| at 75 to 84 | 65% | 65% | 66% | 65% | 87%; 64% |
+| at 85 and over | 81% | 80% | 81% | 80% | not published apart |
 | With a partner in 2040, at 35 to 44 | 68% | 68% | 68% | 68% | 62% (census 2021) |
 | at 45 to 64 | 65% | 65% | 65% | 65% | 64% |
-| at 65 and over | 41% | 41% | 41% | 41% | 46% |
-| Own their home in 2040 (2026: 74%) | 72% | 72% | 72% | 73% |  |
-| Years in which tenants and people with parents could pay for a home | 2.9% | 2.8% | 2.9% | 3.0% | not published |
-| Tenants and people with parents who buy, a year | 1.5% | 1.4% | 1.4% | 1.5% | 2.9% without help from family, 4.2% in all (sales of 2025) |
-| Loan as a share of the price, homes bought with one: average | 67% | 67% | 67% | 68% | 63% of the value of the home (new loans, 2026) |
-| the same: middle | 79% | 80% | 80% | 79% | not published |
-| Lived with parents in 2026 and still do in 2040 | 16% | 16% | 18% | 15% | about 10% live with parents at 35 to 44 |
+| at 65 and over | 42% | 42% | 42% | 42% | 46% |
+| Own their home in 2040 (2026: 74%) | 73% | 73% | 73% | 73% |  |
+| Years in which tenants and people with parents could pay for a home | 2.7% | 2.5% | 2.6% | 2.8% | not published |
+| Tenants and people with parents who buy, a year | 1.4% | 1.3% | 1.3% | 1.4% | 2.9% without help from family, 4.2% in all (sales of 2025) |
+| Loan as a share of the price, homes bought with one: average | 71% | 70% | 70% | 71% | 63% of the value of the home (new loans, 2026) |
+| the same: middle | 80% | 79% | 80% | 80% | not published |
+| Lived with parents in 2026 and still do in 2040 | 15% | 14% | 16% | 13% | about 10% live with parents at 35 to 44 |
 | the same: live in the home that was their parents', none of whom lives any more | 6% | 6% | 7% | 6% | not published |
 | Move abroad a year, not retired | 0.9% | 0.9% | 0.9% | 0.9% | 1.5% under 40, 0.8% at 40 to 59 |
 | Move abroad a year, retired | 0.2% | 0.2% | 0.2% | 0.2% | about 0.2% |
-| Saved in the first year, middle worker, of income | 3% | 3% | 2% | 3% | 9% not spent (Romania 2020), money later spent on cars and repairs in it |
-| Saved in the first year, all together, of income | 5% | 5% | 4% | 5% | 4.3% put into savings of all kinds, after new loans (Romania, 2019 to 2025) |
+| Saved in the first year, middle worker, of income | 2% | 3% | 2% | 3% | 9% not spent (Romania 2020), money later spent on cars and repairs in it |
+| Saved in the first year, all together, of income | 4% | 5% | 4% | 4% | 4.3% put into savings of all kinds, after new loans (Romania, 2019 to 2025) |
 
 ## Deaths of ill and other people
 
@@ -245,11 +508,11 @@ All four sets of lives together, a year. "Published" is the rate of the same peo
 
 | Age | Ill: died per 1,000 | Not ill: died per 1,000 | All | Published for the same years | Ill against not ill of the same age and sex | Years counted, ill / not ill |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| under 45 | 2.7 | 0.7 | 0.8 | 0.8 | 3.1 times | 4,396 / 147,812 |
-| 45 to 64 | 13.9 | 5.7 | 7.2 | 7.2 | 2.3 times | 32,071 / 150,601 |
-| 65 and over | 61.6 | 22.8 | 46.2 | 48.2 | 2.1 times | 75,158 / 49,287 |
+| under 45 | 0.9 | 0.8 | 0.8 | 0.8 | 1.0 times | 4,683 / 147,509 |
+| 45 to 64 | 17.5 | 5.5 | 7.5 | 7.2 | 3.0 times | 30,306 / 152,198 |
+| 65 and over | 61.4 | 23.3 | 46.3 | 47.0 | 1.8 times | 75,359 / 49,245 |
 
-All ages: 15.6 died per 1,000 a year, against 16.2 published for the same years.
+All ages: 15.8 died per 1,000 a year, against 15.9 published for the same years.
 
 ## Partners, children and parents
 
@@ -257,20 +520,20 @@ The people close to those played, in the same 30 lives each. All four sets of li
 
 | Event | Goes in, of 100 | Happened | Cases | The number comes from |
 | --- | ---: | ---: | ---: | ---: |
-| Goes on to study (children who turn 19) | 65.0 | 66.5 | 9,512 | own estimate for Bucharest |
-| Leaves the parents' home for any reason, 19 to 24 | 9.0 | 8.9 | 40,852 | set from the shares at home, below |
-| the same, 25 to 29 | 11.0 | 10.7 | 16,528 | the same |
-| the same, from 30 | 8.0 | 7.3 | 6,908 | the same |
-| Moves abroad, 19 to 29 (children) | 2.0 | 2.0 | 71,760 | people of 20 to 29 who left Bucharest, 2020 to 2024 |
-| the same, from 30 | 1.5 | 1.6 | 15,064 | as for all adults |
-| Partner falls ill for long (partners who are not) | 1.4 | 1.4 | 200,264 | as for the reader |
-| A partner who falls ill stops working (those with a job) | 7.0 | 5.5 | 1,605 | as for the reader |
-| Partner dies | 1.1 | 1.1 | 255,087 | Eurostat, women and men together |
-| Parent starts to need help every day (parents who do not) | 0.9 | 0.9 | 390,012 | worked out from the shares, below |
-| Parent dies | 3.3 | 3.2 | 406,908 | Eurostat, mothers and fathers apart |
-| Gives the help (once for each parent who needs it) | 40.0 | 40.4 | 4,172 | no figure for Romania |
-| Care ends a job (once, those with a job) | 3.0 | 3.7 | 1,299 | no figure for Romania |
-| Maintenance is paid (once for each separation with children) | 20.0 | 28.0 | 601 | single parents who got it: 18% in 2021, 13% on average since 2015 (OECD) |
+| Goes on to study (children who turn 19) | 65.0 | 63.4 | 9,528 | own estimate for Bucharest |
+| Leaves the parents' home for any reason, 19 to 24 | 9.0 | 8.9 | 40,788 | set from the shares at home, below |
+| the same, 25 to 29 | 11.0 | 10.6 | 16,368 | the same |
+| the same, from 30 | 8.0 | 7.5 | 6,756 | the same |
+| Moves abroad, 19 to 29 (children) | 2.0 | 2.1 | 71,380 | people of 20 to 29 who left Bucharest, 2020 to 2024 |
+| the same, from 30 | 1.5 | 1.7 | 14,952 | as for all adults |
+| Partner falls ill for long (partners who are not) | 1.6 | 1.6 | 204,425 | as for the reader |
+| A partner who falls ill stops working (those with a job) | 7.0 | 5.1 | 1,457 | as for the reader |
+| Partner dies | 1.1 | 1.1 | 254,853 | Eurostat, women and men together |
+| Parent starts to need help every day (parents who do not) | 0.9 | 0.9 | 389,808 | worked out from the shares, below |
+| Parent dies | 3.2 | 3.2 | 406,712 | Eurostat, mothers and fathers apart |
+| Gives the help (once for each parent who needs it) | 40.0 | 40.7 | 4,160 | no figure for Romania |
+| Care ends a job (once, those with a job) | 3.0 | 3.7 | 1,314 | no figure for Romania |
+| Maintenance is paid (once for each separation with children) | 20.0 | 25.6 | 585 | single parents who got it: 18% in 2021, 13% on average since 2015 (OECD) |
 
 A chance is for one year, unless the line says once.
 
@@ -278,44 +541,44 @@ A chance is for one year, unless the line says once.
 
 | Age | Study | Work | Neither | With a parent | A home of their own here | Abroad | Years counted |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 19 | 66 | 27 | 6 | 100 | 0 | 0 | 9,456 |
-| 20 | 57 | 35 | 8 | 91 | 6 | 3 | 8,476 |
-| 21 | 49 | 43 | 8 | 83 | 13 | 4 | 8,080 |
-| 22 | 39 | 51 | 10 | 75 | 19 | 6 | 7,376 |
-| 23 | 24 | 65 | 11 | 68 | 24 | 8 | 6,892 |
-| 24 | 12 | 76 | 12 | 62 | 29 | 9 | 5,940 |
-| 25 to 29 | 1 | 88 | 10 | 47 | 39 | 14 | 20,388 |
-| 30 to 32 | 0 | 89 | 11 | 31 | 51 | 18 | 3,568 |
+| 19 | 63 | 29 | 8 | 100 | 0 | 0 | 9,460 |
+| 20 | 55 | 37 | 8 | 91 | 6 | 3 | 8,468 |
+| 21 | 49 | 43 | 8 | 83 | 13 | 4 | 8,076 |
+| 22 | 40 | 51 | 9 | 75 | 19 | 6 | 7,380 |
+| 23 | 24 | 66 | 10 | 68 | 24 | 8 | 6,876 |
+| 24 | 11 | 77 | 12 | 62 | 29 | 9 | 5,900 |
+| 25 to 29 | 1 | 89 | 10 | 47 | 39 | 14 | 20,208 |
+| 30 to 32 | 0 | 89 | 11 | 29 | 51 | 19 | 3,428 |
 
 Beside figures from outside. A number of the model was set from those marked *, so they are no separate check.
 
 |  | Nobody knows | AI boom | Fractured | Managed | Known |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Children of 19 to 22 who study | 54% | 54% | 54% | 54% | 46% of people of that age in Bucharest-Ilfov were in education (census 2021) * |
+| Children of 19 to 22 who study | 53% | 53% | 53% | 53% | 46% of people of that age in Bucharest-Ilfov were in education (census 2021) * |
 | Children of 20 to 24 who live with a parent | 77% | 77% | 77% | 77% | 74% in Romania (survey, 2022 to 2025); 62% of the children of Bucharest-Ilfov (census) * |
 | Children of 25 to 29 who live with a parent | 47% | 47% | 47% | 47% | 48% in Romania (survey, 2022 to 2025); 37% of the children of Bucharest-Ilfov (census) * |
-| Children of 30 to 32 who live with a parent | 31% | 31% | 31% | 31% | at 30 to 34: about 27% (survey); 26% (census) * |
+| Children of 30 to 32 who live with a parent | 29% | 29% | 29% | 29% | at 30 to 34: about 27% (survey); 26% (census) * |
 | Children of 19 to 24 who do not study: with work | 84% | 84% | 84% | 84% | 73% (survey, 2022 to 2025), 88% (census 2021) * |
 | Children of 25 to 29 who do not study: with work | 90% | 90% | 90% | 90% | 88% (survey), 92% (census) * |
 | Children of 25 to 29 who live abroad | 14% | 14% | 14% | 14% | not published |
-| People of 45 to 64 with a living parent, 2027 to 2040 | 63.8% | 63.8% | 63.8% | 63.8% | not found for Romania |
-| People of 45 to 64 with a parent who needs help every day, 2027 to 2040 | 6.0% | 6.0% | 6.0% | 6.0% | not published |
+| People of 45 to 64 with a living parent, 2027 to 2040 | 63.7% | 63.7% | 63.7% | 63.7% | not found for Romania |
+| People of 45 to 64 with a parent who needs help every day, 2027 to 2040 | 6.1% | 6.1% | 6.1% | 6.1% | not published |
 | People of 45 to 64 who help a parent every week, 2027 to 2040 | 2.4% | 2.4% | 2.4% | 2.4% | 7.3% care for a relative of any kind at least once a week (Romania's cities, 2019) |
 | Hours a week of those who help and have a job, average | 12.5 | 12.5 | 12.5 | 12.5 | half give less than 9 (put in) |
-| Hours a week of those who help and have no job, average | 23.3 | 23.4 | 23.4 | 23.3 | half give less than 19 (put in) |
+| Hours a week of those who help and have no job, average | 23.0 | 23.1 | 23.1 | 23.1 | half give less than 19 (put in) |
 | Single parents of a child under 18 who get maintenance, 2027 to 2040 | 4% | 4% | 4% | 4% | 18% in 2021, 13% on average since 2015 (Romania, OECD) * |
-| Single parents who separated after 2026: with maintenance | 20% | 20% | 20% | 20% | the same * |
-| Partners of 2026 with a long illness in 2040, at 45 to 64 | 15% | 15% | 16% | 15% | the people played themselves: 18%, 18%, 19%, 18% |
-| Partners of 2026 with a long illness in 2040, at 65 and over | 58% | 58% | 59% | 58% | the people played themselves: 58%, 57%, 58%, 57% |
+| Single parents who separated after 2026: with maintenance | 19% | 19% | 19% | 19% | the same * |
+| Partners of 2026 with a long illness in 2040, at 45 to 64 | 20% | 20% | 20% | 19% | the people played themselves: 17%, 17%, 18%, 17% |
+| Partners of 2026 with a long illness in 2040, at 65 and over | 55% | 55% | 56% | 55% | the people played themselves: 57%, 57%, 58%, 57% |
 
 **Parents who need help every day**
 
 | Age of the parent | Published for the age group | Goes in, at the ages lived | In the lives | Of them, helped by the reader | Years counted |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| under 65 | – | 1.0% | 0.9% | 21% | 155,768 |
-| 65 to 74 | 2.1% | 2.2% | 2.4% | 36% | 116,492 |
-| 75 to 84 | 8.2% | 7.9% | 7.9% | 38% | 87,788 |
-| 85 and over | 18.2% | 19.1% | 18.3% | 38% | 32,500 |
+| under 65 | – | 1.0% | 0.9% | 21% | 155,660 |
+| 65 to 74 | 2.1% | 2.2% | 2.4% | 35% | 116,748 |
+| 75 to 84 | 8.2% | 7.9% | 7.9% | 38% | 87,740 |
+| 85 and over | 18.2% | 19.1% | 18.5% | 38% | 32,144 |
 
 Of 100 lives, 12.1 have a parent who needs help every day at some time up to 2040, in 4.6 the reader helps every week, and in 0.1 that ends a job.
 
@@ -323,15 +586,15 @@ Of 100 lives, 12.1 have a parent who needs help every day at some time up to 204
 
 | Who, by age | Died | Published for the same years | Years counted |
 | --- | ---: | ---: | ---: |
-| Parents, under 65 | 7.4 | 7.7 | 167,420 |
-| Parents, 65 to 74 | 26.1 | 25.3 | 120,956 |
-| Parents, 75 to 84 | 56.0 | 55.8 | 86,508 |
-| Parents, 85 and over | 122.8 | 128.1 | 32,024 |
-| Partners, under 45 | 0.6 | 0.8 | 90,765 |
-| Partners, 45 to 64 | 6.9 | 7.4 | 110,742 |
-| Partners, 65 and over | 35.8 | 35.0 | 53,580 |
+| Parents, under 65 | 7.4 | 7.7 | 167,324 |
+| Parents, 65 to 74 | 26.2 | 25.3 | 121,208 |
+| Parents, 75 to 84 | 55.6 | 55.8 | 86,452 |
+| Parents, 85 and over | 122.8 | 127.9 | 31,728 |
+| Partners, under 45 | 0.7 | 0.8 | 90,781 |
+| Partners, 45 to 64 | 8.1 | 7.4 | 109,855 |
+| Partners, 65 and over | 32.6 | 34.8 | 54,217 |
 
-Parents who need help every day died 3.3 times as often as others of the same age and sex; 3.2 times is put in. The partner's gender is not asked, so the rate of women and men together is used. Partners of women died 13.3 per 1,000 a year; for men of the same ages 16.8 is published. Partners of men died 8.6; for women of the same ages it is 6.2.
+Parents who need help every day died 3.3 times as often as others of the same age and sex; 3.2 times is put in. The partner's gender is not asked, so the rate of women and men together is used. Partners of women died 13.7 per 1,000 a year; for men of the same ages 17.0 is published. Partners of men died 8.0; for women of the same ages it is 6.1.
 
 **A family's month** in 2026, for a couple with one child in Titan, every number in the middle. "Goes out" is housing, energy and basic costs for all of them.
 
@@ -357,30 +620,30 @@ All 300 people, 10 lives each:
 
 |  | Nobody knows | AI boom | Fractured | Managed |
 | --- | ---: | ---: | ---: | ---: |
-| As usual | €0 / €9,200 / €56,000, 6% | €0 / €10,700 / €64,900, 5% | €0 / €6,500 / €44,100, 9% | €0 / €9,600 / €58,200, 5% |
-| Plan: nothing | €0 / €90 / €7,400, 7% | €0 / €190 / €7,600, 6% | -€70 / €0 / €6,700, 10% | €0 / €190 / €7,400, 6% |
-| Plan: a quarter | €200 / €18,300 / €76,600, 6% | €1,500 / €21,800 / €85,500, 5% | €0 / €13,700 / €61,900, 8% | €1,100 / €19,500 / €78,500, 5% |
-| Plan: half | €610 / €28,200 / €124,700, 6% | €2,600 / €33,100 / €139,400, 5% | €0 / €20,900 / €101,000, 8% | €1,900 / €29,700 / €126,900, 5% |
-| Plan: three quarters | €1,000 / €37,700 / €174,800, 6% | €3,400 / €45,500 / €198,000, 5% | €0 / €28,000 / €137,400, 8% | €2,400 / €39,900 / €178,600, 5% |
+| As usual | €0 / €9,400 / €57,800, 8% | €0 / €11,000 / €64,400, 6% | -€910 / €6,700 / €44,400, 11% | €0 / €10,100 / €58,100, 7% |
+| Plan: nothing | €0 / €190 / €7,400, 8% | €0 / €190 / €7,700, 7% | -€1,700 / €0 / €7,200, 12% | €0 / €240 / €7,700, 7% |
+| Plan: a quarter | €0 / €17,900 / €75,400, 8% | €700 / €20,900 / €89,100, 6% | -€440 / €13,200 / €62,900, 11% | €320 / €18,900 / €79,700, 6% |
+| Plan: half | €0 / €28,400 / €123,800, 7% | €1,500 / €33,300 / €143,000, 6% | -€30 / €20,400 / €102,900, 10% | €850 / €29,600 / €130,300, 6% |
+| Plan: three quarters | €140 / €39,200 / €176,700, 7% | €2,100 / €45,800 / €204,100, 6% | €0 / €27,400 / €143,100, 10% | €1,200 / €40,800 / €185,900, 6% |
 
 The typical people, drawn worlds, 200 lives each:
 
 |  | As usual | Plan: nothing | Plan: a quarter | Plan: half | Plan: three quarters |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Student of 20, with parents | €360 / €6,200 / €25,300, 4% | €0 / €470 / €470, 6% | €1,100 / €13,100 / €33,600, 4% | €2,300 / €16,300 / €52,800, 3% | €2,300 / €20,100 / €85,500, 3% |
-| Shop worker of 24, rents | -€14,000 / €1,100 / €19,400, 29% | -€14,000 / €0 / €0, 30% | -€14,000 / €2,600 / €23,700, 29% | -€14,000 / €3,800 / €34,000, 27% | -€14,000 / €5,700 / €46,000, 27% |
-| Office worker of 29, rents alone | -€840 / €7,500 / €22,500, 11% | -€3,000 / €3,700 / €3,700, 12% | €0 / €10,400 / €29,900, 10% | €0 / €12,600 / €45,700, 9% | €0 / €18,400 / €62,700, 8% |
-| IT couple of 33, rents | €4,300 / €22,800 / €80,500, 1% | €0 / €7,300 / €18,600, 1% | €8,200 / €46,000 / €96,800, 0% | €16,600 / €66,600 / €172,800, 0% | €21,600 / €94,200 / €257,900, 0% |
-| Nurse of 38, two children, home loan | €2,100 / €14,700 / €51,800, 2% | €0 / €2,800 / €2,800, 4% | €4,200 / €29,900 / €59,200, 1% | €6,000 / €44,900 / €98,000, 1% | €9,200 / €60,400 / €140,100, 1% |
-| Driver of 41, one child, owns | €2,800 / €18,400 / €69,300, 1% | €0 / €2,800 / €2,800, 1% | €8,900 / €37,500 / €72,400, 0% | €11,300 / €54,700 / €122,400, 0% | €14,500 / €74,300 / €178,400, 0% |
-| Lone mother of 36, shop work, rents | -€25,300 / -€13,000 / €15,800, 63% | -€25,300 / -€13,000 / €0, 64% | -€25,300 / -€13,000 / €19,000, 63% | -€25,300 / -€13,000 / €25,400, 63% | -€25,300 / -€13,000 / €33,100, 63% |
-| Teacher of 47, owns | €5,600 / €25,000 / €68,500, 0% | €2,700 / €5,600 / €5,600, 0% | €14,500 / €46,600 / €82,200, 0% | €19,400 / €67,400 / €133,700, 0% | €24,800 / €88,400 / €193,200, 0% |
-| Out of work at 44, owns | €1,900 / €16,000 / €51,800, 1% | €0 / €1,900 / €1,900, 1% | €7,600 / €29,100 / €70,600, 1% | €7,600 / €46,300 / €113,200, 1% | €10,700 / €66,900 / €157,700, 2% |
-| Civil servant of 58, owns | €9,400 / €23,900 / €52,200, 1% | €9,300 / €9,300 / €9,300, 1% | €15,400 / €33,800 / €56,000, 1% | €19,100 / €47,500 / €86,700, 0% | €22,500 / €56,600 / €115,500, 0% |
-| Retired couple of 69, own | €3,700 / €11,700 / €31,300, 0% | €3,700 / €3,700 / €22,400, 0% | €6,000 / €18,100 / €33,500, 0% | €7,200 / €25,300 / €56,400, 0% | €7,300 / €29,800 / €68,400, 0% |
+| Student of 20, with parents | €260 / €6,800 / €27,700, 4% | €0 / €470 / €470, 6% | €1,400 / €13,300 / €34,500, 3% | €2,800 / €16,800 / €55,600, 2% | €3,100 / €21,500 / €85,600, 2% |
+| Shop worker of 24, rents | -€13,900 / €940 / €18,700, 28% | -€13,900 / €0 / €0, 29% | -€13,900 / €2,500 / €24,400, 27% | -€13,900 / €4,600 / €33,400, 26% | -€13,900 / €5,200 / €45,600, 26% |
+| Office worker of 29, rents alone | €0 / €6,900 / €24,200, 10% | -€2,700 / €3,700 / €3,700, 12% | €0 / €10,300 / €30,700, 9% | €0 / €12,600 / €45,900, 8% | €0 / €17,000 / €65,700, 9% |
+| IT couple of 33, rents | €3,800 / €21,600 / €74,000, 1% | €0 / €1,800 / €18,600, 1% | €9,700 / €38,600 / €101,700, 0% | €15,100 / €64,900 / €172,800, 0% | €21,500 / €91,200 / €259,200, 0% |
+| Nurse of 38, two children, home loan | €2,400 / €14,900 / €51,800, 1% | €0 / €2,800 / €2,800, 3% | €5,300 / €30,100 / €59,700, 1% | €8,700 / €44,900 / €101,700, 1% | €9,900 / €60,400 / €143,100, 1% |
+| Driver of 41, one child, owns | €2,800 / €17,100 / €63,200, 1% | €0 / €2,800 / €2,800, 1% | €8,100 / €36,200 / €71,600, 0% | €10,700 / €53,500 / €124,100, 0% | €15,600 / €73,300 / €180,600, 0% |
+| Lone mother of 36, shop work, rents | -€25,500 / -€12,600 / €13,100, 66% | -€25,500 / -€13,700 / €0, 66% | -€25,500 / -€12,600 / €18,200, 66% | -€25,500 / -€12,600 / €23,900, 65% | -€25,500 / -€12,600 / €31,300, 65% |
+| Teacher of 47, owns | €5,600 / €24,900 / €68,500, 0% | €3,500 / €5,600 / €5,600, 0% | €14,000 / €46,200 / €80,300, 0% | €18,100 / €65,600 / €136,500, 0% | €24,100 / €90,000 / €196,400, 0% |
+| Out of work at 44, owns | €1,900 / €15,600 / €53,300, 1% | €0 / €1,900 / €1,900, 1% | €7,000 / €28,500 / €72,200, 1% | €8,400 / €47,500 / €114,900, 1% | €11,200 / €66,000 / €151,800, 1% |
+| Civil servant of 58, owns | €9,300 / €23,900 / €48,600, 1% | €9,300 / €9,300 / €9,300, 1% | €14,700 / €33,600 / €56,000, 1% | €18,600 / €45,400 / €90,000, 0% | €22,500 / €56,600 / €120,400, 0% |
+| Retired couple of 69, own | €4,300 / €12,800 / €31,300, 0% | €3,700 / €3,700 / €21,100, 0% | €6,400 / €16,900 / €34,500, 0% | €7,100 / €22,300 / €55,500, 0% | €8,100 / €29,800 / €75,400, 0% |
 | Widow of 77, owns, one pension | €790 / €1,900 / €5,700, 0% | €500 / €930 / €930, 0% | €790 / €2,900 / €6,300, 0% | €790 / €4,000 / €9,900, 0% | €1,000 / €5,200 / €14,400, 0% |
-| Office worker of 52, a child of 20 at home, owns | €5,600 / €25,300 / €71,400, 1% | €4,900 / €5,600 / €5,600, 2% | €13,900 / €42,900 / €74,800, 2% | €17,000 / €61,200 / €118,900, 1% | €23,800 / €76,000 / €172,600, 1% |
-| Lone mother of 45, a child of 17, rents | -€21,700 / -€2,900 / €9,500, 55% | -€21,700 / -€3,900 / €0, 56% | -€21,700 / -€2,900 / €11,500, 55% | -€21,700 / -€2,800 / €18,600, 54% | -€21,700 / -€2,800 / €24,100, 54% |
+| Office worker of 52, a child of 20 at home, owns | €5,600 / €24,100 / €70,400, 0% | €4,500 / €5,600 / €5,600, 1% | €13,200 / €42,300 / €74,000, 1% | €16,900 / €61,200 / €119,200, 0% | €26,000 / €76,600 / €172,100, 0% |
+| Lone mother of 45, a child of 17, rents | -€21,400 / -€4,300 / €7,900, 57% | -€21,400 / -€4,400 / €0, 57% | -€21,400 / -€4,100 / €11,800, 56% | -€21,400 / -€4,100 / €17,800, 55% | -€21,400 / -€4,100 / €24,200, 55% |
 
 ## What a child costs by age
 
@@ -401,11 +664,11 @@ Of the lives that reach 2040.
 
 |  | Nobody knows | AI boom | Fractured | Managed |
 | --- | ---: | ---: | ---: | ---: |
-| Have earned a pension abroad | 9.2% | 9.1% | 9.1% | 9.3% |
+| Have earned a pension abroad | 9.2% | 9.1% | 9.1% | 9.2% |
 | Are retired and are paid one | 0.6% | 0.6% | 0.6% | 0.6% |
-| Their partner of 2040 has earned one | 4.7% | 4.6% | 4.6% | 4.8% |
-| A month from abroad, those paid, middle | €320 | €320 | €310 | €330 |
-| Lives that reach 2040 | 7,205 | 7,205 | 7,202 | 7,205 |
+| Their partner of 2040 has earned one | 4.7% | 4.6% | 4.6% | 4.7% |
+| A month from abroad, those paid, middle | €310 | €300 | €300 | €310 |
+| Lives that reach 2040 | 7,183 | 7,184 | 7,183 | 7,184 |
 
 ## The six neighbourhoods
 
@@ -416,26 +679,26 @@ The same 300 people, all of them put in one neighbourhood after another, with th
 |  | Aviației | Obor | Titan | Berceni | Rahova | Drumul Taberei |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | A tenant pays for the flat a month, average | €940 | €580 | €610 | €560 | €530 | €520 |
-| Someone with a loan pays a month, average | €780 | €500 | €470 | €430 | €420 | €450 |
+| Someone with a loan pays a month, average | €780 | €500 | €470 | €430 | €420 | €440 |
 | A two-room flat costs | €192,000 | €116,000 | €108,000 | €98,000 | €94,000 | €101,000 |
 | Trip to work each way, minutes | 31 | 32 | 39 | 41 | 42 | 40 |
 | Free hours a week of those who work, average | 25.6 | 25.5 | 24.3 | 24.0 | 23.8 | 24.1 |
-| Left a month after basic costs, middle | €550 | €610 | €600 | €620 | €630 | €630 |
-| Left a month after basic costs, average | €700 | €790 | €790 | €800 | €800 | €800 |
-| Short of money each month | 18.7% | 15.7% | 15.7% | 15.7% | 15.7% | 15.7% |
+| Left a month after basic costs, middle | €580 | €590 | €590 | €600 | €610 | €600 |
+| Left a month after basic costs, average | €710 | €800 | €800 | €810 | €810 | €810 |
+| Short of money each month | 22.3% | 19.7% | 19.3% | 18.3% | 18.0% | 18.0% |
 
 **2040**
 
 |  | Aviației | Obor | Titan | Berceni | Rahova | Drumul Taberei |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | A tenant pays for the flat a month, average | €1,200 | €750 | €790 | €720 | €690 | €670 |
-| Someone with a loan pays a month, average | €630 | €470 | €440 | €420 | €410 | €430 |
+| Someone with a loan pays a month, average | €620 | €470 | €440 | €410 | €400 | €420 |
 | A two-room flat costs | €247,500 | €149,500 | €139,200 | €126,300 | €121,200 | €130,200 |
 | Trip to work each way, minutes | 29 | 30 | 37 | 39 | 40 | 38 |
-| Free hours a week of those who work, average | 25.7 | 25.5 | 24.3 | 24.0 | 23.8 | 24.2 |
-| Left a month after basic costs, middle | €970 | €1,100 | €1,100 | €1,100 | €1,100 | €1,100 |
-| Left a month after basic costs, average | €1,400 | €1,500 | €1,500 | €1,600 | €1,600 | €1,600 |
-| Short of money each month | 16.2% | 11.7% | 12.0% | 11.3% | 11.0% | 10.8% |
+| Free hours a week of those who work, average | 25.6 | 25.4 | 24.3 | 23.9 | 23.8 | 24.1 |
+| Left a month after basic costs, middle | €980 | €1,100 | €1,100 | €1,100 | €1,100 | €1,100 |
+| Left a month after basic costs, average | €1,400 | €1,600 | €1,600 | €1,600 | €1,600 | €1,600 |
+| Short of money each month | 15.9% | 11.7% | 12.1% | 11.5% | 11.2% | 11.1% |
 
 ## Moving to another neighbourhood
 
@@ -445,34 +708,34 @@ By where they start:
 
 | Move | From Aviației | From Obor | From Titan | From Berceni | From Rahova | From Drumul Taberei |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Move to Aviației | · | 0 / 45 / 55 (9 of 17) | 0 / 37 / 63 (11 of 23) | 0 / 22 / 78 (5 of 12) | 0 / 2 / 98 (3 of 12) | 0 / 79 / 21 (5 of 16) |
-| Move to Titan | 5 / 83 / 12 (9 of 9) | 0 / 98 / 2 (17 of 17) | · | 0 / 51 / 49 (6 of 12) | 0 / 41 / 59 (8 of 12) | 0 / 62 / 38 (13 of 16) |
-| Move to Berceni | 5 / 83 / 12 (9 of 9) | 5 / 93 / 2 (17 of 17) | 5 / 90 / 5 (23 of 23) | · | 0 / 69 / 31 (8 of 12) | 0 / 100 / 0 (13 of 16) |
-| Move to Rahova | 5 / 83 / 12 (9 of 9) | 5 / 93 / 2 (17 of 17) | 14 / 81 / 5 (23 of 23) | 0 / 100 / 0 (10 of 12) | · | 0 / 98 / 2 (15 of 16) |
-| Move to Drumul Taberei | 5 / 83 / 12 (9 of 9) | 5 / 93 / 2 (17 of 17) | 11 / 81 / 8 (23 of 23) | 0 / 87 / 13 (9 of 12) | 0 / 57 / 43 (9 of 12) | · |
-| Move to Obor | 5 / 82 / 13 (9 of 9) | · | 0 / 67 / 33 (18 of 23) | 0 / 50 / 50 (6 of 12) | 0 / 38 / 62 (8 of 12) | 0 / 53 / 47 (13 of 16) |
+| Move to Aviației | · | 0 / 34 / 66 (9 of 17) | 0 / 38 / 62 (8 of 23) | 0 / 18 / 82 (6 of 12) | 0 / 2 / 98 (3 of 12) | 0 / 60 / 40 (5 of 16) |
+| Move to Titan | 2 / 90 / 8 (9 of 9) | 0 / 99 / 1 (16 of 17) | · | 0 / 43 / 57 (7 of 12) | 0 / 43 / 57 (8 of 12) | 0 / 56 / 44 (13 of 16) |
+| Move to Berceni | 2 / 89 / 9 (9 of 9) | 6 / 93 / 1 (16 of 17) | 5 / 90 / 5 (23 of 23) | · | 0 / 68 / 32 (8 of 12) | 0 / 92 / 8 (13 of 16) |
+| Move to Rahova | 2 / 89 / 9 (9 of 9) | 7 / 92 / 1 (16 of 17) | 11 / 84 / 5 (23 of 23) | 0 / 99 / 1 (10 of 12) | · | 0 / 93 / 7 (15 of 16) |
+| Move to Drumul Taberei | 2 / 89 / 9 (9 of 9) | 7 / 92 / 1 (16 of 17) | 11 / 84 / 5 (23 of 23) | 0 / 84 / 16 (9 of 12) | 0 / 57 / 43 (9 of 12) | · |
+| Move to Obor | 2 / 89 / 9 (9 of 9) | · | 0 / 68 / 32 (18 of 23) | 0 / 42 / 58 (7 of 12) | 0 / 29 / 71 (7 of 12) | 0 / 50 / 50 (13 of 16) |
 
 By renting or owning (nobody who lives with their parents can move):
 
 | Move | Rents | Owns without a loan | Pays a loan |
 | --- | ---: | ---: | ---: |
-| Move to Aviației | 0 / 46 / 54 (9 of 15) | 0 / 39 / 61 (18 of 55) | 0 / 34 / 66 (6 of 10) |
-| Move to Titan | 0 / 99 / 1 (8 of 12) | 1 / 66 / 33 (40 of 48) | 0 / 81 / 19 (5 of 6) |
-| Move to Berceni | 1 / 99 / 0 (10 of 13) | 1 / 89 / 10 (53 of 57) | 25 / 75 / 0 (7 of 7) |
-| Move to Rahova | 13 / 87 / 0 (11 of 12) | 1 / 93 / 6 (53 of 55) | 27 / 73 / 0 (10 of 10) |
-| Move to Drumul Taberei | 13 / 87 / 0 (12 of 13) | 1 / 84 / 15 (46 of 51) | 19 / 63 / 18 (9 of 9) |
-| Move to Obor | 0 / 99 / 1 (6 of 10) | 1 / 54 / 45 (42 of 54) | 0 / 65 / 35 (6 of 8) |
+| Move to Aviației | 0 / 31 / 69 (7 of 15) | 0 / 32 / 68 (19 of 54) | 0 / 40 / 60 (5 of 11) |
+| Move to Titan | 0 / 89 / 11 (8 of 12) | 0 / 70 / 30 (38 of 47) | 0 / 58 / 42 (7 of 7) |
+| Move to Berceni | 2 / 98 / 0 (10 of 13) | 0 / 93 / 7 (51 of 56) | 23 / 52 / 25 (8 of 8) |
+| Move to Rahova | 16 / 84 / 0 (11 of 12) | 0 / 97 / 3 (51 of 54) | 17 / 66 / 17 (11 of 11) |
+| Move to Drumul Taberei | 16 / 84 / 0 (12 of 13) | 0 / 88 / 12 (45 of 51) | 20 / 58 / 22 (9 of 9) |
+| Move to Obor | 1 / 91 / 8 (6 of 10) | 0 / 55 / 45 (39 of 53) | 0 / 55 / 45 (9 of 9) |
 
 ## Money
 
 |  | 2026 | Nobody knows, 2040 | AI boom, 2040 | Fractured, 2040 | Managed, 2040 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Income of the household a month, middle | €1,500 | €2,200 | €2,400 | €1,700 | €2,200 |
-| Left each month after basic costs, middle | €600 | €1,100 | €1,400 | €710 | €1,200 |
-| Savings, middle | €700 | €9,500 | €11,200 | €6,800 | €10,100 |
-| Savings, average | €2,500 | €19,800 | €22,900 | €15,300 | €20,700 |
-| Owe money (home loans not counted) | 0% | 7% | 6% | 10% | 6% |
-| Average pay, change since 2026 |  | +54% | +81% | +21% | +58% |
+| Income of the household a month, middle | €1,400 | €2,200 | €2,500 | €1,800 | €2,300 |
+| Left each month after basic costs, middle | €590 | €1,100 | €1,400 | €720 | €1,200 |
+| Savings, middle | €700 | €9,600 | €11,400 | €7,000 | €10,300 |
+| Savings, average | €3,000 | €20,200 | €23,300 | €15,800 | €21,100 |
+| Owe money (home loans not counted) | 0% | 8% | 7% | 11% | 7% |
+| Average pay, change since 2026 |  | +51% | +77% | +18% | +54% |
 | Output per person in the city, change |  | +41% | +62% | +15% | +44% |
 | Pension of people already retired, change |  | +21% | +34% | +2% | +21% |
 | Died before the end of 2040 |  | 20% | 20% | 20% | 20% |
@@ -482,22 +745,22 @@ Known (Eurostat 2025), none of it the same measure: 23% of people in Romania liv
 
 |  | 2026 | Nobody knows, 2040 | AI boom, 2040 | Fractured, 2040 | Managed, 2040 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Everyone | 16% (300) | 12% (240) | 10% (240) | 17% (240) | 10% (240) |
-| Working | 11% (191) | 5% (154) | 4% (154) | 8% (153) | 4% (156) |
-| Out of work | 50% (6) | 58% (6) | 55% (6) | 63% (6) | 55% (4) |
+| Everyone | 18% (300) | 12% (239) | 9% (239) | 17% (239) | 10% (239) |
+| Working | 14% (191) | 7% (153) | 5% (153) | 10% (152) | 5% (155) |
+| Out of work | 60% (6) | 64% (6) | 59% (6) | 65% (7) | 65% (4) |
 | Studying | 33% (18) | – | – | – | – |
-| Retired, alone | 37% (46) | 31% (47) | 26% (47) | 45% (47) | 30% (47) |
-| Retired, with a partner | 0% (39) | 6% (33) | 4% (33) | 15% (33) | 6% (33) |
-| Rents | 31% (49) | 21% (55) | 18% (55) | 29% (55) | 19% (54) |
-| Pays a home loan | 14% (28) | 4% (34) | 2% (33) | 8% (33) | 2% (34) |
-| Owns without a loan | 15% (193) | 9% (128) | 7% (128) | 16% (128) | 8% (128) |
-| With parents, or in the home that was theirs | 0% (30) | 3% (7) | 3% (6) | 3% (7) | 2% (6) |
-| Alone with children under 19 | 58% (12) | 23% (4) | 17% (4) | 32% (4) | 20% (4) |
-| With a child who studies | 20% (6) | 8% (12) | 5% (12) | 12% (12) | 6% (12) |
-| Alone, with a child who studies | 65% (1) | 19% (2) | 12% (2) | 27% (2) | 15% (2) |
-| Abroad | – | 16% (18) | 16% (18) | 19% (18) | 15% (18) |
+| Retired, alone | 39% (46) | 27% (47) | 22% (47) | 39% (47) | 25% (47) |
+| Retired, with a partner | 1% (39) | 6% (34) | 4% (34) | 11% (34) | 4% (34) |
+| Rents | 45% (49) | 26% (54) | 21% (55) | 33% (54) | 22% (54) |
+| Pays a home loan | 10% (29) | 5% (33) | 3% (33) | 9% (33) | 3% (34) |
+| Owns without a loan | 16% (192) | 8% (128) | 6% (128) | 13% (128) | 6% (128) |
+| With parents, or in the home that was theirs | 0% (30) | 3% (6) | 3% (6) | 3% (7) | 2% (5) |
+| Alone with children under 19 | 42% (12) | 24% (4) | 22% (4) | 33% (4) | 22% (4) |
+| With a child who studies | 14% (7) | 12% (11) | 10% (11) | 19% (11) | 10% (11) |
+| Alone, with a child who studies | 0% (1) | 10% (2) | 8% (2) | 33% (2) | 10% (2) |
+| Abroad | – | 16% (18) | 16% (18) | 20% (18) | 16% (18) |
 
-Live on less than the basic costs in 2040: Nobody knows 7%, AI boom 6%, Fractured 11%, Managed 6%. In at least one year: 21%, 19%, 25%, 19%.
+Live on less than the basic costs in 2040: Nobody knows 8%, AI boom 6%, Fractured 12%, Managed 7%. In at least one year: 22%, 21%, 25%, 21%.
 
 ## Actions
 
@@ -505,65 +768,69 @@ Each action is tried in 2026 by every third person for whom it is possible (ever
 
 | Action | People | Nobody knows | AI boom | Fractured | Managed | More lives helped than hurt for |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Evening for family | 100 | 2 / 98 / 0 | 1 / 99 / 0 | 1 / 99 / 0 | 1 / 99 / 0 | 28% |
+| Evening for family | 100 | 2 / 98 / 0 | 1 / 99 / 0 | 1 / 99 / 0 | 1 / 99 / 0 | 26% |
 | Club | 100 | 2 / 98 / 0 | 2 / 98 / 0 | 2 / 98 / 0 | 2 / 98 / 0 | 30% |
 | Exercise | 87 | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 100 / 0 | 9% |
 | Health check | 93 | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 100 / 0 | 0% |
-| Budget | 100 | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 100 / 0 | 16% |
-| Hobby course | 91 | 1 / 99 / 0 | 1 / 99 / 0 | 1 / 99 / 0 | 1 / 99 / 0 | 18% |
-| Evening course | 58 | 3 / 96 / 1 | 3 / 96 / 1 | 2 / 97 / 1 | 3 / 96 / 1 | 44% |
-| Safer kind of work | 63 | 1 / 97 / 2 | 2 / 97 / 1 | 1 / 98 / 1 | 1 / 98 / 1 | 24% |
-| Better-paid job | 66 | 2 / 97 / 1 | 2 / 96 / 2 | 2 / 97 / 1 | 2 / 97 / 1 | 29% |
-| Four-day week | 66 | 10 / 81 / 9 | 10 / 81 / 9 | 10 / 81 / 9 | 10 / 81 / 9 | 29% |
-| Work from home | 31 | 4 / 96 / 0 | 2 / 98 / 0 | 2 / 98 / 0 | 2 / 98 / 0 | 18% |
-| Cheaper flat | 13 | 32 / 68 / 0 | 49 / 51 / 0 | 47 / 53 / 0 | 48 / 52 / 0 | 53% |
-| Try for a child | 27 | 0 / 79 / 21 | 0 / 74 / 26 | 0 / 74 / 26 | 0 / 75 / 25 | 0% |
-| Side business | 61 | 9 / 75 / 16 | 9 / 73 / 18 | 9 / 73 / 18 | 9 / 73 / 18 | 31% |
-| Move abroad | 73 | 10 / 62 / 28 | 11 / 62 / 27 | 14 / 62 / 24 | 12 / 63 / 25 | 26% |
-| Move to Aviației | 33 | 0 / 40 / 60 | 0 / 41 / 59 | 0 / 41 / 59 | 0 / 41 / 59 | 0% |
-| Move to Titan | 53 | 1 / 72 / 27 | 2 / 81 / 17 | 2 / 78 / 20 | 2 / 78 / 20 | 6% |
-| Move to Berceni | 70 | 3 / 90 / 7 | 6 / 90 / 4 | 6 / 90 / 4 | 6 / 90 / 4 | 13% |
-| Move to Rahova | 74 | 6 / 90 / 4 | 10 / 88 / 2 | 9 / 89 / 2 | 10 / 88 / 2 | 18% |
-| Move to Drumul Taberei | 67 | 6 / 82 / 12 | 12 / 80 / 8 | 9 / 81 / 10 | 10 / 82 / 8 | 15% |
-| Sell and rent | 74 | 0 / 43 / 57 | 0 / 47 / 53 | 0 / 48 / 52 | 0 / 47 / 53 | 3% |
-| Move to Obor | 54 | 1 / 60 / 39 | 2 / 67 / 31 | 2 / 67 / 31 | 2 / 67 / 31 | 12% |
-| Insulate the flat | 62 | 0 / 99 / 1 | 0 / 99 / 1 | 0 / 99 / 1 | 0 / 99 / 1 | 0% |
-| Move out of the parents' home | 5 | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 100 / 0 | 0% |
-| Buy a flat | 1 | 41 / 59 / 0 | 50 / 50 / 0 | 32 / 68 / 0 | 42 / 58 / 0 | 100% |
-| Come back | 73 | 18 / 63 / 19 | 18 / 63 / 19 | 13 / 62 / 25 | 16 / 64 / 20 | 26% |
+| Budget | 100 | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 100 / 0 | 17% |
+| Hobby course | 91 | 1 / 99 / 0 | 1 / 99 / 0 | 1 / 99 / 0 | 1 / 99 / 0 | 17% |
+| Evening course | 57 | 3 / 96 / 1 | 4 / 95 / 1 | 3 / 96 / 1 | 3 / 96 / 1 | 42% |
+| Safer kind of work | 65 | 1 / 97 / 2 | 2 / 96 / 2 | 1 / 97 / 2 | 1 / 97 / 2 | 22% |
+| Better-paid job | 66 | 2 / 97 / 1 | 2 / 96 / 2 | 2 / 96 / 2 | 2 / 96 / 2 | 28% |
+| Four-day week | 66 | 10 / 80 / 10 | 10 / 81 / 9 | 10 / 81 / 9 | 10 / 81 / 9 | 32% |
+| Work from home | 25 | 5 / 95 / 0 | 3 / 97 / 0 | 5 / 95 / 0 | 3 / 97 / 0 | 29% |
+| Cheaper flat | 13 | 38 / 62 / 0 | 51 / 49 / 0 | 50 / 50 / 0 | 51 / 49 / 0 | 56% |
+| Try for a child | 27 | 0 / 79 / 21 | 0 / 75 / 25 | 0 / 74 / 26 | 0 / 75 / 25 | 0% |
+| Side business | 63 | 9 / 75 / 16 | 8 / 75 / 17 | 8 / 75 / 17 | 8 / 75 / 17 | 29% |
+| Move abroad | 72 | 12 / 58 / 30 | 13 / 56 / 31 | 17 / 57 / 26 | 15 / 57 / 28 | 24% |
+| Marry | 4 | 3 / 97 / 0 | 4 / 95 / 1 | 4 / 95 / 1 | 4 / 95 / 1 | 50% |
+| Separate | 57 | 6 / 46 / 48 | 10 / 48 / 42 | 9 / 49 / 42 | 10 / 48 / 42 | 13% |
+| Move to Aviației | 31 | 0 / 33 / 67 | 0 / 31 / 69 | 0 / 32 / 68 | 0 / 32 / 68 | 0% |
+| Move to Titan | 53 | 0 / 71 / 29 | 1 / 78 / 21 | 0 / 76 / 24 | 0 / 76 / 24 | 3% |
+| Move to Berceni | 69 | 3 / 89 / 8 | 6 / 90 / 4 | 5 / 91 / 4 | 6 / 90 / 4 | 13% |
+| Move to Rahova | 73 | 5 / 91 / 4 | 11 / 87 / 2 | 9 / 89 / 2 | 10 / 88 / 2 | 16% |
+| Move to Drumul Taberei | 66 | 6 / 83 / 11 | 12 / 80 / 8 | 10 / 80 / 10 | 11 / 82 / 7 | 14% |
+| Sell and rent | 74 | 0 / 43 / 57 | 0 / 47 / 53 | 0 / 47 / 53 | 0 / 47 / 53 | 3% |
+| Move to Obor | 54 | 0 / 59 / 41 | 1 / 63 / 36 | 1 / 63 / 36 | 1 / 63 / 36 | 12% |
+| Insulate the flat | 62 | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 100 / 0 | 0% |
+| Move out of the parents' home | 4 | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 100 / 0 | 0% |
+| Buy a flat | 1 | 40 / 60 / 0 | 46 / 54 / 0 | 31 / 69 / 0 | 41 / 59 / 0 | 100% |
+| Come back | 72 | 20 / 60 / 20 | 23 / 57 / 20 | 16 / 57 / 27 | 21 / 58 / 21 | 27% |
 
-For how many of the 100 people who tried does the best action help more lives than it hurts, drawn worlds: by at least 1 in 100 for 88%, by at least 5 in 100 for 68%, by at least 10 in 100 for 45%, by at least 20 in 100 for 35%.
+For how many of the 100 people who tried does the best action help more lives than it hurts, drawn worlds: by at least 1 in 100 for 85%, by at least 5 in 100 for 66%, by at least 10 in 100 for 46%, by at least 20 in 100 for 36%.
 
 What drives it, in drawn worlds: of 100 lives, how many come closer (+) to each of the nine things and how many end further away (-), whoever picked it. Savings and home: average difference in 2040 in savings and what the home is worth together, less what is owed on it.
 
 | Action | What moves | Savings and home |
 | --- | --- | --- |
 | Evening for family | family +4 | €0 |
-| Club | friends +6 | €0 |
+| Club | friends +7 | €0 |
 | Exercise | nothing in 1 life of 100 | €0 |
 | Health check | nothing in 1 life of 100 | -€30 |
-| Budget | nothing in 1 life of 100 | €110 |
-| Hobby course | learning +2 | -€50 |
-| Evening course | money +7 -2 | €120 |
-| Safer kind of work | money +3 -4 | -€130 |
-| Better-paid job | money +4 -2, free time +1 -2 | €60 |
-| Four-day week | free time +38, money -35 | -€1,900 |
+| Budget | nothing in 1 life of 100 | €120 |
+| Hobby course | learning +2 | -€70 |
+| Evening course | money +7 -3, free time -1 | €110 |
+| Safer kind of work | money +3 -4 | -€110 |
+| Better-paid job | money +4 -3, free time +1 -2 | €100 |
+| Four-day week | free time +38, money -36 | -€2,000 |
 | Work from home | free time +15 | €0 |
-| Cheaper flat | money +79 | €3,000 |
-| Try for a child | money -41, free time -19 | -€2,300 |
-| Side business | free time -52, money +29 -1 | €1,500 |
-| Move abroad | money +32 -57, work +2 -39, a home of my own -5, free time +3 | -€8,600 |
-| Move to Aviației | money -99, a home of my own -75 | €41,000 |
-| Move to Titan | money +3 -50, a home of my own +3 -29 | -€7,300 |
-| Move to Berceni | money +5 -17, a home of my own +3 -4 | -€12,800 |
-| Move to Rahova | money +12 -9, a home of my own +4 -3 | -€15,300 |
-| Move to Drumul Taberei | money +10 -19, a home of my own +4 -12 | -€11,900 |
-| Sell and rent | a home of my own -98, money -97 | -€78,900 |
-| Move to Obor | money +4 -70, a home of my own +3 -50 | -€150 |
-| Insulate the flat | money -3 | -€120 |
-| Move out of the parents' home | money -70, a home of my own -6 | -€5,900 |
-| Buy a flat | a home of my own +41, money +16 -2 | €4,700 |
-| Come back | money +47 -39, work +11 -35, free time -2, a home of my own +2 | €2,200 |
+| Cheaper flat | money +79, a home of my own +2 | €3,000 |
+| Try for a child | money -40, free time -19 | -€2,300 |
+| Side business | free time -52, money +29 -2 | €1,500 |
+| Move abroad | money +32 -57, work +2 -39, a home of my own -5, free time +3 | -€8,300 |
+| Marry | money +4 -4, a home of my own +4 | €4,200 |
+| Separate | money +12 -83, a home of my own +1 -75, free time +17, family -5 | -€85,400 |
+| Move to Aviației | money -99, a home of my own -80 | €44,200 |
+| Move to Titan | money +2 -49, a home of my own +2 -30 | -€7,700 |
+| Move to Berceni | money +5 -15, a home of my own +2 -6 | -€13,200 |
+| Move to Rahova | money +11 -7, a home of my own +4 -4 | -€15,700 |
+| Move to Drumul Taberei | money +11 -17, a home of my own +4 -11 | -€12,100 |
+| Sell and rent | a home of my own -98, money -97 | -€79,400 |
+| Move to Obor | money +4 -69, a home of my own +2 -52 | -€1,400 |
+| Insulate the flat | money -3 | -€150 |
+| Move out of the parents' home | money -68, a home of my own -8 | -€6,600 |
+| Buy a flat | a home of my own +40, money +13 -1 | €3,700 |
+| Come back | money +48 -39, work +11 -35, free time -2, a home of my own +2 | €1,500 |
 
 By age, drawn worlds:
 
@@ -574,27 +841,29 @@ By age, drawn worlds:
 | Exercise | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 100 / 0 |
 | Health check | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 100 / 0 |
 | Budget | 1 / 99 / 0 | 0 / 100 / 0 | 0 / 100 / 0 |
-| Hobby course | 0 / 100 / 0 | 0 / 100 / 0 | 4 / 96 / 0 |
-| Evening course | 3 / 96 / 1 | 2 / 97 / 1 | – |
+| Hobby course | 0 / 100 / 0 | 0 / 100 / 0 | 5 / 95 / 0 |
+| Evening course | 4 / 95 / 1 | 2 / 97 / 1 | – |
 | Safer kind of work | 2 / 96 / 2 | 1 / 98 / 1 | – |
-| Better-paid job | 2 / 97 / 1 | 1 / 98 / 1 | – |
-| Four-day week | 6 / 82 / 12 | 13 / 80 / 7 | – |
-| Work from home | 4 / 96 / 0 | 4 / 96 / 0 | – |
-| Cheaper flat | 41 / 59 / 0 | 30 / 70 / 0 | 0 / 100 / 0 |
+| Better-paid job | 2 / 96 / 2 | 1 / 98 / 1 | – |
+| Four-day week | 6 / 81 / 13 | 13 / 80 / 7 | – |
+| Work from home | 6 / 94 / 0 | 4 / 96 / 0 | – |
+| Cheaper flat | 50 / 50 / 0 | 31 / 69 / 0 | 0 / 100 / 0 |
 | Try for a child | 0 / 77 / 23 | 0 / 82 / 18 | – |
-| Side business | 11 / 76 / 13 | 7 / 74 / 19 | – |
-| Move abroad | 17 / 55 / 28 | 9 / 62 / 29 | 0 / 78 / 22 |
-| Move to Aviației | 0 / 47 / 53 | 0 / 36 / 64 | – |
-| Move to Titan | 0 / 74 / 26 | 1 / 71 / 28 | 0 / 78 / 22 |
-| Move to Berceni | 4 / 94 / 2 | 4 / 86 / 10 | 0 / 92 / 8 |
-| Move to Rahova | 7 / 91 / 2 | 9 / 87 / 4 | 0 / 94 / 6 |
-| Move to Drumul Taberei | 9 / 89 / 2 | 6 / 76 / 18 | 0 / 89 / 11 |
-| Sell and rent | 0 / 23 / 77 | 0 / 39 / 61 | 0 / 64 / 36 |
-| Move to Obor | 0 / 55 / 45 | 1 / 60 / 39 | 0 / 75 / 25 |
-| Insulate the flat | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 97 / 3 |
-| Move out of the parents' home | 0 / 100 / 0 | 0 / 99 / 1 | – |
-| Buy a flat | – | 41 / 59 / 0 | – |
-| Come back | 20 / 54 / 26 | 16 / 63 / 21 | 22 / 78 / 0 |
+| Side business | 12 / 77 / 11 | 7 / 74 / 19 | – |
+| Move abroad | 23 / 46 / 31 | 10 / 60 / 30 | 0 / 73 / 27 |
+| Marry | 4 / 96 / 0 | 0 / 100 / 0 | – |
+| Separate | 13 / 45 / 42 | 5 / 40 / 55 | 0 / 65 / 35 |
+| Move to Aviației | 0 / 27 / 73 | 0 / 34 / 66 | 0 / 100 / 0 |
+| Move to Titan | 0 / 68 / 32 | 0 / 71 / 29 | 0 / 81 / 19 |
+| Move to Berceni | 5 / 88 / 7 | 3 / 87 / 10 | 0 / 95 / 5 |
+| Move to Rahova | 9 / 85 / 6 | 6 / 90 / 4 | 0 / 97 / 3 |
+| Move to Drumul Taberei | 12 / 86 / 2 | 6 / 78 / 16 | 0 / 91 / 9 |
+| Sell and rent | 0 / 23 / 77 | 0 / 39 / 61 | 0 / 63 / 37 |
+| Move to Obor | 0 / 52 / 48 | 0 / 60 / 40 | 0 / 76 / 24 |
+| Insulate the flat | 0 / 100 / 0 | 0 / 100 / 0 | 0 / 99 / 1 |
+| Move out of the parents' home | 0 / 100 / 0 | 0 / 100 / 0 | – |
+| Buy a flat | – | 40 / 60 / 0 | – |
+| Come back | 23 / 45 / 32 | 18 / 63 / 19 | 26 / 74 / 0 |
 
 ## Care for a parent
 
@@ -602,8 +871,8 @@ Helping a parent every week, or paying for daily help, tried in 2026 by 102 peop
 
 | Choice | Possible for | Nobody knows | AI boom | Fractured | Managed | What moves, drawn worlds | Savings and home |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Help a parent | 102 | 0 / 79 / 21 | 0 / 79 / 21 | 0 / 79 / 21 | 0 / 79 / 21 | free time -56, work -3, money -3 | -€310 |
-| Pay for a parent's help | 83 | 0 / 89 / 11 | 0 / 88 / 12 | 0 / 89 / 11 | 0 / 88 / 12 | money +1 -40 | -€3,000 |
+| Help a parent | 102 | 0 / 79 / 21 | 0 / 79 / 21 | 0 / 79 / 21 | 0 / 79 / 21 | free time -56, work -3, money -3 | -€320 |
+| Pay for a parent's help | 77 | 0 / 86 / 14 | 0 / 86 / 14 | 0 / 87 / 13 | 0 / 86 / 14 | money +1 -45 | -€3,600 |
 
 ## Typical people
 
@@ -611,66 +880,66 @@ Of 100 lives: how many reach 2040, and what is left each month then (one in ten 
 
 |  | Nobody knows | AI boom | Fractured | Managed |
 | --- | ---: | ---: | ---: | ---: |
-| Student of 20, with parents | 100: €110 / €1,200 / €3,100 | 100: €160 / €1,400 / €3,300 | 100: €10 / €980 / €2,200 | 100: €170 / €1,300 / €3,100 |
-| Shop worker of 24, rents | 99: -€290 / €620 / €2,300 | 99: -€210 / €760 / €2,800 | 99: -€390 / €330 / €1,800 | 99: -€50 / €690 / €2,300 |
-| Office worker of 29, rents alone | 99: -€180 / €870 / €2,800 | 99: -€110 / €1,000 / €3,400 | 99: -€300 / €620 / €2,000 | 99: €50 / €1,000 / €2,800 |
-| IT couple of 33, rents | 98: €820 / €3,000 / €5,100 | 98: €1,200 / €3,900 / €5,600 | 98: €580 / €2,200 / €3,300 | 98: €1,400 / €3,300 / €4,700 |
-| Nurse of 38, two children, home loan | 99: €130 / €1,700 / €3,000 | 99: €270 / €2,400 / €3,300 | 99: -€170 / €1,100 / €1,700 | 99: €170 / €1,900 / €2,700 |
-| Driver of 41, one child, owns | 93: €420 / €2,100 / €3,100 | 93: €800 / €2,800 / €3,500 | 93: €310 / €1,600 / €2,100 | 93: €730 / €2,300 / €3,000 |
-| Lone mother of 36, shop work, rents | 99: -€580 / €190 / €2,100 | 99: -€520 / €310 / €2,300 | 99: -€680 / -€50 / €1,200 | 99: -€440 / €250 / €2,000 |
-| Teacher of 47, owns | 96: €580 / €2,100 / €3,400 | 96: €880 / €2,900 / €3,700 | 96: €340 / €1,600 / €2,200 | 96: €760 / €2,400 / €3,200 |
-| Out of work at 44, owns | 89: €280 / €1,900 / €3,400 | 89: €680 / €2,400 / €4,100 | 89: €180 / €1,300 / €2,600 | 89: €580 / €2,100 / €3,400 |
-| Civil servant of 58, owns | 71: €70 / €550 / €1,000 | 71: €90 / €770 / €1,100 | 71: -€230 / €290 / €440 | 71: -€10 / €620 / €860 |
-| Retired couple of 69, own | 43: -€250 / €480 / €940 | 43: -€270 / €600 / €1,200 | 43: -€320 / €250 / €600 | 43: -€240 / €490 / €970 |
-| Widow of 77, owns, one pension | 32: €20 / €180 / €350 | 32: €150 / €200 / €430 | 32: -€30 / €10 / €100 | 32: €100 / €140 / €320 |
-| Office worker of 52, a child of 20 at home, owns | 91: -€120 / €780 / €1,300 | 91: €70 / €1,100 / €1,500 | 91: -€170 / €520 / €760 | 91: €20 / €930 / €1,300 |
-| Lone mother of 45, a child of 17, rents | 96: -€630 / €230 / €1,400 | 96: -€650 / €350 / €1,700 | 96: -€670 / €10 / €880 | 96: -€560 / €280 / €1,500 |
+| Student of 20, with parents | 100: €110 / €1,200 / €3,100 | 100: €160 / €1,500 / €3,300 | 100: €10 / €980 / €2,200 | 100: €170 / €1,400 / €3,100 |
+| Shop worker of 24, rents | 99: -€250 / €620 / €2,300 | 99: -€210 / €750 / €2,700 | 99: -€390 / €310 / €1,800 | 99: -€50 / €690 / €2,400 |
+| Office worker of 29, rents alone | 99: -€180 / €860 / €2,800 | 99: -€100 / €1,000 / €3,400 | 99: -€250 / €620 / €2,000 | 99: €70 / €1,000 / €2,800 |
+| IT couple of 33, rents | 97: €870 / €3,000 / €5,100 | 97: €1,200 / €3,900 / €5,600 | 97: €580 / €2,200 / €3,300 | 97: €1,300 / €3,300 / €4,700 |
+| Nurse of 38, two children, home loan | 99: €160 / €1,700 / €3,000 | 99: €290 / €2,500 / €3,300 | 99: -€150 / €1,100 / €1,800 | 99: €210 / €1,900 / €2,700 |
+| Driver of 41, one child, owns | 93: €550 / €2,100 / €3,300 | 93: €820 / €2,800 / €3,500 | 93: €310 / €1,600 / €2,200 | 93: €820 / €2,300 / €3,000 |
+| Lone mother of 36, shop work, rents | 99: -€560 / €180 / €2,100 | 99: -€520 / €310 / €2,400 | 99: -€650 / -€80 / €1,200 | 99: -€430 / €210 / €2,000 |
+| Teacher of 47, owns | 96: €740 / €2,100 / €3,500 | 96: €950 / €2,900 / €3,700 | 96: €370 / €1,600 / €2,200 | 96: €900 / €2,400 / €3,100 |
+| Out of work at 44, owns | 90: €300 / €1,900 / €3,500 | 90: €610 / €2,400 / €4,200 | 90: €180 / €1,300 / €2,600 | 90: €550 / €2,100 / €3,600 |
+| Civil servant of 58, owns | 69: €70 / €570 / €1,000 | 69: €310 / €790 / €1,100 | 69: -€220 / €290 / €450 | 69: €130 / €630 / €860 |
+| Retired couple of 69, own | 44: -€250 / €480 / €940 | 44: -€230 / €600 / €1,200 | 44: -€310 / €250 / €590 | 44: -€220 / €490 / €970 |
+| Widow of 77, owns, one pension | 32: €20 / €180 / €350 | 32: €150 / €200 / €430 | 31: -€30 / €10 / €100 | 32: €100 / €140 / €320 |
+| Office worker of 52, a child of 20 at home, owns | 91: -€80 / €790 / €1,400 | 91: €150 / €1,100 / €1,500 | 90: -€140 / €520 / €760 | 91: €80 / €940 / €1,200 |
+| Lone mother of 45, a child of 17, rents | 96: -€650 / €230 / €1,400 | 96: -€650 / €350 / €1,800 | 96: -€660 / €10 / €880 | 96: -€560 / €280 / €1,500 |
 
 Their actions in drawn worlds (helped / little / hurt), where at least 5 lives in 100 change:
 
 |  | Actions |
 | --- | --- |
 | Student of 20, with parents | Club 4 / 94 / 2 |
-| Shop worker of 24, rents | Better-paid job 6 / 92 / 2; Four-day week 0 / 74 / 26; Cheaper flat 89 / 11 / 0; Club 4 / 94 / 2; Move to Rahova 45 / 55 / 0; Move to Drumul Taberei 77 / 23 / 0 |
-| Office worker of 29, rents alone | Evening course 9 / 89 / 2; Better-paid job 7 / 90 / 3; Four-day week 0 / 70 / 30; Cheaper flat 89 / 11 / 0; Side business 26 / 73 / 1; Move abroad 51 / 28 / 21; Move to Rahova 42 / 58 / 0; Move to Drumul Taberei 71 / 29 / 0 |
-| IT couple of 33, rents | Better-paid job 1 / 95 / 4; Four-day week 30 / 70 / 0; Work from home 14 / 86 / 0; Buy a flat 33 / 67 / 0; Try for a child 0 / 85 / 15; Evening for family 4 / 95 / 1; Side business 0 / 53 / 47; Move abroad 1 / 25 / 74; Move to Aviației 0 / 19 / 81; Move to Obor 0 / 55 / 45; Move to Berceni 16 / 84 / 0; Move to Rahova 16 / 84 / 0; Move to Drumul Taberei 11 / 89 / 0 |
-| Nurse of 38, two children, home loan | Four-day week 33 / 67 / 0; Try for a child 0 / 55 / 45; Evening for family 4 / 95 / 1; Side business 0 / 53 / 47 |
-| Driver of 41, one child, owns | Evening course 9 / 87 / 4; Safer kind of work 2 / 95 / 3; Better-paid job 7 / 90 / 3; Four-day week 0 / 70 / 30; Sell and rent 0 / 1 / 99; Try for a child 0 / 60 / 40; Evening for family 4 / 95 / 1; Side business 27 / 72 / 1; Move abroad 41 / 29 / 30; Move to Aviației 0 / 1 / 99; Move to Obor 0 / 1 / 99 |
+| Shop worker of 24, rents | Better-paid job 6 / 92 / 2; Four-day week 0 / 74 / 26; Cheaper flat 89 / 11 / 0; Club 4 / 94 / 2; Move to Rahova 43 / 57 / 0; Move to Drumul Taberei 76 / 24 / 0 |
+| Office worker of 29, rents alone | Evening course 9 / 89 / 2; Better-paid job 7 / 90 / 3; Four-day week 0 / 70 / 30; Cheaper flat 88 / 12 / 0; Side business 26 / 73 / 1; Move abroad 51 / 28 / 21; Move to Rahova 41 / 59 / 0; Move to Drumul Taberei 70 / 30 / 0 |
+| IT couple of 33, rents | Better-paid job 1 / 95 / 4; Four-day week 30 / 70 / 0; Work from home 14 / 86 / 0; Buy a flat 34 / 66 / 0; Try for a child 1 / 85 / 14; Evening for family 4 / 95 / 1; Side business 0 / 53 / 47; Move abroad 1 / 28 / 71; Separate 17 / 57 / 26; Move to Aviației 0 / 22 / 78; Move to Obor 0 / 58 / 42; Move to Berceni 12 / 88 / 0; Move to Rahova 15 / 85 / 0; Move to Drumul Taberei 8 / 92 / 0 |
+| Nurse of 38, two children, home loan | Four-day week 33 / 67 / 0; Try for a child 0 / 55 / 45; Evening for family 4 / 95 / 1; Side business 0 / 53 / 47; Separate 13 / 86 / 1 |
+| Driver of 41, one child, owns | Evening course 9 / 87 / 4; Safer kind of work 2 / 95 / 3; Better-paid job 7 / 90 / 3; Four-day week 0 / 70 / 30; Sell and rent 0 / 1 / 99; Try for a child 0 / 59 / 41; Evening for family 4 / 95 / 1; Side business 27 / 72 / 1; Move abroad 41 / 29 / 30; Separate 4 / 5 / 91; Move to Aviației 0 / 1 / 99; Move to Obor 0 / 1 / 99 |
 | Lone mother of 36, shop work, rents | Better-paid job 7 / 91 / 2; Four-day week 0 / 73 / 27; Cheaper flat 93 / 7 / 0; Evening for family 4 / 95 / 1; Move to Rahova 88 / 12 / 0; Move to Drumul Taberei 92 / 8 / 0 |
-| Teacher of 47, owns | Four-day week 31 / 69 / 0; Work from home 17 / 83 / 0; Side business 0 / 52 / 48; Move abroad 6 / 93 / 1 |
-| Out of work at 44, owns | Sell and rent 0 / 5 / 95; Try for a child 0 / 74 / 26; Side business 28 / 71 / 1; Move to Obor 0 / 8 / 92; Move to Berceni 0 / 95 / 5; Move to Rahova 0 / 95 / 5; Move to Drumul Taberei 1 / 94 / 5 |
-| Civil servant of 58, owns | Evening course 7 / 88 / 5; Safer kind of work 1 / 95 / 4; Better-paid job 6 / 90 / 4; Sell and rent 0 / 3 / 97; Side business 3 / 70 / 27; Move abroad 59 / 9 / 32; Move to Obor 0 / 76 / 24; Move to Berceni 1 / 87 / 12; Move to Rahova 2 / 86 / 12; Move to Drumul Taberei 0 / 88 / 12 |
+| Teacher of 47, owns | Four-day week 31 / 69 / 0; Work from home 17 / 83 / 0; Side business 0 / 52 / 48; Move abroad 5 / 94 / 1 |
+| Out of work at 44, owns | Sell and rent 0 / 4 / 96; Try for a child 0 / 73 / 27; Side business 28 / 71 / 1; Separate 3 / 4 / 93; Move to Obor 0 / 5 / 95; Move to Berceni 0 / 95 / 5; Move to Rahova 0 / 95 / 5; Move to Drumul Taberei 0 / 95 / 5 |
+| Civil servant of 58, owns | Evening course 7 / 89 / 4; Safer kind of work 1 / 95 / 4; Better-paid job 6 / 90 / 4; Sell and rent 0 / 2 / 98; Side business 3 / 70 / 27; Move abroad 58 / 10 / 32; Separate 0 / 9 / 91; Move to Obor 0 / 79 / 21; Move to Berceni 0 / 90 / 10; Move to Rahova 0 / 90 / 10; Move to Drumul Taberei 0 / 90 / 10 |
 | Retired couple of 69, own | Evening for family 7 / 92 / 1; Club 9 / 89 / 2 |
-| Widow of 77, owns, one pension | Sell and rent 0 / 4 / 96; Move to Berceni 0 / 73 / 27; Move to Rahova 0 / 73 / 27; Move to Drumul Taberei 0 / 73 / 27 |
-| Office worker of 52, a child of 20 at home, owns | Evening course 9 / 88 / 3; Better-paid job 5 / 91 / 4; Work from home 17 / 83 / 0; Sell and rent 1 / 2 / 97; Evening for family 4 / 95 / 1; Side business 4 / 72 / 24; Move abroad 48 / 18 / 34; Move to Aviației 0 / 1 / 99; Move to Obor 0 / 2 / 98; Move to Rahova 2 / 95 / 3 |
-| Lone mother of 45, a child of 17, rents | Better-paid job 7 / 91 / 2; Four-day week 0 / 71 / 29; Cheaper flat 91 / 9 / 0; Evening for family 4 / 95 / 1; Side business 28 / 71 / 1; Move to Rahova 67 / 33 / 0; Move to Drumul Taberei 89 / 11 / 0 |
+| Widow of 77, owns, one pension | Sell and rent 0 / 3 / 97; Move to Berceni 0 / 73 / 27; Move to Rahova 0 / 73 / 27; Move to Drumul Taberei 0 / 73 / 27 |
+| Office worker of 52, a child of 20 at home, owns | Evening course 9 / 88 / 3; Better-paid job 5 / 91 / 4; Work from home 17 / 83 / 0; Sell and rent 0 / 1 / 99; Evening for family 4 / 95 / 1; Side business 4 / 72 / 24; Move abroad 48 / 16 / 36; Separate 0 / 5 / 95; Move to Aviației 0 / 1 / 99; Move to Obor 0 / 1 / 99 |
+| Lone mother of 45, a child of 17, rents | Better-paid job 7 / 91 / 2; Four-day week 0 / 70 / 30; Cheaper flat 93 / 7 / 0; Evening for family 4 / 95 / 1; Side business 28 / 71 / 1; Move to Rahova 68 / 32 / 0; Move to Drumul Taberei 89 / 11 / 0 |
 
 ## What the results lean on
 
-One number at a time at its low and its high value, all others in the middle, drawn worlds. The shares of the answers, and the relative risks of dying and studying, are left out: money hardly depends on them. These are the numbers worth checking first. Fewer lives are played here than above, so only the differences count.
+One number at a time at its low and its high value, all others in the middle, drawn worlds. The shares of the answers, and the relative risks of everything but work, illness and separating, are left out: money hardly depends on them. These are the numbers worth checking first. Fewer lives are played here than above, so only the differences count.
 
-Short of money in 2040 (10.1% with every number in the middle of its range):
-
-| Number | Low value | High value |
-| --- | ---: | ---: |
-| Basic living costs of the first adult, without rent, loan and energy (`cost.adult`) | 7.9% | 14.6% |
-| Share of the growth in GDP per person that reaches real pay (`pay.growthPass`) | 14.0% | 8.5% |
-| First state pension as a share of the last net pay (`pay.pensionShare`) | 12.2% | 8.5% |
-| Employees in Bucharest or Romania who lose their job (not by choice) (`jobLoss.base`) | 9.5% | 12.0% |
-| Building costs, repairs, tax and insurance of a flat you own (`cost.ownHome`) | 9.3% | 11.4% |
-| Share of the growth in real pay that reaches pensions already being paid, in a year in which they are raised (`pay.pensionGrowthPass`) | 12.0% | 9.9% |
-| Energy bill of a two-room flat in 2026 (`cost.energy`) | 9.5% | 11.4% |
-| Change in pay when changing employer by choice (`act.raise.pay`) | 11.4% | 9.5% |
-
-Middle savings in 2040 (€8,500):
+Short of money in 2040 (11.8% with every number in the middle of its range):
 
 | Number | Low value | High value |
 | --- | ---: | ---: |
-| Share of the money left after basic costs that people really save (`cost.savedShare`) | €2,100 | €31,500 |
-| Basic living costs of the first adult, without rent, loan and energy (`cost.adult`) | €9,700 | €7,300 |
-| Share of the growth in GDP per person that reaches real pay (`pay.growthPass`) | €7,300 | €9,600 |
-| How one person's pay in western Europe differs from the typical pay there, moved by their own pay at home (`act.abroad.paySpread`) | €7,800 | €9,100 |
-| Return on savings after inflation (`savings.realReturn`) | €8,200 | €9,400 |
-| Own money needed for a home loan, as a share of the price (`loan.deposit`) | €7,800 | €8,900 |
-| Change in pay when changing employer by choice (`act.raise.pay`) | €7,900 | €8,900 |
-| First state pension as a share of the last net pay (`pay.pensionShare`) | €8,400 | €9,300 |
+| Share of the growth in GDP per person that reaches real pay (`pay.growthPass`) | 14.6% | 8.9% |
+| Basic living costs of the first adult, without rent, loan and energy (`cost.adult`) | 9.1% | 14.6% |
+| First state pension as a share of the last net pay (`pay.pensionShare`) | 13.2% | 10.1% |
+| Chance in a year that pensions are not raised, so they lose that year's inflation (`pay.pensionFrozen`) | 10.7% | 12.8% |
+| Employees in Bucharest or Romania who lose their job (not by choice) (`jobLoss.base`) | 11.3% | 13.2% |
+| Real pay growth with experience at 30 to 44, on top of the growth in average pay (minus = slower than the average) (`pay.growth30to44`) | 12.4% | 11.1% |
+| Couples living together who separate, from 40 (`separation.over40`) | 10.7% | 12.0% |
+| Change in pay when changing employer by choice (`act.raise.pay`) | 12.4% | 11.1% |
+
+Middle savings in 2040 (€9,000):
+
+| Number | Low value | High value |
+| --- | ---: | ---: |
+| Share of the money left after basic costs that people really save (`cost.savedShare`) | €2,100 | €31,000 |
+| Basic living costs of the first adult, without rent, loan and energy (`cost.adult`) | €10,700 | €7,400 |
+| Share of the growth in GDP per person that reaches real pay (`pay.growthPass`) | €7,700 | €10,800 |
+| Return on savings after inflation (`savings.realReturn`) | €8,500 | €10,300 |
+| Building costs, repairs, tax and insurance of a flat you own (`cost.ownHome`) | €9,500 | €8,200 |
+| Change in pay when changing employer by choice (`act.raise.pay`) | €8,600 | €9,900 |
+| Employees in Bucharest or Romania who lose their job (not by choice) (`jobLoss.base`) | €9,700 | €8,500 |
+| Real pay growth with experience from 45, on top of the growth in average pay (minus = slower than the average) (`pay.growth45plus`) | €8,600 | €9,700 |
