@@ -298,7 +298,7 @@
       "confidence": "speculative",
       "source": "bde-job-destruction-2015",
       "assumption": "a-life-odds-job-loss",
-      "note": "Against five years or more; net of age, education and contract. 3.4 times for jobs up to two years old in Spain (source bde-job-destruction-2015), over 3.3 times for the first year against more than ten years in the United States (source farber-job-loss-1993), neither net of the contract; the first year against five years or more would be higher, without fixed-term jobs lower: 3.0. It fits act.raise.newJobRisk, 2.5 times the later risk: with 20% at one to four years and 76% above, the later risk is 1.15, and 3.0 / 1.15 = 2.6. Read in a search extract, not at the source: (source farber-job-loss-1993), (source bde-job-destruction-2015)."
+      "note": "Against five years or more; net of age, education and contract. 3.4 times for jobs up to two years old in Spain (source bde-job-destruction-2015), over 3.3 times for the first year against more than ten years in the United States (source farber-job-loss-1993), neither net of the contract; the first year against five years or more would be higher, without fixed-term jobs lower: 3.0. Read in a search extract, not at the source: (source farber-job-loss-1993), (source bde-job-destruction-2015)."
     },
     {
       "id": "odds.findJob.education.middle",
@@ -420,6 +420,13 @@
       "publisher": "Farber / Brookings Papers on Economic Activity",
       "year": 1993,
       "url": "https://www.brookings.edu/wp-content/uploads/1993/01/1993a_bpeamicro_farber.pdf"
+    },
+    {
+      "id": "bde-job-destruction-2015",
+      "title": "Moving towards a Single Labour Contract (Spain: 7.5% of jobs up to two years old end, against 2.2% of older ones)",
+      "publisher": "Banco de España",
+      "year": 2015,
+      "url": "https://www.bde.es/f/webbde/INF/MenuHorizontal/SobreElBanco/Conferencias/2015/Archivos/Paper_Dolado.pdf"
     }
   ],
   "assumptions": [
@@ -476,7 +483,7 @@
         "managed"
       ],
       "text": "Losing a job is about 1.8 times as likely with high school or a trade as with a degree, and 2.9 times with at most ten classes; 2.2 times with a temporary contract; 3 times in the first year of a job and 1.7 times in the next four, against later.",
-      "reasoning": "All are multiplied, and each is what is left after the others. For schooling it is worked out from unemployment in Bucharest [eurostat-census-education-2021] [eurostat-unemployment-education-bucharest-2025], less the parts that come from public work, contracts and time in the job. For contracts it comes from people seen again a year later [eurostat-contract-moves-2025], less the parts of time in the job, schooling and age. No study with all of these at once was found for Romania or its neighbours. For time in the job only studies from Spain and the United States were found [bde-job-destruction-2015] [farber-job-loss-1993], read in search extracts. Net of age, because young people have both new jobs and a higher risk. In the first year of a new job the number for time in the job takes the place of act.raise.newJobRisk and says the same."
+      "reasoning": "All are multiplied, and each is what is left after the others. For schooling it is worked out from unemployment in Bucharest [eurostat-census-education-2021] [eurostat-unemployment-education-bucharest-2025], less the parts that come from public work, contracts and time in the job. For contracts it comes from people seen again a year later [eurostat-contract-moves-2025], less the parts of time in the job, schooling and age. No study with all of these at once was found for Romania or its neighbours. For time in the job only studies from Spain and the United States were found [bde-job-destruction-2015] [farber-job-loss-1993], read in search extracts. Net of age, because young people have both new jobs and a higher risk. The first year with a new employer counts as any first year in a job."
     },
     {
       "id": "a-life-odds-job-finding",

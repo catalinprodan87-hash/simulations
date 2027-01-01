@@ -49,7 +49,7 @@ export const TEST_VALUES: Record<LifeNumberId, [number, number, number]> = {
   'little.money': [25, 40, 60], 'little.work': [0.5, 1, 2], 'little.time': [0.5, 1, 2], 'little.home': [2, 5, 10], 'little.health': [0.5, 1, 2], 'little.level': [1, 2, 4],
   'ordinary.birthUnder30': [8, 11, 14], 'ordinary.birth30to34': [9, 12, 15], 'ordinary.birth35to39': [4, 6, 8], 'ordinary.birth40to44': [0.6, 1.1, 1.8], 'ordinary.birthFirst': [1.2, 1.5, 1.8], 'ordinary.birthSecond': [0.8, 1.1, 1.4], 'ordinary.birthThird': [0.1, 0.3, 0.5], 'ordinary.partnerUnder40': [6, 9, 13], 'ordinary.partnerOver40': [1, 2, 3.5], 'ordinary.partnerOver60': [0.3, 0.7, 1.2], 'ordinary.partnerWorks': [72, 78, 83], 'ordinary.jobChange': [4, 7, 10], 'ordinary.buy': [2, 3.5, 5], 'ordinary.leaveParents': [5, 12, 25], 'ordinary.abroadUnder40': [0.8, 1.5, 2.5], 'ordinary.abroadOver40': [0.2, 0.4, 0.7], 'ordinary.abroadOver60': [0.05, 0.15, 0.3], 'ordinary.course': [1, 2, 4],
   'act.course.cost': [400, 900, 1800], 'act.course.hours': [4, 6, 9], 'act.course.finish': [45, 65, 80], 'act.course.pay': [-2, 3, 9], 'act.course.jobLoss': [-15, -6, 0], 'act.course.learning': [4, 8, 14],
-  'act.switch.works': [20, 35, 50], 'act.switch.pay': [-30, -8, 12], 'act.raise.works': [30, 45, 60], 'act.raise.pay': [-5, 8, 22], 'act.raise.hours': [-3, 0.5, 5], 'act.raise.newJobRisk': [1.5, 2, 2.8], 'act.fourday.works': [15, 30, 50],
+  'act.switch.works': [20, 35, 50], 'act.switch.pay': [-30, -8, 12], 'act.raise.works': [30, 45, 60], 'act.raise.pay': [-5, 8, 22], 'act.raise.hours': [-3, 0.5, 5], 'act.fourday.works': [15, 30, 50],
   'act.remote.works': [35, 50, 65], 'act.remote.days': [1.5, 2.5, 3.5], 'act.remote.friends': [-3, -1, 0], 'act.smaller.rent': [-25, -18, -10], 'act.smaller.cost': [300, 500, 900], 'act.insulate.cost': [2000, 3500, 6000], 'act.insulate.energy': [-35, -20, -8],
   'act.together.hours': [2.5, 3, 4], 'act.together.keepsUp': [40, 55, 70], 'act.together.family': [0, 4, 9], 'act.habit.keepsLater': [75, 85, 92], 'act.club.hours': [1.5, 2.5, 4], 'act.club.keepsUp': [45, 60, 75], 'act.club.friends': [0, 5, 11],
   'act.sport.hours': [2, 3, 4], 'act.sport.keepsUp': [35, 50, 60], 'act.sport.illness': [-25, -14, -5], 'act.check.cost': [150, 300, 600], 'act.check.illness': [-3, 0, 3], 'act.save.keepsUp': [25, 40, 55], 'act.save.cut': [-10, -5, -1],
@@ -116,7 +116,7 @@ export const person = (over: Partial<Character> = {}): Character => ({
 });
 
 /**
- * The rule up to model 4: a first year with a new employer has `act.raise.newJobRisk` times the risk of losing the job, and nobody told how
+ * The rule up to model 4: a first year with a new employer has `newJobRisk` times the risk of losing the job, and nobody told how
  * long they were in theirs. With these numbers the odds by tenure say the same, so lives made with that rule come out as they were.
  */
 export const oldTenure = (newJobRisk: readonly [number, number, number]) => ({

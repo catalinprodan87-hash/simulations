@@ -11,6 +11,7 @@
  * 7. What an event of chance rests on ("Why?") is new, and the risk of a new job has another number behind it (oldTenure in testNumbers.ts).
  */
 import type { Year } from '../../src/data/years';
+import type { LifeNumberId } from '../../src/life/numbers';
 import type { LifeEvent, YearRecord } from '../../src/life/types';
 import { about, city, eur, numbers } from '../../src/life/words';
 
@@ -44,7 +45,7 @@ export function oldWords(years: YearRecord[], little: number, payOfMove?: (year:
   };
   return years.map((r, k) => ({
     ...r,
-    events: r.events.map(({ why: _why, ...e }) => ({ ...e, refs: e.refs.map((ref) => ('number' in ref && ref.number === 'odds.loseJob.tenure.under1' ? { number: 'act.raise.newJobRisk' as const } : ref)) })).flatMap((e): LifeEvent[] => {
+    events: r.events.map(({ why: _why, ...e }) => ({ ...e, refs: e.refs.map((ref) => ('number' in ref && ref.number === 'odds.loseJob.tenure.under1' ? { number: 'act.raise.newJobRisk' as LifeNumberId } : ref)) })).flatMap((e): LifeEvent[] => {
       if (e.kind === 'debt') return [{ ...e, text: debt(e.text) }];
       if (e.kind === 'action' && k > 0) {
         // Who loses the new job in the same year: the year shows no pay of it any more.

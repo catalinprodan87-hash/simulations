@@ -829,16 +829,6 @@
       "note": "No published distribution was found. The middle is zero because no average change is known; better-paid jobs with longer hours make the high side slightly wider."
     },
     {
-      "id": "act.raise.newJobRisk",
-      "low": 1.5,
-      "mid": 2.5,
-      "high": 3.5,
-      "confidence": "speculative",
-      "source": "bde-job-destruction-2015",
-      "assumption": "a-life-new-job-risk",
-      "note": "Spain: 7.5% of jobs up to two years old end, against 2.2% of older ones: 3.4 times (source bde-job-destruction-2015). Fewer fixed-term contracts in Romania, so 2.5. Read in a search extract, not at the source: (source bde-job-destruction-2015)."
-    },
-    {
       "id": "act.fourday.works",
       "low": 20,
       "mid": 45,
@@ -1552,13 +1542,6 @@
       "publisher": "OECD",
       "year": 2024,
       "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/03/promoting-better-career-choices-for-longer-working-lives_a6eaa77a/1ef9a0d0-en.pdf"
-    },
-    {
-      "id": "bde-job-destruction-2015",
-      "title": "Moving towards a Single Labour Contract (Spain: 7.5% of jobs up to two years old end, against 2.2% of older ones)",
-      "publisher": "Banco de España",
-      "year": 2015,
-      "url": "https://www.bde.es/f/webbde/INF/MenuHorizontal/SobreElBanco/Conferencias/2015/Archivos/Paper_Dolado.pdf"
     },
     {
       "id": "flexible-work-rights-eu",
@@ -2446,17 +2429,6 @@
       ],
       "text": "Of employees who actively look for a better job for a year, about 15% change employer. The new job pays about 3% more than the old one would have in the middle case and about 4% more on average. About 38 in 100 earn less, one in ten at least 10% less. Hours stay the same on average.",
       "reasoning": "In Romania about 5% of employed people who search change employer within three months, read off a chart for 2014 to 2019 [ecb-job-search-paper-2026]: 18% for a full year of searching. The other way, from the 1% who change job in a quarter [eurostat-job-to-job-2025] and the habits of the euro area, gives 13%. Both are far below the euro area, about 35%. Many people stop searching earlier, and for them the share is lower, about 11%. Bucharest is not more mobile than the country: 3.6% of its employed people had been in the job for less than a year in 2025, against 4.7% in Romania [eurostat-new-jobs-2025]. No Romanian figure on pay after a move was found; surveys of job sites ask only what people hope for. In every country studied a large part of the movers earn less, also when they moved by choice, because of place, hours, safety of the job or a mistake. People who search only for pay may do better than the average mover; no study separates them. In Europe fear of losing the job is the stronger motive [ecb-job-search-2026]. The change in hours is a guess."
-    },
-    {
-      "id": "a-life-new-job-risk",
-      "theme": "jobs",
-      "futures": [
-        "ai-boom",
-        "fractured",
-        "managed"
-      ],
-      "text": "In the first year with a new employer the risk of losing the job is about 2.5 times the later risk.",
-      "reasoning": "In Spain jobs up to two years old end 3.4 times as often as older ones [bde-job-destruction-2015], but Spain has many fixed-term contracts and few Romanians do. Trial periods and shorter notice still make new jobs less safe in Romania."
     },
     {
       "id": "a-life-four-days",

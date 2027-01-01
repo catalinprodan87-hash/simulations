@@ -277,7 +277,6 @@ export const LIFE_NUMBERS = {
   'act.raise.works': avg('%', 'People actively looking who find a better-paid job within a year'),
   'act.raise.pay': ppl('%', 'Change in pay when changing employer by choice'),
   'act.raise.hours': ppl(HOURS, 'Change in working hours after changing employer by choice'),
-  'act.raise.newJobRisk': avg('times', 'Risk of losing the job in the first year with a new employer, compared with later'),
   'act.fourday.works': avg('%', 'People who ask for a four-day week with less pay and get it'),
   'act.remote.works': avg('%', 'People in office, tech, public or education work who ask to work from home and get it'),
   'act.remote.days': avg('days a week', 'Days a week at home when working from home'),
